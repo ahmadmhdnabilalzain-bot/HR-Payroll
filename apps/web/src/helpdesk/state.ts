@@ -417,7 +417,11 @@ function run(c: Cx, a: DeskAction, s: DeskHost): boolean {
     case "hd-ticket-escalate": return escalate(c, a);
     case "hd-customer-message": {
       const t = ticketOf(c.w, a.id);
-      return t !== undefined && mayWork(c.acc) && mayTouch(c, t) &&
+      if (t === undefined) return false;
+      // An agent records it; a staff requester writes on their own ticket.
+      const own = t.kind === "staff" && t.employeeId === a.by &&
+        c.acc !== "read";
+      return (own || (mayWork(c.acc) && mayTouch(c, t))) &&
         customerSays(c, t, a.text, a);
     }
     case "hd-survey-answer": return survey(c, a);

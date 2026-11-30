@@ -63,7 +63,7 @@ export function SurveyBox(p: { desk: Desk; t: Ticket; own: boolean }) {
       {sv.comment === "" ? null : <p className={s.muted}>{sv.comment}</p>}
     </section>);
   if (!may) return null;
-  const k = own ? "tk.sv.mine" : "tk.sv.rec";
+  const head = say(own ? "tk.sv.mine.title" : "tk.sv.rec.title");
   const go = (): void => {
     if (score < 1) { setErr(say("tk.sv.need")); return; }
     setErr("");
@@ -71,9 +71,8 @@ export function SurveyBox(p: { desk: Desk; t: Ticket; own: boolean }) {
       by: desk.me, at: desk.now });
   };
   return (
-    <section className={s.panel} aria-label={say(`${k}.title` as "tk.sv.rec"
-      | "tk.sv.mine")}>
-      <h2 className={x.sub}>{say(`${k}.title` as "tk.sv.rec")}</h2>
+    <section className={s.panel} aria-label={head}>
+      <h2 className={x.sub}>{head}</h2>
       <p className={s.muted}>{say("tk.sv.ask")}</p>
       <div className={x.score} role="group" aria-label={say("tk.sv.ask")}>
         {[1, 2, 3, 4, 5].map((n) => (

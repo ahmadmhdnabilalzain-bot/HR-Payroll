@@ -83,13 +83,17 @@ export function buildSat(desk: Desk, f: Filter): Built {
             ids: r.answered, rules: rule, result: { kind: "text",
               text: avg } }} /></dd></div>
       </dl>
-      <section aria-label={dist.title} className={s.block}>
-        <h2 className={h.h2}>{dist.title}</h2>
+      <Grid title={dist.title} head={dist.columns}
+        rows={r.dist.map((x, i) => [score(i + 1), <Fig key={i}
+          desk={desk} why={{ id: `rep-sat-d${String(i + 1)}`, title: name,
+            subject: score(i + 1), ids: x, rules: rule,
+            result: cnt(desk, x.length) }} />])} />
+      <section aria-label={say("rep.sat.bars")} className={s.block}>
+        <h2 className={h.h2}>{say("rep.sat.bars")}</h2>
         <ul className={s.bars}>{r.dist.map((x, i) => (
           <BarRow key={i} label={score(i + 1)} n={x.length} max={max}
-            fig={<Fig desk={desk} why={{ id: `rep-sat-d${String(i + 1)}`,
-              title: name, subject: score(i + 1), ids: x, rules: rule,
-              result: cnt(desk, x.length) }} />} />))}</ul>
+            fig={x.length} />))}</ul>
+      </section>
       </section>
       <section aria-label={lows.title} className={s.block}>
         <h2 className={h.h2}>{lows.title}</h2>
