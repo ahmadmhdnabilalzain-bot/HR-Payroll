@@ -82,7 +82,9 @@ function Cards(p: { crm: Crm }) {
         {all.map((t) => {
           const name = crm.label(t.name);
           return (
+            // The one in force has no action; others have a "Use" button.
             <li key={t.id} className={s.card}
+              data-static={!crm.canManage || t.id === force ? "" : undefined}
               data-force={t.id === force ? "true" : "false"}>
               <h3 className={s.h3}>{name}</h3>
               {t.id !== force ? null

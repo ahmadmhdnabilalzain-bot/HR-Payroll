@@ -111,7 +111,8 @@ export function SavedPage() {
     </tr>);
   const table = (title: WordKey, items: SavedView[], owner: boolean,
     empty: WordKey) => (
-    <section className={l["card"]} aria-label={say(title)}>
+    <section className={l["card"]} aria-label={say(title)}
+      {...(items.length === 0 ? { "data-static": "" } : {})}>
       <h2 className={l["h2"]}>{say(title)}</h2>
       {items.length === 0 ? <p className={l["note"]}>{say(empty)}</p> : (
         <div className={s["scroll"]} role="region" tabIndex={0}
