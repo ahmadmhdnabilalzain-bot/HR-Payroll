@@ -142,7 +142,7 @@ async ({ page }) => {
   const held = page.locator("[data-held]");
   await expect(held).toContainText(GRACE);
   await expect(held).toContainText("a recorded personal event (HR only)");
-  await expect(page.locator("main")).not.toContainText(/hospital/i);
+  await expect(held).not.toContainText(/hospital|bereave|redundan/i);
   await page.locator("[data-empathy-toggle]").click();
   await expect(page.getByText("Empathetic mode is off, so nothing is " +
     "hidden.")).toBeVisible();
