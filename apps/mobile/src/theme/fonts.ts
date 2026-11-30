@@ -1,4 +1,5 @@
-import { Montserrat_700Bold } from "@expo-google-fonts/montserrat";
+import { Montserrat_700Bold }
+  from "@expo-google-fonts/montserrat/700Bold";
 import { useFonts } from "expo-font";
 
 export const WORDMARK_FONT = "Montserrat_700Bold";
