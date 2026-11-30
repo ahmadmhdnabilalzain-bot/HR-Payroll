@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { ReconException, ReconPeriod, ResolutionKind }
   from "../demo/data/recon-types";
 import { hrefOf } from "../demo/route";
+import { stateOf } from "../otherpay/model";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { IssuedNote, useFileIssued } from "../payrun/flow/IssuedNote";
@@ -62,9 +63,19 @@ function Actions(p: { e: ReconException; period: ReconPeriod }) {
   const reissue = e.proposal.kind === "reissue" && emp !== null;
   const entered = emp !== null && state.ibans[emp] !== undefined;
   const holdable = emp !== null && e.klass !== "bank-only";
+  /* The file is issued, so the way back is a rectification: once one for
+   * this person is recorded as paid, the exception can be settled. */
+  const rectified = state.otherPay.items.find((o) => o.type ===
+    "rectification" && o.payee === emp && stateOf(o) === "paid");
   return (
     <>
-      {reissue && !entered && issued && <IssuedNote />}
+      {reissue && !entered && issued && rectified !== undefined && (
+        <button type="button" className={`${b.btn} ${b.primary}`}
+          onClick={() => settle("reissue")}>
+          Settled by rectification {rectified.id}</button>
+      )}
+      {reissue && !entered && issued && rectified === undefined && (
+        <IssuedNote />)}
       {reissue && !entered && !issued && (
         fixing ? (
           <RowIban employeeId={emp} name={item?.name ?? ""}
