@@ -75,7 +75,7 @@ describe("the work-from-home agent page", () => {
     await waitFor(() => expect(text()).not.toContain("Never captured"));
     cleanup();
     show("hr", ["people"]);
-    await waitFor(() => expect(text()).toContain("No one has decided"));
+    await waitFor(() => expect(text()).toContain("Rashid Al Falasi"));
     expect(text()).toContain("How long samples are kept");
   }, SLOW);
 });
