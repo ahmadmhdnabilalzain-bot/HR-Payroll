@@ -44,7 +44,7 @@ describe("explain assembly", () => {
     const p = assembly([{ text: "a" }, { text: "b" }, { text: "c" }]);
     expect(p.at).toEqual([STEPS_FROM, STEPS_FROM + STEP_GAP,
       STEPS_FROM + 2 * STEP_GAP]);
-    expect(STEP_GAP).toBeGreaterThanOrEqual(80);
-    expect(STEP_GAP).toBeLessThanOrEqual(120);
+    expect(STEP_GAP).toBe(48);
+    expect(STEP_MS).toBe(200);
   });
 });

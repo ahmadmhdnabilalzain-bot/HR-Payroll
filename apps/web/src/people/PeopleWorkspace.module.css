@@ -199,6 +199,10 @@
   text-overflow: ellipsis;
 }
 
+.stateLine {
+  display: none;
+}
+
 .dept {
   overflow: hidden;
   color: var(--color-text-muted);
@@ -422,5 +426,26 @@
    * reveal, and the name takes the room the reveal kept. */
   .row {
     padding-inline-end: 8rem;
+  }
+}
+
+/* Phones and touch (HRP-04): no "Open" and no key chip floating at the
+ * end; the state is the second line after the department, and the name
+ * takes the whole row. */
+@media (hover: none), (max-width: 640px) {
+  .act {
+    display: none;
+  }
+
+  .row {
+    padding-inline-end: var(--space-4);
+  }
+
+  .stateLine {
+    display: inline;
+  }
+
+  .stateLine::before {
+    content: " · ";
   }
 }
