@@ -175,6 +175,18 @@
   padding-block: var(--space-2);
   min-block-size: 88px;
 }
+/* A tick box is a tick box, not a full-width field; its label row is
+ * the 44 px target. */
+.field input[type="checkbox"] {
+  inline-size: 20px;
+  min-block-size: 20px;
+  padding: 0;
+  vertical-align: middle;
+}
+.field:has(input[type="checkbox"]) {
+  min-block-size: 44px;
+  align-content: center;
+}
 .grid2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

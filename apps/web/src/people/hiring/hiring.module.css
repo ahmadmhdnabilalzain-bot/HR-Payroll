@@ -298,6 +298,12 @@
   font-weight: 400;
 }
 
+/* A long option never widens the page past its column. */
+.field select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .field textarea {
   min-block-size: 132px;
   resize: vertical;

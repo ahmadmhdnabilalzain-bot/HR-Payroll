@@ -43,6 +43,12 @@ h3 {
   text-wrap: balance;
 }
 
+/* A heading with no class of its own is the title size, never the
+ * browser's 1.5em (22.5 px, off the type scale). Any class wins. */
+h2 {
+  font-size: var(--text-xl);
+}
+
 p {
   margin: 0;
   text-wrap: pretty;
