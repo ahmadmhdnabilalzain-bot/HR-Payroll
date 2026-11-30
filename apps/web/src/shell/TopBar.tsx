@@ -10,6 +10,7 @@ import { openIndex } from "../nav/indexStore";
 import { NotificationsButton } from "../home/inbox/Notifications";
 import { MessagesButton } from "../messages/MessagesButton";
 import { Icon } from "../ui/Icon";
+import { EntitySwitcher } from "../entities/EntitySwitcher";
 import { DisplayMenu } from "./DisplayMenu";
 import { RoleMenu } from "./RoleMenu";
 import { Wordmark } from "./Wordmark";
@@ -64,6 +65,7 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
           <RoleMenu />
         </div>
       </div>
+      <EntitySwitcher />
     </header>
   );
 }

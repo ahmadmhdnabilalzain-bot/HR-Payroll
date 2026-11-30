@@ -1,6 +1,7 @@
 import type { Localized } from "../demo/data/types";
 import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
+import { GROUP_AREA_IDS } from "../entities/areaIds";
 import { hiddenAreaIds } from "../intel/ops/ops-modules";
 
 /**
@@ -73,6 +74,9 @@ export const GRANTS: readonly Grant[] = [
       // The pay run's Finance check (totals only), the ledger, supplier
       // payables and Other payments (LEDGER 24bf).
       "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
+      // Group view (24cx): rates, entity ledgers and recharges; never a
+      // person's payslip, so not entities.pay.
+      "entities.rates", "entities.ledger", "entities.recharges",
       "loanask.list",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
       "ledger.periods", "ledger.export",
@@ -105,7 +109,8 @@ export const GRANTS: readonly Grant[] = [
       "assets.register", "assets.categories", "assets.run",
       "assets.report",
       "sales.customers", "sales.quotes", "sales.invoices", "sales.receipts",
-      "sales.aging"],
+      "sales.aging",
+      "entities.rates", "entities.ledger", "entities.recharges"],
     data: ["expense claims", "bank statement and its matches",
       "loans, fines and charges owed by staff", "ledger journal"],
     pay: "totals", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
@@ -253,8 +258,12 @@ export const asSeat = (v: Viewer): Seat =>
 
 /** The seat of the signed-in state. */
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
-  readOnly: boolean; ops?: OpsSlice["ops"] }): Seat {
-  const hidden = s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings);
+  readOnly: boolean; ops?: OpsSlice["ops"];
+  entities?: { groupView: boolean } }): Seat {
+  const hidden = [
+    ...(s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings)),
+    // The group's areas exist only while Group view is on.
+    ...(s.entities?.groupView === true ? [] : GROUP_AREA_IDS)];
   return { role: s.role, grants: s.seatGrants,
     ...(s.readOnly ? { readOnly: true } : {}),
     ...(hidden.length > 0 ? { hidden } : {}) };

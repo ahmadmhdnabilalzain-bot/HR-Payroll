@@ -165,7 +165,16 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "chat-ack": return make("people.announcement-acknowledged",
       "people", { kind: "announcement", id: a.messageId,
         label: "Announcement" }, `${who} acknowledged an announcement.`);
-    case "chat-start":
+    case "chat-start": {
+      // A chat that reaches another entity of the group is on the trail
+      // (the person and entity only, never pay).
+      const n = a.conv.memberIds.filter((x) => x.startsWith("grp-"));
+      return n.length === 0 ? null : make("people.chat-across-entities",
+        "people", { kind: "chat", id: a.conv.id,
+          label: "Chat across entities" },
+        `${who} started a chat with ${n.length === 1 ? "a colleague" :
+          "colleagues"} in another entity of the group.`);
+    }
     case "chat-read":
     case "chat-vote": return null;
     case "rule-edit": return make("setup.rule-changed", "setup",

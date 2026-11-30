@@ -68,6 +68,11 @@ const FEED_AREAS = ["ledger.feed"];
 const EINV_AREAS = ["einvoice.readiness", "einvoice.checks",
   "einvoice.export"];
 
+/** Multi-entity and multi-currency (24cx): shown only in Group view. */
+const ENTITY_AREAS = ["entities.overview", "entities.profile",
+  "entities.rates", "entities.pay", "entities.ledger", "entities.moves",
+  "entities.recharges", "setup.group-view"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -128,7 +133,7 @@ const ADDED = {
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc",
+    "me.settlement-doc", ...ENTITY_AREAS,
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -158,7 +163,7 @@ const ADDED = {
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
     "billing", "meetings", "assets", "stock", "budgets", "sales",
     "bankchan", "taxreturns", "einvoice",
-    "insights", "messaging", "monitor"],
+    "insights", "messaging", "monitor", "entities"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -266,7 +271,11 @@ const ADDED = {
     // Messaging, monitoring and removal on request (platform).
     "msg-log", "mon-log", "removal",
     // Pension and DEWS settings and the cohort record (24cx).
-    "pension"],
+    "pension",
+    // Multi-entity and multi-currency (24cx).
+    "ent-view", "ent-active", "ent-rate-add", "ent-rate-void",
+    "ent-profile-save", "ent-move", "ent-pay-set", "ent-pay-post",
+    "ent-recharge"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -293,8 +302,9 @@ const ADDED = {
     "bankFeed", "bankChan", "taxReturns", "einvoice",
     "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
     "nextRemoval", "monLog", "nextMon",
-    "pension"],
-  slices: 42,
+    "pension",
+    "entities"],
+  slices: 43,
 };
 
 /**
