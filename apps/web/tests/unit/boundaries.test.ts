@@ -144,6 +144,11 @@ describe("boundaries", () => {
       "src/desk/data.ts",
       "src/intel/pay/data.ts",
       "src/labour/data.ts",
+      // Pension and DEWS outcomes (LEDGER 24cx), the subpath only.
+      "src/pension/model.ts",
+      "src/pension/state.ts",
+      // DIFC leaver settlement lines, the same subpath.
+      "src/settle-difc/model.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

@@ -115,7 +115,8 @@ const DESK_BATCH_2 = [
  */
 const ADDED = {
   areas: ["time.absences", "time.leave-balances", "me.absence",
-    "setup.pay-policy",
+    "setup.pay-policy", "reports.pension-contributions",
+    "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
@@ -263,7 +264,9 @@ const ADDED = {
     "tax-claim", "tax-portal", "tax-adj-add", "tax-adj-remove", "tax-sbr",
     "tax-step", "tax-undo", "tax-decline", "tax-pdf",
     // Messaging, monitoring and removal on request (platform).
-    "msg-log", "mon-log", "removal"],
+    "msg-log", "mon-log", "removal",
+    // Pension and DEWS settings and the cohort record (24cx).
+    "pension"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -289,8 +292,9 @@ const ADDED = {
     "meetings",
     "bankFeed", "bankChan", "taxReturns", "einvoice",
     "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
-    "nextRemoval", "monLog", "nextMon"],
-  slices: 40,
+    "nextRemoval", "monLog", "nextMon",
+    "pension"],
+  slices: 41,
 };
 
 /**

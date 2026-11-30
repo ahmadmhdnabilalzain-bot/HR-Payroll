@@ -45,7 +45,7 @@ const quick = [
     "attendance-pay", "meetings")),
   shard("intel", "quick", 25, spec("intel-governance-seats",
     "intel-governance", "intel-ops", "intel-pay", "intel-people",
-    "intel-workforce", "emirati", "insights")),
+    "intel-workforce", "emirati", "insights", "pension-dews")),
   shard("reports", "quick", 20, spec("reports-wp7", "dashboards-d3",
     "data-display",
     "explain-figures", "verify-wp27", "sweep-wp19-reports")),

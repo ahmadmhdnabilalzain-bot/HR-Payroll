@@ -3,6 +3,7 @@ import { CHECKS_BLURBS } from "./checks";
 import { COST_BLURBS } from "./cost";
 import { INSPECTION_BLURBS } from "./inspection";
 import { MORE_BLURBS } from "./more";
+import { PENSION_BLURBS } from "./pension";
 import { PLANNING_BLURBS } from "./planning";
 import { ANALYSIS_BLURBS } from "./analysis";
 import { ASK_BLURBS } from "./ask/blurbs";
@@ -16,6 +17,7 @@ export const BLURB: Readonly<Record<string, string>> = {
   ...CHECKS_BLURBS,
   ...SAFETY_BLURBS,
   ...MORE_BLURBS,
+  ...PENSION_BLURBS,
   ...INSPECTION_BLURBS,
   ...ANALYSIS_BLURBS,
   ...ASK_BLURBS,

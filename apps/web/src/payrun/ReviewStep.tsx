@@ -23,6 +23,7 @@ import { RunSheet } from "../grid/sheets/RunSheet";
 import { NotPaidInFull } from "../absence/PayImpact";
 import { FlagPanel } from "../hrflags/Panel";
 import { NextRunPanel } from "../payfx/NextRun";
+import { DifcReviewNote } from "../settle-difc/Lines";
 import s from "./PayRun.module.css";
 
 /**
@@ -159,7 +160,7 @@ export function ReviewStep() {
             {t("payrun.settlement", { name: x.name })}{" "}
             <ExplainLink explanation={d.explain[x.explainId]}>
               {t("payrun.settlementLink")}
-            </ExplainLink>
+            </ExplainLink>{" "}<DifcReviewNote employeeId={x.personId} />
           </p>
         ))}
       </section>

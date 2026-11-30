@@ -8,6 +8,8 @@ import { itemsNow } from "../../people/moves/view";
 import { Checklist } from "../../people/moves/Checklist";
 import { Settlement } from "../../people/moves/Settlement";
 import { SettleDocPanel } from "../../exitdocs/Panel";
+import { DifcPanel } from "../../settle-difc/Lines";
+import { useDifc } from "../../settle-difc/use";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
 import { FilterList, RecordTabs } from "../../ui/templates";
@@ -103,6 +105,7 @@ function Flow(p: { flow: Flow }) {
   const [tab, setTab] = useState("steps");
   const onRecord = l !== undefined;
   const { t } = useLocale();
+  const dz = useDifc(f.employeeId);
   return (
     <RecordTabs title={f.name} lede={`${f.jobText}. ${f.noticeText}.`}
       back={{ label: "People leaving", href: LIST }} tab={tab} onTab={setTab}
@@ -117,14 +120,15 @@ function Flow(p: { flow: Flow }) {
         { label: "Pay by", value: f.payBy },
         { label: settlementLabel(state, f.employeeId),
           value: settlement === undefined
-          ? "Not worked out" : <Money value={settlementTotal(
-            settlement.total, state, f.employeeId)} size="lg" /> },
+          ? "Not worked out" : <Money value={dz.total(settlementTotal(
+            settlement.total, state, f.employeeId))} size="lg" /> },
       ]}
       tabs={[
         { id: "steps", label: "Steps", render: () => l === undefined
           ? <p className={s.muted}>{t("resign.noSteps")}</p>
           : <Checklist listId={l.id} items={l.items} subject={f.name} /> },
-        { id: "flags", label: "To check", render: () => <Flags flow={f} /> },
+        { id: "flags", label: "To check", render: () => <><Flags flow={f} />
+          <DifcPanel employeeId={f.employeeId} /></> },
         ...(l === undefined ? [] : [{ id: "settlement",
           label: "Settlement", render: () => <Settlement leaver={l} /> }]),
         ...(settlement === undefined ? [] : [{ id: "settle-doc",
