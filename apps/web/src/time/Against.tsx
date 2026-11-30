@@ -1,10 +1,12 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { ReportPage } from "../ui/templates";
 import { useTimeData, useWho } from "./shared";
-import { hm, plural, W } from "./words";
+import { hm, W } from "./words";
 
 /** T22, Attendance against shifts: late and absence for the month (RP). */
 export function Against() {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const sheets = t.sheets.filter((r) => who.visible.has(r.employeeId));
@@ -12,22 +14,22 @@ export function Against() {
   const rows = sheets.map((r) => [who.name(r.employeeId),
     String(r.presentDays), hm(r.overtimeMinutes),
     hm(r.nightOvertimeMinutes),
-    r.late.length === 0 ? "None" : r.late.map((l) =>
-      `${dayText(l.date, who.lang)} (${plural(l.minutes, "min", "min")})`)
-      .join(", "),
-    r.unpaidDays === 0 ? "None" : plural(r.unpaidDays, "day", "days")]);
+    r.late.length === 0 ? tr("swShifts.agNone") : r.late.map((l) =>
+      `${dayText(l.date, who.lang)} (${tr("swShifts.agMin", {
+        count: l.minutes })})`).join(", "),
+    r.unpaidDays === 0 ? tr("swShifts.agNone")
+      : tr("swShifts.agDays", { count: r.unpaidDays })]);
   return (
-    <ReportPage title="Attendance against shifts" period={W.october}
-      figure={{ label: "Late arrivals this month",
-        value: String(lates) }}
-      columns={[{ label: "Person" }, { label: "Days worked", end: true },
-        { label: "Overtime", end: true }, { label: "Night overtime",
-          end: true }, { label: "Late on" },
-        { label: "Unpaid absence", end: true }]}
+    <ReportPage title={tr("swShifts.agTitle")} period={W.october}
+      figure={{ label: tr("swShifts.agLateFig"), value: String(lates) }}
+      columns={[{ label: tr("swShifts.agColPerson") },
+        { label: tr("swShifts.agColDays"), end: true },
+        { label: tr("swShifts.agColOt"), end: true },
+        { label: tr("swShifts.agColNight"), end: true },
+        { label: tr("swShifts.agColLate") },
+        { label: tr("swShifts.agColUnpaid"), end: true }]}
       rows={rows}
-      note={`Each day is read against the person's shift by the payroll. ` +
-        `Late means more than ${t.lateGraceMinutes} minutes after ` +
-        "the shift starts. Overtime is time past the shift."}
+      note={tr("swShifts.agNote", { n: t.lateGraceMinutes })}
       csvName="attendance-against-shifts-2026-10.csv" />
   );
 }

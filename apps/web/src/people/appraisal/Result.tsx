@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { apprMay } from "../../demo/data/appraisal-rules";
 import { useDemo } from "../../demo/state";
@@ -12,30 +13,33 @@ import s from "./appraisal.module.css";
 
 /** The shared result: rating, the manager's words, both sets of ratings. */
 export function ResultCard(p: { r: ReviewView }) {
+  const { t } = useLocale();
   const { r } = p;
   const comment = r.final?.comment ?? r.managerForm.comment;
   const hasMgr = Object.keys(r.managerForm.ratings).length > 0;
   return (
     <div className={s.block}>
       <div className={s.suggest}>
-        <strong>Your result: {ratingWords(r.finalRating)}</strong>
-        <span className={s.compAsks}>Shared on {shortDay(
-          r.cycle.sharedOn ?? "")}.</span>
+        <strong>{t("swPeopleRest.resYourResult",
+          { rating: ratingWords(r.finalRating) })}</strong>
+        <span className={s.compAsks}>{t("swPeopleRest.resSharedOn",
+          { date: shortDay(r.cycle.sharedOn ?? "") })}</span>
       </div>
       <div className={s.field}>
-        <span className="label">What your manager wrote</span>
-        <p>{comment === "" ? "No comment." : comment}</p>
+        <span className="label">{t("swPeopleRest.resMgrWrote")}</span>
+        <p>{comment === "" ? t("swPeopleRest.resNoComment") : comment}</p>
       </div>
       {hasMgr && r.template.competencies.map((c) => (
         <div key={c.id} className={s.compRow}>
           <strong>{c.title}</strong>
           <div className={s.pair}>
             <div className={s.pairCell}>
-              <span className={s.pairLabel}>You</span>
+              <span className={s.pairLabel}>{t("swPeopleRest.resYou")}</span>
               <span>{ratingWords(r.selfForm.ratings[c.id])}</span>
             </div>
             <div className={s.pairCell}>
-              <span className={s.pairLabel}>Your manager</span>
+              <span className={s.pairLabel}>{t(
+                "swPeopleRest.resYourManager")}</span>
               <span>{ratingWords(r.managerForm.ratings[c.id])}</span>
             </div>
           </div>
@@ -50,6 +54,7 @@ export function ResultCard(p: { r: ReviewView }) {
  * a note that goes to HR. Either can be taken back.
  */
 export function Acknowledge(p: { r: ReviewView }) {
+  const { t } = useLocale();
   const { data, dispatch } = useDemo();
   const toast = useToast();
   const [open, setOpen] = useState(false);
@@ -63,15 +68,15 @@ export function Acknowledge(p: { r: ReviewView }) {
     return (
       <div className={s.block}>
         <p>{r.ack.kind === "ack"
-          ? `You acknowledged this result on ${shortDay(r.ack.on)}.`
-          : `You said you disagree on ${shortDay(r.ack.on)}. HR has your ` +
-            "note and will talk to you."}</p>
+          ? t("swPeopleRest.resAckDone", { date: shortDay(r.ack.on) })
+          : t("swPeopleRest.resDisagreeDone",
+            { date: shortDay(r.ack.on) })}</p>
         {r.ack.kind === "disagree" && <p className={s.compAsks}>
-          Your note: {r.ack.note}</p>}
+          {t("swPeopleRest.resYourNote", { note: r.ack.note })}</p>}
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "appr-ack-undo",
-              reviewId: r.id })}>Take back my answer</button>
+              reviewId: r.id })}>{t("swPeopleRest.resTakeBack")}</button>
         </div>
       </div>
     );
@@ -79,20 +84,19 @@ export function Acknowledge(p: { r: ReviewView }) {
   if (!may.ok) return null;
   return (
     <div className={s.block}>
-      <p className={s.muted}>One tap tells HR you have read your result.
-        If you disagree, say why and HR will follow up.</p>
+      <p className={s.muted}>{t("swPeopleRest.resOneTap")}</p>
       <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => {
             dispatch({ type: "appr-ack", reviewId: r.id,
               ack: { kind: "ack", note: "", on: day } });
-            toast.show("Thank you. Your answer is recorded.", () =>
+            toast.show(t("swPeopleRest.resThanks"), () =>
               dispatch({ type: "appr-ack-undo", reviewId: r.id }));
-          }}>Acknowledge</button>
+          }}>{t("swPeopleRest.resAcknowledge")}</button>
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setOpen(true)}>I disagree</button>
+          onClick={() => setOpen(true)}>{t("swPeopleRest.resDisagree")}</button>
       </div>
-      <Sheet open={open} title="I disagree with my result"
+      <Sheet open={open} title={t("swPeopleRest.resDisagreeTitle")}
         onClose={() => setOpen(false)}>
         <form className={s.block} onSubmit={(e) => {
           e.preventDefault();
@@ -100,16 +104,16 @@ export function Acknowledge(p: { r: ReviewView }) {
           dispatch({ type: "appr-ack", reviewId: r.id,
             ack: { kind: "disagree", note: note.trim(), on: day } });
           setOpen(false);
-          toast.show("Your note went to HR.", () => dispatch({
+          toast.show(t("swPeopleRest.resNoteSent"), () => dispatch({
             type: "appr-ack-undo", reviewId: r.id }));
         }}>
           <div className={s.field}>
-            <label htmlFor="dis">What do you disagree with?</label>
+            <label htmlFor="dis">{t("swPeopleRest.resDisagreeWhat")}</label>
             <textarea id="dis" value={note}
               onChange={(e) => setNote(e.target.value)} />
           </div>
           <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={note.trim() === ""}>Send to HR</button>
+            disabled={note.trim() === ""}>{t("swPeopleRest.resSendHr")}</button>
         </form>
       </Sheet>
     </div>

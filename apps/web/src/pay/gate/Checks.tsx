@@ -55,29 +55,30 @@ export function Checks() {
         <RedFlag big>{t("flags.checkStop", { n: blocked.length })}</RedFlag>
         <p className={fl.note}>{blocked.join(", ")}. {policy}</p>
       </div>)}
-    <FilterList title="Checks before pay"
-      lede={stops === 0 ? "Every check passes. October can go to the " +
-        "General manager." : `${stops} of ${checks.length} checks stop ` +
-        "pay. Open a check to put it right; this page follows at once."}
+    <FilterList title={t("swPay.chkTitle")}
+      lede={stops === 0 ? t("swPay.chkLedeOk")
+        : t("swPay.chkLedeStop", { stops, total: checks.length })}
       rows={checks} rowKey={(c) => c.id} rowHref={go}
-      segments={[{ id: "all", label: "All", match: () => true },
-        { id: "stop", label: "Stop", match: (c) => !c.pass }]}
+      segments={[{ id: "all", label: t("swPay.shAll"), match: () => true },
+        { id: "stop", label: t("swPay.chkStop"), match: (c) => !c.pass }]}
       actions={stop !== undefined ? (
         <a className={`${b.btn} ${b.primary}`} href={go(stop)}>
-          Open the first stop</a>
+          {t("swPay.chkOpenFirst")}</a>
       ) : (
         <a className={`${b.btn} ${b.primary}`}
-          href={hrefOf("pay-run", "approve")}>Go to sign-off</a>
+          href={hrefOf("pay-run", "approve")}>
+          {t("swPay.chkGoSign")}</a>
       )}
       columns={[
-        { key: "check", label: "Check", render: (c) => c.label },
-        { key: "result", label: "Result", render: (c) => (
-          c.flag === true && !c.pass ? <RedFlag>Stop</RedFlag> : (
+        { key: "check", label: t("swPay.chkCheck"), render: (c) => c.label },
+        { key: "result", label: t("swPay.chkResult"), render: (c) => (
+          c.flag === true && !c.pass
+            ? <RedFlag>{t("swPay.chkStop")}</RedFlag> : (
           <Status tone={c.pass ? "done" : "bad"}>
-            {c.pass ? "Pass" : "Stop"}</Status>)) },
-        { key: "detail", label: "What it found", render: (c) => c.detail },
+            {c.pass ? t("swPay.chkPass") : t("swPay.chkStop")}</Status>)) },
+        { key: "detail", label: t("swPay.chkFound"), render: (c) => c.detail },
       ]}
-      empty="Nothing stops pay. Choose All to see every check." />
+      empty={t("swPay.chkEmpty")} />
     </>
   );
 }

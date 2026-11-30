@@ -46,21 +46,24 @@ export const uploadName = (r: ExpiryView): string =>
 
 /** "Start renewal" and "Upload renewal": one hook for list and record. */
 export function useExpiryActions() {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = personFor(data, state.role);
   const start = (r: ExpiryView): void => {
     const draft = renewalDraft(data, state, r);
     dispatch({ type: "expiry-renew", draft });
-    const task = `Task for ${data.employee(draft.assigneeId).name.en}`;
-    toast.show(r.employeeId === null ? `Renewal started. ${task}.`
-      : `Renewal started. ${task}; ${r.holderName} sees it on their ` +
-        "papers.", () => dispatch({ type: "expiry-unrenew", rowId: r.id }));
+    const assignee = data.employee(draft.assigneeId).name.en;
+    toast.show(r.employeeId === null
+      ? t("swPeopleRest.expRenewStarted", { assignee })
+      : t("swPeopleRest.expRenewStartedHolder", { assignee,
+        holder: r.holderName }),
+    () => dispatch({ type: "expiry-unrenew", rowId: r.id }));
   };
   const upload = (r: ExpiryView): void => {
     dispatch({ type: "expiry-upload", upload: { rowId: r.id, by: me,
       role: state.role, on: data.expiry.asOf, fileName: uploadName(r) } });
-    toast.show("Renewal uploaded. HR checks it next.",
+    toast.show(t("swPeopleRest.expRenewUploaded"),
       () => dispatch({ type: "expiry-unupload", rowId: r.id }));
   };
   return { start, upload, me };
@@ -73,23 +76,27 @@ const kindName = (r: ExpiryView) => isDocKind(r.kind)
 
 /** Open the paper itself, at its end date (every row, every role). */
 function OpenPaper(p: { row: ExpiryView }) {
+  const { t } = useLocale();
   return isDocKind(p.row.kind) ? <OpenDocument kind={p.row.kind}
-    subject={p.row.id} field="expiry" variant="button">Open
-  </OpenDocument> : null;
+    subject={p.row.id} field="expiry"
+      variant="button">{t("swPeopleRest.expOpen")}</OpenDocument> : null;
 }
 
 /** The one action a row offers the viewer. */
 export function RowAction(p: { row: ExpiryView }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const a = useExpiryActions();
   const r = p.row;
   if (isHr(seatOf(state))) {
     const first = r.renewalCase !== null
       ? <a className={`${b.btn} ${b.secondary}`} href={hrefOf("people",
-        "papers", "visas", r.renewalCase)}>Open case</a>
-      : r.renewal !== null ? <span className={s.meta}>Renewal started</span>
+        "papers", "visas", r.renewalCase)}>{t("swPeopleRest.expOpenCase")}</a>
+      : r.renewal !== null ? <span className={s.meta}>{t(
+        "swPeopleRest.expRenewalStarted")}</span>
         : <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => a.start(r)}>Start renewal</button>;
+          onClick={() => a.start(r)}>{t(
+            "swPeopleRest.expStartRenewal")}</button>;
     return <span className={s.row}>{first}<ShareWithPro row={r} /></span>;
   }
   if (r.employeeId !== a.me) return null;
@@ -98,10 +105,11 @@ export function RowAction(p: { row: ExpiryView }) {
   }
   return (
     <span className={s.row}>
-      {r.renewal !== null && <span className={s.meta}>HR started the
-        renewal</span>}
+      {r.renewal !== null && <span className={s.meta}>{t(
+        "swPeopleRest.expHrStartedRenewal")}</span>}
       <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => a.upload(r)}>Upload renewal</button>
+        onClick={() => a.upload(r)}>{t(
+          "swPeopleRest.expUploadRenewal")}</button>
     </span>
   );
 }
@@ -113,7 +121,7 @@ export function RowAction(p: { row: ExpiryView }) {
  */
 export function Expiring() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   if (state.role === "gm") return <GmLine />;
   const hr = seesAll(seatOf(state));
   const all = expiryFor(data, state);
@@ -122,19 +130,16 @@ export function Expiring() {
   const c = expiryCounts(data);
   return (
     <>
-    <FilterList title={hr ? "Documents expiring" : "My papers"}
-      lede={hr ? "Visas, labour cards, Emirates IDs, passports, medical " +
-        "insurance and the company's licences that have ended or end " +
-        "within 90 days. Expired first."
-        : "Your papers and when each one ends. Upload a renewal when " +
-          "you have it."}
+    <FilterList title={t(hr ? "swPeopleRest.expTitleHr"
+        : "swPeopleRest.expTitleMine")}
+      lede={t(hr ? "swPeopleRest.expLedeHr" : "swPeopleRest.expLedeMine")}
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.holderName} ${r.display.kind}`}
-      searchPlaceholder="Search a name or a paper"
-      segments={TABS.filter((t) => hr || (t.id !== "licences" &&
-        t.id !== "vehicles")).map((t) =>
-        ({ id: t.id, label: t.label, match: (r: ExpiryView) =>
-          inTab(t.id, r) }))}
+      searchPlaceholder={t("swPeopleRest.expSearch")}
+      segments={TABS.filter((tab) => hr || (tab.id !== "licences" &&
+        tab.id !== "vehicles")).map((tab) =>
+        ({ id: tab.id, label: tab.label, match: (r: ExpiryView) =>
+          inTab(tab.id, r) }))}
       meta={hr ? <Counts expired={c.byBucket.expired}
         d30={c.byBucket["30"]} d60={c.byBucket["60"]}
         d90={c.byBucket["90"]} later={later} /> : undefined}
@@ -142,20 +147,21 @@ export function Expiring() {
       avatar={(r) => r.employeeId === null ? undefined
         : { id: r.employeeId, name: r.holderName }}
       columns={[
-        { key: "who", label: hr ? "Holder" : "Paper", render: (r) => hr
+        { key: "who", label: t(hr ? "swPeopleRest.expColHolder"
+          : "swPeopleRest.expColPaper"), render: (r) => hr
           ? <span>{r.holderName}<span className={s.meta}>
             {" "}· {kindName(r)}</span></span> : kindName(r) },
-        { key: "on", label: "Ends", render: (r) => (
+        { key: "on", label: t("swPeopleRest.expColEnds"), render: (r) => (
           <span>{dayText(r.expiresOn, lang)}<span className={s.meta}>
             {" "}· {r.display.when}</span></span>) },
-        { key: "b", label: "Status", render: (r) => (
+        { key: "b", label: t("swPeopleRest.expColStatus"), render: (r) => (
           <span><BucketPill row={r} />{isHr(seatOf(state)) &&
             <WithProLine row={r} />}</span>) },
       ]}
       rowActions={(r) => <><OpenPaper row={r} />
         <RowAction row={r} /></>}
-      empty={hr ? "Nothing ends within 90 days." : "No papers with an " +
-        "end date on file."} />
+      empty={t(hr ? "swPeopleRest.expEmptyHr"
+        : "swPeopleRest.expEmptyMine")} />
     <OpsRenewals />
     </>
   );
@@ -164,26 +170,30 @@ export function Expiring() {
 /** Expired / 30 / 60 / 90 days: the feed's counts, one line. */
 function Counts(p: { expired: number; d30: number; d60: number;
   d90: number; later: number }) {
+  const { t } = useLocale();
   return (
-    <ul className={s.counts} aria-label="Counts">
-      <li>Expired <strong>{p.expired}</strong></li>
-      <li>30 days <strong>{p.d30}</strong></li>
-      <li>60 days <strong>{p.d60}</strong></li>
-      <li>90 days <strong>{p.d90}</strong></li>
-      {p.later > 0 && <li>Later <strong>{p.later}</strong></li>}
+    <ul className={s.counts} aria-label={t("swPeopleRest.expCountsAria")}>
+      <li>{t("swPeopleRest.expExpired")} <strong>{p.expired}</strong></li>
+      <li>{t("swPeopleRest.exp30")} <strong>{p.d30}</strong></li>
+      <li>{t("swPeopleRest.exp60")} <strong>{p.d60}</strong></li>
+      <li>{t("swPeopleRest.exp90")} <strong>{p.d90}</strong></li>
+      {p.later > 0 && <li>{t(
+        "swPeopleRest.expLater")} <strong>{p.later}</strong></li>}
     </ul>
   );
 }
 
 /** The GM is not bothered with each paper: one line, HR handles it. */
 function GmLine() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const n = hrHandling(data, state);
   return (
     <div className={s.frame}>
-      <PageHead title="Documents expiring"
-        lede="HR renews visas, labour cards, IDs and cover." />
-      <p className={s.line}>HR is handling: <strong>{n}</strong></p>
+      <PageHead title={t("swPeopleRest.expTitleHr")}
+        lede={t("swPeopleRest.expGmLede")} />
+      <p className={s.line}>{t("swPeopleRest.expHrHandling")}{" "}
+        <strong>{n}</strong></p>
       <PageFoot />
     </div>
   );

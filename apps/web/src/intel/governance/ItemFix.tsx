@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { FRAUD_OUTCOMES } from "../../demo/data/governance";
 import type { FraudOutcome } from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { canAct, viewerOf } from "./access";
 import { useGovDo } from "./actions";
@@ -22,6 +23,7 @@ export function IntelFix(p: { id: string }) {
 }
 
 function Settle(p: { findingId: string }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const run = useGovDo();
   const id = useId();
@@ -35,20 +37,21 @@ function Settle(p: { findingId: string }) {
     const was = FRAUD_OUTCOMES.find((o) => o.id === row.done!.outcome);
     return (
       <div className={s.form}>
-        <p>Settled: {was?.label}.{row.done.note === "" ? ""
+        <p>{t("swIntelGov.fixSettled", { what: was?.label ?? "" })}
+          {row.done.note === "" ? ""
           : ` ${row.done.note}`}</p>
         {canAct(v, "fraud") && (
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => dispatch({ type: "gov-unlog",
-                seq: row.done!.seq })}>Take it back</button>
+                seq: row.done!.seq })}>
+              {t("swIntelGov.fixTakeBack")}</button>
           </div>)}
       </div>
     );
   }
   if (!canAct(v, "fraud")) {
-    return <p className={s.muted}>Read only: nothing here can be
-      changed.</p>;
+    return <p className={s.muted}>{t("swIntelGov.fixReadOnly")}</p>;
   }
   const noteBad = note.trim() !== "" && note.trim().length < 10;
   const missing = outcome === null;
@@ -56,13 +59,13 @@ function Settle(p: { findingId: string }) {
     setTried(true);
     if (missing || noteBad) return;
     run({ kind: "fraud-resolve", findingId: p.findingId, outcome,
-      note: note.trim() }, "Settled with your reason.");
+      note: note.trim() }, t("swIntelGov.fixToast"));
   };
   return (
-    <form className={s.form} aria-label="Settle this check"
+    <form className={s.form} aria-label={t("swIntelGov.fixSettleLabel")}
       onSubmit={(e) => { e.preventDefault(); save(); }}>
       <fieldset className={s.field}>
-        <legend>Why is it settled?</legend>
+        <legend>{t("swIntelGov.fixWhy")}</legend>
         {FRAUD_OUTCOMES.map((o) => (
           <label key={o.id} className={s.row}>
             <input type="radio" name={`${id}-o`} checked={outcome === o.id}
@@ -71,18 +74,18 @@ function Settle(p: { findingId: string }) {
         ))}
       </fieldset>
       <label className={s.field} htmlFor={`${id}-n`}>
-        <span>What you found (optional, 10 characters or more)</span>
+        <span>{t("swIntelGov.fixFound")}</span>
         <textarea id={`${id}-n`} className={`${s.input} ${s.area}`}
           value={note} onChange={(e) => setNote(e.target.value)}
           aria-invalid={noteBad} />
       </label>
-      {tried && missing && <p className={s.error} role="alert">Pick the
-        reason first. A check is never closed without one.</p>}
-      {noteBad && <p className={s.error} role="alert">Add a little more,
-        or leave the line empty.</p>}
+      {tried && missing && <p className={s.error} role="alert">
+        {t("swIntelGov.fixPickFirst")}</p>}
+      {noteBad && <p className={s.error} role="alert">
+        {t("swIntelGov.fixAddMore")}</p>}
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}>
-          Settle with this reason</button>
+          {t("swIntelGov.fixSubmit")}</button>
       </div>
     </form>
   );

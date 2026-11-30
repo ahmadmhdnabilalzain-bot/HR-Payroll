@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon } from "../ui/Icon";
 import s from "./DateField.module.css";
@@ -40,6 +41,7 @@ export function longDate(iso: string): string {
 export function DateField(p: { label: string; value: string; min: string;
   max: string; today: string; onChange(iso: string): void;
   describedBy?: string }) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(p.value);
   const box = useRef<HTMLDivElement>(null);
@@ -114,13 +116,15 @@ export function DateField(p: { label: string; value: string; min: string;
           }}>
           <div className={s.head}>
             <button type="button" className={s.step} disabled={!canBack}
-              aria-label="Previous month" onClick={() => month(-1)}>
+              aria-label={t("swPeopleRest.dateFieldPrevMonth")}
+                onClick={() => month(-1)}>
               <span className={s.back}><Icon name="chevronEnd" size={16} />
               </span></button>
             <h3 id={`${id}-m`} className={s.month} aria-live="polite">
               {`${MONTHS[m - 1]} ${y}`}</h3>
             <button type="button" className={s.step} disabled={!canOn}
-              aria-label="Next month" onClick={() => month(1)}>
+              aria-label={t("swPeopleRest.dateFieldNextMonth")}
+                onClick={() => month(1)}>
               <Icon name="chevronEnd" size={16} /></button>
           </div>
           <div ref={grid} role="grid" aria-labelledby={`${id}-m`}

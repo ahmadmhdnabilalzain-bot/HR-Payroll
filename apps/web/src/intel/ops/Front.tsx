@@ -1,51 +1,53 @@
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { mayOpenPage } from "./access";
 import { enabled, OPS_MODULES, type OpsModuleId } from "./ops-modules";
 import { Page, useOps } from "./ui";
 import s from "./ops.module.css";
 
-const JOB: Record<OpsModuleId, { page: string; line: string }> = {
-  "bus-factor": { page: "bus-factor", line: "Who alone holds a skill, " +
-    "an approval or a system right, and a cross-training plan to book." },
-  skills: { page: "skills", line: "Skills you confirm yourself, and " +
-    "short internal projects offered with your consent." },
-  ramp: { page: "ramp", line: "A new hire's first weeks against how " +
-    "past hires went. No score." },
-  "one-on-one": { page: "one-on-one", line: "A private brief before a " +
-    "one-to-one, and a shared agenda." },
-  "role-creep": { page: "role-creep", line: "A prompt to review a role " +
-    "when the work no longer matches the profile." },
-  contractors: { page: "contractors", line: "Signals to review when a " +
-    "contractor's arrangement looks like employment." },
-  clash: { page: "clash", line: "Holiday, Ramadan, Friday prayer and " +
-    "leave warnings for any date." },
-  housing: { page: "housing", line: "Accommodation units, beds, leases " +
-    "and move-in and move-out steps." },
-  ppe: { page: "ppe", line: "Kit and uniform issued, stock, and " +
-    "reorders before expiry." },
-  "roll-call": { page: "roll-call", line: "Who is safe and who needs " +
-    "help, answered by each person." },
+const JOB: Record<OpsModuleId, { page: string; line: MessageKey }> = {
+  "bus-factor": { page: "bus-factor",
+    line: "swIntelOps.frontJobBusFactor" },
+  skills: { page: "skills",
+    line: "swIntelOps.frontJobSkills" },
+  ramp: { page: "ramp",
+    line: "swIntelOps.frontJobRamp" },
+  "one-on-one": { page: "one-on-one",
+    line: "swIntelOps.frontJobOneOnOne" },
+  "role-creep": { page: "role-creep",
+    line: "swIntelOps.frontJobCreep" },
+  contractors: { page: "contractors",
+    line: "swIntelOps.frontJobContractors" },
+  clash: { page: "clash",
+    line: "swIntelOps.frontJobClash" },
+  housing: { page: "housing",
+    line: "swIntelOps.frontJobHousing" },
+  ppe: { page: "ppe",
+    line: "swIntelOps.frontJobPpe" },
+  "roll-call": { page: "roll-call",
+    line: "swIntelOps.frontJobRollCall" },
 };
 
 /** `#/intel`: the modules the company has on, for this person. */
 export function Front() {
   const c = useOps();
+  const { t } = useLocale();
   const mine = OPS_MODULES.filter((m) => enabled(c.set, m.id) &&
     mayOpenPage(JOB[m.id].page, c.viewer));
   return (
-    <Page id="intel-front" title="Insight and operations"
-      lede="Prompts from the company's own records, and the field tools it
-        has switched on. Each shows what it read; none decides for you."
-      back={{ label: "Home", href: hrefOf("home") }}>
+    <Page id="intel-front" title={t("swIntelOps.insightTitle")}
+      lede={t("swIntelOps.frontLede")}
+      back={{ label: t("swIntelOps.homeLabel"), href: hrefOf("home") }}>
       <ul className={s.list}>
         {mine.map((m) => (
           <li key={m.id} className={s.card}>
             <h2 className={s.cardTitle}>
               <a href={hrefOf("intel", JOB[m.id].page)}>{m.title}</a></h2>
-            <p className={s.meta}>{JOB[m.id].line}</p>
+            <p className={s.meta}>{t(JOB[m.id].line)}</p>
           </li>))}
         {mine.length === 0 && (
-          <li className={s.muted}>Nothing here is on for your seat.</li>)}
+          <li className={s.muted}>{t("swIntelOps.frontNone")}</li>)}
       </ul>
     </Page>
   );

@@ -74,8 +74,9 @@ export function defFromHash(hash: string, v: ReturnType<typeof viewerOf>)
 
 /** The report page: choose, filter, group, sort, read, download. */
 export function BuilderPage() {
+  const w = useW();
   return (
-    <BuilderGate title="Report builder">
+    <BuilderGate title={w("title")}>
       <BuilderBody />
     </BuilderGate>
   );

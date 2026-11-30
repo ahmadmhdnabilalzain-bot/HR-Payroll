@@ -7,6 +7,7 @@ import type { ItKind } from "../demo/data/it-types";
 import type { AskField } from "../demo/data/signing-types";
 import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { personFor } from "../demo/time-off";
 import { NotFound } from "../people/papers/Outside";
 import b from "../ui/button.module.css";
@@ -14,6 +15,7 @@ import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
+import { Slot, SLOT } from "../fleet/Slot";
 import { assetsOf, heldLabel } from "./model";
 import s from "../asks/asks.module.css";
 
@@ -30,6 +32,7 @@ const NONE = "Not on my list";
  */
 export function ItAskForm(p: { templateId: string; held?: string }) {
   const { data, state, dispatch } = useDemo();
+  const { t: tr } = useLocale();
   const toast = useToast();
   const me = personFor(data, state.role);
   const tpl = templateById(data, state, p.templateId);
@@ -68,7 +71,8 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
   const [choices, setChoices] = useState(start.c);
   const [note, setNote] = useState("");
   if (tpl === null) {
-    return <NotFound what="request" back="Request something" href={LIST} />;
+    return <NotFound what="request" back={tr("swFleetIt.ikBack")}
+      href={LIST} />;
   }
   const kindOf = (): ItKind | undefined => data.it.kinds.find((k) =>
     data.it.kindText[k] === choices.kind);
@@ -115,22 +119,24 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
       showsPay: false, type: tpl.signing, employeeId: me, choices: out,
       addressee: "IT", chain: chain.steps, workingDays: chain.workingDays,
       sentOn: data.signing.asOf, by: me, role: state.role } });
-    toast.show(`Sent to ${chain.steps[0]!.name}.`);
+    toast.show(tr("swFleetIt.ikSentTo", { name: chain.steps[0]!.name }));
     navigate("me", "ask", `ask-${state.nextAsk}`);
   };
-  const facts: [string, string][] = [["Name", rec.name],
-    ["Employee number", rec.number], ["Job title", rec.jobTitle],
-    ["Grade", rec.grade], ["Site", choices.site ?? data.it.sites[0]!]];
+  const facts: [string, string][] = [[tr("swFleetIt.ikFactName"), rec.name],
+    [tr("swFleetIt.ikFactNumber"), rec.number],
+    [tr("swFleetIt.ikFactTitle"), rec.jobTitle],
+    [tr("swFleetIt.ikFactGrade"), rec.grade],
+    [tr("swFleetIt.ikFactSite"), choices.site ?? data.it.sites[0]!]];
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tpl.name} lede={tpl.summary}
-        back={{ label: "Request something", href: LIST }} />
+        back={{ label: tr("swFleetIt.ikBack"), href: LIST }} />
       <div className={s.split}>
         <div className={s.form}>
           <section className={s.form} aria-labelledby="it-you">
-            <h2 id="it-you" className={s.sectionTitle}>About you</h2>
-            <p className={s.muted}>From your record. Ask HR to change
-              anything that is wrong.</p>
+            <h2 id="it-you" className={s.sectionTitle}>
+              {tr("swFleetIt.ikAboutH")}</h2>
+            <p className={s.muted}>{tr("swFleetIt.ikAboutNote")}</p>
             <dl className={s.facts}>
               {facts.slice(0, 4).map(([k, v]) => (
                 <div key={k} className={s.factRow}>
@@ -138,15 +144,15 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
             </dl>
           </section>
           <section className={s.form} aria-labelledby="it-choose">
-            <h2 id="it-choose" className={s.sectionTitle}>Choose</h2>
+            <h2 id="it-choose" className={s.sectionTitle}>
+              {tr("swFleetIt.ikChooseH")}</h2>
             {tpl.signing === "it-equipment" && (
-              <p className={s.muted}>Picked for you: {start.why} Change
-                anything you like.</p>)}
+              <p className={s.muted}>{tr("swFleetIt.ikPicked", {
+                why: start.why })}</p>)}
             {tpl.signing === "it-replace" && mine.some((a) => a.old) && (
-              <p className={s.muted}>Your {mine.find((a) => a.old)!
-                .model.name.toLowerCase()} is{" "}
-              {Math.floor(mine.find((a) => a.old)!.years)} years old, so
-              it is picked for replacement.</p>)}
+              <p className={s.muted}>{tr("swFleetIt.ikOldPicked", {
+                model: mine.find((a) => a.old)!.model.name.toLowerCase(),
+                years: Math.floor(mine.find((a) => a.old)!.years) })}</p>)}
             {tpl.fields.map((f) => (
               <label key={f} className={t.field}>
                 {data.signing.fieldText[f]}
@@ -164,13 +170,16 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
             </label>
           </section>
           <section className={s.form} aria-labelledby="it-route">
-            <h2 id="it-route" className={s.sectionTitle}>Who signs</h2>
+            <h2 id="it-route" className={s.sectionTitle}>
+              {tr("swFleetIt.ikWhoSigns")}</h2>
             {klass !== null && (
-              <p className={s.muted}>Cost: {data.it.classText[klass]}.
+              <p className={s.muted}>{tr("swFleetIt.ikCost", {
+                class: data.it.classText[klass] })}
                 {(state.role === "hr" || state.role === "gm") && (
-                  <>{" "}About <Money value={fils(cost)} size="sm" />.</>)}
-                {" "}Your line manager signs above class A; IT then
-                fulfils. Nothing is ordered until the sign-offs are done.
+                  <>{" "}<Slot text={tr("swFleetIt.ikAbout",
+                    { amount: SLOT })}
+                  el={<Money value={fils(cost)} size="sm" />} /></>)}
+                {" "}{tr("swFleetIt.ikRule")}
               </p>)}
             <p className={s.route}>{routeText(data, chain,
               tpl.turnaroundDays)}</p>
@@ -181,19 +190,22 @@ export function ItAskForm(p: { templateId: string; held?: string }) {
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={chain.steps.length === 0} onClick={send}>
-              Send to {chain.steps[0]?.name ?? "IT"}</button>
-            <a className={`${b.btn} ${b.quiet}`} href={LIST}>Cancel</a>
+              {tr("swFleetIt.ikSend", {
+                name: chain.steps[0]?.name ?? "IT" })}</button>
+            <a className={`${b.btn} ${b.quiet}`} href={LIST}>
+              {tr("swFleetIt.ikCancel")}</a>
           </div>
         </div>
-        <section aria-label="Summary" className={s.form}>
-          <h2 className={s.sectionTitle}>What IT will see</h2>
+        <section aria-label={tr("swFleetIt.ikSummaryAria")} className={s.form}>
+          <h2 className={s.sectionTitle}>{tr("swFleetIt.ikSeeH")}</h2>
           <p>{tpl.name}: {choices.model ?? choices.target ??
             choices.kind ?? choices.topic ?? ""}.</p>
           <p className={s.muted}>{choices.urgency}
             {choices.needed === undefined || choices.needed === "" ? ""
-              : `, needed by ${longDate(choices.needed)}`}
-            {choices.site === undefined ? "" : `, deliver to ${
-              choices.site}`}.</p>
+              : tr("swFleetIt.ikNeededBy", {
+                date: longDate(choices.needed) })}
+            {choices.site === undefined ? "" : tr("swFleetIt.ikDeliverTo", {
+              site: choices.site })}.</p>
         </section>
       </div>
       <PageFoot />

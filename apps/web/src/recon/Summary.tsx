@@ -29,7 +29,7 @@ const TONE: Record<ReconStatus, "neutral" | "done" | "check" | "bad"> = {
  * General manager signs it off. A signed-off period is locked.
  */
 export function Summary(p: { period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t: tr } = useLocale();
   const toast = useToast();
   const who = useWho();
   const { data, state, dispatch } = useDemo();
@@ -41,49 +41,49 @@ export function Summary(p: { period: ReconPeriod }) {
   const signedBy = r.signed === null ? "" : `${whoIs(data, r.signed.by)}, ` +
     formatDate(r.signed.on, lang);
   return (
-    <section className={s.card} aria-label="Summary">
+    <section className={s.card} aria-label={tr("swRecon.sumLabel")}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{r.label}</h2>
         <Status tone={TONE[r.status]}>{statusWord(r.status, open)}</Status>
       </div>
       {!loaded ? (
-        <p className={s.note}>{PayrollBank()} statement for {r.label} has not
-          been loaded. Pick the statement file below; the matching is
-          done for you.</p>
+        <p className={s.note}>{tr("swRecon.sumNotLoaded",
+          { bank: PayrollBank(), label: r.label })}</p>
       ) : (
         <>
           <dl className={s.figures}>
-            <div><dt>Opening balance</dt>
+            <div><dt>{tr("swRecon.sumOpening")}</dt>
               <dd><Money value={r.statement.opening} /></dd></div>
-            <div><dt>Payroll expected</dt>
+            <div><dt>{tr("swRecon.sumExpected")}</dt>
               <dd><Money value={t.expected} /></dd></div>
-            <div><dt>Bank shows</dt><dd><Money value={t.bank} /></dd></div>
-            <div><dt>Matched</dt>
-              <dd>{formatNumber(c.matched, lang)} of {formatNumber(c.lines,
-                lang)}</dd></div>
-            <div><dt>Exceptions</dt>
-              <dd>{formatNumber(open, lang)} open of {formatNumber(
-                c.exceptions, lang)}</dd></div>
-            <div><dt>Unexplained difference</dt>
+            <div><dt>{tr("swRecon.sumBankShows")}</dt>
+              <dd><Money value={t.bank} /></dd></div>
+            <div><dt>{tr("swRecon.sumMatched")}</dt>
+              <dd>{tr("swRecon.sumOf", { a: formatNumber(c.matched, lang),
+                b: formatNumber(c.lines, lang) })}</dd></div>
+            <div><dt>{tr("swRecon.excTitle")}</dt>
+              <dd>{tr("swRecon.sumOpenOf", { a: formatNumber(open, lang),
+                b: formatNumber(c.exceptions, lang) })}</dd></div>
+            <div><dt>{tr("swRecon.sumUnexplained")}</dt>
               <dd><Money value={t.unexplained} /></dd></div>
           </dl>
           <p className={s.note}>
-            Done for you: {formatNumber(c.matched, lang)} lines matched
-            {c.auto > 0 ? ` and ${formatNumber(c.auto, lang)} settled by a
-              rule you taught` : ""}. By hand: {formatNumber(
-              r.result.manual.before, lang)} lines to check before, {" "}
-            {formatNumber(r.result.manual.after, lang)} steps now (one tap
-            for each exception, then the sign off).
+            {tr(c.auto > 0 ? "swRecon.sumDoneAuto" : "swRecon.sumDone", {
+              matched: formatNumber(c.matched, lang),
+              auto: formatNumber(c.auto, lang),
+              before: formatNumber(r.result.manual.before, lang),
+              after: formatNumber(r.result.manual.after, lang) })}
           </p>
           <div className={s.acts}>
             {r.locked ? (
               <>
-                <p className={s.note}>Signed off by {signedBy}. The period
-                  is locked.</p>
+                <p className={s.note}>
+                  {tr("swRecon.sumSignedBy", { who: signedBy })}</p>
                 {maySign(state) && r.signed?.seed !== true && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => dispatch({ type: "recon-unsign",
-                      period: p.period })}>Undo sign off</button>
+                      period: p.period })}>
+                      {tr("swRecon.sumUndo")}</button>
                 )}
               </>
             ) : mayPrepare(state) ? (
@@ -93,20 +93,22 @@ export function Summary(p: { period: ReconPeriod }) {
                     disabled={open > 0} onClick={() => {
                       dispatch({ type: "recon-ready", period: p.period,
                         who });
-                      toast.show("Sent to the General manager for sign off",
+                      toast.show(tr("swRecon.sumSentToast"),
                         () => dispatch({ type: "recon-unready",
                           period: p.period }));
-                    }}>Send for sign off</button>
-                  {open > 0 && <p className={s.note}>Settle the {formatNumber(
-                    open, lang)} open exceptions first.</p>}
+                    }}>{tr("swRecon.sumSend")}</button>
+                  {open > 0 && <p className={s.note}>
+                    {tr("swRecon.sumSettleFirst",
+                    { count: open })}</p>}
                 </>
               ) : (
                 <>
-                  <p className={s.note}>Sent for sign off by {whoIs(data,
-                    r.sent.by)}.</p>
+                  <p className={s.note}>{tr("swRecon.sumSentBy",
+                    { who: whoIs(data, r.sent.by) })}</p>
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => dispatch({ type: "recon-unready",
-                      period: p.period })}>Take back</button>
+                      period: p.period })}>
+                      {tr("swRecon.listTakeBack")}</button>
                 </>
               )
             ) : maySign(state) ? (
@@ -115,16 +117,15 @@ export function Summary(p: { period: ReconPeriod }) {
                   onClick={() => {
                     dispatch({ type: "recon-sign", period: p.period,
                       who });
-                    toast.show("Reconciliation signed off", () =>
+                    toast.show(tr("swRecon.sumSignedToast"), () =>
                       dispatch({ type: "recon-unsign",
                         period: p.period }));
-                  }}>Sign off reconciliation</button>
+                  }}>{tr("swRecon.sumSign")}</button>
               ) : (
                 <>
                   <button type="button" className={`${b.btn} ${b.primary}`}
-                    disabled>Sign off reconciliation</button>
-                  <p className={s.note}>HR prepares it first and sends it
-                    to you.</p>
+                    disabled>{tr("swRecon.sumSign")}</button>
+                  <p className={s.note}>{tr("swRecon.sumHrFirst")}</p>
                 </>
               )
             ) : null}

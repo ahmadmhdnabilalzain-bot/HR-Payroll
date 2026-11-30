@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Outside } from "../pay/parts";
 import { Money } from "../ui/Money";
@@ -47,13 +48,12 @@ export function CommissionsView(p: ViewProps) {
 function Statements() {
   const { month, status, actions, line } = useMonth();
   const { state } = useDemo();
+  const { t } = useLocale();
   const days = windowDays(state);
   const rows = statements(days);
   return (
-    <FilterList title="Agent and broker commission"
-      lede={`Statements for ${AGENT_MONTH_TEXT}, from the plan the ` +
-        "company entered. HR prepares them, the General manager signs " +
-        "them off and HR books them. Nothing is paid from here. " +
+    <FilterList title={t("swMisc.comTitle")}
+      lede={`${t("swMisc.comStatementsLede", { month: AGENT_MONTH_TEXT })} ` +
         AGENT_NOT_MODELLED}
       meta={<span><StatusPill tone={STATUS_TONE[status]}>
         {STATUS_WORD[status]}</StatusPill> {line}</span>}
@@ -61,22 +61,23 @@ function Statements() {
       searchText={(x) => `${x.payee.name} ${KIND_WORD[x.payee.kind]}`}
       rowHref={(x) => itemHref("agent-statement", x.payee.id)}
       columns={[
-        { key: "who", label: "Payee", render: (x: AgentStatement) => (
+        { key: "who", label: t("swMisc.comColPayee"), render: (x:
+          AgentStatement) => (
           <span>{x.payee.name}
             <small>{KIND_WORD[x.payee.kind]}, {x.payee.reference}</small>
           </span>) },
-        { key: "c", label: "Commission", end: true, render: (x) =>
-          <Money value={x.commission} size="sm" /> },
-        { key: "g", label: "Given back", end: true, render: (x) =>
-          x.clawback === 0n ? "None"
+        { key: "c", label: t("swMisc.comColCommission"), end: true,
+          render: (x) => <Money value={x.commission} size="sm" /> },
+        { key: "g", label: t("swMisc.comColGivenBack"), end: true,
+          render: (x) => x.clawback === 0n ? t("swMisc.comNone")
             : <Money value={x.clawback} size="sm" /> },
-        { key: "o", label: "Recorded as owed", end: true, render: (x) =>
-          <Money value={x.payable} size="sm" /> },
-        { key: "f", label: "Carried forward", end: true, render: (x) =>
-          x.carriedOut === 0n ? "None"
+        { key: "o", label: t("swMisc.comColOwed"), end: true,
+          render: (x) => <Money value={x.payable} size="sm" /> },
+        { key: "f", label: t("swMisc.comColCarried"), end: true,
+          render: (x) => x.carriedOut === 0n ? t("swMisc.comNone")
             : <Money value={x.carriedOut} size="sm" /> },
       ]}
       pdf={(shown) => listDoc(shown, month, days)}
-      empty="No agent or broker is on the plan." actions={actions} />
+      empty={t("swMisc.comNoPayee")} actions={actions} />
   );
 }

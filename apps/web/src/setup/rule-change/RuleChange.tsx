@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey, T } from "../../i18n/t";
 import { useCellMoney } from "../../pay/gate/cell-money";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
@@ -19,17 +20,19 @@ import {
   type RuleChangeVerdict,
 } from "./state";
 
-const VERDICT: Record<RuleChangeVerdict, string> = {
-  plan: "Planned for the next run",
-  hold: "Held",
+const VERDICT: Record<RuleChangeVerdict, MessageKey> = {
+  plan: "swSetup.rcVerdictPlan",
+  hold: "swSetup.rcVerdictHold",
 };
 
-function StageWord(p: { stage: RuleChangeStage }) {
+function StageWord(p: { stage: RuleChangeStage; t: T }) {
+  const { t } = p;
   const k = p.stage.kind;
   const tone = k === "planned" ? "done" : k === "held" ? "held" : "waiting";
-  const word = k === "waiting-hr" ? "Waiting for HR"
-    : k === "waiting-gm" ? "Waiting for the General manager"
-      : k === "held" ? "Held" : "Planned for the next run";
+  const word = k === "waiting-hr" ? t("swSetup.rcWaitHr")
+    : k === "waiting-gm" ? t("swSetup.rcWaitGm")
+      : k === "held" ? t("swSetup.rcVerdictHold")
+        : t("swSetup.rcVerdictPlan");
   return <span className={s.stage} data-tone={tone}>{word}</span>;
 }
 
@@ -41,7 +44,7 @@ function StageWord(p: { stage: RuleChangeStage }) {
 export function RuleChange() {
   const { preview: r } = useRuleChange();
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const { m, signed } = useCellMoney();
   const [who, setWho] = useState(r.rows[0]?.employeeId ?? "");
@@ -53,66 +56,67 @@ export function RuleChange() {
   const myTurn = (stage.kind === "waiting-hr" && state.role === "hr") ||
     (stage.kind === "waiting-gm" && state.role === "gm");
   const canUndo = last !== undefined && last.role === state.role;
-  const hide = (t: string): string =>
-    amountsHidden(state) ? maskMoney(t) : t;
+  const hide = (text: string): string =>
+    amountsHidden(state) ? maskMoney(text) : text;
 
   const decide = (verdict: RuleChangeVerdict): void => {
     const step: RuleChangeStep = { changeId: ch.id, verdict,
       who: actor.who, title: actor.role, role: state.role, on: actor.on };
     dispatch({ type: "rule-change-step", step });
-    toast.show(`${VERDICT[verdict]}: ${ch.title}. Nothing in the ` +
-      "October run changes.", () =>
+    toast.show(t("swSetup.rcToast", { verdict: t(VERDICT[verdict]),
+      title: ch.title }), () =>
       dispatch({ type: "rule-change-undo", changeId: ch.id }));
   };
   const undo = (): void => {
     dispatch({ type: "rule-change-undo", changeId: ch.id });
-    toast.show("Decision undone.");
+    toast.show(t("swSetup.rcUndone"));
   };
 
   const rows = [...r.rows.map((x) => [x.name, x.department,
     x.overtimeText, m(x.beforeNet), m(x.afterNet), signed(x.difference)]),
-  ["Whole run", `${r.checked} people`, "", m(r.totals.beforeNet),
+  [t("swSetup.rcWholeRun"),
+    t("swSetup.rcPeopleN", { count: r.checked }), "", m(r.totals.beforeNet),
     m(r.totals.afterNet), signed(r.totals.difference)]];
   const person = r.rows.find((x) => x.employeeId === who) ?? r.rows[0];
   const ruleHref = (key: string): string =>
     hrefOf("setup", "rules", "packs", `${ch.packId}:${key}`);
   const nextStep = stage.kind === "waiting-hr"
-    ? `${r.deciders.hr.name} (HR) decides first, then ` +
-      `${r.deciders.gm.name} (General manager).`
+    ? t("swSetup.rcNextHr", { hr: r.deciders.hr.name,
+      gm: r.deciders.gm.name })
     : stage.kind === "waiting-gm"
-      ? `${r.deciders.gm.name} (General manager) decides next.`
+      ? t("swSetup.rcNextGm", { gm: r.deciders.gm.name })
       : stage.kind === "planned"
-        ? `The rules in force keep 25% and 50% until the ${ch.nextRun} run. ` +
-          "Nothing is applied."
-        : "The rules in force are unchanged.";
+        ? t("swSetup.rcNextPlanned", { run: ch.nextRun })
+        : t("swSetup.rcNextHeld");
 
   return (
     <>
-      <ReportPage title="Rule change preview"
-        period={`${ch.title}. ${ch.label} Next run: ${ch.nextRun}. ` +
-          r.summaryText}
-        figure={{ label: "Change to the run's net pay", value: (
+      <ReportPage title={t("swSetup.rcTitle")}
+        period={t("swSetup.rcPeriod", { title: ch.title, label: ch.label,
+          run: ch.nextRun, summary: r.summaryText })}
+        figure={{ label: t("swSetup.rcFigure"), value: (
           <Money value={r.totals.difference} size="lg" tween={false}
             signed />) }}
-        columns={[{ label: "Person" }, { label: "Department" },
-          { label: "Overtime in October" }, { label: "Before", end: true },
-          { label: "After", end: true }, { label: "Difference", end: true }]}
+        columns={[{ label: t("swSetup.shPerson") },
+          { label: t("swSetup.rcColDept") },
+          { label: t("swSetup.rcColOvertime") },
+          { label: t("swSetup.rcColBefore"), end: true },
+          { label: t("swSetup.rcColAfter"), end: true },
+          { label: t("swSetup.parColDiff"), end: true }]}
         rows={rows} csvName="rule-change-preview-hypothetical-2026-11.csv"
-        note={`${ch.basisText} ${r.unchanged} people have no overtime in ` +
-          "October, so their pay stays the same. UAE nationals were " +
-          "checked through the overtime step; their pension " +
-          "stays not computed. Employer cost moves by " +
-          `${signed(r.totals.employerCostDifference)}.`} />
+        note={t("swSetup.rcNote", { basis: ch.basisText,
+          unchanged: r.unchanged,
+          cost: signed(r.totals.employerCostDifference) })} />
       <div className={s.more}>
         <section className={s.panel} aria-labelledby="rc-decide">
-          <h2 id="rc-decide">Decision</h2>
-          <p><StageWord stage={stage} /></p>
+          <h2 id="rc-decide">{t("swSetup.rcDecision")}</h2>
+          <p><StageWord stage={stage} t={t} /></p>
           <p className={s.muted}>{nextStep}</p>
           {steps.length > 0 && (
-            <ol className={s.steps} aria-label="Decisions so far">
+            <ol className={s.steps} aria-label={t("swSetup.rcDecisionsSoFar")}>
               {steps.map((x, i) => (
                 <li key={i}>
-                  <span>{VERDICT[x.verdict]}<small>{x.who}, {x.title}
+                  <span>{t(VERDICT[x.verdict])}<small>{x.who}, {x.title}
                   </small></span>
                   <span className={s.when}>{formatDate(x.on, lang)}</span>
                 </li>
@@ -123,47 +127,52 @@ export function RuleChange() {
             {myTurn && (
               <>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => decide("plan")}>Plan for next run</button>
+                  onClick={() => decide("plan")}>
+                  {t("swSetup.rcPlan")}</button>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => decide("hold")}>Hold</button>
+                  onClick={() => decide("hold")}>
+                  {t("swSetup.rcHold")}</button>
               </>
             )}
             {canUndo && (
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={undo}>Undo my decision</button>
+                onClick={undo}>{t("swSetup.rcUndoMine")}</button>
             )}
           </div>
           {!myTurn && !canUndo && stage.kind.startsWith("waiting") && (
-            <p className={s.muted}>You can read this; {stage.kind ===
-              "waiting-hr" ? "HR" : "the General manager"} decides now.</p>
+            <p className={s.muted}>{stage.kind === "waiting-hr"
+              ? t("swSetup.rcReadHr") : t("swSetup.rcReadGm")}</p>
           )}
         </section>
 
         <section className={s.panel} aria-labelledby="rc-change">
-          <h2 id="rc-change">The change</h2>
+          <h2 id="rc-change">{t("swSetup.rcTheChange")}</h2>
           <p className={s.flag}>{ch.label}</p>
           <KeyValues items={[
             ...ch.values.map((v) => ({ label: v.label, value: (
               <a className={s.link} href={ruleHref(v.key)}>
-                {v.fromText} to {v.toText}</a>) })),
-            { label: "Rules", value: ch.packName },
-            { label: "Source", value: ch.sourceText },
-            { label: "Would apply from", value:
+                {t("swSetup.rcFromTo", { from: v.fromText,
+                  to: v.toText })}</a>) })),
+            { label: t("swSetup.rcRules"), value: ch.packName },
+            { label: t("swSetup.shSource"), value: ch.sourceText },
+            { label: t("swSetup.rcApplyFrom"), value:
               formatDate(ch.effectiveFrom.iso, lang) },
-            { label: "Raised", value: formatDate(ch.proposedOn.iso, lang) },
+            { label: t("swSetup.rcRaised"),
+              value: formatDate(ch.proposedOn.iso, lang) },
           ]} />
           <a className={`${b.btn} ${b.quiet}`}
-            href={hrefOf("setup", "rules", "packs")}>Rules and sources</a>
+            href={hrefOf("setup", "rules", "packs")}>
+            {t("swSetup.shRules")}</a>
         </section>
 
         <section className={s.panel} aria-labelledby="rc-notice">
-          <h2 id="rc-notice">Notice to the people it changes</h2>
+          <h2 id="rc-notice">{t("swSetup.rcNoticeTitle")}</h2>
           {person === undefined ? (
-            <p>Nobody's pay changes, so no notice is needed.</p>
+            <p>{t("swSetup.rcNoNotice")}</p>
           ) : (
             <>
               <div className={s.people} role="group"
-                aria-label="Whose notice">
+                aria-label={t("swSetup.rcWhose")}>
                 {r.rows.map((x) => (
                   <button key={x.employeeId} type="button"
                     className={s.person}
@@ -171,17 +180,17 @@ export function RuleChange() {
                     onClick={() => setWho(x.employeeId)}>{x.name}</button>
                 ))}
               </div>
-              <p className={s.subject}><span>Subject</span>
+              <p className={s.subject}><span>{t("swSetup.rcSubject")}</span>
                 {r.noticeSubject}</p>
-              <p className={s.subject}><span>From</span>
-                {r.noticeFrom.name}, {r.noticeFrom.title}</p>
+              <p className={s.subject}><span>{t("swSetup.rcFrom")}</span>
+                {t("swSetup.rcFromLine", { name: r.noticeFrom.name,
+                  title: r.noticeFrom.title })}</p>
               <div className={s.letter}>{hide(person.notice)}</div>
               <p className={s.muted}>
                 {stage.kind === "planned"
-                  ? `Ready to send to ${r.rows.length} people with the ` +
-                    `${ch.nextRun} payslips. Nothing is sent.`
-                  : "Not sent. It goes out only once the General manager " +
-                    "plans the change."}</p>
+                  ? t("swSetup.rcReady", { count: r.rows.length,
+                    run: ch.nextRun })
+                  : t("swSetup.rcNotSent")}</p>
             </>
           )}
         </section>

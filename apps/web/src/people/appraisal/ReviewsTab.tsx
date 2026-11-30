@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import type { ApprLate } from "../../demo/data/appraisal-rules";
 import { hrefOf } from "../../demo/route";
@@ -24,6 +25,7 @@ type Seg = "all" | "todo" | "mgr" | "cal" | "late";
 /** Every review of the cycle: who has it now, and a way to nudge them. */
 export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
   late: ApprLate[] }) {
+  const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = useMe();
@@ -48,7 +50,8 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
     if (o.id === null) return;
     const rec = reminderFor(state, p.c.spec.id, r.id, o.id, me.id, day);
     dispatch({ type: "appr-remind", reminders: [rec] });
-    toast.show(`Reminder sent to ${data.people.person(o.id)?.name.en}.`,
+    toast.show(tr("swPeopleRest.revReminderSent",
+      { name: data.people.person(o.id)?.name.en ?? "" }),
       () => dispatch({ type: "appr-remind-undo", ids: [rec.id] }));
   };
   const canNudge = (r: ReviewView): boolean => state.role === "hr" &&
@@ -57,7 +60,8 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
       r.status === "self-in" || r.status === "manager-draft");
   return (
     <div className={s.block}>
-      <div className={s.actions} role="group" aria-label="Show">
+      <div className={s.actions} role="group"
+        aria-label={tr("swPeopleRest.rvShow")}>
         {(Object.keys(match) as Seg[]).map((k) => (
           <button key={k} type="button" aria-pressed={seg === k}
             className={`${b.btn} ${seg === k ? b.primary : b.secondary}`}
@@ -65,7 +69,7 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
             {p.rows.filter(match[k]).length}</button>))}
       </div>
       <div className={s.field}>
-        <label htmlFor="rq">Search people</label>
+        <label htmlFor="rq">{tr("swPeopleRest.rvSearch")}</label>
         <input id="rq" type="search" value={q}
           onChange={(e) => setQ(e.target.value)} />
       </div>
@@ -77,18 +81,21 @@ export function ReviewsTab(p: { c: CycleView; rows: ReviewView[];
             <a className={s.rowMain}
               href={hrefOf("people", "appraisal", r.id)}>
               {r.name}
-              <small>{r.title}, {r.gradeCode}. Reviewer {r.managerName}.
-              </small>
+              <small>{tr("swPeopleRest.rvLine", { title: r.title,
+                grade: r.gradeCode, manager: r.managerName })}</small>
             </a>
             <span className={s.rowActions}>
               <Status tone={TONE[r.status]}>{STATUS_WORD[r.status]}</Status>
               <span className={t.sub}>{r.finalRating === null
-                ? (r.selfSent ? "Self review in" : "Not rated yet")
+                ? tr(r.selfSent ? "swPeopleRest.rvSelfIn"
+                  : "swPeopleRest.rvNotRated")
                 : ratingWords(r.finalRating)}</span>
               {canNudge(r) && (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
-                  aria-label={`Remind about ${r.name}`}
-                  onClick={() => remind(r)}>Remind</button>)}
+                  aria-label={tr("swPeopleRest.rvRemindAbout",
+                    { name: r.name })}
+                  onClick={() => remind(r)}>{tr(
+                    "swPeopleRest.rvRemind")}</button>)}
             </span>
           </LinkItem>))}
       </ul>

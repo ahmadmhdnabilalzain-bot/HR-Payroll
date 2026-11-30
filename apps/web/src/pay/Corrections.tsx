@@ -39,6 +39,7 @@ export function Corrections() {
   const pay = usePay();
   const toast = useToast();
   const mc = useMakerChecker();
+  const { t } = useLocale();
   const goes = useGoesIntoText();
   const [open, setOpen] = useState(false);
   const months = pay.runs.filter((r) => r.paid).map((r) => r.label);
@@ -54,70 +55,71 @@ export function Corrections() {
     const who = pay.people.find((p) => p.id === v["person"]);
     const amount = filsOfInput(v["amount"] ?? "");
     const reason = (v["reason"] ?? "").trim();
-    if (who === undefined) return "Choose the person.";
+    if (who === undefined) return t("swPay.corrChoosePerson");
     if (amount === null || amount <= 0n) {
-      return "Enter the amount owed in dirhams, for example 250.";
+      return t("swPay.corrEnterAmount");
     }
-    if (reason === "") return "Say what was wrong, in a sentence.";
+    if (reason === "") return t("swPay.corrSayWrong");
     dispatch({ type: "pay-request", draft: { kind: "correction",
       employeeId: who.id, amount, months: null,
       month: v["month"] ?? months.at(-1) ?? "", effective: null, reason,
       requestedOn: mc.today, makerId: mc.makerId,
       checkerId: mc.checkerId } });
     const id = `pay-new-${state.nextPay}`;
-    toast.show(`Sent to ${data.employee(mc.checkerId).name.en} to decide. ` +
-      goes,
+    toast.show(t("swPay.corrSent",
+      { name: data.employee(mc.checkerId).name.en, goes }),
       () => dispatch({ type: "pay-withdraw", id }));
     return null;
   };
   return (
     <>
       <NoManualEdits />
-      <FilterList title="Pay corrections"
-        lede={"Mistakes in months already paid. Each month is worked out " +
-          "again with the record put right; the difference is paid in " +
-          `the ${pay.nextRun} run.`}
+      <FilterList title={t("swPay.corrTitle")}
+        lede={t("swPay.corrLede", { run: pay.nextRun })}
         rows={rows} rowKey={(r) => r.key}
         searchText={(r) => `${r.name} ${r.month}`}
         rowHref={(r) => hrefOf("pay-run", "corrections", r.key)}
-        rowActions={(r) => <RequestRow r={r.req} what="Correction" />}
+        rowActions={(r) => <RequestRow r={r.req}
+          what={t("swPay.corrNounCap")} />}
         segments={[
-          { id: "all", label: "All", match: () => true },
-          { id: "due", label: `To pay in ${pay.nextRun}`, match: (r) =>
-            r.cor !== null },
-          { id: "wait", label: "Waiting", match: (r) => r.req !== null &&
-            requestState(state, r.req) === "waiting" },
+          { id: "all", label: t("swPay.shAll"), match: () => true },
+          { id: "due", label: t("swPay.corrSegDue", { run: pay.nextRun }),
+            match: (r) => r.cor !== null },
+          { id: "wait", label: t("swPay.shWaiting"), match: (r) =>
+            r.req !== null && requestState(state, r.req) === "waiting" },
         ]}
         columns={[
-          { key: "who", label: "Person", render: (r) => r.name },
-          { key: "m", label: "Month", render: (r) => r.month },
-          { key: "amt", label: "Owed", end: true, render: (r) =>
+          { key: "who", label: t("swPay.shPerson"), render: (r) => r.name },
+          { key: "m", label: t("swPay.shMonth"), render: (r) => r.month },
+          { key: "amt", label: t("swPay.shOwed"), end: true, render: (r) =>
             <Money value={r.cor?.amount ?? r.req!.amount} size="sm" /> },
-          { key: "st", label: "Status", render: (r) => r.req !== null
+          { key: "st", label: t("swPay.shStatus"), render: (r) => r.req !== null
             ? <RequestStatus r={r.req} />
-            : <Status tone="neutral">{`Pays in ${r.cor!.payIn}`}</Status> },
+            : <Status tone="neutral">
+              {t("swPay.corrPaysIn", { month: r.cor!.payIn })}</Status> },
         ]}
-        empty="No corrections match. Clear the search to see all."
+        empty={t("swPay.corrEmpty")}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setOpen(true)}>Record a correction</button>
+            onClick={() => setOpen(true)}>
+            {t("swPay.corrRecord")}</button>
         )} />
       {open && (
-        <ApprovalForm open title="Record a correction" maker={mc.maker}
-          checker={mc.checker} submitLabel="Send for a decision"
+        <ApprovalForm open title={t("swPay.corrRecord")} maker={mc.maker}
+          checker={mc.checker} submitLabel={t("swPay.shSendDecision")}
           onClose={() => setOpen(false)} onSubmit={submit}
           fields={[
-            { key: "person", label: "Person", kind: "select",
+            { key: "person", label: t("swPay.shPerson"), kind: "select",
               required: true, initial: pay.people[0]?.id ?? "",
               options: pay.people.map((p) => ({ value: p.id,
                 label: p.name })) },
-            { key: "month", label: "Month paid", kind: "select",
+            { key: "month", label: t("swPay.corrMonthPaid"), kind: "select",
               initial: months.at(-1) ?? "", options: months.map((m) =>
                 ({ value: m, label: m })) },
-            { key: "amount", label: "Owed to the person (AED)",
+            { key: "amount", label: t("swPay.corrOwedAed"),
               kind: "text", required: true,
-              help: "The difference after the month is worked out again" },
-            { key: "reason", label: "What was wrong", kind: "textarea",
+              help: t("swPay.corrOwedHelp") },
+            { key: "reason", label: t("swPay.corrWhatWrong"), kind: "textarea",
               required: true },
           ]} />
       )}
@@ -127,67 +129,73 @@ export function Corrections() {
 
 export function CorrectionRecord(p: { id: string }) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const pay = usePay();
   const cor = pay.corrections.find((c) => c.id === p.id);
   if (cor !== undefined) return <CorrectionPage c={cor} />;
   const req = requestsOf(state, ["correction"]).find((r) => r.id === p.id);
   if (req !== undefined) return <RequestPage r={req} />;
-  return <NotFound what="correction" back={{ label: "Pay corrections",
-    href: LIST }} />;
+  return <NotFound what={t("swPay.corrNoun")}
+    back={{ label: t("swPay.corrTitle"), href: LIST }} />;
 }
 
 function CorrectionPage(p: { c: CorrectionView }) {
   const c = p.c;
+  const { t } = useLocale();
   return (
-    <RecordTabs title={c.name} lede={`Correction to ${c.month}`}
-      back={{ label: "Pay corrections", href: LIST }}
+    <RecordTabs title={c.name}
+      lede={t("swPay.corrLedeTo", { month: c.month })}
+      back={{ label: t("swPay.corrTitle"), href: LIST }}
       actions={(
         <a className={`${b.btn} ${b.quiet}`}
-          href={hrefOf("people", c.employeeId)}>Open profile</a>
+          href={hrefOf("people", c.employeeId)}>
+          {t("swPay.shOpenProfile")}</a>
       )}
       stats={[
-        { label: "Owed", value: (
+        { label: t("swPay.shOwed"), value: (
           <Explainable explanation={c.explanation}>
             <Money value={c.amount} size="lg" />
           </Explainable>) },
-        { label: "Paid then", value: <Money value={c.paidNet} size="lg" /> },
-        { label: "Should have been",
+        { label: t("swPay.corrPaidThen"),
+          value: <Money value={c.paidNet} size="lg" /> },
+        { label: t("swPay.corrShouldBe"),
           value: <Money value={c.correctNet} size="lg" /> },
       ]}
-      tabs={[{ id: "details", label: "Details", render: () => (
+      tabs={[{ id: "details", label: t("swPay.shDetails"), render: () => (
         <div className={s.stack}>
           <KeyValues items={[
-            { label: "What was wrong", value: c.reason },
-            { label: "To pay in", value: `The ${c.payIn} 2026 pay run` },
+            { label: t("swPay.corrWhatWrong"), value: c.reason },
+            { label: t("swPay.corrToPayIn"),
+              value: t("swPay.corrRunOf", { month: c.payIn }) },
           ]} />
-          <p className={s.note}>Net pay for the month is worked out again
-            by the same calculation; nothing is typed by hand.</p>
+          <p className={s.note}>{t("swPay.corrNote")}</p>
         </div>
       ) }]} />
   );
 }
 
 function RequestPage(p: { r: PayRequest }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data } = useDemo();
   const pay = usePay();
   const r = p.r;
   return (
     <RecordTabs title={data.employee(r.employeeId).name.en}
-      lede={`Correction to ${r.month ?? ""}, sent ` +
-        dayMonth(r.requestedOn, lang)}
-      back={{ label: "Pay corrections", href: LIST }}
+      lede={t("swPay.corrLedeSent", { month: r.month ?? "",
+        date: dayMonth(r.requestedOn, lang) })}
+      back={{ label: t("swPay.corrTitle"), href: LIST }}
       stats={[
-        { label: "Owed", value: <Money value={r.amount} size="lg" /> },
-        { label: "To pay in", value: pay.nextRun },
+        { label: t("swPay.shOwed"),
+          value: <Money value={r.amount} size="lg" /> },
+        { label: t("swPay.corrToPayIn"), value: pay.nextRun },
       ]}
       tabs={[
-        { id: "decision", label: "Decision", render: () => (
-          <RequestPanel r={r} what="Correction" />) },
-        { id: "details", label: "Details", render: () => (
+        { id: "decision", label: t("swPay.shDecision"), render: () => (
+          <RequestPanel r={r} what={t("swPay.corrNounCap")} />) },
+        { id: "details", label: t("swPay.shDetails"), render: () => (
           <KeyValues items={[
-            { label: "Status", value: <RequestStatus r={r} /> },
-            { label: "What was wrong", value: r.reason },
+            { label: t("swPay.shStatus"), value: <RequestStatus r={r} /> },
+            { label: t("swPay.corrWhatWrong"), value: r.reason },
           ]} />) },
       ]} />
   );

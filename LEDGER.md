@@ -5928,6 +5928,14 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dz. Built: Arabic sweep (30 Nov 2026, branch claude/build-arabic-sweep)
+- Every hard-coded English string found by scripts/find-hardcoded-english.mjs
+  is now in the en and ar catalogues (0 hits; a unit test keeps it at zero).
+  English wording is unchanged. Glossary and a native-review pack (9,851
+  texts, 395 risky terms) are in docs/arabic. RTL e2e passes on desktop and
+  phone. Detail: docs/verification/build-arabic-sweep-2026-11-30.md.
+
+
 ### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
 - Built on claude/build-payroll-depth: gratuity accrual and liability
   report, loan self-request, recurring/unit/formula pay elements,

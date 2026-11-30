@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { nextChatId } from "../demo/messages-state";
 import { directWith } from "../messages/model";
 import b from "../ui/button.module.css";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import { mayReplace, mayShare, recipients } from "./access";
 import { longDate } from "./facts";
@@ -14,6 +15,7 @@ import s from "./docs.module.css";
 export function Replace(p: { doc: DocRecord; viewer: Viewer }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
   if (!mayReplace(p.viewer, p.doc)) return null;
@@ -39,38 +41,39 @@ export function Replace(p: { doc: DocRecord; viewer: Viewer }) {
     setError("");
   };
   return (
-    <section className={s.card} aria-label="Replace with new version">
-      <h2>New version</h2>
+    <section className={s.card} aria-label={t("swProMeDocs.docActReplaceBtn")}>
+      <h2>{t("swProMeDocs.docActNewVersionTitle")}</h2>
       {!open ? (
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setOpen(true)}>Replace with new version</button>
+          onClick={() => setOpen(true)}>
+          {t("swProMeDocs.docActReplaceBtn")}</button>
       ) : (
         <form className={s.panel} onSubmit={submit} noValidate>
           <div className={s.field}>
-            <label htmlFor="doc-file">New file</label>
+            <label htmlFor="doc-file">{t("swProMeDocs.docActNewFile")}</label>
             <input id="doc-file" name="file" type="file"
               accept="image/png,image/jpeg,application/pdf" />
           </div>
           {p.doc.expiresOn !== null && (
             <div className={s.field}>
-              <label htmlFor="doc-ends">New end date (optional)</label>
+              <label htmlFor="doc-ends">{t("swProMeDocs.docActNewEnd")}</label>
               <input id="doc-ends" name="ends" type="date"
                 min={p.doc.expiresOn} />
             </div>
           )}
           <div className={s.field}>
-            <label htmlFor="doc-note">Note (optional)</label>
+            <label htmlFor="doc-note">{t("swProMeDocs.docActNote")}</label>
             <input id="doc-note" name="note" type="text" maxLength={80} />
           </div>
           {error !== "" && <p role="alert" className={s.muted}>{error}</p>}
           <div className={s.row}>
             <button type="submit" className={`${b.btn} ${b.primary}`}>
-              Add version {next}</button>
+              {t("swProMeDocs.docActAddVersion", { next })}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setOpen(false)}>Cancel</button>
+              onClick={() => setOpen(false)}>
+              {t("swProMeDocs.docActCancel")}</button>
           </div>
-          <p className={s.muted}>Demo: only the file name and size are
-            kept; nothing is uploaded.</p>
+          <p className={s.muted}>{t("swProMeDocs.docActDemo")}</p>
         </form>
       )}
     </section>
@@ -82,6 +85,7 @@ export function Replace(p: { doc: DocRecord; viewer: Viewer }) {
 export function Share(p: { doc: DocRecord; viewer: Viewer }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const [to, setTo] = useState("");
   if (!mayShare(p.viewer, p.doc)) return null;
   const people = recipients(data, p.viewer, p.doc);
@@ -112,23 +116,24 @@ export function Share(p: { doc: DocRecord; viewer: Viewer }) {
     setTo("");
   };
   return (
-    <section className={s.card} aria-label="Share in the app">
-      <h2>Send to a colleague</h2>
+    <section className={s.card} aria-label={t("swProMeDocs.docActShareAria")}>
+      <h2>{t("swProMeDocs.docActShareTitle")}</h2>
       <div className={s.field}>
-        <label htmlFor="doc-to">Colleague</label>
+        <label htmlFor="doc-to">{t("swProMeDocs.docActColleague")}</label>
         <select id="doc-to" value={to}
           onChange={(e) => setTo(e.target.value)}>
-          <option value="">Choose a person</option>
+          <option value="">{t("swProMeDocs.docActChoose")}</option>
           {people.map((x) => (
             <option key={x.id} value={x.id} disabled={!x.ok}>
-              {x.name}{x.ok ? "" : " (may not open this)"}</option>
+              {x.name}{x.ok ? ""
+              : ` ${t("swProMeDocs.docActNoOpen")}`}</option>
           ))}
         </select>
       </div>
       <button type="button" className={`${b.btn} ${b.secondary}`}
-        disabled={to === ""} onClick={send}>Send in the app</button>
-      <p className={s.muted}>It goes as a message with a link. The other
-        person opens it with their own access; nothing goes by email.</p>
+        disabled={to === ""} onClick={send}>
+        {t("swProMeDocs.docActSendBtn")}</button>
+      <p className={s.muted}>{t("swProMeDocs.docActShareNote")}</p>
     </section>
   );
 }

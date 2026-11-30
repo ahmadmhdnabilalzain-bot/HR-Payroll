@@ -61,7 +61,7 @@ function Tile(p: { label: string; value: ReactNode; sub: string;
  * are the only controls.
  */
 export default function CompanyStatus() {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const signOut = useSignOut();
   return (
     <main className={s.page}>
@@ -69,16 +69,17 @@ export default function CompanyStatus() {
         <header className={s.top}>
           <Wordmark label={PRODUCT_NAME[lang]} height={18} />
           <span className={s.who}>
-            {`Signed in as ${CHAIRMAN.name[lang]}, ${CHAIRMAN.job[lang]}`}
+            {t("swMisc.csSignedIn", { name: CHAIRMAN.name[lang],
+              job: CHAIRMAN.job[lang] })}
           </span>
           <AmountsToggle />
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={signOut}>Sign out</button>
+            onClick={signOut}>{t("swMisc.csSignOut")}</button>
         </header>
-        <h1 className={s.title}>Company status</h1>
-        <p className={s.lede}>Read only: the whole company as it stands
-          now. Decisions stay with the General manager and HR.</p>
-        <Suspense fallback={<p className={s.lede}>Loading the figures</p>}>
+        <h1 className={s.title}>{t("swMisc.csTitle")}</h1>
+        <p className={s.lede}>{t("swMisc.csLede")}</p>
+        <Suspense fallback={<p className={s.lede}>
+          {t("swMisc.csLoading")}</p>}>
           <Board />
         </Suspense>
       </div>
@@ -88,7 +89,7 @@ export default function CompanyStatus() {
 
 function Board() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   use(loadTimeSource());
   const reports = useReportsSource();
   const time = peekTime();
@@ -118,73 +119,77 @@ function Board() {
     r.attention).length;
   const heldN = data.heldIds().length;
   const runLine = phaseText(runPhase(data, state), payStage(state));
-  const held = `${String(heldN)} ${heldN === 1 ? "person" : "people"}`;
+  const held = t("swMisc.csHeld", { count: heldN });
   const probation = data.people.people().filter((p) =>
     p.status === "probation").length;
   const areas: { name: string; lead: string; line: string }[] = [
-    { name: "Pay run", lead: runLine,
-      line: `Payday ${formatDayMonth(cal.payday, lang)}; ` +
-        `${held} held back.` },
-    { name: "People", lead: `${String(heads.headcount)} on the payroll`,
-      line: `${String(heads.uaeNationals)} UAE nationals; ` +
-        `${String(probation)} on probation.` },
-    { name: "Time and attendance", lead: `${String(inToday)} in today`,
-      line: `${String(late)} late, ${String(absent)} absent or with ` +
-        "no attendance logged." },
-    { name: "Hiring", lead: `${String(openPos)} open positions`,
-      line: `${String(totals.positions)} budgeted positions.` },
-    { name: "Goals and performance", lead: `${String(atRisk)} at risk`,
-      line: `Of ${String(goals.length)} goals and KPIs.` },
-    { name: "Papers and expiries", lead: `${String(papers.total)} end ` +
-      "within 90 days or have ended",
-    line: `${String(papers.byBucket.expired)} expired; ` +
-      `${String(gov.open)} government letters open.` },
-    { name: "Compliance", lead: `${String(attention)} areas to check`,
-      line: "From the compliance board; HR owns the follow-up." },
-    { name: "Decisions", lead: `${String(gm)} open for the General ` +
-      "manager", line: "Decided by the General manager, not here." },
-    { name: "Audit and controls", lead: `${String(trail.rows.length)} ` +
-      "audit entries",
-    line: chain.ok ? "The chain checks out."
-      : `Chain broken at entry ${String(chain.brokenAt)}.` },
+    { name: t("swMisc.csPayRun"), lead: runLine,
+      line: t("swMisc.csPayRunLine",
+        { date: formatDayMonth(cal.payday, lang), held }) },
+    { name: t("swMisc.csPeople"),
+      lead: t("swMisc.csOnPayroll", { count: heads.headcount }),
+      line: t("swMisc.csPeopleLine", { nationals: heads.uaeNationals,
+        probation }) },
+    { name: t("swMisc.csTime"),
+      lead: t("swMisc.csInToday", { count: inToday }),
+      line: t("swMisc.csTimeLine", { late, absent }) },
+    { name: t("swMisc.csHiring"),
+      lead: t("swMisc.csOpenPositions", { count: openPos }),
+      line: t("swMisc.csBudgeted", { count: totals.positions }) },
+    { name: t("swMisc.csGoals"),
+      lead: t("swMisc.csAtRisk", { count: atRisk }),
+      line: t("swMisc.csOfGoals", { count: goals.length }) },
+    { name: t("swMisc.csPapers"),
+      lead: t("swMisc.csPapersLead", { count: papers.total }),
+      line: t("swMisc.csPapersLine", { expired: papers.byBucket.expired,
+        open: gov.open }) },
+    { name: t("swMisc.csCompliance"),
+      lead: t("swMisc.csAreasToCheck", { count: attention }),
+      line: t("swMisc.csComplianceLine") },
+    { name: t("swMisc.csDecisions"),
+      lead: t("swMisc.csOpenForGm", { count: gm }),
+      line: t("swMisc.csDecisionsLine") },
+    { name: t("swMisc.csAudit"),
+      lead: t("swMisc.csAuditEntries", { count: trail.rows.length }),
+      line: chain.ok ? t("swMisc.csChainOk") : t("swMisc.csChainBroken",
+        { entry: String(chain.brokenAt) }) },
   ];
   return (
     <>
     <ul className={s.grid}>
-      <Tile i={0} label="Pay run" value={runLine}
-        sub={`Payday ${formatDayMonth(cal.payday, lang)}`} />
-      <Tile i={1} label="Headcount" value={heads.headcount}
-        sub={`${String(heads.uaeNationals)} UAE nationals`} />
-      <Tile i={2} label="Attendance today" value={inToday}
-        sub={`${String(late)} late, ${String(absent)} absent or with ` +
-          "no attendance logged"} />
-      <Tile i={3} label="Open positions" value={openPos}
-        sub="Budgeted, not yet filled" />
-      <Tile i={4} label="Hiring budget left"
+      <Tile i={0} label={t("swMisc.csPayRun")} value={runLine}
+        sub={t("swMisc.csTilePayday",
+          { date: formatDayMonth(cal.payday, lang) })} />
+      <Tile i={1} label={t("swMisc.csHeadcount")} value={heads.headcount}
+        sub={t("swMisc.csNationals", { count: heads.uaeNationals })} />
+      <Tile i={2} label={t("swMisc.csAttendance")} value={inToday}
+        sub={t("swMisc.csTileTime", { late, absent })} />
+      <Tile i={3} label={t("swMisc.csOpenPos")} value={openPos}
+        sub={t("swMisc.csNotFilled")} />
+      <Tile i={4} label={t("swMisc.csBudgetLeft")}
         value={<Money value={totals.left} size="sm" />}
-        sub={`${String(totals.positions)} budgeted positions`} />
-      <Tile i={5} label="Goals at risk" value={atRisk}
-        sub={`of ${String(goals.length)} goals and KPIs`} />
-      <Tile i={6} label="Documents expiring" value={docs}
-        sub="Within 30 days or already ended" />
-      <Tile i={7} label="Objectives at risk" value={okr.atRisk}
-        sub={`of ${String(okr.total)} open key results (company and ` +
-          "department)"} />
-      {bus !== null && <Tile i={7} label="Held by one person or none"
-        value={bus.single} sub={`of ${String(bus.total)} skills, signing ` +
-          "rights and system roles listed"} />}
+        sub={t("swMisc.csTileBudgeted", { count: totals.positions })} />
+      <Tile i={5} label={t("swMisc.csGoalsAtRisk")} value={atRisk}
+        sub={t("swMisc.csTileOfGoals", { count: goals.length })} />
+      <Tile i={6} label={t("swMisc.csDocsExpiring")} value={docs}
+        sub={t("swMisc.csWithin30")} />
+      <Tile i={7} label={t("swMisc.csObjAtRisk")} value={okr.atRisk}
+        sub={t("swMisc.csOfKeyResults", { count: okr.total })} />
+      {bus !== null && <Tile i={7} label={t("swMisc.csHeldByOne")}
+        value={bus.single}
+        sub={t("swMisc.csOfSkills", { count: bus.total })} />}
       {/* Government letters: no register in the demo yet, so no tile
         * (add one here when the register lands). */}
-      <Tile i={8} label="Waiting on the General manager" value={gm}
-        sub="Decisions for the GM to make" />
-      <Tile i={9} label="Audit trail" value={trail.rows.length}
-        sub={chain.ok ? "Entries; the chain checks out"
-          : `Entries; chain broken at entry ${String(chain.brokenAt)}`} />
+      <Tile i={8} label={t("swMisc.csWaitingGm")} value={gm}
+        sub={t("swMisc.csGmDecisions")} />
+      <Tile i={9} label={t("swMisc.csAuditTrail")} value={trail.rows.length}
+        sub={chain.ok ? t("swMisc.csTileChainOk")
+          : t("swMisc.csTileChainBroken",
+            { entry: String(chain.brokenAt) })} />
     </ul>
-    <h2 className={s.head}>By area</h2>
-    <p className={s.headLede}>The same figures, read area by area. Each is a
-      view: nothing here can be changed or opened from this sign-in.</p>
-    <ul className={s.grid} aria-label="Areas">
+    <h2 className={s.head}>{t("swMisc.csByArea")}</h2>
+    <p className={s.headLede}>{t("swMisc.csByAreaLede")}</p>
+    <ul className={s.grid} aria-label={t("swMisc.csAreas")}>
       {areas.map((a) => (
         <li key={a.name} className={s.area}>
           <h3>{a.name}</h3>

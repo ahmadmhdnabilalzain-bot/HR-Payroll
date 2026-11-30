@@ -32,8 +32,8 @@ export function Connect(p: { page: string }) {
     title: g.title,
     items: g.items.map((i) => {
       const mine = connectChoice(state.connectEdits, i.key);
-      const ask = i.choices === null ? "" :
-        ` Type one of: ${i.choices.join(", ")}.`;
+      const ask = i.choices === null ? "" : t("swSetup.cnTypeOne",
+        { list: i.choices.join(", ") });
       return { key: i.key, label: i.label, help: i.help + ask,
         value: mine === null ? i.value : mine.value,
         editable: canEdit && i.choices !== null };
@@ -43,29 +43,31 @@ export function Connect(p: { page: string }) {
   const log: ChangeLogEntry[] = state.connectEdits
     .filter((e) => keys.has(e.key)).map((e) => ({
       when: formatDate(e.on, lang), who: `${e.who}, ${e.role}`,
-      what: e.undone ? `${e.what} (undone)` : e.what }));
+      what: e.undone ? t("swSetup.setUndone", { what: e.what })
+        : e.what }));
 
   const onSave = (key: string, text: string): string | null => {
     const item = items.find((i) => i.key === key);
-    if (item?.choices == null) return "Not editable.";
+    if (item?.choices == null) return t("swSetup.rsNotEditable");
     const pick = item.choices.find((c) => c.toLowerCase() ===
       text.trim().toLowerCase());
     if (pick === undefined) {
-      return `Type one of: ${item.choices.join(", ")}.`;
+      return t("swSetup.cnTypeOneErr",
+        { list: item.choices.join(", ") });
     }
     const now = connectChoice(state.connectEdits, key)?.value ?? item.value;
-    if (now === pick) return "That is already the setting.";
-    const what = `${item.label} set to ${pick}`;
+    if (now === pick) return t("swSetup.rsAlready");
+    const what = t("swSetup.cnWhat", { label: item.label, pick });
     const nextId = state.nextConnect;
     dispatch({ type: "connect-edit", edit: { key, value: pick, what,
       who: actor.who, role: actor.role, on: actor.on } });
-    toast.show(`${what}. Nothing is connected yet.`, () =>
+    toast.show(t("swSetup.cnToastYet", { what }), () =>
       dispatch({ type: "connect-undo", id: nextId }));
     return null;
   };
 
-  const lede = `${page.lede} ${page.notice}` + (canEdit ? ""
-    : " You can read these; HR and IT change them.");
+  const lede = t("swW2D.cnLedeFirst", { lede: page.lede,
+    notice: page.notice }) + (canEdit ? "" : t("swSetup.cnReadOnly"));
   return (
     <SettingsPage title={page.title} lede={lede} groups={groups} log={log}
       state={{ word: t("tpl.stateNotConnected") }}

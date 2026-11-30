@@ -7,6 +7,7 @@ import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { HBars, SplitBar } from "../dash/Bars";
 import {
@@ -26,21 +27,23 @@ import { hrefOf } from "../../demo/route";
 import s from "../dash/dash.module.css";
 import x from "./exec.module.css";
 import { useFirstReveal } from "../../ui/firstReveal";
-import { plural, useMoney, useReportCrumbs } from "../fmt";
+import { useMoney, useReportCrumbs } from "../fmt";
 import { useReportsSource } from "../load";
 import { execDashboardRows, hrDashboardRows } from "./dashboard-rows";
-import { salaryFile } from "../../tenant/say";
 
 /** Measure, figure, and what it tells you: last month's level, where
  * there is one, is said in the sentence (and on the tile above). */
-const COLUMNS = [{ label: "Measure" }, { label: "Now", end: true },
-  { label: "What it tells you" }];
+const columnsOf = (t: T) => [{ label: t("swReports.shMeasure") },
+  { label: t("swReports.dbNow"), end: true },
+  { label: t("swReports.dbTells") }];
 
 /** The word under this run's bar: where the approval stands. */
 export function useRunWord(): string {
   const run = useRunApproval();
-  return run.phase === "file" ? "Signed off"
-    : run.phase === "declined" ? "Sent back" : "To sign off";
+  const { t } = useLocale();
+  return run.phase === "file" ? t("swReports.dbSignedOff")
+    : run.phase === "declined" ? t("swReports.dbSentBack")
+      : t("swReports.dbToSignOff");
 }
 
 /**
@@ -53,7 +56,7 @@ export function DashboardHr() {
   const crumbs = useReportCrumbs();
   const live = useLiveExplain();
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const run = useRunDetail();
   const words = useIssueWords();
   const phrase = useIssuePhrase();
@@ -68,32 +71,39 @@ export function DashboardHr() {
   const why = [stopsWhy, src.explain["headcount:now"],
     run.explain["run:people"], undefined, undefined,
     src.explain["turnover:total"], live.docsExplain(data, soon,
-      "Papers expiring in 30 days", "ends in the next 30 days", run.scope),
+      t("swReports.dbPapers"), t("swReports.dbEnds30"), run.scope),
     live.waitingExplain(data, list, run.scope)];
   // The shared rows, with what stops pay in Fix's own words.
+  // The English words of a row open its page (areaHref); the row shows
+  // the translated ones.
+  const keys = hrDashboardRows(src, data, state).map((r, i) =>
+    i !== 0 ? String(r[0]) : "Before sign-off"); // i18n-ok: lookup key
   const rows = hrDashboardRows(src, data, state).map((r, i) => i !== 0 ? r
-    : ["Before sign-off", phrase(beforeApproval(data, state)),
-      "What stops pay holds the whole run; checks do not"]);
+    : [t("swReports.shBeforeSignOff"), phrase(beforeApproval(data, state)),
+      t("swReports.dbStopsHold")]);
   const board = (
     <div className={s.board}>
-      <Tiles label="Key figures" tiles={hrTiles(src, data, state, words)} />
+      <Tiles label={t("swReports.dbKey")}
+        tiles={hrTiles(src, data, state, words)} />
       <div className={s.panels}>
-        <Panel id="dash-items" wide title="Before sign-off"
+        <Panel id="dash-items" wide title={t("swReports.shBeforeSignOff")}
           href="#/pay-run/fix"
           note={phrase(beforeApproval(data, state))}>
           <BeforeSignOffItems />
         </Panel>
-        <Panel id="dash-nat" wide title="People by nationality"
+        <Panel id="dash-nat" wide title={t("swReports.dbNat")}
           href="#/reports/nationality"
-          note={`${nat.total} people, as of ${formatDate(nat.asOf, lang)}`}>
-          <SplitBar label="People by nationality" unit={["person", "people"]}
+          note={t("swReports.dbNatNote", { total: nat.total,
+            date: formatDate(nat.asOf, lang) })}>
+          <SplitBar label={t("swReports.dbNat")}
+            unit={[t("swReports.dbPerson"), t("swReports.dbPeople")]}
             href={hrefOf("reports", "nationality")}
             slices={topSlices(nat.rows.map((r) => ({ name: r.name,
               count: r.count })), 4)} />
         </Panel>
-        <Panel id="dash-dept" wide title="People by department"
-          href="#/reports/headcount" note="Employed on the report date">
-          <HBars label="People by department" rows={[...src.departments]
+        <Panel id="dash-dept" wide title={t("swReports.dbDept")}
+          href="#/reports/headcount" note={t("swReports.dbEmployed")}>
+          <HBars label={t("swReports.dbDept")} rows={[...src.departments]
             .sort((a, b) => b.now - a.now).map((d) => ({ key: d.name,
               label: d.name, value: { n: d.now },
               href: deptHrefByName(data.departments(), d.name)
@@ -104,16 +114,13 @@ export function DashboardHr() {
   );
   return (
     <ReportPage crumbs={crumbs}
-      title="HR dashboard" period={`As of the report date, ` +
-      `${last.label} run`}
+      title={t("swReports.dbHrTitle")}
+      period={t("swReports.dbHrPeriod", { month: last.label })}
       chart={board}
       explain={(r, c) => c === 1 ? why[r] : undefined}
-      rowHref={(r) => areaHref(String(rows[r]?.[0] ?? ""))}
-      columns={COLUMNS} rows={rows} csvName="hr-dashboard-2026-10.csv"
-      note={"Each figure comes from the same data as the pay run, the " +
-        "headcount, leave and documents reports and the decisions inbox. " +
-        "Sparklines run January to October; the dashed line is " +
-        "September's level."} />
+      rowHref={(r) => areaHref(keys[r] ?? "")}
+      columns={columnsOf(t)} rows={rows} csvName="hr-dashboard-2026-10.csv"
+      note={t("swReports.dbHrNote")} />
   );
 }
 
@@ -128,7 +135,7 @@ export function DashboardExec() {
   const live = useLiveExplain();
   const run = useRunDetail();
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { m, signed } = useMoney();
   const words = useIssueWords();
   const phrase = useIssuePhrase();
@@ -159,7 +166,7 @@ export function DashboardExec() {
       <div className={tilt ? x.lead : x.still} onAnimationEnd={(e) => {
         if (e.animationName.includes("depth-in")) setTilt(false);
       }}>
-        <Tiles label="Key figures"
+        <Tiles label={t("swReports.dbKey")}
           tiles={execTiles(src, data, state, words)}
           changeHref={hrefOf("reports", "variance")}
           explain={{ net: run.explain["run:net"],
@@ -167,46 +174,43 @@ export function DashboardExec() {
             paid: run.explain["run:people"] }} />
       </div>
       <div className={s.panels}>
-        <Panel id="dash-items" wide title="Before sign-off"
+        <Panel id="dash-items" wide title={t("swReports.shBeforeSignOff")}
           href="#/pay-run/fix"
           note={phrase(beforeApproval(data, state))}>
           <BeforeSignOffItems />
         </Panel>
-        <Panel id="dash-trend" wide title="Gross pay, month on month"
+        <Panel id="dash-trend" wide title={t("swReports.dbTrend")}
           href="#/reports/trend"
-          note={`Change against the month before, ${src.months[1]!.label
-            .slice(0, 3)} to ${now.label}`}>
+          note={t("swReports.dbTrendNote", { from: src.months[1]!.label
+            .slice(0, 3), to: now.label })}>
           <ChangeBars months={src.months}
             hrefOf={(month) => hrefOf("reports", "variance", month)}
-            label={"Change in gross pay " +
-            "against the month before, February to October; October " +
-            runWord.toLowerCase()} />
+            label={t("swReports.dbChangeLabel",
+              { run: runWord.toLowerCase() })} />
         </Panel>
-        <Panel id="dash-cost" wide title="Cost per head by department"
+        <Panel id="dash-cost" wide title={t("swReports.dbCost")}
           href="#/reports/departments"
-          note={`Gross pay over people, ${now.label}; highest first`}>
-          <HBars label="Cost per head by department" rows={deptView(data)
+          note={t("swReports.dbCostNote", { month: now.label })}>
+          <HBars label={t("swReports.dbCost")} rows={deptView(data)
             .map((d) => ({ key: d.id, label: d.row.name[lang],
               value: { fils: d.perHead }, href: "#/reports/departments",
-              meta: `${plural(d.row.headcount, "person", "people")} · ` +
-                `${d.share}% of gross` }))} />
+              meta: t("swReports.dbHeadMeta", { people: t(
+                "swReports.otPeople", { count: d.row.headcount }),
+              share: d.share }) }))} />
         </Panel>
       </div>
     </div>
   );
   return (
     <ReportPage crumbs={crumbs}
-      title="Executive dashboard"
-      period={`${now.label} run against ${before.label}`}
+      title={t("swReports.dbExecTitle")}
+      period={t("swReports.dbExecPeriod", { now: now.label,
+        before: before.label })}
       chart={board}
       explain={(r, c) => c === 1 ? why[r] : undefined}
       rowHref={(r) => areaHref(String(rows[r]?.[0] ?? ""))}
-      columns={COLUMNS} rows={rows}
+      columns={columnsOf(t)} rows={rows}
       csvName="executive-dashboard-2026-10.csv"
-      note={"Figures are the run as it stands today, including any pay " +
-        `held out of the ${salaryFile()}. Sparklines run January to ` +
-        "October; " +
-        "the dashed line is September's level. Open Variance for the " +
-        "full split."} />
+      note={t("swReports.dbExecNote")} />
   );
 }

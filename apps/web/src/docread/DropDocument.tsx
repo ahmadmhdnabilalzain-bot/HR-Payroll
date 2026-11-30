@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import s from "./docread.module.css";
 import type { Incoming } from "./ingest";
@@ -23,6 +24,7 @@ async function fromFiles(files: Iterable<File>): Promise<Incoming[]> {
  */
 export function DropDocument(p: { target: Target; subject?: string | null;
   label?: string | undefined; compact?: boolean }) {
+  const { t } = useLocale();
   const { may, attach, samples } = useDocread();
   const id = useId();
   const [busy, setBusy] = useState(false);
@@ -37,10 +39,11 @@ export function DropDocument(p: { target: Target; subject?: string | null;
     setNote("");
     try {
       const r = await attach(items, p.target, p.subject ?? null);
-      if (r.skipped.length > 0) setNote(`Skipped: ${r.skipped.join("; ")}`);
+      if (r.skipped.length > 0) setNote(t("swRecon.dropSkipped",
+        { list: r.skipped.join("; ") }));
       location.hash = r.href;
     } catch {
-      setNote("I could not read this file: enter the details.");
+      setNote(t("swRecon.dropUnreadable"));
     } finally {
       setBusy(false);
     }
@@ -74,19 +77,17 @@ export function DropDocument(p: { target: Target; subject?: string | null;
         void runFiles(Array.from(e.dataTransfer.files));
       }}>
       <h2 id={`${id}-t`} className={s.dropTitle}>
-        {p.label ?? "Drop a document"}</h2>
-      <p className={s.muted}>Drag a PDF or a zip of PDFs here, paste one, or
-        choose a file. I read it and fill in a draft. Nothing is sent until
-        a person signs it off.</p>
+        {p.label ?? t("swRecon.dropTitle")}</h2>
+      <p className={s.muted}>{t("swRecon.dropLede")}</p>
       <div className={s.dropRow}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={busy} onClick={() => input.current?.click()}>
-          Choose a file</button>
+          {t("swRecon.dropChoose")}</button>
         <button type="button" className={`${b.btn} ${b.quiet}`}
           disabled={busy} onClick={() => cam.current?.click()}>
-          Take a photo</button>
+          {t("swRecon.dropPhoto")}</button>
         <label className={s.sample}>
-          <span>Try a sample</span>
+          <span>{t("swRecon.dropTrySample")}</span>
           <select value="" disabled={busy} onChange={(e) => {
             const f = samples.find((x) => x.id === e.target.value);
             if (f !== undefined) {
@@ -94,11 +95,11 @@ export function DropDocument(p: { target: Target; subject?: string | null;
                 bytes: f.bytes() }]);
             }
           }}>
-            <option value="">Choose a sample</option>
-            {mine.length > 0 && <optgroup label="For this page">
+            <option value="">{t("swRecon.dropPickSample")}</option>
+            {mine.length > 0 && <optgroup label={t("swRecon.dropForPage")}>
               {mine.map((x) => <option key={x.id} value={x.id}>
                 {x.title}</option>)}</optgroup>}
-            <optgroup label="Other samples">
+            <optgroup label={t("swRecon.dropOtherSamples")}>
               {rest.map((x) => <option key={x.id} value={x.id}>
                 {x.title}</option>)}</optgroup>
           </select>
@@ -106,18 +107,18 @@ export function DropDocument(p: { target: Target; subject?: string | null;
       </div>
       <input ref={input} type="file" multiple hidden
         accept=".pdf,.zip,application/pdf,application/zip,image/*"
-        aria-label="Choose files to read" onChange={(e) => {
+        aria-label={t("swRecon.dropFilesLabel")} onChange={(e) => {
           void runFiles(Array.from(e.target.files ?? []));
           e.target.value = "";
         }} />
       <input ref={cam} type="file" accept="image/*" capture="environment"
-        hidden aria-label="Take a photo of a document" onChange={(e) => {
+        hidden aria-label={t("swRecon.dropPhotoLabel")} onChange={(e) => {
           void runFiles(Array.from(e.target.files ?? []));
           e.target.value = "";
         }} />
       <p className={s.honest}>{DEMO_STATEMENT}</p>
       <p role="status" className={s.muted}>
-        {busy ? "Reading..." : note}</p>
+        {busy ? t("swRecon.dropReading") : note}</p>
     </section>
   );
 }

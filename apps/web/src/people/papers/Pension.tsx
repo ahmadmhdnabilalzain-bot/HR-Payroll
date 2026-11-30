@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
 import { Stack, Status } from "./Status";
 import { usePapers } from "./usePapers";
@@ -10,30 +11,33 @@ import { usePapers } from "./usePapers";
  */
 export function Pension() {
   const p = usePapers();
+  const { t } = useLocale();
   const rows = p.data.people.people().filter((x) => x.status !== "left");
   return (
-    <FilterList title="Pension"
-      lede={`${p.data.basis().pension[p.lang].replace(
-        " Not included in this figure.", "")} Nothing is worked out or
-        sent to a fund from this page.`}
+    <FilterList title={t("swRequests.penTitle")}
+      lede={t("swRequests.penLede", { basis: p.data.basis().pension[p.lang]
+        .replace(" Not included in this figure.", "") })}
       rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.name[p.lang]} ${x.nationality}`}
       rowHref={(x) => hrefOf("people", x.id)}
       segments={[
-        { id: "nat", label: "UAE nationals", match: (x) => x.uaeNational },
-        { id: "other", label: "Others", match: (x) => !x.uaeNational },
-        { id: "all", label: "All", match: () => true },
+        { id: "nat", label: t("swRequests.penSegNationals"),
+          match: (x) => x.uaeNational },
+        { id: "other", label: t("swRequests.penSegOthers"),
+          match: (x) => !x.uaeNational },
+        { id: "all", label: t("swRequests.segAll"), match: () => true },
       ]}
       columns={[
-        { key: "n", label: "Person", render: (x) => (
+        { key: "n", label: t("swRequests.colPerson"), render: (x) => (
           <Stack main={x.name[p.lang]} sub={x.role[p.lang]} />) },
-        { key: "c", label: "Nationality", render: (x) =>
+        { key: "c", label: t("swRequests.colNationality"), render: (x) =>
           new Intl.DisplayNames(["en"], { type: "region" })
             .of(x.nationality) ?? x.nationality },
-        { key: "p", label: "Pension", render: (x) => (
-          <Status word={x.uaeNational ? "Not computed" : "Not a UAE national"}
+        { key: "p", label: t("swRequests.penColPension"), render: (x) => (
+          <Status word={x.uaeNational ? t("swRequests.penNotComputed")
+            : t("swRequests.penNotNational")}
             tone={x.uaeNational ? "warn" : "quiet"} />) },
       ]}
-      empty="Nobody here." />
+      empty={t("swRequests.penEmpty")} />
   );
 }

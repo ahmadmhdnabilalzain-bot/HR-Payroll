@@ -14,7 +14,7 @@ import { seatOf } from "../../nav/seats";
  * end as a dot and a word. Open goes to the area.
  */
 export function SetupHome() {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const c = { data, state };
   const groups: SettingsGroup[] = panelOf(seatOf(state), "setup")
@@ -30,8 +30,8 @@ export function SetupHome() {
             tone: sum.tone, href };
       }) }));
   return (
-    <SettingsPage title="Setup"
-      lede="Every Setup area and where it stands. Open one to change it."
+    <SettingsPage title={t("swSetup.homeTitle")}
+      lede={t("swSetup.homeLede")}
       groups={groups} />
   );
 }

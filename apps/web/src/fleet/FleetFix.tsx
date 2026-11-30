@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
 import { useWorld } from "./actions";
@@ -17,9 +18,9 @@ export function FleetFix(p: { f: { of: "vehicle" | "fine" | "reminder";
   id: string } }) {
   const { f } = p;
   const { state } = useDemo();
+  const { t: tr } = useLocale();
   if (state.readOnly) {
-    return <p className={s.muted}>Read only: nothing here can be changed.
-    </p>;
+    return <p className={s.muted}>{tr("swFleetIt.ffReadOnly")}</p>;
   }
   if (f.of === "vehicle") return <VehicleActions id={f.id} />;
   if (f.of === "fine") return <FineActions id={f.id} />;
@@ -28,6 +29,7 @@ export function FleetFix(p: { f: { of: "vehicle" | "fine" | "reminder";
 
 function ReminderFix(p: { id: string }) {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const r = allReminders(data, w).find((x) => x.id === p.id);
   if (r === undefined) return null;
@@ -36,16 +38,16 @@ function ReminderFix(p: { id: string }) {
     <a className={`${b.btn} ${b.secondary}`} href={href}>{label}</a>);
   return (
     <div className={s.actions}>
-      {!r.due && <p className={s.muted}>Nothing to do: it is done.</p>}
+      {!r.due && <p className={s.muted}>{tr("swFleetIt.ffDone")}</p>}
       {r.due && r.expiryId !== null && office && link(itemHref("expiry",
-        r.expiryId), "Open the paper and start the renewal")}
+        r.expiryId), tr("swFleetIt.ffOpenPaper"))}
       {r.due && r.fineId !== null && link(itemHref("fine", r.fineId),
-        "Open the fine")}
+        tr("swFleetIt.ffOpenFine"))}
       {r.vehicleId !== null && office && link(itemHref("vehicle",
-        r.vehicleId), r.kind === "service" ? "Open the car and record the " +
-        "service" : "Open the car")}
+        r.vehicleId), tr(r.kind === "service" ? "swFleetIt.ffOpenCarService" :
+        "swFleetIt.ffOpenCar"))}
       {r.kind === "licence" && r.employeeId !== null && office && link(
-        hrefOf("people", r.employeeId), "Open the person")}
+        hrefOf("people", r.employeeId), tr("swFleetIt.ffOpenPerson"))}
     </div>
   );
 }
