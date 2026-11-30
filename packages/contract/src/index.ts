@@ -12,6 +12,7 @@ export * from "./trace";
 export * from "./payroll";
 export * from "./payroll-absence";
 export * from "./payroll-chain";
+export * from "./payroll-chain-groups";
 export * from "./payroll-corrections";
 export * from "./payroll-records";
 export * from "./payroll-policy";

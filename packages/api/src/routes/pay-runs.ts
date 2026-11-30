@@ -31,6 +31,11 @@ import {
 import { getPayRunChain, putPayRunChain, signOffPayRun } from
   "../payroll/chain";
 import { withApprovalChain } from "../payroll/chain-store";
+import {
+  getPayGroupChain,
+  listPayGroupChains,
+  putPayGroupChain,
+} from "../payroll/chain-groups";
 import { getPayrollPolicy, putPayrollPolicy } from "../payroll/policy-store";
 import { myPayslips, payslipFor, payslipsOfRun } from "../payroll/payslips";
 import { wpsRouteOf } from "../tenant/wps-route";
@@ -62,6 +67,9 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "getPayRunChain", getPayRunChain);
   register(app, deps, "putPayRunChain", putPayRunChain);
   register(app, deps, "signOffPayRun", signOffPayRun);
+  register(app, deps, "listPayGroupChains", listPayGroupChains);
+  register(app, deps, "getPayGroupChain", getPayGroupChain);
+  register(app, deps, "putPayGroupChain", putPayGroupChain);
   register(app, deps, "requestAccountCorrection", requestAccountCorrection);
   register(app, deps, "listAccountCorrections", listAccountCorrections);
   register(app, deps, "signOffAccountCorrection", signOffAccountCorrection);

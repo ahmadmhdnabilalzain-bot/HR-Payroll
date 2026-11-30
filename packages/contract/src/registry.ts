@@ -21,6 +21,7 @@ import * as lists from "./lists";
 import * as payroll from "./payroll";
 import * as absence from "./payroll-absence";
 import * as chain from "./payroll-chain";
+import * as chainGroups from "./payroll-chain-groups";
 import * as corrections from "./payroll-corrections";
 import * as records from "./payroll-records";
 import * as policy from "./payroll-policy";
@@ -62,6 +63,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(corrections, ["AccountCorrection", "AccountCorrectionList"]),
   ...pick(policy, ["PayrollPolicyInput", "PayrollPolicy"]),
   ...pick(chain, ["PayRunChainInput", "PayRunChain", "PayRunApprovalChain"]),
+  ...pick(chainGroups, ["PayGroupChain", "PayGroupChainList"]),
   ...pick(records, ["PayTermsUpdate", "PayTerms", "PayDeductionCreate",
     "PayDeduction", "PayDeductionList"]),
   ...pick(sif, ["Finding", "SifFile", "SifText", "SalaryFile",

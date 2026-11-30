@@ -96,7 +96,7 @@ const ID_KIND: Record<string, Kind> = {
   listWebhookEndpoints: null, listWebhookDeliveries: null,
   listApiKeys: null,
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
-  getPayRunChain: null,
+  getPayRunChain: null, listPayGroupChains: null, getPayGroupChain: null,
   getPaymentChannel: null, getPayment: "payRun",
 };
 
@@ -214,7 +214,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     ID_KIND[r.id] === "employeeQuery"
       ? `${r.path}?from=2026-03-01&to=2026-03-01&employeeId=${id}`
       : (id === null ? r.path : r.path.replace("{id}", id)
-        .replace("{index}", "0")) +
+        .replace("{index}", "0")).replace("{group}", "ops") +
         (r.id === "expensePayouts" ? `?payRunId=${runId}`
           : QUERY[r.id] ?? "");
 

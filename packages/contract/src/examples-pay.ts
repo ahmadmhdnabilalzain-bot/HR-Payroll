@@ -178,6 +178,9 @@ const approvalChain = {
 export const PAY_EXAMPLES: Record<string, unknown> = {
   PayRunChain: payRunChain,
   PayRunChainInput: { steps: payRunChain.steps },
+  PayGroupChain: { ...payRunChain, group: "ops", inherited: false },
+  PayGroupChainList: { items: [{ ...payRunChain, group: "ops",
+    inherited: false }] },
   PayRunApprovalChain: approvalChain,
   PayrollPolicy: payrollPolicy,
   AbsenceDecisionInput: absenceDecisionInput,
