@@ -1,4 +1,5 @@
 import { useLocale } from "../i18n/LocaleProvider";
+import { AR_AGE, EN_AGE } from "./words-age";
 import { AR_GR, EN_GR } from "./words-gr";
 import { AR_PO, EN_PO } from "./words-po";
 import { AR_REP, EN_REP } from "./words-rep";
@@ -45,10 +46,12 @@ const AR_COMMON: Record<keyof typeof EN_COMMON, string> = {
 };
 
 export const EN = { ...EN_COMMON, ...EN_REQ, ...EN_PO, ...EN_GR,
-  ...EN_REP } as const;
+  ...EN_REP,
+  ...EN_AGE } as const;
 export type WordKey = keyof typeof EN;
 export const AR: Record<WordKey, string> = { ...AR_COMMON, ...AR_REQ,
-  ...AR_PO, ...AR_GR, ...AR_REP };
+  ...AR_PO, ...AR_GR, ...AR_REP,
+  ...AR_AGE };
 
 type Vars = Readonly<Record<string, string | number>>;
 export type Say = (k: WordKey, v?: Vars) => string;

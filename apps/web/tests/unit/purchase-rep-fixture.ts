@@ -1,6 +1,6 @@
 import type { World } from "../../src/payables/model";
 import {
-  PURCHASE_INITIAL, type Invoice, type Order, type OrderLine,
+  PURCHASE_EMPTY, type Invoice, type Order, type OrderLine,
   type PurchaseState, type Receipt, type Requisition,
 } from "../../src/purchase/model";
 import { sayIn, type RepCtx } from "../../src/purchase/report-ctx";
@@ -57,7 +57,7 @@ const req = (id: string, n: number, state: Requisition["state"],
   ...extra });
 
 export const P: PurchaseState = {
-  ...PURCHASE_INITIAL,
+  ...PURCHASE_EMPTY,
   requisitions: [req("req-1", 1, "signed-off"),
     req("req-2", 2, "signed-off")],
   orders: [

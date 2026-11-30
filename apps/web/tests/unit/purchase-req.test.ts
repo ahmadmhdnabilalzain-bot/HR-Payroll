@@ -8,7 +8,7 @@ import { estimateOf, parseQty, qtyText, type LineInput }
   from "../../src/purchase/lines-req";
 import {
   DEFAULT_ROUTES,
-  PURCHASE_INITIAL,
+  PURCHASE_EMPTY,
   type Order,
   type PurchaseState,
 } from "../../src/purchase/model";
@@ -41,10 +41,10 @@ const save = (p: PurchaseState, over: Partial<ReqInput> = {},
   step(p, { type: "pur-req-save", req: input(over), by, on: DAY }, role);
 
 const routes = (steps: ("department-head" | "gm")[]) => ({
-  ...PURCHASE_INITIAL, settings: { ...PURCHASE_INITIAL.settings,
+  ...PURCHASE_EMPTY, settings: { ...PURCHASE_EMPTY.settings,
     routes: [{ costCentre: "*", tiers: [{ upToFils: null, steps }] }] } });
 
-const sent = (p0: PurchaseState = PURCHASE_INITIAL): PurchaseState => step(
+const sent = (p0: PurchaseState = PURCHASE_EMPTY): PurchaseState => step(
   save(p0), { type: "pur-req-submit", id: "req-1", by: MAKER, on: DAY });
 const decide = (p: PurchaseState, by: string, role: Role,
   verdict: "sign-off" | "decline" = "sign-off", reason = "") =>
@@ -62,22 +62,22 @@ describe("route by amount (DEFAULT_ROUTES)", () => {
   });
   it("fixes the route at send time from the estimate", () => {
     // 2 units at 2,500.00 = 5,000.00: the first band exactly.
-    const small = step(save(PURCHASE_INITIAL, { lines: [line({
+    const small = step(save(PURCHASE_EMPTY, { lines: [line({
       estUnitFils: 250_000 })] }), { type: "pur-req-submit", id: "req-1",
       by: MAKER, on: DAY });
     expect(req(small).route).toEqual(["department-head"]);
-    const big = step(save(PURCHASE_INITIAL, { lines: [line({
+    const big = step(save(PURCHASE_EMPTY, { lines: [line({
       estUnitFils: 250_001 })] }), { type: "pur-req-submit", id: "req-1",
       by: MAKER, on: DAY });
     expect(req(big).route).toEqual(["department-head", "gm"]);
-    const top = step(save(PURCHASE_INITIAL, { lines: [line({
+    const top = step(save(PURCHASE_EMPTY, { lines: [line({
       qtyMilli: 10_000, estUnitFils: 600_000 })] }), { type:
       "pur-req-submit", id: "req-1", by: MAKER, on: DAY });
     expect(req(top).route).toEqual(["department-head", "gm"]);
   });
   it("refuses to send when no route covers the amount", () => {
-    const none = { ...PURCHASE_INITIAL, settings: {
-      ...PURCHASE_INITIAL.settings, routes: [{ costCentre: "CC-999",
+    const none = { ...PURCHASE_EMPTY, settings: {
+      ...PURCHASE_EMPTY.settings, routes: [{ costCentre: "CC-999",
         tiers: [{ upToFils: null, steps: ["gm" as const] }] }] } };
     const p = step(save(none), { type: "pur-req-submit", id: "req-1",
       by: MAKER, on: DAY });
@@ -87,7 +87,7 @@ describe("route by amount (DEFAULT_ROUTES)", () => {
       "Purchase settings");
   });
   it("estimates half up per line and explains the route", () => {
-    const p = save(PURCHASE_INITIAL, { lines: [line({ qtyMilli: 1500,
+    const p = save(PURCHASE_EMPTY, { lines: [line({ qtyMilli: 1500,
       estUnitFils: 333 }), line({ qtyMilli: 1, estUnitFils: 500 })] });
     expect(estimateOf(req(p).lines)).toBe(500 + 1);
     const say = (k: keyof typeof EN, v: Record<string, string | number>
@@ -102,7 +102,7 @@ describe("route by amount (DEFAULT_ROUTES)", () => {
 
 describe("requisition lifecycle", () => {
   it("saves a draft with a number and counters", () => {
-    const p = save(PURCHASE_INITIAL);
+    const p = save(PURCHASE_EMPTY);
     expect(req(p)).toMatchObject({ id: "req-1", number: "REQ-0001",
       state: "draft", by: MAKER, route: [] });
     expect(req(p).lines[0]!.id).toBe("ln-1");
@@ -110,11 +110,11 @@ describe("requisition lifecycle", () => {
     expect(p.next.line).toBe(2);
   });
   it("a manager (department head) may raise one", () => {
-    expect(save(PURCHASE_INITIAL, {}, "manager", HEAD).requisitions)
+    expect(save(PURCHASE_EMPTY, {}, "manager", HEAD).requisitions)
       .toHaveLength(1);
   });
   it("edits and deletes only the owner's draft", () => {
-    const p = save(PURCHASE_INITIAL);
+    const p = save(PURCHASE_EMPTY);
     const edited = save(p, { id: "req-1", title: "Monitors" });
     expect(req(edited).title).toBe("Monitors");
     expect(save(p, { id: "req-1", title: "X" }, "gm", GM)).toBe(p);
@@ -200,7 +200,7 @@ describe("requisition lifecycle", () => {
 });
 
 describe("refusals on the fields", () => {
-  const p0 = PURCHASE_INITIAL;
+  const p0 = PURCHASE_EMPTY;
   const refused = (over: Partial<ReqInput>) =>
     expect(save(p0, over)).toBe(p0);
   it("refuses fractional, negative, zero and oversized numbers", () => {

@@ -11,14 +11,29 @@ import { mayBuy, mayMatch, mayView, seatOfState, signRole } from
 import { receivedBy } from "./derive";
 import type { Invoice, Order, PurchaseState, Requisition } from "./model";
 import { lastStamp } from "./report-ctx";
+import { SEED_REQS, SEEDED } from "./seed";
 import { AR_REP, EN_REP } from "./words-rep";
 
 /**
  * What waits for a person in Purchase, and the bell and To-do rows that
  * follow. One selector read by the nav count, the To-do and the bell,
- * so the three agree. The starting slice is empty, so the untouched
- * demo has no rows. Titles hold numbers and names only, never an
+ * so the three agree. Titles hold numbers and names only, never an
  * amount. "Today" is the demo clock's date as the slice stamps it.
+ *
+ * The seed (seed.ts) asks only a department head: REQ-0002 and PO-0003
+ * wait for that step. Its entered bills
+ * ask no one and its signed-off requisition tells no one, so every other
+ * seat's count, To-do and bell are as empty as before the seed.
+ *
+ * A "department-head" step asks the head of the row's cost centre only
+ * (`centreHeads`): for the seed's CC-130 (Operations) that is emp-016,
+ * so the branch managers' seats (emp-003, emp-004) are not asked. The
+ * demo has no stored "head" per cost centre; the head is worked out
+ * from the roster as demo-data's `managerIdFor` does (the most senior
+ * person still on the staff of the centre's department). Where that
+ * names no one (an unknown centre, an empty department, or two people
+ * level at the top) any department-head seat is asked, as before, so
+ * the step is never left with nobody to sign it.
  */
 export interface Waiting {
   reqs: Requisition[];
@@ -33,16 +48,46 @@ const NONE: Waiting = { reqs: [], orders: [], due: [], bills: [] };
 
 type Signed = Pick<Requisition, "route" | "signs" | "by" | "submittedBy">;
 
+/** Who heads a cost centre, or null when the demo's data does not say. */
+export type HeadOf = (centre: string) => string | null;
+
+/** No per-centre head known: any department-head seat is asked. */
+const ANY_HEAD: HeadOf = () => null;
+
+/** The head of each cost centre, from the demo's roster: the most
+ * senior person still on the staff of the centre's department (the
+ * rule demo-data's `managerIdFor` uses). Null for an unknown centre, an
+ * empty department or a tie at the top grade. */
+export function centreHeads(d: DemoData): HeadOf {
+  const dept = new Map(d.team.costCentres().map((c) =>
+    [c.code, c.departmentId]));
+  const staff = d.people.people().filter((x) => x.leftOn === null);
+  const memo = new Map<string, string | null>();
+  return (centre) => {
+    const hit = memo.get(centre);
+    if (hit !== undefined) return hit;
+    const id = dept.get(centre);
+    const xs = id === undefined ? [] : staff.filter((x) =>
+      x.departmentId === id).sort((a, b) => b.grade - a.grade);
+    const head = xs.length === 0 || (xs.length > 1 &&
+      xs[1]!.grade === xs[0]!.grade) ? null : xs[0]!.id;
+    memo.set(centre, head);
+    return head;
+  };
+}
+
 /** The next step of a route nobody has signed yet, or null. */
 export function nextStep(x: Signed): Signed["route"][number] | null {
   const done = x.signs.filter((g) => g.verdict === "sign-off").length;
   return x.route[done] ?? null;
 }
 
-const askedOf = (x: Signed & { state: string }, role: string | null,
-  me: string): boolean => role !== null && x.state === "waiting" &&
-  nextStep(x) === role && x.by !== me && x.submittedBy !== me &&
-  !x.signs.some((g) => g.by === me);
+const askedOf = (x: Signed & { state: string; costCentre: string },
+  role: string | null, me: string, headOf: HeadOf): boolean =>
+  role !== null && x.state === "waiting" && nextStep(x) === role &&
+  x.by !== me && x.submittedBy !== me &&
+  !x.signs.some((g) => g.by === me) &&
+  (role !== "department-head" || (headOf(x.costCentre) ?? me) === me);
 
 const stampOf = (s: DemoState): string =>
   (s.purchase as PurchaseState | undefined) === undefined ? ""
@@ -55,28 +100,34 @@ function allIn(p: PurchaseState, o: Order): boolean {
 }
 
 /** What this person is asked to do; `today` defaults to the demo date
- * the slice was last stamped with. */
+ * the slice was last stamped with. `headOf` (centreHeads) narrows a
+ * department-head step to the centre's head; without it any
+ * department-head seat is asked. */
 export function waitingFor(s: DemoState, me: string,
-  today: string = stampOf(s)): Waiting {
+  today: string = stampOf(s), headOf: HeadOf = ANY_HEAD): Waiting {
   const seat = seatOfState(s);
   const p = s.purchase as PurchaseState | undefined;
   if (!mayView(seat) || p === undefined) return NONE;
   const role = signRole(seat);
   return {
-    reqs: p.requisitions.filter((r) => askedOf(r, role, me)),
-    orders: p.orders.filter((o) => askedOf(o, role, me)),
+    reqs: p.requisitions.filter((r) => askedOf(r, role, me, headOf)),
+    orders: p.orders.filter((o) => askedOf(o, role, me, headOf)),
     due: !mayBuy(seat) || today === "" ? [] : p.orders.filter((o) =>
       (o.state === "signed-off" || o.state === "sent") &&
       o.terms.deliveryDate !== "" && o.terms.deliveryDate <= today &&
       !allIn(p, o)),
-    bills: mayMatch(seat) ? p.invoices.filter((i) => i.state === "entered")
-      : [],
+    // The seeded entered bills (PI-0002, PI-0003) ask no one: HR and the
+    // General manager are not asked to match history, and the finance
+    // seats cannot open Purchase until nav/seats.ts lists the purchase
+    // grants for them (the merge note in the module's LEDGER entry).
+    bills: mayMatch(seat) ? p.invoices.filter((i) =>
+      i.state === "entered" && !SEEDED.has(i.id)) : [],
   };
 }
 
 export const waitingCount = (s: DemoState, me: string,
-  today?: string): number => {
-  const x = waitingFor(s, me, today);
+  today?: string, headOf?: HeadOf): number => {
+  const x = waitingFor(s, me, today, headOf);
   return x.reqs.length + x.orders.length + x.due.length + x.bills.length;
 };
 
@@ -97,7 +148,7 @@ function names(s: DemoState): (id: string) => string {
 
 export function purchaseTasks(d: DemoData, s: DemoState): TaskRow[] {
   const me = meOf(d, s);
-  const x = waitingFor(s, me);
+  const x = waitingFor(s, me, stampOf(s), centreHeads(d));
   const name = names(s);
   const task = (id: string, t: ReturnType<typeof both>, on: string,
     href: string): TaskRow => sessionTask(me, id, t.en[0], t.en[1], on,
@@ -119,10 +170,14 @@ export function purchaseTasks(d: DemoData, s: DemoState): TaskRow[] {
   ];
 }
 
+/** A seeded requisition still as seeded: old news, nothing to tell. */
+const asSeeded = (r: Requisition): boolean =>
+  SEED_REQS.some((x) => x.id === r.id && x.state === r.state);
+
 export function purchaseNotes(d: DemoData, s: DemoState): NoteRow[] {
   const me = meOf(d, s);
   if (!mayView(seatOfState(s)) || stampOf(s) === "") return [];
-  const x = waitingFor(s, me);
+  const x = waitingFor(s, me, stampOf(s), centreHeads(d));
   const name = names(s);
   const today = stampOf(s);
   const out: NoteRow[] = [];
@@ -147,7 +202,7 @@ export function purchaseNotes(d: DemoData, s: DemoState): NoteRow[] {
         supplier: name(o.supplierId) }), go("orders", o.id));
   }
   for (const r of s.purchase.requisitions) {
-    if (r.by !== me) continue;
+    if (r.by !== me || asSeeded(r)) continue;
     if (r.state !== "signed-off" && r.state !== "declined") continue;
     const ok = r.state === "signed-off";
     note(`pur-req-done:${r.id}:${me}:${ok ? "y" : "n"}`, today,

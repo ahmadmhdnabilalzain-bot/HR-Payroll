@@ -6,6 +6,7 @@ import { useRunDetail } from "../demo/useRunDetail";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
+import { LinkItem } from "../ui/RowLink";
 import { ChangeNote, monthName, SignedMoney } from "./Change";
 import s from "./Sign.module.css";
 
@@ -112,7 +113,10 @@ export function SignChecks() {
       </div>
       <ul className={s.rows}>
         {rows.map((r) => (
-          <li key={r.key} className={s.row}>
+          // The row opens the step that shows what it checked.
+          <LinkItem key={r.key} className={s.row}
+            href={hrefOf("pay-run", r.key === "acct" || r.key === "rev" ||
+              r.v !== "passed" ? "fix" : "review")}>
             <div>
               <p className={s.rowTitle}>{r.title}</p>
               <p className={s.note}>{r.sub}</p>
@@ -123,7 +127,7 @@ export function SignChecks() {
                 <a href={hrefOf("pay-run", "fix")}>{word[r.v]}</a>
               )}
             </span>
-          </li>
+          </LinkItem>
         ))}
       </ul>
     </section>

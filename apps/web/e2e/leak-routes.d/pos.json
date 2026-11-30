@@ -1,0 +1,34 @@
+{
+ "hr": [
+  "#/pos/till",
+  "#/pos",
+  "#/pos/sales",
+  "#/pos/shifts",
+  "#/pos/returns",
+  "#/pos/products",
+  "#/pos/setup"
+ ],
+ "gm": [
+  "#/pos/till",
+  "#/pos",
+  "#/pos/sales",
+  "#/pos/shifts",
+  "#/pos/returns",
+  "#/pos/products",
+  "#/pos/setup"
+ ],
+ "manager": [
+  "#/pos/till",
+  "#/pos",
+  "#/pos/sales",
+  "#/pos/shifts",
+  "#/pos/returns"
+ ],
+ "branch_manager": [
+  "#/pos/till",
+  "#/pos",
+  "#/pos/sales",
+  "#/pos/shifts",
+  "#/pos/returns"
+ ]
+}

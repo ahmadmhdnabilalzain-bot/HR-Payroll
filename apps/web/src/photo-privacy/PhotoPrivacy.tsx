@@ -47,7 +47,8 @@ export function PhotoPrivacy(_p: ViewProps) {
     <>
       <PageHead title={say("title")} lede={say("lede")} />
       <div className={s.page}>
-        <section className={s.card} aria-label={say("pick")}>
+        {/* Information plus a file picker: no page behind the tile. */}
+        <section className={s.card} aria-label={say("pick")} data-static="">
           <p className={s.note}>{say("alwaysOn")}</p>
           {canTry ? (
             <div className={s.pick}>
@@ -82,7 +83,8 @@ export function PhotoPrivacy(_p: ViewProps) {
               </div>)}
           </div>
         </section>
-        <section className={s.card} aria-label={say("log")}>
+        {/* A count log: read-only information, nothing to open. */}
+        <section className={s.card} aria-label={say("log")} data-static="">
           <h2 className={s.h2}>{say("log")}</h2>
           <p className={s.note}>{say("logLede")}</p>
           <p className={s.note}>{say("logTotal", { n: state.photoLog.length,
