@@ -36,7 +36,7 @@ const Stack: React.FC<{ t0: number; items: [string, string, string][] }> = ({ t0
   const t = useCurrentFrame() / F30 + t0;
   return (
     <div style={{ position: "absolute", left: 130, top: 300, fontFamily: '"IBM Plex Sans", system-ui, sans-serif', color: C.paper }}>
-      {items.map(([text, line, w], i) => { const a = W(line, w) - 0.05, k = io(interpolate(t, [a, a + 0.4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })); return <div key={i} style={{ fontSize: 150, fontWeight: 600, letterSpacing: -5, lineHeight: 1.06, opacity: k, transform: `translateX(${(1 - k) * -70}px) scale(${1 + Math.max(0, t - a) * 0.008})`, transformOrigin: "0 50%", filter: `blur(${(1 - k) * 12}px)`, textShadow: "0 8px 60px rgba(0,0,0,0.6)", color: i === items.length - 1 ? C.warm : C.paper }}>{text}</div>; })}
+      {items.map(([text, line, w], i) => { const a = W(line, w) - 0.05, k = io(interpolate(t, [a, a + 0.4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })); return <div key={i} style={{ fontSize: 150, fontWeight: 600, letterSpacing: -5, lineHeight: 1.06, opacity: k, transform: `translateX(${(1 - k) * -70}px) scale(${1 + Math.max(0, t - a) * 0.008})`, transformOrigin: "0 50%", filter: ((1 - k) * 12) > 0.05 ? `blur(${(1 - k) * 12}px)` : undefined, textShadow: "0 8px 60px rgba(0,0,0,0.6)", color: i === items.length - 1 ? C.warm : C.paper }}>{text}</div>; })}
     </div>
   );
 };
@@ -50,8 +50,8 @@ const SHOTS: Sh[] = [
   [s(W("k4") - 0.45), "iris", (len) => <Shot file="F05c_take1" from={8} len={len} whip={0} ox={30} oy={40} z0={1.02} z1={1.1} dark={0.3}><div style={{ position: "absolute", left: 0, top: 0 }}><Words line="k4" y={780} size={92} x={130} hot="days" t0={W("k4") - 0.45} /></div></Shot>],
   [s(W("k5") - 0.5), "scale", () => <Counter line="k5" t0={W("k5") - 0.5} />],
   [s(W("k6") - 0.4), "focus", () => <Wordmark len={2.4} />],
-  [s(W("k7") - 0.5), "push", () => <Fly t0={W("k7") - 0.5} list={[["People", "x-people", [216, 96, 1224, 765]], ["Payroll", "home", [216, 96, 1224, 765]], ["Finance", "L10-journal-pr", [216, 96, 1224, 765]], ["Controls", "x-audit", [216, 96, 1224, 765]], ["العربية", "x-home-ar", [0, 96, 1224, 765]]]} stops={[W("k7", "people") + 0.25, W("k7", "payroll") + 0.3, W("k7", "finance") + 0.3, W("k7", "controls") + 0.3, W("k8", "arabic") + 0.3]} gridAt={999} arAt={W("k8")} />],
-  [s(W("k9") - 0.5), "scale", (len) => <PlaneShot src="x-people" kicker="People" head={["One record", "for every", "employee."]} bg="F10b_take2" bgFrom={20} side={1} len={len} />],
+  [s(W("k7") - 0.5), "right", () => <Fly t0={W("k7") - 0.5} list={[["People", "x-people", [216, 96, 1224, 765]], ["Payroll", "home", [216, 96, 1224, 765]], ["Finance", "L10-journal-pr", [216, 96, 1224, 765]], ["Controls", "x-audit", [216, 96, 1224, 765]], ["العربية", "x-home-ar", [0, 96, 1224, 765]]]} stops={[W("k7", "people") + 0.25, W("k7", "payroll") + 0.3, W("k7", "finance") + 0.3, W("k7", "controls") + 0.3, W("k8", "arabic") + 0.3]} gridAt={999} arAt={W("k8")} />],
+  [s(W("k9") - 0.5), "push", (len) => <PlaneShot src="x-people" kicker="People" head={["One record", "for every", "employee."]} bg="F10b_take2" bgFrom={20} side={1} len={len} />],
   [s(W("k10") - 0.5), "up", (len) => <PlaneShot src="person-aisha" kicker="Contracts · Documents · Visas" head={["In one place.", "Flagged before", "they expire."]} side={-1} len={len} later={{ src: "x-exec", at: W("k10", "flagged") - W("k10") + 0.5, region: [240, 760, 900, 150] }} />],
   [s(W("k11") - 0.5), "left", (len) => <PlaneShot src="w8-recruit-board" region={[255, 300, 760, 440]} kicker="Hiring" head={["Stage by stage.", "Against", "a budget."]} bg="F10a_take1" bgFrom={20} side={1} len={len} later={{ src: "x-hiring-budget", at: W("k11", "against") - W("k11") + 0.5, region: [240, 520, 1000, 330] }} />],
 ];

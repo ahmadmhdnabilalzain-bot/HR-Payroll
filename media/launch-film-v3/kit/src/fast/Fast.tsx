@@ -55,7 +55,7 @@ export const Slam: React.FC<{ text: string; at: number; size?: number; y?: numbe
   return (
     <div style={{ position: "absolute", left: align === "center" ? 0 : x, width: align === "center" ? W : undefined, top: y, textAlign: align, fontFamily: FONT, color: C.paper, opacity: live }}>
       {sub ? <div style={{ fontSize: 30, letterSpacing: 6, textTransform: "uppercase", color: C.warm, fontWeight: 500, marginBottom: 14, opacity: p(t, at + 0.05, 0.3) }}>{sub}</div> : null}
-      <div style={{ fontSize: size, fontWeight: 600, letterSpacing: -size * 0.035, lineHeight: 0.98, transform: `scale(${lerp(1.22, 1, k) + (t - at) * 0.012})`, transformOrigin: align === "center" ? "50% 60%" : "0% 60%", filter: `blur(${(1 - k) * 14}px)`, textShadow: "0 8px 60px rgba(0,0,0,0.55)" }}>{text}</div>
+      <div style={{ fontSize: size, fontWeight: 600, letterSpacing: -size * 0.035, lineHeight: 0.98, transform: `scale(${lerp(1.22, 1, k) + (t - at) * 0.012})`, transformOrigin: align === "center" ? "50% 60%" : "0% 60%", filter: ((1 - k) * 14) > 0.05 ? `blur(${(1 - k) * 14}px)` : undefined, textShadow: "0 8px 60px rgba(0,0,0,0.55)" }}>{text}</div>
     </div>
   );
 };
@@ -67,7 +67,7 @@ export const Words: React.FC<{ line: string; size?: number; y: number; x?: numbe
       {l.words.map((w: any, i: number) => {
         const k = p(t, w.s - 0.04, 0.18);
         const isHot = hot && w.w.toLowerCase().startsWith(hot);
-        return <span key={i} style={{ display: "inline-block", marginRight: size * 0.24, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${1 + (t - w.s) * 0.006})`, filter: `blur(${(1 - k) * 10}px)`, color: isHot ? C.warm : C.paper }}>{w.w}</span>;
+        return <span key={i} style={{ display: "inline-block", marginRight: size * 0.24, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${1 + (t - w.s) * 0.006})`, filter: ((1 - k) * 10) > 0.05 ? `blur(${(1 - k) * 10}px)` : undefined, color: isHot ? C.warm : C.paper }}>{w.w}</span>;
       })}
     </div>
   );
@@ -105,7 +105,7 @@ export const Chips: React.FC<{ t0: number; ox: number; oy: number; line?: string
         const far = p(t, farAt, 0.9, "io");                  // "each in a different place": they pull apart
         const cx = lerp(ox, x, k) + Math.sin(drift * 0.9 + i) * 10 + (x - 960) * 0.28 * far, cy = lerp(oy, y, k) + Math.cos(drift * 0.7 + i * 2) * 8 + (y - 480) * 0.3 * far;
         return (
-          <div key={label} style={{ position: "absolute", left: cx, top: cy, transform: `translate(-50%,-50%) scale(${lerp(0.25, 1, k) + drift * 0.01}) rotate(${(i % 2 ? 1 : -1) * (2.5 - k * 2.5) + Math.sin(drift + i) * 0.6}deg)`, opacity: (t >= at - 0.05 ? k : 0) * (1 - gone), filter: `blur(${(1 - k) * 8 + gone * 10}px)`, fontFamily: FONT, fontSize: 54, fontWeight: 600, letterSpacing: -1.2, color: C.ink, background: "rgba(244,246,248,0.94)", borderRadius: 16, padding: "14px 30px", boxShadow: "0 24px 70px rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>{label}</div>
+          <div key={label} style={{ position: "absolute", left: cx, top: cy, transform: `translate(-50%,-50%) scale(${lerp(0.25, 1, k) + drift * 0.01}) rotate(${(i % 2 ? 1 : -1) * (2.5 - k * 2.5) + Math.sin(drift + i) * 0.6}deg)`, opacity: (t >= at - 0.05 ? k : 0) * (1 - gone), filter: ((1 - k) * 8 + gone * 10) > 0.05 ? `blur(${(1 - k) * 8 + gone * 10}px)` : undefined, fontFamily: FONT, fontSize: 54, fontWeight: 600, letterSpacing: -1.2, color: C.ink, background: "rgba(244,246,248,0.94)", borderRadius: 16, padding: "14px 30px", boxShadow: "0 24px 70px rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>{label}</div>
         );
       })}
     </>
@@ -123,7 +123,7 @@ export const Counter: React.FC<{ line?: string; t0?: number }> = ({ line = "o7_0
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.12) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + t * 0.05})` }} />
       {[0, 1, 2, 3, 4, 5, 6].map((i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 150 + i * 130 + ((t * 90) % 130), height: 1, background: C.hair, opacity: 0.5 }} />)}
       <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.g5, fontWeight: 500, opacity: p(t, 0, 0.2) }}>OCTOBER · NET PAY</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 320, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: `blur(${(1 - k) * 5}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 320, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: ((1 - k) * 5) > 0.05 ? `blur(${(1 - k) * 5}px)` : undefined }}>
         <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 22, verticalAlign: "top", position: "relative", top: 40 }}>AED</span>
         <span style={{ fontSize: 300, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 120, fontWeight: 500, color: C.g3 }}>.{b}</span>
       </div>
@@ -158,7 +158,7 @@ export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stop
         const s = P / (P + d), side = i % 2 ? 1 : -1, pw = 1320, ph = (pw * region[3]) / region[2];
         const near = Math.max(0, Math.min(1, (150 - d) / 250)), far = Math.min(1, d / 4200), lab = Math.max(0, Math.min(1, (1500 - d) / 500));
         return (
-          <div key={i} style={{ position: "absolute", left: W / 2, top: H / 2 - 20, transform: `translate(${side * (300 + near * 900) * s}px, ${(i % 3 - 1) * 40 * s}px) scale(${s}) rotateY(${-side * 13}deg) rotateX(3deg)`, opacity: (1 - near) * (1 - far * 0.75) * (1 - gout), filter: `blur(${far * 6}px)` }}>
+          <div key={i} style={{ position: "absolute", left: W / 2, top: H / 2 - 20, transform: `translate(${side * (300 + near * 900) * s}px, ${(i % 3 - 1) * 40 * s}px) scale(${s}) rotateY(${-side * 13}deg) rotateX(3deg)`, opacity: (1 - near) * (1 - far * 0.75) * (1 - gout), filter: (far * 6) > 0.05 ? `blur(${far * 6}px)` : undefined }}>
             <div style={{ position: "absolute", left: -pw / 2, top: -ph / 2, width: pw, height: ph, borderRadius: 26, backgroundColor: "#fff", ...cropStyle(src, region, pw), boxShadow: "0 60px 160px rgba(0,0,0,0.6), 0 0 0 1.5px rgba(255,255,255,0.14)" }} />
             <div style={{ position: "absolute", left: side > 0 ? -pw / 2 - 30 : undefined, right: side < 0 ? -pw / 2 - 30 : undefined, top: -ph / 2 - 150, transform: side > 0 ? "translateX(-100%)" : "translateX(100%)", fontFamily: FONT, fontSize: 150, fontWeight: 600, letterSpacing: -5, color: C.paper, whiteSpace: "nowrap", textShadow: "0 10px 60px rgba(0,0,0,0.6)", opacity: lab }}>{label}</div>
           </div>
@@ -169,7 +169,7 @@ export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stop
         const k = p(t, gridAt + i * 0.04, 0.6, "snap"), col = i % 4, row = Math.floor(i / 4), pw = 400, ph = (pw * region[3]) / region[2];
         const x = 130 + col * 420, y = 150 + row * 290, z = 1 + (t - gridAt) * 0.014;
         return (
-          <div key={label} style={{ position: "absolute", left: x, top: y, width: pw, opacity: k, transform: `translateY(${(1 - k) * 120}px) scale(${lerp(1.5, 1, k) * z}) rotateX(${(1 - k) * 25}deg)`, filter: `blur(${(1 - k) * 12}px)`, transformOrigin: "50% 50%" }}>
+          <div key={label} style={{ position: "absolute", left: x, top: y, width: pw, opacity: k, transform: `translateY(${(1 - k) * 120}px) scale(${lerp(1.5, 1, k) * z}) rotateX(${(1 - k) * 25}deg)`, filter: ((1 - k) * 12) > 0.05 ? `blur(${(1 - k) * 12}px)` : undefined, transformOrigin: "50% 50%" }}>
             <div style={{ width: pw, height: ph, borderRadius: 12, backgroundColor: "#fff", ...cropStyle(src, region, pw), boxShadow: "0 30px 80px rgba(0,0,0,0.55)" }} />
             <div style={{ marginTop: 12, fontFamily: FONT, fontSize: 24, fontWeight: 500, color: C.g3, letterSpacing: 0.4 }}>{label}</div>
           </div>
@@ -213,13 +213,13 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
             <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 26}px) scale(${1 + k * 0.03})`, transformOrigin: "0 0" }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2), opacity: 1 - sp }} /> : null}
             {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}` }} /> : null}
-            <div style={{ position: "absolute", left: 0, right: 0, top: `${(k * 130) - 15}%`, height: 90, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)", mixBlendMode: "overlay" }} />
+            <div style={{ position: "absolute", left: 0, right: 0, top: `${(k * 130) - 15}%`, height: 90, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)", opacity: 0.35 }} />
           </div>
         </div>
       </div>
       <div style={{ position: "absolute", left: side > 0 ? 110 : undefined, right: side < 0 ? 110 : undefined, width: W - w2 - 300, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: FONT, color: C.paper, textAlign: side > 0 ? "left" : "right" }}>
         {kicker ? <div style={{ fontSize: 26, letterSpacing: 5, textTransform: "uppercase", color: C.warm, fontWeight: 500, marginBottom: 22, opacity: p(t, 0.05, 0.3) }}>{kicker}</div> : null}
-        {head.map((ln, i) => { const q = p(t, 0.06 + i * 0.09, 0.32); return <div key={i} style={{ fontSize: 92, fontWeight: 600, lineHeight: 1.03, letterSpacing: -3, opacity: q, transform: `translateX(${(1 - q) * -side * 60}px) scale(${1 + t * 0.006})`, transformOrigin: side > 0 ? "0 50%" : "100% 50%", filter: `blur(${(1 - q) * 10}px)`, textShadow: "0 8px 50px rgba(0,0,0,0.6)" }}>{ln}</div>; })}
+        {head.map((ln, i) => { const q = p(t, 0.06 + i * 0.09, 0.32); return <div key={i} style={{ fontSize: 92, fontWeight: 600, lineHeight: 1.03, letterSpacing: -3, opacity: q, transform: `translateX(${(1 - q) * -side * 60}px) scale(${1 + t * 0.006})`, transformOrigin: side > 0 ? "0 50%" : "100% 50%", filter: ((1 - q) * 10) > 0.05 ? `blur(${(1 - q) * 10}px)` : undefined, textShadow: "0 8px 50px rgba(0,0,0,0.6)" }}>{ln}</div>; })}
       </div>
       <div style={{ position: "absolute", right: side > 0 ? 110 : undefined, left: side < 0 ? 110 : undefined, bottom: 40, fontFamily: FONT, fontSize: 22, color: C.g5 }}>Sample data · Zarqan Demo Bank</div>
       <Grain />
@@ -234,7 +234,7 @@ export const Num: React.FC<{ value: number; kicker: string; sub?: string }> = ({
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.13) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + t * 0.05})` }} />
       {[0, 1, 2, 3, 4, 5, 6].map((i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 150 + i * 130 + ((t * 90) % 130), height: 1, background: C.hair, opacity: 0.5 }} />)}
       <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.warm, fontWeight: 500, opacity: p(t, 0, 0.2) }}>{kicker}</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: `blur(${(1 - k) * 5}px)` }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: ((1 - k) * 5) > 0.05 ? `blur(${(1 - k) * 5}px)` : undefined }}>
         <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 22, verticalAlign: "top", position: "relative", top: 40 }}>AED</span>
         <span style={{ fontSize: 290, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 116, fontWeight: 500, color: C.g3 }}>.{b}</span>
       </div>

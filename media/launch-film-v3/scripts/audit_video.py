@@ -19,7 +19,7 @@ for m in (1, 2, 3, 4):                                      # an excursion of m 
     for i in range(1, n - m):
         if any(j in seen for j in range(i, i + m)): continue
         a = d1[i - 1]; b = d1[i + m - 1]; across = np.abs(F[i + m] - F[i - 1]).mean()
-        if a > 6 and b > 6 and across < 0.45 * min(a, b):
+        if a > 2.5 and b > 2.5 and across < 0.4 * min(a, b):
             flags.append((i, round(float(a), 1), round(float(b), 1), round(float(across), 1))); seen.update(range(i, i + m))
             for j in range(i + 1, i + m): flags.append((j, 0.0, 0.0, 0.0))
 flags.sort()
