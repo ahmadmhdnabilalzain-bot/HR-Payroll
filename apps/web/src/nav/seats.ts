@@ -32,7 +32,8 @@ export type GrantId =
   | "compliance_officer" | "fleet_manager" | "recruiter"
   | "branch_manager" | "auditor_readonly" | "chairman_readonly"
   | "agency_admin" | "claims_underwriting_staff"
-  | "sales_manager" | "sales_rep";
+  | "sales_manager" | "sales_rep"
+  | "marketing_exec" | "marketing_manager";
 
 export type GrantPay = "none" | "totals";
 
@@ -206,7 +207,7 @@ export const GRANTS: readonly Grant[] = [
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: true,
     excludes: ["finance_officer", "accountant", "pro_coordinator",
       "office_admin", "fleet_manager", "branch_manager", "sales_manager",
-      "sales_rep"],
+      "sales_rep", "marketing_manager", "marketing_exec"],
     readOnly: true, status: "demo", baseRole: "employee" },
   { id: "chairman_readonly", label: label("Chairman", "رئيس مجلس الإدارة"),
     job: "Reads the company status area by area; decides nothing here.",
@@ -237,6 +238,33 @@ export const GRANTS: readonly Grant[] = [
       "crm.reports"],
     data: ["leads, contacts and companies", "opportunities",
       "quotations (own, for sign-off)", "renewals and follow-ups"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
+  { id: "marketing_manager", label: label("Marketing manager",
+    "مدير التسويق"),
+    job: "Runs marketing: signs off campaigns, runs demo sends, keeps " +
+      "audiences, forms and events, and reads the funnel and cost per lead.",
+    areas: ["marketing.overview", "marketing.campaigns",
+      "marketing.audiences", "marketing.templates", "marketing.forms",
+      "marketing.links", "marketing.leads", "marketing.events",
+      "marketing.calendar", "marketing.performance"],
+    data: ["campaigns and their sign-off", "audiences and consent",
+      "forms, links and captured leads", "events and registrations",
+      "spend entered by hand and cost per lead"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
+  { id: "marketing_exec", label: label("Marketing executive",
+    "مسؤول تسويق"),
+    job: "Writes campaigns, templates, links, events and content and " +
+      "sends campaigns for sign-off; does not sign off.",
+    areas: ["marketing.overview", "marketing.campaigns",
+      "marketing.audiences", "marketing.templates", "marketing.forms",
+      "marketing.links", "marketing.leads", "marketing.events",
+      "marketing.calendar", "marketing.performance"],
+    data: ["campaigns (own, for sign-off)", "audiences and consent",
+      "forms, links and captured leads", "events and registrations"],
     pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
     excludes: ["auditor_readonly"], readOnly: false, status: "demo",
     baseRole: "employee" },

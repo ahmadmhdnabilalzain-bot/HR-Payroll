@@ -175,6 +175,11 @@ const ADDED = {
     "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
     "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
     "crm.reports", "setup.crm-templates",
+    // Marketing (gap 2).
+    "marketing.overview", "marketing.campaigns", "marketing.audiences",
+    "marketing.templates", "marketing.forms", "marketing.links",
+    "marketing.leads", "marketing.events", "marketing.calendar",
+    "marketing.performance",
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -248,6 +253,7 @@ const ADDED = {
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
     "notify-cards", "notify-email", "security-review", "crm", "books",
+    "marketing",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
     "tempstaff", "uxpeople"],
@@ -410,6 +416,17 @@ const ADDED = {
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
     "crm-renewal-close",
+    // The Marketing module (gap 2).
+    "mkt-template-save", "mkt-segment-save", "mkt-person-add",
+    "mkt-consent-set", "mkt-campaign-save", "mkt-campaign-submit",
+    "mkt-campaign-takeback", "mkt-campaign-signoff",
+    "mkt-campaign-decline", "mkt-campaign-schedule", "mkt-campaign-send",
+    "mkt-campaign-cancel", "mkt-run-due", "mkt-spend-add",
+    "mkt-spend-remove", "mkt-link-save", "mkt-link-click",
+    "mkt-form-save", "mkt-form-state", "mkt-form-submit",
+    "mkt-event-save", "mkt-event-state", "mkt-register",
+    "mkt-register-state", "mkt-content-save", "mkt-content-state",
+    "mkt-connect", "mkt-disconnect",
     "at-settings", "at-entitle", "at-claim", "at-claim-sign",
     "at-claim-decline", "at-claim-book", "at-link", "cal-settings",
     "cal-connect", "cal-disconnect", "cal-sync", "cal-demo-change",
@@ -482,6 +499,7 @@ const ADDED = {
     "nextR360",
     "rbuilder",
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
+    "marketing",
     "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
     "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
     "partRequests", "staffingVersions", "purchase",
@@ -491,7 +509,7 @@ const ADDED = {
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+  slices: 89,
 };
 
 /**
