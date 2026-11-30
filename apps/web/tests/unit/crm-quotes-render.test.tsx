@@ -7,6 +7,7 @@ import { quoteTotals } from "@payroll/engine/crm";
 import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
 import { LocaleProvider, useLocale } from "../../src/i18n/LocaleProvider";
 import { QuoteEditor, QuoteList, QuotePage } from "../../src/crm/Quotes";
+import { setSalesPort } from "../../src/crm/ports";
 import { useCrm, type Crm } from "../../src/crm/useCrm";
 import { AR, EN } from "../../src/crm/words";
 import { ToastProvider } from "../../src/ui/Toast";
@@ -161,6 +162,8 @@ describe("Quotations", () => {
         on }));
       act(() => crm().act({ type: "crm-quote-answer", id,
         verdict: "accepted", by: crm().me, on }));
+      // The fallback line: the wiring module's real sales port is off.
+      setSalesPort(null);
       open({ k: "page", id });
       fireEvent.click(await screen.findByRole("button",
         { name: EN["quo.convert"] }));

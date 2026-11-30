@@ -2,6 +2,7 @@ import { validateManifests } from "@payroll/tenant";
 import type { Resolver } from "../item/types";
 import type { Area } from "../nav/types";
 import type {
+  EffectDef,
   AuditDef,
   ModuleDef,
   NoteDef,
@@ -72,6 +73,8 @@ export interface Registry {
   tailNotes(on?: ModuleOn): readonly TailNoteDef[];
   tasks(on?: ModuleOn): readonly TaskDef[];
   tiles(on?: ModuleOn): readonly TileDef[];
+  /** Cross-module steps by action type (task 27). */
+  effectsFor(type: string): readonly EffectDef[];
   /** The module that registered an area, section or item kind. */
   ownerOf(kind: "area" | "section" | "itemKind", id: string):
     string | null;
@@ -110,6 +113,7 @@ export function buildRegistry(mods: readonly ModuleDef[]): Registry {
     const reducers = new Map<string, SliceDef>();
     const initial: Record<string, unknown> = {};
     for (const m of mods) {
+      m.install?.();
       for (const s of m.slices?.() ?? []) {
         ids.add(s.id, m.id);
         list.push(s);
@@ -170,6 +174,17 @@ export function buildRegistry(mods: readonly ModuleDef[]): Registry {
     .map((t) => ({ m: m.id, t }))), legacy.TASKS_MAIN, (e) => e.t.id));
   const tiles = once(() => mods.flatMap((m) => (m.tiles?.() ?? [])
     .map((t) => ({ m: m.id, t }))));
+  const effects = once((): ReadonlyMap<string, EffectDef[]> => {
+    const ids = new Dupes("effect");
+    const out = new Map<string, EffectDef[]>();
+    for (const m of mods) {
+      for (const e of m.effects?.() ?? []) {
+        ids.add(e.id, m.id);
+        for (const t of e.types) out.set(t, [...(out.get(t) ?? []), e]);
+      }
+    }
+    return out;
+  });
   const owners = once(() => {
     const out = new Map<string, string>();
     for (const m of mods) {
@@ -188,6 +203,7 @@ export function buildRegistry(mods: readonly ModuleDef[]): Registry {
         `${p.module}: ${p.message}`).join("; "));
     }
     sections(); itemKinds(); slices(); areas(); resolvers(); audit();
+    effects();
     notes(); tailNotes(); tasks(); tiles(); owners();
   };
   return { modules: mods, check, sections, itemKinds, slices, areas,
@@ -200,6 +216,7 @@ export function buildRegistry(mods: readonly ModuleDef[]): Registry {
       .map((e) => e.t),
     tiles: (on = ALWAYS) => tiles().filter((e) => on(e.m))
       .map((e) => e.t),
+    effectsFor: (type) => effects().get(type) ?? [],
     ownerOf: (kind, id) => owners().get(`${kind}:${id}`) ?? null };
 }
 
