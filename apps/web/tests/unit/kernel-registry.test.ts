@@ -322,7 +322,8 @@ const ADDED = {
     "assist-log", "r360-log", "r360-unlog",
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
-    "rb-token-add", "rb-token-revoke", "rb-export"],
+    "rb-token-add", "rb-token-revoke", "rb-export",
+    // The CRM module (24dk).
     "crm-template-set", "crm-template-edit", "crm-template-add",
     "crm-company-save", "crm-contact-save", "crm-lead-save",
     "crm-lead-state", "crm-lead-convert", "crm-opp-save", "crm-opp-move",
@@ -331,7 +332,7 @@ const ADDED = {
     "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
-    "crm-renewal-close"],
+    "crm-renewal-close",
     // The purchase module (task 17).
     ...PURCHASE_TYPES],
   /** Audit lines written for actions that had none (24ap). */
