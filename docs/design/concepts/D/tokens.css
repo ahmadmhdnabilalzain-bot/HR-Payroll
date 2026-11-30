@@ -1,0 +1,72 @@
+/* MubinFlow concept D "Ledger console": tokens.
+   Ink, paper and grey only. State colour (danger, warning, success) appears
+   only as a small mark beside a word, and sparingly.
+   Themes via <html data-theme>: light = Paper, dark = Ink, sunlit, oled.
+   Density via <html data-density>: comfortable | compact. */
+:root {
+  /* type: the seven allowed sizes, nothing else */
+  --t-12: .75rem; --t-13: .8125rem; --t-15: .9375rem; --t-17: 1.0625rem;
+  --t-22: 1.375rem; --t-28: 1.75rem; --t-56: 3.5rem;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "DejaVu Sans", sans-serif;
+  --nums: "tnum" 1, "lnum" 1, "zero" 0;   /* clean tabular lining figures, no slashed zero */
+
+  /* space, 4px base */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+  --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --r-s: 4px; --r-m: 8px;           /* two radii only; rules, not boxes */
+  --hw: 1px;  --rule-w: 2px;  --focus-w: 2px;
+
+  /* layout */
+  --top-h: 56px; --rail-w: 216px; --rail-w-folded: 64px; --tabs-h: 40px;
+  --drawer-w: 360px; --page-max: 1240px;
+
+  /* motion (24cr): 120 to 240 ms, ease-out, no bounce */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --d-hover: 120ms; --d-press: 80ms; --d-fast: 160ms; --d-base: 200ms; --d-slow: 240ms;
+
+  /* density */
+  --row-h: 52px; --row-pad: var(--sp-3); --ctl-h: 44px;
+}
+:root[data-density="compact"] { --row-h: 40px; --row-pad: var(--sp-2); --ctl-h: 36px; }
+
+/* Paper (light, default) */
+:root, :root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9f6; --tone: #f1efe9; --tone-2: #e7e4dc;
+  --line: #dcd9d0; --line-strong: #85817a;
+  --ink: #15140f; --ink-2: #46443c; --ink-3: #66635a;
+  --on-ink: #faf9f6; --ink-hover: #3a382f; --ink-press: #000000;
+  --scrim: rgba(21, 20, 15, .32);
+  --danger: #b42318; --warning: #8a5300; --success: #2d6a4f;
+}
+/* Ink (dark) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211; --tone: #1b1b19; --tone-2: #262624;
+  --line: #302f2c; --line-strong: #7d7a72;
+  --ink: #f2f0ea; --ink-2: #c3c0b6; --ink-3: #9a978e;
+  --on-ink: #121211; --ink-hover: #d6d3c9; --ink-press: #ffffff;
+  --scrim: rgba(0, 0, 0, .55);
+  --danger: #ff8a7a; --warning: #f0bd5e; --success: #7fbf9c;
+}
+/* Sunlit (high-contrast light: bright rooms, phones outdoors) */
+:root[data-theme="sunlit"] {
+  color-scheme: light;
+  --bg: #ffffff; --tone: #f0f0f0; --tone-2: #e0e0e0;
+  --line: #6e6e6e; --line-strong: #000000;
+  --ink: #000000; --ink-2: #1c1c1c; --ink-3: #3a3a3a;
+  --on-ink: #ffffff; --ink-hover: #2b2b2b; --ink-press: #000000;
+  --scrim: rgba(0, 0, 0, .5);
+  --rule-w: 3px; --focus-w: 3px;
+  --danger: #9b1c12; --warning: #6b4000; --success: #1f5039;
+}
+/* OLED (true black) */
+:root[data-theme="oled"] {
+  color-scheme: dark;
+  --bg: #000000; --tone: #0e0e0e; --tone-2: #1a1a1a;
+  --line: #2a2a2a; --line-strong: #808080;
+  --ink: #ffffff; --ink-2: #c8c8c8; --ink-3: #979797;
+  --on-ink: #000000; --ink-hover: #d4d4d4; --ink-press: #ffffff;
+  --scrim: rgba(0, 0, 0, .7);
+  --danger: #ff8a7a; --warning: #f0bd5e; --success: #7fbf9c;
+}

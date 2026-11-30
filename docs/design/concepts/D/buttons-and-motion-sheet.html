@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buttons and motion · MubinFlow concept D</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="ui.css">
+<script src="motion.js"></script>
+</head>
+<body data-role="hr" data-section="setup" data-tab=""  >
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
+<main id="main" class="">
+<div class="pagehead"><nav class="crumbs" aria-label="You are here"><a href="#">Design system</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Buttons and motion</span></nav><div class="titlerow"><h1>Buttons and motion</h1><span class="mark ok">Live, every state</span><span class="grow"></span><span class="switch" role="switch" tabindex="0" aria-checked="false" id="rm"><span class="trk"></span>Reduce motion</span></div></div>
+<p class="ink2" style="max-width:68ch;margin-bottom:24px">Hover a button: it lifts one pixel and its ink shifts (120 ms). Press: it settles down (80 ms). Click the live ones: the label changes to its working word, a thin line runs along the foot, then a short settle confirms. Nothing bounces, nothing glows. With Reduce motion on, the same states show without movement.</p>
+<section><div class="sec"><h2>Live, try them</h2></div>
+<div class="hstack" style="padding-block:20px;gap:24px">
+<button class="btn btn-primary lg" data-working="Signing off…" data-done="Signed off" data-ms="1600"><span class="lab">Sign off pay run</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<button class="btn btn-primary" data-working="Saving…" data-done="Saved" data-ms="1000"><span class="lab">Save changes</span></button>
+<button class="btn btn-secondary" data-working="Preparing the file…" data-done="File ready" data-ms="1400"><span class="lab">Prepare the file</span></button>
+<a class="btn btn-quiet" href="#"><span class="lab">Why this number</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="btn btn-danger" id="dng"><span class="lab">Cancel this pay run</span></button>
+<span class="split"><button class="btn btn-primary" data-working="Sending…" data-done="Sent" data-ms="1000"><span class="lab">Send letter</span></button><button class="btn btn-primary" aria-label="More ways to send"><svg class="i flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></span>
+</div></section>
+<section style="margin-top:16px"><div class="sec"><h2>Primary: ink fill, verb plus object</h2></div><div class="hstack" style="padding-block:20px;gap:28px;align-items:flex-end"><div><div class="cap">rest</div><button class="btn btn-primary " tabindex="-1"><span class="lab">Sign off</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div><div class="cap">hover</div><button class="btn btn-primary is-hover" tabindex="-1"><span class="lab">Sign off</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div><div class="cap">pressed</div><button class="btn btn-primary is-active" tabindex="-1"><span class="lab">Sign off</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div><div class="cap">focus</div><button class="btn btn-primary is-focus" tabindex="-1"><span class="lab">Sign off</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div><div class="cap">working</div><button class="btn btn-primary" data-state="loading" tabindex="-1"><span class="lab">Signing off…</span></button></div><div><div class="cap">done</div><button class="btn btn-primary" data-state="done" tabindex="-1"><span class="lab"><svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Signed off</span></span></button></div><div><div class="cap">disabled</div><button class="btn btn-primary" disabled><span class="lab">Sign off</span><svg class="i arr flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div></section>
+<section style="margin-top:16px"><div class="sec"><h2>Secondary: 1px ink outline</h2></div><div class="hstack" style="padding-block:20px;gap:28px;align-items:flex-end"><div><div class="cap">rest</div><button class="btn btn-secondary " tabindex="-1"><span class="lab">Decide</span></button></div><div><div class="cap">hover</div><button class="btn btn-secondary is-hover" tabindex="-1"><span class="lab">Decide</span></button></div><div><div class="cap">pressed</div><button class="btn btn-secondary is-active" tabindex="-1"><span class="lab">Decide</span></button></div><div><div class="cap">focus</div><button class="btn btn-secondary is-focus" tabindex="-1"><span class="lab">Decide</span></button></div><div><div class="cap">working</div><button class="btn btn-secondary" data-state="loading" tabindex="-1"><span class="lab">Signing off…</span></button></div><div><div class="cap">done</div><button class="btn btn-secondary" data-state="done" tabindex="-1"><span class="lab"><svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Signed off</span></span></button></div><div><div class="cap">disabled</div><button class="btn btn-secondary" disabled><span class="lab">Decide</span></button></div></div></section>
+<section style="margin-top:16px"><div class="sec"><h2>Quiet and destructive</h2></div><div class="sheet2" style="padding-block:20px"><div class="hstack" style="gap:28px;align-items:flex-end"><div><div class="cap">rest</div><button class="btn btn-quiet " tabindex="-1"><span class="lab">Open history</span></button></div><div><div class="cap">hover</div><button class="btn btn-quiet is-hover" tabindex="-1"><span class="lab">Open history</span></button></div><div><div class="cap">pressed</div><button class="btn btn-quiet is-active" tabindex="-1"><span class="lab">Open history</span></button></div><div><div class="cap">focus</div><button class="btn btn-quiet is-focus" tabindex="-1"><span class="lab">Open history</span></button></div></div>
+<div class="hstack" style="gap:28px;align-items:flex-end"><div><div class="cap">rest</div><button class="btn btn-danger " tabindex="-1"><span class="lab">Cancel pay run</span></button></div><div><div class="cap">hover</div><button class="btn btn-danger is-hover" tabindex="-1"><span class="lab">Cancel pay run</span></button></div><div><div class="cap">pressed</div><button class="btn btn-danger is-active" tabindex="-1"><span class="lab">Cancel pay run</span></button></div><div><div class="cap">armed, second click</div><button class="btn btn-danger armed" tabindex="-1"><span class="lab">Cancel pay run, now</span></button></div></div></div></section>
+<section style="margin-top:16px"><div class="sec"><h2>Sizes, icon, toggle, switch, keys</h2></div><div class="hstack" style="padding-block:20px;gap:32px">
+<div><div class="cap">52, 44, 32 (phone 48, 40)</div><div class="hstack"><button class="btn btn-primary lg"><span class="lab">Large</span></button><button class="btn btn-primary"><span class="lab">Medium</span></button><button class="btn btn-primary sm"><span class="lab">Small</span></button></div></div>
+<div><div class="cap">Icon, always named</div><div class="hstack" style="gap:4px"><button class="iconbtn" aria-label="History" title="History"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4M12 8v4l3 2"/></svg></button><button class="iconbtn is-hover" aria-label="Search"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></svg></button><button class="iconbtn" aria-label="More"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div></div>
+<div><div class="cap">Segmented</div><span class="segmented" role="group"><button aria-pressed="true">Paper</button><button aria-pressed="false">Ink</button><button aria-pressed="false">Sunlit</button><button aria-pressed="false">OLED</button></span></div>
+<div><div class="cap">Switch</div><span class="switch" role="switch" tabindex="0" aria-checked="true" id="sw1"><span class="trk"></span>Hide amounts</span></div>
+<div><div class="cap">Key chips</div><span class="kbd">⌘K</span> <span class="kbd">G</span> <span class="kbd">P</span> <span class="kbd">D</span></div></div></section>
+<section style="margin-top:16px"><div class="sec"><h2>Rows: hairline emphasis, action reveal</h2></div>
+<ul class="rows" style="max-width:720px"><li tabindex="0"><div class="main"><div class="ttl">Leave, 12 days from 8 December</div><div class="sub">Rashid Khan, Operations</div></div><div class="row-act"><span class="kind">Leave</span><button class="btn btn-secondary sm reveal"><span class="lab">Decide</span><span class="kbd">D</span></button></div></li>
+<li tabindex="0"><div class="main"><div class="ttl">Salary change, from 1 January</div><div class="sub">Hanan Al Qasimi, Finance</div></div><div class="row-act"><span class="kind">Pay</span><button class="btn btn-secondary sm reveal"><span class="lab">Decide</span><span class="kbd">D</span></button></div></li>
+<li tabindex="0"><div class="main"><div class="ttl">Offer letter, grade 7</div><div class="sub">Daniel Okafor, Engineering</div></div><div class="row-act"><span class="kind">Offer</span><button class="btn btn-secondary sm reveal"><span class="lab">Decide</span><span class="kbd">D</span></button></div></li></ul></section>
+<section style="margin-top:32px"><div class="sec"><h2>Number roll, shell and overlays</h2></div>
+<div class="sheet2" style="padding-block:20px"><div class="stack"><div class="fig"><span class="cur">AED</span><span class="amt roll" id="demo-fig" data-v="933,730.94">933,730<span class="dec">.94</span></span></div><div class="hstack"><button class="btn btn-secondary sm" id="r1"><span class="lab">Show file figure</span></button><button class="btn btn-secondary sm" id="r2"><span class="lab">Show net pay</span></button></div><p class="label">Digits roll in place, 240 ms, 18 ms apart. Masked: the width holds, nothing rolls.</p></div>
+<div class="stack"><div class="hstack"><button class="btn btn-secondary sm" id="o1"><span class="lab">Command surface</span><span class="kbd">⌘K</span></button><button class="btn btn-secondary sm" data-drawer="why"><span class="lab">Drawer</span></button><button class="btn btn-secondary sm" id="o3"><span class="lab">Section index</span></button><button class="btn btn-secondary sm" id="o4"><span class="lab">Fold the rail</span></button></div><p class="label">Command surface: results stagger 20 ms. Index sheet: groups stagger 20 ms. Drawer: 240 ms slide. Rail fold: 200 ms.</p></div></div></section>
+<section style="margin-top:32px"><div class="sec"><h2>Motion tokens</h2></div>
+<table class="tbl" style="margin-top:8px"><thead><tr><th>Moment</th><th>What moves</th><th>Time</th><th>Reduced motion</th></tr></thead><tbody>
+<tr><td>Button hover</td><td>Lift 1px, ink shift, arrow 3px</td><td>120 ms</td><td>Colour shift only</td></tr>
+<tr><td>Button press</td><td>Settle down 1px, scale .992</td><td>80 ms</td><td>Colour shift only</td></tr>
+<tr><td>Working</td><td>Label swaps, thin line sweeps</td><td>80 + 120 ms, loop</td><td>Word shows, static 40% line</td></tr>
+<tr><td>Success</td><td>Tick draws, label settles</td><td>200 ms</td><td>Tick and word appear</td></tr>
+<tr><td>Row hover</td><td>Tone, hairline, action reveal</td><td>120 ms</td><td>Instant</td></tr>
+<tr><td>Tab open and close</td><td>Width grows, rule draws</td><td>200 ms</td><td>Instant</td></tr>
+<tr><td>Rail fold</td><td>Width, labels fade</td><td>200 ms</td><td>Instant</td></tr>
+<tr><td>Drawer</td><td>Slides from the edge</td><td>240 ms</td><td>Appears</td></tr>
+<tr><td>Command surface</td><td>Fade and rise 8px, rows stagger</td><td>200 ms, 20 ms apart</td><td>Appears at once</td></tr>
+<tr><td>Hero figure change</td><td>Digits roll</td><td>240 ms</td><td>Figure replaces</td></tr>
+<tr><td>Route change</td><td>Cross-fade, thin top line</td><td>90 out, 160 in</td><td>Instant</td></tr>
+<tr><td>Skeleton</td><td>Soft pulse, layout-true</td><td>1.2 s loop</td><td>Static tone</td></tr></tbody></table></section>
+</main>
+<script src="shell.js"></script>
+<script>
+document.querySelectorAll('.chart .ln').forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.setProperty('--len', L); p.classList.add('draw'); });
+
+document.querySelectorAll('.switch[role=switch]').forEach(function (s) { s.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); s.click(); } }); });
+document.getElementById('rm').addEventListener('click', function () { var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', on); Motion.setMotion(on); });
+var dn = document.getElementById('dng'); dn.addEventListener('click', function () { if (!dn.classList.contains('armed')) { dn.classList.add('armed'); dn.firstChild.textContent = 'Click again to cancel the run'; setTimeout(function () { dn.classList.remove('armed'); dn.firstChild.textContent = 'Cancel this pay run'; }, 3000); } });
+document.getElementById('r1').addEventListener('click', function () { Motion.roll(document.getElementById('demo-fig'), '908,430.94'); });
+document.getElementById('r2').addEventListener('click', function () { Motion.roll(document.getElementById('demo-fig'), '933,730.94'); });
+document.getElementById('o1').addEventListener('click', function () { MFCmd.open('overtime'); });
+document.getElementById('o3').addEventListener('click', function () { MFIndex.open('people'); });
+document.getElementById('o4').addEventListener('click', function () { document.getElementById('foldbtn').click(); });
+document.getElementById('sw1').addEventListener('click', function () { var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', on); Motion.setHide(on); document.getElementById('hidesw').setAttribute('aria-checked', on); });
+document.addEventListener('mf-motion', function () {});
+
+</script>
+</body>
+</html>
