@@ -134,6 +134,10 @@ const ADDED = {
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc", ...ENTITY_AREAS,
+    // CRM and sales (24dk).
+    "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+    "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+    "crm.reports", "setup.crm-templates",
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -185,7 +189,7 @@ const ADDED = {
     "bankchan", "taxreturns", "einvoice",
     "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
-    "assist", "review360"],
+    "assist", "review360", "crm"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -313,6 +317,15 @@ const ADDED = {
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export"],
+    "crm-template-set", "crm-template-edit", "crm-template-add",
+    "crm-company-save", "crm-contact-save", "crm-lead-save",
+    "crm-lead-state", "crm-lead-convert", "crm-opp-save", "crm-opp-move",
+    "crm-activity-add", "crm-activity-done", "crm-activity-reopen",
+    "crm-attach", "crm-detach", "crm-note", "crm-quote-save",
+    "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
+    "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
+    "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
+    "crm-renewal-close"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -348,8 +361,8 @@ const ADDED = {
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
-    "rbuilder"],
-  slices: 54,
+    "rbuilder", "crm"],
+  slices: 55,
 };
 
 /**
@@ -496,7 +509,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "devices", "gexport", "hrflags",
+        "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
         "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "sales", "schedule",
@@ -505,7 +518,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets", "crm",
         "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",

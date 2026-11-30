@@ -90,5 +90,15 @@
   "#/intel/pulse",
   "#/intel/knowledge",
   "#/intel/report"
+ ],
+ "sales_manager": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "sales_rep": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
  ]
 }

@@ -97,5 +97,17 @@
   "#/people/team/grades",
   "#/people/team/org/emp-017",
   "#/me/policies"
+ ],
+ "sales_manager": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "sales_rep": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
  ]
 }

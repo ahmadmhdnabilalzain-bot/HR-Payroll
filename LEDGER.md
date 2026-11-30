@@ -6228,3 +6228,19 @@ ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
 masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
 headline figures unchanged. Details and the list of registrations to remove:
 docs/verification/reports-builder-2026-11-30.md.
+
+### 24dp. Built: CRM and sales (task 16, 30 Nov 2026)
+- Module `crm` is built on branch claude/build-crm-sales: contract
+  schemas and four templates as data (generic, trading, bank-products,
+  insurance-renewal), engine maths (`@payroll/engine/crm`), 43 API routes
+  with migration 951, and the web screens (leads, contacts, companies,
+  pipeline board and list, opportunities, activities, quotations with
+  sign-off by amount and PDF, renewals, nudges over the Demo channel,
+  reports with PDFs, Setup 'CRM templates'). ON in the master (24dm).
+- Industry is data: a fifth template added as pure data runs a lead end to
+  end (test). Ports to sales and stock have a fallback and are tested on
+  and off. Finance never imports CRM (boundary test). The list of
+  registrations outside the module's folders is in docs/verification/
+  crm-sales-2026-11-30.md for the removal kit.
+- CRM and sales invoicing are one sold group (24dm note): the sales port
+  fallback keeps CRM working until the sales module is wired at merge.

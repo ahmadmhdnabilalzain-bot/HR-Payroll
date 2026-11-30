@@ -44,5 +44,11 @@
  ],
  "auditor_readonly": [
   "#/me/ask"
+ ],
+ "sales_manager": [
+  "#/me/ask"
+ ],
+ "sales_rep": [
+  "#/me/ask"
  ]
 }

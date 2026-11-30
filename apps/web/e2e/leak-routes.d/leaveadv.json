@@ -37,5 +37,11 @@
  ],
  "auditor_readonly": [
   "#/leaveadv"
+ ],
+ "sales_manager": [
+  "#/leaveadv"
+ ],
+ "sales_rep": [
+  "#/leaveadv"
  ]
 }

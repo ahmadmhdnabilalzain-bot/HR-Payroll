@@ -22,7 +22,7 @@ describe("boundaries", () => {
   });
 
   it("no-other-workspace-imports", () => {
-    const ok = new RegExp("^@payroll/(engine|wps|contract|" +
+    const ok = new RegExp("^@payroll/(engine(/crm)?|wps|contract|" +
       "demo-data(/[a-z0-9-]+)?|tenant|time-client/(clock|agent)|" +
       // The attendance device adapters (pure, src/devices only).
       "time-client/devices)$");

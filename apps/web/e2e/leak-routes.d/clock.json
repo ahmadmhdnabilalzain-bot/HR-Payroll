@@ -50,5 +50,13 @@
  "auditor_readonly": [
   "#/me/clock",
   "#/me/attendance"
+ ],
+ "sales_manager": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "sales_rep": [
+  "#/me/clock",
+  "#/me/attendance"
  ]
 }

@@ -1,5 +1,6 @@
 import { BI_EXAMPLES } from "./examples-bi";
 import { CHANNEL_EXAMPLES } from "./examples-channels";
+import { CRM_EXAMPLES } from "./examples-crm";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
@@ -37,4 +38,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...DEVICE_EXAMPLES,
   ...MONITOR_EXAMPLES,
   ...BI_EXAMPLES,
+  ...CRM_EXAMPLES,
 };

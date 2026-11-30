@@ -57,5 +57,13 @@
  "auditor_readonly": [
   "#/people/esign/link",
   "#/me/sign"
+ ],
+ "sales_manager": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "sales_rep": [
+  "#/people/esign/link",
+  "#/me/sign"
  ]
 }

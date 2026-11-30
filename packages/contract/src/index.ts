@@ -84,3 +84,6 @@ export type { RouteRole } from "./route-def";
 export * from "./registry";
 export * from "./openapi";
 export * from "./examples";
+export * from "./crm";
+export * from "./crm-templates";
+export * from "./crm-api";

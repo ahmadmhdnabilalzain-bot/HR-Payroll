@@ -75,5 +75,19 @@
   "#/me/leave",
   "#/me/profile",
   "#/me/requests"
+ ],
+ "sales_manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "sales_rep": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
  ]
 }

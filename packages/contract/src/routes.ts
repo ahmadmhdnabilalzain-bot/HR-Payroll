@@ -2,6 +2,7 @@ import type { RouteDef } from "./route-def";
 import { BI_ROUTES } from "./routes-bi";
 import { ACCOUNT_ROUTES } from "./routes-account";
 import { CHANNEL_ROUTES } from "./routes-channels";
+import { CRM_ROUTES } from "./routes-crm";
 import { DOCUMENT_ROUTES } from "./routes-documents";
 import { EXPENSE_ROUTES } from "./routes-expenses";
 import { HR_ROUTES } from "./routes-hr";
@@ -23,6 +24,7 @@ export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
 export { HEALTH_PROBES, MONITOR_ROUTES } from "./routes-monitor";
 export { BI_ROUTES };
+export { CRM_ROUTES };
 export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES, MONTH_END_ROUTES,
   PAYABLES_ROUTES, PAYMENT_ROUTES, PAY_CHAIN_ROUTES, PAY_FIX_ROUTES,
   PAY_RECORD_ROUTES, TENANT_ROUTES };
@@ -58,6 +60,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   TENANT_ROUTES,
   MONITOR_ROUTES,
   BI_ROUTES,
+  CRM_ROUTES,
   CHANNEL_ROUTES,
 ];
 
