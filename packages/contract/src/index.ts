@@ -80,3 +80,5 @@ export { ALL_ROLES, DECIDERS, OWNER, PAYROLL } from "./route-def";
 export * from "./registry";
 export * from "./openapi";
 export * from "./examples";
+export * from "./crm";
+export * from "./crm-templates";
