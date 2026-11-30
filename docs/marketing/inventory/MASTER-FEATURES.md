@@ -10,10 +10,10 @@ Internal working document. Not for customers: it names competitors and open ques
 
 | Status | Rows |
 |---|---|
-| BUILT-DEMO | 242 |
+| BUILT-DEMO | 249 |
 | BUILT-WIRED | 22 |
 | AT HANDOVER | 21 |
-| COMMITTED FOR HANDOVER | 87 |
+| COMMITTED FOR HANDOVER | 80 |
 | COMING LATER | 3 |
 | EXCLUDED | 5 |
 | CERTIFICATION LATER | 1 |
@@ -26,22 +26,22 @@ Internal working document. Not for customers: it names competitors and open ques
 
 | Module | Demo | Wired | At handover | Committed | Later | Excluded | Cert. | Open | Total |
 |---|---|---|---|---|---|---|---|---|---|
-| People and records | 21 | 1 | 1 | 5 | 0 | 0 | 0 | 0 | 28 |
+| People and records | 22 | 1 | 1 | 4 | 0 | 0 | 0 | 0 | 28 |
 | Organisation | 9 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 10 |
 | Documents and letters | 20 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 22 |
-| Joining and leaving | 17 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 22 |
+| Joining and leaving | 19 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 22 |
 | Leave and time | 14 | 1 | 3 | 3 | 0 | 0 | 0 | 0 | 21 |
 | Attendance and shifts | 17 | 1 | 2 | 6 | 0 | 0 | 0 | 0 | 26 |
-| Payroll | 27 | 6 | 3 | 12 | 0 | 0 | 0 | 1 | 49 |
+| Payroll | 29 | 6 | 3 | 10 | 0 | 0 | 0 | 1 | 49 |
 | Salary file and payments | 6 | 3 | 1 | 3 | 0 | 0 | 0 | 1 | 14 |
 | Expenses and benefits | 8 | 1 | 2 | 3 | 0 | 3 | 0 | 0 | 17 |
 | Hiring | 9 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 13 |
 | Performance, learning and engagement | 17 | 0 | 0 | 7 | 0 | 0 | 0 | 1 | 25 |
 | Communication and tasks | 10 | 0 | 0 | 2 | 0 | 1 | 0 | 1 | 14 |
 | Assets and IT | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 9 |
-| Reports and dashboards | 16 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 21 |
-| UAE workforce | 7 | 3 | 1 | 5 | 0 | 0 | 0 | 1 | 17 |
-| Accounting and finance | 4 | 3 | 0 | 18 | 0 | 0 | 0 | 0 | 25 |
+| Reports and dashboards | 17 | 1 | 0 | 3 | 0 | 0 | 0 | 0 | 21 |
+| UAE workforce | 8 | 3 | 1 | 4 | 0 | 0 | 0 | 1 | 17 |
+| Accounting and finance | 5 | 3 | 0 | 17 | 0 | 0 | 0 | 0 | 25 |
 | Security, access and audit | 13 | 0 | 3 | 4 | 0 | 0 | 0 | 1 | 21 |
 | Workspace, language and display | 13 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
 | Platform: mobile, API, integrations, monitoring | 5 | 0 | 2 | 7 | 3 | 1 | 1 | 2 | 21 |
@@ -160,7 +160,7 @@ Also all three 'not documented', but only promised so far: Suspension (PEO-025);
 | PEO-024 | Data import | Loads employee data from a file, with rollback and opening balances from a previous payroll. | COMMITTED FOR HANDOVER | apps/web/src/setup/migration | Catalogue H-CH-03; GAP CH-03; plan 17 T3; gap table CH-03; catalogue 'Available at handover' | documented | documented | documented | The demonstration only checks a sample file; the load, rollback and opening balances are the build. |
 | PEO-025 | Suspension | Suspension as a recorded state in the employee lifecycle. | COMMITTED FOR HANDOVER | none found | Catalogue H-CH-08; held-until-built CH-08; comparison sheet row 'suspend'; catalogue 'Available at handover' | not documented in the pages we read | not documented in the pages we read | not documented in the pages we read | The warnings screen states suspension is not built. No code found on this branch. |
 | PEO-026 | New hire appears everywhere after sign-off | One approval puts the joiner in People, the org chart, pickers, headcount and the next pay run. | BUILT-DEMO | apps/web/src/people; apps/web/src/hrflags | LEDGER 24ao; inventory B | not mapped (not searched) | not mapped (not searched) | not mapped (not searched) | Demonstration state; the same sign-off on the server is the hiring route. |
-| PEO-027 | Import of past salary history; SWIFT code on bank records | Bring history in and hold the SWIFT code. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24da row 37; Zoho Z03 | not documented in the pages we read | not documented in the pages we read | documented | Pay before joining exists (catalogue 4.11). |
+| PEO-027 | Import of past salary history; SWIFT code on bank records | Bring history in and hold the SWIFT code. | BUILT-DEMO | apps/web/src/payhist; packages/engine/src/bulk/revision-import.ts; packages/engine/src/bulk/swift.ts | LEDGER 24da row 37; Zoho Z03 | not documented in the pages we read | not documented in the pages we read | documented | Past revisions import with checks and undo; SWIFT form check on bank records. HR and GM only. |
 | PEO-028 | Employee categories including contingent staff | Contingent staff as a type. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24cv standing rule; GAP CH-07; gap table CH-07 | not documented in the pages we read | documented | not documented in the pages we read | Added under the 24cv standing rule from the gap table; it is not one of ledger rows 1 to 41. |
 
 ### Organisation (10)
@@ -229,8 +229,8 @@ Also all three 'not documented', but only promised so far: Suspension (PEO-025);
 | JOI-018 | Notice served from attendance | Days of notice served taken from the attendance record, with the shortfall against the notice period. | BUILT-WIRED | apps/web/src/exitdocs/served.ts; packages/api/src/exits | Catalogue N4; LEDGER 24cm, 24cn; comparison sheet row 'served' | not documented in the pages we read | not documented in the pages we read | not documented in the pages we read | Wired basis: noticeServed imported in web:exitdocs/served.ts; test engine/termination.test.ts. |
 | JOI-019 | Notice allowance taken from the settlement | A short-notice amount shows as a signed line, switchable per client and removable per case with a reason. | BUILT-DEMO | apps/web/src/exitdocs; packages/engine/src/termination.ts | LEDGER 24ck, 24cl | not mapped (not searched) | not mapped (not searched) | not mapped (not searched) | Notice default 40 days with a per-contract override (30 to 90). |
 | JOI-020 | Regulated-role exit rules | Non-objection, five-day resignation notice and a mandatory exit interview for bank and insurer roles. | AT HANDOVER | apps/web/src/regulated-roles | LEDGER 24o | not mapped (not searched) | not mapped (not searched) | not mapped (not searched) | A sector option; targets are not asserted for banks. |
-| JOI-021 | Bulk final settlement from an imported file | Settle several leavers from one file, with unpaid leave for gratuity. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24da row 26 | not documented in the pages we read | not documented in the pages we read | documented |  |
-| JOI-022 | Resettlement pay run for staff who left without full pay | A later run pays what a leaver was still owed. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24da row 27 | not documented in the pages we read | not documented in the pages we read | documented |  |
+| JOI-021 | Bulk final settlement from an imported file | Settle several leavers from one file, with unpaid leave for gratuity. | BUILT-DEMO | apps/web/src/bulkexit; packages/engine/src/bulk/settle-import.ts | LEDGER 24da row 26 | not documented in the pages we read | not documented in the pages we read | documented | Paste or file, row-level checks, explained preview, booked as a batch. Unpaid leave counted by the existing pack value. |
+| JOI-022 | Resettlement pay run for staff who left without full pay | A later run pays what a leaver was still owed. | BUILT-DEMO | apps/web/src/bulkexit; packages/engine/src/bulk/resettle.ts | LEDGER 24da row 27 | not documented in the pages we read | not documented in the pages we read | documented | Resettlement run for balances due, GM sign-off, HR records paid. No ledger journal yet. |
 
 ### Leave and time (21)
 
