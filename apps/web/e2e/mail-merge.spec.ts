@@ -93,7 +93,8 @@ test("bulk: letters for chosen people, one batch, reasons for failures",
     await asRole(page, "HR manager");
     await go(page, "#/mailmerge/t/new");
     await page.getByLabel("Name").first().fill("Welcome note");
-    await page.getByRole("textbox", { name: "Letter text" }).fill("Dear {{first_name}}, " +
+    await page.getByRole("textbox", { name: "Letter text" })
+      .fill("Dear {{first_name}}, " +
       "welcome as {{job_title}}.");
     await page.getByRole("button", { name: "Save template" }).click();
     await expect(h1(page)).toHaveText("Template: Welcome note");
@@ -116,7 +117,8 @@ test("bulk: letters for chosen people, one batch, reasons for failures",
     // A template that needs a field some people lack.
     await go(page, "#/mailmerge/t/new");
     await page.getByLabel("Name").first().fill("Probation note");
-    await page.getByRole("textbox", { name: "Letter text" }).fill("Ends {{probation_end}}.");
+    await page.getByRole("textbox", { name: "Letter text" })
+      .fill("Ends {{probation_end}}.");
     await page.getByRole("button", { name: "Save template" }).click();
     await page.getByRole("link", { name: "Make letters" }).click();
     await page.getByRole("button", { name: "Select everyone shown" })
