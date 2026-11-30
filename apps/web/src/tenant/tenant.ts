@@ -6,7 +6,6 @@ import {
   type Words,
   type WpsState,
 } from "@payroll/tenant";
-import { withDemoModules } from "./demoModules";
 import { activateFor } from "./workforce";
 
 /**
@@ -33,7 +32,7 @@ function resolveFromUrl(): TenantConfig {
   if (pack === undefined) throw new Error("no default tenant pack");
   const r = resolvePack(pack);
   if (!r.ok) throw new Error("tenant pack: " + JSON.stringify(r.problems));
-  return withDemoModules(r.config, search);
+  return r.config;
 }
 
 export function tenantConfig(): TenantConfig {
