@@ -95,10 +95,13 @@ const ADDED = {
     "engage.surveys", "engage.builder", "engage.wall",
     "me.engage-surveys", "me.engage-give",
     // Scheduled reports.
-    "schedule.list", "schedule.log"],
+    "schedule.list", "schedule.log",
+    // The Assistant, its rules and the receipt scanner.
+    "assist.me", "assist.reports", "assist.rules-me", "assist.rules",
+    "assist.scan", "assist.scan-requests"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "learning", "engage", "schedule"],
+    "warnings", "exitdoc", "learning", "engage", "schedule", "assist"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -151,7 +154,9 @@ const ADDED = {
     "engage-unhide",
     // Scheduled reports.
     "sched-add", "sched-pause", "sched-resume", "sched-delete",
-    "sched-run"],
+    "sched-run",
+    // The Assistant's log of questions asked and receipts read.
+    "assist-log"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -164,8 +169,9 @@ const ADDED = {
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "learnLog", "nextLearn", "engage",
-    "schedAdded", "schedMarks", "schedRuns", "schedSeq"],
-  slices: 19,
+    "schedAdded", "schedMarks", "schedRuns", "schedSeq",
+    "assistLog", "nextAssist"],
+  slices: 20,
 };
 
 /**
