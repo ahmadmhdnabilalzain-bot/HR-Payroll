@@ -1,10 +1,12 @@
 ## #/
 +
++AED 1,635.77
 +AED 5,787.10
 , HR manager
 /
 1 person is out, 0 on leave
 1 person, payment account
+1,635.77
 12 within 60 days
 19,669.06
 2 bank details are missing. Pay is held until they are fixed.
@@ -114,6 +116,7 @@ October pay run
 October: prepared, not paid yet
 Open
 Operations
+Other changes
 Overtime above the daily limit
 Paid
 Pay
@@ -1564,6 +1567,7 @@ The auditor sees nothing until access is active.
 ⌘K
 ## #/people/growth/appraisals/cyc-2026-q4/overview
 , HR manager
+/
 0
 10 Nov 2026
 13 Nov 2026
@@ -1640,6 +1644,7 @@ Who is late
 [aria-label] Hide amounts
 [aria-label] Late
 [aria-label] Loading
+[aria-label] Location
 [aria-label] Manager reviews in: 16 of 16
 [aria-label] Messages
 [aria-label] MubinFlow
@@ -1678,6 +1683,7 @@ today, 27 Oct 2026
 ⌘K
 ## #/people/growth/appraisals/cyc-2026-q4/outcomes
 , HR manager
+/
 0
 16 of 16
 16 of 16 self reviews in, 16 manager reviews sent to calibration.
@@ -1794,6 +1800,7 @@ The guideline gives 3 steps at 5, up to the top of the grade's band.
 [aria-label] Grade progression
 [aria-label] Hide amounts
 [aria-label] Loading
+[aria-label] Location
 [aria-label] Make a task for sign-off: Aisha Al Marri, Grade progression
 [aria-label] Make a task for sign-off: Aisha Al Marri, Pay review
 [aria-label] Make a task for sign-off: Arjun Menon, Grade progression
@@ -1851,6 +1858,7 @@ The guideline gives 3 steps at 5, up to the top of the grade's band.
 ⌘K
 ## #/people/growth/appraisals/cyc-2026-q4/reports
 , HR manager
+/
 0
 1 Needs improvement 1 6% 5%
 16 of 16
@@ -1935,6 +1943,7 @@ Step Done Of Share
 [aria-label] Excel: Rating distribution, Branches and operations review, Q4 2026
 [aria-label] Hide amounts
 [aria-label] Loading
+[aria-label] Location
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Next
@@ -2127,6 +2136,7 @@ MubinFlow demo: fictional data
 My time card
 No proof is awaited.
 Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
+Nothing here
 Nothing recorded yet.
 Off
 Open
@@ -2474,6 +2484,7 @@ Month-end close
 MubinFlow demo: fictional data
 No accountant
 Not set
+Nothing here
 Nothing is shared yet. Share a closed period, a journal or a report.
 Open comments
 Operations
@@ -2582,6 +2593,7 @@ My learning
 My notifications
 My surveys
 No air ticket entitlement is set for this person.
+Nothing here
 Open
 Operations
 Paste a request
@@ -2812,6 +2824,7 @@ Letter batches
 Letter library
 Letters
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for you.
 Open
 Operations
@@ -2928,7 +2941,6 @@ Mid-month salary change
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
-No version saved yet.
 Noora Al Shamsi
 Omar Farouk
 On. When switched off no page shows a figure.
@@ -2968,6 +2980,7 @@ Spouse
 Switch the air ticket allowance on
 Switch the allowance on, set the company default for each grade and give one person their own terms. A saved version is never edited: a change is a new version.
 Use this where a contract differs from the default.
+Version not saved yet.
 Vikram Rao
 WPS route
 Who is covered
@@ -3507,6 +3520,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 Net book value
+Open
 Operations
 Pay
 Payroll forecast
@@ -3641,6 +3655,8 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No change yet.
+Nothing here
+Open
 Operations
 Pay
 Payroll forecast
@@ -3771,8 +3787,10 @@ Month-end close
 MubinFlow demo: fictional data
 No run yet.
 Not run
+Nothing here
 October 2026
 One journal a month: debit 6130 Depreciation, credit each category's accumulated depreciation. Months run in order, each once. A second person signs the run off before it posts.
+Open
 Operations
 Pay
 Payroll forecast
@@ -3956,6 +3974,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No asset has been disposed of.
+Nothing here
 Operations
 Pay
 Payroll forecast
@@ -4049,9 +4068,9 @@ All reports
 Analysis builder
 Anomaly checks
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
-Ask
 Ask for reports
 Ask in your own words, or pick a question. Each answer names the rule it followed and the records it read.
+Ask question
 Ask, search or run a command
 Assistant
 Assistant rules
@@ -4446,6 +4465,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 Off-cycle
+Open
 Open the Pay step
 Operations
 Other payments
@@ -4578,6 +4598,7 @@ No bank is connected, and none is assumed. A live feed refuses until a connectio
 Not connected
 Not read yet
 Nothing has been read yet.
+Nothing here
 Nothing real is contacted. The lines are fictional ones for the Payroll account, Zarqan Demo Bank, made the same way every time.
 Open
 Open bank reconciliation
@@ -4929,7 +4950,7 @@ Inbox
 Make draft record
 MubinFlow demo: fictional data
 No draft records yet.
-No tax rate is set up for this company, so no tax is added.
+Nothing here
 October 2026
 One record for each project and month, built from signed-off billable hours. Handing a record to finance marks it and writes the audit line; it posts nothing and raises no invoice.
 Open
@@ -4946,6 +4967,7 @@ Setup
 Signed in as
 Skip to the page
 Systems migration support
+This company has no tax rate set up, so no tax is added.
 Treasury process map
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -5292,6 +5314,7 @@ Month-end close
 MubinFlow demo: fictional data
 New recurring journal
 No recurring journal yet.
+Nothing here
 Nothing is due.
 Open
 Operations
@@ -5414,6 +5437,7 @@ Journals
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Or paste the file text
 Pay
@@ -5597,6 +5621,7 @@ Net in USD
 New foreign-currency bill
 No foreign-currency bill has been entered.
 No payment has been recorded on a foreign bill.
+Nothing here
 Open
 Operations
 PHP
@@ -5759,6 +5784,7 @@ No journal without lines
 No number used twice
 No run recorded yet.
 Not run yet in this session.
+Nothing here
 Nothing to report: the books agree with themselves.
 Numbers run without a gap
 Off
@@ -5902,6 +5928,7 @@ Journals
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -6258,6 +6285,8 @@ Month-end close
 MubinFlow demo: fictional data
 No budget waits for your sign-off.
 No reason waits for your sign-off.
+Nothing here
+Open
 Operations
 Overview
 Pay
@@ -6564,10 +6593,11 @@ My calendar
 Nimal Perera
 No Out of office entry to change yet: sync first.
 No sync has run yet.
-No version saved yet: calendar sync is off.
 Noora Al Shamsi
 Not connected for anyone yet.
 Not connected: needs the client's own app registration
+Not saved yet: calendar sync is off.
+Nothing here
 Omar Farouk
 Open
 Operations
@@ -6686,6 +6716,7 @@ My notifications
 My surveys
 No booked leave in the calendar yet.
 No busy time has come in yet.
+Nothing here
 Open
 Operations
 Paste a request
@@ -6902,6 +6933,7 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
 Noora Al Shamsi
+Nothing here
 Nothing waits for your sign-off.
 Omar Farouk
 Open
@@ -7241,6 +7273,7 @@ Leads, the pipeline, quotations and renewals for your desk. Template in force: B
 Move the opportunity along the stages. A stage can ask for the client's own checklist files before it opens.
 MubinFlow demo: fictional data
 Never your own: another person signs those.
+Open
 Open pipeline
 Operations
 Overview
@@ -7360,6 +7393,7 @@ New 1
 New Lead
 Noor Dental Clinic LLC
 Omar Farouk
+Open
 Operations
 Overview
 Owner
@@ -7483,6 +7517,7 @@ Noor Dental Clinic LLC
 Office manager · Falcon Crest Contracting LLC
 Omar Farouk
 Omar Haddad
+Open
 Operations
 Operations manager · Dune Logistics FZ-LLC
 Overview
@@ -7658,6 +7693,7 @@ MubinFlow demo: fictional data
 New
 Noor Dental: practice card
 Noor Dental: savings deposit
+Open
 Open value
 Operations
 Overview
@@ -7900,6 +7936,7 @@ Noor Dental Clinic LLC · Valid until 25 November 2026
 Noor Dental Clinic LLC · Valid until 30 November 2025
 Noor Dental: practice card
 Noor Dental: savings deposit
+Open
 Operations
 Overview
 Pay
@@ -8122,8 +8159,10 @@ Marsa Fresh Foods LLC
 MubinFlow demo: fictional data
 Next nudge
 No message has been logged yet.
+Nothing here
 Nudge due
 Nudges so far
+Open
 Operations
 Pay
 People
@@ -8209,6 +8248,7 @@ Inbox
 Leads
 MubinFlow demo: fictional data
 Of what we closed, how much did we win?
+Open
 Operations
 Pay
 People
@@ -8397,6 +8437,7 @@ New
 New, 10%
 No record is waiting for a stage.
 No stage
+Nothing here
 Nudge quotes that have no answer
 Number
 Offer types: Account, Card, Loan, Savings
@@ -8605,6 +8646,7 @@ Import settings
 Inbox
 MubinFlow demo: fictional data
 No batch has been committed yet.
+Nothing here
 Open
 Opening balances file
 Operations
@@ -8721,7 +8763,6 @@ Night
 Night ends
 Night extra (added, in percent)
 Night starts
-No version saved yet: the starting values are shown.
 Nothing
 Only the minutes a person clocked as a break.
 Open
@@ -8771,6 +8812,7 @@ Type a day's clock times and see how the policy treats it. Nothing is saved.
 Under the minimum is an absence; up to the length is a half day; above it and under the standard day is below the standard.
 Unpaid break (minutes)
 Using the values in the form above, saved or not.
+Version not saved yet: the starting values are shown.
 What is taken off for breaks
 Worked
 Worked 540 min.
@@ -9044,7 +9086,8 @@ Net pay before this deduction
 Net pay of these people, today
 Net pay of these people, under the policy
 No one has this kind of deduction in the October 2026 run.
-No version saved yet: every deduction keeps its current basis.
+Not saved yet: every deduction keeps its current basis.
+Nothing here
 Open
 Operations
 Other deductions
@@ -12888,6 +12931,7 @@ MubinFlow demo: fictional data
 My tasks
 My week
 No minutes saved yet
+Nothing here
 Open
 Operations
 Pay
@@ -13010,7 +13054,7 @@ Missing now
 MubinFlow demo: fictional data
 No reminder sent yet.
 No requirement is waived.
-No rules yet, so nothing is flagged. Define the rules, or start from the suggested list and edit it.
+Nothing here
 Nothing is missing for this filter.
 Open
 Operations
@@ -13021,6 +13065,7 @@ Reminder log
 Reports
 Retail and branches
 Rules
+Rules are not defined yet, so nothing is flagged. Define them, or start from the suggested list and edit it.
 Search people and actions
 Setup
 Signed in as
@@ -14030,6 +14075,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 Nothing has been exported yet.
+Nothing here
 Of the exact file you download. The same invoices on the same day always give the same file and the same checksum.
 Only invoices that pass every check
 Open
@@ -14071,8 +14117,8 @@ This product's own neutral layout, version 1.0. It is not the layout of any auth
 Trial balance
 Use the checksum above
 VAT return
-Verify
 Verify a file
+Verify the file
 What was exported
 Which invoices
 [aria-label] 29 waiting
@@ -14243,7 +14289,7 @@ Opens on
 Operations
 Pay
 People
-Publish
+Publish survey
 Questions
 Recognition wall
 Reports
@@ -14758,7 +14804,7 @@ Limits
 Limits for each category and grade, and the amount above which a receipt is needed. A saved policy is a new version; older versions stay on the list.
 Mid-month salary change
 MubinFlow demo: fictional data
-No version saved yet. No limits are set.
+Not saved yet. No limits are set.
 On, with no limits set until you add some. While off, nothing is checked.
 Open
 Operations
@@ -14841,6 +14887,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No claim breaks the policy.
+Nothing here
 Open
 Operations
 Pay
@@ -15240,6 +15287,7 @@ Download
 Download PDF
 Drag a PDF or a zip of PDFs here, paste one, or choose a file. I read it and fill in a draft. Nothing is sent until a person signs it off.
 Driver at the time
+Driver not on record
 Driver notified
 Drop a document
 Duplicate of the monitor invoice
@@ -15278,7 +15326,6 @@ My week
 NP
 New
 Nimal Perera
-No driver on record
 Not keeping a safe distance, Abu Dhabi 12 61794
 Operations
 PRO fee invoice: visa renewals
@@ -16113,13 +16160,13 @@ Hiring budget
 Hiring costs
 Hiring requests
 Home
+Hourly cost not set: interview time cannot be costed yet.
 Hourly cost, AED
 Inbox
 Interview slots
 Interviews
 Job postings
 MubinFlow demo: fictional data
-No hourly cost set: interview time cannot be costed yet.
 Offers
 Open
 Open positions
@@ -16357,6 +16404,7 @@ Leave
 Month Cost of hire Hires Per hire
 MubinFlow demo: fictional data
 Nationality
+Nothing here
 Nothing to show yet: no cost has been recorded.
 OKR report
 Open
@@ -16374,6 +16422,7 @@ Show sample figures (not your records)
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 The hiring budget holds the first-year pay of each department's positions. Cost of hire is the one-off cost of finding the person. They are shown side by side, not subtracted.
 Workforce ESG report
 [aria-label] 29 waiting
@@ -16461,8 +16510,7 @@ Keep candidate data for this many months after a requisition closes
 Letter templates
 MubinFlow demo: fictional data
 No decision recorded yet.
-No retention period set: choose one
-No retention period set: choose one. Nothing is due while no period is set.
+Nothing here
 Open
 Operations
 PRO
@@ -16471,6 +16519,8 @@ Pay
 People
 Reports
 Request templates
+Retention period not set: choose one
+Retention period not set: choose one. Nothing is due while no period is set.
 Save the period
 Search people and actions
 Setup
@@ -17126,6 +17176,7 @@ MubinFlow demo: fictional data
 Needed columns: date, platform, posts, reach, engagements
 Needed columns: date, source, page, visits, unique_visitors
 Nothing has been imported or taken yet.
+Nothing here
 Open
 Operations
 Optional columns: device, country, campaign, conversions
@@ -17227,6 +17278,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -17312,6 +17364,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -17396,6 +17449,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -17479,6 +17533,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -17561,6 +17616,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 One period against the one before it, for the website and for social media.
 Open
 Operations
@@ -17644,6 +17700,7 @@ MubinFlow demo: fictional data
 My views
 No views are saved yet. Use Save this view on a page.
 Nobody has shared a view yet.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -17719,6 +17776,7 @@ Company-owned accounts only. These figures come from accounts the company owns. 
 Compare two periods
 Daily
 Data Source How often Last run Loaded through Next due Status Rows loaded Run
+Due now: none.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -17732,7 +17790,7 @@ Inbox
 MubinFlow demo: fictional data
 Never Nothing loaded - Schedule off 0 rows
 No schedule has been changed and nothing has been run yet.
-Nothing is due.
+Nothing here
 Off
 Open
 Operations
@@ -17849,6 +17907,7 @@ Name of the rule (up to 60 characters)
 No alert rules yet. Add one below, or add the example rules.
 No rule crossed in an earlier week.
 No rule is crossing in the last complete week.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -17952,6 +18011,7 @@ Inbox
 Manager
 MubinFlow demo: fictional data
 Nobody has changed anything yet. Every seat has its default.
+Nothing here
 Only the General manager can change this table. You can read it.
 Open
 Operations
@@ -18098,6 +18158,7 @@ Manager: nothing in Insights
 MubinFlow demo: fictional data
 Names, emails, phone numbers, IP addresses, cookie or device ids, handles, or any column about a private person. Only totals are kept.
 No account is connected.
+Nothing here
 Nothing to clear.
 Open
 Open Social media insights
@@ -21709,7 +21770,7 @@ Price jump flagged above (percent)
 Reports
 Rule change preview
 Salary file settings
-Save
+Save the setting
 Search people and actions
 Setup
 Share held (%)
@@ -23084,6 +23145,7 @@ Skip to the page
 Source of the factor
 Status
 Statutory reference
+Succession report
 UAE nationals
 UAE nationals 14 (46.7%)
 Women 16
@@ -24117,6 +24179,7 @@ My surveys
 News
 News addressed to you, newest and pinned first.
 No news is addressed to you now.
+Nothing here
 Open
 Operations
 Pages
@@ -24214,6 +24277,7 @@ My surveys
 New page
 News
 No page is addressed to you yet.
+Nothing here
 Open
 Operations
 Pages
@@ -24526,6 +24590,7 @@ New news item
 News
 News and pages
 No news written yet.
+Nothing here
 Open
 Operations
 Org chart
@@ -25702,7 +25767,6 @@ Medical fitness test of a new hire: Not computed. Reason: no official day count 
 Monthly basic salary, AED
 MubinFlow demo: fictional data
 Nationality
-No number is shown for these, because the sources we read do not confirm one.
 Not a payslip deduction here. Who must pay is not confirmed.
 Notice and leave
 OKR report
@@ -25724,6 +25788,8 @@ Short of 85% by
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
+These show no number, because the sources we read do not confirm one.
 This company's salary route is set as outside the Wage Protection System in Setup. The test below is for reference only.
 Transferred (the {salaryFile}), AED
 Type a monthly basic salary to see the amount in the notice.
@@ -26442,6 +26508,7 @@ My learning
 My notifications
 My surveys
 New joiner path
+Nothing here
 Nothing is waiting for your manager or HR.
 Open
 Operations
@@ -26670,6 +26737,7 @@ Signed in as
 Skip to the page
 Spreadsheet skills 5 0 0 0 0 0%
 Statutory reference
+Succession report
 To confirm
 Vikram Rao
 Workforce ESG report
@@ -27902,6 +27970,7 @@ Library samples
 MubinFlow demo: fictional data
 New blank template
 No-objection letter
+Nothing here
 Offer
 Offer of employment
 Onboarding
@@ -28010,6 +28079,7 @@ Letter library
 Letters
 MubinFlow demo: fictional data
 No batch yet.
+Nothing here
 Open
 Operations
 Paper letters
@@ -28197,6 +28267,7 @@ My tasks
 My week
 One-to-one
 One-to-one: Arjun and Jose
+Open
 Operations
 Organised by Arjun Menon
 Organised by Fatima Al Ketbi (you)
@@ -28386,6 +28457,7 @@ Messaging channel
 MubinFlow demo: fictional data
 Named connectors
 Nobody has turned notices on yet. Each person does it on their own page, Message notices.
+Nothing here
 Notice types
 Open
 Open the delivery log
@@ -28396,7 +28468,7 @@ People
 Pick someone who turned notices on and a kind. The message is queued in the delivery log. Nothing is sent to anyone.
 Reports
 Salaries sent for payment
-Save
+Save notices
 Search people and actions
 Send a test notice
 Send payroll notices and a locked payslip link to a phone, only to people who turned it on for themselves.
@@ -28480,6 +28552,7 @@ MubinFlow demo: fictional data
 Named connectors
 No message has been sent.
 Nobody has started.
+Nothing here
 Open
 Operations
 Pay
@@ -28705,8 +28778,9 @@ New allowances a month, added, in dirhams
 New monthly basic, in dirhams
 Nimal Perera
 No salary change is dated inside this month.
-No version saved yet: a change is a flag only.
 Noora Al Shamsi
+Not saved yet: a change is a flag only.
+Nothing here
 Omar Farouk
 Once the General manager signs it off, the payslip of that month is worked out again: the days before the date at the old basic and allowances, the days from the date at the new.
 Open
@@ -30583,6 +30657,7 @@ Signed in as
 Skip to the page
 Sri Lanka
 Statutory reference
+Succession report
 Total
 United Arab Emirates
 United Kingdom
@@ -30791,6 +30866,7 @@ Shamma Al Zaabi Passport 28 October 2027 366 Later
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Tracked here: residence visas, labour cards, Emirates IDs, passports, medical cover and the company's licences with an end date on file. Contracts are not tracked yet. Days left are counted from the report date. ID numbers stay masked in this list and in the CSV.
 Vikram Rao Emirates ID 29 August 2028 672 Later
 Vikram Rao Labour card 20 May 2028 571 Later
@@ -31081,6 +31157,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Time off: Leave requests waiting Asked for and not yet decided. Decide them in Time, Leave requests. 2
 Week of 27 Oct 2026
 What changed
@@ -31467,6 +31544,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Worked out from the access data on these pages. Nothing here says a security standard is met.
 Workforce ESG report
 [aria-label] 29 waiting
@@ -32261,6 +32339,7 @@ Leave · Rafiq Hossain
 Leave: Leave request
 Microsoft Teams
 MubinFlow demo: fictional data
+Nothing here
 Nothing posted yet.
 Open
 Operations
@@ -32386,6 +32465,7 @@ MubinFlow demo: fictional data
 Named connectors
 No figures are written in this message.
 Nothing has been sent yet.
+Nothing here
 Off. Nothing is sent while this is off.
 Open
 Operations
@@ -32600,6 +32680,7 @@ My learning
 My notifications
 My surveys
 No mail has arrived.
+Nothing here
 Open
 Operations
 Paste a request
@@ -33845,6 +33926,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Workforce ESG report
 Year 2026
 [aria-label] 29 waiting
@@ -35205,6 +35287,7 @@ Leave liability
 Leave type
 MubinFlow demo: fictional data
 No part-day request yet.
+Nothing here
 Open
 Operations
 Part-day booking
@@ -35297,6 +35380,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for your sign off.
 Open
 Operations
@@ -35383,6 +35467,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits to be booked.
 Open
 Operations
@@ -35475,7 +35560,7 @@ If off, people can ask only for the first or the second half of a day.
 Inbox
 Mid-month salary change
 MubinFlow demo: fictional data
-No version saved yet. The company defaults apply.
+Not saved yet. The company defaults apply.
 Open
 Operations
 Part-day leave
@@ -35571,6 +35656,7 @@ FK
 Fatima Al Ketbi
 Fatima Al Ketbi Human resources Full-time (no hours set) Open
 Fold the rail
+Full-time week not set: previews cannot be worked out yet.
 Full-time week, hours
 Grace Wanjiru Human resources Full-time (no hours set) Open
 Hamdan Al Dhaheri Retail and branches Full-time (no hours set) Open
@@ -35598,7 +35684,6 @@ Mariam Al Suwaidi Retail and branches Full-time (no hours set) Open
 Moza Al Kaabi Retail and branches Full-time (no hours set) Open
 MubinFlow demo: fictional data
 Nimal Perera Operations Full-time (no hours set) Open
-No full-time week set: previews cannot be worked out yet.
 Noora Al Shamsi Retail and branches Full-time (no hours set) Open
 Offers
 Omar Farouk Corporate banking Full-time (no hours set) Open
@@ -35770,6 +35855,7 @@ Nimal Perera 28 January 2024 27 July 2024 6 No flag Explain 1 counted within the
 None recorded here yet.
 Noora Al Shamsi
 Note (needed for a different employer or separate company)
+Nothing here
 Offers
 Omar Farouk
 Open
@@ -36623,8 +36709,10 @@ MubinFlow demo: fictional data
 No note has been sent.
 No pay request waits for a decision.
 Notes sent to the General manager
+Nothing here
 Open
 Pay before joining
+Pay proposals
 Pay requests and pay lines that wait for the General manager: requests to sign off, bonus runs, and notes sent from the pay desk.
 Pay-structure sandbox
 Revisions
@@ -39545,6 +39633,7 @@ Hiring checks
 MubinFlow demo: fictional data
 No correction has been prepared for this run.
 No recall once a file exists
+Nothing here
 Off-cycle
 Once the salary file is issued the run is not recalled and the file is not edited. A change then is a correction: money owed to a person is a rectification payment, money owed back is a deduction carried into next month's run.
 Open
@@ -45269,6 +45358,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 With high severity 0
 With open incidents 1
 Workforce ESG report
@@ -48159,6 +48249,7 @@ Ask, search or run a command
 Ayesha Siddiqui
 Categories
 Category
+Category not set yet
 Category report
 Company grades
 Contingent: agency or contractor
@@ -48194,8 +48285,6 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 News and pages
 Nimal Perera
-No category yet
-No probation · 8 h a day · Not a shift worker
 Noora Al Shamsi
 Omar Farouk
 Open
@@ -48237,6 +48326,7 @@ Structure sandbox
 Terms and categories
 The terms and pay terms in force today, the category, and any change waiting for the General manager.
 Vikram Rao
+Without probation · 8 h a day · Not a shift worker
 Youssef Adel
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -48319,7 +48409,7 @@ MubinFlow demo: fictional data
 Nearest
 No cap set
 No day set
-No version saved yet: these are the starting values.
+Not saved yet: these are the starting values.
 One-off cap in AED (blank for none)
 Open
 Operations
@@ -48533,6 +48623,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Categories
+Category not set yet
 Category report
 Contingent
 Contingent: agency or contractor
@@ -48559,7 +48650,6 @@ Learning report
 Leave
 MubinFlow demo: fictional data
 Nationality
-No category yet
 OKR report
 Open
 Operations
@@ -48577,6 +48667,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Workforce ESG report
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -48652,6 +48743,7 @@ Inbox
 JPEG or PNG, from your own device.
 MubinFlow demo: fictional data
 No picture tried yet.
+Nothing here
 Open
 Operations
 Pay
@@ -49154,7 +49246,9 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No requisition yet. Raise one to start a purchase.
+Nothing here
 Off-cycle
+Open
 Operations
 Ordered
 Orders
@@ -49269,6 +49363,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No request for quotes yet.
+Nothing here
 Off-cycle
 Open
 Operations
@@ -49376,7 +49471,9 @@ Inbox
 MubinFlow demo: fictional data
 New order
 No purchase orders yet. Start one here, or from a signed-off requisition or an awarded quote.
+Nothing here
 Off-cycle
+Open
 Operations
 Orders
 Orders to suppliers: signed off by amount and cost centre, given to the supplier as a PDF on the letterhead, then received and matched to the supplier's bill.
@@ -49483,7 +49580,9 @@ Inbox
 MubinFlow demo: fictional data
 No goods have been received yet. Receipts appear here once they are recorded against an order.
 No signed-off or sent order is waiting for goods.
+Nothing here
 Off-cycle
+Open
 Operations
 Order
 Orders
@@ -49597,7 +49696,9 @@ Inbox
 MubinFlow demo: fictional data
 No order has goods waiting for a bill.
 No supplier's bill has been entered yet.
+Nothing here
 Off-cycle
+Open
 Operations
 Orders
 Orders with goods received and not billed
@@ -49722,6 +49823,7 @@ Inbox
 MubinFlow demo: fictional data
 No order is signed off or sent yet, so nothing is committed. Orders appear here once they are signed off. Figures with a dotted line open how they are worked out.
 No totals to show for these filters.
+Nothing here
 Off-cycle
 Open commitment
 Operations
@@ -49845,7 +49947,9 @@ Inbox
 MubinFlow demo: fictional data
 Name
 No supplier has an order yet. Suppliers appear here once an order is raised for them.
+Nothing here
 Off-cycle
+Open
 Operations
 Orders
 Other payments
@@ -49980,6 +50084,7 @@ Import
 Inbox
 MubinFlow demo: fictional data
 No limit
+Open
 Operations
 Orders
 Over-receipt limit (%)
@@ -50992,6 +51097,7 @@ How long do IT requests take, and is the stock enough?
 How many people are in each employee category today.
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
+How much do the proposals add to the monthly basics, and how does that sit against the pool?
 How much gratuity is the company carrying, by department?
 How the invoice data stands, and the e-invoicing dates with their sources.
 IT dashboard
@@ -51134,6 +51240,7 @@ Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
 Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+Which critical roles have no ready successor, and how strong is the bench for each?
 Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 Which department costs the most?
 Which documented rules does the Assistant follow?
@@ -51222,6 +51329,7 @@ Workforce ESG report
 [title] How many people are in each employee category today.
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
+[title] How much do the proposals add to the monthly basics, and how does that sit against the pool?
 [title] How much gratuity is the company carrying, by department?
 [title] How the invoice data stands, and the e-invoicing dates with their sources.
 [title] Is access, the connections and the audit chain in order?
@@ -51287,6 +51395,7 @@ Workforce ESG report
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
 [title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+[title] Which critical roles have no ready successor, and how strong is the bench for each?
 [title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 [title] Which department costs the most?
 [title] Which documented rules does the Assistant follow?
@@ -51368,9 +51477,9 @@ MubinFlow demo: fictional data
 Name
 Name of this view
 Nationality
-No filters: every row is used.
 No grouping (a plain list)
 No saved views yet. Save the report you built and it waits here.
+Nothing here
 Open
 Operations
 Overtime
@@ -51399,6 +51508,7 @@ Staff number Name Department Grade Nationality Joined on
 Status
 Statutory layouts
 Up
+Without filters, every row is used.
 ZB-0001 Khalid Al Nuaimi Executive office 10 AE 2018-04-19
 ZB-0002 Sara Haddad Executive office 3 JO 2014-03-20
 ZB-0003 Mariam Al Suwaidi Retail and branches 7 AE 2016-01-02
@@ -51562,7 +51672,7 @@ Link to BI tools
 MubinFlow demo: fictional data
 Name the client and tick at least one dataset.
 No token yet. Add one for each client.
-No vendor connector is claimed: any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
+Nothing here
 One token per client, and each token lists the datasets it may read. Any other dataset is refused.
 Open
 Operations
@@ -51591,6 +51701,7 @@ Statutory layouts
 Text that a spreadsheet would read as a formula is written with a leading apostrophe, so it stays text.
 The IT seat never reads pay, and its tokens are refused.
 Tokens
+Vendor connectors: none is claimed. Any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
 What the endpoint would return for your seat, from the demo's own data. The first 8 rows are shown.
 ZB-0004,Hamdan Al Dhaheri,Retail and branches,7,AE,2017-02-06,active
 ZB-0007,Ayesha Siddiqui,Retail and branches,2,PK,2025-10-08,active
@@ -51698,6 +51809,7 @@ Leave balances and liability register
 Monthly salary payments by bank
 MubinFlow demo: fictional data
 One row per person: number, name, nationality, department, grade, joining date.
+Open
 Operations
 Pay
 Pay equity
@@ -54048,6 +54160,7 @@ How long do IT requests take, and is the stock enough?
 How many people are in each employee category today.
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
+How much do the proposals add to the monthly basics, and how does that sit against the pool?
 How much gratuity is the company carrying, by department?
 How the invoice data stands, and the e-invoicing dates with their sources.
 IT dashboard
@@ -54189,6 +54302,7 @@ Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
 Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+Which critical roles have no ready successor, and how strong is the bench for each?
 Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 Which department costs the most?
 Which documented rules does the Assistant follow?
@@ -54277,6 +54391,7 @@ Workforce ESG report
 [title] How many people are in each employee category today.
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
+[title] How much do the proposals add to the monthly basics, and how does that sit against the pool?
 [title] How much gratuity is the company carrying, by department?
 [title] How the invoice data stands, and the e-invoicing dates with their sources.
 [title] Is access, the connections and the audit chain in order?
@@ -54342,6 +54457,7 @@ Workforce ESG report
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
 [title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+[title] Which critical roles have no ready successor, and how strong is the bench for each?
 [title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 [title] Which department costs the most?
 [title] Which documented rules does the Assistant follow?
@@ -54925,6 +55041,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Turnover this year
 Workforce ESG report
 [aria-label] 29 waiting
@@ -55027,6 +55144,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Workforce ESG report
 Youssef Adel Compliance 22½ – 2 – –
 [aria-label] 29 waiting
@@ -55627,7 +55745,7 @@ MubinFlow demo: fictional data
 No changes yet.
 Not recorded yet.
 Not stated
-Nothing here claims any provider's location or certification.
+Nothing here
 Nothing written.
 On the company's own server
 Open
@@ -55650,6 +55768,7 @@ Setup
 Signed in as
 Skip to the page
 The demonstration host is not for client data. Do not enter real company or staff records into it.
+This page claims no provider's location or certification.
 This records where the company says its data is kept. It does not move data and it is not a statement about any provider.
 What this setting does and does not do
 Where it runs
@@ -56042,6 +56161,7 @@ No placements yet.
 Noora Al Shamsi
 Not placed
 Not placed: 16
+Nothing here
 Omar Farouk
 Operations
 Outcomes
@@ -56308,6 +56428,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No run started from this page yet.
+Nothing here
 November 2026
 October 2026
 Off-cycle
@@ -56576,6 +56697,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No TRN given
+Open
 Operations
 Overview
 Pay
@@ -56709,6 +56831,7 @@ Journals
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -56852,6 +56975,7 @@ Journals
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Paid
@@ -56985,6 +57109,7 @@ Month-end close
 MubinFlow demo: fictional data
 Not yet on the statement
 On the statement
+Open
 Operations
 Overview
 Pay
@@ -57444,6 +57569,7 @@ Move on 5 minutes
 MubinFlow demo: fictional data
 No code has been asked for yet.
 Nothing has been changed yet.
+Nothing here
 Off
 Off: no screen asks for the step.
 Open
@@ -57455,7 +57581,7 @@ Permissions
 Reports
 Roles
 Salary change
-Save
+Save this limit
 Search people and actions
 Second step
 Sending a payment or a pay file
@@ -57677,8 +57803,9 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
 No pay is split. Choose a person above to pay part now.
-No version saved yet: one person sets a split.
 Noora Al Shamsi
+Not saved yet: one person sets a split.
+Nothing here
 Nothing is carried yet.
 Omar Farouk
 One person
@@ -62416,9 +62543,8 @@ Inbox
 Mid-month salary change
 MubinFlow demo: fictional data
 No change yet. The route is the company's starting setting.
-No salary file
-No salary file is made and its dates are not shown. Choose this only with written evidence kept with the company records.
 Not confirmed yet
+Nothing here
 Operations
 Part-day leave settings
 Pay
@@ -62427,11 +62553,13 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
 Reports
 Rule change preview
+Salary file not made
 Salary file required
 Salary file route
 Salary file settings
@@ -62440,6 +62568,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+The salary file is not made and its dates are not shown. Choose this only with written evidence kept with the company records.
 The salary file is still made, with a note that the route is not confirmed.
 WPS route
 Whether a monthly salary file is made for each pay run. Your company decides which route applies and keeps the evidence for it with the company records.
@@ -63362,6 +63491,7 @@ My schedule
 My shifts
 Next month
 No day in October 2026 is below a minimum.
+Nothing here
 October 2026
 Open
 Operations
@@ -63446,7 +63576,8 @@ Inbox
 Leave
 MubinFlow demo: fictional data
 No minimum yet.
-Nothing saved yet.
+Not saved yet.
+Nothing here
 Open
 Operations
 Pay
@@ -63572,6 +63703,7 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 Network cable, Cat6
+Open
 Operations
 Overview
 PAP-A4
@@ -63731,6 +63863,7 @@ Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Open
 Opening count
 Operations
 Out
@@ -63868,7 +64001,9 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 No reorder requests.
+Nothing here
 Nothing is low.
+Open
 Operations
 Overview
 Pay
@@ -64190,6 +64325,7 @@ Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -64330,6 +64466,8 @@ Movements
 Moving stock between places posts nothing to the books. Only units that never arrive are written off, once, when the receipt is booked.
 MubinFlow demo: fictional data
 No transfers to show.
+Nothing here
+Open
 Operations
 Overview
 Pay
@@ -64465,7 +64603,9 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 No reservations to show here.
+Nothing here
 Nothing is held at the moment.
+Open
 Operations
 Overview
 Pay
@@ -64596,6 +64736,8 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 No counts yet.
+Nothing here
+Open
 Operations
 Overview
 Pay
@@ -64720,6 +64862,7 @@ Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Open
 Open purchase order lines. Receive goods against a line, and the units still to come drop. Nothing is stored for that: it is worked out from the receipts.
 Operations
 Overview
@@ -65118,6 +65261,7 @@ In force
 Inbox
 Midday-break evidence
 MubinFlow demo: fictional data
+Nothing here
 Nothing here yet.
 Open
 Open a suspension
@@ -65271,6 +65415,1665 @@ Workforce intelligence
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/talent-assess/interviews
+, HR manager
+-
+2 November 2026 at 10:30
+29
+3
+3 November 2026 at 14:00
+7
+Add an interview slot
+Add slot
+Advertised jobs
+Agency placements
+Aisha Al Marri
+All pages
+Alumni
+Anika Rao
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Assessment results
+Average 3.9 of 5
+Ayesha Siddiqui
+Background checks
+Candidate
+Candidates
+Daniel Okafor
+Date
+Each slot carries the meeting link of the tool your company already uses. Nothing is recorded or hosted here.
+Emily Carter
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Faisal Chaudhry
+Fatima Al Ketbi
+Fold the rail
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hana Mustafa
+Hessa Al Mheiri
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+How is this worked out?
+Ibrahim Yusuf
+Inbox
+Interview slots
+Interviews
+James Whitfield
+Job postings
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Layla Barakat
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Meeting link (https)
+Mona Elsayed
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+Noor Al Mazrouei
+Noora Al Shamsi
+Offers
+Omar Farouk
+Omar Haddad
+Open
+Open positions
+Opens in your meeting tool (meet.example.com)
+Operations
+Panel
+Panel: Rashid Al Falasi, Grace Wanjiru
+Panel: Rashid Al Falasi, Grace Wanjiru, Arjun Menon
+Part-time workers
+Pay
+People
+Peter Lindqvist
+Pipeline board
+Pool and alumni
+Priya Nair
+Probation check
+Question sets
+Rafiq Hossain
+Rashid Al Falasi
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi
+Referrals and agencies
+Reports
+Saeed Al Mazrouei
+Sana Qureshi
+Sara Haddad
+Save link
+Scorecard
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Spread 0.8
+Tariq Bashir
+Tess Alvarez
+The meeting link is not set yet
+Time
+Vikram Rao
+Waiting for the first scorecard.
+Wen Zhao
+Youssef Adel
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] Add an interview slot
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How the average and spread are worked out
+[aria-label] In this group
+[aria-label] Interview slots
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-assess/sets
+, HR manager
+-
+29
+3
+3 of 6 points, 50 percent
+3 questions, 6 points
+7
+Add a question
+Advertised jobs
+Agency placements
+All pages
+Alumni
+Anika Rao
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Background checks
+Below the pass mark of 60 percent
+Build a multiple choice set, give it to a candidate and enter the answers they gave. The score is worked out for you. There is no candidate portal.
+Candidates
+Correct
+Customer data handling check
+Daniel Okafor
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Faisal Chaudhry
+Fatima Al Ketbi
+Fold the rail
+Give set
+Give to a candidate
+Hana Mustafa
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+How is this worked out?
+Ibrahim Yusuf
+Inbox
+Interview slots
+Interviews
+Job postings
+Kavya Iyer
+Layla Barakat
+Mona Elsayed
+More than one answer is correct
+MubinFlow demo: fictional data
+Name of the set
+Noor Al Mazrouei
+Offers
+Omar Haddad
+Open
+Open positions
+Operations
+Part-time workers
+Pass mark (percent)
+Pay
+People
+Peter Lindqvist
+Pipeline board
+Points
+Pool and alumni
+Priya Nair
+Probation check
+Question 1
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi
+Referrals and agencies
+Reports
+Sana Qureshi
+Save pass mark
+Save the set
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Tariq Bashir
+Tess Alvarez
+Wen Zhao
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How the score is worked out
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Option 1
+[aria-label] Option 2
+[aria-label] Option 3
+[aria-label] Question 1
+[aria-label] Question sets
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-assess/results
+, HR manager
+29
+3
+7
+Advertised jobs
+Agency placements
+All pages
+Alumni
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Background checks
+Candidate Interviews Scorecard average Assessment
+Candidates
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+Inbox
+Interview scorecards and skill assessment scores for each candidate you may see.
+Interview slots
+Interviews
+Job postings
+Layla Barakat 1 3.9 50% Open results
+MubinFlow demo: fictional data
+Offers
+Open
+Open positions
+Operations
+Part-time workers
+Pay
+People
+Pipeline board
+Pool and alumni
+Probation check
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi 1 Not yet Not yet Open results
+Referrals and agencies
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-payprop/proposals
++
++AED 1,067.50
++AED 1,090.00
++AED 1,100.00
++AED 1,160.00
++AED 1,190.00
++AED 1,450.00
++AED 1,480.00
++AED 115.00
++AED 160.00
++AED 2,030.00
++AED 2,520.00
++AED 2,650.00
++AED 200.00
++AED 210.00
++AED 245.00
++AED 260.00
++AED 330.00
++AED 340.00
++AED 400.00
++AED 510.00
++AED 542.50
++AED 560.00
++AED 565.00
++AED 570.00
++AED 670.00
++AED 682.50
++AED 755.00
++AED 820.00
+, HR manager
+/
+0.00
+0.00%
+1,067.50
+1,090.00
+1,100.00
+1,160.00
+1,190.00
+1,450.00
+1,480.00
+10,000.00
+10,200.00
+10,400.00
+10,432.50
+115.00
+12,250.00
+12,495.00
+12,750.00
+13,260.00
+15,250.00
+15,750.00
+16,317.50
+16,750.00
+160.00
+17,000.00
+17,340.00
+17,420.00
+18,190.00
+2,030.00
+2,520.00
+2,650.00
+2.00%
+20,500.00
+200.00
+21,320.00
+210.00
+22,330.00
+245.00
+260.00
+27,250.00
+27,500.00
+28,250.00
+28,340.00
+28,500.00
+28,600.00
+28,815.00
+29
+29,000.00
+29,070.00
+3
+30,160.00
+31,030.00
+330.00
+340.00
+36,000.00
+36,250.00
+37,000.00
+37,700.00
+37,750.00
+38,480.00
+38,505.00
+38,520.00
+4.00%
+400.00
+48,750.00
+5,250.00
+5,460.00
+5,750.00
+5,865.00
+510.00
+542.50
+560.00
+565.00
+570.00
+6,500.00
+6,760.00
+66,250.00
+670.00
+68,900.00
+682.50
+7
+7,750.00
+7.00%
+755.00
+8,000.00
+8,160.00
+8,250.00
+8,292.50
+8,560.00
+8,580.00
+820.00
+9,750.00
+A proposed revision for each person, worked out from the rating that stands after calibration and the company's own table. HR prepares, the General manager signs off or declines, HR books it. Booking hands a proposal to HR for the revision screens. It never changes a salary.
+A starting figure, not yet entered by the General manager.
+AED
+AED 0.00
+AED 10,000.00
+AED 10,200.00
+AED 10,400.00
+AED 10,432.50
+AED 12,250.00
+AED 12,495.00
+AED 12,750.00
+AED 13,260.00
+AED 15,250.00
+AED 15,750.00
+AED 16,317.50
+AED 16,750.00
+AED 17,000.00
+AED 17,340.00
+AED 17,420.00
+AED 18,190.00
+AED 20,500.00
+AED 21,320.00
+AED 22,330.00
+AED 27,250.00
+AED 27,500.00
+AED 28,250.00
+AED 28,340.00
+AED 28,500.00
+AED 28,600.00
+AED 28,815.00
+AED 29,000.00
+AED 29,070.00
+AED 30,160.00
+AED 31,030.00
+AED 36,000.00
+AED 36,250.00
+AED 37,000.00
+AED 37,700.00
+AED 37,750.00
+AED 38,480.00
+AED 38,505.00
+AED 38,520.00
+AED 48,750.00
+AED 5,250.00
+AED 5,460.00
+AED 5,750.00
+AED 5,865.00
+AED 6,500.00
+AED 6,760.00
+AED 66,250.00
+AED 68,900.00
+AED 7,750.00
+AED 8,000.00
+AED 8,160.00
+AED 8,250.00
+AED 8,292.50
+AED 8,560.00
+AED 8,580.00
+AED 9,750.00
+Aisha Al Marri
+All pages
+Annual review 2025
+Appraisal cycle
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Bonus pool drafts
+Budget
+Business travel
+CSV
+Commission hold-back
+Compensation slider
+Corrections
+Current basic
+Deductions
+Difference
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expenses
+FK
+Fatima Al Ketbi
+Fines
+Fold the rail
+General manager list
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+How it is worked out
+How the pool is used
+Inbox
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave advances
+Lina Khoury
+Loan requests
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Mid-year review 2026
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+Noora Al Shamsi
+Not prepared
+Omar Farouk
+Open
+Operations
+Pay
+Pay before joining
+Pay proposals
+Pay-structure sandbox
+People
+Priya Nair
+Proposed basic
+Proposed percent
+Rafiq Hossain
+Rashid Al Falasi
+Rating 2
+Rating 3
+Rating 4
+Rating 5
+Reports
+Revisions
+Saeed Al Mazrouei
+Salary hold
+Sales commission
+Sara Haddad
+Search people and actions
+Selective payments
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Vikram Rao
+Youssef Adel
+[aria-label] 0% of 100% used
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How it is worked out: Aisha Al Marri
+[aria-label] How it is worked out: Arjun Menon
+[aria-label] How it is worked out: Ayesha Siddiqui
+[aria-label] How it is worked out: Emily Carter
+[aria-label] How it is worked out: Fatima Al Ketbi
+[aria-label] How it is worked out: Grace Wanjiru
+[aria-label] How it is worked out: Hamdan Al Dhaheri
+[aria-label] How it is worked out: Hessa Al Mheiri
+[aria-label] How it is worked out: James Whitfield
+[aria-label] How it is worked out: Jose Reyes
+[aria-label] How it is worked out: Juma Al Zaabi
+[aria-label] How it is worked out: Karim Saade
+[aria-label] How it is worked out: Khalid Al Nuaimi
+[aria-label] How it is worked out: Latifa Al Hammadi
+[aria-label] How it is worked out: Lina Khoury
+[aria-label] How it is worked out: Majid Al Ketbi
+[aria-label] How it is worked out: Maria Santos
+[aria-label] How it is worked out: Mariam Al Suwaidi
+[aria-label] How it is worked out: Moza Al Kaabi
+[aria-label] How it is worked out: Nimal Perera
+[aria-label] How it is worked out: Noora Al Shamsi
+[aria-label] How it is worked out: Omar Farouk
+[aria-label] How it is worked out: Priya Nair
+[aria-label] How it is worked out: Rafiq Hossain
+[aria-label] How it is worked out: Rashid Al Falasi
+[aria-label] How it is worked out: Saeed Al Mazrouei
+[aria-label] How it is worked out: Sara Haddad
+[aria-label] How it is worked out: Shamma Al Zaabi
+[aria-label] How it is worked out: Vikram Rao
+[aria-label] How it is worked out: Youssef Adel
+[aria-label] How the pool is used
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Pay proposals
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-payprop/table
+, HR manager
+22,330.00
+29
+3
+7
+A starting figure, not yet entered by the General manager.
+AED
+AED 22,330.00
+Air ticket entitlements
+All pages
+Annual review 2025
+Appraisal cycle
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance in pay
+Budget pool
+Calendar sync
+Changes
+Deduction basis
+Deductions
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Expense policy
+FK
+Fatima Al Ketbi
+Fold the rail
+From (%)
+Hide amounts
+Home
+Inbox
+Mid-month salary change
+Mid-year review 2026
+MubinFlow demo: fictional data
+Only the General manager sets the pool.
+Open
+Operations
+Part-day leave settings
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay proposal table
+Pay settings
+Payroll policy defaults
+People
+Rating 1
+Rating 2
+Rating 3
+Rating 4
+Rating 5
+Rating-to-percent table
+Reports
+Rule change preview
+Salary file settings
+Save the table
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Starting (%)
+The company's own table: each rating gets a range of percent and a starting figure. The figures shown first are placeholders for the company to edit. They are not a market rate and not a legal rule.
+The most the increases of a cycle may add to the monthly basics, in AED. Only the General manager sets it.
+To (%)
+WPS route
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Rating 1: From (%)
+[aria-label] Rating 1: Starting (%)
+[aria-label] Rating 1: To (%)
+[aria-label] Rating 2: From (%)
+[aria-label] Rating 2: Starting (%)
+[aria-label] Rating 2: To (%)
+[aria-label] Rating 3: From (%)
+[aria-label] Rating 3: Starting (%)
+[aria-label] Rating 3: To (%)
+[aria-label] Rating 4: From (%)
+[aria-label] Rating 4: Starting (%)
+[aria-label] Rating 4: To (%)
+[aria-label] Rating 5: From (%)
+[aria-label] Rating 5: Starting (%)
+[aria-label] Rating 5: To (%)
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-payprop/report
+, HR manager
+0.00
+12,130.00
+122,750.00
+147,500.00
+2,950.00
+22,330.00
+23,672.50
+29
+3
+303,250.00
+638,000.00
+64,500.00
+7
+8,592.50
+AED
+AED 0.00
+AED 12,130.00
+AED 122,750.00
+AED 147,500.00
+AED 2,950.00
+AED 22,330.00
+AED 23,672.50
+AED 303,250.00
+AED 638,000.00
+AED 64,500.00
+AED 8,592.50
+All pages
+Annual review 2025
+Appraisal cycle
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation statement
+Branch reports
+Copy link
+Cost by department
+DEWS statement
+Download
+Download PDF
+Employer cost
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+File register
+Fold the rail
+Gratuity by date
+Hide amounts
+Home
+Inbox
+Loans report
+Mid-year review 2026
+MubinFlow demo: fictional data
+Operations
+Overtime cost
+Pay
+Pay elements report
+Pay proposal report
+Payroll summary
+Payroll trend
+Pension contributions
+People
+Pool
+Print
+Rating 1 0
+Rating 2 2
+Rating 3 8
+Rating 4 13
+Rating 5 7
+Rating People Current basic Difference
+Ready
+Reports
+Sample ratings and basics from the demo company. The table is the company's own entry.
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Total 30
+Variance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Pay proposal report
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-succession/map
+, HR manager
+29
+3
+360 feedback
+7
+AML analyst
+Accountant
+Aisha Al Marri
+All pages
+Appraisals
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Archive clerk
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Branch manager
+Calibration and sign-off
+Career lattice
+Choose a person
+Compensation planning
+Compliance officer
+Corporate banking, Risk of vacancy: High
+Course catalogue
+Credit analyst
+Credit and risk manager
+Critical roles
+Customer service officer
+Departments
+Emily Carter
+Engagement surveys
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive assistant
+Expiring trainings
+FK
+Fatima Al Ketbi
+Finance manager
+Finance, Risk of vacancy: High
+Fold the rail
+General manager
+Goals
+Grace Wanjiru
+HR manager
+HR officer
+Hamdan Al Dhaheri
+Head of corporate banking
+Hessa Al Mheiri
+Hide amounts
+High
+Home
+How is this worked out?
+IT manager
+Inbox
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Learning
+Learning paths
+Lina Khoury
+Look up a person
+Low
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Mark a role as critical
+Mark as critical
+Mark the roles that would hurt most to lose, name who could step in and how soon, and see where the bench is thin. Only HR and the General manager see this; a successor never does.
+Medium
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+Nine-box
+No step has been taken yet.
+Noora Al Shamsi
+Nothing here
+Omar Farouk
+Open
+Operations
+Operations manager
+Operations officer
+Pay
+Payments officer
+People
+Person
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Recent steps
+Relationship manager
+Relationship officer
+Reports
+Retail and branches, Risk of vacancy: Medium
+Risk of vacancy
+Role
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skills
+Skip to the page
+Strong
+Succession
+Succession planning
+Successors: 1
+Successors: 2
+Successors: 3
+Systems engineer
+Talent pools
+Teller
+Thin
+Training and learning
+Vikram Rao
+Why it is critical
+Workforce planning
+Youssef Adel
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How bench strength is worked out
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-succession/pools
+, HR manager
+1 members
+2 members
+29
+3
+360 feedback
+7
+Accountants who could lead a finance team.
+All pages
+Appraisals
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calibration and sign-off
+Career lattice
+Compensation planning
+Course catalogue
+Create a pool
+Create pool
+Departments
+Engagement surveys
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expiring trainings
+FK
+Fatima Al Ketbi
+Finance leaders
+Fold the rail
+Future branch managers
+Goals
+Hide amounts
+Home
+Inbox
+Learning
+Learning paths
+MubinFlow demo: fictional data
+Named groups of people to grow for future roles. Add and remove members with a reason; every step can be undone.
+Nine-box
+No step has been taken yet.
+Nothing here
+Open
+Operations
+Pay
+People
+People who could run a branch within three years.
+Pool name
+Recent steps
+Reports
+Search people and actions
+Setup
+Signed in as
+Skills
+Skip to the page
+Succession
+Talent pools
+Training and learning
+What it is for
+Workforce planning
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Talent pools
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-succession/report
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As of 27 October 2026
+Ask, search or run a command
+Branch manager Retail and branches Medium 0 0 1 1 Thin 3
+Copy link
+Cost per hire
+Documents
+Download
+Download PDF
+Employees by category
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Finance manager Finance High 0 1 0 0 Thin 4
+Fold the rail
+Gaps come first, then thin benches, then by risk. Select a role to open it. The bench rule is explained from the button above. No pay is shown.
+HR dashboard
+Head of corporate banking Corporate banking High 1 1 1 0 Strong 12
+Headcount
+Hide amounts
+Home
+How bench strength is worked out
+IT dashboard
+Inbox
+Learning report
+Leave
+MubinFlow demo: fictional data
+Nationality
+OKR report
+Operations
+Owner brief
+Pay
+People
+Print
+Ready
+Reports
+Role Department Risk of vacancy Ready now Ready in 1 to 2 years Ready in 3+ years Emergency cover only Bench strength Score
+Safety incidents report
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Statutory reference
+Succession report
+Total – – 1 2 2 1 – 19
+Workforce ESG report
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] How bench strength is worked out
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Succession report
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-extras
+, HR manager
+29
+3
+7
+A case record per candidate with a document checklist and a labelled demo provider.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check settings
+Background checks
+Candidate data retention
+Changes
+Checklist templates
+Critical roles, successors with readiness, bench strength and reports. HR and the General manager only.
+Custom fields
+Document types
+Employee categories
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+Four optional features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Grades and levels
+Hide amounts
+Hiring setup
+Home
+Inbox
+Insight and operations
+Interviews and assessments
+Jobs and grades
+KPI library
+Letter templates
+Meeting links per interview slot, scorecards and skill question sets with an automatic score, shown on the candidate.
+MubinFlow demo: fictional data
+No changes yet.
+Nothing here
+On
+Open
+Operations
+PRO
+Pay
+People
+Performance pay proposals
+Proposed revisions from appraisal ratings, a budget pool and a sign-off chain. Never changes pay by itself.
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Succession and talent pools
+Suspension pay policy
+Switch off
+Talent extras
+Workforce intelligence
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Talent extras
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-verify
+, HR manager
+2 checks, Demo provider
+29
+3
+3 checks, Demo provider
+7
+Advertised jobs
+Agency placements
+All 5
+All pages
+Alumni
+Anika Rao
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Background check cases
+Background checks
+Candidate
+Candidates
+Checks to run
+Choose a candidate
+Cleared
+Cleared 1
+Closed 0
+Criminal-record clearance (the client's own checklist item)
+Daniel Okafor
+Education certificate
+Emiratisation plan
+Employment history
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Faisal Chaudhry
+Fatima Al Ketbi
+Flagged
+Flagged 1
+Fold the rail
+Hana Mustafa
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+How these counts are made
+Ibrahim Yusuf
+Identity document check
+Inbox
+Interview slots
+Interviews
+Job postings
+Kavya Iyer
+Layla Barakat
+Mona Elsayed
+MubinFlow demo: fictional data
+Noor Al Mazrouei
+Offers
+Omar Haddad
+One case per candidate, from the client's own checklist. Results shown are Demo results.
+Open
+Open 1
+Open a case
+Open positions
+Open the case
+Operations
+Part-time workers
+Pay
+People
+Peter Lindqvist
+Pipeline board
+Pool and alumni
+Priya Nair
+Probation check
+Provider: Demo provider
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi
+Reference check
+Referrals and agencies
+Reports
+Results in 0
+Sana Qureshi
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Tariq Bashir
+Tess Alvarez
+The case cannot start until you record the candidate's consent.
+Waiting for documents
+Waiting for documents 1
+Wen Zhao
+With provider
+With provider 1
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Background check cases
+[aria-label] Cases by status
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How these counts are made
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-verify/settings
+, HR manager
+29
+3
+7
+A closed case is kept for 24 months.
+Add the check type
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check settings
+Candidate data retention
+Changes
+Check types
+Checklist templates
+Criminal-record clearance (the client's own checklist item)
+Custom fields
+Demo provider
+Document types
+Education certificate
+Employee categories
+Employment history
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fold the rail
+For now the only provider is the Demo provider. No live call is made and nothing it returns is a real finding.
+Grades and levels
+Hide amounts
+Hiring setup
+Home
+Identity document check
+Inbox
+Insight and operations
+Jobs and grades
+KPI library
+Keeping closed cases
+Letter templates
+Months to keep (1 to 120)
+MubinFlow demo: fictional data
+Name of a new check type
+No changes yet.
+Nothing here
+On
+Open
+Operations
+PRO
+Pay
+People
+Provider
+Reference check
+Reports
+Request templates
+Save
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension pay policy
+Talent extras
+The checks this client offers, how long a closed case is kept and the provider.
+The client's own checklist items. A case offers only the types that are on.
+The date is shown on the closed case. Nothing is deleted by this product.
+Turn off
+Workforce intelligence
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/taxreturns/vat
 , HR manager
 0.00
@@ -65316,6 +67119,7 @@ Ask, search or run a command
 Asset categories
 Asset register report
 Bank feeds
+Being prepared
 Being prepared Not complete yet
 Books integrity
 Box 1, standard-rated supplies, Abu Dhabi
@@ -65584,6 +67388,7 @@ MubinFlow demo: fictional data
 No adjustment is entered.
 Not computed here
 Not elected
+Nothing here
 Only what this product's ledger holds: the rest of the client's own books is not read.
 Operations
 Pay
@@ -65711,6 +67516,7 @@ MubinFlow demo: fictional data
 My schedule
 My shifts
 No agency is registered yet.
+Nothing here
 Open
 Operations
 Pay
@@ -67355,6 +69161,7 @@ My time card
 Never captured, with no switch
 No one has decided yet. Each person agrees on their own work-from-home agent page.
 No screenshots or screen video. No keystrokes. No page contents. No window titles. No web addresses. No camera or microphone.
+Nothing here
 One yes or no per minute: active or idle. Only while you are clocked in for remote work and not paused. App categories are not collected by the demo agent.
 Open
 Operations
