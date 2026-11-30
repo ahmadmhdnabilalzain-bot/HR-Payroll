@@ -93,7 +93,7 @@ describe("Marketing performance", () => {
       fireEvent.click(screen.getByRole("button",
         { name: "Confirm demo connection" }));
       expect(within(card("Facebook")).getByRole("button",
-        { name: "Disconnect" })).toBeTruthy();
+        { name: "Disconnect (demo)" })).toBeTruthy();
       expect(reach(container)).not.toBe(before);
       expect(last!.w.connections.some((c) =>
         c.adapterId === "demo-facebook" && c.active)).toBe(true);
@@ -105,7 +105,7 @@ describe("Marketing performance", () => {
       await screen.findByRole("heading", { level: 1 });
       for (const n of ["Instagram", "LinkedIn"]) {
         fireEvent.click(within(card(n))
-          .getByRole("button", { name: "Disconnect" }));
+          .getByRole("button", { name: "Disconnect (demo)" }));
       }
       expect(screen.getAllByText(/Nothing is connected in this category/)
         .length).toBe(1);

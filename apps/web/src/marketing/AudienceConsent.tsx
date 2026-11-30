@@ -65,7 +65,8 @@ export function AudienceConsent(p: { mkt: Mkt }) {
                 </div>
                 {mkt.canWork && (
                   <div className={a.btnRow}>
-                    {now !== "recorded" && (
+                    {now !== "recorded" &&
+                      (now !== "opted-out" || mkt.canManage) && (
                       <button type="button"
                         className={b.btn}
                         aria-label={label(say("aud.con.record"))}

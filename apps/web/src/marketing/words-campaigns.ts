@@ -75,6 +75,7 @@ export const EN_CAMP = {
   "cmp.aud.reason": "{reason}: {n}",
   "cmp.aud.demo": "This is a count only. Nothing is sent.",
   "cmp.err.name": "Give the campaign a name.",
+  "cmp.err.utmDup": "Another campaign already uses this campaign tag.",
   "cmp.err.landing": "The landing address must start with https:// and " +
     "name a site, for example https://www.demo-bank.example/offer",
   "cmp.err.title": "Fix these before saving:",
@@ -147,7 +148,7 @@ export const EN_CAMP = {
   "cmp.done.takenBack": "Taken back to draft.",
   "cmp.done.signed": "Signed off.",
   "cmp.done.declined": "Declined and returned to draft.",
-  "cmp.done.scheduled": "Scheduled for {day}.",
+  "cmp.done.scheduled": "Scheduled for {day}. Demo: nothing is sent.",
   "cmp.done.sent": "Run in the demo. Nothing was sent.",
   "cmp.done.cancelled": "Cancelled.",
   "cmp.r.title": "Results (demo)",
@@ -334,6 +335,7 @@ export const AR_CAMP: Record<keyof typeof EN_CAMP, string> = {
   "cmp.aud.reason": "{reason}: {n}",
   "cmp.aud.demo": "هذا عدّ فقط. لا يُرسل شيء.",
   "cmp.err.name": "أعطوا الحملة اسماً.",
+  "cmp.err.utmDup": "حملة أخرى تستخدم وسم الحملة هذا بالفعل.",
   "cmp.err.landing": "يجب أن يبدأ عنوان الصفحة بـ https:// ويسمّي موقعاً، " +
     "مثل https://www.demo-bank.example/offer",
   "cmp.err.title": "صحّحوا هذا قبل الحفظ:",
@@ -403,7 +405,7 @@ export const AR_CAMP: Record<keyof typeof EN_CAMP, string> = {
   "cmp.done.takenBack": "سُحبت إلى مسودة.",
   "cmp.done.signed": "تم التوقيع.",
   "cmp.done.declined": "رُفضت وعادت إلى مسودة.",
-  "cmp.done.scheduled": "جُدولت ليوم {day}.",
+  "cmp.done.scheduled": "جُدولت ليوم {day}. تجريبي: لا يُرسل شيء.",
   "cmp.done.sent": "شُغّلت في العرض التجريبي. لم يُرسل شيء.",
   "cmp.done.cancelled": "أُلغيت.",
   "cmp.r.title": "النتائج (تجريبية)",

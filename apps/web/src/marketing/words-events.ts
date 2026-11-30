@@ -87,6 +87,8 @@ export const EN_EVT = {
   "evt.r.err.email": "Enter a valid e-mail address.",
   "evt.r.err.phone": "The phone may hold digits, spaces, + ( ) and - " +
     "only.",
+  "evt.r.err.late": "The day of this event has passed, so no one can " +
+    "register.",
   "evt.r.err.dup": "This e-mail address is already registered for " +
     "this event.",
   "evt.r.err.refused": "The registration was not accepted.",
@@ -225,6 +227,7 @@ export const AR_EVT: Record<keyof typeof EN_EVT, string> = {
   "evt.r.err.name": "اكتب الاسم.",
   "evt.r.err.email": "اكتب بريداً إلكترونياً صحيحاً.",
   "evt.r.err.phone": "يقبل الهاتف الأرقام والمسافات و+ ( ) و- فقط.",
+  "evt.r.err.late": "انتهى يوم هذه الفعالية، فلا يمكن التسجيل.",
   "evt.r.err.dup": "هذا البريد الإلكتروني مسجّل بالفعل في هذه الفعالية.",
   "evt.r.err.refused": "لم يُقبل التسجيل.",
   "evt.rt.title": "التسجيلات",

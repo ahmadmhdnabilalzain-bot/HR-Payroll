@@ -16,7 +16,7 @@ export const EN_PERF = {
   "prf.conn.left": "Disconnected on {day}",
   "prf.conn.never": "Never connected",
   "prf.conn.connect": "Connect (demo)",
-  "prf.conn.disconnect": "Disconnect",
+  "prf.conn.disconnect": "Disconnect (demo)",
   "prf.conn.confirm": "Confirm demo connection",
   "prf.conn.open": "Open the readings",
   "prf.conn.managers": "Only a manager connects or disconnects an " +
@@ -142,7 +142,7 @@ export const AR_PERF: Record<keyof typeof EN_PERF, string> = {
   "prf.conn.left": "تم قطع الاتصال في {day}",
   "prf.conn.never": "لم يتصل من قبل",
   "prf.conn.connect": "اتصال (تجريبي)",
-  "prf.conn.disconnect": "قطع الاتصال",
+  "prf.conn.disconnect": "قطع الاتصال (تجريبي)",
   "prf.conn.confirm": "تأكيد الاتصال التجريبي",
   "prf.conn.open": "افتح القراءات",
   "prf.conn.managers": "المدير وحده يصل المحوّل أو يقطعه، لذا يرى " +

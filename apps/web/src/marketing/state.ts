@@ -149,7 +149,10 @@ function consentSet(c: Cx, a: A<"mkt-consent-set">): boolean {
   const key = a.channel === "message" ? phoneKey(raw) : emailKey(raw);
   if (key === "" || (a.channel !== "email" && a.channel !== "message") ||
     (a.status !== "recorded" && a.status !== "opted-out")) return false;
-  if (consentOf(c.w.consents, key, a.channel) === a.status) return false;
+  const now = consentOf(c.w.consents, key, a.channel);
+  if (now === a.status) return false;
+  // Only a manager may bring back someone who opted out.
+  if (now === "opted-out" && !mayManage(c.acc)) return false;
   addConsent(c, key, a.channel, a.status, a.status === "opted-out"
     ? "opt-out" : "manual", "", a.by, a.on);
   history(c, "consent", "register", a.by, a.on, a.status, a.channel);

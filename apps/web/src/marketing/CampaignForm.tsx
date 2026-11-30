@@ -99,7 +99,11 @@ export function CampaignForm(p: { mkt: Mkt; id?: string;
   const errors = [
     d.name.trim() === "" ? say("cmp.err.name") : "",
     d.landing.trim() !== "" && !addressOk(d.landing)
-      ? say("cmp.err.landing") : ""].filter((x) => x !== "");
+      ? say("cmp.err.landing") : "",
+    eff.utmCampaign !== "" && m.w.campaigns.some((c) =>
+      c.utmCampaign === eff.utmCampaign && c.id !== (p.id ?? "") &&
+      c.state !== "cancelled")
+      ? say("cmp.err.utmDup") : ""].filter((x) => x !== "");
   const set = <K extends keyof Draft>(k: K, v: Draft[K]): void =>
     setD((o) => ({ ...o, [k]: v }));
   const pickTemplate = (id: string): void => {

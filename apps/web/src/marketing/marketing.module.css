@@ -258,3 +258,9 @@
   text-decoration: none;
   min-block-size: 44px;
 }
+/* Plain links inside the page keep a 44px tap target. */
+.wrap a:not([class]) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}

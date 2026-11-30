@@ -86,8 +86,13 @@ export function Overview(q: { mkt: Mkt; rest: string[] }) {
   const { say, w } = m;
   const f = funnelOf(w, m.crmLeads);
   const camps = w.campaigns;
+  const touched = (c: { id: string; owner: string }): boolean =>
+    c.owner === m.me || w.history.some((h) => h.recordKind ===
+      "campaign" && h.recordId === c.id && h.by === m.me &&
+      (h.kind === "created" || h.kind === "edited" ||
+      h.kind === "submitted"));
   const waiting = camps.filter((c) => c.state === "waiting" &&
-    (!m.canManage || c.owner !== m.me)).length;
+    (!m.canManage || !touched(c))).length;
   const declined = camps.filter((c) => c.state === "draft" &&
     c.declineNote !== "");
   const next = w.events.filter((e) => e.date >= m.today &&

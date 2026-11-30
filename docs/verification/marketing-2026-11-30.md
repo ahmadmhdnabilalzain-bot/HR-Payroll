@@ -43,5 +43,21 @@ Branch `claude/build-marketing`. Module `apps/web/src/marketing`, wiring
 - Audience is read live at send time (not snapshotted at sign-off).
 - Dedupe of repeat captures by e-mail in CRM.
 
-## Tests
-See the final report in the LEDGER hand-over; counts are filled below.
+## Tests (30 Nov 2026)
+- Marketing unit tests: 21 files, 221 tests, all passing.
+- Whole unit suite before the last review fixes: 6490 passed, 4 failed
+  (`crm-removal` names `packages/api/tests/wfh-settings.test.ts`, and three
+  `ui-conformance` checks on `payrun/RunBar.tsx` and a stale baseline; none
+  is a Marketing file; not checked against the base branch). Marketing
+  tests were re-run after the fixes.
+- e2e `marketing.spec.ts` (own shard `marketing`): 8 of 8 on desktop and
+  phone.
+- `pnpm lines` and `pnpm typecheck`: clean.
+- NOT passing / NOT run: `golden-text` (hr and gm) shows added lines from
+  other areas only (Insights saved views, Focus, Undo history, a payslip
+  check), none Marketing wording and no headline figure; blank-pages and
+  no-dead-clicks walks were started and stopped at their time limit, so
+  they are unverified. Leak-route lists were regenerated.
+- Two independent reviews (foundation, screens) found real issues; all
+  fixed except: the audience is read live at send time, dedupe of repeat
+  captures, and success toasts that do not read back the reducer result.

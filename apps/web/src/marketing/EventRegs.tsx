@@ -28,7 +28,8 @@ function Register(p: { mkt: Mkt; ev: MktEvent }) {
         ? "evt.r.err.email" : !phoneOk(f.phone) ? "evt.r.err.phone"
           : m.w.registrations.some((r) => r.eventId === p.ev.id &&
             r.state !== "cancelled" && emailKey(r.email) ===
-            emailKey(f.email)) ? "evt.r.err.dup" : "";
+            emailKey(f.email)) ? "evt.r.err.dup"
+          : m.today > p.ev.date ? "evt.r.err.late" : "";
     setErr(bad);
     if (bad !== "") return;
     const state = regStateFor(p.ev, m.w.registrations);

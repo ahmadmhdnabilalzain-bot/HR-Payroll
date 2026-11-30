@@ -25,6 +25,11 @@ export function CampaignActions(p: { mkt: Mkt; x: MktCampaign;
     p.setStatus(say(k, v));
   };
   const owner = x.owner === m.me;
+  // The reducer also refuses anyone who wrote, edited or submitted it.
+  const touched = owner || m.w.history.some((h) => h.recordKind ===
+    "campaign" && h.recordId === x.id && h.by === m.me &&
+    (h.kind === "created" || h.kind === "edited" ||
+    h.kind === "submitted"));
   const btn = (k: WordKey, f: () => void, kind = b.secondary) => (
     <button type="button" className={`${b.btn} ${kind}`} onClick={f}>
       {say(k)}</button>);
@@ -82,7 +87,7 @@ export function CampaignActions(p: { mkt: Mkt; x: MktCampaign;
           })}
           {mine && cancel}
         </div>
-        {m.canManage && !owner ? (
+        {m.canManage && !touched ? (
           <div className={s.form}>
             <label className={s.field}>{say("cmp.a.reason")}
               <textarea value={reason}
