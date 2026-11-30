@@ -6260,3 +6260,10 @@ docs/verification/reports-builder-2026-11-30.md.
 - Merge notes and the list of registrations to remove:
   docs/verification/purchase-2026-11-30.md. Finance seats need the
   purchase area ids in nav/seats.ts.
+
+### 24dq. Built: ports wiring (task 27, 30 Nov 2026)
+- Real adapters between crm, sales, stock, purchase and payables in
+  `apps/web/src/wiring` (new files); kernel gained cross-module effects.
+  Map: docs/specs/module-wiring-map.md; proof: docs/verification/
+  ports-wiring-2026-11-30.md. Purchase journals join the ledger hook; no
+  double posting of received stock.
