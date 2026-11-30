@@ -8,6 +8,7 @@ import { useToast } from "../ui/Toast";
 import { PageHead } from "../ui/templates";
 import { mayRecord, recordDraft } from "./actions";
 import { BalanceTable } from "./Balances";
+import { BradfordCard } from "./BradfordCard";
 import { FlagsFor } from "../hrflags/RedFlag";
 import { Justify } from "./Justify";
 import { ProofLine } from "./Proof";
@@ -118,6 +119,7 @@ export function PersonAbsence(p: { employeeId: string }) {
         actions={<FlagsFor employeeId={p.employeeId} />}
         back={{ label: t("absence.title"), href: hrefOf("absence") }} />
       <BalanceTable employeeId={p.employeeId} />
+      <BradfordCard employeeId={p.employeeId} name={person.name.en} />
       <section className={s.block} aria-labelledby="rec-title">
         <h2 id="rec-title" className={s.title}>
           {t("absence.recordsTitle")}</h2>
