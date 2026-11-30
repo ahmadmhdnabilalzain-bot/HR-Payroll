@@ -97,3 +97,35 @@ letterhead). Copy the repository only for code that is truly bespoke to one
 client; otherwise every fix must be ported N times. The pack mechanism
 already exists (najma, mirsal, elnilein); this contract extends it with
 commercial templates and module switches.
+
+## 5. Editions (owner direction, 30 Nov 2026): how the product is rented
+The product is sold as editions, like Zoho and Odoo. An EDITION is data:
+a name, a list of PRODUCT GROUPS and the base platform every edition gets
+(sign-in, security, audit, messages and tasks, Setup, Home). A PRODUCT
+GROUP is a set of modules that are sold and switched together because one
+does not work without the other:
+| Group (working name) | Modules | Notes |
+|---|---|---|
+| HR | people, organisation, documents, joining and leaving, leave, time and shifts, performance, learning and engagement, hiring, assets and IT, PRO | and payroll below |
+| Payroll | pay run, payslips, WPS, gratuity, loans, settlements | requires HR (people records); posts to Finance when Finance is present |
+| Finance | ledger, payables, bank reconciliation, tax preparation, budgets, fixed assets | core of the books; no other group imports it back |
+| Sales | CRM and sales pipeline together with sales invoicing and receivables | CRM does not run without sales: ONE group, rented as one |
+| Inventory | stock | works alone for counts; valuation and journals when Finance is present |
+| Procurement | purchase, with supplier payables handoff | requires Finance's payables; receives into Inventory when present |
+Editions: ONE (every group), and one edition per group, plus any pack the
+owner defines by listing groups. The working names are MubinFlow One,
+MubinFlow HR, MubinFlow Finance, MubinFlow Sales, MubinFlow Inventory,
+MubinFlow Procurement: held as data (edition id and display suffix); the
+product name itself only through src/brand.ts. No prices anywhere in the
+product. An edition is applied by the client's pack
+(packages/tenant): the pack lists the groups; the registry turns the
+group list into module switches; `requires` and ports guarantee that what
+remains works. A group whose hard needs are missing is refused with a
+plain message when a pack is validated ('Sales needs Finance').
+Rules: (a) the Modules page of task 18 shows editions and groups, not only
+single modules, with the consequence line; (b) one test per edition runs
+the module-off matrix for exactly that edition; (c) data written by a group
+that is later removed stays in the store and is not shown, never deleted;
+(d) the sample company runs edition ONE with the new commercial groups
+switched off by default (so goldens do not move); the sales demo can switch
+them on.
