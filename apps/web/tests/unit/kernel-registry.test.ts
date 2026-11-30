@@ -521,14 +521,15 @@ describe("the registry equals today's lists", () => {
         "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
         "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "people-requests", "purchase", "resign", "sales", "schedule",
+        "people-more", "people-requests", "purchase", "resign", "sales",
+        "schedule",
         "stock", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets", "crm",
-        "emirati",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "assets",
+        "budgets", "crm", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
         "people-expiry", "people-more", "purchase", "resign", "sales", "stock",
