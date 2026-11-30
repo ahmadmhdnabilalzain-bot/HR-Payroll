@@ -89,9 +89,9 @@ export function draftEmail(p: PaymentPackage): EmailDraft {
   const whole = (m.total / 100n).toString();
   const frac = (m.total % 100n).toString().padStart(2, "0");
   return { attachmentName: m.fileName,
-    subject: `Salary file ${m.fileName}`,
+    subject: `Payment file ${m.fileName}`,
     body: [
-      "Please find the salary file attached.",
+      "Please find the file attached.",
       `File: ${m.fileName}`,
       `Payments: ${m.count}`,
       `Total: AED ${whole}.${frac}`,

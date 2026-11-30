@@ -2,7 +2,7 @@ import { z } from "zod";
 import { Id, Money, Timestamp } from "./primitives";
 
 /**
- * Sending the issued salary file through the company's payment channel
+ * Sending the issued file through the company's payment channel
  * (LEDGER 24cb). One send per run, no cancel (LEDGER 24az). Nothing
  * here holds an account number, a name or a credential.
  */
