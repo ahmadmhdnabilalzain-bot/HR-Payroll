@@ -16,6 +16,7 @@ export const tpl = {
   save: "Save",
   edit: "Edit",
   required: "{field} is needed.",
+  amountsHidden: "{field} is needed. Turn Hide amounts off to type it.",
   makerChecker: "Prepared by {maker}. {checker} decides.",
   prevMonth: "Previous",
   nextMonth: "Next",

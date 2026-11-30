@@ -132,7 +132,7 @@ export function Revisions() {
               options: pay.people.map((p) => ({ value: p.id,
                 label: p.name })) },
             { key: "basic", label: t("swPay.revNewMonthly"), kind: "text",
-              required: true, help: t("swPay.revBasicHelp") },
+              required: true, money: true, help: t("swPay.revBasicHelp") },
             { key: "effective", label: t("swPay.revTakesEffect"), kind: "date",
               required: true, initial: "2026-11-01",
               help: t("swPay.revDateHelp") },

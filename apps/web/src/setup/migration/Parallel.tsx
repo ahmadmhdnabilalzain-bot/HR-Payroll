@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../../ui/mask";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import { Money } from "../../ui/Money";
@@ -47,7 +48,7 @@ export function ParallelRun() {
                 {y.label}</button>
             ))}
           </div>
-          {!state.hideAmounts && (
+          {!amountsHidden(state) && (
             <details className={s.details}>
               <summary>{t("swSetup.parShowFile",
                 { name: sample.fileName })}</summary>

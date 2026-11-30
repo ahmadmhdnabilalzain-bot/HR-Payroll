@@ -4,6 +4,7 @@ import { NoManualEdits } from "../../hrflags/GoesInto";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import type { WhatIfChange } from "../../demo/data/payroll-extras-types";
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../../ui/mask";
 import { formatMoney } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
@@ -107,7 +108,7 @@ export function WhatIf() {
   const netLine = netDiff === 0n ? t("swPay.wifNetSame")
     : t(netDiff > 0n ? "swPay.wifNetRises" : "swPay.wifNetFalls", {
       amount: formatMoney((netDiff > 0n ? netDiff : -netDiff) as Fils, lang) });
-  if (state.hideAmounts) {
+  if (amountsHidden(state)) {
     return (
       <div className={s.page}>
         <PageHead title={t("swPay.wifTitle")} lede={t("swPay.wifHidden")} />

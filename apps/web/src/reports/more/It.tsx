@@ -3,6 +3,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { ALL_AREAS } from "../../nav/areas";
 import b from "../../ui/button.module.css";
+import { useToast } from "../../ui/Toast";
 import { ReportPage } from "../../ui/templates";
 import { statusText } from "../screens/Audit";
 import a from "../Audit.module.css";
@@ -21,6 +22,7 @@ export function ItDashboardScreen() {
   const { lang, t } = useLocale();
   const src = useReportsSource();
   const { state, dispatch } = useDemo();
+  const toast = useToast();
   const trail = src.auditWith(state.auditAdded);
   const rows = itRows(it, state.auditCheck, trail.rows.length);
   const tone = state.auditCheck === null ? ""
@@ -36,9 +38,13 @@ export function ItDashboardScreen() {
           <span className={a.dot} aria-hidden="true" />
           {statusText(state.auditCheck, state.auditTampered, t)}</span>
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => dispatch({ type: "audit-check",
-            result: trail.verify(state.auditTampered ? TAMPER_AT
-            : null) })}>
+          onClick={() => {
+            const result = trail.verify(state.auditTampered ? TAMPER_AT
+              : null);
+            dispatch({ type: "audit-check", result });
+            // Said aloud too: a repeat check reads the same in the line.
+            toast.show(statusText(result, state.auditTampered, t));
+          }}>
           {t("swReports.shCheckChain")}</button>
       </>)}
       columns={[{ label: t("swReports.shMeasure") },

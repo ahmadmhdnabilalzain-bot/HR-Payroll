@@ -155,7 +155,7 @@ export function Loans() {
               options: [{ value: "loan", label: t(KIND.loan) },
                 { value: "advance", label: t(KIND.advance) }] },
             { key: "amount", label: t("swPay.loanAmountAed"), kind: "text",
-              required: true, help: t("swPay.loanAmountHelp") },
+              required: true, money: true, help: t("swPay.loanAmountHelp") },
             { key: "months", label: t("swPay.loanMonthsToRepay"),
               kind: "number",
               required: true, initial: "3",

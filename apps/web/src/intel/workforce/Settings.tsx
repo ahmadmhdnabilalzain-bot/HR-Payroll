@@ -1,8 +1,10 @@
 import { fils, formatAed } from "@payroll/engine";
 import { useState } from "react";
+import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { amountsHidden, MONEY_MASK } from "../../ui/mask";
 import { PageHead } from "../../ui/templates";
 import { isHr } from "./access";
 import { WORKFORCE_MODULES } from "./modules";
@@ -33,6 +35,7 @@ export function Settings() {
   const { t } = useLocale();
   const { intel, who, run } = useIntel();
   const st = intel.settings;
+  const hidden = amountsHidden(useDemo().state);
   const [draft, setDraft] = useState<IntelSettings>(st);
   const [pct, setPct] = useState(st.targetBps === null ? ""
     : String(st.targetBps / 100));
@@ -129,7 +132,8 @@ export function Settings() {
           </select></label>
         <label className={s.field}><span>
           {t("swIntelGov.wsFee")}</span>
-          <input className={s.input} inputMode="decimal" value={fee}
+          <input className={s.input} inputMode="decimal" dir="ltr"
+            value={hidden ? MONEY_MASK : fee} readOnly={hidden}
             aria-invalid={badFee} onChange={(e) => setFee(e.target.value)} />
         </label>
         {fee.trim() !== "" && (

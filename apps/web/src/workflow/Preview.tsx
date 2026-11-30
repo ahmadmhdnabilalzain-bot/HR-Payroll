@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { personFor } from "../demo/time-off";
 import { parseAmountInput } from "../i18n/amount-input";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { directoryOf } from "./asks-hook";
 import { ruleLines, skipText, whoText } from "./describe";
 import { resolve } from "./engine";
@@ -22,6 +23,7 @@ function sampleFils(text: string): bigint | null {
 export function Preview(p: { type: string; steps: StepDef[] }) {
   const o = useWorkflow();
   const { say, words } = o;
+  const hidden = amountsHidden(o.state);
   const [who, setWho] = useState(personFor(o.data, "employee"));
   const [amount, setAmount] = useState("2000");
   const [dept, setDept] = useState<string | null>(null);
@@ -43,7 +45,8 @@ export function Preview(p: { type: string; steps: StepDef[] }) {
           </select></label>
         {wired.hasAmount && (
           <label className={w.field}><span>{say("prev.amount")}</span>
-            <input inputMode="decimal" value={amount}
+            <input inputMode="decimal" dir="ltr" readOnly={hidden}
+              value={hidden ? MONEY_MASK : amount}
               onChange={(e) => setAmount(e.target.value.trim())} />
           </label>)}
         <label className={w.field}><span>{say("prev.dept")}</span>
