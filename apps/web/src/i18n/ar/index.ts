@@ -16,6 +16,7 @@ import { nav } from "./nav";
 import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
+import { postings } from "./postings";
 import { reports } from "./reports";
 import { resign } from "./resign";
 import { shell } from "./shell";
@@ -26,4 +27,4 @@ import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav };
+  resign, flags, exitdoc, warnings, kit, nav, postings };

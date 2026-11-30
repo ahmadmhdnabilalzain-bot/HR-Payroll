@@ -134,6 +134,11 @@ export function App() {
     const Portal = VIEWS.pro;
     return Portal === undefined ? null : <Portal rest={route.rest} />;
   }
+  // The career page opens to anyone, signed in or not (src/postings).
+  if (route.section === "careers" && route.unknown !== true) {
+    const Careers = VIEWS.careers;
+    return Careers === undefined ? null : <Careers rest={route.rest} />;
+  }
   // The concerns page, the leaver's survey and a data room link open
   // outside the shell (src/intel/people/parts.tsx): no sign-in, no bar.
   if (route.section === "intel" && isOutside(route.rest)) {
