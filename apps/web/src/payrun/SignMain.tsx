@@ -163,7 +163,7 @@ export function SignChanges() {
         <tbody>
           {moved.slice(0, ROWS).map((p) => (
             <tr key={p.id}>
-              <td>{p.name}</td>
+              <td><a href={hrefOf("people", p.id)}>{p.name}</a></td>
               <td className={s.note}>{p.reasons.join("; ")}</td>
               <td className={s.end}><SignedMoney value={p.change} /></td>
             </tr>

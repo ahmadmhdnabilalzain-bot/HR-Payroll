@@ -235,16 +235,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"Nothing has gone out or come in yet, so \""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4898,7 +4894,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -5105,7 +5101,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -5476,6 +5472,33 @@
   "threw": null
  },
  {
+  "key": "#/intel/emirati-records",
+  "hash": "#/intel/emirati-records",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nothing is waiting.\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/intel/emiratisation",
   "hash": "#/intel/emiratisation",
   "seat": "hr",
@@ -5723,6 +5746,35 @@
   "threw": null
  },
  {
+  "key": "#/intel/nafis",
+  "hash": "#/intel/nafis",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No contract or pay change to report.\"",
+    "\"No period recorded.\"",
+    "\"No period recorded.\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/intel/ops-settings",
   "hash": "#/intel/ops-settings",
   "seat": "hr",
@@ -5760,16 +5812,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No GCC national on the payroll.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6350,7 +6398,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -6373,7 +6421,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -12335,7 +12383,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -12381,16 +12429,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No open purchase order lines.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12477,7 +12521,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -13710,16 +13754,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No one holds this badge.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
