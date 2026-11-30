@@ -16,6 +16,7 @@ import { MONITOR_ROUTES } from "./routes-monitor";
 import { MONTH_END_ROUTES } from "./routes-month-end";
 import { PAYABLES_ROUTES } from "./routes-payables";
 import { PEOPLE_ROUTES } from "./routes-people";
+import { PURCHASE_ROUTES } from "./routes-purchase";
 import { TENANT_ROUTES } from "./routes-tenant";
 import { STAFFING_ROUTES } from "./routes-staffing";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
@@ -26,6 +27,7 @@ export { CHANNEL_ROUTES } from "./routes-channels";
 export { HEALTH_PROBES, MONITOR_ROUTES } from "./routes-monitor";
 export { BI_ROUTES };
 export { CRM_ROUTES };
+export { PURCHASE_ROUTES } from "./routes-purchase";
 export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES, MONTH_END_ROUTES,
   PAYABLES_ROUTES, PAYMENT_ROUTES, PAY_CHAIN_ROUTES, PAY_FIX_ROUTES,
   PAY_RECORD_ROUTES, TENANT_ROUTES };
@@ -63,6 +65,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   BI_ROUTES,
   CRM_ROUTES,
   STAFFING_ROUTES,
+  PURCHASE_ROUTES,
   CHANNEL_ROUTES,
 ];
 

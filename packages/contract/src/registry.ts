@@ -15,6 +15,7 @@ import { MONITOR_SCHEMAS } from "./registry-monitor";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
 import { PAYABLES_SCHEMAS } from "./registry-payables";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
+import { PURCHASE_SCHEMAS } from "./registry-purchase";
 import { TENANT_SCHEMAS } from "./registry-tenant";
 import { DEVICE_SCHEMAS } from "./registry-time-devices";
 import * as leave from "./leave";
@@ -83,6 +84,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...MONITOR_SCHEMAS,
   ...BI_SCHEMAS,
   ...CRM_SCHEMAS,
+  ...PURCHASE_SCHEMAS,
 };
 
 function pick(

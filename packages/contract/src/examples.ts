@@ -11,6 +11,7 @@ import { PAYABLES_EXAMPLES } from "./examples-payables";
 import { PAYMENT_EXAMPLES } from "./examples-payment";
 import { PAY_EXAMPLES } from "./examples-pay";
 import { PEOPLE_EXAMPLES } from "./examples-people";
+import { PURCHASE_EXAMPLES } from "./examples-purchase";
 import { TENANT_EXAMPLES } from "./examples-tenant";
 import { DEVICE_EXAMPLES } from "./examples-time-devices";
 import { TIME_EXAMPLES } from "./examples-time";
@@ -39,4 +40,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...MONITOR_EXAMPLES,
   ...BI_EXAMPLES,
   ...CRM_EXAMPLES,
+  ...PURCHASE_EXAMPLES,
 };

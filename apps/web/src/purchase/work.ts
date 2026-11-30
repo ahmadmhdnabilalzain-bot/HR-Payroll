@@ -1,0 +1,170 @@
+// NEEDS NATIVE REVIEW: the Arabic rows come from words-rep.ts.
+import type { DemoData } from "../demo/data/types";
+import { hrefOf } from "../demo/route";
+import type { DemoState } from "../demo/state";
+import { sessionNote, sessionTask } from "../home/inbox/session-rows";
+import type { NoteRow, TaskRow } from "../kernel/define";
+import { meOf } from "../payrun/flow/view";
+import { world } from "../payables/world";
+import { mayBuy, mayMatch, mayView, seatOfState, signRole } from
+  "./access";
+import { receivedBy } from "./derive";
+import type { Invoice, Order, PurchaseState, Requisition } from "./model";
+import { lastStamp } from "./report-ctx";
+import { AR_REP, EN_REP } from "./words-rep";
+
+/**
+ * What waits for a person in Purchase, and the bell and To-do rows that
+ * follow. One selector read by the nav count, the To-do and the bell,
+ * so the three agree. The starting slice is empty, so the untouched
+ * demo has no rows. Titles hold numbers and names only, never an
+ * amount. "Today" is the demo clock's date as the slice stamps it.
+ */
+export interface Waiting {
+  reqs: Requisition[];
+  orders: Order[];
+  /** Orders in force with goods due today or overdue (buyers). */
+  due: Order[];
+  /** Bills entered and not yet handed to Payables (finance seats). */
+  bills: Invoice[];
+}
+
+const NONE: Waiting = { reqs: [], orders: [], due: [], bills: [] };
+
+type Signed = Pick<Requisition, "route" | "signs" | "by" | "submittedBy">;
+
+/** The next step of a route nobody has signed yet, or null. */
+export function nextStep(x: Signed): Signed["route"][number] | null {
+  const done = x.signs.filter((g) => g.verdict === "sign-off").length;
+  return x.route[done] ?? null;
+}
+
+const askedOf = (x: Signed & { state: string }, role: string | null,
+  me: string): boolean => role !== null && x.state === "waiting" &&
+  nextStep(x) === role && x.by !== me && x.submittedBy !== me &&
+  !x.signs.some((g) => g.by === me);
+
+const stampOf = (s: DemoState): string =>
+  (s.purchase as PurchaseState | undefined) === undefined ? ""
+    : lastStamp(s.purchase);
+
+/** Is every line of the order in? */
+function allIn(p: PurchaseState, o: Order): boolean {
+  const got = receivedBy(p, o.id);
+  return o.lines.every((l) => (got[l.id] ?? 0) >= l.qtyMilli);
+}
+
+/** What this person is asked to do; `today` defaults to the demo date
+ * the slice was last stamped with. */
+export function waitingFor(s: DemoState, me: string,
+  today: string = stampOf(s)): Waiting {
+  const seat = seatOfState(s);
+  const p = s.purchase as PurchaseState | undefined;
+  if (!mayView(seat) || p === undefined) return NONE;
+  const role = signRole(seat);
+  return {
+    reqs: p.requisitions.filter((r) => askedOf(r, role, me)),
+    orders: p.orders.filter((o) => askedOf(o, role, me)),
+    due: !mayBuy(seat) || today === "" ? [] : p.orders.filter((o) =>
+      (o.state === "signed-off" || o.state === "sent") &&
+      o.terms.deliveryDate !== "" && o.terms.deliveryDate <= today &&
+      !allIn(p, o)),
+    bills: mayMatch(seat) ? p.invoices.filter((i) => i.state === "entered")
+      : [],
+  };
+}
+
+export const waitingCount = (s: DemoState, me: string,
+  today?: string): number => {
+  const x = waitingFor(s, me, today);
+  return x.reqs.length + x.orders.length + x.due.length + x.bills.length;
+};
+
+type Key = keyof typeof EN_REP;
+type Vars = Readonly<Record<string, string | number>>;
+const fill = (t: string, v: Vars): string => t.replace(/\{(\w+)\}/g,
+  (m, k: string) => v[k] === undefined ? m : String(v[k]));
+const both = (title: Key, text: Key, v: Vars) => ({
+  en: [fill(EN_REP[title], v), fill(EN_REP[text], v)] as const,
+  ar: { title: fill(AR_REP[title], v), text: fill(AR_REP[text], v) } });
+
+const go = (...rest: string[]): string => hrefOf("purchase", ...rest);
+
+function names(s: DemoState): (id: string) => string {
+  const w = world(s.payables);
+  return (id) => w.suppliers.find((x) => x.id === id)?.name ?? "";
+}
+
+export function purchaseTasks(d: DemoData, s: DemoState): TaskRow[] {
+  const me = meOf(d, s);
+  const x = waitingFor(s, me);
+  const name = names(s);
+  const task = (id: string, t: ReturnType<typeof both>, on: string,
+    href: string): TaskRow => sessionTask(me, id, t.en[0], t.en[1], on,
+    href, t.ar);
+  return [
+    ...x.reqs.map((r) => task(`pur-req-task:${r.id}`, both(
+      "work.reqTask", "work.reqTaskText", { number: r.number,
+        title: r.title }), r.on, go("requisitions", r.id))),
+    ...x.orders.map((o) => task(`pur-po-task:${o.id}`, both(
+      "work.poTask", "work.poTaskText", { number: o.number,
+        supplier: name(o.supplierId) }), o.on, go("orders", o.id))),
+    ...x.due.map((o) => task(`pur-due-task:${o.id}`, both(
+      "work.dueTask", "work.dueTaskText", { number: o.number,
+        supplier: name(o.supplierId) }), o.terms.deliveryDate,
+    go("receipts", "new", o.id))),
+    ...x.bills.map((i) => task(`pur-inv-task:${i.id}`, both(
+      "work.billTask", "work.billTaskText", { number: i.number,
+        ref: i.supplierRef }), i.on, go("bills", i.id))),
+  ];
+}
+
+export function purchaseNotes(d: DemoData, s: DemoState): NoteRow[] {
+  const me = meOf(d, s);
+  if (!mayView(seatOfState(s)) || stampOf(s) === "") return [];
+  const x = waitingFor(s, me);
+  const name = names(s);
+  const today = stampOf(s);
+  const out: NoteRow[] = [];
+  const note = (id: string, on: string, t: ReturnType<typeof both>,
+    href: string, info = false): void => {
+    out.push(sessionNote(me, id, on, t.en[0], t.en[1], href, t.ar,
+      info ? "info" : "action"));
+  };
+  for (const r of x.reqs) {
+    note(`pur-req-ask:${r.id}:${me}`, r.on, both("work.reqAsk",
+      "work.reqAskText", { number: r.number, title: r.title }),
+    go("requisitions", r.id));
+  }
+  for (const o of x.orders) {
+    note(`pur-po-ask:${o.id}:${me}`, o.on, both("work.poAsk",
+      "work.poAskText", { number: o.number, supplier: name(o.supplierId) }),
+    go("orders", o.id));
+  }
+  for (const o of x.due) {
+    note(`pur-due-ask:${o.id}:${me}`, o.terms.deliveryDate, both(
+      "work.dueAsk", "work.dueAskText", { number: o.number,
+        supplier: name(o.supplierId) }), go("orders", o.id));
+  }
+  for (const r of s.purchase.requisitions) {
+    if (r.by !== me) continue;
+    if (r.state !== "signed-off" && r.state !== "declined") continue;
+    const ok = r.state === "signed-off";
+    note(`pur-req-done:${r.id}:${me}:${ok ? "y" : "n"}`, today,
+      both(ok ? "work.reqOk" : "work.reqNo", "work.reqDoneText",
+        { number: r.number, title: r.title }), go("requisitions", r.id),
+      true);
+  }
+  for (const o of s.purchase.orders) {
+    if (o.by !== me || o.signs.length === 0) continue;
+    const no = o.state === "draft" &&
+      o.signs.some((g) => g.verdict === "decline");
+    if (o.state !== "signed-off" && !no) continue;
+    const ok = o.state === "signed-off";
+    note(`pur-po-done:${o.id}:${me}:${ok ? "y" : "n"}`, today,
+      both(ok ? "work.poOk" : "work.poNo", "work.poDoneText",
+        { number: o.number, supplier: name(o.supplierId) }),
+      go("orders", o.id), true);
+  }
+  return out;
+}

@@ -123,6 +123,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.notify-email": "E-mail notices and the demo mailbox",
   "setup.security-review": "In-house security review, not a certificate",
   "setup.help": "Guides, and who to ask",
+  "purchase.settings": "Purchase tolerances and sign-off routes",
   "intel.ops-settings": "Switches for the insight tools, and your own dates",
 };
 

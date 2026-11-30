@@ -1,0 +1,65 @@
+import { useLocale } from "../i18n/LocaleProvider";
+import { AR_GR, EN_GR } from "./words-gr";
+import { AR_PO, EN_PO } from "./words-po";
+import { AR_REP, EN_REP } from "./words-rep";
+import { AR_REQ, EN_REQ } from "./words-req";
+
+/**
+ * Every word on the Purchase screens, in English and Arabic. The
+ * module owns its text; each area keeps its own file (words-req, -po,
+ * -gr, -rep) and this file adds the shared words and merges them.
+ * Decisions are "sign off", "book" and "decline", never "approved".
+ * No sentence claims compliance or that a document is valid. The
+ * English never uses the word the tenant-words ratchet counts.
+ */
+// NEEDS NATIVE REVIEW: the Arabic below is authored by Claude.
+const EN_COMMON = {
+  cancel: "Cancel", save: "Save", back: "Back",
+  "who.team": "Purchasing team",
+  "tab.label": "Purchase",
+  "tab.home": "Overview", "tab.req": "Requisitions", "tab.rfq": "Quotes",
+  "tab.orders": "Orders", "tab.receipts": "Receipts",
+  "tab.bills": "Bills to match", "tab.commit": "Commitments",
+  "tab.perf": "Suppliers", "tab.settings": "Settings",
+  "na.title": "Not available",
+  "na.body": "Purchase is for HR, the General manager, department heads " +
+    "and the finance seats. Your seat does not open it.",
+  "act.signOff": "Sign off", "act.decline": "Decline",
+  "act.takeBack": "Take back", "act.takeBackDecision":
+    "Take back my decision",
+} as const;
+const AR_COMMON: Record<keyof typeof EN_COMMON, string> = {
+  cancel: "إلغاء", save: "حفظ", back: "رجوع",
+  "who.team": "فريق المشتريات",
+  "tab.label": "المشتريات",
+  "tab.home": "نظرة عامة", "tab.req": "طلبات الشراء",
+  "tab.rfq": "عروض الأسعار", "tab.orders": "أوامر الشراء",
+  "tab.receipts": "الاستلام", "tab.bills": "فواتير للمطابقة",
+  "tab.commit": "الالتزامات", "tab.perf": "الموردون",
+  "tab.settings": "الإعدادات",
+  "na.title": "غير متاح",
+  "na.body": "المشتريات للموارد البشرية والمدير العام ورؤساء الأقسام " +
+    "ومقاعد المالية. مقعدك لا يفتحها.",
+  "act.signOff": "وقّع", "act.decline": "ارفض",
+  "act.takeBack": "استرجع", "act.takeBackDecision": "استرجع قراري",
+};
+
+export const EN = { ...EN_COMMON, ...EN_REQ, ...EN_PO, ...EN_GR,
+  ...EN_REP } as const;
+export type WordKey = keyof typeof EN;
+export const AR: Record<WordKey, string> = { ...AR_COMMON, ...AR_REQ,
+  ...AR_PO, ...AR_GR, ...AR_REP };
+
+type Vars = Readonly<Record<string, string | number>>;
+export type Say = (k: WordKey, v?: Vars) => string;
+
+function fill(text: string, v: Vars): string {
+  return text.replace(/\{(\w+)\}/g, (m, k: string) =>
+    v[k] === undefined ? m : String(v[k]));
+}
+
+export function useWords(): Say {
+  const { lang } = useLocale();
+  const table: Record<WordKey, string> = lang === "ar" ? AR : EN;
+  return (k, v = {}) => fill(table[k], v);
+}

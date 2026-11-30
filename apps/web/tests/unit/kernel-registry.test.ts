@@ -7,6 +7,7 @@ import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
+import { PURCHASE_TYPES } from "../../src/purchase/state";
 import { ITEM_TYPES } from "../../src/item/href";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { VIEWS } from "../../src/views";
@@ -77,6 +78,11 @@ const ENTITY_AREAS = ["entities.overview", "entities.profile",
 const BOOKS_AREAS = ["books.statements", "books.close", "books.recurring",
   "books.import", "books.payables", "books.integrity"];
 
+/** Purchase (task 17, LEDGER 24dl): off for the sample company. */
+const PURCHASE_AREAS = ["purchase.requisitions", "purchase.rfq",
+  "purchase.orders", "purchase.receipts", "purchase.bills",
+  "purchase.commitments", "purchase.performance", "purchase.settings"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -133,6 +139,7 @@ const ADDED = {
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
     "me.resign",
+    ...PURCHASE_AREAS,
     ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
@@ -209,7 +216,7 @@ const ADDED = {
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
     "notify-cards", "notify-email", "security-review", "crm", "books", "airticket", "calsync",
-    "dayrules", "exppolicy", "partleave", "staffing"],
+    "dayrules", "exppolicy", "partleave", "staffing", "purchase"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -364,7 +371,9 @@ const ADDED = {
     "cal-connect", "cal-disconnect", "cal-sync", "cal-demo-change",
     "dyr-policy", "exp-policy-save", "exp-policy-exception", "pl-settings",
     "pl-raise", "pl-signoff", "pl-book", "pl-decline", "pl-withdraw",
-    "stf-save"],
+    "stf-save",
+    // The purchase module (task 17).
+    ...PURCHASE_TYPES],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -408,8 +417,8 @@ const ADDED = {
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
     "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
     "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
-    "partRequests", "staffingVersions"],
-  slices: 70,
+    "partRequests", "staffingVersions", "purchase"],
+  slices: 71,
 };
 
 /**
@@ -559,7 +568,7 @@ describe("the registry equals today's lists", () => {
         "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
         "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "sales", "schedule",
+        "people-more", "people-requests", "purchase", "resign", "sales", "schedule",
         "stock", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
@@ -569,7 +578,7 @@ describe("the registry equals today's lists", () => {
         "crm", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
-        "people-expiry", "people-more", "resign", "sales", "stock",
+        "people-expiry", "people-more", "purchase", "resign", "sales", "stock",
         "warnings"]);
   });
 
