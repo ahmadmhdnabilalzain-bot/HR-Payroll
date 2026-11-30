@@ -95,7 +95,7 @@ export interface AccrualPosting extends Omit<OtherPosting, "lines"> {
 
 /** A journal a books module asks for: plain lines, balanced. */
 export interface BooksPosting extends OtherPosting {
-  source: "sales" | "stock" | "assets" | "purchase";
+  source: "sales" | "stock" | "assets" | "purchase" | "pos";
   /** The module's own rule id, kept on the journal for the trace. */
   ruleId: string;
 }
@@ -126,7 +126,7 @@ export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim" | "expense-paid" | "manual" |
   "reversal" | "other-payment" | "supplier" | "gratuity-accrual" |
-  "sales" | "stock" | "assets" | "purchase";
+  "sales" | "stock" | "assets" | "purchase" | "pos";
 
 export interface Journal {
   id: string;
@@ -184,7 +184,7 @@ export interface Ledger {
 
 const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
   other: "OP", supplier: "AP", gratuity: "GA", sales: "SI", stock: "IM",
-  assets: "FA", purchase: "GR" };
+  assets: "FA", purchase: "GR", pos: "PS" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],

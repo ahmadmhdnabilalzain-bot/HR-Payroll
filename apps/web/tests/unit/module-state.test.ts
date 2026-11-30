@@ -91,6 +91,8 @@ const REVIEWED: Record<string, string> = {
   "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
   "src/contracts/ports.ts": "the documents, CRM, purchase and supplier " +
     "ports, set once at wiring; the fallbacks stand in while unset",
+  "src/pos/ports.ts": "the stock port and the demo card terminal, set " +
+    "once at wiring; a seam, never the story's data",
 };
 
 describe("module-level state", () => {
