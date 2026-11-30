@@ -206,6 +206,7 @@ async function calendarFlow(f: TimeFlowCtx) {
   await hit("putStaffingMinimum", owner, c, { id: d.body.items[0].id },
     { minOnDuty: 1 });
   await hit("listAttendanceFlags", emp, c, {}, undefined, week);
+  await hit("listStaffingFlags", owner, c, {}, undefined, week);
 }
 
 /** Every Plan 9 route, in task order. */

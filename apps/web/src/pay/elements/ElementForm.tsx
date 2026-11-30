@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonGroup } from "../../ui/Skeleton";
 import { Suspense, useState } from "react";
 import { hrefOf, navigate } from "../../demo/route";
 import { parseAmountInput } from "../../i18n/amount-input";
@@ -180,7 +181,7 @@ export function ElementForm(p: { o: El; id: string }) {
   return (
     <Page title={title}>
       {r === undefined ? (
-        <Suspense fallback={<p className={s.muted}>…</p>}>
+        <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
           <NewFields o={o} />
         </Suspense>
       ) : <Fields o={o} start={inputOf(r)} id={r.id} />}

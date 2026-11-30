@@ -3,6 +3,7 @@ import type { Fils } from "@payroll/engine";
 import { item } from "../demo/shifts-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { useShiftsAct } from "./act";
@@ -14,6 +15,7 @@ import { payrollBank, SalaryFile, salaryFile } from "../tenant/say";
 
 /** The one salary file, person by person, under the branch it is from. */
 export function FileSplit() {
+  const { t } = useLocale();
   const { data: d } = useDemo();
   const rows = d.shifts.pay.file();
   const name = (id: string): string => d.shifts.people.find((x) =>
@@ -24,33 +26,35 @@ export function FileSplit() {
   const held = rows.filter((r) => !r.inFile);
   return (
     <section className={s.section} aria-labelledby="split-h">
-      <h2 className={s.h2} id="split-h">The {salaryFile()}, by branch</h2>
-      <p className={s.muted}>One file goes to {payrollBank()}. Here is who
-        is in it, under the branch they belong to. The branch totals add up
-        to the file total, and the people held out add up to the held
-        amount.</p>
+      <h2 className={s.h2} id="split-h">{t("swShifts.ppSplitHead", {
+        file: salaryFile() })}</h2>
+      <p className={s.muted}>{t("swShifts.ppSplitHelp", {
+        bank: payrollBank() })}</p>
       {d.shifts.branches.map((br) => {
         const mine = rows.filter((r) => r.branchId === br.id);
         return (
           <details key={br.id} className={s.panel}>
-            <summary><strong>{br.name}</strong>: in the file <Money
+            <summary><strong>{br.name}</strong>{t(
+              "swShifts.ppSumInFile")} <Money
               value={sum(mine.filter((r) => r.inFile))} size="sm"
-              tween={false} />, held <Money value={sum(mine.filter((r) =>
-              !r.inFile))} size="sm" tween={false} />
+              tween={false} />{t("swShifts.ppSumHeld")} <Money value={sum(
+                mine.filter((r) => !r.inFile))} size="sm" tween={false} />
             </summary>
             <ul className={s.why}>
               {mine.map((r) => (
                 <li key={r.employeeId}>{name(r.employeeId)}: <Money
                   value={r.net} size="sm" tween={false} />,{" "}
-                {r.inFile ? "in the file" : `held out, ${r.reason ?? ""}`}
+                {r.inFile ? t("swShifts.ppRowInFile")
+                  : t("swShifts.ppRowHeld", { reason: r.reason ?? "" })}
                 </li>
               ))}
             </ul>
           </details>
         );
       })}
-      <p>{SalaryFile()} total <Money value={sum(file)} size="sm"
-        tween={false} />. Held out <Money value={sum(held)} size="sm"
+      <p>{t("swShifts.ppFileTotal", { file: SalaryFile() })} <Money
+        value={sum(file)} size="sm" tween={false} />. {t(
+          "swShifts.ppHeldOut")} <Money value={sum(held)} size="sm"
         tween={false} />.</p>
     </section>
   );
@@ -58,6 +62,7 @@ export function FileSplit() {
 
 /** Loans and transfers of staff: cost split by working days. */
 export function Loans(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
@@ -83,17 +88,17 @@ export function Loans(p: { where: Where; scope: Scope }) {
   };
   return (
     <section className={s.section} aria-labelledby="loan-h">
-      <h2 className={s.h2} id="loan-h">Loans and transfers of staff</h2>
-      <p className={s.muted}>A person lent to another branch is still paid
-        by their home branch; the cost is shared by working days in the
-        month. Pay does not change.</p>
+      <h2 className={s.h2} id="loan-h">{t("swShifts.ppLoansHead")}</h2>
+      <p className={s.muted}>{t("swShifts.ppLoansHelp")}</p>
       <div className={s.scroll}><table className={s.grid}>
-        <caption className="visually-hidden">Labour cost by branch, October,
-          with loans split by days</caption>
-        <thead><tr><th scope="col">Branch</th><th scope="col" className={
-          s.num}>Own people</th><th scope="col" className={s.num}>Lent out
-        </th><th scope="col" className={s.num}>Lent in</th><th scope="col"
-          className={s.num}>Labour cost</th></tr></thead>
+        <caption className="visually-hidden">{t(
+          "swShifts.ppLoansCaption")}</caption>
+        <thead><tr><th scope="col">{t("swShifts.ppColBranch")}</th>
+          <th scope="col" className={s.num}>{t("swShifts.ppColOwn")}</th>
+          <th scope="col" className={s.num}>{t("swShifts.ppColOut")}</th>
+          <th scope="col" className={s.num}>{t("swShifts.ppColIn")}</th>
+          <th scope="col" className={s.num}>{t("swShifts.ppColCost")}</th>
+        </tr></thead>
         <tbody>{alloc.map((a) => (
           <tr key={a.branchId}><th scope="row">{d.shifts.branch(a.branchId)
             .name}</th>
@@ -110,10 +115,11 @@ export function Loans(p: { where: Where; scope: Scope }) {
         {v.loans.map((l) => (
           <li key={l.id} className={s.item}>
             <div className={s.itemHead}>
-              <span><strong>{name(l.employeeId)}</strong>:
-                {" "}{d.shifts.branch(l.fromBranch).name} to
-                {" "}{d.shifts.branch(l.toBranch).name}, {l.from} to {l.to},
-                {" "}{d.shifts.pay.loanDays(l)} working days in October.
+              <span><strong>{name(l.employeeId)}</strong>{t(
+                "swShifts.ppLoanLine", {
+                  from: d.shifts.branch(l.fromBranch).name,
+                  to: d.shifts.branch(l.toBranch).name, start: l.from,
+                  end: l.to, days: d.shifts.pay.loanDays(l) })}
                 {" "}{l.note}</span>
               {mayAdd && (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -121,7 +127,8 @@ export function Loans(p: { where: Where; scope: Scope }) {
                     { k: "pull", f: "loans", id: l.id }], audit(
                     "pay.loan-removed", "{who} removed a loan of " +
                       `${name(l.employeeId)}.`, "branch-pay", "loans",
-                    "Loans of staff"), "Loan removed.")}>Remove</button>
+                    "Loans of staff"), "Loan removed.")}>{t(
+                    "swShifts.ppRemove")}</button>
               )}
             </div>
           </li>
@@ -129,24 +136,26 @@ export function Loans(p: { where: Where; scope: Scope }) {
       </ul>
       {mayAdd && (
         <div className={s.form}>
-          <label className={s.field}><span>Person</span>
+          <label className={s.field}><span>{t("swShifts.ppFPerson")}</span>
             <select value={emp} onChange={(e) => setEmp(e.target.value)}>
               {d.shifts.people.map((x) => <option key={x.id} value={x.id}>
                 {x.name}</option>)}</select></label>
-          <label className={s.field}><span>Lent to</span>
+          <label className={s.field}><span>{t("swShifts.ppFLentTo")}</span>
             <select value={to} onChange={(e) => setTo(e.target.value)}>
               {d.shifts.branches.filter((x) => x.id !== person.branchId)
                 .map((x) => <option key={x.id} value={x.id}>{x.name}
                 </option>)}</select></label>
-          <label className={s.field}><span>From</span><input type="date"
-            value={from} onChange={(e) => setFrom(e.target.value)} />
+          <label className={s.field}><span>{t("swShifts.ppFFrom")}</span><input
+            type="date" value={from} onChange={(e) => setFrom(
+              e.target.value)} />
           </label>
-          <label className={s.field}><span>To</span><input type="date"
-            value={until} onChange={(e) => setUntil(e.target.value)} />
+          <label className={s.field}><span>{t("swShifts.ppFTo")}</span><input
+            type="date" value={until} onChange={(e) => setUntil(
+              e.target.value)} />
           </label>
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={until < from || to === person.branchId}
-            onClick={add}>Record the loan</button>
+            onClick={add}>{t("swShifts.ppRecord")}</button>
         </div>
       )}
       <span hidden>{p.where.tab}</span>

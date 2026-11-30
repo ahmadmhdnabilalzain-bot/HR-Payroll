@@ -26,8 +26,9 @@ export interface RowSpec {
 /** An inset grouped list; the same look as the settings template. */
 export function Rows(p: { label: string; rows: RowSpec[];
   empty?: string }) {
+  const { t } = useLocale();
   if (p.rows.length === 0) {
-    return <p className={s.note}>{p.empty ?? "Nothing here yet."}</p>;
+    return <p className={s.note}>{p.empty ?? t("swSetup.stNothing")}</p>;
   }
   return (
     <ul className={s.list} aria-label={p.label}>
@@ -57,9 +58,10 @@ export function useMaySeePay(): boolean {
 }
 
 export function NotFound(p: { back: string; label: string }) {
+  const { t } = useLocale();
   return (
-    <PageHead title="Not found"
-      lede="There is no setup page at that address."
+    <PageHead title={t("swSetup.stNotFound")}
+      lede={t("swSetup.stNotFoundLede")}
       back={{ label: p.label, href: p.back }} />
   );
 }

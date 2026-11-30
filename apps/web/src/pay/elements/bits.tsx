@@ -1,3 +1,4 @@
+import { PageHead } from "../../ui/templates";
 import type { ReactNode } from "react";
 import { Explainable } from "../../components/explain/Explain";
 import type { Explanation } from "../../components/explain/types";
@@ -8,7 +9,7 @@ import s from "./elements.module.css";
 export function Page(p: { title: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} />
       {p.children}
     </div>
   );

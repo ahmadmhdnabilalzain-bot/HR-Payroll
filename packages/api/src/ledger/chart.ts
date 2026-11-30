@@ -3,9 +3,11 @@ import type {
   ChartTemplateId,
   FinanceEntitySettings,
 } from "@payroll/contract";
+import { isSafeExtCode } from "@payroll/contract";
 import { appendAudit } from "../audit/audit";
 import { CodedError } from "../coded-error";
 import type { Db } from "../db/db";
+import { ApiError } from "../http/errors";
 import { chartTemplate, seedTaxCodes } from "./templates";
 
 /** Who changes what and when; the caller's transaction is `tx`. */
@@ -120,6 +122,12 @@ export async function applyChartTemplate(tx: Db, a: LedgerActor,
  */
 export async function setExtCode(tx: Db, a: LedgerActor, entityId: string,
   accountCode: string, target: string, extCode: string): Promise<boolean> {
+  // Defence in depth: the contract schema refuses these first; this
+  // keeps a caller that skips it from reaching the SQL CHECK (a 500).
+  if (!isSafeExtCode(extCode)) {
+    throw new ApiError("VALIDATION_FAILED", undefined,
+      { fields: ["extCode"], issues: ["custom"] });
+  }
   const [cur] = await tx.query<{ version: number; ext_code: string }>(
     `SELECT version, ext_code FROM ledger_ext_map
      WHERE company_id = $1 AND entity_id = $2 AND account_code = $3

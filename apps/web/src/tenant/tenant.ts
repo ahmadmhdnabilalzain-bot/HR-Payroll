@@ -32,7 +32,23 @@ function resolveFromUrl(): TenantConfig {
   if (pack === undefined) throw new Error("no default tenant pack");
   const r = resolvePack(pack);
   if (!r.ok) throw new Error("tenant pack: " + JSON.stringify(r.problems));
-  return r.config;
+  return withOn(r.config, search);
+}
+
+/**
+ * `?on=a,b` switches the named modules on for this visit (the sales
+ * demo and the e2e specs; the Modules page replaces it). Unknown ids
+ * are ignored by `enabled`. A module with no sector default is off
+ * until named here or in a pack.
+ */
+export function withOn(c: TenantConfig, search: string): TenantConfig {
+  const ids = (new URLSearchParams(search).get("on") ?? "").split(",")
+    .map((x) => x.trim()).filter((x) => /^[a-z0-9-]+$/.test(x));
+  if (ids.length === 0) return c;
+  const modules = { ...c.modules };
+  for (const id of ids) modules[id] = { enabled: true, flags: {},
+    settings: modules[id]?.settings ?? {} };
+  return { ...c, modules };
 }
 
 export function tenantConfig(): TenantConfig {

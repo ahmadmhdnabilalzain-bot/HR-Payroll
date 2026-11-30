@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../kernel/ui";
 import { BankRecordPage, BanksPage } from "./Banks";
 import { ImportPage } from "./Import";
@@ -13,7 +14,7 @@ export function PayHistView(p: ViewProps) {
   if (!o.allowed) {
     return (
       <div className={s.wrap}>
-        <h1 className={s.h1}>{o.say("na.title")}</h1>
+        <PageHead title={o.say("na.title")} />
         <p className={s.note}>{o.say("na.body")}</p>
       </div>
     );

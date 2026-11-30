@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { isOffice } from "./access";
 import { housingExpiryRows } from "./housing";
 import { enabled } from "./ops-modules";
@@ -17,6 +18,7 @@ import s from "./ops.module.css";
  */
 export function OpsRenewals() {
   const c = useLiteOps();
+  const { t } = useLocale();
   if (!isOffice(c.viewer)) return null;
   const kit = enabled(c.set, "ppe") ? kitExpiryRows(c).filter((r) =>
     r.daysLeft <= 90) : [];
@@ -25,20 +27,21 @@ export function OpsRenewals() {
   if (kit.length + home.length === 0) return null;
   return (
     <section className={s.section} aria-labelledby="ops-ren">
-      <h2 className={s.h2} id="ops-ren">Kit and housing dates</h2>
-      <p className={s.muted}>From the kit and housing modules. They are not
-        papers, so they are not counted above.</p>
+      <h2 className={s.h2} id="ops-ren">{t("swIntelOps.ovTitle")}</h2>
+      <p className={s.muted}>{t("swIntelOps.ovNote")}</p>
       <ul className={s.list}>
         {kit.map((r) => (
           <li key={r.id} className={s.cardHead}>
-            <a href={hrefOf("intel", "ppe")}>{r.label}, {c.name(r.employeeId)}
-            </a>
-            <span className={s.meta}>{`Runs out ${r.expiresOn}`}</span>
+            <a href={hrefOf("intel", "ppe")}>{t("swIntelOps.ovKitRow",
+              { label: r.label, name: c.name(r.employeeId) })}</a>
+            <span className={s.meta}>{t("swIntelOps.ovRunsOut",
+              { date: r.expiresOn })}</span>
           </li>))}
         {home.map((r) => (
           <li key={r.id} className={s.cardHead}>
             <a href={hrefOf("intel", "housing")}>{r.label}</a>
-            <span className={s.meta}>{`Due ${r.dueOn}`}</span>
+            <span className={s.meta}>{t("swIntelOps.ovDue",
+              { date: r.dueOn })}</span>
           </li>))}
       </ul>
     </section>
@@ -51,18 +54,22 @@ export interface KitTab { id: string; label: string;
 /** The leaver's kit tab, or null when the module is off or none held. */
 export function useKitTab(employeeId: string): KitTab | null {
   const c = useLiteOps();
+  const { t } = useLocale();
   if (!enabled(c.set, "ppe") || !isOffice(c.viewer)) return null;
   const held = unreturnedFor(c, employeeId);
   if (held.length === 0) return null;
-  return { id: "kit", label: `Kit and uniform (${String(held.length)})`,
+  return { id: "kit", label: t("swIntelOps.ovTabLabel",
+    { n: String(held.length) }),
     render: () => (
-      <ul className={s.list} aria-label="Kit not returned">
+      <ul className={s.list} aria-label={t("swIntelOps.ovAria")}>
         {held.map((i) => (
           <li key={i.id} className={s.cardHead}>
-            <span>{i.typeName}, size {i.size}</span>
-            <span className={s.meta}>Issued {i.issuedOn}. Not returned.
-            </span>
+            <span>{t("swIntelOps.ovItem",
+              { type: i.typeName, size: i.size })}</span>
+            <span className={s.meta}>{t("swIntelOps.ovIssued",
+              { date: i.issuedOn })}</span>
           </li>))}
-        <li><a href={hrefOf("intel", "ppe")}>Mark items returned</a></li>
+        <li><a href={hrefOf("intel", "ppe")}>
+          {t("swIntelOps.ovMarkReturned")}</a></li>
       </ul>) };
 }

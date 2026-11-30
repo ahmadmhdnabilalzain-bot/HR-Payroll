@@ -156,5 +156,25 @@
   "#/people/emp-003/payslip",
   "#/reports/inspection/room",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "sales_manager": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "sales_rep": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ]
 }

@@ -71,5 +71,15 @@
   "#/engage/wall",
   "#/engage/mine",
   "#/engage/give"
+ ],
+ "sales_manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "sales_rep": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
  ]
 }

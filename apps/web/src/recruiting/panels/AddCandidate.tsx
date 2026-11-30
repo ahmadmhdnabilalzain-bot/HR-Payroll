@@ -1,19 +1,33 @@
 import { useState } from "react";
 import { fils } from "@payroll/engine";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { reqViews } from "../reqs";
 import { useRec } from "../useRec";
 import s from "../recruiting.module.css";
 
 /** Countries a candidate may come from: a pick, never typed. */
-export const NATIONALITIES: readonly [string, string][] = [
-  ["AE", "United Arab Emirates"], ["IN", "India"], ["PK", "Pakistan"],
-  ["EG", "Egypt"], ["PH", "Philippines"], ["JO", "Jordan"],
-  ["LB", "Lebanon"], ["GB", "United Kingdom"], ["US", "United States"],
-  ["NG", "Nigeria"], ["SE", "Sweden"], ["CN", "China"], ["OT", "Other"]];
+export const NATIONALITIES: readonly [string, MessageKey][] = [
+  ["AE", "swRecruiting.natAE"], ["IN", "swRecruiting.natIN"],
+  ["PK", "swRecruiting.natPK"], ["EG", "swRecruiting.natEG"],
+  ["PH", "swRecruiting.natPH"], ["JO", "swRecruiting.natJO"],
+  ["LB", "swRecruiting.natLB"], ["GB", "swRecruiting.natGB"],
+  ["US", "swRecruiting.natUS"], ["NG", "swRecruiting.natNG"],
+  ["SE", "swRecruiting.natSE"], ["CN", "swRecruiting.natCN"],
+  ["OT", "swRecruiting.natOT"]];
 
 const SOURCES = ["Job portal", "Agency", "Walk-in", "Internal",
   "Former staff"] as const;
+
+/** The stored source value to its catalogue key. */
+export const SOURCE_KEY: Record<string, MessageKey> = {
+  Referral: "swRecruiting.srcReferral",
+  "Talent pool": "swRecruiting.srcTalentPool",
+  "Job portal": "swRecruiting.srcJobPortal",
+  Agency: "swRecruiting.srcAgency", "Walk-in": "swRecruiting.srcWalkIn",
+  Internal: "swRecruiting.srcInternal",
+  "Former staff": "swRecruiting.srcFormerStaff" };
 
 /**
  * Add a candidate: the name, the CV file by name, the contact, the
@@ -23,6 +37,7 @@ const SOURCES = ["Job portal", "Agency", "Walk-in", "Internal",
  */
 export function AddCandidate(p: { reqKey?: string; onDone?: () => void }) {
   const rec = useRec();
+  const { t } = useLocale();
   const { data, state } = rec;
   const reqs = reqViews(data, state).filter((r) => r.status === "open");
   const [req, setReq] = useState(p.reqKey ?? reqs[0]?.key ?? "");
@@ -41,7 +56,7 @@ export function AddCandidate(p: { reqKey?: string; onDone?: () => void }) {
       nationality: nat, email: email.trim(), phone: phone.trim(), source,
       cvFile: cv.trim(), expectation: fils(BigInt(Math.round(
         Number(ask) * 100))), note: note.trim(), referrerId: null },
-    `${name.trim()} added to the pipeline.`);
+    t("swRecruiting.addAdded", { name: name.trim() }));
     setName(""); setEmail(""); setPhone(""); setCv(""); setAsk("");
     setNote("");
     p.onDone?.();
@@ -49,51 +64,49 @@ export function AddCandidate(p: { reqKey?: string; onDone?: () => void }) {
   return (
     <form className={s.group} onSubmit={(e) => { e.preventDefault();
       submit(); }} aria-labelledby="ac-h">
-      <h3 id="ac-h" className={s.h3}>Add a candidate</h3>
+      <h3 id="ac-h" className={s.h3}>{t("swRecruiting.addTitle")}</h3>
       <div className={s.grid2}>
         {p.reqKey === undefined && (
-          <label className={s.field}>Position
+          <label className={s.field}>{t("swRecruiting.addPosition")}
             <select value={req} onChange={(e) => setReq(e.target.value)}>
               {reqs.map((r) => <option key={r.key} value={r.key}>
                 {r.title}, {r.departmentText}</option>)}
             </select></label>
         )}
-        <label className={s.field}>Full name
+        <label className={s.field}>{t("swRecruiting.addFullName")}
           <input value={name} onChange={(e) => setName(e.target.value)}
             autoComplete="off" /></label>
-        <label className={s.field}>Email
+        <label className={s.field}>{t("swRecruiting.addEmail")}
           <input type="email" value={email} onChange={(e) =>
             setEmail(e.target.value)} autoComplete="off" /></label>
-        <label className={s.field}>Phone
+        <label className={s.field}>{t("swRecruiting.addPhone")}
           <input type="tel" value={phone} onChange={(e) =>
             setPhone(e.target.value)} autoComplete="off" /></label>
-        <label className={s.field}>Source
+        <label className={s.field}>{t("swRecruiting.addSource")}
           <select value={source} onChange={(e) =>
             setSource(e.target.value)}>
-            {SOURCES.map((x) => <option key={x}>{x}</option>)}
+            {SOURCES.map((x) => <option key={x} value={x}>{t(
+              SOURCE_KEY[x]!)}</option>)}
           </select></label>
-        <label className={s.field}>CV file name
-          <input value={cv} placeholder="CV Name.pdf"
+        <label className={s.field}>{t("swRecruiting.addCvFile")}
+          <input value={cv} placeholder={t("swRecruiting.addCvPlaceholder")}
             onChange={(e) => setCv(e.target.value)} /></label>
-        <label className={s.field}>Monthly basic they asked, AED
+        <label className={s.field}>{t("swRecruiting.addAsked")}
           <input inputMode="decimal" value={ask} onChange={(e) =>
             setAsk(e.target.value.replace(/[^\d.]/g, ""))} /></label>
-        <label className={s.field}>Nationality (for the Emiratisation
-          count; HR only)
+        <label className={s.field}>{t("swRecruiting.addNationality")}
           <select value={nat} onChange={(e) => setNat(e.target.value)}>
             {NATIONALITIES.map(([c, n]) => <option key={c} value={c}>
-              {n}</option>)}
+              {t(n)}</option>)}
           </select></label>
       </div>
-      <label className={s.field}>Note
+      <label className={s.field}>{t("swRecruiting.addNote")}
         <textarea value={note} onChange={(e) => setNote(e.target.value)} />
       </label>
-      <p className={s.quiet}>The CV is kept as a file name only in this
-        demo. Age, sex, religion, marital status and photo are not asked
-        for.</p>
+      <p className={s.quiet}>{t("swRecruiting.addDemoNote")}</p>
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!ok}>Add the candidate</button>
+          disabled={!ok}>{t("swRecruiting.addSubmit")}</button>
       </div>
     </form>
   );

@@ -24,7 +24,7 @@ export function Policies(props: { rest: string[] }) {
 /** H15: ask about a policy, then the library below. */
 function Library() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const [text, setText] = useState("");
   const [asked, setAsked] = useState<string | null>(null);
   const me = personFor(data, state.role);
@@ -35,25 +35,24 @@ function Library() {
   };
   return (
     <div className={tpl.page}>
-      <PageHead title="Policy answers"
-        lede={"Type a question. The answer quotes our written policy and " +
-          "says which section it came from."} />
+      <PageHead title={t("swProMeDocs.polTitle")}
+        lede={t("swProMeDocs.polLede")} />
       <div className={s.stack}>
         <form className={p.ask} onSubmit={run} role="search">
           <label className={s.field}>
-            <span>Your question</span>
+            <span>{t("swProMeDocs.polYourQuestion")}</span>
             <input type="search" className={s.search} value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="For example: how do I report sick?" />
+              placeholder={t("swProMeDocs.polExample")} />
           </label>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Find in policies</button>
+            {t("swProMeDocs.polFind")}</button>
         </form>
         <p className={s.muted}>{data.policies.note}</p>
         {asked === null ? null : (
           <Answer question={asked} key={asked} />)}
         <section aria-labelledby="lib" className={s.stack}>
-          <h2 id="lib" style={{ margin: 0 }}>All policies</h2>
+          <h2 id="lib" style={{ margin: 0 }}>{t("swProMeDocs.polAll")}</h2>
           <ul className={p.list}>
             {lib.map((x) => {
               const ack = state.policyAcks[ackKey(me, x.id)];
@@ -63,12 +62,13 @@ function Library() {
                   <div>
                     <a href={hrefOf("me", "policies", x.id)}>{x.title}</a>
                     <p className={s.small}>
-                      {`${x.summary} Version ${x.version}, reviewed ` +
-                        `${dayText(x.reviewed, lang)}.`}
+                      {t("swProMeDocs.polRow", { summary: x.summary,
+                        version: x.version,
+                        date: dayText(x.reviewed, lang) })}
                     </p>
                   </div>
-                  <span className={s.small}>{done ? "Acknowledged"
-                    : "Not acknowledged"}</span>
+                  <span className={s.small}>{done ? t("swProMeDocs.polAcked")
+                    : t("swProMeDocs.polNotAcked")}</span>
                 </li>
               );
             })}

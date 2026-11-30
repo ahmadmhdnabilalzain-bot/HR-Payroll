@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../button.module.css";
 import { useSwapIn } from "./listEnter";
 import s from "./templates.module.css";
@@ -33,6 +34,7 @@ export function RowDecision(p: {
   undo?: (() => void) | undefined;
 }) {
   const ref = useRef<HTMLElement | null>(null);
+  const { t } = useLocale();
   const set = (el: HTMLElement | null): void => {
     ref.current = el;
   };
@@ -52,13 +54,13 @@ export function RowDecision(p: {
   if (p.open && p.waitingFor !== undefined) {
     return (
       <span className={s.waitFor} ref={set}>
-        {`Waiting for ${p.waitingFor}`}</span>
+        {t("swMisc.uiWaitingFor", { name: p.waitingFor })}</span>
     );
   }
   if (!p.open && p.undo !== undefined) {
     return (
       <button type="button" className={`${b.btn} ${b.quiet}`} ref={set}
-        onClick={p.undo}>Undo</button>
+        onClick={p.undo}>{t("swMisc.uiUndo")}</button>
     );
   }
   return null;

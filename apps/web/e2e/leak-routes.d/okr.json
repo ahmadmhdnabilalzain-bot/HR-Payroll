@@ -105,5 +105,19 @@
   "#/okr/checkins",
   "#/okr/departments",
   "#/okr/tree"
+ ],
+ "sales_manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "sales_rep": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
  ]
 }

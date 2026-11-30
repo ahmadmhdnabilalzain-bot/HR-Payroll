@@ -6,7 +6,7 @@ import type { Target } from "./types";
  * Dynamics 365 Business Central: general journal lines (a template and
  * batch name, a line number in steps of 10000, a G/L account, separate
  * debit and credit amounts) and its vendor and customer cards. A mapper
- * only: not certified or endorsed.
+ * only: no endorsement by the vendor is implied.
  */
 const HEAD = ["Journal Template Name", "Journal Batch Name", "Line No.",
   "Posting Date", "Document No.", "Account Type", "Account No.",

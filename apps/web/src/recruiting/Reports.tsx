@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { PdfDoc } from "../pdf";
 import type { DemoData } from "../demo/data/types";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { T } from "../i18n/t";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
@@ -13,44 +15,50 @@ import { useRec } from "./useRec";
 import s from "./recruiting.module.css";
 import { TheEmployer, theEmployer } from "../tenant/say";
 
-const ALL_NOTE = "Counts of what people recorded in the app. Time to hire " +
-  "runs from the application to the day the offer was accepted. A stage's " +
-  "conversion counts people who reached it, including those who left " +
-  "later. Nothing here ranks or rejects anyone.";
-
 /** The report as a document: the same rows for PDF, CSV and Excel. */
-export function reportDoc(d: DemoData, a: Analytics): PdfDoc {
-  return { kind: "report", title: "Recruiting report",
-    subtitle: `As of ${d.hiring.dateText(d.hiring.asOf)}`,
+export function reportDoc(d: DemoData, a: Analytics, t: T): PdfDoc {
+  const none = t("swRecruiting.repNoneYet");
+  return { kind: "report", title: t("swRecruiting.repDocTitle"),
+    subtitle: t("swRecruiting.repDocAsOf",
+      { date: d.hiring.dateText(d.hiring.asOf) }),
     sections: [
-      { heading: "Headline", kvs: [["Candidates in the pipeline", a.open],
-        ["Average days from application to accepted offer", a.avgDays ??
-          "none yet"], ["Offers given", a.offers.made],
-        ["Offer acceptance, percent", a.offers.rate ?? "none yet"]] },
-      { heading: "Stage conversion", table: { columns: ["Stage",
-        "People who reached it", "Percent of the stage before"],
+      { heading: t("swRecruiting.repHeadline"),
+        kvs: [[t("swRecruiting.hubInPipeline"), a.open],
+          [t("swRecruiting.repDocAvgDays"), a.avgDays ?? none],
+          [t("swRecruiting.repDocOffersGiven"), a.offers.made],
+          [t("swRecruiting.repDocAcceptRate"), a.offers.rate ?? none]] },
+      { heading: t("swRecruiting.repConvTitle"), table: { columns: [
+        t("swRecruiting.repColStage"), t("swRecruiting.repDocReached"),
+        t("swRecruiting.repDocOfPrev")],
         rows: a.funnel.map((f) => [f.label, f.reached, f.ofPrev ?? ""]) } },
-      { heading: "Source effectiveness", table: { columns: ["Source",
-        "Candidates", "Interviewed", "Reached an offer", "Accepted"],
+      { heading: t("swRecruiting.repSrcTitle"), table: { columns: [
+        t("swRecruiting.repColSource"), t("swRecruiting.repColCandidates"),
+        t("swRecruiting.repColInterviewed"),
+        t("swRecruiting.repDocReachedOffer"),
+        t("swRecruiting.repColAccepted")],
         rows: a.sources.map((x) => [x.source, x.candidates,
           x.interviewed, x.offers, x.hired]) } },
-      { heading: "Time in stage", table: { columns: ["Stage",
-        "People now", "Average days", "Over the target"], rows:
+      { heading: t("swRecruiting.repTimeTitle"), table: { columns: [
+        t("swRecruiting.repColStage"), t("swRecruiting.repColPeopleNow"),
+        t("swRecruiting.repColAvgDays"),
+        t("swRecruiting.repColOverTarget")], rows:
         a.stageAges.map((x) => [x.label, x.n, x.avgDays ?? "", x.overTarget
         ]) } },
-      { heading: "Emiratisation", kvs: [["UAE nationals", a.emiratisation.uae],
-        ["Headcount", a.emiratisation.headcount], ["Share, percent",
-          a.emiratisation.shareBps / 100],
-        [`${TheEmployer()}'s target, percent`,
-          a.emiratisation.targetBps / 100], ["UAE nationals short of the " +
-          "target at today's headcount", a.emiratisation.short],
-        ["UAE national candidates in the pipeline", a.emiratisation
-          .pipeline]],
+      { heading: t("swRecruiting.repEmTitle"),
+        kvs: [[t("swRecruiting.repUaeNationals"), a.emiratisation.uae],
+          [t("swRecruiting.repDocHeadcount"), a.emiratisation.headcount],
+          [t("swRecruiting.repDocShare"), a.emiratisation.shareBps / 100],
+          [t("swRecruiting.repDocTarget", { employer: TheEmployer() }),
+            a.emiratisation.targetBps / 100],
+          [t("swRecruiting.repDocShort"), a.emiratisation.short],
+          [t("swRecruiting.repDocPipelineUae"),
+            a.emiratisation.pipeline]],
       paragraphs: [d.recruiting.emiratisationNote] }] };
 }
 
 /** Recruiting analytics, settings HR owns, and the report downloads. */
 export function Reports() {
+  const { t } = useLocale();
   const rec = useRec();
   const { data, state } = rec;
   const a = analyticsOf(data, state);
@@ -58,35 +66,38 @@ export function Reports() {
   const hr = state.role === "hr";
   return (
     <section className={s.page} aria-labelledby="rep-h">
-      <PageHead id="rep-h" title="Recruiting reports"
-        lede="Time to hire, stage conversion, sources, Emiratisation and
-          offers."
-        back={{ label: "Recruiting", href: hubHref() }}
-        actions={<DownloadDoc doc={() => reportDoc(data, a)}
+      <PageHead id="rep-h" title={t("swRecruiting.repTitle")}
+        lede={t("swRecruiting.repLede")}
+        back={{ label: t("swRecruiting.listBack"), href: hubHref() }}
+        actions={<DownloadDoc doc={() => reportDoc(data, a, t)}
           filename="recruiting-report" />} />
-      <p className={s.note}>{ALL_NOTE}</p>
+      <p className={s.note}>{t("swRecruiting.repAllNote")}</p>
       <div className={s.kpis}>
         <div className={s.kpi}><span className={s.kpiNum}>{a.avgDays ===
-          null ? "none yet" : `${a.avgDays} days`}</span>Average time to
-          hire ({a.hires.length} hire{a.hires.length === 1 ? "" : "s"})
+          null ? t("swRecruiting.repNoneYet") : t(
+            "swRecruiting.repDaysValue", { n: a.avgDays })}</span>{t(
+          "swRecruiting.repAvgHire", { count: a.hires.length })}
         </div>
         <div className={s.kpi}><span className={s.kpiNum}>{a.offers.rate
-          === null ? "none yet" : `${a.offers.rate}%`}</span>Offers
-          accepted, of those answered</div>
+          === null ? t("swRecruiting.repNoneYet") : `${a.offers.rate}%`}
+        </span>{t("swRecruiting.repOffersAccepted")}</div>
         <div className={s.kpi}><span className={s.kpiNum}>{a.open}</span>
-          Candidates in the pipeline</div>
+          {t("swRecruiting.hubInPipeline")}</div>
         <div className={s.kpi}><span className={s.kpiNum}>{a.offers
-          .waiting}</span>Offers waiting for sign-off</div>
+          .waiting}</span>{t("swRecruiting.repOffersWaiting")}</div>
       </div>
       <div className={s.group}>
-        <h2 className={s.h3}>Stage conversion</h2>
-        <Scroll label="Stage conversion table"><table className={s.table}>
-          <caption className="visually-hidden">Stage conversion</caption>
-          <thead><tr><th scope="col">Stage</th><th scope="col"
-            className={s.num}>Reached</th><th scope="col"
-            className={s.num}>Of the stage before</th><th scope="col">
-            <span className="visually-hidden">Share of those who applied
-            </span></th></tr></thead>
+        <h2 className={s.h3}>{t("swRecruiting.repConvTitle")}</h2>
+        <Scroll label={t("swRecruiting.repConvTable")}><table
+          className={s.table}>
+          <caption className="visually-hidden">{t(
+            "swRecruiting.repConvTitle")}</caption>
+          <thead><tr><th scope="col">{t("swRecruiting.repColStage")}</th>
+            <th scope="col" className={s.num}>{t(
+              "swRecruiting.repColReached")}</th><th scope="col"
+            className={s.num}>{t("swRecruiting.repColOfPrev")}</th>
+            <th scope="col"><span className="visually-hidden">{t(
+              "swRecruiting.repColShare")}</span></th></tr></thead>
           <tbody>
             {a.funnel.map((f) => (
               <tr key={f.stage}><th scope="row">{f.label}</th>
@@ -101,14 +112,19 @@ export function Reports() {
         </table></Scroll>
       </div>
       <div className={s.group}>
-        <h2 className={s.h3}>Source effectiveness</h2>
-        <Scroll label="Source effectiveness table"><table className={s.table}>
-          <caption className="visually-hidden">Sources</caption>
-          <thead><tr><th scope="col">Source</th><th scope="col"
-            className={s.num}>Candidates</th><th scope="col"
-            className={s.num}>Interviewed</th><th scope="col"
-            className={s.num}>Offers</th><th scope="col"
-            className={s.num}>Accepted</th></tr></thead>
+        <h2 className={s.h3}>{t("swRecruiting.repSrcTitle")}</h2>
+        <Scroll label={t("swRecruiting.repSrcTable")}><table
+          className={s.table}>
+          <caption className="visually-hidden">{t(
+            "swRecruiting.repSrcCaption")}</caption>
+          <thead><tr><th scope="col">{t("swRecruiting.repColSource")}</th>
+            <th scope="col" className={s.num}>{t(
+              "swRecruiting.repColCandidates")}</th><th scope="col"
+            className={s.num}>{t("swRecruiting.repColInterviewed")}</th>
+            <th scope="col" className={s.num}>{t(
+              "swRecruiting.repColOffers")}</th><th scope="col"
+            className={s.num}>{t("swRecruiting.repColAccepted")}</th></tr>
+          </thead>
           <tbody>
             {a.sources.map((x) => (
               <tr key={x.source}><th scope="row">{x.source}</th>
@@ -120,13 +136,17 @@ export function Reports() {
         </table></Scroll>
       </div>
       <div className={s.group}>
-        <h2 className={s.h3}>Time in stage, against the target</h2>
-        <Scroll label="Time in stage table"><table className={s.table}>
-          <caption className="visually-hidden">Time in stage</caption>
-          <thead><tr><th scope="col">Stage</th><th scope="col"
-            className={s.num}>People now</th><th scope="col"
-            className={s.num}>Average days</th><th scope="col"
-            className={s.num}>Over the target</th></tr></thead>
+        <h2 className={s.h3}>{t("swRecruiting.repTimeHeading")}</h2>
+        <Scroll label={t("swRecruiting.repTimeTable")}><table
+          className={s.table}>
+          <caption className="visually-hidden">{t(
+            "swRecruiting.repTimeTitle")}</caption>
+          <thead><tr><th scope="col">{t("swRecruiting.repColStage")}</th>
+            <th scope="col" className={s.num}>{t(
+              "swRecruiting.repColPeopleNow")}</th><th scope="col"
+            className={s.num}>{t("swRecruiting.repColAvgDays")}</th>
+            <th scope="col" className={s.num}>{t(
+              "swRecruiting.repColOverTarget")}</th></tr></thead>
           <tbody>
             {a.stageAges.map((x) => (
               <tr key={x.stage}><th scope="row">{x.label}</th>
@@ -137,16 +157,20 @@ export function Reports() {
         </table></Scroll>
       </div>
       <div className={s.group}>
-        <h2 className={s.h3}>Emiratisation</h2>
+        <h2 className={s.h3}>{t("swRecruiting.repEmTitle")}</h2>
         <dl className={s.facts}>
-          <dt>UAE nationals</dt><dd>{em.uae} of {em.headcount}, {percent(
-            em.shareBps)}</dd>
-          <dt>{TheEmployer()}'s target</dt><dd>{percent(em.targetBps)}, which is
-            {" "}{em.targetCount} people at today's headcount</dd>
-          <dt>Short of it</dt><dd>{em.short} UAE national{em.short === 1
-            ? "" : "s"} at today's headcount</dd>
-          <dt>In the pipeline</dt><dd>{em.pipeline} UAE national candidate
-            {em.pipeline === 1 ? "" : "s"}; {em.accepted} accepted</dd>
+          <dt>{t("swRecruiting.repUaeNationals")}</dt><dd>{t(
+            "swRecruiting.repEmUae", { uae: em.uae,
+              headcount: em.headcount, share: percent(em.shareBps) })}</dd>
+          <dt>{t("swRecruiting.repEmTargetLabel", {
+            employer: TheEmployer() })}</dt><dd>{t(
+            "swRecruiting.repEmTargetValue", { share: percent(em.targetBps),
+              n: em.targetCount })}</dd>
+          <dt>{t("swRecruiting.repEmShortLabel")}</dt><dd>{t(
+            "swRecruiting.repEmShort", { count: em.short })}</dd>
+          <dt>{t("swRecruiting.repEmPipelineLabel")}</dt><dd>{t(
+            "swRecruiting.repEmPipeline", { count: em.pipeline,
+              accepted: em.accepted })}</dd>
         </dl>
         <p className={s.quiet}>{data.recruiting.emiratisationNote}</p>
       </div>
@@ -157,6 +181,7 @@ export function Reports() {
 }
 
 function Settings() {
+  const { t } = useLocale();
   const rec = useRec();
   const { data, state } = rec;
   const keep = settingOf(data, state, "keepMonths");
@@ -164,7 +189,7 @@ function Settings() {
   const bps = settingOf(data, state, "emiratisationTargetBps");
   const [k, setK] = useState(String(keep));
   const [p, setP] = useState(String(pool));
-  const [t, setT] = useState(String(bps / 100));
+  const [tg, setTg] = useState(String(bps / 100));
   const set = (key: "keepMonths" | "poolMonths" | "emiratisationTargetBps",
     value: number, before: number, say: string): void => {
     if (value === before || !Number.isFinite(value) || value < 0) return;
@@ -173,33 +198,33 @@ function Settings() {
   return (
     <form className={s.group} onSubmit={(e) => e.preventDefault()}
       aria-labelledby="set-h">
-      <h2 id="set-h" className={s.h3}>Settings HR owns</h2>
-      <p className={s.quiet}>These are {theEmployer()}'s own policy choices, not
-        findings of law. Retention: the personal data law sets no fixed
-        period, only that data is kept while its purpose lasts.</p>
+      <h2 id="set-h" className={s.h3}>{t("swRecruiting.repSetTitle")}</h2>
+      <p className={s.quiet}>{t("swRecruiting.repSetNote", {
+        employer: theEmployer() })}</p>
       <div className={s.grid2}>
-        <label className={s.field}>Emiratisation target, percent
-          <input inputMode="decimal" value={t} onChange={(e) => setT(
+        <label className={s.field}>{t("swRecruiting.repSetTarget")}
+          <input inputMode="decimal" value={tg} onChange={(e) => setTg(
             e.target.value.replace(/[^\d.]/g, ""))} /></label>
-        <label className={s.field}>Keep a candidate's data, months after
-          the last step
+        <label className={s.field}>{t("swRecruiting.repSetKeep")}
           <input inputMode="numeric" value={k} onChange={(e) => setK(
             e.target.value.replace(/\D/g, ""))} /></label>
-        <label className={s.field}>Keep in the talent pool, months
+        <label className={s.field}>{t("swRecruiting.repSetPool")}
           <input inputMode="numeric" value={p} onChange={(e) => setP(
             e.target.value.replace(/\D/g, ""))} /></label>
       </div>
       <div className={s.row}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => set("emiratisationTargetBps", Math.round(Number(
-            t) * 100), bps, "Emiratisation target saved.")}>Save the
-          target</button>
+            tg) * 100), bps, t("swRecruiting.repSavedTarget"))}>{t(
+          "swRecruiting.repSaveTarget")}</button>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => set("keepMonths", Number(k), keep,
-            "Retention saved.")}>Save the retention</button>
+            t("swRecruiting.repSavedKeep"))}>{t(
+          "swRecruiting.repSaveKeep")}</button>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => set("poolMonths", Number(p), pool,
-            "Talent pool retention saved.")}>Save the pool period</button>
+            t("swRecruiting.repSavedPool"))}>{t(
+          "swRecruiting.repSavePool")}</button>
       </div>
     </form>
   );

@@ -32,13 +32,13 @@ const GradeChip = (_p: { employeeId: string }) => null;
  */
 export function Waiting() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   if (state.role === "gm") {
     return (
       <div className={s.frame}>
-        <PageHead title="Waiting on HR"
-          lede="Requests from staff that HR is answering." />
-        <p className={s.line}>HR is handling:{" "}
+        <PageHead title={t("swPeopleRest.waitTitle")}
+          lede={t("swPeopleRest.waitGmLede")} />
+        <p className={s.line}>{t("swPeopleRest.expHrHandling")}{" "}
           <strong>{hrHandling(data, state)}</strong></p>
         <PageFoot />
       </div>
@@ -48,44 +48,46 @@ export function Waiting() {
   const n = waitingCounts(data, state);
   const name = (id: string) => data.employee(id).name[lang];
   return (
-    <FilterList title="Waiting on HR"
-      lede="Everything staff are waiting for HR on, in one list: staff
-        requests, profile changes, help desk cases and letter requests.
-        Overdue first."
+    <FilterList title={t("swPeopleRest.waitTitle")}
+      lede={t("swPeopleRest.waitLede")}
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${name(r.employeeId)} ${r.title}`}
-      searchPlaceholder="Search a name or a request"
-      meta={<ul className={s.counts} aria-label="Counts">
-        <li>Waiting <strong>{n.total}</strong></li>
-        <li>Overdue <strong>{n.overdue}</strong></li>
-        <li>Due today <strong>{n.dueToday}</strong></li>
+      searchPlaceholder={t("swPeopleRest.waitSearch")}
+      meta={<ul className={s.counts} aria-label={t(
+        "swPeopleRest.expCountsAria")}>
+        <li>{t("swPeopleRest.waitWaiting")} <strong>{n.total}</strong></li>
+        <li>{t("swPeopleRest.govOverdue")} <strong>{n.overdue}</strong></li>
+        <li>{t("swPeopleRest.govDueToday")} <strong>{n.dueToday}</strong></li>
       </ul>}
       segments={[
-        { id: "all", label: "All", match: () => true },
-        { id: "late", label: "Overdue", match: (r) => r.sla === "overdue" },
-        { id: "req", label: "Staff requests", match: (r) =>
+        { id: "all", label: t("swPeopleRest.govAll"), match: () => true },
+        { id: "late", label: t("swPeopleRest.govOverdue"),
+          match: (r) => r.sla === "overdue" },
+        { id: "req", label: t("swPeopleRest.waitStaffRequests"), match: (r) =>
           r.type === "staff-request" },
-        { id: "chg", label: "Profile changes", match: (r) =>
+        { id: "chg", label: t("swPeopleRest.waitProfileChanges"), match: (r) =>
           r.type === "profile-change" },
-        { id: "help", label: "Help desk", match: (r) =>
+        { id: "help", label: t("swPeopleRest.waitHelpDesk"), match: (r) =>
           r.type === "help-desk" },
-        { id: "let", label: "Letters", match: (r) =>
+        { id: "let", label: t("swPeopleRest.waitLetters"), match: (r) =>
           r.type === "letter-request" },
       ]}
       rowHref={(r) => itemHref("request", r.id, data, state)}
       avatar={(r) => ({ id: r.employeeId, name: name(r.employeeId) })}
       columns={[
-        { key: "who", label: "Person", render: (r) => (
+        { key: "who", label: t("swPeopleRest.waitColPerson"), render: (r) => (
           <span>{name(r.employeeId)}<GradeChip employeeId={r.employeeId} />
             <span className={s.meta}>{" "}· {r.title}</span></span>) },
-        { key: "type", label: "Type", render: (r) => r.display.type },
-        { key: "age", label: "Waiting", render: (r) => (
-          <span>{r.display.age}<span className={s.meta}>{" "}· since{" "}
-            {dayText(r.raisedOn, lang)}</span></span>) },
-        { key: "sla", label: "Answer by", render: (r) => (
+        { key: "type", label: t("swPeopleRest.waitColType"),
+          render: (r) => r.display.type },
+        { key: "age", label: t("swPeopleRest.waitWaiting"), render: (r) => (
+          <span>{r.display.age}<span className={s.meta}>{" "}{t(
+            "swPeopleRest.waitSince",
+            { date: dayText(r.raisedOn, lang) })}</span></span>) },
+        { key: "sla", label: t("swPeopleRest.waitAnswerBy"), render: (r) => (
           <StatusPill tone={TONE[r.sla] ?? "neutral"}>{r.display.sla}
           </StatusPill>) },
       ]}
-      empty="Nobody is waiting on HR." />
+      empty={t("swPeopleRest.waitEmpty")} />
   );
 }

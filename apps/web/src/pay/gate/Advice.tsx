@@ -5,12 +5,6 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { useCellMoney as useMoney } from "./cell-money";
-import {
-  PayrollBank,
-  payrollBank,
-  SalaryFile,
-  salaryFile,
-} from "../../tenant/say";
 
 /**
  * R12: the payment advice behind the salary file, one line per person,
@@ -19,7 +13,7 @@ import {
  */
 export function Advice() {
   const { state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { m } = useMoney();
   const d = useRunDetail();
   const f = d.file;
@@ -30,26 +24,25 @@ export function Advice() {
     .map((p) => p.name);
   const dated = formatDate(f.dated, lang);
   const rows = f.records.map((r) => {
-    return [r.name, r.account, m(r.total), dated, "Pay"];
+    return [r.name, r.account, m(r.total), dated, t("swPay.advPay")];
   });
   const heldCount = onHold.length;
   return (
-    <ReportPage title={`${SalaryFile()} list`}
-      period={`October 2026, file ${f.fileName}, to ${f.bank}`}
-      figure={{ label: `${f.people} people in the ${salaryFile()}`,
+    <ReportPage title={t("swPay.advTitle")}
+      period={t("swPay.advPeriod", { file: f.fileName, bank: f.bank })}
+      figure={{ label: t("swPay.advFigure", { count: f.people }),
         value: <Money value={f.total} size="lg" tween={false} /> }}
-      columns={[{ label: "Person" }, { label: "Account (IBAN)" },
-        { label: "Amount", end: true }, { label: "Value date" },
-        { label: "Advice" }]}
+      columns={[{ label: t("swPay.shPerson") },
+        { label: t("swPay.advAccount") },
+        { label: t("swPay.shAmount"), end: true },
+        { label: t("swPay.advValueDate") }, { label: t("swPay.advAdvice") }]}
       rows={rows} csvName="salary-file-list-2026-10.csv"
-      note={[`Each line is the ${salaryFile()}'s own line, so the total ` +
-        "is the file's.", out.length === 0 ? "" : `${formatList(out, lang)} ` +
-        `${out.length === 1 ? "is" : "are"} not in the file: no IBAN ` +
-        "that passes its check yet.",
-      heldCount === 0 ? "" : `${formatList(onHold, lang)} ` +
-        `${heldCount === 1 ? "is" : "are"} on hold by choice and not in ` +
-        `the ${salaryFile()}; release the hold to pay.`,
-      `${PayrollBank()} checks the file again on upload.`]
+      note={[t("swPay.advNoteLine"), out.length === 0 ? ""
+        : t("swPay.advNoteOut", { count: out.length,
+          names: formatList(out, lang) }),
+      heldCount === 0 ? "" : t("swPay.advNoteHeld", { count: heldCount,
+        names: formatList(onHold, lang) }),
+      t("swPay.advNoteBank")]
         .filter((x) => x !== "").join(" ")} />
   );
 }

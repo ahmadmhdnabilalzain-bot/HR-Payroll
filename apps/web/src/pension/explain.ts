@@ -1,5 +1,5 @@
 import { fils, type Fils } from "@payroll/engine";
-import type { DewsOutcome, PensionOutcome } from "./model";
+import type { DewsOutcome, GccOutcome, PensionOutcome } from "./model";
 import {
   money,
   text,
@@ -18,6 +18,7 @@ import type { Say, WordKey } from "./words";
 
 export type Computed = Extract<PensionOutcome, { status: "computed" }>;
 export type DewsComputed = Extract<DewsOutcome, { status: "computed" }>;
+export type GccComputed = Extract<GccOutcome, { status: "computed" }>;
 export type PensionLine = "employee" | "net" | "employer" | "gov";
 
 const TITLE: Record<PensionLine, WordKey> = { employee: "slip.employee",
@@ -103,4 +104,29 @@ export function dewsExplain(o: DewsComputed,
         value: text(pct(String(r.rateBps))) }]),
       { text: say("step.due"), value: text(due) }],
     notComputed: [], scope: say("ex.scope") };
+}
+
+export type GccLine = "employee" | "employer";
+
+/** One GCC home-scheme line: the person's, or the worked example's. */
+export function gccExplain(k: GccLine, o: GccComputed,
+  who: { id: string; name: string }, say: Say): Explanation {
+  const r = o.result;
+  const mine = k === "employee";
+  const bps = mine ? (r.employeeBps ?? 0) + (r.employeeExtraBps ?? 0)
+    : r.employerBps ?? 0;
+  const wage = inputOf(o.trace, "gcc.base", "wage");
+  const title = say(mine ? "slip.gccEmployee" : "slip.gccEmployer");
+  return { id: `gcc:${who.id}:${k}`, title, subject: who.name,
+    summary: say(mine ? "ex.gccEmployee" : "ex.gccEmployer",
+      { pct: pct(String(bps)) }),
+    result: { label: title, value: money(mine ? r.employee
+      : r.employer) },
+    inputs: wage === "" ? [] : [{ label: say("step.gccWage"),
+      value: money(fils(BigInt(wage))), from: say("ex.gccFrom") }],
+    rules: rulesOf(o.trace, o.trace.map((l) => l.id), say),
+    steps: [{ text: say("step.salary"), value: money(r.salary) },
+      { text: say("step.rate"), value: text(pct(String(bps))) },
+      { text: say("step.due"), value: text(r.dueBy) }],
+    notComputed: [], scope: say("ex.gccScope") };
 }

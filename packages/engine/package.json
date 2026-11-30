@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./shell": "./src/shell.ts"
+    "./shell": "./src/shell.ts",
+    "./crm": "./src/crm/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

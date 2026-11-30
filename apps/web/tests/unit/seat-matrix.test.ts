@@ -169,6 +169,6 @@ describe("the demo's seat holders", () => {
       expect(seatRole(h.grants)).toBe(h.grants.includes("branch_manager")
         ? "manager" : "employee");
     }
-    expect(GRANT_IDS).toHaveLength(12);
+    expect(GRANT_IDS).toHaveLength(14);
   });
 });

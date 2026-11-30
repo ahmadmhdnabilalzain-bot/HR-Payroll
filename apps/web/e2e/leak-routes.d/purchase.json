@@ -1,0 +1,40 @@
+{
+ "hr": [
+  "#/purchase/requisitions",
+  "#/purchase/rfq",
+  "#/purchase/orders",
+  "#/purchase/receipts",
+  "#/purchase/bills",
+  "#/purchase/commitments",
+  "#/purchase/performance",
+  "#/purchase/settings"
+ ],
+ "gm": [
+  "#/purchase/requisitions",
+  "#/purchase/rfq",
+  "#/purchase/orders",
+  "#/purchase/receipts",
+  "#/purchase/bills",
+  "#/purchase/commitments",
+  "#/purchase/performance",
+  "#/purchase/settings"
+ ],
+ "manager": [
+  "#/purchase/requisitions",
+  "#/purchase/rfq",
+  "#/purchase/orders",
+  "#/purchase/receipts",
+  "#/purchase/bills",
+  "#/purchase/commitments",
+  "#/purchase/performance"
+ ],
+ "branch_manager": [
+  "#/purchase/requisitions",
+  "#/purchase/rfq",
+  "#/purchase/orders",
+  "#/purchase/receipts",
+  "#/purchase/bills",
+  "#/purchase/commitments",
+  "#/purchase/performance"
+ ]
+}

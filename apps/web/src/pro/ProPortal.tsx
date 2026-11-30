@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatMoney } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
@@ -9,7 +10,6 @@ import { useToast } from "../ui/Toast";
 import type { ViewProps } from "../views";
 import { DocList, Facts, Steps, Thread } from "./Bits";
 import { caseDoc } from "./casePdf";
-import { useLocale } from "../i18n/LocaleProvider";
 import { InvoicePortal } from "./InvoicePortal";
 import {
   buildPackage,

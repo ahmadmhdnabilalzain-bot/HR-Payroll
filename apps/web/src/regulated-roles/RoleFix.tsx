@@ -19,7 +19,7 @@ import { holderName, roleIds, roleRow, STATE_WORD, stateNote }
  */
 export function RoleFix(p: { f: { id: string } }) {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const mc = useMakerChecker();
   const r = roleRow(data.payCalendar().asOf, roleIds(state), p.f.id);
@@ -29,34 +29,37 @@ export function RoleFix(p: { f: { id: string } }) {
   const sign = (): void => {
     dispatch({ type: "regrole-signoff", roleId: r.roleId,
       signoff: { by: mc.makerId, role: state.role, on: mc.today } });
-    toast.show("Signed off as complete as entered", () => dispatch({
+    toast.show(t("swMisc.rrSignedToast"), () => dispatch({
       type: "regrole-unsign", roleId: r.roleId }));
   };
   return (
     <div className={s.stack ?? ""}>
-      <VarList label="Role record">
-        <VarRow title="Holder" end={holderName(data, r)} />
-        <VarRow title="Reference" note="As the company entered it"
-          end={r.record?.reference ?? "None"} />
-        <VarRow title="Recorded on" end={r.record === null ? "None"
+      <VarList label={t("swMisc.rrRecord")}>
+        <VarRow title={t("swMisc.rrHolder")} end={holderName(data, r)} />
+        <VarRow title={t("swMisc.rrReference")}
+          note={t("swMisc.rrAsEntered")}
+          end={r.record?.reference ?? t("swMisc.rrNone")} />
+        <VarRow title={t("swMisc.rrRecordedOn")}
+          end={r.record === null ? t("swMisc.rrNone")
           : formatDate(r.record.recordedOn, lang)} />
-        <VarRow title="Ends on" note={stateNote(r)}
-          end={r.record?.expiresOn == null ? "No end date"
+        <VarRow title={t("swMisc.rrEndsOn")} note={stateNote(r)}
+          end={r.record?.expiresOn == null ? t("swMisc.rrNoEnd")
             : formatDate(r.record.expiresOn, lang)} />
-        <VarRow title="Status" end={STATE_WORD[r.state]} />
-        <VarRow title="Sign-off"
-          note={"Complete as entered; not a check of the record"}
-          end={signed === undefined ? "Not signed off"
+        <VarRow title={t("swMisc.rrStatus")} end={STATE_WORD[r.state]} />
+        <VarRow title={t("swMisc.rrSignoff")}
+          note={t("swMisc.rrSignoffNote")}
+          end={signed === undefined ? t("swMisc.rrNotSigned")
           : formatDate(signed.on, lang)} />
       </VarList>
       <div className={s.actions}>
         {mayDo && signed === undefined && r.record !== null && (
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={sign}>Sign off</button>)}
+            onClick={sign}>{t("swMisc.rrSignOff")}</button>)}
         {mayDo && signed !== undefined && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "regrole-unsign",
-              roleId: r.roleId })}>Take back the sign-off</button>)}
+              roleId: r.roleId })}>
+              {t("swMisc.rrTakeBack")}</button>)}
         {(state.role === "hr" || state.role === "gm") && (
           <DownloadDoc menu={false}
             doc={() => roleDoc(data, r, signed)} />)}

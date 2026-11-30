@@ -1,0 +1,20 @@
+{
+ "hr": [
+  "#/setup/privacy/settings",
+  "#/setup/privacy/register",
+  "#/setup/privacy/requests",
+  "#/setup/privacy/run"
+ ],
+ "gm": [
+  "#/setup/privacy/settings",
+  "#/setup/privacy/register",
+  "#/setup/privacy/requests",
+  "#/setup/privacy/run"
+ ],
+ "it": [
+  "#/setup/privacy/settings",
+  "#/setup/privacy/register",
+  "#/setup/privacy/requests",
+  "#/setup/privacy/run"
+ ]
+}

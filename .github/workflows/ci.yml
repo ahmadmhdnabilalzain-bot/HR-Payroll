@@ -75,7 +75,11 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: postgres:16
+        # Pinned by digest (index of postgres:16-bookworm, read from
+        # the registry 2026-11-30); see docs/ops/ci-hardening.md. The
+        # same digest is in deploy/docker-compose.yml.
+        image: "postgres:16-bookworm@sha256:\
+          cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37"
         env:
           POSTGRES_PASSWORD: postgres
           POSTGRES_HOST_AUTH_METHOD: trust
@@ -174,3 +178,95 @@ jobs:
         run: >-
           docker compose -f deploy/docker-compose.yml
           --env-file "$RUNNER_TEMP/ci.env" down -v
+
+  # Known-vulnerable production dependencies. Fails on high or
+  # critical advisories; lower ones are listed but do not fail. If the
+  # registry audit endpoint cannot be reached the job FAILS (pnpm's
+  # registry-error override is not used), so an outage is never a
+  # silent pass.
+  audit:
+    name: dependency audit (pnpm, high+)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: ./.github/actions/setup
+      - name: advisories below the threshold (informational)
+        run: pnpm audit --prod --audit-level=low || true
+      - name: fail on high or critical
+        run: pnpm audit --prod --audit-level=high
+
+  # Static analysis with CodeQL (free for public repositories; a
+  # private repository needs GitHub code scanning enabled, otherwise
+  # the upload step fails visibly). Write access to security events
+  # is granted to this job only. The cheap grep gate runs first.
+  sast:
+    name: SAST (CodeQL, JavaScript/TypeScript)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: no eval, new Function or child_process in shipped code
+        run: node scripts/code-gate.mjs
+      # v4.39.5, peeled commit from
+      # git ls-remote https://github.com/github/codeql-action
+      #   refs/tags/v4.39.5 'refs/tags/v4.39.5^{}'
+      - uses: "github/codeql-action/init@\
+          915412ff23e8b7659517e607487dbeae018f2934" # v4.39.5
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: "github/codeql-action/analyze@\
+          915412ff23e8b7659517e607487dbeae018f2934" # v4.39.5
+        with:
+          category: /language:javascript-typescript
+
+  # A real browser against the built site: ONE spec file (smoke), one
+  # worker, desktop project, no trace. Not the e2e suite; the shards in
+  # apps/web/scripts/e2e-shards.mjs hold that. Port 4174 so a local
+  # preview on 4173 is never confused with this one.
+  browser-smoke:
+    name: browser smoke (Chromium, e2e/smoke.spec.ts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      E2E_BASE_URL: http://127.0.0.1:4174
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: ./.github/actions/setup
+      - run: pnpm web:build
+      - id: pw
+        working-directory: apps/web
+        run: >-
+          echo "version=$(pnpm exec playwright --version | tr -d ' ')"
+          >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        id: pwcache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+      - name: install Chromium
+        working-directory: apps/web
+        run: pnpm exec playwright install --with-deps chromium
+      - name: serve the build
+        working-directory: apps/web
+        run: |
+          pnpm exec vite preview --host 127.0.0.1 --port 4174 \
+            > "$RUNNER_TEMP/preview.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf "$E2E_BASE_URL/" > /dev/null && exit 0
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/preview.log" >&2
+          exit 1
+      - name: smoke spec
+        working-directory: apps/web
+        run: >-
+          pnpm exec playwright test e2e/smoke.spec.ts
+          --project=desktop --workers=1 --trace off

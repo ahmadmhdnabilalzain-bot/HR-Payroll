@@ -5,6 +5,7 @@ import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useDemo } from "../demo/state";
 import { groupPerson, mayStartAcross } from "../entities/directory";
+import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
 import { ItemThreads } from "./ItemThreads";
@@ -21,6 +22,7 @@ import m from "./messages.module.css";
  * viewer is not in does not open: it shows "not found", never content.
  */
 export function Messages(p: ViewProps) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const [head = "", arg = ""] = p.rest;
   const phone = usePhone();
@@ -50,20 +52,21 @@ export function Messages(p: ViewProps) {
   const unread = totalUnread(data, state);
   return (
     <div className={tpl.page}>
-      <PageHead title="Messages"
-        back={{ label: "Home", href: "#/" }}
-        state={unread > 0 ? { word: `${String(unread)} unread`,
-          tone: "warning" } : { word: "All read", tone: "success" }}
+      <PageHead title={t("swRecon.msgTitle")}
+        back={{ label: t("swDesk.uiHome"), href: "#/" }}
+        state={unread > 0 ? { word: t("swW2F.msgUnreadN",
+          { count: String(unread) }), tone: "warning" }
+          : { word: t("swW2F.msgAllRead"), tone: "success" }}
         actions={(
           <a className={buttonClass("primary")}
-            href={hrefOf("messages", "new")}>New message</a>
+            href={hrefOf("messages", "new")}>{t("swRecon.msgNew")}</a>
         )} />
     <div className={m.page} data-chat-pane={pane === null ? "closed"
       : "open"}>
       <div className={m.listPane} hidden={phone && pane !== null}>
         <ConversationList active={active} />
       </div>
-      <section className={m.pane} aria-label="Conversation"
+      <section className={m.pane} aria-label={t("swRecon.msgConversation")}
         hidden={phone && pane === null}>
         {pane ?? <Empty />}
       </section>
@@ -73,23 +76,25 @@ export function Messages(p: ViewProps) {
 }
 
 function Empty() {
+  const { t } = useLocale();
   return (
     <div className={m.empty}>
-      <p className={m.emptyTitle}>Pick a conversation</p>
-      <p className={m.muted}>Or start one: talk to anyone here instead of
-        sending an email.</p>
+      <p className={m.emptyTitle}>{t("swRecon.msgPick")}</p>
+      <p className={m.muted}>{t("swRecon.msgPickLede")}</p>
       <a className={buttonClass("secondary")}
-        href={hrefOf("messages", "new")}>New message</a>
+        href={hrefOf("messages", "new")}>{t("swRecon.msgNew")}</a>
     </div>
   );
 }
 
 function Missing() {
+  const { t } = useLocale();
   return (
     <div className={m.empty}>
-      <p className={m.emptyTitle}>This conversation is not here</p>
-      <p className={m.muted}>You can only open conversations you are in.</p>
-      <a className={m.linkBtn} href={hrefOf("messages")}>All messages</a>
+      <p className={m.emptyTitle}>{t("swRecon.msgMissing")}</p>
+      <p className={m.muted}>{t("swRecon.msgMissingLede")}</p>
+      <a className={m.linkBtn} href={hrefOf("messages")}>
+        {t("swRecon.msgAll")}</a>
     </div>
   );
 }

@@ -14,18 +14,17 @@ import s from "./recon.module.css";
  * only settles a line of the same kind; it never posts or pays.
  */
 export function Rules(p: { period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const { data, state, dispatch } = useDemo();
   const r = useRecon(p.period);
   const rules = state.recon.rules;
   const may = mayPrepare(state);
   return (
-    <section className={s.stack} aria-label="Rules learned">
-      <h2 className={s.h2}>Rules it has learned</h2>
+    <section className={s.stack} aria-label={t("swRecon.rulesLabel")}>
+      <h2 className={s.h2}>{t("swRecon.rulesTitle")}</h2>
       {rules.length === 0 ? (
-        <p className={s.note}>None yet. When you settle a recurring bank
-          charge, tap "and remember" and the next month settles itself.</p>
+        <p className={s.note}>{t("swRecon.rulesNone")}</p>
       ) : (
         <ul className={s.list}>
           {rules.map((x) => {
@@ -36,19 +35,21 @@ export function Rules(p: { period: ReconPeriod }) {
                 <span className={s.itemMain}>
                   <span className={s.itemTitle}>{x.label}</span>
                   <span className={s.itemSub}>
-                    {data.recon.resolutionWord[x.resolve]}. Taught by {" "}
-                    {data.employee(x.by).name.en}, {dayMonth(x.on, lang)}.
-                    Settled {formatNumber(n, lang)} {n === 1 ? "line"
-                      : "lines"} in {r.label}.</span>
+                    {t("swRecon.rulesTaught", {
+                      word: data.recon.resolutionWord[x.resolve],
+                      who: data.employee(x.by).name.en,
+                      date: dayMonth(x.on, lang),
+                      n: formatNumber(n, lang), count: n,
+                      label: r.label })}</span>
                 </span>
                 <span />
                 {may ? (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => {
                       dispatch({ type: "recon-rule-remove", id: x.id });
-                      toast.show("Rule removed", () => dispatch(
+                      toast.show(t("swRecon.rulesRemoved"), () => dispatch(
                         { type: "recon-rule-add", rule: x }));
-                    }}>Remove rule</button>
+                    }}>{t("swRecon.rulesRemove")}</button>
                 ) : <span />}
               </li>
             );
@@ -56,9 +57,9 @@ export function Rules(p: { period: ReconPeriod }) {
         </ul>
       )}
       <details>
-        <summary>How lines are matched</summary>
+        <summary>{t("swRecon.rulesHow")}</summary>
         <ul>
-          {data.recon.toleranceRules.map((t) => <li key={t}>{t}</li>)}
+          {data.recon.toleranceRules.map((x) => <li key={x}>{x}</li>)}
         </ul>
       </details>
     </section>

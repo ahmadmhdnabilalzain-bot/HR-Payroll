@@ -1,0 +1,71 @@
+{
+ "hr": [
+  "#/crm",
+  "#/crm/leads",
+  "#/crm/contacts",
+  "#/crm/pipeline",
+  "#/crm/activities",
+  "#/crm/quotes",
+  "#/crm/renewals",
+  "#/crm/nudges",
+  "#/crm/reports",
+  "#/crm/templates"
+ ],
+ "gm": [
+  "#/crm",
+  "#/crm/leads",
+  "#/crm/contacts",
+  "#/crm/pipeline",
+  "#/crm/activities",
+  "#/crm/quotes",
+  "#/crm/renewals",
+  "#/crm/nudges",
+  "#/crm/reports",
+  "#/crm/templates"
+ ],
+ "finance_officer": [
+  "#/crm",
+  "#/crm/leads",
+  "#/crm/contacts",
+  "#/crm/pipeline",
+  "#/crm/activities",
+  "#/crm/quotes",
+  "#/crm/renewals",
+  "#/crm/nudges",
+  "#/crm/reports"
+ ],
+ "accountant": [
+  "#/crm",
+  "#/crm/leads",
+  "#/crm/contacts",
+  "#/crm/pipeline",
+  "#/crm/activities",
+  "#/crm/quotes",
+  "#/crm/renewals",
+  "#/crm/nudges",
+  "#/crm/reports"
+ ],
+ "sales_manager": [
+  "#/crm",
+  "#/crm/leads",
+  "#/crm/contacts",
+  "#/crm/pipeline",
+  "#/crm/activities",
+  "#/crm/quotes",
+  "#/crm/renewals",
+  "#/crm/nudges",
+  "#/crm/reports",
+  "#/crm/templates"
+ ],
+ "sales_rep": [
+  "#/crm",
+  "#/crm/leads",
+  "#/crm/contacts",
+  "#/crm/pipeline",
+  "#/crm/activities",
+  "#/crm/quotes",
+  "#/crm/renewals",
+  "#/crm/nudges",
+  "#/crm/reports"
+ ]
+}

@@ -15,6 +15,10 @@ const oneOf = (values: readonly string[]): Check => (v) =>
 const listOf = (values: readonly string[]): Check => (v) =>
   Array.isArray(v) && v.every(oneOf(values));
 
+/** BI dataset ids (REP-020): lower-case words, never row data. */
+const datasetIds: Check = (v) => Array.isArray(v) && v.length <= 60 &&
+  v.every((x) => typeof x === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(x));
+
 export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   consentVersion: isInt,
   via: oneOf(["app", "whatsapp-stop", "replaced"]),
@@ -38,6 +42,9 @@ export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   pausedReason: oneOf(["manual", "failing", "gone"]),
   graceHours: isInt,
   scopes: listOf(["employees:read", "employees:write", "leave:read",
-    "leave:write", "attendance:read", "payroll:read", "expenses:read"]),
+    "leave:write", "attendance:read", "payroll:read", "expenses:read",
+    "bi:read", "bi:pay"]),
+  datasetsBefore: datasetIds,
+  datasetsAfter: datasetIds,
   rateLimitPerMinute: isInt,
 };

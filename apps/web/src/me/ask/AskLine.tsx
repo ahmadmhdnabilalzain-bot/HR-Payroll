@@ -28,6 +28,7 @@ const AskContext = createContext<Open | null>(null);
 export function AskProvider(p: { slip: PayslipView;
   children: ReactNode }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const [line, setLine] = useState<LineRef | null>(null);
   const mine = state.role === "employee" &&
     p.slip.employeeId === personFor(data, state.role);
@@ -35,7 +36,7 @@ export function AskProvider(p: { slip: PayslipView;
     <AskContext.Provider value={mine ? setLine : null}>
       {p.children}
       {mine && (
-        <Sheet open={line !== null} title="About this line"
+        <Sheet open={line !== null} title={t("swProMeDocs.meLineSheet")}
           onClose={() => setLine(null)}>
           {line !== null && <About slip={p.slip} line={line}
             onClose={() => setLine(null)} />}
@@ -48,10 +49,11 @@ export function AskProvider(p: { slip: PayslipView;
 /** A line's name: a button that opens the sheet, or plain words. */
 export function AskName(p: { line: LineRef }) {
   const open = useContext(AskContext);
+  const { t } = useLocale();
   if (open === null) return <>{p.line.label}</>;
   return (
     <button type="button" className={s.name}
-      aria-label={`About this line: ${p.line.label}`}
+      aria-label={t("swProMeDocs.meLineAria", { label: p.line.label })}
       onClick={() => open(p.line)}>
       {p.line.label}
     </button>
@@ -71,7 +73,7 @@ function Words(p: { sentence: Sentence }) {
 
 function About(p: { slip: PayslipView; line: LineRef; onClose(): void }) {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const [openQ, setOpenQ] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
@@ -99,7 +101,7 @@ function About(p: { slip: PayslipView; line: LineRef; onClose(): void }) {
           : text.trim(),
         line: p.line.label, payslip: p.slip.id } } });
     setSent(id);
-    toast.show("Question sent to HR.", () => {
+    toast.show(t("swProMeDocs.meAsksQuestionSent"), () => {
       dispatch({ type: "req-new-undo", id });
       setSent(null);
     });
@@ -111,7 +113,7 @@ function About(p: { slip: PayslipView; line: LineRef; onClose(): void }) {
         {body.map((x, i) => <p key={i}><Words sentence={x} /></p>)}
       </div>
       <section aria-labelledby="ask-q">
-        <h3 id="ask-q" className={s.sub}>Questions you may have</h3>
+        <h3 id="ask-q" className={s.sub}>{t("swProMeDocs.meLineQuestions")}</h3>
         <ul className={s.qs}>
           {questions.map((q) => (
             <li key={q.id}>
@@ -130,14 +132,12 @@ function About(p: { slip: PayslipView; line: LineRef; onClose(): void }) {
           ))}
         </ul>
       </section>
-      <p className={s.rule}>
-        Answers are worked out from your payslip and the company rules.
-        They are not written by a person.
-      </p>
+      <p className={s.rule}>{t("swProMeDocs.meLineRule")}</p>
       {sent !== null ? (
         <p className={s.sent} role="status">
-          Sent to HR with the line and the amount.{" "}
-          <a href={hrefOf("me", "hr-requests", sent)}>See your request</a>
+          {t("swProMeDocs.meLineSent")}{" "}
+          <a href={hrefOf("me", "hr-requests", sent)}>
+            {t("swProMeDocs.meLineSee")}</a>
         </p>
       ) : asking ? (
         <form className={s.form} onSubmit={(e) => {
@@ -145,24 +145,24 @@ function About(p: { slip: PayslipView; line: LineRef; onClose(): void }) {
           send();
         }}>
           <label className={s.label} htmlFor="ask-hr-text">
-            Your question to HR
+            {t("swProMeDocs.meLineYourQuestion")}
           </label>
           <textarea id="ask-hr-text" className={s.area} rows={4}
             value={text} onChange={(e) => setText(e.target.value)} />
           <div className={s.actions}>
             <button type="submit" className={[b.btn, b.primary].join(" ")}>
-              Send to HR
+              {t("swProMeDocs.meSendToHr")}
             </button>
             <button type="button" className={[b.btn, b.secondary].join(" ")}
               onClick={() => setAsking(false)}>
-              Cancel
+              {t("swProMeDocs.meCancel")}
             </button>
           </div>
         </form>
       ) : (
         <button type="button" className={[b.btn, b.secondary].join(" ")}
           onClick={() => setAsking(true)}>
-          Ask HR about this line
+          {t("swProMeDocs.meLineAskBtn")}
         </button>
       )}
     </div>

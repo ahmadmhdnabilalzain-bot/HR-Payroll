@@ -97,4 +97,75 @@ describe("attendance device punches", () => {
     const st = r.body.items.map((x: { status: string }) => x.status).sort();
     expect(st).toEqual(["awaiting-match", "declined", "matched"]);
   });
+
+  it("a match writes one device attendance row, once", async () => {
+    const imp = await as("hr", "POST", P, { punches: [
+      punch("0200", "04"), { ...punch("0200", "09"), direction: "out" }] });
+    const [inn, out] = imp.body.items as { id: string }[];
+    const m = await as("hr", "POST", `${P}/${inn!.id}/match`,
+      { employeeId: s.emp.report2 });
+    expect(m.status, m.text).toBe(200);
+    const rows = () => ctx.deps.db.query<{ source: string;
+      created_by: string; clock_out: string | null; minutes: number | null;
+      employee_id: string }>(
+      `SELECT * FROM attendance WHERE device_punch_id = $1`, [inn!.id]);
+    const [row] = await rows();
+    expect(row).toMatchObject({ source: "device",
+      employee_id: s.emp.report2, created_by: s.hr.userId, clock_out: null });
+    const again = await as("hr", "POST", `${P}/${inn!.id}/match`,
+      { employeeId: s.emp.report2 });
+    expect(again.status).toBe(409);
+    expect((await rows()).length).toBe(1);
+    const o = await as("hr", "POST", `${P}/${out!.id}/match`,
+      { employeeId: s.emp.report2 });
+    expect(o.status, o.text).toBe(200);
+    const [closed] = await rows();
+    expect(closed?.minutes).toBe(300);
+    const a = await ctx.deps.db.query<{ data: Record<string, unknown> }>(
+      `SELECT data FROM audit_events WHERE company_id = $1
+       AND action = 'device-punch.matched' ORDER BY seq DESC LIMIT 1`,
+      [s.companyId]);
+    expect(Object.keys(a[0]!.data).sort())
+      .toEqual(["attendanceId", "employeeId"]);
+  });
+
+  it("unmatched and declined punches write nothing", async () => {
+    const before = await ctx.deps.db.query(
+      "SELECT 1 FROM attendance WHERE source = 'device'");
+    const imp = await as("hr", "POST", P,
+      { punches: [punch("0300", "06")] });
+    await as("hr", "POST", `${P}/${imp.body.items[0].id}/decline`,
+      { reason: "test" });
+    const after = await ctx.deps.db.query(
+      "SELECT 1 FROM attendance WHERE source = 'device'");
+    expect(after.length).toBe(before.length);
+  });
+
+  it("refuses a match in a locked period, leaving the punch open",
+    async () => {
+      const imp = await as("hr", "POST", P, { punches: [
+        { ...punch("0400", "04"), at: "2026-02-10T04:00:00.000Z" }] });
+      const id = imp.body.items[0].id as string;
+      await ctx.deps.db.query(
+        `INSERT INTO timesheets (id, company_id, employee_id, year, month,
+           status, created_at) VALUES ('00000000-0000-4000-8000-00000000d3e1',
+           $1, $2, 2026, 2, 'approved', now())`,
+        [s.companyId, s.emp.report]);
+      const r = await as("hr", "POST", `${P}/${id}/match`,
+        { employeeId: s.emp.report });
+      expect(r.status).toBe(409);
+      expect(r.body.error.code).toBe("TIMESHEET_LOCKED");
+      const st = await ctx.deps.db.query<{ status: string }>(
+        "SELECT status FROM device_punches WHERE id = $1", [id]);
+      expect(st[0]?.status).toBe("awaiting-match");
+    });
+
+  it("another company cannot match this company's punch", async () => {
+    const other = await seedCompany(ctx, "dev2");
+    const list = await as("hr", "GET", `${P}?status=awaiting-match`);
+    const id = list.body.items[0].id as string;
+    const r = await call(ctx.app, other.hr.token, other.companyId, "POST",
+      `${P}/${id}/match`, { employeeId: other.emp.report });
+    expect(r.status).toBe(404);
+  });
 });

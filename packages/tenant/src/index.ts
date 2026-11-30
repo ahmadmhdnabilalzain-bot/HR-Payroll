@@ -12,3 +12,4 @@ export * from "./lint";
 export * from "./pack-tools";
 export * from "./cli";
 export { canonical, sha256, sha256Bytes } from "./sha256";
+export * from "./versions";

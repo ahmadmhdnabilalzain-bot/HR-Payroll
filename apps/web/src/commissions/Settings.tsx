@@ -22,16 +22,14 @@ const KEY = "clawbackWindowDays";
  */
 export function CommissionSettings() {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const days = windowDays(state);
   const mayEdit = !state.readOnly;
-  const groups: SettingsGroup[] = [{ title: "Cancelled policies", items: [{
-    key: KEY, label: "Days a cancelled policy gives commission back",
-    value: `${days} days`, editable: mayEdit,
-    help: "A policy cancelled within this many days of its start gives " +
-      "its commission back. The company's own entry; the setting on " +
-      `file is ${configuredWindow()} days. Type a number of days.` }] }];
+  const groups: SettingsGroup[] = [{ title: t("swMisc.comCancelled"), items: [{
+    key: KEY, label: t("swMisc.comSetDays"),
+    value: t("swMisc.comSetValue", { days }), editable: mayEdit,
+    help: t("swMisc.comSetHelp", { days: configuredWindow() }) }] }];
   const log: ChangeLogEntry[] = state.agentSettings.map((e) => ({
     when: formatDate(e.on, lang), who: `${data.employee(e.by).name.en}, ` +
       `${data.employee(e.by).role.en}`,
@@ -39,9 +37,9 @@ export function CommissionSettings() {
   const onSave = (_key: string, text: string): string | null => {
     const n = Number(text.trim().split(/\s+/)[0]);
     if (!Number.isInteger(n) || n < 1 || n > 365) {
-      return "Type a whole number of days from 1 to 365.";
+      return t("swMisc.comSetBad");
     }
-    if (n === days) return "That is already the setting.";
+    if (n === days) return t("swMisc.comSetSame");
     const what = "Days a cancelled policy gives commission back set " +
       `to ${n}`;
     const id = state.nextAgentSetting;
@@ -53,9 +51,8 @@ export function CommissionSettings() {
     return null;
   };
   return (
-    <SettingsPage title="Commission settings"
-      lede={"How agent and broker commission is worked out. HR and the " +
-        "General manager change it."}
+    <SettingsPage title={t("swMisc.comSettingsTitle")}
+      lede={t("swMisc.comSettingsLede")}
       groups={groups} log={log}
       {...(mayEdit ? { onSave } : {})} />
   );

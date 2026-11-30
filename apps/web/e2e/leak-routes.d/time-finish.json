@@ -39,5 +39,11 @@
  ],
  "auditor_readonly": [
   "#/me/report-incident"
+ ],
+ "sales_manager": [
+  "#/me/report-incident"
+ ],
+ "sales_rep": [
+  "#/me/report-incident"
  ]
 }

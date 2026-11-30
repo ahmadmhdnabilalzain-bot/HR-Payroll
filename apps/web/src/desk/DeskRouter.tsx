@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { Suspense } from "react";
 import { hrefOf } from "../demo/route";
 import { RowChevron, RowLink } from "../ui/RowLink";
@@ -17,8 +18,9 @@ import s from "./desk.module.css";
  * "not available", the same as a page that does not exist.
  */
 export function DeskRouter(p: ViewProps) {
+  const { t } = useLocale();
   return (
-    <Suspense fallback={<Loading label="Loading" />}>
+    <Suspense fallback={<Loading label={t("swDesk.routerLoading")} />}>
       <Routed rest={p.rest} />
     </Suspense>
   );
@@ -40,16 +42,16 @@ function Routed(p: { rest: string[] }) {
 /** `#/desk`: what is on for this tenant and open to this seat. */
 function Front() {
   const c = useDeskLite();
+  const { t } = useLocale();
   const mine = deskPages().filter((x) => deskOn(x.id) &&
     x.mayOpen(c.viewer));
   return (
-    <Page id="desk-front" title="Daily work"
-      lede="Small tools for the jobs people repeat most. Each one reads the
-        app's own records and proposes; a person books or signs off.">
+    <Page id="desk-front" title={t("swDesk.frontTitle")}
+      lede={t("swDesk.frontLede")}>
       {mine.length === 0 ? (
-        <p className={s.muted}>Nothing here is open to your seat.</p>
+        <p className={s.muted}>{t("swDesk.frontNone")}</p>
       ) : (
-        <ul className={s.list} aria-label="Daily work">
+        <ul className={s.list} aria-label={t("swDesk.frontTitle")}>
           {mine.map((x) => (
             <li key={x.id}>
               <RowLink href={hrefOf("desk", x.path)} className={s.card}>

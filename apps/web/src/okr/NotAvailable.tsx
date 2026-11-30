@@ -1,4 +1,5 @@
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { okrHref } from "./parts";
@@ -10,13 +11,14 @@ import s from "./okr.module.css";
  * personal objective tells a stranger nothing.
  */
 export function NotAvailable() {
+  const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby="okr-na">
-      <PageHead id="okr-na" title="Not available"
-        lede="It may have been removed, or it is not yours to open."
-        back={{ label: "Home", href: hrefOf("home") }} />
+      <PageHead id="okr-na" title={t("swOkrOps.okrNaTitle")}
+        lede={t("swOkrOps.okrNaLede")}
+        back={{ label: t("swOkrOps.okrHome"), href: hrefOf("home") }} />
       <p><a className={`${b.btn} ${b.secondary}`} href={okrHref()}>
-        Go to the objectives</a></p>
+        {t("swOkrOps.okrNaGo")}</a></p>
     </section>
   );
 }

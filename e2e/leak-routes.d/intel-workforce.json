@@ -1,0 +1,15 @@
+{
+ "hr": [
+  "#/intel/whatif",
+  "#/intel/merge",
+  "#/intel/emiratisation",
+  "#/intel/equity",
+  "#/intel/settings"
+ ],
+ "gm": [
+  "#/intel/whatif",
+  "#/intel/merge-shared",
+  "#/intel/emiratisation",
+  "#/intel/equity"
+ ]
+}

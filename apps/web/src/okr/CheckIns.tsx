@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
 import { Strip } from "./bits";
 import { canNudge } from "./access";
@@ -12,6 +13,7 @@ import s from "./okr.module.css";
  * is made by the app, so nobody reads a sheet to find it.
  */
 export function CheckIns() {
+  const { t } = useLocale();
   const { view, viewer, d } = useOkr();
   const due = needing(view, viewer.me);
   const team = viewer.role === "it" ? [] : atRisk(view.krs).filter((k) =>
@@ -22,19 +24,18 @@ export function CheckIns() {
   return (
     <section className={s.page} aria-labelledby="ci-h">
       <PageHead id="ci-h"
-        state={{ word:
-          due.length > 0 ? `${due.length} due` : "Up to date" }}
-        title="Check-ins"
-        lede={`A check-in takes a minute: the new number, how confident you
-          are, a line. Due means seven days or more since the last one
-          (as at ${asOf}).`}
-        back={{ label: "Objectives", href: okrHref() }} />
-      <Strip items={[["Mine to do", due.length],
-        ["At risk in the team", team.length]]} />
+        state={{ word: due.length > 0
+          ? t("swW2C.ciDueN", { count: due.length })
+          : t("swW2C.ciUpToDate") }}
+        title={t("swOkrOps.okrCisTitle")}
+        lede={t("swOkrOps.okrCisLede", { asOf })}
+        back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
+      <Strip items={[[t("swOkrOps.okrCisMineToDo"), due.length],
+        [t("swOkrOps.okrCisTeamRisk"), team.length]]} />
       <section className={s.section} aria-labelledby="ci-mine">
-        <h2 id="ci-mine" className={s.h2}>Mine</h2>
-        {due.length === 0 ? <p className={s.muted}>Nothing is due. You
-          are up to date.</p> : (
+        <h2 id="ci-mine" className={s.h2}>{t("swOkrOps.okrCisMine")}</h2>
+        {due.length === 0 ? <p className={s.muted}>
+          {t("swOkrOps.okrCisNone")}</p> : (
           <ul className={s.krs}>
             {due.map((k) => <KrRow key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
@@ -42,7 +43,7 @@ export function CheckIns() {
       </section>
       {team.length > 0 && (
         <section className={s.section} aria-labelledby="ci-team">
-          <h2 id="ci-team" className={s.h2}>Slipping in the team</h2>
+          <h2 id="ci-team" className={s.h2}>{t("swOkrOps.okrCisSlipping")}</h2>
           <ul className={s.krs}>
             {team.map((k) => <KrRow key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}

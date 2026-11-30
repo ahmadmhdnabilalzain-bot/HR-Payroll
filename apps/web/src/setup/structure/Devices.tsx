@@ -1,32 +1,33 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
 import type { StructureData } from "./data";
 import { Status } from "./ui";
 
 /** S18: the readers and phones that feed attendance. */
 export function Devices(p: { d: StructureData }) {
+  const { t } = useLocale();
   return (
-    <FilterList title="Attendance devices and feeds"
-      lede="Office staff's time comes from punches sent by the client's
-        own biometric attendance system, connected for each client. This
-        list shows what has arrived; punches that match no one wait to be
-        matched. Logging attendance in the app is for people who work
-        from home."
+    <FilterList title={t("swSetup.dvTitle")}
+      lede={t("swSetup.dvLede")}
       rows={p.d.devices} rowKey={(x) => x.id}
       searchText={(x) => `${x.label} ${x.display.where}`}
-      segments={[{ id: "all", label: "All", match: () => true },
-        { id: "reader", label: "Readers",
+      segments={[{ id: "all", label: t("swSetup.shAll"), match: () => true },
+        { id: "reader", label: t("swSetup.dvReaders"),
           match: (x) => x.kind === "reader" },
-        { id: "phone", label: "Phones",
+        { id: "phone", label: t("swSetup.dvPhones"),
           match: (x) => x.kind === "phone" },
-        { id: "match", label: "To match",
+        { id: "match", label: t("swSetup.dvToMatch"),
           match: (x) => x.unmatched > 0 }]}
       columns={[
-        { key: "n", label: "Device", render: (x) => x.label },
-        { key: "w", label: "Where", render: (x) => x.display.where },
-        { key: "l", label: "Last", render: (x) => x.display.lastPunch },
-        { key: "t", label: "Today", render: (x) => (
+        { key: "n", label: t("swSetup.dvColDevice"), render: (x) => x.label },
+        { key: "w", label: t("swSetup.dvColWhere"),
+          render: (x) => x.display.where },
+        { key: "l", label: t("swSetup.dvColLast"),
+          render: (x) => x.display.lastPunch },
+        { key: "t", label: t("swSetup.dvColToday"), render: (x) => (
           <Status tone={x.unmatched > 0 ? "warn" : "ok"}>
-            {x.punchesToday} today, {x.unmatched} to match</Status>) }]}
-      empty="No devices are connected." />
+            {t("swSetup.dvTodayN", { today: x.punchesToday,
+              match: x.unmatched })}</Status>) }]}
+      empty={t("swSetup.dvEmpty")} />
   );
 }

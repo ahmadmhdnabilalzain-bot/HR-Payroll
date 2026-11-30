@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { mayOpen } from "../nav/registry";
 import { LinkItem } from "../ui/RowLink";
 import type { TimeData } from "../demo/data/time-types";
@@ -10,7 +11,6 @@ import { FilterList, PageHead, StatusPill } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { Status, useTimeData, useWho } from "./shared";
 import s from "./time.module.css";
-import { plural } from "./words";
 import { Footnote } from "../components/explain";
 
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
@@ -43,6 +43,7 @@ function lettersOf(shifts: { id: string; label: string }[]):
  * when it falls in the plan.
  */
 export function Roster() {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { state } = useDemo();
@@ -61,25 +62,27 @@ export function Roster() {
   const today = t.asOf >= first && t.asOf <= last ? t.asOf : null;
   return (
     <div className={tpl.page}>
-      <PageHead title="Shifts and rosters"
-        lede={`${rangeText(first, last, who.lang)}. Leave is shown so ` +
-          "no one is planned on it."}
+      <PageHead title={tr("swShifts.trTitle")}
+        lede={tr("swShifts.trLede", {
+          range: rangeText(first, last, who.lang) })}
         meta={(
-          <ul className={s.key} aria-label="Key">
+          <ul className={s.key} aria-label={tr("swShifts.trKeyAria")}>
             {t.shifts.map((x) => (
               <li key={x.id}><span className={s.keyCell}>
                 {letters.get(x.id)}</span>{x.label}, {x.hours}</li>
             ))}
-            <li><span className={s.keyCell} data-tone="rest" />Rest day
+            <li><span className={s.keyCell} data-tone="rest" />{tr(
+              "swShifts.trRest")}</li>
+            <li><span className={s.keyCell} data-tone="booked">{tr(
+              "swShifts.trLeave")}</span>{tr("swShifts.trLeaveBooked")}
             </li>
-            <li><span className={s.keyCell} data-tone="booked">Leave
-            </span>Leave, booked</li>
-            <li><span className={s.keyCell} data-tone="waiting">Waiting
-            </span>Leave, waiting</li>
+            <li><span className={s.keyCell} data-tone="waiting">{tr(
+              "swShifts.trWaiting")}</span>{tr("swShifts.trLeaveWaiting")}
+            </li>
           </ul>
         )} />
       <div className={s.gridScroll} tabIndex={0} role="region"
-        aria-label="Roster, scrolls sideways">
+        aria-label={tr("swShifts.trAria")}>
         <table className={s.grid}>
           <colgroup>
             <col className={s.nameCol} />
@@ -93,14 +96,16 @@ export function Roster() {
                   data-draft={!w.published}>
                   <span className={s.weekText}>
                     {rangeText(w.from, w.to, who.lang)}</span>
-                  {w.published ? <StatusPill tone="ok">Published</StatusPill>
-                    : <StatusPill tone="warn">Draft</StatusPill>}
+                  {w.published ? <StatusPill tone="ok">{tr(
+                    "swShifts.trPublished")}</StatusPill>
+                    : <StatusPill tone="warn">{tr("swShifts.trDraft")}
+                    </StatusPill>}
                 </th>
               ))}
             </tr>
             <tr>
-              <th scope="col"><span className="visually-hidden">Who
-              </span></th>
+              <th scope="col"><span className="visually-hidden">{tr(
+                "swShifts.trWho")}</span></th>
               {t.rosterDays.map((d) => (
                 <th key={d.iso} scope="col"
                   data-draft={weekOf(d.iso)?.published === false}
@@ -109,7 +114,8 @@ export function Roster() {
                   <span aria-hidden="true">{DOW[dow(d.iso)]}</span>
                   {Number(d.iso.slice(8))}
                   {d.iso === today && (
-                    <span className="visually-hidden">, today</span>
+                    <span className="visually-hidden">{tr("swShifts.trToday")}
+                    </span>
                   )}
                 </th>
               ))}
@@ -127,11 +133,13 @@ export function Roster() {
                       : c.pending ? "waiting" : "booked";
                   const label = c.kind === "shift" && sh !== undefined
                     ? `${sh.label}, ${sh.hours}` : c.kind === "rest"
-                      ? "Rest day" : c.pending ? "Leave, waiting"
-                        : "Leave";
+                      ? tr("swShifts.trRest") : c.pending
+                        ? tr("swShifts.trLeaveWaiting")
+                        : tr("swShifts.trLeave");
                   const shown = c.kind === "shift"
                     ? letters.get(c.shiftId ?? "") ?? ""
-                    : c.kind === "leave" ? c.pending ? "Waiting" : "Leave"
+                    : c.kind === "leave" ? c.pending
+                      ? tr("swShifts.trWaiting") : tr("swShifts.trLeave")
                       : "";
                   return (
                     <td key={c.date} data-tone={tone} title={label}
@@ -147,7 +155,8 @@ export function Roster() {
         </table>
       </div>
       <section className={s.block} aria-labelledby="shifts-title">
-        <h2 id="shifts-title" className={s.sectionTitle}>Shifts</h2>
+        <h2 id="shifts-title" className={s.sectionTitle}>
+          {tr("swShifts.trShifts")}</h2>
         <ul className={s.shiftGrid}>
           {t.shifts.map((x) => (
             <LinkItem key={x.id} className={s.shiftCard}
@@ -155,7 +164,8 @@ export function Roster() {
               <strong><span className={s.keyCell}>{letters.get(x.id)}
               </span>{x.label}</strong>
               <span>{x.hours}</span>
-              <span className={s.muted}>Break: {x.breakText}</span>
+              <span className={s.muted}>{tr("swShifts.trBreak", {
+                text: x.breakText })}</span>
             </LinkItem>
           ))}
         </ul>
@@ -181,6 +191,7 @@ function weeksOf(t: TimeData): Week[] {
 
 /** T21, Roster planning: week by week, with the engine's checks (LF). */
 export function Plan() {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const { state, dispatch } = useDemo();
   const who = useWho();
@@ -189,56 +200,63 @@ export function Plan() {
   const publish = (w: Week) => (): void => {
     dispatch({ type: "time-decide", id: w.id, verdict: "accept",
       by: who.me });
-    toast.show("Week published to the team.",
+    toast.show(tr("swShifts.tpToast"),
       () => dispatch({ type: "time-undo", id: w.id }));
   };
   return (
-    <FilterList title="Roster planning"
-      lede="Each week's roster, and what the checks found."
+    <FilterList title={tr("swShifts.tpTitle")}
+      lede={tr("swShifts.tpLede")}
       rows={weeksOf(t)} rowKey={(w) => w.id}
       columns={[
-        { key: "w", label: "Week", render: (w) =>
+        { key: "w", label: tr("swShifts.tpColWeek"), render: (w) =>
           rangeText(w.from, w.to, who.lang) },
-        { key: "s", label: "Status", render: (w) => {
+        { key: "s", label: tr("swShifts.tpColStatus"), render: (w) => {
           const made = state.timeDecided[w.id];
           return made !== undefined ? (
-            <Status tone="done">Published</Status>
-          ) : w.draft ? <Status tone="warn">Draft</Status>
-            : <Status tone="ok">Published</Status>;
+            <Status tone="done">{tr("swShifts.trPublished")}</Status>
+          ) : w.draft ? <Status tone="warn">{tr("swShifts.trDraft")}
+          </Status> : <Status tone="ok">{tr("swShifts.trPublished")}
+          </Status>;
         } },
-        { key: "p", label: "On a shift", end: true, render: (w) =>
-          plural(t.roster.filter((r) => r.cells.some((c) =>
-            c.kind === "shift" && inWeek(w, c.date))).length, "person",
-          "people") },
-        { key: "l", label: "Leave days", end: true, render: (w) =>
+        { key: "p", label: tr("swShifts.tpColOnShift"), end: true,
+          render: (w) => tr("swShifts.tpPeople", {
+            count: t.roster.filter((r) => r.cells.some((c) =>
+              c.kind === "shift" && inWeek(w, c.date))).length }) },
+        { key: "l", label: tr("swShifts.tpColLeave"), end: true,
+          render: (w) =>
           String(t.roster.reduce((n, r) => n + r.cells.filter((c) =>
             c.kind === "leave" && inWeek(w, c.date)).length, 0)) },
-        { key: "c", label: "Checks", end: true, render: (w) => {
+        { key: "c", label: tr("swShifts.tpColChecks"), end: true,
+          render: (w) => {
           const n = t.rosterChecks.filter((c) => c.dates.some((d) =>
             inWeek(w, d))).length;
-          return n === 0 ? "Nothing to flag" : plural(n, "flag", "flags");
+          return n === 0 ? tr("swShifts.tpNothing")
+            : tr("swShifts.tpFlags", { count: n });
         } },
-        { key: "a", label: "Action", end: true, render: (w) => {
+        { key: "a", label: tr("swShifts.tpColAction"), end: true,
+          render: (w) => {
           const made = state.timeDecided[w.id];
           if (made !== undefined) {
             return (
               <span className={s.inline}>
                 <span className={`${s.muted} ${s.wrap}`}>
-                  Published by {who.name(made.by)}, {who.jobOf(made.by)},
-                  {" "}{dayText(t.asOf, who.lang)}
+                  {tr("swShifts.tpPublishedBy", { name: who.name(made.by),
+                    job: who.jobOf(made.by), day: dayText(t.asOf,
+                      who.lang) })}
                 </span>
                 <button type="button" className={`${b.btn} ${b.quiet} `
                   + s.rowBtn} onClick={() => dispatch({ type: "time-undo",
-                    id: w.id })}>Undo</button>
+                    id: w.id })}>{tr("swShifts.tpUndo")}</button>
               </span>
             );
           }
           return w.draft ? (
             <button type="button" className={`${b.btn} ${b.primary} `
-              + s.rowBtn} onClick={publish(w)}>Publish week</button>
+              + s.rowBtn} onClick={publish(w)}>{tr("swShifts.tpPublishWeek")}
+            </button>
           ) : null;
         } },
       ]}
-      empty="No roster has been planned yet." />
+      empty={tr("swShifts.tpEmpty")} />
   );
 }
