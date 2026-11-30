@@ -94,8 +94,8 @@ export interface Attachment {
   on: string;
 }
 
-export type LinkKind = "crm" | "purchase" | "supplier";
-export const LINK_KINDS: readonly LinkKind[] = ["crm", "purchase",
+export type LinkKind = "deal" | "purchase" | "supplier";
+export const LINK_KINDS: readonly LinkKind[] = ["deal", "purchase",
   "supplier"];
 
 /** A link to a record elsewhere: its id when a picker found it, and the

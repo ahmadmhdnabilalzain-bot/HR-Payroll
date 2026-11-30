@@ -1,6 +1,6 @@
 import { world } from "../crm/world";
 import { hrefOf } from "../demo/route";
-import { NO_CRM, setCrmPort, type PortHost, type RecordPort }
+import { NO_DEALS, setDealPort, type PortHost, type RecordPort }
   from "../contracts/ports";
 import type { Adapter } from "./adapter";
 
@@ -13,7 +13,7 @@ import type { Adapter } from "./adapter";
  */
 const opps = (h: PortHost) => world(h.s.crm).opps;
 
-export const crmPort: RecordPort = {
+export const dealPort: RecordPort = {
   id: "crm", present: true,
   search(h, text) {
     const t = text.trim().toLowerCase();
@@ -26,7 +26,7 @@ export const crmPort: RecordPort = {
 
 export const adapter: Adapter = {
   id: "contracts-crm",
-  install() { setCrmPort(crmPort); },
-  uninstall() { setCrmPort(NO_CRM); },
+  install() { setDealPort(dealPort); },
+  uninstall() { setDealPort(NO_DEALS); },
   effects: [],
 };

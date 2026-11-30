@@ -36,30 +36,30 @@ const none = (id: string): RecordPort => ({ id, present: false,
   search: () => [], label: () => null, href: () => null });
 
 export const NO_DOCUMENTS: DocumentsPort = none("none");
-export const NO_CRM: RecordPort = none("none");
+export const NO_DEALS: RecordPort = none("none");
 export const NO_PURCHASE: RecordPort = none("none");
 export const NO_SUPPLIERS: RecordPort = none("none");
 
 let docs: DocumentsPort = NO_DOCUMENTS;
-let crm: RecordPort = NO_CRM;
+let deals: RecordPort = NO_DEALS;
 let purchase: RecordPort = NO_PURCHASE;
 let suppliers: RecordPort = NO_SUPPLIERS;
 
 export const documentsPort = (): DocumentsPort => docs;
-export const crmPort = (): RecordPort => crm;
+export const dealPort = (): RecordPort => deals;
 export const purchasePort = (): RecordPort => purchase;
 export const suppliersPort = (): RecordPort => suppliers;
 
 /** Adapters call these once at load; pass the NO_ value to take one out
  * (tests do). */
 export function setDocumentsPort(p: DocumentsPort): void { docs = p; }
-export function setCrmPort(p: RecordPort): void { crm = p; }
+export function setDealPort(p: RecordPort): void { deals = p; }
 export function setPurchasePort(p: RecordPort): void { purchase = p; }
 export function setSuppliersPort(p: RecordPort): void { suppliers = p; }
 
 /** The port that answers for a link kind. */
 export function portFor(k: LinkKind): RecordPort {
-  return k === "crm" ? crm : k === "purchase" ? purchase : suppliers;
+  return k === "deal" ? deals : k === "purchase" ? purchase : suppliers;
 }
 
 /** A link's text as shown now: the other module's name for the record
