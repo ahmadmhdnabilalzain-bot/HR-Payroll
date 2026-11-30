@@ -1,0 +1,144 @@
+/*
+ * The tab strip (concept D): text tabs on a hairline, the current one
+ * carries a 2 px ink rule underneath. A new tab grows in over --dur-base
+ * and a closed one shrinks out over --dur-fast; reduced motion skips
+ * both (durations are 0.01 ms).
+ */
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  max-inline-size: 240px;
+  border-block-end: 2px solid transparent;
+  margin-block-end: -1px;
+  color: var(--color-text-muted);
+}
+
+.tab[data-active="true"] {
+  border-block-end-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.tab[data-enter] {
+  animation: grow var(--dur-base, 200ms) var(--ease-out) both;
+}
+
+.tab[data-leaving] {
+  animation: shrink var(--dur-fast, 120ms) var(--ease-in-out) both;
+  pointer-events: none;
+}
+
+@keyframes grow {
+  from {
+    max-inline-size: 0;
+    opacity: 0;
+  }
+
+  to {
+    max-inline-size: 240px;
+    opacity: 1;
+  }
+}
+
+@keyframes shrink {
+  to {
+    max-inline-size: 0;
+    opacity: 0;
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:has(.close) .label {
+  padding-inline-end: var(--space-1);
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dirty {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.close,
+.add {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.close {
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline-end: var(--space-2);
+}
+
+.add {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+@media (hover: hover) {
+  .label:hover {
+    color: var(--color-text);
+  }
+
+  .close:hover,
+  .add:hover {
+    background: var(--color-surface-2);
+    color: var(--color-text);
+  }
+}
+
+.label:focus-visible,
+.close:focus-visible,
+.add:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+@media (pointer: coarse) {
+  .close,
+  .add {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+}

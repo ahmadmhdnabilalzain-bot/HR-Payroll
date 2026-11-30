@@ -1,3 +1,4 @@
+import type { Fils } from "@payroll/engine";
 import {
   useEffect,
   useId,
@@ -17,10 +18,16 @@ import { interpret } from "../reports/ask/interpret";
 import { useAskContext } from "../reports/ask/useAsk";
 import { VIEWS } from "../views";
 import { areasFor, routeOf, WORD, WORD_ICON } from "../nav/registry";
+import { ago } from "../nav/IndexSheet";
+import { useNavPrefs } from "../nav/navPrefs";
 import { Icon } from "../ui/Icon";
+import { useMaskText } from "../ui/mask";
+import { Money } from "../ui/Money";
 import { useModal } from "../ui/presence";
-import { commands, GROUP_ORDER, ranked, type Command, type Group }
-  from "./commands";
+import { commands, ranked, type Command, type Group } from "./commands";
+import { OPEN_COMMAND, type CommandMode } from "./commandBus";
+import { groupsFor, scopeOf, type Scope } from "./scope";
+import { openInNewTab } from "./tabs/TabStrip";
 import { DensityApply } from "../prefs/useDensity";
 import { ActionHost } from "./actions/ActionHost";
 import { usePaletteActions } from "./actions/usePaletteActions";
@@ -46,7 +53,21 @@ export function usePaletteHotkeys(open: () => void): void {
   }, [open]);
 }
 
-export function CommandPalette(p: { open: boolean; onClose(): void }) {
+/** Opens when a page asks (AskField, EverydayTiles' Ask, the tab "+"). */
+export function usePaletteRequests(open: (mode: CommandMode) => void)
+  : void {
+  useEffect(() => {
+    const on = (e: Event): void => {
+      const m = (e as CustomEvent<CommandMode>).detail;
+      open(m === "ask" || m === "tab" ? m : "go");
+    };
+    addEventListener(OPEN_COMMAND, on);
+    return () => removeEventListener(OPEN_COMMAND, on);
+  }, [open]);
+}
+
+export function CommandPalette(p: { open: boolean; onClose(): void;
+  mode?: CommandMode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const shown = useModal(ref, p.open);
   return (
@@ -55,7 +76,7 @@ export function CommandPalette(p: { open: boolean; onClose(): void }) {
         onClick={(e) => {
           if (e.target === ref.current) p.onClose();
         }}>
-        {shown && <Palette onClose={p.onClose} />}
+        {shown && <Palette onClose={p.onClose} mode={p.mode ?? "go"} />}
       </dialog>
       <ActionHost />
       <DensityApply />
@@ -63,21 +84,32 @@ export function CommandPalette(p: { open: boolean; onClose(): void }) {
   );
 }
 
-const GROUP_KEY: Record<Group, MessageKey> = { go: "shell.groupGo",
-  actions: "shell.groupActions", people: "shell.groupPeople" };
+const GROUP_KEY: Record<Group, MessageKey> = { go: "nav.cmdJump",
+  actions: "nav.cmdDo", people: "nav.cmdPeople", answer: "nav.cmdAnswer",
+  recent: "nav.cmdRecent" };
 
-function Palette(p: { onClose(): void }) {
+const SCOPE_KEY: Record<Exclude<Scope, "all">, MessageKey> = {
+  actions: "nav.cmdScopeActions", people: "nav.cmdScopePeople",
+  pages: "nav.cmdScopePages", ask: "nav.cmdScopeAsk" };
+
+function Palette(p: { onClose(): void; mode: CommandMode }) {
   const { lang, t, setLang } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { resolved, setPref } = useTheme();
   const switchRole = useSwitchRole();
   const run = useRunApproval();
-  const [query, setQuery] = useState("");
+  const nav = useNavPrefs();
+  const mask = useMaskText();
+  const input = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState(p.mode === "ask" ? "?" : "");
   const [at, setAt] = useState(0);
-  // Rows rise in one after another (20 ms apart) on opening only, not
-  // on every keystroke.
-  const [entering, setEntering] = useState(true);
+  // Keyboard opens skip the rise (no animation on a keyboard action,
+  // concept D); rows stagger in 20 ms apart only when a pointer or a
+  // page opened it, and not on every keystroke.
+  const [entering, setEntering] = useState(p.mode !== "go");
   useEffect(() => {
+    const el = input.current;
+    el?.setSelectionRange(el.value.length, el.value.length);
     const id = setTimeout(() => setEntering(false), 400);
     return () => clearTimeout(id);
   }, []);
@@ -96,25 +128,51 @@ function Palette(p: { onClose(): void }) {
   [data, state, dispatch, t, lang, resolved, setPref,
     setLang, switchRole, run]);
   const ask = useAskContext();
-  // X34: words that name a report offer to open it, set to the month
-  // or cost centre named. Two words at least, so one-word searches
-  // keep finding pages first.
-  const asked = query.trim().split(/\s+/).length < 2 ? null
-    : interpret(query, ask);
-  const askCommand: Command[] = asked?.kind !== "match" ? [] : [{
-    id: "ask-report", group: "actions", icon: "file",
-    label: `Open ${asked.target.label}${asked.filterText === ""
+  const { scope, text } = scopeOf(query);
+  // X34: words that name a report give an answer, set to the month or
+  // cost centre named. Two words at least (one with the "?" scope), so
+  // one-word searches keep finding pages first.
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  const asked = words < (scope === "ask" ? 1 : 2) ? null
+    : interpret(text, ask);
+  const fig = asked?.kind === "match"
+    ? figureOf(asked.target.id, data.headline()) : null;
+  const answer: Command[] = asked?.kind !== "match" ? [] : [{
+    id: "ask-report", group: "answer", icon: "file",
+    label: `${asked.target.label}${asked.filterText === ""
       ? "" : `, ${asked.filterText}`}`,
-    hint: t("shell.askHint"), keywords: "",
+    hint: t(WORD.reports), keywords: "",
+    ...(asked.note === "" ? {} : { detail: asked.note }),
+    href: `#/reports/${asked.rest.map(encodeURIComponent).join("/")}`,
+    source: asked.target.label,
+    ...(fig === null ? {} : { figure: fig }),
     run: () => navigate("reports", ...asked.rest) }];
-  const act = usePaletteActions(query);
-  const shown = [...act.commands, ...askCommand, ...ranked(all, query)];
-  const pick = (c: Command | undefined): void => {
+  const act = usePaletteActions(text);
+  const recent: Command[] = nav.recent.filter((r) => text.trim() === "" ||
+    r.label.toLowerCase().includes(text.trim().toLowerCase()))
+    .slice(0, text.trim() === "" ? 4 : 3).map((r) => ({
+      id: `recent:${r.href}`, group: "recent", icon: "file",
+      label: r.label, hint: ago(r.at, lang), keywords: "", href: r.href,
+      run: () => { location.hash = r.href; } }));
+  const byGroup: Record<Group, Command[]> = { answer,
+    actions: [...act.commands, ...ranked(all, text)
+      .filter((c) => c.group === "actions")],
+    people: ranked(all, text).filter((c) => c.group === "people"),
+    go: ranked(all, text).filter((c) => c.group === "go"), recent };
+  const order = groupsFor(scope, text);
+  const ordered = order.flatMap((g) => byGroup[g]);
+  const shown = ordered;
+  const cur = shown[at];
+  const newTabMode = p.mode === "tab";
+  const pick = (c: Command | undefined, tab = newTabMode): void => {
     if (c === undefined) return;
     p.onClose();
     // After the dialog has closed and handed focus back, so a command
     // that moves focus (open issue, decide) keeps it.
-    requestAnimationFrame(() => requestAnimationFrame(() => c.run()));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (tab && c.href !== undefined) openInNewTab(c.href);
+      else c.run();
+    }));
   };
   const onKey = (e: React.KeyboardEvent): void => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -123,75 +181,147 @@ function Palette(p: { onClose(): void }) {
       if (n > 0) setAt((at + (e.key === "ArrowDown" ? 1 : n - 1)) % n);
     } else if (e.key === "Enter") {
       e.preventDefault();
-      pick(shown[at]);
+      pick(cur, newTabMode || e.metaKey || e.ctrlKey);
     }
   };
+  const detail = cur?.detail === undefined ? undefined : mask(cur.detail);
   return (
     <div className={s.box} onKeyDown={onKey}>
       <div className={s.field}>
         <Icon name="search" size={18} />
-        <input className={s.input} autoFocus value={query}
-          placeholder={t("shell.palettePlaceholder")}
+        {scope !== "all" && (
+          <span className={s.scope}>{t(SCOPE_KEY[scope])}</span>
+        )}
+        {newTabMode && <span className={s.scope}>{t("nav.cmdNewTab")}</span>}
+        <input ref={input} className={s.input} autoFocus value={query}
+          placeholder={t("nav.cmdField")} data-no-dirty=""
           aria-label={t("shell.paletteLabel")} role="combobox"
           aria-expanded="true" aria-controls={listId}
-          aria-activedescendant={shown[at] ? `${listId}-${at}` : undefined}
+          aria-activedescendant={cur ? `${listId}-${at}` : undefined}
           onChange={(e) => {
             setQuery(e.target.value);
             setAt(0);
           }} />
         <kbd className={s.esc}>Esc</kbd>
       </div>
-      <div id={listId} role="listbox" className={s.list}
-        data-entering={entering}
-        aria-label={t("shell.paletteLabel")}>
-        {shown.length === 0 && (
-          <p className={s.empty}>{t("shell.paletteEmpty")}</p>
-        )}
-        {shown.length === 0 && act.suggest(query).length > 0 && (
-          <div className={a.suggest}>
-            {act.suggest(query).map((x) => (
-              <button key={x} type="button" onClick={() => {
-                setQuery(x);
-                setAt(0);
-              }}>{x}</button>
-            ))}
-          </div>
-        )}
-        {GROUP_ORDER.map((g) => {
-          const items = shown.filter((c) => c.group === g);
-          if (items.length === 0) return null;
-          return (
-            <div key={g} role="group" aria-label={t(GROUP_KEY[g])}>
-              <p className={s.group} aria-hidden="true">
-                {t(GROUP_KEY[g])}
-              </p>
-              {items.map((c) => {
-                const i = shown.indexOf(c);
-                return (
-                  <div key={c.id} id={`${listId}-${i}`} role="option"
-                    aria-selected={i === at} className={s.item}
-                    style={{ "--i": Math.min(i, 12) } as CSSProperties}
-                    onMouseMove={() => setAt(i)} onClick={() => pick(c)}>
-                    <Icon name={c.icon} />
-                    <span className={s.label}>{c.label}</span>
-                    {c.hint !== "" && <span className={s.hint}>{c.hint}</span>}
-                    <kbd className={s.enter} aria-hidden="true">↵</kbd>
-                  </div>
-                );
-              })}
+      <div className={s.cols}>
+        <div id={listId} role="listbox" className={s.list}
+          data-entering={entering} aria-label={t("shell.paletteLabel")}>
+          {shown.length === 0 && (
+            <p className={s.empty}>{t("shell.paletteEmpty")}</p>
+          )}
+          {shown.length === 0 && act.suggest(text).length > 0 && (
+            <div className={a.suggest}>
+              {act.suggest(text).map((x) => (
+                <button key={x} type="button" onClick={() => {
+                  setQuery(x);
+                  setAt(0);
+                }}>{x}</button>
+              ))}
             </div>
-          );
-        })}
+          )}
+          {order.map((g) => {
+            const items = byGroup[g];
+            if (items.length === 0) return null;
+            return (
+              <div key={g} role="group" aria-label={t(GROUP_KEY[g])}>
+                <p className={s.group} aria-hidden="true">
+                  {t(GROUP_KEY[g])}
+                </p>
+                {items.map((c) => {
+                  const i = shown.indexOf(c);
+                  return (
+                    <div key={c.id} id={`${listId}-${i}`} role="option"
+                      aria-selected={i === at} className={s.item}
+                      style={{ "--i": Math.min(i, 12) } as CSSProperties}
+                      onMouseMove={() => setAt(i)}
+                      onClick={(e) => pick(c, newTabMode || e.metaKey ||
+                        e.ctrlKey)}>
+                      <Icon name={c.icon} />
+                      <span className={s.label}>{c.label}</span>
+                      {c.hint !== "" && (
+                        <span className={s.hint}>{c.hint}</span>
+                      )}
+                      <kbd className={s.enter} aria-hidden="true">↵</kbd>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+        </div>
+        <aside className={s.preview} aria-label={t("nav.cmdPreview")}>
+          {cur === undefined ? (
+            <p className={s.previewNone}>{t("nav.cmdNoPreview")}</p>
+          ) : (
+            <Preview c={cur} detail={detail} id={`${listId}-detail`}
+              onOpen={(tab) => pick(cur, tab)} />
+          )}
+        </aside>
       </div>
-      {shown[at]?.detail !== undefined && (
-        <p className={a.detail} id={`${listId}-detail`}>
-          {shown[at]?.detail}</p>
-      )}
       <div className={s.foot} aria-hidden="true">
         <span><kbd>↑</kbd><kbd>↓</kbd>{t("shell.keyMove")}</span>
         <span><kbd>↵</kbd>{t("shell.keyOpen")}</span>
-        <span><kbd>Esc</kbd>{t("shell.keyClose")}</span>
+        <span><kbd>&gt;</kbd>{t("nav.cmdKeyDo")}</span>
+        <span><kbd>@</kbd>{t("nav.cmdKeyPeople")}</span>
+        <span><kbd>/</kbd>{t("nav.cmdKeyPages")}</span>
+        <span><kbd>?</kbd>{t("nav.cmdKeyAsk")}</span>
+        <span className={s.source}>{t("nav.cmdSource")}</span>
       </div>
+    </div>
+  );
+}
+
+/** The one number an answer can lead with (company pay: HR and GM only,
+ * who are the only ones offered answers). */
+function figureOf(id: string, h: { netTotalFils: Fils;
+  sifTotalFils: Fils }): Fils | null {
+  if (id === "reports.summary") return h.netTotalFils;
+  if (id === "reports.files") return h.sifTotalFils;
+  return null;
+}
+
+/**
+ * The right pane: what the highlighted result is and what it will do,
+ * before anything opens. An answer leads with its figure (masked by
+ * Hide amounts like every figure) and its source; "Open" and "In a new
+ * tab" act on the same result.
+ */
+function Preview(p: { c: Command; detail: string | undefined; id: string;
+  onOpen(tab: boolean): void }) {
+  const { t } = useLocale();
+  const { state } = useDemo();
+  const c = p.c;
+  const group = t(GROUP_KEY[c.group]);
+  return (
+    <div className={s.previewBody} key={c.id}>
+      <p className={s.previewKind}>{group}</p>
+      <h3 className={s.previewTitle}>{c.label}</h3>
+      {c.figure !== undefined && (
+        <p className={s.previewFigure}><Money value={c.figure} size="lg" />
+        </p>
+      )}
+      {c.figure !== undefined && state.hideAmounts && (
+        <p className={s.previewNote}>{t("nav.cmdPreviewHidden")}</p>
+      )}
+      {p.detail !== undefined && (
+        <p className={`${s.previewText} ${a.detail}`} id={p.id}>
+          {p.detail}</p>
+      )}
+      {c.source !== undefined && (
+        <p className={s.previewNote}>
+          {t("nav.cmdPreviewSource", { source: c.source })}</p>
+      )}
+      {c.href !== undefined && (
+        <div className={s.previewActions}>
+          <button type="button" className={s.open}
+            onClick={() => p.onOpen(false)}>
+            {t("nav.cmdOpen")}<kbd aria-hidden="true">↵</kbd>
+          </button>
+          <button type="button" className={s.openTab}
+            onClick={() => p.onOpen(true)}>{t("nav.cmdNewTab")}</button>
+        </div>
+      )}
     </div>
   );
 }

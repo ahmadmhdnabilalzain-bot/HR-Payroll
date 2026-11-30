@@ -2,7 +2,8 @@ import { personaOf } from "../demo/sign-in";
 import type { DemoData } from "../demo/data/types";
 import { decisionsFor } from "../demo/approvals";
 import { openIssues, personOf } from "../demo/derive";
-import { navigate } from "../demo/route";
+import type { Fils } from "@payroll/engine";
+import { hrefOf, navigate } from "../demo/route";
 import type { Action, DemoState, Role } from "../demo/state";
 import type { AreaRoute } from "../nav/types";
 import { canSeePay, visibleIds } from "../demo/time-off";
@@ -14,7 +15,7 @@ import type { IconName } from "../ui/Icon";
 import { sessionRecords } from "./records";
 import { WELCOME_HASH } from "../welcome/route";
 
-export type Group = "go" | "actions" | "people";
+export type Group = "go" | "actions" | "people" | "answer" | "recent";
 
 /** One palette entry: only things that work in this build. */
 export interface Command {
@@ -27,6 +28,12 @@ export interface Command {
   keywords: string;
   /** What it will do, shown under the list while it is highlighted. */
   detail?: string;
+  /** The page it opens, when it only opens one: "In a new tab" needs it. */
+  href?: string;
+  /** An answer's figure, in fils (shown masked when amounts are hidden). */
+  figure?: Fils;
+  /** Where an answer comes from, for its preview. */
+  source?: string;
   run(): void;
 }
 
@@ -113,6 +120,7 @@ function actions(e: Env): Command[] {
   const list: Command[] = e.areas.map((a) => ({ id: `go:${a.id}`,
     group: "go", label: a.label, hint: a.hint, icon: a.icon,
     keywords: `go open ${a.keywords}`,
+    href: hrefOf(a.route.section, ...(a.route.rest ?? [])),
     run: () => navigate(a.route.section, ...(a.route.rest ?? [])) }));
   list.push(
     { id: "theme", group: "actions", label: e.t("shell.actTheme"),
@@ -185,7 +193,8 @@ function people(e: Env): Command[] {
       return x === null ? [] : [{ id: `person:${id}`, group: "people",
         icon: "user", label: x.name[e.lang], hint: x.role[e.lang],
         keywords: `${x.name.en} ${x.name.ar} ${x.department.en} ` +
-          `${x.number} profile`, run: () => navigate("people", id) }];
+          `${x.number} profile`, href: hrefOf("people", id),
+        run: () => navigate("people", id) }];
     });
   const payslips = !e.peopleShown ? [] : visibleIds(e.data, e.state)
     .filter((id) => canSeePay(e.data, e.state, id) &&
@@ -194,7 +203,8 @@ function people(e: Env): Command[] {
       return x === null ? [] : [{ id: `payslip:${id}`, group: "people",
         icon: "file", label: e.t("shell.actPayslip", { name: x.name[e.lang] }),
         hint: x.role[e.lang], keywords: `${x.name.en} ${x.name.ar} payslip ` +
-          "pay salary", run: () => navigate("people", id, "payslip") }];
+          "pay salary", href: hrefOf("people", id, "payslip"),
+        run: () => navigate("people", id, "payslip") }];
     });
   // "Message <name>": anyone employed but the viewer (chat is not pay,
   // so the IT manager can write to anyone too).
@@ -215,7 +225,8 @@ export function commands(e: Env): Command[] {
   // Things made in this session, so a client can find what they sent.
   const made = sessionRecords(e.data, e.state).map((r): Command => ({
     id: r.id, group: "go", label: r.label, hint: r.hint, icon: "file",
-    keywords: r.keywords, run: () => { location.hash = r.href; } }));
+    keywords: r.keywords, href: r.href,
+    run: () => { location.hash = r.href; } }));
   const all = [...actions(e), ...people(e), ...made];
   return GROUP_ORDER.flatMap((g) => all.filter((c) => c.group === g));
 }

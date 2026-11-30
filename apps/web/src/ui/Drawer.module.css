@@ -1,0 +1,116 @@
+/*
+ * The drawer. Docked to the inline end, full height, a hairline on the
+ * side facing the page. Slides 240 ms (--d-settle); the backdrop fades.
+ * The shift is `--shift`: +1 in left-to-right, -1 in right-to-left.
+ */
+.drawer {
+  --shift: 1;
+  inset-block: 0;
+  inset-inline: auto 0;
+  inline-size: min(440px, 100vw);
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--color-divider-strong);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+  transform: translateX(calc(var(--shift) * 100%));
+  transition: transform var(--d-settle, 240ms)
+      var(--ease-out, cubic-bezier(0.2, 0, 0, 1)),
+    overlay var(--d-settle, 240ms) allow-discrete,
+    display var(--d-settle, 240ms) allow-discrete;
+}
+
+:global([dir="rtl"]) .drawer {
+  --shift: -1;
+}
+
+.drawer[open] {
+  transform: none;
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(calc(var(--shift) * 100%));
+  }
+}
+
+.drawer::backdrop {
+  background: color-mix(in srgb, var(--color-scrim) 28%, transparent);
+  opacity: 0;
+  transition: opacity var(--d-settle, 240ms) var(--ease-out),
+    overlay var(--d-settle, 240ms) allow-discrete,
+    display var(--d-settle, 240ms) allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100%;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-3);
+  border-block-end: 2px solid var(--color-text);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.lede {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.close {
+  flex: none;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}
+
+.body {
+  padding: var(--space-4) var(--space-5) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 760px) {
+  .drawer {
+    inline-size: 100vw;
+  }
+}

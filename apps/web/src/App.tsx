@@ -4,9 +4,12 @@ import { documentTitle } from "./brand";
 import { navigate, useRoute } from "./demo/route";
 import { useDemo, type Role } from "./demo/state";
 import { useLocale } from "./i18n/LocaleProvider";
-import { CommandPalette, usePaletteHotkeys } from "./shell/CommandPalette";
+import { CommandPalette, usePaletteHotkeys, usePaletteRequests }
+  from "./shell/CommandPalette";
+import type { CommandMode } from "./shell/commandBus";
 import { GroupTabs } from "./shell/GroupTabs";
 import { Rail } from "./shell/Rail";
+import { TabStrip } from "./shell/tabs/TabStrip";
 import { IndexSheet } from "./nav/IndexSheet";
 import { useRecent } from "./shell/useRecent";
 import { Outside } from "./shell/Outside";
@@ -94,9 +97,10 @@ export function App() {
   /* The one route guard: a deep link the role may not open. */
   const allowed = mayOpen(seatOf(state), route);
   const shown = route.section;
-  const [palette, setPalette] = useState(false);
-  const open = useCallback(() => setPalette(true), []);
+  const [palette, setPalette] = useState<CommandMode | null>(null);
+  const open = useCallback(() => setPalette("go"), []);
   usePaletteHotkeys(open);
+  usePaletteRequests(setPalette);
   useRecent(route, state.signedIn && allowed && !welcome);
   const View = VIEWS[shown] ?? VIEWS.home ?? (() => null);
   /* The tab names the page: Home, else the page's own heading. */
@@ -121,8 +125,8 @@ export function App() {
   const phoneClock = !(route.section === "me" && route.rest[0] === "clock")
     && !(route.section === "home" && state.role === "employee");
   const paletteEl = (
-    <CommandPalette open={palette}
-      onClose={() => setPalette(false)} />
+    <CommandPalette open={palette !== null} mode={palette ?? "go"}
+      onClose={() => setPalette(null)} />
   );
   if (route.section === "pro" && route.unknown !== true) {
     const Portal = VIEWS.pro;
@@ -162,6 +166,8 @@ export function App() {
         <div className={s.frame}>
           <Rail route={route} />
           <div className={s.content}>
+            <TabStrip route={route} on={allowed && route.unknown !== true}
+              onNew={() => setPalette("tab")} />
             <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
               ref={main}>
               <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>

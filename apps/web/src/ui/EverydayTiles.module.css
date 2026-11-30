@@ -1,0 +1,55 @@
+/* The everyday jobs: two columns, three rows, ruled, no cards. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-block-start: 2px solid var(--color-text);
+  list-style: none;
+}
+
+.cell {
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.cell:nth-child(odd) {
+  border-inline-end: 1px solid var(--color-divider);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 64px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast, 120ms);
+}
+
+.tile > svg {
+  flex: none;
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.tile:active {
+  background: var(--color-surface-2);
+}
+
+.tile:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: -2px;
+}

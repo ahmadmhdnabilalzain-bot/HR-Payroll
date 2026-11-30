@@ -1,0 +1,44 @@
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-md);
+  text-align: start;
+  cursor: text;
+  transition: border-color var(--dur-fast, 120ms);
+}
+
+@media (hover: hover) {
+  .field:hover {
+    border-color: var(--color-border);
+  }
+}
+
+.field:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}
+
+.text {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--color-divider-strong);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: var(--text-2xs);
+}
