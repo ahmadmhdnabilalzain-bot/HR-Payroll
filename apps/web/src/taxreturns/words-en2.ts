@@ -52,7 +52,9 @@ export const EN2: Readonly<Record<string, string>> = {
   "ct.adj.add": "Added back by {name} on {date}",
   "ct.adj.deduct": "Deducted by {name} on {date}",
   "ct.sum.sales": "The company's fee income in the sales register, net " +
-    "of VAT and of credit notes.",
+    "of VAT and of credit notes. This is a separate register of fee " +
+    "income: it is not the ledger's 4010 Sales, which is listed below " +
+    "it and added on top.",
   "ct.sum.income": "Income posted in the demo ledger.",
   "ct.sum.expense": "An expense posted in the demo ledger: what the pay " +
     "run, supplier bills and claims posted.",
