@@ -161,12 +161,34 @@ async function payablesFlow(hit: Hitter, w: LedgerWorld, c: string,
       { ruleId: d.ruleId, version: "1" }, undefined, { query: q });
   }
   await hit("runPosting", owner, c, {}, undefined, { query: q });
-  await hit("createBillFromXml", owner, c, {}, { entityId: w.entity,
-    xml: XML });
+  const fromXml = await hit("createBillFromXml", owner, c, {},
+    { entityId: w.entity, xml: XML });
   await hit("createBillFromReading", owner, c, {}, { entityId: w.entity,
     supplierId: id, reading: { readerId: "demo", readerKind: "demo",
       fileId: null, sha256: "e".repeat(64), fields: {}, lines: [] } });
   await hit("proposePaymentBatch", owner, c, {}, { entityId: w.entity,
     billIds: [bill.body.id] });
   await hit("listPaymentBatches", owner, c, {}, undefined, { query: q });
+  await gapsFlow(hit, w, c, owner, fromXml.body.id as string);
+}
+
+/** One call to every payables gap route and the readiness switch. */
+async function gapsFlow(hit: Hitter, w: LedgerWorld, c: string,
+  owner: string, draftBill: string): Promise<void> {
+  const q = `?entityId=${w.entity}`;
+  const on = `${q}&asOf=2026-11-30`;
+  await hit("getPayablesAgeing", owner, c, {}, undefined, { query: on });
+  await hit("getSupplierThresholdSettings", owner, c, {}, undefined,
+    { query: q });
+  await hit("putSupplierThresholdSettings", owner, c, {}, {
+    entityId: w.entity, windowMonths: 12, bankLetter: "10000.00",
+    highTotal: null, smallInvoice: null });
+  await hit("getSupplierThresholdTest", owner, c, {}, undefined,
+    { query: on });
+  await hit("putBillFieldReview", owner, c, { id: draftBill },
+    { fieldKey: "total", outcome: "confirmed" });
+  await hit("listBillFieldReviews", owner, c, { id: draftBill });
+  await hit("getEinvoiceReadiness", owner, c, {}, undefined, { query: q });
+  await hit("putEinvoiceReadiness", owner, c, {}, { entityId: w.entity,
+    scope: "in", revenue: null, providerAppointedOn: null });
 }
