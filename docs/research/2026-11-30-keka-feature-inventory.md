@@ -479,13 +479,13 @@ Sources: `2026-11-30-keka-api-and-reviews.md` (Firecrawl agent runs on the API r
 | Sheet row (old or current) | Old Keka cell | Finding after folding this evidence | Result in the sheet |
 |---|---|---|---|
 | Step-up check on sensitive screens (old lead 4) | no MFA stated | Wrong: the two-factor article 23.1 exists. | Row removed (Bayzat also documents MFA and re-authentication) |
-| Arabic reports and figure explanations (old lead 9, now a low table row) | no Arabic output stated | G2 lists Arabic as supported; the mobile app lists none; UAE pages name none. | Not documented, worded exactly that way, row 28 |
+| Arabic reports and figure explanations (old lead 9, now a low table row) | no Arabic output stated | G2 lists Arabic as supported; the mobile app lists none; UAE pages name none. | Not documented, worded exactly that way (Arabic reports and figure explanations) |
 | Bank statement matching | partial, reports | Payroll "reconciliation reports" and ride-expense reconciliation exist; the gap table lists Keka for BP-05. | Row removed |
 | Short-day flag; no-show flag | AI flags; attendance rules | Early-leaving penalisation, regularisation and attendance rules are documented (23.3). | Rows removed |
-| Warnings suggested from attendance | not documented | Penalisation policies deduct pay; written cautions not found. | Kept, Keka cell names penalisation (row 17) |
+| Warnings suggested from attendance | not documented | Penalisation policies deduct pay; written cautions not found. | Kept, Keka cell names penalisation (warnings from attendance) |
 | Licence register for regulated roles | course renewals | Compliance course library with renewals; the gap table LD-02 lists Keka. | Row removed |
 | Structure sandbox | scenario planning on payroll cost | The gap table CH-15 lists Keka for a restructure sandbox with cost impact. | Row removed |
-| Gratuity rows (settlement by route, days served, liability) | not documented or partial | Gratuity, 365 days, 5/6-day weeks and tracked liability are documented (23.2). | Removed, except the leaver signing the settlement (row 15) |
+| Gratuity rows (settlement by route, days served, liability) | not documented or partial | Gratuity, 365 days, 5/6-day weeks and tracked liability are documented (23.2). | Removed, except the leaver signing the settlement (settlement signed in the app) |
 | DEWS, air tickets, annual-leave advance, duty resumption | listed partly | Documented (23.2). | They-have section, each as its own row |
 | Sick-leave pay | not in sheet | Documented (23.2); ours exists (LV-04). | No row |
 | Overtime approval chain, expense approval chains, helpdesk | not in sheet | Documented (23.3); ours exists. | No row (dropped list in evidence-map.md) |

@@ -117,7 +117,7 @@ def card(i, r):
 def table(flat, start):
     """flat = [(group name, row), ...]; a group header is printed at the top and whenever the group changes."""
     out = ["<table><colgroup><col class=\"c1\"><col class=\"c2\"><col class=\"c3\"></colgroup>",
-           "<thead><tr><th>MubinFlow has</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>"]
+           "<thead><tr><th>MubinFlow</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>"]
     n, prev, first = start, None, True
     for name, r in flat:
         if name != prev:
