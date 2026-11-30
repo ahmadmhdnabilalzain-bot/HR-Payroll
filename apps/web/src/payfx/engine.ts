@@ -78,6 +78,9 @@ export interface PayFx {
   holdJournal(ibans: Readonly<Record<string, string>>,
     holds: ReadonlyMap<string, string>): PayrollJournal;
   nextRun(items: readonly FxItem[]): NextRun;
+  /** The run month's payslips with the entries a cut-off day puts in
+   * it (24bk); empty with no cut-off day. */
+  thisRun(items: readonly FxItem[]): NextRun;
 }
 
 const sum = (xs: readonly bigint[]): Fils =>
@@ -177,13 +180,21 @@ export function buildPayFx(): PayFx {
       return j;
     },
     nextRun: (items) => nextRunOf(base, items),
+    thisRun: (items) => runOf(base, items,
+      { year: base.payRun.year, month: base.payRun.month }),
   };
 }
 
 /** The next month's payslip of each person the effects touch. */
 export function nextRunOf(c: DemoCompany, items: readonly FxItem[])
   : NextRun {
-  const when = nextMonth(c);
+  return runOf(c, items, nextMonth(c));
+}
+
+/** The payslip of `when` of each person the effects touch: the next
+ * month, or the run month for entries the cut-off day keeps in it. */
+export function runOf(c: DemoCompany, items: readonly FxItem[],
+  when: { year: number; month: number }): NextRun {
   const ids = [...new Set(items.map((i) => i.employeeId))];
   const people = ids.map((id): NextPerson => {
     const e = c.employees.find((x) => x.id === id)!;

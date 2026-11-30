@@ -6,6 +6,7 @@ import { Money } from "../ui/Money";
 import { fxItems, type FxItem } from "./effects";
 import type { NextPerson, NextRun, PayFx } from "./engine";
 import { loadPayFx, payfxIfLoaded } from "./load";
+import { routeCtxOf, routeFx } from "./route";
 import s from "./payfx.module.css";
 
 /**
@@ -16,26 +17,32 @@ import s from "./payfx.module.css";
  * same engine as every other payslip (payfx/engine.ts).
  */
 export function useNextRun(): { fx: PayFx | null; items: FxItem[];
-  next: NextRun } {
+  next: NextRun; now: NextRun } {
   // main.tsx loads the engine before the first screen; a test that did
   // not sees an empty next run and starts the load.
   const fx = payfxIfLoaded();
   if (fx === null) void loadPayFx();
-  const { state } = useDemo();
-  const items = useMemo(() => fx === null ? [] : fxItems(state, fx.ctx),
+  const { data, state } = useDemo();
+  const all = useMemo(() => fx === null ? [] : fxItems(state, fx.ctx),
     [state.catAsks, state.askMarks, state.payRequests, state.decided,
       state.fineDecisions, state.leaveAdv, fx]);
-  const next = useMemo(() => fx === null ? EMPTY : fx.nextRun(items),
-    [fx, items]);
-  return { fx, items, next };
+  // The cut-off day (24bk) keeps an entry made on or before it in the
+  // run month; with no cut-off day (the default) all go to the next.
+  const ctx = routeCtxOf(data, state);
+  const split = useMemo(() => routeFx(all, ctx),
+    [all, ctx.runMonth, ctx.closed, ctx.cutoffDay]);
+  const next = useMemo(() => fx === null ? EMPTY
+    : fx.nextRun(split.nextRun), [fx, split]);
+  const now = useMemo(() => fx === null || split.thisRun.length === 0
+    ? EMPTY : fx.thisRun(split.thisRun), [fx, split]);
+  return { fx, items: split.nextRun, next, now };
 }
 
 const EMPTY: NextRun = { month: "", people: [], baseNet: fils(0n),
   net: fils(0n), payments: fils(0n), taken: fils(0n) };
 
-function Lines(p: { person: NextPerson }) {
+function Lines(p: { person: NextPerson; month: string }) {
   const { t } = useLocale();
-  const { next } = useNextRun();
   return (
     <>
       {p.person.lines.map((l) => (
@@ -50,7 +57,7 @@ function Lines(p: { person: NextPerson }) {
           )}
           {!p.person.paid && (
             <span className={s.note}>
-              {t("payfx.nextNotPaid", { month: next.month })}</span>
+              {t("payfx.nextNotPaid", { month: p.month })}</span>
           )}
         </div>
       ))}
@@ -62,8 +69,10 @@ function Lines(p: { person: NextPerson }) {
 export function NextRunPanel() {
   const { t, lang } = useLocale();
   const { data } = useDemo();
-  const { next } = useNextRun();
+  const { next, now } = useNextRun();
   return (
+    <>
+    {now.people.length > 0 && <ThisRunPanel now={now} />}
     <section aria-labelledby="next-run-title" className={s.block}
       data-testid="next-run">
       <h3 id="next-run-title" className={s.title}>
@@ -88,7 +97,7 @@ export function NextRunPanel() {
                   <span className={s.end}><Money value={p.net} size="sm"
                     tween={false} /></span>
                 </div>
-                <Lines person={p} />
+                <Lines person={p} month={next.month} />
               </div>
             ))}
           </div>
@@ -115,6 +124,47 @@ export function NextRunPanel() {
         </>
       )}
     </section>
+    </>
+  );
+}
+
+/** Entries the cut-off day keeps in the run month (24bk). Shown only
+ * when a cut-off day is set and an entry was made on or before it. */
+function ThisRunPanel(p: { now: NextRun }) {
+  const { t, lang } = useLocale();
+  const { data } = useDemo();
+  return (
+    <section aria-labelledby="this-run-title" className={s.block}
+      data-testid="this-run">
+      <h3 id="this-run-title" className={s.title}>
+        {t("payfx.thisTitle", { month: p.now.month })}</h3>
+      <p className={s.lede}>{t("payfx.thisLede", { month: p.now.month })}
+      </p>
+      <div className={s.list}>
+        {p.now.people.map((x) => (
+          <div key={x.employeeId}>
+            <div className={s.row}>
+              <span className={s.who}>
+                {data.employee(x.employeeId).name[lang]}</span>
+              <span />
+              <span className={s.end}><Money value={x.net} size="sm"
+                tween={false} /></span>
+            </div>
+            <Lines person={x} month={p.now.month} />
+          </div>
+        ))}
+      </div>
+      <dl className={s.sums}>
+        <div>
+          <dt>{t("payfx.nextNetBefore", { month: p.now.month })}</dt>
+          <dd><Money value={p.now.baseNet} size="md" tween={false} /></dd>
+        </div>
+        <div>
+          <dt>{t("payfx.nextNetAfter", { month: p.now.month })}</dt>
+          <dd><Money value={p.now.net} size="md" tween={false} /></dd>
+        </div>
+      </dl>
+    </section>
   );
 }
 
@@ -130,7 +180,7 @@ export function NextSlipNote(p: { employeeId: string }) {
       <h3 id="next-slip-title" className={s.title}>
         {t("payfx.nextSlipTitle")}</h3>
       <div className={s.list}>
-        <Lines person={mine} />
+        <Lines person={mine} month={next.month} />
       </div>
       <dl className={s.sums}>
         <div>
