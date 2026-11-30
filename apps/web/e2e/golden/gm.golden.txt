@@ -2435,12 +2435,16 @@ Work-from-home agent
 ## #/accountant
 , General manager
 0
+0 open
+1
 14
 2
+30 November 2026
 31
 4
 7
 Accountant workspace
+Active
 Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -2455,6 +2459,7 @@ Budgets
 Chart of accounts
 Corporate tax workings
 Cost and budget
+Cost by department
 Count variances
 Customer receipts
 Customers
@@ -2463,10 +2468,10 @@ Depreciation run
 E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense reports
+Extend
 Fictional demo data. Rules as we read them.
 Fixed assets
 Fold the rail
-Give access
 Gratuity liability
 Hide amounts
 Home
@@ -2481,11 +2486,8 @@ Khalid Al Nuaimi
 Low stock
 Month-end close
 MubinFlow demo: fictional data
-No accountant
-Not set
-Nothing here
-Nothing is shared yet. Share a closed period, a journal or a report.
 Open comments
+Open the accountant's view
 Operations
 Pay
 Payroll forecast
@@ -2495,10 +2497,13 @@ Periods and close
 Posting matrix
 Quotes
 Recurring journals
+Report. Shared by Khalid Al Nuaimi on 2 October 2026
 Reports
+Revoke now
 Sales invoices
 Search people and actions
 Setup
+Share an item
 Share closed periods, journals and reports with an outside accountant for a set time. The accountant reads and comments; nothing can be changed.
 Shared items
 Signed in as
@@ -2514,6 +2519,7 @@ Stock reservations
 Stock transfers
 Stock valuation
 Supplier extras
+Take back
 Time box
 Trial balance
 VAT return
@@ -2541,6 +2547,7 @@ Window ends
 [aria-label] Open another page
 [aria-label] Open pages
 [aria-label] Sections
+[aria-label] Shared items
 [aria-label] Suggested next steps
 [aria-label] Summary
 [aria-label] Undo history
@@ -3899,7 +3906,6 @@ VAT return
 ⌘K
 ## #/assets/report
 , General manager
-0.00
 1 month(s) of depreciation are worked out but not yet run:
 1,755.00
 10,982.60
@@ -3926,7 +3932,6 @@ VAT return
 92,000.00
 98,949.13
 AED
-AED 0.00
 AED 1,755.00
 AED 10,982.60
 AED 142,855.00
@@ -3957,7 +3962,7 @@ Asset categories
 Asset register report
 Bank feeds
 Books integrity
-Brought-forward assets are from before the ledger started: their cost and opening depreciation are shown apart. The rest of the register equals the trial balance for the cost and accumulated depreciation accounts.
+Brought-forward assets are from before the ledger's window: they are in the books as demo opening journals, and their cost and opening depreciation are shown apart. The whole register equals the trial balance for the cost and accumulated depreciation accounts.
 Budget against actual
 Budget sign-off
 Budgets
@@ -4595,8 +4600,11 @@ What-if
 ## #/ledger/feed
 , General manager
 0
+1 30 September 2026 Fatima Al Ketbi Demo feed 31 31 0 Read
 14
 2
+29
+30 September 2026
 31
 4
 7
@@ -4651,10 +4659,9 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No bank is connected, and none is assumed. A live feed refuses until a connection exists and the name of a secret is set.
+No. When By Feed Received New Skipped Result
 Not connected
 Not read yet
-Nothing has been read yet.
-Nothing here
 Nothing real is contacted. The lines are fictional ones for the Payroll account, Zarqan Demo Bank, made the same way every time.
 Open
 Open bank reconciliation
@@ -5226,49 +5233,141 @@ Youssef Adel
 ## #/books/statements
 , General manager
 0.00
+1,075.00
+1,800.00
+1090 Payments released, not yet cleared
+1095 Settlement control, client GL
+111,069.13
+12,000.00
+12,120.00
+1210 Computer equipment, cost
+1215 Computer equipment, accumulated depreciation –
+1220 Vehicles, cost
+1225 Vehicles, accumulated depreciation –
+1230 Furniture and fittings, cost
+1235 Furniture and fittings, accumulated depreciation –
+1310 Trade receivables
+1320 Inventory
 14
+1415 Input VAT, held pending
+15,272.40
+17,325.00
+17,875.00
+19,626.56
 2
+2,040.00
+2,500.00
+2,850.00
+2010 Trade payables
+2020 Accrued expenses –
+22,575.00
+23,125.00
+2310 Output VAT
+24,600.00
+26,255.00
+283,415.00
+30,475.00
+3090 Opening balances, demo –
 31
+32,375.00
+350.00
 4
+4,500.00
+4010 Sales
+5,240.00
+5,250.00
+53,000.00
+5430 Training
+60,000.00
+6110 Computer equipment expensed
+6120 Software
+62,850.00
+6210 Fuel
 7
+7,000.00
+9,006.91
+92,000.00
 AED
 AED 0.00
+AED 1,075.00
+AED 1,800.00
+AED 111,069.13
+AED 12,000.00
+AED 12,120.00
+AED 15,272.40
+AED 17,325.00
+AED 17,875.00
+AED 19,626.56
+AED 2,040.00
+AED 2,500.00
+AED 2,850.00
+AED 22,575.00
+AED 23,125.00
+AED 24,600.00
+AED 26,255.00
+AED 283,415.00
+AED 30,475.00
+AED 32,375.00
+AED 350.00
+AED 4,500.00
+AED 5,240.00
+AED 5,250.00
+AED 53,000.00
+AED 60,000.00
+AED 62,850.00
+AED 7,000.00
+AED 9,006.91
+AED 92,000.00
 Account Debit Credit Balance Side
 Accountant workspace
 Aged receivables
+Al Noor Auto Garage LLC
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Asset categories
 Asset register report
+August 2026
+Balance sheet
+Balance sheet: assets equal liabilities, equity and result.
 Bank feeds
 Books integrity
 Budget against actual
 Budget sign-off
 Budgets
+Cash flow
+Cash flow: closing cash equals the cash accounts.
 Chart of accounts
+Cloudline Software FZ-LLC
 Copy link
 Corporate tax workings
 Cost and budget
 Count variances
+Cr
 Customer receipts
 Customers
 Data room
 Debit
 Depreciation run
+Desert Rose Stationery Trading
 Download
 Download PDF
+Dr
 E-invoicing readiness
+Every account with its debits and credits to the end of the month. The two totals are the same figure. Figures with a dotted line open how they are worked out.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every statement ties to the trial balance.
 Expense reports
 Fictional demo data. Rules as we read them.
 Fixed assets
 Fold the rail
 Gratuity liability
+Gulf Peak Technology Trading LLC
 Hide amounts
 Home
 How this is worked out: Trial balance
 Inbox
+Income statement
 Invoice checks
 Invoice export
 Invoice file import
@@ -5277,10 +5376,12 @@ Journals
 KN
 Khalid Al Nuaimi
 Low stock
+Month
 Month-end close
 MubinFlow demo: fictional data
-Nothing is posted yet, so there is nothing to prepare. The statements appear once the first journal posts. Figures with a dotted line open how they are worked out.
+October 2026
 October 2026, prepared from the ledger
+Open a supplier to see its bills and payments for the month.
 Operations
 Pay
 Payroll forecast
@@ -5295,6 +5396,7 @@ Recurring journals
 Reports
 Sales invoices
 Search people and actions
+September 2026
 Setup
 Signed in as
 Skip to the page
@@ -5309,7 +5411,12 @@ Stock reservations
 Stock transfers
 Stock valuation
 Supplier extras
+Supplier statements
+Tamkeen Training Institute
+Ties to the ledger
+Total
 Trial balance
+Trial balance: debits equal credits.
 VAT return
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -5333,6 +5440,7 @@ VAT return
 [aria-label] Open another page
 [aria-label] Open pages
 [aria-label] Sections
+[aria-label] Statements
 [aria-label] Suggested next steps
 [aria-label] Trial balance
 [aria-label] Undo history
@@ -5354,6 +5462,8 @@ VAT return
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
+–
+– –
 ⌘K
 ## #/books/close
 , General manager
@@ -5942,8 +6052,8 @@ Where the rate comes from (text)
 ⌘K
 ## #/books/integrity
 , General manager
-0 journals checked
 14
+19 journals checked
 2
 31
 4
@@ -6109,6 +6219,7 @@ Weekly
 ⌘K
 ## #/budgets/plan
 , General manager
+12,297,100.00
 14
 2
 2026
@@ -6116,10 +6227,9 @@ Weekly
 31
 4
 7
-8,308,800.00
 A budget for a financial year is a grid of cost centre, account and twelve months. A signed-off budget is read only; a change is a new version.
 AED
-AED 8,308,800.00
+AED 12,297,100.00
 Accountant workspace
 Against actual
 Aged receivables
@@ -6248,90 +6358,67 @@ Waiting for sign-off
 ⌘K
 ## #/budgets/actual
 +
-+AED 1,162,000.00
-+AED 116,200.00
-+AED 24,000.00
-+AED 240,000.00
-+AED 30,300.00
-+AED 303,000.00
-+AED 32,500.00
-+AED 325,000.00
-+AED 33,400.00
-+AED 334,000.00
-+AED 4,524,000.00
-+AED 5,724,000.00
-+AED 53,000.00
-+AED 530,000.00
-+AED 572,400.00
-+AED 65,000.00
-+AED 650,000.00
-+AED 87,500.00
-+AED 875,000.00
-+AED 98,000.00
-+AED 980,000.00
++AED 460.00
++AED 960.00
 , General manager
 0
 0.00
-1,144,800.00
-1,162,000.00
-100.0% Favourable
-106,000.00
-116,200.00
-130,000.00
+1,040.00
+1,085,000.00
+1,128,000.00
+1,302,000.00
+1,512,000.00
+1,814,400.00
+114,000.00
+12,094,140.00
 14
-175,000.00
-196,000.00
 2
-232,400.00
-24,000.00
-240,000.00
-30,300.00
-303,000.00
+2,058,000.00
+2,469,600.00
+22,500.00
+23,000.00
+23,540.00
+27,600.00
 31
-32,500.00
-325,000.00
-33,400.00
-334,000.00
+34,000.00
 4
-4,524,000.00
-48,000.00
-5,724,000.00
-53,000.00
-530,000.00
-572,400.00
-60,600.00
-65,000.00
-650,000.00
-66,800.00
+40,800.00
+45,000.00
+460.00
+5,053,740.00
+54,000.00
 7
-87,500.00
-875,000.00
-98,000.00
-980,000.00
+75,000.00
+90,000.00
+940,000.00
+95,000.00
+960.00
 A line needs a reason when something is posted to it and its variance this month or to date is over 10 percent and over the minimum amount. Set both under Sign-off and rules.
-A positive variance is favourable. For an expense it is the budget minus the actual (spent less than planned); for income it is the actual minus the budget (earned more than planned). A negative variance is adverse. The percentage is the variance over the budget. Full-year forecast = the actual from January to this month plus the budget for the months still to come. Actuals are what the ledger holds: expense is debit minus credit, income is credit minus debit. Figures with a dotted line open how they are worked out.
+A positive variance is favourable. For an expense it is the budget minus the actual (spent less than planned); for income it is the actual minus the budget (earned more than planned). A negative variance is adverse. The percentage is the variance over the budget. Budget to date counts from the first month the books hold an actual for the line; a line with none reads No actuals yet and is left out of the variance. Full-year forecast = the budget before that month, the actual since, and the budget for the months still to come. Actuals are what the ledger holds: expense is debit minus credit, income is credit minus debit. Figures with a dotted line open how they are worked out.
 AED
 AED 0.00
-AED 1,144,800.00
-AED 1,162,000.00
-AED 106,000.00
-AED 130,000.00
-AED 175,000.00
-AED 196,000.00
-AED 232,400.00
-AED 240,000.00
-AED 303,000.00
-AED 325,000.00
-AED 334,000.00
-AED 48,000.00
-AED 5,724,000.00
-AED 530,000.00
-AED 60,600.00
-AED 65,000.00
-AED 650,000.00
-AED 66,800.00
-AED 875,000.00
-AED 980,000.00
+AED 1,085,000.00
+AED 1,128,000.00
+AED 1,302,000.00
+AED 1,512,000.00
+AED 1,814,400.00
+AED 114,000.00
+AED 12,094,140.00
+AED 2,058,000.00
+AED 2,469,600.00
+AED 22,500.00
+AED 23,000.00
+AED 23,540.00
+AED 27,600.00
+AED 34,000.00
+AED 40,800.00
+AED 45,000.00
+AED 5,053,740.00
+AED 54,000.00
+AED 75,000.00
+AED 90,000.00
+AED 940,000.00
+AED 95,000.00
 Accountant workspace
 Against actual
 Aged receivables
@@ -6475,6 +6562,10 @@ Variance to date
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
+– – No actuals yet –
+−
+−4.6% Adverse
+−AED 1,040.00
 ⌘K
 ## #/budgets/approval
 , General manager
@@ -16644,11 +16735,16 @@ Traffic fines report
 ⌘K
 ## #/ledger/export
 , General manager
+12
 14
 2
+29,865.00
 31
 4
+5
 7
+AED
+AED 29,865.00
 Accountant workspace
 Aged receivables
 All pages
@@ -16662,19 +16758,21 @@ Budget against actual
 Budget sign-off
 Budgets
 Byte order mark, so Excel reads the file as UTF-8
-Cannot export
 Chart of accounts
 Checksum row above the header: record count and the total debits and credits
 Corporate tax workings
 Cost and budget
 Count variances
+Credits
 Customer receipts
 Customers
 Data room
+Debits
 Depreciation run
 Download CSV
 Download Excel
 E-invoicing readiness
+Equal to the trial balance for these dates.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense reports
 Export log
@@ -16699,7 +16797,6 @@ Layout
 Low stock
 Month-end close
 MubinFlow demo: fictional data
-No journal is posted in these dates.
 Nothing has been exported yet.
 Nothing here
 One row for each journal line: date, journal id, source, memo, account code and name, debit, credit, currency, reference. It always works.
@@ -16712,6 +16809,8 @@ People
 Periods and close
 Posting matrix
 Quotes
+Ready to export
+Records
 Recurring journals
 Reports
 Sales invoices
@@ -27442,12 +27541,51 @@ Your settlement document
 ⌘K
 ## #/ledger/journals
 , General manager
-0
+1 journals
+1,890.00
+10,000.00
+12,120.00
+12,600.00
+13,125.00
 14
+14,175.00
+18,455.00
+19
 2
+2,040.00
+24,600.00
+28,200.00
+3,360.00
 31
 4
+4 journals
+4,725.00
+486.00
+5,250.00
+6 journals
 7
+7 journals
+7,350.00
+7,800.00
+92,000.00
+AED
+AED 1,890.00
+AED 10,000.00
+AED 12,120.00
+AED 12,600.00
+AED 13,125.00
+AED 14,175.00
+AED 18,455.00
+AED 2,040.00
+AED 24,600.00
+AED 28,200.00
+AED 3,360.00
+AED 4,725.00
+AED 486.00
+AED 5,250.00
+AED 7,350.00
+AED 7,800.00
+AED 92,000.00
 Accountant workspace
 Aged receivables
 All pages
@@ -27468,25 +27606,34 @@ Count variances
 Customer receipts
 Customers
 Data room
+Demo opening journals
 Depreciation run
 Download
 Download PDF
 E-invoicing readiness
+EPB-0001
+EXB-0001
 Each row is a line of the posting matrix and where it stands now.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense claim signed off
+Expense claim signed off, Rafiq Hossain, 16 September 2026
 Expense claims repaid with the salary file
+Expense claims repaid, Rafiq Hossain, 28 September 2026
 Expense reports
 Fictional demo data. Rules as we read them.
 Fixed assets
+Fixed assets brought forward
 Fold the rail
+Goods received, not yet billed
 Gratuity liability
 Hide amounts
+History from before this demo's ledger began: shown for the record and kept out of every total here, so the trial balance and the statements are as they were.
 Home
 Inbox
 Invoice checks
 Invoice export
 Invoice file import
+Journal Date Source What it is Amount State
 Journal export
 Journals
 Journals posted
@@ -27496,8 +27643,26 @@ Leaver settlement signed off
 Low stock
 Month-end close
 MubinFlow demo: fictional data
-Nothing here
-Nothing is posted yet. The pay run posts the moment the General manager signs it off.
+OB-0001 10 August 2026 Demo opening Al Manara Logistics LLC INV-0001
+OB-0002 25 August 2026 Demo opening Sahra Hospitality Group INV-0002
+OB-0003 5 September 2026 Demo opening RC-0001, ALM-55021
+OB-0004 14 September 2026 Demo opening Gulf Peak Technology Trading LLC GP-2026-0388
+OB-0005 15 September 2026 Demo opening Bayt Al Hikma Schools INV-0003
+OB-0006 20 September 2026 Demo opening Al Manara Logistics LLC INV-0004
+OB-0007 22 September 2026 Demo opening Al Manara Logistics LLC CN-0001, credits INV-0004
+OB-0008 22 September 2026 Demo opening Al Noor Auto Garage LLC AN-77102
+OB-0009 28 September 2026 Demo opening RC-0002, CHQ-004417
+OB-0010 30 September 2026 Demo opening Opening stock count, 5 items
+OB-0011 30 September 2026 Demo opening FA-0001 Laptop, general manager, brought forward
+OB-0012 30 September 2026 Demo opening FA-0002 Laptops, finance and HR team (5), brought forward
+OB-0013 30 September 2026 Demo opening FA-0003 Pool car, white sedan, brought forward
+OB-0014 30 September 2026 Demo opening FA-0004 Workstations and meeting table, brought forward
+OB-0015 5 October 2026 Demo opening Tamkeen Training Institute TT-2026-221
+OB-0016 12 October 2026 Demo opening Cloudline Software FZ-LLC CL-88107
+OB-0017 12 October 2026 Demo opening PB-0001, paid
+OB-0018 12 October 2026 Demo opening PB-0001, matched
+OB-0019 20 October 2026 Demo opening PO-0002: goods received not billed
+Opening stock count
 Operations
 Pay
 Pay run signed off
@@ -27505,6 +27670,8 @@ Payroll forecast
 Payroll journal
 People
 Periods and close
+Posted
+Posted before the demo
 Posted so far
 Posting matrix
 Print
@@ -27513,6 +27680,7 @@ Recurring journals
 Reports
 Salary file marked as paid
 Sales invoices
+Sales invoices, credit note and receipts
 Search people and actions
 Setup
 Signed in as
@@ -27528,7 +27696,9 @@ Stock receipts
 Stock reservations
 Stock transfers
 Stock valuation
+Supplier bills and the paid proposal
 Supplier extras
+The sample company's history from before the ledger's window, posted as journals (series OB) so the books tie to each list: sales invoices, supplier bills, the stock count and the fixed assets. Demo data, invented for this demo.
 Trial balance
 Up to date
 VAT return
@@ -27549,16 +27719,19 @@ What posts next
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
+[aria-label] Demo opening journals
 [aria-label] Display and language
 [aria-label] Download as
 [aria-label] Hide amounts
 [aria-label] In this group
+[aria-label] Journals
 [aria-label] Loading
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Posted before the demo
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -27613,6 +27786,7 @@ What posts next
 2230 Air-ticket provision Liability Cr Pay, restricted – Air tickets set aside.
 2310 Output VAT Liability Cr Tax – VAT charged on sales.
 2410 Intercompany payable Liability Cr Normal – Owed to a group company.
+3090 Opening balances, demo Equity Cr Normal – The sample company's balances from before the ledger's window, brought in by the demo opening journals. Demo only: not on the client's starting chart.
 31
 4
 4010 Sales Income Cr Normal – Sales invoiced, before VAT.
@@ -27662,7 +27836,7 @@ What posts next
 6690 Other claims, for review Expense Dr Normal – A claim with no account chosen: held for review.
 6990 Exchange differences Expense Dr Normal – Currency gains and losses.
 7
-73 accounts
+74 accounts
 Account Type Normal side Class Payroll account Holds
 Accountant workspace
 Aged receivables
@@ -27786,13 +27960,92 @@ VAT return
 ## #/ledger/trial
 , General manager
 0.00
+1,075.00
+1,800.00
+1090 Payments released, not yet cleared
+1095 Settlement control, client GL
+111,069.13
+12,000.00
+12,120.00
+1210 Computer equipment, cost
+1215 Computer equipment, accumulated depreciation –
+1220 Vehicles, cost
+1225 Vehicles, accumulated depreciation –
+1230 Furniture and fittings, cost
+1235 Furniture and fittings, accumulated depreciation –
+1310 Trade receivables
+1320 Inventory
 14
+1415 Input VAT, held pending
+15,272.40
+17,325.00
+17,875.00
+19,626.56
 2
+2,040.00
+2,500.00
+2,850.00
+2010 Trade payables
+2020 Accrued expenses –
+22,575.00
+23,125.00
+2310 Output VAT
+24,600.00
+26,255.00
+283,415.00
+30,475.00
+3090 Opening balances, demo –
 31
+32,375.00
+350.00
 4
+4,500.00
+4010 Sales
+5,240.00
+5,250.00
+53,000.00
+5430 Training
+60,000.00
+6110 Computer equipment expensed
+6120 Software
+62,850.00
+6210 Fuel
 7
+7,000.00
+9,006.91
+92,000.00
 AED
 AED 0.00
+AED 1,075.00
+AED 1,800.00
+AED 111,069.13
+AED 12,000.00
+AED 12,120.00
+AED 15,272.40
+AED 17,325.00
+AED 17,875.00
+AED 19,626.56
+AED 2,040.00
+AED 2,500.00
+AED 2,850.00
+AED 22,575.00
+AED 23,125.00
+AED 24,600.00
+AED 26,255.00
+AED 283,415.00
+AED 30,475.00
+AED 32,375.00
+AED 350.00
+AED 4,500.00
+AED 5,240.00
+AED 5,250.00
+AED 53,000.00
+AED 60,000.00
+AED 62,850.00
+AED 7,000.00
+AED 9,006.91
+AED 92,000.00
+Account Debit Credit Balance Side
 Accountant workspace
 Aged receivables
 All pages
@@ -27805,11 +28058,13 @@ Books integrity
 Budget against actual
 Budget sign-off
 Budgets
+Built by the engine's trial balance over every posted journal. A balance on the wrong side of its account is shown, never hidden.
 Chart of accounts
 Copy link
 Corporate tax workings
 Cost and budget
 Count variances
+Cr
 Customer receipts
 Customers
 Data room
@@ -27817,6 +28072,7 @@ Debits equal credits, exactly
 Depreciation run
 Download
 Download PDF
+Dr
 E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Everything posted, to the demo's today
@@ -27838,8 +28094,6 @@ Khalid Al Nuaimi
 Low stock
 Month-end close
 MubinFlow demo: fictional data
-Nothing here
-Nothing is posted yet, so there is nothing to add up. Sign off the pay run and the accounts fill in.
 Operations
 Pay
 Payroll forecast
@@ -27868,6 +28122,7 @@ Stock reservations
 Stock transfers
 Stock valuation
 Supplier extras
+Total
 Trial balance
 VAT return
 [aria-label] 14 waiting
@@ -27893,6 +28148,7 @@ VAT return
 [aria-label] Open pages
 [aria-label] Sections
 [aria-label] Suggested next steps
+[aria-label] Trial balance
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -27912,6 +28168,8 @@ VAT return
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
+–
+– –
 ⌘K
 ## #/ledger/matrix
 , General manager
@@ -28217,9 +28475,12 @@ What was decided
 ## #/ledger/expense-map
 , General manager
 14
+185.00
 2
+239.00
 31
 4
+486.00
 6250 Parking Not decided Required Claim Design choice, confirm with the accountant
 6630 Local transport and taxis Not decided Required Claim Design choice, confirm with the accountant
 6660 Telephone and internet Not decided Required Claim Design choice, confirm with the accountant
@@ -28227,11 +28488,18 @@ What was decided
 7
 A category with no entry
 A claim whose category has no entry posts to the account below with VAT Not decided, and says so on the journal. It is never blocked and never put on a guessed account.
+AED
+AED 185.00
+AED 239.00
+AED 486.00
 Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+CLM-S1Rafiq Hossain: Client lunch, Saffron Terrace Client entertainment 6510 Entertainment (non-staff)
+CLM-S2Shamma Al Zaabi: Taxi and parking, Blue Falcon Cabs Taxi and local transport 6630 Local transport and taxis
+CLM-S3Nimal Perera: Office supplies, Paper Dune Stationers Office supplies 6670 Office supplies
 Calendar sync
 Categories claims use that have no entry
 Category Account VAT code Receipt Route Source State Change
@@ -28240,10 +28508,14 @@ Changes so far
 Check against FTA Decision 17 case: parking
 Check against FTA Decision 17 case: phone-internet
 Check against FTA Decision 17 case: transport
+Claim Category Ledger account Amount Where it stands
+Claims to the ledger
 Client entertainment 6510 Entertainment (non-staff) Not decided Required Claim Design choice, confirm with the accountant
 Client gifts 6520 Gifts to non-staff Not decided Required Claim Design choice, confirm with the accountant
+Declined: Ordered through a purchase request instead.Decided by Arjun Menon on 8 October 2026
 Deduction basis
 Deductions
+Each claim's category names its account on the map above. A claim signed off is booked to that account; a declined claim posts nothing. 3 categories on 3 accounts
 End of service
 Every category in use has an entry.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -28286,6 +28558,7 @@ Payroll policy defaults
 People
 Per diem 6650 Per diem allowances No VAT line Not needed Claim Design choice, confirm with the accountant
 Postage and courier 6550 Postage and courier Not decided Required Claim Design choice, confirm with the accountant
+Posted and repaid before the demoDecided by Arjun Menon on 16 September 2026Open the journal
 Reports
 Rule change preview
 Salary file settings
@@ -28293,6 +28566,7 @@ Salik and road tolls 6220 Salik and tolls Not decided Required Claim Design choi
 Search people and actions
 Setup
 Signed in as
+Signed off, waiting to be bookedDecided by Arjun Menon on 22 October 2026Book to the ledger
 Skip to the page
 Small IT equipment 6110 Computer equipment expensed Not decided Required Supplier bill first Design choice, confirm with the accountant
 Software and subscriptions 6120 Software Not decided Required Claim Design choice, confirm with the accountant
@@ -28317,6 +28591,7 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
+[aria-label] Book to the ledger: CLM-S2
 [aria-label] Categories claims use that have no entry
 [aria-label] Change: Client entertainment
 [aria-label] Change: Client gifts
@@ -28342,6 +28617,7 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] Change: Training and courses
 [aria-label] Change: Visa and ID costs
 [aria-label] Changes so far
+[aria-label] Claims to the ledger
 [aria-label] Display and language
 [aria-label] Expense accounts
 [aria-label] Hide amounts
@@ -51958,8 +52234,22 @@ every other cost centre
 ⌘K
 ## #/pay-run/recon
 , General manager
+1,100,558.21
 16 KB, 31 lines found
 17 KB, 37 lines found
+191,702.27
+25,300.00
+425.00
+908,430.94
+933,730.94
+AED
+AED 1,100,558.21
+AED 191,702.27
+AED 425.00
+AED 908,430.94
+AED 933,730.94
+Add expense claims signed off (1)
+Add the leaver's final settlement (1)
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Back to Home
@@ -51980,19 +52270,24 @@ Goods received
 HR loads the statement.
 Hide amounts
 Hiring checks
+How Payroll expected is worked out
 How lines are matched
 In the ledger
 KN
 Khalid Al Nuaimi
+Less pay held out of the salary file, no bank account yet (people: 1)
 Load bank statement
 Marked as a bank charge. Taught by Fatima Al Ketbi, 30 September. Settled 1 line in October 2026.
 MubinFlow demo: fictional data
+Net pay on the run (payslips: 31)
 October 2026
 Off-cycle
 Other payments
 Past runs
 Pay run
 Payroll cash cover
+Payroll expected
+Payroll expected is taken from the October 2026 run, part by part. Nothing here changes a pay figure.
 Pick the statement file the bank sent. This demo has no live bank feed: the files below are demo files, and nothing is uploaded.
 Purchase orders
 Purchase requisitions
@@ -52000,6 +52295,7 @@ Recurring charges
 Rules it has learned
 Run corrections
 Salary file
+Salary file (people: 30)
 Salary file list
 Search people and actions
 September 2026
@@ -52015,7 +52311,9 @@ Supplier statement check
 Suppliers
 The bank statement for October 2026 has not been loaded. Pick the statement file below; the matching is done for you.
 The salary file is not marked as paid yet. Mark it on the Pay step.
+The statement is not loaded yet. Once it is, the difference to what the bank shows is set out here, line by line.
 Waiting for the bank statement
+What the figures are made of
 What the payroll says should have been paid, against the bank statement for October 2026. Nothing posts or pays without sign off.
 What-if
 ZDB-PAYROLL-2026-09.csv
@@ -52032,11 +52330,13 @@ ZDB-PAYROLL-2026-10.csv
 [aria-label] MubinFlow
 [aria-label] Notifications, 14 unread
 [aria-label] Pay run focus
+[aria-label] Payroll expected
 [aria-label] Rules learned
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Summary
 [aria-label] Undo history
+[aria-label] What the figures are made of
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
 [title] Display and language
@@ -52048,6 +52348,8 @@ ZDB-PAYROLL-2026-10.csv
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
+−
+−AED 25,300.00
 ⌘K
 ## #/people/recruiting
 , General manager
@@ -61456,13 +61758,25 @@ Webhooks
 11,209.68
 1110 Staff loans and advances Not mapped
 1130 Fines and charges to recover from staff Not mapped
+1210 Computer equipment, cost Not mapped
+1215 Computer equipment, accumulated depreciation Not mapped
+1220 Vehicles, cost Not mapped
+1225 Vehicles, accumulated depreciation Not mapped
+1230 Furniture and fittings, cost Not mapped
+1235 Furniture and fittings, accumulated depreciation Not mapped
+1310 Trade receivables Not mapped
+1320 Inventory Not mapped
 135,540.32
 14
 14,300.00
+1415 Input VAT, held pending Not mapped
 19,300.00
 2
+20 not mapped
 20,200.00
 20,800.00
+2010 Trade payables Not mapped
+2020 Accrued expenses Not mapped
 2110 Salaries payable (salary file) CC-000
 2110 Salaries payable, pay file Not mapped
 2115 Net pay held Not mapped
@@ -61470,12 +61784,14 @@ Webhooks
 2120 Staff loans receivable CC-000
 2140 Social security payable Not mapped
 2150 Other deductions payable Not mapped
+2310 Output VAT Not mapped
 24,400.00
 25,300.00
 250.00
 28,400.00
 3,500.00
 30,400.00
+3090 Opening balances, demo Not mapped
 31
 35,750.00
 38,500.00
@@ -61483,6 +61799,7 @@ Webhooks
 4,200.00
 4,500.00
 4,950.00
+4010 Sales Not mapped
 48,250.00
 5,000.00
 50,500.00
@@ -61525,10 +61842,14 @@ Webhooks
 5210 Gratuity Not mapped
 5220 Leave Not mapped
 54,216.13
+5430 Training Not mapped
 566.41
 6,000.00
 6,100.00
 61,000.00
+6110 Computer equipment expensed Not mapped
+6120 Software Not mapped
+6210 Fuel Not mapped
 7
 71,000.00
 76,000.00
@@ -61576,7 +61897,6 @@ API keys
 Account Name Cost centre Debit Credit
 Account mapping
 Accounting
-All mapped
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -61589,12 +61909,12 @@ Download payroll-posting-october-2026.csv
 E-mail notifications
 ERP connection
 Email in
-Every account that journals touch has a client account.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fold the rail
 Hide amounts
 Home
 Inbox
+Journals touch 20 accounts; 20 have no client account.
 KN
 Khalid Al Nuaimi
 Message delivery log
@@ -66017,7 +66337,7 @@ Skip to the page
 Statements
 Stock by location
 Stock counts
-Stock in is booked as goods received: debit Inventory, credit Accrued expenses. The supplier bill is matched to it later. Opening counts from before the books posted nothing.
+Stock in is booked as goods received: debit Inventory, credit Accrued expenses. The supplier bill is matched to it later. Opening counts from before the books are in them as one demo opening journal.
 Stock in, opening count
 Stock items
 Stock locations
@@ -66303,12 +66623,12 @@ Journal export
 Journals
 KN
 Khalid Al Nuaimi
-Less opening balance, not in the books yet
 Locations
 Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Of which the opening count, a demo opening journal
 Operations
 Overview
 PAP-A4 A4 copy paper, box of five reams WH-MAIN Main office store Box
@@ -66335,7 +66655,7 @@ Stock at locations
 Stock by location
 Stock counts
 Stock in transit
-Stock is shown at cost. The seeded opening items are history from before the books: their value is in this report and is the whole difference to the 1320 balance (opening balance, not in the books yet). Figures with a dotted line open how they are worked out.
+Stock is shown at cost. The seeded opening items are history from before the ledger's window: their value is in this report and in the 1320 balance (opening count, a demo opening journal). Figures with a dotted line open how they are worked out.
 Stock items
 Stock locations
 Stock movements
@@ -66400,8 +66720,6 @@ Value of stock – – – –
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
-−
-−AED 12,120.00
 ⌘K
 ## #/stock/locations
 , General manager
@@ -69179,38 +69497,32 @@ The date is shown on the closed case. Nothing is deleted by this product.
 , General manager
 0.00
 1 July 2026 to 30 September 2026
-1,140,200.00
 1,800.00
-1,830,000.00
 14
 14 September 2026, standard-rated
 160.00
 2
-217,710.00
+2,500.00
 22 September 2026, standard-rated
 28 October 2026
+3,000.00
 3,200.00
 31
-360,000.00
 4
-4,354,200.00
 5,000.00
-57,010.00
+50,000.00
 7
 90.00
 A preparer sends it, a second person reviews it, the General manager gives the final sign-off. The preparer never reviews or signs off their own.
 AED
 AED 0.00
-AED 1,140,200.00
 AED 1,800.00
-AED 1,830,000.00
 AED 160.00
-AED 217,710.00
+AED 2,500.00
+AED 3,000.00
 AED 3,200.00
-AED 360,000.00
-AED 4,354,200.00
 AED 5,000.00
-AED 57,010.00
+AED 50,000.00
 AED 90.00
 Accountant workspace
 Adjustments to Boxes 1, 3, 9 and 10 are not entered in this demo (zero).
@@ -69226,7 +69538,6 @@ Being prepared
 Being prepared Not complete yet
 Books integrity
 Box 1, standard-rated supplies, Abu Dhabi
-Box 1, standard-rated supplies, Dubai
 Box 10, reverse charge supplies (inputs)
 Box 11, totals (inputs)
 Box 12, total value of due tax for the period
@@ -69271,7 +69582,6 @@ Gulf Peak Technology Trading LLC, GP-2026-0388
 Hide amounts
 Home
 How this is worked out: Box 1, standard-rated supplies, Abu Dhabi
-How this is worked out: Box 1, standard-rated supplies, Dubai
 How this is worked out: Box 10, reverse charge supplies (inputs)
 How this is worked out: Box 11, totals (inputs)
 How this is worked out: Box 12, total value of due tax for the period
@@ -69403,22 +69713,35 @@ Workings for the VAT return of the last period that has ended. Prepared for fili
 ## #/taxreturns/ct
 , General manager
 1 July 2026 to 30 June 2027
+1,800.00
 10,287,200.00
+10,316,660.00
+12,000.00
 14
 2
 30 March 2028
 31
 375,000.00
 4
+4,500.00
+4010 Sales
+5,240.00
+53,000.00
 7
-892,098.00
-9,912,200.00
+894,749.40
+9,941,660.00
 A preparer sends it, a second person reviews it, the General manager gives the final sign-off. The preparer never reviews or signs off their own.
 AED
+AED 1,800.00
 AED 10,287,200.00
+AED 10,316,660.00
+AED 12,000.00
 AED 375,000.00
-AED 892,098.00
-AED 9,912,200.00
+AED 4,500.00
+AED 5,240.00
+AED 53,000.00
+AED 894,749.40
+AED 9,941,660.00
 Accountant workspace
 Accounting profit to date
 Adjustments
@@ -69460,6 +69783,11 @@ From accounting profit to tax
 Gratuity liability
 Hide amounts
 Home
+How this is worked out: 4010 Sales
+How this is worked out: 5430 Training
+How this is worked out: 6110 Computer equipment expensed
+How this is worked out: 6120 Software
+How this is worked out: 6210 Fuel
 How this is worked out: Accounting profit to date
 How this is worked out: Corporate tax to date
 How this is worked out: Fee income, sales register (net of VAT)
@@ -69478,6 +69806,10 @@ Journals
 KN
 Khalid Al Nuaimi
 Late filing and late payment penalties.
+Less: 5430 Training
+Less: 6110 Computer equipment expensed
+Less: 6120 Software
+Less: 6210 Fuel
 Line Amount Status
 Low stock
 Main band portion
@@ -71194,20 +71526,22 @@ Days from hours
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
+Held in the file
 Hide amounts
 Home
 Inbox
+Jose Reyes · WRN-2026-0002
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 My time card
-No case yet.
 Off
 Open
 Operations
 Pay
 People
 Phone attendance
+Priya Nair · WRN-2026-0001
 Punches
 Register
 Reports
@@ -71220,6 +71554,7 @@ Sick leave cases
 Signed in as
 Skip to the page
 Suggested by the attendance rules
+Taken back
 Today
 Warnings
 Work from home
@@ -71267,6 +71602,8 @@ Work-from-home agent
 absence without a justification
 hours below the standard day
 late arrival
+written caution · 21 September 2026
+written caution · 28 September 2026
 العربية
 ⌘K
 ## #/wfh-agent/people
