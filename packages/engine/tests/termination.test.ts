@@ -5,6 +5,7 @@ import {
   NOTICE_MAX_DAYS,
   NOTICE_MIN_DAYS,
   noticeDaysAllowed,
+  noticeServed,
   routeDues,
   type ExitRoute,
   type RouteInput,
@@ -188,5 +189,44 @@ describe("routeDues", () => {
     const r = routeDues({ route: "notice", lastWageMonthly: fils(1000001n),
       noticeDays: 30, noticeServedDays: 29 });
     expect(line(r, "allowance-due")?.amount).toBe(33333n);
+  });
+});
+
+describe("noticeServed (24cn: from the records, never typed)", () => {
+  const all = () => "worked" as const;
+
+  it("counts the days from the notice start to the last working date", () => {
+    const r = noticeServed({ start: "2026-09-14", lastWorking: "2026-10-15",
+      period: 40, kindOf: all });
+    expect(r.elapsed).toBe(31);
+    expect(r.served).toBe(31);
+    expect(r.shortfall).toBe(9);
+  });
+
+  it("a full period leaves no shortfall, and more is capped", () => {
+    const a = noticeServed({ start: "2026-09-05", lastWorking: "2026-10-15",
+      period: 40, kindOf: all });
+    expect([a.served, a.shortfall]).toEqual([40, 0]);
+    const b = noticeServed({ start: "2026-08-01", lastWorking: "2026-10-15",
+      period: 40, kindOf: all });
+    expect([b.elapsed, b.served, b.shortfall]).toEqual([75, 40, 0]);
+  });
+
+  it("an absence on the record is a day not served", () => {
+    const r = noticeServed({ start: "2026-09-05", lastWorking: "2026-10-15",
+      period: 40, kindOf: (d) => d === "2026-10-02" || d === "2026-10-05"
+        ? "absent" : d === "2026-10-06" ? "leave" : "worked" });
+    expect(r.counts.absent).toBe(2);
+    expect(r.counts.leave).toBe(1);
+    expect(r.served).toBe(38);
+    expect(r.shortfall).toBe(2);
+  });
+
+  it("no notice, or an end before the start, serves nothing", () => {
+    const r = noticeServed({ start: "2026-10-15", lastWorking: "2026-10-15",
+      period: 30, kindOf: all });
+    expect([r.elapsed, r.served, r.shortfall]).toEqual([0, 0, 30]);
+    expect(noticeServed({ start: "2026-10-20", lastWorking: "2026-10-15",
+      period: 30, kindOf: all }).elapsed).toBe(0);
   });
 });

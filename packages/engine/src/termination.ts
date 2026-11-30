@@ -1,3 +1,4 @@
+import { addDays, daysBetween } from "./dates";
 import { EngineError } from "./errors";
 import { fils, mulDiv, type Fils } from "./money";
 import { TraceBuilder } from "./trace";
@@ -101,6 +102,58 @@ export const noticeDaysAllowed = (n: number): boolean =>
 
 /** The notice period of probation (DL Art 9(1)): 14 days in writing. */
 export const PROBATION_NOTICE_DAYS = 14;
+
+/**
+ * How a day of the notice period shows in the records (24cn): "worked"
+ * (attendance logged), "leave" (approved leave), "off" (rest day or
+ * public holiday), "absent" (unpaid or unauthorised absence on the
+ * record, or a working day inside the attendance record with nothing
+ * logged), "no-record" (a day the attendance record does not reach, so
+ * no absence is on record for it).
+ */
+export type NoticeDayKind = "worked" | "leave" | "off" | "absent" |
+  "no-record";
+
+export interface NoticeServedInput {
+  /** The day the notice began (ISO). */
+  start: string;
+  /** The last working date (ISO). */
+  lastWorking: string;
+  /** The notice period owed, in days (the contract's, or 14 in probation). */
+  period: number;
+  /** What the records say of one day. */
+  kindOf(date: string): NoticeDayKind;
+}
+
+export interface NoticeServed {
+  period: number;
+  /** Calendar days from the notice start to the last working date. */
+  elapsed: number;
+  /** Days served, never more than the period. Derived, never typed. */
+  served: number;
+  /** The period less the days served (0 when served in full). */
+  shortfall: number;
+  counts: Record<NoticeDayKind, number>;
+}
+
+/**
+ * Days of notice served, worked out from the records and nothing else:
+ * every calendar day after the notice start up to and including the
+ * last working date counts as served unless the records show an
+ * absence on it. Same count as the ending on record (start to last day).
+ */
+export function noticeServed(input: NoticeServedInput): NoticeServed {
+  whole(input.period, "period", 0);
+  const elapsed = Math.max(0, daysBetween(input.start, input.lastWorking));
+  const counts: Record<NoticeDayKind, number> = { worked: 0, leave: 0,
+    off: 0, absent: 0, "no-record": 0 };
+  for (let i = 1; i <= elapsed; i += 1) {
+    counts[input.kindOf(addDays(input.start, i))] += 1;
+  }
+  const served = Math.min(input.period, elapsed - counts.absent);
+  return { period: input.period, elapsed, served,
+    shortfall: input.period - served, counts };
+}
 
 function whole(n: number, field: string, min: number): void {
   if (!Number.isSafeInteger(n) || n < min) {
