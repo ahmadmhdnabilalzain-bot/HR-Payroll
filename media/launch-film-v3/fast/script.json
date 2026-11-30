@@ -1,0 +1,142 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 30,
+ "total": 25.0,
+ "speed": 1.1,
+ "scenes": [
+  {
+   "id": "o1",
+   "name": "o1",
+   "start": 0,
+   "end": 2.4,
+   "lead": 0.1,
+   "lines": [
+    {
+     "id": "o1_0",
+     "text": "Every month, you make a promise to your people."
+    }
+   ]
+  },
+  {
+   "id": "o2",
+   "name": "o2",
+   "start": 2.4,
+   "end": 3.4,
+   "lead": 0.02,
+   "lines": [
+    {
+     "id": "o2_0",
+     "text": "Paid."
+    }
+   ]
+  },
+  {
+   "id": "o3",
+   "name": "o3",
+   "start": 3.4,
+   "end": 4.4,
+   "lead": 0.02,
+   "lines": [
+    {
+     "id": "o3_0",
+     "text": "In full."
+    }
+   ]
+  },
+  {
+   "id": "o4",
+   "name": "o4",
+   "start": 4.4,
+   "end": 5.5,
+   "lead": 0.02,
+   "lines": [
+    {
+     "id": "o4_0",
+     "text": "On time."
+    }
+   ]
+  },
+  {
+   "id": "o5",
+   "name": "o5",
+   "start": 5.5,
+   "end": 11.5,
+   "lead": 0.05,
+   "lines": [
+    {
+     "id": "o5_0",
+     "text": "Behind that promise: hours, leave, visas, bank details, loans, sign-offs."
+    },
+    {
+     "id": "o5_1",
+     "text": "Each in a different place.",
+     "gap": 0.3
+    }
+   ]
+  },
+  {
+   "id": "o6",
+   "name": "o6",
+   "start": 11.5,
+   "end": 14.0,
+   "lead": 0.05,
+   "lines": [
+    {
+     "id": "o6_0",
+     "text": "And one question nobody can answer quickly:"
+    }
+   ]
+  },
+  {
+   "id": "o7",
+   "name": "o7",
+   "start": 14.0,
+   "end": 15.5,
+   "lead": 0.05,
+   "lines": [
+    {
+     "id": "o7_0",
+     "text": "Why is it this number?"
+    }
+   ]
+  },
+  {
+   "id": "o8",
+   "name": "o8",
+   "start": 15.5,
+   "end": 17.0,
+   "lead": 0.15,
+   "lines": [
+    {
+     "id": "o8_0",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow."
+    }
+   ]
+  },
+  {
+   "id": "o9",
+   "name": "o9",
+   "start": 17.0,
+   "end": 25.0,
+   "lead": 0.2,
+   "lines": [
+    {
+     "id": "o9_0",
+     "text": "Your people, your pay, your finance and your controls."
+    },
+    {
+     "id": "o9_1",
+     "text": "One place. In Arabic and English.",
+     "gap": 0.3
+    },
+    {
+     "id": "o9_2",
+     "text": "Every figure explained.",
+     "gap": 0.3
+    }
+   ]
+  }
+ ]
+}
