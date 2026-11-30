@@ -31,7 +31,7 @@ Internal working document. Not for customers: it names competitors and open ques
 | Documents and letters | 20 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 22 |
 | Joining and leaving | 17 | 2 | 1 | 2 | 0 | 0 | 0 | 0 | 22 |
 | Leave and time | 14 | 1 | 3 | 3 | 0 | 0 | 0 | 0 | 21 |
-| Attendance and shifts | 15 | 1 | 2 | 8 | 0 | 0 | 0 | 0 | 26 |
+| Attendance and shifts | 17 | 1 | 2 | 6 | 0 | 0 | 0 | 0 | 26 |
 | Payroll | 27 | 6 | 3 | 12 | 0 | 0 | 0 | 1 | 49 |
 | Salary file and payments | 6 | 3 | 1 | 3 | 0 | 0 | 0 | 1 | 14 |
 | Expenses and benefits | 8 | 1 | 2 | 3 | 0 | 3 | 0 | 0 | 17 |
@@ -45,7 +45,7 @@ Internal working document. Not for customers: it names competitors and open ques
 | Security, access and audit | 13 | 0 | 3 | 4 | 0 | 0 | 0 | 1 | 21 |
 | Workspace, language and display | 13 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
 | Platform: mobile, API, integrations, monitoring | 5 | 0 | 2 | 7 | 3 | 1 | 1 | 2 | 21 |
-| **Total** | 239 | 22 | 21 | 90 | 3 | 5 | 1 | 8 | **389** |
+| **Total** | 241 | 22 | 21 | 88 | 3 | 5 | 1 | 8 | **389** |
 
 ### Where MubinFlow is ahead, level or behind each competitor
 
@@ -58,9 +58,9 @@ Computed from the three coverage columns. Rule, so the numbers can be checked:
 
 | Competitor | Ahead | of which on keyword-searched rows | Level | Behind | Rows with coverage mapped (of 389) |
 |---|---|---|---|---|---|
-| Bayzat | 89 | 41 | 115 | 38 | 288 |
-| Keka | 87 | 39 | 119 | 35 | 290 |
-| Zoho | 70 | 27 | 128 | 60 | 283 |
+| Bayzat | 90 | 41 | 116 | 37 | 288 |
+| Keka | 87 | 39 | 121 | 33 | 290 |
+| Zoho | 72 | 27 | 128 | 60 | 283 |
 
 Read the 'ahead' column with care: only the keyword-searched rows (the 46 rows of the comparison sheet) show a competitor as 'not documented' after a targeted search. On the other rows 'not documented' means the vendor was not listed in the 29 Nov gap table, a weaker basis; where the comparison sheet's dropped-rows list or the Zoho research says a vendor documents the mechanism, the cell was corrected to documented or partial.
 
@@ -283,8 +283,8 @@ Also all three 'not documented', but only promised so far: Suspension (PEO-025);
 | ATT-019 | Work-from-home desktop agent | A desktop agent samples activity with consent, shows an indicator, can pause, and keeps records for a set period. | COMMITTED FOR HANDOVER | packages/time-client/src/desktop-agent.ts; packages/api/src/wfh | Catalogue H-TA-15; LEDGER S3, P9 T11; held-until-built TA-15; comparison sheet row 'wfh'; catalogue 'Available at handover' | not documented in the pages we read | not documented in the pages we read | not documented in the pages we read | Client package and ingest API exist with tests (packages/time-client, packages/api/src/wfh); no installable agent and no screen shows it. |
 | ATT-020 | Timesheets | Timesheets prepared, submitted and signed off, with signed-off hours becoming pay inputs. | COMMITTED FOR HANDOVER | packages/api/src/time | Catalogue H-TS-01; plan 9 T6; gap table TA-13; catalogue 'Available at handover' | documented | documented | documented | Timesheet routes exist on the server with tests; the demonstration shows the register and time card only. |
 | ATT-021 | Biometric devices and face check-in | Punches arrive from the client's devices; face check-in with liveness. | COMMITTED FOR HANDOVER | apps/web/src/nav/areas/clock.ts | LEDGER 24cv seed 10; GAP TA-03, TA-04 | documented | documented | documented | Today: device settings and check-in on web, phone or kiosk. |
-| ATT-022 | Duty resumption after long leave | A return-to-work step after extended leave. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24cv seed 15 | not documented in the pages we read | documented | not documented in the pages we read |  |
-| ATT-023 | Pay penalty for early leaving as company policy | A short or early day can carry a pay effect when the company sets the policy. | COMMITTED FOR HANDOVER | apps/web/src/hrflags | LEDGER 24cv seed 16 | documented | documented | not documented in the pages we read | Today a flag only. |
+| ATT-022 | Duty resumption after long leave | A return-to-work step after extended leave. | BUILT-DEMO | apps/web/src/resume; apps/web/e2e/attendance-pay.spec.ts | LEDGER 24cv seed 15; docs/verification/payroll-depth-d-2026-11-30.md | not documented in the pages we read | documented | not documented in the pages we read | Web demo: expected return date, HR records the return, 'Not back' flag, audit. Long leave threshold is a company setting (default 14 days). |
+| ATT-023 | Pay penalty for early leaving as company policy | A short or early day can carry a pay effect when the company sets the policy. | BUILT-DEMO | apps/web/src/attpay; packages/engine/src/payroll/attendance-pay.ts | LEDGER 24cv seed 16; docs/verification/payroll-depth-d-2026-11-30.md | documented | documented | not documented in the pages we read | Off by default (flag only, ruling 24ch). On: minutes short priced through the engine, Article 25 caps applied. |
 | ATT-024 | Bradford absence score | A score that flags repeated short absences. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24da row 32; GAP LV-12 | not documented in the pages we read | partial | documented | Comp-off and grants are built (catalogue 5.07); the Bradford score is not. |
 | ATT-025 | Shift rotation, patterns and shift change requests | Rotations and patterns published, with change requests. | COMMITTED FOR HANDOVER | apps/web/src/shifts | LEDGER 24da row 33 | partial | documented | documented | Rosters, swaps and open shifts exist; rotation was not found. |
 | ATT-026 | Temp-worker staffing | Schedule temps, record their timesheets and invoice for them. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24da row 39, 24db | not documented in the pages we read | not documented in the pages we read | partial | Zoho: Workerly (search excerpt only). Licensed agencies only, after a MOHRE check (24k). |
