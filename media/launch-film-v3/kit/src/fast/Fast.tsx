@@ -8,7 +8,8 @@ import trkA from "./data/trk_F05a2.json";
 /* The fast treatment of the main film: 30 frames a second, cuts under 3 s, the product inside the footage.
  * Every element is a function of the frame and never rests: no frame repeats. Times are seconds. */
 export const F30 = 30;
-export const FAST_FRAMES = 735;
+export const FAST_FRAMES = 3960;
+const OPEN = 735;
 type Region = [number, number, number, number];
 const E = { out: Easing.out(Easing.cubic), io: Easing.inOut(Easing.cubic), snap: Easing.bezier(0.16, 1, 0.3, 1), in: Easing.in(Easing.cubic) };
 const p = (t: number, t0: number, d: number, e: keyof typeof E = "snap") => E[e](interpolate(t, [t0, t0 + d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
@@ -176,8 +177,121 @@ const Fly: React.FC<{ t0: number }> = ({ t0 }) => {
   );
 };
 
-/* ---------------------------------------------------------------- the opening, 0:00 to 0:24.5 */
-const S = (a: number, b: number, el: React.ReactNode) => <Sequence from={a} durationInFrames={b - a}>{el}</Sequence>;
+
+/* ---------------------------------------------------------------- a real screen as a plane in depth: on ink, or in the room over footage */
+type PS = { src: string; region?: Region; kicker?: string; head: string[]; bg?: string; bgFrom?: number; side?: 1 | -1; later?: { src: string; at: number; region?: Region }; mark?: Region; len: number };
+const DEF: Region = [232, 150, 1000, 625];
+const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, bgFrom = 0, side = 1, later, mark, len }) => {
+  const f = useCurrentFrame(), t = f / F30;
+  const swap = later && t >= later.at, s2 = swap ? later!.src : src, r = swap && later!.region ? later!.region : region;
+  const ent = p(t, 0, 0.42), k = t / (len / F30);
+  const pw = 1060, ph = Math.min(700, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
+  const cx = side > 0 ? W - 110 - w2 / 2 : 110 + w2 / 2, cy = H / 2 + 6;
+  const ry = -side * (lerp(34, 11, ent) - k * 5), blur = (1 - ent) * 26;
+  const sp = swap ? p(t, later!.at, 0.3) : 1;
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
+      {bg ? (<>
+        <AbsoluteFill style={{ transform: `scale(${1.1 + k * 0.07})`, transformOrigin: side > 0 ? "25% 45%" : "75% 45%" }}>
+          <OffthreadVideo src={staticFile(`f30/${bg}.mp4`)} startFrom={bgFrom} muted style={{ width: W, height: H, objectFit: "cover", filter: "contrast(1.06) saturate(0.85) brightness(0.72)" }} />
+        </AbsoluteFill>
+        <AbsoluteFill style={{ background: `linear-gradient(${side > 0 ? 90 : 270}deg, rgba(11,15,20,0.78) 0%, rgba(11,15,20,0.35) 55%, rgba(11,15,20,0.55) 100%)` }} />
+      </>) : (<>
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at ${side > 0 ? 68 : 32}% 45%, rgba(201,204,209,0.14) 0%, rgba(201,204,209,0) 72%)`, transform: `scale(${1 + k * 0.08})` }} />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} style={{ position: "absolute", top: 0, bottom: 0, left: ((i * 300 - t * 70 * side) % 2400 + 2400) % 2400 - 240, width: 1, background: C.hair, opacity: 0.45 }} />)}
+      </>)}
+      <div style={{ position: "absolute", inset: 0, perspective: 1900, perspectiveOrigin: `${side > 0 ? 30 : 70}% 50%` }}>
+        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${side * (1 - ent) * 520}px) translateZ(${lerp(-260, 0, ent) + k * 46}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
+          <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
+            <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 14}px) scale(${1 + k * 0.012})`, transformOrigin: "0 0" }} />
+            {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2), opacity: 1 - sp }} /> : null}
+            {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}` }} /> : null}
+            <div style={{ position: "absolute", left: 0, right: 0, top: `${(k * 130) - 15}%`, height: 90, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)", mixBlendMode: "overlay" }} />
+          </div>
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: side > 0 ? 110 : undefined, right: side < 0 ? 110 : undefined, width: W - w2 - 300, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: FONT, color: C.paper, textAlign: side > 0 ? "left" : "right" }}>
+        {kicker ? <div style={{ fontSize: 26, letterSpacing: 5, textTransform: "uppercase", color: C.warm, fontWeight: 500, marginBottom: 22, opacity: p(t, 0.05, 0.3) }}>{kicker}</div> : null}
+        {head.map((ln, i) => { const q = p(t, 0.06 + i * 0.09, 0.32); return <div key={i} style={{ fontSize: 92, fontWeight: 600, lineHeight: 1.03, letterSpacing: -3, opacity: q, transform: `translateX(${(1 - q) * -side * 60}px) scale(${1 + t * 0.006})`, transformOrigin: side > 0 ? "0 50%" : "100% 50%", filter: `blur(${(1 - q) * 10}px)`, textShadow: "0 8px 50px rgba(0,0,0,0.6)" }}>{ln}</div>; })}
+      </div>
+      <div style={{ position: "absolute", right: side > 0 ? 110 : undefined, left: side < 0 ? 110 : undefined, bottom: 40, fontFamily: FONT, fontSize: 22, color: C.g5 }}>Sample data · Zarqan Demo Bank</div>
+      <Grain />
+    </AbsoluteFill>
+  );
+};
+const Num: React.FC<{ value: number; kicker: string; sub?: string }> = ({ value, kicker, sub }) => {
+  const t = useT(), k = p(t, 0.03, 0.6, "out"), lock = p(t, 0.65, 0.25);
+  const [a, b] = (value * k).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).split(".");
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.ink }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.13) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + t * 0.05})` }} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 150 + i * 130 + ((t * 90) % 130), height: 1, background: C.hair, opacity: 0.5 }} />)}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.warm, fontWeight: 500, opacity: p(t, 0, 0.2) }}>{kicker}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: `blur(${(1 - k) * 5}px)` }}>
+        <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 22, verticalAlign: "top", position: "relative", top: 40 }}>AED</span>
+        <span style={{ fontSize: 290, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 116, fontWeight: 500, color: C.g3 }}>.{b}</span>
+      </div>
+      <div style={{ position: "absolute", left: W / 2 - 560 * lock, width: 1120 * lock, top: 730, height: 6, borderRadius: 3, background: C.warm }} />
+      {sub ? <div style={{ position: "absolute", left: 0, right: 0, top: 780, textAlign: "center", fontFamily: FONT, fontSize: 44, fontWeight: 500, color: C.g3, opacity: p(t, 0.5, 0.3) }}>{sub}</div> : null}
+      <div style={{ position: "absolute", right: 110, bottom: 40, fontFamily: FONT, fontSize: 22, color: C.g5 }}>Sample data · Zarqan Demo Bank</div>
+      <Grain />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------------------------------------------------------- the body: each shot starts on a spoken word */
+const at = (line: string, w?: string, lead = 0.14) => Math.round(((w ? wordAt(line, w) : (vo as any).lines.find((x: any) => x.id === line).words[0].s) - lead) * F30);
+type Sh = [number, (len: number) => React.ReactNode];
+const foot = (file: string, from: number, text?: string, ta = 0.1, opt: any = {}) => (len: number) => <Shot file={file} from={from} len={len} {...opt}>{text ? <Slam text={text} at={ta} size={opt.size ?? 220} y={opt.y ?? 400} x={opt.x ?? 130} sub={opt.sub} /> : null}</Shot>;
+const pl = (o: Omit<PS, "len">) => (len: number) => <PlaneShot {...o} len={len} />;
+const BODY: Sh[] = [
+  [OPEN, foot("F10b_take2", 30, "People.", 0.3, { whip: -1 })],
+  [at("p1_0", "one"), pl({ src: "x-people", kicker: "People", head: ["One record", "for each person."], side: 1 })],
+  [at("p1_1"), pl({ src: "person-aisha", kicker: "Leave · Documents · Visas", head: ["Tracked", "before they", "expire."], bg: "F10a_take1", bgFrom: 20, side: -1 })],
+  [at("p1_1", "tracked"), pl({ src: "x-exec", region: [240, 760, 900, 150], kicker: "Before it is late", head: ["Visa expires", "in 12 days."], side: 1 })],
+  [at("p1_2"), pl({ src: "w8-recruit-board", region: [255, 300, 760, 440], kicker: "Hiring", head: ["Stage", "by stage."], side: -1 })],
+  [at("p1_2", "against"), pl({ src: "x-hiring-budget", region: [240, 520, 1000, 330], kicker: "Hiring budget", head: ["Against", "a budget."], side: 1 })],
+  [at("p1_3"), pl({ src: "w8-okr-dashboard", region: [255, 200, 760, 420], kicker: "Objectives", head: ["Objectives."], bg: "F09_take1", bgFrom: 30, side: -1 })],
+  [at("p1_3", "learning"), pl({ src: "w8-learning-cat", kicker: "Learning", head: ["Learning,", "from the", "first day."], side: 1 })],
+  [at("p2_0") - 48, foot("F17_take2", 40, "Payday.", 1.6, { whip: -1, ox: 20, oy: 25, z0: 1.25, z1: 1.42, x: 700, y: 420, size: 300 })],
+  [at("p2_0", "one"), () => <Num value={933730.94} kicker="OCTOBER · NET PAY" sub="One figure." />],
+  [at("p2_1"), pl({ src: "L1-fix", region: [110, 548, 770, 350], kicker: "Before anyone signs", head: ["What is", "missing", "is found."], side: 1, later: { src: "L3-iban-filled", at: 1.5 } })],
+  [at("p2_2"), pl({ src: "w8-intel-fraud", region: [258, 566, 640, 304], kicker: "Payroll checks", head: ["A second", "look."], bg: "F05b_take2", bgFrom: 30, side: -1, mark: [276, 584, 250, 26] })],
+  [at("p2_3"), foot("F09_take2", 30, "Why is it this number?", 0.12, { size: 130, y: 760, dark: 0.35 })],
+  [at("p2_3", "the"), pl({ src: "home", region: [880, 296, 540, 356], kicker: "The answer, on the page", head: ["Who left.", "Who joined.", "What changed."], side: 1, mark: [896, 462, 250, 30] })],
+  [at("p2_4"), pl({ src: "w8-desk-cashflow", region: [255, 195, 960, 330], kicker: "Cash-flow forecast", head: ["The cash", "to cover it,", "checked."], side: -1 })],
+  [at("p2_5"), pl({ src: "L8-signed", region: [940, 372, 380, 174], kicker: "Two people, every time", head: ["One signs off.", "Another", "releases."], side: 1 })],
+  [at("p2_6"), pl({ src: "x-payrun", region: [240, 380, 900, 420], kicker: "Where your bank’s channel is connected", head: ["The salary", "file is sent."], side: -1 })],
+  [at("p2_6", "over") + 16, foot("F24a_take1", 40, undefined, 0, { whip: -1 })],
+  [at("p3_0") - 6, foot("F14b_take1", 60, "When someone leaves", 0.25, { size: 130, y: 780 })],
+  [at("p3_0", "settlement"), pl({ src: "x-settlement", region: [300, 150, 1100, 640], kicker: "Final settlement", head: ["Its working,", "line by line."], side: 1 })],
+  [at("p3_1"), pl({ src: "w8-labourrules", kicker: "Labour rules", head: ["Reminders,", "raised."], side: -1 })],
+  [at("p3_2"), pl({ src: "w8-desk-access", region: [255, 435, 760, 450], kicker: "Access review for leavers", head: ["Every system,", "until it is", "closed."], bg: "F13_take2", bgFrom: 20, side: 1 })],
+  [at("p4_0") - 30, foot("F02c_take1", 60, "Your books follow.", 1.05, { size: 190, y: 420 })],
+  [at("p4_0", "payroll"), pl({ src: "L10-journal-pr", region: [240, 160, 600, 300], kicker: "Journal PR-0001", head: ["Payroll", "posts itself."], side: 1 })],
+  [at("p4_1"), pl({ src: "x-bills", kicker: "Supplier bills", head: ["A second", "person", "signs off."], side: -1 })],
+  [at("p4_2"), pl({ src: "x-payments", kicker: "Supplier payments", head: ["In batches", "someone else", "signs off."], side: 1 })],
+  [at("p4_3"), pl({ src: "w8-tax-vat", region: [255, 190, 760, 400], kicker: "VAT return", head: ["The workings,", "prepared."], side: -1 })],
+  [at("p4_4"), pl({ src: "x-parallel", kicker: "Parallel run", head: ["Beside", "your current", "system."], bg: "F27_take2", bgFrom: 20, side: 1 })],
+  [at("p4_4", "with"), pl({ src: "x-parallel", region: [232, 560, 1000, 330], kicker: "Parallel run", head: ["Every", "difference", "explained."], side: -1 })],
+  [at("p5_0") - 6, pl({ src: "w8-crm-pipeline", region: [262, 470, 760, 420], kicker: "Client pipeline", head: ["Stage.", "Value.", "Chance."], bg: "F10a_take1", bgFrom: 70, side: 1 })],
+  [at("p5_1"), () => <Num value={380550} kicker="WEIGHTED FORECAST" sub="A figure you can explain." />],
+  [at("p5_2"), pl({ src: "x-quote", kicker: "Quotation Q-S01", head: ["Waits for", "a second", "person."], side: -1 })],
+  [at("p6_0") - 30, foot("F01_take1", 60, "For the board", 0.9, { size: 170, y: 430 })],
+  [at("p6_0", "one"), pl({ src: "x-exec", kicker: "Executive dashboard", head: ["One view."], side: 1 })],
+  [at("p6_1"), pl({ src: "x-variance", kicker: "Variance", head: ["What changed,", "and why."], side: -1 })],
+  [at("p6_2"), pl({ src: "w8-rep-builder", region: [262, 300, 700, 420], kicker: "Report builder", head: ["The report", "you were", "asked for."], side: 1 })],
+  [at("p6_3"), pl({ src: "w8-assist", region: [205, 300, 800, 430], kicker: "Assistant", head: ["Each answer", "names its", "rule."], side: -1 })],
+  [at("p6_4"), pl({ src: "x-audit", kicker: "Audit trail", head: ["Every change", "leaves a trail."], side: 1 })],
+  [at("p6_5"), pl({ src: "x-exec-hide", region: [240, 250, 1180, 260], kicker: "Access by role", head: ["Each person", "sees only", "their own."], side: -1 })],
+  [at("p6_5", "allows") + 14, pl({ src: "x-home-ar", region: [0, 96, 1224, 765], kicker: "العربية · English", head: ["Arabic", "and English."], side: 1 })],
+  [at("p7_0") - 40, foot("F31a_take2", 75, undefined, 0, { whip: -1 })],
+  [at("p7_0") - 2, (len) => <Shot file="F31b_take1" from={50} len={len}><div style={{ position: "absolute", left: 0, top: 0 }}><Words line="p7_0" y={420} size={120} x={130} hot="keeping" t0={(at("p7_0") - 2) / F30} /></div></Shot>],
+  [at("p7_1") - 8, (len) => <Wordmark end len={(len / F30) * 1.25} />],
+];
+
+/* ---------------------------------------------------------------- the film */
+const S = (a: number, b: number, el: React.ReactNode) => <Sequence key={a} from={a} durationInFrames={b - a}>{el}</Sequence>;
 export const Fast: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
   <AbsoluteFill style={{ backgroundColor: C.deep }}>
     <WhipDefs />
@@ -192,7 +306,8 @@ export const Fast: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
     {S(345, 420, <Shot file="F05c_take1" from={8} len={75} whip={-1} ox={30} oy={40} z0={1.02} z1={1.1} dark={0.3}><div style={{ position: "absolute", left: 0, top: 0 }}><Words line="o6_0" y={760} size={92} x={130} hot="nobody" t0={11.5} /></div></Shot>)}
     {S(420, 465, <Counter />)}
     {S(465, 510, <Wordmark len={1.5} />)}
-    {S(510, FAST_FRAMES, <Fly t0={17.0} />)}
-    {audio ? (<><Audio src={staticFile("main/vo_fast.wav")} /><Audio src={staticFile("main/music.wav")} volume={(f) => 0.8 * Math.min(1, f / 10) * Math.min(1, (FAST_FRAMES - f) / 30)} /></>) : null}
+    {S(510, OPEN, <Fly t0={17.0} />)}
+    {BODY.map(([a, el], i) => { const b = i + 1 < BODY.length ? BODY[i + 1][0] : FAST_FRAMES; return S(a, b, el(b - a)); })}
+    {audio ? (<><Audio src={staticFile("main/vo_fast.wav")} /><Audio src={staticFile("main/music.wav")} volume={(f) => 0.8 * Math.min(1, f / 10) * Math.min(1, (FAST_FRAMES - f) / 45)} /></>) : null}
   </AbsoluteFill>
 );

@@ -2,7 +2,7 @@
  "voice": "am_fenrir",
  "lang": "en-us",
  "fps": 30,
- "total": 25.0,
+ "total": 132.0,
  "speed": 1.1,
  "scenes": [
   {
@@ -135,6 +135,215 @@
      "id": "o9_2",
      "text": "Every figure explained.",
      "gap": 0.3
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "name": "p1",
+   "start": 24.5,
+   "end": 37.5,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p1_0",
+     "text": "It starts with people. One record for each."
+    },
+    {
+     "id": "p1_1",
+     "text": "Leave, documents and visas, tracked before they expire.",
+     "gap": 0.5
+    },
+    {
+     "id": "p1_2",
+     "text": "Hiring, stage by stage, against a budget.",
+     "gap": 0.5
+    },
+    {
+     "id": "p1_3",
+     "text": "Objectives and learning, from the first day.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "p2",
+   "start": 37.5,
+   "end": 61,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p2_0",
+     "text": "Then, payday. One figure."
+    },
+    {
+     "id": "p2_1",
+     "text": "Before anyone signs, what is missing is found.",
+     "gap": 0.5
+    },
+    {
+     "id": "p2_2",
+     "text": "And what needs a second look is shown: two people paid to one account.",
+     "gap": 0.5
+    },
+    {
+     "id": "p2_3",
+     "text": "Why is it this number? The answer is on the page: who left, who joined, what changed.",
+     "gap": 0.5
+    },
+    {
+     "id": "p2_4",
+     "text": "The cash to cover it is checked.",
+     "gap": 0.5
+    },
+    {
+     "id": "p2_5",
+     "text": "One signs off, another releases.",
+     "gap": 0.5
+    },
+    {
+     "id": "p2_6",
+     "text": "And where your bank's channel is connected, the salary file is sent over it.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "p3",
+   "start": 61,
+   "end": 73.5,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p3_0",
+     "text": "When someone leaves, the settlement shows its working, line by line."
+    },
+    {
+     "id": "p3_1",
+     "text": "The reminders the labour rules call for are raised.",
+     "gap": 0.5
+    },
+    {
+     "id": "p3_2",
+     "text": "And every system they could open is listed, until it is closed.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "p4",
+   "start": 73.5,
+   "end": 93,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p4_0",
+     "text": "Your books follow. Payroll posts itself, the moment it is signed off."
+    },
+    {
+     "id": "p4_1",
+     "text": "Supplier bills wait for a second person.",
+     "gap": 0.5
+    },
+    {
+     "id": "p4_2",
+     "text": "Payments go out in batches someone else signs off.",
+     "gap": 0.5
+    },
+    {
+     "id": "p4_3",
+     "text": "The workings for your VAT return are prepared.",
+     "say": "The workings for your V A T return are prepared.",
+     "gap": 0.5
+    },
+    {
+     "id": "p4_4",
+     "text": "And before you switch, it runs beside your current system, with every difference explained.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "name": "p5",
+   "start": 93,
+   "end": 104.5,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p5_0",
+     "text": "Every client relationship has its stage, its value and its chance."
+    },
+    {
+     "id": "p5_1",
+     "text": "The forecast is a figure you can explain.",
+     "gap": 0.5
+    },
+    {
+     "id": "p5_2",
+     "text": "And a quotation waits for a second person to sign off.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "name": "p6",
+   "start": 104.5,
+   "end": 121,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p6_0",
+     "text": "And for the board: one view."
+    },
+    {
+     "id": "p6_1",
+     "text": "What changed since last month, and why.",
+     "gap": 0.5
+    },
+    {
+     "id": "p6_2",
+     "text": "Build the report you were asked for.",
+     "gap": 0.5
+    },
+    {
+     "id": "p6_3",
+     "text": "Ask in your own words, and each answer names the rule it followed.",
+     "gap": 0.5
+    },
+    {
+     "id": "p6_4",
+     "text": "Every change leaves a trail.",
+     "gap": 0.5
+    },
+    {
+     "id": "p6_5",
+     "text": "And each person sees only what their role allows.",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "p7",
+   "name": "p7",
+   "start": 121,
+   "end": 132,
+   "lead": 0.25,
+   "lines": [
+    {
+     "id": "p7_0",
+     "text": "The promise has not changed. Keeping it has."
+    },
+    {
+     "id": "p7_1",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow.",
+     "gap": 1.2,
+     "spd": 0.95
     }
    ]
   }

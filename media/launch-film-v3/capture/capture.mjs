@@ -13,7 +13,7 @@ const OUT = process.env.CAP_OUT ?? "/tmp/claude-0/media/v3/cap";
 fs.mkdirSync(OUT, { recursive: true });
 const dsf = Number(process.argv[2] ?? 2);
 const only = process.argv[3] ? process.argv[3].split(",") : null;
-const SHOTS = JSON.parse(fs.readFileSync(path.join(HERE, "shots.json"), "utf8"));
+const SHOTS = JSON.parse(fs.readFileSync(process.env.SHOTS ?? path.join(HERE, "shots.json"), "utf8"));
 
 const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--disable-dev-shm-usage", "--hide-scrollbars"] });
 for (const s of SHOTS) {
