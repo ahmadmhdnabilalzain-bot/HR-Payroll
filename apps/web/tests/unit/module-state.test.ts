@@ -47,6 +47,8 @@ const REVIEWED: Record<string, string> = {
   // Display only: motion, scroll, focus and one-shot hints.
   "src/ui/Rolling.tsx": "motion counter",
   "src/ui/routeMotion.ts": "motion counter",
+  "src/ui/maskWidth.ts": "a figure's last shown width, for its mask",
+  "src/shell/openedBy.ts": "whether the last press was a key",
   "src/ui/templates/listMotion.ts": "motion hand-over between pages",
   "src/home/Approvals.tsx": "a flash timer",
   "src/nav/indexStore.ts": "which index sheet is open, one at a time",

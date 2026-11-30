@@ -19,8 +19,8 @@ export interface TabItem {
   dirty?: boolean;
 }
 
-/** How long a closed tab takes to leave, in ms (tokens: --dur-fast). */
-const LEAVE_MS = 160;
+/** How long a closed tab takes to leave, in ms (token: --dur-tab). */
+const LEAVE_MS = 200;
 
 /**
  * A strip of tabs (concept D): one tab stop, arrows move between tabs,
