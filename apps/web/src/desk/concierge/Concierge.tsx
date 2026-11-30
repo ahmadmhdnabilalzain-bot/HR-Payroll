@@ -49,9 +49,9 @@ export function Concierge(_p: { rest: string[] }) {
         where: a.section in WHERE ? t(WHERE[a.section]!) : a.section };
     });
     if (deskOn("desk-trees")) {
-      out.push(...TREES.map((t): Place => ({ id: `tree.${t.id}`,
-        label: t.title, words: t.lede,
-        href: hrefOf("desk", "trees", t.id),
+      out.push(...TREES.map((q): Place => ({ id: `tree.${q.id}`,
+        label: q.title, words: q.lede,
+        href: hrefOf("desk", "trees", q.id),
         where: t("swDesk.conciergeWhereQuestions") })));
     }
     return out;
