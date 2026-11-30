@@ -1,0 +1,114 @@
+## paused home: h1=Today chars=2601 checked=461 invisible=99 covered=5
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"h2._sentence_9sb5r_14","anim":"_swap-in_9sb5r_1","playState":"paused","trans":"all","sample":"2 bank details are missing. Pay is held ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._act_ul6e9_159","anim":"_fade-in_ul6e9_1","playState":"paused","trans":"all","sample":"Enter bank details","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"li._cell_1f97q_106","anim":"_tile-in_1f97q_1","playState":"paused","trans":"all","sample":"","n":92}
+    anims: _swap-in_9sb5r_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _fade-in_ul6e9_1 op=0 tf=- clip=- ; _rail-fill_ul6e9_1 op=1 tf=matrix(0, 0, 0, 1, 0, 0) clip=- ; _tile-in_1f97q_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _reveal_ul6e9_1 op=1 tf=- clip=-
+## paused people: h1=People chars=2904 checked=206 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    anims: 
+## paused payrun: h1=Review October pay chars=3782 checked=134 invisible=98 covered=0
+    {"kind":"INVISIBLE","op":0,"culprit":"div._swap_3vkmx_21","anim":"_swap-in_3vkmx_1","playState":"paused","trans":"all","sample":"What this month pays","n":62}
+    {"kind":"INVISIBLE","op":0,"culprit":"li._row_3vkmx_252._faceRow_3vkmx_562","anim":"_row-in_3vkmx_1","playState":"paused","trans":"all","sample":"Priya Nair","n":36}
+    anims: _swap-in_3vkmx_1 op=0 tf=matrix(1, 0, 0, 1, 24, 0) clip=- ; _row-in_3vkmx_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=-
+## paused reports-summary: h1=Payroll summary chars=1201 checked=79 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    anims: 
+## paused reports-trend: h1=Payroll trend chars=3319 checked=154 invisible=6 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"p._note_7x55n_1436","anim":"none","playState":"paused","trans":"all","sample":"January to September are worked out agai","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"footer._foot_7x55n_1444.","anim":"none","playState":"paused","trans":"all","sample":"Fictional demo data. Rules as we read th","n":1}
+    anims: 
+## paused crm: h1=CRM and sales chars=1503 checked=78 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    anims: 
+## paused journals: h1=Journals chars=1520 checked=109 invisible=5 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"footer._foot_7x55n_1444.","anim":"none","playState":"paused","trans":"all","sample":"Fictional demo data. Rules as we read th","n":1}
+    anims: 
+## paused insights: h1=Website insights chars=446 checked=45 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    anims: 
+## paused timeoff: h1=Time off chars=8973 checked=616 invisible=570 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._page_2hfb2_6._headed_2hfb2_18","anim":"_enter_2hfb2_1","playState":"paused","trans":"all","sample":"Time off","n":566}
+    anims: _enter_2hfb2_1 op=0 tf=matrix(1, 0, 0, 1, 0, 4) clip=- ; _sheet-in_7y4wy_1 op=1 tf=- clip=-
+## paused org: h1=Organisation chart chars=1418 checked=152 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    anims: 
+## paused home2: h1=Today chars=2601 checked=461 invisible=6 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"h2._sentence_9sb5r_14","anim":"_swap-in_9sb5r_1","playState":"paused","trans":"all","sample":"2 bank details are missing. Pay is held ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._act_ul6e9_159","anim":"_fade-in_ul6e9_1","playState":"paused","trans":"all","sample":"Enter bank details","n":1}
+    anims: _swap-in_9sb5r_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _fade-in_ul6e9_1 op=0 tf=- clip=- ; _reveal_ul6e9_1 op=1 tf=- clip=-
+## paused drawer: h1=Today chars=2601 checked=482 invisible=22 covered=48
+    {"kind":"COVERED","el":"a._brand_113a9_40","by":"div._scrim_1oy2e_93","sample":""}
+    {"kind":"COVERED","el":"button._search_113a9_68","by":"div._scrim_1oy2e_93","sample":"Ask, search or run a command\nS"}
+    {"kind":"COVERED","el":"button._iconBtn_113a9_119._bell_psuee_180","by":"p._subject_1oy2e_187","sample":""}
+    {"kind":"COVERED","el":"a._iconBtn_113a9_119._btn_1h60e_3","by":"p._subject_1oy2e_187","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in People","n":5}
+    {"kind":"INVISIBLE","op":0,"culprit":"h2._sentence_9sb5r_14","anim":"_swap-in_9sb5r_1","playState":"paused","trans":"all","sample":"2 bank details are missing. Pay is held ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._act_ul6e9_159","anim":"_fade-in_ul6e9_1","playState":"paused","trans":"all","sample":"Enter bank details","n":1}
+    {"kind":"OFFSET","detail":"div._panel_1oy2e_100 _slide_1oy2e_1 matrix(1, 0, 0, 1, 32, 0)","sample":"Whole pay run"}
+    {"kind":"INVISIBLE","op":0,"culprit":"li._step_1oy2e_138","anim":"_step-in_1oy2e_1","playState":"paused","trans":"all","sample":"Gross pay of 31 people","n":6}
+    {"kind":"INVISIBLE","op":0,"culprit":"section._section_1oy2e_291._after_1oy2e_139","anim":"_after-in_1oy2e_1","playState":"paused","trans":"all","sample":"What went in","n":4}
+    {"kind":"INVISIBLE","op":0,"culprit":"section._section_1oy2e_291._notBox_1oy2e_525","anim":"_after-in_1oy2e_1","playState":"paused","trans":"all","sample":"Not worked out here","n":2}
+    {"kind":"INVISIBLE","op":0,"culprit":"p._scope_1oy2e_538._after_1oy2e_139","anim":"_after-in_1oy2e_1","playState":"paused","trans":"all","sample":"Based on UAE mainland rules, as we read ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._after_1oy2e_139","anim":"_after-in_1oy2e_1","playState":"paused","trans":"all","sample":"Download PDF","n":2}
+    anims: _swap-in_9sb5r_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _fade-in_ul6e9_1 op=0 tf=- clip=- ; _reveal_ul6e9_1 op=1 tf=- clip=- ; _fade_1oy2e_1 op=0 tf=- clip=- ; _slide_1oy2e_1 op=1 tf=matrix(1, 0, 0, 1, 32, 0) clip=- ; _rule-draw_1oy2e_1 op=1 tf=matrix(0, 0, 0, 1, 0, 0) clip=- ; _step-in_1oy2e_1 op=0 tf=matrix(1, 0, 0, 1, 0, 8) clip=- ; _rule-draw_1oy2e_1::after op=1 tf=matrix(0, 0, 0, 1, 0, 0) clip=- ; _value-in_1oy2e_1 op=0 tf=matrix(1, 0, 0, 1, 0, 15.75) clip=- ; _check-in_1oy2e_1 op=0 tf=matrix(1, 0, 0, 1, 0, 20.25) clip=- ; _after-in_1oy2e_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=-
+drawer closed: true
+## paused palette: h1=Today chars=2601 checked=1768 invisible=11 covered=0
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in People","n":5}
+    {"kind":"INVISIBLE","op":0,"culprit":"h2._sentence_9sb5r_14","anim":"_swap-in_9sb5r_1","playState":"paused","trans":"all","sample":"2 bank details are missing. Pay is held ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._act_ul6e9_159","anim":"_fade-in_ul6e9_1","playState":"paused","trans":"all","sample":"Enter bank details","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._previewBody_1myi9_109","anim":"_rise_1myi9_1","playState":"paused","trans":"all","sample":"Recent","n":4}
+    anims: _swap-in_9sb5r_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _fade-in_ul6e9_1 op=0 tf=- clip=- ; _reveal_ul6e9_1 op=1 tf=- clip=- ; _rise_1myi9_1 op=0 tf=matrix(1, 0, 0, 1, 0, 4) clip=-
+palette Enter went to: #/people/emp-028/payslip | October 2026 payslip
+## paused after-palette: h1=October 2026 payslip chars=1437 checked=84 invisible=54 covered=5
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._page_2hfb2_6._headed_2hfb2_18","anim":"_enter_2hfb2_1","playState":"paused","trans":"all","sample":"People","n":49}
+    anims: _enter_2hfb2_1 op=0 tf=matrix(1, 0, 0, 1, 0, 4) clip=- ; _lift_1ip5m_1 op=1 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _depth-in_1yk6x_1 op=1 tf=matrix3d(1, 0, 0, 0, 0, 0.987688,  clip=-

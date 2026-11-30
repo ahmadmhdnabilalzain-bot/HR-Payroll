@@ -1,0 +1,956 @@
+[
+ {
+  "route": "#/",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/home--it-desktop.jpg",
+  "title": "One connection is failing.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "500",
+   "lineHeight": "30px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.2px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "52px",
+   "paddingLeft": "24px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Check the chain"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 36,
+   "15": 29,
+   "17": 2,
+   "22": 1,
+   "28": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 39,
+  "smallTaps": 19,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1168,
+  "pageH": 1072,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/it/requests",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/it-requests--it-desktop.jpg",
+  "title": "IT requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 31,
+   "15": 33,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 36,
+  "smallTaps": 20,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 649,
+  "pageH": 953,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/it/stock",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/it-stock--it-desktop.jpg",
+  "title": "IT stock",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Receive 5"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 26,
+   "15": 142,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 42,
+  "smallTaps": 20,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1293,
+  "pageH": 1453,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/it/assets",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/it-assets--it-desktop.jpg",
+  "title": "Equipment records",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Held\n53"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 30,
+   "15": 387,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 113,
+  "smallTaps": 20,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 5895,
+  "pageH": 3515,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/it/report",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/it-report--it-desktop.jpg",
+  "title": "IT requests report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 3,
+   "13": 140,
+   "15": 62,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 28,
+  "smallTaps": 17,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 2505,
+  "pageH": 2534,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/security-review",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/security-review--it-desktop.jpg",
+  "title": "Security review",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 159,
+  "h1left": 248,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 27,
+   "15": 17,
+   "17": 2,
+   "22": 5,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1425,
+    "client": 1160
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 24,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "12px 16px": 5
+  },
+  "chars": 653,
+  "pageH": 953,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/second-step",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/second-step--it-desktop.jpg",
+  "title": "Second step",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 175,
+  "h1left": 216,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Explain"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 38,
+   "15": 31,
+   "17": 7,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 42,
+  "smallTaps": 26,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1736,
+  "pageH": 1873,
+  "anims": 1,
+  "empty": "No demo screen uses the step yet"
+ },
+ {
+  "route": "#/setup",
+  "role": "it",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/setup--it-desktop.jpg",
+  "title": "Setup",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 64,
+   "15": 131,
+   "17": 7,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 53,
+  "smallTaps": 12,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 12 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages, 2 unread"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 145,
+    "h": 34,
+    "text": "VR\nSigned in as\nVikram Rao\n, I"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 3148,
+  "pageH": 4541,
+  "anims": 1,
+  "empty": null
+ }
+]

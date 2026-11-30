@@ -352,15 +352,21 @@
  },
  {
   "q": "executive dashboard",
-  "total": 1,
+  "total": 2,
   "first": {
    "group": "Answer",
-   "label": "HR dashboard",
+   "label": "Executive dashboard",
    "hint": "Reports"
   },
-  "next": [],
-  "hash": "#/reports/dashboard-hr",
-  "h1": "HR dashboard"
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Executive dashboard",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/dashboard-exec",
+  "h1": "Executive dashboard"
  },
  {
   "q": "audit trail",
