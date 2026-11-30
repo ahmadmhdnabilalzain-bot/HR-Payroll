@@ -18,7 +18,7 @@ export function uxPeopleAudit(a: UxPeopleAction, c: AuditCtx):
   const title = (id: string): string =>
     ROUTE_SAMPLES.find((x) => x.id === id)?.title ?? "a request";
   const routing = (id: string): AuditAddition["subject"] => ({
-    kind: "routing", id, label: "Approval routing" });
+    kind: "routing", id, label: "Sign-off routing" });
   const setting: AuditAddition["subject"] = { kind: "setting",
     id: "empathetic-mode", label: "Empathetic mode" };
   switch (a.type) {

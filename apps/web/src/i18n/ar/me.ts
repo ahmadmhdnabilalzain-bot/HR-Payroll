@@ -11,7 +11,7 @@ export const me: ArOf<typeof en> = {
   colNet: "الصافي",
   colStatus: "الحالة",
   paid: "مدفوع",
-  thisMonth: "يوم الدفع {date}",
+  thisMonth: "تاريخ الدفع المخطط {date}",
   held: "محتجز: بيانات البنك",
   documentsTitle: "مستنداتي",
   documentsLede: "مستنداتك المسجلة وتواريخ انتهائها.",

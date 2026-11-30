@@ -21,11 +21,11 @@ export const WORDS = {
   "اكتب القيود بصيغة ملف نظام محاسبة أو أعمال، وافحص ملف الموردين أو " +
     "العملاء بتلك الصيغة. كل موصّل يُنشئ الملفات ويقرؤها؛ لا يُرسل شيء " +
     "إلى أي نظام ولا تتغير الدفاتر."],
-  "c.notice": ["Import layout modelled on the product's published import " +
-    "format; not certified or endorsed by the vendor. Product names are " +
-    "plain labels.",
-  "صيغة الاستيراد مبنية على صيغة الاستيراد المنشورة للمنتج؛ غير معتمدة " +
-    "ولا مزكّاة من الجهة المورّدة. أسماء المنتجات مجرد تسميات."],
+  "c.notice": ["Demo adapter: the file layout is a generic stand-in, " +
+    "not any vendor's own format. Nothing is sent to any system.",
+  "محوّل تجريبي: صيغة الملف نموذج عام وليست صيغة أي مورّد. لا يُرسل " +
+    "شيء إلى أي نظام."],
+  "c.demoTag": ["Demo adapter", "محوّل تجريبي"],
   "c.col.name": ["Connector", "الموصّل"],
   "c.col.direction": ["Direction", "الاتجاه"],
   "c.col.mapping": ["Account mapping", "ربط الحسابات"],

@@ -633,7 +633,7 @@
  {
   "id": "intel.latency",
   "label": {
-   "en": "Approval speed",
+   "en": "Sign-off speed",
    "ar": "سرعة التوقيع"
   },
   "route": "#/intel/latency",
@@ -649,7 +649,7 @@
  {
   "id": "intel.routing",
   "label": {
-   "en": "Approval routing",
+   "en": "Sign-off routing",
    "ar": "توجيه التوقيع"
   },
   "route": "#/intel/routing",

@@ -10,6 +10,11 @@ import { DEFAULTS } from "./defaults";
  * tenant's own session limits (`security.sessionIdleMinutes`,
  * `sessionAbsoluteMinutes`), so the reminder never waits longer than
  * the session itself is allowed to.
+ *
+ * A demo tenant (kind "sandbox") has the reminder off, so a presenter
+ * is never signed out mid-demo; the test-only query (`sessionIdleSeconds`
+ * or `sessionCountdownSeconds`) switches it on again for the e2e specs.
+ * A real tenant keeps the module and its defaults.
  */
 export interface SessionSettings {
   /** False: no reminder, no notice. */
@@ -58,8 +63,10 @@ export function sessionSettings(search: string = typeof location ===
     positive(s["longSessionHours"], DEFAULTS.longSessionHours) * HOUR,
     c.security.sessionAbsoluteMinutes * MIN);
   const q = new URLSearchParams(search);
+  const demo = c.kind === "sandbox" && !q.has("sessionIdleSeconds") &&
+    !q.has("sessionCountdownSeconds");
   return {
-    enabled: enabled("session"),
+    enabled: enabled("session") && !demo,
     idleMs: shorten(idle, q.get("sessionIdleSeconds")),
     countdownMs: shorten(countdown, q.get("sessionCountdownSeconds")),
     longSessionMs: long,

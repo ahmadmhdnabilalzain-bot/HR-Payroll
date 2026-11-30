@@ -39,7 +39,7 @@ export const GOV_SETTINGS: readonly GovSetting[] = [
       "checking." },
   { key: "fraud.dormantDays", module: "fraud", unit: "days",
     label: "Paid with no activity for", default: 45, min: 14, max: 180,
-    note: "No attendance, sign-in or approved leave for this long." },
+    note: "No attendance, sign-in or booked leave for this long." },
   { key: "fraud.newJoinerDays", module: "fraud", unit: "days",
     label: "A new joiner is someone who joined within", default: 60,
     min: 14, max: 120, note: "New joiners with no papers on file are " +
@@ -120,7 +120,7 @@ export const GOV_MODULES: readonly GovModule[] = [
     proposedRows: ["G01", "G02"],
     residual: "Analyses employee data. A person reviews every finding; " +
       "nothing happens to anyone automatically." },
-  { id: "stepup", title: "Step-up approval",
+  { id: "stepup", title: "Step-up sign-off",
     job: "A second person and a second device for money that moves.",
     proposedRows: ["G03"],
     residual: "The demo code is simulated. Real strength needs passkeys " +
@@ -136,12 +136,12 @@ export const GOV_MODULES: readonly GovModule[] = [
     residual: "Pulls one person's records together. Needs a purpose, a " +
       "reason per case and a retention period. Makes no claim about " +
       "admissibility." },
-  { id: "latency", title: "Approval speed",
-    job: "Shows where approvals wait, by department and kind.",
+  { id: "latency", title: "Sign-off speed",
+    job: "Shows where sign-offs wait, by department and kind.",
     proposedRows: ["G01"],
     residual: "Process data. Small groups are hidden; no person is " +
       "named or ranked." },
-  { id: "routing", title: "Approval routing",
+  { id: "routing", title: "Sign-off routing",
     job: "Routes a stalled step to the next delegate in the table.",
     proposedRows: ["G06"],
     residual: "Keeps every required level; a person always signs." },

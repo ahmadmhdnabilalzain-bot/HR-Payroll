@@ -77,7 +77,7 @@ export function attendanceExplain(r: AttRow, name: string,
         hm(r.plan.shortMinutes)), from: "Attendance log" },
       { label: "Extra minutes not already paid",
         value: count(r.plan.extraMinutes, hm(r.plan.extraMinutes)),
-        from: "Attendance log, less approved overtime" },
+        from: "Attendance log, less booked overtime" },
       { label: "Grace a day", value: count(policy.graceMinutes,
         `${policy.graceMinutes} min`), from: "Attendance in pay" },
       { label: "Waiting for another run", value: count(

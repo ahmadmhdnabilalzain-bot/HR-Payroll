@@ -7,7 +7,7 @@ export const me = {
   colNet: "Net",
   colStatus: "Status",
   paid: "Paid",
-  thisMonth: "Payday {date}",
+  thisMonth: "Planned pay date {date}",
   held: "Held: bank details",
   documentsTitle: "My documents",
   documentsLede: "Your papers on file, with the dates they expire.",

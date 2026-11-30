@@ -8,7 +8,7 @@ const n = (s: string): ArPlural => ({ zero: s, one: s, two: s, few: s,
 
 export const payrun: ArOf<typeof en> = {
   title: "رواتب {month}",
-  sub: "تُصرف في {date}",
+  sub: "تاريخ الدفع المخطط {date}",
   steps: "خطوات الرواتب",
   stepOf: "الخطوة {n} من 4",
   review: "المراجعة",

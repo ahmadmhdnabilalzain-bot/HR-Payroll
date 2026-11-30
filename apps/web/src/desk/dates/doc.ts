@@ -27,5 +27,5 @@ export function coverageDoc(days: readonly DayCell[], who: string,
       { heading: "About this check", paragraphs: [
         "Cover is thin when fewer than half of the team are in. Calendar " +
           "notes are the dates the company entered. This check does not " +
-          "decide a request; the approver does."] }] };
+          "decide a request; the signer does."] }] };
 }

@@ -50,9 +50,11 @@ const mapRow = (connector: ConnectorId, ours: string, code: string,
 describe("the registry", () => {
   it("lists the eight connectors, in the engine's order", () => {
     expect(CONNECTORS.map((c) => c.id)).toEqual([...CONNECTOR_IDS]);
-    expect(CONNECTORS.map((c) => c.name)).toEqual(["Xero", "QuickBooks",
-      "Zoho Books", "Tally", "SAP", "Oracle", "Odoo", "Dynamics"]);
-    expect(infoOf("xero")?.name).toBe("Xero");
+    expect(CONNECTORS.map((c) => c.name)).toEqual([
+      "Accounting package A", "Accounting package B",
+      "Accounting package C", "Accounting package D", "ERP system A",
+      "ERP system B", "ERP system C", "ERP system D"]);
+    expect(infoOf("xero")?.name).toBe("Accounting package A");
     expect(infoOf("nobody")).toBeUndefined();
   });
 
@@ -232,7 +234,7 @@ describe("the reducer and the audit trail", () => {
       const s: DemoState = { ...INITIAL };
       const line = auditFor(a, s, d);
       expect(line?.action).toBe("setup.connector-run");
-      expect(line?.summary).toMatch(/Zoho Books/);
+      expect(line?.summary).toMatch(/Accounting package C/);
       expect(line?.summary).toMatch(/demo run/);
       expect(line?.summary).toMatch(/hash [0-9a-f]{16}/);
       expect(line?.summary).not.toMatch(/\d{1,3}(,\d{3})+\.\d\d|\d+\.\d\d/);

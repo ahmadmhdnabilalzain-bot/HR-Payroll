@@ -107,7 +107,7 @@ export const people = {
   emailCopied: "Email address copied: {email}",
   slipAside: "Payment",
   paidTo: "Paid to",
-  paidOn: "Paid on",
+  paidOn: "Pay date",
   howNet: "How net pay is worked out",
   next: "Next",
   nextFix: "Open Fix",

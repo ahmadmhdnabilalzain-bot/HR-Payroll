@@ -112,8 +112,8 @@ export const MODULES: readonly ModuleDef[] = [
   { id: "retention", title: "Retention indicators",
     job: "Prompts for a conversation, from HR-owned data, with the basis " +
       "shown. No score.",
-    gate: "This is profiling (PDPL Art 1). Off for real tenants. Needs an " +
-      "impact assessment reference. Never automated action.",
+    gate: "This profiles individuals, so it is off for real tenants. Needs " +
+      "an impact assessment reference. Never automated action.",
     defaults: on(true, false),
     needs: (s) => s.profile !== "demo" && blank(s.impactRef)
       ? "Record the impact assessment reference first." : null },

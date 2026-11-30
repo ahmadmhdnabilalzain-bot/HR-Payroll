@@ -26,6 +26,6 @@ describe("pay inputs mirror Plan 5's shapes", () => {
   it("the statement is exact", () => {
     expect(PAY_INPUTS_STATEMENT).toBe("Time inputs for review. Nothing " +
       "here is paid until HR enters it in a pay run and an owner " +
-      "approves the run. Work-from-home tracking data is never included.");
+      "signs off the run. Work-from-home tracking data is never included.");
   });
 });

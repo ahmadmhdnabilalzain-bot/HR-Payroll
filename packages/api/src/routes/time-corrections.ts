@@ -59,7 +59,7 @@ async function apply(ctx: ReqCtx, r: CorrectionRow): Promise<string> {
   await assertNoOverlap(ctx.tx, co(ctx), r.employee_id, { date: r.date,
     clockIn: r.clock_in, clockOut: r.clock_out,
     attendanceId: r.attendance_id });
-  const note = "correction request approved";
+  const note = "correction request signed off";
   if (r.attendance_id !== null) {
     await correctAttendance(ctx, r.attendance_id, { clockIn: r.clock_in,
       clockOut: r.clock_out, note }, "correction");

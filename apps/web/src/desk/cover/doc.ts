@@ -27,7 +27,7 @@ export function briefDoc(c: DeskCtx, a: Absence): PdfDoc {
         "Proposed cover", "Status"], rows } },
       { heading: "About this brief", paragraphs: [
         "Proposals only. A person books the cover; nothing changes the " +
-          "task or who owns it. Approvals the person holds are covered " +
+          "task or who owns it. Sign-offs the person holds are covered " +
           "by the delegates in the who-signs table, not by this list."] }],
     landscape: true };
 }

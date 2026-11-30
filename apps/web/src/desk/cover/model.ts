@@ -91,7 +91,7 @@ export function backupFor(c: DeskCtx, employeeId: string, from: string,
   const boss = c.person(me.approverId);
   if (boss !== undefined && boss.status !== "left" && free(boss.id)) {
     return { id: boss.id, basis: "No one in the department is free; " +
-      "the person's own approver is." };
+      "the person's own signer is." };
   }
   return { id: null, basis: "No one in the department is free." };
 }

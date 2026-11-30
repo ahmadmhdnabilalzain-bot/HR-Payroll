@@ -181,7 +181,7 @@ const LEDE: Partial<Record<GrantId, string>> = {
   pro_coordinator: "Papers, cases and letters from the authorities.",
   office_admin: "Papers, cases and the office's own records.",
   compliance_officer: "Expiries, regulated roles and the audit trail.",
-  branch_manager: "Your branch, its coverage and its approvals.",
+  branch_manager: "Your branch, its coverage and its sign-offs.",
 };
 
 function tilesOf(g: GrantId, c: Ctx): Tile[] {

@@ -29,8 +29,8 @@ export const STEP_CHANNELS: readonly { id: StepChannel; label: string }[] =
 export const outsideApp = (c: StepChannel): boolean => c !== "in-app";
 
 export const OUTSIDE_NOTE = "A voice, video or message request is not an " +
-  "approval, however urgent or familiar it sounds. The person named must " +
-  "approve it here, on their own seat and their own device.";
+  "sign-off, however urgent or familiar it sounds. The person named must " +
+  "sign it off here, on their own seat and their own device.";
 
 /** Role of the maker as the step-up chain knows it. */
 export type StepMaker = "hr" | "gm" | "finance";
@@ -147,7 +147,7 @@ export const demoStepUpPort: StepUpPort = {
 
 export const STEP_DEMO_NOTE = "Demo: the code below stands in for the " +
   "prompt on your own phone. A real tenant uses a passkey on the " +
-  "approver's device; this screen proves nothing about who is there.";
+  "signer's device; this screen proves nothing about who is there.";
 
 /** Last four, for the screen: the full account is never shown. */
 export const maskIbanTail = (v: string): string =>
