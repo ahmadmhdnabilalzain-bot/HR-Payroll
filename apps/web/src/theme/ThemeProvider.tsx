@@ -7,17 +7,30 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { loadPrefs, savePrefs, type ThemePref } from "../lib/prefs";
+import {
+  loadPrefs,
+  savePrefs,
+  type ThemeName,
+  type ThemePref,
+} from "../lib/prefs";
 import { safeTransition } from "../ui/viewTransition";
 
-export type { ThemePref };
+export type { ThemeName, ThemePref };
+/** The colour scheme a theme belongs to: Sunlit is light, OLED dark. */
 type Resolved = "light" | "dark";
 
 interface Theme {
   pref: ThemePref;
+  /** The theme on <html data-theme>: one of the four. */
+  theme: ThemeName;
+  /** Its scheme: light or dark (what a two-way toggle reads). */
   resolved: Resolved;
   setPref(p: ThemePref): void;
 }
+
+/** The scheme of a theme, for code that only needs light or dark. */
+export const schemeOf = (t: ThemeName): Resolved =>
+  t === "dark" || t === "oled" ? "dark" : "light";
 
 const ThemeContext = createContext<Theme | null>(null);
 const DARK_QUERY = "(prefers-color-scheme: dark)";
@@ -61,23 +74,23 @@ export function ThemeProvider(p: { children: ReactNode }) {
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
-  const resolved: Resolved = pref === "system" ? (dark ? "dark" : "light")
+  const theme: ThemeName = pref === "system" ? (dark ? "dark" : "light")
     : pref;
   useEffect(() => {
-    document.documentElement.dataset["theme"] = resolved;
-  }, [resolved]);
+    document.documentElement.dataset["theme"] = theme;
+  }, [theme]);
   const value = useMemo<Theme>(() => ({
-    pref, resolved,
+    pref, theme, resolved: schemeOf(theme),
     setPref: (next) => {
       savePrefs({ ...loadPrefs(), theme: next });
       crossfade(() => {
-        const r: Resolved = next === "system"
+        const r: ThemeName = next === "system"
           ? (systemDark() ? "dark" : "light") : next;
         document.documentElement.dataset["theme"] = r;
         flushSync(() => setPrefState(next));
       });
     },
-  }), [pref, resolved]);
+  }), [pref, theme]);
   return (
     <ThemeContext.Provider value={value}>{p.children}</ThemeContext.Provider>
   );

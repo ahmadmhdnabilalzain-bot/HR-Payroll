@@ -11,7 +11,7 @@
   --color-bg: #f6f6f4;
   --color-surface: #ffffff;
   --color-surface-2: #efefec;
-  --color-border: #8a8f96;
+  --color-border: #7c818a;
   --color-divider: #e3e3df;
   --color-divider-strong: #cfd0cc;
   --color-text: #15171a;
@@ -128,6 +128,35 @@
   --shadow-pop: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%,
       transparent),
     0 8px 24px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+
+  /* --- Token contract (UI program, workstream 1) ---------------------
+   * Motion (24cr): 120 to 240 ms, ease-out, no bounce. The values live
+   * in theme/motion.css; these are the names a component reads. */
+  --d-hover: 120ms;
+  --d-press: 80ms;
+  --d-settle: 240ms;
+  --ease: var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+  /* Controls: sizes L 52, M 44, S 32 (a phone never goes under 44).
+   * --ctl-h follows <html data-density>; see prefs/density.css. */
+  --btn-l: 52px;
+  --btn-m: 44px;
+  --btn-s: 32px;
+  --ctl-h: 44px;
+  /* Lines: a hairline, a rule (Sunlit draws it thicker) and the focus
+   * ring, one width and offset everywhere. */
+  --hw: 1px;
+  --rule-w: 2px;
+  --focus-w: 2px;
+  --focus-gap: 2px;
+  /* Elevation by tone, never by shadow: a raised layer is a step up
+   * the surface scale. */
+  --tone-0: var(--color-bg);
+  --tone-1: var(--color-surface);
+  --tone-2: var(--color-surface-2);
+  --tone-3: var(--color-grey-200);
+  /* Figures: clean tabular lining numerals, no slashed zero. */
+  --nums: "tnum" 1, "lnum" 1, "zero" 0;
+  --nums-gap: 0.2em;
   color-scheme: light;
 }
 
@@ -191,6 +220,116 @@
   --color-avatar-c7: #47324a;
   --color-avatar-c8: #3a4130;
   --color-avatar-8: #333335;
+  color-scheme: dark;
+}
+
+/* Sunlit: a high-contrast light theme for bright rooms and phones
+ * outdoors. Pure white and black, heavier rules and a thicker focus
+ * ring; state colours are the deepest that still read as themselves.
+ * Starts from the light values above; only what differs is here. */
+:root[data-theme="sunlit"] {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f0f0;
+  --color-border: #5f5f5f;
+  --color-divider: #c4c4c4;
+  --color-divider-strong: #8a8a8a;
+  --color-text: #000000;
+  --color-brand: #000000;
+  --color-text-muted: #333333;
+  --color-text-faint: #404040;
+  --color-accent: #000000;
+  --color-accent-hover: #2b2b2b;
+  --color-accent-soft: #e6e6e6;
+  --color-on-accent: #ffffff;
+  --color-trace: #1c1c1c;
+  --color-danger: #9b1c12;
+  --color-danger-soft: #fbe3e0;
+  --color-warning: #6b4000;
+  --color-warning-bg: #fbeccb;
+  --color-success: #1f5039;
+  --color-success-soft: #dcebe3;
+  --color-info: #333333;
+  --color-focus: #000000;
+  --color-ribbon: #000000;
+  --color-on-ribbon: #ffffff;
+  --color-scrim: #000000;
+  --color-bar-1: #000000;
+  --color-bar-2: #3a3a3a;
+  --color-bar-3: #7a7a7a;
+  --color-bar-4: #c4c4c4;
+  --color-grey-100: #f0f0f0;
+  --color-grey-200: #e0e0e0;
+  --color-grey-300: #bdbdbd;
+  --color-grey-500: #737373;
+  --color-grey-700: #333333;
+  --rule-w: 3px;
+  --focus-w: 3px;
+  color-scheme: light;
+}
+
+/* OLED: true black for OLED phones; the Ink values on a black page.
+ * Every value is written out because it replaces the light set. */
+:root[data-theme="oled"] {
+  --color-bg: #000000;
+  --color-surface: #0d0d0d;
+  --color-surface-2: #1a1a1a;
+  --color-border: #7a7a7a;
+  --color-divider: #232323;
+  --color-divider-strong: #353535;
+  --color-text: #ffffff;
+  --color-brand: #ffffff;
+  --color-text-muted: #c4c4c4;
+  --color-text-faint: #9c9c9c;
+  --color-accent: #ffffff;
+  --color-accent-hover: #d4d4d4;
+  --color-accent-soft: #262626;
+  --color-on-accent: #000000;
+  --color-trace: #d0d0d0;
+  --color-danger: #ff8a7a;
+  --color-danger-soft: #2a1512;
+  --color-warning: #f0bd5e;
+  --color-warning-bg: #2a200e;
+  --color-success: #7fbf9c;
+  --color-success-soft: #14221b;
+  --color-info: #c4c4c4;
+  --color-focus: #ffffff;
+  --color-ribbon: #0d0d0d;
+  --color-on-ribbon: #a8a8a8;
+  --color-scrim: #000000;
+  --color-bar-1: #ffffff;
+  --color-bar-2: #a8a8a8;
+  --color-bar-3: #6a6a6a;
+  --color-bar-4: #333333;
+  --color-shadow: #000000;
+  --color-grey-100: #141414;
+  --color-grey-200: #1f1f1f;
+  --color-grey-300: #333333;
+  --color-grey-500: #808080;
+  --color-grey-700: #b0b0b0;
+  --color-surface-secondary: var(--color-grey-100);
+  --color-hairline: var(--color-grey-200);
+  --color-chart-compare: var(--color-grey-500);
+  --color-button-secondary: var(--color-grey-200);
+  --color-button-secondary-hover: var(--color-grey-300);
+  --color-disabled-bg: var(--color-grey-200);
+  --color-disabled-text: var(--color-grey-500);
+  --color-avatar-1: #262626;
+  --color-avatar-2: #232629;
+  --color-avatar-3: #2c2a26;
+  --color-avatar-4: #272727;
+  --color-avatar-5: #2e2b27;
+  --color-avatar-6: #24272a;
+  --color-avatar-7: #2b2823;
+  --color-avatar-8: #2a2a2b;
+  --color-avatar-c1: #4a2f31;
+  --color-avatar-c2: #4a3a28;
+  --color-avatar-c3: #45402a;
+  --color-avatar-c4: #2f4232;
+  --color-avatar-c5: #2c3a4a;
+  --color-avatar-c6: #3a3450;
+  --color-avatar-c7: #47324a;
+  --color-avatar-c8: #3a4130;
   color-scheme: dark;
 }
 
