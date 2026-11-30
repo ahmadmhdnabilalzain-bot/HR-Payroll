@@ -10,15 +10,16 @@ export const WORDS_VIEWS = {
     "الصفحة كما أُعدّت، أو شاركها مع المقاعد الأخرى، أو نزّل ملف PDF."],
   "v.mine": ["My views", "عروضي"],
   "v.sharedH": ["Shared with me", "مشاركة معي"],
-  "v.none": ["No views are saved yet. Use Save this view on a page.",
-    "لا عروض محفوظة بعد. استخدم احفظ هذا العرض في أي صفحة."],
+  "v.none": ["Your saved views are listed here once you save one",
+    "تُدرج هنا عروضك المحفوظة متى حفظت عرضًا"],
   "v.noneWhy": ["Every view here was set up for the demo and shared. " +
     "Yours appear in this list once you save one.",
     "كل العروض هنا أُعدّت للعرض التجريبي ومُشاركة. تظهر عروضك " +
     "في هذه القائمة بعد أن تحفظ عرضًا."],
   "v.noneGo": ["Open the website figures", "افتح أرقام الموقع"],
-  "v.noneShared": ["Nobody has shared a view yet.",
-    "لم يشارك أحد عرضًا بعد."],
+  "v.noneShared": ["Views shared with you are listed here when " +
+    "someone shares one", "تُدرج هنا العروض المشاركة معك متى شارك أحد " +
+    "عرضًا"],
   "v.col.name": ["Name", "الاسم"],
   "v.col.page": ["Page", "الصفحة"],
   "v.col.settings": ["Settings", "الإعدادات"],
