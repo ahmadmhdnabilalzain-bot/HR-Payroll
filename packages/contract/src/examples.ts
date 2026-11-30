@@ -3,6 +3,7 @@ import { CHANNEL_EXAMPLES } from "./examples-channels";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
+import { FILE_LIFE_EXAMPLES } from "./examples-file-life";
 import { LEDGER_EXAMPLES } from "./examples-ledger";
 import { MONITOR_EXAMPLES } from "./examples-monitor";
 import { MONTH_END_EXAMPLES } from "./examples-month-end";
@@ -32,6 +33,7 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...LEDGER_EXAMPLES,
   ...PAYABLES_EXAMPLES,
   ...PAYMENT_EXAMPLES,
+  ...FILE_LIFE_EXAMPLES,
   ...MONTH_END_EXAMPLES,
   ...TENANT_EXAMPLES,
   ...DEVICE_EXAMPLES,

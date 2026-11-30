@@ -31,6 +31,9 @@ export const errors = {
   PAYMENT_FILE_MISMATCH: "The file's count or total differs from the run " +
     "it was made for.",
   PAYMENT_NOT_SENT: "This run's file has not been sent yet.",
+  FILE_ALREADY_ISSUED: "This run's file was issued already. A second " +
+    "file is not issued.",
+  FILE_LIFE_RULE: "This step is not due for the run's file now.",
   PASSWORD_REJECTED: "Choose a different password. It must be at least " +
     "12 characters, not a common password, and not based on your name " +
     "or email.",

@@ -9,6 +9,7 @@ import { BI_SCHEMAS } from "./registry-bi";
 import { CHANNEL_SCHEMAS } from "./registry-channels";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
+import { FILE_LIFE_SCHEMAS } from "./registry-file-life";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
 import { MONITOR_SCHEMAS } from "./registry-monitor";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
@@ -76,6 +77,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...LEDGER_SCHEMAS,
   ...PAYABLES_SCHEMAS,
   ...PAYMENT_SCHEMAS,
+  ...FILE_LIFE_SCHEMAS,
   ...MONTH_END_SCHEMAS,
   ...TENANT_SCHEMAS,
   ...DEVICE_SCHEMAS,
