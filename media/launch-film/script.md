@@ -1,140 +1,198 @@
-# MubinFlow launch film: script
+# MubinFlow launch film: script (as recorded)
 
-Target 3:20 to 3:40, 1920x1080, 30 fps. Voice: calm, British, male. Scene
-length is driven by the measured voiceover. Every figure on screen is the
-product's fictional demo data and the film says so in its last frames
-("All people and figures in this film are fictional").
+Voice: Kokoro 82M, bm_george (British male), speed 0.94, local, no cloud. Length 204.8 s. 1920x1080, 30 fps.
 
-Rules held: ink, paper, grey only; words "Sign off", "Decide", "Fix"; no
-compliance or approval claims; no vendor names; nothing that is not built
-(no direct bank payment, no native app, no model calls).
+All people and figures are the product's fictional demo data. Rules held: ink, paper and grey only; Sign off / Decide / Fix; no compliance or approval claims; no vendor names; nothing that is not built (no direct bank payment, no native app, no model calls: the command surface is described as answering from your own records).
+
+### S01 (0.0 s, 4.2 s)
+
+Screen: Ink. A paper hairline draws; 'Month end.' and '28 October' set in small type. No voice.
+
+Voice: none.
+
 
 ## Act I. The problem everyone lives with
 
-**S01 Open** (no voice, about 4 s)
-- Screen: paper. A hairline draws across. "Month end." sets in small type.
+### S02 (4.2 s, 7.6 s)
 
-**S02 The ritual**
-- VO: Every month, a company does the same quiet, difficult thing.
-  It pays its people.
-- Screen: "It pays its people." in display type, word by word, masked.
+Screen: Kinetic type: the first sentence in grey, then 'It pays its people.' large, with a short rule.
 
-**S03 The scatter**
-- VO: The hours sit in one tool. The leave in another. The salaries in a
-  spreadsheet. The books belong to someone else. And nothing agrees with
-  anything.
-- Screen: four labelled planes (Hours, Leave, Salaries, Books) drift
-  apart; a hairline "=" between them breaks into "≠".
+Voice:
 
-**S04 The question**
-- VO: So the number that matters most arrives with a question nobody can
-  answer. Why is it this?
-- Screen: a single figure, "933,730.94", stripped of context; the words
-  "Why is it this?" under it. Silence for a beat.
+> Every month, a company does the same quiet, difficult thing.
+> It pays its people.
+
+### S03 (11.8 s, 13.7 s)
+
+Screen: Four sheets (Hours, Leave, Salaries, Books) arrive with their own headcounts (illustrative), then drift apart under a large not-equal sign.
+
+Voice:
+
+> The hours sit in one tool.
+> The leave in another.
+> The salaries in a spreadsheet.
+> The books belong to someone else.
+> And nothing agrees with anything.
+
+### S04 (25.5 s, 9.2 s)
+
+Screen: One figure, AED 933,730.94, with no context. 'Why is it this?' A silent beat.
+
+Voice:
+
+> So the number that matters most arrives with a question nobody can answer.
+> Why is it this?
+
 
 ## Act II. One system that does the job properly
 
-**S05 Title**
-- VO: MubinFlow. HR, payroll and finance for companies in the UAE. One
-  platform.
-- Screen: wordmark settles; the line below draws on.
+### S05 (34.6 s, 9.7 s)
 
-**S06 Today**
-- VO: This is October. Net pay for a hundred and forty-eight people:
-  nine hundred thirty-three thousand, seven hundred and thirty dirhams,
-  ninety-four fils. It is waiting for one thing. A decision.
-- Screen: Home. The hero figure rolls up to AED 933,730.94. Twelve-month
-  line draws. "Review and sign off".
+Screen: A paper plane rises over the ink. Wordmark, a hairline, the descriptor, 'One platform.'
 
-**S07 People, time, leave, documents**
-- VO: It starts with people. One record for each person, from the day
-  they join. Their hours. Their leave. Their documents and letters. The
-  same fact is never typed twice.
-- Screen: People workspace (list and record); tabs Pay, Time, Documents
-  slide in.
+Voice:
 
-**S08 Payroll and the salary file**
-- VO: Payroll reads that record, not a copy. It builds the salary file
-  and checks it before it leaves. Nine hundred eight thousand, four
-  hundred and thirty dirhams, to a hundred and forty-six people.
-  Twenty-five thousand, three hundred held back for two people with no
-  valid payment account. Held, and shown.
-- Screen: pay-run spine; the sign-off panel; 933,730.94 minus 25,300.00
-  resolves to 908,430.94; "Fix 2 payment accounts".
+> MubinFlow.
+> HR, payroll and finance for companies in the UAE.
+> One platform.
 
-**S09 Settlements, expenses, ledger**
-- VO: When someone leaves, gratuity and the final settlement come from
-  the same record. Expenses and supplier bills follow the same path. And
-  when the run is signed off, it posts to the company's own ledger.
-  From attendance to ledger, one system.
-- Screen: a vertical chain, rule by rule: Attendance, Leave, Payroll,
-  Settlement, Payables, Ledger; a journal sheet writes its lines.
+### S06 (44.4 s, 16.5 s)
 
-**S10 The map**
-- VO: People. Time and attendance. Leave. Payroll. Settlements. Expenses.
-  Ledger. Reports. Hiring. Documents. Governance. One record under all
-  of it.
-- Screen: kinetic type list, eleven lines, each lit in turn as it is
-  spoken.
+Screen: Home: the figure rolls up under a close camera that pulls back to the pay-run spine and KPI strip, then pushes to 'Review and sign off'.
+
+Voice:
+
+> This is October.
+> Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty dir-hams, ninety-four fils.
+> It is waiting for one thing. A decision.
+
+### S07 (60.9 s, 13.5 s)
+
+Screen: People workspace: list, record, tabs Time then Documents.
+
+Voice:
+
+> It starts with people.
+> One record for each person, from the day they join.
+> Their hours. Their leave. Their documents and letters.
+> All kept in one place.
+
+### S08 (74.4 s, 25.5 s)
+
+Screen: Pay-run sign-off: the in-the-file figure rolls to 908,430.94; the held row is highlighted and the two Fix rows (14,500.00 and 10,800.00) appear.
+
+Voice:
+
+> Payroll starts from that record.
+> It builds the salary file and checks it before anyone sends it.
+> Nine hundred and eight thousand, four hundred and thirty dirhams, ninety-four fils, to a hundred and forty-six people.
+> Twenty-five thousand, three hundred held back, for two people with no valid payment account.
+> Held, and shown.
+
+### S09 (99.9 s, 19.7 s)
+
+Screen: A six-node chain, Attendance to Ledger, lights as spoken; a sample payroll posting (938,680.94 = 933,730.94 + 4,950.00).
+
+Voice:
+
+> When someone leaves, gratuity and the final settlement come from the same record.
+> Expenses and supplier bills follow the same path.
+> And when a run is signed off, it posts to the company's own ledger.
+> From attendance to ledger, one system.
+
+### S10 (119.6 s, 14.8 s)
+
+Screen: Ink. Eleven module names light in turn; 'One record underneath all of it.'
+
+Voice:
+
+> People. Time and attendance. Leave. Payroll.
+> Settlements. Expenses. Ledger. Reports.
+> Hiring. Documents. Governance.
+> One record underneath all of it.
+
 
 ## Act III. The proof
 
-**S11 Why this number**
-- VO: Every figure can be questioned. Open one, and it shows the rule,
-  the inputs, and how well each rule is sourced. Why this number. Not a
-  promise. An answer.
-- Screen: the hero figure opens a drawer: rule, inputs, source status
-  words (Official, Secondary, Convention, Unsourced).
+### S11 (134.4 s, 11.1 s)
 
-**S12 What was not computed**
-- VO: Every payslip also says, plainly, what was not calculated. A system
-  that lists its limits is a system you can plan around.
-- Screen: payslip sheet; the "Not computed" block highlights line by line.
+Screen: Home dims; the Why this number drawer lists the six changes from September's 926,410.18 to 933,730.94 and the file; then the four source statuses.
 
-**S13 Sign-off and the audit trail**
-- VO: Nobody signs off alone. One person signs. A different person
-  releases. No one does both. Every step lands in an audit trail that is
-  chained, so if one line is changed, the check says so.
-- Screen: two names, two ticks; a chain of hashed rows; one row altered
-  and the verify line turns to a word: "Chain broken at entry 4,812".
-  (Fictional entry number.)
+Voice:
 
-**S14 Hide amounts**
-- VO: One switch hides every amount. On screen. In exports. On the PDF.
-- Screen: the toggle; every figure on Home, then the payslip PDF, turns
-  to a fixed-width mask.
+> Any figure can be questioned.
+> Open it, and it shows the rule, the inputs, and how well each rule is sourced.
+> Why this number.
 
-**S15 Everywhere**
-- VO: In Arabic and English. On a desktop, and on your phone. Ask in
-  plain words, and it answers from your own records, with the source
-  shown.
-- Screen: Home flips to right-to-left Arabic; a phone-width frame; the
-  command surface with "overtime in october" and its answer.
+### S12 (145.5 s, 10.7 s)
+
+Screen: Payslip sheet; the camera travels to 'Not computed on this payslip' and each line highlights.
+
+Voice:
+
+> Every payslip also says, plainly, what was not calculated.
+> A system that lists its limits is one you can plan around.
+
+### S13 (156.1 s, 15.4 s)
+
+Screen: Two named people (signs off, releases); a chained audit table; one entry edited; the check line reads 'Chain broken at entry 11: its fingerprint no longer matches'.
+
+Voice:
+
+> In a pay run, nobody signs off alone.
+> One person signs. A different person releases.
+> Every step lands in an audit trail that is chained, so if a line is changed, the check says so.
+
+### S14 (171.5 s, 7.8 s)
+
+Screen: The Hide amounts switch flips; the screen, an export grid and the payslip PDF all mask their figures.
+
+Voice:
+
+> One switch hides every amount.
+> On screen. In exports. On the PDF.
+
+### S15 (179.3 s, 12.3 s)
+
+Screen: Arabic Home (strings from the product's right-to-left page), the phone Home, then the command surface answering 'overtime in october' from records.
+
+Voice:
+
+> In Arabic and English.
+> On a desktop, and on your phone.
+> Ask in plain words, and it answers from your own records, with the source shown.
+
 
 ## Close
 
-**S16 Close**
-- VO: MubinFlow. Every figure, explained. Every decision, signed. Every
-  month, closed.
-- Screen: three lines set in sequence; held; fade.
+### S16 (191.6 s, 8.2 s)
 
-**S17 End card** (no voice, about 5 s)
-- Screen: MubinFlow wordmark only, centred, on paper. Small footer:
-  "All people and figures in this film are fictional."
+Screen: Ink. 'Figures you can question, and a trail you can check.'
 
-## Claim check (self-review before the advisor)
+Voice:
+
+> MubinFlow.
+> Figures you can question, and a trail you can check.
+
+### S17 (199.8 s, 5.0 s)
+
+Screen: Paper. MubinFlow wordmark only. No voice.
+
+Voice: none.
+
+
+## Claim check
 
 | Statement | Basis |
 |---|---|
-| Net 933,730.94, file 908,430.94, 25,300.00 held, 148 people, 146 in file | Home and pay-run screens of concept D; LEDGER headline numbers |
-| "builds the salary file and checks it" | wps package: SIF generate and validate (inventory 8.01, 8.03) |
-| "posts to the company's own ledger when signed off" | payroll journal on approval (inventory 20.06) |
-| "gratuity and the final settlement" | engine gratuity and settlement (7.12, 7.13) |
-| "Why this number ... how well each rule is sourced" | explain trace with official, secondary, convention, unsourced (24.01) |
-| "lists what was not calculated on every payslip" | not-computed.ts (24.02) |
-| "One person signs, a different person releases" | pay-run chain, no repeat signer (24.03) |
-| "audit trail that is chained" | hash-chained, verify (21.05, 24.08) |
-| "Hide amounts ... exports ... PDF" | 21.13, 24.06 |
-| "Arabic and English" | Arabic is a visible top-bar option; a leak sweep is still open, so the film says "in Arabic and English", never "fully" |
-| "on your phone" | phone layout of the web product; no native app is claimed |
-| "answers from your own records" | rule-based finder (22.02, 22.03); not described as AI |
+| 933,730.94 net, 908,430.94 in the file, 25,300.00 held, 148 and 146 people | Home and pay-run screens of concept D; LEDGER headline numbers |
+| Salary file built and checked before anyone sends it | wps package SIF generate and validate (inventory 8.01, 8.03); nothing is sent to a bank (8.05, 8.06) |
+| Gratuity and final settlement from the same record | engine gratuity and settlement (7.12, 7.13) |
+| Posts to the company's ledger when a run is signed off | payroll journal on approval (20.06); the entry is labelled "sample entry" |
+| Why this number: rule, inputs, source status | explain trace (24.01) |
+| Every payslip lists what was not calculated | not-computed.ts (24.02); wording shortened from the engine's list |
+| One person signs, a different person releases | pay-run chain, no repeat signer (24.03) |
+| Audit trail chained, a changed line is detected | hash-chained, verify (21.05, 24.08); message text from reports/screens/Audit.tsx; entry 11 is the demo's own tamper point |
+| Hide amounts: screen, exports, PDF | 21.13, 24.06 |
+| Arabic and English; phone | Arabic is a visible option and the Arabic sweep is still open, so the film never says "fully"; phone means the phone layout of the web product |
+| Answers from your own records, source shown | rule-based finder (22.02, 22.03); concept D's own footer text |
