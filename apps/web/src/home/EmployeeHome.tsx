@@ -4,7 +4,6 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { annualNow, personFor, requestRows } from "../demo/time-off";
 import {
-  formatDayMonth,
   formatLongDay,
   formatMonthName,
 } from "../i18n/format";
@@ -46,8 +45,7 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
         </p>
         <h1 className={s.sentence}>
           {slip?.held != null ? t("home.selfHeld", { month })
-            : t("home.selfPay", { month,
-              date: formatDayMonth(cal.payday, lang) })}
+            : t("home.selfPay", { month })}
         </h1>
       </header>
       {p.above}
@@ -57,7 +55,7 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
           <h2 id="self-net" className={s.label}>{t("home.selfNet")}</h2>
           {slip !== null && <Money value={slip.netFils} size="hero" />}
           <p className={s.meta}>
-            {t("home.arrives", { date: formatDayMonth(cal.payday, lang) })}
+            {t("home.arrives", { month })}
           </p>
           <a className={`${b.btn} ${b.primary}`}
             href={hrefOf("people", me, "payslip")}>
