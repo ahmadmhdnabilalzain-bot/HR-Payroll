@@ -51,13 +51,13 @@ export function GovLetters() {
   const { lang } = useLocale();
   if (state.role === "gm") {
     return (
-      <>
+      <div className={s.frame}>
         <PageHead title="Government letters"
           lede="Notices and queries from authorities, answered by HR." />
         <p className={s.line}>HR is handling:{" "}
           <strong>{hrHandling(data, state)}</strong></p>
         <PageFoot />
-      </>
+      </div>
     );
   }
   const rows = governmentLetters(data, state);

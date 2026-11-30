@@ -180,11 +180,11 @@ function GmLine() {
   const { data, state } = useDemo();
   const n = hrHandling(data, state);
   return (
-    <>
+    <div className={s.frame}>
       <PageHead title="Documents expiring"
         lede="HR renews visas, labour cards, IDs and cover." />
       <p className={s.line}>HR is handling: <strong>{n}</strong></p>
       <PageFoot />
-    </>
+    </div>
   );
 }

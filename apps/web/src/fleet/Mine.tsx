@@ -25,7 +25,7 @@ export function Mine() {
   const charges = visibleCharges(data, state, w).filter((c) =>
     c.driverId === me);
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title="My car and fines"
         lede={car === null ? "You do not hold a company car now."
           : "Your company car, its handover and the fines and charges " +

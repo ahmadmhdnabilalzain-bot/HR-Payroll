@@ -108,3 +108,10 @@
   display: grid;
   gap: var(--space-2);
 }
+
+/* The one-line view the General manager gets: the shared page frame. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}

@@ -34,7 +34,7 @@ export function ItReport() {
   const avg = (n: number | null): string => n === null ? "none yet"
     : `${n.toFixed(1)} days`;
   return (
-    <div className={s.page}>
+    <div className={`${s.page} ${s.frame}`}>
       <PageHead title="IT requests report"
         back={{ label: "IT requests", href: hrefOf("it") }}
         lede={"By type and status, how long delivery takes against its " +
