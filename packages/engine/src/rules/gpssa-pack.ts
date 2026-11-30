@@ -53,9 +53,9 @@ const SHARED: Record<string, RuleParam> = {
   // DL57 10(2): "on the basis of the Insured's salary in the month of
   // January ... the month in which he joined".
   gpssaFixingRule: param("january-or-joining-month", o, "DL57_ART10"),
-  // DL57 5(2) says only "the wage determined by the employment
-  // contract": basic or basic plus allowances is not settled.
-  gpssaContributionSalaryBase: UNSOURCED,
+  // DL57 5(2): "the wage determined by the employment contract". The
+  // authority's FAQ reads it as basic plus regular allowances.
+  gpssaContributionSalaryBase: param("wage", o, "GPSSA_FAQ_BASE"),
   // No text read gives a rule for GCC nationals working in the UAE.
   gpssaGccNationalContribution: UNSOURCED,
   gpssaRoundingMode: param("HALF_UP", "convention", "ENGINE_CONVENTION"),

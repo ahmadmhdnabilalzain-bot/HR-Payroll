@@ -41,9 +41,6 @@
     "deductions": [],
     "loans": []
   },
-  "overrides": {
-    "gpssaContributionSalaryBase": "wage"
-  },
   "expected": {
     "gross": "1500000",
     "totalDeductions": "165000",
@@ -55,5 +52,5 @@
     "DL57_ART5",
     "DL57_ART10"
   ],
-  "status": "unsourced"
+  "status": "convention"
 }
