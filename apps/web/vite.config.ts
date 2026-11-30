@@ -10,8 +10,28 @@ import { defineConfig } from "vite";
  */
 const PURE_PACKAGES = /[\\/]packages[\\/](engine|wps|contract)[\\/]/;
 
+/**
+ * src/payrun/serverResult.ts reads the server's pay-run maths straight
+ * from packages/api. That file imports @payroll packages, but a lean
+ * install (pnpm --filter "@payroll/web...") puts them in the web app's
+ * node_modules only, so they are resolved from here.
+ */
+const fromWeb = {
+  name: "payroll-from-web",
+  enforce: "pre" as const,
+  async resolveId(
+    this: { resolve: (...a: unknown[]) => Promise<unknown> },
+    id: string, importer: string | undefined, opts: object) {
+    if (!id.startsWith("@payroll/") || !importer) return null;
+    if (!/[\\/]packages[\\/]api[\\/]/.test(importer)) return null;
+    return this.resolve(id, fileURLToPath(
+      new URL("./src/main.tsx", import.meta.url)),
+    { ...opts, skipSelf: true });
+  },
+};
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [fromWeb, react()],
   resolve: {
     /* The Arabic PDF fonts (src/pdf/engine/arabic/fontData.ts). */
     alias: [
