@@ -472,25 +472,22 @@ Sources: `2026-11-30-keka-api-and-reviews.md` (Firecrawl agent runs on the API r
 | 23.6 | The G2 page lists Arabic among supported languages (29 Middle East reviews). The Android app listing names English, Telugu, Tamil, Hindi, Kannada and Japanese. Keka UAE pages name no Arabic or right-to-left output. | G2; Google Play | n/a |
 | 23.7 | Ratings snapshots: G2 4.4 (2,533 reviews), Capterra 4.4 (93), Software Advice 4.4 (162), TrustRadius 7.1 of 10 (37). Repeated complaints: limited customisation, reporting limits, lag, support response, mobile bugs. No independent UAE customer review found. | review sites | n/a |
 | 23.8 | Review sites quote from $20 per user per month; a UAE listicle quotes $199 per month for 50 employees. They conflict and neither is a Keka pricing page. Not used anywhere in the sales sheet. | G2, Capterra, GetApp; section 19 | n/a |
+| 23.9 | Importing past leave balances through initial leave adjustments exists (help article 399467175582). A payroll-history import was not found. | help article | Global |
 
-### 23.9 Re-check of the "Keka: Not documented" cells in the sales sheet (compare_rows.py)
+### 23.10 Re-check of the "Keka: Not documented" cells in the sales sheet (compare_rows.py, final state of 30 Nov)
 
-| Sheet row | Old Keka cell | Finding after folding this evidence | Result in the sheet |
+| Sheet row (old or current) | Old Keka cell | Finding after folding this evidence | Result in the sheet |
 |---|---|---|---|
-| Step-up check on sensitive screens | no MFA stated | Wrong: the two-factor article 23.1 exists. | Row removed (Bayzat documents MFA and re-authentication too) |
-| Arabic output | no Arabic output stated | G2 lists Arabic as supported; the mobile app lists none; UAE pages name none. | Not documented, worded exactly that way, low in the table |
-| Reconciliation | partial, reports | Payroll "reconciliation reports" and ride-expense reconciliation only; bank statement matching not found. | Not documented for bank statements; the nearby items named |
-| Short day flag | AI flags | Early-leaving penalisation (23.3) matches in kind. | Row removed |
-| Absence rules | per-group rules | Attendance rules, regularisation and penalisation are documented. | Row removed |
-| Warnings | not documented | Penalisation policies deduct pay; written cautions not found. | Not documented, penalisation named |
-| Regulated roles | course renewals | Compliance course library only; a licence register not found. | Not documented, course renewals named |
-| DEWS (they-have section) | Bayzat blog only | Keka also documents DEWS (23.2). | Both named |
-| Gratuity rows | settlement, routes, liability | Gratuity, 365 days, 5/6-day weeks documented. | Removed, except the signed settlement document |
-| Air tickets, annual-leave advance | partly listed | Documented by Keka (23.2). | Stay in the they-have section |
+| Step-up check on sensitive screens (old lead 4) | no MFA stated | Wrong: the two-factor article 23.1 exists. | Row removed (Bayzat also documents MFA and re-authentication) |
+| Arabic reports and figure explanations (old lead 9, now a low table row) | no Arabic output stated | G2 lists Arabic as supported; the mobile app lists none; UAE pages name none. | Not documented, worded exactly that way, row 28 |
+| Bank statement matching | partial, reports | Payroll "reconciliation reports" and ride-expense reconciliation exist; the gap table lists Keka for BP-05. | Row removed |
+| Short-day flag; no-show flag | AI flags; attendance rules | Early-leaving penalisation, regularisation and attendance rules are documented (23.3). | Rows removed |
+| Warnings suggested from attendance | not documented | Penalisation policies deduct pay; written cautions not found. | Kept, Keka cell names penalisation (row 17) |
+| Licence register for regulated roles | course renewals | Compliance course library with renewals; the gap table LD-02 lists Keka. | Row removed |
+| Structure sandbox | scenario planning on payroll cost | The gap table CH-15 lists Keka for a restructure sandbox with cost impact. | Row removed |
+| Gratuity rows (settlement by route, days served, liability) | not documented or partial | Gratuity, 365 days, 5/6-day weeks and tracked liability are documented (23.2). | Removed, except the leaver signing the settlement (row 15) |
+| DEWS, air tickets, annual-leave advance, duty resumption | listed partly | Documented (23.2). | They-have section, each as its own row |
 | Sick-leave pay | not in sheet | Documented (23.2); ours exists (LV-04). | No row |
-| Duty resumption | not in sheet | Documented (23.2); no match in our code. | Added to the they-have section |
-| Overtime approval chain | not in sheet | Documented (23.3); ours exists (TA-09). | No row |
-| Expense approval chains | partial | Category-level approval chain documented (23.3). | Expense row narrowed to VAT and tax-number checks, which neither documents |
-| Helpdesk | not in sheet | Documented (23.3); ours exists (AD-01). | No row |
-| API | not in sheet | A paid add-on, no webhooks found (23.5). | Noted in the integrations row |
-| Prices | $199 per 50 employees | Conflicts with $20 per user (23.8). | Removed from the sheet |
+| Overtime approval chain, expense approval chains, helpdesk | not in sheet | Documented (23.3); ours exists. | No row (dropped list in evidence-map.md) |
+| API | not in sheet | A paid add-on, 98 requests, no webhooks found (23.5). | Noted in the integrations row |
+| Prices | $199 per 50 employees | Conflicts with $20 per user (23.8). | Removed from the sheet; the price question answers "This sheet does not compare prices." |

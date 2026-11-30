@@ -1,26 +1,27 @@
 """Build docs/marketing/src/page.html (MubinFlow against Bayzat and Keka) and the evidence map from compare_rows.py.
 
 Run from the repository root:  python3 docs/marketing/src/build_compare.py
-Stops if any code path named for a row is missing. A row with no screen path is a ledger or build-list item and is printed
-as "Available at handover" (it must be flagged handover=True in compare_rows.py). Writes evidence-map.md beside this file.
+Stops if any code path named for a row is missing. A row with no screen path must be flagged handover=True in compare_rows.py
+and is printed as "Available at handover" (never as built or shown). Writes evidence-map.md beside this file.
 """
 import html
 import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare_rows as R  # noqa: E402
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.getcwd()
 H = html.escape
 RETRIEVED = "30 November 2026"
-PAGE2_GROUPS = int(os.environ.get("SPLIT", "5"))  # groups on page 2; the rest go on page 3
+PAGE2_GROUPS = int(os.environ.get("SPLIT", "4"))   # table groups on page 2; the rest go on page 3
+BEHIND_ON_P3 = int(os.environ.get("BSPLIT", "11"))  # they-have rows that start on page 3; the rest go on page 4
 PAGES = 4
 
-LABEL = {"ND": "Not documented", "P": "Partial"}
+LABEL = {"ND": "not documented", "P": "partial"}
 CLS = {"ND": "nd", "P": "pa"}
 
 # Server or engine tests chosen by hand per row (internal evidence only; not printed on the sheet).
@@ -28,7 +29,6 @@ TESTS = {
     "why": ["packages/engine/tests/explain.test.ts"],
     "notcomp": ["packages/engine/tests/payroll-payslip.test.ts"],
     "wps": ["packages/api/tests/wps-route.test.ts", "packages/engine/tests/deadlines.test.ts"],
-    "audit": ["packages/api/tests/audit.test.ts"],
     "ledger": ["packages/api/tests/pay-journal.test.ts", "packages/api/tests/ledger-control.test.ts"],
     "cfg": ["packages/api/tests/tenant-config-routes.test.ts", "packages/tenant/tests/tenant.test.ts"],
     "close": ["packages/api/tests/month-end-routes.test.ts", "packages/api/tests/ledger-control.test.ts"],
@@ -48,16 +48,17 @@ def check(rows):
     for r in rows:
         r["tested"] = TESTS.get(r["key"], [])
         r.setdefault("handover", False)
-        paths = r["code"] + r["api"] + r["tested"]
-        for p in paths:
+        for p in r["code"] + r["api"] + r["tested"]:
             if not os.path.exists(os.path.join(ROOT, p)):
                 bad.append((r["key"], p))
         if not r["code"] and not r["handover"]:
             bad.append((r["key"], "no screen path and not flagged handover"))
         if r["code"] and r["handover"]:
             bad.append((r["key"], "has a screen path but is flagged handover"))
+        if "thing" not in r:
+            bad.append((r["key"], "no thing label"))
     for r in R.LEAD:
-        if r.get("handover"):
+        if r["handover"]:
             bad.append((r["key"], "handover row in the lead ten"))
         if len(r["head"].split()) > 8:
             bad.append((r["key"], "headline over eight words"))
@@ -67,20 +68,21 @@ def check(rows):
 
 
 def gap_conflicts(rows):
-    """Rows whose gap-table id lists Bayzat (BZ) or Keka (KK) while our cell says Not documented."""
+    """Rows whose gap-table id lists Bayzat (BZ) or Keka (KK) while our cell says Not documented. Each must be in GAP_ALLOW with a reason."""
     vend = {}
     for line in open(os.path.join(ROOT, "docs/verification/2026-11-29-feature-gap-table.md"), encoding="utf-8"):
         c = [x.strip() for x in line.split("|")]
         if len(c) > 5 and re.match(r"^[A-Z]{2}-\d\d$", c[1]):
             vend[c[1]] = c[3].split()
-    out = []
+    found, unexplained = [], []
     for r in rows:
         v = vend.get(r["ev"]["gap"], [])
-        if "BZ" in v and r["b"][0] == "ND":
-            out.append((r["key"], r["ev"]["gap"], "Bayzat"))
-        if "KK" in v and r["k"][0] == "ND":
-            out.append((r["key"], r["ev"]["gap"], "Keka"))
-    return out
+        for code, name, side in (("BZ", "Bayzat", "b"), ("KK", "Keka", "k")):
+            if code in v and r[side][0] == "ND":
+                found.append((r["key"], r["ev"]["gap"], name))
+                if (r["key"], name) not in R.GAP_ALLOW:
+                    unexplained.append((r["key"], r["ev"]["gap"], name))
+    return found, unexplained
 
 
 SRC_NO = {old: i + 1 for i, (old, _) in enumerate(R.SOURCES)}
@@ -90,17 +92,21 @@ def refs(ids):
     return ",".join(str(SRC_NO[i]) for i in sorted(set(ids), key=lambda x: SRC_NO[x]))
 
 
-def vend(v):
+def renumber(text):
+    return re.sub(r"\[\[(\d+)\]\]", lambda m: f"[{SRC_NO[int(m.group(1))]}]", text)
+
+
+def vend(v, thing):
     st, note, srcs = v
     n = f"<span class=\"nt\">{H(note)}<sup class=\"sr\">{refs(srcs)}</sup></span>"
-    return f"<span class=\"stt {CLS[st]}\"><i class=\"mk {CLS[st]}\"></i>{LABEL[st]}</span>{n}"
+    return f"<span class=\"stt {CLS[st]}\"><i class=\"mk {CLS[st]}\"></i>{H(thing)}: {LABEL[st]}</span>{n}"
 
 
 def card(i, r):
     return (f"<div class=\"lead\"><div class=\"ln\">{i}</div><div class=\"lb\">"
-            f"<h2>{H(r['head'])}</h2><p class=\"ll\">{H(r['line'])}</p>"
-            f"<div class=\"vs\"><div><span class=\"vn\">Bayzat</span>{vend(r['b'])}</div>"
-            f"<div><span class=\"vn\">Keka</span>{vend(r['k'])}</div></div></div></div>")
+            f"<h3 class=\"ch\">{H(r['head'])}</h3><p class=\"ll\">{H(r['line'])}</p>"
+            f"<div class=\"vs\"><div><span class=\"vn\">Bayzat</span>{vend(r['b'], r['thing'])}</div>"
+            f"<div><span class=\"vn\">Keka</span>{vend(r['k'], r['thing'])}</div></div></div></div>")
 
 
 def table(groups, start):
@@ -113,82 +119,89 @@ def table(groups, start):
             n += 1
             tag = "<span class=\"ho\">Available at handover</span>" if r["handover"] else ""
             out.append(f"<tr><td><span class=\"rn\">{n}</span><b>{H(r['name'])}</b><span class=\"wy\">{tag}{H(r['why'])}</span></td>"
-                       f"<td>{vend(r['b'])}</td><td>{vend(r['k'])}</td></tr>")
+                       f"<td>{vend(r['b'], r['thing'])}</td><td>{vend(r['k'], r['thing'])}</td></tr>")
     out.append("</tbody></table>")
     return "".join(out), n
 
 
-def behind_table():
+def behind_table(rows):
+    if not rows:
+        return ""
     out = ["<table class=\"bh\"><colgroup><col class=\"d1\"><col class=\"d2\"><col class=\"d3\"></colgroup>",
            "<thead><tr><th>They have, MubinFlow does not</th><th>MubinFlow today</th><th>What to say</th></tr></thead><tbody>"]
-    for r in R.BEHIND:
+    for r in rows:
         out.append(f"<tr><td><b>{H(r['what'])}</b><span class=\"wy\">{H(r['who'])}<sup class=\"sr\">{refs(r['src'])}</sup></span></td>"
                    f"<td>{H(r['ours'])}</td><td>{H(r['say'])}</td></tr>")
     out.append("</tbody></table>")
     return "".join(out)
 
 
-def evidence_map(rows, counts):
+def evidence_map(rows, counts, found):
     lines = ["# Evidence map for MubinFlow-vs-Bayzat-Keka.pdf (rebuilt 30 Nov 2026)", "",
              "Rebuild: `bash docs/marketing/src/make-compare.sh`. Rows, vendor cells, source numbers and code paths are in `compare_rows.py`;",
              "`build_compare.py` stops if a named path is missing and writes this file.", "",
-             "Rule applied: only differences. A row stays if the specific thing is not documented by the vendor named (cell says what the vendor does document nearby) or only a narrow part is (Partial, named). If both vendors document the same thing as we do, the row is dropped.", "",
-             "Vendor evidence: `docs/research/2026-11-30-bayzat-feature-inventory.md` (bz = row number) and `docs/research/2026-11-30-keka-feature-inventory.md` (kk = row, S-id or 23.x for the help-centre, API and review findings added 30 Nov), with `2026-11-30-keka-api-and-reviews.md` and the help-centre raw file.",
+             "Rule applied: only differences. A row stays if the specific thing named is not documented by the vendor (the cell says what the vendor does document nearby), or only a genuine subset is (Partial, named). Rows where both vendors document the same thing as we do are dropped (list below).",
+             "Status words: Not documented = nothing found in the public pages read for that specific thing; Partial = the vendor documents a subset of it, named in the cell. Neither means the vendor lacks the feature.", "",
+             "Vendor evidence: `docs/research/2026-11-30-bayzat-feature-inventory.md` (bz = row number; about 230 distinct features) and `docs/research/2026-11-30-keka-feature-inventory.md` (kk = row, S-id or 23.x for the help-centre, API and review findings added 30 Nov; about 200 distinct features), with `2026-11-30-keka-api-and-reviews.md` and the help-centre raw file. Those feature counts are deliberately not on the sheet.",
              "Our evidence: code paths below (code is the truth); `gap` = row id in `docs/verification/2026-11-29-feature-gap-table.md`.",
-             "Statuses mean documented or not in public material, never absence. Both inventories are partial reads (tool extraction of public pages; help-centre bodies and the logged-in products not read).",
+             "Both inventories are partial reads (tool extraction of public pages; help-centre article bodies and the logged-in products not read).",
              "No competitor price appears on the sheet (public figures conflict).", "",
-             f"Counts: {counts['total']} rows where MubinFlow differs in our favour = {counts['demo']} shown in the product demonstration + {counts['handover']} available at handover (ledger or build list, no screen yet: `held-until-built.md`); {counts['behind']} rows where they are ahead.", "",
+             f"Counts: {counts['total']} rows where MubinFlow differs in our favour = {counts['demo']} shown in the product demonstration + {counts['handover']} available at handover; {counts['behind']} rows where they are ahead. Their rows are whole modules or single features; ours are single mechanisms, so the counts are not a score.", "",
              "| # | Row | Our status | Bayzat | Keka | Inventory refs | Gap row | Screen paths | Server or engine paths | Tests found |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         lines.append("| {} | {} | {} | {} {} | {} {} | bz {}; kk {} | {} | {} | {} | {} |".format(
-            i, r["feature"][:80].replace("|", "/"), "Available at handover" if r["handover"] else "Shown in demonstration",
+            i, r["feature"][:80].replace("|", "/"), "Available at handover (LEDGER 24w)" if r["handover"] else "Shown in demonstration",
             r["b"][0], r["b"][1].replace("|", "/"), r["k"][0], r["k"][1].replace("|", "/"),
             r["ev"]["bz"], r["ev"]["kk"], r["ev"]["gap"], ", ".join(r["code"]) or "none (no screen)", ", ".join(r["api"]) or "none",
             ", ".join(r["tested"]) or "none"))
-    lines += ["", "## Where they are ahead (second table on page 4)", "",
+    lines += ["", "## Gap-table conflicts (vendor listed there while our cell says Not documented) and why each cell stands", ""]
+    for key, gid, vendor in found:
+        lines.append(f"- {key} / {gid} / {vendor}: {R.GAP_ALLOW[(key, vendor)]}")
+    lines += ["", "## Rows considered and dropped (the drop test: both vendors document something nearby that matches ours in kind, or the evidence is thin)", ""]
+    for what, why in R.DROPPED:
+        lines.append(f"- {what}: {why}")
+    lines += ["", "## Where they are ahead (pages 3 and 4)", "",
               "Drawn from the two inventories and our status in `docs/verification/2026-11-29-feature-gap-table.md`. UAE-national pension is shown as Not computed on the screen and in the payslip's not-computed list; no GPSSA figure is claimed.", ""]
     for r in R.BEHIND:
         lines.append(f"- {r['what']}: {r['who']} Ours: {r['ours']}")
     open(os.path.join(SRC, "evidence-map.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
-def cover(counts, n_part):
-    t = counts["total"] + counts["behind"]
-    pct = lambda n: f"{n / t * 100:.2f}%"
+def cover(counts):
     return (f"<div class=\"cov\"><div class=\"bar\">"
             f"<div class=\"seg a\" style=\"flex:{counts['demo']}\"><b>{counts['demo']}</b></div>"
             f"<div class=\"seg h\" style=\"flex:{counts['handover']}\"><b>{counts['handover']}</b></div>"
             f"<div class=\"seg t\" style=\"flex:{counts['behind']}\"><b>{counts['behind']}</b></div></div>"
             f"<div class=\"key\"><span><i class=\"sw a\"></i><b>{counts['demo']}</b> we have, they do not, shown in the demonstration</span>"
             f"<span><i class=\"sw h\"></i><b>{counts['handover']}</b> we have, they do not, available at handover</span>"
-            f"<span><i class=\"sw t\"></i><b>{counts['behind']}</b> they have, we do not (page 4)</span></div>"
-            f"<p class=\"split\">Of the {counts['total']} rows where we lead, {counts['total'] - n_part} name a specific thing neither vendor documents "
-            f"and {n_part} name a narrow part that one vendor does document.</p></div>")
+            f"<span><i class=\"sw t\"></i><b>{counts['behind']}</b> they have, we do not</span></div>"
+            f"<p class=\"split\">Their rows are whole features or modules; ours are single mechanisms. The counts are not a score.</p></div>")
 
 
 def main():
     rows = all_rows()
     check(rows)
-    gc = gap_conflicts(rows)
-    if gc:
-        print("GAP-TABLE LISTS A VENDOR WHILE CELL SAYS Not documented:", gc)
+    found, unexplained = gap_conflicts(rows)
+    if unexplained:
+        print("UNEXPLAINED GAP-TABLE CONFLICTS:", unexplained)
+        sys.exit(1)
     total = len(rows)
     n_ho = sum(1 for r in rows if r["handover"])
     counts = dict(total=total, demo=total - n_ho, handover=n_ho, behind=len(R.BEHIND))
-    n_part = sum(1 for r in rows if "P" in (r["b"][0], r["k"][0]))
     cards = "".join(card(i + 1, r) for i, r in enumerate(R.LEAD))
     g = R.TABLE
     t2, n2 = table(g[:PAGE2_GROUPS], len(R.LEAD))
     t3, n3 = table(g[PAGE2_GROUPS:], n2)
     assert n3 == total, (n3, total)
+    b3 = behind_table(R.BEHIND[:BEHIND_ON_P3])
+    b4 = behind_table(R.BEHIND[BEHIND_ON_P3:])
     srcs = "".join(f"<li><b>{SRC_NO[k]}</b> {H(t)}</li>" for k, t in R.SOURCES)
-    says = "".join(f"<div><b>&ldquo;{H(a)}&rdquo;</b> {H(b)}</div>" for a, b in R.SAYS)
+    says = "".join(f"<div><b>&ldquo;{H(a)}&rdquo;</b> {H(renumber(b))}</div>" for a, b in R.SAYS)
     foot = lambda i: f"<div class=\"foot\"><span>Based on public material retrieved {RETRIEVED}. Vendor pages were read by tool and are partial. Confirm in the demonstration.</span><span>{i} of {PAGES}</span></div>"
     top = lambda t: f"<div class=\"top\"><img src=\"wordmark-ink.svg\" alt=\"MubinFlow\"><span>{t}</span></div>"
-    legend = ("<p class=\"legend\"><span class=\"lg\"><i class=\"mk nd\"></i><b>Not documented</b> nothing found in the pages we read (not a claim that it is absent).</span>"
-              "<span class=\"lg\"><i class=\"mk pa\"></i><b>Partial</b> a narrow part is documented, named in the cell.</span>"
-              "<span class=\"lg\"><span class=\"ho\">Available at handover</span> on our build list.</span>"
+    legend = ("<p class=\"legend\"><span class=\"lg\"><i class=\"mk nd\"></i><b>Not documented</b> nothing found in the pages we read for that thing (not a claim that it is absent).</span>"
+              "<span class=\"lg\"><i class=\"mk pa\"></i><b>Partial</b> the vendor documents a subset, named in the cell.</span>"
               "<span class=\"lg full\">Everything else is shown in the product demonstration on sample data; no client is live yet.</span></p>")
     doc = f"""<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><title>MubinFlow compared with Bayzat and Keka</title>
@@ -198,9 +211,9 @@ def main():
   {top(f"Sales sheet &middot; public material, {RETRIEVED}")}
   <h1>Where MubinFlow differs from Bayzat and Keka</h1>
   <p class="lede">Only the differences, in both directions. What all three do is left out.</p>
-  {cover(counts, n_part)}
+  {cover(counts)}
   {legend}
-  <h3>Lead with these ten</h3>
+  <h2 class="sec">Lead with these ten</h2>
   <div class="leads">{cards}</div>
   {foot(1)}
 </section>
@@ -214,23 +227,25 @@ def main():
 <section class="page" id="p3">
   {top(f"MubinFlow has, they do not &middot; rows {n2 + 1} to {n3}")}
   {t3}
-  <h3 class="h3b">When the client says&hellip;</h3>
+  <h2 class="sec h3b">When the client says&hellip;</h2>
   <div class="obj">{says}</div>
-  <h3 class="h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here)</h3>
-  <ul class="src">{srcs}</ul>
+  <h2 class="sec h3b">They have, we do not</h2>
+  {b3}
   {foot(3)}
 </section>
 
 <section class="page" id="p4">
-  {top("They have, we do not")}
-  {behind_table()}
-  <p class="note">Vendor pages were read through a tool that extracts each page; help-centre bodies were not read, so a vendor may document more than we saw. Our status comes from the product and its code (evidence map: docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
+  {top("They have, we do not &middot; sources")}
+  {b4}
+  <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here)</h2>
+  <ul class="src">{srcs}</ul>
+  <p class="note">Vendor pages were read through a tool that extracts each page; help-centre article bodies were not read, so a vendor may document more than we saw. Our status comes from the product and its code (evidence map: docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
   {foot(4)}
 </section>
 </body></html>"""
     open(os.path.join(SRC, "page.html"), "w", encoding="utf-8").write(doc)
-    evidence_map(rows, counts)
-    print(f"rows={total} lead={len(R.LEAD)} table={total - len(R.LEAD)} demo={counts['demo']} handover={n_ho} partial_rows={n_part} behind={counts['behind']}")
+    evidence_map(rows, counts, found)
+    print(f"rows={total} lead={len(R.LEAD)} table={total - len(R.LEAD)} demo={counts['demo']} handover={n_ho} behind={counts['behind']} gap_conflicts_explained={len(found)}")
 
 
 if __name__ == "__main__":

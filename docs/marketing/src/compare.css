@@ -88,3 +88,20 @@ table.bh td{padding:1.1mm 2.5mm 1.1mm 0}
 .wy .ho{margin:0 1.6mm 0 0;vertical-align:.05mm}
 
 #p2 td{padding-top:.75mm;padding-bottom:.75mm}
+
+/* final pass: columns, density */
+col.c1{width:72mm}col.c2{width:57mm}col.c3{width:57mm}
+.stt{font-size:8pt}
+#p3 .src,#p4 .src,.src{columns:3;column-gap:6mm;font-size:7.5pt;line-height:1.25}
+.lead{padding:1.6mm 0 1.6mm}
+.bar{height:8mm}
+table.bh .wy{margin-top:.3mm}
+
+h1{font-size:21.5pt}
+.lede{margin-bottom:2.5mm}
+#p1 .top{margin-bottom:3mm}
+.legend{margin-bottom:2.5mm}
+
+.sec{font-size:7.5pt;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--ink-3);margin:0 0 2mm}
+.sec.h3b{margin-top:4mm}
+.lead h3.ch{font-size:11.5pt;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 1mm;text-transform:none;color:var(--ink)}
