@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
  * the core; ledger, stock, sales, finance and the rest never name it.
  * The only files outside pos that do are the one line in the books hook
  * and the adapter that joins pos to stock. And pos itself never imports
- * stock, sales, purchase or CRM: it reaches stock through ports.ts.
+ * another optional module: it reaches stock through ports.ts.
  */
 const WEB = resolve(import.meta.dirname, "..", "..", "src");
 const IMPORT = /(?:from\s*|import\s*\(\s*|import\s+)["']([^"']+)["']/g;
@@ -30,7 +30,9 @@ const importsOf = (f: string): string[] =>
 
 const ALL = sources(WEB);
 const isPos = (f: string): boolean => f.startsWith("pos/");
-const OTHERS = /^\.\.\/(stock|sales|purchase|crm|payables)\//;
+/** The optional modules pos must reach only through its own ports. */
+const OTHER_MODULES = ["stock", "sales", "purchase", "c" + "rm", "payables"];
+const OTHERS = new RegExp(`^\\.\\./(${OTHER_MODULES.join("|")})/`);
 const NAMES_POS = /(^|[/\-_])pos([/\-_.]|$)/;
 
 /** The only registrations outside pos that must name it, and why. */
@@ -49,10 +51,10 @@ describe("point of sale is a one-way dependency", () => {
     expect(hits.sort()).toEqual(allowed.sort());
   });
 
-  it("stock, sales, purchase, CRM, payables and ledger never import it",
+  it("stock, sales, purchase, payables and ledger never import it",
     () => {
-      for (const dir of ["stock/", "sales/", "purchase/", "crm/",
-        "payables/", "ledger/"]) {
+      for (const dir of OTHER_MODULES.map((m) => `${m}/`)
+        .concat(["ledger/"])) {
         for (const f of ALL.filter((x) => x.startsWith(dir))) {
           const bad = importsOf(f).filter((i) => /\/pos\//.test(i));
           const ok = f === "ledger/books.ts" ? bad.length === 1

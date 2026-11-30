@@ -21,7 +21,7 @@ export const AREAS: readonly Area[] = [
     keywords: "till point of sale pos checkout cashier barcode scan " +
       "basket receipt cash card shift نقطة البيع صندوق كاشير باركود" },
   { id: "pos.overview", section: "pay", group: "pos",
-    label: { en: "Point of sale overview", ar: "نظرة عامة على نقطة البيع" },
+    label: { en: "Till overview", ar: "نظرة عامة على نقطة البيع" },
     status: "live", archetype: "custom", roles: TILL, noIt: true,
     route: at(),
     keywords: "point of sale overview today sales shift status queue " +

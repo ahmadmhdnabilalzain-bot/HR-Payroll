@@ -436,3 +436,8 @@
   margin: 0;
   font-size: var(--text-sm);
 }
+/* Touch friendly: every button and button-link is at least 44 px tall. */
+.wrap button:not([data-explain-src]),
+.wrap a[class*="btn"] {
+  min-block-size: 44px;
+}

@@ -84,6 +84,14 @@ test("pos: shift, search, barcode, discount, split payment, receipt, " +
   await disc.fill("10");
   await page.getByLabel("Reason for the discount").fill("Loyal customer");
 
+  // Touch friendly: every button of the till is at least 44 px tall.
+  const small = await page.evaluate(() => [...document.querySelectorAll(
+    "main button:not([data-explain-src])")].filter((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height < 43.5;
+  }).map((e) => (e.textContent ?? "").trim().slice(0, 30)));
+  expect(small).toEqual([]);
+
   // VAT shows its rule source in the explain drawer.
   await page.getByRole("button", { name: /VAT/ }).first().click();
   await expect(page.getByRole("dialog")).toContainText("5%");
@@ -269,6 +277,13 @@ test("pos: every page reads; hide amounts leaves no figure", async ({ page },
     if (desktop) {
       expect(texts.flatMap((x) => findMoney(x)), hash).toEqual([]);
     }
+    // No dead clicks: nothing that looks pressable lacks a control.
+    const dead = await page.evaluate(() => [...document.querySelectorAll(
+      "main *")].filter((e) => getComputedStyle(e).cursor === "pointer" &&
+      e.closest("a[href],button,summary,label,select,[role=button]," +
+        "[role=link],[data-rowlink]") === null)
+      .map((e) => e.tagName.toLowerCase()));
+    expect(dead, hash).toEqual([]);
   }
   expect(bad).toEqual([]);
 });
