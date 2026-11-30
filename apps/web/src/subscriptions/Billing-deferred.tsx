@@ -30,13 +30,23 @@ function rowExplain(r: DefRow, say: Say): Explanation {
 export function Deferred(p: { subs: Subs }) {
   const { subs } = p;
   const { say, state, today } = subs;
-  const rows = deferredRows(state, today);
+  const all = deferredRows(state, today);
   const t = tieOut(state, today);
+  // One row per contract and place; a contract fully earned is left out.
+  const groups = new Map<string, DefRow & { n: number }>();
+  for (const r of all) {
+    const k = `${r.contract.id}:${r.inBooks}`;
+    const g = groups.get(k);
+    groups.set(k, g === undefined ? { ...r, n: 1 } : { ...g, n: g.n + 1,
+      earned: g.earned + r.earned, deferred: g.deferred + r.deferred,
+      bill: { ...g.bill, net: g.bill.net + r.bill.net } });
+  }
+  const rows = [...groups.values()].filter((r) => r.deferred > 0);
   const months = monthKeys(today, 6);
-  const sum = (inBooks: boolean, k: string): number => rows
+  const sum = (inBooks: boolean, k: string): number => all
     .filter((r) => r.inBooks === inBooks)
     .reduce((a, r) => a + (r.months[k] ?? 0), 0);
-  const later = (inBooks: boolean): number => rows
+  const later = (inBooks: boolean): number => all
     .filter((r) => r.inBooks === inBooks).reduce((a, r) => a +
       Object.entries(r.months).filter(([k]) => !months.includes(k))
         .reduce((x, [, v]) => x + v, 0), 0);
@@ -66,7 +76,8 @@ export function Deferred(p: { subs: Subs }) {
             <th className={s.num}>{say("bl.deferred")}</th></tr></thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.bill.id}><td>{r.bill.id}</td>
+              <tr key={`${r.contract.id}${r.inBooks}`}>
+                <td>{say("bl.def.bills", { n: r.n })}</td>
                 <td>{r.contract.ref} {r.contract.party.name}</td>
                 <td>{say(r.inBooks ? "bl.def.kindBooks"
                   : "bl.def.kindOpening")}</td>

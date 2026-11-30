@@ -36,7 +36,7 @@ export function ContractList(p: { subs: Subs }) {
       <ul className={s.rows}>
         {rows.map((c) => {
           const st = shownState(c, today);
-          const n = nextPeriod(c);
+          const n = c.state === "cancelled" ? null : nextPeriod(c);
           return (
             <li key={c.id} className={s.row}>
               <div className={s.rowMain}>

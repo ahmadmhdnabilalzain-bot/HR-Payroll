@@ -211,6 +211,7 @@ export const EN_BILL = {
   "rn.dueTitle": "Reminders due",
   "rn.dueNone": "No term ends inside its reminder window.",
   "rn.dueLine": "{n} days left, ends {end}",
+  "bl.def.bills": "{n} bill(s)",
 } as const;
 
 export const AR_BILL: Record<keyof typeof EN_BILL, string> = {
@@ -419,4 +420,5 @@ export const AR_BILL: Record<keyof typeof EN_BILL, string> = {
   "rn.dueTitle": "تذكيرات مستحقة",
   "rn.dueNone": "لا تنتهي مدة ضمن فترة التذكير.",
   "rn.dueLine": "بقي {n} يوماً، تنتهي في {end}",
+  "bl.def.bills": "{n} من الفواتير الدورية",
 };
