@@ -2586,6 +2586,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No air ticket entitlement is set for this person.
 Nothing here
@@ -3043,7 +3044,6 @@ Experience letter
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
-Find a screen
 Fold the rail
 For a bank: your job, joining date and salary.
 For an embassy, with your passport and job.
@@ -3066,6 +3066,7 @@ Letters and requests. Your details are already filled in; you choose what it is 
 More
 MubinFlow demo: fictional data
 My air ticket
+My project hours
 New equipment
 No-objection letter
 Operations
@@ -5005,6 +5006,143 @@ Treasury process map
 ‹
 ›
 ⌘K
+## #/billing/mine
+, HR manager
+0 h billable, 0 h not billable
+29
+3
+7
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Billable to the client
+Company news
+Credit review pack
+Date
+Demo mailbox
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Find a screen
+Fold the rail
+Give recognition
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+Hours
+Inbox
+Intranet pages
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave advance
+Leave or letter?
+Lina Khoury
+Loan request
+Log hours
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Message notices
+Moza Al Kaabi
+MubinFlow demo: fictional data
+My air ticket
+My feedback requests
+My learning
+My notifications
+My project hours
+My surveys
+Nimal Perera
+Noora Al Shamsi
+October 2026
+Omar Farouk
+Open
+Operations
+Paste a request
+Pay
+Payments reconciliation support
+People
+People directory
+Person
+Policy answers
+Priya Nair
+Project
+Rafiq Hossain
+Raise a concern
+Rashid Al Falasi
+Remittance split
+Reports
+Request something
+Resignation
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Synced calendar
+Systems migration support
+The hours you logged on client projects, by month.
+Treasury process map
+Vikram Rao
+You have no project hours this month.
+Your settlement document
+Youssef Adel
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Earlier month
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Month: October 2026
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+‹
+›
+⌘K
 ## #/books/statements
 , HR manager
 0.00
@@ -6705,6 +6843,7 @@ My calendar
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No booked leave in the calendar yet.
 No busy time has come in yet.
@@ -10551,6 +10690,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Operations
 Paste a request
@@ -12295,6 +12435,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Operations
 Paste a request
@@ -12673,6 +12814,7 @@ My feedback requests
 My instructions
 My learning
 My notifications
+My project hours
 My surveys
 New instruction
 No instruction saved yet
@@ -13291,6 +13433,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Operations
 Paste a request
@@ -14758,8 +14901,8 @@ Which invoices
 [title] Open another page
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
-a75b4b71ef8b7e4adbd77c86e6c06d8f54474919ec40ac786a9cbc6060f89f4c
 asOf: The day the checks ran (the demo date).
+d400f8f5f4cbf9bcb265711a340a9cb317a19cac2597c29bff24b4f114f569ab
 invoice-export-all-2026-10-27.json
 invoices[].checks[]: id, passed, findings (codes, not words).
 invoices[].currency: AED.
@@ -15082,6 +15225,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Open
 Operations
@@ -15197,6 +15341,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Nimal Perera
 No cash value: leave out amounts, prices, rewards and points. 0 of 240 characters.
@@ -15306,6 +15451,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No settlement document has been issued for you.
 Not issued yet
@@ -24755,6 +24901,7 @@ My entry
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 News
 News addressed to you, newest and pinned first.
@@ -24853,6 +25000,7 @@ My entry
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 New page
 News
@@ -24997,6 +25145,7 @@ My entry
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Name, job title, department or location
 Names, job titles, departments, locations and work contact details. No pay and no personal details.
@@ -27085,6 +27234,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 New joiner path
 Nothing here
@@ -27413,6 +27563,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No leave salary advance has been asked for yet.
 Only the General Manager changes these. HR reads them.
@@ -27481,7 +27632,10 @@ Your settlement document
 0
 29
 3
+486.00
 7
+AED
+AED 486.00
 Accountant workspace
 Aged receivables
 All pages
@@ -27506,10 +27660,14 @@ Depreciation run
 Download
 Download PDF
 E-invoicing readiness
+EPB-0001
+EXB-0001
 Each row is a line of the posting matrix and where it stands now.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense claim signed off
+Expense claim signed off, Rafiq Hossain, 16 September 2026
 Expense claims repaid with the salary file
+Expense claims repaid, Rafiq Hossain, 28 September 2026
 Expense reports
 FK
 Fatima Al Ketbi
@@ -27518,6 +27676,7 @@ Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
+History from before this demo's ledger began: shown for the record and kept out of every total here, so the trial balance and the statements are as they were.
 Home
 Inbox
 Invoice checks
@@ -27540,6 +27699,7 @@ Payroll forecast
 Payroll journal
 People
 Periods and close
+Posted before the demo
 Posted so far
 Posting matrix
 Print
@@ -27592,6 +27752,7 @@ What posts next
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Posted before the demo
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -28234,8 +28395,11 @@ What was decided
 ⌘K
 ## #/ledger/expense-map
 , HR manager
+185.00
+239.00
 29
 3
+486.00
 6250 Parking Not decided Required Claim Design choice, confirm with the accountant
 6630 Local transport and taxis Not decided Required Claim Design choice, confirm with the accountant
 6660 Telephone and internet Not decided Required Claim Design choice, confirm with the accountant
@@ -28243,11 +28407,18 @@ What was decided
 7
 A category with no entry
 A claim whose category has no entry posts to the account below with VAT Not decided, and says so on the journal. It is never blocked and never put on a guessed account.
+AED
+AED 185.00
+AED 239.00
+AED 486.00
 Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+CLM-S1Rafiq Hossain: Client lunch, Saffron Terrace Client entertainment 6510 Entertainment (non-staff)
+CLM-S2Shamma Al Zaabi: Taxi and parking, Blue Falcon Cabs Taxi and local transport 6630 Local transport and taxis
+CLM-S3Nimal Perera: Office supplies, Paper Dune Stationers Office supplies 6670 Office supplies
 Calendar sync
 Categories claims use that have no entry
 Category Account VAT code Receipt Route Source State Change
@@ -28256,10 +28427,14 @@ Changes so far
 Check against FTA Decision 17 case: parking
 Check against FTA Decision 17 case: phone-internet
 Check against FTA Decision 17 case: transport
+Claim Category Ledger account Amount Where it stands
+Claims to the ledger
 Client entertainment 6510 Entertainment (non-staff) Not decided Required Claim Design choice, confirm with the accountant
 Client gifts 6520 Gifts to non-staff Not decided Required Claim Design choice, confirm with the accountant
+Declined: Ordered through a purchase request instead.Decided by Arjun Menon on 8 October 2026
 Deduction basis
 Deductions
+Each claim's category names its account on the map above. A claim signed off is booked to that account; a declined claim posts nothing. 3 categories on 3 accounts
 End of service
 Every category in use has an entry.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -28302,6 +28477,7 @@ Payroll policy defaults
 People
 Per diem 6650 Per diem allowances No VAT line Not needed Claim Design choice, confirm with the accountant
 Postage and courier 6550 Postage and courier Not decided Required Claim Design choice, confirm with the accountant
+Posted and repaid before the demoDecided by Arjun Menon on 16 September 2026Open the journal
 Reports
 Rule change preview
 Salary file settings
@@ -28309,6 +28485,7 @@ Salik and road tolls 6220 Salik and tolls Not decided Required Claim Design choi
 Search people and actions
 Setup
 Signed in as
+Signed off, waiting to be bookedDecided by Arjun Menon on 22 October 2026Book to the ledger
 Skip to the page
 Small IT equipment 6110 Computer equipment expensed Not decided Required Supplier bill first Design choice, confirm with the accountant
 Software and subscriptions 6120 Software Not decided Required Claim Design choice, confirm with the accountant
@@ -28331,6 +28508,7 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
+[aria-label] Book to the ledger: CLM-S2
 [aria-label] Categories claims use that have no entry
 [aria-label] Change: Client entertainment
 [aria-label] Change: Client gifts
@@ -28356,6 +28534,7 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] Change: Training and courses
 [aria-label] Change: Visa and ID costs
 [aria-label] Changes so far
+[aria-label] Claims to the ledger
 [aria-label] Display and language
 [aria-label] Expense accounts
 [aria-label] Hide amounts
@@ -28430,6 +28609,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No loan has been asked for from the portal yet.
 Open
@@ -28733,7 +28913,6 @@ Expenses policy
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
-Find a screen
 Find in policies
 Fold the rail
 Hide amounts
@@ -28747,6 +28926,7 @@ Leave policy
 More
 MubinFlow demo: fictional data
 My air ticket
+My project hours
 Not acknowledged
 Notice period policy
 Open
@@ -29225,6 +29405,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Off. You have not turned it on.
 Only you can turn this on. HR cannot do it for you.
@@ -30463,6 +30644,7 @@ Review
 Save and leave
 Search people and actions
 See all changes
+See what was prepared
 Sign off
 Sign off October pay
 Sign off and send for release
@@ -32106,6 +32288,7 @@ Leave
 Measure Where it stands State
 MubinFlow demo: fictional data
 Nationality
+Not checked yet
 OKR report
 Operations
 Owner brief
@@ -33154,6 +33337,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Notices I want
 Open
@@ -33253,6 +33437,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No mail has arrived.
 Nothing here
@@ -39567,7 +39752,7 @@ Issued 14 September 2026, due 14 October 2026
 Issued 2 October 2026, due 2 November 2026
 Issued 20 October 2026, due 20 November 2026
 Issued 22 September 2026, due 22 October 2026
-Issued 5 October 2026, due 5 November 2026
+Issued 5 October 2026, due 15 October 2026
 MubinFlow demo: fictional data
 No signed-off supplier invoice is waiting.
 Nothing here
@@ -50624,10 +50809,15 @@ cases@gulfgate-docs.example
 ⌘K
 ## #/purchase/requisitions
 , HR manager
-0 shown
+2 shown
+2,050.00
 29
 3
+3,400.00
 7
+AED
+AED 2,050.00
+AED 3,400.00
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -50654,11 +50844,11 @@ Hiring checks
 Home
 Inbox
 MubinFlow demo: fictional data
-No requisition yet. Raise one to start a purchase.
-Nothing here
 Off-cycle
 Open
 Operations
+Operations, needed by 16 November 2026
+Operations, needed by 5 November 2026
 Ordered
 Orders
 Other payments
@@ -50671,6 +50861,8 @@ People
 Purchase orders
 Purchase requisitions
 Quotes
+REQ-0001 Docking stations for the operations floor
+REQ-0002 Archive boxes and labels
 Raise a requisition
 Receipts
 Recurring charges
@@ -50695,6 +50887,7 @@ Supplier quotes
 Supplier statement check
 Suppliers
 Waiting
+Waiting for sign-off
 What-if
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -50853,10 +51046,29 @@ What-if
 ⌘K
 ## #/purchase/orders
 , HR manager
+0
+1
+1 lines, Operations, delivery 1 October 2026
+1 lines, Operations, delivery 5 November 2026
+12,600.00
+2
+2 lines, Operations, delivery 10 November 2026
 29
 3
+3 of 3 orders shown
+3,570.00
+5,139.75
 7
+AED
+AED 12,600.00
+AED 3,570.00
+AED 5,139.75
 All pages
+All received
+All received, all billed
+All states
+Any
+Any supplier
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Bank channel
@@ -50864,8 +51076,13 @@ Bank reconciliation
 Bills to match
 Bonus runs
 Branch pay
+Cancelled
 Checks before pay
+Closed
+Cloudline Software FZ-LLC
 Commitments
+Desert Rose Stationery Trading
+Draft
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -50873,14 +51090,14 @@ File check
 Finance check
 Fold the rail
 Goods received
+Gulf Peak Technology Trading LLC
 Hide amounts
 Hiring checks
 Home
 Inbox
 MubinFlow demo: fictional data
 New order
-No purchase orders yet. Start one here, or from a signed-off requisition or an awarded quote.
-Nothing here
+Nothing received
 Off-cycle
 Open
 Operations
@@ -50888,6 +51105,11 @@ Orders
 Orders to suppliers: signed off by amount and cost centre, given to the supplier as a PDF on the letterhead, then received and matched to the supplier's bill.
 Other payments
 Overview
+PO-0001 v1
+PO-0002 v1
+PO-0003 v1
+Partly received
+Partly received, not billed
 Past runs
 Pay
 Pay run
@@ -50897,25 +51119,32 @@ Purchase orders
 Purchase requisitions
 Quotes
 Receipts
+Receiving
 Recurring charges
 Reports
 Requisitions
 Run corrections
 Salary file
 Salary file list
+Search
 Search people and actions
+Sent
 Settings
 Setup
 Sign-off
 Signed in as
+Signed off
 Skip to the page
 Start a run
+State
+Supplier
 Supplier bills
 Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
 Suppliers
+Waiting for sign-off
 What-if
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -50960,6 +51189,8 @@ What-if
 ⌘K
 ## #/purchase/receipts
 , HR manager
+1 October 2026, recorded by Fatima Al Ketbi
+20 October 2026, recorded by Fatima Al Ketbi
 29
 3
 7
@@ -50973,7 +51204,10 @@ Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Cloudline Software FZ-LLC
 Commitments
+Delivery note CL-DN-5520
+Delivery note GP-DN-2291
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Every receipt
 FK
@@ -50981,15 +51215,15 @@ Fatima Al Ketbi
 File check
 Finance check
 Fold the rail
+GRN-0001
+GRN-0002
 Goods received
+Gulf Peak Technology Trading LLC
 Hide amounts
 Hiring checks
 Home
 Inbox
 MubinFlow demo: fictional data
-No goods have been received yet. Receipts appear here once they are recorded against an order.
-No signed-off or sent order is waiting for goods.
-Nothing here
 Off-cycle
 Open
 Operations
@@ -50998,6 +51232,10 @@ Orders
 Orders waiting for goods
 Other payments
 Overview
+PO-0001
+PO-0001 Cloudline Software FZ-LLC
+PO-0002
+PO-0002 Gulf Peak Technology Trading LLC
 Past runs
 Pay
 Pay run
@@ -51007,6 +51245,7 @@ Purchase orders
 Purchase requisitions
 Quotes
 Receipts
+Record goods received
 Record what arrived against a signed-off or sent order. Each receipt adds to what is received; a bill is matched against it later.
 Recurring charges
 Reports
@@ -51021,6 +51260,7 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
+Some goods received
 Start a run
 Supplier
 Supplier bills
@@ -51087,6 +51327,8 @@ Bonus runs
 Branch pay
 Checks before pay
 Commitments
+Does not match
+Enter the supplier's bill
 Enter the supplier's bill against its order. It is matched three ways: order, goods received and bill. A bill that matches is handed to Payables to be signed off and paid.
 Entered
 Every bill entered here
@@ -51097,15 +51339,18 @@ File check
 Finance check
 Fold the rail
 Goods received
+Goods received, not yet billed
+Gulf Peak Technology Trading LLC
 Handed over
 Hide amounts
 Hiring checks
 Home
 Inbox
+Issued 12 October 2026, due 12 November 2026
+Issued 21 October 2026, due 20 November 2026
+Issued 23 October 2026, due 22 November 2026
+Matched
 MubinFlow demo: fictional data
-No order has goods waiting for a bill.
-No supplier's bill has been entered yet.
-Nothing here
 Off-cycle
 Open
 Operations
@@ -51113,6 +51358,12 @@ Orders
 Orders with goods received and not billed
 Other payments
 Overview
+PI-0001
+PI-0002
+PI-0003
+PO-0001 Cloudline Software FZ-LLC
+PO-0002
+PO-0002 Gulf Peak Technology Trading LLC
 Past runs
 Pay
 Pay run
@@ -51141,6 +51392,9 @@ Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
+Supplier's bill CL-88107
+Supplier's bill GP-2026-0431
+Supplier's bill GP-2026-0436
 Suppliers
 What-if
 With an exception
@@ -51189,11 +51443,23 @@ With an exception
 ## #/purchase/commitments
 , HR manager
 0.00
+1 October 2026 Not overdue
+12,000.00
+14,040.00
+15,400.00
+2,040.00
 29
 3
+3,400.00
+5 November 2026 Not overdue
 7
 AED
 AED 0.00
+AED 12,000.00
+AED 14,040.00
+AED 15,400.00
+AED 2,040.00
+AED 3,400.00
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -51205,6 +51471,8 @@ Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Cloudline Software FZ-LLC
+Cloudline Software FZ-LLC 1
 Commitments
 Commitments and open orders
 Copy link
@@ -51220,6 +51488,8 @@ File check
 Finance check
 Fold the rail
 Goods received
+Gulf Peak Technology Trading LLC
+Gulf Peak Technology Trading LLC 1
 Hide amounts
 Hiring checks
 Home
@@ -51230,9 +51500,7 @@ How this is worked out: Received, net
 How this is worked out: Received, not billed
 Inbox
 MubinFlow demo: fictional data
-No order is signed off or sent yet, so nothing is committed. Orders appear here once they are signed off. Figures with a dotted line open how they are worked out.
-No totals to show for these filters.
-Nothing here
+Net of VAT, at order prices. Open is ordered and not billed; accrued is received and not billed. Each row opens its order; each figure shows how it is worked out. Figures with a dotted line open how they are worked out.
 Off-cycle
 Open commitment
 Operations
@@ -51241,6 +51509,8 @@ Orders
 Other payments
 Overdue only
 Overview
+PO-0001 Cloudline Software FZ-LLC Operations
+PO-0002 Gulf Peak Technology Trading LLC Operations
 Past runs
 Pay
 Pay run
@@ -51268,13 +51538,14 @@ Signed off, no order yet
 Skip to the page
 Start a run
 Supplier
+Supplier Orders Ordered Received Billed Open Received, not billed
 Supplier bills
 Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
 Suppliers
-Total 0 orders –
+Total 2 orders –
 Totals by
 Totals by supplier
 What-if
@@ -51324,22 +51595,43 @@ What-if
 ⌘K
 ## #/purchase/performance
 , HR manager
+0
+0.0%
+0.00
+1
+1 bill is in draft or waiting for sign-off in Payables: not yet owed, so not counted above.
+1 of 1 (100.0%)
+12 days
+12,000.00
+12,600.00
+17,325.00
 29
 3
+4,725.00
 7
+AED
+AED 0.00
+AED 12,000.00
+AED 12,600.00
+AED 17,325.00
+AED 4,725.00
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As of 27 October 2026
 Ask, search or run a command
 Bank channel
 Bank reconciliation
+Bills booked in Payables and not paid yet, at their gross (net plus VAT), by how many days past the due date they are on 27 October 2026. Each row opens its bills; each figure shows how it is worked out.
 Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Cloudline Software FZ-LLC
+Cloudline Software FZ-LLC 1
 Commitments
 Counts of dates and differences of prices from the orders, receipts and bills here. Not a rating of the goods or of the supplier.
 Delivered by the promised date
+Desert Rose Stationery Trading 1
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -51349,15 +51641,31 @@ File check
 Finance check
 Fold the rail
 Goods received
+Gulf Peak Technology Trading LLC 1
 Hide amounts
 Hiring checks
 Home
+How this is worked out: 1 to 30 days
+How this is worked out: 31 to 60 days
+How this is worked out: 61 to 90 days
+How this is worked out: Billed, net
+How this is worked out: Delivered by the promised date
+How this is worked out: No due date
+How this is worked out: Not yet due
+How this is worked out: Not yet owed
+How this is worked out: Oldest overdue
+How this is worked out: Open orders
+How this is worked out: Orders
+How this is worked out: Over 90 days
+How this is worked out: Price difference
+How this is worked out: Total owed
 Inbox
 MubinFlow demo: fictional data
 Name
-No supplier has an order yet. Suppliers appear here once an order is raised for them.
-Nothing here
+None overdue
+None yet
 Off-cycle
+Oldest overdue
 Open
 Operations
 Orders
@@ -51385,14 +51693,21 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
-Sort by
+Sort ageing by
+Sort suppliers by
 Start a run
+Supplier Not yet due 1 to 30 days 31 to 60 days 61 to 90 days Over 90 days No due date Total owed Oldest overdue
+Supplier Orders Delivered by the promised date Price difference Difference in money Billed Open orders
+Supplier ageing: what is owed
 Supplier bills
 Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
 Suppliers
+Tamkeen Training Institute
+Total
+Total owed
 What-if
 Worked out from the records in this demo only. A date the supplier did not control still counts as a date here.
 [aria-label] 29 waiting
@@ -51418,6 +51733,7 @@ Worked out from the records in this demo only. A date the supplier did not contr
 [aria-label] Purchase
 [aria-label] Sections
 [aria-label] Suggested next steps
+[aria-label] Supplier ageing: what is owed
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -57255,6 +57571,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No resignations to show. Anyone on the staff list can send one.
 Nothing here yet
@@ -57746,6 +58063,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Open
 Operations
@@ -70463,19 +70781,21 @@ FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
+Held in the file
 Hide amounts
 Home
 Inbox
+Jose Reyes · WRN-2026-0002
 Kiosk attendance
 MubinFlow demo: fictional data
 My time card
-No case yet.
 Off
 Open
 Operations
 Pay
 People
 Phone attendance
+Priya Nair · WRN-2026-0001
 Punches
 Register
 Reports
@@ -70488,6 +70808,7 @@ Sick leave cases
 Signed in as
 Skip to the page
 Suggested by the attendance rules
+Taken back
 Today
 Warnings
 Work from home
@@ -70533,6 +70854,8 @@ Work-from-home agent
 absence without a justification
 hours below the standard day
 late arrival
+written caution · 21 September 2026
+written caution · 28 September 2026
 العربية
 ⌘K
 ## #/wfh-agent/people
