@@ -4,6 +4,7 @@ import { EmiratiProfile } from "../emirati/ProfileBlock";
 import { profileCount } from "../warnings/model";
 import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
+import { RecognitionSection } from "../engage/ProfileRecognition";
 import { AppraisalHistory } from "./appraisal/TrendChart";
 import { docLinkOf } from "../docs/catalogue";
 import type { ReactNode } from "react";
@@ -166,6 +167,7 @@ export function Profile(q: { id: string; view?: string | undefined }) {
           {on("job") && <Employment person={x} />}
           {on("job") && <EmiratiProfile personId={x.id} />}
           {on("documents") && <Documents person={x} />}
+          {on("job") && <RecognitionSection personId={x.id} />}
           {on("equipment") && (
             <EquipmentSection employeeId={x.id} mine={me} />)}
           {view === "requests" && <PersonRequests person={x} />}
