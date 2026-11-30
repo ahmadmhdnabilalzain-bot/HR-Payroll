@@ -6031,3 +6031,22 @@ days, with several accounts).
   it is a separate later job.
 - The new modules are visible in the master; goldens and headline figures
   are protected by own pages, no seeded postings, and figure proof.
+
+## 24dn. Built: people core, task 19 (30 Nov 2026, branch claude/build-people-core)
+Eight items, each in its own folder so it can be deleted cleanly (24dm):
+PEO-004 and PEO-028 `peopleterms` (terms, pay terms, categories incl.
+contingent, sign-off on a terms change); PEO-024 `dataimport` (people and
+opening-balances files: dry run, numbered batch, rollback; overlay only, the
+demo data never changes); PEO-025 `suspension` (open, sign off, lift,
+review task, pay effect by the client's policy as a shown figure and a port
+the pay run can read later, not applied); ATT-026 `tempstaff` (agency check
+record, temps kept apart from employees, schedule, timesheets, invoice
+check, plain hand-off record); DOC-022 `docgaps` (client rules, empty by
+default, missing list, rate-limited reminders, waivers); COM-012 `intranet`
+(news by audience, versioned pages, directory); UAE-012 hospitality and
+logistics sub-profile layers in packages/tenant (data and tests, no pack
+uses them yet). Golden text regenerated: wording only, no line removed, ten
+headline figures counted equal before and after. Details, routes, tests and
+'Registrations to remove': docs/verification/people-core-2026-11-30.md and
+docs/verification/people-core/*.md. Open: the warnings screen still says
+suspension is not built (i18n/en/warnings.ts, notBuilt).
