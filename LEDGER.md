@@ -6241,3 +6241,12 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+## 24dq. Built: hardening (task 37)
+Master key source with a TEST ONLY KMS adapter (not wired), upload scan hook
+with a TEST ONLY scanner (fails closed), ext_code 400 and migration 2094,
+inbound-email rate count surviving rollback, real-PG pool leak fixed and
+guarded, scheduler proof for throttle-purge, CI audit/CodeQL/code gate/browser
+smoke and the postgres image pinned by digest, engine hygiene notes, ops
+scripts (dry run by default). No certification or product claim. Details and
+the list of failures that predate it: docs/verification/hardening-2026-11-30.md.
