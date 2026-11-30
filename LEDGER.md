@@ -5928,9 +5928,94 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
-### 24dj. Built: Arabic sweep (30 Nov 2026, branch claude/build-arabic-sweep)
+### 24dz. Built: Arabic sweep (30 Nov 2026, branch claude/build-arabic-sweep)
 - Every hard-coded English string found by scripts/find-hardcoded-english.mjs
   is now in the en and ar catalogues (0 hits; a unit test keeps it at zero).
   English wording is unchanged. Glossary and a native-review pack (9,851
   texts, 395 risky terms) are in docs/arabic. RTL e2e passes on desktop and
   phone. Detail: docs/verification/build-arabic-sweep-2026-11-30.md.
+
+### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
+- Owner lifted the pair rule for the new account (no usage limit): all
+  14 build sessions and the film session were started together at about
+  18:03 Dubai (14:03 UTC). Cut-line 22:30 Dubai: no merge after it;
+  release gate by 23:15; deploy 23:30 to 24:00; if the gate is not green
+  by 23:30 nothing new deploys (the live site stays on wave 1d, 7744898).
+- build-mobile-app (complete) merged into claude/affectionate-carson-0qoxdu.
+  Render's build command installs only `@payroll/web...`; a frozen install
+  with that filter and a full frozen install both pass, so the mobile
+  workspace does not affect the deploy.
+- Gate findings fixed on the release candidate (product, not tests):
+  (1) walls on the absence pages ("You cannot open this page.") were a bare
+  paragraph with no heading, so a screen reader or a blank-page walk saw an
+  empty page for the bank seats that may not open #/absence/person/<id>:
+  they now show the page title and the sentence; (2) employee Home listed
+  air-ticket requests as rows with no link: they now open "My HR requests";
+  (3) the Decisions heading on Home could not take focus when its group
+  was collapsed (a closed details element): it is opened first, and focus
+  retries for a few frames. The session-reminder spec passes on the idle
+  default of 10 minutes (6 of 6 on desktop).
+- Gate sessions A, B, C1 to C3 started early on the release candidate to
+  find real bugs hours before the cut-line; they run and report, and push
+  only stale-test fixes to claude/gate-run2-*. A full re-run is done after
+  the last merge.
+
+### 24dk. Owner direction: commercial modules, CRM, purchase, inventory (30 Nov 2026)
+- Owner: add CRM and sales, purchase and inventory, built like Zoho and Odoo:
+  modules a client can take or leave, a strong connected backend, finance
+  wired to every module so that removing CRM or inventory never breaks it,
+  and industry meaning set by configuration (a bank's sales is accounts and
+  cards; a trader's is goods; an insurer's is quotes, cold calls, renewals
+  with documents attached and a reminder a month before expiry).
+- Advisor plan, adopted: write ONE shared contract first
+  (docs/specs/2026-11-30-commercial-modules-contract.md), then three
+  sessions: build-crm-sales (task 16), build-purchase (17), build-modularity
+  (18). Inventory is already in build-finance-a (items, stock, valuation);
+  no second inventory build is started; inventory depth follows after
+  Finance A is merged.
+- Core rules: one-way dependency (finance never imports an optional
+  module); masters on the finance side; ports with a fallback; postings only
+  through the posting hook; industry as DATA (templates) with a test that a
+  fifth template needs no code; default OFF for Zarqan Demo Bank so goldens
+  and headline numbers do not move; module-off matrix test.
+- Scope note against 24cw: an insurance renewal pipeline is a CLIENT'S OWN
+  sales template (their quotes and renewals), not the excluded insurance
+  brokerage product (cover and cards for staff). No insurance-regulation or
+  KYC claim; contact attempts use the labelled Demo channel only.
+- Timing: these three do not bind tonight's cut-line. They keep a green
+  checkpoint pushed and merge tonight only if fully gated by 21:30 Dubai;
+  otherwise they ship in the next deploy.
+- Recommendation recorded for the owner: one codebase with a pack per
+  client (packages/tenant) instead of a repository copy per client, because
+  every later fix would otherwise be ported to each copy. Owner decides.
+
+### 24dl. Owner direction: editions, and the remaining ledger items (30 Nov 2026)
+- EDITIONS: the product is rented like Zoho and Odoo. 'MubinFlow One' is
+  everything; the others are product groups (HR, Finance, Sales, Inventory,
+  Procurement). A group is a set of modules that cannot run without each
+  other: CRM and sales invoicing are ONE group ('Sales'). Editions are data
+  in the client's pack; the registry derives module switches from the group
+  list; `requires` and ports make sure what remains works; finance stays
+  wired whatever is removed (24dk). Names are working names held as data;
+  the product name only via brand.ts; no prices anywhere in the product.
+  Written in docs/specs/2026-11-30-commercial-modules-contract.md section
+  5; built by build-modularity (task 18).
+- Everything still pending in the ledger was checked row by row (the
+  MASTER-FEATURES rows COMMITTED, AT HANDOVER, OPEN). Rows not covered by
+  tasks 1 to 18 became tasks 19 to 24 in docs/BUILD-BRIEFS.md: people core,
+  leave and expense policy, finance core (statements, close, integrity,
+  books of a small company), talent extras (assessments, background checks,
+  succession, performance-linked pay), report builder and BI link, and
+  security and platform backend. PAY-031, PAY-032, PAY-033, PAY-038 and
+  PAY-049 (mid-month change, deduction basis, repeat-safe run creation,
+  server pay run from stored records, selective payments) touch the same
+  files as build-payroll-depth, so they are task 25, started when that
+  branch is merged. UAE-015 (other UAE pension schemes and GCC social
+  security) is added to build-pension-dews as a primary-sources-only
+  follow-up. Not built, by earlier rulings: wellbeing challenges (PER-025),
+  giving campaigns (PAY-048), salary cards (WPS-014), MOHRE filing
+  (UAE-017), native store apps, push beyond the demo and the phone device
+  matrix (PLT-016 to 018), independent certification (PLT-019).
+- All of them: modules default OFF in the sample company; they merge
+  tonight only if gated by 21:30 Dubai, otherwise they ship in the next
+  deploy.
