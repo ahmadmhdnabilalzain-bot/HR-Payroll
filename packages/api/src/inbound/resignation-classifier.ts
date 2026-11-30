@@ -10,16 +10,17 @@
  * 2. A forwarded mail (Fwd/Fw subject, or a "Forwarded message" or
  *    "Original message" marker) never matches: the sender is passing
  *    on somebody else's words, not giving their own notice.
- * 3. A mail matches when the subject is a resignation heading
- *    (resignation, notice of resignation, resignation letter, and the
- *    Arabic equivalent), or when the subject or body holds a
- *    first-person phrase ("I resign", "my resignation", "tender my
- *    resignation", "أقدم استقالتي", "استقالتي").
+ * 3. A mail matches only on a first-person phrase in the subject or
+ *    body ("I resign", "my resignation", "tender my resignation",
+ *    "أقدم استقالتي", "استقالتي"). A bare subject such as "Resignation
+ *    - Sara" never matches: it can be about somebody else. "This is my
+ *    notice" and "I submit my notice" count only with "resign" close by.
  * 4. "Last working day" on its own never matches.
  * 5. A last working day is read only when a date is written within 60
- *    characters after a phrase like "last working day" or "آخر يوم
- *    عمل", as an ISO date (2026-12-31) or "31 December 2026". A date
- *    that is not on the calendar gives null. Nothing is guessed.
+ *    characters after a last WORKING day phrase ("last working day",
+ *    "last day of work", "آخر يوم عمل"), as an ISO date (2026-12-31) or
+ *    "31 December 2026". A bare "last day" anchors nothing. A date that
+ *    is not on the calendar gives null. Nothing is guessed.
  */
 
 export interface MailText { subject: string; text: string }
@@ -63,26 +64,30 @@ const PHRASES: RegExp[] = [
     "want\\s+to\\s+|am\\s+writing\\s+to\\s+)?resign\\b"),
   re("\\bi\\s+am\\s+(?:hereby\\s+)?resigning\\b"),
   re("\\bi\\s+(?:hereby\\s+)?(?:tender|submit|give|hand\\s+in|offer)\\s+",
-    "my\\s+", FORMAL, "(?:resignation|notice)\\b"),
-  re("\\bmy\\s+", FORMAL, "(?:resignation|notice\\s+of\\s+resignation)\\b"),
-  re("\\bthis\\s+is\\s+my\\s+", FORMAL, "(?:resignation|notice)\\b"),
+    "my\\s+", FORMAL, "resignation\\b"),
+  re("\\bmy\\s+", FORMAL,
+    "(?:resignation|notice\\s+of\\s+resignation)\\b"),
+  re("\\bthis\\s+is\\s+my\\s+", FORMAL, "resignation\\b"),
   /استقالتي/, /اقدم\s+(?:لكم\s+)?استقالة/, /استقيل\s+من/,
   /(?:^|\s)استقيل(?:\s|$)/,
   /ارغب\s+في\s+الاستقالة/, /انوي\s+الاستقالة/, /اتقدم\s+باستقالتي/,
 ];
 
-/** A subject that is itself the heading of a resignation. */
-const SUBJECTS: RegExp[] = [
-  re("^\\s*(?:re\\s*:\\s*)?", FORMAL, "(?:notice\\s+of\\s+)?resignation",
-    "(?:\\s+(?:letter|notice|notification))?\\s*(?:[-:\u2013].{0,60})?$"),
-  re("^\\s*", FORMAL, "resignation\\s+(?:letter|notice)\\b.{0,60}$"),
-  /^\s*(?:طلب\s+|كتاب\s+|اشعار\s+)?استقالة(?:\s.{0,40})?$/,
+/** "my notice" phrases: first person, but a notice can be of anything
+ * (a lease, a move), so "resign" must be written close by. */
+const NOTICE_PHRASES: RegExp[] = [
+  re("\\bi\\s+(?:hereby\\s+)?(?:tender|submit|give|hand\\s+in|offer)\\s+",
+    "my\\s+", FORMAL, "notice\\b"),
+  re("\\bthis\\s+is\\s+my\\s+", FORMAL, "notice\\b"),
 ];
+const NEAR = 60;
 
+/** Only a last WORKING day phrase anchors a date; "last day" alone
+ * does not (a last day of a holiday, of a lease, of a trip). */
 const ANCHORS = new RegExp("(?:last\\s+working\\s+day|" +
-  "last\\s+day\\s+of\\s+work|last\\s+day\\s+at\\s+work|last\\s+day|" +
-  "final\\s+working\\s+day|final\\s+day|اخر\\s+يوم\\s+عمل|" +
-  "اخر\\s+يوم\\s+دوام|اخر\\s+يوم)", "g");
+  "last\\s+day\\s+of\\s+work|last\\s+day\\s+at\\s+work|" +
+  "final\\s+working\\s+day|اخر\\s+يوم\\s+عمل|" +
+  "اخر\\s+يوم\\s+دوام)", "g");
 
 const MONTHS: Record<string, number> = { january: 1, jan: 1, february: 2,
   feb: 2, march: 3, mar: 3, april: 4, apr: 4, may: 5, june: 6, jun: 6,
@@ -124,14 +129,19 @@ export function classifyResignation(mail: MailText): ResignationReading {
   const text = normalise(unquoted(mail.text));
   if (FORWARDED.some((r) => r.test(subject) || r.test(text))) return NO;
   const matched: string[] = [];
-  for (const r of SUBJECTS) {
-    const m = r.exec(subject);
-    if (m !== null) { matched.push(subject.trim()); break; }
-  }
   for (const r of PHRASES) {
     for (const src of [subject, text]) {
       const m = r.exec(src);
       if (m !== null && !matched.includes(m[0])) matched.push(m[0]);
+    }
+  }
+  for (const r of NOTICE_PHRASES) {
+    for (const src of [subject, text]) {
+      const m = r.exec(src);
+      if (m === null || matched.includes(m[0])) continue;
+      const around = src.slice(Math.max(0, m.index - NEAR),
+        m.index + m[0].length + NEAR);
+      if (/resign/.test(around)) matched.push(m[0]);
     }
   }
   if (matched.length === 0) return NO;

@@ -47,6 +47,12 @@ export function useLr() {
         dispatch({ type: "task-unassign", id: taskId });
       });
     },
+    /** Enter (or, with "", clear) the real entry date of a person. */
+    setEntry(personId: string, date: string): void {
+      dispatch({ type: "lr", op: "entry", personId, date, by: me,
+        on: stampNow(data) });
+      toast.show(say(date === "" ? "toastEntryCleared" : "toastEntry"));
+    },
     /** An amount as text (masked while amounts are hidden). */
     money: (n: number | bigint): string =>
       mask(formatMoney(fils(BigInt(n)), lang)),

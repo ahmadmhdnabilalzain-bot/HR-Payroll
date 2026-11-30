@@ -21,6 +21,13 @@ export function labourRulesAudit(a: LrAction, c: AuditCtx):
         `${who} booked a ${a.kind === "hire-book" ? "hire" : "leaver"} ` +
         "reminder as a task. It is the company's own reminder, not a " +
         "filing.");
+    case "entry":
+      return make(a.date === "" ? "people.labour-entry-cleared"
+        : "people.labour-entry-set", "people",
+      to("person", a.personId, "An entry date"),
+      a.date === "" ? `${who} went back to the joining date for a ` +
+        "hire reminder." : `${who} entered the entry date a hire ` +
+        "reminder counts from. It is the company's own record.");
     case "unbook":
       return make("people.labour-reminder-unbooked", "people",
         to("reminder", a.ref, "A reminder"),

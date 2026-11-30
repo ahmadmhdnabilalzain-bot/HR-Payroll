@@ -9,6 +9,7 @@ import {
   noticeStartWithLeave,
   type CancellationDue,
   type HireReminder,
+  type HireReminders,
   type IcpGraceCategory,
   type NoticeWithLeave,
   type ReminderKind,
@@ -34,12 +35,27 @@ export type LrKind = "hire-book" | "exit-book";
 export interface LrEntry { seq: number; kind: LrKind; ref: string;
   taskId: string; by: string; on: string }
 
+/** The real entry date HR entered for a person (into the country, or
+ * change of status). The latest line of a person is the one in use. */
+export interface EntryLine { seq: number; personId: string;
+  /** The entry date, or "" when HR went back to the joining date. */
+  date: string; by: string; on: string }
+
 export interface LabourRulesSlice {
-  labourRules: { log: LrEntry[]; seq: number };
+  labourRules: { log: LrEntry[]; seq: number; entries: EntryLine[] };
 }
 
 export const LABOUR_RULES_INITIAL: LabourRulesSlice =
-  { labourRules: { log: [], seq: 1 } };
+  { labourRules: { log: [], seq: 1, entries: [] } };
+
+/** The entry date HR entered for a person, or null. */
+export const entryOf = (s: LabourRulesSlice, personId: string):
+  string | null => {
+  const mine = (s.labourRules.entries ?? []).filter((e) =>
+    e.personId === personId);
+  const last = mine[mine.length - 1];
+  return last === undefined || last.date === "" ? null : last.date;
+};
 
 /** The task a reminder was booked as, or null. */
 export const bookedTask = (s: LabourRulesSlice, ref: string): string | null =>
@@ -60,6 +76,10 @@ export interface HireRow {
   days: number;
   /** The date the sentence is about (permit end), or "". */
   end: string;
+  /** The entry date the application date counts from, and where it
+   * came from: entered by HR, or the joining date as a stand-in. */
+  entryOn: string;
+  entrySource: "entered" | "joining";
   sourceId: string;
   sourceUrl: string;
   trace: readonly TraceLine[];
@@ -95,19 +115,34 @@ export function hireRows(d: DemoData, s: LabourRulesSlice): HireRow[] {
   const out: HireRow[] = [];
   for (const p of d.people.people()) {
     if (p.status === "left") continue;
-    const entry = p.joinedOn >= addDays(asOf, -JOINED_WITHIN_DAYS)
-      ? p.joinedOn : null;
+    // The 60-day rule runs from entry into the country or change of
+    // status, not joining: HR's entered date, else joining as a
+    // stand-in (said on the row).
+    const entered = entryOf(s, p.id);
+    const from = entered ?? p.joinedOn;
+    const entry = from >= addDays(asOf, -JOINED_WITHIN_DAYS) ? from : null;
     const end = cards.get(p.id) ?? null;
     const permit = end !== null && end >= addDays(asOf, -PERMIT_BACK_DAYS)
       && end <= addDays(asOf, PERMIT_AHEAD_DAYS) ? end : null;
     if (entry === null && permit === null) continue;
-    const r = hireReminders({ entryOrStatusChangeDate: entry,
-      permitExpiryDate: permit });
+    let r: Traced<HireReminders>;
+    try {
+      r = hireReminders({ entryOrStatusChangeDate: entry,
+        permitExpiryDate: permit });
+    } catch (e) {
+      // A date before the first rule pack: no reminder, no crash.
+      if (e instanceof EngineError && e.code === "NO_PACK_FOR_DATE") {
+        continue;
+      }
+      throw e;
+    }
     for (const x of r.value.reminders) {
       const ref = `${p.id}:${x.kind}:${x.date}`;
       out.push({ ref, personId: p.id, name: p.name.en, kind: x.kind,
         date: x.date, days: daysOf(x, r.trace),
         end: x.kind === "work-permit-renewal" ? permit ?? "" : "",
+        entryOn: from, entrySource: entered === null ? "joining"
+          : "entered",
         sourceId: x.sourceId, sourceUrl: x.sourceUrl, trace: r.trace,
         taskId: bookedTask(s, ref) });
     }
@@ -142,9 +177,18 @@ export function leaverRows(d: DemoData, st: DemoState,
     if (seen.has(key) || endOn === "") return;
     seen.add(key);
     const ref = `${personId}:exit:${endOn}`;
-    rows.push({ ref, personId, name, source, endOn,
-      due: cancellationDue(endOn, { category: cat,
-        residenceCancelledOn: null }), taskId: bookedTask(st, ref) });
+    let due: Traced<CancellationDue>;
+    try {
+      due = cancellationDue(endOn, { category: cat,
+        residenceCancelledOn: null });
+    } catch (e) {
+      // Before the first rule pack nothing is computed: no row, no
+      // crash.
+      if (e instanceof EngineError && e.code === "NO_PACK_FOR_DATE") return;
+      throw e;
+    }
+    rows.push({ ref, personId, name, source, endOn, due,
+      taskId: bookedTask(st, ref) });
   };
   for (const p of d.people.people()) {
     if (p.leftOn !== null) add(p.id, p.name.en, "left", p.leftOn);
@@ -170,6 +214,13 @@ export function leaveCovering(d: DemoData, st: DemoState,
     from: r.startDate, to: r.endDate, state: r.state }));
 }
 
+/** Plain fallback of the message for a date before the first pack. */
+export const NO_PACK_TEXT = "No rule pack for dates before 2022-02-02: " +
+  "nothing is computed.";
+
+const hasPack = (on: string): boolean => LABOUR_RULES_PACKS.some((x) =>
+  x.effectiveFrom <= on && (x.effectiveTo === null || on < x.effectiveTo));
+
 export interface NoticeIn { personId: string; noticeOn: string;
   leaveId: string | null; agreedOn: string | null }
 
@@ -180,7 +231,10 @@ export type NoticeOut =
 
 /** The start of notice and the last working day, with the leave. */
 export function noticeOut(d: DemoData, st: DemoState, i: NoticeIn, t: T,
-  badAgreed: string): NoticeOut {
+  badAgreed: string, noPack: string = NO_PACK_TEXT): NoticeOut {
+  // A date before the first pack gets its own message, not the
+  // generic rule one.
+  if (!hasPack(i.noticeOn)) return { ok: false, text: noPack };
   const base = noticeFor(d, i.personId, i.noticeOn, t);
   if (!base.ok) return { ok: false, text: base.text };
   const leave = leaveCovering(d, st, i.personId, i.noticeOn)
@@ -192,7 +246,10 @@ export function noticeOut(d: DemoData, st: DemoState, i: NoticeIn, t: T,
       agreedStartDate: i.agreedOn });
     return { ok: true, base, leave, returnOn, res };
   } catch (e) {
-    if (e instanceof EngineError) return { ok: false, text: badAgreed };
+    if (e instanceof EngineError) {
+      return { ok: false, text: e.code === "NO_PACK_FOR_DATE" ? noPack
+        : badAgreed };
+    }
     throw e;
   }
 }

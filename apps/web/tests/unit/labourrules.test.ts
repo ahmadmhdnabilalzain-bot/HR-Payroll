@@ -91,6 +91,52 @@ describe("hire reminders", () => {
   });
 });
 
+describe("the entry date", () => {
+  const entry = (personId: string, date: string): LrOp => ({ op: "entry",
+    personId, date, ...stamp });
+  const kav = (s: DemoState) => hireRows(d, s).find((r) =>
+    r.personId === "emp-009" && r.kind === "work-permit-application")!;
+  it("uses the joining date as a stand-in, and says so", () => {
+    const r = kav(INITIAL);
+    expect(r.entrySource).toBe("joining");
+    expect(r.entryOn).toBe("2026-10-05");
+    expect(sayIn("en")("entryStandIn", { date: "5 Oct" })).toMatch(
+      /Joining date used until the entry date is entered/);
+    expect(sayIn("ar")("entryStandIn", { date: "x" }).length)
+      .toBeGreaterThan(10);
+  });
+  it("counts 60 days from the entered date, then goes back", () => {
+    const s = reduce(hr, lr(entry("emp-009", "2026-10-20")));
+    expect(kav(s).entrySource).toBe("entered");
+    expect(kav(s).date).toBe("2026-12-19");
+    const back = reduce(s, lr(entry("emp-009", "")));
+    expect(kav(back).entrySource).toBe("joining");
+    expect(kav(back).date).toBe("2026-12-04");
+  });
+  it("refuses a bad date, a repeat and a seat that may not write", () => {
+    expect(reduce(hr, lr(entry("emp-009", "2026-13-40")))).toBe(hr);
+    expect(reduce(hr, lr(entry("", "2026-10-20")))).toBe(hr);
+    const s = reduce(hr, lr(entry("emp-009", "2026-10-20")));
+    expect(reduce(s, lr(entry("emp-009", "2026-10-20")))).toBe(s);
+    const m = as("manager");
+    expect(reduce(m, lr(entry("emp-009", "2026-10-20")))).toBe(m);
+  });
+  it("writes an audit line without a name or a date", () => {
+    const set = auditFor(lr(entry("emp-009", "2026-10-20")), hr, d)!;
+    const clear = auditFor(lr(entry("emp-009", "")), hr, d)!;
+    expect(set.action).not.toBe(clear.action);
+    for (const l of [set, clear]) {
+      expect(l.summary).not.toMatch(/\d{4}|Kavya|approved/i);
+    }
+  });
+  it("an entry before the first rule pack does not crash", () => {
+    const s = reduce(hr, lr(entry("emp-009", "2021-06-01")));
+    expect(() => hireRows(d, s)).not.toThrow();
+    expect(hireRows(d, s).some((r) => r.personId === "emp-009" &&
+      r.kind === "work-permit-application")).toBe(false);
+  });
+});
+
 describe("who may write", () => {
   it("refuses a manager, the IT seat and a read-only seat", () => {
     for (const role of ["manager", "it", "employee"] as const) {
@@ -118,6 +164,17 @@ describe("leavers", () => {
     const j = leaverRows(d, INITIAL, "long-term-residence")
       .find((r) => r.personId === "emp-014")!;
     expect(j.due.value.icpGrace?.days).toBe(180);
+  });
+});
+
+describe("a leaver before the first labour pack", () => {
+  it("is left out, not a crash", () => {
+    const p = d.people.people()[0]!;
+    const old = { ...d, people: { ...d.people, people: () => [{ ...p,
+      status: "left" as const, leftOn: "2021-06-01" }] } } as typeof d;
+    expect(() => leaverRows(old, INITIAL, "other")).not.toThrow();
+    expect(leaverRows(old, INITIAL, "other").some((r) =>
+      r.endOn === "2021-06-01")).toBe(false);
   });
 });
 
@@ -156,6 +213,17 @@ describe("notice and leave", () => {
     const no = noticeOut(d, INITIAL, { ...i, agreedOn: "2026-11-10" }, t,
       bad);
     expect(no).toEqual({ ok: false, text: bad });
+  });
+
+  it("says why a date before the first pack is not computed", () => {
+    const o = noticeOut(d, INITIAL, { personId: "emp-018",
+      noticeOn: "2021-06-01", leaveId: null, agreedOn: null }, t, bad,
+    "no pack");
+    expect(o).toEqual({ ok: false, text: "no pack" });
+    const dateOrder = noticeOut(d, INITIAL, { personId: "emp-018",
+      noticeOn: "2026-11-17", leaveId: "lr-004", agreedOn: "2026-11-10" },
+    t, bad, "no pack");
+    expect(dateOrder).toEqual({ ok: false, text: bad });
   });
 
   it("offers only leave that covers the notice date", () => {

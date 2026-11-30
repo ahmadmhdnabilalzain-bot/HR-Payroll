@@ -1,4 +1,6 @@
-import { LABOUR_NOT_COMPUTED } from "@payroll/engine";
+import { useState } from "react";
+import { LABOUR_NOT_COMPUTED, isValidIsoDate } from "@payroll/engine";
+import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { BookControl, Guard, NotComputed, SubNav, Why } from "./Bits";
@@ -32,12 +34,55 @@ export function labelOf(o: LrApi, key: string): string {
   return k === null ? key : o.say(k);
 }
 
+/** The entry date of a person: what it counts from, and the form. */
+function Entry(p: { r: HireRow }) {
+  const o = useLr();
+  const { say, today } = o;
+  const { r } = p;
+  const [val, setVal] = useState(r.entrySource === "entered"
+    ? r.entryOn : "");
+  const [bad, setBad] = useState(false);
+  return (
+    <div className={s.line} data-entry={r.entrySource}>
+      <p className={s.line}>{r.entrySource === "joining"
+        ? say("entryStandIn", { date: o.day(r.entryOn) })
+        : say("entryEntered", { date: o.day(r.entryOn) })}</p>
+      <label className={s.line}>
+        <span>{say("entryLabel")}</span>{" "}
+        <input type="date" value={val} disabled={!o.may}
+          onChange={(e) => setVal(e.target.value)} />
+      </label>
+      {bad && <p className={s.line} role="alert">{say("entryBad")}</p>}
+      <div className={s.actions}>
+        <button type="button" className={`${b.btn} ${b.secondary}`}
+          disabled={!o.may} onClick={() => {
+            if (!isValidIsoDate(val) || val > today) {
+              setBad(true);
+              return;
+            }
+            setBad(false);
+            o.setEntry(r.personId, val);
+          }}>{say("entrySave")}</button>
+        {r.entrySource === "entered" && (
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            disabled={!o.may} onClick={() => {
+              setVal("");
+              o.setEntry(r.personId, "");
+            }}>{say("entryClear")}</button>)}
+      </div>
+    </div>
+  );
+}
+
 function Card(p: { r: HireRow }) {
   const o = useLr();
   const { say, today } = o;
   const { r } = p;
   const what = say(KIND[r.kind]);
-  const lines = [sentence(o, r), say("exHire1"), say("exHire2")];
+  const lines = [sentence(o, r), say("exHire1"), say("exHire2"),
+    ...(r.kind === "work-permit-application" ? [r.entrySource ===
+      "joining" ? say("entryStandIn", { date: o.day(r.entryOn) })
+      : say("entryEntered", { date: o.day(r.entryOn) })] : [])];
   return (
     <li className={s.card} data-reminder={r.kind}>
       <div className={s.cardHead}>
@@ -48,6 +93,7 @@ function Card(p: { r: HireRow }) {
       </strong>{" "}<span className={s.muted}>
         {r.date < today ? say("datePassed") : say("dateAhead")}</span></p>
       <p className={s.line}>{sentence(o, r)}</p>
+      {r.kind === "work-permit-application" && <Entry r={r} />}
       <p className={s.line}>{say("reminderLabel")}.{" "}
         {say("srcLabel")}: <a href={r.sourceUrl} target="_blank"
           rel="noreferrer">{say("openSource")}</a></p>

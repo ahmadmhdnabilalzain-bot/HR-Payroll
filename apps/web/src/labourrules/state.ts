@@ -1,4 +1,5 @@
-import type { LabourRulesSlice, LrKind } from "./model";
+import { isValidIsoDate } from "@payroll/engine";
+import { entryOf, type LabourRulesSlice, type LrKind } from "./model";
 
 /**
  * The one reducer of labour rules: the log of reminders booked as
@@ -9,7 +10,11 @@ import type { LabourRulesSlice, LrKind } from "./model";
 export type LrOp =
   | { op: "book"; kind: LrKind; ref: string; taskId: string; by: string;
     on: string }
-  | { op: "unbook"; ref: string; by: string; on: string };
+  | { op: "unbook"; ref: string; by: string; on: string }
+  /** The real entry date of a person; "" goes back to the joining
+   * date as the stand-in. */
+  | { op: "entry"; personId: string; date: string; by: string;
+    on: string };
 
 export type LrAction = { type: "lr" } & LrOp;
 
@@ -28,6 +33,14 @@ export function reduceLabourRules<S extends Host>(s: S, a: LrAction): S {
       return { ...s, labourRules: { seq: l.seq + 1, log: [...l.log,
         { seq: l.seq, kind: a.kind, ref: a.ref, taskId: a.taskId,
           by: a.by, on: a.on }] } };
+    }
+    case "entry": {
+      if (a.personId === "" || (a.date !== "" &&
+        !isValidIsoDate(a.date))) return s;
+      if ((entryOf(s, a.personId) ?? "") === a.date) return s;
+      return { ...s, labourRules: { ...l, seq: l.seq + 1,
+        entries: [...(l.entries ?? []), { seq: l.seq,
+          personId: a.personId, date: a.date, by: a.by, on: a.on }] } };
     }
     case "unbook": {
       if (!l.log.some((e) => e.ref === a.ref)) return s;

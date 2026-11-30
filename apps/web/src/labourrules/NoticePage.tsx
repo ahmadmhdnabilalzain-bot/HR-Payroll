@@ -28,7 +28,8 @@ export function NoticePage() {
   const agreedOn = other && ISO.test(agreed) ? agreed : null;
   const out = dateOk && who !== "" ? noticeOut(data, state,
     { personId: who, noticeOn: on, leaveId: leaveId === "" ? null
-      : leaveId, agreedOn }, createT(lang), say("agreedBad")) : null;
+      : leaveId, agreedOn }, createT(lang), say("agreedBad"),
+    say("noticePack")) : null;
   return (
     <Guard>
       <div className={tp.page}>

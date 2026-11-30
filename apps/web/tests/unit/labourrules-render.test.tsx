@@ -168,6 +168,15 @@ describe("statutory reference", () => {
         .toContain("Not computed");
     });
 
+  it("a permit before the first rule pack is not computed, no crash",
+    async () => {
+      page("hr", ["reference"]);
+      type(/^Work permit received on/, "2021-06-01");
+      const by = document.querySelector("[data-iloe-by]")!;
+      expect(by.textContent).toContain("Not computed");
+      expect(by.textContent).toContain("2022-02-02");
+    });
+
   it("lists what we do not compute with a reason each", async () => {
     page("hr", ["reference"]);
     await screen.findByRole("heading", { level: 1,
@@ -178,6 +187,21 @@ describe("statutory reference", () => {
     expect(list.textContent).toContain("GCC nationals");
     expect(list.textContent).toContain("Emiratisation items not confirmed");
   });
+});
+
+describe("the entry date on a hire reminder", () => {
+  it("says the joining date stands in, and HR enters the real one",
+    async () => {
+      page("hr", ["hire"]);
+      const row = (await screen.findAllByText(/Joining date used until/))[0]!;
+      expect(row.textContent).toContain("until the entry date is entered");
+      const box = document.querySelector("[data-entry=joining] input")!;
+      fireEvent.change(box, { target: { value: "2026-10-20" } });
+      fireEvent.click(screen.getAllByRole("button",
+        { name: "Save entry date" })[0]!);
+      expect((await screen.findAllByText(/Counted from the entry date/))
+        .length).toBeGreaterThan(0);
+    });
 });
 
 describe("masks and roles", () => {
@@ -193,6 +217,10 @@ describe("masks and roles", () => {
         const text = [document.body.textContent ?? "",
           ...[...document.querySelectorAll("input")].map((i) => i.value)];
         expect(text.flatMap((x) => findMoney(x)), rest[0]).toEqual([]);
+        if (rest[0] === "reference") {
+          expect(text.join(" "), "the paid percentage").not.toContain(
+            "97.29");
+        }
         unmount();
       }
     });

@@ -36,6 +36,7 @@ export const hirecost: ArOf<typeof en> = {
   hourlySaved: "حُفظت تكلفة الساعة.",
   hourlyCleared: "مُسحت تكلفة الساعة.",
   hourlyNone: "لم تُحدَّد تكلفة الساعة: لا يمكن احتساب وقت المقابلات بعد.",
+  hourlyHidden: "المبالغ مخفية. أظهر المبالغ لكتابة السعر.",
   hourlyBad: "أدخل مبلغًا أكبر من الصفر.",
   hourlyNow: "تكلفة الساعة الآن: {amount}.",
   kindAgency: "أتعاب وكالة",

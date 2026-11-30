@@ -1,6 +1,7 @@
 import { Suspense, useState } from "react";
 import {
   EngineError,
+  NO_PACK_REASON,
   fils,
   gccGratuityNote,
   iloeNotes,
@@ -93,7 +94,8 @@ function Iloe() {
         ? <p className={s.line} data-iloe-by="">{say("iloeBy",
           { date: o.day(by.value.date) })}</p>
         : <p className={s.line} data-iloe-by="">{say("iloeByNo",
-          { why: say("whyIloeEarlier") })}</p>)}
+          { why: by.value.reason === NO_PACK_REASON ? say("noticePack")
+            : say("whyIloeEarlier") })}</p>)}
       <div className={s.actions}>
         <Why label={say("iloeTitle")} title={say("exIloeTitle")}
           lines={lines} trace={trace} />
@@ -158,7 +160,7 @@ function WpsPanel() {
         : (
           <dl className={s.kv} data-wps-result={String(v.meetsThreshold)}>
             <dt>{say("wpsPct")}</dt>
-            <dd>{v.paidPercent}%</dd>
+            <dd>{hidden ? "••••" : `${v.paidPercent}%`}</dd>
             <dt>{say("wpsReach")}</dt>
             <dd>{v.meetsThreshold === null ? say("wpsBefore")
               : v.meetsThreshold ? say("wpsYes") : say("wpsNo")}</dd>

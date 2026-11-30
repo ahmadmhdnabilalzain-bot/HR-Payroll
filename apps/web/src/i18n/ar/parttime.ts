@@ -92,6 +92,7 @@ export const parttime: ArOf<typeof en> = {
   colMonths: "الأشهر",
   colFlags: "الفحص",
   colCounts: "المحتسبة في الخدمة",
+  flagNoPack: "لم يُفحص: لا توجد حزمة قواعد للتواريخ قبل 2022-02-02",
   flagSecond: "تجربة ثانية لدى صاحب العمل نفسه",
   flagOver: "أكثر من ستة أشهر",
   flagNone: "لا تنبيه",

@@ -6,6 +6,7 @@ import { payPolicyOf } from "../hrflags/state";
 import type { DemoState } from "../demo/state";
 import { requestRows } from "../demo/time-off";
 import { itemHref } from "../item/href";
+import { unpaidSickByMisconduct } from "../warnings/sick";
 import { unexplainedToday, itemIdOf, type Unexplained } from "./detect";
 import type { AbsenceFx, BasePerson } from "./engine";
 import { dayPolicyOf } from "./classify";
@@ -66,7 +67,8 @@ const pad = (n: number): string => String(n).padStart(2, "0");
  * `payroll.payUnjustifiedAbsence`, off by default): until then it is a
  * red flag for HR and appears in no pay figure. */
 export function sessionAbsences(d: DemoData, s: DemoState, id: string,
-  year: number, month: number): { absences: Absence[];
+  year: number, month: number, baseSick: ReadonlySet<string> = new Set()):
+  { absences: Absence[];
   unauthorised: Set<string>; awaiting: Set<string> } {
   const from = `${year}-${pad(month)}-01`;
   const to = `${year}-${pad(month)}-${pad(new Date(Date.UTC(year, month,
@@ -105,6 +107,21 @@ export function sessionAbsences(d: DemoData, s: DemoState, id: string,
         push(k, r.startDate, r.endDate);
       }
     }
+  }
+  // Task 36: sick days an ER case has signed off as unpaid for
+  // misconduct (DL 33/2021 Art 31(4), ER Art 20) are unpaid days. Only
+  // dates that are sick days in this month (here, or in the run's own
+  // payslip: `baseSick`) convert; a voided or edited record never
+  // leaves a phantom unpaid day. No case exists in the sample story.
+  const bad = unpaidSickByMisconduct(s, id, `${year}-${pad(month)}`);
+  const sickHere = new Set(abs.filter((a) => a.kind === "sick")
+    .map((a) => a.date));
+  const hit = bad.filter((x) => sickHere.has(x) || baseSick.has(x));
+  if (hit.length > 0) {
+    const kept = abs.filter((a) => !(a.kind === "sick" &&
+      hit.includes(a.date)));
+    for (const date of hit) kept.push({ date, kind: "unpaid" });
+    return { absences: kept, unauthorised: unauth, awaiting: wait };
   }
   return { absences: abs, unauthorised: unauth, awaiting: wait };
 }
@@ -181,7 +198,9 @@ export function payImpact(fx: AbsenceFx, d: DemoData, s: DemoState):
     const reasons: Reason[] = [];
     let short: Fils | null = null;
     if (base !== undefined) {
-      const ses = sessionAbsences(d, s, id, fx.year, fx.month);
+      const ses = sessionAbsences(d, s, id, fx.year, fx.month,
+        new Set(base.input.absences.filter((a) => a.kind === "sick")
+          .map((a) => a.date)));
       const from = `${fx.year}-${pad(fx.month)}-01`;
       const live = ses.absences.length === 0 ? base
         : fx.withAbsences(id, ses.absences, usedDays(d, s, id, "sick",
