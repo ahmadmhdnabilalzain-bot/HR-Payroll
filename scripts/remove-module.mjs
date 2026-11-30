@@ -112,6 +112,12 @@ export function apply(base, names, groups, dryRun) {
   const list = closure(groups, names);
   for (const n of list) if (!groups[n]) throw new Error(`no group ${n}`);
   log(`removing: ${list.join(", ")}${dryRun ? " (dry run)" : ""}`);
+  // One group alone must match everything. Several groups may cut the
+  // same line: the second finds it gone, which is not an error.
+  const miss = (m) => {
+    if (list.length === 1) throw new Error(m);
+    log(`note   ${m} (an earlier group may have removed it)`);
+  };
   for (const n of list) {
     const g = groups[n];
     for (const p of (g.delete ?? []).flatMap((d) => expand(base, d))) {
@@ -128,7 +134,7 @@ export function apply(base, names, groups, dryRun) {
       const next = text.replace(re, "");
       log(`strip  ${e.file} /${e.pattern}/ (${text === next ? 0 : "yes"})`);
       if (text === next && !e.optional) {
-        throw new Error(`strip matched nothing: ${e.file} ${e.pattern}`);
+        miss(`strip matched nothing: ${e.file} ${e.pattern}`);
       }
       if (!dryRun) writeFileSync(at, next);
     }
@@ -140,7 +146,7 @@ export function apply(base, names, groups, dryRun) {
         e.replace ?? "") : text.split(e.find).join(e.replace ?? "");
       log(`edit   ${e.file}`);
       if (text === next && !e.optional) {
-        throw new Error(`edit matched nothing: ${e.file} ${e.find}`);
+        miss(`edit matched nothing: ${e.file} ${e.find}`);
       }
       if (!dryRun) writeFileSync(at, next);
     }
