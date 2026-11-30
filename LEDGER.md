@@ -5898,3 +5898,16 @@ days, with several accounts).
   something not in the demo ("that is part of the full product we deliver;
   let me show how the same area works in the demo"). The salesman must not
   state that an unbuilt item works in the demo.
+
+### 24dh. Owner direction: launch video strategy v2, rendering on Fable (30 Nov 2026)
+- The owner supplied a launch video strategy (90-second master film, motion
+  system, music, supporting films, production specs). Adjustment: include
+  the future plans in the content and assume they are ready now (as 24dg:
+  the film shows the final product). Written as
+  docs/marketing/video/MubinFlow_Product_Launch_Video_Strategy_v2.md.
+- Legal limits stay in the film: no compliance, certification or
+  authority-acceptance claims; fictional data; no prices or dates.
+- RENDERING uses the Fable model (claude-fable-5-2), not Sonnet. Any final
+  film render or render agent is started with model fable.
+- The existing 3:15 launch-film v3 (media/launch-film-v3) becomes the
+  "full tour" cut; the 90-second master follows the strategy.
