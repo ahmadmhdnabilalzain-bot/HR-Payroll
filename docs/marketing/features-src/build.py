@@ -35,6 +35,7 @@ DROPPED = {
     "7.25": "Not listed: income tax, ILOE and pension arrears are on the not-computed list, not features.",
     "21.15": "Not a user feature: build-time guards for wording and browser errors.",
     "23.06": "Not a product feature: the offline single-file demo build.",
+    "20.02": "Moved to the handover list (H-LE-02): the month-end routes exist on the server only; the demonstration has Periods and close but no accrual or checklist screen (inventory 20.02).",
     "24.17": "Welcome film is entry 23.05; the offline demo build is not a product feature.",
 }
 BANNED = [r"\bapprov", r"\bclick", r"\bkeka\b", r"\bbayzat\b", r"complian", r"lawful", r"\bseamless",
