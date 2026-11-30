@@ -1,0 +1,380 @@
+/* 360 feedback and the nine-box: ink, paper and grey only. */
+.page {
+  display: grid;
+  gap: var(--space-6);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.flag {
+  margin: 0;
+  color: var(--color-warning);
+  font-size: var(--text-sm);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.rows > li + li {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 56px;
+  padding: var(--space-2) var(--space-4);
+}
+
+.rowMain {
+  display: grid;
+  min-inline-size: 0;
+  line-height: 1.35;
+}
+
+.rowMain small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label,
+.field .label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.field textarea,
+.field input[type="text"],
+.field select,
+.inline select,
+.inline input[type="text"] {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.field textarea {
+  min-block-size: 72px;
+  resize: vertical;
+}
+
+.checks {
+  display: grid;
+  gap: var(--space-1);
+  max-block-size: 280px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.checks label {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 44px;
+}
+
+/* The five-point rating: a labelled radio group. */
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.scale label {
+  position: relative;
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.scale input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.scale label:has(input:checked) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.scale label:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus, currentColor);
+  outline-offset: 2px;
+}
+
+.ask {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+/* Result cards. */
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.big {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.bar {
+  display: block;
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--color-divider);
+}
+
+.bar > i {
+  display: block;
+  block-size: 100%;
+  border-radius: 3px;
+  background: var(--color-text);
+}
+
+.means {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.means li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-3);
+}
+
+.means .bar {
+  grid-column: 1 / -1;
+}
+
+.quote {
+  margin: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-divider-strong);
+}
+
+/* The nine-box grid: potential up, performance across. */
+.gridWrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-3);
+}
+
+.axisY {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-block-size: 132px;
+  min-inline-size: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.cell h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.cell[data-n="0"] {
+  background: transparent;
+}
+
+.cellMean {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.axisX {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.axisTitle {
+  grid-column: 2;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: var(--space-2) var(--space-3);
+  align-items: end;
+  padding: var(--space-3) var(--space-4);
+}
+
+.placeWho {
+  display: grid;
+  line-height: 1.35;
+}
+
+.placeWho small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.sel {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.sel select,
+.placeReason input {
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.placeReason {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding-inline: var(--space-4);
+  }
+
+  .place {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .placeWho {
+    grid-column: 1 / -1;
+  }
+
+  .cell {
+    min-block-size: 96px;
+    padding: var(--space-2);
+  }
+
+  .gridWrap {
+    grid-template-columns: 1fr;
+  }
+
+  .axisY {
+    display: none;
+  }
+
+  .axisX,
+  .axisTitle {
+    grid-column: 1;
+  }
+}

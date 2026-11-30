@@ -98,10 +98,14 @@ const ADDED = {
     "schedule.list", "schedule.log",
     // The Assistant, its rules and the receipt scanner.
     "assist.me", "assist.reports", "assist.rules-me", "assist.rules",
-    "assist.scan", "assist.scan-requests"],
+    "assist.scan", "assist.scan-requests",
+    // 360 feedback and the nine-box.
+    "people.review360", "people.ninebox", "me.feedback-requests",
+    "me.360-result"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "learning", "engage", "schedule", "assist"],
+    "warnings", "exitdoc", "learning", "engage", "schedule", "assist",
+    "review360"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -156,7 +160,9 @@ const ADDED = {
     "sched-add", "sched-pause", "sched-resume", "sched-delete",
     "sched-run",
     // The Assistant's log of questions asked and receipts read.
-    "assist-log"],
+    "assist-log",
+    // 360 feedback and the nine-box.
+    "r360-log", "r360-unlog"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -170,8 +176,8 @@ const ADDED = {
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "learnLog", "nextLearn", "engage",
     "schedAdded", "schedMarks", "schedRuns", "schedSeq",
-    "assistLog", "nextAssist"],
-  slices: 20,
+    "assistLog", "nextAssist", "r360Log", "nextR360"],
+  slices: 21,
 };
 
 /**
