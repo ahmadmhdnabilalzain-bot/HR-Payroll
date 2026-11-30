@@ -43,7 +43,7 @@ export function postingsOf(s: DemoState, p: SubsState): BooksPosting[] {
   for (const b of p.bills) {
     if (b.opening || b.invoiceId === null || b.net <= 0) continue;
     const f = invoiceOf(s, b.invoiceId);
-    if (f === null || !f.issued) continue;
+    if (f === null || !f.issued || f.net !== b.net) continue;
     const who = `${name(b.contractId)} ${f.number}`;
     out.push({ id: `auto:subs:defer:${b.id}`, date: f.date, by: b.by,
       detail: `${who}, deferred`, lines: [dr(SALES, b.net),

@@ -19,6 +19,8 @@ export interface InvoiceFact {
   date: string;
   /** The credit note's date when voided, else "". */
   voidDate: string;
+  /** Net of the invoice's own lines, before VAT. */
+  net: number;
   total: number;
   received: number;
 }

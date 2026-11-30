@@ -88,6 +88,7 @@ const REVIEWED: Record<string, string> = {
     "set the purchase port reads (advice, never a posting)",
   "src/wiring/stock-sales.adapter.ts": "the last state seen, read by the " +
     "CRM stock advice port only",
+  "src/subscriptions/ports.ts": "the sales port, set once at wiring",
   "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
 };
 

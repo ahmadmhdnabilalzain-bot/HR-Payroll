@@ -5,6 +5,9 @@ import {
   changeCharge,
   daysBetween,
   annualised,
+  CYCLE_MONTHS,
+  isValidIsoDate,
+  share,
   periodStart,
   spreadRevenue,
 } from "@payroll/engine";
@@ -135,16 +138,13 @@ const patch = (p: SubsState, id: string, f: (c: Contract) => Contract)
 function resume(c: Contract, date: string): Contract {
   const open = c.pauses.at(-1);
   if (open === undefined || open.to !== null) return c;
+  // The pause is a gap in service: the next cycle and the end of the term
+  // both move by its length, so days paid and not used are kept, and days
+  // served and not billed are still billed.
+  const shift = Math.max(0, daysBetween(open.from, date));
   const orig = periodStart(c.anchor, c.cycle, c.k);
-  // Paid days left when the pause began are kept; unbilled time is not
-  // charged; the next cycle starts when service does.
-  const left = c.cur !== null && daysBetween(open.from, c.cur.to) > 0
-    ? daysBetween(open.from, c.cur.to) : 0;
-  const base = left > 0 ? addDays(date, left) : date;
-  const next = daysBetween(orig, base) > 0 ? base : orig;
-  const shift = daysBetween(orig, next);
-  return { ...c, state: "active", cur: null,
-    anchor: addDays(c.anchor, shift), endDate: addDays(c.endDate, shift),
+  return { ...c, state: "active", cur: null, k: 0,
+    anchor: addDays(orig, shift), endDate: addDays(c.endDate, shift),
     pauses: [...c.pauses.slice(0, -1), { ...open, to: date }] };
 }
 
@@ -156,8 +156,10 @@ function change(p: SubsState, a: Extract<SubsAction,
     whyNotStep(c, "change", a.date) !== null) return p;
   const inside = c.cur !== null && daysBetween(c.cur.from, a.date) >= 0 &&
     daysBetween(a.date, c.cur.to) > 0;
+  const scaled = share(to.price, CYCLE_MONTHS[c.cycle],
+    CYCLE_MONTHS[to.cycle]);
   const cc = inside ? changeCharge({ oldPrice: c.cur!.price,
-    newPrice: to.price, from: c.cur!.from, to: c.cur!.to, on: a.date })
+    newPrice: scaled, from: c.cur!.from, to: c.cur!.to, on: a.date })
     : null;
   const oldA = annualised(c.price, c.cycle);
   const newA = annualised(to.price, to.cycle);
@@ -182,7 +184,7 @@ function change(p: SubsState, a: Extract<SubsAction,
     templateId: to.templateId, cycle: to.cycle, price: to.price,
     anchor: reanchor ? nextStart : x.anchor, k: reanchor ? 0 : x.k,
     credit: x.credit + ch.carried,
-    cur: x.cur === null ? null : { ...x.cur, price: to.price },
+    cur: x.cur === null ? null : { ...x.cur, price: scaled },
     changes: [...x.changes, ch] }));
   return { ...moved, bills: bill === null ? moved.bills
     : [...moved.bills, bill], next: { ...moved.next,
@@ -196,7 +198,7 @@ const factOf = (s: Host, id: string | null) =>
 export const eligible = (s: Host, b: Bill): boolean => {
   if (b.opening || b.invoiceId === null || b.net <= 0) return false;
   const f = factOf(s, b.invoiceId);
-  return f !== null && f.issued && !f.voided;
+  return f !== null && f.issued && !f.voided && f.net === b.net;
 };
 
 /** The recognition rows a run through `through` would add. */
@@ -223,9 +225,9 @@ function recognise<S extends Host>(s: S, a: Extract<SubsAction,
   { type: "subs-recognise" }>): SubsState {
   const p = s.subs;
   const run = docNo("RR", p.next.run);
-  const recs = dueRecs(s, a.through, run, a.by);
-  if (recs.length === 0 || recs.some((r) =>
-    whyNotDated(s.ledgerLog, r.date) !== null)) return p;
+  const recs = dueRecs(s, a.through, run, a.by).filter((r) =>
+    whyNotDated(s.ledgerLog, r.date) === null);
+  if (recs.length === 0) return p;
   return { ...p, recs: [...p.recs, ...recs],
     runs: [...p.runs, { id: run, through: a.through, count: recs.length,
       by: a.by, on: a.on }], next: { ...p.next, run: p.next.run + 1 } };
@@ -235,7 +237,12 @@ function recognise<S extends Host>(s: S, a: Extract<SubsAction,
 export function reduceSubs<S extends Host>(s: S, a: SubsAction): S {
   const p = s.subs;
   let n: SubsState = p;
+  const dates = [("through" in a ? a.through : "date" in a ? a.date : "")];
+  if (dates.some((d) => d !== "" && !isValidIsoDate(d))) return s;
   if (a.type === "subs-invoice-link") {
+    if (!p.bills.some((b) => b.id === a.billId && b.invoiceId === null)) {
+      return s;
+    }
     n = { ...p, bills: p.bills.map((b) => b.id === a.billId &&
       b.invoiceId === null ? { ...b, invoiceId: a.invoiceId } : b),
     contracts: a.partyId === null ? p.contracts : p.contracts.map((c) => {

@@ -1,9 +1,11 @@
 import type { Action, DemoState } from "../demo/state";
 import type { EffectDef } from "../kernel/define";
-import { setSalesPort, type SalesPort } from "../subscriptions/ports";
+import { salesPort, setSalesPort, type SalesPort }
+  from "../subscriptions/ports";
 import { reduceSubs } from "../subscriptions/state";
 import type { Bill, Contract } from "../subscriptions/model";
 import { reduceSales } from "../sales/state";
+import { totalsOf } from "../sales/vat";
 import { world as salesWorld } from "../sales/world";
 import type { Adapter } from "./adapter";
 
@@ -28,6 +30,7 @@ const port: SalesPort = {
     return { number: i.number, issued: i.state === "issued",
       voided: i.void !== null && i.void.creditNo !== "",
       date: i.date, voidDate: i.void?.date ?? "", total: i.total,
+      net: totalsOf(i.lines, i.date).net,
       received: i.received };
   },
 };
@@ -77,11 +80,15 @@ export function draftFor(s: DemoState, c: Contract, b: Bill, by: string,
 export const subscriptionsSalesEffect: EffectDef = {
   id: "subscriptions-sales-drafts",
   types: ["subs-bill-run", "subs-change"],
-  run(_prev, next, a: Action) {
+  run(prev, next, a: Action) {
     if (a.type !== "subs-bill-run" && a.type !== "subs-change") return next;
+    // Sales invoicing off (port not installed): no draft, bills keep
+    // their schedule with no invoice.
+    if (salesPort() === null) return next;
     let s = next;
     for (const b of next.subs.bills) {
-      if (b.invoiceId !== null || b.opening || b.net <= 0) continue;
+      if (b.invoiceId !== null || b.opening || b.net <= 0 ||
+        prev.subs.bills.some((x) => x.id === b.id)) continue;
       const c = s.subs.contracts.find((x) => x.id === b.contractId);
       if (c === undefined) continue;
       const r = draftFor(s, c, b, a.by, a.on);

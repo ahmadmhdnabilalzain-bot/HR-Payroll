@@ -64,6 +64,11 @@ const ASSETS_AREAS = ["assets.register", "assets.categories",
 const SALES_AREAS = ["sales.customers", "sales.quotes", "sales.invoices",
   "sales.receipts", "sales.aging"];
 
+/** Subscriptions and recurring billing (Reports, Finance links). */
+const SUBS_AREAS = ["subscriptions.overview", "subscriptions.contracts",
+  "subscriptions.billing", "subscriptions.renewals",
+  "subscriptions.plans", "subscriptions.statements"];
+
 /** The bank feed status page (24dj), in Reports under Finance links. */
 const FEED_AREAS = ["ledger.feed"];
 
@@ -158,7 +163,7 @@ const ADDED = {
     "commissions.settings", "regroles.list", ...DESK_BATCH_2, ...DESK_BATCH_3,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
-    ...FEED_AREAS,
+    ...FEED_AREAS, ...SUBS_AREAS,
     "me.resign",
     ...PURCHASE_AREAS,
     ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS,
@@ -250,7 +255,7 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff", "uxpeople"],
+    "subscriptions", "tempstaff", "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
     "tempsheet", "run-step", "other-payment"],
@@ -297,6 +302,10 @@ const ADDED = {
     "sal-inv-save", "sal-inv-submit", "sal-inv-takeback", "sal-inv-decide",
     "sal-inv-undo", "sal-inv-void", "sal-void-undo", "sal-rcpt-add",
     "sal-rcpt-undo", "sal-stmt-add",
+    // The subscriptions module.
+    "subs-contract-add", "subs-bill-run", "subs-pause", "subs-resume",
+    "subs-cancel", "subs-change", "subs-renew", "subs-recognise",
+    "subs-recognise-undo", "subs-plan-add", "subs-invoice-link",
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
@@ -448,7 +457,7 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "assets", "stock",
     "budgets", "runFlow",
-    "otherPay", "sales",
+    "otherPay", "sales", "subs",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "connLog", "nextConn",
     "booksLog", "nextBooks", "settleDocs", "nextSettleDoc", "hirePol",
@@ -491,7 +500,7 @@ const ADDED = {
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+  slices: 89,
 };
 
 /**
@@ -644,7 +653,7 @@ describe("the registry equals today's lists", () => {
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
         "payrun", "people-expiry", "people-more", "people-requests",
         "peopleterms", "purchase", "resign", "sales", "schedule", "stock",
-        "suspension", "tempstaff", "timeoff", "warnings", "workflow"]);
+        "subscriptions", "suspension", "tempstaff", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
@@ -654,7 +663,7 @@ describe("the registry equals today's lists", () => {
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
         "people-expiry", "people-more", "peopleterms", "purchase", "resign",
-        "sales", "stock", "suspension", "tempstaff",
+        "sales", "stock", "subscriptions", "suspension", "tempstaff",
         "warnings"]);
   });
 
