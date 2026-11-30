@@ -83,8 +83,8 @@ export function needsOf(m: MfgState, partId: string, qty: number,
  * routings: a bought part is its standard cost, a made part is its
  * components at their standard plus the routing at standard rates for
  * one lot. Memoised; a cycle is an error naming the part. */
-export function standards(m: MfgState, choose: Record<string, string> = {})
-  : Map<string, Unit4> {
+export function standards(m: MfgState, choose: Record<string, string> = {},
+  only?: string): Map<string, Unit4> {
   const memo = new Map<string, Unit4>();
   const walk = (id: string, path: string[]): Unit4 => {
     const hit = memo.get(id);
@@ -118,7 +118,8 @@ export function standards(m: MfgState, choose: Record<string, string> = {})
     memo.set(id, out);
     return out;
   };
-  for (const p of m.parts) walk(p.id, []);
+  if (only !== undefined) walk(only, []);
+  else for (const p of m.parts) walk(p.id, []);
   return memo;
 }
 

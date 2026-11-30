@@ -129,6 +129,9 @@ export function reduceMaster<S extends Host>(s: S, a: MasterAction): S {
       const p = partOf(m, a.id);
       const f = partFields(s, a.fields, a.id);
       if (p === undefined || f === null) return s;
+      // Old journals follow the part's kind: freeze it once it has moved.
+      if (f.kind !== p.kind && (m.issues.some((i) => i.partId === p.id) ||
+        m.orders.some((o) => o.partId === p.id))) return s;
       return put(s, { parts: m.parts.map((x) => x.id === a.id
         ? { ...x, ...f } : x) });
     }
@@ -169,6 +172,11 @@ export function reduceMaster<S extends Host>(s: S, a: MasterAction): S {
     case "mfg-bom-activate": {
       const b = m.boms.find((x) => x.id === a.id);
       if (b === undefined || b.status === "active") return s;
+      try {
+        explode([...m.boms.filter((x) => x.partId !== b.partId ||
+          x.status !== "active"), { ...b, status: "active" }] as BomDef[],
+        b.partId, 1, { maxDepth: 12 });
+      } catch { return s; }
       return put(s, { boms: m.boms.map((x) => x.id === a.id
         ? { ...x, status: "active" } : x.partId === b.partId &&
           x.status === "active" ? { ...x, status: "retired" } : x) });
@@ -189,6 +197,9 @@ export function reduceMaster<S extends Host>(s: S, a: MasterAction): S {
       if (p === undefined || p.kind === "raw" || ops === null ||
         name === "") return s;
       const old = m.routings.find((r) => r.partId === a.partId);
+      // Live orders read the routing by step number: leave it alone.
+      if (m.orders.some((o) => o.partId === a.partId &&
+        (o.state === "released" || o.state === "inprogress"))) return s;
       const r = { id: old?.id ?? `rt-${m.next.routing}`,
         partId: a.partId, name, ops, by: a.by, on: a.on };
       return put(s, { routings: old === undefined ? [...m.routings, r]

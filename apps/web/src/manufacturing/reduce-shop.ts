@@ -56,7 +56,9 @@ export function reduceShop<S extends Host>(s: S, a: ShopAction): S {
       const others = reservedQty(m, a.partId) -
         Math.max(0, need.qty - issuedQty(m, o.id, a.partId));
       if (a.qty > onHand(m, a.partId) - others) return s;
-      const std = standards(m, o.choose).get(a.partId);
+      let std;
+      try { std = standards(m, o.choose, a.partId).get(a.partId); }
+      catch { return s; }
       if (std === undefined) return s;
       return put({ ...s, mfg: { ...m, orders: m.orders.map((x) =>
         x.id === o.id ? { ...x, state: "inprogress" as const } : x) } }, {
@@ -147,6 +149,7 @@ export function reduceShop<S extends Host>(s: S, a: ShopAction): S {
         reason: why, date: a.date, by: a.by }],
       opLogs: [...m.opLogs, { id: `opl-${m.next.oplog}`, orderId: o.id,
         seq: 0, kind: "rework", wcId: c.id, minutes: a.minutes,
+        scrapId: `scr-${m.next.scrap}`,
         labour: absorb(a.minutes, c.labourPerHour),
         overhead: absorb(a.minutes, c.overheadPerHour), fee: 0,
         date: a.date, seed: false, by: a.by }],
@@ -171,8 +174,17 @@ function undo<S extends Host>(s: S, a: Extract<ShopAction,
   const o = orderOf(m, row.orderId);
   if (!live(o) || whyDate(s.ledgerLog, row.date) !== null) return s;
   switch (a.kind) {
-    case "issue":
-      return put(s, { issues: m.issues.filter((x) => x.id !== a.id) });
+    case "issue": {
+      const r = row as (typeof m.issues)[number];
+      // Only the latest row of an order and part can be taken back, so a
+      // later return is never left without its issue.
+      const at = m.issues.findIndex((x) => x.id === a.id);
+      if (m.issues.slice(at + 1).some((x) => x.orderId === r.orderId &&
+        x.partId === r.partId)) return s;
+      const next = put(s, { issues: m.issues.filter((x) => x.id !== a.id) });
+      // Taking back a return puts units out again: they must exist.
+      return r.qty < 0 && onHand(next.mfg, r.partId) < 0 ? s : next;
+    }
     case "receipt": {
       const next = put(s, { receipts: m.receipts
         .filter((x) => x.id !== a.id) });
@@ -187,11 +199,8 @@ function undo<S extends Host>(s: S, a: Extract<ShopAction,
       const l = m.opLogs.find((x) => x.id === a.id);
       if (l === undefined) return s;
       if (l.kind === "rework") {
-        const sc = m.scraps.find((x) => x.orderId === l.orderId &&
-          x.kind === "rework" && x.date === l.date &&
-          x.minutes === l.minutes);
         return put(s, { opLogs: m.opLogs.filter((x) => x.id !== a.id),
-          scraps: m.scraps.filter((x) => x.id !== sc?.id) });
+          scraps: m.scraps.filter((x) => x.id !== l.scrapId) });
       }
       // The later steps must be taken back first.
       if (o.ops.some((p) => p.seq > l.seq && p.state !== "todo")) return s;

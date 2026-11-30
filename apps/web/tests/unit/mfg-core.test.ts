@@ -337,6 +337,63 @@ describe("the material plan and its ports", () => {
   });
 });
 
+describe("reviewer findings", () => {
+  const rel = () => release(start());
+  const iss = (w: Walk, qty: number): Walk => go(w, { type: "mfg-issue",
+    id: "mo-s2", partId: "part-s4", qty, date: DAY, by: hr });
+  it("an issue with a later return cannot be taken back alone", () => {
+    let w = iss(rel(), 10);
+    w = go(w, { type: "mfg-return", id: "mo-s2", partId: "part-s4",
+      qty: 4, date: DAY, by: hr });
+    const first = w.s.mfg.issues[0]!.id;
+    const bad = go(w, { type: "mfg-undo", kind: "issue", id: first,
+      by: hr });
+    expect(same(bad, w)).toBe(true);
+  });
+  it("a routing is locked while a live order uses it", () => {
+    const w = rel();
+    const ops = w.s.mfg.routings.find((r) => r.partId === "part-s9")!.ops;
+    const bad = go(w, { type: "mfg-routing-save", partId: "part-s9",
+      name: "x", ops: ops.map((o) => ({ ...o, seq: o.seq + 1 })), by: hr,
+      on: DAY });
+    expect(same(bad, w)).toBe(true);
+  });
+  it("a part's kind is frozen once it has orders", () => {
+    const p = INITIAL.mfg.parts.find((x) => x.id === "part-s9")!;
+    const w = go(start(), { type: "mfg-part-edit", id: p.id, fields: {
+      code: p.code, name: p.name, nameAr: p.nameAr, unit: p.unit,
+      kind: "sub", stdCost: 0, leadDays: p.leadDays, lotSize: p.lotSize,
+      safety: p.safety, stockCode: "", supplier: "" }, by: hr });
+    expect(w.s.mfg.parts.find((x) => x.id === p.id)!.kind)
+      .toBe("finished");
+  });
+  it("a request kept here counts as supply, so a buy is not planned " +
+    "twice", () => {
+    let w = go(start(), { type: "mfg-demand-add", partId: "part-s9",
+      qty: 200, date: "2026-12-20", source: "t", by: hr, on: DAY });
+    w = go(w, { type: "mfg-mrp-run", date: DAY, horizon: 90, by: hr });
+    const buy = w.s.mfg.planned.filter((p) => p.kind === "buy");
+    for (const b of buy) {
+      w = go(w, { type: "mfg-plan-buy", id: b.id, via: "manufacturing",
+        by: hr, on: DAY });
+    }
+    w = go(w, { type: "mfg-mrp-run", date: DAY, horizon: 90, by: hr });
+    expect(w.s.mfg.planned.filter((p) => p.kind === "buy" &&
+      p.state === "open")).toHaveLength(0);
+  });
+  it("a close dated before its own cost is refused", () => {
+    let w = start();
+    w = go(w, { type: "mfg-mo-add", partId: "part-s8", qty: 5,
+      start: DAY, due: "2026-11-30", note: "", by: hr, on: DAY });
+    w = release(w, "mo-4");
+    w = issueAll(w, "mo-4");
+    const early = go(w, { type: "mfg-mo-close", id: "mo-4",
+      date: "2026-10-01", by: hr });
+    expect(early.s.mfg.orders.find((o) => o.id === "mo-4")!.state)
+      .not.toBe("done");
+  });
+});
+
 const root = join(__dirname, "..", "..", "src");
 const filesIn = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);

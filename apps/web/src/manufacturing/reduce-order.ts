@@ -73,7 +73,9 @@ export function reduceOrder<S extends Host>(s: S, a: OrderAction): S {
           return s;
         }
       }
-      const std = standards(m, a.choose).get(o.partId);
+      let std;
+      try { std = standards(m, a.choose, o.partId).get(o.partId); }
+      catch { return s; }
       if (std === undefined) return s;
       const rt = routingFor(m, o.partId);
       return swap(s, a.id, (x) => ({ ...x, bomId: b.id,
@@ -104,6 +106,11 @@ export function reduceOrder<S extends Host>(s: S, a: OrderAction): S {
         whyDate(s.ledgerLog, a.date) !== null) return s;
       const good = goodQty(m, a.id);
       if (good < 1 || o.ops.some((p) => p.state !== "done")) return s;
+      // The variance may not land before the cost it relieves.
+      const last = [...m.issues, ...m.opLogs, ...m.receipts]
+        .filter((x) => x.orderId === a.id)
+        .reduce((d, x) => x.date > d ? x.date : d, "");
+      if (a.date < last) return s;
       const act = actualOf(m, a.id);
       const v = variance({ goodQty: good, stdPerUnit: o.std, actual: act,
         scrapQty: scrapQty(m, a.id) });

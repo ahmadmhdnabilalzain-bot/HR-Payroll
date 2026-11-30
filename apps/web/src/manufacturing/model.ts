@@ -235,6 +235,8 @@ export interface OpLog {
   overhead: Fils;
   /** Subcontract fee, accrued to the supplier. */
   fee: Fils;
+  /** Rework only: the scrap row written with it. */
+  scrapId?: string;
   date: string;
   seed: boolean;
   by: string;
