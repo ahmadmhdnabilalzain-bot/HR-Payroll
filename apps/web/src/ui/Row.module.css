@@ -1,0 +1,172 @@
+/*
+ * The ledger row and its reveal (ui/Row.tsx). Tokens: --tone (the
+ * fill), --hw (the hairline), --dur-hover and --ease-ledger
+ * (theme/motion.css, 0.01 ms under reduced motion), --row-h (the
+ * density, prefs/density.css). Only opacity, clip and colour move.
+ *
+ * The row is revealed when it is hovered (pointer screens only), when
+ * focus is inside it, or when it is the chosen one: `data-selected`,
+ * `aria-selected="true"` on it, or a chosen option inside it (a
+ * listbox option in an `li`).
+ */
+.row {
+  --row-rule-inset: var(--space-4);
+  position: relative;
+  min-block-size: var(--row-h, 56px);
+  transition: background-color var(--dur-hover, 120ms)
+    var(--ease-ledger, ease-out);
+}
+
+/* The hairline: full width, clipped to an inset at rest, so widening
+ * it is a clip change, not a layout change. */
+.row::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--hw, 1px);
+  background: var(--color-divider);
+  clip-path: inset(0 var(--row-rule-inset));
+  pointer-events: none;
+  transition: clip-path var(--dur-hover, 120ms)
+      var(--ease-ledger, ease-out),
+    background-color var(--dur-hover, 120ms) var(--ease-ledger, ease-out);
+}
+
+.row:focus-within,
+.row[data-selected],
+.row[aria-selected="true"],
+.row:has([aria-selected="true"]) {
+  background-color: var(--tone, var(--color-surface-2));
+}
+
+.row:focus-within::after,
+.row[data-selected]::after,
+.row[aria-selected="true"]::after,
+.row:has([aria-selected="true"])::after {
+  background: var(--color-divider-strong);
+  clip-path: inset(0);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background-color: var(--tone, var(--color-surface-2));
+  }
+
+  .row:hover::after {
+    background: var(--color-divider-strong);
+    clip-path: inset(0);
+  }
+}
+
+/* --- The reveal: kind at rest, the action on reveal ------------------
+ * Both sit in one grid cell at the inline end. The hidden face is
+ * `visibility: hidden` as well as transparent, so it cannot be pressed
+ * or focused, and fail-open checks never count it as a faded control.
+ * Visibility flips at the start of a reveal and at the end of a hide,
+ * so the crossfade still shows. */
+.act {
+  display: inline-grid;
+  flex: none;
+  align-items: center;
+  justify-items: end;
+}
+
+.act > * {
+  grid-area: 1 / 1;
+}
+
+.kind {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transition: opacity var(--dur-hover, 120ms) var(--ease-ledger, ease-out);
+}
+
+.reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(var(--row-dir, 1) * 6px));
+  transition: opacity var(--dur-hover, 120ms) var(--ease-ledger, ease-out),
+    transform var(--dur-hover, 120ms) var(--ease-ledger, ease-out),
+    visibility 0s linear var(--dur-hover, 120ms);
+}
+
+:global([dir="rtl"]) .reveal {
+  --row-dir: -1;
+}
+
+.row:focus-within .reveal,
+.row[data-selected] .reveal,
+.row[aria-selected="true"] .reveal,
+.row:has([aria-selected="true"]) .reveal {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.row:focus-within [data-has-action] > .kind,
+.row[data-selected] [data-has-action] > .kind,
+.row[aria-selected="true"] [data-has-action] > .kind,
+.row:has([aria-selected="true"]) [data-has-action] > .kind {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .row:hover .reveal {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .row:hover [data-has-action] > .kind {
+    opacity: 0;
+  }
+}
+
+/* Touch: no hover to wait for. The kind and the action sit side by
+ * side, both always shown; key chips are for keyboards. */
+@media (hover: none) {
+  .act[data-has-action] {
+    grid-auto-flow: column;
+    gap: var(--space-3);
+  }
+
+  .act > * {
+    grid-area: auto;
+  }
+
+  .act .reveal,
+  .act[data-has-action] > .kind {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .kbd {
+    display: none;
+  }
+}
+
+.kbd {
+  display: inline-block;
+  min-inline-size: 20px;
+  padding-inline: 5px;
+  border: var(--hw, 1px) solid var(--color-divider-strong);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+}

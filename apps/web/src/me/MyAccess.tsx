@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { accessSigners, STAGE_WORD } from "../demo/access-chain";
+import { useLocale } from "../i18n/LocaleProvider";
 import { chainLine } from "../people/requests/chain";
 import b from "../ui/button.module.css";
 import { ApprovalForm, FilterList } from "../ui/templates";
@@ -12,6 +13,7 @@ import { ACCESS_STATUS, VERB } from "../people/requests/words";
  * IT sign it (demo/access-chain.ts), each step a named person. */
 export function MyAccess() {
   const p = useRequests();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const roles = p.data.requests.requestableRoles;
   const mine = accessRows(p.data, p.state).filter((r) =>
@@ -19,19 +21,20 @@ export function MyAccess() {
   const chain = accessSigners(p.data, p.me);
   const first = p.nameOf(chain[0]?.personId ?? p.data.requests.ownerId);
   const signers = chain.map((x) => `${p.nameOf(x.personId)} ` +
-    `(${STAGE_WORD[x.stage]})`).join(", then ");
+    `(${STAGE_WORD[x.stage]})`).join(t("swProMeDocs.meAccessThen"));
   return (
     <>
-      <FilterList title="Request access or a role change"
-        lede={"Ask for access or a role you need for your work. Your line " +
-          "manager signs first, then HR, then IT sets it up. Each step " +
-          "shows who signed and when."}
+      <FilterList title={t("swProMeDocs.meRequestAccess")}
+        lede={t("swProMeDocs.meAccessLede")}
         rows={mine} rowKey={(r) => r.id}
         columns={[
-          { key: "r", label: "Role", render: (r) => r.roleLabel },
-          { key: "w", label: "Why", render: (r) => r.reason },
-          { key: "o", label: "Asked on", render: (r) => p.when(r.raisedOn) },
-          { key: "s", label: "Status", render: (r) => {
+          { key: "r", label: t("swProMeDocs.meAccessColRole"),
+            render: (r) => r.roleLabel },
+          { key: "w", label: t("swProMeDocs.meAccessColWhy"),
+            render: (r) => r.reason },
+          { key: "o", label: t("swProMeDocs.meColAskedOn"),
+            render: (r) => p.when(r.raisedOn) },
+          { key: "s", label: t("swProMeDocs.meColStatus"), render: (r) => {
             const [word, tone] = ACCESS_STATUS[r.status];
             return <Stack main={<Status word={word} tone={tone} />}
               sub={r.chain !== null ? chainLine(p, r.chain)
@@ -39,21 +42,24 @@ export function MyAccess() {
                   : ""} />;
           } },
         ]}
-        empty="You have not asked for any access. Use the button to start."
+        empty={t("swProMeDocs.meAccessEmpty")}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setOpen(true)}>Request access or a role change
-          </button>
+            onClick={() => setOpen(true)}>
+            {t("swProMeDocs.meRequestAccess")}</button>
         )} />
       <ApprovalForm key={p.state.nextReq} open={open}
-        title="Request access or a role change" maker={p.nameOf(p.me)}
+        title={t("swProMeDocs.meRequestAccess")} maker={p.nameOf(p.me)}
         checker={signers}
-        submitLabel="Send request" onClose={() => setOpen(false)}
+        submitLabel={t("swProMeDocs.meAccessSend")}
+          onClose={() => setOpen(false)}
         fields={[
-          { key: "role", label: "Role", kind: "select", required: true,
+          { key: "role", label: t("swProMeDocs.meAccessColRole"),
+            kind: "select", required: true,
             options: roles.map((x) => ({ value: x.id, label: x.label })),
             initial: roles[0]?.id ?? "" },
-          { key: "reason", label: "Why you need it", kind: "textarea",
+          { key: "reason", label: t("swProMeDocs.meAccessWhy"),
+            kind: "textarea",
             required: true },
         ]}
         onSubmit={(v) => {
@@ -61,7 +67,7 @@ export function MyAccess() {
             employeeId: p.me, raisedOn: p.data.requests.asOf,
             values: { role: v["role"] ?? "", reason: v["reason"] ?? "" },
             by: p.me, role: p.state.role } });
-          p.toast.show(`Sent to ${first} to sign first.`);
+          p.toast.show(t("swProMeDocs.meAccessSent", { first }));
           return null;
         }} />
     </>

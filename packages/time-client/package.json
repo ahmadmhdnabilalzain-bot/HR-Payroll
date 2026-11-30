@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./clock": "./src/clock.ts"
+    "./clock": "./src/clock.ts",
+    "./agent": "./src/agent.ts",
+    "./devices": "./src/devices/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

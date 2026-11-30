@@ -1,0 +1,141 @@
+/* Staffing (LEA-015): ink, paper, grey only. A day below the minimum is
+ * a strong word, a heavy border and a count, never colour alone. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 560px;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  margin: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.month {
+  min-inline-size: 140px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.day {
+  display: grid;
+  gap: 2px;
+  min-block-size: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.day:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.date {
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.short {
+  font-size: var(--text-sm);
+}
+
+.sub {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.people {
+  margin: 0 0 var(--space-3);
+  padding-inline-start: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rowEdit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: end;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+}
+
+.field {
+  display: grid;
+  gap: 2px;
+  font-size: var(--text-sm);
+}
+
+.field select,
+.field input {
+  min-block-size: 44px;
+}
+
+.choice {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+}
+
+.choice[data-on="true"] {
+  border-color: var(--color-text);
+}
+
+.warn {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .frame {
+    padding-block: var(--space-4);
+  }
+
+  .rowEdit {
+    display: grid;
+  }
+}

@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useMemo, useState } from "react";
 import { formatDate } from "../../i18n/format";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -19,6 +20,7 @@ import { AHEAD_DAYS, earliestOf, latestOf, offsetOf, snapshotOf }
  * not held, and the page says so). HR and the General manager only.
  */
 export function AsOf(_p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const co = useMemo(() => demoCompany(), []);
   const [date, setDate] = useState(c.asOf);
@@ -30,18 +32,20 @@ export function AsOf(_p: { rest: string[] }) {
   const hi = latestOf(c.asOf);
   const day = (iso: string): string => formatDate(iso, "en");
   return (
-    <Page id="asof" title="The company on a date"
-      lede="Move the date to see who was employed then, or will be, and
-        the figures the engine gives for it."
+    <Page id="asof" title={t("swDesk.asofTitle")}
+      state={{ word: x.direction === "today" ? t("swW2F.asofWordToday")
+        : x.direction === "past" ? t("swW2F.asofWordPast")
+          : t("swW2F.asofWordFuture") }}
+      lede={t("swDesk.asofLede")}
       actions={<DownloadDoc filename={`company-on-${x.date}`}
         doc={() => snapshotDoc(x, c.asOf)} />}>
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>
         <div className={s.row}>
-          <label className={s.field}>Date
+          <label className={s.field}>{t("swDesk.asofDate")}
             <input className={s.input} type="date" value={date} min={lo}
               max={hi} onChange={(e) => e.target.value !== "" &&
                 setDate(e.target.value)} /></label>
-          <label className={s.field}>Days from today
+          <label className={s.field}>{t("swDesk.asofDaysFrom")}
             <input className={s.input} type="range" min={offsetOf(c.asOf,
               lo)} max={AHEAD_DAYS} value={offsetOf(c.asOf, x.date)}
             onChange={(e) => setDate(addDaysIso(c.asOf,
@@ -49,21 +53,24 @@ export function AsOf(_p: { rest: string[] }) {
         </div>
       </form>
       <p role="status" className={s.meta}>
-        {x.direction === "today" ? "Today" : x.direction === "past"
-          ? "In the past" : "In the future"}: {day(x.date)}.</p>
-      <Strip items={[["People employed", x.headcount],
-        ["Monthly basic pay", <Money key="b" value={x.basicBill}
+        {t(x.direction === "today" ? "swDesk.asofToday"
+          : x.direction === "past" ? "swDesk.asofPast"
+            : "swDesk.asofFuture", { day: day(x.date) })}</p>
+      <Strip items={[[t("swDesk.asofStatPeople"), x.headcount],
+        [t("swDesk.asofStatBasic"), <Money key="b" value={x.basicBill}
           size="md" />],
-        ["End of service, computed", x.entitlement === null
+        [t("swDesk.asofStatEos"), x.entitlement === null
           ? missingWord(x.missing)
           : <Money key="e" value={x.entitlement} size="md" />],
-        ["Unused leave", x.leaveValue === null ? missingWord(x.missing)
+        [t("swDesk.asofStatLeave"), x.leaveValue === null
+          ? missingWord(x.missing)
           : <Money key="l" value={x.leaveValue} size="md" />]]} />
-      <section className={s.section} aria-label="By department">
-        <h2 className={s.h2}>By department</h2>
+      <section className={s.section} aria-label={t("swDesk.asofByDept")}>
+        <h2 className={s.h2}>{t("swDesk.asofByDept")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <thead><tr><th>Department</th><th>People</th></tr></thead>
+            <thead><tr><th>{t("swDesk.asofColDept")}</th>
+              <th>{t("swDesk.asofColPeople")}</th></tr></thead>
             <tbody>
               {x.byDept.map((r) => (
                 <tr key={r.departmentId}><td>{r.name}</td>
@@ -74,14 +81,17 @@ export function AsOf(_p: { rest: string[] }) {
       </section>
       {x.direction === "past" && (x.joinedSince.length > 0 ||
         x.leftSince.length > 0) && (
-        <p className={s.meta}>Since then: {x.joinedSince.length > 0 &&
-          `joined ${x.joinedSince.join(", ")}. `}{x.leftSince.length > 0 &&
-          `left ${x.leftSince.join(", ")}.`}</p>)}
+        <p className={s.meta}>{t("swDesk.asofSince", { text: [
+          x.joinedSince.length > 0 ? t("swDesk.asofJoined",
+            { names: x.joinedSince.join(", ") }) : "",
+          x.leftSince.length > 0 ? t("swDesk.asofLeft",
+            { names: x.leftSince.join(", ") }) : ""]
+          .filter((z) => z !== "").join(" ") })}</p>)}
       {x.direction === "future" && (
-        <section className={s.section} aria-label="Dated events">
-          <h2 className={s.h2}>Dated events from today to then</h2>
+        <section className={s.section} aria-label={t("swDesk.asofEventsLabel")}>
+          <h2 className={s.h2}>{t("swDesk.asofEventsTitle")}</h2>
           {x.events.length === 0 ? (
-            <p className={s.muted}>No dated events in that time.</p>
+            <p className={s.muted}>{t("swDesk.asofEventsEmpty")}</p>
           ) : (
             <ul className={s.list}>
               {x.events.map((e) => (

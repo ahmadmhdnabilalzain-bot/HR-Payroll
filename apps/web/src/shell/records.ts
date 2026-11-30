@@ -6,6 +6,7 @@ import { personFor } from "../demo/time-off";
 import { mayOpen } from "../nav/registry";
 import { payablesRecords } from "../payables/records";
 import { sessionRequests } from "../people/papers/session-requests";
+import { salesRecords } from "../sales/records";
 
 /**
  * Things made in the demo, for the command palette ("find the request
@@ -79,5 +80,6 @@ export function sessionRecords(d: DemoData, s: DemoState): SessionRecord[] {
       "time card correction attendance fix", hrefOf("me", "timecard"));
   }
   out.push(...payablesRecords(d, s));
+  out.push(...salesRecords(d, s));
   return out;
 }

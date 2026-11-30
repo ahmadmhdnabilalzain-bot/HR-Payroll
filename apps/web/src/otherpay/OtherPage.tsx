@@ -61,7 +61,10 @@ export function OtherPage(p: { o: Other; id: string }) {
   const mayStep = why === null && st === "waiting";
   const isFinal = n === x.signs.length - 1;
   return (
-    <Page title={`${x.id}: ${say(`type.${x.type}`)}`}>
+    <Page title={`${x.id}: ${say(`type.${x.type}`)}`}
+      up={say("list.title")} state={{ word: say(`st.${st}`),
+        tone: st === "declined" ? "danger" : st === "paid" ? "success"
+          : st === "waiting" ? "warning" : "neutral" }}>
       <p className={s.rowActions}>
         <NotPayroll say={say} /> <Status state={st} say={say} /></p>
       <p className={s.honest}>{say("page.not")}</p>

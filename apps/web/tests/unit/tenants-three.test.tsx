@@ -249,7 +249,7 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
       const bankHr = hrBoard(d, hr).map((t) => t.id).sort();
       expect(bankHr).toEqual(["compliance", "documents", "government",
         "hiring", "insurance", "kpis", "leave", "letters", "moments",
-        "requests", "reviews", "today"]);
+        "recognition", "requests", "reviews", "today"]);
       const bankGm = gmBoard(d, gm).map((t) => t.id);
       use("najma");
       const insHr = hrBoard(d, hr).map((t) => t.id);
@@ -266,9 +266,10 @@ describe("T9: a hidden module is absent everywhere, present elsewhere",
     it("the inbox and the providers leave it out", () => {
       const r = registry();
       const off = (m: string): boolean => !INSURER_ONLY.includes(m as never);
-      // Only the resignation tile stays: it belongs to no tenant flag.
-      expect(r.tiles(off).map((t) => t.id)).toEqual(["resignations"]);
-      expect(r.tiles()).toHaveLength(3);
+      // Only these stay: they belong to no tenant flag.
+      expect(r.tiles(off).map((t) => t.id).sort())
+        .toEqual(["recognition", "resignations"]);
+      expect(r.tiles()).toHaveLength(4);
       use("zarqan");
       expect(sectionOn("commissions")).toBe(false);
       expect(areaOn("commissions.report")).toBe(false);

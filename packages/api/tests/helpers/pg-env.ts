@@ -1,3 +1,4 @@
+import { onTestFinished } from "vitest";
 import type { Db } from "../../src/db/db";
 import { MIGRATIONS_DIR, migrate } from "../../src/db/migrate";
 import { openPg, type PgOptions } from "../../src/db/pg";
@@ -15,6 +16,30 @@ const OWNER = "plan3_owner";
 const RUNTIME = "plan3_runtime";
 const opened: Db[] = [];
 let n = 0;
+
+/**
+ * Track handles and close them when the case that opened them ends
+ * (a handle opened in a `beforeAll` has no case and stays until
+ * `closeAll`). Without this every case kept its pools for the whole
+ * file and `max_connections` filled up.
+ */
+function track(...dbs: Db[]): void {
+  opened.push(...dbs);
+  try {
+    onTestFinished(async () => {
+      for (const d of dbs) await closeOnce(d);
+    });
+  } catch {
+    // Not inside a test or a per-test hook: closeAll owns them.
+  }
+}
+
+const closing = new WeakMap<Db, Promise<void>>();
+function closeOnce(d: Db): Promise<void> {
+  let p = closing.get(d);
+  if (!p) closing.set(d, p = d.close());
+  return p;
+}
 
 function urlFor(user: string | null, schema: string): string {
   const u = new URL(ADMIN_URL!);
@@ -53,7 +78,7 @@ export async function emptySchema(ownerMax = 1)
   await root.close();
   const owner = await openPg(urlFor(OWNER, schema), { max: ownerMax });
   const admin = await openPg(urlFor(null, schema), { max: 2 });
-  opened.push(admin, owner);
+  track(admin, owner);
   return { owner, admin, schema };
 }
 
@@ -64,7 +89,7 @@ export async function runtimeOn(schema: string, admin: Db,
     `GRANT payroll_app TO ${RUNTIME} WITH INHERIT FALSE, SET TRUE`);
   const db = await openPg(urlFor(RUNTIME, schema), { ...runtimeOpts,
     max: runtimeMax });
-  opened.push(db);
+  track(db);
   return db;
 }
 
@@ -78,5 +103,5 @@ export async function freshPgPair(runtimeMax = 10,
 }
 
 export async function closeAll(): Promise<void> {
-  for (const d of opened.splice(0)) await d.close();
+  for (const d of opened.splice(0)) await closeOnce(d);
 }

@@ -2,6 +2,13 @@
  "apps/web/src/api/mock/handlers-sif.ts": {
   "salaryFile": 2
  },
+ "apps/web/src/bankchan/areas.ts": {
+  "salaryFile": 1
+ },
+ "apps/web/src/bankchan/words.ts": {
+  "theBank": 1,
+  "salaryFile": 6
+ },
  "apps/web/src/home/board/words.ts": {
   "salaryFile": 1
  },

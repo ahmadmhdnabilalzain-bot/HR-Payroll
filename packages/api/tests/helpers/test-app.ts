@@ -30,6 +30,8 @@ import {
   type AuthLimits,
 } from "../../src/http/auth-throttle";
 import { createTestDb } from "./test-db";
+import type { MonitorStores } from "../../src/monitor/store";
+import type { UptimeLog } from "../../src/monitor/uptime-log";
 import { fakeChannels, type FakeChannels } from "./fake-channels";
 
 export const TEST_KEK = new Uint8Array(32).fill(7);
@@ -90,6 +92,12 @@ export interface AppOpts {
    * rule; the tests that are pass the production number (15).
    */
   mfaRecentMinutes?: number;
+  /** Error monitoring records (default: PostgreSQL). */
+  monitorStores?: MonitorStores;
+  /** The uptime record (default: none). */
+  uptime?: UptimeLog;
+  /** Removal on request: the policy read (default: the tenant's). */
+  removalPolicy?: AppDeps["removalPolicy"];
 }
 
 /** Plan 6's name for the same options. */
@@ -129,6 +137,11 @@ export async function makeApp(opts: AppOpts = {}) {
 
     // Finance grants are held per entity; the subject names it.
     grantHolders: financeGrantHolders(() => clock.now.toISOString()),
+    ...(opts.monitorStores === undefined ? {}
+      : { monitorStores: opts.monitorStores }),
+    ...(opts.uptime === undefined ? {} : { uptime: opts.uptime }),
+    ...(opts.removalPolicy === undefined ? {}
+      : { removalPolicy: opts.removalPolicy }),
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

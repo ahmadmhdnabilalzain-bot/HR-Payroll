@@ -1,0 +1,243 @@
+/* Project billing: ink, paper, grey. Type tokens only. */
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.lede,
+.quiet {
+  margin: 0;
+  max-inline-size: 64ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.stepLink,
+.stepOff {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.stepLink {
+  border: 1px solid var(--color-border);
+}
+
+.stepOff {
+  color: var(--color-text-faint);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+}
+
+.check input {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--space-3);
+}
+
+.tile {
+  display: grid;
+  gap: 4px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.tileLabel {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.tileValue {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr)
+    minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-block-size: 56px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.rowTwo {
+  grid-template-columns: minmax(0, 3fr) auto;
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.rowHead {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.who {
+  display: grid;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.sub {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 400;
+}
+
+.num {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 420px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  font-size: var(--text-btn, 15px);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.recordHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.lines {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .num {
+    justify-self: start;
+    text-align: start;
+  }
+}

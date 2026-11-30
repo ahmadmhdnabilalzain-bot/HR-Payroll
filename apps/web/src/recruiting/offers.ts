@@ -8,6 +8,7 @@ import type { RecProbation } from "../demo/data/recruiting-types";
 import type { DemoData } from "../demo/data/types";
 import type { Couple, RecEntry } from "../demo/recruiting-state";
 import { hrefOf } from "../demo/route";
+import type { MessageKey } from "../i18n/t";
 import type { DemoState, Role } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { offerNow } from "../people/moves/view";
@@ -33,6 +34,14 @@ export const OFFER_WORD: Record<OfferState, string> = {
   signing: "Waiting for sign-off", ready: "Signed off, ready to give",
   sent: "Given, waiting for the answer", accepted: "Accepted",
   declined: "Declined by the candidate", stopped: "Not signed off" };
+
+/** The same words as catalogue keys, for the screens. */
+export const OFFER_KEY: Record<OfferState, MessageKey> = {
+  signing: "swRecruiting.offerWordSigning",
+  ready: "swRecruiting.offerWordReady", sent: "swRecruiting.offerWordSent",
+  accepted: "swRecruiting.offerWordAccepted",
+  declined: "swRecruiting.offerWordDeclined",
+  stopped: "swRecruiting.offerWordStopped" };
 
 export interface OfferMark { order: number; verdict: "signed" |
   "returned" | "declined"; name: string; comment: string; on: string }

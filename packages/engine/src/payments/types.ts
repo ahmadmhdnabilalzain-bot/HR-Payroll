@@ -167,6 +167,51 @@ export interface PaymentChannel {
     Promise<StatusReport>;
   /** A function of the manifest alone, like `status`. */
   funds(manifest: PackageManifest): Promise<FundsReport>;
+  /**
+   * The channel's result lines for a sent batch (salary file or
+   * supplier batch), by reference, account and amount. Only a channel
+   * that hears back has it; a person-moved file has none, and its result
+   * is typed in. Read with `matchResult` (match.ts). Like `status`, a
+   * function of its inputs alone.
+   */
+  results?(reference: string, sent: SentBatch):
+    Promise<readonly BankResultLine[]>;
+}
+
+/** What is paid: the salary file or a supplier payment batch. */
+export type PaymentPurpose = "salary" | "supplier";
+
+/**
+ * One payment as sent, the key the result is matched on: the line's
+ * own reference, the payee's account and the amount in fils. The name
+ * travels in the file only; it is never a match key.
+ */
+export interface SentLine {
+  /** The line number in the sent file (or batch). */
+  line: number;
+  reference: string;
+  /** The account as written in the file (no spaces). */
+  account: string;
+  fils: Fils;
+}
+
+export interface SentBatch {
+  purpose: PaymentPurpose;
+  /** The run's or the batch's own id. */
+  batchId: string;
+  /** The file layout the batch was written in (layouts.ts). */
+  layoutId: string;
+  lines: readonly SentLine[];
+}
+
+/** One line of a result as the channel sends it back. */
+export interface BankResultLine {
+  reference: string;
+  account: string;
+  fils: Fils;
+  state: "paid" | "rejected";
+  /** Rejected only: the channel's code, never free text. */
+  code: string;
 }
 
 export type PaymentErrorCode =

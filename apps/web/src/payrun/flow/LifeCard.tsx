@@ -19,7 +19,7 @@ import {
 } from "./model";
 import { closeCtx } from "./close";
 import { CloseCard } from "./CloseCard";
-import { DemoLines, DemoRead, DemoSendForm, FundsLine }
+import { DemoLines, DemoMatched, DemoRead, DemoSendForm, FundsLine }
   from "./DemoChannel";
 import { useRunFlow } from "./useRunFlow";
 import type { WordKey } from "./words";
@@ -165,9 +165,10 @@ export function LifeCard() {
       )}
 
       {life === "submitted" && hr && f.submit?.via === "demo" && (
-        <DemoRead known={known} />)}
+        <DemoRead known={known} records={file.records} />)}
       {f.result?.source === "demo" && (
         <DemoLines lines={f.result.lines} known={known} />)}
+      {f.result?.source === "demo" && <DemoMatched records={file.records} />}
 
       {life === "submitted" && hr && f.submit?.via !== "demo" && (
         <div className={s.lifeForm}>
@@ -191,7 +192,9 @@ export function LifeCard() {
               setWhy("");
             }}>{say("res.add")}</button>
           <label className={s.field}>{say("res.paste")}
-            <textarea value={paste} dir="ltr" placeholder="12, returned, ..."
+            <textarea value={paste} dir="ltr"
+              // i18n-ok: example of the pasted file lines, not wording
+              placeholder="12, returned, ..."
               onChange={(e) => setPaste(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={paste.trim() === ""} onClick={() => {

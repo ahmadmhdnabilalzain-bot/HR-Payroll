@@ -1,6 +1,7 @@
 import { fils } from "@payroll/engine";
 import { useMemo, useState } from "react";
 import type { Draft } from "../../demo/intel-state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
@@ -20,6 +21,7 @@ export type BoardMode = "edit" | "read" | "totals";
  * "totals" (the chairman): units and totals only, no person on screen.
  */
 export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
+  const { t } = useLocale();
   const { seed, settings, ctx, run, asOf } = useIntel();
   const d = p.draft;
   const edit = p.mode === "edit";
@@ -34,25 +36,27 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
   const move = (personId: string, unitId: string): void => {
     if (d.assign[personId] === unitId) return;
     run({ op: "move", draftId: d.id, personId, unitId },
-      "Moved in the draft.", { op: "move", draftId: d.id, personId,
+      t("swIntelGov.dbMoved"), { op: "move", draftId: d.id, personId,
         unitId: d.assign[personId]! });
   };
   const em = out.emirati;
   return (
     <div className={s.section}>
-      <Strip items={[["Marked redundant", out.redundant],
-        ["Duplicate roles", out.duplicates.length],
-        ["Reporting-line conflicts", out.conflicts.length],
-        ["One-off cost", <Money key="o" value={out.oneOff} size="md" />],
-        ["Monthly pay bill change", <Money key="m"
+      <Strip items={[[t("swIntelGov.dbMarked"), out.redundant],
+        [t("swIntelGov.dbDuplicates"), out.duplicates.length],
+        [t("swIntelGov.dbConflicts"), out.conflicts.length],
+        [t("swIntelGov.dbOneOff"),
+          <Money key="o" value={out.oneOff} size="md" />],
+        [t("swIntelGov.dbBillChange"), <Money key="m"
           value={fils(out.monthlyAfter - out.monthlyBefore)} size="md"
           signed />]]} />
       {!isNeeds(em) && (
         <div className={s.card}>
-          <h2 className={s.h2}>Emiratisation effect</h2>
-          <p>Share {bpsText(em.before.shareBps)} now, {bpsText(
-            em.after.shareBps)} in this draft. Gap in posts {em.before.gap}{" "}
-            now, {em.after.gap} in this draft.</p>
+          <h2 className={s.h2}>{t("swIntelGov.dbEffect")}</h2>
+          <p>{t("swIntelGov.dbEffectLine", {
+            before: bpsText(em.before.shareBps),
+            after: bpsText(em.after.shareBps), gapBefore: em.before.gap,
+            gapAfter: em.after.gap })}</p>
           {em.warnings.map((w) => <p key={w} className={s.warn}
             role="alert">{w}</p>)}
         </div>)}
@@ -61,24 +65,30 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
           e.preventDefault();
           if (unitName.trim() === "") return;
           run({ op: "add-unit", draftId: d.id, name: unitName },
-            "Unit added to the draft.");
+            t("swIntelGov.dbUnitAdded"));
           setUnitName("");
         }}>
-          <input className={s.input} aria-label="Name of a new unit"
-            placeholder="A new unit" value={unitName}
+          <input className={s.input} aria-label={t("swIntelGov.dbNewUnitName")}
+            placeholder={t("swIntelGov.dbNewUnit")} value={unitName}
             onChange={(e) => setUnitName(e.target.value)} />
           <button type="submit" className={`${b.btn} ${b.secondary}`}
-            disabled={unitName.trim() === ""}>Add unit</button>
+            disabled={unitName.trim() === ""}>
+            {t("swIntelGov.dbAddUnit")}</button>
         </form>)}
       {p.mode === "totals" ? (
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Units</caption>
-            <thead><tr><th scope="col">Unit</th>
-              <th scope="col" className={s.num}>People staying</th>
-              <th scope="col" className={s.num}>Marked redundant</th>
-              <th scope="col" className={s.num}>Monthly pay bill</th>
-              <th scope="col" className={s.num}>One-off cost</th></tr>
+            <caption className="visually-hidden">
+              {t("swIntelGov.dbUnits")}</caption>
+            <thead><tr><th scope="col">{t("swIntelGov.dbColUnit")}</th>
+              <th scope="col" className={s.num}>
+                {t("swIntelGov.dbColStaying")}</th>
+              <th scope="col" className={s.num}>
+                {t("swIntelGov.dbMarked")}</th>
+              <th scope="col" className={s.num}>
+                {t("swIntelGov.dbColBill")}</th>
+              <th scope="col" className={s.num}>
+                {t("swIntelGov.dbOneOff")}</th></tr>
             </thead>
             <tbody>
               {out.units.map((u) => (
@@ -98,7 +108,7 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
             const row = out.units.find((x) => x.unitId === u.id)!;
             return (
               <section key={u.id} className={s.unit}
-                aria-label={`Unit ${u.name}`}
+                aria-label={t("swIntelGov.dbUnitLabel", { name: u.name })}
                 data-over={over === u.id}
                 onDragOver={edit ? (e) => { e.preventDefault();
                   setOver(u.id); } : undefined}
@@ -112,12 +122,12 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                   <span>{row.headcount}</span></div>
                 {edit && d.units.length > 1 && (
                   <select className={s.select} aria-label={
-                    `Merge ${u.name} into`} value=""
+                    t("swIntelGov.dbMergeInto", { name: u.name })} value=""
                   onChange={(e) => e.target.value !== "" && run({
                     op: "merge", draftId: d.id, from: u.id,
                     into: e.target.value },
-                  "Units merged in the draft.")}>
-                    <option value="">Merge this unit into...</option>
+                  t("swIntelGov.dbMerged"))}>
+                    <option value="">{t("swIntelGov.dbMergeThis")}</option>
                     {d.units.filter((x) => x.id !== u.id).map((x) =>
                       <option key={x.id} value={x.id}>{x.name}</option>)}
                   </select>)}
@@ -135,28 +145,32 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                       <span><strong>{x.name}</strong>, {x.gradeCode}</span>
                       <span className={s.muted}>{x.jobTitle}
                         {mgr !== null && byId.get(mgr) !== undefined &&
-                          `, reports to ${byId.get(mgr)!.name}`}</span>
+                          t("swIntelGov.dbReportsTo",
+                            { name: byId.get(mgr)!.name })}</span>
                       {edit && (
                         <span className={s.personRow}>
                           <select className={s.select} value=""
-                            aria-label={`Move ${x.name} to`}
+                            aria-label={t("swIntelGov.dbMovePerson",
+                              { name: x.name })}
                             onChange={(e) => e.target.value !== "" &&
                               move(x.id, e.target.value)}>
-                            <option value="">Move to...</option>
+                            <option value="">{t("swIntelGov.dbMoveTo")}</option>
                             {d.units.filter((y) => y.id !== u.id).map((y) =>
                               <option key={y.id} value={y.id}>{y.name}
                               </option>)}
                           </select>
                           <select className={s.select} value={mgr ?? ""}
-                            aria-label={`Reporting line of ${x.name}`}
+                            aria-label={t("swIntelGov.dbLineOf",
+                              { name: x.name })}
                             onChange={(e) => run({ op: "manager",
                               draftId: d.id, personId: x.id,
                               managerId: e.target.value === "" ? null
                                 : e.target.value },
-                            "Reporting line set in the draft.", {
+                            t("swIntelGov.dbLineSet"), {
                               op: "manager", draftId: d.id, personId: x.id,
                               managerId: mgr })}>
-                            <option value="">No manager</option>
+                            <option value="">
+                              {t("swIntelGov.dbNoManager")}</option>
                             {seed.people.filter((y) => y.id !== x.id &&
                               !d.redundant.includes(y.id)).map((y) =>
                               <option key={y.id} value={y.id}>{y.name}
@@ -166,10 +180,11 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                             b.secondary}`} aria-pressed={red}
                           onClick={() => run({ op: "redundant",
                             draftId: d.id, personId: x.id, on: !red },
-                          red ? "Mark taken off." : "Marked redundant in " +
-                            "the draft only.", { op: "redundant",
+                          red ? t("swIntelGov.dbMarkOff")
+                            : t("swIntelGov.dbMarkOn"), { op: "redundant",
                             draftId: d.id, personId: x.id, on: red })}>
-                            {red ? "Keep the post" : "Mark redundant"}
+                            {red ? t("swIntelGov.dbKeep")
+                              : t("swIntelGov.dbMarkRedundant")}
                           </button>
                         </span>)}
                     </div>);
@@ -179,60 +194,64 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
         </div>)}
       {out.duplicates.length > 0 && (
         <div className={s.section}>
-          <h2 className={s.h2}>Duplicate roles</h2>
+          <h2 className={s.h2}>{t("swIntelGov.dbDuplicates")}</h2>
           <ul className={s.list}>
             {out.duplicates.map((x) => (
               <li key={`${x.jobKey}${String(x.grade)}`} className={s.item}>
-                <span>{x.title}, grade {x.grade}:{" "}
-                  {x.kind === "across" ? "held in" : "now held twice in"}{" "}
-                  {x.units.map((u) => `${u.name} (${String(u.count)})`)
-                    .join(" and ")}</span>
+                <span>{t(x.kind === "across" ? "swIntelGov.dbDupAcross"
+                  : "swIntelGov.dbDupTwice", { title: x.title,
+                  grade: x.grade, units: x.units.map((u) =>
+                    `${u.name} (${String(u.count)})`)
+                    .join(` ${t("swIntelGov.dbAnd")} `) })}</span>
                 <span className={s.mark}>{x.kind === "across"
-                  ? "Same role in two units" : "Doubled up"}</span>
+                  ? t("swIntelGov.dbSameRole") : t("swIntelGov.dbDoubled")}
+                </span>
               </li>))}
           </ul>
         </div>)}
       {out.conflicts.length > 0 && p.mode !== "totals" && (
         <div className={s.section}>
-          <h2 className={s.h2}>Reporting-line and grade conflicts</h2>
+          <h2 className={s.h2}>{t("swIntelGov.dbConflictsHead")}</h2>
           <ul className={s.list}>
             {out.conflicts.map((c) => (
               <li key={`${c.personId}${c.kind}`} className={s.item}>
                 <span>{byId.get(c.personId)?.name}: {c.text} (
                   {byId.get(c.managerId)?.name})</span>
                 <span className={s.mark}>{c.kind === "manager-grade"
-                  ? "Grade" : "Reporting line"}</span>
+                  ? t("swIntelGov.dbGrade") : t("swIntelGov.dbLine")}</span>
               </li>))}
           </ul>
         </div>)}
       {p.mode !== "totals" && out.costs.length > 0 && (
         <div className={s.section}>
-          <h2 className={s.h2}>Cost per redundancy</h2>
-          <p className={s.muted}>End-of-service gratuity and unused leave
-            from the engine, notice from the engine, pay in lieu of notice
-            as our reading. No other severance is modelled.
-            {out.authorised > 0 && ` ${String(out.authorised)} of these ` +
-              "are authorised individuals: the CBUAE non-objection is " +
-              "needed first."}</p>
+          <h2 className={s.h2}>{t("swIntelGov.dbCostHead")}</h2>
+          <p className={s.muted}>{t("swIntelGov.dbCostNote")}
+            {out.authorised > 0 && ` ${t("swIntelGov.dbCostAuth",
+              { n: String(out.authorised) })}`}</p>
           <div className={s.tableWrap}>
             <table className={s.table}>
-              <caption className="visually-hidden">Redundancy costs
-              </caption>
-              <thead><tr><th scope="col">Person</th>
-                <th scope="col">Unit</th>
-                <th scope="col" className={s.num}>Notice days</th>
-                <th scope="col" className={s.num}>Gratuity</th>
-                <th scope="col" className={s.num}>Leave pay</th>
-                <th scope="col" className={s.num}>Pay in lieu</th>
-                <th scope="col" className={s.num}>Total</th></tr></thead>
+              <caption className="visually-hidden">
+                {t("swIntelGov.dbCostsCaption")}</caption>
+              <thead><tr><th scope="col">{t("swIntelGov.dbColPerson")}</th>
+                <th scope="col">{t("swIntelGov.dbColUnit")}</th>
+                <th scope="col" className={s.num}>
+                  {t("swIntelGov.dbColNotice")}</th>
+                <th scope="col" className={s.num}>
+                  {t("swIntelGov.dbColGratuity")}</th>
+                <th scope="col" className={s.num}>
+                  {t("swIntelGov.dbColLeavePay")}</th>
+                <th scope="col" className={s.num}>
+                  {t("swIntelGov.dbColInLieu")}</th>
+                <th scope="col" className={s.num}>
+                  {t("swIntelGov.dbColTotal")}</th></tr></thead>
               <tbody>
                 {out.costs.map((c) => (
                   <tr key={c.personId}>
                     <td>{byId.get(c.personId)!.name}{c.reason !== null &&
                       <span className={s.muted}> {c.reason}</span>}
                     {byId.get(c.personId)!.uaeNational && <span
-                      className={s.muted}> UAE national: pension rules,
-                      not the Labour Law gratuity</span>}</td>
+                      className={s.muted}> {t("swIntelGov.dbNational")}
+                    </span>}</td>
                     <td>{unitName_(c.unitId)}</td>
                     <td className={s.num}>{c.noticeDays ?? ""}</td>
                     {[c.gratuity, c.leavePay, c.payInLieu, c.total].map(
@@ -250,15 +269,14 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-pressed={d.shared} onClick={() => run({ op: "share",
               draftId: d.id, on: !d.shared }, d.shared
-              ? "Taken back from the General manager."
-              : "Shared read-only with the General manager.", {
+              ? t("swIntelGov.dbUnshareToast")
+              : t("swIntelGov.dbShareToast"), {
               op: "share", draftId: d.id, on: d.shared })}>
-            {d.shared ? "Stop sharing with the General manager"
-              : "Share read-only with the General manager"}</button>)}
+            {d.shared ? t("swIntelGov.dbUnshare")
+              : t("swIntelGov.dbShare")}</button>)}
       </div>
-      <p className={s.muted}>Moved from the live structure: {out.moved}.
-        This is a draft: the live organisation chart, contracts and pay
-        are not touched.</p>
+      <p className={s.muted}>{t("swIntelGov.dbMovedLive",
+        { n: out.moved })}</p>
     </div>
   );
 }

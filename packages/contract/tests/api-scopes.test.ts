@@ -24,6 +24,9 @@ describe("API_KEY_SCOPES (default deny)", () => {
   });
   it("uses every scope", () => {
     const used = new Set(Object.values(API_KEY_SCOPES));
-    for (const s of ApiScope.options) expect(used.has(s), s).toBe(true);
+    // bi:pay is a modifier of bi:read, not a route scope of its own.
+    for (const s of ApiScope.options.filter((x) => x !== "bi:pay")) {
+      expect(used.has(s), s).toBe(true);
+    }
   });
 });

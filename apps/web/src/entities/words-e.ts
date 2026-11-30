@@ -1,0 +1,46 @@
+// NEEDS NATIVE REVIEW: the Arabic below is authored by Claude.
+/** Why a step cannot be taken, English and Arabic (keys "e.err."). */
+export const EN_E: Record<string, string> = {
+  "e.err.ccy": "Choose a currency other than AED (AED is always 1).",
+  "e.err.rateDate": "Give the date the rate is for.",
+  "e.err.rateFmt": "The rate is dirhams for one unit, up to six decimals.",
+  "e.err.rateSource": "Say where the rate came from.",
+  "e.err.moveTo": "Choose the entity they move to.",
+  "e.err.moveDate": "Give the date the move takes effect.",
+  "e.err.moveSame": "They are already in that entity then.",
+  "e.err.moveWhy": "Say why they move.",
+  "e.err.moveCc": "Choose a cost centre of the entity they move to.",
+  "e.err.movePay": "A person of the home company needs their new pay " +
+    "set in the move.",
+  "e.err.payLines": "Check the pay lines.",
+  "e.err.postHome": "The home company's pay is posted by its own pay run.",
+  "e.err.postDone": "That month is already posted for this entity.",
+  "e.err.postNone": "No one is paid in this entity.",
+  "e.err.postRate": "No {a} rate on or before {b}. Add one first.",
+  "e.err.rcSame": "A recharge needs two different entities.",
+  "e.err.rcAmount": "The amount must be more than zero.",
+  "e.err.rcMemo": "Say what the recharge is for.",
+  "e.err.rcDate": "Give the date.",
+};
+export const AR_E: Record<string, string> = {
+  "e.err.ccy": "اختر عملة غير الدرهم (الدرهم يساوي 1 دائماً).",
+  "e.err.rateDate": "اذكر تاريخ السعر.",
+  "e.err.rateFmt": "السعر هو عدد الدراهم لوحدة واحدة، حتى ست خانات عشرية.",
+  "e.err.rateSource": "اذكر مصدر السعر.",
+  "e.err.moveTo": "اختر الكيان الذي ينتقل إليه.",
+  "e.err.moveDate": "اذكر تاريخ سريان الانتقال.",
+  "e.err.moveSame": "هو في ذلك الكيان أصلاً في هذا التاريخ.",
+  "e.err.moveWhy": "اذكر سبب الانتقال.",
+  "e.err.moveCc": "اختر مركز تكلفة تابعاً للكيان الذي ينتقل إليه.",
+  "e.err.movePay": "يحتاج موظف الشركة الأم إلى تحديد راتبه الجديد " +
+    "ضمن الانتقال.",
+  "e.err.payLines": "راجع بنود الراتب.",
+  "e.err.postHome": "تُرحَّل رواتب الشركة الأم بدورة الرواتب الخاصة بها.",
+  "e.err.postDone": "هذا الشهر مُرحَّل أصلاً لهذا الكيان.",
+  "e.err.postNone": "لا أحد يتقاضى راتباً في هذا الكيان.",
+  "e.err.postRate": "لا يوجد سعر {a} في {b} أو قبله. أضف سعراً أولاً.",
+  "e.err.rcSame": "تحتاج إعادة التحميل إلى كيانين مختلفين.",
+  "e.err.rcAmount": "يجب أن يكون المبلغ أكبر من صفر.",
+  "e.err.rcMemo": "اذكر سبب إعادة التحميل.",
+  "e.err.rcDate": "اذكر التاريخ.",
+};

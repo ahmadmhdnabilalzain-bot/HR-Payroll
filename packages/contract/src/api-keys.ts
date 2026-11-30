@@ -3,7 +3,7 @@ import { Id, listOf, Timestamp } from "./primitives";
 
 export const ApiScope = z.enum(["employees:read", "employees:write",
   "leave:read", "leave:write", "attendance:read", "payroll:read",
-  "expenses:read"]);
+  "expenses:read", "bi:read", "bi:pay"]);
 export type ApiScope = z.infer<typeof ApiScope>;
 
 /**
@@ -32,13 +32,15 @@ export const API_KEY_SCOPES: Readonly<Record<string, ApiScope>> = {
   getPayslip: "payroll:read",
   listExpenseClaims: "expenses:read",
   getExpenseClaim: "expenses:read",
+  listBiDatasets: "bi:read",
+  getBiFeed: "bi:read",
 };
 
 export const API_KEY_PREFIX = "hrk_";
 /** Product default, not a limit of any provider. */
 export const API_KEY_DEFAULT_RATE = 120;
 
-const Scopes = z.array(ApiScope).min(1).max(7)
+const Scopes = z.array(ApiScope).min(1).max(9)
   .refine((l) => new Set(l).size === l.length, "scopes must be unique");
 
 export const ApiKeyCreate = z.object({

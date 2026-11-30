@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { navigate } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { examples, interpret } from "./interpret";
@@ -15,6 +16,7 @@ export function AskBox(p: { autoFocus?: boolean;
   /** The page's own title already says "Ask for a report". */
   titled?: boolean }) {
   const ctx = useAskContext();
+  const { t } = useLocale();
   const toast = useToast();
   const [text, setText] = useState("");
   const [miss, setMiss] = useState(false);
@@ -25,14 +27,17 @@ export function AskBox(p: { autoFocus?: boolean;
       return;
     }
     setMiss(false);
-    toast.show(`Opened ${a.target.label}${a.filterText === ""
-      ? "" : `, ${a.filterText}`}.${a.note === "" ? "" : ` ${a.note}`}`);
+    const head = a.filterText === ""
+      ? t("swReports.askOpened", { name: a.target.label })
+      : t("swReports.askOpenedWith", { name: a.target.label,
+        filter: a.filterText });
+    toast.show(a.note === "" ? head : `${head} ${a.note}`);
     navigate("reports", ...a.rest);
   };
   return (
     <section className={s.box} aria-labelledby="ask-report-title">
       <h2 id="ask-report-title" className={p.titled === true
-        ? "visually-hidden" : s.title}>Ask for a report</h2>
+        ? "visually-hidden" : s.title}>{t("swReports.askTitle")}</h2>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         go(text);
@@ -40,27 +45,26 @@ export function AskBox(p: { autoFocus?: boolean;
         <input id="ask-report-input" className={s.input} type="text"
           value={text} autoFocus={p.autoFocus === true}
           autoComplete="off" enterKeyHint="go"
-          aria-label="Say which report you want"
+          aria-label={t("swReports.askSay")}
           aria-describedby="ask-report-note"
-          placeholder="For example: variance for September"
+          placeholder={t("swReports.askPlaceholder")}
           onChange={(e) => {
             setText(e.target.value);
             setMiss(false);
           }} />
         <button type="submit" className={[b.btn, b.secondary].join(" ")}>
-          Show report
+          {t("swReports.askShow")}
         </button>
       </form>
       <p id="ask-report-note" className={s.note}>
-        Reports are found by matching your words to the list below. Nothing
-        is written for you.
+        {t("swReports.askNote")}
       </p>
       {miss && (
         <p className={s.miss} role="status">
-          No report matched those words. Pick one from the list below.
+          {t("swReports.askMiss")}
         </p>
       )}
-      <ul className={s.examples} aria-label="Examples">
+      <ul className={s.examples} aria-label={t("swReports.askExamples")}>
         {examples(ctx).map((q) => (
           <li key={q}>
             <button type="button" className={s.example} onClick={() => {

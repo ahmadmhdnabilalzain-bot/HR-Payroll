@@ -127,7 +127,7 @@
   display: grid;
   gap: 2px;
   padding-inline-start: var(--space-3);
-  border-inline-start: 2px solid var(--color-divider-strong);
+  border-inline-start: 1px solid var(--color-divider-strong);
   font-size: var(--text-md);
 }
 

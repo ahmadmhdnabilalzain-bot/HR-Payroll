@@ -3,6 +3,7 @@ import { loadTimeSource } from "../demo/data/time-load";
 import { useDemo } from "../demo/state";
 import { defineUi } from "../kernel/ui";
 import { CaseActions } from "./CaseActions";
+import { SickActions } from "./SickCase";
 import { parseSuggestionId, suggestionsFor } from "./suggest";
 import { SuggestActions } from "./Suggest";
 import { WarningsView } from "./WarningsView";
@@ -24,7 +25,9 @@ function WarningFix(p: { id: string }) {
     return <Suspense fallback={null}><SuggestFix id={p.id} /></Suspense>;
   }
   const k = state.warnCases.find((x) => x.id === p.id);
-  return k === undefined ? null : <CaseActions k={k} />;
+  if (k === undefined) return null;
+  return k.sick === undefined ? <CaseActions k={k} />
+    : <SickActions c={k} />;
 }
 
 export default defineUi({

@@ -5,6 +5,9 @@ import type {
   ProFeeKind,
   ProUrgency,
 } from "./data/pro-types";
+import { isValidIsoDate } from "@payroll/engine";
+import { billOf, world } from "../payables/world";
+import type { PayablesSlice } from "../payables/model";
 import type { Role } from "./state";
 
 /**
@@ -82,6 +85,10 @@ export interface ProQuote {
   validUntil: string;
   fileName: string;
   fileSize: string;
+  /** Days the PRO promises the work will take, counted from the day
+   * Finance accepts the quotation (LEDGER 24df); null on an invoice, or
+   * when HR attached the quotation from a document that did not say. */
+  days: number | null;
   who: string;
   on: string;
 }
@@ -102,6 +109,48 @@ export interface ProMove {
   by: "pro" | "hr";
   who: string;
   on: string;
+  /** Closing only: the paper's new end date, written to its row. */
+  expiresOn?: string;
+}
+
+/** Finance's own acceptance of a quotation as quoted (not HR's). */
+export interface ProFinance extends ProDecision { n: number }
+
+/** The quotation reached payables as a bill on this case reference. */
+export interface ProHandoff {
+  n: number;
+  caseId: string;
+  quoteId: string;
+  supplierId: string;
+  billId: string;
+  by: string;
+  role: Role;
+  on: string;
+}
+
+export type PayMethod = "transfer" | "cheque";
+
+/** How it was paid, once payables shows the bill paid. */
+export interface ProPayment {
+  n: number;
+  caseId: string;
+  method: PayMethod;
+  /** The cheque number, "" for a bank transfer. */
+  chequeNo: string;
+  /** The copy of the cheque (a name and size only), or null. */
+  chequeFile: { name: string; size: string } | null;
+  by: string;
+  role: Role;
+  on: string;
+}
+
+/** A paper's new end date, written back when its case closed. */
+export interface ProRenewal {
+  caseId: string;
+  rowId: string;
+  expiresOn: string;
+  by: string;
+  on: string;
 }
 
 export interface ProSlice {
@@ -117,6 +166,14 @@ export interface ProSlice {
   proQuotes: ProQuote[];
   proDecisions: Record<string, ProDecision>;
   proMoves: ProMove[];
+  /** Quotation id to Finance's own acceptance. */
+  proFinance: Record<string, ProFinance>;
+  /** Case id to the payable made from its quotation. */
+  proHandoffs: Record<string, ProHandoff>;
+  /** Case id to how it was paid. */
+  proPayments: Record<string, ProPayment>;
+  /** Paper (expiry row) id to the new end date its case wrote back. */
+  proRenewed: Record<string, ProRenewal>;
   /** Counter for ids and case numbers (made in the reducer). */
   nextPro: number;
 }
@@ -134,11 +191,18 @@ export type ProAction =
   | { type: "pro-undecide"; quoteId: string }
   | { type: "pro-move"; move: Omit<ProMove, "id"> }
   | { type: "pro-unmove"; id: string }
+  | { type: "pro-fin-decide"; decision: ProDecision }
+  | { type: "pro-fin-undecide"; quoteId: string }
+  | { type: "pro-handoff"; handoff: Omit<ProHandoff, "n"> }
+  | { type: "pro-unhandoff"; caseId: string }
+  | { type: "pro-pay"; payment: Omit<ProPayment, "n"> }
+  | { type: "pro-unpay"; caseId: string }
   | { type: "pro-set"; pro: ProCompany | "none" | null };
 
 export const PRO_INITIAL: ProSlice = { proAssigned: null, proCases: [],
   proSeen: {}, proMessages: [], proRequests: [], proAnswers: {},
-  proQuotes: [], proDecisions: {}, proMoves: [], nextPro: 1 };
+  proQuotes: [], proDecisions: {}, proMoves: [], proFinance: {},
+  proHandoffs: {}, proPayments: {}, proRenewed: {}, nextPro: 1 };
 
 function without<T>(r: Record<string, T>, key: string): Record<string, T> {
   const { [key]: _gone, ...rest } = r;
@@ -163,7 +227,48 @@ const open = (s: ProSlice, caseId: string): boolean =>
 const caseOfQuote = (s: ProSlice, quoteId: string): string | undefined =>
   s.proQuotes.find((q) => q.id === quoteId)?.caseId;
 
-export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
+/** The quotation HR signed off, if any (the one that is paid). */
+export const acceptedQuote = (s: ProSlice, caseId: string)
+  : ProQuote | undefined => [...s.proQuotes].reverse().find((q) =>
+  q.caseId === caseId && q.kind === "quotation" &&
+  s.proDecisions[q.id]?.outcome === "signed-off");
+
+/** Has Finance accepted it as quoted? */
+export const financeAccepted = (s: ProSlice, quoteId: string): boolean =>
+  s.proFinance[quoteId]?.outcome === "signed-off";
+
+/**
+ * What still stops a case closing (LEDGER 24df): once a quotation is
+ * accepted, Finance accepts it, it is handed to payables, paid and
+ * invoiced, and HR signs the invoice off. Codes, never words; the
+ * screens say them in the reader's language.
+ */
+export function closeGaps(s: ProSlice, caseId: string): string[] {
+  const q = acceptedQuote(s, caseId);
+  if (q === undefined) return [];
+  const out: string[] = [];
+  if (!financeAccepted(s, q.id)) out.push("finance");
+  if (s.proHandoffs[caseId] === undefined) out.push("handoff");
+  if (s.proPayments[caseId] === undefined) out.push("payment");
+  if (!s.proQuotes.some((x) => x.caseId === caseId && x.kind === "invoice"
+    && s.proDecisions[x.id]?.outcome === "signed-off")) out.push("invoice");
+  return out;
+}
+
+/** May the PRO share the invoice now? The quotation is accepted by HR
+ * and Finance and the PRO says the work is done (the second link). */
+export function invoiceReady(s: ProSlice, caseId: string): boolean {
+  const q = acceptedQuote(s, caseId);
+  return q !== undefined && financeAccepted(s, q.id) &&
+    hasMove(s, caseId, "returned");
+}
+
+/** A promised duration is a whole number of days, 1 to 365. */
+export const daysOk = (n: number | null): n is number =>
+  n !== null && Number.isInteger(n) && n >= 1 && n <= 365;
+
+export function reducePro<S extends ProSlice & PayablesSlice>(s: S,
+  a: ProAction): S {
   const next = s.nextPro + 1;
   switch (a.type) {
     case "pro-share": {
@@ -184,7 +289,13 @@ export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
       reqs.forEach((id) => delete answers[id]);
       const decisions = { ...s.proDecisions };
       quotes.forEach((id) => delete decisions[id]);
+      const fin = { ...s.proFinance };
+      quotes.forEach((id) => delete fin[id]);
+      const renewed = Object.fromEntries(Object.entries(s.proRenewed)
+        .filter(([, r]) => r.caseId !== a.caseId));
       return { ...s, proAnswers: answers, proDecisions: decisions,
+        proFinance: fin, proHandoffs: without(s.proHandoffs, a.caseId),
+        proPayments: without(s.proPayments, a.caseId), proRenewed: renewed,
         proCases: s.proCases.filter((c) => c.id !== a.caseId),
         proSeen: without(s.proSeen, a.caseId),
         proMessages: s.proMessages.filter((m) => m.caseId !== a.caseId),
@@ -220,7 +331,14 @@ export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
       const q = a.quote;
       const pending = s.proQuotes.some((x) => x.caseId === q.caseId &&
         s.proDecisions[x.id] === undefined);
-      return !open(s, q.caseId) || pending || q.total <= 0n ||
+      const paid = acceptedQuote(s, q.caseId);
+      // A quotation carries its promised days; the invoice comes on the
+      // second link, once the work is done, after both acceptances.
+      const kindOk = q.kind === "quotation"
+        ? (paid === undefined || s.proFinance[paid.id]?.outcome ===
+          "declined") && (q.days === null || daysOk(q.days))
+        : q.days === null && invoiceReady(s, q.caseId);
+      return !open(s, q.caseId) || pending || q.total <= 0n || !kindOk ||
         q.fileName.trim() === "" ? s
         : { ...s, nextPro: next, proQuotes: [...s.proQuotes,
           { ...q, id: `pq-${s.nextPro}` }] };
@@ -235,7 +353,8 @@ export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
     case "pro-undecide": {
       const caseId = caseOfQuote(s, a.quoteId);
       return caseId === undefined || !open(s, caseId) ||
-        s.proDecisions[a.quoteId] === undefined ? s
+        s.proDecisions[a.quoteId] === undefined ||
+        s.proFinance[a.quoteId] !== undefined ? s
         : { ...s, proDecisions: without(s.proDecisions, a.quoteId) };
     }
     case "pro-move": {
@@ -244,17 +363,93 @@ export function reducePro<S extends ProSlice>(s: S, a: ProAction): S {
       if (m.step === "returned" && !hasMove(s, m.caseId, "in-progress")) {
         return s;
       }
-      if (m.step === "closed" && (m.by !== "hr" ||
-        !hasMove(s, m.caseId, "returned"))) return s;
+      if (m.step !== "closed") {
+        return { ...s, nextPro: next, proMoves: [...s.proMoves,
+          { ...m, id: `pv-${s.nextPro}` }] };
+      }
+      const c = s.proCases.find((x) => x.id === m.caseId);
+      const day = m.expiresOn ?? "";
+      if (c === undefined || m.by !== "hr" ||
+        !hasMove(s, m.caseId, "returned") || !isValidIsoDate(day) ||
+        day <= m.on || closeGaps(s, m.caseId).length > 0) return s;
       return { ...s, nextPro: next, proMoves: [...s.proMoves,
-        { ...m, id: `pv-${s.nextPro}` }] };
+        { ...m, id: `pv-${s.nextPro}` }],
+      proRenewed: { ...s.proRenewed, [c.rowId]: { caseId: c.id,
+        rowId: c.rowId, expiresOn: day, by: m.who, on: m.on } } };
     }
     case "pro-unmove": {
       const m = s.proMoves.find((x) => x.id === a.id);
       const last = m === undefined ? undefined : [...s.proMoves].reverse()
         .find((x) => x.caseId === m.caseId);
-      return m === undefined || last?.id !== m.id ? s
-        : { ...s, proMoves: s.proMoves.filter((x) => x.id !== a.id) };
+      if (m === undefined || last?.id !== m.id) return s;
+      const c = s.proCases.find((x) => x.id === m.caseId);
+      return { ...s, proMoves: s.proMoves.filter((x) => x.id !== a.id),
+        proRenewed: m.step === "closed" && c !== undefined
+          ? without(s.proRenewed, c.rowId) : s.proRenewed };
+    }
+    case "pro-fin-decide": {
+      const d = a.decision;
+      const caseId = caseOfQuote(s, d.quoteId);
+      const q = s.proQuotes.find((x) => x.id === d.quoteId);
+      const hr = s.proDecisions[d.quoteId];
+      return caseId === undefined || !open(s, caseId) ||
+        q?.kind !== "quotation" || hr?.outcome !== "signed-off" ||
+        hr.by === d.by || s.proFinance[d.quoteId] !== undefined ? s
+        : { ...s, nextPro: next, proFinance: { ...s.proFinance,
+          [d.quoteId]: { ...d, n: s.nextPro } } };
+    }
+    case "pro-fin-undecide": {
+      const caseId = caseOfQuote(s, a.quoteId);
+      return caseId === undefined || !open(s, caseId) ||
+        s.proFinance[a.quoteId] === undefined ||
+        acceptedQuote(s, caseId)?.id !== a.quoteId ||
+        s.proQuotes.some((x) => x.caseId === caseId && x.kind ===
+          "quotation" && s.proDecisions[x.id] === undefined) ||
+        s.proHandoffs[caseId] !== undefined ? s
+        : { ...s, proFinance: without(s.proFinance, a.quoteId) };
+    }
+    case "pro-handoff": {
+      const h = a.handoff;
+      const q = s.proQuotes.find((x) => x.id === h.quoteId);
+      return q === undefined || q.caseId !== h.caseId ||
+        billOf(world(s.payables), h.billId) === undefined ||
+        !open(s, h.caseId) || !financeAccepted(s, q.id) ||
+        s.proHandoffs[h.caseId] !== undefined ||
+        h.billId === "" || h.supplierId === "" ? s
+        : { ...s, nextPro: next, proHandoffs: { ...s.proHandoffs,
+          [h.caseId]: { ...h, n: s.nextPro } } };
+    }
+    case "pro-unhandoff": {
+      // A bill payables declined is taken off the case so it can be sent
+      // again; a paid or still live bill stays.
+      const h = s.proHandoffs[a.caseId];
+      const bill = h === undefined ? undefined
+        : billOf(world(s.payables), h.billId);
+      return h === undefined || !open(s, a.caseId) ||
+        s.proPayments[a.caseId] !== undefined ||
+        (bill !== undefined && bill.state !== "declined") ? s
+        : { ...s, proHandoffs: without(s.proHandoffs, a.caseId) };
+    }
+    case "pro-pay": {
+      const p = a.payment;
+      const h = s.proHandoffs[p.caseId];
+      const bill = h === undefined ? undefined
+        : billOf(world(s.payables), h.billId);
+      const cheque = p.method === "cheque";
+      return h === undefined || !open(s, p.caseId) ||
+        s.proPayments[p.caseId] !== undefined || bill?.state !== "paid" ||
+        !isValidIsoDate(p.on) ||
+        (cheque ? p.chequeNo.trim().length < 4 || p.chequeFile === null
+          : p.chequeNo !== "" || p.chequeFile !== null) ? s
+        : { ...s, nextPro: next, proPayments: { ...s.proPayments,
+          [p.caseId]: { ...p, chequeNo: p.chequeNo.trim(),
+            n: s.nextPro } } };
+    }
+    case "pro-unpay": {
+      const free = !s.proQuotes.some((x) => x.caseId === a.caseId &&
+        x.kind === "invoice");
+      return !open(s, a.caseId) || s.proPayments[a.caseId] === undefined ||
+        !free ? s : { ...s, proPayments: without(s.proPayments, a.caseId) };
     }
     case "pro-set": {
       const x = a.pro;

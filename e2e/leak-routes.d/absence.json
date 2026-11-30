@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/absence",
+  "#/absence/balances"
+ ],
+ "gm": [
+  "#/absence",
+  "#/absence/balances"
+ ],
+ "manager": [
+  "#/absence",
+  "#/absence/balances",
+  "#/absence/person/emp-016"
+ ],
+ "employee": [
+  "#/absence/person/emp-017"
+ ],
+ "finance_officer": [
+  "#/absence/person/emp-017"
+ ],
+ "accountant": [
+  "#/absence/person/emp-017"
+ ],
+ "pro_coordinator": [
+  "#/absence/person/emp-017"
+ ],
+ "office_admin": [
+  "#/absence/person/emp-017"
+ ],
+ "compliance_officer": [
+  "#/absence/person/emp-017"
+ ],
+ "fleet_manager": [
+  "#/absence/person/emp-017"
+ ],
+ "recruiter": [
+  "#/absence/person/emp-017"
+ ],
+ "branch_manager": [
+  "#/absence",
+  "#/absence/balances",
+  "#/absence/person/emp-016"
+ ],
+ "auditor_readonly": [
+  "#/absence/person/emp-017"
+ ]
+}

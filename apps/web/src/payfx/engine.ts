@@ -17,6 +17,8 @@ import {
   calculatePayslip,
   DEFAULT_PAYROLL_PACKS,
   fils,
+  type AttendanceDayIn,
+  type AttendancePayPolicy,
   type DeductionRequest,
   type Fils,
   type LoanInstalment,
@@ -27,8 +29,13 @@ import { withIbans } from "../demo/data/adapter";
 import { detailOf } from "../demo/data/run-detail";
 import type { RunDetail } from "../demo/data/run-types";
 import { demoCompany } from "../tenant/company";
+import { attendanceRunOf, type AttRun } from "./attendance";
+import { dedbasisRunOf, type DedRun } from "./dedbasis";
+import type { DedPolicy } from "../dedbasis/model";
 import type { FxContext, FxItem } from "./effects";
 import { HOLD_WORDS } from "./hold";
+import { splitCompany } from "./selpay-file";
+import { midMonthRunOf, type MidChangeIn, type MidRun } from "./midmonth";
 
 /**
  * The engine part of the session pay effects (24ap), a lazy chunk.
@@ -77,7 +84,26 @@ export interface PayFx {
     holds: ReadonlyMap<string, string>): RunDetail;
   holdJournal(ibans: Readonly<Record<string, string>>,
     holds: ReadonlyMap<string, string>): PayrollJournal;
+  /** The run with the salary holds and the part of a net held for
+   * later (PAY-049): the file pays only the part now. */
+  splitRun(ibans: Readonly<Record<string, string>>,
+    holds: ReadonlyMap<string, string>,
+    cuts: ReadonlyMap<string, Fils>): RunDetail;
   nextRun(items: readonly FxItem[]): NextRun;
+  /** The run month's payslips with the entries a cut-off day puts in
+   * it (24bk); empty with no cut-off day. */
+  thisRun(items: readonly FxItem[]): NextRun;
+  /** The run month's payslips with the attendance the policies let
+   * reach pay (24bl, 24ch); no pay effect with the defaults. */
+  attendance(days: ReadonlyMap<string, readonly AttendanceDayIn[]>,
+    policy: AttendancePayPolicy, cutoffDay: number | null): AttRun;
+  /** The run month's deduction lines under the company's deduction
+   * basis policy (PAY-032); no change with the default. */
+  dedbasis(policy: DedPolicy): DedRun;
+  /** The run month's payslips with the mid-month salary changes the
+   * company policy lets reach pay (PAY-031); none with the default. */
+  midMonth(changes: readonly MidChangeIn[], policy: "flag" | "prorate")
+    : MidRun;
 }
 
 const sum = (xs: readonly bigint[]): Fils =>
@@ -168,6 +194,16 @@ export function buildPayFx(): PayFx {
       runs.set(k, d);
       return d;
     },
+    splitRun: (ibans, holds, cuts) => {
+      const k = key(ibans, holds) + JSON.stringify([...cuts]
+        .map(([id, v]) => [id, String(v)]).sort());
+      const hit = runs.get(k);
+      if (hit !== undefined) return hit;
+      const d = patched(detailOf(splitCompany(holdCompany(
+        withIbans(base, ibans), holds), cuts), sept), holds);
+      runs.set(k, d);
+      return d;
+    },
     holdJournal: (ibans, holds) => {
       const k = key(ibans, holds);
       const hit = journals.get(k);
@@ -177,13 +213,25 @@ export function buildPayFx(): PayFx {
       return j;
     },
     nextRun: (items) => nextRunOf(base, items),
+    thisRun: (items) => runOf(base, items,
+      { year: base.payRun.year, month: base.payRun.month }),
+    attendance: (days, policy, cutoffDay) => attendanceRunOf(base, days,
+      policy, cutoffDay),
+    dedbasis: (policy) => dedbasisRunOf(base, policy),
+    midMonth: (changes, policy) => midMonthRunOf(base, changes, policy),
   };
 }
 
 /** The next month's payslip of each person the effects touch. */
 export function nextRunOf(c: DemoCompany, items: readonly FxItem[])
   : NextRun {
-  const when = nextMonth(c);
+  return runOf(c, items, nextMonth(c));
+}
+
+/** The payslip of `when` of each person the effects touch: the next
+ * month, or the run month for entries the cut-off day keeps in it. */
+export function runOf(c: DemoCompany, items: readonly FxItem[],
+  when: { year: number; month: number }): NextRun {
   const ids = [...new Set(items.map((i) => i.employeeId))];
   const people = ids.map((id): NextPerson => {
     const e = c.employees.find((x) => x.id === id)!;

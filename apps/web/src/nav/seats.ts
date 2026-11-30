@@ -1,7 +1,10 @@
 import type { Localized } from "../demo/data/types";
 import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
+import { GROUP_AREA_IDS } from "../entities/areaIds";
 import { hiddenAreaIds } from "../intel/ops/ops-modules";
+import { builderHiddenIds } from "../reports/builder/gate-on";
+import type { BuilderSlice } from "../reports/builder/types";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five
@@ -28,7 +31,8 @@ export type GrantId =
   | "finance_officer" | "accountant" | "pro_coordinator" | "office_admin"
   | "compliance_officer" | "fleet_manager" | "recruiter"
   | "branch_manager" | "auditor_readonly" | "chairman_readonly"
-  | "agency_admin" | "claims_underwriting_staff";
+  | "agency_admin" | "claims_underwriting_staff"
+  | "sales_manager" | "sales_rep";
 
 export type GrantPay = "none" | "totals";
 
@@ -73,10 +77,31 @@ export const GRANTS: readonly Grant[] = [
       // The pay run's Finance check (totals only), the ledger, supplier
       // payables and Other payments (LEDGER 24bf).
       "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
+      // Group view (24cx): rates, entity ledgers and recharges; never a
+      // person's payslip, so not entities.pay.
+      "entities.rates", "entities.ledger", "entities.recharges",
+      "loanask.list",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
-      "ledger.periods", "ledger.export",
+      "ledger.periods", "ledger.export", "accountant.workspace",
+      "books.statements", "books.close", "books.recurring", "books.import",
+      "books.payables", "books.integrity",
       "payables.suppliers", "payables.bills", "payables.payments",
-      "payables.statement"],
+      "payables.statement",
+      "stock.items", "stock.movements", "stock.low", "stock.valuation",
+      "stock.locations", "stock.transfers", "stock.reservations",
+      "stock.counts", "stock.receipts", "stock.byplace", "stock.variances",
+      "assets.register", "assets.categories", "assets.run",
+      "assets.report",
+      "budgets.plan", "budgets.actual", "budgets.approval",
+      "sales.customers", "sales.quotes", "sales.invoices", "sales.receipts",
+      "sales.aging",
+      // The tax returns: prepares or reviews (finance-b tax).
+      "taxreturns.vat", "taxreturns.ct",
+      // CRM and sales, read only (24dk).
+      "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports",
+      "exppolicy.breaches", "exppolicy.reports"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",
@@ -90,8 +115,22 @@ export const GRANTS: readonly Grant[] = [
     areas: ["pay.expenses", "pay.recon", "reports.recon", "pay.fines",
       "pay.loans", "reports.loans", "reports.journal", "ledger.journals",
       "ledger.chart", "ledger.trial", "ledger.matrix", "ledger.periods",
+      "books.statements", "books.close", "books.recurring", "books.import",
+      "books.payables", "books.integrity",
       "payables.suppliers", "payables.bills", "payables.payments",
-      "payables.statement"],
+      "payables.statement",
+      "stock.items", "stock.movements", "stock.low", "stock.valuation",
+      "stock.locations", "stock.transfers", "stock.reservations",
+      "stock.counts", "stock.receipts", "stock.byplace", "stock.variances",
+      "assets.register", "assets.categories", "assets.run",
+      "assets.report",
+      "sales.customers", "sales.quotes", "sales.invoices", "sales.receipts",
+      "sales.aging",
+      "entities.rates", "entities.ledger", "entities.recharges",
+      // CRM and sales, read only (24dk).
+      "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports"],
     data: ["expense claims", "bank statement and its matches",
       "loans, fines and charges owed by staff", "ledger journal"],
     pay: "totals", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
@@ -166,7 +205,8 @@ export const GRANTS: readonly Grant[] = [
     data: ["audit trail", "inspection pack (payroll totals)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: true,
     excludes: ["finance_officer", "accountant", "pro_coordinator",
-      "office_admin", "fleet_manager", "branch_manager"],
+      "office_admin", "fleet_manager", "branch_manager", "sales_manager",
+      "sales_rep"],
     readOnly: true, status: "demo", baseRole: "employee" },
   { id: "chairman_readonly", label: label("Chairman", "رئيس مجلس الإدارة"),
     job: "Reads the company status area by area; decides nothing here.",
@@ -177,6 +217,29 @@ export const GRANTS: readonly Grant[] = [
       "payroll totals", "bus-factor list (roles, not people's pay)"],
     pay: "totals", assignedBy: ["gm"], hrNeedsGmSignOff: false,
     excludes: [], readOnly: true, status: "demo", baseRole: "gm" },
+  { id: "sales_manager", label: label("Sales manager", "مدير المبيعات"),
+    job: "Runs the sales pipeline: leads, quotations, sign-off of quotes " +
+      "by amount, renewals and the CRM templates.",
+    areas: ["crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports", "setup.crm-templates"],
+    data: ["leads, contacts and companies", "opportunities and forecast",
+      "quotations and their sign-off", "renewals and follow-ups"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
+  { id: "sales_rep", label: label("Sales representative",
+    "مندوب مبيعات"),
+    job: "Works leads and opportunities, writes quotations and sends " +
+      "them for sign-off; does not sign off.",
+    areas: ["crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
+      "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
+      "crm.reports"],
+    data: ["leads, contacts and companies", "opportunities",
+      "quotations (own, for sign-off)", "renewals and follow-ups"],
+    pay: "none", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
+    excludes: ["auditor_readonly"], readOnly: false, status: "demo",
+    baseRole: "employee" },
   { id: "agency_admin", label: label("Agency administrator",
     "مسؤول الوكالات"),
     job: "Insurer only: agents, licences and commission statements.",
@@ -239,8 +302,14 @@ export const asSeat = (v: Viewer): Seat =>
 
 /** The seat of the signed-in state. */
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
-  readOnly: boolean; ops?: OpsSlice["ops"] }): Seat {
-  const hidden = s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings);
+  readOnly: boolean; ops?: OpsSlice["ops"];
+  entities?: { groupView: boolean };
+  rbuilder?: BuilderSlice["rbuilder"] }): Seat {
+  const hidden = [
+    ...(s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings)),
+    ...builderHiddenIds(s),
+    // The group's areas exist only while Group view is on.
+    ...(s.entities?.groupView === true ? [] : GROUP_AREA_IDS)];
   return { role: s.role, grants: s.seatGrants,
     ...(s.readOnly ? { readOnly: true } : {}),
     ...(hidden.length > 0 ? { hidden } : {}) };

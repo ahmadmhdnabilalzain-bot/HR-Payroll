@@ -1,0 +1,33 @@
+import { useMemo } from "react";
+import type { ClientMap, ExportJournal } from "@payroll/engine";
+import { exportJournalsOf } from "../gexport/feed";
+import { mapOf } from "../gexport/model";
+import { useLedger, type LedgerApi } from "../ledger/sources";
+import type { ConnDraftEvent, ConnEvent, ConnStep } from "./model";
+import { useDemo } from "../demo/state";
+
+export interface ConnApi extends LedgerApi {
+  conn: readonly ConnEvent[];
+  /** The client's mapping of Setup, Accounting (read, never changed). */
+  client: ClientMap;
+  /** The posted journals as the formatter takes them. */
+  journals: readonly ExportJournal[];
+  /** HR and the General manager may set a row or run; a read-only seat
+   * may not. */
+  mayAct: boolean;
+  add(step: ConnStep): void;
+}
+
+/** The ledger plus the connector log, for the signed-in person. */
+export function useConn(): ConnApi {
+  const api = useLedger();
+  const { dispatch } = useDemo();
+  const conn = api.s.connLog;
+  const client = useMemo(() => mapOf(api.s.gexLog), [api.s.gexLog]);
+  const journals = useMemo(() => exportJournalsOf(api.ledger),
+    [api.ledger]);
+  return { ...api, conn, client, journals,
+    mayAct: (api.s.role === "hr" || api.s.role === "gm") && !api.s.readOnly,
+    add: (step) => dispatch({ type: "conn-log",
+      event: { ...step, by: api.me, on: api.today } as ConnDraftEvent }) };
+}

@@ -1,0 +1,48 @@
+{
+ "hr": [
+  "#/me/ask",
+  "#/setup/who-signs",
+  "#/setup/request-templates"
+ ],
+ "gm": [
+  "#/me/ask",
+  "#/setup/who-signs",
+  "#/setup/request-templates"
+ ],
+ "manager": [
+  "#/me/ask"
+ ],
+ "employee": [
+  "#/me/ask"
+ ],
+ "it": [
+  "#/me/ask"
+ ],
+ "finance_officer": [
+  "#/me/ask"
+ ],
+ "accountant": [
+  "#/me/ask"
+ ],
+ "pro_coordinator": [
+  "#/me/ask"
+ ],
+ "office_admin": [
+  "#/me/ask"
+ ],
+ "compliance_officer": [
+  "#/me/ask"
+ ],
+ "fleet_manager": [
+  "#/me/ask"
+ ],
+ "recruiter": [
+  "#/me/ask"
+ ],
+ "branch_manager": [
+  "#/me/ask"
+ ],
+ "auditor_readonly": [
+  "#/me/ask"
+ ]
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildOpenApi, ROUTES } from "../src/index";
+import { buildOpenApi, HEALTH_PROBES, ROUTES } from "../src/index";
 
 type Op = {
   operationId?: string;
@@ -10,8 +10,12 @@ type Op = {
 
 const doc = buildOpenApi();
 
+/** The uptime probes are documented but sit outside ROUTES (24al). */
+const PROBE_PATHS: string[] = HEALTH_PROBES.map((p) => p.path);
+
 function operations(): [string, string, Op][] {
-  return Object.entries(doc.paths).flatMap(([path, item]) =>
+  return Object.entries(doc.paths)
+    .filter(([path]) => !PROBE_PATHS.includes(path)).flatMap(([path, item]) =>
     Object.entries(item as Record<string, Op>).map(
       ([m, op]): [string, string, Op] => [m, path, op]));
 }
@@ -38,6 +42,19 @@ function resolve(ref: string): unknown {
 }
 
 describe("buildOpenApi", () => {
+  it("documents /healthz and /readyz outside the route table", () => {
+    expect(PROBE_PATHS).toEqual(["/healthz", "/readyz"]);
+    for (const p of PROBE_PATHS) {
+      const op = (doc.paths[p] as Record<string, Op & Record<string,
+        unknown>>).get!;
+      expect(op["x-outside-route-table"]).toBe(true);
+      expect(op.security).toEqual([]);
+      expect(JSON.stringify(op.responses)).toContain("HealthProbe");
+    }
+    expect(Object.keys((doc.paths["/readyz"] as Record<string, Op>).get!
+      .responses).sort()).toEqual(["200", "503"]);
+    expect(ROUTES.some((r) => PROBE_PATHS.includes(r.path))).toBe(false);
+  });
   it("is OpenAPI 3.1.0", () => {
     expect(doc.openapi).toBe("3.1.0");
   });

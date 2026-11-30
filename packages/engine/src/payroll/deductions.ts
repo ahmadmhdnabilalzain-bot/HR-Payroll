@@ -2,6 +2,7 @@ import { EngineError } from "../errors";
 import { fils, mulDiv, type Fils } from "../money";
 import type { TraceBuilder } from "../trace";
 import type { TraceRule } from "../trace-types";
+import type { DeductionBasis } from "./deduction-basis";
 import type { GpssaRegime, PayrollParams } from "./params";
 import type {
   DeductionLineKind,
@@ -81,7 +82,8 @@ function kindCaps(a: DeductionArgs, p: PayrollParams): Caps {
 }
 
 interface Item { kind: DeductionLineKind; ref: string; requested: Fils;
-  loan: LoanInstalment | null; inputs?: Record<string, string>;
+  loan: LoanInstalment | null; basis?: DeductionBasis;
+  inputs?: Record<string, string>;
   rules?: TraceRule[] }
 
 function gpssaItem(a: DeductionArgs, share: Fils): Item {
@@ -99,10 +101,12 @@ function itemsOf(kind: DeductionLineKind, a: DeductionArgs): Item[] {
   }
   if (kind === "loan") {
     return a.loans.map((l) => ({ kind, ref: l.ref, loan: l,
+      ...(l.basis === undefined ? {} : { basis: l.basis }),
       requested: l.balance < l.instalment ? l.balance : l.instalment }));
   }
   return a.requests.filter((r) => r.kind === kind)
-    .map((r) => ({ kind, ref: r.ref, requested: r.amount, loan: null }));
+    .map((r) => ({ kind, ref: r.ref, requested: r.amount, loan: null,
+      ...(r.basis === undefined ? {} : { basis: r.basis }) }));
 }
 
 const min = (...xs: bigint[]): bigint =>
@@ -153,7 +157,8 @@ function takeItem(s: State, i: Item, cap: Cap, p: PayrollParams,
   const id = traceId(i);
   const label = i.kind === "gpssa" ? LABELS.gpssa
     : `${LABELS[i.kind]} ${i.ref}`;
-  s.out.lines.push({ traceId: id, kind: i.kind, label, amount: taken });
+  s.out.lines.push({ traceId: id, kind: i.kind, label, amount: taken,
+    ...(i.basis === undefined ? {} : { takenFrom: i.basis }) });
   if (rest > 0n) {
     // The kind cap bound when it, not the overall cap, set the amount.
     const kindBound = kindLeft !== undefined && kindLeft <= overallLeft;
@@ -173,7 +178,9 @@ function traceItem(s: State, t: TraceBuilder, i: Item, k: Taken): void {
   const inputs: Record<string, string> = { ref: i.ref,
     requested: String(i.requested), kindCap: k.cap.amount === null
       ? "none" : String(k.cap.amount), taken: String(k.taken),
-    deferred: String(k.rest), ...i.inputs };
+    deferred: String(k.rest),
+    ...(i.basis === undefined ? {} : { takenFrom: i.basis }),
+    ...i.inputs };
   if (i.loan !== null) {
     const after = fils(i.loan.balance - k.taken);
     inputs["instalment"] = String(i.loan.instalment);

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { PageHead, type HeaderState } from "../../ui/templates";
 import s from "./intel.module.css";
 
 export const ihref = (...rest: string[]): string => hrefOf("intel", ...rest);
@@ -11,14 +12,15 @@ export { s as css };
 /** A page that does not exist, or that this person may not open. It
  * says the same for both, and shows nothing personal. */
 export function NotAvailable(p: { why?: string }) {
+  const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby="ip-na">
-      <PageHead id="ip-na" title="Not available"
-        lede={p.why ?? "It may be switched off, or it is not yours to " +
-          "open."}
-        back={{ label: "Home", href: hrefOf("home") }} />
+      <PageHead id="ip-na" title={t("swIntelPeople.naTitle")}
+        lede={p.why ?? t("swIntelPeople.naLede")}
+        back={{ label: t("swIntelPeople.naBackHome"),
+          href: hrefOf("home") }} />
       <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a></p>
+        {t("swIntelPeople.naGoHome")}</a></p>
     </section>
   );
 }
@@ -85,13 +87,17 @@ export function dayText(iso: string): string {
 /** The frame of a page outside the shell: the company's name and the
  * page, nothing else (no navigation, no other data). */
 export function OutsideFrame(p: { company: string; sub: string;
-  children: ReactNode }) {
+  /** A page title in the shared head (the company moves to its line). */
+  title?: string; state?: HeaderState; children: ReactNode }) {
   return (
     <div className={s.outside}>
-      <header>
+      {p.title !== undefined ? (
+        <PageHead id="outside-h" title={p.title} state={p.state}
+          lede={`${p.company}. ${p.sub}`} />
+      ) : <header>
         <h1 className={s.outsideName}>{p.company}</h1>
         <p className={s.muted}>{p.sub}</p>
-      </header>
+      </header>}
       <main className={s.outsideMain}>{p.children}</main>
     </div>
   );

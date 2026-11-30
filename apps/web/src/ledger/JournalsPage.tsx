@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Status } from "../ui/Status";
-import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
 import { ReportPage, type Cell } from "../ui/templates";
 import { DraftActions } from "./Decide";
 import { sourceWord, stateWord } from "./bits";
@@ -112,14 +112,18 @@ export function JournalsPage() {
         { label: say("col.amount"), end: true, money: true },
         { label: say("col.state") }]}
       rows={cells} csvName="journals-2026-10.csv"
-      note={rows.length === 0 ? say("journals.none") : undefined}
+      empty={{ title: say("journals.none") }}
+      state={waitingJournals(api.s.ledgerLog).length > 0
+        ? { word: say("state.waiting",
+          { n: waitingJournals(api.s.ledgerLog).length }), tone: "warning" }
+        : { word: say("state.upToDate"), tone: "success" }}
       rowHref={(r) => {
         const j = rows[r];
         return j === undefined ? undefined
           : hrefOf("ledger", "journals", j.id);
       }}
       actions={mayNew ? (
-        <a className={`${b.btn} ${b.primary}`}
+        <a className={buttonClass("secondary")}
           href={hrefOf("ledger", "journals", "new")}>
           {say("journals.new")}</a>) : undefined} />
   );

@@ -105,8 +105,10 @@ describe("preparePackage", () => {
 describe("every channel", () => {
   it.each(CHANNEL_IDS)("%s has no cancel and no credential", (id) => {
     const ch = channelFor(set(id));
-    expect(Object.keys(ch).sort()).toEqual(
+    // `results` (result lines) only where the channel hears back.
+    expect(Object.keys(ch).filter((k) => k !== "results").sort()).toEqual(
       ["describe", "funds", "prepare", "status", "submit"]);
+    expect(Object.keys(ch)).not.toContain("cancel");
     const d = ch.describe();
     expect(d.id).toBe(id);
     expect(JSON.stringify(d)).not.toMatch(/password|token|secret|AE\d/i);

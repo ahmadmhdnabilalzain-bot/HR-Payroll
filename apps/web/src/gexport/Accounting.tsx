@@ -7,7 +7,7 @@ import { accountOf, accountsFor } from "../ledger/accounts";
 import { Page } from "../ledger/bits";
 import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import {
   asksOf,
@@ -266,8 +266,9 @@ function ChartImport(p: { api: GexApi; say: Say }) {
     return (
       <section className={l.card} aria-label={say("a.chart")}>
         <h2 className={l.h2}>{say("a.chart")}</h2>
-        <p className={l.note}>{api.chart.length === 0 ? say("a.chartNone")
-          : say("a.chartHave", { n: api.chart.length })}</p>
+        {api.chart.length === 0 ? <Empty compact title={say("a.chartNone")} />
+          : <p className={l.note}>{say("a.chartHave",
+            { n: api.chart.length })}</p>}
       </section>
     );
   }
@@ -275,8 +276,9 @@ function ChartImport(p: { api: GexApi; say: Say }) {
     <section className={l.card} aria-label={say("a.chart")}>
       <h2 className={l.h2}>{say("a.chart")}</h2>
       <p className={l.note}>{say("a.chartLede")}</p>
-      <p className={l.note}>{api.chart.length === 0 ? say("a.chartNone")
-        : say("a.chartHave", { n: api.chart.length })}</p>
+      {api.chart.length === 0 ? <Empty compact title={say("a.chartNone")} />
+        : <p className={l.note}>{say("a.chartHave",
+          { n: api.chart.length })}</p>}
       <div className={l.field}>
         <label htmlFor="gx-file">{say("a.file")}</label>
         <input id="gx-file" type="file" accept=".csv,text/csv"
@@ -336,7 +338,7 @@ function History(p: { api: GexApi; say: Say }) {
   return (
     <section className={l.card} aria-label={say("a.history")}>
       <h2 className={l.h2}>{say("a.history")}</h2>
-      {done.length === 0 ? <p className={l.note}>{say("a.noHistory")}</p>
+      {done.length === 0 ? <Empty compact title={say("a.noHistory")} />
         : (
           <ul className={l.list}>
             {done.map((e) => {
@@ -369,9 +371,14 @@ export function Accounting() {
   const say = useSay();
   const used = usedCodes(api);
   const missing = [...used].filter((c) => !api.map.has(c));
+  const waiting = waitingChanges(api.gex).length;
   return (
     <Page>
-      <PageHead title={say("a.title")} lede={say("a.lede")} />
+      <PageHead title={say("a.title")} lede={say("a.lede")}
+        state={waiting > 0 ? { word: say("a.stWaiting", { n: waiting }),
+          tone: "warning" } : missing.length > 0
+          ? { word: say("a.stMissing", { n: missing.length }),
+            tone: "warning" } : { word: say("a.stOk"), tone: "success" }} />
       <section className={l.card}>
         <p className={l.note} role="status">{missing.length === 0
           ? say("a.statusAll") : say("a.status",

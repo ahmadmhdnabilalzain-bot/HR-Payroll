@@ -27,7 +27,9 @@ test("every third-party action is pinned to a commit SHA", () => {
   assert.ok(files.length >= 2);
   let seen = 0;
   for (const f of files) {
-    for (const m of read(f).matchAll(/^\s*-?\s*uses:\s*(\S+)/gm)) {
+    // A quoted value may be folded with a backslash line break.
+    const text = read(f).replace(/\\\n\s*/g, "");
+    for (const m of text.matchAll(/^\s*-?\s*uses:\s*"?([^\s"]+)/gm)) {
       const ref = m[1];
       if (ref.startsWith("./")) continue;
       seen += 1;
@@ -104,3 +106,45 @@ test("the live blueprint carries the same headers as render.yaml", () => {
   assert.deepEqual(siteHeaders("render.live.yaml"),
     siteHeaders("render.yaml"));
 });
+
+const PG_DIGEST = /postgres:16-bookworm@(sha256:[0-9a-f]{64})/;
+
+test("the postgres image is pinned by digest, in CI and compose", () => {
+  const ci = read(".github/workflows/ci.yml").replace(/\\\n\s*/g, "");
+  const compose = read("deploy/docker-compose.yml")
+    .replace(/\\\n\s*/g, "");
+  const a = PG_DIGEST.exec(ci);
+  const b = PG_DIGEST.exec(compose);
+  assert.ok(a, "ci.yml postgres image is not tag@digest");
+  assert.ok(b, "docker-compose.yml postgres image is not tag@digest");
+  assert.equal(a[1], b[1], "CI and compose name different digests");
+  assert.ok(!/image:\s*"?postgres:[^@\s"]*["\s]/.test(ci + compose),
+    "an unpinned postgres image remains");
+  assert.ok(read("docs/ops/ci-hardening.md").includes(a[1]),
+    "the digest is not recorded in docs/ops/ci-hardening.md");
+});
+
+test("the CodeQL init and analyze steps use one pinned commit", () => {
+  const ci = read(".github/workflows/ci.yml").replace(/\\\n\s*/g, "");
+  const refs = [...ci.matchAll(/codeql-action\/(init|analyze)@(\S+?)"/g)];
+  assert.equal(refs.length, 2);
+  assert.match(refs[0][2], /^[0-9a-f]{40}$/);
+  assert.equal(refs[0][2], refs[1][2]);
+});
+
+test("security-events: write is granted to the SAST job only", () => {
+  const ci = read(".github/workflows/ci.yml");
+  assert.equal(ci.match(/security-events:\s*write/g)?.length, 1);
+  const top = ci.slice(0, ci.indexOf("\njobs:"));
+  assert.ok(!top.includes("security-events"));
+  const sast = ci.slice(ci.indexOf("\n  sast:"),
+    ci.indexOf("\n  browser-smoke:"));
+  assert.match(sast, /security-events:\s*write/);
+});
+
+test("the audit job fails on high and never ignores registry errors",
+  () => {
+    const ci = read(".github/workflows/ci.yml");
+    assert.match(ci, /pnpm audit --prod --audit-level=high\s*$/m);
+    assert.ok(!ci.includes("--ignore-registry-errors"));
+  });

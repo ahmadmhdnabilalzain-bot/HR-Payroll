@@ -4,6 +4,7 @@ import type { Ctx, ItemModel, Resolver } from "../item/types";
 import { nameOf } from "../item/util";
 import { ruleWord, rungWord } from "./letter";
 import { maySee, mayAct, STATUS_KEY } from "./model";
+import { eventWord, sickT } from "./sickWords";
 import { parseSuggestionId, suggestionsFor } from "./suggest";
 
 /**
@@ -53,21 +54,25 @@ export const warningItem: Resolver = (c: Ctx, id: string):
   const open = k.status === "booked" || (k.status === "issued" &&
     k.grievance !== null && k.outcome === null);
   const word = t(STATUS_KEY[k.status]);
+  const sick = sickT("en");
+  const mine = k.sick !== undefined;
   return { type: "warning", id, label: t("warnings.itemLabel"),
     title: t("warnings.itemCaseTitle", { name, ref: k.reference }),
-    what: t("warnings.itemCaseWhat", { name,
-      rung: rungWord(k.rung, "en"), rule: ruleWord(k.ruleId, "en") }),
-    why: open ? t(k.status === "booked" ? "warnings.itemWhyBooked"
-      : "warnings.itemWhyGrievance") : word,
+    what: mine ? sick("itemWhat", { name }) : t("warnings.itemCaseWhat", {
+      name, rung: rungWord(k.rung, "en"), rule: ruleWord(k.ruleId, "en") }),
+    why: open ? mine && k.status === "booked" ? sick("itemWhyBooked")
+      : t(k.status === "booked" ? "warnings.itemWhyBooked"
+        : "warnings.itemWhyGrievance") : word,
     since: { iso: k.bookedOn, word: t("warnings.booked") },
     state: open ? "open" : "done", stateWord: word,
     personId: k.employeeId, involves: [], ownerKey: null,
     ownerId: mayAct(c.d, c.s, k.employeeId) ? null
       : c.d.people.personas().hrId,
-    how: [t("warnings.howStatement"), t("warnings.howSignOff")],
+    how: mine ? [sick("itemHow1"), sick("itemHow2")]
+      : [t("warnings.howStatement"), t("warnings.howSignOff")],
     fix: { kind: "warning", id }, fixTitle: t("warnings.fixTitle"),
     record: { href: hrefOf("warnings", k.id),
       label: t("warnings.openCase") },
     pay: false, facts: k.events.map((e) => ({
-      label: t(`warnings.ev_${e.kind}`), value: "", iso: e.on })) };
+      label: eventWord("en", e.kind), value: "", iso: e.on })) };
 };

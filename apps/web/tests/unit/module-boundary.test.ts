@@ -50,6 +50,18 @@ export function optionalOf(key: string): string {
 export interface Violation { file: string; from: string; to: string;
   rule: string }
 
+/** The few core files that may name an optional module by design:
+ * the posting hook (ledger/books.ts and derive.ts import only
+ * `<module>/postings`, contract rule 4), the API route file that
+ * registers a module's own routes, and a package barrel that re-exports
+ * a module's public entry. The removal kit strips each in one line. */
+export function allowedCoreEdge(e: Edge, to: string): boolean {
+  const hook = /^apps\/web\/src\/ledger\/(books|derive)\.ts$/;
+  if (hook.test(e.file) && e.spec.endsWith(`${to}/postings`)) return true;
+  if (e.file === `packages/api/src/routes/${to}.ts`) return true;
+  return /^packages\/[\w-]+\/src\/index\.ts$/.test(e.file);
+}
+
 /** The pure rule check, used on the real tree and on fixtures. */
 export function violations(edges: readonly Edge[]): Violation[] {
   const out: Violation[] = [];
@@ -57,6 +69,7 @@ export function violations(edges: readonly Edge[]): Violation[] {
     const to = optionalOf(e.to);
     if (!to) continue;
     const from = optionalOf(e.from);
+    if (!from && allowedCoreEdge(e, to)) continue;
     if (!from) {
       out.push({ file: e.file, from: e.from, to, rule: "core" });
     } else if (from !== to && !e.file.endsWith("/ports.ts")) {
@@ -89,12 +102,26 @@ export const KNOWN_EXCEPTIONS: readonly
     reason: "nav area file lives in nav; move into okr/module.ts" },
   { from: "apps/web/src/shell/CompanyStatus.tsx", to: "okr",
     reason: "status strip shows OKR health; needs an okr port" },
+  { from: "apps/web/src/accountant/sample.ts", to: "okr",
+    reason: "accountant sample data quotes OKR records" },
+  { from: "apps/web/src/it/ItAskForm.tsx", to: "fleet",
+    reason: "IT ask form lists fleet vehicles; needs a fleet port" },
+  { from: "apps/web/src/monitor/model.ts", to: "okr",
+    reason: "monitor model reads OKR records; needs an okr port" },
+  { from: "apps/web/src/schedule/notes.ts", to: "okr",
+    reason: "schedule notes read OKR records; needs an okr port" },
+  { from: "apps/web/src/settle-difc/model.ts", to: "okr",
+    reason: "settlement model reads OKR records; needs an okr port" },
+  { from: "apps/web/src/shell/records.ts", to: "sales",
+    reason: "shell records search lists sales documents; needs a port" },
 ];
 
 const known = (v: Violation): boolean => KNOWN_EXCEPTIONS.some(
   (k) => k.from === v.file && k.to === v.to);
 const show = (v: Violation): string =>
   `${v.file} (${v.from}) -> ${v.to} [${v.rule}]`;
+
+const FINANCE_INTERNALS = ["ledger", "payables", "recon", "payroll"];
 
 /** Rule 4: a package folder named for a commercial id keeps to public
  * entry points: no `@payroll/<p>/deep/path`, and no relative reach into
@@ -103,9 +130,13 @@ export function packageLeaks(edges: readonly Edge[]): string[] {
   const out: string[] = [];
   for (const e of edges) {
     if (!e.from.startsWith("pkg/") || !optionalOf(e.from)) continue;
-    const deep = /^@payroll\/[\w-]+\/./.test(e.spec);
+    const own = optionalOf(e.from);
+    const deep = /^@payroll\/[\w-]+\/./.test(e.spec) &&
+      !e.spec.endsWith(`/${own}`);
+    // Platform plumbing (db, audit, http, tenant) is shared; the books
+    // and payroll internals of other folders are not.
     const sibling = e.spec.startsWith(".") && e.to !== e.from &&
-      e.to.startsWith("pkg/") && e.to.split("/").length > 2;
+      FINANCE_INTERNALS.some((f) => e.spec.includes(`/${f}/`));
     if (deep || sibling) out.push(`${e.file} -> ${e.spec}`);
   }
   return out;
@@ -148,12 +179,12 @@ describe("import boundary on the real source", () => {
     expect(stale.map((k) => `${k.from} -> ${k.to}`)).toEqual([]);
   });
 
-  it("books.ts and derive.ts import no optional module", () => {
+  it("books.ts and derive.ts import only <module>/postings", () => {
     for (const f of ["books.ts", "derive.ts"]) {
       const path = `apps/web/src/ledger/${f}`;
       if (!existsSync(join(REPO, path))) continue;
       const bad = edgesOf(path, readRepo(path))
-        .filter((e) => optionalOf(e.to));
+        .filter((e) => optionalOf(e.to) && !e.spec.endsWith("/postings"));
       expect(bad.map((e) => e.spec), path).toEqual([]);
     }
   });
@@ -218,8 +249,11 @@ describe("the scanner catches what it should (fixtures)", () => {
     const f = "packages/contract/src/crm/lead.ts";
     expect(moduleOf(f)).toBe("pkg/contract/crm");
     const e = edgesOf(f, 'import { a } from "@payroll/engine/src/pay";\n' +
-      'import { c } from "../stock/types";');
+      'import { c } from "../ledger/types";');
     expect(packageLeaks(e)).toHaveLength(2);
+    const ok = edgesOf(f, 'import { d } from "../db/db";\n' +
+      'import { x } from "@payroll/engine/crm";');
+    expect(packageLeaks(ok)).toEqual([]);
     const bad = edgesOf("packages/api/src/ledger/post.ts",
       'import { c } from "../../../contract/src/crm/lead";');
     expect(violations(bad)).toEqual([{

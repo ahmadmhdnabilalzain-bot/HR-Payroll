@@ -3,6 +3,8 @@ import type { HiringOffer } from "../../demo/data/moves-types";
 import { useSwitchRole } from "../../demo/actions";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -25,12 +27,10 @@ const OFFER_TONE: Record<OfferNow, StatusTone> = { draft: "neutral",
   waiting: "warn", sent: "neutral", accepted: "ok", declined: "neutral" };
 
 /** The one thing that happens next, said beside the buttons. */
-const OFFER_NEXT: Record<OfferNow, string> = {
-  draft: "The General manager signs off before the letter goes out.",
-  waiting: "Waiting for the General manager to sign off.",
-  sent: "Record the candidate's answer when it comes.",
-  accepted: "The joiner checklist takes it from here.",
-  declined: "The seat stays open." };
+const OFFER_NEXT: Record<OfferNow, MessageKey> = {
+  draft: "swHiring.ofNextDraft", waiting: "swHiring.ofNextWaiting",
+  sent: "swHiring.ofNextSent", accepted: "swHiring.ofNextAccepted",
+  declined: "swHiring.ofNextDeclined" };
 
 /** Offers and offer letters (P12). */
 export function Offers(p: { id?: string | undefined }) {
@@ -39,28 +39,34 @@ export function Offers(p: { id?: string | undefined }) {
 
 function OfferList() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const now = (o: HiringOffer): OfferNow => offerNow(o, state);
   return (
-    <FilterList title="Offers" rows={data.moves.offers()}
-      lede="Offer letters, from draft to the candidate's answer."
+    <FilterList title={t("swHiring.gOffers")} rows={data.moves.offers()}
+      lede={t("swHiring.ofLede")}
       rowKey={(o) => o.id} rowHref={(o) => hrefOffer(o.id)}
       searchText={(o) => `${o.candidateName} ${o.title} ${o.number}`}
-      segments={[{ id: "all", label: "All", match: () => true },
-        { id: "draft", label: "To send", match: (o) =>
+      segments={[{ id: "all", label: t("swHiring.gAll"),
+        match: () => true },
+        { id: "draft", label: t("swHiring.ofToSend"), match: (o) =>
           now(o) === "draft" || now(o) === "waiting" },
-        { id: "sent", label: "Out", match: (o) => now(o) === "sent" },
-        { id: "answered", label: "Answered", match: (o) =>
+        { id: "sent", label: t("swHiring.ofOut"),
+          match: (o) => now(o) === "sent" },
+        { id: "answered", label: t("swHiring.ofAnswered"), match: (o) =>
           now(o) === "accepted" || now(o) === "declined" }]}
       columns={[
-        { key: "c", label: "Candidate", render: (o) => o.candidateName },
-        { key: "t", label: "Role", render: (o) => o.title },
-        { key: "n", label: "Letter", render: (o) => o.number },
-        { key: "p", label: "Monthly pay", end: true,
+        { key: "c", label: t("swHiring.gCandidate"),
+          render: (o) => o.candidateName },
+        { key: "t", label: t("swHiring.gRole"), render: (o) => o.title },
+        { key: "n", label: t("swHiring.ofLetter"),
+          render: (o) => o.number },
+        { key: "p", label: t("swHiring.gMonthlyPay"), end: true,
           render: (o) => <Money value={o.gross} size="sm" /> },
-        { key: "s", label: "Status", end: true, render: (o) => (
+        { key: "s", label: t("swHiring.gStatus"), end: true,
+          render: (o) => (
           <Dot tone={TONE[now(o)]}>{OFFER_WORD[now(o)]}</Dot>
         ) }]}
-      empty="No offers yet. Move a candidate to Offer to prepare one." />
+      empty={t("swHiring.ofEmpty")} />
   );
 }
 
@@ -69,6 +75,7 @@ function OfferRecord(p: { id: string }) {
   const actor = useActor();
   const toast = useToast();
   const switchRole = useSwitchRole();
+  const { t } = useLocale();
   const o = data.moves.offers().find((x) => x.id === p.id);
   if (o === undefined) return <Missing what="offer" />;
   const now = offerNow(o, state);
@@ -90,71 +97,85 @@ function OfferRecord(p: { id: string }) {
   );
   const actions = (
     <>
-      {step !== undefined && btn("quiet", "Undo", () =>
+      {step !== undefined && btn("quiet", t("swHiring.gUndo"), () =>
         dispatch({ type: "move-undo", key: `offer:${o.id}` }))}
-      {now === "draft" && btn("primary", `Ask ${gm?.name.en ?? ""} to ` +
-        "sign off", () => go("waiting", "Offer sent for sign-off"))}
+      {now === "draft" && btn("primary", t("swHiring.ofAskGm",
+        { name: gm?.name.en ?? "" }), () => go("waiting",
+        t("swHiring.ofToastSentSign")))}
       {now === "waiting" && actor.role === "gm" &&
-        btn("primary", "Sign off and send", () =>
-          go("sent", `Offer sent to ${o.candidateName}`))}
+        btn("primary", t("swHiring.ofSignSend"), () =>
+          go("sent", t("swHiring.ofToastSentTo",
+            { name: o.candidateName })))}
       {now === "waiting" && actor.role !== "gm" &&
         btn("secondary", switchLabel(data, "gm"),
           () => switchRole("gm"))}
-      {now === "sent" && btn("primary", "Record accepted", () =>
-        go("accepted", `${o.candidateName} accepted`))}
-      {now === "sent" && btn("secondary", "Record declined", () =>
-        go("declined", `${o.candidateName} declined`))}
+      {now === "sent" && btn("primary", t("swHiring.ofRecAccepted"), () =>
+        go("accepted", t("swHiring.ofToastAccepted",
+          { name: o.candidateName })))}
+      {now === "sent" && btn("secondary", t("swHiring.ofRecDeclined"), () =>
+        go("declined", t("swHiring.ofToastDeclined",
+          { name: o.candidateName })))}
       {now === "accepted" && joiner !== undefined && (
         <a className={`${b.btn} ${b.secondary}`}
           href={hrefOf("people", "moves", "joiners", joiner.id)}>
-          Open joiner checklist
+          {t("swHiring.ofOpenJoiner")}
         </a>
       )}
     </>
   );
   return (
     <RecordTabs title={o.candidateName} lede={`${o.title}, ${o.number}`}
-      back={{ label: "Offers", href: hrefOf("people", "moves", "offers") }}
+      back={{ label: t("swHiring.gOffers"),
+        href: hrefOf("people", "moves", "offers") }}
       actions={actions}
       status={{ word: OFFER_SHORT[now], tone: OFFER_TONE[now] }}
-      next={OFFER_NEXT[now]}
+      next={t(OFFER_NEXT[now])}
       history={[
-        { what: "Prepared", when: o.preparedOn.display },
-        ...(o.approvedBy === null ? [] : [{ what: "Signed off by " +
-          o.approvedBy.name, when: o.approvedBy.on.display }]),
-        ...(o.sentOn === null ? [] : [{ what: "Sent to the candidate",
-          when: o.sentOn.display }]),
-        ...(o.respondedOn === null ? [] : [{ what: "Answered",
+        { what: t("swHiring.ofPrepared"), when: o.preparedOn.display },
+        ...(o.approvedBy === null ? [] : [{ what: t("swHiring.ofSignedBy",
+          { name: o.approvedBy.name }), when: o.approvedBy.on.display }]),
+        ...(o.sentOn === null ? [] : [{
+          what: t("swHiring.ofSentToCand"), when: o.sentOn.display }]),
+        ...(o.respondedOn === null ? [] : [{ what: t("swHiring.ofAnswered"),
           when: o.respondedOn.display }]),
         ...(step === undefined ? [] : [{ what: OFFER_WORD[now],
-          when: `By ${stepWho(data, step)}` }])]}
-      stats={[{ label: "Monthly pay", value: <Money value={o.gross}
-        size="lg" /> }, { label: "Starts", value: o.joiningDate.display }]}
+          when: t("swHiring.ofBy", { who: stepWho(data, step) }) }])]}
+      stats={[{ label: t("swHiring.gMonthlyPay"), value: <Money
+        value={o.gross} size="lg" /> },
+      { label: t("swHiring.gStarts"), value: o.joiningDate.display }]}
       tabs={[
-        { id: "letter", label: "Letter", render: () => (
+        { id: "letter", label: t("swHiring.ofLetter"), render: () => (
           <Letter lines={data.moves.letter(o.id)} /> ) },
-        { id: "terms", label: "Pay and terms", render: () => (
+        { id: "terms", label: t("swHiring.ofTabTerms"), render: () => (
           <KeyValues items={[
-            { label: "Basic salary", value: <Money value={o.basic} /> },
+            { label: t("swHiring.ofBasic"), value: <Money value={o.basic} /> },
             ...o.allowances.map((a) => ({ label: a.code === "conveyance"
-              ? "Transport" : a.code[0]!.toUpperCase() + a.code.slice(1),
+              ? t("swHiring.ofTransport")
+              : a.code[0]!.toUpperCase() + a.code.slice(1),
             value: <Money value={a.monthly} /> })),
-            { label: "Total monthly pay", value: <Money value={o.gross} /> },
-            { label: "Probation", value: `${o.probationMonths} months` }]} />
+            { label: t("swHiring.ofTotalPay"),
+              value: <Money value={o.gross} /> },
+            { label: t("swHiring.ofProbation"),
+              value: t("swHiring.ofMonths", { n: o.probationMonths }) }]} />
         ) },
-        { id: "history", label: "History", render: () => (
+        { id: "history", label: t("swHiring.ofTabHistory"), render: () => (
           <KeyValues items={[
-            { label: "Prepared", value: o.preparedOn.display },
-            { label: "Signed off by", value: o.approvedBy === null
-              ? (step?.value === "waiting"
-                ? `Waiting for ${gm?.name.en ?? ""}` : "Not yet")
+            { label: t("swHiring.ofPrepared"), value: o.preparedOn.display },
+            { label: t("swHiring.ofSignedByLabel"), value: o.approvedBy
+              === null ? (step?.value === "waiting"
+                ? t("swHiring.gWaitingFor", { name: gm?.name.en ?? "" })
+                : t("swHiring.gNotYet"))
               : `${o.approvedBy.name}, ${o.approvedBy.on.display}` },
-            { label: "Sent", value: o.sentOn?.display ?? "Not yet" },
-            { label: "Open until", value: o.validUntil?.display ?? "None" },
-            { label: "Answered", value: o.respondedOn?.display ?? "Not yet" },
-            ...(step === undefined ? [] : [{ label: "Next step",
-              value: `${OFFER_WORD[now]}, by ${stepWho(data, step)}` }]),
-            { label: "Note", value: o.note }]} />
+            { label: t("swHiring.ofSent"),
+              value: o.sentOn?.display ?? t("swHiring.gNotYet") },
+            { label: t("swHiring.ofOpenUntil"),
+              value: o.validUntil?.display ?? t("swHiring.gNone") },
+            { label: t("swHiring.ofAnswered"),
+              value: o.respondedOn?.display ?? t("swHiring.gNotYet") },
+            ...(step === undefined ? [] : [{ label: t("swHiring.gNextStep"),
+              value: t("swHiring.ofWordBy", { word: OFFER_WORD[now],
+                who: stepWho(data, step) }) }]),
+            { label: t("swHiring.ofNote"), value: o.note }]} />
         ) }, signTab(`offer:${o.id}`)]} />
   );
 }

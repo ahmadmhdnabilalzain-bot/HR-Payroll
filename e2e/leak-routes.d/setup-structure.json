@@ -1,0 +1,35 @@
+{
+ "hr": [
+  "#/setup/structure/jobs",
+  "#/setup/structure/documents",
+  "#/setup/structure/letters",
+  "#/setup/structure/checklists",
+  "#/setup/structure/kpis",
+  "#/setup/structure/sign-off",
+  "#/setup/structure/exemptions",
+  "#/setup/structure/devices",
+  "#/setup/structure/holidays"
+ ],
+ "gm": [
+  "#/setup/structure/jobs",
+  "#/setup/structure/documents",
+  "#/setup/structure/letters",
+  "#/setup/structure/checklists",
+  "#/setup/structure/kpis",
+  "#/setup/structure/sign-off",
+  "#/setup/structure/exemptions",
+  "#/setup/structure/devices",
+  "#/setup/structure/holidays"
+ ],
+ "it": [
+  "#/setup/structure/jobs",
+  "#/setup/structure/documents",
+  "#/setup/structure/letters",
+  "#/setup/structure/checklists",
+  "#/setup/structure/kpis",
+  "#/setup/structure/sign-off",
+  "#/setup/structure/exemptions",
+  "#/setup/structure/devices",
+  "#/setup/structure/holidays"
+ ]
+}

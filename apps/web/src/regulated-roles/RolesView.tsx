@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Outside } from "../shell/Outside";
 import { FilterList, ReportPage, StatusPill } from "../ui/templates";
@@ -49,53 +50,53 @@ export function RolesView(p: ViewProps) {
 
 function Register() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rows = roleRows(data.payCalendar().asOf, roleIds(state));
   return (
-    <FilterList title="Regulated roles"
-      lede={"The roles the company lists, who holds each and whether a " +
-        "record is on file. The company enters the roles and the " +
-        "records; this page holds the fact of a record, never its " +
-        "contents. A sign-off means the record is complete as entered."}
-      meta={<span>Retention of these records: {retentionText()}.</span>}
+    <FilterList title={t("swMisc.rrTitle")}
+      lede={t("swMisc.rrRegisterLede")}
+      meta={<span>{t("swMisc.rrRetention",
+        { text: retentionText() })}</span>}
       rows={rows} rowKey={(r) => r.roleId} summary={[]}
       searchText={(r) => `${r.label} ${holderName(data, r)}`}
       rowHref={(r) => itemHref("regulated-role", r.roleId)}
       avatar={(r) => r.holderId === null ? undefined
         : { id: r.holderId, name: holderName(data, r) }}
       columns={[
-        { key: "role", label: "Role", render: (r: RoleRow) => (
+        { key: "role", label: t("swMisc.rrColRole"), render: (r: RoleRow) => (
           <span>{r.label}<small>{holderName(data, r)}</small></span>) },
-        { key: "ref", label: "Reference", render: (r) =>
-          r.record?.reference ?? "None" },
-        { key: "end", label: "Ends on", render: (r) =>
-          r.record?.expiresOn ?? "No end date" },
-        { key: "st", label: "Status", render: (r) => (
+        { key: "ref", label: t("swMisc.rrReference"), render: (r) =>
+          r.record?.reference ?? t("swMisc.rrNone") },
+        { key: "end", label: t("swMisc.rrEndsOn"), render: (r) =>
+          r.record?.expiresOn ?? t("swMisc.rrNoEnd") },
+        { key: "st", label: t("swMisc.rrStatus"), render: (r) => (
           <span><StatusPill tone={TONE[r.state]}>{STATE_WORD[r.state]}
           </StatusPill> <small>{stateNote(r)}</small></span>) },
-        { key: "so", label: "Sign-off", render: (r) =>
+        { key: "so", label: t("swMisc.rrSignoff"), render: (r) =>
           state.regRoleSignoffs[r.roleId] === undefined
-            ? "Not signed off" : "Complete as entered" },
+            ? t("swMisc.rrNotSigned") : t("swMisc.rrComplete") },
       ]}
       pdf={(shown) => registerDoc(data, shown, state.regRoleSignoffs)}
-      empty="The company has not listed any role yet." />
+      empty={t("swMisc.rrEmpty")} />
   );
 }
 
 function RolesReport() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rows = roleRows(data.payCalendar().asOf, roleIds(state));
   return (
-    <ReportPage title="Regulated roles report"
-      period={`As of ${data.payCalendar().asOf}`}
-      columns={[{ label: "Role" }, { label: "Holder" },
-        { label: "Status" }, { label: "Ends on" }]}
+    <ReportPage title={t("swMisc.rrReportTitle")}
+      period={t("swMisc.rrAsOf", { date: data.payCalendar().asOf })}
+      columns={[{ label: t("swMisc.rrColRole") },
+        { label: t("swMisc.rrHolder") }, { label: t("swMisc.rrStatus") },
+        { label: t("swMisc.rrEndsOn") }]}
       rows={rows.map((r) => [r.label, holderName(data, r),
         `${STATE_WORD[r.state]}. ${stateNote(r)}`,
-        r.record?.expiresOn ?? "No end date"])}
-      note={"The fact of a record only, as the company entered it. No " +
-        "result of any check is shown."}
+        r.record?.expiresOn ?? t("swMisc.rrNoEnd")])}
+      note={t("swMisc.rrReportNote")}
       csvName="regulated-roles"
-      crumbs={[{ label: "Regulated roles",
+      crumbs={[{ label: t("swMisc.rrTitle"),
         href: "#/regulated-roles/register" }]} />
   );
 }

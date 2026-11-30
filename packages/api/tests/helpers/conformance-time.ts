@@ -1,4 +1,5 @@
 import type { Res } from "./test-app";
+import { deviceFlow } from "./conformance-devices";
 
 /** The conformance recorder: calls one route by id. */
 export type Hitter = (id: string, token: string | null,
@@ -205,6 +206,7 @@ async function calendarFlow(f: TimeFlowCtx) {
   await hit("putStaffingMinimum", owner, c, { id: d.body.items[0].id },
     { minOnDuty: 1 });
   await hit("listAttendanceFlags", emp, c, {}, undefined, week);
+  await hit("listStaffingFlags", owner, c, {}, undefined, week);
 }
 
 /** Every Plan 9 route, in task order. */
@@ -219,4 +221,5 @@ export async function timeFlow(f: TimeFlowCtx): Promise<void> {
   await calendarFlow(f);
   await wfhData(f, await wfhOn(f));
   await wfhOff(f);
+  await deviceFlow(f);
 }

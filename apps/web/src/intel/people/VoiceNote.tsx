@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { css as s } from "./parts";
 
@@ -54,6 +55,7 @@ class BrowserVoice implements VoiceCapturePort {
 export function VoiceNote(p: { consent: boolean; day: string;
   value: Voice | null;
   onChange(v: Voice | null): void }) {
+  const { t } = useLocale();
   const port = useRef<VoiceCapturePort>(new BrowserVoice(p.day));
   const [on, setOn] = useState(false);
   const [say, setSay] = useState("");
@@ -63,33 +65,32 @@ export function VoiceNote(p: { consent: boolean; day: string;
       await port.current.start();
       setOn(true);
     } catch {
-      setSay("The microphone is not available here. Choose an audio " +
-        "file instead.");
+      setSay(t("swIntelPeople.voiceNoMic"));
     }
   };
   const stop = async (): Promise<void> => {
     setOn(false);
     try { p.onChange(await port.current.stop()); } catch {
-      setSay("The recording could not be kept.");
+      setSay(t("swIntelPeople.voiceNotKept"));
     }
   };
   return (
     <fieldset className={s.card}>
-      <legend className={s.cardTitle}>Voice note (optional)</legend>
-      <p className={s.muted}>Recorded in this browser after you agree to
-        the line above. The demo keeps the file's name and size only.</p>
+      <legend className={s.cardTitle}>{t("swIntelPeople.voiceTitle")}</legend>
+      <p className={s.muted}>{t("swIntelPeople.voiceLede")}</p>
       {p.value === null ? (
         <div className={s.row}>
           {on ? (
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => { void stop(); }}>Stop recording</button>
+              onClick={() => { void stop(); }}>
+              {t("swIntelPeople.voiceStop")}</button>
           ) : (
             <button type="button" className={`${b.btn} ${b.secondary}`}
               disabled={!p.consent} onClick={() => { void record(); }}>
-              Record a voice note</button>)}
+              {t("swIntelPeople.voiceRecord")}</button>)}
           <label className={`${b.btn} ${b.secondary}`}
             aria-disabled={!p.consent}>
-            Choose an audio file
+            {t("swIntelPeople.voiceChoose")}
             <input type="file" accept="audio/*" disabled={!p.consent}
               className="visually-hidden"
               onChange={(e) => {
@@ -101,9 +102,11 @@ export function VoiceNote(p: { consent: boolean; day: string;
         </div>
       ) : (
         <div className={s.row}>
-          <span>{p.value.name}, {Math.round(p.value.size / 1024)} KB</span>
+          <span>{t("swIntelPeople.voiceFile", { name: p.value.name,
+            kb: Math.round(p.value.size / 1024) })}</span>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => p.onChange(null)}>Remove</button>
+            onClick={() => p.onChange(null)}>
+            {t("swIntelPeople.voiceRemove")}</button>
         </div>)}
       {say !== "" && <p role="status">{say}</p>}
     </fieldset>

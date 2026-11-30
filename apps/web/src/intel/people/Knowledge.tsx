@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import {
   credentialGuard,
   GUARD_MESSAGE,
   KNOWLEDGE_QUESTIONS,
 } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canBrowseWiki, canReadWiki } from "./access";
 import { css as s, dayText, ihref, NotAvailable, Notice } from "./parts";
 import { useIntel } from "./useIntel";
@@ -18,6 +19,7 @@ import { VoiceNote, type Voice } from "./VoiceNote";
  */
 export function KnowledgePage() {
   const i = useIntel();
+  const { t } = useLocale();
   const [q, setQ] = useState("");
   if (!i.is.settings.flags["exit.knowledge"] || i.viewer.role === "it") {
     return <NotAvailable />;
@@ -30,18 +32,20 @@ export function KnowledgePage() {
       .toLowerCase().includes(word));
   return (
     <section className={s.page} aria-labelledby="kn-h">
-      <PageHead id="kn-h" title="Leaver knowledge"
-        lede={"What people wrote or said before leaving, kept by the " +
-          "company for the people who take over. No passwords or keys " +
-          "are kept."}
-        back={{ label: "Joining and leaving",
+      <PageHead id="kn-h" title={t("swIntelPeople.knowTitle")}
+        state={{ word: t("swW2A.knowStateEntries",
+          { count: rows.length }) }}
+        lede={t("swIntelPeople.knowLede")}
+        back={{ label: t("swIntelPeople.knowBackMoves"),
           href: "#/people/moves/leavers" }} />
-      <label className={s.field}>Search the wiki
+      <label className={s.field}>{t("swIntelPeople.knowSearch")}
         <input className={s.input} type="search" value={q}
           onChange={(e) => setQ(e.target.value)} />
       </label>
-      <p className={s.muted} role="status">{rows.length} of your entries
-        {word === "" ? "" : ` match "${q.trim()}"`}.</p>
+      <p className={s.muted} role="status">
+        {word === "" ? t("swIntelPeople.knowEntries", { n: rows.length })
+          : t("swIntelPeople.knowEntriesMatch",
+            { n: rows.length, query: q.trim() })}</p>
       <ul className={s.list}>
         {rows.map((w) => (
           <li key={w.id} className={s.card}>
@@ -54,12 +58,17 @@ export function KnowledgePage() {
                 w.role}</p>
             <p className={s.body} style={{ whiteSpace: "pre-wrap" }}>
               {w.text}</p>
-            {w.voiceNote !== null && <p className={s.muted}>Voice note:
-              {" "}{w.voiceNote}</p>}
-            <p className={s.muted}>Kept until {dayText(w.expiresOn)}.</p>
+            {w.voiceNote !== null && <p className={s.muted}>
+              {t("swIntelPeople.knowVoiceNote", { file: w.voiceNote })}</p>}
+            <p className={s.muted}>{t("swIntelPeople.knowKeptUntil",
+              { date: dayText(w.expiresOn) })}</p>
           </li>))}
       </ul>
-      {rows.length === 0 && <p className={s.muted}>Nothing matches.</p>}
+      {rows.length === 0 && (word === ""
+        ? <Empty compact title={t("swW2A.knowEmptyTitle")}
+          why={t("swW2A.knowEmptyWhy")} />
+        : <Empty compact filtered title={t("swW2A.knowNoMatchTitle")}
+          onClear={() => setQ("")} />)}
     </section>
   );
 }
@@ -67,6 +76,7 @@ export function KnowledgePage() {
 /** The leaver's own form (a tab of the leaver's record). */
 export function LeaverKnowledge(p: { id: string }) {
   const i = useIntel();
+  const { t } = useLocale();
   const st = i.is.settings;
   const saved = i.is.knowledge[p.id];
   const person = i.d.people.person(p.id);
@@ -82,12 +92,12 @@ export function LeaverKnowledge(p: { id: string }) {
   if (saved !== undefined) {
     return (
       <div className={s.section}>
-        <Notice strong title="Saved">The answers are in the wiki. They
-          are kept until {dayText(i.is.wiki.find((w) => w.employeeId ===
-            p.id)?.expiresOn ?? i.today)}. The manager and the successor can
-          read them.</Notice>
+        <Notice strong title={t("swIntelPeople.knowSavedTitle")}>
+          {t("swIntelPeople.knowSavedBody", { date: dayText(
+            i.is.wiki.find((w) => w.employeeId === p.id)?.expiresOn ??
+            i.today) })}</Notice>
         <p><a className={`${b.btn} ${b.secondary}`}
-          href={ihref("knowledge")}>Open the wiki</a></p>
+          href={ihref("knowledge")}>{t("swIntelPeople.knowOpenWiki")}</a></p>
       </div>);
   }
   return (
@@ -104,13 +114,13 @@ export function LeaverKnowledge(p: { id: string }) {
       i.audit("people.knowledge-captured", "Knowledge at exit",
         `Knowledge was captured from ${person?.name.en ?? "a leaver"}.`);
     }}>
-      <Notice title="Before you write">Write about the work, not about
-        access. Do not write passwords, keys or codes. IT rotates access when
-        you leave.</Notice>
+      <Notice title={t("swIntelPeople.knowBeforeTitle")}>
+        {t("swIntelPeople.knowBeforeBody")}</Notice>
       <label className={s.check}>
         <input type="checkbox" checked={agree}
           onChange={(e) => setAgree(e.target.checked)} />
-        <span>{st.consentLine} Kept for {st.retentionMonths} months.</span>
+        <span>{st.consentLine} {t("swIntelPeople.knowKeptFor",
+          { months: st.retentionMonths })}</span>
       </label>
       {KNOWLEDGE_QUESTIONS.map((q) => {
         const g = credentialGuard(answers[q.id] ?? "");
@@ -122,23 +132,25 @@ export function LeaverKnowledge(p: { id: string }) {
               onChange={(e) => setAnswers({ ...answers,
                 [q.id]: e.target.value })} />
             {!g.ok && <span role="alert"><strong>{GUARD_MESSAGE}</strong>
-              {" "}It looks like {g.reasons.join(" and ")}.</span>}
+              {" "}{t("swIntelPeople.knowLooksLike", {
+              reasons: g.reasons.join(t("swIntelPeople.knowAnd")) })}</span>}
           </label>);
       })}
       <VoiceNote consent={agree} day={i.today} value={voice}
         onChange={setVoice} />
-      <label className={s.field}>Who takes over (reads this)
+      <label className={s.field}>{t("swIntelPeople.knowSuccessor")}
         <select className={s.input} value={successor}
           onChange={(e) => setSuccessor(e.target.value)}>
-          <option value="">Not named yet</option>
+          <option value="">{t("swIntelPeople.knowNotNamed")}</option>
           {mates.map((x) => <option key={x.id} value={x.id}>
             {x.name.en}, {x.role.en}</option>)}
         </select></label>
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!agree || bad.length > 0}>Save to the wiki</button>
-        {!agree && <span className={s.muted}>Agree to the line above to
-          save.</span>}
+          disabled={!agree || bad.length > 0}>
+          {t("swIntelPeople.knowSave")}</button>
+        {!agree && <span className={s.muted}>
+          {t("swIntelPeople.knowAgree")}</span>}
         {i.is.note !== null && <span role="alert">{i.is.note}</span>}
       </div>
     </form>

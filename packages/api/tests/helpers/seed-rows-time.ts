@@ -138,4 +138,10 @@ async function seedWfhRows(admin: Db, c: string, emp: string) {
        attendance_id, started_at, ended_at, reason)
      VALUES ($1, $2, $3, $4, $5, $5, 'withdrawal')`,
     [rowId(c, "9d"), c, emp, rowId(c, "a4"), AT]);
+  // Attendance device punches: one matched punch.
+  await admin.query(
+    `INSERT INTO device_punches (id, company_id, device_code, badge,
+       badge_key, at, direction, status, employee_id, created_by,
+       created_at) VALUES ($1, $2, 'NG-HQ-01', '0017', '17', $3, 'in',
+       'matched', $4, $4, $3)`, [rowId(c, "9e"), c, AT, emp]);
 }

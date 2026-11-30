@@ -1,0 +1,24 @@
+import type { ViewProps } from "../kernel/ui";
+import { Page } from "../ledger/bits";
+import { PageHead } from "../ui/templates";
+import { Checks } from "./Checks";
+import { ExportPage } from "./Export";
+import { InvoicePage } from "./InvoicePage";
+import { Readiness } from "./Readiness";
+import { useEinv } from "./useEinv";
+
+/** `#/einvoice/...`: the one view of the module; it guards the seat. */
+export function EinvoiceView(p: ViewProps) {
+  const api = useEinv();
+  const [a, b] = p.rest;
+  if (!api.allowed) {
+    return <Page><PageHead title={api.say("na.title")}
+      lede={api.say("na.body")} /></Page>;
+  }
+  if (a === "checks") return <Checks api={api} />;
+  if (a === "export") return <ExportPage api={api} />;
+  if (a === "invoice" && b !== undefined) {
+    return <InvoicePage api={api} id={b} />;
+  }
+  return <Readiness api={api} />;
+}

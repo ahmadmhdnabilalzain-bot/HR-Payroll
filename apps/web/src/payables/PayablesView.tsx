@@ -31,7 +31,7 @@ function Overview(p: { pay: Pay }) {
       say("ov.unexplainedNote")],
   ];
   return (
-    <Page title={say("ov.title")}>
+    <Page title={say("ov.title")} crumbs={[]}>
       <Tabs at="" say={say} />
       <p className={s.muted}>{say("ov.intro")}</p>
       <ul className={s.tiles}>
@@ -57,7 +57,7 @@ export function PayablesView(p: ViewProps) {
   const pay = usePay();
   const [a, b, c, d] = p.rest;
   if (!pay.allowed) {
-    return <Page title={pay.say("na.title")}>
+    return <Page title={pay.say("na.title")} crumbs={[]}>
       <p className={s.muted}>{pay.say("na.body")}</p></Page>;
   }
   if (a === "suppliers") {

@@ -20,6 +20,7 @@
     "api:purge-wfh": "tsx packages/api/src/main.ts purge-wfh",
     "api:sweep-files": "tsx packages/api/src/main.ts sweep-files",
     "lines": "node scripts/check-line-length.mjs",
+    "contrast": "pnpm --filter @payroll/web exec tsx scripts/contrast.ts",
     "lines:test": "node --test scripts/*.test.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --workspace-concurrency=2 --if-present test",
@@ -28,7 +29,11 @@
     "ops:typecheck": "pnpm --filter @payroll/api exec tsc --noEmit -p ../../deploy/tsconfig.json",
     "check": "pnpm lines && pnpm lines:ops && pnpm lines:test && pnpm ops:test && pnpm typecheck && pnpm ops:typecheck && pnpm test",
     "i18n:ar-parity": "pnpm --filter @payroll/web exec tsx scripts/arabic-parity.ts",
-    "i18n:ar-glossary": "pnpm --filter @payroll/web exec tsx scripts/arabic-glossary.ts"
+    "i18n:ar-glossary": "pnpm --filter @payroll/web exec tsx scripts/arabic-glossary.ts",
+    "i18n:ar-review-pack": "pnpm --filter @payroll/web exec tsx scripts/arabic-review-pack.ts",
+    "i18n:find-english": "node scripts/find-hardcoded-english.mjs",
+    "contrast": "node scripts/contrast-check.mjs",
+    "ui:conformance": "node scripts/ui-conformance.mjs"
   },
   "devDependencies": {
     "fast-check": "4.11.0",

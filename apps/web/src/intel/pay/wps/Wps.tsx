@@ -2,10 +2,12 @@ import { BANK_DECIDES, personOfLine, plainFinding, type FixProposal }
   from "../data";
 import { useMemo, useState } from "react";
 import { hrefOf } from "../../../demo/route";
+import { useLocale } from "../../../i18n/LocaleProvider";
+import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { useMaskText } from "../../../ui/mask";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
   from "../parts";
@@ -28,6 +30,7 @@ export function Wps() {
 
 function Body() {
   const ip = useIp();
+  const { t } = useLocale();
   const { c, settings, log, viewer } = ip;
   const [pasted, setPasted] = useState<string | null>(null);
   const [rechecked, setRechecked] = useState<number | null>(null);
@@ -37,54 +40,59 @@ function Body() {
   const who = (line: number): string => {
     const pid = personOfLine(v.text, line);
     return c.employees.find((e) => e.labourPersonId === pid)?.fullName ??
-      "The file's last line";
+      t("swIntelPay.wpsLastLine");
   };
   const open = v.after.proposals;
   return (
     <section className={s.page} aria-labelledby="ip-wps">
       <PageHead id="ip-wps" title={w.title}
-        lede={`Problems in the ${w.file} before it goes to ` +
-          `${payrollBank()}, each with a proposed fix you pick, then a ` +
-          "check again."}
+        state={v.after.findings.length === 0
+          ? { word: t("swW2E.wpsClean"), tone: "success" }
+          : { word: t("swW2E.wpsToFix",
+            { n: String(v.after.findings.length) }), tone: "warning" }}
+        lede={t("swIntelPay.wpsLede", { file: w.file,
+          bank: payrollBank() })}
         actions={<DownloadDoc filename={w.slug}
-          doc={() => wpsDoc(v, w, who)} />} />
+          doc={() => wpsDoc(t, v, w, who)} />} />
       <p className={s.note}>{settings.wpsApplies === "no"
-        ? "The wage protection system does not apply to this company, so " +
-          `this is a check of ${payrollBank()} file only. `
+        ? `${t("swIntelPay.wpsNoteNo", { bank: payrollBank() })} `
         : settings.wpsApplies === "unconfirmed"
-          ? "Whether the wage protection system applies is not confirmed; " +
-            "it is treated as applying. " : ""}
-        <a href={ipHref("settings")}>Change this in the settings</a>.</p>
+          ? `${t("swIntelPay.wpsNoteUnconfirmed")} ` : ""}
+        <a href={ipHref("settings")}>{t("swIntelPay.wpsChange")}</a>.</p>
       <SourceBox v={v} act={act} pasted={pasted} setPasted={setPasted}
         reset={() => setRechecked(null)} />
       <Strip items={[
-        { label: "Lines in the file", value: String(v.text.split(/\r?\n/)
+        { label: t("swIntelPay.wpsLines"), value: String(v.text.split(/\r?\n/)
           .filter((l) => l !== "").length) },
-        { label: "Problems found", value: String(v.before.findings.length) },
-        { label: "Fixed in this copy", value: String(v.applied) },
-        { label: "Left", value: String(v.after.findings.length) }]} />
-      <Section id="ip-wps-fix" title="Fix list"
-        lede="Nothing changes until you pick a fix. A fix edits the copy
-          below, never the pay run.">
-        {open.length === 0 ? <p className={s.note}>Nothing to fix: the
-          check finds no problem in this copy.</p> : (
+        { label: t("swIntelPay.wpsProblems"),
+          value: String(v.before.findings.length) },
+        { label: t("swIntelPay.wpsFixed"), value: String(v.applied) },
+        { label: t("swIntelPay.depColLeft"),
+          value: String(v.after.findings.length) }]} />
+      <Section id="ip-wps-fix" title={t("swIntelPay.wpsFixList")}
+        lede={t("swIntelPay.wpsFixLede")}>
+        {open.length === 0 ? <Empty compact
+          title={t("swW2E.wpsNothingTitle")}
+          why={t("swW2E.wpsNothingWhy")} /> : (
           <ul className={s.cards}>
             {open.map((p) => <Fix key={p.id} p={p} who={who(p.line)}
               act={act} />)}
           </ul>)}
         <div className={s.actions}>
-          <Btn kind="primary" label="Check again" onClick={() =>
+          <Btn kind="primary" label={t("swIntelPay.wpsCheckAgain")}
+            onClick={() =>
             setRechecked(v.after.findings.length)} />
         </div>
         {rechecked === null ? null : (
-          <p className={s.note} role="status">Checked again: {String(
-            v.before.findings.length - rechecked)} of {String(
-            v.before.findings.length)} problems cleared, {String(rechecked)}
-            {" "}left. {v.after.notes.length === 0 ? "" : `${String(
-              v.after.notes.length)} of your bank notes also apply.`}</p>)}
+          <p className={s.note} role="status">{t("swIntelPay.wpsRechecked", {
+            cleared: v.before.findings.length - rechecked,
+            total: v.before.findings.length, rest: rechecked })}
+            {" "}{v.after.notes.length === 0 ? "" : t(
+              "swIntelPay.wpsNotesApply", { count: v.after.notes.length })}
+          </p>)}
         {v.applied > 0 && act ? (
           <div className={s.actions}>
-            <Btn label="Undo the last fix" onClick={() => {
+            <Btn label={t("swIntelPay.wpsUndoLast")} onClick={() => {
               const last = [...log].reverse().find((e) =>
                 e.kind === "wps-fix");
               if (last !== undefined) ip.undo(last.seq);
@@ -92,8 +100,7 @@ function Body() {
           </div>) : null}
       </Section>
       <Notes v={v} act={act} />
-      <Basis>{BANK_DECIDES()} The bank-code table held here is partial and
-        old.</Basis>
+      <Basis>{BANK_DECIDES()} {t("swIntelPay.wpsBankCodes")}</Basis>
     </section>
   );
 }
@@ -101,33 +108,35 @@ function Body() {
 function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
   setPasted: (t: string | null) => void; reset: () => void }) {
   const ip = useIp();
+  const { t } = useLocale();
   const [text, setText] = useState("");
   return (
     <section className={s.card} aria-labelledby="ip-wps-src">
-      <h2 className={s.cardTitle} id="ip-wps-src">What is being checked</h2>
-      <p className={s.muted}>{p.pasted !== null ? "Text you pasted."
-        : p.v.sample ? "A sample file with faults added, to walk through " +
-          "the fixes." : "This month's file, as the pay run builds it."}</p>
+      <h2 className={s.cardTitle} id="ip-wps-src">
+        {t("swIntelPay.wpsChecking")}</h2>
+      <p className={s.muted}>{p.pasted !== null
+        ? t("swIntelPay.wpsPasted") : p.v.sample
+          ? t("swIntelPay.wpsSampleNote") : t("swIntelPay.wpsMonthNote")}</p>
       <div className={s.actions}>
-        <Btn label={p.v.sample ? "Back to this month's file"
-          : "Load the sample with faults"} disabled={!p.act ||
+        <Btn label={p.v.sample ? t("swIntelPay.wpsBackMonth")
+          : t("swIntelPay.wpsLoadSample")} disabled={!p.act ||
           p.pasted !== null} onClick={() => {
           p.reset();
           ip.step({ kind: "wps-sample", active: !p.v.sample },
             p.v.sample ? "Back to the real file" : "Sample file loaded");
         }} />
-        <Btn label="Open the pay run's fix step"
+        <Btn label={t("swIntelPay.wpsOpenFix")}
           href={hrefOf("pay-run", "fix")} />
       </div>
       <div className={s.field}>
-        <label htmlFor="ip-wps-paste">Or paste file text to check</label>
+        <label htmlFor="ip-wps-paste">{t("swIntelPay.wpsPasteLabel")}</label>
         <textarea id="ip-wps-paste" className={s.area} value={text}
           onChange={(e) => setText(e.target.value)} />
       </div>
       <div className={s.actions}>
-        <Btn label="Check this text" disabled={text.trim() === ""}
+        <Btn label={t("swIntelPay.wpsCheckText")} disabled={text.trim() === ""}
           onClick={() => { p.reset(); p.setPasted(text.trim()); }} />
-        {p.pasted === null ? null : <Btn label="Clear the pasted text"
+        {p.pasted === null ? null : <Btn label={t("swIntelPay.wpsClear")}
           onClick={() => { p.setPasted(null); setText(""); }} />}
       </div>
     </section>
@@ -136,30 +145,35 @@ function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
 
 function Fix(p: { p: FixProposal; who: string; act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const mask = useMaskText();
   const { p: x } = p;
-  const tail = (v: string): string => `ending ${v.slice(-4)}`;
+  const tail = (v: string): string => t("swIntelPay.wpsEnding",
+    { digits: v.slice(-4) });
   const cur = x.kind === "iban" || x.kind === "none" && /^AE/.test(x.current)
     ? maskIban(x.current) : /^\d{9}$/.test(x.current)
-      ? `Routing code ${tail(x.current)}`
+      ? t("swIntelPay.wpsRouting", { tail: tail(x.current) })
       : /^\d+(\.\d+)?$/.test(x.current) ? mask(`AED ${x.current}`)
         : x.current;
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{x.plain}</h3>
-        <Chip>{p.who}, line {x.line}</Chip>
+        <Chip>{t("swIntelPay.wpsWhoLine", { who: p.who, line: x.line })}</Chip>
       </div>
-      <p className={s.muted}>Now: <span className="tabular">{cur}</span></p>
+      <p className={s.muted}>{t("swIntelPay.wpsNow")} <span className="tabular">
+        {cur}</span></p>
       {x.choices.length === 0 ? <p>{x.advice}</p> : (
         <ul className={s.list}>
           {x.choices.map((c) => (
             <li key={c.id} className={s.item}>
               <span className="tabular">{x.kind === "iban"
                 ? maskIban(c.value) : x.kind === "routing"
-                  ? `Routing code ${tail(c.value)}` : mask(`AED ${
+                  ? t("swIntelPay.wpsRouting", { tail: tail(c.value) })
+                    : mask(`AED ${
                     c.value}`)}</span>
-              <Btn kind="primary" label="Use this fix" disabled={!p.act}
+              <Btn kind="primary" label={t("swIntelPay.wpsUseFix")}
+                disabled={!p.act}
                 onClick={() => ip.step({ kind: "wps-fix", fixId: x.id,
                   choice: c.value }, "Fix applied to the copy")} />
             </li>))}
@@ -170,6 +184,7 @@ function Fix(p: { p: FixProposal; who: string; act: boolean }) {
 
 function Notes(p: { v: WpsView; act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const day = useDay();
   const [bank, setBank] = useState("");
   const [text, setText] = useState("");
@@ -179,10 +194,8 @@ function Notes(p: { v: WpsView; act: boolean }) {
   const ok = bank !== "" && text.trim() !== "" && src.trim() !== "" &&
     (type === "" || val.trim() !== "");
   return (
-    <Section id="ip-wps-notes" title="Bank rule notes"
-      lede={`Format notes a person entered from ${payrollBank()}'s own ` +
-        "guide. A note with no check is a reminder and is never claimed " +
-        "as checked. A note without a source cannot be saved."}>
+    <Section id="ip-wps-notes" title={t("swIntelPay.wpsNotesTitle")}
+      lede={t("swIntelPay.wpsNotesLede", { bank: payrollBank() })}>
       <ul className={s.cards}>
         {p.v.profiles.filter((b) => b.notes.length > 0).map((b) => (
           <li key={b.id} className={s.card}>
@@ -190,46 +203,55 @@ function Notes(p: { v: WpsView; act: boolean }) {
             <ul className={s.list}>
               {b.notes.map((n) => (
                 <li key={n.id} className={s.item}>
-                  <span>{n.text}<span className={s.muted}> Source: {
-                    n.source}. Entered by {ip.name(n.enteredBy)} on {
-                    day(n.enteredOn)}.{n.check === null ? " Reminder only."
-                    : ` Checked: ${n.check.type === "iban-bank-id"
-                      ? "IBAN bank digits" : "routing code"} ${
-                      n.check.value}.`}</span></span>
+                  <span>{n.text}<span className={s.muted}>{" "}
+                    {t("swIntelPay.wpsNoteMeta", { source: n.source,
+                      name: ip.name(n.enteredBy),
+                      date: day(n.enteredOn) })}{" "}
+                    {n.check === null ? t("swIntelPay.wpsReminderDot")
+                      : t("swIntelPay.wpsChecked", {
+                        what: n.check.type === "iban-bank-id"
+                          ? t("swIntelPay.wpsIbanDigits")
+                          : t("swIntelPay.wpsRoutingWord"),
+                        value: n.check.value })}</span></span>
                 </li>))}
             </ul>
           </li>))}
       </ul>
       {p.act ? (
         <div className={s.form}>
-          <div className={s.field}><label htmlFor="ip-n-bank">Bank</label>
+          <div className={s.field}><label
+            htmlFor="ip-n-bank">{t("swIntelPay.wpsBank")}</label>
             <select id="ip-n-bank" className={s.select} value={bank}
               onChange={(e) => setBank(e.target.value)}>
-              <option value="">Choose a bank</option>
+              <option value="">{t("swIntelPay.wpsChooseBank")}</option>
               {p.v.profiles.map((b) => <option key={b.id} value={b.id}>
                 {b.bank}</option>)}
             </select></div>
-          <div className={s.field}><label htmlFor="ip-n-text">Note</label>
+          <div className={s.field}><label
+            htmlFor="ip-n-text">{t("swIntelPay.latColNote")}</label>
             <input id="ip-n-text" className={s.input} value={text}
               onChange={(e) => setText(e.target.value)} /></div>
-          <div className={s.field}><label htmlFor="ip-n-src">Source (the
-            bank's document and date)</label>
+          <div className={s.field}><label htmlFor="ip-n-src">
+            {t("swIntelPay.wpsSource")}</label>
             <input id="ip-n-src" className={s.input} value={src}
               onChange={(e) => setSrc(e.target.value)} /></div>
-          <div className={s.field}><label htmlFor="ip-n-type">Check (
-            optional)</label>
+          <div className={s.field}><label htmlFor="ip-n-type">
+            {t("swIntelPay.wpsCheckOptional")}</label>
             <select id="ip-n-type" className={s.select} value={type}
               onChange={(e) => setType(e.target.value)}>
-              <option value="">Reminder only</option>
-              <option value="iban-bank-id">IBAN bank digits equal</option>
-              <option value="routing-code">Routing code equals</option>
+              <option value="">{t("swIntelPay.wpsReminderOnly")}</option>
+              <option value="iban-bank-id">
+                {t("swIntelPay.wpsIbanEqual")}</option>
+              <option value="routing-code">
+                {t("swIntelPay.wpsRoutingEquals")}</option>
             </select></div>
           {type === "" ? null : (
-            <div className={s.field}><label htmlFor="ip-n-val">Value
-              </label>
+            <div className={s.field}><label htmlFor="ip-n-val">
+              {t("swIntelPay.wpsValue")}</label>
               <input id="ip-n-val" className={s.input} value={val}
                 onChange={(e) => setVal(e.target.value)} /></div>)}
-          <Btn kind="primary" label="Save note" disabled={!ok} onClick={() => {
+          <Btn kind="primary" label={t("swIntelPay.wpsSaveNote")} disabled={!ok}
+            onClick={() => {
             ip.step({ kind: "wps-note", profileId: bank, text: text.trim(),
               source: src.trim(), check: type === "" ? null : {
                 type: type as "iban-bank-id" | "routing-code",
@@ -241,17 +263,20 @@ function Notes(p: { v: WpsView; act: boolean }) {
   );
 }
 
-function wpsDoc(v: WpsView, w: ReturnType<typeof wording>,
+function wpsDoc(t: T, v: WpsView, w: ReturnType<typeof wording>,
   who: (line: number) => string): PdfDoc {
+  const cols = [t("swIntelPay.latPerson"), t("swIntelPay.wpsColLine"),
+    t("swIntelPay.wpsColProblem")];
   return { kind: "report", landscape: true, title: w.title,
-    subtitle: v.sample ? "Sample file with faults" : "This month's file",
+    subtitle: v.sample ? t("swIntelPay.wpsDocSample")
+      : t("swIntelPay.wpsDocMonth"),
     sections: [
-      { heading: "Problems found", table: { columns: ["Person", "Line",
-        "Problem"], rows: v.before.findings.map((f) => [who(f.line), f.line,
+      { heading: t("swIntelPay.wpsProblems"), table: { columns: cols,
+        rows: v.before.findings.map((f) => [who(f.line), f.line,
         plainFinding(f)]) } },
-      { heading: "Left after the fixes applied to the copy", table: {
-        columns: ["Person", "Line", "Problem"],
+      { heading: t("swIntelPay.wpsLeftAfter"), table: {
+        columns: cols,
         rows: v.after.findings.map((f) => [who(f.line), f.line,
           plainFinding(f)]) } },
-      { heading: "Basis", paragraphs: [BANK_DECIDES()] }] };
+      { heading: t("swIntelPay.basis"), paragraphs: [BANK_DECIDES()] }] };
 }

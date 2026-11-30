@@ -1,11 +1,13 @@
 {
  "hr": [
   "#/absence",
-  "#/absence/balances"
+  "#/absence/balances",
+  "#/absence/bradford"
  ],
  "gm": [
   "#/absence",
-  "#/absence/balances"
+  "#/absence/balances",
+  "#/absence/bradford"
  ],
  "manager": [
   "#/absence",
@@ -42,6 +44,12 @@
   "#/absence/person/emp-016"
  ],
  "auditor_readonly": [
+  "#/absence/person/emp-017"
+ ],
+ "sales_manager": [
+  "#/absence/person/emp-017"
+ ],
+ "sales_rep": [
   "#/absence/person/emp-017"
  ]
 }

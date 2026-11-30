@@ -49,8 +49,8 @@ describe("calculatePayslip", () => {
     const used = s.flags.find((f) => f.code === "OVERRIDE_USED");
     expect(used?.detail.keys).toBe("gpssaContributionSalaryBase");
   });
-  it("refuses a national without a salary base", () => {
-    expect(codeOf(() => run(nationalFx()))).toBe("UNSOURCED_PARAM");
+  it("computes a national's pension on the wage by default", () => {
+    expect(() => run(nationalFx())).not.toThrow();
   });
   it("refuses a GCC national", () => {
     const gcc = fx({ employee: { workerClass: "gcc-national" } });

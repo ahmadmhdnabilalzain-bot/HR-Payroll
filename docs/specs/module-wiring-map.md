@@ -43,6 +43,26 @@ owns a state slice.
 | `me` | me | - | all | me | - | - |
 | `me-policies` | me/policies | - | all | - | - | yes |
 | `ops` | ops | - | all | - | - | - |
+| `assist` | assist | - | all | same | - | yes |
+| `connectors` | connectors | - | all | - | - | yes |
+| `config-versions` | config-versions | - | all | same | - | - |
+| `security-review` | security-review | - | all | same | - | - |
+| `photo-privacy` | photo-privacy | - | all | same | - | yes |
+| `monitor` | monitor | - | all | same | - | yes |
+| `intranet` | intranet | - | all | same | - | yes |
+| `devices` | devices | - | all | same | - | yes |
+| `dataimport` | dataimport | - | all | dimport | - | yes |
+| `calsync` | calsync | - | all | same | - | yes |
+| `docgaps` | docgaps | - | all | same | - | yes |
+| `insights` | insights | - | all | same | - | yes |
+| `mailmerge` | mailmerge | - | all | same | - | yes |
+| `messaging-channel` | messaging-channel | - | all | messaging | - | yes |
+| `notify-cards` | notify/cards | - | all | same | - | yes |
+| `notify-email` | notify/email | - | all | same | - | yes |
+| `workflow` | workflow | - | all | same | - | yes |
+| `reports-builder` | reports/builder | - | all | - | - | yes |
+| `benchmarks` | benchmarks | - | all | same | - | yes |
+| `wfhagent` | wfhagent | - | all | wfh-agent | - | yes |
 
 ### Finance
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
@@ -58,6 +78,17 @@ owns a state slice.
 | `reports-planning` | reports/planning | - | all | - | - | yes |
 | `otherpay` | otherpay | - | all | otherpay | - | yes |
 | `gexport` | gexport | - | all | - | - | yes |
+| `books` | books | - | all | same | - | yes |
+| `bankfeed` | bankfeed | - | all | - | - | yes |
+| `bankchan` | bankchan | - | all | same | - | yes |
+| `einvoice` | einvoice | - | all | same | - | yes |
+| `entities` | entities | - | all | same | - | yes |
+| `accountant` | accountant | - | all | same | - | yes |
+| `taxreturns` | taxreturns | - | all | same | - | yes |
+| `billing` | billing | - | all | same | - | yes |
+| `exppolicy` | exppolicy | - | all | same | - | yes |
+| `gratacc` | gratacc | - | all | same | - | yes |
+| `pension` | pension | - | all | - | - | yes |
 
 ### People and pay
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
@@ -100,6 +131,34 @@ owns a state slice.
 | `time-finish` | time/finish | - | all | - | - | yes |
 | `timeoff` | timeoff | - | all | - | - | yes |
 | `warnings` | warnings | - | all | warnings | 1 | yes |
+| `airticket` | airticket | - | all | same | - | yes |
+| `attpay` | attpay | - | all | same | - | yes |
+| `bulkexit` | bulkexit | - | all | same | - | yes |
+| `compoff` | compoff | - | all | same | - | yes |
+| `dayrules` | dayrules | - | all | same | - | yes |
+| `dedbasis` | dedbasis | - | all | same | - | yes |
+| `hirecost` | hirecost | - | all | same | - | yes |
+| `loanask` | loanask | - | all | same | - | yes |
+| `midmonth` | midmonth | - | all | same | - | yes |
+| `partleave` | partleave | - | all | same | - | yes |
+| `parttime` | parttime | - | all | same | - | yes |
+| `pay-elements` | pay/elements | - | all | payelements | - | yes |
+| `payhist` | payhist | - | all | same | - | yes |
+| `peopleterms` | peopleterms | - | all | pterms | - | yes |
+| `residency` | residency | - | all | same | - | yes |
+| `resume` | resume | - | all | same | - | yes |
+| `review360` | review360 | - | all | same | - | yes |
+| `runkey` | runkey | - | all | same | - | yes |
+| `schedule` | schedule | - | all | same | - | yes |
+| `second-step` | second-step | - | all | same | - | yes |
+| `selpay` | selpay | - | all | same | - | yes |
+| `staffing` | staffing | - | all | same | - | yes |
+| `suspension` | suspension | - | all | same | 1 | yes |
+| `tempstaff` | tempstaff | - | all | same | 1 | yes |
+| `learning` | learning | - | all | same | 1 | yes |
+| `engage` | engage | - | all | same | - | yes |
+| `meetings` | meetings | - | all | same | - | yes |
+| `postings` | postings | - | all | careers | - | yes |
 
 ### Optional ideas (sector gated, or switched in Setup)
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
@@ -135,20 +194,31 @@ owns a state slice.
 | `intel-people` | intel/people | - | all | - | - | - |
 | `intel-workforce` | intel/workforce | - | all | - | - | yes |
 
-### Commercial (sold module by module, off in the sample company)
+### Commercial (sold module by module, on in the master)
 These six ids are listed in `COMMERCIAL_IDS`
-(`apps/web/tests/unit/helpers/optional-ids.ts`). None of them has a
-`module.ts` yet. The repo is the master with everything built and on; a
-client copy deletes what it did not buy (docs/ops/new-client-fork.md).
+(`apps/web/tests/unit/helpers/optional-ids.ts`). All six now have a
+`module.ts`, a slice, an audit handler, Home notes and tasks, and one
+nav area group named after the id. Owner ruling (30 Nov 2026): the repo
+is the MASTER with everything built and ON; there are no module
+switches and no sector gating (every row says `all`). A client copy is a
+duplicate with groups deleted by `scripts/remove-module.mjs`
+(`docs/ops/new-client-fork.md`). Groups: `sales` holds `crm` and `sales`;
+`inventory` holds `stock`; `procurement` holds `purchase`. `assets` and
+`budgets` are in no removal group yet (see section 5).
 
-| Id | Requires | Folder today | Owner |
-|---|---|---|---|
-| `crm` | nothing | none yet | task 16 |
-| `sales` | `ledger` | none yet | build-finance-a |
-| `purchase` | `payables` | none yet | task 17 |
-| `stock` | `ledger` | none yet | build-finance-a |
-| `assets` | `ledger` | none yet | not assigned |
-| `budgets` | `ledger` | none yet | not assigned |
+| Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
+|---|---|---|---|---|---|---|
+| `crm` | crm | - | all | same | - | yes |
+| `sales` | sales | - | all | same | - | yes |
+| `purchase` | purchase | `payables` | all | same | - | yes |
+| `stock` | stock | - | all | same | - | yes |
+| `assets` | assets | - | all | same | - | yes |
+| `budgets` | budgets | - | all | same | - | yes |
+
+Only `purchase` declares a hard `requires` (`payables`: the supplier
+master, bills and payments are Payables' own). The other five declare
+none; their need for the ledger is by reading it or by a posting hook,
+and finance never imports them.
 
 Careful: the registered id `sales-commission` (`pay/commission`) is the
 bank's sales-staff commission pay screen. It is not the commercial `sales`

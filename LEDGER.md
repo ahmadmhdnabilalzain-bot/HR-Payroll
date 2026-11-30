@@ -5928,6 +5928,129 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dz. Owner rulings, 30 Nov 2026 evening: WPS and bank transfer, El Nilein logo, 'bank' wording
+- WPS and bank transfer are TWO flows (corrected the same evening; an earlier
+  version of this entry wrongly merged them). WPS is the SALARY route: the
+  salary file goes to the bank's WPS integration (the SIF file, the bank's
+  result lines, the 'Demo channel' in the demo). A BANK TRANSFER is the
+  separate flow for normal payments: suppliers, other payments, refunds.
+  Salary is never presented as an ordinary transfer, and ordinary payments
+  never as WPS. The old open question 24ba ('WPS file or transfer') is
+  closed with this.
+- El Nilein logo (24u): no logo image. The client name stays as TEXT. Closed.
+- Hospitality and logistics sector profiles (UAE-012): sector presets
+  (configuration data), built in task 19 (build-people-core).
+- 'Bank' wording: controller decision (technical, not a business choice):
+  the master repo's English screens say 'the company' wherever the client is
+  not a bank; 'the bank' stays in the demo's sample text and in places that
+  mean the client's bank (salary file, bank account). 'Central bank' is
+  removed from the request panel for every client.
+- Working rule from the owner: decide technical and domain questions from
+  UAE rules and standards first; ask the owner only about business choices.
+### 24dz. Built: Arabic sweep (30 Nov 2026, branch claude/build-arabic-sweep)
+- Every hard-coded English string found by scripts/find-hardcoded-english.mjs
+  is now in the en and ar catalogues (0 hits; a unit test keeps it at zero).
+  English wording is unchanged. Glossary and a native-review pack (9,851
+  texts, 395 risky terms) are in docs/arabic. RTL e2e passes on desktop and
+  phone. Detail: docs/verification/build-arabic-sweep-2026-11-30.md.
+
+
+### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
+- Built on claude/build-payroll-depth: gratuity accrual and liability
+  report, loan self-request, recurring/unit/formula pay elements,
+  pro-rated contribution lines (Not computed until sourced), attendance
+  in pay and cut-off day, return from leave, bulk final settlement and
+  resettlement run, salary history import and SWIFT on bank records.
+- Defaults unchanged (flag only, ledger posting off). No compliance
+  claim. See docs/verification/payroll-depth-2026-11-30.md.
+
+## 24dj. UI home built (30 Nov 2026)
+Today board for every role, People on the ledger list, row motion, four
+themes with a contrast check. See docs/verification/ui-home-2026-11-30.md.
+### 24dt. Built: time extras (30 Nov 2026)
+Branch claude/build-time-extras. Detail: docs/verification/
+time-extras-2026-11-30.md. Built: (1) comp-off ledger and Bradford score;
+(2) shift rotation templates and shift change requests with sign-off;
+(3) work-from-home agent page and Demo agent (consent, indicator, pause,
+retention, evidence per day); (4) attendance device registry, punch import,
+match page and three fictional adapters plus a Demo device, with the
+contract and API import, list, match and decline routes; (5) project and
+timesheet billing with draft handoff records only. Limits: the API match
+sets the person but writes no attendance row (the attendance source column
+allows only self and hr); device pages are for IT and by link or the HR
+bell row, so the golden walk is unchanged; no real vendor is claimed.
+### 24dh2. Built: the PRO transaction from A to Z (branch claude/build-pro-transaction, 30 Nov 2026)
+Built as 24df specifies. Case reference is the existing PRO-2026-0001
+form. Quotation carries the PRO's promised days (1 to 365, from Finance's
+acceptance; drives the reminders). HR signs off, then a different person
+accepts for Finance. "Send to supplier payables" makes the firm a supplier
+and the quotation a bill on the reference (payables flow unchanged: second
+person signs the account and the bill, batch, paid). Finance records bank
+transfer (matched on Statement check by batch reference) or cheque (number
+and copy; matched by number). Second link `#/pro/<token>-inv` takes the
+invoice after both acceptances and "Documents returned"; different total
+or duplicate is flagged. Closing needs the money side done and writes the
+paper's new end date back (expiry feed overlay). Dated history, bell lines
+for HR and Finance, audit line per action. See
+docs/verification/pro-transaction-2026-11-30.md.
+### 24dj-meetings. Meeting scheduler and Meeting assistant: built (30 Nov 2026)
+Branch claude/build-meetings. Owner rulings 24dd and 24dc. BUILT (demo):
+- Module `meetings` (apps/web/src/meetings), in Operations. Routes
+  `#/meetings`, `#/meetings/new`, `#/meetings/new/with/<person>`,
+  `#/meetings/<id>`. Schedule with people search, availability from leave,
+  shifts, weekends, holidays and other meetings, a "find a time" helper,
+  duration, agenda, reminder, repeat, the client's own meeting link, and a
+  link to the one-to-one brief. Invites reach the bell and To-do and the
+  calendar feed; accept, decline or propose another time; the organiser
+  moves the meeting to a proposed time; .ics download.
+- Meeting assistant: rules, not AI, no outside call. Notes become a
+  summary, decisions, open points and proposed tasks (owner, due date) by
+  the written rules in rules.ts, shown in the "Rules used" drawer. The
+  organiser edits, accepts or skips each task; accepted ones become Tasks.
+  Minutes stay on the meeting and show on My week.
+- Today's meetings on employee and manager Home; meetings on the team
+  calendar; palette action; absence "Schedule a meeting" entry point.
+- Audit line for every action (`time.meeting-*`). Seeded meetings send no
+  bell and no To-do, so the headline counts do not move.
+### 24dk. Built: finance A, sales, stock, fixed assets and budgets (30 Nov 2026)
+- Sales invoicing, inventory, fixed assets and budgeting are built as four
+  modules under Finance, each posting only through ledger/books.ts (series
+  SI, IM, FA; budgets post nothing). An invoice is numbered only when a
+  second person signs it off; VAT is worked out by the engine with its
+  rule source shown; seeds are opening history and post nothing, so the
+  headline figures and HR's four waiting decisions do not move. Reports
+  (aged receivables, stock valuation, asset register, budget against
+  actual) have PDFs on the letterhead. Details and tests:
+  docs/verification/build-finance-a-2026-11-30.md.
+### 24dm. Built: finance-b (tax returns, e-invoicing, feeds, bank channel) (30 Nov 2026)
+Built on `claude/build-finance-b`: VAT and corporate tax return workings
+"prepared for filing" with a three-step sign-off, explain drawer per
+figure and a letterhead PDF (`taxreturns`); e-invoicing readiness checks,
+report and generic export with checksum (`einvoice`); Demo bank feed into
+the reconciliation with a status page (`bankfeed`); payment over a bank
+channel with 3 fictional layouts and result matching (`bankchan`). No
+claim of filing, acceptance or an accredited provider anywhere. Notes:
+`docs/verification/{tax-returns,bank-channel,bank-feeds,
+einvoice-readiness}-2026-11-30.md`.
+
+### 24dk. Built: pension and DEWS from primary sources (30 Nov 2026)
+Branch claude/build-pension-dews. GPSSA pension for UAE nationals and DIFC
+DEWS for expatriates, both behind company settings that are OFF by
+default; payslip lines, reports, settlement interplay. Every value is
+quoted in docs/research/2026-11-30-pension-dews-sources.md; unconfirmed
+items stay Not computed. See docs/verification/pension-dews-2026-11-30.md.
+### 24hw. Built: hiring and workflow batch (30 Nov 2026)
+Branch claude/build-hiring-workflow. Built and unit-tested: CV reader
+and criteria ranking, interview slots with a video-link field, job
+board registry with a Demo board, public career page `#/careers`, pool
+and alumni match, custom workflow builder (expense claims wired, off by
+default), pay benchmarks (CSV bands, compa-ratio, pay-gap check, HR and
+GM only, masked with Hide amounts), time-boxed accountant workspace,
+mail merge with a template library. New e2e specs pass alone on
+desktop and phone where they apply. Golden text regenerated: new
+accountant and benchmarks pages join the walk; headline figures
+unchanged. Remains: native Arabic review of all new strings; other
+request types to wire into the workflow builder.
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all
   14 build sessions and the film session were started together at about
@@ -6013,6 +6136,22 @@ days, with several accounts).
   tonight only if gated by 21:30 Dubai, otherwise they ship in the next
   deploy.
 
+## 24cw. Built: UI long-tail pass, concept D (30 Nov 2026)
+
+- Audit: `scripts/ui-conformance.mjs` walks 342 routed screens against
+  11 rules. Before: 0 of 342 conformed (`ui-conformance-before.md`).
+  After this pass: see `ui-conformance-after.md`.
+- The page head says one state word everywhere (default "Open"); OKR
+  heads say theirs. Hairline borders replace inset shadows and 2 to 3 px
+  side rules in CSS; shadow cards gone from the list, calendar and
+  chart cards. Home and Messages carry a Home crumb.
+- Ratchet: baseline 98 to 93 screens, every entry with a reason. The
+  rest are data lines that begin "No", amounts inside prose, one-word
+  filter chips and lazy pages; each is listed in the baseline.
+- Golden text regenerated for wording only, figures proven unchanged
+  (`golden-regeneration-2026-11-30.md`).
+- Not done: Arabic for the Intel module strings; the 360 and 768 walk.
+
 ### 24dm. Owner ruling: master repo, no packs; clients by duplicate and delete (30 Nov 2026)
 - The tenant, pack and edition idea does NOT apply. This repository is the
   MASTER with every feature built and on. For each client the owner
@@ -6031,3 +6170,162 @@ days, with several accounts).
   it is a separate later job.
 - The new modules are visible in the master; goldens and headline figures
   are protected by own pages, no seeded postings, and figure proof.
+
+### 24dn. Owner direction: the main film is a story for executives (30 Nov 2026)
+- After viewing the Gate 1 contact sheet the owner kept only the first five
+  and last five stills (line system, 3D reveal, brand finale). The 37 screen
+  stills between them are not wanted: the main film is NOT an app tour. It is
+  a STORYLINE, 3 to 4 minutes, in plain language for top executives and
+  management (not IT), the way a large vendor would trailer a new ERP; it
+  must hold corporate FOOTAGE here and there and its motion, design and
+  visuals must be extremely professional and corporate, never simple diagrams.
+  It is the owner's main sales pitch (every client, YouTube).
+- This REVERSES the strategy v2 line 'no live-action and no stock': footage
+  is now wanted. Rules kept: no AI for screens, numbers, logos or readable
+  text; the strategy file stays the spec (sections 1, 4.2 and 4.4 forbid a run
+  of flat screenshots); no compliance claims; Fable renders.
+- New gate order: GATE 0 treatment (story, beat sheet with footage / designed
+  motion / product proof tags, plain-language voiceover, look frames, sound),
+  then an optional motion proof, then stills, animatic, final. Footage files
+  stay on the film branch, out of the master repo that is duplicated per
+  client. Footage route needs the owner: stock licences, or credits on a
+  generation service (checked: OpenArt Free plan 20 credits; Higgsfield Ultra
+  plan 10 credits: neither covers video). The film is off the deploy path.
+
+### 24do. Reference digests of the owner's earlier ERP (30 Nov 2026)
+- The owner shared an ERP he built for a client (separate stack). Three
+  read-only digests, domain structure only (no client names, prices or data,
+  no code copied), are in docs/reference/: erp-digest-crm-sales.md,
+  erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
+  sessions use them as reference, never as a spec: the contract (section 6)
+  and the owner rulings win where they differ.
+## 24cw. Built: UI long-tail pass, concept D (30 Nov 2026)
+
+- Audit: `scripts/ui-conformance.mjs` walks 342 routed screens against
+  11 rules. Before: 0 of 342 conformed (`ui-conformance-before.md`).
+  After this pass: see `ui-conformance-after.md`.
+- The page head says one state word everywhere (default "Open"); OKR
+  heads say theirs. Hairline borders replace inset shadows and 2 to 3 px
+  side rules in CSS; shadow cards gone from the list, calendar and
+  chart cards. Home and Messages carry a Home crumb.
+- Ratchet: baseline 98 to 93 screens, every entry with a reason. The
+  rest are data lines that begin "No", amounts inside prose, one-word
+  filter chips and lazy pages; each is listed in the baseline.
+- Golden text regenerated for wording only, figures proven unchanged
+  (`golden-regeneration-2026-11-30.md`).
+- Not done: Arabic for the Intel module strings; the 360 and 768 walk.
+
+### 24dn. Platform: named connectors, monitoring, privacy removal, insights,
+messaging channel (built, 30 Nov 2026)
+- **24cv supersedes 24ci and 24cj for named connectors.** 24cj removed the
+  Xero and QuickBooks layouts under 24ci ("keep clients inside the
+  product"). The owner's 24cv commits named connectors, so 24ci and 24cj no
+  longer bar one. What 24ci kept stays: accounting is built in, the
+  client's own ledger and chart (24bx, 24bz) are the book of record, and
+  the generic journal export (24bx) still works as before.
+- Connectors are MAPPERS (eight: Xero, QuickBooks, Zoho Books, Tally, SAP,
+  Oracle, Odoo, Dynamics). No live call, no key. Never "certified",
+  "endorsed", "partner" or "integration" about a vendor.
+- Error monitoring and uptime (24al): reports are scrubbed in the browser
+  and checked again by the server; the server computes the group key,
+  takes the seat from the caller's role and the time from its own clock,
+  and limits reports per user and company. Only a real database check is
+  written to the uptime record; /healthz never counts as "up".
+- Privacy removal is a client policy setting, OFF by default (24dc).
+- Insights read company-owned accounts only (CSV or Demo source).
+- The messaging channel is a port with a labelled Demo channel; nothing
+  is sent to anyone; each person opts in for their own phone.
+### 24dj. Built: multi-entity, multi-currency, chat across entities (30 Nov 2026)
+- Built on claude/build-entities behind the Setup switch 'Group view', OFF
+  by default, so the one-entity AED story, the headline figures and the
+  golden text are untouched (the golden walk leaves `#/entities` out).
+- Code: apps/web/src/entities (core, screens, words en/ar). Routes:
+  #/entities (All entities), /profile, /rates, /pay, /ledger, /moves,
+  /recharges, /setup. Group data lives in demo/data/entities-group.ts.
+- Rates are typed with source and date (no live feed); group pay is
+  converted at the pay-date rate and frozen when posted; a realised
+  difference line is kept; recharges post as a pair of journals; moves
+  are recorded, never edited. Finance officer and Accountant open rates,
+  ledger and recharges. Chats reaching another entity are audited.
+- Decision: the Setup switch line is hidden from the nav while the group
+  is off (reach it by the command palette or #/entities/setup). Making it
+  visible would change the golden files: owner's call.
+- Group entities model no statutory deductions. Arabic is authored by
+  Claude and marked NEEDS NATIVE REVIEW.
+### 24dn. Built: people extras (30 Nov 2026)
+Five modules on branch claude/build-people-extras: Learning (LMS),
+Engagement (survey builder, kudos wall), 360 feedback with nine-box,
+Scheduled reports, and the rule-based Assistant with receipt scanning.
+All demo-only, fictional data, no AI, email or compliance claim. The 360
+module hides the rater chooser from the subject and freezes rater removal
+once an answer exists (differencing risk). Employees can open the course
+catalogue and paths (self-enrol). Details and test counts:
+docs/verification/people-extras-2026-11-30.md. Open: the controller's
+e2e shard list (session-reminder in two shards, waiting-count in none).
+
+## 24dn. Built: report builder, BI feed, statutory layouts (task 23)
+Branch claude/build-reports-builder. REP-018, REP-020, REP-021 built and
+ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
+`#/reports/statutory`. Dataset registry is an array other folders extend with
+`report-datasets.ts`; masking holds per seat (IT sees no pay, Hide amounts
+masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
+headline figures unchanged. Details and the list of registrations to remove:
+docs/verification/reports-builder-2026-11-30.md.
+
+### 24dp. Owner rule: no deployment until the owner says so (30 Nov 2026)
+- The controller does NOT deploy, update the Blueprint or touch Render until
+  the owner says so in plain words. More will be added first; there will be
+  ONE deployment to Render at the end. The live site stays on wave 1d
+  (commit 7744898) until then. Supersedes the 22:30 cut-line, the 23:15 gate
+  and the 23:30 deploy window of the controller prompt (the cut-line only
+  ever applied to that planned deploy).
+- Quality rules stay: nothing red is merged into the integration branch;
+  every session keeps a green checkpoint pushed; the full release gate (leak
+  scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
+  golden text with figure proof, headline figures) runs once on the final tree
+  before the deploy is even proposed to the owner.
+
+## 24dq. Built: provider interface, Demo model, read-only MCP (task 30)
+PLT-011 beyond the rule-based finders, with NO real model call and no
+claim of one. `packages/ai`: provider contract and guard pipeline (per-
+client switch ON, redaction before any provider call, output masking,
+IT sees no pay, one audit line per question without the words). A
+labelled 'Demo model' answers offline from the existing rule table; the
+Assistant's drawer is 'Rules used' and shows which path answered and
+which guards ran. `packages/mcp`: read-only MCP server (5 tools) with
+seat and Hide amounts rules and a test block per seat. Render's filtered
+install excludes mcp and includes only the dependency-free ai package
+(proved on a fresh checkout). Guide for adding a real provider:
+docs/guides/adding-a-real-provider.md. Details and tests:
+docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
+### 24dq. Built: deeper website and social insights (task 31, 30 Nov 2026)
+- Five analysis pages (visitor sources, campaigns, hiring funnel, pages and
+  posts, compare two periods) with explain drawers; a CSV import with a
+  rejection report and an optional skip-the-bad-rows mode; a source registry
+  with scheduled imports from a labelled Demo source (nothing runs by itself);
+  saved views and report PDFs on the letterhead; alert rules to the in-app
+  inbox only; a per-seat permission matrix (GM edits; IT never) and a privacy
+  page. Company-owned accounts only, no live platform call, no partnership
+  claim. Master repo: everything on; headline figures untouched. Details:
+  docs/verification/insights-deep-2026-11-30.md.
+
+### 24ea. Owner direction: insights entry, and the future MARKETING module (30 Nov 2026)
+- Social media insights and website insights stay SIMPLE: a module the client
+  presses; inside, a list of platforms (Instagram, Facebook, X, TikTok,
+  Snapchat, YouTube, LinkedIn), each with ONE 'Connect your account' button
+  (the client connects his own account; in the demo a labelled 'Demo
+  connection' behind a provider interface), plus a MAIN DASHBOARD that totals
+  all connected platforms (most active platform, engagement, growth, best post
+  and time) in plain words with explain drawers. Website insights the same
+  way with 'Connect your website'. Company-owned accounts only; no scraping.
+  Sent to build-insights-deep (task 31).
+- LATER, NOT BUILT NOW (not on the owner's priority list): a MARKETING module
+  family, called 'Social media and digital marketing', ONE group with three
+  categories: (1) digital social media; (2) digital marketing, including SEO
+  and the like; (3) the equivalent of SEO for AI agents and AI search (how
+  AI assistants and agents find, read and cite a company: often called
+  generative or answer engine optimisation). To be specified and built after
+  the current wave; sold as one group in client copies (24dm).
+- Process change (controller): remaining build sessions merge the newest
+  integration wave into their own branch and fix their own conflicts BEFORE
+  reporting done, so the controller's merges are clean and fast.

@@ -1,4 +1,5 @@
 import { Suspense, type ComponentType } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Loading } from "../../ui/templates";
 import type { ViewProps } from "../../views";
 import { mayOpenPage, PAGE_MODULE } from "./access";
@@ -43,8 +44,9 @@ const PAGES: Readonly<Record<string, ComponentType<{ id?: string }>>> = {
 };
 
 export function IntelView(p: ViewProps) {
+  const { t } = useLocale();
   return (
-    <Suspense fallback={<Loading label="Loading" />}>
+    <Suspense fallback={<Loading label={t("swIntelOps.ivLoading")} />}>
       <Routed rest={p.rest} />
     </Suspense>
   );
@@ -52,6 +54,7 @@ export function IntelView(p: ViewProps) {
 
 function Routed(p: { rest: string[] }) {
   const c = useOps();
+  const { t } = useLocale();
   const [page, id] = p.rest;
   if (page === undefined) return <Front />;
   if (page === "ops-settings") return <Settings />;
@@ -59,7 +62,7 @@ function Routed(p: { rest: string[] }) {
   const View = PAGES[page];
   if (mod === undefined || View === undefined) return <NotAvailable />;
   if (!enabled(c.set, mod as OpsModuleId)) {
-    return <NotOn title={moduleOf(mod)?.title ?? "This page"}
+    return <NotOn title={moduleOf(mod)?.title ?? t("swIntelOps.ivThisPage")}
       why={offReason(c.set, mod as OpsModuleId)}
       canSwitch={c.viewer.role === "hr"} />;
   }

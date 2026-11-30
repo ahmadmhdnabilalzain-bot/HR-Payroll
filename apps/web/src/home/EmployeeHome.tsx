@@ -14,6 +14,7 @@ import { Money } from "../ui/Money";
 import { AskField } from "../shell/AskField";
 import { EverydayTiles } from "../ui/EverydayTiles";
 import { ClockCard } from "../clock/ClockCard";
+import { TodayMeetings } from "../meetings/TodayMeetings";
 import { HoursBelow } from "../hrflags/Short";
 import { Inbox } from "./inbox/Inbox";
 import { RequestSheet } from "../timeoff/RequestSheet";
@@ -80,6 +81,7 @@ export function EmployeeHome(p: { above?: ReactNode } = {}) {
         <AskField />
       </section>
       <ClockCard />
+      <TodayMeetings />
       <nav className={s.card} aria-label={t("inbox.todayAtWork")}>
         <h2 className={s.label}>{t("inbox.todayAtWork")}</h2>
         <a className={`${b.btn} ${b.secondary}`}

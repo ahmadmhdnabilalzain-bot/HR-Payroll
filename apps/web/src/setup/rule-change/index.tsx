@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import type { ViewProps } from "../../views";
+import { SetupLoading } from "../wait";
 
 /**
  * `#/setup/rule-change`: the S09 preview (WP28). It re-runs payslips
@@ -10,8 +11,7 @@ const Screen = lazy(() => import("./RuleChange")
 
 export function SetupRuleChange(_p: ViewProps) {
   return (
-    <Suspense fallback={<p style={{ padding: "var(--space-7) var(--page-pad)",
-      color: "var(--color-text-muted)" }}>Loading…</p>}>
+    <Suspense fallback={<SetupLoading />}>
       <Screen />
     </Suspense>
   );

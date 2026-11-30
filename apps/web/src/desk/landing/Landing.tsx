@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
@@ -21,6 +22,7 @@ import { hiresOf, IDEA, mayAct, planOf, progressWord, STATE_WORD,
  * the owner; nothing here files anything with an authority.
  */
 export function Landing(p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDesk();
   const { state } = useDemo();
   const hires = visibleHires(c, hiresOf(c));
@@ -30,40 +32,45 @@ export function Landing(p: { rest: string[] }) {
     : plans.find((x) => x.hire.key === key);
   if (key !== undefined && one === undefined) {
     return (
-      <Page id="landing-na" title="First weeks"
-        lede="That plan is not here, or it is not yours to open."
-        back={{ label: "First weeks", href: hrefOf("desk", "landing") }}>
+      <Page id="landing-na" title={t("swDesk.landingTitle")}
+        lede={t("swDesk.landingNaLede")}
+        back={{ label: t("swDesk.landingTitle"),
+          href: hrefOf("desk", "landing") }}>
         <p><a className={`${b.btn} ${b.secondary}`}
-          href={hrefOf("desk", "landing")}>Back to the list</a></p>
+          href={hrefOf("desk", "landing")}>
+          {t("swDesk.landingBackList")}</a></p>
       </Page>);
   }
   if (one !== undefined) return <PlanPage plan={one} />;
   return (
-    <Page id="landing" title="First weeks"
-      lede="Each new starter's first weeks as one plain list: who does
-        what, and by when. Dates count from the start date.">
-      <Strip items={[["New starters", plans.length],
-        ["Steps late", plans.reduce((n, x) => n + x.overdue, 0)],
-        ["Due this week", plans.reduce((n, x) => n + x.soon, 0)]]} />
+    <Page id="landing" title={t("swDesk.landingTitle")}
+      state={plans.some((x) => x.overdue > 0)
+        ? { word: t("swW2F.landingLateN", { count: String(plans.reduce(
+          (n, x) => n + x.overdue, 0)) }), tone: "warning" }
+        : { word: plans.length === 0 ? t("swW2F.landingNoStarters")
+          : t("swW2F.landingOnTrack") }}
+      lede={t("swDesk.landingLede")}>
+      <Strip items={[[t("swDesk.landingStatNew"), plans.length],
+        [t("swDesk.landingStatLate"), plans.reduce((n, x) =>
+          n + x.overdue, 0)],
+        [t("swDesk.landingStatWeek"), plans.reduce((n, x) =>
+          n + x.soon, 0)]]} />
       {plans.length === 0 ? (
         <p className={s.muted}>{c.viewer.role === "employee"
-          ? "You are past your first weeks, so there is nothing for you " +
-            "here."
-          : "Nobody new in the last two months, and no offer waiting " +
-            "to start."}</p>
+          ? t("swDesk.landingEmptyEmployee")
+          : t("swDesk.landingEmptyOther")}</p>
       ) : (
-        <ul className={s.list} aria-label="New starters">
+        <ul className={s.list} aria-label={t("swDesk.landingStatNew")}>
           {plans.map((x) => <Row key={x.hire.key} plan={x}
             today={c.asOf} />)}
         </ul>)}
-      <Basis>Read from: the staff list (start dates), accepted offers
-        waiting to start, and the company's checklist. Nothing is sent
-        to anyone until a person books a step.</Basis>
+      <Basis>{t("swDesk.landingBasis")}</Basis>
     </Page>
   );
 }
 
 function Row(p: { plan: Plan; today: string }) {
+  const { t } = useLocale();
   const h = p.plan.hire;
   const next = p.plan.next;
   return (
@@ -72,14 +79,17 @@ function Row(p: { plan: Plan; today: string }) {
         <span className={s.cardHead}>
           <span className={s.cardTitle}>{h.name}</span>
           <Pill strong={p.plan.overdue > 0}>
-            {h.personId === null ? "Not started" : "Started"}
+            {h.personId === null ? t("swDesk.landingNotStarted")
+              : t("swDesk.landingStarted")}
           </Pill>
         </span>
-        <span className={s.meta}>{h.role}, starts {formatDate(h.startOn,
-          "en")}. {progressWord(p.plan)}.</span>
+        <span className={s.meta}>{t("swDesk.landingRowMeta", { role: h.role,
+          day: formatDate(h.startOn, "en"),
+          progress: progressWord(p.plan) })}</span>
         {next !== null && (
-          <span className={s.meta}>Next: {next.step.title}, due{" "}
-            {formatDate(next.dueOn, "en")}.</span>)}
+          <span className={s.meta}>{t("swDesk.landingNext",
+            { title: next.step.title,
+              day: formatDate(next.dueOn, "en") })}</span>)}
         <RowChevron />
       </RowLink>
     </li>
@@ -87,21 +97,28 @@ function Row(p: { plan: Plan; today: string }) {
 }
 
 function PlanPage(p: { plan: Plan }) {
+  const { t } = useLocale();
   const c = useDesk();
   const act = useDo();
   const h = p.plan.hire;
   const mine = h.personId === c.viewer.me;
   const day = (iso: string): string => formatDate(iso, "en");
   return (
-    <Page id="landing-plan" title={mine ? "Your first weeks"
-      : `First weeks: ${h.name}`}
-    lede={`${h.role}, starting ${day(h.startOn)}. ${progressWord(p.plan)}.`}
-    back={{ label: "First weeks", href: hrefOf("desk", "landing") }}
+    <Page id="landing-plan" title={mine ? t("swDesk.landingMine")
+      : t("swDesk.landingOne", { name: h.name })}
+    state={p.plan.overdue > 0 ? { word: t("swW2F.landingLateN",
+      { count: String(p.plan.overdue) }), tone: "warning" }
+      : { word: t("swW2F.landingOnTrack") }}
+    lede={t("swDesk.landingPlanLede", { role: h.role,
+      day: day(h.startOn), progress: progressWord(p.plan) })}
+    back={{ label: t("swDesk.landingTitle"),
+      href: hrefOf("desk", "landing") }}
     actions={<DownloadDoc filename={`first-weeks-${h.key}`}
       doc={() => planDoc(p.plan, c.asOf)} />}>
-      <Strip items={[["Done", p.plan.done], ["Late", p.plan.overdue],
-        ["Due this week", p.plan.soon]]} />
-      <ol className={s.steps} aria-label="Steps">
+      <Strip items={[[t("swDesk.landingStatDone"), p.plan.done],
+        [t("swDesk.landingStatLate2"), p.plan.overdue],
+        [t("swDesk.landingStatWeek"), p.plan.soon]]} />
+      <ol className={s.steps} aria-label={t("swDesk.landingSteps")}>
         {p.plan.rows.map((r, i) => {
           const can = mayAct(c.viewer, h, r.step.owner);
           return (
@@ -111,8 +128,9 @@ function PlanPage(p: { plan: Plan }) {
                 {r.state === "done" ? "✓" : String(i + 1)}</span>
               <div className={s.stepBody}>
                 <p className={s.stepTitle}>{r.step.title}</p>
-                <p className={s.meta}>{r.ownerWord}, due {day(r.dueOn)}.{" "}
-                  {r.step.note}</p>
+                <p className={s.meta}>{t("swDesk.landingStepMeta", {
+                  owner: r.ownerWord,
+                  day: day(r.dueOn), note: r.step.note })}</p>
               </div>
               <div className={s.stepSide}>
                 <Pill strong={r.state === "overdue"}>
@@ -122,8 +140,8 @@ function PlanPage(p: { plan: Plan }) {
                     <button type="button" className={`${b.btn} ${b.quiet}`}
                       onClick={() => act.log({ idea: IDEA, kind:
                         "step-done", ref: h.key, data: { stepId:
-                          r.step.id } }, "Step marked done.")}>
-                      Mark done</button>
+                          r.step.id } }, t("swDesk.landingToastDone"))}>
+                      {t("swDesk.landingMarkDone")}</button>
                     {r.taskId === null && r.step.owner !== "hire" && (
                       <button type="button"
                         className={`${b.btn} ${b.secondary}`}
@@ -133,22 +151,21 @@ function PlanPage(p: { plan: Plan }) {
                         note: r.step.note },
                         { idea: IDEA, kind: "step-book", ref: h.key,
                           data: { stepId: r.step.id } },
-                        "Task booked for the owner.")}>
-                        Book a task</button>)}
+                        t("swDesk.landingToastBook"))}>
+                        {t("swDesk.landingBookTask")}</button>)}
                   </div>)}
                 {r.taskId !== null && r.state !== "done" && (
-                  <span className={s.meta}>Task booked.</span>)}
+                  <span className={s.meta}>
+                    {t("swDesk.landingTaskBooked")}</span>)}
               </div>
             </li>);
         })}
       </ol>
       <p className={s.meta}>
         <a href={itemHref("desk", deskItemId("landing", h.key))}>
-          Open this plan as a record</a>
+          {t("swDesk.landingOpenRecord")}</a>
       </p>
-      <Basis>The list is the company's own, with dates counted from the
-        start date. It does not say what any authority requires; the PRO
-        desk files anything that goes to one.</Basis>
+      <Basis>{t("swDesk.landingPlanBasis")}</Basis>
     </Page>
   );
 }

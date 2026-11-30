@@ -1,4 +1,5 @@
 import { hrefOf, navigate } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import type { ViewProps } from "../../views";
 import { ChecklistRecord, ChecklistsList } from "./Checklists";
 import { Devices } from "./Devices";
@@ -20,6 +21,7 @@ import { useStructure } from "./useStructure";
  */
 export function SetupStructure(p: ViewProps) {
   const d = useStructure();
+  const { t: tr } = useLocale();
   const [, page = "", id, tab = ""] = p.rest;
   if (d === null) return <Loading />;
   const onTab = (t: string): void => navigate("setup", "structure", page,
@@ -39,6 +41,7 @@ export function SetupStructure(p: ViewProps) {
     case "exemptions": return <Exclusions d={d} />;
     case "devices": return <Devices d={d} />;
     case "holidays": return <Holidays d={d} />;
-    default: return <NotFound label="Setup" back={hrefOf("s", "setup")} />;
+    default: return <NotFound label={tr("swSetup.shSetup")}
+      back={hrefOf("s", "setup")} />;
   }
 }

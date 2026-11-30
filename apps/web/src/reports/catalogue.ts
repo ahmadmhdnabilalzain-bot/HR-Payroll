@@ -3,8 +3,10 @@ import { CHECKS_BLURBS } from "./checks";
 import { COST_BLURBS } from "./cost";
 import { INSPECTION_BLURBS } from "./inspection";
 import { MORE_BLURBS } from "./more";
+import { PENSION_BLURBS } from "./pension";
 import { PLANNING_BLURBS } from "./planning";
 import { ANALYSIS_BLURBS } from "./analysis";
+import { BUILDER_BLURBS } from "./builder/blurbs";
 import { ASK_BLURBS } from "./ask/blurbs";
 import { RECON_BLURBS } from "../nav/areas/recon";
 import { SHIFTS_BLURBS } from "../nav/areas/shifts";
@@ -16,11 +18,19 @@ export const BLURB: Readonly<Record<string, string>> = {
   ...CHECKS_BLURBS,
   ...SAFETY_BLURBS,
   ...MORE_BLURBS,
+  ...PENSION_BLURBS,
   ...INSPECTION_BLURBS,
   ...ANALYSIS_BLURBS,
+  ...BUILDER_BLURBS,
   ...ASK_BLURBS,
   ...RECON_BLURBS,
   ...SHIFTS_BLURBS,
+  "entities.overview": "How do the group's entities compare, in one " +
+    "currency?",
+  "entities.ledger": "What does each entity's ledger show, in its own " +
+    "currency?",
+  "assist.reports": "What can I ask the Assistant about my own records?",
+  "assist.rules": "Which documented rules does the Assistant follow?",
   "reports.summary": "What is this month's pay, and how does it compare " +
     "with last month?",
   "reports.departments": "Which department costs the most?",

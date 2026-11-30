@@ -8,6 +8,7 @@ import { itemHref } from "../item/href";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { createT } from "../i18n/t";
 import { mayAct, waitsForHr, waitsForPerson } from "./model";
+import { sickT } from "./sickWords";
 import { allSuggestions } from "./suggest";
 import type { WarnCase } from "./state";
 
@@ -36,6 +37,14 @@ export function warnTasks(d: DemoData, s: DemoState): TaskRow[] {
     if (!waitsForHr(k) || !mayAct(d, s, k.employeeId)) continue;
     const grief = k.status === "issued";
     const n = (l: "en" | "ar"): string => nameOf(d, k.employeeId, l);
+    if (k.sick !== undefined && !grief) {
+      out.push(sessionTask(me, `warn:${k.id}:b`,
+        sickT("en")("taskBooked", { name: n("en"), ref: k.reference }),
+        sickT("en")("taskDetail"), k.bookedOn, caseHref(k),
+        { title: sickT("ar")("taskBooked", { name: n("ar"),
+          ref: k.reference }), text: sickT("ar")("taskDetail") }));
+      continue;
+    }
     out.push(sessionTask(me, `warn:${k.id}:${grief ? "g" : "b"}`,
       en(grief ? "warnings.taskGrievance" : "warnings.taskBooked",
         { name: n("en"), ref: k.reference }),
@@ -67,6 +76,17 @@ export function warnNotes(d: DemoData, s: DemoState): NoteRow[] {
       const href = `#/warnings/${k.id}`;
       const seen = k.status === "booked" ? "booked"
         : k.status === "issued" ? "issued" : "revoked";
+      if (k.sick !== undefined) {
+        const key = seen === "booked" ? "noteBooked" : seen === "issued"
+          ? "noteIssued" : "noteRevoked";
+        const body = seen === "booked" ? "noteBookedBody"
+          : seen === "issued" ? "noteIssuedBody" : "noteRevokedBody";
+        out.push(sessionNote(me, `warn-me:${k.id}:${seen}`,
+          k.status === "issued" ? k.issuedOn ?? k.bookedOn : k.bookedOn,
+          sickT("en")(key), sickT("en")(body), href,
+          { title: sickT("ar")(key), text: sickT("ar")(body) }));
+        continue;
+      }
       out.push(sessionNote(me, `warn-me:${k.id}:${seen}`,
         k.status === "issued" ? k.issuedOn ?? k.bookedOn : k.bookedOn,
         en(`warnings.note_${seen}`), en(`warnings.noteBody_${seen}`),

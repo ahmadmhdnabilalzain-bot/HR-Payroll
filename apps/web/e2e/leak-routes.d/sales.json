@@ -1,0 +1,30 @@
+{
+ "hr": [
+  "#/sales/customers",
+  "#/sales/quotes",
+  "#/sales/invoices",
+  "#/sales/receipts",
+  "#/sales/aging"
+ ],
+ "gm": [
+  "#/sales/customers",
+  "#/sales/quotes",
+  "#/sales/invoices",
+  "#/sales/receipts",
+  "#/sales/aging"
+ ],
+ "finance_officer": [
+  "#/sales/customers",
+  "#/sales/quotes",
+  "#/sales/invoices",
+  "#/sales/receipts",
+  "#/sales/aging"
+ ],
+ "accountant": [
+  "#/sales/customers",
+  "#/sales/quotes",
+  "#/sales/invoices",
+  "#/sales/receipts",
+  "#/sales/aging"
+ ]
+}

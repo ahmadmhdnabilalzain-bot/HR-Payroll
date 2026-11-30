@@ -34,6 +34,8 @@ export function payslipPdf(p: {
   paidTo: string;
   lang: Lang;
   t: T;
+  /** Pension and DEWS lines (setting on only): a titled block. */
+  extra?: { heading: string; kvs: Kv[] } | undefined;
   net?: { explanation: Explanation; words: ExplainWords } | undefined;
 }): PdfDoc {
   const { slip, t, lang } = p;
@@ -54,6 +56,9 @@ export function payslipPdf(p: {
   const notes = [slip.pension?.text[lang], slip.held === null ? undefined
     : `${t("people.held")}. ${slip.held}`].filter((x): x is string =>
     x !== undefined);
+  if (p.extra !== undefined && p.extra.kvs.length > 0) {
+    sections.splice(2, 0, { heading: p.extra.heading, kvs: p.extra.kvs });
+  }
   if (notes.length > 0) sections.push({ paragraphs: notes });
   if (p.net !== undefined) {
     const [summary, ...rest] = explainSections(p.net.explanation,

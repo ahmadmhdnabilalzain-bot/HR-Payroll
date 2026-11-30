@@ -1,0 +1,142 @@
+/* Comp-off ledger: ink, paper, grey. Type tokens only. */
+.page {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+.block {
+  margin-block-start: var(--space-6);
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.lede,
+.quiet {
+  max-inline-size: 64ch;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.tile {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.tile dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.tile dd {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  vertical-align: baseline;
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.caption {
+  padding-block-end: var(--space-2);
+  text-align: start;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.item + .item {
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.grow {
+  flex: 1 1 240px;
+}
+
+.who {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 420px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-block-size: 44px;
+}
+
+.alert {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .scroll .table {
+    min-inline-size: 560px;
+  }
+}

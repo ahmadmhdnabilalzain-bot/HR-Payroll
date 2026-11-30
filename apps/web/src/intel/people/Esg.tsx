@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { commutingEmissions, headCounts, payParity } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -21,6 +22,7 @@ import { useIntel, type Intel } from "./useIntel";
  */
 export function EsgPage() {
   const i = useIntel();
+  const { t } = useLocale();
   if (!i.is.settings.flags.esg || !canEsg(i.viewer)) {
     return <NotAvailable />;
   }
@@ -32,78 +34,87 @@ export function EsgPage() {
   const edit = i.viewer.role === "hr" || i.viewer.role === "gm";
   return (
     <section className={s.page} aria-labelledby="es-h">
-      <PageHead id="es-h" title="Workforce report for ESG reporting"
-        lede={"Pay parity, Emiratisation and diversity counts and a " +
-          "commuting estimate, with the method shown. For the company's " +
-          "own reporting."}
-        back={{ label: "Reports", href: "#/s/reports" }}
+      <PageHead id="es-h" title={t("swIntelPeople.esgTitle")}
+        state={{ word: t("swW2A.esgStateNotAssured") }}
+        lede={t("swIntelPeople.esgLede")}
+        back={{ label: t("swIntelPeople.esgBackReports"),
+          href: "#/s/reports" }}
         actions={<DownloadDoc doc={() => esgDoc(parity, counts, em, i.today,
           min)} filename="workforce-report-esg" />} />
-      <Strip items={[["People counted", counts.total],
-        ["UAE nationals", counts.uaeShare === null ? "n/a"
-          : `${counts.uaeShare}%`],
-        ["Pay parity, bands shown", parity.companyPct === null ? "Not shown"
-          : `${parity.companyPct}%`],
-        ["Commuting, tonnes CO2e a year", em.computed ? `${em.tonnes}`
-          : "Not computed"]]} />
-      <Notice title="Status">Prepared by the company from its own records.
-        It has not been reviewed by an assurer.</Notice>
+      <Strip items={[[t("swIntelPeople.esgStatPeople"), counts.total],
+        [t("swIntelPeople.esgUaeNationals"), counts.uaeShare === null
+          ? t("swIntelPeople.esgNa") : `${counts.uaeShare}%`],
+        [t("swIntelPeople.esgStatParity"), parity.companyPct === null
+          ? t("swIntelPeople.esgNotShown") : `${parity.companyPct}%`],
+        [t("swIntelPeople.esgStatCommute"), em.computed ? `${em.tonnes}`
+          : t("swIntelPeople.esgNotComputed")]]} />
+      <Notice title={t("swIntelPeople.esgStatusTitle")}>
+        {t("swIntelPeople.esgStatusBody")}</Notice>
       <div className={s.section}>
-        <h2 className={s.h2}>Gender pay parity by grade band</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.esgParityHead")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Pay parity by grade band
-            </caption>
-            <thead><tr><th scope="col">Grade band</th>
-              <th scope="col">Women's average basic pay, as a percentage
-                of men's</th></tr></thead>
+            <caption className="visually-hidden">
+              {t("swIntelPeople.esgParityCaption")}</caption>
+            <thead><tr>
+              <th scope="col">{t("swIntelPeople.esgColBand")}</th>
+              <th scope="col">{t("swIntelPeople.esgColRatio")}</th>
+            </tr></thead>
             <tbody>
               {parity.bands.map((x) => (
                 <tr key={x.id}><td>{x.label}</td><td>{x.hidden
-                  ? `Not shown: ${x.why ?? ""}` : `${x.ratioPct}%`}</td>
+                  ? t("swIntelPeople.esgNotShownWhy", { why: x.why ?? "" })
+                  : `${x.ratioPct}%`}</td>
                 </tr>))}
-              <tr><th scope="row">Company, bands shown</th><td>
-                {parity.companyPct === null ? "Not shown"
+              <tr><th scope="row">{t("swIntelPeople.esgCompanyRow")}</th><td>
+                {parity.companyPct === null ? t("swIntelPeople.esgNotShown")
                   : `${parity.companyPct}%`}</td></tr>
             </tbody>
           </table>
         </div>
         <p className={s.muted}>{parity.basis}{parity.left.length > 0
-          ? ` Left out of the company figure: ${parity.left.join(", ")}.`
+          ? ` ${t("swIntelPeople.esgLeftOut",
+            { list: parity.left.join(", ") })}`
           : ""}</p>
       </div>
       <div className={s.section}>
-        <h2 className={s.h2}>Emiratisation and diversity</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.esgDiversityHead")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Headcount</caption>
+            <caption className="visually-hidden">
+              {t("swIntelPeople.esgHeadcount")}</caption>
             <tbody>
-              <tr><th scope="row">People</th><td>{counts.total}</td></tr>
-              <tr><th scope="row">Women</th><td>{counts.women}</td></tr>
-              <tr><th scope="row">Men</th><td>{counts.men}</td></tr>
-              <tr><th scope="row">UAE nationals</th><td>
+              <tr><th scope="row">{t("swIntelPeople.esgRowPeople")}</th>
+                <td>{counts.total}</td></tr>
+              <tr><th scope="row">{t("swIntelPeople.esgRowWomen")}</th>
+                <td>{counts.women}</td></tr>
+              <tr><th scope="row">{t("swIntelPeople.esgRowMen")}</th>
+                <td>{counts.men}</td></tr>
+              <tr><th scope="row">{t("swIntelPeople.esgUaeNationals")}</th><td>
                 {counts.uaeNationals} ({counts.uaeShare}%)</td></tr>
-              <tr><th scope="row">Nationalities</th>
+              <tr><th scope="row">{t("swIntelPeople.esgRowNationalities")}</th>
                 <td>{counts.nationalities}</td></tr>
             </tbody>
           </table>
         </div>
-        <p className={s.muted}>Company-wide counts only. Any breakdown with
-          fewer than {min} people is not shown.</p>
+        <p className={s.muted}>
+          {t("swIntelPeople.esgCountsNote", { min })}</p>
       </div>
       <div className={s.section}>
-        <h2 className={s.h2}>Commuting estimate</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.esgCommuteHead")}</h2>
         {em.computed ? (
-          <p className={s.body}>About {em.tonnes} tonnes CO2e a year for
-            {" "}{em.people} people ({em.skipped} have no declared area or
-            distance).</p>) : (
-          <Notice strong title="Not computed">{em.reason}</Notice>)}
-        <ul className={s.list} aria-label="Method">
+          <p className={s.body}>{t("swIntelPeople.esgCommuteAbout", {
+            tonnes: em.tonnes ?? "", people: em.people,
+            skipped: em.skipped })}</p>) : (
+          <Notice strong title={t("swIntelPeople.esgNotComputed")}>
+            {em.reason}</Notice>)}
+        <ul className={s.list} aria-label={t("swIntelPeople.esgMethod")}>
           {em.method.map((m) => <li key={m} className={s.muted}>{m}</li>)}
         </ul>
         {em.computed && em.factor !== null && (
-          <p className={s.muted}>Factor: {em.factor.kgPerKm} kg CO2e per km
-            ({em.factor.mode}). Source: {em.factor.source}</p>)}
+          <p className={s.muted}>{t("swIntelPeople.esgFactorLine", {
+            kg: em.factor.kgPerKm ?? "", mode: em.factor.mode,
+            source: em.factor.source })}</p>)}
         <Entries i={i} edit={edit} />
       </div>
     </section>
@@ -112,15 +123,14 @@ export function EsgPage() {
 
 function Entries(p: { i: Intel; edit: boolean }) {
   const { i } = p;
+  const { t } = useLocale();
   const f = i.is.factor;
   const [kg, setKg] = useState(f.kgPerKm === null ? "" : String(f.kgPerKm));
   const [src, setSrc] = useState(f.source);
   return (
     <div className={s.card}>
-      <h3 className={s.cardTitle}>Entries and their sources</h3>
-      <p className={s.muted}>Home areas are declared by staff and used here
-        in groups only. Every distance and the factor need a stated source;
-        without one they are not used.</p>
+      <h3 className={s.cardTitle}>{t("swIntelPeople.esgEntriesHead")}</h3>
+      <p className={s.muted}>{t("swIntelPeople.esgEntriesLede")}</p>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         i.do({ type: "esg-factor", factor: { mode: f.mode,
@@ -128,31 +138,37 @@ function Entries(p: { i: Intel; edit: boolean }) {
         i.audit("reports.esg-factor-entered", "Workforce report",
           "The commuting emission factor entry was changed.");
       }}>
-        <label className={s.field}>Emission factor (kg CO2e per km, {f.mode})
+        <label className={s.field}>
+          {t("swIntelPeople.esgFactorLabel", { mode: f.mode })}
           <input className={s.input} inputMode="decimal" value={kg}
             disabled={!p.edit} onChange={(e) => setKg(e.target.value)} />
         </label>
-        <label className={s.field}>Source of the factor
+        <label className={s.field}>{t("swIntelPeople.esgFactorSource")}
           <input className={s.input} value={src} disabled={!p.edit}
             onChange={(e) => setSrc(e.target.value)} /></label>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.secondary}`}
-            disabled={!p.edit}>Save the factor</button>
+            disabled={!p.edit}>{t("swIntelPeople.esgSaveFactor")}</button>
         </div>
       </form>
       <div className={s.tableWrap}>
         <table className={s.table}>
-          <caption className="visually-hidden">Distances</caption>
-          <thead><tr><th scope="col">Home area</th>
-            <th scope="col">km one way</th><th scope="col">Source</th>
-            <th scope="col">Used</th></tr></thead>
+          <caption className="visually-hidden">
+            {t("swIntelPeople.esgDistances")}</caption>
+          <thead><tr>
+            <th scope="col">{t("swIntelPeople.esgColArea")}</th>
+            <th scope="col">{t("swIntelPeople.esgColKm")}</th>
+            <th scope="col">{t("swIntelPeople.esgColSource")}</th>
+            <th scope="col">{t("swIntelPeople.esgColUsed")}</th>
+          </tr></thead>
           <tbody>
             {i.is.distances.map((d) => (
               <tr key={d.area}>
                 <td>{d.area}</td>
                 <td>
                   <input className={s.input} type="number" min={0}
-                    aria-label={`km one way, ${d.area}`} disabled={!p.edit}
+                    aria-label={t("swIntelPeople.esgKmAria",
+                      { area: d.area })} disabled={!p.edit}
                     value={d.km ?? ""} onChange={(e) => i.do({
                       type: "esg-distance", area: d.area,
                       km: e.target.value === "" ? null :
@@ -160,14 +176,16 @@ function Entries(p: { i: Intel; edit: boolean }) {
                 </td>
                 <td>
                   <input className={s.input}
-                    aria-label={`Source, ${d.area}`} disabled={!p.edit}
+                    aria-label={t("swIntelPeople.esgSourceAria",
+                      { area: d.area })} disabled={!p.edit}
                     value={d.source} onChange={(e) => i.do({
                       type: "esg-distance", area: d.area, km: d.km,
                       source: e.target.value })} />
                 </td>
                 <td><Mark state={d.km !== null && d.source.trim() !== ""
                   ? "done" : "off"}>{d.km !== null &&
-                  d.source.trim() !== "" ? "Yes" : "No"}</Mark></td>
+                  d.source.trim() !== "" ? t("swIntelPeople.esgYes")
+                  : t("swIntelPeople.esgNo")}</Mark></td>
               </tr>))}
           </tbody>
         </table>

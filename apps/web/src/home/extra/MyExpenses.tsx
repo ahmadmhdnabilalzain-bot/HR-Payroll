@@ -7,6 +7,7 @@ import { askHref, askRows, chainFor, claimRouteText, stepsFor }
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { parseAmountInput } from "../../i18n/amount-input";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import { dayText } from "../../people/words";
@@ -16,6 +17,7 @@ import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { fill, X } from "./words";
+import { customRoute, customRouteText } from "../../workflow/asks-hook";
 
 const W = X.claim;
 
@@ -44,6 +46,7 @@ interface Row {
 export function MyExpenses() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const mask = useMaskText();
   const goes = useGoesIntoText();
   const [open, setOpen] = useState(false);
@@ -83,14 +86,19 @@ export function MyExpenses() {
     d.state === "draft" && d.by === me);
   const pv = pending?.values ?? {};
   const chain = chainFor(data, state, "expense", me);
-  const routeText = claimRouteText(chain);
+  // A custom route (Setup, Workflow builder) replaces the fixed chain
+  // only while it is switched on; otherwise nothing here changes.
+  const routeText = customRouteText(data, state, "expense", me) ??
+    claimRouteText(chain);
   return (
     <>
       <DropBar target="expense" />
       {pending !== undefined && !open && (
-        <p className={s.note} role="status">A claim is ready from a
-          document. <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setOpen(true)}>Open the claim</button></p>)}
+        <p className={s.note} role="status">
+          {t("swMisc.homeClaimReady")} <button type="button"
+            className={`${b.btn} ${b.secondary}`}
+            onClick={() => setOpen(true)}>
+            {t("swMisc.homeOpenClaim")}</button></p>)}
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => r.title}
         segments={[
@@ -121,7 +129,9 @@ export function MyExpenses() {
           submitLabel={W.submit} onClose={() => setOpen(false)}
           fields={[
             { key: "kind", label: W.kind, kind: "select", required: true,
-              initial: "", options: [{ value: "", label: W.chooseKind },
+              initial: data.more.expenseKinds.includes(pv.docType ?? "")
+                ? pv.docType ?? "" : "",
+              options: [{ value: "", label: W.chooseKind },
                 ...data.more.expenseKinds.map((k) => ({ value: k,
                   label: k }))] },
             { key: "date", label: W.date, kind: "date", required: true,
@@ -129,7 +139,8 @@ export function MyExpenses() {
             { key: "amount", label: W.amount, kind: "text", required: true,
               initial: (pv.total ?? "").replace(/,/g, ""),
               help: W.limitHelp },
-            { key: "vat", label: W.vat, kind: "text", initial: "",
+            { key: "vat", label: W.vat, kind: "text",
+              initial: (pv.vat ?? "").replace(/,/g, ""),
               help: W.vatHelp },
             { key: "note", label: W.note, kind: "textarea",
               initial: pending === undefined ? "" : [pv.supplier, pv.number]
@@ -155,18 +166,22 @@ export function MyExpenses() {
               amount, note: (v["note"] ?? "").trim() };
             const err = data.more.checkClaim(input);
             if (err !== null) return err;
-            const sent = data.signing.chain("expense", me,
-              stepsFor(data, state, "expense"), amount);
+            const custom = customRoute(data, state, "expense", me, amount);
+            const sent = custom === null ? data.signing.chain("expense", me,
+              stepsFor(data, state, "expense"), amount)
+              : { steps: custom.chain, workingDays: custom.workingDays,
+                warnings: custom.route.warnings };
             if (sent.steps.length === 0) return sent.warnings[0] ?? W.noRoute;
             dispatch({ type: "ask-new", draft: { templateId: "expense-claim",
-              name: "Expense claim", body: "", letterhead: "plain",
+              name: t("swMisc.homeExpenseClaim"), body: "", letterhead: "plain",
               showsPay: false, type: "expense", employeeId: me, choices: {},
               addressee: "", chain: sent.steps,
               workingDays: sent.workingDays, sentOn: data.signing.asOf,
               by: me, role: state.role, claim: { kind: input.kind,
                 date: input.date, amount: fils(amount),
                 note: input.note,
-                ...(vat > 0n ? { vat: fils(vat) } : {}) } } });
+                ...(vat > 0n ? { vat: fils(vat) } : {}) },
+              ...(custom === null ? {} : { wf: custom.route }) } });
             if (pending !== undefined) {
               dispatch({ type: "docread-handover", draftId: pending.id,
                 ref: null });

@@ -2,7 +2,9 @@ import { useState } from "react";
 import { isBlocking, openIssues } from "../../demo/derive";
 import { hrefOf } from "../../demo/route";
 import { formatMonth } from "../../i18n/format";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
+import { PageHead } from "../../ui/templates";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { whyNotSign } from "./chain";
@@ -22,6 +24,7 @@ export function CheckPage() {
   const api = useRunFlow();
   const { v, say, data, state, act } = api;
   const toast = useToast();
+  const { t } = useLocale();
   const [reason, setReason] = useState("");
   const h = data.headline();
   const open = openIssues(data, state).filter((i) => !isBlocking(i)).length;
@@ -37,9 +40,15 @@ export function CheckPage() {
           ? say("why.seat") : say("why.notNext");
   return (
     <section aria-labelledby="check-title" className={s.step}>
-      <h1 id="check-title" className={s.stepTitle}>{say("check.title")}</h1>
-      <p className={s.stepSub}>{say("check.sub", { month:
-        formatMonth(h.runMonth, api.lang) })}</p>
+      <PageHead id="check-title" title={say("check.title")}
+        crumbs={[{ label: t("payrun.crumbRun"),
+          href: hrefOf("pay-run", "review") }]}
+        state={v.check === null ? { word: say("check.stWait"),
+          tone: "warning" } : v.check.verdict === "checked"
+          ? { word: say("check.stChecked"), tone: "success" }
+          : { word: say("check.stBack"), tone: "warning" }}
+        lede={say("check.sub", { month:
+          formatMonth(h.runMonth, api.lang) })} />
       <div className={s.approveGrid}>
         <ChainList label={say("chain.label")} rows={runRows(api)} />
         <div className={s.approveBox}>

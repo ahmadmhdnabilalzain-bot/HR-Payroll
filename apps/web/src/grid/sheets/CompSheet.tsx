@@ -25,38 +25,45 @@ const STEPS = "steps";
  */
 export function CompSheet(p: { rows: CompRow[]; poolSteps: Record<string,
   number>; stepFils: Fils; back: ReactNode; title: string }) {
-  const { lang } = useLocale();
+  const { lang, t: tr } = useLocale();
   const { state, dispatch } = useDemo();
   const mc = useMakerChecker();
   const hr = state.role === "hr";
   const open = (r: CompRow): boolean => hr && r.signedSteps === null &&
     r.noneReason === null;
   const cols: GridCol<CompRow>[] = [
-    { key: "name", label: "Person", min: 170, grow: 1.4,
+    { key: "name", label: tr("swMisc.compColPerson"), min: 170, grow: 1.4,
       text: (r) => r.name },
-    { key: "dept", label: "Department", text: (r) => r.departmentText },
-    { key: "rating", label: "Mid-year rating", text: (r) => r.ratingText },
-    { key: "basic", label: "Basic now", end: true, sensitive: true,
+    { key: "dept", label: tr("swMisc.compColDepartment"), text: (r) =>
+      r.departmentText },
+    { key: "rating", label: tr("swMisc.compColRating"), text: (r) =>
+      r.ratingText },
+    { key: "basic", label: tr("swMisc.compColBasic"), end: true, sensitive:
+      true,
       text: (r) => plainMoney(r.basic, lang) },
-    { key: "allowed", label: "Steps allowed", end: true,
-      text: (r) => r.noneReason !== null ? "None" : String(r.allowedSteps) },
-    { key: STEPS, label: "Steps proposed", end: true, editable: open,
+    { key: "allowed", label: tr("swMisc.compColAllowed"), end: true,
+      text: (r) => r.noneReason !== null ? tr("swMisc.compNone")
+        : String(r.allowedSteps) },
+    { key: STEPS, label: tr("swMisc.compColProposed"), end: true, editable:
+      open,
       text: (r) => r.signedSteps !== null ? String(r.signedSteps)
         : r.proposal === null ? "" : String(r.proposal.steps),
-      show: (r, t) => t !== "" ? t : r.noneReason ?? (open(r) ? "" : "None"),
+      show: (r, t) => t !== "" ? t : r.noneReason ?? (open(r) ? ""
+        : tr("swMisc.compNone")),
       check: (r, t) => {
         if (t.trim() === "") return null;
         const n = Number(t);
         if (!Number.isInteger(n) || n < 0) {
-          return { message: "Use a whole number of steps, from 0." };
+          return { message: tr("swMisc.compWholeNumber") };
         }
-        return n > r.allowedSteps ? { message: `The guideline allows ` +
-          `${r.name} up to ${r.allowedSteps} ${r.allowedSteps === 1
-            ? "step" : "steps"}.` } : null;
+        return n > r.allowedSteps ? { message: tr("swMisc.compGuideline",
+          { name: r.name, count: r.allowedSteps }) } : null;
       } },
-    { key: "status", label: "Status", text: (r) => r.signedSteps !== null
-      ? "Signed off" : r.proposal !== null ? "Proposed"
-        : r.noneReason !== null ? "No increase" : "Can propose" },
+    { key: "status", label: tr("swMisc.compColStatus"), text: (r) =>
+      r.signedSteps !== null
+      ? tr("swMisc.compSignedOff") : r.proposal !== null
+        ? tr("swMisc.compProposed") : r.noneReason !== null
+          ? tr("swMisc.compNoIncrease") : tr("swMisc.compCanPropose") },
   ];
 
   const stepsOf = (r: CompRow, edits: Map<string, number>): number =>
@@ -69,8 +76,8 @@ export function CompSheet(p: { rows: CompRow[]; poolSteps: Record<string,
         .reduce((n, r) => n + stepsOf(r, edits), 0);
       const name = p.rows.find((r) => r.departmentId === dept)
         ?.departmentText ?? dept;
-      return used > pool ? [`${name} has ${pool} ${pool === 1 ? "step"
-        : "steps"} in its pool; this asks for ${used}.`] : [];
+      return used > pool ? [tr("swMisc.compPoolOver",
+        { name, count: pool, used })] : [];
     });
   };
   const onSave = (changes: Change[]): SaveResult => {
@@ -89,11 +96,9 @@ export function CompSheet(p: { rows: CompRow[]; poolSteps: Record<string,
   };
   return (
     <SheetPage title={p.title}
-      lede="Type the steps to propose in the last editable column. Each
-        person is held to their guideline and each department to its
-        pool; the General manager signs the batch off."
+      lede={tr("swMisc.compLede")}
       back={p.back}>
-      <EditableGrid label="Compensation planning" rows={p.rows}
+      <EditableGrid label={tr("swMisc.compPlanning")} rows={p.rows}
         rowId={(r) => r.employeeId} rowName={(r) => r.name} cols={cols}
         masked={amountsHidden(state)} readOnly={state.readOnly}
         checkAll={checkAll} onSave={onSave} toolbar={<DensityButton />} />

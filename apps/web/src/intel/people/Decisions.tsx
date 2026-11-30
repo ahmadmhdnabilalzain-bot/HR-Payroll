@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import {
   aggregateDecisions,
   type Decision,
@@ -13,14 +15,18 @@ import { decisionsDoc } from "./docs";
 import { css as s, dayText, Mark, NotAvailable, Notice, Strip } from "./parts";
 import { useIntel, type Intel } from "./useIntel";
 
-const TYPE: Record<DecisionType, string> = { hire: "Hire",
-  promotion: "Promotion", budget: "Budget" };
-const RESULT: Record<DecisionResult, string> = { met: "Met",
-  partly: "Partly met", "not-met": "Not met" };
+const TYPE: Record<DecisionType, MessageKey> = {
+  hire: "swIntelPeople.decisionsTypeHire",
+  promotion: "swIntelPeople.decisionsTypePromotion",
+  budget: "swIntelPeople.decisionsTypeBudget" };
+const RESULT: Record<DecisionResult, MessageKey> = {
+  met: "swIntelPeople.decisionsResultMet",
+  partly: "swIntelPeople.decisionsResultPartly",
+  "not-met": "swIntelPeople.decisionsResultNotMet" };
 
 const ROLE_OF = (i: Intel): string => i.viewer.role === "gm"
   ? "General manager" : i.viewer.role === "hr" ? "HR manager"
-    : "Finance officer";
+    : "Finance officer"; // i18n-ok: stored role label of the record
 
 /**
  * `#/intel/decisions`: what a big decision was meant to achieve, written
@@ -30,47 +36,59 @@ const ROLE_OF = (i: Intel): string => i.viewer.role === "gm"
  */
 export function DecisionsPage() {
   const i = useIntel();
+  const { t } = useLocale();
   if (!i.is.settings.flags.decisions || !canDecisions(i.viewer)) {
     return <NotAvailable />;
   }
   const ds = i.is.decisions;
   const agg = aggregateDecisions(ds, i.today);
   const write = canRecordDecision(i.viewer);
+  const overdue = agg.reduce((n, a) => n + a.overdue, 0);
   return (
     <section className={s.page} aria-labelledby="dc-h">
-      <PageHead id="dc-h" title="Decision log"
-        lede={"What each big decision should achieve, checked after its " +
-          "review date. Learning by type of decision, not a score for " +
-          "anyone."}
-        back={{ label: "People", href: "#/s/people" }}
+      <PageHead id="dc-h" title={t("swIntelPeople.decisionsTitle")}
+        state={overdue > 0
+          ? { word: t("swW2A.decisionsStateOverdue", { n: overdue }),
+            tone: "warning" }
+          : { word: t("swW2A.stateUpToDate"), tone: "success" }}
+        lede={t("swIntelPeople.decisionsLede")}
+        back={{ label: t("swIntelPeople.decisionsBackPeople"),
+          href: "#/s/people" }}
         actions={<DownloadDoc doc={() => decisionsDoc(ds, agg, i.today)}
           filename="decision-log" />} />
-      <Strip items={[["Decisions", ds.length],
-        ["Reviewed", ds.filter((d) => d.result !== null).length],
-        ["Review overdue", agg.reduce((n, a) => n + a.overdue, 0)]]} />
+      <Strip items={[[t("swIntelPeople.decisionsStatDecisions"), ds.length],
+        [t("swIntelPeople.decisionsStatReviewed"),
+          ds.filter((d) => d.result !== null).length],
+        [t("swIntelPeople.decisionsOverdue"), overdue]]} />
       <div className={s.section}>
-        <h2 className={s.h2}>Learning by type</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.decisionsLearnHead")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">By decision type</caption>
-            <thead><tr><th scope="col">Type</th><th scope="col">Decisions
-            </th><th scope="col">Reviewed</th><th scope="col">Met</th>
-            <th scope="col">Partly met</th><th scope="col">Not met</th>
-            <th scope="col">Overdue</th></tr></thead>
+            <caption className="visually-hidden">
+              {t("swIntelPeople.decisionsCaption")}</caption>
+            <thead><tr>
+              <th scope="col">{t("swIntelPeople.decisionsColType")}</th>
+              <th scope="col">{t("swIntelPeople.decisionsStatDecisions")}
+              </th>
+              <th scope="col">{t("swIntelPeople.decisionsStatReviewed")}</th>
+              <th scope="col">{t("swIntelPeople.decisionsResultMet")}</th>
+              <th scope="col">{t("swIntelPeople.decisionsResultPartly")}</th>
+              <th scope="col">{t("swIntelPeople.decisionsResultNotMet")}</th>
+              <th scope="col">{t("swIntelPeople.decisionsColOverdue")}</th>
+            </tr></thead>
             <tbody>
               {agg.map((a) => (
-                <tr key={a.type}><td>{TYPE[a.type]}</td><td>{a.total}</td>
+                <tr key={a.type}><td>{t(TYPE[a.type])}</td><td>{a.total}</td>
                   <td>{a.reviewed}</td><td>{a.met}</td><td>{a.partly}</td>
                   <td>{a.notMet}</td><td>{a.overdue}</td></tr>))}
             </tbody>
           </table>
         </div>
-        <Notice title="Not a ranking">This table has no names and no
-          scores. A small number of decisions says little; read the
-          sentences below it.</Notice>
+        <Notice title={t("swIntelPeople.decisionsNoRankTitle")}>
+          {t("swIntelPeople.decisionsNoRankBody")}</Notice>
       </div>
       <div className={s.section}>
-        <h2 className={s.h2}>Decisions</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.decisionsStatDecisions")}</h2>
         <ul className={s.list}>
           {ds.map((d) => <Row key={d.id} i={i} d={d} write={write} />)}
         </ul>
@@ -82,6 +100,7 @@ export function DecisionsPage() {
 
 function Row(p: { i: Intel; d: Decision; write: boolean }) {
   const { i, d } = p;
+  const { t } = useLocale();
   const [result, setResult] = useState<DecisionResult>("met");
   const [learned, setLearned] = useState("");
   const late = d.result === null && i.today > d.reviewOn;
@@ -90,12 +109,15 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{d.title}</h3>
         <Mark state={d.result !== null ? "done" : late ? "warn" : "open"}>
-          {d.result !== null ? RESULT[d.result] : late ? "Review overdue"
-            : "Not yet due"}</Mark>
+          {d.result !== null ? t(RESULT[d.result]) : late
+            ? t("swIntelPeople.decisionsOverdue")
+            : t("swIntelPeople.decisionsNotDue")}</Mark>
       </div>
-      <p className={s.muted}>{TYPE[d.type]}. Expected: {d.expected}
-        {" "}Measure: {d.measure}. Review on {dayText(d.reviewOn)}.</p>
-      {d.result !== null && <p className={s.body}>Learned: {d.learned}</p>}
+      <p className={s.muted}>{t("swIntelPeople.decisionsRowMeta", {
+        type: t(TYPE[d.type]), expected: d.expected, measure: d.measure,
+        date: dayText(d.reviewOn) })}</p>
+      {d.result !== null && <p className={s.body}>
+        {t("swIntelPeople.decisionsLearned", { text: d.learned })}</p>}
       {d.result === null && p.write && i.today >= d.reviewOn && (
         <form className={s.form} onSubmit={(e) => {
           e.preventDefault();
@@ -105,29 +127,30 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
             "A decision was reviewed against what was expected.");
           setLearned("");
         }}>
-          <label className={s.field}>Result
+          <label className={s.field}>{t("swIntelPeople.decisionsResult")}
             <select className={s.input} value={result}
               onChange={(e) => setResult(e.target.value as DecisionResult)}>
               {(Object.keys(RESULT) as DecisionResult[]).map((r) => (
-                <option key={r} value={r}>{RESULT[r]}</option>))}
+                <option key={r} value={r}>{t(RESULT[r])}</option>))}
             </select></label>
-          <label className={s.field}>What was learned
+          <label className={s.field}>{t("swIntelPeople.decisionsWhatLearned")}
             <textarea className={`${s.input} ${s.area}`} value={learned}
               onChange={(e) => setLearned(e.target.value)} /></label>
           <div className={s.row}>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
-              Record the review</button>
+              {t("swIntelPeople.decisionsRecordReview")}</button>
           </div>
         </form>)}
       {d.result === null && i.today < d.reviewOn && p.write && (
-        <p className={s.muted}>It can be reviewed from {dayText(d.reviewOn)}.
-        </p>)}
+        <p className={s.muted}>{t("swIntelPeople.decisionsReviewFrom",
+          { date: dayText(d.reviewOn) })}</p>)}
     </li>
   );
 }
 
 function Add(p: { i: Intel }) {
   const { i } = p;
+  const { t } = useLocale();
   const [type, setType] = useState<DecisionType>("hire");
   const [title, setTitle] = useState("");
   const [expected, setExpected] = useState("");
@@ -149,29 +172,29 @@ function Add(p: { i: Intel }) {
         "A decision was recorded with its expected outcome.");
       setTitle(""); setExpected(""); setMeasure(""); setReview("");
     }}>
-      <h2 className={s.cardTitle}>Record a decision</h2>
+      <h2 className={s.cardTitle}>{t("swIntelPeople.decisionsRecord")}</h2>
       <div className={s.form}>
-        <label className={s.field}>Type
+        <label className={s.field}>{t("swIntelPeople.decisionsColType")}
           <select className={s.input} value={type}
             onChange={(e) => setType(e.target.value as DecisionType)}>
-            {(Object.keys(TYPE) as DecisionType[]).map((t) => (
-              <option key={t} value={t}>{TYPE[t]}</option>))}
+            {(Object.keys(TYPE) as DecisionType[]).map((k) => (
+              <option key={k} value={k}>{t(TYPE[k])}</option>))}
           </select></label>
-        <label className={s.field}>The decision
+        <label className={s.field}>{t("swIntelPeople.decisionsFieldTitle")}
           <input className={s.input} value={title}
             onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className={s.field}>What should it achieve
+        <label className={s.field}>{t("swIntelPeople.decisionsFieldExpected")}
           <input className={s.input} value={expected}
             onChange={(e) => setExpected(e.target.value)} /></label>
-        <label className={s.field}>How it will be measured
+        <label className={s.field}>{t("swIntelPeople.decisionsFieldMeasure")}
           <input className={s.input} value={measure}
             onChange={(e) => setMeasure(e.target.value)} /></label>
-        <label className={s.field}>Review on
+        <label className={s.field}>{t("swIntelPeople.decisionsFieldReview")}
           <input className={s.input} type="date" value={review}
             onChange={(e) => setReview(e.target.value)} /></label>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={!ok}>Record it</button>
+            disabled={!ok}>{t("swIntelPeople.decisionsRecordIt")}</button>
         </div>
       </div>
     </form>

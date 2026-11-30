@@ -6,6 +6,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { TONE } from "./CasePage";
 import { rungWord, ruleWord } from "./letter";
+import { groundKey } from "./SickRaise";
+import { sickT } from "./sickWords";
 import { STATUS_KEY, visibleCases } from "./model";
 import s from "./warnings.module.css";
 
@@ -19,7 +21,8 @@ export function PersonWarnings(p: { employeeId: string }) {
   const me = personFor(data, state.role);
   const hrView = state.role === "hr" || state.role === "gm";
   const back = hrView ? { label: t("warnings.title"),
-    href: hrefOf("warnings") } : undefined;
+    href: hrefOf("warnings") }
+    : { label: t("home.crumbHome"), href: "#/" };
   const may = person !== null && state.role !== "it" &&
     (hrView || me === p.employeeId);
   if (!may) {
@@ -48,7 +51,10 @@ export function PersonWarnings(p: { employeeId: string }) {
             <li key={k.id} className={s.line}>
               <a href={hrefOf("warnings", k.id)}>{k.reference}</a>
               <span className={s.lineEnd}>
-                {`${rungWord(k.rung, lang)} · ${ruleWord(k.ruleId, lang)} · ${
+                {`${k.sick === undefined
+                  ? `${rungWord(k.rung, lang)} · ${ruleWord(k.ruleId, lang)}`
+                  : sickT(lang)("listLine", { ground: sickT(lang)(
+                    groundKey(k.sick.ground)) })} · ${
                   formatDate(k.bookedOn, lang)}`}</span>
               <StatusPill tone={TONE[k.status]}>
                 {t(STATUS_KEY[k.status])}</StatusPill>

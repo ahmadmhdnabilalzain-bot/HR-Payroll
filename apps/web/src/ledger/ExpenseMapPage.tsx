@@ -97,7 +97,11 @@ export function ExpenseMapPage() {
   const fb = entry("?");
   return (
     <Page>
-      <PageHead title={say("em.title")} lede={say("em.lede")} />
+      <PageHead title={say("em.title")} lede={say("em.lede")}
+        state={asks.length > 0
+          ? { word: say("state.waiting", { n: asks.length }),
+            tone: "warning" }
+          : { word: say("state.upToDate"), tone: "success" }} />
       <section className={s.card} aria-label={say("em.title")}>
         <p className={s.note}>{say("em.vatNote")}</p>
         <table className={s.table}>

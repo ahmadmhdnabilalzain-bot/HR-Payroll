@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
 import { canSettings } from "./access";
@@ -16,22 +17,24 @@ import { useIntel } from "./useIntel";
  */
 export function Settings() {
   const i = useIntel();
+  const { t } = useLocale();
   if (!canSettings(i.viewer)) return <NotAvailable />;
   const st = i.is.settings;
   return (
     <section className={s.page} aria-labelledby="is-h">
-      <PageHead id="is-h" title="People and culture modules"
-        lede={"Each module is switched on or off for this company. Where a " +
-          "module carries a legal risk it is off by default for a real " +
-          "company, with the risk beside the switch."}
-        back={{ label: "Setup", href: "#/setup" }} />
-      <Notice strong title="Your decision">The company decides its own
-        legal settings and stays the controller of its data. Nothing here
-        says the product, or your use of it, is lawful.</Notice>
+      <PageHead id="is-h" title={t("swIntelPeople.settingsTitle")}
+        state={{ word: t("swW2A.settingsStateOn", { n: MODULES.filter(
+          (m) => st.flags[m.id]).length, total: MODULES.length }) }}
+        lede={t("swIntelPeople.settingsLede")}
+        back={{ label: t("swIntelPeople.settingsBackSetup"),
+          href: "#/setup" }} />
+      <Notice strong title={t("swIntelPeople.settingsDecisionTitle")}>
+        {t("swIntelPeople.settingsDecisionBody")}</Notice>
       <div className={s.card}>
         <div className={s.cardHead}>
-          <h2 className={s.cardTitle}>Defaults of a company type</h2>
-          <span className={s.muted}>Now: {PROFILE_WORD[st.profile]}</span>
+          <h2 className={s.cardTitle}>{t("swIntelPeople.settingsDefaults")}</h2>
+          <span className={s.muted}>{t("swIntelPeople.settingsNow",
+            { word: PROFILE_WORD[st.profile] })}</span>
         </div>
         <div className={s.row}>
           {PROFILES.map((p: Profile) => (
@@ -45,8 +48,9 @@ export function Settings() {
               }}>{PROFILE_WORD[p]}</button>))}
         </div>
       </div>
-      {i.is.note !== null && <Notice strong title="Not switched on"
-        label="Refusal">{i.is.note}</Notice>}
+      {i.is.note !== null && <Notice strong
+        title={t("swIntelPeople.settingsNotOn")}
+        label={t("swIntelPeople.settingsRefusal")}>{i.is.note}</Notice>}
       <ul className={s.list}>
         {MODULES.map((m) => {
           const on = st.flags[m.id];
@@ -56,14 +60,16 @@ export function Settings() {
                 <h3 className={s.cardTitle}>{m.title}</h3>
                 <label className={s.check}>
                   <input type="checkbox" checked={on}
-                    aria-label={`${m.title}: ${on ? "on" : "off"}`}
+                    aria-label={t(on ? "swIntelPeople.settingsAriaOn"
+                      : "swIntelPeople.settingsAriaOff", { title: m.title })}
                     onChange={() => {
                       i.do({ type: "flag", id: m.id, on: !on });
                       i.audit("setup.intel-module", m.title,
                         `The module "${m.title}" was switched ` +
                         `${on ? "off" : "on"}.`);
                     }} />
-                  {on ? "On" : "Off"}
+                  {on ? t("swIntelPeople.settingsOn")
+                    : t("swIntelPeople.settingsOff")}
                 </label>
               </div>
               <p className={s.body}>{m.job}</p>
@@ -78,54 +84,53 @@ export function Settings() {
 
 function Fields(p: { st: IntelSettings }) {
   const i = useIntel();
+  const { t } = useLocale();
   const { st } = p;
   const [ref, setRef] = useState(st.securityReviewRef);
   const [imp, setImp] = useState(st.impactRef);
   const [esg, setEsg] = useState(st.esgSourcesRef);
   return (
     <div className={s.card}>
-      <h2 className={s.cardTitle}>Settings these modules add</h2>
+      <h2 className={s.cardTitle}>{t("swIntelPeople.settingsAddHead")}</h2>
       <div className={s.form}>
-        <label className={s.field}>Smallest group any result may show
-          (never under 5)
+        <label className={s.field}>{t("swIntelPeople.settingsMinGroup")}
           <input className={s.input} type="number" min={5}
             value={st.minGroup} onChange={(e) => i.do({ type: "setting",
               patch: { minGroup: Math.max(5, Number(e.target.value)) } })} />
         </label>
-        <label className={s.field}>Knowledge kept for (months)
+        <label className={s.field}>{t("swIntelPeople.settingsKnowMonths")}
           <input className={s.input} type="number" min={0}
             value={st.retentionMonths} onChange={(e) => i.do({
               type: "setting", patch: { retentionMonths:
                 Math.max(0, Number(e.target.value)) } })} />
         </label>
-        <label className={s.field}>Independent reviewer for concerns
+        <label className={s.field}>{t("swIntelPeople.settingsReviewer")}
           <select className={s.input} value={st.reviewerGrant}
             onChange={(e) => i.do({ type: "setting", patch: {
               reviewerGrant: e.target.value as IntelSettings[
                 "reviewerGrant"] } })}>
-            <option value="compliance_officer">Compliance officer</option>
-            <option value="auditor_readonly">Auditor</option>
+            <option value="compliance_officer">
+              {t("swIntelPeople.settingsComplianceOfficer")}</option>
+            <option value="auditor_readonly">
+              {t("swIntelPeople.settingsAuditor")}</option>
           </select></label>
-        <label className={s.field}>Security review reference (concerns
-          channel)
+        <label className={s.field}>{t("swIntelPeople.settingsSecurityRef")}
           <input className={s.input} value={ref}
             onChange={(e) => setRef(e.target.value)}
             onBlur={() => i.do({ type: "setting",
               patch: { securityReviewRef: ref } })} /></label>
-        <label className={s.field}>Impact assessment reference (retention
-          indicators)
+        <label className={s.field}>{t("swIntelPeople.settingsImpactRef")}
           <input className={s.input} value={imp}
             onChange={(e) => setImp(e.target.value)}
             onBlur={() => i.do({ type: "setting",
               patch: { impactRef: imp } })} /></label>
         {st.profile !== "demo" && (
-          <label className={s.field}>Emission and distance sources (ESG
-            report)
+          <label className={s.field}>{t("swIntelPeople.settingsEsgRef")}
             <input className={s.input} value={esg}
               onChange={(e) => setEsg(e.target.value)}
               onBlur={() => i.do({ type: "setting",
                 patch: { esgSourcesRef: esg } })} /></label>)}
-        <label className={s.field}>Data room link lifetime (hours)
+        <label className={s.field}>{t("swIntelPeople.settingsLinkHours")}
           <input className={s.input} type="number" min={1}
             value={st.linkHours} onChange={(e) => i.do({ type: "setting",
               patch: { linkHours: Math.max(1, Number(e.target.value)) } })} />

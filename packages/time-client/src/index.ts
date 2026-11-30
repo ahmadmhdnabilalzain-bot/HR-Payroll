@@ -11,3 +11,4 @@ export * from "./hourly-sampler";
 export * from "./activity-meter";
 export * from "./categories";
 export * from "./desktop-agent";
+export * from "./agent";

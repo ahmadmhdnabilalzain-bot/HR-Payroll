@@ -4,11 +4,13 @@ import { addDays } from "@payroll/engine";
 import { useDemo } from "../../demo/state";
 import { Viewer } from "../../docs/Viewer";
 import { formatMoney } from "../../i18n/format";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { Money } from "../../ui/Money";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canRoom, canRoomWrite } from "./access";
 import { roomLogDoc } from "./docs";
 import { css as s, dayText, demoMs, ihref, Mark, NotAvailable, Notice,
@@ -30,11 +32,12 @@ const token = (): string => {
     .join("")}`;
 };
 
-const OPTIONS: readonly { id: string; label: string; hours: number }[] = [
-  { id: "std", label: "The company's usual lifetime", hours: 0 },
-  { id: "24", label: "24 hours", hours: 24 },
-  { id: "1", label: "1 hour", hours: 1 },
-  { id: "now", label: "Demo: expires at once", hours: -1 }];
+const OPTIONS: readonly { id: string; label: MessageKey;
+  hours: number }[] = [
+  { id: "std", label: "swIntelPeople.roomLifeStd", hours: 0 },
+  { id: "24", label: "swIntelPeople.roomLife24", hours: 24 },
+  { id: "1", label: "swIntelPeople.roomLife1", hours: 1 },
+  { id: "now", label: "swIntelPeople.roomLifeNow", hours: -1 }];
 
 /** The lines of a document that the product worked out itself. */
 function figuresOf(i: Intel, d: RoomDoc, hide: boolean): string[] {
@@ -56,6 +59,7 @@ function figuresOf(i: Intel, d: RoomDoc, hide: boolean): string[] {
 /** `#/intel/room`: documents, links, the log. */
 export function RoomPage() {
   const i = useIntel();
+  const { t } = useLocale();
   const log = i.is.roomLog;
   if (!i.is.settings.flags.dataroom || !canRoom(i.viewer)) {
     return <NotAvailable />;
@@ -66,31 +70,37 @@ export function RoomPage() {
     link: r.linkLabel, outcome: r.outcome }));
   return (
     <section className={s.page} aria-labelledby="rm-h">
-      <PageHead id="rm-h" title="Data room"
-        lede={"Documents for an investor, an auditor or the board, shared " +
-          "by a link that expires. Every open is logged and every page " +
-          "says who it was shared with."}
-        back={{ label: "Reports", href: "#/s/reports" }} />
-      <Strip items={[["Documents", i.is.roomDocs.length],
-        ["Links in use", i.is.roomLinks.filter((l) => !l.revoked &&
-          l.expiresAt > demoMs(i.today)).length],
-        ["Opens logged", log.length]]} />
+      <PageHead id="rm-h" title={t("swIntelPeople.roomTitle")}
+        state={{ word: t("swW2A.roomStateLinks", { n: i.is.roomLinks.filter(
+          (l) => !l.revoked && l.expiresAt > demoMs(i.today)).length }) }}
+        lede={t("swIntelPeople.roomLede")}
+        back={{ label: t("swIntelPeople.esgBackReports"),
+          href: "#/s/reports" }} />
+      <Strip items={[[t("swIntelPeople.roomDocuments"), i.is.roomDocs.length],
+        [t("swIntelPeople.roomStatLinks"), i.is.roomLinks.filter((l) =>
+          !l.revoked && l.expiresAt > demoMs(i.today)).length],
+        [t("swIntelPeople.roomStatOpens"), log.length]]} />
       <Docs i={i} write={write} />
       <Links i={i} write={write} />
       <DemoClock i={i} />
       <div className={s.section}>
         <div className={s.cardHead}>
-          <h2 className={s.h2}>Who opened what</h2>
+          <h2 className={s.h2}>{t("swIntelPeople.roomWhoHead")}</h2>
           <DownloadDoc doc={() => roomLogDoc(rows, i.today)}
             filename="data-room-access-log" />
         </div>
-        {rows.length === 0 ? <p className={s.muted}>Nothing opened yet.</p> : (
+        {rows.length === 0 ? <Empty compact
+          title={t("swW2A.roomEmptyOpened")} /> : (
           <div className={s.tableWrap}>
             <table className={s.table}>
-              <caption className="visually-hidden">Access log</caption>
-              <thead><tr><th scope="col">When</th>
-                <th scope="col">Document</th><th scope="col">Link</th>
-                <th scope="col">Outcome</th></tr></thead>
+              <caption className="visually-hidden">
+                {t("swIntelPeople.roomLogCaption")}</caption>
+              <thead><tr>
+                <th scope="col">{t("swIntelPeople.roomColWhen")}</th>
+                <th scope="col">{t("swIntelPeople.roomColDocument")}</th>
+                <th scope="col">{t("swIntelPeople.roomColLink")}</th>
+                <th scope="col">{t("swIntelPeople.roomColOutcome")}</th>
+              </tr></thead>
               <tbody>
                 {rows.map((r, n) => (
                   <tr key={n}><td>{r.at}</td><td>{r.doc}</td>
@@ -105,19 +115,19 @@ export function RoomPage() {
 
 function Docs(p: { i: Intel; write: boolean }) {
   const { i } = p;
+  const { t } = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const hide = amountsHidden(i.s);
   const g = gratuityLiability();
   const doc = i.is.roomDocs.find((d) => d.id === open);
   return (
     <div className={s.section}>
-      <h2 className={s.h2}>Documents</h2>
-      <p className={s.muted}>Entered by finance or HR as records. The
-        product computes no grant or vesting figure. The end-of-service
-        liability below is the payroll engine's own.</p>
+      <h2 className={s.h2}>{t("swIntelPeople.roomDocuments")}</h2>
+      <p className={s.muted}>{t("swIntelPeople.roomDocsLede")}</p>
       <div className={s.card}>
         <div className={s.row}>
-          <span>End-of-service liability, as at {dayText(g.asOf)}</span>
+          <span>{t("swIntelPeople.roomEosLiability",
+            { date: dayText(g.asOf) })}</span>
           <Money value={g.total} size="md" />
         </div>
         <p className={s.muted}>{g.basis}</p>
@@ -139,7 +149,7 @@ function Docs(p: { i: Intel; write: boolean }) {
                       i.audit("reports.room-opened", "Data room",
                         "A data room document was opened.");
                       setOpen(d.id);
-                    }}>Open</button>
+                    }}>{t("swIntelPeople.roomOpen")}</button>
                 </div>
               </li>))}
           </ul>
@@ -149,7 +159,8 @@ function Docs(p: { i: Intel; write: boolean }) {
           <div className={s.cardHead}>
             <h3 className={s.cardTitle}>{doc.title}</h3>
             <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => setOpen(null)}>Close</button>
+              onClick={() => setOpen(null)}>
+              {t("swIntelPeople.roomClose")}</button>
           </div>
           <Viewer title={doc.title} startPage={0} pages={roomPages({
             title: doc.title, section: doc.section,
@@ -165,6 +176,7 @@ function Docs(p: { i: Intel; write: boolean }) {
 
 function Enter(p: { i: Intel }) {
   const { i } = p;
+  const { t } = useLocale();
   const [sec, setSec] = useState(ROOM_SECTIONS[0] ?? "");
   const [title, setTitle] = useState("");
   const [file, setFile] = useState("");
@@ -179,31 +191,33 @@ function Enter(p: { i: Intel }) {
       title: title.trim(), enteredBy: i.viewer.role === "hr" ? "HR manager"
         : i.viewer.role === "gm" ? "General manager" : "Finance officer",
       enteredOn: i.today, fileName: file.trim(), pages: 1,
-      summary: note.trim() === "" ? ["Entered as a record."] : [note.trim()],
+      // i18n-ok: stored text of the record
+      summary: note.trim() === "" ? ["Entered as a record."]
+        : [note.trim()],
       live: false } });
       i.audit("reports.room-doc-added", "Data room",
         "A document was added to the data room.");
       setTitle(""); setFile(""); setNote("");
     }}>
-      <h3 className={s.cardTitle}>Enter a document</h3>
+      <h3 className={s.cardTitle}>{t("swIntelPeople.roomEnterHead")}</h3>
       <div className={s.form}>
-        <label className={s.field}>Section
+        <label className={s.field}>{t("swIntelPeople.roomFieldSection")}
           <select className={s.input} value={sec}
             onChange={(e) => setSec(e.target.value)}>
             {ROOM_SECTIONS.map((x) => <option key={x}>{x}</option>)}
           </select></label>
-        <label className={s.field}>Title
+        <label className={s.field}>{t("swIntelPeople.roomFieldTitle")}
           <input className={s.input} value={title}
             onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className={s.field}>File name
+        <label className={s.field}>{t("swIntelPeople.roomFieldFile")}
           <input className={s.input} value={file}
             onChange={(e) => setFile(e.target.value)} /></label>
-        <label className={s.field}>A line about it
+        <label className={s.field}>{t("swIntelPeople.roomFieldNote")}
           <input className={s.input} value={note}
             onChange={(e) => setNote(e.target.value)} /></label>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.secondary}`}
-            disabled={!ok}>Add to the room</button>
+            disabled={!ok}>{t("swIntelPeople.roomAdd")}</button>
         </div>
       </div>
     </form>
@@ -212,6 +226,7 @@ function Enter(p: { i: Intel }) {
 
 function Links(p: { i: Intel; write: boolean }) {
   const { i } = p;
+  const { t } = useLocale();
   const [label, setLabel] = useState("");
   const [ids, setIds] = useState<string[]>([]);
   const [life, setLife] = useState("std");
@@ -231,19 +246,19 @@ function Links(p: { i: Intel; write: boolean }) {
   };
   return (
     <div className={s.section}>
-      <h2 className={s.h2}>Links</h2>
+      <h2 className={s.h2}>{t("swIntelPeople.roomLinksHead")}</h2>
       {p.write && (
         <form className={s.card} onSubmit={(e) => {
           e.preventDefault();
           if (ok) make();
         }}>
-          <h3 className={s.cardTitle}>Make a link</h3>
+          <h3 className={s.cardTitle}>{t("swIntelPeople.roomMakeHead")}</h3>
           <div className={s.form}>
-            <label className={s.field}>Who it is for
+            <label className={s.field}>{t("swIntelPeople.roomFieldFor")}
               <input className={s.input} value={label}
                 onChange={(e) => setLabel(e.target.value)} /></label>
             <fieldset className={s.field}>
-              <legend>Documents</legend>
+              <legend>{t("swIntelPeople.roomDocuments")}</legend>
               {i.is.roomDocs.map((d) => (
                 <label key={d.id} className={s.check}>
                   <input type="checkbox" checked={ids.includes(d.id)}
@@ -251,21 +266,22 @@ function Links(p: { i: Intel; write: boolean }) {
                       ? [...ids, d.id] : ids.filter((x) => x !== d.id))} />
                   <span>{d.title}</span></label>))}
             </fieldset>
-            <label className={s.field}>Lasts
+            <label className={s.field}>{t("swIntelPeople.roomFieldLasts")}
               <select className={s.input} value={life}
                 onChange={(e) => setLife(e.target.value)}>
                 {OPTIONS.map((o) => <option key={o.id} value={o.id}>
-                  {o.id === "std" ? `${o.label} (${
-                    i.is.settings.linkHours} hours)` : o.label}</option>)}
+                  {o.id === "std" ? t("swIntelPeople.roomLifeWithHours",
+                    { label: t(o.label), hours: i.is.settings.linkHours })
+                    : t(o.label)}</option>)}
               </select></label>
             <div className={s.row}>
               <button type="submit" className={`${b.btn} ${b.primary}`}
-                disabled={!ok}>Make the link</button>
+                disabled={!ok}>{t("swIntelPeople.roomMakeBtn")}</button>
             </div>
           </div>
         </form>)}
-      {i.is.roomLinks.length === 0 ? <p className={s.muted}>No links
-        yet.</p> : (
+      {i.is.roomLinks.length === 0 ? <Empty compact
+        title={t("swW2A.roomEmptyLinks")} /> : (
         <ul className={s.list}>
           {i.is.roomLinks.map((l) => {
             const out = openOutcome(l, l.docIds[0] ?? "", now);
@@ -276,22 +292,23 @@ function Links(p: { i: Intel; write: boolean }) {
                 <div className={s.row}>
                   <strong>{l.label}</strong>
                   <Mark state={out === "ok" ? "open" : "off"}>
-                    {out === "ok" ? "Active" : out === "revoked" ? "Revoked"
-                      : "Expired"}</Mark>
-                  <span className={s.muted}>until {when(l.expiresAt)},
-                    {" "}{l.docIds.length} documents, opened {opens} times
-                  </span>
+                    {out === "ok" ? t("swIntelPeople.roomActive")
+                      : out === "revoked" ? t("swIntelPeople.roomRevoked")
+                        : t("swIntelPeople.roomExpired")}</Mark>
+                  <span className={s.muted}>{t("swIntelPeople.roomLinkMeta",
+                    { when: when(l.expiresAt), docs: l.docIds.length,
+                      opens })}</span>
                 </div>
                 <div className={s.row}>
                   <a className={s.link} href={ihref("share", l.token)}>
-                    Open as the link holder (demo)</a>
+                    {t("swIntelPeople.roomOpenAsHolder")}</a>
                   {p.write && out === "ok" && (
                     <button type="button" className={`${b.btn} ${b.secondary}`}
                       onClick={() => {
                         i.do({ type: "room-revoke", id: l.id });
                         i.audit("reports.room-link-revoked", "Data room",
                           "A data room link was revoked.");
-                      }}>Revoke</button>)}
+                      }}>{t("swIntelPeople.roomRevoke")}</button>)}
                 </div>
               </li>);
           })}
@@ -306,24 +323,25 @@ function Links(p: { i: Intel; write: boolean }) {
  * says so and shows nothing. Every document opened is logged.
  */
 export function SharePage(p: { token: string }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const is = useStore(intelStore);
   const [open, setOpen] = useState<string | null>(null);
   const link = is.roomLinks.find((l) => l.token === p.token);
   const frame = (c: ReactNode) => (
     <OutsideFrame company={data.companyName.en}
-      sub="Documents shared with you">{c}</OutsideFrame>);
+      sub={t("swIntelPeople.roomSharedSub")}>{c}</OutsideFrame>);
   const today = is.demoDay ?? data.people.asOf;
   const now = demoMs(today);
   if (!is.settings.flags.dataroom || link === undefined) {
-    return frame(<Notice strong title="Not available">This link is not
-      valid.</Notice>);
+    return frame(<Notice strong title={t("swIntelPeople.naTitle")}>
+      {t("swIntelPeople.roomLinkInvalid")}</Notice>);
   }
   const state1 = openOutcome(link, link.docIds[0] ?? "", now);
   if (state1 === "revoked" || state1 === "expired") {
     return frame(<Notice strong title={state1 === "revoked"
-      ? "This link has been withdrawn" : "This link has expired"}>
-      Ask the company for a new one.</Notice>);
+      ? t("swIntelPeople.roomWithdrawn") : t("swIntelPeople.roomExpiredTitle")}>
+      {t("swIntelPeople.roomAskNew")}</Notice>);
   }
   const hide = amountsHidden(state);
   const doc = is.roomDocs.find((d) => d.id === open);
@@ -345,8 +363,8 @@ export function SharePage(p: { token: string }) {
   };
   return frame(
     <div className={s.section}>
-      <p className={s.body}>Shared with {link.label}. Confidential. The link
-        works until {when(link.expiresAt)}.</p>
+      <p className={s.body}>{t("swIntelPeople.roomSharedWith",
+        { label: link.label, when: when(link.expiresAt) })}</p>
       <ul className={s.list}>
         {link.docIds.map((id) => {
           const d = is.roomDocs.find((x) => x.id === id);
@@ -360,7 +378,7 @@ export function SharePage(p: { token: string }) {
                     act({ type: "room-open", token: p.token, docId: d.id,
                       now });
                     setOpen(out === "ok" ? d.id : null);
-                  }}>Open</button>
+                  }}>{t("swIntelPeople.roomOpen")}</button>
               </div>
             </li>);
         })}
@@ -377,17 +395,19 @@ export function SharePage(p: { token: string }) {
  * expiry is shown by moving the demo's day on. */
 function DemoClock(p: { i: Intel }) {
   const { i } = p;
+  const { t } = useLocale();
   return (
     <div className={s.row}>
-      <span className={s.muted}>Demo day: {dayText(i.today)}.</span>
+      <span className={s.muted}>{t("swIntelPeople.roomDemoDay",
+        { date: dayText(i.today) })}</span>
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => i.do({ type: "demo-day",
-          day: addDays(i.today, 3) })}>Demo: move the day on by 3 days
-      </button>
+          day: addDays(i.today, 3) })}>
+        {t("swIntelPeople.roomDemoMove")}</button>
       {i.is.demoDay !== null && <button type="button"
         className={`${b.btn} ${b.secondary}`}
         onClick={() => i.do({ type: "demo-day", day: null })}>
-        Demo: back to the real day</button>}
+        {t("swIntelPeople.demoBack")}</button>}
     </div>
   );
 }

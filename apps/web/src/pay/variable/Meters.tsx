@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import type { VariableSource } from "./source";
 import v from "./variable.module.css";
 
@@ -18,29 +19,32 @@ const css = (o: Record<string, string | number>): CSSProperties =>
  */
 export function AttainmentMeter(p: { tiers: readonly Tier[];
   attainmentBps: bigint; figure: ReactNode; attainmentText: string }) {
+  const { t } = useLocale();
   const at = Number(p.attainmentBps) / 100;
   const top = Math.max(SCALE_MIN, Math.ceil((at + 5) / 10) * 10);
-  const hit = p.tiers.find((t) => p.attainmentBps >= t.fromBps &&
-    (t.toBps === null || p.attainmentBps < t.toBps));
-  const edge = (t: Tier): number => t.toBps === null ? top
-    : Number(t.toBps) / 100;
-  const ticks = p.tiers.filter((t) => t.fromBps > 0n)
-    .map((t) => Number(t.fromBps) / 100);
-  const said = `Attainment ${p.attainmentText} of target` + (hit === undefined
-    ? "" : `, in the band ${hit.label}, paying ${hit.rateText}`);
+  const hit = p.tiers.find((x) => p.attainmentBps >= x.fromBps &&
+    (x.toBps === null || p.attainmentBps < x.toBps));
+  const edge = (x: Tier): number => x.toBps === null ? top
+    : Number(x.toBps) / 100;
+  const ticks = p.tiers.filter((x) => x.fromBps > 0n)
+    .map((x) => Number(x.fromBps) / 100);
+  const said = hit === undefined
+    ? t("swPay.metSaid", { att: p.attainmentText })
+    : t("swPay.metSaidBand", { att: p.attainmentText, label: hit.label,
+      rate: hit.rateText });
   return (
-    <section className={v.meter} aria-label="Attainment against the tiers">
+    <section className={v.meter} aria-label={t("swPay.metAttain")}>
       <div className={v.meterHead}>
-        <span>Attainment against the tiers</span>
+        <span>{t("swPay.metAttain")}</span>
         <span className={v.meterValue}>{p.figure}</span>
       </div>
       <div className={v.track} role="img" aria-label={said}>
-        {p.tiers.map((t) => {
-          const from = Number(t.fromBps) / 100;
-          const span = edge(t) - from;
+        {p.tiers.map((x) => {
+          const from = Number(x.fromBps) / 100;
+          const span = edge(x) - from;
           const f = Math.min(1, Math.max(0, (at - from) / span));
           return (
-            <span key={t.id} className={v.seg}
+            <span key={x.id} className={v.seg}
               style={css({ "--span": span, "--f": f })}>
               <span className={v.fill} />
             </span>
@@ -58,8 +62,8 @@ export function AttainmentMeter(p: { tiers: readonly Tier[];
         ))}
       </div>
       <p className={v.meterNote}>
-        {hit === undefined ? "" : `${hit.label} pays ${hit.rateText} on ` +
-          "the sales in it."}</p>
+        {hit === undefined ? "" : t("swPay.metNote",
+          { label: hit.label, rate: hit.rateText })}</p>
     </section>
   );
 }
@@ -67,12 +71,13 @@ export function AttainmentMeter(p: { tiers: readonly Tier[];
 /** What is selected for payout, against everyone eligible. */
 export function PayoutMeter(p: { selected: bigint; eligible: bigint;
   figure: ReactNode; text: string }) {
+  const { t } = useLocale();
   const f = p.eligible === 0n ? 0
     : Math.min(1, Number(p.selected) / Number(p.eligible));
   return (
-    <section className={v.meter} aria-label="Payout against eligible">
+    <section className={v.meter} aria-label={t("swPay.metPayout")}>
       <div className={v.meterHead}>
-        <span>Selected for payout</span>
+        <span>{t("swPay.metSelected")}</span>
         <span className={v.meterValue}>{p.figure}</span>
       </div>
       <div className={`${v.track} ${v.ink}`} role="img" aria-label={p.text}>

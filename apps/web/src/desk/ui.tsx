@@ -1,9 +1,12 @@
-import type { ReactNode } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
+import { Fragment, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
+import type { MessageKey, Vars } from "../i18n/t";
 import { useDemo } from "../demo/state";
 import { nextTaskId } from "../demo/tasks-state";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
+import type { HeaderState } from "../ui/templates/StateWord";
 import { useToast } from "../ui/Toast";
 import { useDeskLite, type DeskCtx } from "./ctx";
 import type { DeskDraft, DeskScalar } from "./log";
@@ -101,12 +104,15 @@ export function useDo(): Do {
 
 export function Page(p: { id: string; title: string; lede: string;
   back?: { label: string; href: string };
+  state?: HeaderState;
   actions?: ReactNode; children: ReactNode }) {
+  const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby={p.id}>
       <PageHead id={p.id} title={p.title} lede={p.lede}
-        back={p.back ?? { label: "Home", href: hrefOf("home") }}
-        actions={p.actions} />
+        back={p.back ?? { label: t("swDesk.uiHome"),
+          href: hrefOf("home") }}
+        state={p.state} actions={p.actions} />
       {p.children}
     </section>
   );
@@ -114,24 +120,38 @@ export function Page(p: { id: string; title: string; lede: string;
 
 /** A page that does not exist or that this person may not open. */
 export function NotAvailable() {
+  const { t } = useLocale();
   return (
-    <Page id="desk-na" title="Not available"
-      lede="It may have been removed, or it is not yours to open.">
+    <Page id="desk-na" title={t("swDesk.uiNaTitle")}
+      lede={t("swDesk.uiNaLede")}>
       <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a></p>
+        {t("swDesk.uiGoHome")}</a></p>
     </Page>
   );
 }
 
 /** The route of a module this company has not switched on. */
 export function NotOn(p: { title: string; why: string }) {
+  const { t } = useLocale();
   return (
-    <Page id="desk-off" title={`${p.title} is not on for your company`}
+    <Page id="desk-off" title={t("swDesk.uiNotOn", { title: p.title })}
       lede={p.why}>
       <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a></p>
+        {t("swDesk.uiGoHome")}</a></p>
     </Page>
   );
+}
+
+/** A message whose placeholders hold elements (an amount, a link). */
+export function Msg(p: { k: MessageKey; vars?: Vars;
+  nodes: Record<string, ReactNode> }) {
+  const { t } = useLocale();
+  const marks = Object.fromEntries(Object.keys(p.nodes).map((n) =>
+    [n, `\u0001${n}\u0001`]));
+  const parts = t(p.k, { ...(p.vars ?? {}), ...marks })
+    .split(/\u0001(\w+)\u0001/);
+  return <>{parts.map((x, i) => i % 2 === 0 ? x
+    : <Fragment key={x}>{p.nodes[x]}</Fragment>)}</>;
 }
 
 export function Strip(p: { items: readonly (readonly [string, ReactNode])[] }) {

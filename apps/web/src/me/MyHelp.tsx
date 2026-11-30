@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { LinkItem } from "../ui/RowLink";
 import { PageHead } from "../ui/templates";
 import s from "../people/requests/requests.module.css";
@@ -10,123 +12,141 @@ import { Walkthrough } from "./Walkthrough";
 
 interface Card {
   id: string;
-  title: string;
-  steps: string[];
+  title: MessageKey;
+  steps: MessageKey[];
   href: string;
-  go: string;
+  go: MessageKey;
   /** Who it is for: everyone, or the HR side only. */
   hr?: boolean;
 }
 
 const CARDS: readonly Card[] = [
-  { id: "leave", title: "Ask for leave",
-    steps: ["Open My leave.", "Press Request leave and pick the dates.",
-      "Your manager decides. You see who decided and when."],
-    href: hrefOf("me", "leave"), go: "Open My leave" },
-  { id: "payslip", title: "Read my payslip",
-    steps: ["Open My payslips and choose the month.",
-      "Press a figure to see how it was worked out."],
-    href: hrefOf("me", "payslips"), go: "Open My payslips" },
-  { id: "change", title: "Change my details",
-    steps: ["Open Change my details.",
-      "Say what should change and the new value.",
-      "HR may ask for a document before updating your record."],
-    href: hrefOf("me", "change-details"), go: "Change my details" },
-  { id: "letter", title: "Get a letter",
-    steps: ["Open My requests and letters.",
-      "Press Ask for a letter, choose which one and what it is for.",
-      "The General manager signs it. The status shows where it is."],
-    href: hrefOf("me", "hr-requests"), go: "Ask for a letter" },
-  { id: "ask", title: "Ask HR a question",
-    steps: ["Open My requests and letters and press Ask HR a question.",
-      "Open the request later to read the reply and answer back."],
-    href: hrefOf("me", "hr-requests"), go: "Ask HR" },
-  { id: "access", title: "Ask for a role",
-    steps: ["Open Request access and press Request a role.",
-      "Say why you need it. HR or IT decides."],
-    href: hrefOf("me", "access-request"), go: "Request access" },
-  { id: "calendar", title: "See leave, holidays and payday",
-    steps: ["Open My calendar and change the month with the arrows.",
-      "Waiting leave carries the word waiting."],
-    href: hrefOf("me", "calendar"), go: "Open My calendar" },
-  { id: "incident", title: "Report a safety incident",
-    steps: ["Open Report a safety incident and press Report an incident.",
-      "Say what happened, where, and how serious it was.",
-      "HR reads it and records what was done. You see where it stands."],
-    href: hrefOf("me", "report-incident"), go: "Report an incident" },
-  { id: "run", title: "Check and sign off the pay run", hr: true,
-    steps: ["Open Pay run and fix the items marked Stops pay.",
-      "The maker sends it; the checker signs it off.",
-      "Then the salary file is ready to send."],
-    href: hrefOf("pay-run", "review"), go: "Open the pay run" },
-  { id: "holidays", title: "How leave days are counted", hr: true,
-    steps: ["Weekends and the public holidays in Setup are not counted.",
-      "The leave form shows how many of each it skipped.",
-      "The holiday dates are samples until your own are loaded."],
-    href: hrefOf("setup", "structure", "holidays"), go: "Open holidays" },
-  { id: "compoff", title: "Give comp-off days and leave grants", hr: true,
-    steps: ["Open Comp-off days to see who earned a day on a holiday.",
-      "Open Leave grants and press Give a grant for a one-off extra day.",
-      "The General manager signs a grant off, and you can undo it."],
-    href: hrefOf("time-off", "more", "comp-off"), go: "Open comp-off days" },
-  { id: "tickets", title: "Answer an HR request", hr: true,
-    steps: ["Open HR help desk and choose a request.",
-      "Write the reply and press Send reply.",
-      "Press Mark solved when the question is answered."],
-    href: hrefOf("people", "requests", "helpdesk"), go: "Open the help desk" },
-  { id: "changes", title: "Update a record after a change request",
-    hr: true, steps: ["Open Profile change requests.",
-      "Ask for proof if the change needs a document.",
-      "Press Update the record. Every step names who and when."],
-    href: hrefOf("people", "requests", "changes"), go: "Open the requests" },
-  { id: "reset", title: "Send a sign-off back to waiting", hr: true,
-    steps: ["Open Sign-off splits and resets and choose the item.",
-      "Press Send back to waiting and give a reason.",
-      "A message offers an undo."],
-    href: hrefOf("people", "requests", "splits"), go: "Open splits" },
+  { id: "leave", title: "swProMeDocs.helpLeaveTitle",
+    steps: [
+      "swProMeDocs.helpLeaveS1",
+      "swProMeDocs.helpLeaveS2",
+      "swProMeDocs.helpLeaveS3"],
+    href: hrefOf("me", "leave"), go: "swProMeDocs.helpLeaveGo" },
+  { id: "payslip", title: "swProMeDocs.helpPayslipTitle",
+    steps: [
+      "swProMeDocs.helpPayslipS1",
+      "swProMeDocs.helpPayslipS2"],
+    href: hrefOf("me", "payslips"), go: "swProMeDocs.helpPayslipGo" },
+  { id: "change", title: "swProMeDocs.helpChangeTitle",
+    steps: [
+      "swProMeDocs.helpChangeS1",
+      "swProMeDocs.helpChangeS2",
+      "swProMeDocs.helpChangeS3"],
+    href: hrefOf("me", "change-details"), go: "swProMeDocs.helpChangeGo" },
+  { id: "letter", title: "swProMeDocs.helpLetterTitle",
+    steps: [
+      "swProMeDocs.helpLetterS1",
+      "swProMeDocs.helpLetterS2",
+      "swProMeDocs.helpLetterS3"],
+    href: hrefOf("me", "hr-requests"), go: "swProMeDocs.helpLetterGo" },
+  { id: "ask", title: "swProMeDocs.helpAskTitle",
+    steps: [
+      "swProMeDocs.helpAskS1",
+      "swProMeDocs.helpAskS2"],
+    href: hrefOf("me", "hr-requests"), go: "swProMeDocs.helpAskGo" },
+  { id: "access", title: "swProMeDocs.helpAccessTitle",
+    steps: [
+      "swProMeDocs.helpAccessS1",
+      "swProMeDocs.helpAccessS2"],
+    href: hrefOf("me", "access-request"), go: "swProMeDocs.helpAccessGo" },
+  { id: "calendar", title: "swProMeDocs.helpCalendarTitle",
+    steps: [
+      "swProMeDocs.helpCalendarS1",
+      "swProMeDocs.helpCalendarS2"],
+    href: hrefOf("me", "calendar"), go: "swProMeDocs.helpCalendarGo" },
+  { id: "incident", title: "swProMeDocs.helpIncidentTitle",
+    steps: [
+      "swProMeDocs.helpIncidentS1",
+      "swProMeDocs.helpIncidentS2",
+      "swProMeDocs.helpIncidentS3"],
+    href: hrefOf("me", "report-incident"), go: "swProMeDocs.helpIncidentGo" },
+  { id: "run", title: "swProMeDocs.helpRunTitle", hr: true,
+    steps: [
+      "swProMeDocs.helpRunS1",
+      "swProMeDocs.helpRunS2",
+      "swProMeDocs.helpRunS3"],
+    href: hrefOf("pay-run", "review"), go: "swProMeDocs.helpRunGo" },
+  { id: "holidays", title: "swProMeDocs.helpHolidaysTitle", hr: true,
+    steps: [
+      "swProMeDocs.helpHolidaysS1",
+      "swProMeDocs.helpHolidaysS2",
+      "swProMeDocs.helpHolidaysS3"],
+    href: hrefOf("setup", "structure", "holidays"),
+      go: "swProMeDocs.helpHolidaysGo" },
+  { id: "compoff", title: "swProMeDocs.helpCompoffTitle", hr: true,
+    steps: [
+      "swProMeDocs.helpCompoffS1",
+      "swProMeDocs.helpCompoffS2",
+      "swProMeDocs.helpCompoffS3"],
+    href: hrefOf("time-off", "more", "comp-off"),
+      go: "swProMeDocs.helpCompoffGo" },
+  { id: "tickets", title: "swProMeDocs.helpTicketsTitle", hr: true,
+    steps: [
+      "swProMeDocs.helpTicketsS1",
+      "swProMeDocs.helpTicketsS2",
+      "swProMeDocs.helpTicketsS3"],
+    href: hrefOf("people", "requests", "helpdesk"),
+      go: "swProMeDocs.helpTicketsGo" },
+  { id: "changes", title: "swProMeDocs.helpChangesTitle", hr: true,
+    steps: [
+      "swProMeDocs.helpChangesS1",
+      "swProMeDocs.helpChangesS2",
+      "swProMeDocs.helpChangesS3"],
+    href: hrefOf("people", "requests", "changes"),
+      go: "swProMeDocs.helpChangesGo" },
+  { id: "reset", title: "swProMeDocs.helpResetTitle", hr: true,
+    steps: [
+      "swProMeDocs.helpResetS1",
+      "swProMeDocs.helpResetS2",
+      "swProMeDocs.helpResetS3"],
+    href: hrefOf("people", "requests", "splits"),
+      go: "swProMeDocs.helpResetGo" },
 ];
 
 /** H12: the help centre: how-to cards, each with a walkthrough. */
 export function MyHelp() {
   const { state } = useDemo();
+  const { t } = useLocale();
   const [q, setQ] = useState("");
   const hrSide = state.role === "hr" || state.role === "gm";
   const shown = CARDS.filter((c) => (c.hr !== true || hrSide) &&
-    `${c.title} ${c.steps.join(" ")}`.toLowerCase()
+    `${t(c.title)} ${c.steps.map((x) => t(x)).join(" ")}`.toLowerCase()
       .includes(q.trim().toLowerCase()));
   return (
     <div className={tpl.page}>
-      <PageHead title="Help"
-        lede={"Short how-to cards for the things people ask most. Each " +
-          "one has a link to the right page and a step-by-step " +
-          "walkthrough."} />
+      <PageHead title={t("swProMeDocs.helpPageTitle")}
+        lede={t("swProMeDocs.helpLede")} />
       <div className={s.stack}>
         <label className={s.field}>
-          <span>Search help</span>
+          <span>{t("swProMeDocs.helpSearch")}</span>
           <input type="search" className={s.search} value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="For example: payslip, letter, leave" />
+            placeholder={t("swProMeDocs.helpSearchHint")} />
         </label>
         <p className={s.muted} role="status">
-          {`Walkthroughs: ${shown.length} cards shown. Each one is a ` +
-            "guided list of steps, about 90 seconds to read."}
+          {t("swProMeDocs.helpShown", { shown: shown.length })}
         </p>
         {shown.length === 0 ? (
-          <p className={s.muted}>No card matches. Try one word, such as
-            leave or letter.</p>
+          <p className={s.muted}>{t("swProMeDocs.helpNone")}</p>
         ) : (
           <div className={s.cards}>
             {shown.map((c) => (
               <article key={c.id} className={s.card}>
-                <h2>{c.title}</h2>
+                <h2>{t(c.title)}</h2>
                 <ol>
                   {c.steps.map((x) => (
-                    <LinkItem key={x} href={c.href}>{x}</LinkItem>
+                    <LinkItem key={x} href={c.href}>{t(x)}</LinkItem>
                   ))}
                 </ol>
-                <Walkthrough title={c.title} steps={c.steps} href={c.href}
-                  go={c.go} />
-                <a className={s.link} href={c.href}>{c.go}</a>
+                <Walkthrough title={t(c.title)}
+                  steps={c.steps.map((x) => t(x))} href={c.href}
+                  go={t(c.go)} />
+                <a className={s.link} href={c.href}>{t(c.go)}</a>
               </article>
             ))}
           </div>

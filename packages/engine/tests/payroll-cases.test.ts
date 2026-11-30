@@ -44,11 +44,11 @@ describe("payroll case library", () => {
       employerCost: "187500" });
     expect(r?.trace.length).toBeGreaterThan(0);
   });
-  it("declares unsourced for the national cases", async () => {
+  it("declares convention for the national cases", async () => {
     const reports = await runPayrollCases(LIBRARY);
     for (const id of ["national-dl57-wage", "national-last-day-joiner"]) {
       const r = reports.find((x) => x.id === id);
-      expect(r?.weakestStatus, id).toBe("unsourced");
+      expect(r?.weakestStatus, id).toBe("convention");
     }
     const fx = reports.find((x) => x.id === "full-month-expat");
     expect(fx?.weakestStatus).toBe("convention");
@@ -70,8 +70,11 @@ describe("payroll case library", () => {
     expect(await runOne(bad)).toMatchObject({ code: "INVALID_CASE_FILE" });
   });
   it("reports an engine error as ERROR <code>", async () => {
-    const { overrides: _drop, ...rest } = await sample();
-    const reports = await runOne(rest);
+    const base = await sample();
+    const input = base.input as { employee: object };
+    const gcc = { ...base, input: { ...input, employee: { ...input.employee,
+      workerClass: "gcc-national", gpssa: null } } };
+    const reports = await runOne(gcc);
     expect(reports).toMatchObject([{ passed: false,
       actual: "ERROR UNSOURCED_PARAM", trace: [] }]);
   });

@@ -11,7 +11,14 @@ import { ExceptionPage } from "./ExceptionPage";
 import { Exceptions } from "./Exceptions";
 import { ReconDownloads } from "./ReconDownloads";
 import { LoadStep } from "./LoadStep";
-import { CURRENT, maySee, parsePeriod, periodHref, useRecon } from "./model";
+import {
+  CURRENT,
+  maySee,
+  parsePeriod,
+  periodHref,
+  statusWord,
+  useRecon,
+} from "./model";
 import { Rules } from "./Rules";
 import { Summary } from "./Summary";
 import { TwoColumn } from "./TwoColumn";
@@ -19,9 +26,10 @@ import s from "./recon.module.css";
 
 /** The two months, as chips: October (this run) and September. */
 function Periods(p: { period: ReconPeriod }) {
+  const { t } = useLocale();
   const { data } = useDemo();
   return (
-    <nav className={s.periods} aria-label="Month">
+    <nav className={s.periods} aria-label={t("swRecon.reconMonth")}>
       {data.recon.periods.map((x) => (
         <a key={x} href={periodHref(x)} className={s.chip}
           aria-current={x === p.period ? "page" : undefined}>
@@ -32,17 +40,18 @@ function Periods(p: { period: ReconPeriod }) {
 }
 
 function Overview(p: { period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const r = useRecon(p.period);
   return (
     <div className={s.page}>
-      <PageHead title="Bank reconciliation"
-        lede={`What the payroll says should have been paid, against the ` +
-          `bank statement for ${r.label}. Nothing posts or pays without ` +
-          "sign off."}
-        crumbs={[{ label: "Pay", href: hrefOf("s", "pay") }]}
-        meta={r.loaded === null ? undefined : `Statement ${formatDate(
-          r.statement.to, lang)}`}
+      <PageHead title={t("swRecon.reconTitle")}
+        lede={t("swRecon.reconLede", { label: r.label })}
+        crumbs={[{ label: t("swRecon.reconPay"), href: hrefOf("s", "pay") }]}
+        state={{ word: statusWord(r.status, r.result.counts.open),
+          tone: r.status === "open" ? "warning"
+            : r.status === "signed" ? "success" : "neutral" }}
+        meta={r.loaded === null ? undefined : t("swRecon.reconStatement",
+          { date: formatDate(r.statement.to, lang) })}
         actions={r.loaded === null ? undefined
           : <ReconDownloads period={p.period} />} />
       <Periods period={p.period} />

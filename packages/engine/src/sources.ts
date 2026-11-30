@@ -14,6 +14,10 @@ const DL33 = "Federal Decree-Law 33 of 2021, ";
 const ER1 = "Cabinet Resolution 1 of 2022 (Executive Regulation), ";
 const DL57 = "Federal Decree-Law 57 of 2023, ";
 const L7 = "Federal Law 7 of 1999, ";
+const DIFC_EL = "https://www.difc.com/business/laws-and-regulations/" +
+  "legal-database/difc-laws/employment-law-difc-law-no-2-of-2019";
+const DIFC = "DIFC Employment Law, DIFC Law No. 2 of 2019 (Consolidated " +
+  "Version 5, July 2025), ";
 const L7_CAVEAT = " (site English text; later amendments not read)";
 
 /** One source per article, so a param names the clause it reads. */
@@ -34,6 +38,11 @@ const ARTICLES: Record<string, RuleSource> = {
   DL33_ART33: { url: LAW_URL, note: DL33 + "Article 33(1)-(2)" },
   DL33_ART34: { url: LAW_URL, note: DL33 + "Article 34" },
   DL33_ART39: { url: LAW_URL, note: DL33 + "Article 39(1)(c)" },
+  DL33_ART31_4: { url: LAW_URL, note: DL33 + "Article 31(4) (sick leave " +
+    "is not paid when the illness results from misconduct)" },
+  ER1_2022_ART20: { url: LEG + "1547", note: ER1 + "Article 20 (no sick " +
+    "leave for illness caused by alcohol or drugs, or by breach of " +
+    "safety instructions)" },
   DL33_ART9: { url: LAW_URL, note: DL33 + "Article 9(1)-(6)" },
   DL33_ART43: { url: LAW_URL, note: DL33 + "Article 43(1)-(5)" },
   DL33_ART44: { url: LAW_URL, note: DL33 +
@@ -54,6 +63,15 @@ const ARTICLES: Record<string, RuleSource> = {
   DL57_ART10: { url: LEG + "2254", note: DL57 + "Article 10(2)" },
   DL57_ART11: { url: LEG + "2254", note: DL57 + "Article 11(3)-(4)" },
   DL57_ART12: { url: LEG + "2254", note: DL57 + "Article 12" },
+  DIFC_EL_66_7: { url: DIFC_EL, note: DIFC + "Article 66(7)(a)-(b)" },
+  DIFC_EL_66_8: { url: DIFC_EL, note: DIFC + "Article 66(8)(a)-(c)" },
+  DIFC_EL_66_17: { url: DIFC_EL, note: DIFC + "Article 66(17)" },
+  DIFC_EL_66_1_3: { url: DIFC_EL, note: DIFC + "Article 66(1)-(3)" },
+  DIFC_EL_65: { url: DIFC_EL, note: DIFC + "Articles 65(1)-(3), 66(7)(c)" },
+  GPSSA_FAQ_BASE: { url: "https://gpssa.gov.ae/pages/en/help/faq",
+    note: "GPSSA FAQ (read 30 Nov 2026): contribution salary in the " +
+      "private sector is basic salary plus benefits and regular " +
+      "allowances; the exact allowance list is not read" },
   L7_ART1: { url: LEG + "1111", note: L7 + "Article 1(d)" + L7_CAVEAT },
   L7_ART2: { url: LEG + "1111", note: L7 + "Article 2" + L7_CAVEAT },
   L7_ART10: { url: LEG + "1111", note: L7 + "Article 10" + L7_CAVEAT },

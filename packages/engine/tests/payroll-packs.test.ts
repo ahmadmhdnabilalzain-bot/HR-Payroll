@@ -40,14 +40,18 @@ describe("payroll and GPSSA packs", () => {
       .filter(([, p]) => p.status === "official");
     expect(official.length).toBeGreaterThan(30);
     for (const [key, p] of official) {
+      if (key === "gpssaContributionSalaryBase") {
+        expect(p.source?.url, key).toBe("https://gpssa.gov.ae/pages/en/" +
+          "help/faq");
+        continue;
+      }
       expect(p.source?.note, key).toMatch(/Article \d/);
       expect(p.source?.url.startsWith(
         "https://uaelegislation.gov.ae/en/legislations/"), key).toBe(true);
     }
   });
   it("keeps unsourced params empty", () => {
-    for (const key of ["gpssaContributionSalaryBase",
-      "gpssaGccNationalContribution"]) {
+    for (const key of ["gpssaGccNationalContribution"]) {
       expect(GP.params[key]).toEqual({ value: null, source: null,
         status: "unsourced" });
     }
@@ -65,10 +69,11 @@ describe("payroll and GPSSA packs", () => {
       "gpssa,court-debt,overpayment,violation,damage,scheme,loan");
     expect(p.capRoundingMode.v).toBe("DOWN");
   });
-  it("refuses GPSSA without a salary base", () => {
-    const fn = () => loadGpssaParams(GP, undefined, "dl57-2023");
-    expect(codeOf(fn)).toBe("UNSOURCED_PARAM");
-    expect(detailOf(fn).key).toBe("gpssaContributionSalaryBase");
+  it("reads the salary base from the authority's FAQ", () => {
+    const dl = loadGpssaParams(GP, undefined, "dl57-2023");
+    expect(dl.base.v).toBe("wage");
+    expect(dl.base.rule.status).toBe("official");
+    expect(dl.base.rule.overridden).toBe(false);
   });
   it("loads each regime with an override", () => {
     const ov = { gpssaContributionSalaryBase: "basic" };

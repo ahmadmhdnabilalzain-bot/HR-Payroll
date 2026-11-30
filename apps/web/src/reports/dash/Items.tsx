@@ -12,15 +12,15 @@ import s from "./dash.module.css";
  * pay first, then the checks.
  */
 export function BeforeSignOffItems() {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const mask = useMaskText();
   const list = openIssues(data, state);
   if (list.length === 0) {
-    return <p className={s.itemMeta}>Nothing open before sign-off.</p>;
+    return <p className={s.itemMeta}>{t("swReports.itNothing")}</p>;
   }
   return (
-    <ul className={s.items} aria-label="Before sign-off, item by item">
+    <ul className={s.items} aria-label={t("swReports.itAria")}>
       {list.map((i) => {
         const stops = isBlocking(i);
         return (
@@ -34,7 +34,8 @@ export function BeforeSignOffItems() {
                 <span className={s.itemMeta}>{mask(i.reason[lang])}</span>
               </span>
               <span className={s.state} data-tone={stops ? "bad" : "warn"}>
-                {stops ? "Stops pay" : "To check"}</span>
+                {stops ? t("swReports.itStopsPay")
+                  : t("swReports.acStatusToCheck")}</span>
             </a>
           </li>
         );
