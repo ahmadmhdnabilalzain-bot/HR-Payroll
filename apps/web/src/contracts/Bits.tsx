@@ -4,6 +4,7 @@ import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { PageHead } from "../ui/templates";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Fils } from "./model";
 import type { Contracts } from "./useContracts";
@@ -35,7 +36,7 @@ export function AmountInput(p: { label: string; value: string;
 export function Page(p: { title: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} />
       {p.children}
     </div>
   );

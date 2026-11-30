@@ -16,6 +16,7 @@ import {
 import { ctxOf, money, type RepCtx } from "./report-ctx";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import b from "../ui/button.module.css";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
 
@@ -130,7 +131,8 @@ function Groups(p: { c: RepCtx; by: GroupBy; setBy: (b: GroupBy) => void;
           </tr></thead>
           <tbody>{p.groups.map((g) => (
             <tr key={g.key}>
-              <td><button type="button" className={r.open}
+              <td><button type="button"
+                className={`${b.btn} ${b.quiet} ${r.open}`}
                 onClick={() => p.open(g.key)}>{g.label}</button></td>
               <td className={s.num}>{g.rows.length}</td>
               {FIGURES.map((x) => <td key={x} className={s.num}>
