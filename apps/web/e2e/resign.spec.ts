@@ -81,9 +81,9 @@ test("resignation: employee, manager, HR, exit flow, bell, audit, PDF",
 
     // HR then sees it, and accepts.
     await asRole(page, /^HR manager/);
-    await go(page, "#/");
-    await expect(page.getByText("Resignations", { exact: true }).first())
-      .toBeVisible();
+    await go(page, "#/home/tasks");
+    await expect(page.getByRole("link", { name:
+      /Accept: resignation of Jose Reyes/ }).first()).toBeVisible();
     await page.getByRole("link", { name:
       /Accept: resignation of Jose Reyes/ }).first().click();
     await page.getByRole("button", { name: "Accept", exact: true }).click();
