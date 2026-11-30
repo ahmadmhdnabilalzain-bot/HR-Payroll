@@ -150,9 +150,14 @@
 }
 
 /* The mask is the same six dots for every amount, so it says nothing
- * of the figure's size and its width never changes. */
+ * of the figure's size. Its box is one typical figure wide (about
+ * "933,730.94" at the same size), so hiding amounts never shifts the
+ * layout around a headline figure. */
 .masked > span:last-child {
+  display: inline-block;
+  inline-size: 8ch;
   letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
 @media (max-width: 560px) {

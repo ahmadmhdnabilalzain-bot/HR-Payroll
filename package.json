@@ -20,6 +20,7 @@
     "api:purge-wfh": "tsx packages/api/src/main.ts purge-wfh",
     "api:sweep-files": "tsx packages/api/src/main.ts sweep-files",
     "lines": "node scripts/check-line-length.mjs",
+    "contrast": "pnpm --filter @payroll/web exec tsx scripts/contrast.ts",
     "lines:test": "node --test scripts/*.test.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --workspace-concurrency=2 --if-present test",

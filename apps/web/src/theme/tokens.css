@@ -63,7 +63,7 @@
   --color-button-secondary: var(--color-grey-200);
   --color-button-secondary-hover: var(--color-grey-300);
   --color-disabled-bg: var(--color-grey-200);
-  --color-disabled-text: var(--color-grey-500);
+  --color-disabled-text: #767c85;
   --color-avatar-1: #ecebe7;
   --color-avatar-2: #e4e6e9;
   --color-avatar-3: #ebe6df;
