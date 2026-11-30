@@ -105,6 +105,7 @@ export const WORDS = {
   "a.col.state": ["State", "الحالة"],
   "a.notMapped": ["Not mapped", "غير مربوط"],
   "a.mapped": ["Mapped", "مربوط"],
+  "a.notUsed": ["Not used yet", "غير مستخدم بعد"],
   "a.waiting": ["Waiting for sign-off", "بانتظار التوقيع"],
   "a.change": ["Change", "تغيير"],
   "a.remove": ["Remove", "إزالة"],

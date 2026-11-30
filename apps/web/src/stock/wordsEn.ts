@@ -127,6 +127,7 @@ export const BASE_EN = {
   "val.avg": "Average cost", "val.value": "Value",
   "val.total": "Value of stock",
   "val.bridge": "From this report to the books",
+  "val.agreeHead": "Agreement with the books",
   "val.opening": "Less opening balance, not in the books yet",
   "val.openingWord": "opening balance, not in the books yet",
   "val.inBooks": "Stock the books should hold",

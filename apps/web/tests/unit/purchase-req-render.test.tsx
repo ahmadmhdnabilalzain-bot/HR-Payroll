@@ -97,7 +97,8 @@ describe("requisition and quote pages", () => {
     const r = show(["requisitions", "req-3"]);
     await screen.findByRole("heading", { level: 1, name: "Requisition " +
       "REQ-0003" });
-    expect(r.container.textContent).toContain("Step 1: Department head");
+    expect(r.container.textContent).toContain("Department head");
+    expect(r.container.textContent).toContain("Signed off, Khalid");
     expect(r.container.textContent).toContain("RFQ-0001 (Open)");
     expect(r.container.textContent).toContain("1,800.00");
     cleanup();

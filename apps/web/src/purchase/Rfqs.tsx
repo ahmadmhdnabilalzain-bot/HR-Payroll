@@ -3,7 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { accountLabel } from "../payables/chart";
-import { crumb, Page, Status, Tabs } from "./Bits";
+import { Page, Status, Tabs, trail } from "./Bits";
 import { LinesEditor, readLines, textOf, useListFilter, type LineText }
   from "./edit-req";
 import { centreOk, qtyText } from "./lines-req";
@@ -92,9 +92,9 @@ export function RfqForm(p: { pur: Pur; fromReq?: string }) {
   const [ids, setIds] = useState<string[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const head = (body: ReactNode) => (
-    <Page title={say("rfq.newTitle")}>
+    <Page title={say("rfq.newTitle")}
+      crumbs={trail(pur, "rfq.title", ["rfq"])}>
       <Tabs at="rfq" say={say} />
-      {crumb(pur, "rfq.back", ["rfq"])}
       {body}
     </Page>);
   if (!pur.can.buy) return head(<p className={s.note}>{say("rfq.mayNot")}</p>);
@@ -171,8 +171,8 @@ export function RfqPage(p: { pur: Pur; id: string }) {
   const [why, setWhy] = useState("");
   const r = pur.p.rfqs.find((x) => x.id === p.id);
   if (r === undefined) {
-    return <Page title={say("rfq.title")}><Tabs at="rfq" say={say} />
-      {crumb(pur, "rfq.back", ["rfq"])}
+    return <Page title={say("rfq.title")}
+      crumbs={trail(pur, "rfq.title", ["rfq"])}><Tabs at="rfq" say={say} />
       <p className={s.note}>{say("rfq.gone")}</p></Page>;
   }
   const st = rfqShown(pur.p, r);
@@ -184,9 +184,9 @@ export function RfqPage(p: { pur: Pur; id: string }) {
   const name = (id: string | null): string => id === null ? ""
     : pur.supplier(id) || id;
   return (
-    <Page title={say("rfq.heading", { n: r.number })}>
+    <Page title={say("rfq.heading", { n: r.number })}
+      crumbs={trail(pur, "rfq.title", ["rfq"])}>
       <Tabs at="rfq" say={say} />
-      {crumb(pur, "rfq.back", ["rfq"])}
       <div className={s.actions}>
         <Status state={st} word={say(`rfq.s.${st}`)} /></div>
       <ul className={s.where}>

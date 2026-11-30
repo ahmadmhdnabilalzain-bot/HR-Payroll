@@ -4,7 +4,7 @@ import { EXPENSE_ACCOUNTS, TAX_CODE_NAMES } from "../payables/chart";
 import { newKey } from "../payables/util";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { AmountInput, Amt, crumb, Page, plainAmt, Tabs, tryAmt } from
+import { AmountInput, Amt, Page, plainAmt, Tabs, trail, tryAmt } from
   "./Bits";
 import { orderAmounts } from "./derive";
 import { MAX_LINES } from "./helpers";
@@ -50,8 +50,8 @@ export function OrderForm(p: { pur: Pur; id: string; from?: string }) {
   }
   if (p.id !== "" && (base === undefined || base.state !== "draft" ||
     makerOf(base) !== pur.me)) {
-    return <Page title={say("po.title")}><Tabs at="orders" say={say} />
-      {crumb(pur, "po.back", ["orders"])}
+    return <Page title={say("po.title")}
+      crumbs={trail(pur, "po.title", ["orders"])}><Tabs at="orders" say={say} />
       <p className={s.muted}>{say(base === undefined ? "po.gone"
         : "po.form.notYours")}</p></Page>;
   }
@@ -139,9 +139,9 @@ function Form(p: { pur: Pur; base: Order | undefined;
   const sups = pur.pay?.suppliers ?? [];
   return (
     <Page title={base === undefined ? say("po.form.new")
-      : say("po.form.edit", { n: base.number, v: base.version })}>
+      : say("po.form.edit", { n: base.number, v: base.version })}
+      crumbs={trail(pur, "po.title", ["orders"])}>
       <Tabs at="orders" say={say} />
-      {crumb(pur, "po.back", ["orders"])}
       <p className={s.muted}>{say("po.form.intro")}</p>
       {p.fromWord !== null && <p className={s.note}>{p.fromWord === "gone"
         ? say("po.form.fromGone") : p.fromWord}</p>}

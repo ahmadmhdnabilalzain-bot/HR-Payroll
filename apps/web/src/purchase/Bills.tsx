@@ -1,15 +1,19 @@
 import { addDays, isValidIsoDate } from "@payroll/engine";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
-import { AmountInput, crumb, Page, plainAmt, Status, Tabs, tryAmt } from
-  "./Bits";
+import { AmountInput, headState, Page, plainAmt, Status, Tabs, trail,
+  tryAmt } from "./Bits";
+import { DocSheet, Facts, SheetHead } from "./doc";
+import { DataTable, type Column } from "../ui/DataTable";
+import { Status as Mark } from "../ui/Status";
+import type { HeaderState } from "../ui/templates/StateWord";
 import type { Invoice, Order } from "./model";
 import { handoffStop, mayException, mayHandAgain, needsReason, payBillOf }
   from "./match-handoff";
-import { MatchTable, matchStatusOf } from "./match-table";
+import { MATCH_TONE, MatchTable, matchStatusOf } from "./match-table";
 import { purchasePostings } from "./postings";
 import { mayBillOn, toBill } from "./receipt-derive";
 import { acctLabel } from "./receipt-explain";
@@ -34,32 +38,6 @@ type Word = "inv.entered" | "inv.handed" | "inv.handedEx";
 const stateWord = (i: Invoice): Word => i.state === "entered"
   ? "inv.entered" : i.exceptionReason === "" ? "inv.handed"
     : "inv.handedEx";
-
-function InvoiceRow(p: { pur: Pur; i: Invoice }) {
-  const { pur, i } = p;
-  const o = pur.p.orders.find((x) => x.id === i.orderId);
-  const href = hrefOf("purchase", "bills", i.id);
-  const row = useRowLink({ href });
-  const st = i.state === "entered" ? matchStatusOf(pur, i) : null;
-  return (
-    <li {...row} className={`${row.className} ${s.row}`}>
-      <div className={s.rowMain}>
-        <a href={href}><strong>{i.number}</strong></a>
-        <span>{pur.say("inv.refOf", { ref: i.supplierRef })}</span>
-        <span>{o?.number ?? ""} {o === undefined ? ""
-          : pur.supplier(o.supplierId)}</span>
-        <span className={s.muted}>{pur.say("inv.dates", {
-          issued: pur.day(i.issueDate), due: pur.day(i.dueDate) })}</span>
-      </div>
-      <div className={s.rowSide}>
-        <Status state={i.state === "entered" ? "draft" : "booked"}
-          word={pur.say(stateWord(i))} />
-        {st !== null && <span className={s.muted}>
-          {pur.say(`inv.st.${st}`)}</span>}
-      </div>
-    </li>
-  );
-}
 
 function ToBillRow(p: { pur: Pur; o: Order }) {
   const { pur, o } = p;
@@ -106,6 +84,25 @@ export function MatchList(p: { pur: Pur }) {
       o === undefined ? "" : pur.supplier(o.supplierId)]
       .some((t) => t.toLowerCase().includes(needle));
   });
+  const cols: Column<Invoice>[] = [
+    { key: "n", head: say("col.number"), cell: (i) => i.number },
+    { key: "r", head: say("inv.ref"), cell: (i) => i.supplierRef },
+    { key: "o", head: say("col.order"), cell: (i) =>
+      pur.p.orders.find((x) => x.id === i.orderId)?.number ?? "" },
+    { key: "s", head: say("col.supplier"), cell: (i) => {
+      const o = pur.p.orders.find((x) => x.id === i.orderId);
+      return o === undefined ? "" : pur.supplier(o.supplierId);
+    } },
+    { key: "i", head: say("inv.issued"), cell: (i) => pur.day(i.issueDate) },
+    { key: "d", head: say("inv.due"), cell: (i) => pur.day(i.dueDate) },
+    { key: "m", head: say("col.result"), cell: (i) => {
+      const st = i.state === "entered" ? matchStatusOf(pur, i) : null;
+      return st === null ? null : <Mark tone={MATCH_TONE[st]}>
+        {say(`inv.st.${st}`)}</Mark>;
+    } },
+    { key: "t", head: say("col.status"), cell: (i) => <Status
+      state={i.state === "entered" ? "draft" : "booked"}
+      word={say(stateWord(i))} /> }];
   return (
     <Page title={say("inv.title")}>
       <Tabs at="bills" say={say} />
@@ -131,9 +128,9 @@ export function MatchList(p: { pur: Pur }) {
       {pur.p.invoices.length === 0 && <Empty compact title={say("inv.none")} />}
       {pur.p.invoices.length > 0 && rows.length === 0 && (
         <Empty compact title={say("gr.noMatch")} />)}
-      <ul className={s.rows}>
-        {rows.map((i) => <InvoiceRow key={i.id} pur={pur} i={i} />)}
-      </ul>
+      {rows.length > 0 && <DataTable caption={say("inv.title")}
+        columns={cols} rows={rows} rowKey={(i) => i.id}
+        href={(i) => hrefOf("purchase", "bills", i.id)} />}
     </Page>
   );
 }
@@ -253,15 +250,14 @@ export function MatchForm(p: { pur: Pur; orderId: string }) {
   }
   const head = say("inv.formHeading", { n: o.number });
   if (!pur.can.match || !mayBillOn(o)) {
-    return <Page title={head}><Tabs at="bills" say={say} />
-      {crumb(pur, "inv.back", ["bills"])}
+    return <Page title={head} crumbs={trail(pur, "inv.title", ["bills"])}>
+      <Tabs at="bills" say={say} />
       <p className={s.note}>{say(pur.can.match ? "inv.orderNotOpen"
         : "inv.cannotMatch")}</p></Page>;
   }
   return (
-    <Page title={head}>
+    <Page title={head} crumbs={trail(pur, "inv.title", ["bills"])}>
       <Tabs at="bills" say={say} />
-      {crumb(pur, "inv.back", ["bills"])}
       <p className={s.muted}>{say("inv.formIntro", {
         sup: pur.supplier(o.supplierId) })}</p>
       <InvoiceEditor pur={pur} o={o} />
@@ -286,8 +282,9 @@ export function MatchPage(p: { pur: Pur; id: string }) {
   const o = i === undefined ? undefined
     : pur.p.orders.find((x) => x.id === i.orderId);
   if (i === undefined || o === undefined) {
-    return <Page title={say("inv.title")}><Tabs at="bills" say={say} />
-      {crumb(pur, "inv.back", ["bills"])}
+    return <Page title={say("inv.title")}
+      crumbs={trail(pur, "inv.title", ["bills"])}>
+      <Tabs at="bills" say={say} />
       <p className={s.error}>{say("inv.gone")}</p></Page>;
   }
   const head = say("inv.heading", { n: i.number });
@@ -310,36 +307,46 @@ export function MatchPage(p: { pur: Pur; id: string }) {
       by: pur.me, on: pur.today });
     toast.show(say("inv.handedToast"));
   };
+  const mst = i.state === "entered" ? matchStatusOf(pur, i) : null;
+  const state: HeaderState = mst !== null ? { word: say(`inv.st.${mst}`),
+    tone: mst === "matched" ? "success" : mst === "mismatch" ? "danger"
+      : "warning" } : headState("booked", say(stateWord(i)));
+  const facts: [string, ReactNode][] = [
+    [say("col.status"), say(stateWord(i))],
+    [say("inv.ref"), i.supplierRef],
+    [say("gr.order"), <a key="o" href={hrefOf("purchase", "orders",
+      o.id)}>{o.number}</a>],
+    [say("gr.supplier"), pur.supplier(o.supplierId) || "-"],
+    [say("inv.issued"), pur.day(i.issueDate)],
+    [say("inv.due"), pur.day(i.dueDate)],
+    [say("inv.enteredBy"), `${pur.who(i.by)}, ${pur.day(i.on)}`],
+    ...(i.handedBy === null ? [] : [[say("inv.handedBy"),
+      `${pur.who(i.handedBy)}, ${pur.day(i.handedOn)}`] as
+      [string, ReactNode]]),
+    ...(i.exceptionReason === "" ? [] : [[say("inv.exReason"),
+      i.exceptionReason] as [string, ReactNode]]),
+    [say("doc.related"), <span key="rel">
+      {i.billId !== null && <>{say("inv.wherePay")}{" "}<a href={hrefOf(
+        "payables", "bills", i.billId)}>{say("inv.openPay")}</a>{" "}</>}
+      {journal === undefined ? say("inv.whereNoClear")
+        : say("inv.whereClear", { dr: acctLabel("2020", pur.lang),
+          cr: journal.lines.filter((l) => l.credit > 0n).map((l) =>
+            acctLabel(l.account, pur.lang)).join(", ") })}</span>]];
   return (
-    <Page title={head}>
+    <Page title={i.number} crumbs={trail(pur, "inv.title", ["bills"])}
+      state={state}>
       <Tabs at="bills" say={say} />
-      {crumb(pur, "inv.back", ["bills"])}
-      <div className={s.actions}>
-        <Status state={i.state === "entered" ? "draft" : "booked"}
-          word={say(stateWord(i))} />
-      </div>
-      <ul className={s.where}>
-        <li><strong>{say("inv.ref")}</strong> {i.supplierRef}</li>
-        <li><strong>{say("gr.order")}</strong> <a href={hrefOf("purchase",
-          "orders", o.id)}>{o.number}</a></li>
-        <li><strong>{say("gr.supplier")}</strong> {pur.supplier(
-          o.supplierId) || "-"}</li>
-        <li><strong>{say("inv.issued")}</strong> {pur.day(i.issueDate)}</li>
-        <li><strong>{say("inv.due")}</strong> {pur.day(i.dueDate)}</li>
-        <li><strong>{say("inv.enteredBy")}</strong> {pur.who(i.by)},{" "}
-          {pur.day(i.on)}</li>
-        {i.handedBy !== null && <li><strong>{say("inv.handedBy")}</strong>
-          {" "}{pur.who(i.handedBy)}, {pur.day(i.handedOn)}</li>}
-        {i.exceptionReason !== "" && <li><strong>{say("inv.exReason")}
-        </strong> {i.exceptionReason}</li>}
-      </ul>
       {i.state === "handed-off" && i.billId !== null && (
         <p className={s.note}>{say("inv.payNow", { st: bill === undefined
           ? say("inv.payGone") : say(`inv.ps.${bill.state}`) })}{" "}
           <a href={hrefOf("payables", "bills", i.billId)}>
             {say("inv.openPay")}</a></p>)}
-      <h2 className={s.h2}>{say("inv.three")}</h2>
-      <MatchTable pur={pur} inv={i} />
+      <DocSheet pur={pur} label={say("doc.bill")} title={say("doc.bill")}
+        reference={i.number} date={pur.day(i.issueDate)}>
+        <Facts items={facts} />
+        <SheetHead>{say("inv.three")}</SheetHead>
+        <MatchTable pur={pur} inv={i} />
+      </DocSheet>
       {i.state === "entered" && mine && pur.can.match && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -367,19 +374,6 @@ export function MatchPage(p: { pur: Pur; id: string }) {
               {say(ex ? "inv.handEx" : "inv.hand")}</button>
           </div>
         </div>)}
-      <h2 className={s.h2}>{say("gr.where")}</h2>
-      <ul className={s.where}>
-        <li>{say("inv.whereList")} <a href={hrefOf("purchase", "bills")}>
-          {say("tab.bills")}</a></li>
-        <li>{say("gr.whereOrder")} <a href={hrefOf("purchase", "orders",
-          o.id)}>{o.number}</a></li>
-        {i.billId !== null && <li>{say("inv.wherePay")} <a href={hrefOf(
-          "payables", "bills", i.billId)}>{say("inv.openPay")}</a></li>}
-        <li>{journal === undefined ? say("inv.whereNoClear")
-          : say("inv.whereClear", { dr: acctLabel("2020", pur.lang),
-            cr: journal.lines.filter((l) => l.credit > 0n).map((l) =>
-              acctLabel(l.account, pur.lang)).join(", ") })}</li>
-      </ul>
     </Page>
   );
 }

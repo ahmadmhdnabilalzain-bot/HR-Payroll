@@ -1387,6 +1387,10 @@ a.row:focus-visible {
   letter-spacing: 0.2px;
 }
 
+.table td[data-nowrap] {
+  white-space: nowrap;
+}
+
 .table [data-end="true"] {
   text-align: end;
   white-space: nowrap;
@@ -1538,6 +1542,22 @@ a.row:focus-visible {
   color: var(--color-text);
   font-size: var(--text-md);
   line-height: 26px;
+}
+
+.paper[data-doc] {
+  max-inline-size: none;
+  min-block-size: 0;
+  padding: var(--space-6);
+}
+
+.paper[data-doc] .paperBody {
+  max-inline-size: none;
+}
+
+@media (max-width: 560px) {
+  .paper[data-doc] {
+    padding: var(--space-4);
+  }
 }
 
 .letterhead {

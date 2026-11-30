@@ -1,12 +1,14 @@
 import { signOffRoute } from "@payroll/engine";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ExplainLink } from "../components/explain/Explain";
 import { hrefOf, navigate } from "../demo/route";
 import { accountLabel } from "../payables/chart";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
+import { DataTable, type Column } from "../ui/DataTable";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Amt, headState, Page, Tabs, trail } from "./Bits";
+import { DocSheet, Facts, SheetHead, Totals } from "./doc";
 import { lineNet, rollOf, type Roll } from "./derive";
 import type { Order } from "./model";
 import { orderExplain } from "./order-explain";
@@ -26,8 +28,9 @@ export function OrderPage(p: { pur: Pur; id: string }) {
   const { say } = pur;
   const o = pur.p.orders.find((x) => x.id === p.id);
   if (o === undefined) {
-    return <Page title={say("po.title")}><Tabs at="orders" say={say} />
-      {crumb(pur, "po.back", ["orders"])}
+    return <Page title={say("po.title")}
+      crumbs={trail(pur, "po.title", ["orders"])}>
+      <Tabs at="orders" say={say} />
       <p className={s.muted}>{say("po.gone")}</p></Page>;
   }
   return <OrderView pur={pur} o={o} roll={rollOf(pur.p, o, pur.pay)} />;
@@ -38,6 +41,7 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
   const { say, me } = pur;
   const toast = useToast();
   const [reason, setReason] = useState("");
+  const [declining, setDeclining] = useState(false);
   const shown = shownState(o, roll, pur.pay !== null);
   const sup = pur.pay?.suppliers.find((x) => x.id === o.supplierId);
   const step = nextStep(o);
@@ -63,6 +67,7 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
   const run = (a: PoAction, done: WordKey, then?: () => void): void => {
     if (!tryPo(pur, a)) { toast.show(say("po.t.refused")); return; }
     setReason("");
+    setDeclining(false);
     toast.show(say(done));
     then?.();
   };
@@ -78,76 +83,109 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
     <label className={s.field}>{say(label)}
       <input value={reason} onChange={(e) => setReason(e.target.value)} />
     </label>);
+  const ref = o.version > 1 ? say("po.heading", { n: o.number,
+    v: o.version }) : o.number;
+  const bar = canSign ? (
+    <>
+      <button type="button" className={`${b.btn} ${b.primary}`}
+        onClick={() => run({ type: "pur-po-decide", id: o.id,
+          verdict: "sign-off", reason: "", by: me, on: pur.today },
+        "po.t.signed")}>{say("act.signOff")}</button>
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        aria-expanded={declining} onClick={() => setDeclining(true)}>
+        {say("act.decline")}</button>
+    </>) : undefined;
+  const cols: Column<Order["lines"][number]>[] = [
+    { key: "l", head: say("po.col.line"), cell: (l) => l.description },
+    { key: "a", head: say("po.col.account"),
+      cell: (l) => accountLabel(l.account, pur.lang) },
+    { key: "x", head: say("po.col.tax"), cell: (l) => l.taxCode },
+    { key: "q", head: say("po.col.qty"), end: true,
+      cell: (l) => qtyText(l.qtyMilli) },
+    { key: "r", head: say("po.col.received"), end: true,
+      cell: (l) => qtyText(roll.received[l.id] ?? 0) },
+    ...(pur.pay === null ? [] : [{ key: "b", head: say("po.col.billed"),
+      end: true as const, cell: (l: Order["lines"][number]) =>
+        qtyText(roll.billed[l.id] ?? 0) }]),
+    { key: "u", head: say("po.col.unit"), end: true,
+      cell: (l) => <Amt n={l.unitFils} /> },
+    { key: "n", head: say("po.col.net"), end: true,
+      cell: (l) => <Amt n={lineNet(l)} /> }];
+  const facts: [string, ReactNode][] = [
+    [say("po.supplier"), sup === undefined ? "-"
+      : <a href={hrefOf("payables", "suppliers", sup.id)}>{sup.name}</a>],
+    [say("po.centre"), `${o.costCentre}: ${pur.centre(o.costCentre)}`],
+    [say("po.madeBy"), say("po.whoWhen", { name: pur.who(o.by),
+      date: pur.day(o.on) })],
+    ...(req === undefined ? [] : [[say("po.from"), <a key="rq"
+      href={hrefOf("purchase", "requisitions", req.id)}>{req.number}</a>] as
+      [string, ReactNode]]),
+    ...(rfq === undefined ? [] : [[say("po.from"), <a key="rf"
+      href={hrefOf("purchase", "rfq", rfq.id)}>{rfq.number}</a>] as
+      [string, ReactNode]]),
+    ...(o.sentOn === null ? [] : [[say("po.sentOn"), pur.day(o.sentOn)] as
+      [string, ReactNode]]),
+    ...(o.state === "closed" || o.state === "cancelled" ? [[say(
+      o.state === "closed" ? "po.closedOn" : "po.cancelledOn"),
+    say("po.whenWhy", { date: pur.day(o.closedOn),
+      reason: o.closeReason })] as [string, ReactNode]] : []),
+    ...(roll.live ? [[say("col.receiving"), `${say(
+      `po.rc.${roll.receiving}`)}${pur.pay !== null ? `, ${say(
+      `po.bl.${roll.billing}`)}` : ""}`] as [string, ReactNode]] : []),
+    [say("doc.related"), <span key="rel">
+      {roll.live && <>{say("po.w.commit")}{" "}<a href={hrefOf("purchase",
+        "commitments")}>{say("tab.commit")}</a>{" "}</>}
+      {receipts.map((r) => <span key={r.id}>{say("po.w.receipt")}{" "}
+        <a href={hrefOf("purchase", "receipts", r.id)}>{r.number}</a>{" "}
+      </span>)}
+      {bills.map((i) => {
+        const pb = i.billId === null ? undefined
+          : pur.pay?.bills.find((x) => x.id === i.billId);
+        return (
+          <span key={i.id}>{say("po.w.bill")}{" "}<a href={hrefOf("purchase",
+            "bills", i.id)}>{i.number}</a>
+          {pb !== undefined && <>{" "}{say("po.w.payBill")}{" "}<a
+            href={hrefOf("payables", "bills", pb.id)}>
+            {pb.number || pb.id}</a></>}{" "}</span>);
+      })}
+      {say("po.w.audit")}</span>]];
   return (
-    <Page title={say("po.heading", { n: o.number, v: o.version })}>
+    <Page title={ref} crumbs={trail(pur, "po.title", ["orders"])}
+      state={headState(o.state, say(`po.st.${shown}`))} actions={bar}>
       <Tabs at="orders" say={say} />
-      {crumb(pur, "po.back", ["orders"])}
-      <div className={s.actions}>
-        <Status state={o.state} word={say(`po.st.${shown}`)} />
-        {roll.live && <span className={s.muted}>
-          {say(`po.rc.${roll.receiving}`)}{pur.pay !== null &&
-            `, ${say(`po.bl.${roll.billing}`)}`}</span>}
-      </div>
+      {canSign && declining && (
+        <div className={s.form}>
+          {reasonBox("po.declineWhy")}
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={!why} onClick={() => run({ type: "pur-po-decide",
+                id: o.id, verdict: "decline", reason, by: me,
+                on: pur.today }, "po.t.declined")}>
+              {say("act.decline")}</button>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => { setDeclining(false); setReason(""); }}>
+              {say("cancel")}</button>
+          </div>
+        </div>)}
       {pur.pay === null && roll.live && <p className={s.note}>
         {say("po.closedAtReceiptNote")}</p>}
-      <ul className={s.where}>
-        <li><strong>{say("po.supplier")}</strong>{sup === undefined ? "-"
-          : <a href={hrefOf("payables", "suppliers", sup.id)}>
-            {sup.name}</a>}</li>
-        <li><strong>{say("po.centre")}</strong>
-          {`${o.costCentre}: ${pur.centre(o.costCentre)}`}</li>
-        <li><strong>{say("po.madeBy")}</strong>{say("po.whoWhen", {
-          name: pur.who(o.by), date: pur.day(o.on) })}</li>
-        {req !== undefined && <li><strong>{say("po.from")}</strong>
-          <a href={hrefOf("purchase", "requisitions", req.id)}>
-            {req.number}</a></li>}
-        {rfq !== undefined && <li><strong>{say("po.from")}</strong>
-          <a href={hrefOf("purchase", "rfq", rfq.id)}>{rfq.number}</a></li>}
-        {o.sentOn !== null && <li><strong>{say("po.sentOn")}</strong>
-          {pur.day(o.sentOn)}</li>}
-        {(o.state === "closed" || o.state === "cancelled") && <li>
-          <strong>{say(o.state === "closed" ? "po.closedOn"
-            : "po.cancelledOn")}</strong>{say("po.whenWhy", {
-            date: pur.day(o.closedOn), reason: o.closeReason })}</li>}
-      </ul>
-      <h2 className={s.h2}>{say("po.form.lines")}</h2>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr><th>{say("po.col.line")}</th>
-            <th>{say("po.col.account")}</th><th>{say("po.col.tax")}</th>
-            <th className={s.num}>{say("po.col.qty")}</th>
-            <th className={s.num}>{say("po.col.received")}</th>
-            {pur.pay !== null && <th className={s.num}>
-              {say("po.col.billed")}</th>}
-            <th className={s.num}>{say("po.col.unit")}</th>
-            <th className={s.num}>{say("po.col.net")}</th></tr></thead>
-          <tbody>
-            {o.lines.map((l) => (
-              <tr key={l.id}><td>{l.description}</td>
-                <td>{accountLabel(l.account, pur.lang)}</td>
-                <td>{l.taxCode}</td>
-                <td className={s.num}>{qtyText(l.qtyMilli)}</td>
-                <td className={s.num}>{qtyText(roll.received[l.id] ?? 0)}</td>
-                {pur.pay !== null && <td className={s.num}>
-                  {qtyText(roll.billed[l.id] ?? 0)}</td>}
-                <td className={s.num}><Amt n={l.unitFils} /></td>
-                <td className={s.num}><Amt n={lineNet(l)} /></td></tr>))}
-          </tbody>
-        </table>
-      </div>
-      <ul className={s.where}>
-        <li><strong>{say("po.net")}</strong><Amt n={roll.amounts.net} /></li>
-        <li><strong>{say("po.vat")}</strong><Amt n={roll.amounts.vat} />
-          <ExplainLink explanation={orderExplain(o, say, "vat")}>
-            {say("po.ex.why")}</ExplainLink></li>
-        <li><strong>{say("po.gross")}</strong><Amt n={roll.amounts.gross} />
-          <ExplainLink explanation={orderExplain(o, say, "total")}>
-            {say("po.ex.why")}</ExplainLink></li>
-      </ul>
-      <h2 className={s.h2}>{say("po.terms")}</h2>
-      <TermsView pur={pur} terms={o.terms} />
-      <h2 className={s.h2}>{say("po.route")}</h2>
-      <RouteView pur={pur} o={o} />
+      <DocSheet pur={pur} label={say("doc.po")} title={say("doc.po")}
+        reference={ref} date={pur.day(o.on)}>
+        <Facts items={facts} />
+        <DataTable caption={say("po.form.lines")} columns={cols}
+          rows={o.lines} rowKey={(l) => l.id} />
+        <Totals rows={[
+          { label: say("po.net"), value: <Amt n={roll.amounts.net} /> },
+          { label: say("po.vat"), value: <Amt n={roll.amounts.vat} /> },
+          { label: say("po.gross"), strong: true,
+            value: <Amt n={roll.amounts.gross} />,
+            extra: <ExplainLink explanation={orderExplain(o, say,
+              "total")}>{say("po.ex.why")}</ExplainLink> }]} />
+        <SheetHead>{say("po.terms")}</SheetHead>
+        <TermsView pur={pur} terms={o.terms} />
+        <SheetHead>{say("po.route")}</SheetHead>
+        <RouteView pur={pur} o={o} />
+      </DocSheet>
       <h2 className={s.h2}>{say("po.steps")}</h2>
       <div className={s.form}>
         {o.state === "draft" && maker && buy && (<>
@@ -173,7 +211,8 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
               {say("po.act.delete")}</button>}
           </div></>)}
         {o.state === "waiting" && <p className={s.note}>{step === null ? ""
-          : say("po.waitingNote", { role: say(`po.role.${step}`) })}</p>}
+          : say(canSign ? "po.waitingForYou" : "po.waitingNote",
+            { role: say(`po.role.${step}`) })}</p>}
         {o.state === "waiting" && o.submittedBy === me &&
           o.signs.length === 0 && <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -182,19 +221,6 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
         </div>}
         {o.state === "waiting" && !canSign && pur.signRole === step &&
           <p className={s.muted}>{say("po.notYoursToSign")}</p>}
-        {canSign && (<>
-          {reasonBox("po.declineWhy")}
-          <div className={s.actions}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => run({ type: "pur-po-decide", id: o.id,
-                verdict: "sign-off", reason: "", by: me, on: pur.today },
-              "po.t.signed")}>{say("act.signOff")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
-              disabled={!why} onClick={() => run({ type: "pur-po-decide",
-                id: o.id, verdict: "decline", reason, by: me,
-                on: pur.today }, "po.t.declined")}>
-              {say("act.decline")}</button>
-          </div></>)}
         {canUndo && <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => run({ type: "pur-po-undo", id: o.id, by: me },
@@ -253,26 +279,6 @@ function OrderView(p: { pur: Pur; o: Order; roll: Roll }) {
       </div>
       <h2 className={s.h2}>{say("po.versions")}</h2>
       <Versions pur={pur} o={o} />
-      <h2 className={s.h2}>{say("po.where")}</h2>
-      <ul className={s.where}>
-        <li>{say("po.w.list")} <a href={hrefOf("purchase", "orders")}>
-          {say("tab.orders")}</a></li>
-        {roll.live && <li>{say("po.w.commit")} <a href={hrefOf("purchase",
-          "commitments")}>{say("tab.commit")}</a></li>}
-        {receipts.map((r) => <li key={r.id}>{say("po.w.receipt")} <a
-          href={hrefOf("purchase", "receipts", r.id)}>{r.number}</a></li>)}
-        {bills.map((i) => {
-          const pb = i.billId === null ? undefined
-            : pur.pay?.bills.find((x) => x.id === i.billId);
-          return (
-            <li key={i.id}>{say("po.w.bill")} <a href={hrefOf("purchase",
-              "bills", i.id)}>{i.number}</a>
-            {pb !== undefined && <>{" "}{say("po.w.payBill")} <a
-              href={hrefOf("payables", "bills", pb.id)}>
-              {pb.number || pb.id}</a></>}</li>);
-        })}
-        <li>{say("po.w.audit")}</li>
-      </ul>
     </Page>
   );
 }

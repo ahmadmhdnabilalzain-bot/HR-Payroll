@@ -28,6 +28,16 @@ const EN_COMMON = {
   "act.signOff": "Sign off", "act.decline": "Decline",
   "act.takeBack": "Take back", "act.takeBackDecision":
     "Take back my decision",
+  "col.number": "Number", "col.title": "Title", "col.centre": "Cost centre",
+  "col.needed": "Needed by", "col.status": "Status",
+  "col.estimate": "Estimate", "col.supplier": "Supplier",
+  "col.delivery": "Delivery", "col.receiving": "Receiving",
+  "col.total": "Total", "col.date": "Date", "col.order": "Order",
+  "col.by": "Recorded by", "col.dnote": "Delivery note",
+  "col.result": "Result", "col.billed": "Billed", "col.diff": "Difference",
+  "doc.req": "Purchase requisition", "doc.po": "Purchase order",
+  "doc.gr": "Goods received", "doc.bill": "Supplier bill",
+  "doc.lines": "Lines", "doc.related": "Related",
 } as const;
 const AR_COMMON: Record<keyof typeof EN_COMMON, string> = {
   cancel: "إلغاء", save: "حفظ", back: "رجوع",
@@ -43,6 +53,18 @@ const AR_COMMON: Record<keyof typeof EN_COMMON, string> = {
     "ومقاعد المالية. مقعدك لا يفتحها.",
   "act.signOff": "وقّع", "act.decline": "ارفض",
   "act.takeBack": "استرجع", "act.takeBackDecision": "استرجع قراري",
+  "col.number": "الرقم", "col.title": "العنوان",
+  "col.centre": "مركز التكلفة", "col.needed": "مطلوب بحلول",
+  "col.status": "الحالة", "col.estimate": "التقدير",
+  "col.supplier": "المورد", "col.delivery": "التسليم",
+  "col.receiving": "الاستلام", "col.total": "الإجمالي",
+  "col.date": "التاريخ", "col.order": "أمر الشراء",
+  "col.by": "سجّله", "col.dnote": "إشعار التسليم",
+  "col.result": "النتيجة", "col.billed": "المفوتر",
+  "col.diff": "الفرق",
+  "doc.req": "طلب شراء", "doc.po": "أمر شراء",
+  "doc.gr": "بضائع مستلمة", "doc.bill": "فاتورة مورد",
+  "doc.lines": "البنود", "doc.related": "ذات صلة",
 };
 
 export const EN = { ...EN_COMMON, ...EN_REQ, ...EN_PO, ...EN_GR,

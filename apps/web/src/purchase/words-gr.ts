@@ -80,8 +80,8 @@ export const EN_GR = {
   "gr.whereBills": "Matched against bills in",
   "gr.whereJournal": "In the journal: goods received not billed, debit " +
     "{dr}, credit {cr}.",
-  "gr.whereNoJournal": "In the journal: nothing, as this receipt has no " +
-    "value.",
+  "gr.whereNoJournal": "In the journal: nothing is booked for this " +
+    "receipt yet.",
   "gr.exTitle": "Value received on {n}",
   "gr.exSummary": "Each line's quantity received at the order price, " +
     "net of VAT. The same amount is owed to {acct} until the bill is " +
@@ -183,7 +183,7 @@ export const EN_GR = {
   "inv.delete": "Delete",
   "inv.deleted": "Bill deleted.",
   "inv.handNote": "Handing over makes a draft bill in Payables, which " +
-    "signs it off, books it and pays it. Take it back there, not here.",
+    "signs it off, books it and pays it.",
   "inv.handAgain": "Payables declined the bill. Correct it here if " +
     "needed and hand it over again.",
   "inv.exAsk": "Why hand it over although it does not match?",
@@ -291,8 +291,8 @@ export const AR_GR: Record<keyof typeof EN_GR, string> = {
   "gr.whereBills": "يُطابق مع الفواتير في",
   "gr.whereJournal": "في دفتر اليومية: بضائع مستلمة لم تُفوتر، مدين " +
     "{dr}، دائن {cr}.",
-  "gr.whereNoJournal": "في دفتر اليومية: لا شيء، فهذا الاستلام بلا " +
-    "قيمة.",
+  "gr.whereNoJournal": "في دفتر اليومية: لا شيء مُسجَّل لهذا " +
+    "الاستلام بعد.",
   "gr.exTitle": "قيمة المستلم في {n}",
   "gr.exSummary": "كمية كل بند مستلم بسعر الأمر، بدون ضريبة القيمة " +
     "المضافة. المبلغ نفسه مستحق في {acct} حتى تُقيّد الفاتورة.",
@@ -391,7 +391,7 @@ export const AR_GR: Record<keyof typeof EN_GR, string> = {
   "inv.delete": "احذف",
   "inv.deleted": "حُذفت الفاتورة.",
   "inv.handNote": "التسليم ينشئ مسودة فاتورة في الذمم الدائنة، التي " +
-    "توقّعها وتقيّدها وتدفعها. استرجعها هناك، لا هنا.",
+    "توقّعها وتقيّدها وتدفعها.",
   "inv.handAgain": "رفضت الذمم الدائنة الفاتورة. صحّحها هنا إن لزم " +
     "وسلّمها مرة أخرى.",
   "inv.exAsk": "لماذا تُسلّم رغم أنها غير مطابقة؟",

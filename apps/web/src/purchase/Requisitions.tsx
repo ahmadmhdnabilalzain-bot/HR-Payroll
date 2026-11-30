@@ -5,7 +5,9 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { accountLabel } from "../payables/chart";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Amt, headState, Page, Status, Tabs, trail } from
+  "./Bits";
+import { DocSheet, Facts, SheetHead } from "./doc";
 import { LinesEditor, readLines, textOf, useListFilter, type LineText }
   from "./edit-req";
 import { routeExplain } from "./explain-req";
@@ -14,6 +16,8 @@ import type { PurchaseState, Requisition } from "./model";
 import { maySignReq, nextStep, reqUsed } from "./reduce-req";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { DataTable, type Column } from "../ui/DataTable";
+import { Spine, type SpineStep } from "../ui/Spine";
 import s from "../payables/payables.module.css";
 
 type Shown = Requisition["state"] | "ordered";
@@ -33,6 +37,19 @@ export function ReqList(p: { pur: Pur }) {
   const rows = [...pur.p.requisitions].reverse().filter((r) =>
     (f.filter === "all" || shownState(pur.p, r) === f.filter) &&
     f.match(r.number, r.title));
+  const cols: Column<Requisition>[] = [
+    { key: "number", head: say("col.number"), cell: (r) => r.number },
+    { key: "title", head: say("col.title"), cell: (r) => r.title },
+    { key: "centre", head: say("col.centre"),
+      cell: (r) => pur.centre(r.costCentre) },
+    { key: "needed", head: say("col.needed"),
+      cell: (r) => pur.day(r.neededBy) },
+    { key: "status", head: say("col.status"), cell: (r) => {
+      const st = shownState(pur.p, r);
+      return <Status state={st} word={say(`req.s.${st}`)} />;
+    } },
+    { key: "est", head: say("col.estimate"), end: true,
+      cell: (r) => <Amt n={estimateOf(r.lines)} /> }];
   return (
     <Page title={say("req.title")}>
       <Tabs at="requisitions" say={say} />
@@ -55,25 +72,9 @@ export function ReqList(p: { pur: Pur }) {
         { n: rows.length })}</p>
       {rows.length === 0 && <Empty compact title={say(
         pur.p.requisitions.length === 0 ? "req.none" : "req.noneMatch")} />}
-      <ul className={s.rows}>
-        {rows.map((r) => {
-          const st = shownState(pur.p, r);
-          return (
-            <li key={r.id} className={s.row}>
-              <div className={s.rowMain}>
-                <a href={hrefOf("purchase", "requisitions", r.id)}>
-                  <strong>{r.number}</strong> {r.title}</a>
-                <span className={s.muted}>{say("req.rowMeta", {
-                  centre: pur.centre(r.costCentre),
-                  date: pur.day(r.neededBy) })}</span>
-              </div>
-              <div className={s.rowSide}>
-                <Status state={st} word={say(`req.s.${st}`)} />
-                <Amt n={estimateOf(r.lines)} />
-              </div>
-            </li>);
-        })}
-      </ul>
+      {rows.length > 0 && <DataTable caption={say("req.title")}
+        columns={cols} rows={rows} rowKey={(r) => r.id}
+        href={(r) => hrefOf("purchase", "requisitions", r.id)} />}
     </Page>
   );
 }
@@ -94,9 +95,9 @@ export function ReqForm(p: { pur: Pur; id: string }) {
   const editable = p.id === "" ? pur.can.raise : base !== undefined &&
     base.state === "draft" && base.by === pur.me;
   if (!editable) {
-    return <Page title={say("req.title")}>
+    return <Page title={say("req.title")}
+      crumbs={trail(pur, "req.title", ["requisitions"])}>
       <Tabs at="requisitions" say={say} />
-      {crumb(pur, "req.back", ["requisitions"])}
       <p className={s.note}>{say("req.gone")}</p></Page>;
   }
   const read = readLines(lines, say);
@@ -119,9 +120,9 @@ export function ReqForm(p: { pur: Pur; id: string }) {
       l.estUnitFils), 0) : null;
   return (
     <Page title={base === undefined ? say("req.newTitle")
-      : say("req.editTitle", { n: base.number })}>
+      : say("req.editTitle", { n: base.number })}
+      crumbs={trail(pur, "req.title", ["requisitions"])}>
       <Tabs at="requisitions" say={say} />
-      {crumb(pur, "req.back", ["requisitions"])}
       <p className={s.muted}>{say("req.formIntro")}</p>
       <form className={s.form} noValidate onSubmit={(e) => {
         e.preventDefault(); save(); }}>
@@ -170,25 +171,24 @@ function Route(p: { pur: Pur; r: Requisition }) {
   if (r.state === "draft") {
     return <p className={s.muted}>{say("req.routeDraft")}</p>;
   }
+  const steps: SpineStep[] = r.route.map((role, i) => {
+    const sg = r.signs[i];
+    const now = sg === undefined && i === r.signs.length &&
+      r.state === "waiting";
+    return { id: `${role}${i}`, label: say(`req.role.${role}`),
+      state: sg !== undefined && sg.verdict === "sign-off" ? "done"
+        : now ? "now" : "later",
+      word: sg === undefined ? say(now ? "req.stepWaiting"
+        : "req.stepLater") : sg.verdict === "sign-off"
+        ? say("req.stepDone", { name: pur.who(sg.by),
+          date: pur.day(sg.on) })
+        : say("req.stepDeclined", { name: pur.who(sg.by),
+          date: pur.day(sg.on), reason: sg.reason }) };
+  });
   return (
     <>
       <p className={s.muted}>{say("req.routeNote")}</p>
-      <ol className={s.checks}>
-        {r.route.map((role, i) => {
-          const sg = r.signs[i];
-          const what = sg === undefined
-            ? say(i === r.signs.length && r.state === "waiting"
-              ? "req.stepWaiting" : "req.stepLater")
-            : sg.verdict === "sign-off"
-              ? say("req.stepSigned", { name: pur.who(sg.by),
-                date: pur.day(sg.on) })
-              : say("req.stepDeclined", { name: pur.who(sg.by),
-                date: pur.day(sg.on), reason: sg.reason });
-          return <li key={`${role}${i}`}><strong>{say("req.step",
-            { n: i + 1, role: say(`req.role.${role}`) })}</strong>
-          {" "}{what}</li>;
-        })}
-      </ol>
+      <Spine steps={steps} label={say("req.routeLabel")} />
     </>
   );
 }
@@ -199,11 +199,12 @@ export function ReqPage(p: { pur: Pur; id: string }) {
   const { say } = pur;
   const toast = useToast();
   const [reason, setReason] = useState("");
+  const [declining, setDeclining] = useState(false);
   const r = pur.p.requisitions.find((x) => x.id === p.id);
   if (r === undefined) {
-    return <Page title={say("req.title")}>
+    return <Page title={say("req.title")}
+      crumbs={trail(pur, "req.title", ["requisitions"])}>
       <Tabs at="requisitions" say={say} />
-      {crumb(pur, "req.back", ["requisitions"])}
       <p className={s.note}>{say("req.gone")}</p></Page>;
   }
   const st = shownState(pur.p, r);
@@ -229,54 +230,79 @@ export function ReqPage(p: { pur: Pur; id: string }) {
       on: pur.today }, say(verdict === "sign-off" ? "req.signed"
       : "req.declined"), { type: "pur-req-undo", id: r.id, by: pur.me });
     setReason("");
+    setDeclining(false);
   };
   const why = step === null ? null : mine || r.submittedBy === pur.me
     ? say("req.ownNote") : r.signs.some((x) => x.by === pur.me)
       ? say("req.earlierNote") : pur.signRole !== step
         ? say("req.notRole", { role: say(`req.role.${step}`) }) : null;
+  const bar = sign ? (
+    <>
+      <button type="button" className={`${b.btn} ${b.primary}`}
+        onClick={() => decide("sign-off")}>{say("act.signOff")}</button>
+      <button type="button" className={`${b.btn} ${b.secondary}`}
+        aria-expanded={declining} onClick={() => setDeclining(true)}>
+        {say("act.decline")}</button>
+    </>) : undefined;
+  const cols: Column<Requisition["lines"][number]>[] = [
+    { key: "d", head: say("req.thDesc"), cell: (l) => l.description },
+    { key: "q", head: say("req.thQty"), end: true,
+      cell: (l) => <span dir="ltr">{qtyText(l.qtyMilli)}</span> },
+    { key: "u", head: say("req.thUnit"), end: true,
+      cell: (l) => l.estUnitFils === 0 ? say("req.noEstimate")
+        : <Amt n={l.estUnitFils} /> },
+    { key: "n", head: say("req.thNet"), end: true,
+      cell: (l) => <Amt n={purchaseNet(l.qtyMilli, l.estUnitFils)} /> },
+    { key: "a", head: say("req.thAccount"),
+      cell: (l) => accountLabel(l.account, pur.lang) }];
   return (
-    <Page title={say("req.heading", { n: r.number })}>
+    <Page title={say("req.heading", { n: r.number })}
+      crumbs={trail(pur, "req.title", ["requisitions"])}
+      state={headState(st, say(`req.s.${st}`))} actions={bar}>
       <Tabs at="requisitions" say={say} />
-      {crumb(pur, "req.back", ["requisitions"])}
-      <div className={s.actions}>
-        <Status state={st} word={say(`req.s.${st}`)} />
-      </div>
-      <ul className={s.where}>
-        <li><strong>{say("req.fTitle")}</strong>{r.title}</li>
-        <li><strong>{say("req.fCentre")}</strong>
-          {pur.centre(r.costCentre)}</li>
-        <li><strong>{say("req.fNeeded")}</strong>{pur.day(r.neededBy)}</li>
-        <li><strong>{say("req.raised")}</strong>{pur.who(r.by)},{" "}
-          {pur.day(r.on)}</li>
-        {r.note !== "" && <li><strong>{say("req.fNote")}</strong>{r.note}
-        </li>}
-      </ul>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr><th>{say("req.thDesc")}</th>
-            <th className={s.num}>{say("req.thQty")}</th>
-            <th className={s.num}>{say("req.thUnit")}</th>
-            <th className={s.num}>{say("req.thNet")}</th>
-            <th>{say("req.thAccount")}</th></tr></thead>
-          <tbody>
-            {r.lines.map((l) => (
-              <tr key={l.id}><td>{l.description}</td>
-                <td className={s.num} dir="ltr">{qtyText(l.qtyMilli)}</td>
-                <td className={s.num}>{l.estUnitFils === 0
-                  ? say("req.noEstimate") : <Amt n={l.estUnitFils} />}</td>
-                <td className={s.num}><Amt n={purchaseNet(l.qtyMilli,
-                  l.estUnitFils)} /></td>
-                <td>{accountLabel(l.account, pur.lang)}</td></tr>))}
-          </tbody>
-          <tfoot><tr><th colSpan={3}>{say("req.estimate")}</th>
-            <td className={s.num}><Explainable explanation={ex}>
-              <Amt n={total} /></Explainable></td><td /></tr></tfoot>
-        </table>
-      </div>
-      <h2 className={s.h2}>{say("req.route")}</h2>
-      <Route pur={pur} r={r} />
-      <p className={s.muted}><ExplainLink explanation={ex}>
-        {say("req.ex.open")}</ExplainLink></p>
+      {sign && declining && (
+        <div className={s.form}>
+          <label className={s.field}>{say("req.declineWhy")}
+            <input value={reason} onChange={(e) =>
+              setReason(e.target.value)} /></label>
+          <div className={s.actions}>
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              disabled={reason.trim().length < 3}
+              onClick={() => decide("decline")}>{say("act.decline")}</button>
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => { setDeclining(false); setReason(""); }}>
+              {say("cancel")}</button>
+          </div>
+        </div>)}
+      <DocSheet pur={pur} label={say("doc.req")} title={say("doc.req")}
+        reference={r.number} date={pur.day(r.on)}>
+        <Facts items={[
+          [say("req.fTitle"), r.title],
+          [say("req.fCentre"), pur.centre(r.costCentre)],
+          [say("req.fNeeded"), pur.day(r.neededBy)],
+          [say("req.raised"), `${pur.who(r.by)}, ${pur.day(r.on)}`],
+          ...(r.note !== "" ? [[say("req.noteShown"), r.note] as
+            [string, string]] : []),
+          [say("doc.related"), <span key="rel">
+            {rfqs.map((x) => <span key={x.id}>{say("req.whereRfq")}{" "}
+              <a href={hrefOf("purchase", "rfq", x.id)}>{x.number}</a>{" "}
+              ({say(`rfq.s.${x.state}`)}){" "}</span>)}
+            {orders.map((x) => <span key={x.id}>{say("req.whereOrder")}{" "}
+              <a href={hrefOf("purchase", "orders", x.id)}>{x.number}</a>
+              {" "}</span>)}
+            {orders.length === 0 && rfqs.length === 0 &&
+              say("req.whereNone")}
+            <a href={hrefOf("reports", "audit")}>{say("req.auditLink")}</a>
+          </span>]]} />
+        <DataTable caption={say("req.heading", { n: r.number })}
+          columns={cols} rows={r.lines} rowKey={(l) => l.id}
+          totals={{ d: say("req.estimate"), n: <Explainable
+            explanation={ex}><Amt n={total} /></Explainable> }} />
+        <SheetHead>{say("req.route")}</SheetHead>
+        <Route pur={pur} r={r} />
+        <p className={s.muted}><ExplainLink explanation={ex}>
+          {say("req.ex.open")}</ExplainLink></p>
+      </DocSheet>
       {r.state === "draft" && mine && (
         <div className={s.form}>
           {draftRoute.length === 0 && <p className={s.error} role="alert">
@@ -300,24 +326,9 @@ export function ReqPage(p: { pur: Pur; id: string }) {
         </div>)}
       {step !== null && (
         <div className={s.form}>
-          <p className={s.note}>{say("req.waitingFor",
-            { role: say(`req.role.${step}`) })}</p>
-          {why !== null && <p className={s.muted}>{why}</p>}
-          {sign && (
-            <>
-              <label className={s.field}>{say("req.declineWhy")}
-                <input value={reason} onChange={(e) =>
-                  setReason(e.target.value)} /></label>
-              <div className={s.actions}>
-                <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => decide("sign-off")}>
-                  {say("act.signOff")}</button>
-                <button type="button" className={`${b.btn} ${b.quiet}`}
-                  disabled={reason.trim().length < 3}
-                  onClick={() => decide("decline")}>
-                  {say("act.decline")}</button>
-              </div>
-            </>)}
+          <p className={s.note}>{say(sign ? "req.waitingForYou"
+            : "req.waitingFor", { role: say(`req.role.${step}`) })}</p>
+          {!sign && why !== null && <p className={s.muted}>{why}</p>}
           {r.submittedBy === pur.me && r.signs.length === 0 && (
             <div className={s.actions}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -344,19 +355,6 @@ export function ReqPage(p: { pur: Pur; id: string }) {
               {say("req.toOrder")}</a>
           </div>}
         </div>)}
-      <h2 className={s.h2}>{say("req.where")}</h2>
-      <ul className={s.where}>
-        <li>{say("req.whereList")} <a href={hrefOf("purchase",
-          "requisitions")}>{say("req.title")}</a></li>
-        {rfqs.map((x) => <li key={x.id}>{say("req.whereRfq")} <a
-          href={hrefOf("purchase", "rfq", x.id)}>{x.number}</a>{" "}
-          ({say(`rfq.s.${x.state}`)})</li>)}
-        {orders.map((x) => <li key={x.id}>{say("req.whereOrder")} <a
-          href={hrefOf("purchase", "orders", x.id)}>{x.number}</a></li>)}
-        {orders.length === 0 && <li>{say("req.whereNone")}</li>}
-        <li>{say("req.whereAudit")} <a href={hrefOf("reports", "audit")}>
-          {say("req.auditLink")}</a></li>
-      </ul>
     </Page>
   );
 }

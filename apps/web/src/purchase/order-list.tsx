@@ -2,14 +2,17 @@ import { useMemo, useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { Amt, Page, Status, Tabs } from "./Bits";
-import { rollOf, type Receiving } from "./derive";
+import { rollOf, type Receiving, type Roll } from "./derive";
 import type { Order, OrderState } from "./model";
 import { shownState } from "./order-state";
 import type { Pur } from "./usePur";
 import { Empty } from "../ui/templates";
+import { DataTable, type Column } from "../ui/DataTable";
+import d from "./purchase-doc.module.css";
 import s from "../payables/payables.module.css";
 import x from "./purchase-po.module.css";
 
+type Row = { o: Order; roll: Roll };
 const STATES: ("all" | OrderState)[] = ["all", "draft", "waiting",
   "signed-off", "sent", "closed", "cancelled"];
 const RECEIVING: ("any" | Receiving)[] = ["any", "not-received",
@@ -35,6 +38,24 @@ export function OrderList(p: { pur: Pur }) {
   const used = [...new Set(st.orders.map((o) => o.supplierId))];
   const count = (k: OrderState): number =>
     st.orders.filter((o) => o.state === k).length;
+  const cols: Column<Row>[] = [
+    { key: "n", head: say("col.number"),
+      cell: ({ o }) => o.version > 1 ? say("po.heading", { n: o.number,
+        v: o.version }) : o.number },
+    { key: "s", head: say("col.supplier"),
+      cell: ({ o }) => pur.supplier(o.supplierId) },
+    { key: "c", head: say("col.centre"),
+      cell: ({ o }) => pur.centre(o.costCentre) },
+    { key: "d", head: say("col.delivery"),
+      cell: ({ o }) => pur.day(o.terms.deliveryDate) },
+    { key: "r", head: say("col.receiving"), cell: ({ roll }) => !roll.live
+      ? null : <>{say(`po.rc.${roll.receiving}`)}{pur.pay !== null && <span
+        className={d.sub}>{say(`po.bl.${roll.billing}`)}</span>}</> },
+    { key: "t", head: say("col.status"), cell: ({ o, roll }) => <Status
+      state={o.state} word={say(`po.st.${shownState(o, roll,
+        pur.pay !== null)}`)} /> },
+    { key: "g", head: say("col.total"), end: true,
+      cell: ({ roll }) => <Amt n={roll.amounts.gross} /> }];
   return (
     <Page title={say("po.title")}>
       <Tabs at="orders" say={say} />
@@ -45,22 +66,15 @@ export function OrderList(p: { pur: Pur }) {
       </div> : <p className={s.muted}>{say("po.onlyBuyer")}</p>}
       {st.orders.length === 0 ? <Empty compact title={say("po.none")} />
         : (<>
-          <ul className={s.tiles}>
-            {(["waiting", "signed-off", "sent"] as const).map((k) => (
-              <li key={k} className={s.tile}>
-                <button type="button" className={x.tileBtn}
-                  aria-pressed={state === k} onClick={() => setState(k)}>
-                  <span className={s.tileNum}>{count(k)}</span>
-                  <span>{say(`po.st.${k}`)}</span></button></li>))}
-          </ul>
+          <div className={`${b.seg} ${b.segWrap}`} role="group"
+            aria-label={say("po.filterState")}>
+            {STATES.map((k) => (
+              <button key={k} type="button" className={b.segItem}
+                aria-pressed={state === k} onClick={() => setState(k)}>
+                {`${k === "all" ? say("po.f.all") : say(`po.st.${k}`)} ${
+                  k === "all" ? st.orders.length : count(k)}`}</button>))}
+          </div>
           <div className={x.filters}>
-            <label className={s.field}>{say("po.filterState")}
-              <select value={state} onChange={(e) =>
-                setState(e.target.value as "all" | OrderState)}>
-                {STATES.map((k) => <option key={k} value={k}>
-                  {k === "all" ? say("po.f.all") : say(`po.st.${k}`)}
-                </option>)}
-              </select></label>
             <label className={s.field}>{say("po.filterSupplier")}
               <select value={sup} onChange={(e) => setSup(e.target.value)}>
                 <option value="">{say("po.f.anySupplier")}</option>
@@ -82,31 +96,9 @@ export function OrderList(p: { pur: Pur }) {
             { n: rows.length, total: st.orders.length })}</p>
           {rows.length === 0 && <p className={s.muted}>
             {say("po.noMatch")}</p>}
-          <ul className={s.rows}>
-            {rows.map(({ o, roll }) => {
-              const shown = shownState(o, roll, pur.pay !== null);
-              return (
-                <li key={o.id} className={s.row}>
-                  <div className={s.rowMain}>
-                    <a href={hrefOf("purchase", "orders", o.id)}>
-                      <strong>{say("po.heading", { n: o.number,
-                        v: o.version })}</strong></a>
-                    <span>{pur.supplier(o.supplierId) || "-"}</span>
-                    <span className={s.muted}>{say("po.rowInfo", {
-                      n: o.lines.length, c: pur.centre(o.costCentre),
-                      d: pur.day(o.terms.deliveryDate) || "-" })}</span>
-                    {roll.live && <span className={s.muted}>
-                      {say(`po.rc.${roll.receiving}`)}
-                      {pur.pay !== null &&
-                        `, ${say(`po.bl.${roll.billing}`)}`}</span>}
-                  </div>
-                  <div className={s.rowSide}>
-                    <Status state={o.state} word={say(`po.st.${shown}`)} />
-                    <Amt n={roll.amounts.gross} />
-                  </div>
-                </li>);
-            })}
-          </ul>
+          {rows.length > 0 && <DataTable caption={say("po.title")}
+            columns={cols} rows={rows} rowKey={(r) => r.o.id}
+            href={(r) => hrefOf("purchase", "orders", r.o.id)} />}
         </>)}
     </Page>
   );

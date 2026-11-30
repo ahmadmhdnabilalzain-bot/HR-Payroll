@@ -40,6 +40,8 @@ export interface ReportColumn {
    * even a plain number or text that carries no `{ fils }`.
    */
   money?: boolean;
+  /** Keep the cell on one line (a number, a date, a short code). */
+  nowrap?: boolean;
 }
 
 /** A CSV a spreadsheet opens: formula-safe, plain numbers, a BOM. */
@@ -113,6 +115,8 @@ export function ReportPage(p: {
   empty?: { title: string; why?: string };
   /** Under the table, before the sources line (a count, a scope). */
   foot?: string;
+  /** A block after the table (a reconciliation), before the note. */
+  after?: ReactNode;
   id?: string;
   /** One more action before the menu (e.g. run a check). */
   actions?: ReactNode;
@@ -251,6 +255,7 @@ export function ReportPage(p: {
               className={href === undefined ? undefined : s.linkRow}>
               {r.map((v, j) => (
                 <td key={j} data-end={end(j)}
+                  data-nowrap={p.columns[j]?.nowrap === true || undefined}
                   data-label={p.columns[j]?.label}>
                   {j === 0 && href !== undefined ? (
                     <a className={s.rowLink} href={href}>

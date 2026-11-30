@@ -56,6 +56,15 @@ export function ValuationPage(p: { st: Stock }) {
         <div className={s.metaBox}>
           <Tabs at="valuation" say={say} />
           <Method say={say} />
+        </div>)}
+      columns={[{ label: say("val.item") }, { label: say("rep.loc") },
+        { label: say("val.unit") },
+        { label: say("val.qty"), end: true },
+        { label: say("val.avg"), end: true, money: true },
+        { label: say("val.value"), end: true, money: true }]}
+      after={(
+        <details className={s.metaBox}>
+          <summary>{say("val.agreeHead")}</summary>
           <div className={s.bridge} role="group"
             aria-label={say("val.bridge")}>
             {bridge.map(([label, n]) => (
@@ -65,12 +74,7 @@ export function ValuationPage(p: { st: Stock }) {
             <span className={s.muted}>{say(tie.agrees ? "val.agrees"
               : "val.differs")}</span>
           </div>
-        </div>)}
-      columns={[{ label: say("val.item") }, { label: say("rep.loc") },
-        { label: say("val.unit") },
-        { label: say("val.qty"), end: true },
-        { label: say("val.avg"), end: true, money: true },
-        { label: say("val.value"), end: true, money: true }]}
+        </details>)}
       rows={lines.map(row)}
       total={[say("val.total"), "", "", "", "", m(tie.total)]}
       explain={(r, col) => {

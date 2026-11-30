@@ -18,10 +18,13 @@ export function Paper(p: { company: string; title: string;
   date?: string | undefined; sign?: ReactNode;
   stamp?: string | undefined;
   /** A document with a table: the body takes the paper's width. */
-  wide?: boolean; children: ReactNode }) {
+  wide?: boolean | undefined;
+  /** A working document: full width, tables fit, no letter height. */
+  doc?: boolean | undefined; children: ReactNode }) {
   const tagline = LETTERHEAD.tagline;
   return (
-    <article className={s["paper"]} aria-label={p.label}>
+    <article className={s["paper"]} aria-label={p.label}
+      data-doc={p.doc === true || undefined}>
       <header className={s["letterhead"]}>
         <span className={s["lhName"]}>
           {p.company}

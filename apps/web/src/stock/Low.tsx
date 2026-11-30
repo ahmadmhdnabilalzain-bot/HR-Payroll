@@ -87,8 +87,7 @@ export function LowPage(p: { st: Stock }) {
     <Page title={say("low.title")}>
       <Tabs at="low" say={say} />
       <Method say={say} />
-      <p className={s.muted}>{say("low.intro")}</p>
-      <p className={s.muted}>{say("reo.intro")}</p>
+      <p className={s.muted}>{say("low.intro")}{" "}{say("reo.intro")}</p>
       <p className={s.honest}>{say(port.present ? "reo.viaPurchase"
         : "reo.noPurchase")}</p>
       {rows.length === 0 && <Empty compact title={say("low.none")} />}

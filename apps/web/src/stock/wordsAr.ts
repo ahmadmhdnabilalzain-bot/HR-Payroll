@@ -132,6 +132,7 @@ const BASE_AR: Record<keyof typeof BASE_EN, string> = {
   "val.avg": "متوسط التكلفة", "val.value": "القيمة",
   "val.total": "قيمة المخزون",
   "val.bridge": "من هذا التقرير إلى الدفاتر",
+  "val.agreeHead": "التوافق مع الدفاتر",
   "val.opening": "ناقص الرصيد الافتتاحي، ليس في الدفاتر بعد",
   "val.openingWord": "الرصيد الافتتاحي، ليس في الدفاتر بعد",
   "val.inBooks": "المخزون الذي ينبغي أن تحتويه الدفاتر",
