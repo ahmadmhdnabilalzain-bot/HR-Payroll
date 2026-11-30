@@ -5,7 +5,6 @@ import { amountsHidden, maskMoney } from "../../ui/mask";
 import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import { Sheet } from "../../ui/templates";
-import { useToast } from "../../ui/Toast";
 import { itemHref } from "../../item/href";
 import { textIn, titleIn } from "./lang";
 import { RedFlag } from "../../hrflags/RedFlag";
@@ -49,9 +48,14 @@ export function useUnread(): { label: string; unread: number } {
 export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
   const { t, lang } = useLocale();
   const { data, state, dispatch } = useDemo();
-  const toast = useToast();
+  // The sheet is a modal layer: a toast would sit behind it, so the
+  // confirmation and its Undo stay inside the sheet.
+  const [undoIds, setUndoIds] = useState<string[] | null>(null);
   const setOpen = (v: boolean): void => {
-    if (!v) p.onClose();
+    if (!v) {
+      setUndoIds(null);
+      p.onClose();
+    }
   };
   const notes = inboxNotes(data, state);
   const unread = notes.filter((n) => n.unread).map((n) => n.id);
@@ -97,10 +101,21 @@ export function NotificationsSheet(p: { open: boolean; onClose(): void }) {
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => {
                 dispatch({ type: "notes-read", ids: unread });
-                toast.show(t("inbox.readToast"), () =>
-                  dispatch({ type: "notes-unread", ids: unread }));
+                setUndoIds(unread);
               }}>
               {t("inbox.markAllRead")}
+            </button>
+          </div>
+        )}
+        {unread.length === 0 && undoIds !== null && (
+          <div className={s.sheetFoot}>
+            <p className={s.meta} role="status">{t("inbox.readToast")}</p>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => {
+                dispatch({ type: "notes-unread", ids: undoIds });
+                setUndoIds(null);
+              }}>
+              {t("inbox.undo")}
             </button>
           </div>
         )}

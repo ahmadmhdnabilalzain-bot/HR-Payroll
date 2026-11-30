@@ -146,7 +146,8 @@ export function monNotes(me: string, fired: readonly Fired[])
       title: isNew ? "A new error was seen" : "An error is repeating",
       body: `Error ${f.fingerprint}: ${f.total} so far. Open Error ` +
         "monitoring.",
-      createdOn: { iso: f.at, display: dayText(f.at) }, agoText: "Today",
+      createdOn: { iso: f.at.slice(0, 10), display: dayText(f.at) },
+      agoText: "Today",
       source: { kind: "request", id: f.fingerprint },
       target: "#/monitor", href: "#/monitor",
       ar: { title: isNew ? "ظهر خطأ جديد" : "خطأ يتكرر",

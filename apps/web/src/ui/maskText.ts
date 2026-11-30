@@ -124,11 +124,12 @@ function plainIsPay(digits: string, before: string, after: string)
   // The head of an ISO date or a date with slashes: a year, then short parts.
   if (isYear(digits) && (/^-\d{2}(?:-\d{2})?(?!\d)/.test(after) ||
     /^[/:]\d{1,2}(?!\d)/.test(after))) return false;
-  // A year beside a month, or after a word that dates ("in 2026"). Not
-  // after "to", "by" or "from": a raise reads that way.
+  // A year beside a month, or after a word that dates ("in 2026", "Annual
+  // review 2026"). Not after "to", "by" or "from": a raise reads that way.
   if (isYear(digits) && (MONTH_BEFORE.test(before) ||
     MONTH_AFTER.test(after) ||
-    /\b(?:in|during|since|until|year)\s+$/i.test(before))) return false;
+    /\b(?:in|during|since|until|year|review|cycle|FY)\s+$/i
+      .test(before))) return false;
   // "2110 Salaries payable": a code and its label, at the line start.
   return !(digits.length === 4 && /(?:^|\n)$/.test(before) &&
     /^ [A-Z][a-z]/.test(after));

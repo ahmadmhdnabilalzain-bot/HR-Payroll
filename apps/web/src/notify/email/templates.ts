@@ -72,7 +72,7 @@ export const TEMPLATES: Readonly<Record<EmailKind, EmailTemplate>> = {
       body: "Hello {name},\n\n{what} is waiting for you. You can sign " +
         "off or decline it here: {link}" },
     ar: { subject: "قرار بانتظارك",
-      body: "مرحباً {name}،\n\n{what} بانتظارك. يمكنك اعتماده أو " +
+      body: "مرحباً {name}،\n\n{what} بانتظارك. يمكنك التوقيع عليه أو " +
         "رفضه من هنا: {link}" },
     sample: { name: "Omar", what: "A leave request",
       link: "#/time-off" },
