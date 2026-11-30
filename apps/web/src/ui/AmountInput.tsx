@@ -16,7 +16,8 @@ export function AmountInput(p: { label: string; value: string;
   const hidden = amountsHidden(state);
   return (
     <label className={p.className} htmlFor={p.id}>{p.label}
-      <input id={p.id} type="text" value={hidden ? MONEY_MASK : p.value}
+      <input id={p.id} type="text" value={hidden && p.value.trim() !== "" ? MONEY_MASK
+          : p.value}
         readOnly={hidden} inputMode="decimal" dir="ltr"
         placeholder={hidden ? undefined : p.placeholder}
         disabled={p.disabled}

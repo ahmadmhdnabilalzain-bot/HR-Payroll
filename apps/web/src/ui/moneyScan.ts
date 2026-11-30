@@ -8,7 +8,7 @@ const AR = "\\u0660-\\u0669\\u06f0-\\u06f9";
 const D = `[\\d${AR}]`;
 
 /** A count of share units ("1,550 units"): plainly not an amount. */
-const UNITS = `(?![,\\u066c]${D}|[ \\t](?:units?|characters?)(?![a-z]))`;
+const UNITS = `(?![,\\u066c]${D}|[ \\t]units?(?![a-z]))`;
 
 const RULES: readonly [string, RegExp][] = [
   ["aed", new RegExp(`(?:AED|\\u062f\\.\\u0625|\\u062f\\u0631\\u0647\\u0645)` +
@@ -32,8 +32,7 @@ const RULES: readonly [string, RegExp][] = [
     `[\\da-f]{4}[ \\t]|${D} )${D}{4,}` +
     // Nor a count of hours, minutes or days ("1026 h"): plainly time.
     `(?![\\w.,:/-]|%|[ \\t][\\da-f]{4}\\b|[ \\t][A-Z][a-z]|` +
-    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?|rows?|` +
-    `basis[ -]points?)\\b)`, "g")],
+    `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?)\\b)`, "g")],
 ];
 
 /**
@@ -49,8 +48,12 @@ const NOT_MONEY: readonly RegExp[] = [
   // #/dayrules: the worked example gives a time window in minutes of
   // the day ("1020 to 1140").
   /Overtime window \d{3,4} to \d{3,4}/g,
-  // #/reports/feed: the feed address asks for a number of rows.
-  /\blimit=\d+/g,
+  // #/reports/feed: the row limits of the feed help text and address.
+  /at most \d+ rows/g, /\blimit=\d+/g,
+  // #/insights/import: the size limit of a file, in characters.
+  /over 1,000,000 characters/g,
+  // #/dayrules: the worked example counts minutes and basis points.
+  /\d+ min at \d+ basis points|total: \d+ basis-point minutes/g,
   // #/desk/cashflow: the hint on how to type an amount, with an example
   // that is not data.
   /such as 250000 or 250000\.50|مثل 250000 أو 250000\.50/g,

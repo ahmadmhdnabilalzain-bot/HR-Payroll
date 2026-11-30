@@ -146,8 +146,8 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
                     <label htmlFor={`ifee-${k}`}>{data.pro.feeWord[k]}
                       {" "}(AED)</label>
                     <input id={`ifee-${k}`} inputMode="decimal"
-                      dir="ltr" readOnly={hidden}
-                      value={hidden ? MONEY_MASK : fees[k]} onChange={(e) =>
+                      dir="ltr"
+                      value={fees[k]} onChange={(e) =>
                         setFees({ ...fees, [k]: e.target.value })} />
                   </div>
                 ))}

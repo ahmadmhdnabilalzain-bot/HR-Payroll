@@ -57,7 +57,8 @@ export function ApprovalForm(p: {
     const missing = p.fields.find((f) => f.required === true &&
       (values[f.key] ?? "").trim() === "");
     if (missing !== undefined) {
-      setError(t("tpl.required", { field: missing.label }));
+      setError(t(hidden && missing.money === true ? "tpl.amountsHidden"
+        : "tpl.required", { field: missing.label }));
       return;
     }
     const done = (err: string | null): void => {

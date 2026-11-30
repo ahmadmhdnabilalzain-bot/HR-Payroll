@@ -47,7 +47,8 @@ describe("moneyScan", () => {
       .toEqual([]);
     expect(findMoney("at most 5000 rows")).toEqual([]);
     expect(findMoney("60 min at 12500 basis points")).toEqual([]);
-    expect(findMoney("5550000 basis-point minutes")).toEqual([]);
+    expect(findMoney("Premium-weighted total: 5550000 basis-point minutes"))
+      .toEqual([]);
     expect(findMoney("Overtime window 1020 to 1140: 60 min")).toEqual([]);
     expect(findMoney("/feed/people?format=csv&limit=1000")).toEqual([]);
     expect(findMoney("Under AED 10,000")).toEqual([]);
@@ -57,6 +58,10 @@ describe("moneyScan", () => {
     // The same shapes with a figure of pay are still found.
     expect(findMoney("Net 329.67 of salary").length).toBeGreaterThan(0);
     expect(findMoney("Pay 12500 basis").length).toBeGreaterThan(0);
+    expect(findMoney("Salary 12500 basis points").length)
+      .toBeGreaterThan(0);
+    expect(findMoney("Net 12500 rows").length).toBeGreaterThan(0);
+    expect(findMoney("AED 5,000 characters").length).toBeGreaterThan(0);
     expect(findMoney("Salary AED 10,000 this month").length)
       .toBeGreaterThan(0);
     expect(findMoney("Bonus 250000 paid").length).toBeGreaterThan(0);

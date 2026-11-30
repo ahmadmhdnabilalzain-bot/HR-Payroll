@@ -18,6 +18,7 @@ export const tpl: ArOf<typeof en> = {
   save: "حفظ",
   edit: "تعديل",
   required: "حقل {field} مطلوب.",
+  amountsHidden: "حقل {field} مطلوب. أوقفوا إخفاء المبالغ لتتمكنوا من كتابته.",
   makerChecker: "أعدّه {maker}. ويقرر {checker}.",
   prevMonth: "السابق",
   nextMonth: "التالي",

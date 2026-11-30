@@ -140,7 +140,7 @@ export function QuoteForm(p: { c: CaseView }) {
           <div className={s.field} key={k}>
             <label htmlFor={`fee-${k}`}>{data.pro.feeWord[k]} (AED)</label>
             <input id={`fee-${k}`} inputMode="decimal" dir="ltr"
-              value={hidden ? MONEY_MASK : fees[k]} readOnly={hidden}
+              value={fees[k]}
               onChange={(e) => setFees({ ...fees, [k]: e.target.value })} />
           </div>
         ))}
