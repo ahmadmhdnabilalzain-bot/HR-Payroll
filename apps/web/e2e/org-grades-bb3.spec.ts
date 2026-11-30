@@ -86,7 +86,7 @@ test("a profile says who the person reports to, and their KPIs", async ({
 });
 
 test("list rows and approval cards carry the grade", async ({ page }) => {
-  await page.goto("/#/people");
+  await page.goto("/#/people/table");
   await expect(page.locator("a[data-row-name='Jose Reyes'] [data-grade]"))
     .toHaveText(/3A/);
   await page.goto("/");

@@ -117,7 +117,8 @@ test("HR runs a candidate from added to onboarding", async ({ page }) => {
   // History of the offer is in the trail, with no pay in it.
   await expect(page.getByText(/signed off step 1 of offer/).first())
     .toBeVisible();
-  await expect(page.locator("aside")).not.toContainText(/AED \d/);
+  await expect(page.getByRole("complementary", { name: "History" }))
+    .not.toContainText(/AED \d/);
 
   // The reports page counts it and downloads.
   await go(page, "#/people/recruiting/reports");

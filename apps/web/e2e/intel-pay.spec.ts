@@ -33,7 +33,7 @@ test("the liability ticker needs a method, then forecasts", async ({ page },
   await expect(page.getByText("Liability by month")).toBeAttached();
   await expect(page.getByText(/Accrual method set to/)).toBeVisible();
   // The figure carries its source status.
-  await expect(page.getByText(/End of service: secondary source/))
+  await expect(page.getByText(/End of service: convention source/))
     .toBeVisible();
 });
 

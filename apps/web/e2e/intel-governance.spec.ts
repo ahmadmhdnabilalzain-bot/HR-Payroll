@@ -154,7 +154,8 @@ test("passport: off for the bank, on for an SME, blocked cannot be sent",
   });
 
 test("binder: no case, no dossier; bank has no salary file, SME has",
-  async ({ page }) => {
+  async ({ page: first }) => {
+    let page = first;
     await page.goto("/#/intel/binder/emp-008");
     await expect(page.getByRole("heading", { name: "Open a case" }))
       .toBeVisible();
@@ -180,6 +181,9 @@ test("binder: no case, no dossier; bank has no salary file, SME has",
       .toBeVisible();
     await expect(page.getByText(/makes no claim about whether it would be/)
       .first()).toBeVisible();
+    // The story is kept per tab (a reload keeps the open case): the SME
+    // company starts in a fresh tab.
+    page = await first.context().newPage();
     await page.goto("/?sector=sme#/intel/binder/emp-008");
     await open();
     await expect(page.getByText("Salary file").first()).toBeVisible();

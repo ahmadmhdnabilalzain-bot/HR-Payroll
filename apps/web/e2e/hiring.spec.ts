@@ -24,6 +24,15 @@ async function go(page: Page, hash: string): Promise<void> {
   await page.evaluate((h) => { location.hash = h; }, hash);
 }
 
+/** HR Home keeps the inbox in the "rest of Home" disclosure. */
+const openRest = async (page: Page): Promise<void> => {
+  const rest = page.locator("details#all-priorities");
+  await expect(page.locator("#run-title")).toBeVisible();
+  if (await rest.getAttribute("open") === null) {
+    await rest.locator("summary").click();
+  }
+};
+
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 test("manager raises a hire; HR asks for changes, then sends it on",
@@ -97,6 +106,7 @@ test("manager raises a hire; HR asks for changes, then sends it on",
 
     await asRole(page, "HR manager");
     await go(page, "#/");
+    await openRest(page);
     await expect(page.getByText(/Review the hiring request for/).first())
       .toBeVisible();
     await go(page, "#/people/hiring/requests");

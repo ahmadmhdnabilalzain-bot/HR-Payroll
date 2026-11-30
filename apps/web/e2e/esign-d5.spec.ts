@@ -14,6 +14,14 @@ const roleAs = async (page: Page, name: string): Promise<void> => {
   await page.locator("button[aria-haspopup=menu]").click();
   await page.getByRole("menuitemradio", { name }).click();
 };
+/** HR Home keeps the inbox in the "rest of Home" disclosure. */
+const openRest = async (page: Page): Promise<void> => {
+  const rest = page.locator("details#all-priorities");
+  await expect(page.locator("#run-title")).toBeVisible();
+  if (await rest.getAttribute("open") === null) {
+    await rest.locator("summary").click();
+  }
+};
 
 test("new hire registered, pack appears, signed on a phone, HR sees it",
   async ({ page }) => {
@@ -75,7 +83,7 @@ test("new hire registered, pack appears, signed on a phone, HR sees it",
       .getByText("Signing pack: 1 of 7 signed")).toBeVisible();
     await page.goto("/#/people/files/signatures");
     await page.getByRole("searchbox").fill("Noor Al Hashimi");
-    await page.getByRole("button", { name: /^All/ }).click();
+    await page.getByRole("button", { name: /^All \d/ }).click();
     await page.getByRole("link", { name: /Confidentiality agreement/ })
       .first().click();
     await expect(page.getByText("Noor Al Hashimi, Customer service " +
@@ -88,6 +96,7 @@ test("new hire registered, pack appears, signed on a phone, HR sees it",
 test("the employee's Documents to sign and the To sign count on Home",
   async ({ page }) => {
     await page.goto("/#/home");
+    await openRest(page);
     await expect(page.getByRole("link", { name: /^Sign \d+ document/ }))
       .toBeVisible();
     // HR: the link opens the register on "To sign", not "Awaiting".
