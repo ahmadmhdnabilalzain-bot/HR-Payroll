@@ -57,7 +57,7 @@ export function Equipment(p: { employeeId: string; leaving?: boolean }) {
             </span>
             {p.leaving === true && mine && (
               <button type="button" className={`${b.btn} ${b.secondary}`}
-                aria-label={`Mark ${a.tag} returned`}
+                aria-label={`Returned, ${a.tag}`}
                 onClick={() => act.returnAsset(a.tag)}>Returned</button>)}
           </li>))}
       </ul>

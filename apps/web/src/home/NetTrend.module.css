@@ -32,6 +32,12 @@
   overflow: visible;
 }
 
+/* The points and month names are placed from the inline start, so
+ * they run right to left in Arabic: the drawn line runs with them. */
+[dir="rtl"] .chart {
+  transform: scaleX(-1);
+}
+
 .area {
   fill: color-mix(in srgb, var(--color-accent) 7%, transparent);
 }

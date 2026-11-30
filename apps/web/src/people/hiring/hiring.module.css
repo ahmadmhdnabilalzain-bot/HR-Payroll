@@ -756,3 +756,9 @@
     padding: var(--space-4);
   }
 }
+
+/* A template's name line: a target of at least 32 px to open it. */
+.tplHead {
+  padding-block: 5px;
+  cursor: pointer;
+}
