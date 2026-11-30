@@ -10,8 +10,16 @@ test.use({ storageState: { cookies: [], origins: [{ origin: ORIGIN,
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
+async function open(page: Page, hash: string, role: RegExp):
+  Promise<void> {
+  await page.goto(`/${hash}`);
+  const b = page.getByRole("button", { name: role });
+  await b.first().waitFor({ timeout: 15000 }).catch(() => undefined);
+  if (await b.count() > 0) await b.first().click();
+}
+
 test("HR saves the policy as a new version", async ({ page }) => {
-  await page.goto("/#/dayrules");
+  await open(page, "#/dayrules", /Sign in as Fatima Al Ketbi/);
   await expect(h1(page)).toHaveText("Day and overtime policy");
   await page.getByLabel(/Tolerance \(minutes\)/).fill("10");
   await page.getByRole("button", { name: "Save as a new version" })
@@ -24,7 +32,7 @@ test("HR saves the policy as a new version", async ({ page }) => {
 
 test("Days from hours classes a month and tries a day", async ({
   page }) => {
-  await page.goto("/#/dayrules/days");
+  await open(page, "#/dayrules/days", /Sign in as Fatima Al Ketbi/);
   await expect(h1(page)).toHaveText("Days from hours");
   await expect(page.getByTestId("try-day")).toBeVisible();
   await expect(page.getByTestId("try-result")).toContainText("Full day");
@@ -33,7 +41,7 @@ test("Days from hours classes a month and tries a day", async ({
 });
 
 test("the explain drawer opens for a day", async ({ page }) => {
-  await page.goto("/#/dayrules/days");
+  await open(page, "#/dayrules/days", /Sign in as Fatima Al Ketbi/);
   const link = page.getByRole("button", { name: /How this day is worked/ })
     .first();
   if (await link.count() > 0) {
@@ -42,16 +50,20 @@ test("the explain drawer opens for a day", async ({ page }) => {
   }
 });
 
-test("IT sees no pay on Days from hours", async ({ page }) => {
+test("IT sees no pay on Days from hours", async ({ page }, info) => {
+  test.skip(info.project.name === "phone", "role menu: laptop only");
+  await open(page, "#/dayrules/days", /Sign in as Fatima Al Ketbi/);
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name: /IT manager/ }).click();
   await page.goto("/#/dayrules/days");
-  await page.getByRole("button", { name: /IT manager|Sign in as .*IT/i })
-    .first().click().catch(() => undefined);
+  await expect(h1(page)).toHaveText("This page is for HR");
   await expect(page.getByText(/AED\s?\d/)).toHaveCount(0);
 });
 
 test("Arabic opens", async ({ page }) => {
-  await page.goto("/#/dayrules");
-  await page.evaluate(() => localStorage.setItem("lang", "ar"));
+  await open(page, "#/dayrules", /Sign in as Fatima Al Ketbi/);
+  await page.evaluate(() => localStorage.setItem("prefs",
+    JSON.stringify({ lang: "ar", theme: null })));
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
 });
