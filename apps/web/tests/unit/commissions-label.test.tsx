@@ -1,5 +1,5 @@
 import { PACKS, resolvePack } from "@payroll/tenant";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { CommissionsView } from "../../src/commissions/CommissionsView";
 import { buildDemoSource } from "../../src/demo/data/adapter";
@@ -36,8 +36,9 @@ describe("commissions: Not a payroll", () => {
       render(<LocaleProvider><DemoProvider source={buildDemoSource()}>
         <ToastProvider><CommissionsView rest={[page]} />
         </ToastProvider></DemoProvider></LocaleProvider>);
-      const label = await screen.findAllByTestId("not-payroll");
-      expect(label[0]?.textContent).toBe("Not a payroll");
+      const q = () => document.querySelector("[data-state=not-payroll]");
+      await waitFor(() => expect(q()).not.toBeNull());
+      expect(q()?.textContent).toBe("Not a payroll");
     });
   }
 });

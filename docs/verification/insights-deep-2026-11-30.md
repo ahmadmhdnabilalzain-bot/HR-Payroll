@@ -5,6 +5,30 @@ dashboards (`docs/verification/platform-2026-11-30.md`). Company-owned
 accounts only, no scraping, no live platform call, no partnership claim.
 Arabic is authored by Claude (NEEDS NATIVE REVIEW).
 
+## Entry rework (owner spec, later the same day)
+The entry is now a module you press, in plain words:
+- `#/insights/social` 'Social media insights': seven platform cards
+  (Instagram, Facebook, X, TikTok, Snapchat, YouTube, LinkedIn), each with
+  its status and ONE button 'Connect your account'. It opens a consent-style
+  screen (`social/connect/<platform>`: what we read, what we never read) and
+  a 'Connect' button. There is NO live platform call: connecting is a
+  labelled 'Demo connection' that attaches sample data. The platform's own
+  dashboard opens (`social/<platform>`).
+- A main dashboard above the cards totals the connected platforms: most
+  active and most engaged platform, engagement per platform and in total
+  (likes, comments, shares, saves, clicks), followers and growth, reach, best
+  post, best time to post, plain one-line readings; every figure and sentence
+  has an explain drawer.
+- `#/insights/website` 'Website insights': one 'Connect your website' button
+  (Demo connection), then sources, pages, conversions and readings.
+- Provider interface: `providers.ts` and `docs/specs/insights-providers.md`
+  (how a real OAuth provider drops in later; no network exists today; no
+  partnership claim). Connections are log events (connect/disconnect) merged
+  into the loaders; clearing data drops connections too.
+- The CSV import is now the small 'Add data by file' alternative (new
+  optional columns likes, comments, shares, saves, clicks, hour). The earlier
+  detailed dashboards stay at `social/detail` and `website/detail`.
+
 ## What was built (apps/web/src/insights)
 
 | Part | Routes (`#/insights/...`) | Files |

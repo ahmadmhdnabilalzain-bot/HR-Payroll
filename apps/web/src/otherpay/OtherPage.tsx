@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { itemHref } from "../item/href";
+import { buttonClass } from "../ui/Button";
 import { formatMonth } from "../i18n/format";
 import { whyNotSign, whyNotUndo, CHAINS } from "../payrun/flow/chain";
 import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
@@ -100,6 +102,8 @@ export function OtherPage(p: { o: Other; id: string }) {
             [say("not.payroll"), say(`st.${st}`)]] }] })} />
       <h2 className={s.h2}>{say("page.chain")}</h2>
       <ChainList label={say("page.chain")} rows={rowsOf(o, x)} />
+      <p><a className={buttonClass("quiet")}
+        href={itemHref("other-payment", x.id)}>{say("page.item")}</a></p>
       <div className={s.actions}>
         {st === "draft" && seat === "hr" && (
           <>

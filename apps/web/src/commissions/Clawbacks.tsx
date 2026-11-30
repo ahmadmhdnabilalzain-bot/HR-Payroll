@@ -4,8 +4,8 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
-import { NotPayroll } from "./NotPayroll";
 import { FilterList } from "../ui/templates";
+import { NotPayroll } from "./NotPayroll";
 import {
   LINE_WORD,
   statements,
@@ -40,8 +40,8 @@ export function Clawbacks() {
       days: c.daysInForce, inWindow: c.inWindow, amount: c.amount })));
   return (
     <FilterList title={t("swMisc.comCancelled")}
-      meta={<NotPayroll />}
       lede={t("swMisc.comClawLede", { days })}
+      meta={<NotPayroll />}
       back={{ label: t("swMisc.comTitle"),
         href: "#/commissions/statements" }}
       rows={rows} rowKey={(x) => x.key} summary={[]}

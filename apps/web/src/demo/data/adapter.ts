@@ -1,3 +1,4 @@
+import { RUN_CHAIN_SEED } from "@payroll/demo-data/run-seed";
 import {
   applyIbanFix,
   approvalsInbox,
@@ -151,7 +152,10 @@ export function adapt(c: DemoCompany): DemoData {
     basis: () => ({ ruleSet: label("scope.rules"),
       pension: both(PENSION_NOT_COMPUTED.en, PENSION_NOT_COMPUTED.ar) }),
     runPeople: () => ({ makerId: run.makerEmployeeId,
-      checkerId: run.checkerEmployeeId }),
+      checkerId: run.checkerEmployeeId,
+      financeId: RUN_CHAIN_SEED.financeEmployeeId,
+      makerAt: RUN_CHAIN_SEED.makerAt,
+      financeAt: RUN_CHAIN_SEED.financeAt }),
     people,
     papers: adaptPapers(c),
     team: adaptTeam(c),

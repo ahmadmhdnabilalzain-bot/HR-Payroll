@@ -17,6 +17,7 @@ import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { usePresence } from "../ui/presence";
 import { DensityMenuItem } from "../prefs/useDensity";
+import { UndoMenuItem } from "../ux/shell/UndoMenuItem";
 import pm from "./PersonMenu.module.css";
 import s from "./TopBar.module.css";
 
@@ -144,6 +145,7 @@ export function RoleMenu() {
             </button>
           </div>
           <DensityMenuItem className={s.menuItem} />
+          <UndoMenuItem className={s.menuItem} onDone={close} />
           <div role="group" aria-label={t("shell.signedInAs",
             { name: myName })} className={pm.mine}>
             <p className={pm.me}>

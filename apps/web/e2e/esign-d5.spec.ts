@@ -28,6 +28,7 @@ test("new hire registered, pack appears, signed on a phone, HR sees it",
     await page.goto("/#/people/more/new");
     await page.getByRole("button", { name: "Add employee" }).click();
     await page.getByLabel("Full name").fill("Noor Al Hashimi");
+    await page.getByLabel("Gender").selectOption("female");
     await page.getByLabel("Department").selectOption("dept-retail");
     await page.getByLabel("Job title")
       .selectOption("customer-service-officer");

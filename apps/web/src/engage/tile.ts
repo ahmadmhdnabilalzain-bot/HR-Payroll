@@ -3,6 +3,7 @@ import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import { hrefOf } from "../demo/route";
 import type { Tile } from "../home/board/tiles";
+import { quietThanks } from "../ux/people/support";
 import { engageView } from "./model";
 import { visibleKudos } from "./wall";
 
@@ -13,7 +14,7 @@ import { visibleKudos } from "./wall";
  */
 export function recognitionTile(d: DemoData, s: DemoState): Tile {
   const v = engageView(d, s);
-  const shown = visibleKudos(v.kudos, s, false);
+  const shown = quietThanks(d, s, visibleKudos(v.kudos, s, false));
   const since = addDays(v.today, -30);
   const recent = shown.filter((k) => k.on > since);
   const last = shown[0];

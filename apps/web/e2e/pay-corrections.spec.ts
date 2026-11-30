@@ -139,8 +139,8 @@ test("the commissions screens say Not a payroll", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "label check, desktop size");
   for (const path of ["statements", "clawbacks", "report"]) {
     await page.goto(`/?tenant=najma#/commissions/${path}`);
-    await expect(page.getByTestId("not-payroll").first()).toBeVisible();
-    await expect(page.getByTestId("not-payroll").first())
-      .toHaveText("Not a payroll");
+    const tag = page.locator("[data-state=not-payroll]").first();
+    await expect(tag).toBeVisible();
+    await expect(tag).toHaveText("Not a payroll");
   }
 });
