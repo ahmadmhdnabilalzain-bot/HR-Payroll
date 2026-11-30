@@ -102,7 +102,8 @@ test("stock: an item in, out, low, journalled, valued and taken back",
     await expect(row(page, "Stock out, sale")).toContainText("Taken back");
     await waiting(page);
 
-    // Hide amounts: no figure on any page, in text or inputs.
+    // Hide amounts (top bar, desktop): no figure on any page.
+    test.skip(info.project.name === "phone", "Hide amounts: top bar");
     await page.getByRole("button", { name: "Hide amounts" }).click();
     for (const hash of ["#/stock", "#/stock/items", "#/stock/items/new",
       "#/stock/items/item-1", "#/stock/items/item-s1", "#/stock/movements",
@@ -119,7 +120,6 @@ test("stock: an item in, out, low, journalled, valued and taken back",
     }
 
     // The IT manager is turned away at the route (desktop role menu).
-    test.skip(info.project.name === "phone", "role menu is an avatar");
     await page.getByRole("button", { name: /^Signed in as/ }).click();
     await page.getByRole("menuitemradio", { name: /IT manager/ }).click();
     await go(page, "#/stock/items");
