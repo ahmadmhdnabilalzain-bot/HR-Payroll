@@ -5500,3 +5500,22 @@ reviewed.
    period is not days served); say if it should go.
 6. The issued draft still carries the derived count, and the reducer
    cannot re-derive it (it cannot read the records).
+
+### 24co. Technical points settled by the advisor (30 Nov)
+
+Owner rule: technical and legal-reading questions go to the advisor, not
+the owner; the owner gets business questions only. Settled as defaults:
+- Signed overtime stays paid (October overtime is inside the headline
+  net); "extra hours" (24cg) means attendance time above the standard day.
+- Seeded leaver: notice start 5 Sep so 40 days are served and the
+  191,702.27 headline holds; the 31-day case stays as a test.
+- Notice counts calendar days (Art 43(1) quote). Days before the
+  attendance record begins count as served, and the basis line says so.
+- Closure or insolvency notice pay: no figure; HR adds a line with a
+  reason; a point for the client's adviser.
+- Warnings: thresholds entered at onboarding from the client's policy
+  (rules stay off until then); the line manager does not see warnings;
+  the in-app letter and statement are the delivery.
+- Leave-advance payment should post to the books (backlog build item).
+- Everything else stands as built: VAT defaults, rate limits, sticky MFA
+  routes, benefits in kind, the cancellation lock as a screen rule, IA-03.
