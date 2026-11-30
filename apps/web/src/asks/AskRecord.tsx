@@ -21,6 +21,7 @@ import { ClaimAccount } from "../ledger/ClaimAccount";
 import { askById, HAS_CODE, isLetter, mayView, STATE_TONE }
   from "./model";
 import { ChainSteps, LetterView, longDate } from "./parts";
+import { RouteSteps } from "../workflow/RouteSteps";
 import s from "./asks.module.css";
 
 const VERB: Record<AskVerdict, string> = { signed: "Signed off",
@@ -58,7 +59,10 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const me = personFor(data, state.role);
   const person = data.people.person(me);
   const pr = a.progress;
-  const myTurn = pr.state === "waiting" && pr.current?.personId === me;
+  // The step this viewer signs: the current one, or on a custom route
+  // any step of the waiting group (or one escalated to them).
+  const mine = pr.waitingOn.find((c) => c.personId === me);
+  const myTurn = pr.state === "waiting" && mine !== undefined;
   const isMine = a.employeeId === me;
   const on = data.signing.asOf;
   const mark = (verdict: AskVerdict, order: number, note: string | null)
@@ -69,10 +73,13 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const undo = (msg: string): void => toast.show(msg, () =>
     dispatch({ type: "ask-unmark", askId: a.id }));
   const signOff = (): void => {
-    const order = pr.current!.order;
+    const order = mine!.order;
     mark("signed", order, null);
     setFresh(`${a.id}:${order}`);
-    const next = a.chain.find((c) => c.order === order + 1);
+    const next = a.wf === undefined
+      ? a.chain.find((c) => c.order === order + 1)
+      : a.chain.find((c) => c.order !== order &&
+        !pr.signed.some((m) => m.order === c.order));
     undo(next === undefined ? (claim === undefined
       ? "Signed off. The letter is ready."
       : `Signed off. ${goes}`)
@@ -80,7 +87,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
   };
   const stop = (): void => {
     if (sheet === null) return;
-    mark(sheet, pr.current!.order, comment.trim() === "" ? null
+    mark(sheet, mine!.order, comment.trim() === "" ? null
       : comment.trim());
     setSheet(null);
     setComment("");
@@ -154,7 +161,10 @@ export function AskRecord(p: { id: string; back?: { label: string;
         : `: ${pr.last.comment}`}.` : "Withdrawn.";
   const stopped = pr.state === "returned" || pr.state === "declined"
     ? pr.last : null;
-  const steps = (
+  const steps = a.wf !== undefined ? (
+    <RouteSteps route={a.wf} signed={pr.signed} waiting={pr.waitingOn}
+      stopped={stopped} />
+  ) : (
     <ChainSteps chain={a.chain} signed={pr.signed}
       current={pr.current?.order ?? null} stopped={stopped} />
   );

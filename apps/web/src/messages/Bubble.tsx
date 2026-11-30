@@ -7,6 +7,7 @@ import type {
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
+import { entityTag, nameOf, spansEntities } from "./cross";
 import { meOf, receiptOf, refHref, seenBy, timeOf } from "./model";
 import { RECEIPT_KEY } from "./words";
 import m from "./messages.module.css";
@@ -25,7 +26,9 @@ export function Bubble(p: { msg: ChatMessage; conv: Conversation;
   const me = meOf(data, state);
   const x = p.msg;
   const mine = x.fromId === me;
-  const from = data.employee(x.fromId).name.en;
+  const from = nameOf(data, x.fromId);
+  const tag = entityTag(data, state, x.fromId,
+    spansEntities(data, state, p.conv));
   const group = p.conv.kind !== "direct";
   const receipt = ((): string | null => {
     if (!mine || !p.last) return null;
@@ -37,14 +40,16 @@ export function Bubble(p: { msg: ChatMessage; conv: Conversation;
   return (
     <div className={m.msg} data-mine={mine}>
       {group && !mine && p.showName && (
-        <span className={m.from}>{from}</span>
+        <span className={m.from}>{from}{" "}
+          {tag !== null && <span className={m.entity}>{tag}</span>}
+        </span>
       )}
       <div className={m.bubble}>
         {p.replyOf !== null && (
           <p className={m.quote}>
             <span className={m.quoteWho}>
               {p.replyOf.fromId === me ? t("swRecon.msgYou")
-                : data.employee(p.replyOf.fromId).name.en}
+                : nameOf(data, p.replyOf.fromId)}
             </span>
             <span className={m.quoteText}>{p.mask(p.replyOf.text)}</span>
           </p>

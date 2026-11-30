@@ -11,6 +11,7 @@ import type { T } from "../i18n/t";
 import { canSeePay } from "../demo/time-off";
 import { Icon } from "../ui/Icon";
 import { myTickets } from "./items";
+import { nameOf } from "./cross";
 import { meOf } from "./model";
 import m from "./messages.module.css";
 
@@ -88,8 +89,8 @@ export function Composer(p: { announce: boolean; to: string;
         <div className={m.replying}>
           <Icon name="reply" size={14} />
           <span className={m.quoteText}>
-            {t("swRecon.msgReplyingTo", { name: data.employee(
-              p.replyTo.fromId).name.en, text: p.mask(p.replyTo.text) })}
+            {t("swRecon.msgReplyingTo", { name: nameOf(data,
+              p.replyTo.fromId), text: p.mask(p.replyTo.text) })}
           </span>
           <button type="button" className={m.iconBtn}
             aria-label={t("swRecon.msgCancelReply")} onClick={p.onCancelReply}>

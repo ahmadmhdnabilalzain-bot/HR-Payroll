@@ -10,6 +10,7 @@ import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
 import { registry } from "../kernel/registry";
 import { isPayApproval } from "../payfx/decisions";
+import { markNote, routeNote } from "../workflow/audit";
 
 /**
  * The audit trail entry an action in the demo adds (or null). Pure:
@@ -165,7 +166,16 @@ export function auditFor(a: Action, s: DemoState, d: DemoData):
     case "chat-ack": return make("people.announcement-acknowledged",
       "people", { kind: "announcement", id: a.messageId,
         label: "Announcement" }, `${who} acknowledged an announcement.`);
-    case "chat-start":
+    case "chat-start": {
+      // A chat that reaches another entity of the group is on the trail
+      // (the person and entity only, never pay).
+      const n = a.conv.memberIds.filter((x) => x.startsWith("grp-"));
+      return n.length === 0 ? null : make("people.chat-across-entities",
+        "people", { kind: "chat", id: a.conv.id,
+          label: "Chat across entities" },
+        `${who} started a chat with ${n.length === 1 ? "a colleague" :
+          "colleagues"} in another entity of the group.`);
+    }
     case "chat-read":
     case "chat-vote": return null;
     case "rule-edit": return make("setup.rule-changed", "setup",
@@ -593,7 +603,8 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
         return make("people.request-sent", "people", { kind: "request",
           id: x.templateId, label: `Expense claim, ${nameOf(x.employeeId)}` },
         `${who} sent an expense claim for ${nameOf(x.employeeId)}; it ` +
-          `goes to ${x.chain.map((c) => c.name).join(", then ")}.`);
+          `goes to ${x.chain.map((c) => c.name).join(", then ")}.` +
+          routeNote(x.wf));
       }
       if (x.type.startsWith("it-")) {
         return make("time.it-request-sent", "time", { kind: "request",
@@ -615,7 +626,8 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
         withdrawn: "withdrew" }[m.verdict];
       return make(`people.request-${m.verdict}`, "people",
         subj(m.askId), `${who} ${verb} step ${m.order} of a ` +
-        `request${pay(m.askId)}${m.comment === null ? ""
+        `request${pay(m.askId)}${markNote(ask(m.askId)?.wf)}${
+          m.comment === null ? ""
           : `: ${m.comment}`}.`);
     }
     case "ask-unmark": return make("people.request-step-undone", "people",

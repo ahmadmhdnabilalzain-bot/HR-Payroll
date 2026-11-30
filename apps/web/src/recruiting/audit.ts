@@ -92,7 +92,23 @@ function line(op: RecOp, s: DemoState, m: M, cand: Sub, iv: Sub,
         op.from} to ${STAGE_WORD[op.to] ?? op.to}: ${op.reason}.`);
     case "interview-book": return m("interview-booked",
       iv(`rint-${seq}`), `booked interview rint-${seq} for candidate ` +
-      `${op.candId} on ${op.iso} at ${op.time}.`);
+      `${op.candId} on ${op.iso} at ${op.time}` + (op.meetingLink ===
+        undefined || op.meetingLink === "" ? "." : ", with a " +
+        "video-meeting link.") + (op.notify === true ? " The panel " +
+        "was told in the app." : ""));
+    case "interview-link": return m("interview-link",
+      iv(op.interviewId), op.link === "" ? "removed the video-meeting " +
+        `link of interview ${op.interviewId}.` : "set the video-meeting " +
+        `link of interview ${op.interviewId}.`);
+    case "cv-fields": return m("candidate-cv-read", cand(op.candId),
+      `saved the CV reader's fields on candidate ${op.candId}: ` +
+      `${op.years} years, ${op.skills.length} skills matched, ` +
+      `education ${op.education}. Read by fixed rules.`);
+    case "rank-weights": return m("ranking-weights", req(op.reqKey),
+      `set the ranking weights: skills ${op.weights.skills}, years ` +
+      `${op.weights.years}, education ${op.weights.education}, ` +
+      `interview ${op.weights.interview}; full marks at ` +
+      `${op.weights.targetYears} years.`);
     case "interview-move": return m("interview-moved",
       iv(op.interviewId), `moved interview ${op.interviewId} to ` +
       `${op.iso} at ${op.time}.`);

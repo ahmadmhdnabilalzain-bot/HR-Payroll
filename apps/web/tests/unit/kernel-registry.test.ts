@@ -68,6 +68,11 @@ const FEED_AREAS = ["ledger.feed"];
 const EINV_AREAS = ["einvoice.readiness", "einvoice.checks",
   "einvoice.export"];
 
+/** Multi-entity and multi-currency (24cx): shown only in Group view. */
+const ENTITY_AREAS = ["entities.overview", "entities.profile",
+  "entities.rates", "entities.pay", "entities.ledger", "entities.moves",
+  "entities.recharges", "setup.group-view"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -128,7 +133,7 @@ const ADDED = {
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc",
+    "me.settlement-doc", ...ENTITY_AREAS,
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -150,7 +155,27 @@ const ADDED = {
     "time.billing", "time.billing-drafts", "me.project-hours",
     "ops.meetings",
     // The bank channel page and the tax returns (finance-b).
-    "bankchan.page", "taxreturns.vat", "taxreturns.ct"],
+    "bankchan.page", "taxreturns.vat", "taxreturns.ct",
+    // Pay benchmarks, postings, workflow, accountant, mail merge (hiring).
+    "benchmarks.bands", "people.rec-postings", "people.rec-pool-match",
+    "setup.workflows", "accountant.workspace", "people.letter-library",
+    "people.letter-batches",
+    // Learning (courses, paths, certificates).
+    "learning.home", "learning.catalogue", "learning.paths",
+    "learning.expiring", "me.learning", "reports.learning",
+    // Engagement: surveys and the recognition wall.
+    "engage.surveys", "engage.builder", "engage.wall",
+    "me.engage-surveys", "me.engage-give",
+    // Scheduled reports.
+    "schedule.list", "schedule.log",
+    // The Assistant, its rules and the receipt scanner.
+    "assist.me", "assist.reports", "assist.rules-me", "assist.rules",
+    "assist.scan", "assist.scan-requests",
+    // 360 feedback and the nine-box.
+    "people.review360", "people.ninebox", "me.feedback-requests",
+    "me.360-result",
+    // The report builder, BI feed and statutory layouts (REP-018/20/21).
+    "reports.builder", "reports.feed", "reports.statutory"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -158,11 +183,13 @@ const ADDED = {
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
     "billing", "meetings", "assets", "stock", "budgets", "sales",
     "bankchan", "taxreturns", "einvoice",
-    "insights", "messaging", "monitor"],
+    "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
+    "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
+    "assist", "review360"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall", "warning"],
+    "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
-    "warning"],
+    "warning", "learning"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -266,7 +293,26 @@ const ADDED = {
     // Messaging, monitoring and removal on request (platform).
     "msg-log", "mon-log", "removal",
     // Pension and DEWS settings and the cohort record (24cx).
-    "pension"],
+    "pension",
+    // Multi-entity and multi-currency (24cx).
+    "ent-view", "ent-active", "ent-rate-add", "ent-rate-void",
+    "ent-profile-save", "ent-move", "ent-pay-set", "ent-pay-post",
+    "ent-recharge",
+    // Pay benchmarks, postings, workflow, accountant, mail merge (hiring).
+    "bm-import", "bm-clear", "postings", "wf-save", "wf-switch",
+    "acct-grant", "acct-ungrant", "acct-extend", "acct-extend-undo",
+    "acct-revoke", "acct-reinstate", "acct-share", "acct-unshare",
+    "acct-withdraw", "acct-rewind", "acct-comment", "acct-uncomment",
+    "acct-resolve", "acct-reopen", "acct-view", "mm-template-save",
+    "mm-batch",
+    // Learning, engagement, scheduled reports, assistant, 360 (people-extras).
+    "learn-log", "learn-unlog", "engage-survey", "engage-answer",
+    "engage-kudo", "engage-hide", "engage-unhide", "sched-add",
+    "sched-pause", "sched-resume", "sched-delete", "sched-run",
+    "assist-log", "r360-log", "r360-unlog",
+    // The report builder (REP-018).
+    "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
+    "rb-token-add", "rb-token-revoke", "rb-export"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -293,8 +339,17 @@ const ADDED = {
     "bankFeed", "bankChan", "taxReturns", "einvoice",
     "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
     "nextRemoval", "monLog", "nextMon",
-    "pension"],
-  slices: 42,
+    "pension",
+    "entities",
+    "benchmarks", "postLog", "nextPost", "wfChains", "wfLog", "nextWf",
+    "acctGrant", "acctRevoked", "acctChanges", "acctShares",
+    "acctComments", "acctResolved", "acctViews", "nextAcct",
+    "mmTemplates", "mmBatches", "mmSeq",
+    "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
+    "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
+    "nextR360",
+    "rbuilder"],
+  slices: 54,
 };
 
 /**
@@ -381,7 +436,8 @@ describe("the registry equals today's lists", () => {
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
-      "okr", "rec", "regrole", "resign", "shift", "shortfall", "warning"]);
+      "learning", "okr", "rec", "regrole", "resign", "shift", "shortfall",
+      "warning"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -441,12 +497,10 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "assets", "budgets", "devices", "gexport", "hrflags",
-        "leaveadv", "ledger", "loanask", "meetings", "monitor", "otherpay",
-        "pay", "payables",
-        "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "sales", "stock",
-        "timeoff",
-        "warnings"]);
+        "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
+        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "people-more", "people-requests", "resign", "sales", "schedule",
+        "stock", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);

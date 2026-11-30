@@ -12,6 +12,7 @@ import type { Ask, AskMark, AsksSlice } from "../demo/asks-state";
 import { hrefOf } from "../demo/route";
 import type { DemoState, Role } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { wfWaiting } from "../workflow/asks-hook";
 
 /**
  * The request catalogue's rules, pure: the templates and the who-signs
@@ -94,6 +95,9 @@ export interface AskProgress {
   state: AskState;
   /** The step waiting now (state "waiting"), else null. */
   current: ChainStep | null;
+  /** Everyone who may act now: the current step, or on a custom route
+   * every step of the waiting group and any escalation that is due. */
+  waitingOn: ChainStep[];
   /** This round's sign-offs, by step order. */
   signed: AskMark[];
   /** The last decision of any kind (for history and the comment). */
@@ -111,7 +115,7 @@ export function progressOf(a: Ask, all: readonly AskMark[]): AskProgress {
   const round = marks.slice(from + 1);
   const signed = round.filter((m) => m.verdict === "signed");
   const stop = round.find((m) => m.verdict !== "signed");
-  const base = { signed, last, marks };
+  const base = { signed, last, marks, waitingOn: [] as ChainStep[] };
   if (stop?.verdict === "withdrawn") {
     return { ...base, state: "withdrawn", current: null, readyOn: null };
   }
@@ -121,11 +125,15 @@ export function progressOf(a: Ask, all: readonly AskMark[]): AskProgress {
   if (stop?.verdict === "returned") {
     return { ...base, state: "returned", current: null, readyOn: null };
   }
-  const next = a.chain.find((c) => !signed.some((m) => m.order === c.order));
+  const waitingOn = a.wf !== undefined ? wfWaiting(a, signed, marks)
+    : a.chain.filter((c) => !signed.some((m) => m.order === c.order))
+      .slice(0, 1);
+  const next = waitingOn[0];
   return next === undefined
     ? { ...base, state: "ready", current: null,
       readyOn: signed.at(-1)?.on ?? a.sentOn }
-    : { ...base, state: "waiting", current: next, readyOn: null };
+    : { ...base, state: "waiting", current: next, waitingOn,
+      readyOn: null };
 }
 
 export interface AskRow extends Ask {
@@ -148,7 +156,8 @@ export function askRows(s: Pick<AsksSlice, "catAsks" | "askMarks">)
     const stepText = p.current === null ? ""
       : `Step ${p.current.order} of ${n}`;
     const statusText = p.state === "waiting"
-      ? `Waiting for ${p.current!.name}`
+      ? `Waiting for ${[...new Set(p.waitingOn.map((c) => c.name))]
+        .join(" and ")}`
       : p.state === "ready" ? (!isLetter(a.type) ? "Done: signed off"
         : "Ready: download")
         : p.state === "returned" ? `Returned by ${p.last?.name ?? "HR"}`
@@ -216,10 +225,11 @@ export function askTasks(d: DemoData, s: S)
   for (const a of askRows(s)) {
     const href = askHref(d, s, a);
     const p = a.progress;
-    if (p.state === "waiting" && p.current!.personId === me) {
+    const mine = p.waitingOn.find((c) => c.personId === me);
+    if (p.state === "waiting" && mine !== undefined) {
       const fulfil = a.type.startsWith("it-") &&
-        p.current!.role.startsWith("it");
-      out.push(task(me, `ask:${a.id}:${p.current!.order}:${
+        mine.role.startsWith("it");
+      out.push(task(me, `ask:${a.id}:${mine.order}:${
         p.marks.length}`, `${fulfil ? "Fulfil" : "Sign off"}: ${a.name} ` +
         `for ${nameOf(a.employeeId)}`,
       `${a.stepText} · sent ${a.sentOn.slice(8)} ${monthOf(a.sentOn)}`,
@@ -248,7 +258,9 @@ export function askNotes(d: DemoData, s: S)
     if (a.employeeId !== me) continue;
     for (const m of a.progress.marks) {
       if (m.verdict === "resent" || m.verdict === "withdrawn") continue;
-      const done = m.verdict === "signed" && m.order === a.chain.length;
+      const done = m.verdict === "signed" && (a.wf === undefined
+        ? m.order === a.chain.length
+        : a.progress.state === "ready" && m === a.progress.marks.at(-1));
       const title = m.verdict === "signed" ? (done
         ? `Your ${a.name.toLowerCase()} is ready`
         : `${m.name} signed off your ${a.name.toLowerCase()}`)

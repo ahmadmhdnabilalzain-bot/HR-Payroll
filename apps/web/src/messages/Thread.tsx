@@ -12,6 +12,8 @@ import { useMaskText } from "../ui/mask";
 import { Announcement } from "./Announcement";
 import { Bubble } from "./Bubble";
 import { Composer, type Draft } from "./Composer";
+import { convTag, entityTag, firstNameOf, groupJob, nameOf }
+  from "./cross";
 import { meOf, messagesIn, titleOf } from "./model";
 import { PRESENCE_KEY } from "./words";
 import m from "./messages.module.css";
@@ -66,16 +68,20 @@ export function Thread(p: { conv: Conversation | null;
   const other = conv === null ? p.draftWith : conv.kind === "direct"
     ? conv.memberIds.find((x) => x !== me) ?? null : null;
   const person = other === null ? null : data.people.person(other);
-  const title = conv === null ? person?.name.en ?? ""
+  const title = conv === null ? other === null ? "" : nameOf(data, other)
     : titleOf(data, state, conv);
   const presence = other === null ? null : data.messages.presence(other);
-  const sub = person !== null ? [person.role.en, person.department.en,
-    presence === null ? null : t(PRESENCE_KEY[presence])]
-    .filter((x) => x !== null).join(" · ")
+  const across = other === null ? null : groupJob(other);
+  const tag = other !== null ? entityTag(data, state, other)
+    : conv === null ? null : convTag(data, state, conv, me);
+  const sub = across !== null ? across
+    : person !== null ? [person.role.en, person.department.en,
+      presence === null ? null : t(PRESENCE_KEY[presence])]
+      .filter((x) => x !== null).join(" · ")
     : conv?.kind === "announcements" ? t("swRecon.msgFromHr")
       : t("swRecon.msgPeopleList", { count: conv?.memberIds.length ?? 0,
         names: conv?.memberIds.filter((x) => x !== me).map((x) =>
-          data.employee(x).name.en.split(" ")[0]).join(", ") ?? "" });
+          firstNameOf(data, x)).join(", ") ?? "" });
   const canPost = conv === null || conv.posterIds.includes(me);
   const days = groupByDay(msgs, data.messages.dayText);
   const byId = new Map(msgs.map((x) => [x.id, x]));
@@ -87,7 +93,7 @@ export function Thread(p: { conv: Conversation | null;
           <span>{t("swRecon.msgTitle")}</span>
         </a>
         {other !== null ? (
-          <Avatar id={other} name={person?.name.en ?? ""} size="md" />
+          <Avatar id={other} name={title} size="md" />
         ) : (
           <span className={m.glyph} aria-hidden="true">
             <Icon name={conv?.kind === "announcements" ? "bell"
@@ -96,13 +102,14 @@ export function Thread(p: { conv: Conversation | null;
         )}
         <div className={m.who}>
           <h2 className={m.threadTitle}>
-            {other !== null ? (
+            {person !== null && other !== null ? (
               <a href={hrefOf("people", other)}>{title}</a>
             ) : title}
             {person !== null && (
               <span className={m.grade}>
                 {t("swRecon.msgGrade", { grade: person.grade })}</span>
             )}
+            {tag !== null && <span className={m.entity}>{tag}</span>}
           </h2>
           <p className={m.muted}>{sub}</p>
         </div>
@@ -111,8 +118,8 @@ export function Thread(p: { conv: Conversation | null;
       <div className={m.scroller} ref={scroller} role="log"
         aria-label={t("swRecon.msgWith", { title })} aria-live="polite">
         {msgs.length === 0 && (
-          <p className={m.start}>{person === null ? t("swRecon.msgNoneYet")
-            : t("swRecon.msgStart", { name: person.name.en })}</p>
+          <p className={m.start}>{other === null ? t("swRecon.msgNoneYet")
+            : t("swRecon.msgStart", { name: title })}</p>
         )}
         {days.map(([day, list]) => (
           <section key={day} aria-label={day} className={m.day}>

@@ -27,6 +27,7 @@ import type { HeaderState } from "./StateWord";
 import "./motion.module.css";
 import s from "./templates.module.css";
 import { safeAnimate } from "../safeAnimate";
+import { ScheduleLink } from "../../schedule/ScheduleLink";
 
 export type { Cell } from "../../lib/csv";
 
@@ -194,6 +195,7 @@ export function ReportPage(p: {
         lede={p.period} meta={p.meta} crumbs={p.crumbs}
         state={p.state ?? { word: t("tpl.stateReady") }} actions={(
           <>{p.actions}
+            <ScheduleLink />
             <span className={s.reportActs}>
               <DownloadPdf doc={pdfDoc} menu={false}
                 filename={p.csvName.replace(/\.csv$/, ".pdf")} />

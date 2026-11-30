@@ -16,6 +16,7 @@ import { useMakerChecker } from "../../pay/parts";
 import { useReportCrumbs } from "../fmt";
 import s from "./checks.module.css";
 import { seatOf } from "../../nav/seats";
+import { ScheduleViewLink } from "../../schedule/ScheduleLink";
 
 /** X12: ready report templates; each opens a report that exists. */
 export function TemplatesScreen() {
@@ -69,11 +70,11 @@ export function TemplatesScreen() {
       view: { name: v.name, templateId: v.templateId, filter: v.filter,
         by: v.by, role: v.role, on: v.on } }));
   };
-  const cards = data.checks.templates.filter((t) =>
-    hrefFor(t.areaId, "") !== null);
+  const cards = data.checks.templates.filter((x) =>
+    hrefFor(x.areaId, "") !== null);
   const views = state.savedViews.flatMap((v) => {
-    const t = data.checks.templates.find((x) => x.id === v.templateId);
-    const href = t === undefined ? null : hrefFor(t.areaId, v.filter);
+    const x = data.checks.templates.find((y) => y.id === v.templateId);
+    const href = x === undefined ? null : hrefFor(x.areaId, v.filter);
     return href === null ? [] : [{ v, href }];
   });
   // The shared list motion: the cards rise in once, a saved view
@@ -147,6 +148,7 @@ export function TemplatesScreen() {
                 <a href={href}>{v.name}</a>
                 <span className={s.muted}>{t("swReports.tmSavedOn",
                   { date: formatDate(v.on, lang) })}</span>
+                <ScheduleViewLink viewId={v.id} />
                 <button type="button" className={`${b.btn} ${b.quiet}`}
                   aria-label={t("swReports.tmRemoveAria", { name: v.name })}
                   onClick={() => remove(v.id)}>

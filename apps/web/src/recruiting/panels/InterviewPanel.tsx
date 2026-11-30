@@ -12,6 +12,7 @@ import { draftMessage, notSentText } from "../words";
 import { useRec } from "../useRec";
 import { Scroll } from "../Scroll";
 import { Scheduler } from "./Scheduler";
+import { MeetingFact } from "../ats/MeetingFact";
 import s from "../recruiting.module.css";
 
 /**
@@ -72,6 +73,7 @@ export function InterviewPanel(p: { id: string }) {
         <dt>{t("swRecruiting.ipCandidate")}</dt><dd><a href={itemHref(
           "rec-candidate",
           iv.candidateId)}>{cand?.name ?? iv.candidateId}</a></dd>
+        <MeetingFact link={iv.meetingLink} />
       </dl>
       {hr && open && (
         <div className={s.row}>

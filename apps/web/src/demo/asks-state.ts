@@ -9,6 +9,7 @@ import type {
 } from "./data/signing-types";
 import type { Role } from "./state";
 import { codePrefix } from "../tenant/workforce";
+import type { WfRoute } from "../workflow/types";
 
 /**
  * The request catalogue during the demo (owner's verdict, items 10 to
@@ -45,6 +46,9 @@ export interface Ask {
   reference: string;
   /** Set on an expense claim, which is not a letter. */
   claim?: ClaimFields;
+  /** Set when a custom route (the workflow builder) chose the chain:
+   * the route as sent, with skipped steps and their reasons. */
+  wf?: WfRoute;
 }
 
 export type AskVerdict = "signed" | "returned" | "declined" | "resent" |

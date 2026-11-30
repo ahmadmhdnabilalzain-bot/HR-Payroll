@@ -9,6 +9,7 @@ import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { RecordTabs, Sheet } from "../../ui/templates";
 import { Outside, growthHref, shortDay } from "../team/common";
+import { FeedbackLine } from "../../review360/FeedbackLine";
 import { viewerOf, visibilityFor } from "./access";
 import { ManagerPanel, SuggestCard } from "./ManagerPanel";
 import { reviewById, reviewViews, STATUS_WORD, today } from "./model";
@@ -85,12 +86,16 @@ export function Review(p: { id: string }) {
   const body = (): ReactNode => {
     if (mine) {
       if (r.cycle.stage === "shared") {
-        return (<><ResultCard r={r} /><Acknowledge r={r} /></>);
+        return (<><ResultCard r={r} /><Acknowledge r={r} />
+          <FeedbackLine employeeId={r.employeeId}
+            apprCycleId={r.cycle.spec.id} /></>);
       }
       return <SelfForm r={r} />;
     }
     return (
       <div className={s.block}>
+        <FeedbackLine employeeId={r.employeeId}
+          apprCycleId={r.cycle.spec.id} />
         {flags.map((f) => (
           <p key={f.kind}
             className={s.flag}>{t(FLAG_WORD[f.kind])}. {f.text}</p>

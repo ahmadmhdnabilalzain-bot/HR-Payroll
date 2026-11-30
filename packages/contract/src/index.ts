@@ -77,6 +77,7 @@ export * from "./onboarding";
 export * from "./exits";
 export * from "./goals";
 export * from "./monitor";
+export * from "./bi-feed";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, IT, OWNER, PAYROLL } from "./route-def";
 export type { RouteRole } from "./route-def";

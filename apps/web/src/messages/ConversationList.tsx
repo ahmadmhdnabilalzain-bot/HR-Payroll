@@ -7,6 +7,7 @@ import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { useMaskText } from "../ui/mask";
 import { inboxTasks } from "../home/inbox/model";
+import { convTag, firstNameOf, nameOf } from "./cross";
 import { conversationRows, matchesRow, meOf, timeOf, type ConvRow }
   from "./model";
 import { myTickets } from "./items";
@@ -81,7 +82,7 @@ function previewOf(d: ReturnType<typeof useDemo>["data"],
   if (r.last === null) return t("swRecon.msgNoneYetShort");
   const mine = r.last.fromId === meOf(d, s);
   const who = mine ? `${t("swRecon.msgYou")}: ` : r.conv.kind === "direct" ? ""
-    : `${d.employee(r.last.fromId).name.en.split(" ")[0] ?? ""}: `;
+    : `${firstNameOf(d, r.last.fromId)}: `;
   const text = r.last.poll !== null
     ? t("swRecon.msgPoll", { text: r.last.text })
     : r.last.text !== "" ? r.last.text
@@ -91,8 +92,9 @@ function previewOf(d: ReturnType<typeof useDemo>["data"],
 
 function Row(p: { row: ConvRow; active: boolean; preview: string }) {
   const { t } = useLocale();
-  const { data } = useDemo();
+  const { data, state } = useDemo();
   const r = p.row;
+  const tag = convTag(data, state, r.conv, meOf(data, state));
   const when = r.last === null ? "" : r.last.at.slice(0, 10) ===
     data.messages.now.slice(0, 10) ? timeOf(r.last.at)
     : data.messages.dayText(r.last.at);
@@ -102,7 +104,7 @@ function Row(p: { row: ConvRow; active: boolean; preview: string }) {
       aria-current={p.active ? "page" : undefined}
       data-unread={r.unread > 0}>
       {r.otherId !== null ? (
-        <Avatar id={r.otherId} name={data.employee(r.otherId).name.en}
+        <Avatar id={r.otherId} name={nameOf(data, r.otherId)}
           size="sm" />
       ) : (
         <span className={m.glyph} aria-hidden="true">
@@ -113,6 +115,7 @@ function Row(p: { row: ConvRow; active: boolean; preview: string }) {
       <span className={m.rowMain}>
         <span className={m.rowTop}>
           <span className={m.rowTitle}>{name}</span>
+          {tag !== null && <span className={m.entity}>{tag}</span>}
           {r.conv.pinned && (
             <span className={m.pinned}>
               <Icon name="pin" size={14} />

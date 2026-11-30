@@ -6020,6 +6020,18 @@ DEWS for expatriates, both behind company settings that are OFF by
 default; payslip lines, reports, settlement interplay. Every value is
 quoted in docs/research/2026-11-30-pension-dews-sources.md; unconfirmed
 items stay Not computed. See docs/verification/pension-dews-2026-11-30.md.
+### 24hw. Built: hiring and workflow batch (30 Nov 2026)
+Branch claude/build-hiring-workflow. Built and unit-tested: CV reader
+and criteria ranking, interview slots with a video-link field, job
+board registry with a Demo board, public career page `#/careers`, pool
+and alumni match, custom workflow builder (expense claims wired, off by
+default), pay benchmarks (CSV bands, compa-ratio, pay-gap check, HR and
+GM only, masked with Hide amounts), time-boxed accountant workspace,
+mail merge with a template library. New e2e specs pass alone on
+desktop and phone where they apply. Golden text regenerated: new
+accountant and benchmarks pages join the walk; headline figures
+unchanged. Remains: native Arabic review of all new strings; other
+request types to wire into the workflow builder.
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all
   14 build sessions and the film session were started together at about
@@ -6188,3 +6200,52 @@ messaging channel (built, 30 Nov 2026)
 - Insights read company-owned accounts only (CSV or Demo source).
 - The messaging channel is a port with a labelled Demo channel; nothing
   is sent to anyone; each person opts in for their own phone.
+### 24dj. Built: multi-entity, multi-currency, chat across entities (30 Nov 2026)
+- Built on claude/build-entities behind the Setup switch 'Group view', OFF
+  by default, so the one-entity AED story, the headline figures and the
+  golden text are untouched (the golden walk leaves `#/entities` out).
+- Code: apps/web/src/entities (core, screens, words en/ar). Routes:
+  #/entities (All entities), /profile, /rates, /pay, /ledger, /moves,
+  /recharges, /setup. Group data lives in demo/data/entities-group.ts.
+- Rates are typed with source and date (no live feed); group pay is
+  converted at the pay-date rate and frozen when posted; a realised
+  difference line is kept; recharges post as a pair of journals; moves
+  are recorded, never edited. Finance officer and Accountant open rates,
+  ledger and recharges. Chats reaching another entity are audited.
+- Decision: the Setup switch line is hidden from the nav while the group
+  is off (reach it by the command palette or #/entities/setup). Making it
+  visible would change the golden files: owner's call.
+- Group entities model no statutory deductions. Arabic is authored by
+  Claude and marked NEEDS NATIVE REVIEW.
+### 24dn. Built: people extras (30 Nov 2026)
+Five modules on branch claude/build-people-extras: Learning (LMS),
+Engagement (survey builder, kudos wall), 360 feedback with nine-box,
+Scheduled reports, and the rule-based Assistant with receipt scanning.
+All demo-only, fictional data, no AI, email or compliance claim. The 360
+module hides the rater chooser from the subject and freezes rater removal
+once an answer exists (differencing risk). Employees can open the course
+catalogue and paths (self-enrol). Details and test counts:
+docs/verification/people-extras-2026-11-30.md. Open: the controller's
+e2e shard list (session-reminder in two shards, waiting-count in none).
+
+## 24dn. Built: report builder, BI feed, statutory layouts (task 23)
+Branch claude/build-reports-builder. REP-018, REP-020, REP-021 built and
+ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
+`#/reports/statutory`. Dataset registry is an array other folders extend with
+`report-datasets.ts`; masking holds per seat (IT sees no pay, Hide amounts
+masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
+headline figures unchanged. Details and the list of registrations to remove:
+docs/verification/reports-builder-2026-11-30.md.
+
+### 24dp. Owner rule: no deployment until the owner says so (30 Nov 2026)
+- The controller does NOT deploy, update the Blueprint or touch Render until
+  the owner says so in plain words. More will be added first; there will be
+  ONE deployment to Render at the end. The live site stays on wave 1d
+  (commit 7744898) until then. Supersedes the 22:30 cut-line, the 23:15 gate
+  and the 23:30 deploy window of the controller prompt (the cut-line only
+  ever applied to that planned deploy).
+- Quality rules stay: nothing red is merged into the integration branch;
+  every session keeps a green checkpoint pushed; the full release gate (leak
+  scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
+  golden text with figure proof, headline figures) runs once on the final tree
+  before the deploy is even proposed to the owner.

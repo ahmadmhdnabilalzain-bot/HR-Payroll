@@ -4,6 +4,7 @@ import { buttonClass } from "../ui/Button";
 import { PageHead } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useDemo } from "../demo/state";
+import { groupPerson, mayStartAcross } from "../entities/directory";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
@@ -34,7 +35,9 @@ export function Messages(p: ViewProps) {
     if (head === "to") {
       const conv = directWith(data, state, arg);
       const person = data.people.person(arg);
-      if (person === null || (conv === null && person.status === "left")) {
+      const across = groupPerson(arg) !== undefined;
+      if (across ? conv === null && !mayStartAcross(state)
+        : person === null || (conv === null && person.status === "left")) {
         return <Missing />;
       }
       return <Thread key={conv?.id ?? `to-${arg}`} conv={conv}

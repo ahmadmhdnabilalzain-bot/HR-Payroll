@@ -5,9 +5,15 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
+import { directoryFor, inScope, matchesEntry, type Scope }
+  from "../entities/directory";
+import { nameOf } from "./cross";
 import { directWith, meOf } from "./model";
 import { PRESENCE_KEY } from "./words";
 import m from "./messages.module.css";
+
+const SCOPE_KEY = { all: "swW3A.msgScopeAll",
+  mine: "swW3A.msgScopeMine", other: "swW3A.msgScopeOther" } as const;
 
 /**
  * New message: search the company by name, role, department or grade;
@@ -21,13 +27,16 @@ export function NewMessage() {
   const me = meOf(data, state);
   const [q, setQ] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
+  const [scope, setScope] = useState<Scope>("all");
+  const across = directoryFor(state, data.messages.now.slice(0, 10));
   const people = data.people.people().filter((x) => x.id !== me);
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const shown = people.filter((x) => {
-    const hay = (`${x.name.en} ${x.role.en} ${x.department.en} ` +
-      `grade ${String(x.grade)}`).toLowerCase();
-    return words.every((w) => hay.includes(w));
-  });
+  const mine = people.filter((x) => scope !== "other" && words.every((w) =>
+    (`${x.name.en} ${x.role.en} ${x.department.en} ` +
+      `grade ${String(x.grade)}`).toLowerCase().includes(w)));
+  const group = across.filter((e) => inScope(e, scope) &&
+    matchesEntry(e, q));
+  const total = mine.length + group.length;
   const toggle = (id: string): void => setPicked(picked.includes(id)
     ? picked.filter((x) => x !== id) : [...picked, id]);
   const start = (): void => {
@@ -40,7 +49,7 @@ export function NewMessage() {
     const id = nextChatId(state, "c");
     const members = [me, ...picked];
     dispatch({ type: "chat-start", conv: { id, kind: "group",
-      title: picked.map((x) => data.employee(x).name.en.split(" ")[0])
+      title: picked.map((x) => nameOf(data, x).split(" ")[0])
         .join(", "), memberIds: members, posterIds: members,
       pinned: false } });
     navigate("messages", id);
@@ -64,9 +73,18 @@ export function NewMessage() {
           placeholder={t("swRecon.msgFindHint")}
           onChange={(e) => setQ(e.target.value)} />
       </label>
+      {across.length > 0 && (
+        <div className={m.filter} role="group"
+          aria-label={t("swW3A.msgShowOnly")}>
+          {(["all", "mine", "other"] as const).map((k) => (
+            <button key={k} type="button" aria-pressed={scope === k}
+              onClick={() => setScope(k)}>{t(SCOPE_KEY[k])}</button>
+          ))}
+        </div>
+      )}
       <div className={m.scroller}>
         <ul className={m.rows} aria-label={t("swRecon.msgPeople")}>
-          {shown.map((x) => {
+          {mine.map((x) => {
             const left = x.status === "left";
             const pres = data.messages.presence(x.id);
             const on = picked.includes(x.id);
@@ -94,8 +112,26 @@ export function NewMessage() {
               </li>
             );
           })}
+          {group.map((e) => (
+            <li key={e.id}>
+              <label className={m.pick}>
+                <input type="checkbox" checked={picked.includes(e.id)}
+                  onChange={() => toggle(e.id)} />
+                <Avatar id={e.id} name={e.name.en} size="sm" />
+                <span className={m.rowMain}>
+                  <span className={m.rowTop}>
+                    <span className={m.rowTitle}>{e.name.en}</span>
+                    <span className={m.entity}>{e.entityName.en}</span>
+                  </span>
+                  <span className={m.preview}>{e.job.en +
+                    (directWith(data, state, e.id) !== null
+                      ? ` · ${t("swRecon.msgHaveChat")}` : "")}</span>
+                </span>
+              </label>
+            </li>
+          ))}
         </ul>
-        {shown.length === 0 && (
+        {total === 0 && (
           <p className={m.muted} role="status">
             {t("swRecon.msgNoOne")}</p>
         )}
@@ -103,7 +139,7 @@ export function NewMessage() {
       <div className={m.pickFoot}>
         <span className={m.muted} role="status">{picked.length === 0
           ? t("swRecon.msgNonePicked") : picked.map((x) =>
-            data.employee(x).name.en).join(", ")}</span>
+            nameOf(data, x)).join(", ")}</span>
         <button type="button" className={m.linkBtn}
           disabled={picked.length === 0} onClick={start}>
           {picked.length > 1 ? t("swRecon.msgStartGroup")
