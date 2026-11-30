@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CHANNEL_ERROR_STATUS } from "./errors-channels";
 import { CRM_ERROR_STATUS } from "./errors-crm";
+import { HELPDESK_ERROR_STATUS } from "./errors-helpdesk";
 import { LEDGER_ERROR_STATUS } from "./errors-ledger";
 import { MESSAGING_PRIVACY_ERROR_STATUS } from "./errors-messaging";
 import { MONITOR_ERROR_STATUS } from "./errors-monitor";
@@ -159,6 +160,7 @@ export const ERROR_STATUS = {
   ...EXIT_POLICY_ERROR_STATUS,
   ...PRO_ERROR_STATUS,
   ...CRM_ERROR_STATUS,
+  ...HELPDESK_ERROR_STATUS,
   ...MESSAGING_PRIVACY_ERROR_STATUS,
 } as const;
 

@@ -6,7 +6,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./shell": "./src/shell.ts",
-    "./crm": "./src/crm/index.ts"
+    "./crm": "./src/crm/index.ts",
+    "./helpdesk": "./src/helpdesk/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

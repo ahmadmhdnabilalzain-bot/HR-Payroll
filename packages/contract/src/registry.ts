@@ -8,6 +8,7 @@ import { ApiErrorBody } from "./errors";
 import { BI_SCHEMAS } from "./registry-bi";
 import { CHANNEL_SCHEMAS } from "./registry-channels";
 import { CRM_SCHEMAS } from "./registry-crm";
+import { HELPDESK_SCHEMAS } from "./registry-helpdesk";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
 import { FILE_LIFE_SCHEMAS } from "./registry-file-life";
@@ -102,6 +103,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...PRO_SCHEMAS,
   ...MESSAGING_PRIVACY_SCHEMAS,
   ...CRM_SCHEMAS,
+  ...HELPDESK_SCHEMAS,
   ...PURCHASE_SCHEMAS,
 };
 
