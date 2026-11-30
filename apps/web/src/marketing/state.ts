@@ -4,11 +4,11 @@ import { mayEdit, mayManage, mayWork, mktAccess, seatOfState,
 import type { MktAction } from "./actions";
 import { MKT_TYPES } from "./actions";
 import { adapterOf } from "./adapters";
-import { attribute, audienceOf, buildUtm, consentOf, ownPeople,
+import { attribute, eventCounts, audienceOf, buildUtm, consentOf, ownPeople,
   planSend, regStateFor, simulateDeliveries, simulatePost, addressOk,
 } from "./calc";
 import { CHANNELS, CONTENT_STATES, EVENT_KINDS, PLATFORMS, SEGMENT_BASES,
-  type MktCampaign, type MktState, type World } from "./model";
+  type MktCampaign, type MktEvent, type MktState, type World } from "./model";
 import { crmOn, crmPeople } from "./ports";
 import { clean, emailKey, emailOk, isDay, isFils, isTime, mk,
   phoneKey, phoneOk, put, slug } from "./util";
@@ -140,18 +140,19 @@ function personAdd(c: Cx, a: A<"mkt-person-add">): boolean {
     addConsent(c, phoneKey(phone), "message", "recorded", "manual", id,
       a.by, a.on);
   }
-  history(c, "person", id, a.by, a.on, "created", name);
+  history(c, "person", id, a.by, a.on, "created", id);
   return true;
 }
 
 function consentSet(c: Cx, a: A<"mkt-consent-set">): boolean {
-  const key = clean(a.key, 120).toLowerCase();
+  const raw = clean(a.key, 120);
+  const key = a.channel === "message" ? phoneKey(raw) : emailKey(raw);
   if (key === "" || (a.channel !== "email" && a.channel !== "message") ||
     (a.status !== "recorded" && a.status !== "opted-out")) return false;
   if (consentOf(c.w.consents, key, a.channel) === a.status) return false;
   addConsent(c, key, a.channel, a.status, a.status === "opted-out"
     ? "opt-out" : "manual", "", a.by, a.on);
-  history(c, "consent", key, a.by, a.on, a.status, a.channel);
+  history(c, "consent", "register", a.by, a.on, a.status, a.channel);
   return true;
 }
 
@@ -174,6 +175,9 @@ function campaignSave(c: Cx, a: A<"mkt-campaign-save">): boolean {
   if (i.formId !== "" && !c.w.forms.some((x) => x.id === i.formId)) {
     return false;
   }
+  const utm = slug(i.utmCampaign);
+  if (utm !== "" && c.w.campaigns.some((x) => x.utmCampaign === utm &&
+    x.id !== i.id && x.state !== "cancelled")) return false;
   const id = base?.id ?? mk(c.d, "campaign");
   const social = i.channel === "social";
   c.d.campaigns = put(c.d.campaigns, { id, name,
@@ -200,7 +204,10 @@ function campaignStep(c: Cx, a: { id: string; by: string; on: string },
   const x = campaignOf(c, a.id);
   if (x === undefined || !from.includes(x.state)) return null;
   if (who === "owner" && !mayEdit(c.acc, a.by, x.owner)) return null;
-  if (who === "manager" && (!mayManage(c.acc) || x.owner === a.by)) {
+  if (who === "manager" && (!mayManage(c.acc) || x.owner === a.by ||
+    c.w.history.some((h) => h.recordKind === "campaign" &&
+      h.recordId === x.id && h.by === a.by && (h.kind === "created" ||
+      h.kind === "edited" || h.kind === "submitted")))) {
     return null;
   }
   if (who === "other" && !mayWork(c.acc)) return null;
@@ -343,11 +350,14 @@ function capture(c: Cx, p: { name: string; email: string; phone: string;
 by: string, on: string, ref: string): void {
   if (!p.consent) return;
   const id = keepPerson(c, p, origin, by, on);
-  if (p.email !== "") {
+  // A form can never undo an opt-out: only a manager's own entry can.
+  if (p.email !== "" && consentOf(c.w.consents, emailKey(p.email),
+    "email") !== "opted-out") {
     addConsent(c, emailKey(p.email), "email", "recorded", origin, ref ||
       id, by, on);
   }
-  if (p.phone !== "") {
+  if (p.phone !== "" && consentOf(c.w.consents, phoneKey(p.phone),
+    "message") !== "opted-out") {
     addConsent(c, phoneKey(p.phone), "message", "recorded", origin,
       ref || id, by, on);
   }
@@ -362,7 +372,8 @@ function formSubmit(c: Cx, a: A<"mkt-form-submit">): boolean {
   const name = clean(i.name, 120);
   const email = clean(i.email, 120);
   const phone = clean(i.phone, 30);
-  if (name === "" || (email === "" && phone === "") ||
+  const kept = form.askPhone ? phone : "";
+  if (name === "" || (emailKey(email) === "" && phoneKey(kept) === "") ||
     !emailOk(email) || !phoneOk(phone)) return false;
   const utm = slug(i.utmCampaign);
   const id = mk(c.d, "submission");
@@ -376,7 +387,7 @@ function formSubmit(c: Cx, a: A<"mkt-form-submit">): boolean {
     crm: crmOn() ? "pending" : "own", leadId: "", by: a.by, on: a.on }];
   capture(c, { name, email, phone: form.askPhone ? phone : "", company,
     consent: i.consent === true }, "form", a.by, a.on, id);
-  history(c, "form", form.id, a.by, a.on, "submitted", name);
+  history(c, "form", form.id, a.by, a.on, "submitted", id);
   return true;
 }
 
@@ -404,6 +415,11 @@ function eventSave(c: Cx, a: A<"mkt-event-save">): boolean {
     on: base?.on ?? a.on });
   history(c, "event", id, a.by, a.on, base === undefined ? "created"
     : "edited", title);
+  const saved = c.d.events.find((x) => x.id === id);
+  if (saved !== undefined) {
+    c.w = { ...c.w, events: put(c.w.events, saved) };
+    promote(c, saved);
+  }
   return true;
 }
 
@@ -424,13 +440,15 @@ function eventState(c: Cx, a: A<"mkt-event-state">): boolean {
 function register(c: Cx, a: A<"mkt-register">): boolean {
   const i = a.registration;
   const ev = c.w.events.find((x) => x.id === i.eventId);
-  if (ev === undefined || ev.state !== "open" || !mayWork(c.acc)) {
+  if (ev === undefined || ev.state !== "open" || !mayWork(c.acc) ||
+    a.on > ev.date) {
     return false;
   }
   const name = clean(i.name, 120);
   const email = clean(i.email, 120);
   const phone = clean(i.phone, 30);
-  if (name === "" || email === "" || !emailOk(email) || !phoneOk(phone)) {
+  if (name === "" || emailKey(email) === "" || !emailOk(email) ||
+    !phoneOk(phone)) {
     return false;
   }
   if (c.w.registrations.some((r) => r.eventId === ev.id &&
@@ -446,8 +464,21 @@ function register(c: Cx, a: A<"mkt-register">): boolean {
     by: a.by, on: a.on }];
   capture(c, { name, email, phone, company, consent: i.consent === true },
     "event", a.by, a.on, id);
-  history(c, "event", ev.id, a.by, a.on, "registered", name);
+  history(c, "event", ev.id, a.by, a.on, "registered", id);
   return true;
+}
+
+/** Move people up from the waiting list while seats are left. */
+function promote(c: Cx, ev: MktEvent): void {
+  for (;;) {
+    const next = c.w.registrations.find((x) => x.eventId === ev.id &&
+      x.state === "waitlist");
+    if (next === undefined || eventCounts(ev, c.w.registrations)
+      .seatsLeft <= 0) return;
+    const row = { ...next, state: "registered" as const };
+    c.d.registrations = put(c.d.registrations, row);
+    c.w = { ...c.w, registrations: put(c.w.registrations, row) };
+  }
 }
 
 function registerState(c: Cx, a: A<"mkt-register-state">): boolean {
@@ -467,14 +498,9 @@ function registerState(c: Cx, a: A<"mkt-register-state">): boolean {
     { ...r, state: a.state }) };
   // A freed seat goes to the first person waiting.
   if (a.state === "cancelled" && r.state === "registered") {
-    const next = c.w.registrations.find((x) => x.eventId === ev.id &&
-      x.state === "waitlist");
-    if (next !== undefined) {
-      c.d.registrations = put(c.d.registrations,
-        { ...next, state: "registered" });
-    }
+    promote(c, ev);
   }
-  history(c, "event", ev.id, a.by, a.on, `reg-${a.state}`, r.name);
+  history(c, "event", ev.id, a.by, a.on, `reg-${a.state}`, r.id);
   return true;
 }
 

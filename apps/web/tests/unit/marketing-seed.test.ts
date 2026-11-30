@@ -4,8 +4,9 @@ import { buildRegistry, registry } from "../../src/kernel/registry";
 import { isDay, isTime } from "../../src/marketing/util";
 import * as seed from "../../src/marketing/seed";
 
-const lists = Object.entries(seed).filter(([, v]) => Array.isArray(v)) as
-  [string, Record<string, unknown>[]][];
+const lists = Object.entries(seed)
+  .filter(([, v]) => Array.isArray(v)) as unknown as
+  [string, Record<string, unknown>[]][]; // the seed's own lists
 const L = (n: string) => (seed as never as Record<string,
   Record<string, string>[]>)[n]!;
 const ids = (n: string) => new Set(L(n).map((x) => x.id));

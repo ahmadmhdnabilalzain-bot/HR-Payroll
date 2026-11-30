@@ -67,13 +67,13 @@ export function AudienceConsent(p: { mkt: Mkt }) {
                   <div className={a.btnRow}>
                     {now !== "recorded" && (
                       <button type="button"
-                        className={`${b.btn} ${b.small}`}
+                        className={b.btn}
                         aria-label={label(say("aud.con.record"))}
                         onClick={() => set(key, channel, "recorded")}>
                         {say("aud.con.record")}</button>)}
                     {now !== "opted-out" && (
                       <button type="button"
-                        className={`${b.btn} ${b.small}`}
+                        className={b.btn}
                         aria-label={label(say("aud.con.optOut"))}
                         onClick={() => set(key, channel, "opted-out")}>
                         {say("aud.con.optOut")}</button>)}

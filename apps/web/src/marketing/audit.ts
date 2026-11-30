@@ -35,8 +35,8 @@ export function mktAudit(a: MktAction, c: AuditCtx): AuditAddition | null {
       sub("mkt-segment", a.segment.id || "new", a.segment.name),
       `saved the audience ${a.segment.name}.`);
     case "mkt-person-add": return line("person-added",
-      sub("mkt-person", "new", a.person.name),
-      `added ${a.person.name} to the company's own list.`);
+      sub("mkt-person", "new", "A person"),
+      "added a person to the company's own list.");
     case "mkt-consent-set": return line(a.status === "recorded"
       ? "consent-recorded" : "opted-out", sub("mkt-consent", "register",
         "Consent register"), a.status === "recorded"

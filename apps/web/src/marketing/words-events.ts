@@ -212,7 +212,7 @@ export const AR_EVT: Record<keyof typeof EN_EVT, string> = {
   "evt.r.email": "البريد الإلكتروني",
   "evt.r.phone": "الهاتف",
   "evt.r.company": "الشركة",
-  "evt.r.consent": "وافق هذا الشخص على التواصل معه (الإذن مسجل)",
+  "evt.r.consent": "أعطى هذا الشخص إذنه بالتواصل معه (الإذن مسجل)",
   "evt.r.utm": "حملة UTM (اختياري)",
   "evt.r.go": "تسجيل",
   "evt.r.willReg": "يوجد مقعد: سيُسجَّل هذا الشخص.",

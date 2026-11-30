@@ -25,11 +25,11 @@ function Actions(p: { mkt: Mkt; link: MktLink }) {
   };
   return (
     <div className={a.btnRow}>
-      <button type="button" className={`${b.btn} ${b.small}`}
+      <button type="button" className={b.btn}
         aria-label={say("lnk.copyFor", { name: link.label })}
         onClick={copy}>{say("lnk.copy")}</button>
       {mkt.canWork && (
-        <button type="button" className={`${b.btn} ${b.small}`}
+        <button type="button" className={b.btn}
           aria-label={say("lnk.clickFor", { name: link.label })}
           onClick={() => {
             mkt.act({ type: "mkt-link-click", id: link.id, by: mkt.me,
