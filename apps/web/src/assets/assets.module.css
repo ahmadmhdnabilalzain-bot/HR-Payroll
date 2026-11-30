@@ -284,3 +284,14 @@
 .dim {
   color: var(--color-text-muted);
 }
+
+/* Touch and phone width: a link in a table or a note is a 44 px target. */
+@media (pointer: coarse), (max-width: 760px) {
+  .table td a,
+  .note a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}

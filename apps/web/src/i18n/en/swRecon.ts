@@ -436,17 +436,17 @@ export const swRecon = {
   sumOpenOf: "{a} open of {b}",
   sumUnexplained: "Unexplained difference",
   sumDone: "Done for you: {matched} lines matched. By hand: {before} lines " +
-    "to check before, {after} steps now (one tap for each exception, then " +
-    "the sign off).",
+    "to check before. Steps now: {after} (one tap for each exception, " +
+    "then the sign off).",
   sumDoneAuto: "Done for you: {matched} lines matched and {auto} settled by " +
-    "a rule you taught. By hand: {before} lines to check before, {after} " +
-    "steps now (one tap for each exception, then the sign off).",
+    "a rule you taught. By hand: {before} lines to check before. Steps " +
+    "now: {after} (one tap for each exception, then the sign off).",
   sumSignedBy: "Signed off by {who}. The period is locked.",
   sumUndo: "Undo sign off",
   sumSentToast: "Sent to the General manager for sign off",
   sumSend: "Send for sign off",
   sumSettleFirst: {
-    one: "Settle the {count} open exceptions first.",
+    one: "Settle the {count} open exception first.",
     other: "Settle the {count} open exceptions first.",
   },
   sumSentBy: "Sent for sign off by {who}.",
