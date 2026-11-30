@@ -74,7 +74,7 @@ const ENTITY_AREAS = ["entities.overview", "entities.profile",
   "entities.recharges", "setup.group-view"];
 
 /** The pay run's Finance check and Other payments (24bf). */
-const FLOW_AREAS = ["pay.check", "otherpay.list"];
+const FLOW_AREAS = ["pay.check", "otherpay.list", "pay.runcorr"];
 
 /** Website and social media insights (24dc). */
 const INSIGHTS_AREAS = ["insights.website", "insights.social",
@@ -318,7 +318,9 @@ const ADDED = {
     // The salary file route.
     "wps-route-set",
     // Pay lines sent to a named person with a note (24aq).
-    "pay-notice-send", "pay-notice-undo", "pay-notice-read"],
+    "pay-notice-send", "pay-notice-undo", "pay-notice-read",
+    // Corrections to a signed-off pay run (task 32).
+    "pc-create", "pc-sign", "pc-decline", "pc-void"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo", "pay-notice-send", "pay-notice-undo", "pay-notice-read"],
@@ -354,8 +356,8 @@ const ADDED = {
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
-    "rbuilder", "wpsRoute"],
-  slices: 55,
+    "rbuilder", "wpsRoute", "payCorr"],
+  slices: 56,
 };
 
 /**

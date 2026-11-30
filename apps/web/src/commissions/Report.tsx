@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { ReportPage } from "../ui/templates";
 import type { Cell } from "../ui/templates";
+import { NotPayroll } from "./NotPayroll";
 import { AGENT_MONTH_TEXT, AGENT_NOT_MODELLED, statements, windowDays }
   from "./source";
 
@@ -31,7 +32,7 @@ export function Report() {
   }, 0n)) });
   return (
     <ReportPage title="Agent and broker commission report"
-      period={AGENT_MONTH_TEXT}
+      period={AGENT_MONTH_TEXT} meta={<NotPayroll />}
       columns={[{ label: "Line of business" },
         { label: "Premium collected", end: true },
         { label: "Commission", end: true },

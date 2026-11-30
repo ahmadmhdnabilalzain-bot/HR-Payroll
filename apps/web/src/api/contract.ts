@@ -5,6 +5,10 @@
  */
 import {
   type EmployeeView,
+  type PayCorrection,
+  type PayCorrectionCreate,
+  type PayCorrectionEffect,
+  type PayCorrectionLine,
   type PayRun,
   type PayRunCreate,
   type PayRunEntry,
@@ -77,6 +81,16 @@ export type {
   User,
   WorkerClass,
   WpsRouteUpdate,
+} from "@payroll/contract";
+export type {
+  ChainWho,
+  PayCorrection as WirePayCorrection,
+  PayCorrectionCreate as WirePayCorrectionCreate,
+  PayCorrectionDirection,
+  PayCorrectionEffect as WirePayCorrectionEffect,
+  PayCorrectionKind,
+  PayCorrectionLine as WirePayCorrectionLine,
+  PayCorrectionStatus,
 } from "@payroll/contract";
 /** Wire shapes, for adapters that hold validated bodies. */
 export type {
@@ -250,3 +264,27 @@ function fromWireEntry(e: PayRunEntry): AppPayRunEntry {
 export function fromWirePayRunCreate(w: PayRunCreate): AppPayRunCreate {
   return { period: w.period, entries: w.entries.map(fromWireEntry) };
 }
+
+export type AppPayCorrectionLine = Money<PayCorrectionLine, "amount">;
+export type AppPayCorrectionEffect = Money<PayCorrectionEffect, "amount">;
+export type AppPayCorrection = Omit<Money<PayCorrection,
+  "totalOwedToPeople" | "totalOwedBack">, "lines" | "effects"> & {
+  lines: AppPayCorrectionLine[];
+  effects: AppPayCorrectionEffect[];
+};
+export type AppPayCorrectionCreate = {
+  reason: string;
+  lines: (Omit<NonNullable<PayCorrectionCreate["lines"]>[number],
+    "amount"> & { amount: Fils })[];
+};
+
+export const fromWirePayCorrection = (w: PayCorrection): AppPayCorrection =>
+  ({ ...w, totalOwedToPeople: from(w.totalOwedToPeople),
+    totalOwedBack: from(w.totalOwedBack),
+    lines: w.lines.map((l) => ({ ...l, amount: from(l.amount) })),
+    effects: w.effects.map((e) => ({ ...e, amount: from(e.amount) })) });
+
+export const toWirePayCorrectionCreate =
+  (a: AppPayCorrectionCreate): PayCorrectionCreate =>
+    ({ reason: a.reason,
+      lines: a.lines.map((l) => ({ ...l, amount: to(l.amount) })) });
