@@ -93,11 +93,13 @@ const ADDED = {
     // The work-from-home desktop agent (slice c, 30 Nov).
     "me.wfh-agent", "time.wfh-agent",
     // Attendance devices (IT's panel only).
-    "time.devices", "time.device-punches"],
+    "time.devices", "time.device-punches",
+    // Project billing (build-time-extras, slice e).
+    "time.billing", "time.billing-drafts", "me.project-hours"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc",
-    "compoff", "wfh-agent", "devices"],
+    "compoff", "wfh-agent", "devices", "billing"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -151,7 +153,10 @@ const ADDED = {
     "wfha-retention",
     // Attendance devices: registry, import, match.
     "dev-add", "dev-edit", "dev-status", "dev-import", "dev-match",
-    "dev-decline", "dev-reopen"],
+    "dev-decline", "dev-reopen",
+    // Project billing (slice e).
+    "bill-log", "bill-unlog", "bill-sign", "bill-unsign", "bill-draft",
+    "bill-hand", "bill-withdraw"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -164,8 +169,9 @@ const ADDED = {
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "compOff",
     "wfhAgent",
-    "punchDevices", "devicePunches", "deviceSeq"],
-  slices: 19,
+    "punchDevices", "devicePunches", "deviceSeq",
+    "billLogs", "billSigned", "billDrafts", "billSeq"],
+  slices: 20,
 };
 
 /**
