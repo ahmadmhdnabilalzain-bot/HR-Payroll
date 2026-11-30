@@ -1,5 +1,5 @@
 import type { Fils } from "@payroll/engine";
-import { formatNumber } from "../i18n/format";
+import { formatCount, formatNumber } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import type { PdfCell, PdfDoc, PdfSection } from "../pdf/types";
 import { acquisitionOf, campaignsOf, compareOf, contentOf, funnelOf,
@@ -30,29 +30,31 @@ export interface DeepFacts {
 type Rows = { web: WebRow[]; soc: SocRow[] };
 const t = (lang: Lang, k: WordKey): string => say(lang, k);
 
-/** A count, or why there is none. */
-export const countText = (v: number | null, lang: Lang): string =>
-  v === null ? t(lang, "a.notComputed") : formatNumber(v, lang);
+/** A count, or why there is none. The files keep the exact figure;
+ * the screen passes `compact` (1.2K) so a count never reads as pay. */
+export const countText = (v: number | null, lang: Lang,
+  compact = false): string => v === null ? t(lang, "a.notComputed")
+  : compact ? formatCount(v, lang) : formatNumber(v, lang);
 
 /** A signed change, or why there is none. */
 export const changeText = (v: number | null, lang: Lang,
-  why: WordKey = "a.notComputed"): string =>
-  v === null ? t(lang, why) : signed(v, lang);
+  why: WordKey = "a.notComputed", compact = false): string =>
+  v === null ? t(lang, why) : signed(v, lang, !compact);
 
 export const pctText = (v: number | null, lang: Lang,
   why: WordKey = "a.notComputed"): string =>
   v === null ? t(lang, why) : pct(v, lang);
 
 /** The four cells of a compared figure, as the screen shows them. */
-export function metricCells(m: Metric, enough: boolean, lang: Lang)
-  : { a: string; b: string; change: string; pct: string } {
+export function metricCells(m: Metric, enough: boolean, lang: Lang,
+  compact = false): { a: string; b: string; change: string; pct: string } {
   const why: WordKey = enough ? "a.notComputed" : "a.noEarlier";
   const val = (v: number | null, w: WordKey): string => v === null
     ? t(lang, w) : m.kind === "rate" ? pct(v, lang)
-      : formatNumber(v, lang);
+      : compact ? formatCount(v, lang) : formatNumber(v, lang);
   const change = m.change === null ? t(lang, why) : m.kind === "rate"
     ? say(lang, "a.pts", { n: signed(Math.round(m.change * 1000) / 10,
-      lang) }) : signed(m.change, lang);
+      lang, !compact) }) : signed(m.change, lang, !compact);
   const rel = m.pct === null ? t(lang, why) : pct(m.pct, lang);
   return { a: val(m.a, "a.notComputed"), b: val(m.b, why), change,
     pct: m.pct === null && m.b === 0 ? t(lang, "a.notComputed") : rel };

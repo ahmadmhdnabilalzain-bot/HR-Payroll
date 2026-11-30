@@ -1,5 +1,5 @@
 import type { Fils } from "@payroll/engine";
-import { formatNumber } from "../i18n/format";
+import { formatCount, formatNumber } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import type { PdfCell, PdfDoc, PdfSection } from "../pdf/types";
 import type { Facts } from "./docs";
@@ -36,9 +36,10 @@ export const hourText = (h: number | null, lang: Lang): string =>
 /** A split figure: the number, or "Not given" (never 0) when the
  * platform has no split. */
 export const splitCell = (f: Figs, k: (typeof KINDS)[number],
-  lang: Lang): string =>
+  lang: Lang, compact = false): string =>
   f.breakdown === null ? t(lang, "sh.notGiven")
-    : num(f.breakdown[k], lang);
+    : compact ? formatCount(f.breakdown[k], lang)
+      : num(f.breakdown[k], lang);
 
 export function socialHubDoc(hub: Hub, f: Facts, platform?: Platform)
   : PdfDoc {

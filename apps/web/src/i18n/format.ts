@@ -108,6 +108,17 @@ export function formatNumber(n: number, lang: Lang): string {
   return new Intl.NumberFormat(LOCALE[lang]).format(n);
 }
 
+/**
+ * A count read at a glance: 1.2K, 48.5K, 2.1M (the reading language's
+ * own words for thousand and million). Under a thousand it is the plain
+ * number. For audience counts (visits, followers, reach); an exact
+ * figure belongs in an export.
+ */
+export function formatCount(n: number, lang: Lang): string {
+  return new Intl.NumberFormat(LOCALE[lang], { notation: "compact",
+    maximumFractionDigits: 1 }).format(n);
+}
+
 /** "Priya Nair and Juma Al Zaabi", in the reading language. */
 export function formatList(items: string[], lang: Lang): string {
   return new Intl.ListFormat(LOCALE[lang], { type: "conjunction" })

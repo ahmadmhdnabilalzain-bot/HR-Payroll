@@ -1,7 +1,7 @@
 import { count, text, type ExplainRule, type ExplainValue,
   type Explanation } from "../components/explain/types";
 import { PRODUCT_NAME } from "../brand";
-import { formatNumber } from "../i18n/format";
+import { formatCount } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { rate, weekStart } from "./calc";
 import { applicationsOf, changeOf, inWindow, siteOf, windowsOf }
@@ -19,7 +19,7 @@ import { say, type WordKey } from "./words";
  * "read:source|page|trend|device". Anything else is explainWebsite's.
  * A figure that is not computed still opens a drawer that says why.
  */
-const num = (n: number, lang: Lang): string => formatNumber(n, lang);
+const num = (n: number, lang: Lang): string => formatCount(n, lang);
 const cnt = (n: number, lang: Lang): ExplainValue => count(n, num(n, lang));
 
 const rule = (lang: Lang, key: WordKey): ExplainRule => ({
