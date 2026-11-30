@@ -1,0 +1,34 @@
+{
+ "hr": [
+  "#/subscriptions",
+  "#/subscriptions/contracts",
+  "#/subscriptions/billing",
+  "#/subscriptions/renewals",
+  "#/subscriptions/plans",
+  "#/subscriptions/statements"
+ ],
+ "gm": [
+  "#/subscriptions",
+  "#/subscriptions/contracts",
+  "#/subscriptions/billing",
+  "#/subscriptions/renewals",
+  "#/subscriptions/plans",
+  "#/subscriptions/statements"
+ ],
+ "finance_officer": [
+  "#/subscriptions",
+  "#/subscriptions/contracts",
+  "#/subscriptions/billing",
+  "#/subscriptions/renewals",
+  "#/subscriptions/plans",
+  "#/subscriptions/statements"
+ ],
+ "accountant": [
+  "#/subscriptions",
+  "#/subscriptions/contracts",
+  "#/subscriptions/billing",
+  "#/subscriptions/renewals",
+  "#/subscriptions/plans",
+  "#/subscriptions/statements"
+ ]
+}

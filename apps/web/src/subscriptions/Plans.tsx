@@ -5,7 +5,7 @@ import { CYCLES, PLAN_TAX, type Cycle, type PlanTax } from "./model";
 import { whyNotPlan } from "./rules";
 import { TEMPLATES } from "./templates";
 import type { Subs } from "./useSubs";
-import { parseAed } from "./plan-fmt";
+import { parseAedText } from "./plan-fmt";
 import s from "./subscriptions.module.css";
 
 /**
@@ -25,7 +25,7 @@ export function Plans(p: { subs: Subs }) {
   const nm = (x: { name: string; nameAr: string }): string =>
     lang === "ar" && x.nameAr !== "" ? x.nameAr : x.name;
   const submit = () => {
-    const fils = parseAed(price);
+    const fils = parseAedText(price);
     const f = { name, nameAr: nameAr === "" ? name : nameAr, cycle,
       price: fils ?? 0, termMonths: Number(term), taxCode: tax };
     const why = fils === null ? "price" : whyNotPlan(f);
