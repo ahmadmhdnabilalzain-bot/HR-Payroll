@@ -98,7 +98,16 @@ test("General manager: totals, Explain drawer, Hide amounts, IT turned "
     "came from");
   await page.keyboard.press("Escape");
 
-  await page.getByRole("button", { name: /Hide amounts/ }).first().click();
+  if (page.viewportSize()!.width < 761) {
+    // On a phone the switch is in the person menu.
+    await page.getByRole("button", { name: /Signed in as/ }).click();
+    await page.getByRole("menuitemcheckbox", { name: /Hide amounts/ })
+      .click();
+    await page.keyboard.press("Escape");
+  } else {
+    await page.getByRole("button", { name: /Hide amounts/ }).first()
+      .click();
+  }
   await expect(table).not.toContainText("938,680.94");
   await expect(table).toContainText("•");
 
