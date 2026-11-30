@@ -322,11 +322,16 @@
     "start": 38.0
    },
    {
-    "type": "statement",
+    "type": "footage",
     "len": 4,
-    "lines": [
-     "Nothing paid twice.",
-     "Nothing unseen."
+    "clips": [
+     {
+      "shot": "F31b",
+      "take": 1,
+      "file": "F31b_take1.mp4",
+      "tin": 2.0,
+      "tout": 6.0
+     }
     ],
     "start": 42.0
    },
@@ -448,11 +453,16 @@
     "start": 38.0
    },
    {
-    "type": "statement",
+    "type": "footage",
     "len": 4,
-    "lines": [
-     "Hire well.",
-     "Keep them growing."
+    "clips": [
+     {
+      "shot": "F09",
+      "take": 1,
+      "file": "F09_take1.mp4",
+      "tin": 0.5,
+      "tout": 4.5
+     }
     ],
     "start": 42.0
    },

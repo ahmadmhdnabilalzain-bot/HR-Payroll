@@ -46,7 +46,7 @@ REELS = {
   dict(type="books", len=7, say="Bank lines meet their matches, and what does not match is left for you to decide."),
   card(8, "w8-tax-vat", [255, 190, 760, 380], "VAT return", ["The workings,", "prepared."], "Prepared for filing. Nothing is sent to the authority.", "The workings for your VAT return are prepared, with what still needs settling."),
   dict(foot(4, ("F27", 2, 1.0, 5.0)), say="So when someone asks, there is an answer."),
-  stmt(4, ["Nothing paid twice.", "Nothing unseen."], "Nothing paid twice. Nothing unseen."), end()]),
+  dict(foot(4, ("F31b", 1, 2.0, 6.0)), say="Nothing paid twice. Nothing unseen."), end()]),
  "Reel5": ("Hiring and Talent", [
   dict(foot(4, ("F10b", 2, 1.5, 5.5)), say="A good hire is easy to lose in a spreadsheet."),
   q(5, "Who is waiting on whom?", "waiting", "Who is waiting on whom? Nobody is quite sure."), WM,
@@ -55,7 +55,7 @@ REELS = {
   card(7, "w8-recruit-board", [255, 300, 760, 420], "Pipeline", ["Candidates,", "stage by stage."], "Each stage has an owner and a target in days.", "You can see who is waiting, and for how long."),
   card(7, "w8-okr-dashboard", [255, 200, 760, 400], "Objectives", ["From the first day,", "clear objectives."], None, "And from the first day, everyone can see what they are working towards."),
   dict(foot(4, ("F02b", 1, 1.0, 5.0)), say="People grow in the system that pays them."),
-  stmt(4, ["Hire well.", "Keep them growing."], "Hire well. Keep them growing."), end()]),
+  dict(foot(4, ("F09", 1, 0.5, 4.5)), say="Hire well. Keep them growing."), end()]),
  "Reel6": ("Insights and Reports", [
   dict(foot(4, ("F01", 1, 2.0, 6.0)), say="Monday morning. The board wants numbers."),
   q(6, "Where did this figure come from?", "this", "And the first question is always: where did this figure come from?"), WM,
