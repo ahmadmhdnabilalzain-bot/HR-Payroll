@@ -132,7 +132,8 @@ export function MapWaiting(p: { env: MapEnv; labelOf: (code: string)
           </ul>
         </section>
       )}
-      <section className={s.card} aria-label={say("em.history.title")}>
+      <section className={s.card} aria-label={say("em.history.title")}
+        data-static="">
         <h2 className={s.h2}>{say("em.history.title")}</h2>
         {decided.length === 0 ? (
           <Empty compact title={say("em.history.none")} />

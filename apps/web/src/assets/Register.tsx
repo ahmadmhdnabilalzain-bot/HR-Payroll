@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { LinkItem } from "../ui/RowLink";
 import { Amt, Method, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import { sumWhy } from "./explain";
@@ -41,8 +42,9 @@ export function Register(p: { a: Assets }) {
               <Explainable explanation={why(key, label)}>
                 <Amt n={n} size="md" /></Explainable></span>
           </li>))}
-        <li className={s.tile}><span>{say("reg.count")}</span>
-          <span className={s.tileNum}>{t.count}</span></li>
+        <LinkItem className={s.tile} href={hrefOf("assets", "report")}>
+          <span>{say("reg.count")}</span>
+          <span className={s.tileNum}>{t.count}</span></LinkItem>
       </ul>
       {mayWork(a.seat) && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`}

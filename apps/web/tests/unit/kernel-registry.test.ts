@@ -222,7 +222,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "crm", "dataimport", "devices",
+        "absence", "assets", "budgets", "contracts", "crm", "dataimport",
+        "devices",
         "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
         "leaveadv", "ledger",
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
@@ -234,7 +235,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
-        "crm", "dataimport", "docgaps", "emirati",
+        "contracts", "crm", "dataimport", "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
         "people-expiry", "people-more", "peopleterms", "purchase", "resign",

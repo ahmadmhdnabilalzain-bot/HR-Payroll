@@ -23,7 +23,7 @@ function Log(p: { api: EinvApi }) {
     ? say(e.matched ? "x.fmt.verifyYes" : "x.fmt.verifyNo")
     : say(`x.fmt.${e.format}` as WordKey);
   return (
-    <section className={l.card} aria-label={say("x.log")}>
+    <section className={l.card} aria-label={say("x.log")} data-static="">
       <h2 className={l.h2}>{say("x.log")}</h2>
       <p className={l.note}>{say("x.logLede")}</p>
       {rows.length === 0 ? <p className={l.note}>{say("x.logNone")}</p> : (

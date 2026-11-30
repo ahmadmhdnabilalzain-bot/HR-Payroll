@@ -4,6 +4,7 @@ import type { Mode } from "../ledger/accounts";
 import { world } from "../payables/world";
 import type { Milli, Order, OrderLine, PurchaseState } from "./model";
 import { accrualAccount, stockPort, type StockPort } from "./ports";
+import { SEEDED } from "./seed";
 
 /**
  * Journals the Purchase module asks for, as plain data derived from its
@@ -25,6 +26,13 @@ import { accrualAccount, stockPort, type StockPort } from "./ports";
  * exactly nothing in 2020. Every journal balances and has a stable id,
  * so a step taken back removes its journal and a rebuild never
  * doubles one.
+ *
+ * SEEDED rows (seed.ts) are history from before the ledger's window,
+ * as Payables' seeded bills are (ledger/supplier.ts): a seeded receipt
+ * accrues nothing and a seeded bill clears nothing, whatever its state
+ * later, and neither counts in the running totals, so a receipt or bill
+ * made in the demo accrues and clears only its own goods and 2020 never
+ * goes below zero.
  */
 export interface PurchasePosting {
   id: string;
@@ -79,6 +87,7 @@ export function purchasePostingsWith(s: Pick<DemoState, "purchase" |
   // Received so far, per order line, in receipt order.
   const got = new Map<string, Milli>();
   for (const r of p.receipts) {
+    if (SEEDED.has(r.id)) continue;
     const o = orderOf(r.orderId);
     if (o === undefined) continue;
     const g = new Map<string, number>();
@@ -101,7 +110,9 @@ export function purchasePostingsWith(s: Pick<DemoState, "purchase" |
   const w = world(s.payables);
   const cleared = new Map<string, Milli>();
   for (const i of p.invoices) {
-    if (i.state !== "handed-off" || i.billId === null) continue;
+    if (SEEDED.has(i.id) || i.state !== "handed-off" || i.billId === null) {
+      continue;
+    }
     const bill = w.bills.find((x) => x.id === i.billId);
     if (bill === undefined || (bill.state !== "booked" &&
       bill.state !== "paid")) continue;

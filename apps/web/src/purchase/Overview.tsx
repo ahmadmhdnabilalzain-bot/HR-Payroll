@@ -4,7 +4,7 @@ import { Amt, Page, Tabs } from "./Bits";
 import { ctxOf } from "./report-ctx";
 import { overviewFigures, type OverviewFigures } from "./report-overview";
 import type { Pur } from "./usePur";
-import { waitingFor } from "./work";
+import { centreHeads, waitingFor } from "./work";
 import type { WordKey } from "./words";
 import s from "../payables/payables.module.css";
 
@@ -18,7 +18,7 @@ export function Overview(p: { pur: Pur }) {
   let f: OverviewFigures | null = null;
   try {
     f = overviewFigures(ctxOf(pur), waitingFor(pur.state, pur.me,
-      pur.today));
+      pur.today, centreHeads(pur.data)));
   } catch {
     f = null;
   }

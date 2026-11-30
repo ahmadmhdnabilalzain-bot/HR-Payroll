@@ -41,7 +41,8 @@ export function ReqList(p: { pur: Pur }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("purchase", "requisitions", "new")}>
           {say("req.add")}</a></div>}
-      <div className={b.seg} role="group" aria-label={say("req.filter")}>
+      <div className={`${b.seg} ${b.segWrap}`} role="group"
+        aria-label={say("req.filter")}>
         {FILTERS.map((x) => (
           <button key={x} type="button" aria-pressed={f.filter === x}
             className={b.segItem}
