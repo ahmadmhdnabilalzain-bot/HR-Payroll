@@ -19,7 +19,7 @@ import {
   type Settlement,
   type SifFile,
 } from "@payroll/contract";
-import { parseAed, type Fils } from "@payroll/engine";
+import { fils, parseAed, type Fils } from "@payroll/engine";
 
 /** The document reader's result as a draft bill (Payables). */
 export { billReadingFrom } from "@payroll/contract";
@@ -145,6 +145,9 @@ export function fromWireMoney(m: string): Fils {
   }
   return parseAed(m);
 }
+
+/** A bigint of fils to wire money (the mock handlers' helper). */
+export const bigToWire = (n: bigint): string => toWireMoney(fils(n));
 
 /** Fils to wire money, two decimals; negative throws. */
 export function toWireMoney(f: Fils): string {

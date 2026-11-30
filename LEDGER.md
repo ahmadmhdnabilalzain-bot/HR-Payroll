@@ -6241,3 +6241,27 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+## 24dq. Built: build-api-pay (task 32), 30 Nov 2026
+Branch claude/build-api-pay. Read docs/verification/api-pay-2026-11-30.md.
+- Other payments API (migration 2100): table, own chain, sign-off,
+  payment record, statement check, payment file, foreign currency, own
+  journals (other-payment, other-payment-release). Not a payroll.
+- Pay correction after approval (2101): record, chain sign-off, effects
+  (rectification Other payment, deduction carried, superseding file).
+- Approvals-inbox kind per chain step; chain per pay group (2102, group is
+  an opaque key: the server has no pay groups yet).
+- Loan and charge origination journal, file lifecycle (issue, result,
+  reconcile, close) with the two clearing postings called, leave-advance
+  posting (2103); payables batches linked in Bank reconciliation.
+- Deduction amounts sealed at rest (2104); leaver settlement in the salary
+  file behind a setting (off); loan balances; leaver claims, loans, fines;
+  held-send recipient and note; GM pay-request list.
+- Web: ApiProvider mounted (VITE_API_MODE mock by default, 'live' alias of
+  http), Setup WPS-route screen, pay-run correction screens.
+- Bank layouts: CBD only, from its published sheet ('as we read the bank's
+  published specification'); Al-Ansari, ADCB, HSBC UAE, Sharjah Islamic NOT
+  FOUND, so none built (docs/research/2026-11-30-bank-layout-sources.md).
+- Fixed on the way: chart template accounts 5510 and 5520 carried no CT tag
+  (every ledger PG test failed).
+- WPS and bank transfer stay two flows (controller correction of 24dz).

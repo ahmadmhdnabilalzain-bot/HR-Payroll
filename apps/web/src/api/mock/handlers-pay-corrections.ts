@@ -1,7 +1,6 @@
-import { fils } from "@payroll/engine";
 import {
   fromWireMoney,
-  toWireMoney,
+  bigToWire,
   type WirePayCorrection,
   type WirePayCorrectionCreate,
   type WirePayCorrectionEffect,
@@ -34,7 +33,7 @@ const find = (c: Ctx, id: string): Wire => {
 };
 
 const bigOf = (m: string): bigint => fromWireMoney(m);
-const wire = (n: bigint) => toWireMoney(fils(n));
+const wire = bigToWire;
 
 function totals(lines: readonly Line[]) {
   let to = 0n;
