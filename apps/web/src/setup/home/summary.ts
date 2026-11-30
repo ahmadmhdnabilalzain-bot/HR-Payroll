@@ -81,6 +81,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
       : { text: `All ${hooks.length} working`, tone: "done" };
   },
   "setup.whatsapp": "Decide requests from a WhatsApp message",
+  "setup.messaging": "Notices and locked payslip links to a phone, demo",
+  "setup.messaging-log": "Who was sent what, and where each message stands",
   "setup.calendar-feeds": "Leave and holidays in a calendar app",
   "setup.email-in": "Papers sent by email land on the record",
   "setup.erp": "People kept in step with the finance system",

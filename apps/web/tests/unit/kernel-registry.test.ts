@@ -51,6 +51,10 @@ const FLOW_AREAS = ["pay.check", "otherpay.list"];
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
 
+/** The messaging channel's pages (24cw): setup, delivery log, mine. */
+const MSG_AREAS = ["setup.messaging", "setup.messaging-log",
+  "me.messaging"];
+
 /** The hiring requisition's settings and Finance check, and leave
  * salary in advance (24cf). */
 const REQ_AREAS = ["setup.hire-rules", "hirepol.check",
@@ -84,13 +88,14 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, ...MSG_AREAS,
+    "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "messaging"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -135,7 +140,9 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // The messaging channel's log (24cw).
+    "msg-log"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +153,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "msgLog",
+    "nextMsg"],
+  slices: 17,
 };
 
 /**
