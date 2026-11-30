@@ -118,7 +118,7 @@ export const learning = {
     other: "Lapsed {count} days ago" },
   remind: "Send reminder",
   remindFor: "Send reminder to {name}",
-  expiringListTitle: "Mandatory trainings that lapse",
+  expiringListTitle: "Required trainings that lapse",
   nudgeQueued: "Reminder queued on {day}",
   assignAgain: "Assign again",
   teamTitle: "Your team",
