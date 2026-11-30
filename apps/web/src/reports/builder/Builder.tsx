@@ -206,11 +206,13 @@ function Inner(p: {
                     onChange={() => toggle(c.id, false)} />
                   <span>{c.label[lang]}</span>
                 </label>
-                <button type="button" className={s.small}
+                <button type="button"
+                  className={`${b.btn} ${b.secondary} ${s.small}`}
                   disabled={i === 0}
                   aria-label={w("moveUp", { name: c.label[lang] })}
                   onClick={() => move(c.id, -1)}>{w("up")}</button>
-                <button type="button" className={s.small}
+                <button type="button"
+                  className={`${b.btn} ${b.secondary} ${s.small}`}
                   disabled={i === chosen.length - 1}
                   aria-label={w("moveDown", { name: c.label[lang] })}
                   onClick={() => move(c.id, 1)}>{w("down")}</button>
@@ -257,7 +259,8 @@ function Inner(p: {
                   aria-label={w("filterTo", { n: i + 1 })}
                   onChange={(e) => setFilter(i, { to: e.target.value })} />
               )}
-              <button type="button" className={s.small}
+              <button type="button"
+                  className={`${b.btn} ${b.secondary} ${s.small}`}
                 aria-label={w("filterRemove", { n: i + 1 })}
                 onClick={() => set({ filters: def.filters
                   .filter((_, k) => k !== i) })}>×</button>

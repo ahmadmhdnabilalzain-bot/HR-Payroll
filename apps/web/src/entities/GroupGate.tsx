@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -9,12 +10,12 @@ export function GroupGate(p: { children: ReactNode }) {
   const { state } = useDemo();
   const say = useWords();
   if (!accessOf(state).see) {
-    return <section><h1>{say("denied")}</h1></section>;
+    return <section><PageHead title={say("denied")} /></section>;
   }
   if (!state.entities.groupView) {
     return (
       <section>
-        <h1>{say("off.title")}</h1>
+        <PageHead title={say("off.title")} />
         <p>{say("off.text")}</p>
         <a href={hrefOf("entities", "setup")}>{say("off.turnOn")}</a>
       </section>

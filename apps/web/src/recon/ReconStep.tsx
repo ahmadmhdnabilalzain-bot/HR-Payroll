@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
 import { RowLink } from "../ui/RowLink";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import { CURRENT, maySee, periodHref, statusWord, useRecon } from "./model";
 import s from "./recon.module.css";
 import { payrollBank, salaryFile } from "../tenant/say";

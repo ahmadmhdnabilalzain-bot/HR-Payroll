@@ -9,6 +9,7 @@ import { ExpenseRecord, Expenses } from "./Expenses";
 import { FineRecord, Fines } from "./Fines";
 import { Recon } from "../recon/Recon";
 import { Gate } from "./gate/Gate";
+import { GmList } from "./GmList";
 import { BonusRecord, BonusRuns } from "./variable/Bonus";
 import { CommissionRecord, CommissionStatements } from "./variable/Commission";
 import { Deductions, OffCycle } from "./Ledger";
@@ -28,7 +29,7 @@ import { SettlementRecord, Settlements } from "./Settlements";
 export const PAY_AREAS = ["loans", "revisions", "corrections",
   "settlements", "runs", "fines", "groups", "elements", "deductions",
   "off-cycle", "expenses", "more", "gate", "bonus", "commission",
-  "recon"] as const;
+  "recon", "gm"] as const;
 export type PayAreaId = (typeof PAY_AREAS)[number];
 
 export const isPayArea = (x: string | undefined): x is PayAreaId =>
@@ -60,6 +61,7 @@ function screen(area: PayAreaId, id: string | undefined,
       ? <NotOn title={moduleTitle("sales-commission")} />
       : id === undefined ? <CommissionStatements />
         : <CommissionRecord id={id} />;
+    case "gm": return <GmList />;
     case "recon": return <Recon rest={rest} />;
     case "gate": return <Gate rest={["gate", id ?? ""]} />;
   }

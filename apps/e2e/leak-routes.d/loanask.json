@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/loanask"
+ ],
+ "gm": [
+  "#/loanask"
+ ],
+ "manager": [
+  "#/loanask"
+ ],
+ "employee": [
+  "#/loanask"
+ ],
+ "finance_officer": [
+  "#/loanask"
+ ],
+ "accountant": [
+  "#/loanask"
+ ],
+ "pro_coordinator": [
+  "#/loanask"
+ ],
+ "office_admin": [
+  "#/loanask"
+ ],
+ "compliance_officer": [
+  "#/loanask"
+ ],
+ "fleet_manager": [
+  "#/loanask"
+ ],
+ "recruiter": [
+  "#/loanask"
+ ],
+ "branch_manager": [
+  "#/loanask"
+ ],
+ "auditor_readonly": [
+  "#/loanask"
+ ],
+ "sales_manager": [
+  "#/loanask"
+ ],
+ "sales_rep": [
+  "#/loanask"
+ ]
+}

@@ -232,3 +232,7 @@ export const payrun: ArOf<typeof en> = {
   saveLeave: "احفظ واخرج",
   signNote: "يُسجَّل التوقيع باسمك ووقته. ويمكنك التراجع قبل إصدار الملف.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { payrun: typeof payrun }
+}

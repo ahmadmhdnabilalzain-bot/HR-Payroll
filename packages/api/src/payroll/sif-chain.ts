@@ -21,9 +21,11 @@ export interface FileRow {
   created_at: string;
   bank_drift: string[];
   supersedes: string | null;
-  supersede_reason: "route-changed" | "account-corrected" | null;
+  supersede_reason: "route-changed" | "account-corrected" |
+    "pay-corrected" | null;
   supersedes_downloaded: boolean | null;
   corrections_applied: number;
+  pay_corrections_applied: number;
   created_by: string;
 }
 

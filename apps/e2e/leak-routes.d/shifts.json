@@ -1,0 +1,59 @@
+{
+ "hr": [
+  "#/time-off/shifts",
+  "#/me/shifts",
+  "#/time-off/shifts/pay",
+  "#/time-off/shifts/reports"
+ ],
+ "gm": [
+  "#/time-off/shifts",
+  "#/me/shifts",
+  "#/time-off/shifts/pay",
+  "#/time-off/shifts/reports"
+ ],
+ "manager": [
+  "#/time-off/shifts",
+  "#/me/shifts",
+  "#/time-off/shifts/pay",
+  "#/time-off/shifts/reports"
+ ],
+ "employee": [
+  "#/me/shifts"
+ ],
+ "finance_officer": [
+  "#/me/shifts"
+ ],
+ "accountant": [
+  "#/me/shifts"
+ ],
+ "pro_coordinator": [
+  "#/me/shifts"
+ ],
+ "office_admin": [
+  "#/me/shifts"
+ ],
+ "compliance_officer": [
+  "#/me/shifts"
+ ],
+ "fleet_manager": [
+  "#/me/shifts"
+ ],
+ "recruiter": [
+  "#/me/shifts"
+ ],
+ "branch_manager": [
+  "#/time-off/shifts",
+  "#/me/shifts",
+  "#/time-off/shifts/pay",
+  "#/time-off/shifts/reports"
+ ],
+ "auditor_readonly": [
+  "#/me/shifts"
+ ],
+ "sales_manager": [
+  "#/me/shifts"
+ ],
+ "sales_rep": [
+  "#/me/shifts"
+ ]
+}

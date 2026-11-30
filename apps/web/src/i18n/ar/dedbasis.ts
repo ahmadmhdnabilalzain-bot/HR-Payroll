@@ -49,3 +49,7 @@ export const dedbasis: ArOf<typeof en> = {
   readOnly: "يقرأ المدير العام هذه الصفحة؛ والموارد البشرية تغيّر " +
     "السياسة.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { dedbasis: typeof dedbasis }
+}

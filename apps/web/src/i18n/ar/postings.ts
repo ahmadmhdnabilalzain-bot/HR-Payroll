@@ -146,3 +146,7 @@ export const postings: ArOf<typeof en> = {
   "skill.security": "الأمن",
   "skill.leadership": "القيادة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { postings: typeof postings }
+}

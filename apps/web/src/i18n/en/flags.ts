@@ -108,3 +108,7 @@ export const flags = {
     "list shows what has arrived. Logging attendance in the app " +
     "is for people who work from home.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { flags: typeof flags }
+}

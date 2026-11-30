@@ -1,0 +1,104 @@
+{
+ "hr": [
+  "#/intel/exit",
+  "#/intel/knowledge",
+  "#/intel/survey",
+  "#/intel/alumni",
+  "#/intel/decisions",
+  "#/intel/retention",
+  "#/intel/pulse",
+  "#/intel/concerns",
+  "#/intel/room",
+  "#/intel/esg",
+  "#/intel/culture-settings",
+  "#/intel/report"
+ ],
+ "gm": [
+  "#/intel/exit",
+  "#/intel/knowledge",
+  "#/intel/survey",
+  "#/intel/decisions",
+  "#/intel/pulse",
+  "#/intel/concerns",
+  "#/intel/room",
+  "#/intel/esg",
+  "#/intel/culture-settings",
+  "#/intel/report"
+ ],
+ "manager": [
+  "#/intel/knowledge",
+  "#/intel/pulse",
+  "#/intel/retention",
+  "#/intel/report"
+ ],
+ "employee": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "it": [
+  "#/intel/report"
+ ],
+ "finance_officer": [
+  "#/intel/decisions",
+  "#/intel/room",
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "accountant": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "pro_coordinator": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "office_admin": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "compliance_officer": [
+  "#/intel/exit",
+  "#/intel/concerns",
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "fleet_manager": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "recruiter": [
+  "#/intel/alumni",
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "branch_manager": [
+  "#/intel/knowledge",
+  "#/intel/pulse",
+  "#/intel/retention",
+  "#/intel/report"
+ ],
+ "auditor_readonly": [
+  "#/intel/concerns",
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "sales_manager": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "sales_rep": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ]
+}

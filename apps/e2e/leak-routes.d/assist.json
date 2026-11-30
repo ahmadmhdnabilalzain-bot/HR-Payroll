@@ -1,0 +1,79 @@
+{
+ "hr": [
+  "#/assist/ask",
+  "#/assist/rules"
+ ],
+ "gm": [
+  "#/assist/ask",
+  "#/assist/rules"
+ ],
+ "manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "employee": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "it": [
+  "#/assist/ask",
+  "#/assist/rules"
+ ],
+ "finance_officer": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "accountant": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "pro_coordinator": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "office_admin": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "compliance_officer": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "fleet_manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "recruiter": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "branch_manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "auditor_readonly": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "sales_manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "sales_rep": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ]
+}

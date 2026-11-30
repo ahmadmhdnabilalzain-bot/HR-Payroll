@@ -75,3 +75,7 @@ export const tpl: ArOf<typeof en> = {
   pdfNoArabic: "يحتوي هذا المستند على نص عربي لا يمكن عرضه في ملف PDF " +
     "بعد. بدّل إلى الإنجليزية لتنزيله.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { tpl: typeof tpl }
+}

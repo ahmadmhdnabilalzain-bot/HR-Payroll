@@ -3,6 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { EVERYONE } from "./audience";
 import { Frame } from "./IntranetView";
@@ -33,8 +34,8 @@ export function PageList() {
           href={hrefOf("intranet", "pages", "new")}>{say("newPage")}</a>
       ) : undefined}>
       {groups.length === 0 ? (
-        <p className={s.muted} data-testid="net-pages-none">
-          {say("pagesNone")}</p>
+        <div data-testid="net-pages-none">
+          <Empty compact title={say("pagesNone")} /></div>
       ) : groups.map((g) => (
         <div key={g.name} className={s.block} data-testid="net-menu">
           <h2 className={s.h2}>{g.name}</h2>

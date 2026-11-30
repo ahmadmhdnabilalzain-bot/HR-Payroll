@@ -526,3 +526,7 @@ export const swProMeDocs: ArOf<typeof en> = {
     other: "{name}، {count} صفحة",
   },
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swProMeDocs: typeof swProMeDocs }
+}

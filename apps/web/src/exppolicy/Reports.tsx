@@ -62,12 +62,13 @@ export function Reports(p: { by: GroupBy }) {
       note={say("rp.note")} csvName={say("rp.csv")}
       meta={(
         <div className={s.tabs}>
+          <nav className={`${b.seg} ${b.segWrap}`}>
           {BY.map((k) => (
-            <a key={k} className={`${b.btn} ${s.tab} ${k === p.by
-              ? b.primary : b.secondary}`}
+            <a key={k} className={b.segItem}
             aria-current={k === p.by ? "page" : undefined}
             href={hrefOf("exppolicy", "reports", k)}>
               {say(`rp.${k}` as WordKey)}</a>))}
+          </nav>
           <label className={s.field}>{say("rp.month")}
             <select value={month} onChange={(e) =>
               setMonth(e.target.value)}>

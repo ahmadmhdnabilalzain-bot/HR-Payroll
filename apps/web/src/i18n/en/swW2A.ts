@@ -33,3 +33,7 @@ export const swW2A = {
   settingsStateOn: "{n} of {total} on",
   surveyStateAnswers: { one: "{count} answer", other: "{count} answers" },
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swW2A: typeof swW2A }
+}

@@ -90,7 +90,8 @@ export function CtPage(p: { t: Tax }) {
   const after = lines.find((l) => l.id === "after")!;
   const taxable = lines.find((l) => l.id === "taxable")!;
   return (
-    <Page say={say} on="ct" title={say("ct.title", { period })}>
+    <Page say={say} on="ct" title={say("ct.title", { period })}
+      state={say(`stage.${stage}`)}>
       <p className={s.honest}>{say("ct.lede", { date: t.day(v.asOf) })}</p>
       <dl className={s.where}>
         <dt>{say("f.period")}</dt><dd>{period}</dd>

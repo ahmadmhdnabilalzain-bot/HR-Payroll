@@ -7,6 +7,7 @@ import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Pay } from "./usePay";
 import { proRefOfBatch } from "../pro/money";
+import { PayLinkNote } from "../recon/PayLinkNote";
 import { sayIn as sayPro } from "../pro/words";
 import { tryAmt } from "./util";
 import { batchOf, batchTotal } from "./world";
@@ -46,6 +47,7 @@ export function BankCheck(p: { pay: Pay }) {
         : { word: say("ps.allMatched"), tone: "success" }}>
       <Tabs at="statement" say={say} />
       <p className={s.honest}>{say("stm.honest")}</p>
+      <PayLinkNote />
       <h2 className={s.h2}>{say("stm.matched")}</h2>
       {rec.matched.length === 0 && <Empty compact
         title={say("stm.noneMatched")} />}

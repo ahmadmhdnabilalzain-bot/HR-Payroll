@@ -458,3 +458,7 @@ export const swRecon = {
   twoTitle: "Statement against payroll",
   twoResult: "Result",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swRecon: typeof swRecon }
+}

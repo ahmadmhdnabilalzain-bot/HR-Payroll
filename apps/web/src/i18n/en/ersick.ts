@@ -105,3 +105,7 @@ export const ersick = {
   noteRevoked: "The case about your sick leave was taken back",
   noteRevokedBody: "HR took the case back. It stays in the history.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { ersick: typeof ersick }
+}

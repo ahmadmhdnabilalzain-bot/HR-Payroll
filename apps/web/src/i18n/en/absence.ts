@@ -221,3 +221,7 @@ export const absence = {
   bfOpen: "Open the person",
   bfClose: "Close",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { absence: typeof absence }
+}

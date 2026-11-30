@@ -1,0 +1,16 @@
+{
+  "people": [
+    "team", "hire-cost", "part-time", "org-grades-bb3", "learning",
+    "policies-h15", "home-people-d", "job-postings", "mail-merge",
+    "open-document", "docread", "entities-group", "entities-moves",
+    "ats-depth", "engage", "review360", "ux-people-lifecycle",
+    "ux-people-ideas", "labour-rules", "talentx-switch", "talentx-assess",
+    "talentx-verify", "talentx-succession", "talentx-payprop"
+  ],
+  "sweeps": ["sweep-people", "sweep-wp19-more"],
+  "warnings": ["er-sick-misconduct"],
+  "people-core": [
+    "peopleterms", "dataimport", "suspension", "tempstaff", "docgaps",
+    "intranet"
+  ]
+}

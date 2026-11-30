@@ -7,3 +7,7 @@ export const swW3A = {
   msgScopeOther: "Other entities",
   msgShowOnly: "Show only",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swW3A: typeof swW3A }
+}

@@ -197,3 +197,7 @@ export const people: ArOf<typeof en> = {
   slipHeld: "محجوزة",
   slipIssued: "صادرة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { people: typeof people }
+}

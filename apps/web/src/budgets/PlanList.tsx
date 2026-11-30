@@ -52,10 +52,10 @@ export function PlanList(p: { bud: Bud }) {
               {say("plan.start")}</button>
           </div>
         </div>)}
-      <div className={s.actions} role="group" aria-label={say("plan.filter")}>
+      <div className={b.seg} role="group" aria-label={say("plan.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setFilter(f)}>{say(`bs.${f}`)}</button>))}
       </div>
       {rows.length === 0 && <p className={s.muted}>{say("plan.none")}</p>}

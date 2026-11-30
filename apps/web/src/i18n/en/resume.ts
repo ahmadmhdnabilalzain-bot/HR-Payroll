@@ -32,3 +32,7 @@ export const resume = {
   outside: "Only HR and the General manager read this page.",
   readOnly: "The General manager reads; HR records a return.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { resume: typeof resume }
+}

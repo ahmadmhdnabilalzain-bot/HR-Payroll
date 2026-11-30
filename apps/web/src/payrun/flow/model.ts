@@ -6,6 +6,7 @@ import {
   type Signed,
   type Signs,
 } from "./chain";
+import { isFils, seatOfSession } from "../../signoff/helpers";
 
 /**
  * The pay run's chain and its file lifecycle, as plain data and pure
@@ -116,8 +117,6 @@ export const FLOW_INITIAL: RunFlowSlice = { runFlow: {
   refused: [],
   edits: [] } };
 
-export const isFils = (n: unknown): n is number => typeof n === "number" &&
-  Number.isSafeInteger(n) && n >= 0 && n <= 1_000_000_000_000;
 
 /** The Finance check as it stands: the seeded one until anyone acts. */
 export interface EffectiveCheck extends FlowCheck { seeded: boolean }
@@ -280,11 +279,5 @@ export function resultLines(known: readonly FileLine[], marks: Marks)
     why: marks[k.line]?.why ?? "" }));
 }
 
-/** The seat a signed-in person sits in for the chain, or null. */
-export function seatOfSession(s: { role: string; readOnly: boolean;
-  seatGrants: readonly string[] }): Seat | null {
-  if (s.readOnly) return null;
-  if (s.role === "hr") return "hr";
-  if (s.role === "gm") return "gm";
-  return s.seatGrants.includes("finance_officer") ? "finance" : null;
-}
+
+export { isFils, seatOfSession };

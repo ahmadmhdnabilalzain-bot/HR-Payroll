@@ -41,6 +41,9 @@ function closeOnce(d: Db): Promise<void> {
   return p;
 }
 
+/** The backend tag of this test worker process. */
+export const appName = (): string => `pgenv_${process.pid}`;
+
 function urlFor(user: string | null, schema: string): string {
   const u = new URL(ADMIN_URL!);
   if (user !== null) {
@@ -48,6 +51,8 @@ function urlFor(user: string | null, schema: string): string {
     u.password = "";
   }
   u.searchParams.set("options", `-csearch_path=${schema}`);
+  // Tags this worker's backends, so a leak guard counts only its own.
+  u.searchParams.set("application_name", appName());
   return u.toString();
 }
 

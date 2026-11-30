@@ -1,0 +1,3 @@
+{
+  "setup": ["setup-access", "setup-rules", "setup-structure", "connectors"]
+}

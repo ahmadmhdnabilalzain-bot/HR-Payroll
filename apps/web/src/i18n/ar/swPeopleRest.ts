@@ -354,3 +354,7 @@ export const swPeopleRest: ArOf<typeof en> = {
   verWithin90: "خلال 90 يومًا",
   verTakenIn: "مستلمة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swPeopleRest: typeof swPeopleRest }
+}

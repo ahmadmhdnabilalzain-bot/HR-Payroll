@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/desk/residence"
+ ],
+ "gm": [
+  "#/desk/residence"
+ ],
+ "manager": [
+  "#/desk/residence"
+ ],
+ "employee": [
+  "#/desk/residence"
+ ],
+ "finance_officer": [
+  "#/desk/residence"
+ ],
+ "accountant": [
+  "#/desk/residence"
+ ],
+ "pro_coordinator": [
+  "#/desk/residence"
+ ],
+ "office_admin": [
+  "#/desk/residence"
+ ],
+ "compliance_officer": [
+  "#/desk/residence"
+ ],
+ "fleet_manager": [
+  "#/desk/residence"
+ ],
+ "recruiter": [
+  "#/desk/residence"
+ ],
+ "branch_manager": [
+  "#/desk/residence"
+ ],
+ "auditor_readonly": [
+  "#/desk/residence"
+ ],
+ "sales_manager": [
+  "#/desk/residence"
+ ],
+ "sales_rep": [
+  "#/desk/residence"
+ ]
+}

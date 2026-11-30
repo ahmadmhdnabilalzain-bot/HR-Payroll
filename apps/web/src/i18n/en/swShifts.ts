@@ -579,3 +579,7 @@ export const swShifts = {
   tmLeaveWaiting: "Leave, waiting",
   tmLeave: "Leave",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swShifts: typeof swShifts }
+}

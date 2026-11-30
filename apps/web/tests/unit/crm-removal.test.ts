@@ -147,19 +147,26 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "apps/web/src/i18n/en/errors.ts": "CRM_* error texts (English)",
   "apps/web/src/i18n/ar/errors.ts": "CRM_* error texts (Arabic)",
   "apps/web/scripts/e2e-shards.mjs": "the crm e2e spec in a shard",
+  "apps/web/e2e/shards.d/sales.json": "the sales group's shard list " +
+    "(deleted whole by the kit)",
   // Generated lists (e2e/leak-routes.d and .t, e2e/golden) are not listed
   // here: the kit regenerates them (LEAK_ROUTES_WRITE=1, golden spec).
   // Web tests that list every module, area, action or state slice.
   "apps/web/tests/unit/boundaries.test.ts": "allows @payroll/engine/crm",
-  "apps/web/tests/unit/kernel-registry.test.ts": "areas, sections, " +
-    "action types and state keys of the crm module",
-  "apps/web/tests/unit/module-state.test.ts": "src/crm/ports.ts is a " +
-    "reviewed module-level state",
+  "apps/web/tests/unit/helpers/optional-ids.ts": "id list the boundary " +
+    "test scans; a missing folder is skipped, so harmless to leave",
+  "apps/web/tests/unit/module-boundary.test.ts": "fixtures and the " +
+    "known-exception list name crm; harmless to leave",
+  "apps/web/tests/unit/kernel-registry.test.ts": "the inbox note and " +
+    "task id lists name crm (its areas, action types and state keys " +
+    "live in src/crm/kernel.expect.ts and go with the folder)",
   // The packages.
   "packages/api/src/app.ts": "mounts registerCrmRoutes",
   "packages/api/tests/helpers/api-flow.ts": "crm in the flow helper",
   "packages/api/tests/helpers/seed-rows.ts": "crm seed rows",
   "packages/api/tests/leak.test.ts": "crm tables in the leak test",
+  "packages/api/tests/wfh-settings.test.ts": "lists crm_contacts.title " +
+    "as a personal-data column",
   "packages/contract/src/errors.ts": "re-exports the crm error codes",
   "packages/contract/src/examples.ts": "re-exports the crm examples",
   "packages/contract/src/index.ts": "re-exports crm, crm-templates, " +

@@ -70,7 +70,8 @@ function FeedCard(p: { f: FeedFigures; account: string;
           <div key={fig} className={s.fig}>
             <dt>{say(figWord(fig))}</dt>
             <dd>{value(say, lang, p.f, fig, p.matched)}</dd>
-            <button type="button" className={s.why}
+            <button type="button"
+              className={`${b.btn} ${b.quiet} ${s.why}`}
               aria-label={`${say("f.explain")}: ${say(figWord(fig))}, ${name}`}
               onClick={() => p.onExplain(fig)}>{say("f.explain")}</button>
           </div>))}
