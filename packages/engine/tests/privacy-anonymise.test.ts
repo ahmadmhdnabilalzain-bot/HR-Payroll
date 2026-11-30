@@ -7,6 +7,8 @@ import {
   monthsAfterIso,
   pseudonymNumber,
   pseudonymOf,
+  normalise,
+  patternOf,
   scrub,
   secretsOf,
   type PersonRecord,
@@ -57,10 +59,43 @@ describe("monthsAfterIso", () => {
   });
 });
 
+const with_ = (f: Partial<Record<PersonalField, string>>): PersonRecord =>
+  ({ ...james(), personal: { ...james().personal, name: null,
+    email: null, phone: null, address: null, emiratesId: null,
+    passport: null, iban: null, photo: null, notes: null, ...f } });
+const cut = (f: Partial<Record<PersonalField, string>>, t: string) =>
+  scrub(t, patternOf(with_(f)), "X");
+
 describe("scrub", () => {
   it("replaces every case of a secret", () => {
-    expect(scrub("JAMES met james", ["James"], "X")).toBe("X met X");
-    expect(scrub("a+b (c)", ["a+b"], "X")).toBe("X (c)");
+    expect(cut({ name: "James" }, "JAMES met james")).toBe("X met X");
+    expect(cut({ notes: "a+b" }, "a+b (c)")).toBe("X (c)");
+  });
+  it("finds a phone in any spacing, with or without +971 or 0", () => {
+    const f = { phone: "+971 50-123 4567" };
+    expect(cut(f, "call 0501234567 now")).toBe("call X now");
+    expect(cut(f, "call +971501234567")).toBe("call X");
+    expect(cut(f, "call 00971 (50) 123.45.67")).toBe("call X");
+    expect(cut({ phone: "0501234567" }, "on +971 50-123 4567."))
+      .toBe("on X.");
+  });
+  it("reads full-width and Arabic-Indic digits", () => {
+    const f = { phone: "0501234567" };
+    expect(cut(f, "tel ０５０１２３４５６７")).toBe("tel X");
+    expect(cut(f, "tel ٠٥٠١٢٣٤٥٦٧")).toBe("tel X");
+    expect(normalise("Ｊａｍｅｓ")).toBe("James");
+  });
+  it("finds an IBAN or Emirates ID with spaces, dashes or case", () => {
+    expect(cut({ iban: "AE070331234567890123456" },
+      "iban ae07 0331 2345 6789 0123 456")).toBe("iban X");
+    expect(cut({ emiratesId: "784198012345671" },
+      "id 784-1980-1234567-1")).toBe("id X");
+    expect(cut({ passport: "p1234567" }, "PP P 123 4567")).toBe("PP X");
+  });
+  it("takes the e-mail's local part and its parts", () => {
+    const f = { email: "James.Whitfield@zarqan-demo.example" };
+    expect(cut(f, "from james.whitfield and WHITFIELD"))
+      .toBe("from X and X");
   });
   it("takes name words of three letters or more, longest first", () => {
     const s = secretsOf(james());
@@ -76,8 +111,8 @@ describe("anonymisePerson", () => {
     for (const f of PERSONAL_FIELDS) expect(record.personal[f]).toBeNull();
     expect(record.anonymisedAs).toBe("Former employee 0042");
     expect(report.pseudonym).toBe("Former employee 0042");
-    expect(record.legal[0]!.title)
-      .toBe("Employment contract, Former employee 0042");
+    expect(record.legal[0]!.title).toBe("contract, Former employee 0042");
+    expect(record.pay[0]!.label).toBe("Pay 2026-09-30");
     expect(record.audit[0]!.summary)
       .toBe("Former employee 0042 left on 15 Oct 2026.");
     expect(record.health).toEqual([]);
@@ -138,6 +173,11 @@ const iso = fc.integer({ min: 0, max: 3000 })
   .map((n) => addDays("2020-01-01", n));
 const fils = fc.bigInt({ min: 0n, max: 10_000_000_00n }).map(String);
 
+/** Full-width digits, as a phone keyboard may type them. */
+const wide = (t: string): string => [...t].map((c) =>
+  String.fromCharCode(c.charCodeAt(0) + 0xFEE0)).join("");
+const spaced4 = (t: string): string => t.replace(/(.{4})/g, "$1 ").trim();
+
 const person = fc.record({
   first: word, last: word, mail: word, phone: digits, eid: digits,
   passport: digits, iban: digits, street: word, note: word,
@@ -162,7 +202,10 @@ const person = fc.record({
     freeText: [{ id: "f", on: "2024-01-01", text: `${g.note} ${name}` }],
     audit: Array.from({ length: g.audit }, (_, i) => ({ id: `a${i}`,
       at: "2024-01-01T09:00", action: "people.edit",
-      summary: `${g.first.toUpperCase()} changed ${personal.email}` })),
+      summary: `${g.first.toUpperCase()} changed ${personal.email}; ` +
+        `call +971 ${g.phone.slice(0, 2)}-${g.phone.slice(2)}, ` +
+        `id ${wide(g.eid)}, iban ae${spaced4(g.iban)}, ` +
+        `${g.mail.toUpperCase()}` })),
     anonymisedAs: null };
 });
 const setting = fc.record({ payMonths: fc.integer({ min: 0, max: 240 }),
@@ -175,6 +218,20 @@ describe("anonymisePerson, properties", () => {
         .toLowerCase();
       for (const s of secretsOf(p)) {
         expect([s, text.includes(s.toLowerCase())]).toEqual([s, false]);
+      }
+    }));
+  });
+
+  it("no identifier survives in any spacing or digit form", () => {
+    fc.assert(fc.property(person, setting, iso, (p, r, day) => {
+      const bare = (t: string) => normalise(t).toLowerCase()
+        .replace(/[^\p{L}\p{N}]/gu, "");
+      for (const a of anonymisePerson(p, r, day).record.audit) {
+        const t = bare(a.summary);
+        for (const f of ["phone", "emiratesId", "passport", "iban"] as const) {
+          const v = bare(p.personal[f]!);
+          expect([f, t.includes(v)]).toEqual([f, false]);
+        }
       }
     }));
   });

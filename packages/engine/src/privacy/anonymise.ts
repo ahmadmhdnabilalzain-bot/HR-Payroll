@@ -151,29 +151,79 @@ export const pseudonymOf = (number: string): string =>
 const escape = (t: string): string =>
   t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** The texts to take out of anything kept: each personal value and
- * each word of the name of three letters or more. Longest first. */
+/** NFKC (full-width digits and letters become plain ones), Arabic-Indic
+ * digits become 0-9. Case is folded by the patterns ("iu"). */
+export function normalise(t: string): string {
+  return t.normalize("NFKC")
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06F0));
+}
+
+/** Identifier fields: matched ignoring spaces, dashes and punctuation. */
+const IDENT: ReadonlySet<PersonalField> = new Set<PersonalField>(["phone",
+  "emiratesId", "passport", "iban"]);
+/** Any run of spaces, punctuation or symbols between two characters. */
+const SEP = "[\\s\\p{P}\\p{S}]*";
+const alnum = (t: string): string => t.replace(/[^\p{L}\p{N}]/gu, "");
+const spaced = (chars: string): string => [...chars].map(escape).join(SEP);
+
+/** A UAE number with or without +971, 00971 or the leading 0. */
+const phoneCore = (digits: string): string =>
+  digits.replace(/^(?:00971|971|0)/, "");
+
+/** The texts to take out of anything kept, normalised: each personal
+ * value, each word of the name of three letters or more, the e-mail's
+ * local part and its parts. Longest first. */
 export function secretsOf(p: PersonRecord): string[] {
   const out = new Set<string>();
+  const add = (t: string): void => {
+    if (t.length >= 3) out.add(t);
+  };
   for (const f of PERSONAL_FIELDS) {
-    const v = p.personal[f]?.trim();
-    if (v === undefined || v.length < 3) continue;
-    out.add(v);
-    if (f === "name" || f === "nameAr") {
-      for (const w of v.split(/\s+/)) if (w.length >= 3) out.add(w);
+    const raw = p.personal[f];
+    if (raw === null) continue;
+    const v = normalise(raw).trim();
+    add(v);
+    if (f === "name" || f === "nameAr") v.split(/\s+/).forEach(add);
+    if (f === "email") {
+      const local = v.split("@")[0] ?? "";
+      add(local);
+      local.split(/[._+-]+/).forEach(add);
     }
   }
   return [...out].sort((a, b) => b.length - a.length || a.localeCompare(b));
 }
 
-/** Every secret in `text`, whatever its case, becomes the pseudonym. */
-export function scrub(text: string, secrets: readonly string[],
-  pseudonym: string): string {
-  let t = text;
-  for (const s of secrets) {
-    t = t.replace(new RegExp(escape(s), "giu"), pseudonym);
+/** One pattern that finds every secret of the person, in any case,
+ * spacing or digit form; null when there is none. */
+export function patternOf(p: PersonRecord): RegExp | null {
+  const alts = new Set<string>();
+  for (const s of secretsOf(p)) alts.add(escape(s).replace(/\s+/g, "\\s+"));
+  for (const f of IDENT) {
+    const raw = p.personal[f];
+    if (raw === null) continue;
+    const chars = alnum(normalise(raw));
+    // Short codes would match inside the pseudonym or the figures.
+    if (chars.length >= 6) alts.add(spaced(chars));
+    if (f === "phone") {
+      const core = phoneCore(chars.replace(/\D/g, ""));
+      if (core.length >= 6) {
+        alts.add(`(?:(?:\\+${SEP}|00${SEP})?9${SEP}7${SEP}1${SEP}|0${SEP})?` +
+          spaced(core));
+      }
+    }
   }
-  return t;
+  if (alts.size === 0) return null;
+  const list = [...alts].sort((a, b) => b.length - a.length);
+  return new RegExp(list.join("|"), "giu");
+}
+
+/** Every secret in `text` becomes the pseudonym; the text comes back
+ * normalised (NFKC). */
+export function scrub(text: string, pattern: RegExp | null,
+  pseudonym: string): string {
+  const t = normalise(text);
+  return pattern === null ? t : t.replace(pattern, pseudonym);
 }
 
 const sum = (xs: readonly KeptPay[], k: "grossFils" | "netFils"): string =>
@@ -208,17 +258,20 @@ export function anonymisePerson(p: PersonRecord, r: RetentionSetting,
   asOf: string): AnonymiseResult {
   check(p, r, asOf);
   const pseudonym = p.anonymisedAs ?? pseudonymOf(p.number);
-  const secrets = secretsOf(p);
-  const clean = (t: string): string => scrub(t, secrets, pseudonym);
+  const pattern = patternOf(p);
+  const clean = (t: string): string => scrub(t, pattern, pseudonym);
   const retainFrom = p.leftOn ?? asOf;
   const payUntil = monthsAfterIso(retainFrom, r.payMonths);
   const legalUntil = monthsAfterIso(retainFrom, r.legalMonths);
   const payKept = asOf < payUntil;
   const legalKept = asOf < legalUntil;
+  // Labels and titles are rebuilt from PII-free templates, not scrubbed.
   const pay = payKept ? p.pay.map((x) => ({ ...x,
-    label: clean(x.label) })) : [];
-  const legal = legalKept ? p.legal.map((x) => ({ ...x,
-    title: clean(x.title), kind: clean(x.kind) })) : [];
+    label: `Pay ${x.on}` })) : [];
+  const legal = legalKept ? p.legal.map((x) => {
+    const kind = clean(x.kind);
+    return { ...x, kind, title: `${kind}, ${pseudonym}` };
+  }) : [];
   const audit = p.audit.map((x) => ({ ...x, summary: clean(x.summary) }));
   const lines: ReportLine[] = [];
   for (const f of PERSONAL_FIELDS) {
