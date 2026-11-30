@@ -54,9 +54,10 @@ const NOT_MONEY: readonly RegExp[] = [
   // #/desk/cashflow: the hint on how to type an amount, with an example
   // that is not data.
   /such as 250000 or 250000\.50|مثل 250000 أو 250000\.50/g,
-  // #/insights/alerts: the example rule is on social reach (a count of
-  // people), not money.
-  /Example: social reach below 8,000|مثال: الوصول الاجتماعي أقل من 8,000/g,
+  // #/insights/alerts: the example rule, and the saved rule made from it,
+  // are on social reach (a count of people), not money.
+  /Example: social reach below 8,000|Social reach is below 8,000/g,
+  /مثال: الوصول الاجتماعي أقل من 8,000/g,
 ];
 
 /** A bare four-digit number that is plainly a year. */

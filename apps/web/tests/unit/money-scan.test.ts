@@ -53,6 +53,7 @@ describe("moneyScan", () => {
     expect(findMoney("Under AED 10,000")).toEqual([]);
     expect(findMoney("such as 250000 or 250000.50")).toEqual([]);
     expect(findMoney("Example: social reach below 8,000")).toEqual([]);
+    expect(findMoney("Social reach is below 8,000")).toEqual([]);
     // The same shapes with a figure of pay are still found.
     expect(findMoney("Net 329.67 of salary").length).toBeGreaterThan(0);
     expect(findMoney("Pay 12500 basis").length).toBeGreaterThan(0);
