@@ -39,7 +39,13 @@ data ('Zarqan Demo Bank'); nothing is sent anywhere.
   passed, assist 24 passed, engage + review360 + scheduled-reports 53
   passed; neighbours home-people-d, okr, appraisals, talent,
   policies-h15 48 passed.
-- Headline figures unchanged (golden text spec, see LEDGER note).
+- Golden text (desktop hr, gm) differs from the stored files, by added
+  text only: the Recognition tile and wall link on Home, the Nine-box
+  tab, the Assistant pages, and 'All 12 priorities' becoming 13 (8 to 9
+  for gm). Reviewed: no money figure appears in the diff and nothing
+  else is removed. The golden files are NOT rewritten here, so parallel
+  branches do not conflict; the controller regenerates them once after
+  merging (GOLDEN_WRITE=1, see golden-text.spec.ts).
 
 ## What remains
 - `pnpm e2e:shard verify` fails on the controller branch itself, not on
