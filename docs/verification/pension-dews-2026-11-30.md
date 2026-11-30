@@ -22,9 +22,14 @@ Branch claude/build-pension-dews. Sources: docs/research/2026-11-30-pension-dews
 - e2e/pension-dews.spec.ts (intel shard).
 
 ## Remaining
-- Payslip PDF does not yet show the pension lines.
+- Payslip PDF now shows the pension and DEWS lines (setting on only).
 - Per-person DEWS statement view (optional).
 - Unconfirmed values are listed in the checkpoint note and never used as
   numbers (Abu Dhabi Pension Fund rates, Cabinet change to the 2.5%
   support, GCC rows beyond Bahrain and Oman, DEWS cap, Plan Rules).
 - No authority has checked any figure.
+
+## Value audit (30 Nov)
+All DEWS and GPSSA values match recorded quotes. GPSSA article quotes sit in
+docs/research/2026-11-26-gpssa-primary.md. GCC national rate, DEWS national
+top-up and DEWS cap are unsourced in code and never used as numbers.

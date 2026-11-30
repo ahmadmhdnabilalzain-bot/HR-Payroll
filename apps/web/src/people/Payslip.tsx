@@ -1,3 +1,4 @@
+import type { Fils } from "@payroll/engine";
 import { useEffect } from "react";
 import {
   ExplainLink,
@@ -109,6 +110,27 @@ export function Payslip(q: { id: string }) {
   );
 }
 
+/** The pension and DEWS lines for the PDF; undefined while settings off. */
+function pensionPdf(row: ReturnType<typeof usePensionRow>,
+  say: ReturnType<typeof usePensionWords>, lang: "en" | "ar") {
+  if (row === null) return undefined;
+  const o = row.pension;
+  const d = row.dews;
+  const kvs: [string, { fils: Fils } | string][] = [];
+  if (o.status === "computed") {
+    kvs.push([say("slip.employee"), { fils: o.employee }],
+      [say("slip.netAfter"), { fils: o.netAfter }],
+      [say("slip.employer"), { fils: o.employerPayable }],
+      [say("slip.gov"), { fils: o.govSupport }]);
+  }
+  if (d.status === "computed") {
+    kvs.push([say("slip.dews"), { fils: d.result.amount }],
+      [say("slip.due", { date: dayText(d.result.dueBy, lang) }), ""]);
+  }
+  return kvs.length === 0 ? undefined
+    : { heading: say("slip.title"), kvs };
+}
+
 /** Beside the document: where the pay went, Print, the working. */
 function Aside(q: { slip: PayslipView }) {
   const { lang, t } = useLocale();
@@ -123,7 +145,10 @@ function Aside(q: { slip: PayslipView }) {
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);
   const net = useExplained(q.slip, q.slip.netTraceId, t("people.net"));
+  const row = usePensionRow(q.slip.employeeId);
+  const pw = usePensionWords();
   const slipDoc = () => payslipPdf({ slip: q.slip,
+    extra: pensionPdf(row, pw, lang),
     name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
     number: x?.number ?? "", lang, t,
     month: formatMonth(data.headline().runMonth, lang),
