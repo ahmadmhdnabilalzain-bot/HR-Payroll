@@ -109,7 +109,7 @@ export const EN = {
   "form.titleEn": "Title in English", "form.titleAr": "Title in Arabic",
   "form.kind": "Kind", "form.template": "Template",
   "form.noTemplate": "No template",
-  "form.own": "Our side", "form.ownDefault": "Zarqan Demo Bank",
+  "form.own": "Our side",
   "form.counterparty": "Other party",
   "form.owner": "Owner", "form.start": "Starts", "form.end": "Ends",
   "form.auto": "Renews automatically",

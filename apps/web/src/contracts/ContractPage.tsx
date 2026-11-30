@@ -105,7 +105,7 @@ function Details(p: { c: Contracts; id: string }) {
     <>
       <dl className={s.facts}>
         {row("form.kind", say(`kind.${k.kind}` as WordKey))}
-        {row("form.own", k.ownParty)}
+        {row("form.own", c.own(k))}
         {row("form.counterparty", k.counterparty)}
         {row("form.owner", c.who(k.ownerId))}
         {row("form.start", c.day(k.startOn))}

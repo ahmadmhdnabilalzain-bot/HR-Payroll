@@ -65,7 +65,7 @@ describe("one-way dependency: nothing names Contracts", () => {
 describe("Contracts reaches the core, never another module", () => {
   const own = SRC.filter((f) => f.startsWith("src/contracts/"));
   const ALLOWED = ["components", "demo", "home", "i18n", "kernel", "nav",
-    "payrun", "ui"];
+    "payrun", "tenant", "ui"];
 
   it("imports only the documented core folders", () => {
     const used = new Set<string>();
@@ -80,7 +80,7 @@ describe("Contracts reaches the core, never another module", () => {
 
   it("never imports documents, CRM, purchase, payables, stock, sales or "
     + "the ledger", () => {
-    const OTHERS = [...NEVER, "wiring"];
+    const OTHERS = [...NEVER.filter((x) => x !== "tenant"), "wiring"];
     for (const f of own) {
       for (const i of importsOf(f)) {
         expect(OTHERS, `${f} imports ${i}`).not.toContain(topFolder(f, i));

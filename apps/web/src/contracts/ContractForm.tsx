@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
+import { tenantConfig } from "../tenant/tenant";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { AmountInput, crumb, Page, Rules, Tabs, WhyLine } from "./Bits";
@@ -19,7 +20,7 @@ function blank(c: Contracts, tplId: string): ContractFields {
   const tpl = templateOf(tplId) ?? templateForKind("customer");
   const start = c.today;
   return { titleEn: "", titleAr: "", kind: tpl.kind,
-    ownParty: c.say("form.ownDefault"), counterparty: "",
+    ownParty: tenantConfig().identity.name, counterparty: "",
     ownerId: c.settings.ownerRole === "gm" ? p.gmId : p.hrId,
     startOn: start, endOn: endOfTerm(start, tpl.months), autoRenew: false,
     renewalOn: "", noticeDays: tpl.noticeDays, value: null,

@@ -23,7 +23,7 @@ export function fieldsOk(f: ContractFields): Checked {
   if (!text(f.titleEn, 120) || f.titleAr.length > 120) {
     return { ok: false, why: "title" };
   }
-  if (!text(f.ownParty, 120) || !text(f.counterparty, 120)) {
+  if (f.ownParty.length > 120 || !text(f.counterparty, 120)) {
     return { ok: false, why: "party" };
   }
   if (f.ownerId.trim() === "") return { ok: false, why: "owner" };

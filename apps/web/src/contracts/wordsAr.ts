@@ -102,7 +102,7 @@ export const AR: Record<keyof typeof EN, string> = {
   "form.titleEn": "العنوان بالإنجليزية", "form.titleAr": "العنوان بالعربية",
   "form.kind": "النوع", "form.template": "النموذج",
   "form.noTemplate": "بلا نموذج",
-  "form.own": "جهتنا", "form.ownDefault": "بنك زرقان التجريبي",
+  "form.own": "جهتنا",
   "form.counterparty": "الطرف الآخر",
   "form.owner": "المالك", "form.start": "يبدأ", "form.end": "ينتهي",
   "form.auto": "يتجدد تلقائياً",

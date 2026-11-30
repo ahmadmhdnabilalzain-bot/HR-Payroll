@@ -4,6 +4,7 @@ import { useDemo } from "../demo/state";
 import { formatDate, formatMoney, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { meOf } from "../payrun/flow/view";
+import { tenantConfig } from "../tenant/tenant";
 import { useMaskText } from "../ui/mask";
 import { accessOf, mayView, mayWork, seatOfState, type Seat } from "./access";
 import type { Contract } from "./model";
@@ -36,6 +37,10 @@ export function useContracts() {
       statusOf(c, today, st.settings.expiryLeadDays),
     day: (iso: string): string => iso === "" ? "" : formatDate(iso, lang),
     num: (n: number): string => formatNumber(n, lang),
+    /** Our side: the written name, or the tenant's own name. */
+    own: (c: Contract): string => c.ownParty !== "" ? c.ownParty
+      : lang === "ar" && tenantConfig().identity.nameAr ?
+        tenantConfig().identity.nameAr! : tenantConfig().identity.name,
     title: (c: Contract): string => lang === "ar" && c.titleAr !== ""
       ? c.titleAr : c.titleEn,
     /** A person's name in the page's language. */

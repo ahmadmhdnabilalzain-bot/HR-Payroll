@@ -10,10 +10,10 @@ import { renewalDefault, termMonths } from "./dates";
  * (2026-10-27), one has run out, one waits for sign-off. A contract
  * posts nothing and moves no pay or ledger figure; none of these rows
  * reaches Home (work.ts keeps seeded rows out of the bell and To do).
- * The seed is plain data so the start state stays plain data.
+ * The seed is plain data so the start state stays plain data. An
+ * empty "our side" means the company itself: the tenant's name shows.
  */
 const HR = "emp-028", GM = "emp-001", MGR = "emp-016", OPS = "emp-027";
-const OWN = "Zarqan Demo Bank";
 
 interface Row { n: number; en: string; ar: string; kind: Kind;
   who: string; cp: string; owner: string; start: string; end: string;
@@ -29,62 +29,62 @@ const waiting = (role: Step["role"], personId: string): Step =>
 
 const ROWS: readonly Row[] = [
   { n: 1, en: "Corporate account servicing", ar: "خدمة الحسابات المؤسسية",
-    kind: "customer", who: OWN, cp: "Marsa Fresh Foods LLC", owner: HR,
+    kind: "customer", who: "", cp: "Marsa Fresh Foods LLC", owner: HR,
     start: "2025-11-19", end: "2026-11-18", auto: false, notice: 14,
     value: 18_000_000, tpl: "tpl-customer", stored: "signed-off",
     steps: [step("reviewer", HR, "2025-11-10"),
       step("signatory", GM, "2025-11-12")], made: "2025-11-05" },
   { n: 2, en: "Office cleaning services", ar: "خدمات تنظيف المكاتب",
-    kind: "supplier", who: OWN, cp: "Bright Gulf Facilities LLC",
+    kind: "supplier", who: "", cp: "Bright Gulf Facilities LLC",
     owner: MGR, start: "2026-02-01", end: "2027-01-31", auto: true,
     notice: 30, value: 4_800_000, tpl: "tpl-supplier",
     stored: "signed-off", steps: [step("reviewer", HR, "2026-01-20"),
       step("signatory", GM, "2026-01-22")], made: "2026-01-15" },
   { n: 3, en: "Branch lease, Al Reem Island", ar: "إيجار الفرع، جزيرة الريم",
-    kind: "lease", who: OWN, cp: "Reem Tower Holdings LLC", owner: GM,
+    kind: "lease", who: "", cp: "Reem Tower Holdings LLC", owner: GM,
     start: "2026-01-16", end: "2027-01-15", auto: false, notice: 90,
     value: 36_000_000, tpl: "tpl-lease", stored: "signed-off",
     steps: [step("reviewer", HR, "2026-01-06"),
       step("signatory", GM, "2026-01-09")], made: "2026-01-02" },
   { n: 4, en: "Network maintenance", ar: "صيانة الشبكة", kind: "service",
-    who: OWN, cp: "Blue Falcon Systems FZ-LLC", owner: MGR,
+    who: "", cp: "Blue Falcon Systems FZ-LLC", owner: MGR,
     start: "2025-12-21", end: "2026-12-20", auto: true, notice: 30,
     value: 7_200_000, tpl: "tpl-service", stored: "signed-off",
     steps: [step("reviewer", HR, "2025-12-10"),
       step("signatory", GM, "2025-12-12")], made: "2025-12-04" },
   { n: 5, en: "Courier services", ar: "خدمات التوصيل السريع",
-    kind: "supplier", who: OWN, cp: "Swift Desert Couriers LLC",
+    kind: "supplier", who: "", cp: "Swift Desert Couriers LLC",
     owner: OPS, start: "2025-10-01", end: "2026-09-30", auto: false,
     notice: 30, value: 1_500_000, tpl: "tpl-supplier",
     stored: "signed-off", steps: [step("reviewer", HR, "2025-09-22"),
       step("signatory", GM, "2025-09-24")], made: "2025-09-16" },
   { n: 6, en: "Merchant services framework", ar: "إطار خدمات التجار",
-    kind: "customer", who: OWN, cp: "Saffron Bay Restaurants LLC",
+    kind: "customer", who: "", cp: "Saffron Bay Restaurants LLC",
     owner: HR, start: "2026-11-15", end: "2027-11-14", auto: true,
     notice: 60, value: null, tpl: "tpl-customer", stored: "in-review",
     steps: [step("reviewer", HR, "2026-10-22"),
       waiting("signatory", GM)], made: "2026-10-20" },
   { n: 7, en: "Confidentiality undertaking, secondment",
-    ar: "تعهد سرية، إعارة", kind: "employee", who: OWN,
+    ar: "تعهد سرية، إعارة", kind: "employee", who: "",
     cp: "A seconded colleague (named in the HR file)", owner: HR,
     start: "2026-07-01", end: "2027-06-30", auto: false, notice: 30,
     value: null, tpl: "tpl-employee", stored: "signed-off",
     steps: [step("reviewer", HR, "2026-06-24"),
       step("signatory", GM, "2026-06-26")], made: "2026-06-20" },
   { n: 8, en: "Rack space hosting", ar: "استضافة مساحة رفوف",
-    kind: "service", who: OWN, cp: "Desert Link Hosting FZ-LLC",
+    kind: "service", who: "", cp: "Desert Link Hosting FZ-LLC",
     owner: HR, start: "2026-12-01", end: "2027-11-30", auto: false,
     notice: 30, value: null, tpl: "tpl-service", stored: "draft",
     note: "Terms still being discussed.", made: "2026-10-24" },
   { n: 9, en: "Printing supplies", ar: "مستلزمات الطباعة",
-    kind: "supplier", who: OWN, cp: "Gulf Print House LLC", owner: OPS,
+    kind: "supplier", who: "", cp: "Gulf Print House LLC", owner: OPS,
     start: "2026-09-01", end: "2027-08-31", auto: false, notice: 30,
     value: 900_000, tpl: "tpl-supplier", stored: "declined",
     steps: [{ ...waiting("reviewer", HR), state: "declined",
       on: "2026-08-25", note: "Terms do not match the quote." }],
     reason: "Terms do not match the quote.", made: "2026-08-20" },
   { n: 10, en: "Temporary storage", ar: "تخزين مؤقت", kind: "lease",
-    who: OWN, cp: "Harbour Storage LLC", owner: OPS, start: "2026-03-01",
+    who: "", cp: "Harbour Storage LLC", owner: OPS, start: "2026-03-01",
     end: "2027-02-28", auto: false, notice: 30, value: 2_400_000,
     tpl: "tpl-lease", stored: "ended", steps: [
       step("reviewer", HR, "2026-02-18"), step("signatory", GM,

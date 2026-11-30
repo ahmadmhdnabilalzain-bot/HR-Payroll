@@ -25,10 +25,7 @@ describe("Contracts words: English and Arabic", () => {
     for (const k of Object.keys(EN) as (keyof typeof EN)[]) {
       expect(EN[k].trim().length, k).toBeGreaterThan(0);
       const bare = AR[k].replace(/\{\w+\}/g, "");
-      // a few are names or numbers only
-      if (!["form.ownDefault"].includes(k)) {
-        expect(ARABIC.test(bare), k).toBe(true);
-      }
+      expect(ARABIC.test(bare), k).toBe(true);
     }
   });
 
