@@ -100,6 +100,8 @@ def checks(mods):
     for m in mods:
         for r in m["rows"]:
             for i in r["ids"]:
+                if i.startswith("H-"):
+                    continue  # on the build list, not built: no evidence expected
                 if i.startswith("NEW-"):
                     if not r["paths"] or not all(os.path.exists(p) for p in r["paths"]):
                         errors.append(f"{i} {r['name']}: no existing evidence path")
@@ -133,17 +135,18 @@ def checks(mods):
                 errors.append(f"more than one sentence: {r['name']}")
             if not r["text"].endswith("."):
                 errors.append(f"no full stop: {r['name']}")
-            if r["tag"] not in ("A", "P", "O", "S"):
+            if r["tag"] not in ("A", "H"):
                 errors.append(f"bad tag {r['tag']}: {r['name']}")
     return errors, dropped, listed
 
 
-TAGS = {"P": "Partial", "O": "Sector option", "S": "Server only"}
+def built(mods):
+    return [m for m in mods if m["key"] != "handover"]
 
 
 def page(mods, pages):
-    total = sum(len(m["rows"]) for m in mods)
-    tagn = {k: sum(1 for m in mods for r in m["rows"] if r["tag"] == k) for k in TAGS}
+    total = sum(len(m["rows"]) for m in built(mods))
+    ho = sum(len(m["rows"]) for m in mods if m["key"] == "handover")
     wordmark = read(os.path.join(ROOT, "docs/brand/logo/final/mubinflow-wordmark-ink.svg"))
     wordmark = wordmark.replace('role="img" aria-label="MubinFlow"', 'role="img" aria-label="MubinFlow" class="wm"')
     toc = "".join(
@@ -154,9 +157,7 @@ def page(mods, pages):
         body.append(f'<section class="mod"><h2 id="m-{m["key"]}">{e(m["title"])}</h2>'
                     f'<p class="blurb">{e(m["blurb"])}</p>')
         for r in m["rows"]:
-            tag = f' <span class="tag">{TAGS[r["tag"]]}</span>' if r["tag"] in TAGS else ""
-            nm = e(r["name"]) + ("" if tag else ".")
-            body.append(f'<p class="f"><b>{nm}</b>{tag} {e(r["text"])}</p>')
+            body.append(f'<p class="f"><b>{e(r["name"])}.</b> {e(r["text"])}</p>')
         body.append("</section>")
     css = read(os.path.join(SRC, "features.css"))
     return f"""<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
@@ -164,12 +165,8 @@ def page(mods, pages):
 <header class="cover">
 <div class="lh">{wordmark}<span class="lhr">Features · {DATE}</span></div>
 <h1>HR, payroll and finance for UAE companies, in one system.</h1>
-<p class="lede">Every feature that is built today, grouped by module, with a line on what each one is. {total} features in {len(mods)} modules.</p>
-<p class="key"><b>Reading the list.</b> An entry with no mark is built and working in the current build, on fictional demonstration data.
-<span class="tag">Partial</span> ({tagn["P"]}) means part is built and the line says which part.
-<span class="tag">Sector option</span> ({tagn["O"]}) is switched on only for the sectors that need it.
-<span class="tag">Server only</span> ({tagn["S"]}) is built on the server and has no screen yet.
-Salary files, settlement documents and Emiratisation figures are working documents for the company to review; none states that a company meets a legal requirement.</p>
+<p class="lede">Everything MubinFlow does, grouped by module, with a line on what each feature is. {total} features in {len(built(mods))} modules, and {ho} more available at handover.</p>
+<p class="key">Shown in the product demonstration on sample data; no client is live yet.</p>
 <ol class="toc">{toc}</ol>
 </header>
 <main>{"".join(body)}</main></body></html>"""
@@ -189,7 +186,7 @@ def main():
     if os.path.exists(pj):
         pages = json.load(open(pj))
     open(os.path.join(OUT, "features.html"), "w").write(page(mods, pages))
-    total = sum(len(m["rows"]) for m in mods)
+    total = sum(len(m["rows"]) for m in built(mods))
     print("entries:", total, "modules:", len(mods), "old ids covered:", len(listed))
     for m in mods:
         print(f"  {m['key']:12s} {len(m['rows']):3d}")

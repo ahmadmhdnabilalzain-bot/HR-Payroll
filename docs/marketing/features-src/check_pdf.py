@@ -68,5 +68,24 @@ for b in [r"approv", r"click", r"keka", r"bayzat", r"complian", r"lawful", r"sea
         if re.search(b, norm(t)):
             print(f"  BANNED {b} on page {i}")
             bad += 1
+for pat in [r"PARTIAL", r"SECTOR OPTION", r"SERVER ONLY", r"Reading the list", r"built today"]:
+    for i, t in enumerate(pages, 1):
+        if re.search(pat, t):
+            print(f"  STATUS MARK {pat} on page {i}")
+            bad += 1
+cav = [r"does not", r"not built", r"nothing is sent", r"no live", r"no automatic", r"no link", r"not calculated",
+       r"awaits", r"no AI", r"not a scanner", r"is not", r"there is no"]
+for ids, name, text in rows:
+    for pat in cav:
+        if re.search(pat, text, re.I) and "Not computed" not in text:
+            print(f"  CAVEAT {pat!r} in: {name}")
+            bad += 1
+seen = {}
+for ids, name, text in rows:
+    seen[name] = seen.get(name, 0) + 1
+for name, c in seen.items():
+    if c > 1:
+        print("  DUPLICATE NAME", name)
+        bad += 1
 print("RESULT", "FAIL" if bad else "PASS")
 sys.exit(1 if bad else 0)
