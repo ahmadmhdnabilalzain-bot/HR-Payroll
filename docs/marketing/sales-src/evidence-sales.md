@@ -20,7 +20,7 @@ Screenshots in `docs/marketing/img/` were taken on 30 Nov from a production buil
 | Not computed marks (UAE national pension) | em 5; sv 5 |
 | Preparer cannot sign; enforced on the server | em 11; sv 11 (packages/api/src/payroll/chain.ts, pay-run-chain test) |
 | Expiry lists, visas and residence papers, PRO cases, register of government letters | manifest 3.03+19.06, 19.03, 19.04, 3.11+19.05; em 33 |
-| Item pages name the owner of the next step | apps/web/src/item/ItemPage.tsx (Owner), item/owners; not a numbered em row: wording kept to "names who owns the next step" |
+| Each inbox item opens the record, or the nearest page, that the role may open | apps/web/src/home/inbox/model.ts (target links resolve to a page the role can reach); not a numbered em row |
 | One decisions inbox; sign-off chains; signing rules; letters with check code | manifest 9.04, 16.04+16.05, 3.09, 3.05; em 31 |
 | Ledger inside: journal posted once, trial balance, periods, close signed by a second person, closed month locked | em 3, 17; sv 3 (P and L and balance sheet are NOT claimed) |
 | Bank statement match, preparer and signer differ | em 16 |
@@ -50,3 +50,8 @@ Taken from the evidence map's "Where they are ahead" list: native apps, direct p
 - Items on the build list (available at handover): not listed by name on the new sheets; the Catalogue names them.
 - Any statement that the WPS file is accepted, or that a rule, figure or product meets a legal, regulatory or certification requirement.
 - Hospitality and logistics profiles; work-from-home agent; deduction basis; suspension (all held).
+
+## Added 30 Nov (technical set)
+
+Files: `MubinFlow-Technical-Brief.pdf` (3 pages), `MubinFlow-25-Reasons.pdf` (3 pages, 30 reasons; the file name keeps the owner's requested title), and the Comparison front now has a technical-depth panel. Claims are in `evidence-tech.md`.
+Labels: BUILT (shown in today's demonstration or tested in code), INCLUDED AT HANDOVER (owner rulings 24cv, 24cx, 24db: promised, not in the demonstration, scope set in the agreement), COMING LATER (native iOS and Android apps, 24cz). Insurance brokerage is not mentioned (24cw); US-style benefits are not mentioned (24db). The device matrix is not cited (24cy moves it later). Technical panel cells for the open API (Bayzat: no developer portal found, inventory 9.14 and 19.10; Keka: API reference, sources 21 and 27) reuse existing numbered sources.

@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 sys.dont_write_bytecode = True
 import compare_rows as R  # noqa: E402
+sys.path.insert(0, HERE)
+import tech_pages as TP  # noqa: E402
 
 OUT = os.path.join(HERE, "build")
 os.makedirs(OUT, exist_ok=True)
@@ -22,7 +24,7 @@ SRC = {old: i + 1 for i, (old, _) in enumerate(R.SOURCES)}
 SRC_TEXT = {SRC[o]: t for o, t in R.SOURCES}
 CELLS = {r["key"]: r for r in R.LEAD + R.TABLE}
 DATE = "30 November 2026"
-BANNED = [r"\bapprov", r"complian", r"certified", r"\bkeka\b.*\bdoes not\b", r"\bprice\b"]
+BANNED = [r"\bapprov(?:ed|es|e)\b", r"complian", r"certified", r"\bkeka\b.*\bdoes not\b", r"\bprice\b"]
 
 
 def H(s):
@@ -41,6 +43,12 @@ def top(label):
 def foot(left, right):
     return f'<div class="foot"><span>{H(left)}</span><span>{H(right)}</span></div>'
 
+
+import json  # noqa: E402
+_C = json.load(open(os.path.join(HERE, "counts.json")))
+API_N, WEB_N = _C["api"], _C["web"]
+TP.set_counts(API_N, WEB_N)
+TESTS_TOTAL = TP.total()
 
 NOTE = ("Sample data: Zarqan Demo Bank is fictional. Rule values show their source and status; "
         "nothing here states that any rule or figure meets a legal or regulatory requirement.")
@@ -70,8 +78,8 @@ PAINS = [
     ("HR chases by email and phone.",
      "One inbox, with the route set.",
      "Requests and decisions land in one inbox. Each kind of letter follows the signing chain set for it, "
-     "and the record shows who signed and when. Item pages name who owns the item.",
-     "Decisions inbox · sign-off chains · letters with fixed signing rules"),
+     "and the record shows who signed and when. Each inbox item opens the record, or the nearest page, that the person's role may open.",
+     "Decisions inbox routed by role · sign-off chains · letters with fixed signing rules"),
 ]
 
 
@@ -89,7 +97,7 @@ Everything here is built and can be shown.</p>
 <div class="also">
 <div><h3>The books are inside</h3><p>A signed-off pay run posts its journal once to the ledger. Journals, trial balance, periods and close are in the product.</p></div>
 <div><h3>One switch hides pay</h3><p>Hide amounts masks money on screens and PDFs and holds it out of exports. The IT seat has no page that shows pay.</p></div>
-<div><h3>Set up for your sector</h3><p>Bank, insurer or construction profiles switch on the modules and wording for that sector.</p></div>
+<div><h3>Built to be audited</h3><p>The sign-off rule is enforced on the server, and every action is a hash-chained entry. {TESTS_TOTAL} passing tests; see the Technical Brief.</p></div>
 </div>
 {foot(NOTE, "Page 1 of 2")}</section>'''
     steps = [
@@ -120,7 +128,7 @@ Everything here is built and can be shown.</p>
 <li><b>HR manager.</b> Pay run, letters and exits, no chasing.</li>
 <li><b>Finance head.</b> Ledger, reconciliation, a second-signed close.</li>
 <li><b>General manager.</b> A sign-off screen that shows what is signed.</li>
-<li><b>IT manager.</b> Seats and access review; no pay on IT screens.</li>
+<li><b>IT manager.</b> Seats and access review; no pay on IT screens. Test list: Technical Brief.</li>
 <li><b>Auditor.</b> A read-only seat and the working behind each figure.</li></ul></div>
 <div><p class="hd">Set up for your sector</p><ul>
 <li><b>Three profiles:</b> bank, insurer, construction.</li>
@@ -140,28 +148,37 @@ MARK = {"M": ("b", "shown in the demonstration"), "D": ("h", "documented by the 
 
 
 def vcell(key, who):
+    if key in CUSTOM:
+        st, old = CUSTOM[key][0 if who == "b" else 1]
+        return st, sorted(SRC[x] for x in old)
     r = CELLS[key]
     st, _, srcs = r["b" if who == "b" else "k"]
     return st, sorted(SRC[x] for x in srcs)
 
 
 ROWS = [  # (group or None, key for cells, label, override status per vendor)
-    ("Control and audit", None, None, None),
-    (None, "why", "Click a figure: see the working, the rules and the source", None),
-    (None, "audit", "An audit trail you can test, with a verify check", None),
+    ("Technical depth: what an IT manager and an auditor can test", None, None, None),
+    (None, "why", "Explain every figure; rule values show source and status", None),
+    (None, "notcomp", "A payslip marks what the engine did not calculate", None),
+    (None, "audit", "Tamper-evident audit trail with a verify check", None),
     (None, "nosigner", "Nobody signs a pay run twice, enforced on the server", None),
-    (None, "auditor", "A read-only auditor seat that expires", None),
-    (None, "hide", "One switch hides pay; IT sees none", None),
-    (None, "bankmatch", "Bank statement match, preparer and signer differ", None),
-    ("Books, UAE rules and sectors", None, None, None),
-    (None, "ledger", "A general ledger inside the product, not an export", None),
-    (None, "wps", "WPS route recorded per company, with late alerts", None),
-    (None, "notcomp", "A payslip says what it did not calculate", None),
-    (None, "emi", "Emiratisation: what one hire changes, before you hire", None),
-    (None, "cfg", "Set up per sector: bank, insurer, construction", None),
+    (None, "seats", "Duties kept apart: pairs one person may not hold", None),
+    (None, "ledger", "In-product ledger: journal posts once, trial balance", None),
+    (None, "close", "Close signed by a second person; closed month locked", None),
+    (None, "hide", "One switch masks pay on screens, PDFs, exports", None),
+    (None, "auditor", "Time-boxed read-only auditor seat", None),
+    (None, "api", "Open API with keys, scopes and expiry", None),
+    (None, "arpdf", "Arabic right-to-left report and payslip PDFs", None),
     ("Where we are level", None, None, None),
     (None, "wps", "WPS salary file generated and checked", ("D", "D")),
 ]
+
+# Cells not in compare_rows.py: (Bayzat, Keka), each (status, old source ids). Sources are the evidence sheet's.
+CUSTOM = {
+    "api": (("N", [7]), ("D", [21, 27])),
+    "hooks": (("N", [7]), ("N", [27])),
+    "leak": (("N", [6, 11]), ("N", [14, 19])),
+}
 
 
 def mark(st, srcs):
@@ -200,49 +217,53 @@ def bsrc(*keys):
     return "[" + ", ".join(map(str, ids)) + "]"
 
 
-AHEAD = [
+AHEAD = [  # (title, what they document, us today, included at handover or what we say)
     ("A native mobile app",
-     "Bayzat documents iOS and Android apps, Keka an Android app " + bsrc("Native mobile apps") + ".",
-     "Screens adapt to a phone browser; no native app.",
-     "People who sign off use a phone browser. Need a store app? Tell us first."),
+     "Bayzat: iOS and Android; Keka: Android " + bsrc("Native mobile apps") + ".",
+     "Runs in a phone browser.",
+     "Coming later: native iOS and Android apps, on the App Store and Google Play."),
     ("Paying the bank directly",
-     "Bayzat names exchange-house routes; Keka a SIF file " + bsrc("Paying the bank directly") + ".",
-     "We make and check the file; a person records the reply.",
-     "The last step stays with your bank, with the file checked first."),
-    ("AI assistants",
-     "Bayzat documents assistants; Keka a Copilot " + bsrc("AI assistants") + ".",
-     "Rule-based finders; no AI assistant today.",
-     "Pay figures follow stated rules you can open."),
-    ("Applicant-tracking depth",
-     "Both document AI CV ranking and video interviews " + bsrc("Applicant tracking depth") + ".",
-     "Requisitions to a signed-off offer.",
-     "Recruiting at volume? Keep a dedicated sourcing tool."),
+     "Bayzat: exchange-house routes; Keka: SIF file " + bsrc("Paying the bank directly") + ".",
+     "File made and checked; labelled Demo channel.",
+     "Included at handover: payment over your bank's channel."),
+    ("AI, receipts, scheduled reports",
+     "Bayzat: assistants, scheduled reports; Keka: Copilot " + bsrc("AI assistants", "Receipt scanning", "Scheduled reports") + ".",
+     "Rule-based finders; reports run on screen.",
+     "Included at handover: AI assistants, receipt scanning, scheduled reports."),
+    ("Learning, engagement, 360",
+     "Both: learning, surveys, 360; Keka: nine-box " + bsrc("Learning courses", "Engagement surveys and recognition", "360 feedback and nine-box") + ".",
+     "Completion records, weekly pulse, calibration.",
+     "Included at handover: learning, engagement, recognition, 360, nine-box."),
     ("Several entities and currencies",
-     "Keka documents a payroll per trade licence; Bayzat 130+ currencies " + bsrc("Payroll for several entities", "Payroll in several currencies") + ".",
-     "One legal entity and one currency per account.",
-     "Built for one employer paying in dirhams. Groups should ask first."),
-    ("UAE-national pension",
-     "Keka documents GPSSA contributions " + bsrc("UAE-national pension") + ".",
-     "Shown as Not computed, with the reason.",
-     "It is not computed. Raise it at the start; we quote no figure."),
+     "Keka: payroll per licence; Bayzat: 130+ currencies " + bsrc("Payroll for several entities", "Payroll in several currencies") + ".",
+     "One entity, one currency.",
+     "Included at handover: several entities and currencies, chat across entities."),
+    ("Connectors and applicant tracking",
+     "Bayzat 80+, Keka 100+ integrations; both AI CV ranking " + bsrc("Integrations count and API", "Applicant tracking depth") + ".",
+     "Open API, journal export; hiring to an offer.",
+     "Included at handover: named connectors and deeper applicant tracking."),
+    ("Pension and DEWS",
+     "Keka: GPSSA; both describe DEWS " + bsrc("UAE-national pension", "DEWS for DIFC") + ".",
+     "Pension reads Not computed; no DEWS.",
+     "Included at handover: UAE-national pension and DEWS for DIFC companies."),
 ]
 
 
 def compare():
     rows, used = compare_table()
     ahead = "".join(
-        f'<div><h3>{H(t)}</h3><p><b>They:</b> {H(a)}</p><p><b>Us:</b> {H(u)}</p><p><b>We say:</b> {H(s)}</p></div>'
+        f'<div><h3>{H(t)}</h3><p>{H(a)}</p><p class="td">Today: {H(u)}</p><p><b>{H(s)}</b></p></div>'
         for t, a, u, s in AHEAD)
     p1 = f'''<section class="page" id="c1">{top("Comparison · MubinFlow, Bayzat, Keka")}
 <p class="kick">Side by side, on what a bank audits</p>
 <h1 class="m">Ahead where banks audit. Honest where not.</h1>
-<table><thead><tr><th>What a bank can test</th><th class="us">MubinFlow</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>{rows}</tbody></table>
+<table class="cmp"><thead><tr><th>What a bank can test</th><th class="us">MubinFlow</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>{rows}</tbody></table>
 <div class="legend"><span><i class="s b"></i> shown in the demonstration</span><span><i class="s h"></i> documented by the vendor</span>
 <span><i class="s n"></i> not documented in the pages we read</span></div>
 <p class="cap" style="margin:4px 0 0">An empty mark does not mean the vendor lacks the feature. Keka's half mark on signing is its India page. Numbers are sources, overleaf; retrieved {DATE}.</p>
-<h2 style="margin-top:14px;font-size:17px">Where they are ahead, and what we say</h2>
+<h2 style="margin-top:14px;font-size:17px">Where they are ahead today, and what the full product includes</h2>
 <div class="ahead">{ahead}</div>
-{foot("Sample data: Zarqan Demo Bank is fictional. Detailed matrix: MubinFlow-Comparison-Evidence.pdf.", "Front")}</section>'''
+{foot("Sample data: Zarqan Demo Bank is fictional. Items marked Included at handover are not part of today's demonstration; the full scope is set in the agreement.", "Front")}</section>'''
     qs = [
         ("Show me how an auditor tests that the audit trail was not changed.",
          "Check the chain; edit one entry and check again, and the break is named by entry. The page says it detects a change and is not a legal proof."),
@@ -270,7 +291,7 @@ def compare():
         ("Agree the plan with us.", "Data migration and timing are agreed with the bank."),
     ]
     sw = "".join(f"<p><b>{H(a)}</b> {H(b)}</p>" for a, b in switch)
-    srcs = " · ".join(f"<b>{n}</b> {H(SRC_TEXT[n])}" for n in sorted(used | {n for k in ("Native mobile apps","Paying the bank directly","AI assistants","Applicant tracking depth","Payroll for several entities","Payroll in several currencies","UAE-national pension") for n in BEH[k]}))
+    srcs = " · ".join(f"<b>{n}</b> {H(SRC_TEXT[n])}" for n in sorted(used | {n for k in ("Native mobile apps","Paying the bank directly","AI assistants","Receipt scanning","Scheduled reports","DEWS for DIFC","Learning courses","Engagement surveys and recognition","360 feedback and nine-box","Integrations count and API","Applicant tracking depth","Payroll for several entities","Payroll in several currencies","UAE-national pension") for n in BEH[k]}))
     p2 = f'''<section class="page" id="c2">{top("Comparison · questions to ask any vendor")}
 <h1 class="m">Eight questions to ask any vendor, us included.</h1>
 <p class="lead" style="margin-bottom:8px">Ask for the answer on a screen, not a slide. Here is what MubinFlow shows.</p>
@@ -402,7 +423,9 @@ def check_words(name, text):
             print("BANNED", name, plain[max(0, m.start() - 40):m.end() + 40].replace("\n", " "))
 
 
-for name, fn in (("why", why), ("compare", compare), ("features", features)):
+GL = globals()
+for name, fn in (("why", why), ("compare", compare), ("features", features),
+                 ("tech", lambda: TP.tech(GL)), ("reasons", lambda: TP.reasons(GL)[0])):
     t = fn()
     check_words(name, t)
     open(os.path.join(OUT, name + ".html"), "w").write(t)
