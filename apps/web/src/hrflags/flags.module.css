@@ -107,3 +107,12 @@
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
+
+/* Touch: a link inside the note is a 44 px tap area. */
+@media (pointer: coarse) {
+  .goes a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}

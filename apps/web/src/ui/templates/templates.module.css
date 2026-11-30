@@ -152,6 +152,15 @@
   }
 }
 
+/* Touch: the row link is a 44 px tap area. */
+@media (pointer: coarse) {
+  .rowLink {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+
 /* The rest of that row opens it too (ReportPage, ui/rowClick.ts). */
 .linkRow {
   cursor: pointer;

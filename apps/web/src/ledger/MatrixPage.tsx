@@ -41,7 +41,7 @@ export function MatrixPage() {
         state={{ word: say("m.state", { n: rows.length }) }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
-      <section className={s.card} aria-label={say("m.title")}>
+      <section className={`${s.card} ${s.wide}`} aria-label={say("m.title")}>
         <table className={s.table}>
           <thead>
             <tr>

@@ -278,3 +278,12 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Touch: a card title that links is a 44 px tap area. */
+@media (pointer: coarse) {
+  .cardTitle a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
