@@ -5,6 +5,7 @@ import { MONITOR_ERROR_STATUS } from "./errors-monitor";
 import { MONTH_END_ERROR_STATUS } from "./errors-month-end";
 import { PAYABLES_ERROR_STATUS } from "./errors-payables";
 import { PAY_FIX_ERROR_STATUS } from "./errors-pay-fix";
+import { OTHER_PAY_ERROR_STATUS } from "./errors-other-pay";
 import { PAYMENT_ERROR_STATUS } from "./errors-payment";
 import { TIME_ERROR_STATUS } from "./errors-time";
 import { HR_ERROR_STATUS } from "./errors-hr";
@@ -141,6 +142,7 @@ export const ERROR_STATUS = {
 
   ...PAY_FIX_ERROR_STATUS,
   ...PAYMENT_ERROR_STATUS,
+  ...OTHER_PAY_ERROR_STATUS,
   ...MONITOR_ERROR_STATUS,
 } as const;
 

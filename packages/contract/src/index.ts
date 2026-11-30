@@ -17,6 +17,7 @@ export * from "./payroll-records";
 export * from "./payroll-policy";
 export * from "./sif";
 export * from "./payment";
+export * from "./other-payments";
 export * from "./audit";
 export * from "./approval-subjects";
 export * from "./ledger-grants";

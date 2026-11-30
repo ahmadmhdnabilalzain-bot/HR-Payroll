@@ -16,6 +16,7 @@ import { registerDepartmentRoutes } from "./routes/departments";
 import { registerEmployeeRoutes } from "./routes/employees";
 import { registerLeaveRoutes } from "./routes/leave";
 import { registerAttendanceRoutes } from "./routes/attendance";
+import { registerOtherPaymentRoutes } from "./routes/other-payments";
 import { registerPayRunRoutes } from "./routes/pay-runs";
 import { registerSifRoutes } from "./routes/sif";
 import { registerPaymentRoutes } from "./routes/payments";
@@ -91,6 +92,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerPayRunRoutes(app, deps);
   registerSifRoutes(app, deps);
   registerPaymentRoutes(app, deps);
+  registerOtherPaymentRoutes(app, deps);
   registerAuditRoutes(app, deps);
   registerTimeRoutes(app, deps);
   registerHrRoutes(app, deps);

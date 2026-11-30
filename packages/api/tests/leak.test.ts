@@ -98,6 +98,9 @@ const ID_KIND: Record<string, Kind> = {
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
   getPayRunChain: null,
   getPaymentChannel: null, getPayment: "payRun",
+  // Other payments: a run id is no payment id, so the read is a 404.
+  getOtherPaymentChain: null, listOtherPayments: null,
+  getOtherPayment: "payRun", downloadOtherPaymentFile: "payRun",
 };
 
 /** Query strings a route needs. */
@@ -128,7 +131,8 @@ function visible(role: Role, t: Target | null, kind: Kind): boolean {
 
 const NEUTRAL_FILE_IDS = new Set(["getSalaryFile", "downloadSalaryFile"]);
 /** The run was not sent: a status read answers 404 (24cb). */
-const UNSENT_IDS = new Set(["getPayment"]);
+const UNSENT_IDS = new Set(["getPayment", "getOtherPayment",
+  "downloadOtherPaymentFile"]);
 
 function expected(r: RouteDef, role: Role, t: Target | null): number {
   if (!r.roles.includes(role)) return 403;
