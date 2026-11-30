@@ -3,6 +3,10 @@
 import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import { WORDS_ANALYSIS } from "./words-analysis";
+import { WORDS_CONNECT } from "./words-connect";
+import { WORDS_HUB } from "./words-hub";
+import { WORDS_SITE } from "./words-site";
+import { WORDS_SOCIAL } from "./words-social";
 import { WORDS_RULES } from "./words-rules";
 import { WORDS_SCHED } from "./words-sched";
 import { WORDS_SEATS } from "./words-seats";
@@ -94,6 +98,8 @@ const BASE = {
   "f.why": ["Why this number", "لماذا هذا الرقم"],
   "p.linkedin": ["LinkedIn", "LinkedIn"],
   "p.instagram": ["Instagram", "Instagram"],
+  "p.facebook": ["Facebook", "Facebook"],
+  "p.youtube": ["YouTube", "YouTube"],
   "p.tiktok": ["TikTok", "TikTok"],
   "p.snapchat": ["Snapchat", "Snapchat"],
   "p.x": ["X", "X"],
@@ -213,12 +219,17 @@ const BASE = {
   "المصدر أحد: direct أو search أو social أو email أو referral أو " +
     "other. لا يزيد unique_visitors على visits. campaign اسم حملة الشركة " +
     "(حتى 60 حرفًا). conversions عدد صحيح."],
-  "i.colNote.social": ["platform is one of linkedin, instagram, tiktok, " +
-    "snapchat, x, other. engagements may not be above reach. spend_aed " +
-    "is an amount in dirhams. campaign is the company's own campaign " +
-    "name (up to 60 characters).", "المنصة إحدى: linkedin وinstagram " +
-    "وtiktok وsnapchat وx وother. لا تزيد engagements على reach. " +
-    "spend_aed مبلغ بالدرهم. campaign اسم حملة الشركة (حتى 60 حرفًا)."],
+  "i.colNote.social": ["platform is one of linkedin, instagram, " +
+    "facebook, tiktok, snapchat, x, youtube, other. engagements may not " +
+    "be above reach. spend_aed is an amount in dirhams. campaign is the " +
+    "company's own campaign name (up to 60 characters). likes, comments, " +
+    "shares, saves and clicks are whole numbers whose sum may not be " +
+    "above engagements. hour is a whole number from 0 to 23.",
+  "المنصة إحدى: linkedin وinstagram وfacebook وtiktok وsnapchat وx " +
+    "وyoutube وother. لا تزيد engagements على reach. spend_aed مبلغ " +
+    "بالدرهم. campaign اسم حملة الشركة (حتى 60 حرفًا). likes وcomments " +
+    "وshares وsaves وclicks أعداد صحيحة لا يزيد مجموعها على " +
+    "engagements. hour عدد صحيح من 0 إلى 23."],
   "i.logH": ["Saved imports and reports", "الاستيرادات والتقارير المحفوظة"],
   "i.logNone": ["Nothing has been imported or taken yet.",
     "لم يُستورد أو يُصدر شيء بعد."],
@@ -228,6 +239,9 @@ const BASE = {
   "i.col.detail": ["Detail", "التفاصيل"],
   "i.ev.import": ["Import", "استيراد"],
   "i.ev.clear": ["Cleared", "مسح"],
+  "i.ev.connect": ["Connected", "ربط"],
+  "i.ev.disconnect": ["Disconnected", "فصل"],
+  "i.ev.detail.conn": ["{kind}, {platform}", "{kind}، {platform}"],
   "i.ev.report": ["Report", "تقرير"],
   "i.ev.detail.import": ["{kind}, {source}, owner {owner}, {n} rows",
     "{kind}، {source}، المالك {owner}، {n} صفًا"],
@@ -273,6 +287,12 @@ const BASE = {
     "الزوار الفريدون أكثر من الزيارات"],
   "e.INS_ENGAGEMENT_ABOVE_REACH": ["Engagements are above reach",
     "التفاعلات أكثر من الوصول"],
+  "e.INS_SPLIT_ABOVE_ENGAGEMENTS": ["Likes, comments, shares, saves " +
+    "and clicks add up to more than engagements",
+  "مجموع الإعجابات والتعليقات والمشاركات والحفظ والنقرات أكبر من " +
+    "التفاعلات"],
+  "e.INS_BAD_HOUR": ["The hour is not a whole number from 0 to 23",
+    "الساعة ليست عددًا صحيحًا من 0 إلى 23"],
   "e.INS_UNSAFE_TEXT": ["{column} starts with = + - or @, or a control " +
     "character", "{column} يبدأ بـ = أو + أو - أو @ أو رمز تحكم"],
   "e.INS_DUPLICATE_ROW": ["This line repeats an earlier line (same " +
@@ -294,12 +314,19 @@ const BASE = {
     "هناك أكثر من 5000 سطر."],
   "why.INS_NOTHING_TO_CLEAR": ["There is nothing to clear.",
     "لا شيء لمسحه."],
+  "why.INS_ALREADY_CONNECTED": ["This account is already connected.",
+    "هذا الحساب متصل بالفعل."],
+  "why.INS_NOT_CONNECTED": ["This account is not connected.",
+    "هذا الحساب غير متصل."],
+  "why.INS_BAD_CONNECT": ["That connection cannot be made.",
+    "تعذّر إنشاء هذا الاتصال."],
   "why.INS_NO_DATA": ["There is no data for this report.",
     "لا بيانات لهذا التقرير."],
 } as const satisfies Record<string, Pair>;
 
 export const WORDS = { ...BASE, ...WORDS_ANALYSIS, ...WORDS_SCHED,
-  ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS } as const;
+  ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS, ...WORDS_HUB,
+  ...WORDS_SOCIAL, ...WORDS_SITE, ...WORDS_CONNECT } as const;
 
 export type WordKey = keyof typeof WORDS;
 export type Vars = Record<string, string | number>;

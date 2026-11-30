@@ -12,6 +12,8 @@ export interface ChainRow {
   state: "done" | "now" | "later" | "bad";
   /** An Undo or a reason, under the step. */
   extra?: ReactNode;
+  /** The step's item page (history, owner, next step) and its words. */
+  item?: { href: string; label: string };
 }
 
 /**
@@ -33,6 +35,8 @@ export function ChainItem(p: { row: ChainRow }) {
         {r.role !== "" && <p className={s.chainRole}>{r.role}</p>}
         {r.when !== "" && <p className={s.chainWhen}>{r.when}</p>}
         {r.extra}
+        {r.item !== undefined && (
+          <a className={s.inlineLink} href={r.item.href}>{r.item.label}</a>)}
       </div>
     </li>
   );

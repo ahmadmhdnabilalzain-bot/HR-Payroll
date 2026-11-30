@@ -15,18 +15,20 @@ export const AREAS: readonly Area[] = [
     label: { en: "Website insights", ar: "رؤى الموقع الإلكتروني" },
     status: "live", archetype: "custom", roles: OFFICE, noIt: true,
     route: at("website"),
-    blurb: "Visits, visitors, sources and top pages of the company's " +
-      "own website.",
-    keywords: "insights website web traffic visits visitors unique " +
+    blurb: "Connect the company's own website and see visits, sources, " +
+      "pages and applications in plain words.",
+    keywords: "insights website connect your website web traffic " +
+      "visits visitors unique " +
       "sources pages devices countries trend weeks careers site " +
       "analytics demo csv" },
   { id: "insights.social", section: "reports", group: "insights",
     label: { en: "Social media insights", ar: "رؤى وسائل التواصل" },
     status: "live", archetype: "custom", roles: OFFICE, noIt: true,
     route: at("social"),
-    blurb: "Followers, posts, reach and engagement on the company's " +
-      "own social accounts.",
-    keywords: "insights social media followers posts reach engagement " +
+    blurb: "Connect the company's own social accounts, one card each, " +
+      "and see engagement, followers and the best post in plain words.",
+    keywords: "insights social media connect account facebook youtube " +
+      "followers posts reach engagement " +
       "rate linkedin instagram tiktok snapchat x top posts platform " +
       "demo csv" },
   { id: "insights.import", section: "reports", group: "insights",

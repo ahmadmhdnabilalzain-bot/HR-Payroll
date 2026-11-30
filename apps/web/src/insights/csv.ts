@@ -47,7 +47,8 @@ export const LAYOUTS: Record<DataKind, { required: readonly string[];
     "conversions", "account_type"] },
   social: { required: ["date", "platform", "posts", "reach",
     "engagements"], optional: ["followers", "post", "spend_aed",
-    "campaign", "account_type"] },
+    "campaign", "likes", "comments", "shares", "saves", "clicks", "hour",
+    "account_type"] },
 };
 
 /** Columns that would identify a person: the file is refused. */
@@ -216,8 +217,12 @@ export function parseWebsite(textIn: string, opt: ReadOptions = {})
   });
 }
 
+/** The optional split of engagements (whole numbers; their sum may not
+ * be above engagements). */
+const SPLIT = ["likes", "comments", "shares", "saves", "clicks"] as const;
+
 /** Social layout: date,platform,posts,reach,engagements[,followers,
- * post,spend_aed,campaign]. */
+ * post,spend_aed,campaign,likes,comments,shares,saves,clicks,hour]. */
 export function parseSocial(textIn: string, opt: ReadOptions = {})
   : Parsed<SocRow> {
   const dup = (c: Cells): string => ["date", "platform", "post"]
@@ -246,6 +251,21 @@ export function parseSocial(textIn: string, opt: ReadOptions = {})
       engagements, post: text(c, "post", bad, 120), spendFils };
     if (c["campaign"] !== undefined) {
       row.campaign = text(c, "campaign", bad, 60);
+    }
+    const split = SPLIT.filter((k) => (c[k] ?? "") !== "");
+    if (split.length > 0) {
+      let sum = 0;
+      for (const k of split) {
+        const n = count(c, k, bad);
+        sum += n;
+        row[k] = n;
+      }
+      if (sum > engagements) bad("INS_SPLIT_ABOVE_ENGAGEMENTS", split[0]);
+    }
+    if ((c["hour"] ?? "") !== "") {
+      const h = whole(c["hour"] ?? "");
+      if (h === null || h > 23) bad("INS_BAD_HOUR", "hour");
+      else row.hour = h;
     }
     return row;
   });
@@ -294,11 +314,12 @@ export const SAMPLE: Record<DataKind, string> = {
     "2026-11-05,referral,/about,22,19,desktop,AE,,0"].join("\r\n") +
     "\r\n",
   social: ["date,platform,posts,reach,engagements,followers,post," +
-    "spend_aed,campaign",
+    "spend_aed,campaign,likes,comments,shares,saves,clicks,hour",
     "2026-11-02,linkedin,1,5200,260,4100,We are hiring in Dubai,0," +
-      "linkedin-hiring",
+      "linkedin-hiring,150,30,40,10,30,9",
     "2026-11-03,instagram,1,3100,186,2300,Meet the finance team,150.00," +
-      "culture-week",
-    "2026-11-04,x,2,1800,54,980,,0,",
-    "2026-11-05,linkedin,0,2200,66,4125,,0,"].join("\r\n") + "\r\n",
+      "culture-week,120,20,16,20,10,18",
+    "2026-11-04,x,2,1800,54,980,,0,,,,,,,",
+    "2026-11-05,linkedin,0,2200,66,4125,,0,,,,,,,"].join("\r\n") +
+    "\r\n",
 };

@@ -14,7 +14,7 @@ import { EmirCard } from "../../hirecost/EmirCard";
 import { AddCandidate } from "./AddCandidate";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
-import { TheEmployer, theEmployer } from "../../tenant/say";
+import { regulatorIn, TheEmployer, theEmployer } from "../../tenant/say";
 
 const lines = (t: string): string[] => t.split("\n").map((x) => x.trim())
   .filter((x) => x !== "");
@@ -104,7 +104,7 @@ function Position(p: { id: string }) {
 
 function Target(p: { id: string }) {
   const rec = useRec();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { data, state } = rec;
   const r = reqByKey(data, state, p.id)!;
   const em = data.recruiting.emiratisation();
@@ -136,7 +136,8 @@ function Target(p: { id: string }) {
             (c) => c.uaeNational).length, total: cands.length })}</dd>
       </dl>
       <p className={s.note}>{data.recruiting.emiratisationNote}{" "}{t(
-        "swRecruiting.rqEmNote", { employer: theEmployer() })}</p>
+        "swRecruiting.rqEmNote", { employer: theEmployer(),
+          regulator: regulatorIn(lang) })}</p>
       {rec.role === "hr" && (
         <form className={s.row} onSubmit={(e) => { e.preventDefault();
           save(); }}>
