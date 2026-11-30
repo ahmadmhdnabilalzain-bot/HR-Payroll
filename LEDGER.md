@@ -6265,3 +6265,17 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+## 24dq. Built: provider interface, Demo model, read-only MCP (task 30)
+PLT-011 beyond the rule-based finders, with NO real model call and no
+claim of one. `packages/ai`: provider contract and guard pipeline (per-
+client switch ON, redaction before any provider call, output masking,
+IT sees no pay, one audit line per question without the words). A
+labelled 'Demo model' answers offline from the existing rule table; the
+Assistant's drawer is 'Rules used' and shows which path answered and
+which guards ran. `packages/mcp`: read-only MCP server (5 tools) with
+seat and Hide amounts rules and a test block per seat. Render's filtered
+install excludes mcp and includes only the dependency-free ai package
+(proved on a fresh checkout). Guide for adding a real provider:
+docs/guides/adding-a-real-provider.md. Details and tests:
+docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
