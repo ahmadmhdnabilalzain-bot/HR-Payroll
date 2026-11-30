@@ -44,8 +44,8 @@ In this order:
 
 1. Switch. If `AiSettings.enabled` is false, stop with guard code
    `switched-off`. Nothing else runs.
-2. Empty and length. An empty question stops with `empty`. One over the
-   length limit stops with `too-long`.
+2. Empty and length. An empty question stops with `empty`. One over
+   `MAX_QUESTION_LENGTH` (500 characters) stops with `too-long`.
 3. Provider lookup. A `providerId` that is not in the registry stops
    with `unknown-provider`.
 4. Redaction. `redact()` removes emails, phone numbers, Emirates IDs,
@@ -54,11 +54,16 @@ In this order:
 5. Provider call. The provider gets an `AiRequest`: request id, seat,
    language, the redacted prompt and the `hideAmounts` flag. A throw
    becomes `provider-failed`. No error text is shown.
-6. Output filter. Money lines are removed for the IT seat and masked
-   when Hide amounts is on. This step cannot be skipped.
-7. Audit. One `AiAuditRecord` is written for the question.
+6. Output filter. Money is masked (`MONEY_MASK`) for the IT seat and
+   when Hide amounts is on, in money lines and in free text. Personal
+   identifiers are taken out of the answer text too. This step is part
+   of `runGuarded` and cannot be skipped.
+7. Audit. One `AiAuditRecord` is written for the question, also when
+   a guard stops it. The demo's date (`on`) is passed in: the package
+   has no clock.
 
-The guard adds a `GuardReport` (seat, switch, redaction counts, masked,
+The whole sequence is `runGuarded` in `packages/ai/src/guard.ts`. The
+guard adds a `GuardReport` (seat, switch, redaction counts, masked,
 pay blocked) so the drawer can say what the guards did.
 
 ## Guarantees

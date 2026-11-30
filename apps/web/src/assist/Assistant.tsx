@@ -42,7 +42,7 @@ export function Assistant(p: { question: string }) {
     const n = ++latest.current;
     void askAssistant(q, ctx, { settings: state.aiSettings,
       requestId: `q-${state.assistLog.length + 1}`, on: data.people.asOf,
-      hideAmounts: amountsHidden(state), audit: undefined })
+      hideAmounts: amountsHidden(state) })
       .then((turn) => {
         if (n !== latest.current) return;
         const r = turn.response;

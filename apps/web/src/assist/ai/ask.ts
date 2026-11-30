@@ -14,8 +14,9 @@ export const askAssistant: AskAssistant = async (question, ctx: Ctx,
   const providers = createRegistry([createDemoModel(ctx, (o) => {
     outcome = o;
   })]);
-  const response = await runGuarded({ providers, settings: opts.settings,
-    on: opts.on, audit: opts.audit }, { requestId: opts.requestId,
+  const deps = { providers, settings: opts.settings, on: opts.on };
+  const response = await runGuarded(opts.audit === undefined ? deps
+    : { ...deps, audit: opts.audit }, { requestId: opts.requestId,
     seat: ctx.role, lang: ctx.lang, question,
     hideAmounts: opts.hideAmounts });
   return { response, outcome };

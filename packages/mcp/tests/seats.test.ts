@@ -254,6 +254,8 @@ describe("seat hr own payslip", () => {
       .filter((f) => typeof f === "string"));
     expect(fils.size).toBeGreaterThan(0);
     expect(fils.has(String(slip.net))).toBe(true);
-    for (const l of slip.earnings) expect(fils.has(String(l.amount))).toBe(true);
+    for (const l of slip.earnings) {
+      expect(fils.has(String(l.amount))).toBe(true);
+    }
   });
 });
