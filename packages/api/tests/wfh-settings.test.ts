@@ -11,7 +11,7 @@ const S = "/v1/wfh/settings";
 
 const FULL = `Work-from-home tracking notice (version 3)
 
-Co A asks to record the following while you are clocked in
+Co A asks to record the following while your attendance is logged
 for remote work, and only then:
 1. Active time: whether you used your computer in each minute (yes or
    no). Not what you typed.
