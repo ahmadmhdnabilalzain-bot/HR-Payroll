@@ -66,3 +66,59 @@ no-blank-page pass, the advisor's full review, and the Arabic sweep.
 (one worker), a screenshot set per changed screen at 1440 and 360 in
 light and dark, and a contrast report. A change that moves a headline
 number is a defect.
+
+## Scope map: the held-back items (LEDGER 24z) by workstream
+
+| Item | What | Owner |
+|---|---|---|
+| U32 | Sunlit and OLED themes | 1 Theme |
+| U07 | QR on the letter verification page | 4 Data display |
+| U17 | Drag to delegate in who-signs | out of this program: a governance feature, back to the build list |
+| U18 | Natural-language undo drawer | 2 Shell (a drawer in the shell; reads the existing undo state) |
+| U21 | Focus tunnel for the pay run | 2 Shell (a mode of the shell: nav and chrome fold away) |
+| U22 | Copy as slide for charts | 4 Data display (one action on the shared chart) |
+| U23 | Event modes (payday, audit) | 3 Home (priority order change, not a skin) |
+| U24 | Smart empty states, sample import | 4 Data display |
+| U27 | Onion profiles (five daily facts first) | 4 Data display (the profile template); 3 only places it |
+| U29 | Floating context pill | 2 Shell |
+| U33 | Empathetic mode | 3 Home (suppresses celebratory content) |
+
+Benchmark upgrades: 1 and 2 and 3 and 14 and 15 to Home (3); 4 to the
+Arabic sweep; 5 and 6 to Shell (2); 7 and 8 to Theme (1); 9 split:
+the tile component is built by Shell (2), Home only places it; 10 to 13
+to Data display (4).
+
+## Single owner per shared piece
+
+- Everyday tiles, Ask field, quick actions: built and exported by 2;
+  3 places them and does not restyle them.
+- Density: the attribute, the control and the token effect are 1's; each
+  table template in 4 reads the attribute and nothing else.
+- KPI sparkline: 4 owns `Sparkline`; 3 imports it.
+- Theme provider and its values: 1; the control in the top bar: 2
+  places the control 1 exports.
+- `templates.module.css` side-tab at line 479: 4.
+
+## Token contract (committed before the builders branch)
+
+- `<html data-theme>` takes `light`, `dark`, `sunlit`, `oled`. Saved
+  values `light` and `dark` keep their meaning; "Paper" and "Ink" are only
+  the labels shown for them. System preference still picks the default.
+- `<html data-density>` takes `comfortable` and `compact`.
+- Workstreams 2 to 4 use semantic tokens that exist today. They add no
+  raw colours and no new tokens; a missing token is a request to 1.
+
+## Builder brief (every builder)
+
+- Heavy jobs (typecheck, vitest, build, Playwright) run through one
+  shared lock: `flock /tmp/claude-0/heavy.lock <command>`. One heavy job
+  runs machine-wide.
+- Own preview port: 4411 (1), 4412 (2), 4413 (3), 4414 (4). Kill your
+  preview and browser when you finish.
+- Install with `pnpm install --offline --frozen-lockfile`; never symlink
+  `node_modules`.
+- Do not touch golden files, leak lists or `LEDGER.md`; the main thread
+  regenerates and records them once after the merges.
+- Load the `impeccable` skill and read `~/.claude/my-checklists/ux-laws.md`.
+- Screenshots go to `/tmp/claude-0/ui/<workstream>/` (1440 and 360, light
+  and dark); report the paths. Commit after every slice.
