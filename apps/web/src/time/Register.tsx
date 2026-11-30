@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
 import { agreedFixes } from "../people/more/session";
+import { useDevicePunchTabs } from "../devices/RegisterTab";
 import type { DayRow, SheetRow } from "../demo/data/time-types";
 import { dayText, type Tone } from "../people/words";
 import { FilterList, RecordTabs } from "../ui/templates";
@@ -68,6 +69,8 @@ export function RegisterRecord(q: { id: string }) {
   const who = useWho();
   const { state } = useDemo();
   const fixes = agreedFixes(state, q.id);
+  // Punches matched from attendance devices (none in the default story).
+  const deviceTabs = useDevicePunchTabs(q.id);
   const sheet = t.sheets.find((x) => x.employeeId === q.id);
   if (sheet === undefined || !who.visible.has(q.id)) return <Outside />;
   const days = t.days.filter((d) => d.employeeId === q.id)
@@ -135,6 +138,7 @@ export function RegisterRecord(q: { id: string }) {
                 </li>))}
             </ul>
           </div>) }]),
+        ...deviceTabs,
         { id: "late", label: tr("swShifts.rgLateTab"), render: () => (
           <div className={s.picker}>
             <p className={s.note}>

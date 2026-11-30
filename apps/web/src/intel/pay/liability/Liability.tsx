@@ -36,7 +36,8 @@ function Body() {
   const view = useMemo(() => buildTicker(c, today, settings, log),
     [c, today, settings, log]);
   const persons = seesPerson(viewer);
-  const method = settings.accrualMethod === null ? t("swIntelPay.liabNoMethod")
+  const method = settings.accrualMethod === null
+    ? t("swW2E.liabMethodNotChosen")
     : METHOD_WORD[settings.accrualMethod];
   const d = view.day;
   const tomorrow = view.series[1];
@@ -45,6 +46,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-liab">
       <PageHead id="ip-liab" title={t("swIntelPay.pageLiability")}
+        state={settings.accrualMethod === null
+          ? { word: t("swW2E.setMethodNeeded"), tone: "warning" }
+          : { word: t("swW2E.liabLive") }}
         lede={t("swIntelPay.liabLede", { date: day(today) })}
         actions={<DownloadDoc filename="liability-ticker"
           doc={() => liabilityDoc(view, method, ip.name, persons)} />} />

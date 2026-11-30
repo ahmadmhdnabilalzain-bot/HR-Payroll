@@ -60,6 +60,10 @@ export function Settings() {
   return (
     <section className={s.page} aria-labelledby="st-h">
       <PageHead id="st-h" title={t("swIntelGov.wsTitle")}
+        state={{ word: t("swW2B.setModulesOn", {
+          n: String(WORKFORCE_MODULES.filter((m) =>
+            intel.flags[m.id]).length),
+          total: String(WORKFORCE_MODULES.length) }) }}
         lede={t("swIntelGov.wsLede")}
         back={{ label: t("swIntelGov.wsSetup"), href: "#/setup" }} />
       <Nav current="settings" />

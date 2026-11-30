@@ -40,6 +40,7 @@ export function ItReport() {
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tr("swFleetIt.irpTitle")}
+        state={{ word: tr("swW2C.itReqN", { count: rows.length }) }}
         back={{ label: tr("swFleetIt.itBack"), href: hrefOf("it") }}
         lede={tr("swFleetIt.irpLede")}
         actions={<DownloadPdf filename="it-requests-report"

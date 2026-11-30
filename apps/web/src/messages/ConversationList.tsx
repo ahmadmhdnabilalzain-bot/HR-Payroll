@@ -25,13 +25,6 @@ export function ConversationList(p: { active: string | null }) {
   const tasks = inboxTasks(data, state).filter((k) => !k.done).length;
   return (
     <div className={m.list}>
-      <header className={m.listHead}>
-        <h1 className={m.title}>{t("swRecon.msgTitle")}</h1>
-        <a className={m.newBtn} href={hrefOf("messages", "new")}
-          aria-label={t("swRecon.msgNew")} title={t("swRecon.msgNew")}>
-          <Icon name="plus" size={20} />
-        </a>
-      </header>
       <label className={m.searchBox}>
         <Icon name="search" />
         <span className="visually-hidden">{t("swRecon.msgSearch")}</span>

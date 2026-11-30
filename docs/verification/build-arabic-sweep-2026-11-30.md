@@ -41,3 +41,14 @@ Branch claude/build-arabic-sweep.
   use the long Arabic name; no `WPS_ONLY_KEYS` decision was needed
   for the tests to pass.
 - A native reader must still review the pack, the risky terms first.
+
+## Wave2 merge (30 Nov, afternoon)
+Merged origin/claude/integration-wave2: 108 conflicting files resolved
+as wave2 markup plus our t() calls (six parallel agents by area; new
+namespaces swW2A to swW2G). Finder: 0 hits after converting the new
+screens. Wording kept from wave2 where it had changed: "Date to be set"
+(OneOnOne), "Method not chosen" (Liability), lede order on ERP/Connect.
+Left: `statusWord()` in recon/model.ts and `dueOf` in ops/parts.tsx still
+return English. Failing and not from this branch: ui-conformance (3, the
+UI session's ratchet) and pay-elements "Not computed for every national"
+(engine, untouched here).

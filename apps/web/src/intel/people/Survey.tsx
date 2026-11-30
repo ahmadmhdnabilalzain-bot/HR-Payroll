@@ -46,6 +46,7 @@ export function SurveyPage() {
   return (
     <section className={s.page} aria-labelledby="sv-h">
       <PageHead id="sv-h" title={t("swIntelPeople.surveyTitle")}
+        state={{ word: t("swW2A.surveyStateAnswers", { count: all }) }}
         lede={t("swIntelPeople.surveyLede")}
         back={{ label: t("swIntelPeople.knowBackMoves"),
           href: "#/people/moves/leavers" }} />

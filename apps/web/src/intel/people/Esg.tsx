@@ -35,8 +35,10 @@ export function EsgPage() {
   return (
     <section className={s.page} aria-labelledby="es-h">
       <PageHead id="es-h" title={t("swIntelPeople.esgTitle")}
+        state={{ word: t("swW2A.esgStateNotAssured") }}
         lede={t("swIntelPeople.esgLede")}
-        back={{ label: t("swIntelPeople.esgBackReports"), href: "#/s/reports" }}
+        back={{ label: t("swIntelPeople.esgBackReports"),
+          href: "#/s/reports" }}
         actions={<DownloadDoc doc={() => esgDoc(parity, counts, em, i.today,
           min)} filename="workforce-report-esg" />} />
       <Strip items={[[t("swIntelPeople.esgStatPeople"), counts.total],

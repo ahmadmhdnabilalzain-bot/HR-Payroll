@@ -1,33 +1,31 @@
 import type { Fils } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
-import { ReportPage } from "../../ui/templates";
-import { useMoney } from "../fmt";
+import { ReportPage, type Cell } from "../../ui/templates";
 import { useCostSource } from "./load";
 
 /** X04: October gross and the employer cost the engine computes. */
 export function EmployerCostScreen() {
-  const src = useCostSource();
-  const { m } = useMoney();
   const { t } = useLocale();
+  const src = useCostSource();
   const k = src.cost;
   const dept = new Map(k.byDepartment.map((d) =>
     [d.departmentId, d.departmentText]));
-  const rows = k.rows.map((r) => {
+  const rows: Cell[][] = k.rows.map((r) => {
     const name = dept.get(r.departmentId) ?? "";
     if (r.employer.status === "not-computed") {
-      return [r.name, name, m(r.gross), t("swReports.ecNotComputed"),
-        t("swReports.ecGrossOnly")];
+      return [r.name, name, { fils: r.gross },
+        t("swReports.ecNotComputed"), t("swReports.ecGrossOnly")];
     }
     const a = r.employer.amount;
-    return [r.name, name, m(r.gross),
-      a === 0n ? t("swReports.ecNothing") : m(a),
-      m((r.gross + a) as Fils)];
+    return [r.name, name, { fils: r.gross },
+      a === 0n ? t("swReports.ecNothing") : { fils: a },
+      { fils: (r.gross + a) as Fils }];
   });
-  rows.push([t("swReports.ecTotalPartial"), "", m(k.gross),
+  rows.push([t("swReports.ecTotalPartial"), "", { fils: k.gross },
     k.employerComputed === 0n ? t("swReports.ecNothing")
-      : m(k.employerComputed),
-    m(k.partialTotal)]);
+      : { fils: k.employerComputed },
+    { fils: k.partialTotal }]);
   return (
     <ReportPage title={t("swReports.ecTitle")} period={k.period}
       figure={{ label: t("swReports.ecFigure"),

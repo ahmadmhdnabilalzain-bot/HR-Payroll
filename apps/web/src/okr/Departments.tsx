@@ -16,7 +16,9 @@ export function Departments() {
   const name = useName();
   return (
     <section className={s.page} aria-labelledby="deps-h">
-      <PageHead id="deps-h" title={t("swOkrOps.okrDepsTitle")}
+      <PageHead id="deps-h"
+        state={{ word: t("swW2C.depOpenAll") }}
+        title={t("swOkrOps.okrDepsTitle")}
         lede={t("swOkrOps.okrDepsLede")}
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
       <ul className={s.list}>

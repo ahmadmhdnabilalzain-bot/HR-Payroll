@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
-import type { MessageKey } from "../../i18n/t";
+import type { MessageKey, T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { isOffice, mayAct } from "./access";
 import { expiryFor, kitItems, reorders, stockRows, visibleKit, type KitItem }
   from "./ppe";
 import { addDaysIso } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -13,6 +14,20 @@ const STATE: Record<KitItem["state"], MessageKey> = {
   held: "swIntelOps.ppeStateHeld", expiring: "swIntelOps.ppeStateExpiring",
   expired: "swIntelOps.ppeStateExpired",
   returned: "swIntelOps.ppeStateReturned" };
+
+function kitState(mine: readonly KitItem[], t: T) {
+  const n = (k: KitItem["state"]): number =>
+    mine.filter((i) => i.state === k).length;
+  if (n("expired") > 0) {
+    return { word: t("swW2B.ppeExpiredN", { n: String(n("expired")) }),
+      tone: "danger" as const };
+  }
+  if (n("expiring") > 0) {
+    return { word: t("swW2B.ppeExpiringN", { n: String(n("expiring")) }),
+      tone: "warning" as const };
+  }
+  return { word: t("swW2B.ppeAllInDate"), tone: "success" as const };
+}
 
 /**
  * `#/intel/ppe` (Kit and uniform; My kit for a person): what was issued,
@@ -33,7 +48,9 @@ export function PpePage() {
   const gone = mine.filter((i) => i.notReturned);
   return (
     <Page id="intel-ppe" title={office ? t("swIntelOps.ppeTitleOffice")
-      : t("swIntelOps.ppeTitleMine")} lede={t("swIntelOps.ppeLede")}>
+      : t("swIntelOps.ppeTitleMine")}
+      state={kitState(mine, t)}
+      lede={t("swIntelOps.ppeLede")}>
       <Strip items={[[t("swIntelOps.ppeStripHeld"), mine.filter((i) =>
         i.state !== "returned").length],
       [t("swIntelOps.ppeStripExpiring", { days: String(c.set.reorderDays) }),
@@ -76,7 +93,8 @@ export function PpePage() {
         <ul className={s.list} aria-label={t("swIntelOps.ppeIssuedAria")}>
           {mine.map((i) => <Item key={i.id} i={i} can={can && office} />)}
           {mine.length === 0 && (
-            <li className={s.muted}>{t("swIntelOps.ppeNothing")}</li>)}
+            <li><Empty compact title={t("swW2B.ppeNothingTitle")} /></li>
+          )}
         </ul>
       </section>
       {office && <Stock rows={stock} />}

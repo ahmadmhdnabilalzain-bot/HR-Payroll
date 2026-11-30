@@ -43,8 +43,14 @@ export function Courier(p: { rest: string[] }) {
     { idea: IDEA, kind: "run-book", ref: "run" },
     t("swDesk.courierToastRun"));
   };
+  const late = jobs.filter((j) => j.state === "late").length;
   return (
     <Page id="courier" title={t("swDesk.courierTitle")}
+      state={late > 0 ? { word: t("swW2F.courierLateN",
+        { count: String(late) }), tone: "danger" }
+        : ready.length > 0 ? { word: t("swW2F.courierReadyN",
+          { count: String(ready.length) }) }
+          : { word: t("swW2F.courierUpToDate"), tone: "success" }}
       lede={t("swDesk.courierLede")}
       {...(id === undefined ? {} : { back: { label:
         t("swDesk.courierTitle"),

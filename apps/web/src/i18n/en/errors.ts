@@ -343,4 +343,10 @@ export const errors = {
   CORRECTION_NOT_OPEN: "This correction has been decided already.",
   FILE_SUPERSEDED: "A later file replaced this one. Open the run's " +
     "current file.",
+  MONITOR_REPORT_HAS_DATA: "This error report still carries personal " +
+    "data, so it was not stored.",
+  MONITOR_RULES_INVALID: "These alert rules are not valid. Check each " +
+    "rule.",
+  MONITOR_RULES_CHANGED: "The alert rules changed since you opened " +
+    "them. Reload and try again.",
 } satisfies EnNamespace;

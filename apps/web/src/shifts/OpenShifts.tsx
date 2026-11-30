@@ -25,6 +25,7 @@ import {
   signOffClaimOps,
   signOffSwapOps,
 } from "./ops-decide";
+import { ChangeAsk, ChangeList } from "./ChangeUi";
 import { Frame } from "./parts";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
@@ -238,6 +239,14 @@ export function OpenShifts(p: { where: Where; scope: Scope }) {
           "swShifts.osNoSwaps")}</p>
           : <ul className={s.list}>{swaps.map((w) => (
             <SwapCard key={w.id} w={w} scope={sc} />))}</ul>}
+      </section>
+      <section className={s.section} aria-labelledby="chg-h">
+        <h2 className={s.h2} id="chg-h">{t("rot.chgTitle")}</h2>
+        <p className={s.muted}>{t("rot.chgLede")}</p>
+        <ChangeList branchId={p.where.branchId} />
+        {sc.canPlan(p.where.branchId) && <ChangeAsk key={p.where.branchId}
+          people={d.shifts.people.filter((x) => x.branchId ===
+            p.where.branchId)} />}
       </section>
     </Frame>
   );

@@ -34,6 +34,9 @@ export function SettingsPage() {
   const stored = storedSettings(state);
   return (
     <GovPage id="gset-h" title={t("swIntelGov.setTitle")}
+      state={{ word: t("swW2B.setModulesOn", {
+        n: String(GOV_MODULES.filter((m) => moduleOn(m.id)).length),
+        total: String(GOV_MODULES.length) }) }}
       lede={t("swIntelGov.setLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <p className={s.note}>{t("swIntelGov.setNote", {

@@ -79,6 +79,25 @@ export interface Sources {
   others?: readonly OtherPosting[];
   /** Journals for booked bills and paid proposals (ledger/supplier). */
   supplier?: readonly SupplierPosting[];
+  /** The gratuity accrual of the signed-off run (gratacc). Left out
+   * while the client's posting setting is off: nothing changes then. */
+  gratuity?: readonly AccrualPosting[];
+  /** Journals of the books modules: sales, stock, fixed assets
+   * (ledger/books.ts). One journal per event, posted once. */
+  books?: readonly BooksPosting[];
+}
+
+/** An accrual journal: plain lines that keep their department. */
+export interface AccrualPosting extends Omit<OtherPosting, "lines"> {
+  lines: readonly { account: string; debit: bigint; credit: bigint;
+    department: string | null }[];
+}
+
+/** A journal a books module asks for: plain lines, balanced. */
+export interface BooksPosting extends OtherPosting {
+  source: "sales" | "stock" | "assets";
+  /** The module's own rule id, kept on the journal for the trace. */
+  ruleId: string;
 }
 
 /** The same shape: plain lines, balanced, with the step's date. */
@@ -106,7 +125,8 @@ export interface JLine {
 export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim" | "expense-paid" | "manual" |
-  "reversal" | "other-payment" | "supplier";
+  "reversal" | "other-payment" | "supplier" | "gratuity-accrual" |
+  "sales" | "stock" | "assets";
 
 export interface Journal {
   id: string;
@@ -163,7 +183,8 @@ export interface Ledger {
 }
 
 const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
-  other: "OP", supplier: "AP" };
+  other: "OP", supplier: "AP", gratuity: "GA", sales: "SI", stock: "IM",
+  assets: "FA" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -466,6 +487,38 @@ export function buildLedger(src: Sources): Ledger {
       detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
       period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
       postedBy: o.by, ruleId: "supplier-payables", ruleVersion: 1,
+      rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
+        l.account, l.debit, l.credit, null)) }, count), o.id,
+    "unbalanced");
+  }
+
+  // The gratuity accrual of the signed-off run, when posting is on.
+  if (src.gratuity !== undefined) {
+    let n = 0;
+    for (const o of src.gratuity) {
+      const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+      if (p === null) continue;
+      const j = add(seal({ ...base(o.id, SERIES.gratuity, "system",
+        "gratuity-accrual"), detail: o.detail, entryDate: o.date,
+      postingDate: p.postingDate, period: periodOf(p.postingDate),
+      originalPeriod: p.originalPeriod, postedBy: o.by,
+      ruleId: "gratuity-accrual", ruleVersion: 1, rolledUp: o.lines
+        .every((l) => l.department === null), lines: o.lines.map((l, i) =>
+        lineOf(i + 1, l.account, l.debit, l.credit, l.department)) },
+      count), o.id, "unbalanced");
+      if (j !== null) n += 1;
+    }
+    standing.push({ event: "gratuity-accrual", posted: n,
+      waiting: n > 0 ? null : "run-unsigned" });
+  }
+  // Sales, stock and fixed assets: each event is one journal, once.
+  for (const o of src.books ?? []) {
+    const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+    if (p === null) continue;
+    add(seal({ ...base(o.id, SERIES[o.source], "system", o.source),
+      detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
+      period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
+      postedBy: o.by, ruleId: o.ruleId, ruleVersion: 1,
       rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
         l.account, l.debit, l.credit, null)) }, count), o.id,
     "unbalanced");

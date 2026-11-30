@@ -110,11 +110,11 @@ export function CompensationScreen() {
   };
 
   const primary = isHr ? (
-    <button type="button" className={`${b.btn} ${b.primary}`}
+    <button type="button" className={`${b.btn} ${b.secondary}`}
       onClick={() => setOpen(true)}>
       {t("swReports.cpPropose")}</button>
   ) : state.role === "gm" ? (
-    <button type="button" className={`${b.btn} ${b.primary}`}
+    <button type="button" className={`${b.btn} ${b.secondary}`}
       disabled={live.length === 0} onClick={signOff}>
       {live.length === 0 ? t("swReports.cpNothing")
         : t("swReports.cpSignOffN", { count: live.length })}</button>
@@ -216,12 +216,11 @@ export function CompensationScreen() {
                 <tr key={p.departmentId}>
                   <th scope="row">{p.departmentText}</th>
                   <td data-end="true">{p.eligible}</td>
-                  <td data-end="true">{money(p.pool)}</td>
-                  <td data-end="true">
-                    {money(stepFils(m.step, used))}</td>
-                  <td data-end="true">
-                    {money(stepFils(m.step, p.poolSteps - used))}
-                  </td>
+                  <td data-end="true"><Money value={p.pool} size="sm" /></td>
+                  <td data-end="true"><Money size="sm"
+                    value={stepFils(m.step, used)} /></td>
+                  <td data-end="true"><Money size="sm"
+                    value={stepFils(m.step, p.poolSteps - used)} /></td>
                 </tr>
               );
             })}

@@ -119,7 +119,7 @@ export const MODULES: readonly ModuleDef[] = [
       ? "Record the impact assessment reference first." : null },
   { id: "pulse", title: "Anonymous weekly pulse",
     job: "One tap on Fridays; results for groups of five or more.",
-    gate: "No individual view exists. Optional for staff.",
+    gate: "Individual views are not offered. Optional for staff.",
     defaults: on(true, false), needs: () => null },
   { id: "dataroom", title: "Investor and board data room",
     job: "A permissioned index of documents with expiring links and an " +

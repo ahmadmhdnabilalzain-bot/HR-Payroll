@@ -7,9 +7,11 @@ import { dayMonth } from "../pay/derive";
 import { exHref, useRecon } from "./model";
 import s from "./recon.module.css";
 import { SalaryFile } from "../tenant/say";
+import { FeedTag, useFromFeed } from "../bankfeed/Tag";
 
 /** One row of the two-column view: the statement's line, the payroll's. */
-function Line(p: { row: ReconRow; period: ReconPeriod }) {
+function Line(p: { row: ReconRow; period: ReconPeriod;
+  fromFeed: (reference: string) => boolean }) {
   const { lang, t } = useLocale();
   const { data } = useDemo();
   const r = p.row;
@@ -25,7 +27,7 @@ function Line(p: { row: ReconRow; period: ReconPeriod }) {
       <td>{l === null ? <span className={s.note}>
         {t("swRecon.twoNotOnStatement")}</span>
         : <>{l.narrative}<br /><span className={s.note}>
-        {l.reference}</span></>}</td>
+        {l.reference}</span>{p.fromFeed(l.reference) && <FeedTag />}</>}</td>
       <td className={s.end}>{l === null ? "" : (
         <Money value={l.amount} size="sm" />)}</td>
       <td>{x === null ? <span className={s.note}>
@@ -47,6 +49,7 @@ function Line(p: { row: ReconRow; period: ReconPeriod }) {
 export function TwoColumn(p: { period: ReconPeriod }) {
   const { t } = useLocale();
   const r = useRecon(p.period);
+  const fromFeed = useFromFeed(p.period);
   if (r.loaded === null) return null;
   return (
     <section className={s.stack} aria-label={t("swRecon.twoTitle")}>
@@ -66,7 +69,7 @@ export function TwoColumn(p: { period: ReconPeriod }) {
           <tbody>
             {r.result.rows.map((row) => (
               <Line key={`${row.key}:${row.klass}`} row={row}
-                period={p.period} />
+                period={p.period} fromFeed={fromFeed} />
             ))}
           </tbody>
         </table>

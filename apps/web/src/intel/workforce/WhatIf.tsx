@@ -101,6 +101,9 @@ export function WhatIf() {
   return (
     <section className={s.page} aria-labelledby="wi-h">
       <PageHead id="wi-h" title={t("swIntelGov.wiTitle")}
+        state={out.missing > 0 ? { word: t("swW2B.wiMissingN",
+          { n: String(out.missing) }), tone: "warning" }
+          : { word: t("swW2B.wiNothingMissing"), tone: "success" }}
         lede={t("swIntelGov.wiLede")}
         actions={<DownloadDoc filename={`what-if-${person.number}`}
           doc={() => whatIfDoc(person, out, mode === "end" ? kindWord

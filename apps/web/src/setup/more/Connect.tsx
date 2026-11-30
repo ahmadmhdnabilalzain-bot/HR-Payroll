@@ -66,10 +66,11 @@ export function Connect(p: { page: string }) {
     return null;
   };
 
-  const lede = t("swSetup.cnLede", { notice: page.notice,
-    lede: page.lede }) + (canEdit ? "" : t("swSetup.cnReadOnly"));
+  const lede = t("swW2D.cnLedeFirst", { lede: page.lede,
+    notice: page.notice }) + (canEdit ? "" : t("swSetup.cnReadOnly"));
   return (
     <SettingsPage title={page.title} lede={lede} groups={groups} log={log}
+      state={{ word: t("tpl.stateNotConnected") }}
       {...(canEdit ? { onSave } : {})} />
   );
 }

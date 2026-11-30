@@ -3,6 +3,8 @@
 import type { EnCatalog } from "../en";
 import type { ArOf } from "../types";
 import { absence } from "./absence";
+import { attpay } from "./attpay";
+import { billing } from "./billing";
 import { common } from "./common";
 import { errors } from "./errors";
 import { exitdoc } from "./exitdoc";
@@ -17,12 +19,17 @@ import { payfx } from "./payfx";
 import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
+import { resume } from "./resume";
+import { rot } from "./rot";
 import { resign } from "./resign";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
 import { warnings } from "./warnings";
 import { welcome } from "./welcome";
+import { wfh } from "./wfh";
+import { devices } from "./devices";
+
 import { swIntelPay } from "./swIntelPay";
 import { swIntelPeople } from "./swIntelPeople";
 import { swIntelOps } from "./swIntelOps";
@@ -41,10 +48,19 @@ import { swOkrOps } from "./swOkrOps";
 import { swProMeDocs } from "./swProMeDocs";
 import { swRecon } from "./swRecon";
 import { swMisc } from "./swMisc";
+import { swW2A } from "./swW2A";
+import { swW2B } from "./swW2B";
+import { swW2C } from "./swW2C";
+import { swW2D } from "./swW2D";
+import { swW2E } from "./swW2E";
+import { swW2F } from "./swW2F";
+import { swW2G } from "./swW2G";
 
-export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
-  people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav,
+export const ar: ArOf<EnCatalog> = { absence, billing, common, errors, shell,
+  home, people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me,
+  welcome, resign, flags, exitdoc, warnings, kit, nav, rot,
+  wfh, devices, attpay, resume,
   swIntelPay, swIntelPeople, swIntelOps, swIntelGov, swHiring, swRequests,
-  swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk,
-  swShifts, swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc };
+  swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk, swShifts,
+  swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc,
+  swW2A, swW2B, swW2C, swW2D, swW2E, swW2F, swW2G };

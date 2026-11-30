@@ -4,7 +4,7 @@ import { CycleBar } from "./bits";
 import type { Obj } from "./model";
 import { LEVEL_KEY, objHref, okrHref, StatusMark, useName }
   from "./parts";
-import { pctText } from "./fmt";
+import { pctText, shortDay } from "./fmt";
 import { useOkr } from "./store";
 import s from "./okr.module.css";
 
@@ -22,7 +22,9 @@ export function Tree(p: { cycleId?: string | undefined }) {
       view.kids(o.id).length > 0));
   return (
     <section className={s.page} aria-labelledby="tree-h">
-      <PageHead id="tree-h" title={t("swOkrOps.okrAlignmentTree")}
+      <PageHead id="tree-h"
+        state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
+        title={t("swOkrOps.okrAlignmentTree")}
         lede={t("swOkrOps.okrTreeLede")}
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
       {p.cycleId !== undefined && <CycleBar current={p.cycleId}

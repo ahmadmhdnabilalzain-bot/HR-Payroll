@@ -27,6 +27,8 @@ function List() {
   const { t } = useLocale();
   return (
     <Page id="trees" title={t("swDesk.treesTitle")}
+      state={{ word: t("swW2F.treesQuestionsN",
+        { count: String(TREES.length) }) }}
       lede={t("swDesk.treesLede")}>
       <ul className={s.list} aria-label={t("swDesk.treesQuestions")}>
         {TREES.map((t) => (
@@ -53,6 +55,8 @@ function Run(p: { id: string }) {
   const done = trail(tree, picks);
   return (
     <Page id="trees-run" title={tree.title} lede={tree.lede}
+      state={{ word: step.kind === "ask" ? t("swW2F.treesAsking")
+        : t("swW2F.treesAnswered") }}
       back={{ label: t("swDesk.treesTitle"),
         href: hrefOf("desk", "trees") }}>
       {done.length > 0 && (

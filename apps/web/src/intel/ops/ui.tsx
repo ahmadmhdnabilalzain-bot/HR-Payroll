@@ -7,7 +7,7 @@ import { nextTaskId } from "../../demo/tasks-state";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { PageHead, type HeaderState } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import type { ClashWarning } from "./clash";
 import { ctxOf, type Ctx } from "./source";
@@ -94,13 +94,14 @@ export function useAct(): Act {
 }
 
 export function Page(p: { id: string; title: string; lede: string;
+  state?: HeaderState | undefined;
   back?: { label: string; href: string };
   actions?: ReactNode; children: ReactNode }) {
   const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby={p.id}>
       <PageHead id={p.id} title={p.title} lede={p.lede}
-        back={p.back ?? { label: t("swIntelOps.insightTitle"),
+        state={p.state} back={p.back ?? { label: t("swIntelOps.insightTitle"),
           href: hrefOf("intel") }} actions={p.actions} />
       {p.children}
     </section>

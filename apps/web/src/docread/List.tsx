@@ -3,7 +3,10 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { MONEY_MASK } from "../ui/mask";
+import { Empty, PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
+import { useUi } from "../time/uiWords";
 import { canOpen, canSignOff, targetsFor } from "./access";
 import { CLASS_WORD, TARGET_WORD } from "./checks";
 import type { Draft, Reading } from "./docread-state";
@@ -38,10 +41,11 @@ function summary(d: Draft, canSee: boolean): string {
 
 /** `#/docread`: the readings and the drafts waiting for a person. */
 export function List(p: { bundle?: string }) {
-  const { t } = useLocale();
   const dr = useDocread();
+  const { t } = useLocale();
   const { state, data, me, seat, canSee, dispatch } = dr;
   const toast = useToast();
+  const ui = useUi();
   const allowed = targetsFor(seat);
   const [target, setTarget] = useState<Target>(allowed[0] ?? "payable");
   const readings = state.readings.filter((r) => r.status !== "removed" &&
@@ -72,9 +76,11 @@ export function List(p: { bundle?: string }) {
       });
   };
   return (
-    <div className={s.wrap}>
-      <h1 className={s.h1}>{t("swRecon.listTitle")}</h1>
-      <p className={s.muted}>{t("swRecon.listLede")}</p>
+    <div className={tpl.page}>
+      <PageHead title={t("swRecon.listTitle")}
+        lede={t("swRecon.listLede")}
+        state={drafts.length === 0 ? { word: ui("st.noDrafts") }
+          : { word: ui("st.drafts", { n: drafts.length }) }} />
       {allowed.length > 0 && (
         <>
           <div className={s.fieldRow}>
@@ -98,8 +104,9 @@ export function List(p: { bundle?: string }) {
         </>)}
       <h2 className={s.h2}>{t("swRecon.listDrafts",
         { n: drafts.length })}</h2>
-      {drafts.length === 0 && <p className={s.muted}>
-        {t("swRecon.listNoDrafts")}</p>}
+      {drafts.length === 0 && <Empty compact
+        title={t("swW2D.listNoDraftsTitle")}
+        why={t("swW2D.listNoDraftsWhy")} />}
       <ul className={s.rows}>
         {drafts.map((d) => {
           const mine = d.by === me;
@@ -150,7 +157,7 @@ export function List(p: { bundle?: string }) {
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => dispatch({ type: "docread-unprepare",
                       draftId: d.id })}>
-                      {t("swRecon.listTakeBack")}</button>)}
+                    {t("swRecon.listTakeBack")}</button>)}
                 {(d.state === "signed-off" || d.state === "declined") &&
                   d.decidedBy === me && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}

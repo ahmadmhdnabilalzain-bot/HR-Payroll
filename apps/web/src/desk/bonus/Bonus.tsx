@@ -12,6 +12,7 @@ import { addDaysIso, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { BONUS_POOL } from "../data";
 import { Basis, Msg, Page, Pill, Strip, useDo } from "../ui";
+import { Empty } from "../../ui/templates";
 import s from "../desk.module.css";
 import { basicOfCompany } from "./basic";
 import { branchDoc } from "./doc";
@@ -39,8 +40,13 @@ export function Bonus(p: { rest: string[] }) {
   const all = branchesOf(c, state, basicOfCompany);
   const [id] = p.rest;
   const shown = id === undefined ? all : all.filter((x) => x.ref === id);
+  const waiting = all.filter((x) => x.state === "sent").length;
   return (
     <Page id="bonus" title={t("swDesk.bonusTitle")}
+      state={waiting > 0 ? { word: t("swW2F.bonusWaitingN",
+        { count: String(waiting) }), tone: "warning" }
+        : { word: all.length === 0 ? t("swW2F.bonusNoDrafts")
+          : t("swW2F.bonusNothingWaiting") }}
       lede={t("swDesk.bonusLede")}
       {...(id === undefined ? {} : { back: { label: t("swDesk.bonusTitle"),
         href: hrefOf("desk", "bonus") } })}>
@@ -52,9 +58,8 @@ export function Bonus(p: { rest: string[] }) {
         all.filter((x) => x.state === "signed").length]]} />
       {id === undefined && <Form />}
       {id === undefined && <Compare list={[base, ...all]} />}
-      {shown.length === 0 ? (
-        <p className={s.muted}>{t("swDesk.bonusEmpty")}</p>
-      ) : (
+      {shown.length === 0 ? <Empty compact title={t("swW2F.bonusEmptyTitle")}
+        why={t("swW2F.bonusEmptyWhy")} /> : (
         <ul className={s.list} aria-label={t("swDesk.bonusStatDrafts")}>
           {shown.map((x) => <Card key={x.ref} x={x} whole={id !== undefined}
             />)}

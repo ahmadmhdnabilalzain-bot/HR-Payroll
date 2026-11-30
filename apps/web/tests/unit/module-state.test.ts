@@ -15,6 +15,7 @@ const REVIEWED: Record<string, string> = {
   "src/demo/live-explain-load.ts": "loader cache",
   "src/pay/load.ts": "loader cache",
   "src/pay/more/load.ts": "loader cache",
+  "src/pay/elements/load.ts": "loader cache",
   "src/pay/sandbox/load.ts": "loader cache",
   "src/pay/variable/load.ts": "loader cache",
   "src/payfx/load.ts": "loader cache",
@@ -32,6 +33,9 @@ const REVIEWED: Record<string, string> = {
   "src/setup/rules/data.ts": "built once from the rule packs",
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/desk/pages.ts": "list of pages, built once",
+  "src/budgets/missing.ts": "the report page's list of lines over the " +
+    "threshold, tied to the budgets and rule it came from; reasons are " +
+    "read fresh from the state",
   "src/desk/bonus/basic.ts": "basic pay from the demo company, read only",
   "src/kernel/registry.ts": "the module registry, built once",
   "src/kernel/ui.ts": "the module screens, built once",
@@ -47,7 +51,10 @@ const REVIEWED: Record<string, string> = {
   // Display only: motion, scroll, focus and one-shot hints.
   "src/ui/Rolling.tsx": "motion counter",
   "src/ui/routeMotion.ts": "motion counter",
+  "src/ui/maskWidth.ts": "a figure's last shown width, for its mask",
+  "src/shell/openedBy.ts": "whether the last press was a key",
   "src/ui/templates/listMotion.ts": "motion hand-over between pages",
+  "src/home/today/listExplainLoad.ts": "loader cache",
   "src/home/Approvals.tsx": "a flash timer",
   "src/nav/indexStore.ts": "which index sheet is open, one at a time",
   "src/shell/tabs/dirty.ts": "the unsaved-entry flag and its listeners",

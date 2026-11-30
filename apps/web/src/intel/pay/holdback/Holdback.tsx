@@ -43,6 +43,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-hb">
       <PageHead id="ip-hb" title={t("swIntelPay.pageHoldback")}
+        state={rule === null ? { word: t("swIntelPay.holdRuleOffShort") }
+          : tot.ready > 0n ? { word: t("swIntelPay.holdReady"),
+            tone: "warning" } : { word: t("swW2E.holdRuleOn") }}
         lede={t("swIntelPay.holdLede")}
         actions={<DownloadDoc filename="commission-hold-back"
           doc={() => holdDoc(t, views, hold.names, rule?.bps ?? 0)} />} />
@@ -98,20 +101,19 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{p.name}</h2>
         <span className={s.row}>
-          <Chip>{t("swIntelPay.holdCommissionToPay")} <Money value={v.payable}
-            size="sm" /></Chip>
+          <Chip>{t("swIntelPay.holdCommissionToPay")} <Money
+            value={v.payable} size="sm" /></Chip>
           <Chip>{t("swIntelPay.holdHeld")} <Money value={v.held}
             size="sm" /></Chip>
-          <Chip>{t("swIntelPay.holdPayableNow")} <Money value={v.payableNow}
-            size="sm" /></Chip>
+          <Chip>{t("swIntelPay.holdPayableNow")} <Money
+            value={v.payableNow} size="sm" /></Chip>
         </span>
       </div>
       <div className={s.tableWrap}>
         <table className={s.table}>
           <caption className="visually-hidden">
             {t("swIntelPay.holdSalesLinesOf", { name: p.name })}</caption>
-          <thead><tr>
-            <th scope="col">{t("swIntelPay.holdColClient")}</th>
+          <thead><tr><th scope="col">{t("swIntelPay.holdColClient")}</th>
             <th scope="col">{t("swIntelPay.holdColInvoice")}</th>
             <th scope="col" className={s.num}>
               {t("swIntelPay.holdColSale")}</th>

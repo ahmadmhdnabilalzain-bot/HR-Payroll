@@ -3,7 +3,7 @@ import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
-import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { useWorld } from "./actions";
 import { FINE_TEXT } from "./model";
 import { visibleCharges, visibleFines } from "./see";
@@ -29,6 +29,9 @@ export function Mine() {
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tr("swFleetIt.mnTitle")}
+        state={fines.length === 0 ? { word: tr("swW2C.fmNoFines") }
+          : { word: tr("swW2C.fmFinesN", { count: fines.length }),
+            tone: "warning" }}
         lede={car === null ? tr("swFleetIt.mnNoCar")
           : tr("swFleetIt.mnLede")} />
       {car !== null && (
@@ -43,7 +46,8 @@ export function Mine() {
         <h2 id="mine-fines" className={s.sectionTitle}>
           {tr("swFleetIt.mnFinesH")}</h2>
         {fines.length === 0 ? (
-          <p className={s.muted}>{tr("swFleetIt.mnNoFines")}</p>) : (
+          <Empty compact title={tr("swW2C.fmEmptyT")}
+            why={tr("swW2C.fmEmptyWhy")} />) : (
           <ul className={s.mine}>
             {fines.map((f) => (
               <li key={f.id} className={s.mineRow}>

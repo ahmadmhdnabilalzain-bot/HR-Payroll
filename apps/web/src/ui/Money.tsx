@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { formatMoney, moneyParts } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { amountsHidden } from "./mask";
+import { useMaskWidth } from "./maskWidth";
 import { RollFace } from "./Rolling";
 import s from "./Money.module.css";
 import { safeAnimate } from "./safeAnimate";
@@ -24,7 +25,9 @@ const HIDE_MS = 180;
  * value politely, the final value only). A changed figure rolls only
  * the digits that changed (ui/Rolling, ui/roll.ts); it never counts
  * up and never reads as an amount in between. While amounts are
- * hidden the mask is drawn and no digit is ever animated.
+ * hidden the mask is drawn and no digit is ever animated; the mask
+ * keeps the width the figure last had (ui/maskWidth.ts), so nothing
+ * on its line moves.
  */
 export function Money(p: { value: Fils; size?: Size; tween?: boolean;
   /** A change: "+" on a rise (a fall always reads "−AED"). */
@@ -36,6 +39,7 @@ export function Money(p: { value: Fils; size?: Size; tween?: boolean;
   const hidden = amountsHidden(state);
   const box = useRef<HTMLSpanElement>(null);
   const was = useRef(hidden);
+  const keep = useMaskWidth(box, hidden);
   // Hide amounts as one gesture: whichever face arrives (the dots, or
   // the digits coming back) comes in out of a blur over 180 ms. The
   // real digits are gone from the first frame of hiding: they are
@@ -51,7 +55,7 @@ export function Money(p: { value: Fils; size?: Size; tween?: boolean;
   if (hidden) {
     return (
       <span className={`${s.money} ${s[size]} ${s.masked}`} dir="ltr"
-        ref={box}>
+        ref={box} style={keep}>
         <span className="visually-hidden">{t("shell.amountsHidden")}</span>
         <span className={s.cur} aria-hidden="true">AED</span>
         <span aria-hidden="true">{MASK}</span>

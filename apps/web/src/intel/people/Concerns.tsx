@@ -4,7 +4,7 @@ import { createT, type MessageKey } from "../../i18n/t";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canSeeCase, speakerOf } from "./access";
 import { concernDoc } from "./docs";
 import { css as s, dayText, ihref, Mark, NotAvailable, Notice, Strip }
@@ -57,19 +57,23 @@ export function ConcernsPage(p: { id?: string | undefined }) {
   if (speakerOf(i.viewer, grant) === null && mine.length === 0) {
     return <NotAvailable />;
   }
+  const nNew = mine.filter((c) => c.status === "new").length;
+  const nOpen = mine.filter((c) => c.status === "open").length;
   const where = t("swIntelPeople.concernsWhereBody").split("{link}");
   return (
     <section className={s.page} aria-labelledby="cn-h">
       <PageHead id="cn-h" title={t("swIntelPeople.concernsTitle")}
+        state={nNew > 0 ? { word: t("swW2A.concernsStateNew", { n: nNew }),
+          tone: "warning" }
+          : nOpen > 0 ? { word: t("swW2A.concernsStateOpen", { n: nOpen }) }
+            : { word: t("swW2A.concernsStateAllClosed"), tone: "success" }}
         lede={t("swIntelPeople.concernsLede")}
         back={{ label: t("swIntelPeople.concernsBackPeople"),
           href: "#/s/people" }} />
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
       <Strip items={[[t("swIntelPeople.concernsStatCases"), mine.length],
-        [t("swIntelPeople.concernsStatusNew"),
-          mine.filter((c) => c.status === "new").length],
-        [t("swIntelPeople.concernsStatusOpen"),
-          mine.filter((c) => c.status === "open").length],
+        [t("swIntelPeople.concernsStatusNew"), nNew],
+        [t("swIntelPeople.concernsStatusOpen"), nOpen],
         [t("swIntelPeople.concernsStatusClosed"),
           mine.filter((c) => c.status === "closed").length]]} />
       <div className={s.tableWrap}>
@@ -99,8 +103,9 @@ export function ConcernsPage(p: { id?: string | undefined }) {
           </tbody>
         </table>
       </div>
-      {mine.length === 0 && <p className={s.muted}>
-        {t("swIntelPeople.concernsNone")}</p>}
+      {mine.length === 0 && <Empty compact
+        title={t("swW2A.concernsEmptyTitle")}
+        why={t("swW2A.concernsEmptyWhy")} />}
       <Notice title={t("swIntelPeople.concernsWhereTitle")}>
         {where[0]}<a className={s.link} href={ihref("report")}>
         {t("swIntelPeople.concernsWhereLink")}</a>{where[1]}</Notice>
@@ -125,8 +130,8 @@ function CasePage(p: { i: Intel; c: Case }) {
   };
   return (
     <section className={s.page} aria-labelledby="cs-h">
-      <PageHead id="cs-h"
-        title={t("swIntelPeople.concernsCaseTitle", { id: c.id })}
+      <PageHead id="cs-h" title={t("swIntelPeople.concernsCaseTitle",
+          { id: c.id })}
         lede={t("swIntelPeople.concernsCaseLede", {
           category: catWord(c.category), date: dayText(c.createdOn),
           level: t(LEVEL[c.level]).toLowerCase() })}
@@ -152,7 +157,8 @@ function CasePage(p: { i: Intel; c: Case }) {
             text.trim(), as, i.today));
           setText("");
         }}>
-          <label className={s.field}>{t("swIntelPeople.concernsYourReply")}
+          <label className={s.field}>
+            {t("swIntelPeople.concernsYourReply")}
             <textarea className={`${s.input} ${s.area}`} value={text}
               onChange={(e) => setText(e.target.value)} /></label>
           <div className={s.row}>

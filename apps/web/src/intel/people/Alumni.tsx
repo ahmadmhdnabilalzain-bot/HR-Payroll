@@ -1,7 +1,7 @@
 import { useLocale } from "../../i18n/LocaleProvider";
 import { boomerangs, isListed, type OpenRole } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canAlumni } from "./access";
 import { css as s, dayText, NotAvailable, Notice, Strip } from "./parts";
 import { useIntel } from "./useIntel";
@@ -29,6 +29,10 @@ export function AlumniPage() {
   return (
     <section className={s.page} aria-labelledby="al-h">
       <PageHead id="al-h" title={t("swIntelPeople.alumniTitle")}
+        state={hits.length > 0
+          ? { word: t("swW2A.alumniStateMatches", { count: hits.length }),
+            tone: "warning" }
+          : { word: t("swW2A.alumniStateListed", { n: listed.length }) }}
         lede={t("swIntelPeople.alumniLede")}
         back={{ label: t("swIntelPeople.alumniBackHiring"),
           href: "#/people/moves/vacancies" }} />
@@ -38,8 +42,9 @@ export function AlumniPage() {
         [t("swIntelPeople.alumniStatMatches"), hits.length]]} />
       <div className={s.section}>
         <h2 className={s.h2}>{t("swIntelPeople.alumniMatchesHead")}</h2>
-        {hits.length === 0 ? <p className={s.muted}>
-          {t("swIntelPeople.alumniMatchesNone")}</p> : (
+        {hits.length === 0 ? <Empty compact
+          title={t("swW2A.alumniEmptyTitle")}
+          why={t("swW2A.alumniEmptyWhy")} /> : (
           <ul className={s.list}>
             {hits.map((h) => (
               <li key={`${h.alumnusId}-${h.roleId}`} className={s.item}>

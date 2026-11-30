@@ -38,9 +38,15 @@ export function Catalogue() {
       `${t.name} ${t.summary}`.toLowerCase().includes(want)));
   const mine = askRows(state).filter((a) => a.employeeId === me);
   const it = new Map(itRows(data, state).map((r) => [r.id, r]));
+  const open = mine.filter((a) => a.progress.state === "waiting" ||
+    a.progress.state === "returned").length;
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tr("swMisc.asksRequestSomething")}
+        state={open > 0 ? { word: tr("swW2F.asksOpenN",
+          { count: String(open) }), tone: "warning" }
+          : { word: mine.length === 0 ? tr("swW2F.asksNoneSent")
+            : tr("swW2F.asksAllSettled") }}
         lede={tr("swMisc.asksLede")} />
       <input type="search" className={s.search} value={q}
         aria-label={tr("swMisc.asksSearch")}

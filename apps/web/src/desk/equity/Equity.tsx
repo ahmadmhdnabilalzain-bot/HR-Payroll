@@ -38,6 +38,8 @@ export function Equity(p: { rest: string[] }) {
   const shown = id === undefined ? all : all.filter((x) => x.plan.id === id);
   return (
     <Page id="equity" title={t("swDesk.equityTitle")}
+      state={{ word: all.length === 0 ? t("swW2F.equityNoPlans")
+        : t("swW2F.equityPlansN", { count: String(all.length) }) }}
       lede={t("swDesk.equityLede")}
       {...(id === undefined ? {} : { back: { label:
         t("swDesk.equityTitle"),

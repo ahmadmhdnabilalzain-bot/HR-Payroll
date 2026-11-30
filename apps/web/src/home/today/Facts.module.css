@@ -1,0 +1,131 @@
+/* Facts, ruled, not carded: a 2px ink rule above, hairlines between. */
+.wrap {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--rule-w) solid var(--color-text);
+  list-style: none;
+}
+
+.strip[data-n="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tile {
+  min-inline-size: 0;
+  border-inline-start: var(--hw) solid var(--color-divider-strong);
+}
+
+.tile:first-child {
+  border-inline-start: 0;
+}
+
+/* The tile is one target: its label's link stretches over it (::after)
+ * and the figure's working button sits above that. */
+.box {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.tile:first-child .box {
+  padding-inline-start: 0;
+}
+
+@media (hover: hover) {
+  .box:has(.link:hover) {
+    background: var(--tone);
+  }
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.link {
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: calc(var(--focus-w) * -1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 40px;
+}
+
+.value {
+  font-size: var(--text-3xl);
+  font-weight: 300;
+  line-height: 1.2;
+  font-feature-settings: var(--nums);
+}
+
+/* Above the stretched link, so the figure opens its own working. */
+.why {
+  position: relative;
+  z-index: 1;
+}
+
+.line {
+  flex: 0 1 96px;
+  min-inline-size: 0;
+  color: var(--color-text);
+}
+
+[dir="rtl"] .line {
+  transform: scaleX(-1);
+}
+
+.sub {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .strip,
+  .strip[data-n="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .tile:nth-child(n + 3) {
+    border-block-start: var(--hw) solid var(--color-divider-strong);
+  }
+
+  .tile:nth-child(odd) .box {
+    padding-inline-start: 0;
+  }
+}

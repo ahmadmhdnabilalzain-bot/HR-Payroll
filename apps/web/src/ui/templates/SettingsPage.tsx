@@ -3,9 +3,11 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../button.module.css";
 import { Icon } from "../Icon";
 import { LinkItem } from "../RowLink";
+import { Empty } from "./Empty";
 import { PageFoot } from "./PageFoot";
 import { maskNode, useMaskText } from "../mask";
 import { PageHead } from "./PageHead";
+import type { HeaderState } from "./StateWord";
 import { Sheet } from "./Sheet";
 import { StatusPill, type StatusTone } from "./StatusPill";
 import s from "./templates.module.css";
@@ -48,6 +50,8 @@ export interface ChangeLogEntry {
 export function SettingsPage(p: {
   title: string;
   lede?: string;
+  /** The head's state word; left out, "Saved". */
+  state?: HeaderState;
   groups: SettingsGroup[];
   /** Left out: no "Changes" block (an index of areas, not settings). */
   log?: ChangeLogEntry[];
@@ -60,7 +64,8 @@ export function SettingsPage(p: {
   const [error, setError] = useState<string | null>(null);
   return (
     <div className={s.page}>
-      <PageHead title={p.title} lede={p.lede} />
+      <PageHead title={p.title} lede={p.lede}
+        state={p.state ?? { word: t("tpl.stateSaved") }} />
       {p.groups.map((g) => (
         <section key={g.title} className={s.block}
           aria-label={g.title}>
@@ -113,7 +118,7 @@ export function SettingsPage(p: {
       {p.log !== undefined && (
       <section className={s.block} aria-label={t("tpl.changes")}>
         <h2 className={s.blockTitle}>{t("tpl.changes")}</h2>
-        {p.log.length === 0 ? <p className={s.empty}>{t("tpl.noChanges")}</p>
+        {p.log.length === 0 ? <Empty compact title={t("tpl.noChanges")} />
           : (
             <ul className={s.grouped}>
               {p.log.map((x, i) => (

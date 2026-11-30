@@ -33,6 +33,9 @@ export function AsOf(_p: { rest: string[] }) {
   const day = (iso: string): string => formatDate(iso, "en");
   return (
     <Page id="asof" title={t("swDesk.asofTitle")}
+      state={{ word: x.direction === "today" ? t("swW2F.asofWordToday")
+        : x.direction === "past" ? t("swW2F.asofWordPast")
+          : t("swW2F.asofWordFuture") }}
       lede={t("swDesk.asofLede")}
       actions={<DownloadDoc filename={`company-on-${x.date}`}
         doc={() => snapshotDoc(x, c.asOf)} />}>

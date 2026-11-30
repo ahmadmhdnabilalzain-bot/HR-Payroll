@@ -46,6 +46,8 @@ export function BinderPage(p: { person?: string | undefined }) {
     : openCase(state, p.person, v.me);
   return (
     <GovPage id="binder-h" title={t("swIntelGov.binderTitle")}
+      state={mine === null ? { word: t("swW2B.binderClosed") }
+        : { word: t("swW2B.binderCaseOpen") }}
       lede={t("swIntelGov.binderLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       {p.person === undefined || mine === null

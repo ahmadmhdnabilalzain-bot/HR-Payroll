@@ -36,7 +36,9 @@ export function Dashboard() {
   });
   return (
     <section className={s.page} aria-labelledby="dash-h">
-      <PageHead id="dash-h" title={t("swOkrOps.okrDashTitle")}
+      <PageHead id="dash-h"
+        state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
+        title={t("swOkrOps.okrDashTitle")}
         lede={t("swOkrOps.okrDashLede", { day: shortDay(view.asOf) })} />
       <Strip items={[[t("swOkrOps.okrCompanyObjectives"), company.length],
         [t("swOkrOps.okrDashKrsOpen"), open.length],

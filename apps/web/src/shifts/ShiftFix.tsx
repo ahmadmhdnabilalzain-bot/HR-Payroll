@@ -3,6 +3,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { useShiftsAct } from "./act";
+import { ChangeCard } from "./ChangeUi";
 import { buildView, scopeOf } from "./model";
 import { OpenCard, SwapCard } from "./OpenShifts";
 import { doer, editOps, Ids, rosterAudit } from "./ops";
@@ -34,6 +35,9 @@ export function ShiftFix(p: { item: "shift-gap" | "shift-warning" |
       : <ul className={s.list}><OpenCard o={o} scope={scope} /></ul>;
   }
   if (p.item === "shift-swap") {
+    const ch = v.changes.find((x) => x.id === p.id);
+    if (ch !== undefined) return <ul className={s.list}>
+      <ChangeCard c={ch} scope={scope} /></ul>;
     const w = v.swaps.find((x) => x.id === p.id);
     return w === undefined ? null
       : <ul className={s.list}><SwapCard w={w} scope={scope} /></ul>;

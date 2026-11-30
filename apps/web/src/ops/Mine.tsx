@@ -127,6 +127,11 @@ export function MySchedule() {
   return (
     <div className={tpl.page}>
       <PageHead title={tr("swOkrOps.opsMineSchedule")}
+        state={row === undefined || weeks[0] === undefined
+          ? { word: tr("swW2C.opsNoSchedule") }
+          : weekPublished(weeks[0], state)
+            ? { word: tr("swOkrOps.opsPublished"), tone: "success" }
+            : { word: tr("swOkrOps.opsDraft") }}
         lede={tr("swOkrOps.opsMineLede", { name: who.name(who.me) })} />
       {row === undefined ? <p className={s.muted}>
         {tr("swOkrOps.opsMineNoSchedule")}</p> : weeks.map((w) => (
@@ -161,7 +166,7 @@ export function MySchedule() {
                 // A day that cannot be swapped opens My calendar.
                 return can ? (
                   <li key={c.date} data-today={c.date === t.asOf}>
-                    <button type="button"
+                    <button type="button" data-row="day"
                       className={`${s.item} ${s.itemBtn}`}
                       aria-label={tr("swOkrOps.opsMineAskAria", {
                         day: dayText(c.date, who.lang),

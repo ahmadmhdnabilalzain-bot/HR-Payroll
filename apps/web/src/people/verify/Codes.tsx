@@ -55,7 +55,7 @@ export function Codes() {
           l.display.kind, nameOf(l.employeeId), l.code,
           whenOf(l.issuedOn.iso, lang), l.display.status]) } }] })}
       actions={(
-        <a className={`${b.btn} ${b.primary}`}
+        <a className={`${b.btn} ${b.secondary}`}
           href={hrefOf("people", "verify", "check")}>{V.checkOpen}</a>
       )} />
   );

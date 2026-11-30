@@ -14,7 +14,7 @@ import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
@@ -48,9 +48,20 @@ function Body() {
     settings.perDiemDayCount));
   const act = canAct(viewer) && (viewer.role === "hr" ||
     viewer.role === "gm");
+  const isDone = (id: string): boolean =>
+    settled.some((e) => e.requestId === id);
+  const needRate = rows.filter((r) => r.blocked !== null &&
+    !isDone(r.request.id)).length;
+  const toSettle = rows.filter((r) => !isDone(r.request.id)).length;
   return (
     <section className={s.page} aria-labelledby="ip-tr">
       <PageHead id="ip-tr" title={t("swIntelPay.pageTravel")}
+        state={needRate > 0
+          ? { word: t("swW2E.trNeedRate", { n: String(needRate) }),
+            tone: "warning" }
+          : toSettle > 0 ? { word: t("swW2E.trToSettle",
+            { n: String(toSettle) }) }
+            : { word: t("swW2E.trAllSettled"), tone: "success" }}
         lede={t("swIntelPay.travelLede")}
         actions={<DownloadDoc filename="business-travel"
           doc={() => travelDoc(t, rows, ip.name)} />} />
@@ -71,7 +82,10 @@ function Body() {
                 purpose: r.request.purpose, from: day(r.request.from),
                 to: day(r.request.to), on: day(r.request.approvedOn),
                 by: ip.name(r.request.approvedBy) })}</p>
-              {r.rate === null ? <p className={s.note}>{r.blocked}</p> : (
+              {r.rate === null ? <Empty compact
+                kicker={t("swIntelPay.travelNeedsRate")}
+                title={t("swW2E.trNoRate")} why={r.blocked ?? ""} />
+              : (
                 <p>{r.days} {t("swIntelPay.travelDaysAt")} <Money
                   value={r.rate.perDay} size="sm" /> {t(
                   "swIntelPay.travelADayEq")} <strong><Money

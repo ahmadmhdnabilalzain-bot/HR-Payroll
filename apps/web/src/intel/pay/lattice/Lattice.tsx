@@ -9,7 +9,7 @@ import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { Basis, Chip, Guard, Section, useDay } from "../parts";
 import { useIp } from "../store";
 import s from "../ip.module.css";
@@ -41,6 +41,8 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-lat">
       <PageHead id="ip-lat" title={t("swIntelPay.pageLattice")}
+        state={l === null ? { word: t("swW2E.latNobody") }
+          : { word: t("swW2E.latStateNow", { code: l.current.code }) }}
         lede={t(office ? "swIntelPay.latLedeOffice" : manager
           ? "swIntelPay.latLedeManager" : "swIntelPay.latLedeSelf")}
         actions={l === null ? null : <DownloadDoc filename="career-lattice"
@@ -56,7 +58,8 @@ function Body() {
             </option>)}
           </select>
         </div>) : null}
-      {l === null ? <p className={s.muted}>{t("swIntelPay.latNoOne")}</p>
+      {l === null ? <Empty compact title={t("swW2E.latEmptyTitle")}
+        why={t("swW2E.latEmptyWhy")} />
         : <View l={l} money={money} />}
       {money ? null : <p className={s.note}>{LATTICE_NO_PAY}</p>}
       <Basis>{t("swIntelPay.latBasis")}</Basis>

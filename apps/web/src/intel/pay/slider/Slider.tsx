@@ -62,6 +62,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-sl">
       <PageHead id="ip-sl" title={t("swIntelPay.pageSlider")}
+        state={!any ? { word: t("swW2E.slNothing") }
+          : !r.feasible ? { word: t("swW2E.slOver"), tone: "warning" }
+            : { word: t("swW2E.slDraft") }}
         lede={t("swIntelPay.slLede")} />
       {own ? null : (
         <div className={s.field}>

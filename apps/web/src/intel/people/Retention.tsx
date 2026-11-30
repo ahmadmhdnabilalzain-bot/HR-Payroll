@@ -2,7 +2,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { RETENTION_RULES_VERSION, retentionIndicators, type Indicator,
   type RetentionInput } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canRetention } from "./access";
 import { css as s, dayText, Mark, NotAvailable, Notice } from "./parts";
 import { retentionInputs } from "./source";
@@ -47,6 +47,10 @@ export function RetentionPage() {
     <section className={s.page} aria-labelledby="rt-h">
       <PageHead id="rt-h" title={hr ? t("swIntelPeople.retentionTitleHr")
           : t("swIntelPeople.retentionTitleTeam")}
+        state={rows.length === 0 ? { word: t("swW2A.retentionNothing"),
+          tone: "success" }
+          : { word: t("swW2A.retentionStateLook", { n: rows.length }),
+            tone: "warning" }}
         lede={t("swIntelPeople.retentionLede")}
         back={{ label: t("swIntelPeople.pulseBackHome"), href: "#/home" }} />
       <Notice strong title={t("swIntelPeople.retentionHowTitle")}>
@@ -55,8 +59,8 @@ export function RetentionPage() {
         { version: RETENTION_RULES_VERSION })} {hr
         ? t("swIntelPeople.retentionSeeAll")
         : t("swIntelPeople.retentionSeeDirect")}</p>
-      {rows.length === 0 ? <p className={s.muted}>
-        {t("swIntelPeople.retentionNone")}</p> : (
+      {rows.length === 0 ? <Empty compact
+        title={t("swW2A.retentionNothing")} /> : (
         <ul className={s.list}>
           {rows.map((r) => <Person key={r.input.employeeId} i={i} r={r}
             hr={hr} />)}

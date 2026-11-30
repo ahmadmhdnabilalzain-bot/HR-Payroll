@@ -4,6 +4,7 @@ import { loadTimeSource } from "../../demo/data/time-load";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate, formatDayMonth } from "../../i18n/format";
+import { WeekMeetings } from "../../meetings/WeekMeetings";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { RowChevron, RowLink } from "../../ui/RowLink";
@@ -47,6 +48,7 @@ function Sent(p: { keyed: string }) {
     <Page id="week-sent" title={t("swDesk.weekSentTitle", {
       name: c.name(k.employeeId),
       date: formatDate(k.monday, "en") })}
+    state={{ word: t("swW2F.weekSent") }}
     lede={t("swDesk.weekSentLede", { date: formatDate(sent.on, "en") })}
     back={{ label: t("swDesk.weekMine"), href: hrefOf("desk", "week") }}>
       <Strip items={[[t("swDesk.weekStatClocked"), hm(w.minutes)],
@@ -78,6 +80,9 @@ function Mine() {
   const day = (iso: string): string => formatDayMonth(iso, "en");
   return (
     <Page id="week" title={t("swDesk.weekMine")}
+      state={w.open > 0 ? { word: t("swW2F.weekOpenN",
+        { count: String(w.open) }), tone: "warning" }
+        : { word: t("swW2F.weekNothingOpen") }}
       lede={t("swDesk.weekLede")}
       actions={<DownloadDoc filename={`my-week-${monday}`}
         doc={() => weekDoc(w, c.name(me), c.asOf)} />}>
@@ -97,6 +102,7 @@ function Mine() {
         [t("swDesk.weekStatOpen"), w.open]]} />
       <p role="status" className={s.meta}>{summaryWords(w)}</p>
       <DaysTable w={w} />
+      <WeekMeetings monday={monday} me={me} />
       <div className={s.actions}>
         {sent === null && approver !== null && !c.viewer.readOnly && (
           <button type="button" className={`${b.btn} ${b.primary}`}

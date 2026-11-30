@@ -20,8 +20,10 @@ import { dur, easeOut, reduced, useEntrance, useReveal, veil }
 import { shareReport, sheetShare } from "./reportPdf";
 import b from "../button.module.css";
 import { useToast } from "../Toast";
+import { Empty } from "./Empty";
 import { PageFoot } from "./PageFoot";
 import { PageHead, type Crumb } from "./PageHead";
+import type { HeaderState } from "./StateWord";
 import "./motion.module.css";
 import s from "./templates.module.css";
 import { safeAnimate } from "../safeAnimate";
@@ -101,7 +103,11 @@ export function ReportPage(p: {
   csvName: string;
   /** A line under the period (a month stepper). */
   meta?: ReactNode;
+  /** The head's state word; left out, "Ready". */
+  state?: HeaderState;
   crumbs?: Crumb[];
+  /** When there are no rows: the designed empty state, not the table. */
+  empty?: { title: string; why?: string };
   /** Under the table, before the sources line (a count, a scope). */
   foot?: string;
   id?: string;
@@ -185,7 +191,8 @@ export function ReportPage(p: {
     <article className={`${s.page} ${s.report}`} ref={page}
       aria-labelledby={p.id ?? "report-title"} data-record-head="">
       <PageHead id={p.id ?? "report-title"} title={p.title}
-        lede={p.period} meta={p.meta} crumbs={p.crumbs} actions={(
+        lede={p.period} meta={p.meta} crumbs={p.crumbs}
+        state={p.state ?? { word: t("tpl.stateReady") }} actions={(
           <>{p.actions}
             <span className={s.reportActs}>
               <DownloadPdf doc={pdfDoc} menu={false}
@@ -220,6 +227,10 @@ export function ReportPage(p: {
         </div>
       )}
       {p.chart}
+      {p.rows.length === 0 && p.empty !== undefined ? (
+        <Empty compact title={p.empty.title}
+          {...(p.empty.why === undefined ? {} : { why: p.empty.why })} />
+      ) : (
       <div className={s.tableScroll} role="region" tabIndex={0}
         aria-label={p.title}>
       <table className={s.table}>
@@ -270,6 +281,7 @@ export function ReportPage(p: {
         )}
       </table>
       </div>
+      )}
       {note !== "" && (
         <p className={s.note}>{masked ? maskMoney(note) : note}</p>)}
       <PageFoot extra={p.foot} />

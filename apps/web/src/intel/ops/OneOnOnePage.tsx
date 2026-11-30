@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { ScheduleOneOne } from "../../meetings/ScheduleOneOne";
 import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { checkClash } from "./clash";
 import { briefFor, heldList, managerOf, mayBrief, privateNotes, sharedView }
   from "./oneone";
 import { addDaysIso, clashRulesOf, type Ctx } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, NotAvailable, Page, Pill, useAct, useOps }
   from "./ui";
 import s from "./ops.module.css";
@@ -28,6 +30,10 @@ export function OneOnOnePage(p: { id?: string }) {
   const office = c.viewer.role === "hr" || c.viewer.role === "gm";
   return (
     <Page id="intel-oo" title={t("swIntelOps.ooTitle")}
+      state={{ word: reports.length > 0
+        ? t("swW2B.ooInTeam", { n: String(reports.length) })
+        : mine !== null ? t("swIntelOps.ooWithManager")
+          : t("swW2B.ooNothingToPrepare") }}
       lede={t("swIntelOps.ooLede")}>
       {reports.length > 0 && (
         <section className={s.section} aria-labelledby="oo-team">
@@ -40,7 +46,7 @@ export function OneOnOnePage(p: { id?: string }) {
                   <div className={s.cardHead}>
                     <h3 className={s.cardTitle}>{r.name.en}</h3>
                     <span className={s.meta}>{v.date === null
-                      ? t("swIntelOps.ooNoDateShort") : v.time === null
+                      ? t("swW2B.ooDateToSet") : v.time === null
                         ? t("swIntelOps.ooNext", { date: v.date })
                         : t("swIntelOps.ooNextAt",
                           { date: v.date, time: v.time })}</span>
@@ -48,6 +54,7 @@ export function OneOnOnePage(p: { id?: string }) {
                   <a className={`${b.btn} ${b.secondary}`}
                     href={hrefOf("intel", "one-on-one", r.id)}>
                     {t("swIntelOps.ooPrepare")}</a>
+                  <ScheduleOneOne personId={r.id} />
                 </li>);
             })}
           </ul>
@@ -84,13 +91,10 @@ function Held() {
 function Mine(p: { managerId: string }) {
   const c = useOps();
   const { t } = useLocale();
-  const v = sharedView(c, p.managerId, c.viewer.me);
   return (
     <section className={s.section} aria-labelledby="oo-mine">
       <h2 className={s.h2} id="oo-mine">{t("swIntelOps.ooWithManager")}</h2>
       <Shared c={c} managerId={p.managerId} employeeId={c.viewer.me} />
-      {v.date === null && (
-        <p className={s.muted}>{t("swIntelOps.ooManagerNoDate")}</p>)}
     </section>
   );
 }
@@ -109,12 +113,13 @@ function Shared(p: { c: Ctx; managerId: string; employeeId: string }) {
   };
   return (
     <div className={s.section}>
-      <p>{v.date === null ? t("swIntelOps.ooNoDate")
-        : v.time === null ? t("swIntelOps.ooNextMeeting", { date: v.date,
+      {v.date === null ? <Empty compact
+        title={t("swIntelOps.ooNoDateShort")} /> : (
+        <p>{v.time === null ? t("swIntelOps.ooNextMeeting", { date: v.date,
           manager: p.c.name(p.managerId), employee: p.c.name(p.employeeId) })
           : t("swIntelOps.ooNextMeetingAt", { date: v.date, time: v.time,
             manager: p.c.name(p.managerId),
-            employee: p.c.name(p.employeeId) })}</p>
+            employee: p.c.name(p.employeeId) })}</p>)}
       <h3 className={s.groupTitle}>{t("swIntelOps.ooAgenda")}</h3>
       <ul className={s.list} aria-label={t("swIntelOps.ooAgendaAria")}>
         {v.carried.map((q) => (

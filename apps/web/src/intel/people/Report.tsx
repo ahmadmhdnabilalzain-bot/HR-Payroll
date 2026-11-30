@@ -25,7 +25,11 @@ export function ReportPage() {
   const day = data.people.asOf;
   return (
     <OutsideFrame company={data.companyName.en}
-      sub={t("swIntelPeople.reportSub")}>
+      title={t("swIntelPeople.reportRaise")}
+      state={{ word: on ? t("swW2A.reportStateOpen")
+        : t("swIntelPeople.reportOffTitle"),
+      tone: on ? "success" : "warning" }}
+      sub={t("swW2A.reportSub")}>
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
       {!on ? <Notice strong title={t("swIntelPeople.reportOffTitle")}>
         {t("swIntelPeople.reportOffBody")}</Notice> : (
@@ -72,7 +76,7 @@ function New(p: { day: string }) {
       void whistlePort.open(cat, text.trim(), p.day).then((r) =>
         setKey(r.key));
     }}>
-      <h2 className={s.cardTitle}>{t("swIntelPeople.reportRaise")}</h2>
+      <h2 className={s.cardTitle}>{t("swW2A.reportYourConcern")}</h2>
       <div className={s.form}>
         <label className={s.field}>{t("swIntelPeople.reportAbout")}
           <select className={s.input} value={cat}
@@ -88,7 +92,7 @@ function New(p: { day: string }) {
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
             disabled={cat === "" || text.trim() === ""}>
-            {t("swIntelPeople.reportSend")}</button>
+            {t("swW2A.reportSendConcern")}</button>
         </div>
       </div>
     </form>
@@ -151,7 +155,8 @@ function Check(p: { day: string }) {
               void whistlePort.reply(key, text.trim(), p.day)
                 .then(() => { setText(""); return load(); });
             }}>
-              <label className={s.field}>{t("swIntelPeople.concernsYourReply")}
+              <label className={s.field}>
+                {t("swIntelPeople.concernsYourReply")}
                 <textarea className={`${s.input} ${s.area}`} value={text}
                   onChange={(e) => setText(e.target.value)} /></label>
               <div className={s.row}>

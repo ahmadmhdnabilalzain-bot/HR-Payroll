@@ -38,6 +38,9 @@ export function RoutingPage() {
     r.applied === null && r.confirmed === null).length;
   return (
     <GovPage id="route-h" title={t("swIntelGov.routeTitle")}
+      state={todo > 0 ? { word: t("swW2B.routeNeedPerson",
+        { n: String(todo) }), tone: "warning" }
+        : { word: t("swW2B.routeAllRouted"), tone: "success" }}
       lede={t("swIntelGov.routeLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.routeSamples"), rows.length],

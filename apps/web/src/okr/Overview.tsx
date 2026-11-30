@@ -30,7 +30,10 @@ export function Overview(p: { cycleId?: string | undefined }) {
     personal: tr("swOkrOps.okrOvPersonal") };
   return (
     <section className={s.page} aria-labelledby="okr-h">
-      <PageHead id="okr-h" title={tr("swOkrOps.okrOvTitle")} lede={lede}
+      <PageHead id="okr-h"
+        state={{ word: cycle.state === "open" ? tr("swW2C.ovOpen")
+          : tr("swW2C.ovClosed") }}
+        title={tr("swOkrOps.okrOvTitle")} lede={lede}
         actions={(
           <>
             <a className={`${b.btn} ${b.secondary}`} href={okrHref("tree")}>

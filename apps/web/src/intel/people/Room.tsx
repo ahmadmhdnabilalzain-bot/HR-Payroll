@@ -10,7 +10,7 @@ import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { Money } from "../../ui/Money";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canRoom, canRoomWrite } from "./access";
 import { roomLogDoc } from "./docs";
 import { css as s, dayText, demoMs, ihref, Mark, NotAvailable, Notice,
@@ -71,6 +71,8 @@ export function RoomPage() {
   return (
     <section className={s.page} aria-labelledby="rm-h">
       <PageHead id="rm-h" title={t("swIntelPeople.roomTitle")}
+        state={{ word: t("swW2A.roomStateLinks", { n: i.is.roomLinks.filter(
+          (l) => !l.revoked && l.expiresAt > demoMs(i.today)).length }) }}
         lede={t("swIntelPeople.roomLede")}
         back={{ label: t("swIntelPeople.esgBackReports"),
           href: "#/s/reports" }} />
@@ -87,8 +89,8 @@ export function RoomPage() {
           <DownloadDoc doc={() => roomLogDoc(rows, i.today)}
             filename="data-room-access-log" />
         </div>
-        {rows.length === 0 ? <p className={s.muted}>
-          {t("swIntelPeople.roomNoneOpened")}</p> : (
+        {rows.length === 0 ? <Empty compact
+          title={t("swW2A.roomEmptyOpened")} /> : (
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
@@ -278,8 +280,8 @@ function Links(p: { i: Intel; write: boolean }) {
             </div>
           </div>
         </form>)}
-      {i.is.roomLinks.length === 0 ? <p className={s.muted}>
-        {t("swIntelPeople.roomNoLinks")}</p> : (
+      {i.is.roomLinks.length === 0 ? <Empty compact
+        title={t("swW2A.roomEmptyLinks")} /> : (
         <ul className={s.list}>
           {i.is.roomLinks.map((l) => {
             const out = openOutcome(l, l.docIds[0] ?? "", now);

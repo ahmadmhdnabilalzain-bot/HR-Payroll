@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { PageHead, type HeaderState } from "../../ui/templates";
 import s from "./gov.module.css";
 
 export const govHref = (...rest: string[]): string =>
@@ -10,13 +10,14 @@ export const govHref = (...rest: string[]): string =>
 
 /** A page of the module: head, then children. */
 export function GovPage(p: { id: string; title: string; lede: string;
+  state?: HeaderState | undefined;
   back?: { label: string; href: string } | undefined;
   actions?: ReactNode; children: ReactNode }) {
   const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby={p.id}>
       <PageHead id={p.id} title={p.title} lede={p.lede}
-        back={p.back ?? { label: t("swIntelGov.govHome"),
+        state={p.state} back={p.back ?? { label: t("swIntelGov.govHome"),
           href: hrefOf("home") }}
         actions={p.actions} />
       {p.children}

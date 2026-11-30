@@ -13,8 +13,8 @@ import s from "./audit.module.css";
 
 /** X33: one page per month of evidence for an inspector, printable. */
 export function Inspection(p: ViewProps) {
-  const d = useAuditData();
   const { t } = useLocale();
+  const d = useAuditData();
   const key = d.months.find((m) => m.key === p.rest[1])?.key ??
     d.months.at(-1)!.key;
   const pack = d.packs[key]!;
@@ -22,6 +22,7 @@ export function Inspection(p: ViewProps) {
   return (
     <div className={s.page}>
       <PageHead title={t("swReports.ipTitle")}
+        state={{ word: live.statusText }}
         lede={t("swReports.ipLede")}
         actions={(
           <>

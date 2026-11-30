@@ -12,11 +12,11 @@ import {
 import { typedFils } from "../money";
 import { useMemo, useState } from "react";
 import { useDemo } from "../../../demo/state";
-import { useLocale } from "../../../i18n/LocaleProvider";
 import { nextTaskId } from "../../../demo/tasks-state";
+import { useLocale } from "../../../i18n/LocaleProvider";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
@@ -68,9 +68,17 @@ function Body() {
     ip.step({ kind: "dep-renewal", depId, docKind, taskId },
       "Renewal task made. Share it with the PRO from the expiring papers");
   };
+  const nBlock = own ? 0 : blockers.length;
+  const word = nBlock > 0
+    ? { word: t("swW2E.depStops", { count: nBlock }),
+      tone: "warning" as const }
+    : due.length > 0
+      ? { word: t("swW2E.depToRenew", { n: String(due.length) }) }
+      : { word: t("swW2E.depUpToDate"), tone: "success" as const };
   return (
     <section className={s.page} aria-labelledby="ip-dep">
       <PageHead id="ip-dep" title={t("swIntelPay.pageDependants")}
+        state={word}
         lede={t("swIntelPay.depLede", { days: settings.renewalLeadDays })}
         actions={bal === null ? null : <DownloadDoc filename="dependants"
           doc={() => ({ kind: "report",
@@ -104,15 +112,14 @@ function Body() {
           <ul className={s.list}>{blockers.map((b) => (
             <li key={b.sponsorId}>{b.text}</li>))}</ul>
         </div>) : null}
-      {mine.length === 0 ? <p className={s.muted}>
-        {t("swIntelPay.depNone")}</p> : (
+      {mine.length === 0 ? <Empty compact title={t("swW2E.depNoneTitle")}
+        why={t("swW2E.depNoneWhy")} /> : (
         <Section id="ip-dep-reg" title={t("swIntelPay.depRegister")}>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
                 {t("swIntelPay.depCaption")}</caption>
-              <thead><tr>
-                <th scope="col">{t("swIntelPay.depColDependant")}</th>
+              <thead><tr><th scope="col">{t("swIntelPay.depColDependant")}</th>
                 <th scope="col">{t("swIntelPay.depColVisaEnds")}</th>
                 <th scope="col">{t("swIntelPay.depColEidEnds")}</th>
                 <th scope="col">{t("swIntelPay.depColRenewal")}</th>
@@ -140,8 +147,8 @@ function Body() {
                               {done !== undefined ? <>
                                 <Chip>{t("swIntelPay.taskMade")}</Chip>
                                 {hr ? <Btn label={t("swIntelPay.undo")}
-                                  onClick={() =>
-                                  ip.undo(done.seq)} /> : null}</>
+                                  onClick={() => ip.undo(done.seq)} />
+                                  : null}</>
                                 : hr ? <Btn label={t("swIntelPay.depStartNow")}
                                   onClick={() =>
                                   start(x.id, r.docKind, `${x.name}'s ${
@@ -159,12 +166,11 @@ function Body() {
             {" "}<a href="#/people/papers/expiring">
               {t("swIntelPay.depOpenIt")}</a>.</p>
         </Section>)}
-      {bal === null ? <p className={s.muted}>
-        {t("swIntelPay.depNoTerms")}</p>
-          : <Allowances sponsor={sponsor} claims={claims}
-        own={own} />}
+      {bal === null ? <Empty compact title={t("swW2E.depNoTermsTitle")}
+        why={t("swW2E.depNoTermsWhy")} />
+        : <Allowances sponsor={sponsor} claims={claims} own={own} />}
       <Basis>{`${FAMILY_RULES_NOTE} Terms from the contract: ${
-        ALLOWANCE_TERMS.find((t) => t.sponsorId === sponsor)?.clause
+        ALLOWANCE_TERMS.find((a) => a.sponsorId === sponsor)?.clause
         ?? "none entered"}.`}</Basis>
     </section>
   );
@@ -196,9 +202,8 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
               <h3 className={s.cardTitle}>
                 {t("swIntelPay.depSchoolNamed", { name: x.name })}</h3>
               <span className={s.row}><Chip>{t("swIntelPay.depAllowed")} <Money
-                value={x.cap}
-                size="sm" /></Chip><Chip>{t("swIntelPay.depColLeft")} <Money
-                  value={x.left}
+                value={x.cap} size="sm" /></Chip><Chip>{t(
+                "swIntelPay.depColLeft")} <Money value={x.left}
                 size="sm" /></Chip></span>
             </div>
           </li>))}
@@ -206,10 +211,10 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
           <div className={s.cardHead}>
             <h3 className={s.cardTitle}>{t("swIntelPay.depAirTickets")}</h3>
             <span className={s.row}><Chip>{t("swIntelPay.depOfLeftTail", {
-              rest: b.tickets.left,
-              allowed: b.tickets.allowed })}</Chip><Chip>
-              {t("swIntelPay.depUpTo")} <Money value={b.tickets.ticketMax}
-                size="sm" /> {t("swIntelPay.depEach")}</Chip></span>
+              rest: b.tickets.left, allowed: b.tickets.allowed })}</Chip>
+            <Chip>{t("swIntelPay.depUpTo")} <Money
+              value={b.tickets.ticketMax} size="sm" /> {t(
+              "swIntelPay.depEach")}</Chip></span>
           </div>
         </li>
       </ul>

@@ -34,6 +34,9 @@ export function Vendors(p: { rest: string[] }) {
     : all.filter((x) => x.vendor.id === id);
   return (
     <Page id="vendors" title={t("swDesk.vendorsTitle")}
+      state={all.some(owing) ? { word: t("swW2F.vendorsBelowN",
+        { count: String(all.filter(owing).length) }), tone: "warning" }
+        : { word: t("swW2F.vendorsAtShare"), tone: "success" }}
       lede={t("swDesk.vendorsLede")}
       {...(id === undefined ? {} : { back: { label:
         t("swDesk.vendorsTitle"),

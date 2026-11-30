@@ -10,14 +10,19 @@ import { useToast } from "../ui/Toast";
 import type { ViewProps } from "../views";
 import { DocList, Facts, Steps, Thread } from "./Bits";
 import { caseDoc } from "./casePdf";
+import { InvoicePortal } from "./InvoicePortal";
 import {
   buildPackage,
   caseByToken,
   caseHref,
   type CaseView,
+  invoiceToken,
+  portalHash,
 } from "./model";
+import { useProWords } from "./words";
 import { QuoteForm, RequestForm } from "./PortalForms";
 import s from "./pro.module.css";
+import { TheEmployer, theEmployer } from "../tenant/say";
 
 /**
  * The PRO's page (`#/pro/<token>`): the link is the access, so it opens
@@ -27,17 +32,20 @@ import s from "./pro.module.css";
  */
 export function ProPortal(p: ViewProps) {
   const { data, state, dispatch } = useDemo();
-  const { t } = useLocale();
   const token = p.rest[0] ?? "";
-  const c = caseByToken(data, state, token);
+  const { lang } = useLocale();
+  const say = useProWords();
+  const isInv = token.endsWith("-inv");
+  const c = caseByToken(data, state, isInv ? token.slice(0, -4) : token,
+    lang);
   const seen = useRef(false);
   const id = c?.case.id;
   const isSeen = c?.seenOn !== null;
   useEffect(() => {
-    if (id === undefined || isSeen || seen.current) return;
+    if (isInv || id === undefined || isSeen || seen.current) return;
     seen.current = true;
     dispatch({ type: "pro-seen", caseId: id, on: data.expiry.asOf });
-  }, [id, isSeen, dispatch, data.expiry.asOf]);
+  }, [isInv, id, isSeen, dispatch, data.expiry.asOf]);
   const back = c !== undefined && (state.role === "hr" ||
     state.role === "gm") ? caseHref(c.case.id) : hrefOf("home");
   return (
@@ -45,34 +53,39 @@ export function ProPortal(p: ViewProps) {
       <header className={s.portalBar}>
         <span className={s.letterhead}>
           <strong>{data.companyName.en}</strong>
-          <span className={s.meta}>{t("swProMeDocs.proPortalDesk")}</span>
+          <span className={s.meta}>{say("pp.desk")}</span>
         </span>
         <a className={`${b.btn} ${b.secondary}`} href={back}>
-          {t("swProMeDocs.proPortalBack")}</a>
+          {say("pp.back", { who: theEmployer() })}</a>
       </header>
       <main className={s.portalBody}>
-        {c === undefined ? <NotOpen /> : <Case c={c} />}
+        {c === undefined ? <NotOpen />
+          : isInv ? <InvoicePortal c={c} token={token.slice(0, -4)} />
+            : <Case c={c} token={token} />}
       </main>
     </div>
   );
 }
 
 function NotOpen() {
-  const { t } = useLocale();
+  const say = useProWords();
   return (
     <section className={s.section}>
-      <h1>{t("swProMeDocs.proPortalNotOpenTitle")}</h1>
-      <p className={s.line}>{t("swProMeDocs.proPortalNotOpenBody")}</p>
-      <p className={s.meta}>{t("swProMeDocs.proPortalOnlyOne")}</p>
+      <h1>{say("pp.notOpen")}</h1>
+      <p className={s.line}>{say("pp.notOpenBody",
+        { who: theEmployer() })}</p>
+      <p className={s.meta}>{say("pp.onlyOne")}</p>
     </section>
   );
 }
 
-function Case(p: { c: CaseView }) {
+function Case(p: { c: CaseView; token: string }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
-  const { t } = useLocale();
+  const say = useProWords();
+  const lang = useLocale().lang;
   const c = p.c;
+  const m = c.money;
   if (c.row === undefined) return <NotOpen />;
   const pkg = buildPackage(data, c.row, { ref: c.case.ref,
     note: c.case.note, deadline: c.case.deadline });
@@ -82,9 +95,8 @@ function Case(p: { c: CaseView }) {
   const move = (step: "in-progress" | "returned"): void => {
     dispatch({ type: "pro-move", move: { caseId: c.case.id, step,
       by: "pro", who: c.case.pro.name, on: data.expiry.asOf } });
-    toast.show(step === "in-progress"
-      ? t("swProMeDocs.proPortalMarkedProgress")
-      : t("swProMeDocs.proPortalMarkedReturned"));
+    toast.show(step === "in-progress" ? say("pp.markedIn")
+      : say("pp.markedRet"));
   };
   const asking = c.quotes.some((q) => q.decision === null);
   const open = !c.closed;
@@ -93,76 +105,64 @@ function Case(p: { c: CaseView }) {
       <div className={s.block}>
         <span className={s.meta}>{c.case.ref} · {c.case.pro.name}</span>
         <h1>{pkg.requestType}: {pkg.holder}</h1>
-        <p className={s.line}>{t("swProMeDocs.proPortalOnlyThis")}</p>
+        <p className={s.line}>{say("p.onlyCase")}</p>
         <Steps c={c} />
       </div>
-      <section className={s.section}
-        aria-label={t("swProMeDocs.proPortalPackageAria")}>
-        <h2>{t("swProMeDocs.proPortalTheCase")}</h2>
+      <section className={s.section} aria-label={say("pp.pkg")}>
+        <h2>{say("pp.theCase")}</h2>
         <Facts items={[
-          [t("swProMeDocs.proFactPaper"),
-            `${pkg.paper.kind}, ${pkg.paper.number}`],
-          [t("swProMeDocs.proFactIssued"), day(pkg.paper.issuedOn)],
-          [t("swProMeDocs.proFactEnds"),
-            `${day(pkg.paper.expiresOn)} (${pkg.paper.when})`],
-          [t("swProMeDocs.proFactUrgency"), pkg.urgencyWord],
-          [t("swProMeDocs.proNeededBy"), day(pkg.deadline)],
-          ...(pkg.person === null
-            ? [[t("swProMeDocs.proFactCompany"), pkg.sponsor]]
-            : [[t("swProMeDocs.proFactEmployee"), pkg.person.name],
-              [t("swProMeDocs.proFactNationality"), pkg.person.nationality],
-              [t("swProMeDocs.proFactJobTitle"), pkg.person.jobTitle],
-              [t("swProMeDocs.proFactPassport"), pkg.person.passportNumber],
-              [t("swProMeDocs.proFactSponsor"), pkg.person.sponsor],
-              [t("swProMeDocs.proFactContact"), pkg.person.contact]]
-          ) as [string, string][],
+          [say("f.paper"), `${pkg.paper.kind}, ${pkg.paper.number}`],
+          [say("f.issued"), day(pkg.paper.issuedOn)],
+          [say("f.ends"), `${day(pkg.paper.expiresOn)} (${pkg.paper.when})`],
+          [say("f.urgency"), pkg.urgencyWord],
+          [say("f.needed"), day(pkg.deadline)],
+          ...(pkg.person === null ? [[say("f.company"), pkg.sponsor]]
+            : [[say("f.employee"), pkg.person.name],
+              [say("f.nation"), pkg.person.nationality],
+              [say("f.job"), pkg.person.jobTitle],
+              [say("f.passport"), pkg.person.passportNumber],
+              [say("f.sponsor"), pkg.person.sponsor],
+              [say("f.contact"), pkg.person.contact]]) as [string, string][],
           ...(c.case.note.trim() === "" ? []
-            : [[t("swProMeDocs.proFactNote"), c.case.note] as
-              [string, string]]),
+            : [[say("f.note"), c.case.note] as [string, string]]),
         ]} />
       </section>
-      <section className={s.section} aria-label={t("swProMeDocs.docDocuments")}>
-        <h2>{t("swProMeDocs.docDocuments")}</h2>
+      <section className={s.section} aria-label={say("pp.docs")}>
+        <h2>{say("pp.docs")}</h2>
         <DocList docs={pkg.docs} sent={sent} />
         <span className={s.row}>
           <DownloadPdf doc={() => caseDoc(pkg, c.case.pro.name)}
-            menu={false} label={t("swProMeDocs.proDownloadSummary")} />
+            menu={false} label={say("pp.dlPdf")} />
         </span>
       </section>
-      <section className={s.section}
-        aria-label={t("swProMeDocs.proPortalProgressAria")}>
-        <h2>{t("swProMeDocs.proPortalYourProgress")}</h2>
+      <section className={s.section} aria-label={say("pp.progress")}>
+        <h2>{say("pp.yourProg")}</h2>
         <span className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={!open || c.moves.some((m) => m.step === "in-progress")}
-            onClick={() => move("in-progress")}>
-            {t("swProMeDocs.proPortalMarkProgress")}</button>
+            onClick={() => move("in-progress")}>{say("pp.markIn")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={!open || !c.moves.some((m) => m.step ===
               "in-progress") || c.moves.some((m) => m.step === "returned")}
-            onClick={() => move("returned")}>
-            {t("swProMeDocs.proPortalMarkReturned")}</button>
+            onClick={() => move("returned")}>{say("pp.markRet")}
+          </button>
         </span>
-        <p className={s.meta}>{t("swProMeDocs.proPortalProgressHint")}</p>
+        <p className={s.meta}>{say("pp.progNote", { who: theEmployer() })}</p>
       </section>
-      <section className={s.section}
-        aria-label={t("swProMeDocs.proCommentsAria")}>
-        <h2>{t("swProMeDocs.proCommentsAria")}</h2>
+      <section className={s.section} aria-label={say("bit.comments")}>
+        <h2>{say("bit.comments")}</h2>
         <Thread c={c} as="pro" who={c.case.pro.name} readOnly={!open} />
       </section>
-      <section className={s.section}
-        aria-label={t("swProMeDocs.proPortalRequestsAria")}>
-        <h2>{t("swProMeDocs.proPortalRequestsTo")}</h2>
+      <section className={s.section} aria-label={say("pp.requests")}>
+        <h2>{say("pp.reqTo", { who: theEmployer() })}</h2>
         {c.requests.length > 0 && (
           <ul className={s.list}>
             {c.requests.map((r) => (
               <li key={r.id}>
                 <span>{data.pro.askWord[r.kind]}: {r.detail}</span>
-                <span className={s.chip}>{r.answer === null
-                  ? t("swProMeDocs.proWaiting")
-                  : r.answer.outcome === "sent"
-                    ? t("swProMeDocs.proAnswered")
-                    : t("swProMeDocs.proDeclined")}</span>
+                <span className={s.chip}>{r.answer === null ? say("pp.waiting")
+                  : r.answer.outcome === "sent" ? say("pp.answered")
+                    : say("pp.declined")}</span>
                 {r.answer !== null && (
                   <span className={s.meta}>{r.answer.note}
                     {r.answer.fileName !== null
@@ -174,25 +174,34 @@ function Case(p: { c: CaseView }) {
         )}
         {open && <RequestForm c={c} docs={pkg.docs} />}
       </section>
-      <section className={s.section}
-        aria-label={t("swProMeDocs.proPortalQuoteAria")}>
-        <h2>{t("swProMeDocs.proPortalYourQuote")}</h2>
+      <section className={s.section} aria-label={say("pp.qiLabel")}>
+        <h2>{say("pp.qiTitle")}</h2>
         {c.quotes.length === 0 && <p className={s.meta}>
-          {t("swProMeDocs.proPortalNothing")}</p>}
+          {say("pp.noneYet")}</p>}
         <ul className={s.list}>
           {c.quotes.map((q) => (
             <li key={q.id}>
-              <span>{t("swProMeDocs.proPortalQuoteLine", {
-                kind: q.kind === "quotation"
-                  ? t("swProMeDocs.proKindQuotation")
-                  : t("swProMeDocs.proKindInvoice"),
-                amount: formatMoney(q.total, "en"), file: q.fileName,
-                size: q.fileSize })}</span>
+              <span>{q.kind === "quotation" ? say("pp.quotation")
+                : say("pp.invoice")},
+                {" "}{formatMoney(q.total, "en")} · {q.fileName}
+                {" "}({q.fileSize})</span>
               <span className={s.chip}>{q.decision === null
-                ? t("swProMeDocs.proPortalWaitingFor")
-                : q.decision.outcome === "signed-off"
-                  ? t("swProMeDocs.proSignedOff")
-                  : t("swProMeDocs.proDeclined")}</span>
+                ? say("pp.waitEmp", { who: theEmployer() })
+                : q.decision.outcome === "declined" ? say("pp.declined")
+                  : q.id !== m.accepted?.id ? say("pp.signedOff")
+                    : m.finance === null ? say("p.signed")
+                      : say("p.accepted")}</span>
+              {q.id === m.accepted?.id && m.finance === null &&
+                m.hr !== null && <span className={s.meta}>
+                {say("p.waitFin")}</span>}
+              {q.id === m.accepted?.id && m.promisedBy !== null && (
+                <span className={s.meta}>{say("p.promisedBy",
+                  { day: dayText(m.promisedBy, lang) })}</span>
+              )}
+              {q.kind === "quotation" && q.days !== null && (
+                <span className={s.meta}>{say("p.promised",
+                  { n: q.days })}</span>
+              )}
               {q.decision?.outcome === "declined" &&
                 q.decision.reason !== "" && (
                 <span className={s.meta}>{q.decision.reason}</span>
@@ -200,9 +209,27 @@ function Case(p: { c: CaseView }) {
             </li>
           ))}
         </ul>
-        {open && !asking && <QuoteForm c={c} />}
-        {open && asking && <p className={s.meta}>
-          {t("swProMeDocs.proPortalLooking")}</p>}
+        {m.payment !== null && (
+          <p className={s.line}>{say("p.paid", {
+            day: dayText(m.payment.on, lang),
+            how: m.payment.method === "cheque"
+              ? say("pay.byCheque", { no: m.payment.chequeNo })
+              : say("pay.byTransfer") })}</p>
+        )}
+        {m.accepted !== null && (m.invoiceReady
+          ? <a className={`${b.btn} ${b.secondary}`}
+            href={portalHash(invoiceToken(p.token))}>
+            {say("p.invoiceLink")}</a>
+          : <p className={s.meta}>{say("p.inv.locked")}</p>)}
+        {m.declinedByFinance && (
+          <p className={s.line} role="status">{say("p.finNo", {
+            why: m.financeReason === "" ? say("p.finNoWhy")
+              : m.financeReason })}</p>
+        )}
+        {open && !asking && (m.accepted === null || m.declinedByFinance) &&
+          <QuoteForm c={c} />}
+        {open && asking && <p className={s.meta}>{say("pp.looking",
+          { who: TheEmployer() })}</p>}
       </section>
       <p className={s.note}>{data.pro.note}</p>
     </>

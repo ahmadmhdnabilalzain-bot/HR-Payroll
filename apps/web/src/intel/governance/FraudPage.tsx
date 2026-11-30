@@ -2,7 +2,7 @@ import { FRAUD_NOTE, FRAUD_TIER_WORD } from "../../demo/data/governance";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { gate, viewerOf } from "./access";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
 import { findingRows, namedIn } from "./model";
@@ -26,14 +26,18 @@ export function FraudPage() {
   const name = (id: string): string => data.employee(id).name.en;
   return (
     <GovPage id="fraud-h" title={t("swIntelGov.fraudTitle")}
+      state={open.length > 0 ? { word: t("swW2B.fraudToCheck",
+        { n: String(open.length) }), tone: "warning" }
+        : { word: t("swW2B.fraudAllSettled"), tone: "success" }}
       lede={t("swIntelGov.fraudLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.fraudNeeds"), open.length],
         [t("swIntelGov.fraudSettled"), rows.length - open.length]]} />
       <p className={s.note}>{FRAUD_NOTE}</p>
       <Block id="fraud-list" title={t("swIntelGov.fraudRanked")}>
-        {rows.length === 0 ? <p className={s.muted}>
-          {t("swIntelGov.fraudNone")}</p> : (
+        {rows.length === 0 ? <Empty compact
+          title={t("swW2B.fraudNoneTitle")}
+          why={t("swW2B.fraudNoneWhy")} /> : (
           <ul className={s.list}>
             {rows.map(({ f, done }) => (
               <li key={f.id} className={s.card}>

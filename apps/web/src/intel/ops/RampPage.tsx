@@ -1,6 +1,7 @@
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
 import { hiresOf, visibleHires, type Milestone } from "./ramp";
+import { Empty } from "../../ui/templates";
 import { Basis, Page, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -25,6 +26,9 @@ export function RampPage() {
   const rows = visibleHires(c, hiresOf(c));
   return (
     <Page id="intel-ramp" title={t("swIntelOps.rampTitle")}
+      state={{ word: rows.length === 0 ? t("swW2B.rampNoHires")
+        : t(rows.length === 1 ? "swW2B.rampHireOne" : "swW2B.rampHireMany",
+          { n: String(rows.length) }) }}
       lede={t("swIntelOps.rampLede")}>
       <ul className={s.list} aria-label={t("swIntelOps.rampAria")}>
         {rows.map((h) => (
@@ -43,7 +47,8 @@ export function RampPage() {
             </ul>
           </li>))}
         {rows.length === 0 && (
-          <li className={s.muted}>{t("swIntelOps.rampNone")}</li>)}
+          <li><Empty compact title={t("swW2B.rampNoneTitle")}
+            why={t("swW2B.rampNoneWhy")} /></li>)}
       </ul>
       <Basis>{t("swIntelOps.rampBasis")}</Basis>
     </Page>

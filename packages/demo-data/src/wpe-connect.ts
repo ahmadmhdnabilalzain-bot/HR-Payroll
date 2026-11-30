@@ -1,3 +1,4 @@
+import { DEFAULT_MESSAGING, channelOf } from "@payroll/engine";
 import { AS_OF } from "./calendar";
 import { payCalendar } from "./summaries";
 import type { DemoCompany } from "./types";
@@ -52,13 +53,22 @@ const roleCount = (c: DemoCompany, roleId: string): string =>
   plural(accessUsers(c).filter((u) => u.roleIds.includes(roleId)).length,
     "person", "people");
 
+/**
+ * The sample decision message, made by the messaging channel's own
+ * Demo channel (LEDGER 24cw), so a decision by message and a notice use
+ * one interface. The number is a fictional demo number; nothing is sent.
+ */
+function decisionText(name: string, from: string, to: string): string {
+  const r = channelOf(DEFAULT_MESSAGING).prepare({ kind: "decision-request",
+    to: "+971 50 000 0001", seq: 1, params: { name, from, to } });
+  return r.ok ? r.prepared.body.en : "No leave request is waiting.";
+}
+
 function whatsapp(c: DemoCompany): ConnectPage {
   const pending = c.leaveRequests.find((r) => r.status === "pending");
   const sample = pending === undefined ? "No leave request is waiting."
-    : `Leave: ${nameOf(c, pending.employeeId)} asks for leave from ` +
-      `${shortDateText(pending.startDate)} to ` +
-      `${shortDateText(pending.endDate)}. Reply YES to book or NO to ` +
-      "decline.";
+    : decisionText(nameOf(c, pending.employeeId),
+      shortDateText(pending.startDate), shortDateText(pending.endDate));
   const rule = (id: string, label: string, how: string): ConnectItem => {
     const r = APPROVAL_RULES.find((x) => x.id === id)!;
     return item(`wa:${id}`, label, "Off", `${r.text} ${how}`, ON_OFF);

@@ -8,6 +8,7 @@ import { useToast } from "../ui/Toast";
 import { mayPrepare, useRecon, useWho } from "./model";
 import s from "./recon.module.css";
 import { payrollBank } from "../tenant/say";
+import { FeedLink, ReconRead } from "../bankfeed/ReconRead";
 
 /**
  * "Load bank statement": a simulated import. The period's demo file
@@ -46,6 +47,7 @@ export function LoadStep(p: { period: ReconPeriod }) {
         </span>: {t("swRecon.loadFound", {
           n: formatNumber(r.statement.lines.length, lang),
           who: data.employee(r.loaded.by).name.en })}</p>
+        <FeedLink />
       </section>
     );
   }
@@ -71,7 +73,7 @@ export function LoadStep(p: { period: ReconPeriod }) {
         <p className={s.note} role="status">
           {t("swRecon.loadWrongMonth", { label: r.label })}</p>
       )}
-      {mayPrepare(state) ? (
+      {mayPrepare(state) ? (<>
         <div className={s.acts}>
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!fits} onClick={() => {
@@ -81,6 +83,7 @@ export function LoadStep(p: { period: ReconPeriod }) {
                 { type: "recon-unload", period: p.period }));
             }}>{t("swRecon.loadAndMatch")}</button>
         </div>
+        <ReconRead /></>
       ) : (
         <p className={s.note}>{t("swRecon.loadHr")}</p>
       )}

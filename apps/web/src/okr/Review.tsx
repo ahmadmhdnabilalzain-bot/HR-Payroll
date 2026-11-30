@@ -61,6 +61,8 @@ export function Review(p: { cycleId: string }) {
   return (
     <section className={s.page} aria-labelledby="rv-h">
       <PageHead id="rv-h"
+        state={{ word: cycle.state === "open" ? t("swW2C.ovOpen")
+          : t("swW2C.ovClosed") }}
         title={t("swOkrOps.okrRvTitle", { cycle: cycle.label })}
         lede={t("swOkrOps.okrRvLede")}
         back={{ label: t("swOkrOps.okrObjectives"),

@@ -1,36 +1,33 @@
 import { fils } from "@payroll/engine";
 import { Money } from "../../ui/Money";
-import { ReportPage } from "../../ui/templates";
+import { ReportPage, type Cell } from "../../ui/templates";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { useMoney } from "../fmt";
 import { usePlanningSource } from "./load";
 import s from "./planning.module.css";
 
 /** P68: seats, vacancies and leavers against the 2027 budget. */
 export function WorkforceScreen() {
+  const { t } = useLocale();
   const src = usePlanningSource();
   const w = src.workforce;
   const { state } = useDemo();
-  const { m } = useMoney();
-  const { t } = useLocale();
+
   const merit = (dept: string): bigint => state.planBatches.flatMap((x) =>
     x.items).filter((i) => i.departmentId === dept)
     .reduce((n, i) => n + (i.to - i.from) * 12n, 0n);
   const all = w.rows.reduce((n, r) => n + merit(r.departmentId), 0n);
-  const mer = (v: bigint): string => v === 0n
-    ? t("swReports.wfNoneYet") : m(fils(v));
-  const rows = w.rows.map((r) => [r.departmentText, String(r.seats),
+  const mer = (v: bigint): Cell => v === 0n ? t("swReports.wfNoneYet")
+    : { fils: fils(v) };
+  const rows: Cell[][] = w.rows.map((r) => [r.departmentText, String(r.seats),
     String(r.filled), String(r.vacant), String(r.onHold), String(r.now),
     String(r.yearEnd), r.gap === 0 ? t("swReports.shNone") : String(r.gap),
-    t("swReports.cbuEstimateSuffix", { amount: m(r.budget.total) }),
-    mer(merit(r.departmentId))]);
+    { fils: r.budget.total }, mer(merit(r.departmentId))]);
   const tot = w.totals;
   rows.push([t("swReports.wfWhole"), String(tot.seats), String(tot.filled),
     String(tot.vacant), String(tot.onHold), String(tot.now),
     String(tot.yearEnd), String(w.rows.reduce((n, r) => n + r.gap, 0)),
-    t("swReports.cbuEstimateSuffix", { amount: m(tot.budget) }),
-    mer(all)]);
+    { fils: tot.budget }, mer(all)]);
   return (
     <>
       <ReportPage title={t("swReports.wfTitle")}

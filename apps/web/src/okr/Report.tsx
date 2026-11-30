@@ -30,7 +30,8 @@ export function Report(p: { cycleId?: string | undefined }) {
   const t = tally(objs, krs);
   return (
     <section className={s.page} aria-labelledby="rep-h">
-      <PageHead id="rep-h" title={tr("swOkrOps.okrRepTitle")}
+      <PageHead id="rep-h"
+        state={{ word: cycle.label }} title={tr("swOkrOps.okrRepTitle")}
         lede={tr("swOkrOps.okrRepLede", { cycle: cycle.label })}
         back={{ label: tr("swOkrOps.okrObjectives"), href: okrHref() }}
         actions={<DownloadDoc doc={() => reportDoc(view, cycle, name)}

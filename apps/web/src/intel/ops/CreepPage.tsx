@@ -4,6 +4,7 @@ import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { creepRows, type Creep } from "./creep";
 import { addDaysIso } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -21,6 +22,10 @@ export function CreepPage() {
   const th = c.set.creep;
   return (
     <Page id="intel-creep" title={t("swIntelOps.crTitle")}
+      state={prompts.length === 0 ? { word: t("swW2B.crNoPrompts"),
+        tone: "success" }
+        : { word: t("swW2B.crToLook", { n: String(prompts.length) }),
+          tone: "warning" }}
       lede={t("swIntelOps.crLede")}>
       <Strip items={[[t("swIntelOps.crStripPrompts"), prompts.length],
         [t("swIntelOps.crStripChecked"), rows.length],
@@ -29,7 +34,8 @@ export function CreepPage() {
       <ul className={s.list} aria-label={t("swIntelOps.crTitle")}>
         {prompts.map((r) => <Row key={r.employeeId} r={r} />)}
         {prompts.length === 0 && (
-          <li className={s.muted}>{t("swIntelOps.crNone")}</li>)}
+          <li><Empty compact title={t("swW2B.crNoneTitle")}
+            why={t("swW2B.crNoneWhy")} /></li>)}
       </ul>
       {rows.length > prompts.length && (
         <section className={s.section} aria-labelledby="cr-all">

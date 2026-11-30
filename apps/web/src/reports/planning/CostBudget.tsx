@@ -1,10 +1,10 @@
 import type { Fils } from "@payroll/engine";
 import type { BudgetRow } from "./source";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { hrefOf } from "../../demo/route";
-import { useLocale } from "../../i18n/LocaleProvider";
-import type { T } from "../../i18n/t";
 import { useMoney } from "../fmt";
 import type { ViewProps } from "../../views";
 import { usePlanningSource } from "./load";
@@ -19,10 +19,10 @@ export function overUnder(d: Fils, m: (f: Fils) => string, t: T): string {
 
 /** X13: 2026 payroll against budget, by department and by month. */
 export function CostBudgetScreen(p: ViewProps) {
+  const { t } = useLocale();
   const src = usePlanningSource();
   const b = src.budget;
   const { m } = useMoney();
-  const { t } = useLocale();
   const pick = p.rest[1];
   const one: BudgetRow | undefined = b.rows.find((r) =>
     r.departmentId === pick);
@@ -43,7 +43,8 @@ export function CostBudgetScreen(p: ViewProps) {
   if (one !== undefined) {
     const rows = one.months.map((x) => [x.label,
       x.kind === "actual" ? t("swReports.cbuActual")
-        : t("swReports.cbuEstimate"), m(x.budget), m(x.amount),
+        : t("swReports.cbuEstimate"), { fils: x.budget },
+      { fils: x.amount },
       overUnder(x.difference as Fils, m, t)]);
     return (
         <ReportPage title={t("swReports.cbuTitleOne",
@@ -64,9 +65,9 @@ export function CostBudgetScreen(p: ViewProps) {
   const rows = [...b.rows, b.total].map((r) => {
     const toDate = (r.actualToDate - r.budgetToDate) as Fils;
     const end = (r.yearEnd - r.budgetYear) as Fils;
-    return [r.departmentText, m(r.budgetYear), m(r.budgetToDate),
-      m(r.actualToDate), overUnder(toDate, m, t),
-      t("swReports.cbuEstimateSuffix", { amount: m(r.yearEnd) }),
+    return [r.departmentText, { fils: r.budgetYear },
+      { fils: r.budgetToDate }, { fils: r.actualToDate },
+      overUnder(toDate, m, t), { fils: r.yearEnd },
       overUnder(end, m, t)];
   });
   return (

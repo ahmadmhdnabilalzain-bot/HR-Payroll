@@ -10,7 +10,7 @@ import { SignStamp } from "../ui/SignStamp";
 import { ExplainLink, Explainable } from "../components/explain";
 import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
-import { formatDayMonth } from "../i18n/format";
+import { formatDayMonth, formatMonthName } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
 import { NetTrend } from "./NetTrend";
@@ -20,6 +20,8 @@ import { useFirstReveal } from "../ui/firstReveal";
 import { RollDigits } from "../ui/RollDigits";
 import { CardIban } from "./CardIban";
 import { StatusAction, StatusSentence } from "./StatusLead";
+import { daysToPay, type HomeMode } from "./today/mode";
+import { Provenance } from "./today/Provenance";
 import { currentStepHref } from "./StepTracker";
 import tl from "./TextLink.module.css";
 import { usePhone } from "./usePhone";
@@ -27,31 +29,28 @@ import nt from "./NetTrend.module.css";
 import s from "./PayRunHero.module.css";
 
 /**
- * The top of Home as one statement. Left: the sentence, net pay with
- * its line (people, payday, "Why this number"), a slim bar of who is
- * ready against who is held for bank details (with the amount held
- * out of the salary file, which rolls into the file when an IBAN
- * passes), the one action, the step line and the pension caveat.
- * Right: net pay June to October and what moved it (NetTrend).
+ * The top of Home as one statement (design D). Left: the sentence,
+ * ONE figure (net pay) with its ONE action beside it, the line under
+ * it (people, pay day, "Why this number") and where the figure comes
+ * from; then a slim bar of who is ready against who is held for bank
+ * details (with the amount held out of the salary file, which rolls
+ * into the file when an IBAN passes) and the pension caveat. Right:
+ * net pay June to October and what moved it (NetTrend). In pay day
+ * mode the line also says how many days are left.
  */
-export function PayRunHero() {
+export function PayRunHero(p: { mode: HomeMode }) {
   const { lang, t } = useLocale();
   const { data } = useDemo();
   const run = useRunDetail();
   const h = data.headline();
   const cal = data.payCalendar();
   const net = run.explain["run:net"];
+  const left = daysToPay(cal);
   const [editing, setEditing] = useState<Issue | null>(null);
-  // While bank details hold the run, and for the rest of the visit
-  // once the form has opened, the action slot keeps the bank form's
-  // height, so opening, saving and closing it (the last save included)
-  // never moves what sits below.
-  const [opened, setOpened] = useState(false);
-  const reserve = useRunApproval().blockedBy.length > 0 || opened;
-  const edit = (i: Issue): void => {
-    setOpened(true);
-    setEditing(i);
-  };
+  // The bank form opens under the figure, in place of the action
+  // beside it; the card's height eases as it opens and closes (below),
+  // so nothing jumps, and nothing is reserved while it is shut.
+  const edit = (i: Issue): void => setEditing(i);
   // Phones: the chart moves below the strip (Home); the short
   // "Waiting for you" list follows the priority board there.
   const phone = usePhone();
@@ -61,7 +60,7 @@ export function PayRunHero() {
   const phase = useRunApproval().phase;
   // The card's height eases as the action under it changes (250 ms).
   const card = useRef<HTMLElement>(null);
-  useHeightTween(card, phase);
+  useHeightTween(card, `${phase}:${editing?.id ?? ""}`);
   return (
     <section ref={card} className={s.hero} aria-labelledby="run-title"
       data-card=""
@@ -70,6 +69,8 @@ export function PayRunHero() {
         <div className={s.lead}>
           <StatusSentence />
           <div className={s.netCard}>
+            {/* One figure, its one action beside it (Fitts: the button
+              sits next to the number it decides), its provenance. */}
             <div className={s.figureRow}>
               <p className={s.figure} data-hero-figure="">
                 <Explainable explanation={net}>
@@ -77,6 +78,11 @@ export function PayRunHero() {
                 </Explainable>
               </p>
               {phase === "file" && <HeroStamp />}
+              {editing === null && (
+                <div className={s.act}>
+                  <StatusAction onIban={edit} />
+                </div>
+              )}
             </div>
             <p className={s.line}>
               {/* Who is paid and when: the pay run's Pay step. */}
@@ -86,27 +92,28 @@ export function PayRunHero() {
               <a className={tl.link} href={hrefOf("pay-run", "pay")}>
                 {t("home.paysOn", { date: formatDayMonth(cal.payday,
                   lang) })}</a>
+              {p.mode === "payday" && left > 0 && (
+                <span className={s.soon}>
+                  {t("home.paysIn", { count: left })}</span>
+              )}
               <ExplainLink explanation={net} className={s.why}>
                 <Icon name="info" size={16} />
                 {t("home.whyNumber")}
               </ExplainLink>
             </p>
+            <Provenance verb={p.mode === "audit" ? "checked" : "asOf"}
+              source={t("home.srcRun", { month: formatMonthName(h.runMonth,
+                lang) })} />
           </div>
+          {editing !== null && (
+            <div className={s.slot}>
+              <CardIban issue={editing} onDone={() => setEditing(null)} />
+            </div>
+          )}
           <ReadyBar total={h.headcount} file={h.sifTotalFils}
             held={h.heldNetFils} />
           <p className={s.caveat}>{t("home.netNote", {
             count: run.people.filter((x) => x.national).length })}</p>
-          <div className={s.slot} data-reserve={reserve}>
-            {editing !== null ? (
-              <CardIban issue={editing} onDone={() => setEditing(null)} />
-            ) : (
-              <>
-                <div className={s.act}>
-                  <StatusAction onIban={edit} />
-                </div>
-              </>
-            )}
-          </div>
         </div>
         {!phone && (
           <Suspense fallback={<div className={nt.placeholder} />}>

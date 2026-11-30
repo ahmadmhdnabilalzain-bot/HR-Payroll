@@ -1,0 +1,45 @@
+{
+ "hr": [
+  "#/billing",
+  "#/billing/drafts"
+ ],
+ "gm": [
+  "#/billing",
+  "#/billing/drafts"
+ ],
+ "manager": [
+  "#/billing",
+  "#/billing/drafts"
+ ],
+ "employee": [
+  "#/billing/mine"
+ ],
+ "finance_officer": [
+  "#/billing/mine"
+ ],
+ "accountant": [
+  "#/billing/mine"
+ ],
+ "pro_coordinator": [
+  "#/billing/mine"
+ ],
+ "office_admin": [
+  "#/billing/mine"
+ ],
+ "compliance_officer": [
+  "#/billing/mine"
+ ],
+ "fleet_manager": [
+  "#/billing/mine"
+ ],
+ "recruiter": [
+  "#/billing/mine"
+ ],
+ "branch_manager": [
+  "#/billing",
+  "#/billing/drafts"
+ ],
+ "auditor_readonly": [
+  "#/billing/mine"
+ ]
+}

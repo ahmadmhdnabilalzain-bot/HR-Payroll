@@ -42,8 +42,13 @@ export function Agency(p: { rest: string[] }) {
     co.employees.find((e) => e.id === id)?.basicMonthly ?? null);
   const [key] = p.rest;
   const list = key === undefined ? all : all.filter((x) => x.key === key);
+  const left = all.filter((x) => x.state === "left-inside").length;
   return (
     <Page id="agency" title={t("swDesk.agencyTitle")}
+      state={left > 0 ? { word: t("swW2F.agencyLeftInside",
+        { count: String(left) }), tone: "warning" }
+        : { word: all.length === 0 ? t("swW2F.agencyNoPlacements")
+          : t("swW2F.agencyWithin") }}
       lede={t("swDesk.agencyLede")}
       {...(key === undefined ? {} : { back: { label:
         t("swDesk.agencyTitle"),

@@ -32,6 +32,9 @@ export function Safety(p: { rest: string[] }) {
   const mineDone = all.filter((x) => x.mine !== null).length;
   return (
     <Page id="safety" title={t("swDesk.safetyTitle")}
+      state={mineDone >= all.length ? { word: t("swW2F.safetyAll"),
+        tone: "success" } : { word: t("swW2F.safetyToRead",
+        { count: String(all.length - mineDone) }), tone: "warning" }}
       lede={t("swDesk.safetyLede")}
       {...(id === undefined ? {} : { back: { label: t("swDesk.safetyBack"),
         href: hrefOf("desk", "safety") } })}

@@ -40,6 +40,9 @@ export function LatencyPage() {
     .map((c) => c.median ?? 0));
   return (
     <GovPage id="lat-h" title={t("swIntelGov.latTitle")}
+      state={grid.grand.hidden ? { word: t("swW2B.latMedianHidden") }
+        : { word: t("swW2B.latMedian",
+          { n: String(grid.grand.median) }) }}
       lede={t("swIntelGov.latLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.latCounted"), records.length],

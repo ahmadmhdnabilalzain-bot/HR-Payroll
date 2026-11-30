@@ -4,7 +4,7 @@ import type { AccrualMethod, DayCount, WpsApplies }
   from "../../demo/intel-pay-state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canAct } from "./access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, useDay } from "./parts";
 import { METHOD_WORD } from "./settings";
@@ -35,6 +35,11 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-set">
       <PageHead id="ip-set" title={t("swIntelPay.pageSettings")}
+        state={set.accrualMethod === null
+          ? { word: t("swW2E.setMethodNeeded"), tone: "warning" }
+          : changes.length === 0 ? { word: t("swW2E.setStarting") }
+            : { word: t("swW2E.setChanged",
+              { n: String(changes.length) }) }}
         lede={t("swIntelPay.setLede")}
         back={{ label: t("swIntelPay.hubTitle"), href: ipHref() }} />
       <Section id="ip-set-acc" title={t("swIntelPay.setAccrualTitle")}>
@@ -65,8 +70,9 @@ function Body() {
       </Section>
       <Section id="ip-set-log" title={t("swIntelPay.setChangesTitle")}
         lede={t("swIntelPay.setChangesLede")}>
-        {changes.length === 0 ? <p className={s.muted}>
-          {t("swIntelPay.setChangesNone")}</p> : (
+        {changes.length === 0 ? <Empty compact
+          title={t("swW2E.setNoneTitle")}
+          why={t("swW2E.setNoneWhy")} /> : (
           <ul className={s.list}>
             {changes.map((e) => (
               <li key={e.seq} className={s.item}>
@@ -163,7 +169,7 @@ function Hold(p: { act: boolean }) {
             disabled={!p.act} onChange={(e) => setOn(e.target.value)} /></div>
         <Btn kind="primary" label={cur === null
           ? t("swIntelPay.setHoldOn") : t("swIntelPay.setHoldSave")}
-            disabled={!p.act || !ok}
+        disabled={!p.act || !ok}
         onClick={() => ip.step({ kind: "setting", change: { key: "holdBack",
           value: { bps: Math.round(n * 100), clause: clause.trim(),
             acceptedOn: on } } }, "Hold-back rule saved")} />

@@ -47,6 +47,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "ip.settings": "Accrual method, hold-back and the pay intelligence choices",
   "setup.deductions": "Caps on what pay can be reduced by",
   "setup.pay-policy": "Payment account policy and the cut-off day",
+  "setup.attendance-pay": "Whether short and extra hours change pay",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
   "setup.wps": "Salary file format and bank",
@@ -81,6 +82,10 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
       : { text: `All ${hooks.length} working`, tone: "done" };
   },
   "setup.whatsapp": "Decide requests from a WhatsApp message",
+  "setup.connectors": "Accounting and ERP layouts: map, demo run, check",
+  "setup.monitor-rules": "When an error should tell the IT manager",
+  "setup.messaging": "Notices and locked payslip links to a phone, demo",
+  "setup.messaging-log": "Who was sent what, and where each message stands",
   "setup.calendar-feeds": "Leave and holidays in a calendar app",
   "setup.email-in": "Papers sent by email land on the record",
   "setup.erp": "People kept in step with the finance system",

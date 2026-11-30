@@ -44,6 +44,11 @@ export function Landing(p: { rest: string[] }) {
   if (one !== undefined) return <PlanPage plan={one} />;
   return (
     <Page id="landing" title={t("swDesk.landingTitle")}
+      state={plans.some((x) => x.overdue > 0)
+        ? { word: t("swW2F.landingLateN", { count: String(plans.reduce(
+          (n, x) => n + x.overdue, 0)) }), tone: "warning" }
+        : { word: plans.length === 0 ? t("swW2F.landingNoStarters")
+          : t("swW2F.landingOnTrack") }}
       lede={t("swDesk.landingLede")}>
       <Strip items={[[t("swDesk.landingStatNew"), plans.length],
         [t("swDesk.landingStatLate"), plans.reduce((n, x) =>
@@ -101,6 +106,9 @@ function PlanPage(p: { plan: Plan }) {
   return (
     <Page id="landing-plan" title={mine ? t("swDesk.landingMine")
       : t("swDesk.landingOne", { name: h.name })}
+    state={p.plan.overdue > 0 ? { word: t("swW2F.landingLateN",
+      { count: String(p.plan.overdue) }), tone: "warning" }
+      : { word: t("swW2F.landingOnTrack") }}
     lede={t("swDesk.landingPlanLede", { role: h.role,
       day: day(h.startOn), progress: progressWord(p.plan) })}
     back={{ label: t("swDesk.landingTitle"),

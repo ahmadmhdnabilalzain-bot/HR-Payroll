@@ -8,10 +8,10 @@ import { usePlanningSource } from "./load";
 
 /** X35: the plan against actual, and the estimate for the rest of 2026. */
 export function ForecastScreen() {
+  const { t } = useLocale();
   const src = usePlanningSource();
   const b = src.budget;
   const { m, signed } = useMoney();
-  const { t } = useLocale();
   const changes = (i: number): string => {
     const step = b.bridge[i - 10];
     if (step === undefined) return "";
@@ -23,8 +23,8 @@ export function ForecastScreen() {
     return [x.label, x.kind === "estimate" ? t("swReports.cbuEstimate")
       : meta.paid ? t("swReports.fcActualPaid")
         : t("swReports.fcActualWaiting"),
-    m(x.budget), m(x.amount), overUnder(x.difference as Fils, m, t),
-    changes(i)];
+    { fils: x.budget }, { fils: x.amount },
+    overUnder(x.difference as Fils, m, t), changes(i)];
   });
   const end = (b.total.yearEnd - b.total.budgetYear) as Fils;
   return (

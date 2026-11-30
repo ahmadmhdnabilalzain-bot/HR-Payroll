@@ -52,13 +52,13 @@
 }
 
 .figure {
-  margin: var(--space-4) 0 0;
+  margin: var(--space-3) 0 0;
 }
 
 .ready {
   display: grid;
   gap: var(--space-2);
-  margin-block-start: var(--space-4);
+  margin-block-start: var(--space-5);
   max-inline-size: 520px;
 }
 
@@ -151,21 +151,26 @@
  * 140 px until then), so the tiles below never move. */
 .slot {
   display: grid;
-  align-content: space-between;
-  gap: var(--space-4);
-  margin-block: var(--space-5) 0;
+  margin-block: var(--space-3) 0;
 }
 
-.slot[data-reserve="true"] {
-  min-block-size: var(--slot-h, 140px);
-}
-
+/* The action beside the figure, on its baseline; it wraps under the
+ * figure when the column is too narrow for both. */
 .act {
   display: flex;
+  flex: 0 1 auto;
   flex-wrap: wrap;
+  align-self: center;
+  max-inline-size: 300px;
   align-items: center;
   gap: var(--space-3) var(--space-5);
-  animation: fade-in 200ms var(--ease-out);
+  min-inline-size: 0;
+  padding-block-end: var(--space-2);
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.soon {
+  color: var(--color-text-muted);
 }
 
 @keyframes fade-in {
@@ -384,19 +389,14 @@
     margin-block-start: var(--space-5);
   }
 
-  /* No guess on phones: the slot reserves only the form's measured
-   * height, once it has opened. */
   .slot {
     order: 2;
     margin-block: var(--space-4) var(--space-5);
   }
 
-  .slot[data-reserve="true"] {
-    min-block-size: var(--slot-h, 0px);
-  }
-
   .act {
     display: grid;
+    flex-basis: 100%;
     gap: var(--space-3);
   }
 
@@ -424,7 +424,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-3) var(--space-6);
+  gap: var(--space-3) var(--space-5);
+}
+
+.figureRow > .figure {
+  flex: none;
 }
 
 /* No taller than the figure and its top gap, so signing never moves

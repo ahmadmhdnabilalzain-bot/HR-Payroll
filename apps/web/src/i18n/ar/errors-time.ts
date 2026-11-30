@@ -49,4 +49,5 @@ export const timeErrors: Record<keyof typeof en, string> = {
   LOCATION_TOO_FREQUENT: "يُسجَّل الموقع مرة واحدة في الساعة فقط.",
   CATEGORY_NOT_COLLECTED: "الشركة لا تجمع الفئات.",
   LOCATION_NOT_COLLECTED: "الشركة لا تجمع الموقع.",
+  DEVICE_PUNCH_NOT_AWAITING: "هذه البصمة طُوبقت أو رُفضت من قبل.",
 };

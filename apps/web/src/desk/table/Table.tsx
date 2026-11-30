@@ -23,6 +23,10 @@ export function Table(_p: { rest: string[] }) {
   const rows = rowsOf(built, c.asOf);
   return (
     <Page id="table" title={t("swDesk.tableTitle")}
+      state={built.understood ? { word: t("swW2F.tablePeopleN",
+        { count: String(rows.length) }) } : text.trim() === ""
+        ? { word: t("swW2F.tableReady") } : { word: t("swW2F.tableNoFilter"),
+          tone: "warning" }}
       lede={t("swDesk.tableLede")}>
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>
         <label className={s.field}>{t("swDesk.tableField")}

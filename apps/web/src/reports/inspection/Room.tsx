@@ -3,7 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { FilterList, PageHead } from "../../ui/templates";
+import { Empty, FilterList, PageHead } from "../../ui/templates";
 import { DownloadPdf } from "../../pdf";
 import { PackBody, packPdf } from "./Pack";
 import { RemediesList } from "./Remedies";
@@ -17,8 +17,8 @@ type View = { page: string; month: string };
 /** The month's evidence as an official PDF (the auditor's copy). */
 function PackDownload(p: { pack: AuditData["packs"][string];
   month: string }) {
-  const live = useLivePack(p.pack, p.month);
   const { t } = useLocale();
+  const live = useLivePack(p.pack, p.month);
   return (
     <div className={s.gate}>
       <DownloadPdf menu={false} doc={() => packPdf(live, t)} />
@@ -32,8 +32,8 @@ function PackDownload(p: { pack: AuditData["packs"][string];
  * is written to the view log under the auditor's name. Read only.
  */
 export function Room() {
-  const d = useAuditData();
   const { t } = useLocale();
+  const d = useAuditData();
   const { state, dispatch } = useDemo();
   const g = state.auditorGrant;
   const [view, setView] = useState<View | null>(null);
@@ -44,13 +44,17 @@ export function Room() {
       <div className={s.page}>
         <PageHead title={t("swReports.ipAuditorView")}
           back={{ label: t("swReports.ipTitle"),
-            href: hrefOf("reports", "inspection") }} />
+            href: hrefOf("reports", "inspection") }}
+          state={{ word: g === null ? t("swW2D.rmStNoAccess")
+            : status === "ended" ? t("swW2D.rmStEnded")
+              : status === "expired" ? t("swW2D.rmStExpired")
+                : t("swW2D.rmStNotStarted"), tone: "warning" }} />
         <div className={s.gate}>
-          <p role="status">{g === null ? t("swReports.rmNoAuditor")
-            : status === "ended" ? t("swReports.rmEnded")
-              : status === "expired" ? t("swReports.rmExpired")
-                : t("swReports.rmNotStarted")}{" "}
-            {t("swReports.rmSees")}</p>
+          <Empty compact title={g === null ? t("swW2D.rmTNoAuditor")
+            : status === "ended" ? t("swW2D.rmTEnded")
+              : status === "expired" ? t("swW2D.rmTExpired")
+                : t("swW2D.rmTNotStarted")}
+          why={t("swReports.rmSees")} />
           <a className={`${b.btn} ${b.primary} ${s.tap}`}
             href={hrefOf("setup", "auditor")}>
             {t("swReports.rmOpenAccess")}</a>
@@ -69,6 +73,7 @@ export function Room() {
   return (
     <div className={s.page}>
       <PageHead title={t("swReports.ipAuditorView")}
+        state={{ word: t("swW2D.rmStActive"), tone: "success" }}
         back={{ label: t("swReports.ipTitle"),
           href: hrefOf("reports", "inspection") }}
         lede={t("swReports.rmRoomLede", { name: g.name, firm: g.firm,

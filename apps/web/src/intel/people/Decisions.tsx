@@ -43,9 +43,14 @@ export function DecisionsPage() {
   const ds = i.is.decisions;
   const agg = aggregateDecisions(ds, i.today);
   const write = canRecordDecision(i.viewer);
+  const overdue = agg.reduce((n, a) => n + a.overdue, 0);
   return (
     <section className={s.page} aria-labelledby="dc-h">
       <PageHead id="dc-h" title={t("swIntelPeople.decisionsTitle")}
+        state={overdue > 0
+          ? { word: t("swW2A.decisionsStateOverdue", { n: overdue }),
+            tone: "warning" }
+          : { word: t("swW2A.stateUpToDate"), tone: "success" }}
         lede={t("swIntelPeople.decisionsLede")}
         back={{ label: t("swIntelPeople.decisionsBackPeople"),
           href: "#/s/people" }}
@@ -54,8 +59,7 @@ export function DecisionsPage() {
       <Strip items={[[t("swIntelPeople.decisionsStatDecisions"), ds.length],
         [t("swIntelPeople.decisionsStatReviewed"),
           ds.filter((d) => d.result !== null).length],
-        [t("swIntelPeople.decisionsOverdue"),
-          agg.reduce((n, a) => n + a.overdue, 0)]]} />
+        [t("swIntelPeople.decisionsOverdue"), overdue]]} />
       <div className={s.section}>
         <h2 className={s.h2}>{t("swIntelPeople.decisionsLearnHead")}</h2>
         <div className={s.tableWrap}>

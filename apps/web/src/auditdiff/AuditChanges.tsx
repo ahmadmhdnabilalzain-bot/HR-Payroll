@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useReportsSource } from "../reports/load";
 import { Money } from "../ui/Money";
+import { Empty } from "../ui/templates";
 import { diffsFor, mayReadDiffs, type Side } from "./model";
 import s from "./auditdiff.module.css";
 
@@ -41,7 +42,8 @@ export function AuditChanges() {
       <h2 id="diff-title" className={s.title}>{t("swMisc.auditTitle")}</h2>
       <p className={s.lede}>{t("swMisc.auditLede")}</p>
       {rows.length === 0 ? (
-        <p className={s.empty}>{t("swMisc.auditEmpty")}</p>
+        <Empty compact title={t("swW2F.auditEmptyTitle")}
+          why={t("swW2F.auditEmptyWhy")} />
       ) : (
         <table className={s.table}>
           <thead>

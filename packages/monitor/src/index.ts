@@ -9,3 +9,7 @@ export type { ScrubOptions } from "./event";
 export { routePattern } from "./route";
 export { opaqueUserId, sha256Hex } from "./sha256";
 export { scrubText } from "./text";
+export * from "./report";
+export * from "./group";
+export * from "./alerts";
+export * from "./uptime";

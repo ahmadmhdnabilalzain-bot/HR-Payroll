@@ -41,6 +41,8 @@ export const EN = {
   "check.title": "Finance check of the pay run",
   "check.sub": "HR prepared the {month} run. Finance checks the totals, " +
     "then the General Manager gives the final sign-off.",
+  "check.stWait": "Waiting for Finance", "check.stChecked": "Checked",
+  "check.stBack": "Sent back",
   "check.figures": "What you are checking",
   "check.net": "Net pay to {n} people",
   "check.file": "In the file, {n} people",
@@ -105,6 +107,7 @@ export const EN = {
     "from the institution's own file template or connection details.",
   "demo.rejectLabel": "Lines the demo returns (numbers, optional)",
   "demo.shortLabel": "Demo rule: say the funds are short",
+  "demo.layoutLabel": "File layout",
   "demo.send": "Send through the Demo channel",
   "demo.sent": "Sent through the Demo channel. Reference {ref}, made by " +
     "the demo. The payments are not paid yet.",
@@ -185,6 +188,8 @@ export const AR: Record<WordKey, string> = {
   "act.submit": "سجّل وجهته",
   "act.result": "سجّل النتيجة",
   "act.close": "أغلق كشف الرواتب",
+  "check.stWait": "بانتظار المالية", "check.stChecked": "تمت المراجعة",
+  "check.stBack": "أُعيد",
   "check.title": "مراجعة المالية لكشف الرواتب",
   "check.sub": "أعدّت الموارد البشرية كشف {month}. تراجع المالية " +
     "المجاميع، ثم يعطي المدير العام التوقيع النهائي.",
@@ -246,6 +251,7 @@ export const AR: Record<WordKey, string> = {
     "تُربط القناة الحقيقية لاحقاً من نموذج ملف الجهة أو بيانات اتصالها.",
   "demo.rejectLabel": "الأسطر التي تعيدها القناة التجريبية (أرقام، اختياري)",
   "demo.shortLabel": "قاعدة تجريبية: اعتبر الرصيد غير كافٍ",
+  "demo.layoutLabel": "تنسيق الملف",
   "demo.send": "أرسل عبر القناة التجريبية",
   "demo.sent": "أُرسل عبر القناة التجريبية. المرجع {ref} من صنع العرض. " +
     "الدفعات لم تُدفع بعد.",

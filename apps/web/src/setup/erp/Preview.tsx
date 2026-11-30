@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { fils } from "@payroll/engine";
+import { useState, type ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { sheetOfCsv } from "../../lib/exportData";
 import b from "../../ui/button.module.css";
 import { DownloadData } from "../../ui/DownloadData";
-import { amountsHidden, MONEY_MASK, maskMoney } from "../../ui/mask";
+import { amountsHidden, maskMoney } from "../../ui/mask";
+import { Money } from "../../ui/Money";
 import type { SetupErpSource } from "./source";
 import s from "./erp.module.css";
 
 /** A table in a keyboard-reachable scroll area (phones scroll it). */
 function Table(p: { label: string; head: string[]; ends?: number[];
-  rows: string[][]; foot?: string[] }) {
+  rows: ReactNode[][]; foot?: ReactNode[] }) {
   const end = (i: number) => p.ends?.includes(i) === true ? "true" : undefined;
   return (
     <div className={s.scroll} role="region" aria-label={p.label}
@@ -41,8 +43,8 @@ function Block(p: { title: string; hint?: string; children: React.ReactNode }) {
 
 /** What the ERP would receive: staff records and the account mapping. */
 export function ErpPreview(p: { src: SetupErpSource }) {
-  const { src } = p;
   const { t } = useLocale();
+  const { src } = p;
   return (
     <>
       <Block title={t("swSetup.erpSyncTitle")}
@@ -74,10 +76,9 @@ export function ErpPreview(p: { src: SetupErpSource }) {
 
 /** The posting preview, its totals, and a download of the file. */
 export function PostingPreviewBlock(p: { src: SetupErpSource }) {
-  const { posting } = p.src;
   const { t } = useLocale();
+  const { posting } = p.src;
   const hide = amountsHidden(useDemo().state);
-  const num = (v: string): string => hide && v !== "" ? "••••••" : v;
   return (
     <Block title={t("swSetup.erpPostTitle", { period: posting.period })}
       hint={posting.note}>
@@ -87,11 +88,12 @@ export function PostingPreviewBlock(p: { src: SetupErpSource }) {
           t("swSetup.erpColCredit")]}
         ends={[3, 4]}
         rows={posting.lines.map((l) => [l.account, l.accountName,
-          l.costCentre, num(l.cells[6] ?? ""),
-          num(l.cells[7] ?? "")])}
+          l.costCentre, l.debit === 0n ? "" : <Money value={l.debit}
+            size="sm" tween={false} />, l.credit === 0n ? "" : <Money
+            value={l.credit} size="sm" tween={false} />])}
         foot={[t("swSetup.erpColTotal"), posting.display.lines, "",
-          hide ? MONEY_MASK : posting.display.debits,
-          hide ? MONEY_MASK : posting.display.credits]} />
+          <Money value={posting.debits} size="sm" tween={false} />,
+          <Money value={posting.credits} size="sm" tween={false} />]} />
       <div className={s.actions}>
         <DownloadData label={t("swSetup.erpDownload",
           { file: posting.fileName })}
@@ -118,7 +120,9 @@ export function TeamsPreview(p: { src: SetupErpSource }) {
         <article key={c.id} className={s.card} aria-label={c.title}
           data-static="">
           <strong>{m(c.title)}</strong>
-          {c.amount !== null && <span>{m(c.amount)}</span>}
+          {c.amount !== null && (
+            <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
+              size="md" tween={false} />)}
           <small>{m(c.detail)}</small>
           <div className={s.buttons}>{c.buttons.map((x) => (
             <span key={x} className={s.fake}>{x}</span>))}</div>
@@ -134,7 +138,7 @@ export function TestConnection(p: { result: string }) {
   const [shown, setShown] = useState(false);
   return (
     <div className={s.actions}>
-      <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
+      <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
         onClick={() => setShown(true)}>{t("swSetup.erpTest")}</button>
       <span className={s.result} role="status">{shown ? p.result : ""}</span>
     </div>

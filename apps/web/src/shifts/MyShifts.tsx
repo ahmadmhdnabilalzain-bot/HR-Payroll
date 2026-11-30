@@ -8,8 +8,9 @@ import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { PageHead, StatusPill } from "../ui/templates";
 import { useShiftsAct } from "./act";
-import { buildView, cellFor, claimCheck, isPublished, swapCheck }
+import { buildView, cellFor, claimCheck, isPublished, scopeOf, swapCheck }
   from "./model";
+import { ChangeAsk, ChangeCard } from "./ChangeUi";
 import { audit, Ids } from "./ops";
 import { CellFace, weekText } from "./parts";
 import tpl from "../ui/templates/templates.module.css";
@@ -202,6 +203,14 @@ export function MyShifts() {
                   ? t("swShifts.msSignedOff") : t("swShifts.msDeclined")}
             </StatusPill>
           </li>))}</ul>
+      </section>
+      <section className={s.section} aria-labelledby="mys-c">
+        <h2 className={s.h2} id="mys-c">{t("rot.myTitle")}</h2>
+        <p className={s.muted}>{t("rot.myLede")}</p>
+        <ChangeAsk people={[person]} />
+        <ul className={s.list}>{v.changes.filter((c) => c.employeeId ===
+          me).map((c) => <ChangeCard key={c.id} c={c}
+          scope={scopeOf(d, state)} />)}</ul>
       </section>
     </section>
   );

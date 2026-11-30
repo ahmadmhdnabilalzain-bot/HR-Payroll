@@ -59,6 +59,9 @@ export function Concierge(_p: { rest: string[] }) {
   const hits = ask(text, places);
   return (
     <Page id="concierge" title={t("swDesk.conciergeTitle")}
+      state={{ word: text.trim() === "" ? t("swW2F.conciergeReady")
+        : hits.length === 0 ? t("swW2F.conciergeNoMatch")
+          : t("swW2F.conciergeFound", { count: String(hits.length) }) }}
       lede={t("swDesk.conciergeLede")}>
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>
         <label className={s.field}>{t("swDesk.conciergeField")}

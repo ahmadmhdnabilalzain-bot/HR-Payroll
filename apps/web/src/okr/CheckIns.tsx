@@ -23,7 +23,11 @@ export function CheckIns() {
   const asOf = d.people.asOf;
   return (
     <section className={s.page} aria-labelledby="ci-h">
-      <PageHead id="ci-h" title={t("swOkrOps.okrCisTitle")}
+      <PageHead id="ci-h"
+        state={{ word: due.length > 0
+          ? t("swW2C.ciDueN", { count: due.length })
+          : t("swW2C.ciUpToDate") }}
+        title={t("swOkrOps.okrCisTitle")}
         lede={t("swOkrOps.okrCisLede", { asOf })}
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
       <Strip items={[[t("swOkrOps.okrCisMineToDo"), due.length],

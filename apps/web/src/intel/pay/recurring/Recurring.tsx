@@ -15,7 +15,7 @@ import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct, seesPerson } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, NotAvailable, Section, Strip }
   from "../parts";
@@ -56,6 +56,9 @@ function List() {
   return (
     <section className={s.page} aria-labelledby="ip-rec">
       <PageHead id="ip-rec" title={t("swIntelPay.pageRecurring")}
+        state={open.length === 0 ? { word: t("swW2E.depUpToDate"),
+          tone: "success" } : { word: t("swW2E.recOpen",
+          { n: String(open.length) }), tone: "warning" }}
         lede={t("swIntelPay.recLede")}
         actions={<DownloadDoc filename="recurring-charges"
           doc={() => recDoc(t, open, ip.c, persons)} />} />
@@ -86,9 +89,8 @@ function List() {
               size="sm" /> {t("swIntelPay.recAMonth")}</p>
           </li>))}
       </ul>
-      {shown.length === 0 ? <p
-        className={s.note}>{t("swIntelPay.recNoOpen")}</p>
-        : null}
+      {shown.length === 0 ? <Empty compact title={t("swW2E.recNoOpenTitle")}
+        why={t("swW2E.recNoOpenWhy")} /> : null}
       <div className={s.actions}>
         <Btn label={showAll ? t("swIntelPay.recHide")
           : t("swIntelPay.recShow")}

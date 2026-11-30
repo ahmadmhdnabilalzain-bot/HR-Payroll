@@ -1,0 +1,125 @@
+/* Named connectors: what the ledger css leaves out. */
+
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr)
+    minmax(0, 1fr) minmax(0, 1fr) 16px;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 56px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.head {
+  min-block-size: 0;
+  border-color: transparent;
+  color: var(--color-muted, var(--color-text));
+  font-size: var(--text-sm);
+}
+
+.name {
+  font-weight: 600;
+  font-size: var(--text-md);
+}
+
+.cell {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.fieldset {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  font-size: var(--text-md);
+}
+
+.choice input {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: var(--space-4);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.mapTable {
+  min-inline-size: 760px;
+}
+
+.cellInput {
+  inline-size: 100%;
+  min-inline-size: 140px;
+}
+
+.hash {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+  min-inline-size: 220px;
+}
+
+.paste {
+  inline-size: 100%;
+  min-block-size: 140px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm);
+  resize: vertical;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.mono {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  .head {
+    display: none;
+  }
+}

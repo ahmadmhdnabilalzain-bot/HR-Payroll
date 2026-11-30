@@ -4,6 +4,8 @@
   inset-block-start: var(--bar-h, 0px);
   z-index: 5;
   block-size: 0;
+  /* Takes no gap in the page's grid either. */
+  margin-block-end: calc(var(--page-gap, 0px) * -1);
 }
 
 .bar {
@@ -21,9 +23,9 @@
   opacity: 0;
   transform: translateY(-8px);
   visibility: hidden;
-  transition: opacity var(--d-hover, 120ms) var(--ease),
-    transform var(--d-hover, 120ms) var(--ease),
-    visibility 0s linear var(--d-hover, 120ms);
+  transition: opacity var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease),
+    visibility 0s linear var(--dur-fast);
 }
 
 .bar[data-show="false"] {

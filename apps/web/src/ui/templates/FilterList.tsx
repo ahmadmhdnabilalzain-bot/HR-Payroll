@@ -12,6 +12,7 @@ import { maskNode, useMaskText } from "../mask";
 import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { DownloadData } from "../DownloadData";
 import { PageHead, type Crumb } from "./PageHead";
+import type { HeaderState } from "./StateWord";
 import s from "./templates.module.css";
 import m from "./motion.module.css";
 import { useRowLink } from "../RowLink";
@@ -143,6 +144,8 @@ export function FilterList<T>(p: {
   actions?: ReactNode;
   /** A line under the lede (a figure, a status, page controls). */
   meta?: ReactNode;
+  /** The head's state word; left out, the list says its size. */
+  state?: HeaderState;
   /** The list as a PDF, from the rows in view (search and filter
    * applied): "Download PDF" joins the head. */
   pdf?(rows: T[]): PdfDoc;
@@ -190,7 +193,10 @@ export function FilterList<T>(p: {
   useRowKeys(host);
   return (
     <div className={s.page}>
-      <PageHead title={p.title} lede={p.lede} actions={p.pdf === undefined
+      <PageHead title={p.title} lede={p.lede} state={p.state ?? {
+        word: p.rows.length === 0 ? t("tpl.stateEmpty")
+          : t("tpl.stateRows", { n: p.rows.length }) }}
+        actions={p.pdf === undefined
         ? p.actions : <>{p.actions}<DownloadPdf
           doc={() => p.pdf!(shown)} /><DownloadData
           source={() => p.pdf!(shown)} /></>}

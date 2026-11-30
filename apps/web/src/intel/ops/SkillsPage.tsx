@@ -7,6 +7,7 @@ import { checkClash } from "./clash";
 import { clashRulesOf, addDaysIso } from "./source";
 import { candidatesFor, gigsOf, optedIn, requestsFor, sharedSkills,
   skillsOf, type Candidate, type Gig } from "./skills";
+import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, Page, Pill, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 import { theEmployer } from "../../tenant/say";
@@ -32,9 +33,14 @@ export function SkillsPage() {
   const { t } = useLocale();
   const office = c.viewer.role === "hr" || c.viewer.role === "gm" ||
     c.viewer.role === "manager";
+  const confirmed = skillsOf(c, c.viewer.me)
+    .filter((r) => r.state !== "suggested").length;
   return (
     <Page id="intel-skills" title={office ? t("swIntelOps.skTitleOffice")
-      : t("swIntelOps.skTitleMine")} lede={t("swIntelOps.skLede")}>
+      : t("swIntelOps.skTitleMine")}
+      state={{ word: t("swW2B.skConfirmedN", { n: String(confirmed) }),
+        tone: confirmed > 0 ? "success" : "neutral" }}
+      lede={t("swIntelOps.skLede")}>
       <Mine />
       {office && <Team />}
       <Basis>{t("swIntelOps.skBasis", { employer: theEmployer() })}</Basis>
@@ -167,9 +173,10 @@ function Team() {
                 { level: h.got?.level ?? "" })}</p>
             </li>))}
           {holders.every((h) => h.got === undefined) && (
-            <li className={s.muted}>{t("swIntelOps.skNoHolders", {
-              a: holders.filter((h) => !h.opted).length,
-              b: holders.length })}</li>)}
+            <li><Empty compact title={t("swW2B.skNoHoldersTitle")}
+              why={t("swW2B.skNoHoldersWhy", {
+                a: String(holders.filter((h) => !h.opted).length),
+                b: String(holders.length) })} /></li>)}
         </ul>
       </section>
       <Gigs />
@@ -240,7 +247,7 @@ function Gigs() {
       <ul className={s.list} aria-label={t("swIntelOps.skGigsAria")}>
         {gigs.map((g) => <GigCard key={g.id} g={g} can={can} />)}
         {gigs.length === 0 && (
-          <li className={s.muted}>{t("swIntelOps.skNoGigs")}</li>)}
+          <li><Empty compact title={t("swW2B.skNoGigsTitle")} /></li>)}
       </ul>
     </section>
   );
@@ -283,7 +290,7 @@ function GigCard(p: { g: Gig; can: boolean }) {
             </span>
           </li>))}
         {cands.length === 0 && (
-          <li className={s.muted}>{t("swIntelOps.skNoFit")}</li>)}
+          <li><Empty compact title={t("swW2B.skNoFitTitle")} /></li>)}
       </ul>
     </li>
   );

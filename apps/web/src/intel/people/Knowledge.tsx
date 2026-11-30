@@ -6,7 +6,7 @@ import {
   KNOWLEDGE_QUESTIONS,
 } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canBrowseWiki, canReadWiki } from "./access";
 import { css as s, dayText, ihref, NotAvailable, Notice } from "./parts";
 import { useIntel } from "./useIntel";
@@ -33,6 +33,8 @@ export function KnowledgePage() {
   return (
     <section className={s.page} aria-labelledby="kn-h">
       <PageHead id="kn-h" title={t("swIntelPeople.knowTitle")}
+        state={{ word: t("swW2A.knowStateEntries",
+          { count: rows.length }) }}
         lede={t("swIntelPeople.knowLede")}
         back={{ label: t("swIntelPeople.knowBackMoves"),
           href: "#/people/moves/leavers" }} />
@@ -62,8 +64,11 @@ export function KnowledgePage() {
               { date: dayText(w.expiresOn) })}</p>
           </li>))}
       </ul>
-      {rows.length === 0 && <p className={s.muted}>
-        {t("swIntelPeople.knowNone")}</p>}
+      {rows.length === 0 && (word === ""
+        ? <Empty compact title={t("swW2A.knowEmptyTitle")}
+          why={t("swW2A.knowEmptyWhy")} />
+        : <Empty compact filtered title={t("swW2A.knowNoMatchTitle")}
+          onClear={() => setQ("")} />)}
     </section>
   );
 }

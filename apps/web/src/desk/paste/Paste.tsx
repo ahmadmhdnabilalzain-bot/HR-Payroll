@@ -58,6 +58,11 @@ export function Paste(_p: { rest: string[] }) {
   };
   return (
     <Page id="paste" title={t("swDesk.pasteTitle")}
+      state={parsed === null || v === null
+        ? { word: t("swW2F.pasteWaiting") }
+        : v.why !== null || approver === null
+          ? { word: t("swW2F.pasteNotReady"), tone: "warning" }
+          : { word: t("swW2F.pasteReady") }}
       lede={t("swDesk.pasteLede")}>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();

@@ -22,7 +22,7 @@ import type { MessageKey } from "../../i18n/t";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -55,6 +55,9 @@ export function StepUpPage(p: { id?: string | undefined }) {
     r.stage === "confirm").length;
   return (
     <GovPage id="step-h" title={t("swIntelGov.stepTitle")}
+      state={open > 0 ? { word: t("swW2B.stepOpenN", { n: String(open) }),
+        tone: "warning" }
+        : { word: t("swW2B.stepNoneOpen"), tone: "success" }}
       lede={t("swIntelGov.stepLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.stepOpen"), open],
@@ -63,8 +66,8 @@ export function StepUpPage(p: { id?: string | undefined }) {
       {p.id === undefined && canAct(v, "stepup") && <NewRequest />}
       <Block id="step-list" title={p.id === undefined
         ? t("swIntelGov.stepRequests") : t("swIntelGov.stepThis")}>
-        {shown.length === 0 ? <p className={s.muted}>
-          {t("swIntelGov.stepNone")}</p>
+        {shown.length === 0 ? <Empty compact
+          title={t("swW2B.stepNoReqTitle")} />
           : (
             <ul className={s.list}>
               {shown.map((r) => <Row key={r.id} r={r} />)}

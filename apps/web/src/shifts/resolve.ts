@@ -1,5 +1,6 @@
 import type { Resolver } from "../item/types";
 import { buildView } from "./model";
+import { shiftChangeItem } from "./resolve-change";
 import { shiftsHref } from "./route";
 
 /**
@@ -105,6 +106,8 @@ export const shiftClaim: Resolver = (c, id) => {
 export const shiftSwap: Resolver = (c, id) => {
   const { d, s } = c;
   const v = buildView(d, s.shifts);
+  const ch = v.changes.find((x) => x.id === id);
+  if (ch !== undefined) return shiftChangeItem(c, ch);
   const w = v.swaps.find((x) => x.id === id);
   if (w === undefined) return null;
   const from = d.shifts.people.find((x) => x.id === w.fromId)!;

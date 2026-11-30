@@ -8,6 +8,7 @@ import { ALL_SITES, closureDoc, membersOf, nextEscalation, rollCalls,
   simulate, visibleMembers, waitingFor, type Member, type RollCall }
   from "./rollcall";
 import { clashRulesOf } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, ClashNotes, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -24,13 +25,19 @@ export function RollCallPage() {
   const mine = waitingFor(c, c.viewer.me);
   return (
     <Page id="intel-rc" title={t("swIntelOps.rcTitle")}
+      state={all.some((r) => !r.closed)
+        ? { word: t("swW2B.rcOpenN",
+          { n: String(all.filter((r) => !r.closed).length) }),
+        tone: "warning" } : { word: t("swW2B.rcNoneOpen") }}
       lede={t("swIntelOps.rcLede")}>
       {mine.map((r) => <Ask key={r.id} r={r} />)}
       {mayStartRollCall(c.viewer) && <Start />}
       <ul className={s.list} aria-label={t("swIntelOps.rcAria")}>
         {all.map((r) => <Card key={r.id} r={r} />)}
         {all.length === 0 && (
-          <li className={s.muted}>{t("swIntelOps.rcEmpty")}</li>)}
+          <li><Empty compact title={t("swW2B.rcNoneTitle")}
+            why={t("swW2B.rcNoneWhy")} />
+          </li>)}
       </ul>
       <Basis>{t("swIntelOps.rcBasis")}</Basis>
     </Page>

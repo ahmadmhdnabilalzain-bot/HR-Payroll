@@ -5,6 +5,7 @@ import { requestRows, leaveIds, type RequestRow } from "../demo/time-off";
 import { formatMonth } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
+import { MonthMeetings } from "../meetings/MonthMeetings";
 import { daysText, rangeText } from "../people/words";
 import { Icon } from "../ui/Icon";
 import p from "../people/page.module.css";
@@ -172,6 +173,7 @@ export function TeamCalendar() {
           </p>
         </>
       )}
+      <MonthMeetings days={days} visible={ids} />
     </section>
   );
 }

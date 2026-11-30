@@ -36,6 +36,11 @@ export function Fuel(p: { rest: string[] }) {
     : c.name(who);
   return (
     <Page id="fuel" title={t("swDesk.fuelTitle")}
+      state={!fleetOn() ? { word: t("swW2F.fuelFleetOff") }
+        : list.some((x) => x.state === "to-look-at")
+          ? { word: t("swW2F.fuelLookN", { count: String(list.filter((x) =>
+            x.state === "to-look-at").length) }), tone: "warning" }
+          : { word: t("swW2F.fuelNothing"), tone: "success" }}
       lede={t("swDesk.fuelLede")}
       {...(id === undefined ? {} : { back: { label: t("swDesk.fuelTitle"),
         href: hrefOf("desk", "fuel") } })}

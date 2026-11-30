@@ -2,6 +2,9 @@ import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import { parseAmountInput } from "../i18n/amount-input";
 import { useDemo } from "../demo/state";
+import { hrefOf } from "../demo/route";
+import { PageHead } from "../ui/templates";
+import type { HeaderState } from "../ui/templates";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { isFils } from "../payrun/flow/model";
@@ -40,10 +43,15 @@ export function AmountInput(p: { label: string; value: string;
   );
 }
 
-export function Page(p: { title: string; children: ReactNode }) {
+export function Page(p: { title: string; children: ReactNode;
+  state?: HeaderState; actions?: ReactNode;
+  /** A page under the list: the list's name, linked in the crumbs. */
+  up?: string }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} state={p.state} actions={p.actions}
+        crumbs={p.up === undefined ? undefined
+          : [{ label: p.up, href: hrefOf("otherpay") }]} />
       {p.children}
     </div>
   );

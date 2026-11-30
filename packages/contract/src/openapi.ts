@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { SCHEMAS, schemaName } from "./registry";
-import { ROUTES, type RouteDef } from "./routes";
+import { HEALTH_PROBES, ROUTES, type RouteDef } from "./routes";
 import { API_KEY_SCOPES } from "./api-keys";
 import { WEBHOOK_EVENT_TYPES, WEBHOOK_SIGNATURE_NOTE } from "./webhooks";
 
@@ -131,12 +131,28 @@ function webhooks(): Json {
     responses: { "200": { description: "Received" } } } }]));
 }
 
+/**
+ * The uptime probes: documented here, served outside ROUTES (no
+ * sign-in, answered before the app). `x-outside-route-table` marks
+ * them so a reader of the table knows the server registers them apart.
+ */
+function healthProbes(): Record<string, Record<string, unknown>> {
+  const body = { "application/json": { schema:
+    { $ref: "#/components/schemas/HealthProbe" } } };
+  return Object.fromEntries(HEALTH_PROBES.map((p) => [p.path, { get: {
+    operationId: p.id, summary: p.description, security: [],
+    parameters: [], "x-outside-route-table": true,
+    responses: Object.fromEntries(p.statuses.map((s) => [String(s),
+      { description: s === 200 ? "ok" : "fail", content: body }])) } }]));
+}
+
 export function buildOpenApi(): OpenApiDocument {
   const paths: Record<string, Record<string, unknown>> = {};
   for (const r of ROUTES) {
     paths[r.path] ??= {};
     paths[r.path]![r.method.toLowerCase()] = operationOf(r);
   }
+  Object.assign(paths, healthProbes());
   return {
     openapi: "3.1.0",
     info: { title: "HR and Payroll API", version: "0.1.0" },

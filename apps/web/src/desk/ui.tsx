@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { nextTaskId } from "../demo/tasks-state";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
+import type { HeaderState } from "../ui/templates/StateWord";
 import { useToast } from "../ui/Toast";
 import { useDeskLite, type DeskCtx } from "./ctx";
 import type { DeskDraft, DeskScalar } from "./log";
@@ -103,6 +104,7 @@ export function useDo(): Do {
 
 export function Page(p: { id: string; title: string; lede: string;
   back?: { label: string; href: string };
+  state?: HeaderState;
   actions?: ReactNode; children: ReactNode }) {
   const { t } = useLocale();
   return (
@@ -110,7 +112,7 @@ export function Page(p: { id: string; title: string; lede: string;
       <PageHead id={p.id} title={p.title} lede={p.lede}
         back={p.back ?? { label: t("swDesk.uiHome"),
           href: hrefOf("home") }}
-        actions={p.actions} />
+        state={p.state} actions={p.actions} />
       {p.children}
     </section>
   );

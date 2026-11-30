@@ -44,9 +44,13 @@ export function PulsePage() {
     return <NotAvailable />;
   }
   const week = weekOf(i.today, weekday);
+  const latest = [...i.is.pulse].map((x) => x.week).sort().pop();
+  const n = i.is.pulse.filter((x) => x.week === latest).length;
   return (
     <section className={s.page} aria-labelledby="pu-h">
       <PageHead id="pu-h" title={t("swIntelPeople.pulseTitle")}
+        state={{ word: n === 0 ? t("swW2A.pulseStateNone")
+          : t("swW2A.pulseStateAnswers", { count: n }) }}
         lede={t("swIntelPeople.pulseLede")}
         back={{ label: t("swIntelPeople.pulseBackHome"), href: "#/home" }} />
       {mayAnswerPulse(i.viewer) && <Ask i={i} week={week} />}

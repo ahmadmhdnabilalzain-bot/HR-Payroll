@@ -79,4 +79,6 @@ export const ALLOW: readonly Allowance[] = [
     reason: "Product names stay Latin in Arabic copy." },
   { kind: "english-mixed", key: "swIntelOps.rcBasis",
     reason: "Product names stay Latin in Arabic copy." },
+  { kind: "en-guaranteed", key: "swW2F.agencyWithin",
+    reason: "An agency agreement term, not a product claim." },
 ];

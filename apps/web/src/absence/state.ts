@@ -79,6 +79,11 @@ export interface AbsenceSettings {
   /** Null: the tenant's own setting stands (default off). */
   callsProvider: "off" | "meeting-link" | null;
   callsBaseUrl: string;
+  /** The Bradford score (S x S x D) is shown only while this is on;
+   * off by default, so the untouched story is as it was. */
+  bradfordOn?: boolean;
+  /** Scores from which a trigger band applies, rising. */
+  bradfordBands?: number[];
 }
 
 export interface AbsenceSlice {

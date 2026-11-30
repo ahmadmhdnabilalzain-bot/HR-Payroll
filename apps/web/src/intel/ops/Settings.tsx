@@ -35,6 +35,9 @@ export function Settings() {
   };
   return (
     <Page id="intel-set" title={t("swIntelOps.insightTitle")}
+      state={{ word: t("swW2B.setModulesOn", {
+        n: String(OPS_MODULES.filter((m) => enabled(set, m.id)).length),
+        total: String(OPS_MODULES.length) }) }}
       lede={t("swIntelOps.setLede")}>
       <section className={s.section} aria-labelledby="set-sector">
         <h2 className={s.h2} id="set-sector">{t("swIntelOps.setProfile")}</h2>

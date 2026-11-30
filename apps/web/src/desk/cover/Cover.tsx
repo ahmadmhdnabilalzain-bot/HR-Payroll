@@ -30,6 +30,8 @@ export function Cover(p: { rest: string[] }) {
   const day = (iso: string): string => formatDate(iso, "en");
   return (
     <Page id="cover" title={t("swDesk.coverTitle")}
+      state={{ word: all.length === 0 ? t("swW2F.coverNoOne")
+        : t("swW2F.coverAwayN", { count: String(all.length) }) }}
       lede={t("swDesk.coverLede")}
       {...(key === undefined ? {} : { back: { label:
         t("swDesk.coverTitle"),

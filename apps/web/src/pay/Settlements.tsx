@@ -36,6 +36,8 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
 import { SettleDocPanel } from "../exitdocs/Panel";
+import { GratuityRows } from "../settle-difc/Lines";
+import { useDifc } from "../settle-difc/use";
 
 type Kv = [string, PdfCell];
 
@@ -119,9 +121,11 @@ function Statement(p: { x: SettlementView }) {
   const [open, setOpen] = useState(false);
   const [duesOpen, setDuesOpen] = useState(false);
   const [tab, setTab] = useState("statement");
-  const ex = detail.explain[x.explainId];
+  const dz = useDifc(x.employeeId);
+  const ex = dz.gratuityWhy ?? detail.explain[x.explainId];
   const dues = state.otherDues[x.employeeId];
-  const total = settlementTotal(x.total, state, x.employeeId);
+  const total = dz.total(settlementTotal(x.total, state, x.employeeId));
+  const gratuity = dz.gratuity ?? x.gratuity;
   const isHr = state.role === "hr";
   const { t } = useLocale();
   const setDues = (next: OtherDues | null): void => {
@@ -138,11 +142,14 @@ function Statement(p: { x: SettlementView }) {
       : dispatch({ type: "dues-set", employeeId: x.employeeId,
         dues: previous }));
   };
+  const how = dz.view.kind === "difc" ? dz.say("gratuity")
+    : t("swPay.setPdfHow");
   const statement = (): PdfDoc => ({ kind: "statement",
     title: t("swPay.setPdfTitle", { name: x.name }),
     subtitle: t("swPay.setPdfSub", { lastDay: x.lastDay, due: x.due }),
     sections: [{ kvs: [
-      [t("swPay.setGratuity"), { fils: x.gratuity }],
+      ...(dz.view.kind === "difc" ? dz.pdfKvs() : [
+        [t("swPay.setGratuity"), { fils: x.gratuity }] as Kv]),
       [t("swPay.setPdfLeave", { leave: x.unusedLeave }),
         { fils: x.leavePay }],
       ...(dues === undefined ? [] : [[t("swPay.setPdfDues",
@@ -152,8 +159,9 @@ function Statement(p: { x: SettlementView }) {
         .toUpperCase() + n.slice(1), t("swPay.setNotWorked")]),
       [settlementLabel(state, x.employeeId), { fils: total }]],
     paragraphs: [dues === undefined ? SETTLEMENT_NOTE
-      : t("swPay.setDuesInTotal")] },
-    ...(ex === undefined ? [] : [{ heading: t("swPay.setPdfHow") },
+      : t("swPay.setDuesInTotal"),
+    ...(dz.view.kind === "difc" ? [dz.say("dewsHint")] : [])] },
+    ...(ex === undefined ? [] : [{ heading: how },
       ...explainSections(ex, explainWords(t))])] });
   return (
     <>
@@ -186,7 +194,7 @@ function Statement(p: { x: SettlementView }) {
             <Money value={total} size="lg" />) },
           { label: t("swPay.setGratuityShort"), value: (
             <Explainable explanation={ex}>
-              <Money value={x.gratuity} size="lg" />
+              <Money value={gratuity} size="lg" />
             </Explainable>) },
           { label: t("swPay.setUnusedLeave"), value: (
             <Money value={x.leavePay} size="lg" />) },
@@ -195,6 +203,7 @@ function Statement(p: { x: SettlementView }) {
           { id: "statement", label: t("swPay.setStatement"), render: () => (
             <div className={s.stack}>
               <ul className={s.list} aria-label={t("swPay.setStatement")}>
+                <GratuityRows d={dz}>
                 <li className={s.row}>
                   <span className={s.rowText}>{t("swPay.setGratuity")}
                     <small>{t("swPay.setGratuityHow")}</small>
@@ -202,6 +211,7 @@ function Statement(p: { x: SettlementView }) {
                   <span className={s.rowEnd}>
                     <Money value={x.gratuity} size="sm" /></span>
                 </li>
+                </GratuityRows>
                 <li className={s.row}>
                   <span className={s.rowText}>{t("swPay.setUnusedAnnual")}
                     <small>{t("swPay.setAtBasic", { leave: x.unusedLeave })}

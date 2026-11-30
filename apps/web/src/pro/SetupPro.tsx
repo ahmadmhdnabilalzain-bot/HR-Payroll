@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import b from "../ui/button.module.css";
+import { Button } from "../ui/Button";
+import { useUi } from "../time/uiWords";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Outside } from "../shell/Outside";
@@ -20,6 +21,7 @@ export function SetupPro() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const { t } = useLocale();
+  const ui = useUi();
   const now = assignedPro(data, state);
   const [pick, setPick] = useState(now?.id ?? "none");
   const [contact, setContact] = useState<string | null>(null);
@@ -48,7 +50,9 @@ export function SetupPro() {
   return (
     <div className={tpl.page}>
       <PageHead title={t("swProMeDocs.proSetupTitle")}
-        lede={t("swProMeDocs.proSetupLede")} />
+        lede={t("swProMeDocs.proSetupLede")}
+        state={now === null ? { word: ui("st.notSet"), tone: "warning" }
+          : { word: ui("st.set"), tone: "success" }} />
       <div className={s.stack}>
         <Facts items={now === null
           ? [[t("swProMeDocs.proSetupAssigned"), t("swProMeDocs.proFactNone")]]
@@ -87,12 +91,12 @@ export function SetupPro() {
         )}
         {edit ? (
           <span className={s.row}>
-            <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={save}>{t("swProMeDocs.proSetupSave")}</button>
-            <button type="button" className={`${b.btn} ${b.quiet}`}
+            <Button variant="primary" onClick={save}>
+              {ui("pro.save")}</Button>
+            <Button variant="quiet"
               onClick={() => { set(null); setPick(data.pro.defaultId);
                 setContact(null); setEmail(null); }}>
-              {t("swProMeDocs.proSetupReset")}</button>
+              {t("swProMeDocs.proSetupReset")}</Button>
           </span>
         ) : (
           <p className={s.meta}>{t("swProMeDocs.proSetupReadOnly")}</p>

@@ -1,11 +1,14 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { hrefOf } from "../demo/route";
+import { buttonClass } from "../ui/Button";
+import { PageHead } from "../ui/templates";
+import tpl from "../ui/templates/templates.module.css";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
 import { ItemThreads } from "./ItemThreads";
-import { convFor, directWith } from "./model";
+import { convFor, directWith, totalUnread } from "./model";
 import { NewMessage } from "./NewMessage";
 import { Thread } from "./Thread";
 import m from "./messages.module.css";
@@ -43,7 +46,18 @@ export function Messages(p: ViewProps) {
   })();
   const active = head === "to"
     ? directWith(data, state, arg)?.id ?? null : head;
+  const unread = totalUnread(data, state);
   return (
+    <div className={tpl.page}>
+      <PageHead title={t("swRecon.msgTitle")}
+        back={{ label: t("swDesk.uiHome"), href: "#/" }}
+        state={unread > 0 ? { word: t("swW2F.msgUnreadN",
+          { count: String(unread) }), tone: "warning" }
+          : { word: t("swW2F.msgAllRead"), tone: "success" }}
+        actions={(
+          <a className={buttonClass("primary")}
+            href={hrefOf("messages", "new")}>{t("swRecon.msgNew")}</a>
+        )} />
     <div className={m.page} data-chat-pane={pane === null ? "closed"
       : "open"}>
       <div className={m.listPane} hidden={phone && pane !== null}>
@@ -54,6 +68,7 @@ export function Messages(p: ViewProps) {
         {pane ?? <Empty />}
       </section>
     </div>
+    </div>
   );
 }
 
@@ -63,8 +78,8 @@ function Empty() {
     <div className={m.empty}>
       <p className={m.emptyTitle}>{t("swRecon.msgPick")}</p>
       <p className={m.muted}>{t("swRecon.msgPickLede")}</p>
-      <a className={m.linkBtn} href={hrefOf("messages", "new")}>
-        {t("swRecon.msgNew")}</a>
+      <a className={buttonClass("secondary")}
+        href={hrefOf("messages", "new")}>{t("swRecon.msgNew")}</a>
     </div>
   );
 }

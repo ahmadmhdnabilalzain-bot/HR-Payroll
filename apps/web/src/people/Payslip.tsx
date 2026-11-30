@@ -1,3 +1,4 @@
+import type { Fils } from "@payroll/engine";
 import { useEffect } from "react";
 import {
   ExplainLink,
@@ -30,6 +31,9 @@ import dp from "../ui/depth.module.css";
 import { LinkItem } from "../ui/RowLink";
 import { useFirstReveal } from "../ui/firstReveal";
 import { seatOf } from "../nav/seats";
+import { pensionFoot, PensionSlip } from "../pension/SlipLines";
+import { usePensionRow } from "../pension/use";
+import { useWords as usePensionWords } from "../pension/words";
 
 /** Lines whose figure is worked out, not copied from the contract. */
 const DERIVED = new Set(["overtime", "rest-day", "holiday",
@@ -87,7 +91,10 @@ export function Payslip(q: { id: string }) {
           ...(state.role === "employee" ? []
             : [{ label: t("people.back"), href: hrefOf("people") }]),
           { label: x.name[lang], href: hrefOf("people", q.id) },
-        ]} />
+        ]}
+        {...(allowed && slip !== null ? { state: slip.held !== null
+          ? { word: t("people.slipHeld"), tone: "warning" as const }
+          : { word: t("people.slipIssued") } } : {})} />
       {!allowed ? (
         <p className={p.empty}>{t("people.payslipPrivate")}</p>
       ) : slip === null ? (
@@ -106,6 +113,27 @@ export function Payslip(q: { id: string }) {
   );
 }
 
+/** The pension and DEWS lines for the PDF; undefined while settings off. */
+function pensionPdf(row: ReturnType<typeof usePensionRow>,
+  say: ReturnType<typeof usePensionWords>, lang: "en" | "ar") {
+  if (row === null) return undefined;
+  const o = row.pension;
+  const d = row.dews;
+  const kvs: [string, { fils: Fils } | string][] = [];
+  if (o.status === "computed") {
+    kvs.push([say("slip.employee"), { fils: o.employee }],
+      [say("slip.netAfter"), { fils: o.netAfter }],
+      [say("slip.employer"), { fils: o.employerPayable }],
+      [say("slip.gov"), { fils: o.govSupport }]);
+  }
+  if (d.status === "computed") {
+    kvs.push([say("slip.dews"), { fils: d.result.amount }],
+      [say("slip.due", { date: dayText(d.result.dueBy, lang) }), ""]);
+  }
+  return kvs.length === 0 ? undefined
+    : { heading: say("slip.title"), kvs };
+}
+
 /** Beside the document: where the pay went, Print, the working. */
 function Aside(q: { slip: PayslipView }) {
   const { lang, t } = useLocale();
@@ -120,7 +148,10 @@ function Aside(q: { slip: PayslipView }) {
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);
   const net = useExplained(q.slip, q.slip.netTraceId, t("people.net"));
+  const row = usePensionRow(q.slip.employeeId);
+  const pw = usePensionWords();
   const slipDoc = () => payslipPdf({ slip: q.slip,
+    extra: pensionPdf(row, pw, lang),
     name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
     number: x?.number ?? "", lang, t,
     month: formatMonth(data.headline().runMonth, lang),
@@ -279,6 +310,11 @@ function Slip(q: { slip: PayslipView }) {
   const deductions = slip.lines.filter((l) => l.group === "deduction");
   // The header and the net figure tip up into place, once per load.
   const first = useFirstReveal("payslip-head");
+  // Pension and DEWS on top of the run: null while both settings are
+  // off, so the payslip is exactly the run's.
+  const pr = usePensionRow(slip.employeeId);
+  const foot = pensionFoot(pr, usePensionWords(), lang);
+  const computed = pr?.pension.status === "computed";
   return (
     <article className={s.slip} aria-label={t("people.payslipTitle",
       { month: formatMonth(data.headline().runMonth, lang) })}>
@@ -318,7 +354,7 @@ function Slip(q: { slip: PayslipView }) {
           {deductions.map((l) => (
             <Line key={l.traceId} slip={slip} line={l} />
           ))}
-          {slip.pension !== null && (
+          {slip.pension !== null && !computed && (
             <Pension slip={slip} traceId={slip.pension.traceId} />
           )}
           <Total slip={slip} traceId={slip.deductionsTraceId}
@@ -330,9 +366,11 @@ function Slip(q: { slip: PayslipView }) {
         <Total slip={slip} traceId={slip.netTraceId}
           label={t("people.net")} value={slip.netFils} kind="net" strong />
       </dl>
+      <PensionSlip row={pr} />
       {(slip.pension !== null || slip.held !== null) && (
         <footer className={s.foot}>
-          {slip.pension !== null && <p>{slip.pension.text[lang]}</p>}
+          {slip.pension !== null && <p>{foot ?? slip.pension.text[lang]}
+          </p>}
           {slip.held !== null && <p>{t("people.held")}. {slip.held}</p>}
         </footer>
       )}

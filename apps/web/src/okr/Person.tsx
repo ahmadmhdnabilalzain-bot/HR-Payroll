@@ -28,8 +28,10 @@ export function Person(p: { id: string | "me" }) {
   const t = tally(objs, krs);
   return (
     <section className={s.page} aria-labelledby="per-h">
-      <PageHead id="per-h" title={mine ? tr("swOkrOps.okrPerMine")
-        : who.name.en}
+      <PageHead id="per-h"
+        state={{ word: mine ? tr("swOkrOps.okrCisMine")
+          : tr("swW2C.perReadOnly") }}
+        title={mine ? tr("swOkrOps.okrPerMine") : who.name.en}
         lede={mine ? tr("swOkrOps.okrPerLede") : `${who.role.en}, ${
           who.department.en}.`}
         back={{ label: tr("swOkrOps.okrObjectives"), href: okrHref() }}

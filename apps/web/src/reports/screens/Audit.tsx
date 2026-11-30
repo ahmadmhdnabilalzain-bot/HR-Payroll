@@ -98,7 +98,7 @@ export function Audit() {
               on: !tampered })}>
             {tampered ? t("swReports.auRestore") : t("swReports.auEdit")}
           </button>
-          <button type="button" className={`${b.btn} ${b.primary}`}
+          <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "audit-check",
               result: trail.verify(tampered ? TAMPER_AT : null) })}>
             {t("swReports.shCheckChain")}</button>

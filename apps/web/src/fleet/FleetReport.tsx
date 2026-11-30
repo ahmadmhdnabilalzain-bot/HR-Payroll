@@ -28,6 +28,7 @@ export function FleetReport() {
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title={tr("swFleetIt.frTitle")}
+        state={{ word: tr("swW2C.flCarsN", { count: cars.length }) }}
         back={{ label: tr("swFleetIt.frBack"),
           href: hrefOf("fleet", "vehicles") }}
         lede={tr("swFleetIt.frLede")} />

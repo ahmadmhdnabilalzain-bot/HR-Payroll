@@ -2,11 +2,14 @@ import type { ReactNode } from "react";
 import type { PdfDoc } from "../../pdf";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { T } from "../../i18n/t";
+import { fils } from "@payroll/engine";
 import { Money } from "../../ui/Money";
+import { Empty as Nothing } from "../../ui/templates";
 import type { AuditData } from "./data";
 import { useLivePack } from "./live";
 import { useMaskText } from "../../ui/mask";
 import s from "./audit.module.css";
+import { SalaryFile, salaryFile } from "../../tenant/say";
 
 /**
  * One month of evidence, all on one page so it prints as one PDF. It
@@ -23,14 +26,26 @@ function Section(p: { title: string; children: ReactNode }) {
 }
 
 const Empty = (p: { children: string }) => (
-  <p className={s.empty}>{p.children}</p>
+  <Nothing compact title={p.children} />
 );
+
+const AMOUNT = /(AED\s?\d{1,3}(?:,\d{3})*\.\d{2})/;
+
+/** A masked sentence with each "AED 1,180.00" drawn through Money, so
+ * it is tabular and (when hidden, the text is already masked). */
+function WithMoney(p: { text: string }) {
+  return (
+    <>{p.text.split(AMOUNT).map((part, i) => i % 2 === 0 ? part : (
+      <Money key={i} size="sm" tween={false} value={fils(BigInt(
+        part.replace(/\D/g, "")))} />))}</>
+  );
+}
 
 type InspectionPack = AuditData["packs"][string];
 
 export function PackBody(p: { pack: InspectionPack; month: string }) {
-  const pack = useLivePack(p.pack, p.month);
   const { t } = useLocale();
+  const pack = useLivePack(p.pack, p.month);
   // Amounts in the sentences follow "Hide amounts" like <Money/>.
   const mask = useMaskText();
   const r = pack.register;
@@ -91,7 +106,8 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
               {pack.signOffs.map((x) => (
                 <li key={x.id} className={s.row}>
                   <span className={s.main}>
-                    <span>{x.kindText}: {mask(x.subject)}</span>
+                    <span>{x.kindText}:{" "}
+                      <WithMoney text={mask(x.subject)} /></span>
                     <small className={s.sub}>{x.askedOn === ""
                       ? t("swReports.pkAskedBy", { who: x.askedBy })
                       : t("swReports.pkAskedByOn",
@@ -107,9 +123,11 @@ export function PackBody(p: { pack: InspectionPack; month: string }) {
               ))}
             </ul>)}
       </Section>
-      <Section title={t("swReports.pkFileRegister")}>
+      <Section title={t("swReports.pkFileRegister",
+        { SalaryFile: SalaryFile() })}>
         {pack.files.length === 0
-          ? <Empty>{t("swReports.pkNoFile")}</Empty>
+          ? <Empty>{t("swReports.pkNoFile",
+            { salaryFile: salaryFile() })}</Empty>
           : (
             <ul className={s.panel}>
               {pack.files.map((f) => (
@@ -195,8 +213,10 @@ export function packPdf(pack: InspectionPack, t: T): PdfDoc {
           rows: pack.signOffs.map((x) => [`${x.kindText}: ${x.subject}`,
             x.askedOn === "" ? x.askedBy : `${x.askedBy}, ${x.askedOn}`,
             decision(x)]) } }) },
-      { heading: t("swReports.pkFileRegister"), ...(pack.files.length === 0
-        ? { paragraphs: [t("swReports.pkNoFile")] }
+      { heading: t("swReports.pkFileRegister",
+        { SalaryFile: SalaryFile() }), ...(pack.files.length === 0
+        ? { paragraphs: [t("swReports.pkNoFile",
+          { salaryFile: salaryFile() })] }
         : { table: { columns: [t("swReports.pkColFile"),
           t("swReports.pkColName"), t("swReports.pkColByWhen")],
           rows: pack.files.map((f) => [f.what, f.name,

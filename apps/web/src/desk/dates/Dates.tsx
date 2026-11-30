@@ -30,6 +30,9 @@ export function Dates(_p: { rest: string[] }) {
   const day = (iso: string): string => formatDayMonth(iso, "en");
   return (
     <Page id="dates" title={t("swDesk.datesTitle")}
+      state={!r.ok ? { word: t("swW2F.datesCheck"), tone: "warning" }
+        : days.some((x) => x.thin) ? { word: t("swW2F.datesThin"),
+          tone: "warning" } : { word: t("swW2F.datesFine") }}
       lede={t("swDesk.datesLede")}>
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>
         <div className={s.row}>

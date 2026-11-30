@@ -13,7 +13,7 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -37,6 +37,9 @@ export function LawPage() {
   const waiting = drafts.filter((d) => d.signoff === null).length;
   return (
     <GovPage id="law-h" title={t("swIntelGov.lawTitle")}
+      state={waiting > 0 ? { word: t("swW2B.lawWaitingN",
+        { n: String(waiting) }), tone: "warning" }
+        : { word: t("swW2B.lawUpToDate"), tone: "success" }}
       lede={t("swIntelGov.lawLede")}
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <Strip items={[[t("swIntelGov.lawSources"), LAW_SOURCES.length],
@@ -46,8 +49,9 @@ export function LawPage() {
       <Sources may={canAct(v, "lawwatch")} />
       {canAct(v, "lawwatch") && <NewNote />}
       <Block id="law-drafts" title={t("swIntelGov.lawSuggested")}>
-        {drafts.length === 0 ? <p className={s.muted}>
-          {t("swIntelGov.lawNoDrafts")}</p> : (
+        {drafts.length === 0 ? <Empty compact
+          title={t("swW2B.lawNoDraftsTitle")}
+          why={t("swW2B.lawNoDraftsWhy")} /> : (
           <ul className={s.list}>
             {drafts.map((d) => <Draft key={d.seq} d={d} />)}
           </ul>)}

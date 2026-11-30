@@ -7,7 +7,7 @@ import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { useMaskText } from "../../../ui/mask";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, Strip, useDay }
   from "../parts";
@@ -46,6 +46,10 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-wps">
       <PageHead id="ip-wps" title={w.title}
+        state={v.after.findings.length === 0
+          ? { word: t("swW2E.wpsClean"), tone: "success" }
+          : { word: t("swW2E.wpsToFix",
+            { n: String(v.after.findings.length) }), tone: "warning" }}
         lede={t("swIntelPay.wpsLede", { file: w.file,
           bank: payrollBank() })}
         actions={<DownloadDoc filename={w.slug}
@@ -67,8 +71,9 @@ function Body() {
           value: String(v.after.findings.length) }]} />
       <Section id="ip-wps-fix" title={t("swIntelPay.wpsFixList")}
         lede={t("swIntelPay.wpsFixLede")}>
-        {open.length === 0 ? <p className={s.note}>
-          {t("swIntelPay.wpsNothing")}</p> : (
+        {open.length === 0 ? <Empty compact
+          title={t("swW2E.wpsNothingTitle")}
+          why={t("swW2E.wpsNothingWhy")} /> : (
           <ul className={s.cards}>
             {open.map((p) => <Fix key={p.id} p={p} who={who(p.line)}
               act={act} />)}

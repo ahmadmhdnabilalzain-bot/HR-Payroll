@@ -23,6 +23,8 @@ export function Settings() {
   return (
     <section className={s.page} aria-labelledby="is-h">
       <PageHead id="is-h" title={t("swIntelPeople.settingsTitle")}
+        state={{ word: t("swW2A.settingsStateOn", { n: MODULES.filter(
+          (m) => st.flags[m.id]).length, total: MODULES.length }) }}
         lede={t("swIntelPeople.settingsLede")}
         back={{ label: t("swIntelPeople.settingsBackSetup"),
           href: "#/setup" }} />

@@ -1,0 +1,26 @@
+{
+ "hr": [
+  "#/assets/register",
+  "#/assets/categories",
+  "#/assets/run",
+  "#/assets/report"
+ ],
+ "gm": [
+  "#/assets/register",
+  "#/assets/categories",
+  "#/assets/run",
+  "#/assets/report"
+ ],
+ "finance_officer": [
+  "#/assets/register",
+  "#/assets/categories",
+  "#/assets/run",
+  "#/assets/report"
+ ],
+ "accountant": [
+  "#/assets/register",
+  "#/assets/categories",
+  "#/assets/run",
+  "#/assets/report"
+ ]
+}

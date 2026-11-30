@@ -12,6 +12,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 export const EN = {
   cancel: "Cancel",
   "who.team": "Finance team",
+  "ps.waiting": "{n} waiting for sign-off", "ps.upToDate": "Up to date",
+  "ps.suppliers": "{n} suppliers", "ps.unexplained": "{n} not explained",
+  "ps.allMatched": "All matched",
   "tab.label": "Supplier payables",
   "tab.home": "Overview", "tab.suppliers": "Suppliers",
   "tab.bills": "Bills", "tab.payments": "Payments",
@@ -254,7 +257,8 @@ export const EN = {
   "stm.intro": "Paid batches against your account statement lines. A line " +
     "confirms a batch when its amount is the batch total and its text " +
     "carries the batch reference.",
-  "stm.honest": "Nothing is matched from an amount alone, and a line is " +
+  "stm.honest": "A payment is never matched from an amount alone, and " +
+    "a line is " +
     "used once. The payroll reconciliation is separate.",
   "stm.matched": "Confirmed by the statement",
   "stm.noneMatched": "No paid batch is confirmed yet.",
@@ -283,6 +287,9 @@ export type Say = (k: WordKey, v?: Vars) => string;
 export const AR: Record<WordKey, string> = {
   cancel: "إلغاء",
   "who.team": "فريق المالية",
+  "ps.waiting": "{n} بانتظار التوقيع", "ps.upToDate": "محدَّث",
+  "ps.suppliers": "{n} من الموردين", "ps.unexplained": "{n} غير مفسَّر",
+  "ps.allMatched": "كلها مطابقة",
   "tab.label": "مدفوعات الموردين",
   "tab.home": "نظرة عامة", "tab.suppliers": "الموردون",
   "tab.bills": "الفواتير", "tab.payments": "المدفوعات",

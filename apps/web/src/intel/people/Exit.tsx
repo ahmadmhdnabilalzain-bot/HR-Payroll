@@ -10,7 +10,7 @@ import {
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canExit, canRecordExit } from "./access";
 import { exitInterviewDoc } from "./docs";
 import { exitViewOf, type ExitView } from "./exitView";
@@ -49,21 +49,25 @@ function ExitList(p: { i: Intel }) {
     (i.is.regulated[x.id] ?? "none") !== "none");
   const rows = i.is.endings.map((e) => exitViewOf(i, e.employeeId))
     .filter((v): v is ExitView => v !== null);
+  const open = rows.reduce((n, v) => n + v.steps.filter((x) =>
+    x.state === "open" || x.state === "overdue").length, 0);
   return (
     <section className={s.page} aria-labelledby="ex-h">
       <PageHead id="ex-h" title={t("swIntelPeople.exitTitle")}
+        state={open > 0 ? { word: t("swW2A.exitStateStepsOpen", { n: open }),
+          tone: "warning" }
+          : { word: t("swW2A.stateUpToDate"), tone: "success" }}
         lede={t("swIntelPeople.exitLede")}
         back={{ label: t("swIntelPeople.exitBackMoves"),
           href: "#/people/moves/leavers" }} />
       <Strip items={[[t("swIntelPeople.exitEndingsHead"), rows.length],
         [t("swIntelPeople.exitRegulatedPeople"), flagged.length],
-        [t("swIntelPeople.exitStatStepsOpen"), rows.reduce((n, v) => n +
-          v.steps.filter((x) => x.state === "open" ||
-            x.state === "overdue").length, 0)]]} />
+        [t("swIntelPeople.exitStatStepsOpen"), open]]} />
       <div className={s.section}>
         <h2 className={s.h2}>{t("swIntelPeople.exitEndingsHead")}</h2>
-        {rows.length === 0 ? <p className={s.muted}>
-          {t("swIntelPeople.exitEndingsNone")}</p> : (
+        {rows.length === 0 ? <Empty compact
+          title={t("swW2A.exitEmptyTitle")}
+          why={t("swW2A.exitEmptyWhy")} /> : (
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">
