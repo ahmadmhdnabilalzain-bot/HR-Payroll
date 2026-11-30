@@ -5928,6 +5928,15 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
+- Built on claude/build-payroll-depth: gratuity accrual and liability
+  report, loan self-request, recurring/unit/formula pay elements,
+  pro-rated contribution lines (Not computed until sourced), attendance
+  in pay and cut-off day, return from leave, bulk final settlement and
+  resettlement run, salary history import and SWIFT on bank records.
+- Defaults unchanged (flag only, ledger posting off). No compliance
+  claim. See docs/verification/payroll-depth-2026-11-30.md.
+
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all
   14 build sessions and the film session were started together at about
@@ -6031,6 +6040,35 @@ days, with several accounts).
   it is a separate later job.
 - The new modules are visible in the master; goldens and headline figures
   are protected by own pages, no seeded postings, and figure proof.
+
+### 24dn. Owner direction: the main film is a story for executives (30 Nov 2026)
+- After viewing the Gate 1 contact sheet the owner kept only the first five
+  and last five stills (line system, 3D reveal, brand finale). The 37 screen
+  stills between them are not wanted: the main film is NOT an app tour. It is
+  a STORYLINE, 3 to 4 minutes, in plain language for top executives and
+  management (not IT), the way a large vendor would trailer a new ERP; it
+  must hold corporate FOOTAGE here and there and its motion, design and
+  visuals must be extremely professional and corporate, never simple diagrams.
+  It is the owner's main sales pitch (every client, YouTube).
+- This REVERSES the strategy v2 line 'no live-action and no stock': footage
+  is now wanted. Rules kept: no AI for screens, numbers, logos or readable
+  text; the strategy file stays the spec (sections 1, 4.2 and 4.4 forbid a run
+  of flat screenshots); no compliance claims; Fable renders.
+- New gate order: GATE 0 treatment (story, beat sheet with footage / designed
+  motion / product proof tags, plain-language voiceover, look frames, sound),
+  then an optional motion proof, then stills, animatic, final. Footage files
+  stay on the film branch, out of the master repo that is duplicated per
+  client. Footage route needs the owner: stock licences, or credits on a
+  generation service (checked: OpenArt Free plan 20 credits; Higgsfield Ultra
+  plan 10 credits: neither covers video). The film is off the deploy path.
+
+### 24do. Reference digests of the owner's earlier ERP (30 Nov 2026)
+- The owner shared an ERP he built for a client (separate stack). Three
+  read-only digests, domain structure only (no client names, prices or data,
+  no code copied), are in docs/reference/: erp-digest-crm-sales.md,
+  erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
+  sessions use them as reference, never as a spec: the contract (section 6)
+  and the owner rulings win where they differ.
 
 ## 24dn. Built: people core, task 19 (30 Nov 2026, branch claude/build-people-core)
 Eight items, each in its own folder so it can be deleted cleanly (24dm):

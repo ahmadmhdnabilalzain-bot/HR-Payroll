@@ -88,6 +88,17 @@ const ADDED = {
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
+    // Recurring and unit pay, contributions by days worked (24da).
+    "payelements.list", "payelements.contributions",
+    // Gratuity liability and its accrual posting (24da rows 24, 25).
+    "gratacc.report",
+    // Loans asked for from the portal (24da row 30).
+    "me.loan-ask", "loanask.list",
+    // Bulk settlements, resettlement, salary history, SWIFT (24da).
+    "pay.bulk-settle", "pay.resettle", "pay.salary-history",
+    "pay.bank-records",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "setup.attendance-pay", "time.duty-resumption",
     // People core (24dl task 19).
     "people.suspension", "setup.suspension", "me.suspension",
     "me.net-news", "me.net-pages", "me.net-directory",
@@ -97,8 +108,9 @@ const ADDED = {
     "time.tempstaff"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "suspension", "intranet", "docgaps", "pterms",
-    "dimport", "tempstaff"],
+    "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
+    "payhist", "attpay", "resume", "suspension", "intranet", "docgaps",
+    "pterms", "dimport", "tempstaff"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "suspension",
     "tempsheet"],
@@ -146,6 +158,20 @@ const ADDED = {
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
+    // Recurring and unit pay elements and their switches (24da).
+    "pel-create", "pel-change", "pel-end", "pel-setting",
+    // Gratuity accrual posting setting (24da row 24).
+    "ga-setting",
+    // Loans asked for from the portal (24da row 30).
+    "lr-send", "lr-sign", "lr-decline", "lr-undo", "lr-withdraw",
+    "lr-paid", "lr-policy",
+    // Bulk settlements and resettlement runs, salary history and SWIFT
+    // codes (24da rows 26, 27 and 37).
+    "bx-book", "bx-unbook", "bx-pay", "bx-pay-undo", "bx-run",
+    "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
+    "ph-store", "ph-unstore", "ph-swift",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy",
     // People core (24dl task 19).
     "susp-open", "susp-signoff", "susp-decline", "susp-takeback",
     "susp-lift", "susp-review", "susp-policy", "net-news-save",
@@ -173,12 +199,15 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
+    // Payroll depth D.
+    "attPay", "resumes", "resumePolicy",
     "suspCases", "suspPolicy", "suspSeq", "dgRules", "dgReminders",
     "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
-  slices: 22,
+  slices: 29,
 };
 
 /**
@@ -326,7 +355,7 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "dataimport", "docgaps", "gexport", "hrflags", "leaveadv",
-        "ledger", "otherpay", "pay", "payables",
+        "ledger", "loanask", "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "peopleterms", "resign",
         "suspension", "tempstaff", "timeoff", "warnings"]);
@@ -337,7 +366,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "recruiting", "absence", "dataimport",
         "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "peopleterms", "resign", "suspension", "tempstaff",
         "warnings"]);
   });

@@ -73,6 +73,7 @@ export const GRANTS: readonly Grant[] = [
       // The pay run's Finance check (totals only), the ledger, supplier
       // payables and Other payments (LEDGER 24bf).
       "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
+      "loanask.list",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
       "ledger.periods", "ledger.export",
       "payables.suppliers", "payables.bills", "payables.payments",

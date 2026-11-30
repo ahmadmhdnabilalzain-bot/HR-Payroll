@@ -51,6 +51,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.suspension": "What pay does while someone is suspended",
   "setup.data-import": "Load people and opening balances from a file",
   "setup.pay-policy": "Payment account policy and the cut-off day",
+  "setup.attendance-pay": "Whether short and extra hours change pay",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
   "setup.wps": "Salary file format and bank",
