@@ -156,6 +156,8 @@ export interface Order {
   sentOn: string | null;
   closedOn: string | null;
   closeReason: string;
+  /** Who closed it by hand (only they may reopen); null otherwise. */
+  closedBy?: string | null;
 }
 
 export interface ReceiptLine {

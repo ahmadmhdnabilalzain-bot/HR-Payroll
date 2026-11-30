@@ -12,7 +12,9 @@ import {
   type Requisition,
   type Rfq,
 } from "../../src/purchase/model";
+import { contractProblems } from "../../src/components/explain/types";
 import { diffOf } from "../../src/purchase/order-diff";
+import { orderExplain } from "../../src/purchase/order-explain";
 import { prefillOf } from "../../src/purchase/order-from";
 import { shownState } from "../../src/purchase/order-state";
 import { pctText, qtyText, tryPct, tryQty } from
@@ -564,6 +566,20 @@ describe("audit lines", () => {
       types.add(l!.action);
     }
     expect(types.size).toBe(acts.length);
+  });
+});
+
+describe("the explain drawer of an order", () => {
+  it("adds up, VAT and total, by the contract", () => {
+    const o = po(sent({ lines: [ln(), ln({ description: "Bags",
+      taxCode: "ZR", unitFils: 12_345 })] }));
+    const say = (k: string, v: Record<string, string | number> = {}) =>
+      (EN_PO as Record<string, string>)[k]!.replace(/\{(\w+)\}/g,
+        (_m, x: string) => String(v[x]));
+    for (const kind of ["vat", "total"] as const) {
+      expect(contractProblems(orderExplain(o, say as never, kind)))
+        .toEqual([]);
+    }
   });
 });
 

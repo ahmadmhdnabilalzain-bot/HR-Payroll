@@ -99,6 +99,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.privacy-requests": "People asking to see or remove their data",
   "setup.privacy-run": "Records due for deletion",
   "setup.help": "Guides, and who to ask",
+  "purchase.settings": "Purchase tolerances and sign-off routes",
   "intel.ops-settings": "Switches for the insight tools, and your own dates",
 };
 

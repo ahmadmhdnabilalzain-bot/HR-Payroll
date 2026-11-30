@@ -7,6 +7,7 @@ import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
+import { PURCHASE_TYPES } from "../../src/purchase/state";
 import { ITEM_TYPES } from "../../src/item/href";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { VIEWS } from "../../src/views";
@@ -141,7 +142,9 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // The purchase module (task 17).
+    ...PURCHASE_TYPES],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -303,7 +306,8 @@ describe("the registry equals today's lists", () => {
         "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "purchase", "resign", "timeoff",
+        "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
@@ -311,7 +315,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "resign", "warnings"]);
+        "people-more", "purchase", "resign", "warnings"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

@@ -234,7 +234,7 @@ export const EN_REQ = {
   "rfq.ex.rule": "Rank only quotes that price every line and are valid " +
     "on today's date; the lowest total ranks first, and equal totals " +
     "go to the shorter lead time.",
-  "rfq.ex.cite": "MubinFlow purchase rules",
+  "rfq.ex.cite": "Our own working, from the quotes entered here",
   "rfq.ex.rank": "Rank {n}: {name}, {days} days",
   "rfq.ex.out": "{name}: not ranked ({why})",
   "rfq.ex.whyIncomplete": "not every line priced",
@@ -461,7 +461,7 @@ export const AR_REQ: Record<keyof typeof EN_REQ, string> = {
   "rfq.ex.from": "عرض السعر المسجّل في {date}",
   "rfq.ex.rule": "تُرتَّب فقط العروض التي تسعّر كل البنود وتسري في تاريخ " +
     "اليوم؛ الأقل إجمالًا أولًا، وعند التساوي الأقصر مدة توريد.",
-  "rfq.ex.cite": "قواعد الشراء في MubinFlow",
+  "rfq.ex.cite": "حسابنا نحن، من العروض المُدخلة هنا",
   "rfq.ex.rank": "الترتيب {n}: {name}، {days} يومًا",
   "rfq.ex.out": "{name}: غير مرتّب ({why})",
   "rfq.ex.whyIncomplete": "لم تُسعَّر كل البنود",

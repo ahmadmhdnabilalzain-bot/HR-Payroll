@@ -43,8 +43,7 @@ export const AREAS: readonly Area[] = [
     keywords: "three way match bill order receipt tolerance hand over " +
       "payables" },
   { id: "purchase.commitments", section: "pay", group: "month",
-    label: { en: "Open orders and commitments",
-      ar: "الأوامر المفتوحة والالتزامات" },
+    label: { en: "Commitments", ar: "الالتزامات" },
     status: "live", archetype: "custom", roles: ROLES,
     route: at("commitments"),
     keywords: "commitments open orders received not billed accrual" },

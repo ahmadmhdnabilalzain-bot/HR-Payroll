@@ -58,7 +58,7 @@ export function orderPdf(o: Order, c: OrderPdfCtx): PdfDoc {
       money(a.vat)];
   });
   return {
-    kind: "statement",
+    kind: "letter",
     title: say("po.pdf.title"),
     subtitle: say("po.pdf.sub", { n: o.number, v: o.version }),
     reference: `${o.number}-v${o.version}`,
