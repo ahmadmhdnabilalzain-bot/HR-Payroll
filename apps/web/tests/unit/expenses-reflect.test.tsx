@@ -9,6 +9,9 @@ import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { Expenses } from "../../src/pay/Expenses";
 import { loadPay } from "../../src/pay/load";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /** HR's Expense claims list shows the claims people send in the demo
  * (journey J2, LEDGER 24as), beside the seeded ones. */

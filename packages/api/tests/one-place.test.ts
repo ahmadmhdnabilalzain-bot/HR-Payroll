@@ -57,7 +57,7 @@ describe("one place for transactions and adapters", () => {
     for (const f of outsideDb) {
       const m = ADAPTER.exec(f.text);
       if (m === null) continue;
-      expect(f.rel, f.rel).toBe("main.ts");
+      expect(["main.ts", "start-server.ts"], f.rel).toContain(f.rel);
       expect(m[1]).toBe("pg");
     }
   });

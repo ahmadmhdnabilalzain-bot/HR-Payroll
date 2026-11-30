@@ -3,6 +3,7 @@ import * as demoData from "@payroll/demo-data";
 import { canonical, sha256 } from "@payroll/tenant";
 import { defineModule, slice } from "../../src/kernel/define";
 import { buildRegistry, registry } from "../../src/kernel/registry";
+import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
@@ -73,7 +74,8 @@ const DESK_BATCH_2 = [
 /**
  * What modules added after the registry landed (the insurer's two).
  * Append-only: the checks below strip exactly these and compare what is
- * left with today's lists, and the new entries must come last.
+ * left with today's lists. Position is checked by "new entries come
+ * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
   areas: ["time.absences", "time.leave-balances", "me.absence",
@@ -149,6 +151,20 @@ const ADDED = {
 };
 
 /**
+ * A list in the registry's order: the frozen legacy entries first, in
+ * their own order, then every other entry sorted by key. A module put in
+ * the middle (a new area changes nav order for users) fails this.
+ */
+function expectLegacyThenSorted(list: readonly string[],
+  frozen: readonly string[]): void {
+  const legacyHere = frozen.filter((x) => list.includes(x));
+  expect(list.slice(0, legacyHere.length)).toEqual(legacyHere);
+  const rest = list.slice(legacyHere.length);
+  expect(rest.filter((x) => frozen.includes(x))).toEqual([]);
+  expect(rest).toEqual([...rest].sort((a, b) => a.localeCompare(b)));
+}
+
+/**
  * `list` without the added entries. Modules from parallel branches may
  * land in any order, so the added entries are removed wherever they sit
  * and each must be present; what is left must equal today's list.
@@ -175,6 +191,25 @@ describe("the registry equals today's lists", () => {
     expect(untilAdded([...SECTIONS], ADDED.sections as never[]))
       .toEqual(today.sections);
   });
+
+  it("new entries come last: legacy order first, the rest by id", () => {
+    expectLegacyThenSorted([...SECTIONS], legacy.SECTIONS);
+    expectLegacyThenSorted([...ITEM_TYPES], legacy.ITEM_KINDS);
+    // Areas: the nav group of an area is not its file group, so their
+    // order is pinned by "areas: same ids, same order" above.
+    const r = registry();
+    expectLegacyThenSorted(r.notes().filter((n) => n.place === "main")
+      .map((n) => n.id), legacy.NOTES_MAIN);
+    expectLegacyThenSorted(r.tasks().map((t) => t.id), legacy.TASKS_MAIN);
+  });
+
+  it("the order check can fail: a late entry in the middle is caught",
+    () => {
+      expect(() => expectLegacyThenSorted(["a", "zz", "b", "c"],
+        ["a", "b", "c"])).toThrow();
+      expect(() => expectLegacyThenSorted(["a", "b", "y", "z"],
+        ["a", "b"])).not.toThrow();
+    });
 
   it("views: the same sections have a view", () => {
     expect(Object.keys(VIEWS).sort()).toEqual([...today.views,

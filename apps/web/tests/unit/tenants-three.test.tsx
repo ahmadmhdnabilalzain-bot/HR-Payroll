@@ -54,6 +54,9 @@ import { setTenantConfig, words } from "../../src/tenant/tenant";
 import { ToastProvider } from "../../src/ui/Toast";
 import { VIEWS, type ViewProps } from "../../src/views";
 import { pdfText } from "../helpers/pdf-text";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /**
  * Four tenants from one codebase (tenant spec 8, T6, T9): the demo

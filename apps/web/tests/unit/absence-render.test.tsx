@@ -11,6 +11,9 @@ import { loadTimeSource } from "../../src/demo/data/time-load";
 import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 configure({ asyncUtilTimeout: 8000 });
 afterEach(cleanup);

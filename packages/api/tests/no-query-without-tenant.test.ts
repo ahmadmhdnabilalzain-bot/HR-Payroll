@@ -75,7 +75,8 @@ describe("no query without a tenant: static", () => {
       '(?:\\.\\.?/)+db/pg(?:lite)?)"');
     const opens = outside.filter((f) => re.test(
       readFileSync(join(SRC, f), "utf8")));
-    expect(opens).toEqual(["main.ts"]);
+    // start-server.ts is the serve half of main.ts (both entry points).
+    expect(opens).toEqual(["main.ts", "start-server.ts"]);
   });
 
   it("the owner connection is named only where it is reviewed", () => {

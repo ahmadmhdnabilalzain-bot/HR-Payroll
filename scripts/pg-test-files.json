@@ -1,0 +1,19 @@
+[
+  "tests/accrual-pg.integration.test.ts",
+  "tests/accrual-pg2.integration.test.ts",
+  "tests/c1-idle.integration.test.ts",
+  "tests/journal-pg.integration.test.ts",
+  "tests/ledger-control-pg.integration.test.ts",
+  "tests/ledger-pg.integration.test.ts",
+  "tests/ledger-reports-pg.integration.test.ts",
+  "tests/migrate-upgrade.integration.test.ts",
+  "tests/payables-pg.integration.test.ts",
+  "tests/pg-channels.integration.test.ts",
+  "tests/pg-plan6.integration.test.ts",
+  "tests/pg-plan7.integration.test.ts",
+  "tests/pg.integration.test.ts",
+  "tests/posting-pg.integration.test.ts",
+  "tests/r-minor-guards.test.ts",
+  "tests/r6-pg.integration.test.ts",
+  "tests/throttle-pg.integration.test.ts"
+]

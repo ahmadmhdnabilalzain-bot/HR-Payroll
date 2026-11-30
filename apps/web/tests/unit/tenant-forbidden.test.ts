@@ -212,15 +212,24 @@ describe("the baseline", () => {
     expect(b.deep["zarqan"] ?? []).toEqual([]);
   });
 
-  it("reports the entries cleaned since (never failing)", () => {
+  it("the baseline holds no entry that is already cleaned", () => {
+    // A cleaned entry must be deleted from the baseline (rewrite it
+    // with TENANT_FORBIDDEN_WRITE=1), so the list can only shrink.
+    const stale: string[] = [];
     for (const kind of ["catalogue", "data", "deep"] as const) {
       for (const id of TENANTS) {
-        const stale = (read()[kind][id] ?? []).filter((x) =>
-          !(now[kind][id] ?? []).includes(x));
-        if (stale.length > 0) {
-          console.info(`${kind} ${id}: ${stale.length} stale entries`);
+        for (const x of read()[kind][id] ?? []) {
+          if (!(now[kind][id] ?? []).includes(x)) {
+            stale.push(`${kind} ${id}: ${x}`);
+          }
         }
       }
     }
+    if (WRITE) return;
+    expect(stale).toEqual([]);
+  });
+
+  it("the write switch is never left on in CI", () => {
+    expect(WRITE && process.env.CI !== undefined).toBe(false);
   });
 });

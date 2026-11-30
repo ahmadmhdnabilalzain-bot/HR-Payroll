@@ -46,6 +46,47 @@ x-api-env: &api-env
   MFA_RECENT_MINUTES: ${MFA_RECENT_MINUTES:-15}
   # The API runs the purge jobs itself this often (0 turns it off).
   JOBS_INTERVAL_MINUTES: ${JOBS_INTERVAL_MINUTES:-60}
+  # Optional, passed through from deploy/.env (empty: not configured).
+  # A provider group is all or nothing: a half-set group stops the API
+  # at start and names the missing variables (config-channels.ts).
+  # Error reporting (packages/monitor): empty DSN is off.
+  MONITOR_DSN: ${MONITOR_DSN:-}
+  MONITOR_ENVIRONMENT: ${MONITOR_ENVIRONMENT:-}
+  MONITOR_TENANT: ${MONITOR_TENANT:-}
+  MONITOR_ERROR_SAMPLE_RATE: ${MONITOR_ERROR_SAMPLE_RATE:-}
+  MONITOR_TRACES_SAMPLE_RATE: ${MONITOR_TRACES_SAMPLE_RATE:-}
+  # The git commit this image was built from (shown by /healthz).
+  BUILD_SHA: ${BUILD_SHA:-}
+  # Email out (both), WhatsApp (all five), inbound email (domain and
+  # basic auth), Google and Microsoft sign-in (id and secret each).
+  POSTMARK_SERVER_TOKEN: ${POSTMARK_SERVER_TOKEN:-}
+  EMAIL_FROM: ${EMAIL_FROM:-}
+  WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+  WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+  WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+  WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+  WHATSAPP_GRAPH_VERSION: ${WHATSAPP_GRAPH_VERSION:-}
+  INBOUND_EMAIL_DOMAIN: ${INBOUND_EMAIL_DOMAIN:-}
+  INBOUND_EMAIL_BASIC_AUTH: ${INBOUND_EMAIL_BASIC_AUTH:-}
+  INBOUND_EMAIL_AUTHSERV_ID: ${INBOUND_EMAIL_AUTHSERV_ID:-}
+  GOOGLE_OIDC_CLIENT_ID: ${GOOGLE_OIDC_CLIENT_ID:-}
+  GOOGLE_OIDC_CLIENT_SECRET: ${GOOGLE_OIDC_CLIENT_SECRET:-}
+  ENTRA_CLIENT_ID: ${ENTRA_CLIENT_ID:-}
+  ENTRA_CLIENT_SECRET: ${ENTRA_CLIENT_SECRET:-}
+  PUBLIC_API_BASE_URL: ${PUBLIC_API_BASE_URL:-}
+  PUBLIC_APP_BASE_URL: ${PUBLIC_APP_BASE_URL:-}
+  # A role that lists every company past row-level security (the
+  # payroll_backup login), for the jobs that visit every company
+  # (sweep-files, rotate-master-key). Keep it off the serving API when
+  # you can: run those commands as one-off containers instead.
+  JOBS_LIST_DATABASE_URL: ${JOBS_LIST_DATABASE_URL:-}
+  # Signed tenant packs: a JSON object of key id to public key.
+  PACK_SIGNING_KEYS: ${PACK_SIGNING_KEYS:-}
+  # Letter PDFs need Chrome or Chromium, which this image does not
+  # contain: without CHROME_PATH letter PDFs answer 503. Set these only
+  # on an image that adds a browser.
+  CHROME_PATH: ${CHROME_PATH:-}
+  CHROME_NO_SANDBOX: ${CHROME_NO_SANDBOX:-}
 
 services:
   db:

@@ -9,6 +9,7 @@ import { parseHash } from "../../src/demo/route";
 import { DemoProvider, useDemo, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { GRANTS } from "../../src/nav/seats";
+import { useFreshStory } from "./story";
 import { RouteBoundary } from "../../src/shell/RouteBoundary";
 import { setTenantConfig } from "../../src/tenant/tenant";
 import { ToastProvider } from "../../src/ui/Toast";
@@ -91,6 +92,7 @@ function plan(tenant: string): { hash: string; seat: string }[] {
  */
 export function firstPaintOf(tenant: string): void {
   describe(`first paint of every route: ${tenant}`, () => {
+    useFreshStory();
     // What jsdom lacks and a browser has (the same stand-ins as
     // no-animate.test.tsx): they draw nothing and throw nothing.
     beforeAll(() => {

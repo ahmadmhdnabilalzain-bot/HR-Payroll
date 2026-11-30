@@ -56,12 +56,16 @@ describe("the signup switch", () => {
     expect(r.status, r.text).toBe(404);
   });
 
-  it("both server entries pass the switch to the app", () => {
+  it("both server entries serve through the one path that passes it", () => {
     // A missing line would leave signup closed even where it is set
-    // (the smoke stack), so each entry that serves must carry it.
+    // (the smoke stack): the shared serve path carries it and each
+    // entry must go through that path.
+    const read = (f: string) =>
+      readFileSync(new URL(f, import.meta.url), "utf8");
+    expect(read("../src/start-server.ts"))
+      .toContain("signupEnabled: cfg.signupEnabled");
     for (const entry of ["../src/main.ts", "../../../deploy/serve.ts"]) {
-      const text = readFileSync(new URL(entry, import.meta.url), "utf8");
-      expect(text, entry).toContain("signupEnabled: cfg.signupEnabled");
+      expect(read(entry), entry).toMatch(/startServer|runServer/);
     }
   });
 });

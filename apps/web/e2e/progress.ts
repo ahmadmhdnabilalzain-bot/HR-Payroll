@@ -15,6 +15,8 @@ import { dirname, join } from "node:path";
  */
 export interface ChunkRecord {
   key: string;
+  /** E2E_RUN_ID of the run that wrote it (see `runId`). */
+  run?: string;
   status: "passed" | "failed";
   routes: number;
   findings: string[];
@@ -24,6 +26,13 @@ export interface ChunkRecord {
 /** Where the progress files live (git-ignored). */
 export const PROGRESS_DIR = process.env["E2E_PROGRESS_DIR"] ??
   join(import.meta.dirname, "..", "e2e-progress");
+
+/**
+ * Which code and build a run tests (set by scripts/e2e-shard.mjs). A
+ * chunk that passed under another id says nothing about this code, so
+ * it is not skipped on resume. Empty when Playwright is run directly.
+ */
+export const runId = (): string => process.env["E2E_RUN_ID"] ?? "";
 
 /** A short stable id for a list of routes (a changed list is new work). */
 export function digest(routes: readonly string[]): string {
@@ -40,15 +49,16 @@ export function chunks<T>(list: readonly T[], size: number): T[][] {
   return out;
 }
 
-/** The keys whose last line says "passed". */
-export function passedKeys(file: string): Set<string> {
+/** The keys whose last line says "passed", for this run id. */
+export function passedKeys(file: string, run: string = runId())
+  : Set<string> {
   const done = new Set<string>();
   if (!existsSync(file)) return done;
   for (const line of readFileSync(file, "utf8").split("\n")) {
     if (line.trim() === "") continue;
     try {
       const r = JSON.parse(line) as ChunkRecord;
-      if (r.status === "passed") done.add(r.key);
+      if (r.status === "passed" && (r.run ?? "") === run) done.add(r.key);
       else done.delete(r.key);
     } catch {
       // A half-written last line (a killed run) is ignored.
@@ -60,5 +70,5 @@ export function passedKeys(file: string): Set<string> {
 /** Appends one line; creates the folder first. */
 export function record(file: string, r: ChunkRecord): void {
   mkdirSync(dirname(file), { recursive: true });
-  appendFileSync(file, JSON.stringify(r) + "\n");
+  appendFileSync(file, JSON.stringify({ ...r, run: runId() }) + "\n");
 }

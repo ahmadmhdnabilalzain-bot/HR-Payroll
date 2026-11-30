@@ -10,8 +10,10 @@
  *   pnpm e2e:shard verify               every test is in a shard once
  *   pnpm e2e:shard serve | stop         start or stop the one preview server
  *
- * Flags: --resume (skip shards that passed, and, inside the long
- * walks, the chunks that passed), --rebuild (build the app again),
+ * Flags: --resume (skip shards that passed for this same code and
+ * build, and, inside the long walks, the chunks that passed), --rebuild
+ * (build the app again; it is also built again whenever dist/ was not
+ * built from the code as it is now),
  * --project=desktop|phone, --workers=N (default 1, capped at 2),
  * --timeout=MIN (replaces the shard's limit), and any flags after `--`
  * go to Playwright (for example `-- --grep "payslip"`).
@@ -23,8 +25,10 @@
  * e2e-progress/<name>.log (both git-ignored).
  */
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { appendFileSync, createWriteStream, existsSync, mkdirSync,
-  openSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+  openSync, readdirSync, readFileSync, statSync, writeFileSync, rmSync }
+  from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GROUPS, SHARDS } from "./e2e-shards.mjs";
@@ -88,13 +92,80 @@ const answers = async () => {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Builds the app (dist/) when asked or when there is none. */
+const STAMP = join(OUT, "dist-stamp.json");
+const vcs = (args) => spawnSync("git", args, { cwd: WEB,
+  encoding: "utf8" });
+
+/**
+ * What the code is: the commit, plus a hash of any uncommitted change
+ * (tracked diff and untracked file names), so an edit after the commit
+ * is a different source too.
+ */
+export function sourceId(run = vcs) {
+  const head = run(["rev-parse", "HEAD"]);
+  if (head.status !== 0) return "unknown";
+  const sha = head.stdout.trim();
+  const diff = run(["diff", "HEAD", "--", "."]).stdout ?? "";
+  const loose = run(["ls-files", "--others", "--exclude-standard", "."])
+    .stdout ?? "";
+  if (diff === "" && loose === "") return sha;
+  return `${sha}+${createHash("sha256").update(diff).update(loose)
+    .digest("hex").slice(0, 12)}`;
+}
+
+/** A hash of every file name and byte under a folder; null if absent. */
+export function hashDir(dir) {
+  if (!existsSync(dir)) return null;
+  const h = createHash("sha256");
+  const walk = (abs, rel) => {
+    for (const name of readdirSync(abs).sort()) {
+      const p = join(abs, name);
+      if (statSync(p).isDirectory()) walk(p, `${rel}${name}/`);
+      else h.update(`${rel}${name}\0`).update(readFileSync(p));
+    }
+  };
+  walk(dir, "");
+  return h.digest("hex");
+}
+
+/**
+ * Why dist/ cannot be trusted for this source, or null. It was built
+ * from the stamped source, and its bytes are the ones stamped.
+ */
+export function staleReason({ stamp, source, dist }) {
+  if (dist === null) return "there is no dist/";
+  if (stamp === null) return "dist/ was not built by this runner";
+  if (stamp.source !== source) return "dist/ was built from other code";
+  if (stamp.dist !== dist) return "dist/ changed since it was built";
+  return null;
+}
+
+function readStamp() {
+  try {
+    return JSON.parse(readFileSync(STAMP, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Builds the app (dist/) when asked, when there is none, or when it was
+ * not built from the code as it is now. Returns what the run tests: the
+ * source id and the hash of the dist/ that serves it.
+ */
 function build(rebuild) {
-  if (!rebuild && existsSync(join(WEB, "dist", "index.html"))) return;
-  console.log("server: building the app (vite build)");
-  const b = spawnSync("pnpm", ["exec", "vite", "build"],
-    { cwd: WEB, stdio: "inherit" });
-  if (b.status !== 0) throw new Error("vite build failed");
+  const source = sourceId();
+  const dir = join(WEB, "dist");
+  const why = rebuild ? "--rebuild" : staleReason({ stamp: readStamp(),
+    source, dist: hashDir(dir) });
+  if (why !== null) {
+    console.log(`server: building the app (vite build): ${why}`);
+    const b = spawnSync("pnpm", ["exec", "vite", "build"],
+      { cwd: WEB, stdio: "inherit" });
+    if (b.status !== 0) throw new Error("vite build failed");
+    writeFileSync(STAMP, JSON.stringify({ source, dist: hashDir(dir) }));
+  }
+  return { source, dist: hashDir(dir) };
 }
 
 /**
@@ -106,11 +177,11 @@ function build(rebuild) {
  */
 async function ensureServer(rebuild) {
   if (await answers()) {
-    if (rebuild) build(true);
+    const built = build(rebuild);
     console.log(`server: reusing ${BASE}`);
-    return () => undefined;
+    return { stop: () => undefined, built };
   }
-  build(rebuild);
+  const built = build(rebuild);
   // The log is a file, not a pipe, so the server outlives this process.
   const fd = openSync(join(OUT, "server.log"), "a");
   const child = spawn("pnpm", ["exec", "vite", "preview", "--port",
@@ -122,11 +193,11 @@ async function ensureServer(rebuild) {
   if (!(await answers())) throw new Error(`no answer on ${BASE}`);
   console.log(`server: started on ${BASE} (pid ${child.pid})`);
   const keep = process.env.E2E_KEEP_SERVER === "1";
-  return () => {
+  return { built, stop: () => {
     if (keep) return;
     killGroup(child.pid, "SIGTERM");
     rmSync(SERVER_PID, { force: true });
-  };
+  } };
 }
 
 function killGroup(pid, sig) {
@@ -148,11 +219,12 @@ export function summary(text) {
 }
 
 /** One shard in its own process group, stopped at its time limit. */
-function runShard(name, flags) {
+function runShard(name, flags, built) {
   const shard = SHARDS[name];
   const minutes = flags.timeout ?? shard.timeoutMin;
   const args = playwrightArgs(shard, flags, minutes);
-  const env = { ...process.env, E2E_BASE_URL: BASE, ...shard.env };
+  const env = { ...process.env, E2E_BASE_URL: BASE, ...shard.env,
+    E2E_RUN_ID: `${built.source}:${String(built.dist).slice(0, 16)}` };
   if (flags.resume) {
     env.FAILOPEN_RESUME = "1";
     env.BLANK_RESUME = "1";
@@ -188,10 +260,12 @@ function runShard(name, flags) {
       const counts = summary(text);
       // Playwright's own limit ends the run: tests are left unrun.
       const globalCut = (counts["did not run"] ?? 0) > 0;
-      const status = timedOut || globalCut ? "timeout"
-        : code === 0 ? "passed" : "failed";
+      const status = shardStatus({ timedOut, globalCut, code, counts });
       // Extra Playwright flags make a partial run: never counts as passed.
+      // The source and dist hash say what was tested: --resume only
+      // trusts a line for the same code and the same build.
       const line = { shard: name, status, code, counts,
+        source: built.source, dist: built.dist,
         partial: flags.extra.length > 0,
         seconds: Math.round((Date.now() - started) / 1000),
         at: new Date().toISOString() };
@@ -203,23 +277,45 @@ function runShard(name, flags) {
   });
 }
 
-/** The shards whose last progress line says passed. */
-function passedShards() {
-  const file = join(OUT, "shards.jsonl");
+/**
+ * "passed" needs exit 0 and not an all-skipped run: a run where every
+ * test was skipped tested nothing.
+ */
+export function shardStatus({ timedOut, globalCut, code, counts }) {
+  if (timedOut || globalCut) return "timeout";
+  if (code !== 0) return "failed";
+  if ((counts.passed ?? 0) === 0 && (counts.skipped ?? 0) > 0) {
+    return "failed";
+  }
+  return "passed";
+}
+
+/**
+ * The shards whose last progress line says passed for this very code
+ * and build. A line from another commit (or another dist/, or from
+ * before lines carried them) is not evidence about the code as it is.
+ */
+export function passedFrom(text, built) {
   const done = new Set();
-  if (!existsSync(file)) return done;
-  for (const l of readFileSync(file, "utf8").split("\n")) {
+  for (const l of text.split("\n")) {
     if (l.trim() === "") continue;
     try {
       const r = JSON.parse(l);
       if (r.partial) continue;
-      if (r.status === "passed") done.add(r.shard);
+      const same = r.source === built.source && r.dist === built.dist;
+      if (r.status === "passed" && same) done.add(r.shard);
       else done.delete(r.shard);
     } catch {
       // A half-written line is ignored.
     }
   }
   return done;
+}
+
+function passedShards(built) {
+  const file = join(OUT, "shards.jsonl");
+  return existsSync(file) ? passedFrom(readFileSync(file, "utf8"), built)
+    : new Set();
 }
 
 function list() {
@@ -289,8 +385,9 @@ async function main() {
   }
   const { flags } = parseArgs(rest);
   const names = expand(cmd);
-  const skip = flags.resume ? passedShards() : new Set();
-  const stopServer = await ensureServer(flags.rebuild === true);
+  const { stop: stopServer, built } = await ensureServer(
+    flags.rebuild === true);
+  const skip = flags.resume ? passedShards(built) : new Set();
   const results = [];
   try {
     for (const n of names) {
@@ -298,7 +395,7 @@ async function main() {
         console.log(`shard ${n}: passed before, skipped (--resume)`);
         continue;
       }
-      results.push(await runShard(n, flags));
+      results.push(await runShard(n, flags, built));
     }
   } finally {
     stopServer();

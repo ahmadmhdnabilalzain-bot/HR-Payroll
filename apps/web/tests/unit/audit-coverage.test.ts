@@ -8,7 +8,7 @@ import { buildDemoSource } from "../../src/demo/data/adapter";
 import { INITIAL, reduce, type Action, type BaseAction, type DemoState }
   from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
-import { readWeb } from "../helpers/files";
+import { filesUnder, readWeb } from "../helpers/files";
 
 const src = buildDemoSource();
 const d = src.at({});
@@ -40,6 +40,26 @@ const legacy = new Set(Object.keys(LEGACY_AUDITED));
 const gaps = new Set(GAP_TYPES);
 const exempt = new Set(Object.keys(AUDIT_EXEMPT));
 
+const SRC_FILES = filesUnder("src", [".ts", ".tsx"])
+  .map((f) => f.replace(/^src\//, ""));
+const FILE_REF = /\b((?:[\w-]+\/)*[\w.-]+\.tsx?)\b/g;
+const RULE_REF = new RegExp("\\b(?:\\d+[a-z]{1,2} rule \\d+|" +
+  "spec \\d+(?:\\.\\d+)* rule \\d+|ruling \\d+)\\b", "i");
+
+/**
+ * Why a reason is not good enough, or null. It must name a source file
+ * that exists under src (the code that covers the case) or a rule or
+ * ruling by number. Length alone proves nothing.
+ */
+function reasonProblem(why: string): string | null {
+  const files = [...why.matchAll(FILE_REF)].map((m) => m[1] ?? "");
+  const missing = files.filter((f) => !SRC_FILES.some((s) =>
+    s === f || s.endsWith(`/${f}`)));
+  if (missing.length > 0) return `${missing[0]} does not exist`;
+  if (files.length > 0 || RULE_REF.test(why)) return null;
+  return "names no file and no rule";
+}
+
 describe("every action type writes an audit line, or says why not", () => {
   it("no registered type is left without one or the other", () => {
     const loose = types.filter((t) => !own.has(t) && !legacy.has(t) &&
@@ -61,16 +81,30 @@ describe("every action type writes an audit line, or says why not", () => {
     expect(stale).toEqual([]);
   });
 
-  it("every exemption has a reason of its own", () => {
+  it("every exemption names the file or the rule behind it", () => {
     for (const [t, why] of Object.entries(AUDIT_EXEMPT)) {
-      expect([t, why.length > 20]).toEqual([t, true]);
+      expect([t, reasonProblem(why)]).toEqual([t, null]);
     }
+  });
+
+  it("the reason check can fail", () => {
+    expect(reasonProblem("x".repeat(40))).not.toBeNull();
+    expect(reasonProblem("Nothing to record here, honestly, truly."))
+      .not.toBeNull();
+    expect(reasonProblem("Lives in nowhere/Missing.tsx entirely."))
+      .toMatch(/does not exist/);
+    expect(reasonProblem("See demo/state.tsx for the view state."))
+      .toBeNull();
+    expect(reasonProblem("Spec 2.7 rule 3 leaves it out.")).toBeNull();
   });
 
   it("the typed legacy list equals what auditFor's switch names", () => {
     const text = readWeb("src/demo/audit-actions.ts");
     const a = text.indexOf("export function auditFor");
     const b = text.indexOf("const SANDBOX");
+    // A renamed marker would slice the wrong text and compare nothing.
+    expect(a).toBeGreaterThanOrEqual(0);
+    expect(b).toBeGreaterThan(a);
     const cases = [...text.slice(a, b).matchAll(/case "([^"]+)":/g)]
       .map((m) => m[1] ?? "").filter((c) => !exempt.has(c));
     expect([...legacy].sort()).toEqual([...new Set(cases)].sort());

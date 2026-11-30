@@ -12,6 +12,9 @@ import { areasFor, mayOpen, roleAllows } from "../../src/nav/registry";
 import { seatOf } from "../../src/nav/seats";
 import { ToastProvider } from "../../src/ui/Toast";
 import { start, withSet } from "../helpers/ops";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 const source = buildDemoSource();
 

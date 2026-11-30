@@ -11,6 +11,9 @@ import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { ThemeProvider } from "../../src/theme/ThemeProvider";
 import { safeAnimate, safeGetAnimations } from "../../src/ui/safeAnimate";
 import { ToastProvider } from "../../src/ui/Toast";
+import { useFreshStory } from "../helpers/story";
+
+useFreshStory();
 
 /**
  * Without Element.animate the app must still draw (it used to go

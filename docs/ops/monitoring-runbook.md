@@ -10,14 +10,14 @@ and which are only described. Nothing here has had an outside review.
 | --- | --- |
 | Settings, off by default (`packages/monitor/src/config.ts`) | Built, tested |
 | Scrubbing of text and events (`text.ts`, `event.ts`) | Built, tested |
-| Server reporting (`node.ts`) with the real Sentry SDK | Built, tested with a fake transport |
-| Browser reporting (`browser.ts`) with the real Sentry SDK | Built, tested in jsdom with a fake transport |
+| Server reporting (`node.ts`), real Sentry SDK | Built, fake transport |
+| Browser reporting (`browser.ts`), real SDK | Built, jsdom, fake transport |
 | API: unhandled error reported once with the request id | Built, tested |
 | API: `GET /healthz`, `GET /readyz` | Built, tested |
-| Web entry start call (`apps/web/src/monitor/init.ts`) | Built, tested (off and on, SDK mocked) |
+| Web start call (`apps/web/src/monitor/init.ts`) | Built, tested, SDK mocked |
 | Sending to a real GlitchTip or Sentry server | NOT run. No server, no DSN |
 | Source maps / debug ids upload to the backend | Described only |
-| GlitchTip install, retention, projects, alerts, uptime monitors | Described only (sections 4 to 8) |
+| GlitchTip install, retention, alerts, uptime | Described only (4 to 8) |
 | Alert to fix session to email chain | Described only (section 9), not tested |
 | Automatic deploy | Does not exist. Policy pending the owner (section 10) |
 
@@ -88,10 +88,13 @@ handler is installed, nothing is built and nothing is sent.
 | --- | --- | --- |
 | `MONITOR_DSN` | `VITE_MONITOR_DSN` | empty: off |
 | `MONITOR_ENVIRONMENT` | `VITE_MONITOR_ENVIRONMENT` | `production` |
-| `MONITOR_RELEASE` | `VITE_MONITOR_RELEASE` | git sha from `BUILD_SHA`, `GIT_SHA`, `RENDER_GIT_COMMIT` or `SOURCE_COMMIT`; else `unknown` |
+| `MONITOR_RELEASE` | `VITE_MONITOR_RELEASE` | git sha (below), or `unknown` |
 | `MONITOR_TENANT` | `VITE_MONITOR_TENANT` | `unset` |
 | `MONITOR_ERROR_SAMPLE_RATE` | `VITE_MONITOR_ERROR_SAMPLE_RATE` | 1 |
 | `MONITOR_TRACES_SAMPLE_RATE` | `VITE_MONITOR_TRACES_SAMPLE_RATE` | 0 |
+
+The release is read from `BUILD_SHA`, `GIT_SHA`, `RENDER_GIT_COMMIT` or
+`SOURCE_COMMIT`, in that order.
 
 One DSN switches the backend: change it and nothing else changes.
 Pinned SDK versions: `@sentry/node` and `@sentry/browser` 11.20.0
@@ -194,7 +197,7 @@ them before the app. No sign-in, no company data.
 | Route | Answers | Use |
 | --- | --- | --- |
 | `GET /healthz` | `{"status":"ok","build":"<sha>"}` | Is the process up |
-| `GET /readyz` | the same with `ok`, or `fail` with status 503 | Does the database answer a trivial query |
+| `GET /readyz` | `ok`, or `fail` with status 503 | Does the database answer |
 
 Rate rule: `/healthz` does no work. `/readyz` asks the database at
 most once every 5 seconds whatever the call rate (the answer is
