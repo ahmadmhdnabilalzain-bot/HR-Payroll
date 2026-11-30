@@ -1,0 +1,146 @@
+import { fils } from "@payroll/engine";
+import { useState } from "react";
+import { hrefOf } from "../demo/route";
+import { AmountInput, tryAmt } from "../leaveadv/bits";
+import b from "../ui/button.module.css";
+import { Money } from "../ui/Money";
+import { useToast } from "../ui/Toast";
+import s from "../otherpay/otherpay.module.css";
+import { Pill } from "./bits";
+import { docLabel } from "./explain-vat";
+import { PORTAL_BOXES, type PortalBox } from "./model";
+import type { Tax } from "./useTax";
+import type { VatView } from "./vat";
+
+/**
+ * The parts of the VAT page a person decides or types: the input tax
+ * each purchase claims (the product never decides it) and boxes 2, 6
+ * and 7, entered from the authority's portal (never worked out here).
+ * Both lock once the preparer sends the return for review.
+ */
+export function Claims(p: { t: Tax; v: VatView; edit: boolean }) {
+  const { t, v } = p;
+  const { say } = t;
+  const toast = useToast();
+  const buys = v.docs.filter((d) => d.direction === "purchase");
+  return (
+    <section aria-labelledby="vat-claims" className={s.form}>
+      <h2 id="vat-claims" className={s.h2}>{say("claims.title")}</h2>
+      <p className={s.muted}>{say("claims.lede")}</p>
+      {buys.length === 0 ? <p className={s.note}>{say("claims.none")}</p>
+        : <ul className={s.rows}>{buys.map((d) => {
+          const canClaim = d.treatment === "standard";
+          return (
+            <li key={d.id} className={s.row}>
+              <div className={s.rowMain}>
+                <a href={hrefOf("payables", "bills", d.ref)}>
+                  {docLabel(d, say)}</a>
+                <span className={s.muted}>{t.day(d.date)}{", "}
+                  {say(`tr.${d.treatment}`)}</span>
+              </div>
+              <div className={s.rowSide}>
+                <Money value={fils(BigInt(d.net))} size="sm" tween={false} />
+                <span className={s.muted}>{say("col.vat")}{" "}
+                  <Money value={fils(BigInt(d.vat))} size="sm"
+                    tween={false} /></span>
+              </div>
+              <div className={s.rowActions}>
+                <Pill state={d.claim ?? "waiting"}>{say(canClaim
+                  ? `claim.${d.claim ?? "undecided"}`
+                  : "claim.notApplicable")}</Pill>
+                {p.edit && canClaim && (["full", "none"] as const).map((c) =>
+                  <button key={c} type="button" aria-pressed={d.claim === c}
+                    className={`${b.btn} ${d.claim === c ? b.primary
+                      : b.secondary}`} onClick={() => {
+                      t.act({ type: "tax-claim", docId: d.id, claim: c });
+                      toast.show(say(`toast.claim.${c}`));
+                    }}>{say(`act.claim.${c}`)}</button>)}
+              </div>
+            </li>);
+        })}</ul>}
+    </section>
+  );
+}
+
+function EnterBox(p: { t: Tax; box: PortalBox; done: () => void }) {
+  const { t, box } = p;
+  const { say } = t;
+  const [amount, setAmount] = useState("");
+  const [vat, setVat] = useState("");
+  const a = tryAmt(amount);
+  const x = tryAmt(vat);
+  return (
+    <div className={s.form}>
+      <AmountInput label={say("portal.amount", { n: box })} value={amount}
+        onChange={setAmount} />
+      <AmountInput label={say("portal.vat", { n: box })} value={vat}
+        onChange={setVat} />
+      <button type="button" className={`${b.btn} ${b.primary}`}
+        disabled={a === null || x === null} onClick={() => {
+          if (a === null || x === null) return;
+          t.act({ type: "tax-portal", box, entry: { kind: "entered",
+            amount: a, vat: x } });
+          p.done();
+        }}>{say("act.portal.save")}</button>
+    </div>
+  );
+}
+
+function PortalRow(p: { t: Tax; v: VatView; box: PortalBox;
+  edit: boolean }) {
+  const { t, v, box } = p;
+  const { say } = t;
+  const toast = useToast();
+  const [typing, setTyping] = useState(false);
+  const e = v.portal[box];
+  return (
+    <li className={s.row}>
+      <div className={s.rowMain}>
+        <strong>{say("box.title", { n: box, label: say(`box.${box}`) })}
+        </strong>
+        <span className={s.muted}>{e.kind === "not-entered"
+          ? say("portal.wait") : say("ex.portalBy", { name: t.who(e.by),
+            date: t.day(e.on) })}</span>
+      </div>
+      <div className={s.rowSide}>
+        <Pill state={e.kind}>{say(`st.${e.kind}`)}</Pill>
+        {e.kind === "entered" && <Money value={fils(BigInt(e.vat))}
+          size="sm" tween={false} />}
+      </div>
+      {p.edit && (
+        <div className={s.rowActions}>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            aria-pressed={e.kind === "none"} onClick={() => {
+              t.act({ type: "tax-portal", box, entry: { kind: "none" } });
+              toast.show(say("toast.portal"));
+            }}>{say("act.portal.none")}</button>
+          <button type="button" className={`${b.btn} ${b.secondary}`}
+            aria-expanded={typing} onClick={() => setTyping(!typing)}>
+            {say("act.portal.enter")}</button>
+          {e.kind !== "not-entered" && (
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => t.act({ type: "tax-portal", box,
+                entry: { kind: "not-entered" } })}>
+              {say("act.portal.clear")}</button>)}
+          {typing && <EnterBox t={t} box={box} done={() => {
+            setTyping(false);
+            toast.show(say("toast.portal"));
+          }} />}
+        </div>)}
+    </li>
+  );
+}
+
+export function Portal(p: { t: Tax; v: VatView; edit: boolean }) {
+  const { say } = p.t;
+  return (
+    <section aria-labelledby="vat-portal" className={s.form}>
+      <h2 id="vat-portal" className={s.h2}>{say("portal.title")}</h2>
+      <p className={s.muted}>{say("portal.lede")}</p>
+      <ul className={s.rows}>
+        {PORTAL_BOXES.map((x) => <PortalRow key={x} t={p.t} v={p.v} box={x}
+          edit={p.edit} />)}
+      </ul>
+    </section>
+  );
+}

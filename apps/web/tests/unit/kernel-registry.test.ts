@@ -92,11 +92,12 @@ const ADDED = {
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
     // The bank channel page under Pay (24cb follow-on).
-    "bankchan.page"],
+    "bankchan.page",
+    // VAT and corporate tax return preparation (finance-b tax).
+    "taxreturns.vat", "taxreturns.ct"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc",
-    "bankchan"],
+    "warnings", "exitdoc", "bankchan", "taxreturns"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -145,7 +146,10 @@ const ADDED = {
     // The bank feed log (24dj).
     "feed-pull",
     // The bank channel: supplier batches sent and read (24cb follow-on).
-    "bc-send", "bc-read"],
+    "bc-send", "bc-read",
+    // VAT and corporate tax return preparation (finance-b tax).
+    "tax-claim", "tax-portal", "tax-adj-add", "tax-adj-remove", "tax-sbr",
+    "tax-step", "tax-undo", "tax-decline", "tax-pdf"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -157,8 +161,8 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "bankFeed", "bankChan"],
-  slices: 17,
+    "bankFeed", "bankChan", "taxReturns"],
+  slices: 19,
 };
 
 /**
