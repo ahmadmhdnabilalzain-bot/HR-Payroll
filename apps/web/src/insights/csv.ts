@@ -38,6 +38,8 @@ const PERSON = new Set(["user", "user_id", "visitor_id", "person",
   "email", "ip", "ip_address", "cookie", "cookie_id", "device_id",
   "session_id", "username", "handle", "profile", "full_name", "phone",
   "employee", "employee_id", "name"]);
+/** Header names that would identify a person (refused). */
+export const PERSON_COLUMNS: readonly string[] = [...PERSON];
 const PERSONAL_TYPE = /personal|private|individual|profile|person\b/;
 const FORMULA = /^[=+\-@\t\r]/;
 

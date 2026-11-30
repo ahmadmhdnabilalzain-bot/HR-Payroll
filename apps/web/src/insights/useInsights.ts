@@ -16,6 +16,8 @@ export interface InsightsApi {
   /** One permission of the per-seat matrix (seats.ts). */
   can(cap: Cap): boolean;
   say: Say;
+  /** The demo day (AS_OF); never the real clock. */
+  today: string;
   lang: "en" | "ar";
   /** Why a step would be refused, or null. */
   check(e: InsDraft): Why | null;
@@ -39,7 +41,7 @@ export function useInsights(): InsightsApi {
   const check = (e: InsDraft): Why | null => can(s, e.kind === "report"
     ? "report" : "import") ? whyNot(s.insLog, e) : "INS_NO_DATA";
   return { web, soc, canAct: can(s, "import"), can: (c) => can(s, c),
-    say, lang, check, log: s.insLog,
+    say, today, lang, check, log: s.insLog,
     add: (e) => {
       const why = check(e);
       if (why !== null) return why;
