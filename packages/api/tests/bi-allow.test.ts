@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { seedCompany, type Seeded } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
+import { createTestDb } from "./helpers/test-db";
 
 type Ctx = Awaited<ReturnType<typeof makeApp>>;
 const PAY = ["bi:read", "bi:pay"];
@@ -53,6 +54,27 @@ describe("BI dataset allow-list", () => {
     const after = await call(ctx.app, k.secret, s.companyId, "GET",
       "/v1/bi/feed/headcount");
     expect(after.status).toBe(403);
+  });
+
+  it("marks a dropped dataset revoked and lets it come back", async () => {
+    const db = await createTestDb();
+    const ctx = await makeApp({ db });
+    const s = await seedCompany(ctx, "bid");
+    const k = await newKey(ctx, s);
+    await setList(ctx, s, k.key.id, ["headcount"]);
+    await setList(ctx, s, k.key.id, []);
+    const rows = await db.query<{ revoked_at: string | null }>(
+      "SELECT revoked_at FROM bi_dataset_allow WHERE api_key_id = $1",
+      [k.key.id]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.revoked_at).not.toBeNull();
+    const back = await setList(ctx, s, k.key.id, ["headcount"]);
+    expect(back.body.datasets).toEqual(["headcount"]);
+    const again = await db.query<{ revoked_at: string | null }>(
+      "SELECT revoked_at FROM bi_dataset_allow WHERE api_key_id = $1",
+      [k.key.id]);
+    expect(again).toHaveLength(1);
+    expect(again[0]?.revoked_at).toBeNull();
   });
 
   it("keeps pay behind bi:pay and audits the change", async () => {

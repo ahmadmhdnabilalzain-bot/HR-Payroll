@@ -3,7 +3,9 @@ import type { TimeFlowCtx } from "./conformance-time";
 /** One happy-path call per attendance device punch route. */
 export async function deviceFlow(f: TimeFlowCtx): Promise<void> {
   const { hit, owner, c, empId } = f;
-  const at = (hh: string) => `2026-03-02T${hh}:00:00.000Z`;
+  // April: earlier flows sign off March for this employee, and a day under
+  // a submitted or signed-off timesheet is refused (TIMESHEET_LOCKED).
+  const at = (hh: string) => `2026-04-02T${hh}:00:00.000Z`;
   const imp = await hit("importDevicePunches", owner, c, {}, { punches: [
     { deviceCode: "NG-HQ-01", badge: "0017", at: at("04"),
       direction: "in" },
