@@ -4,132 +4,179 @@
   "beat": "01",
   "take": 1,
   "what": "City at first light",
-  "note": "Take 1: gentle light change. Take 2 swings from deep blue to orange too fast."
+  "note": "Take 1: gentle light change. Take 2 swings from deep blue to orange too fast.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F02a",
   "beat": "02",
   "take": 1,
   "what": "Office floor, lights coming on",
-  "note": "Take 1: lights come on down the floor. Take 2 usable as an alternate."
+  "note": "Take 1: lights come on down the floor. Take 2 usable as an alternate.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F02b",
   "beat": "02",
   "take": 1,
   "what": "Arriving, from behind",
-  "note": "Take 1: walking, whole figure. Take 2 is a static back."
+  "note": "Take 1: walking, whole figure. Take 2 is a static back.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F02c",
   "beat": "02",
   "take": 1,
   "what": "Coffee down, laptop opens",
-  "note": "Take 1: clean hands. Take 2: the hand and cup merge in the middle."
+  "note": "Take 1: clean hands. Take 2: the hand and cup merge in the middle.",
+  "tall_focus_x": 0.6,
+  "tall_ok": true
  },
  {
   "shot": "F05a",
   "beat": "05",
   "take": 1,
   "what": "Late at the desk, from behind",
-  "note": "Take 1. Take 2 rejected: charts readable on the monitors."
+  "note": "Take 1. Take 2 rejected: charts readable on the monitors.",
+  "tall_focus_x": 0.52,
+  "tall_ok": true
  },
  {
   "shot": "F05b",
   "beat": "05",
   "take": 2,
   "what": "Phone call, in profile",
-  "note": "Take 2: dark suit matches F05a and F05c. Face in profile: check at full speed."
+  "note": "Take 2: dark suit matches F05a and F05c. Face in profile: check at full speed.",
+  "tall_focus_x": 0.33,
+  "tall_ok": true
  },
  {
   "shot": "F05c",
   "beat": "05",
   "take": 1,
   "what": "Reading a page, in profile",
-  "note": "Take 1, reframed left to lose the blue map on the screen. Regenerate advised."
+  "note": "Take 1, reframed left to lose the blue map on the screen. Regenerate advised.",
+  "tall_focus_x": 0.3,
+  "tall_ok": true
  },
  {
   "shot": "F09",
   "beat": "09",
   "take": 1,
   "what": "Morning, the same desk, calmer",
-  "note": "Take 1: brighter, the light change the beat needs."
+  "note": "Take 1: brighter, the light change the beat needs.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F10a",
   "beat": "10",
   "take": 1,
   "what": "Team at a table",
-  "note": "Take 1: four people, natural. Take 2 is a good alternate."
+  "note": "Take 1: four people, natural. Take 2 is a good alternate.",
+  "tall_focus_x": 0.7,
+  "tall_ok": true
  },
  {
   "shot": "F10b",
   "beat": "10",
   "take": 2,
   "what": "A new colleague is welcomed",
-  "note": "Take 2: bright floor, a gesture of welcome. Take 1 is two silhouettes."
+  "note": "Take 2: bright floor, a gesture of welcome. Take 1 is two silhouettes.",
+  "tall_focus_x": 0.45,
+  "tall_ok": false
  },
  {
   "shot": "F13",
   "beat": "13",
   "take": 2,
   "what": "Leaving the meeting with purpose",
-  "note": "Take 2: walks away from camera. Take 1 rejected: stares into the lens."
+  "note": "Take 2: walks away from camera. Take 1 rejected: stares into the lens.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F14a",
   "beat": "14",
   "take": 2,
   "what": "Passport handed across a desk",
-  "note": "Take 2 is the less bad: both show a crest on the cover. REGENERATE."
+  "note": "Take 2 is the less bad: both show a crest on the cover. REGENERATE.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F14b",
   "beat": "14",
   "take": 1,
   "what": "A stack of papers squared up",
-  "note": "Take 1: clean, a pen laid on top."
+  "note": "Take 1: clean, a pen laid on top.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
  },
  {
   "shot": "F17",
   "beat": "17",
   "take": 2,
   "what": "Calendar and clock, a colleague looks up",
-  "note": "Take 2. Take 1 rejected: a readable \"12\" and he looks into the lens."
+  "note": "Take 2. Take 1 rejected: a readable \"12\" and he looks into the lens.",
+  "tall_focus_x": 0.78,
+  "tall_ok": false
  },
  {
   "shot": "F24a",
   "beat": "24",
   "take": 1,
   "what": "A phone lights up, a small smile",
-  "note": "Take 1: ends on the smile. Take 2 (a woman) is an equal alternate."
+  "note": "Take 1: ends on the smile. Take 2 (a woman) is an equal alternate.",
+  "tall_focus_x": 0.42,
+  "tall_ok": true
  },
  {
   "shot": "F24b",
   "beat": "24",
   "take": 1,
   "what": "Phone in a hand, close",
-  "note": "Take 1: the screen glows and cannot be read. Take 2: hand covers the phone."
+  "note": "Take 1: the screen glows and cannot be read. Take 2: hand covers the phone.",
+  "tall_focus_x": 0.55,
+  "tall_ok": true
  },
  {
   "shot": "F27",
   "beat": "27",
   "take": 2,
   "what": "Two people talk at a table",
-  "note": "Take 2: UAE national dress and a suit, calm. Take 1 is a good alternate."
+  "note": "Take 2: UAE national dress and a suit, calm. Take 1 is a good alternate.",
+  "tall_focus_x": 0.25,
+  "tall_ok": false
  },
  {
   "shot": "F31a",
   "beat": "31",
   "take": 2,
   "what": "Evening, the manager leaves",
-  "note": "Take 2: picks up the jacket and goes. Take 1 too dark."
+  "note": "Take 2: picks up the jacket and goes. Take 1 too dark.",
+  "tall_focus_x": 0.5,
+  "tall_ok": false
  },
  {
   "shot": "F31b",
   "beat": "31",
   "take": 1,
   "what": "The city at dusk",
-  "note": "Take 1: the same cluster of towers as F01. Take 2 is one building, close."
+  "note": "Take 1: the same cluster of towers as F01. Take 2 is one building, close.",
+  "tall_focus_x": 0.5,
+  "tall_ok": true
+ },
+ {
+  "shot": "F09",
+  "beat": "19",
+  "take": 2,
+  "what": "The manager at the desk again",
+  "note": "Second use of F09, take 2.",
+  "tall_focus_x": 0.3,
+  "tall_ok": true
  }
 ]
