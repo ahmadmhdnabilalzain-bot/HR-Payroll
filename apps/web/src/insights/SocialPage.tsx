@@ -40,7 +40,8 @@ export function SocialPage(p: { params?: Params }) {
         actions={soc === null ? undefined : <ReportButtons api={api}
           data="social" doc={() => socialDoc(c, { lang,
             source: sourceText, owner: soc.owner,
-            demo: soc.origin === "demo" })} />} />
+            demo: soc.origin === "demo",
+            spend: api.can("spend") })} />} />
       <PeriodSelect value={pd} say={say} onChange={setPd} />
       <SaveViewBar page="social" params={pd === "all" ? {} : { pd }} />
       <SourceLine api={api} data={soc === null ? null : { ...soc, rows }}
@@ -61,7 +62,7 @@ export function SocialPage(p: { params?: Params }) {
               why={why("engagements")} />
             <Kpi label={say("f.rate")} value={pct(c.rate, lang)}
               why={why("rate")} />
-            {c.spendFils > 0 && (
+            {c.spendFils > 0 && api.can("spend") && (
               <Kpi label={say("f.spend")} why={why("spend")}
                 value={<Money value={fils(BigInt(c.spendFils))}
                   tween={false} />} />)}

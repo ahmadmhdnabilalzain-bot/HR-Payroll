@@ -207,6 +207,8 @@ export interface DocCtx {
   lang: Lang;
   web: Loaded<WebRow> | null;
   soc: Loaded<SocRow> | null;
+  /** False: the seat has no spend right, so no spend column. */
+  spend?: boolean;
 }
 
 const sourceOf = (lang: Lang, d: Loaded<unknown>): string =>
@@ -219,7 +221,8 @@ export function viewDoc(v: SavedView, c: DocCtx): PdfDoc {
   const { lang } = c;
   const pd = periodOf(v.params["pd"]);
   const facts = (d: Loaded<unknown>) => ({ lang, source: sourceOf(lang, d),
-    owner: d.owner, demo: d.origin === "demo" });
+    owner: d.owner, demo: d.origin === "demo",
+    spend: c.spend !== false });
   if (v.page === "website" && c.web !== null) {
     return websiteDoc(calcWebsite(inPeriod(c.web.rows, pd)),
       facts(c.web));

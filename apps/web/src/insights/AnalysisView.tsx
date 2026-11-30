@@ -90,8 +90,9 @@ function Tbl(p: { label: string; head: string[]; children: ReactNode }) {
 const N = (why: Why, children: ReactNode): ReactNode => (
   <td className={s["num"]}><Cell why={why}>{children}</Cell></td>);
 
-function Missing(p: { api: InsightsApi; on: boolean; what: WordKey }) {
-  return p.on ? null : (
+function Missing(p: { api: InsightsApi; has: boolean;
+  cap: "website" | "social"; what: WordKey }) {
+  return p.has || !p.api.can(p.cap) ? null : (
     <p className={l["note"]}>{p.api.say("a.partNone",
       { what: p.api.say(p.what) })}</p>);
 }
@@ -200,14 +201,14 @@ function Campaigns(p: Panel) {
     </tr>);
   return c.empty ? <p className={l["note"]}>{say("a.d.nothing")}</p> : (
     <>
-      <Missing api={p.api} on={p.hasWeb} what="a.web" />
-      <Missing api={p.api} on={p.hasSoc} what="a.soc" />
+      <Missing api={p.api} has={p.hasWeb} cap="website" what="a.web" />
+      <Missing api={p.api} has={p.hasSoc} cap="social" what="a.soc" />
       <Tbl label={say("a.t.campaigns")} head={head}>
         {c.lines.map((x) => line(x, x.key, x.key === ""
           ? say("a.noCampaign") : x.key))}
         {line(c.total, TOTAL_KEY, say("x.step.total"))}
       </Tbl>
-      {p.hasWeb && p.api.web !== null && c.total.applications === null
+      {p.hasWeb && c.total.applications === null
         && <p className={l["note"]}>{say("a.noConv")}</p>}
     </>
   );
@@ -224,8 +225,8 @@ function Funnel(p: Panel) {
   const gain = f.social.find((x) => x.id === "gain");
   return (
     <>
-      <Missing api={p.api} on={p.hasWeb} what="a.web" />
-      <Missing api={p.api} on={p.hasSoc} what="a.soc" />
+      <Missing api={p.api} has={p.hasWeb} cap="website" what="a.web" />
+      <Missing api={p.api} has={p.hasSoc} cap="social" what="a.soc" />
       {p.hasWeb && !f.empty && (
         <Tbl label={say("a.f.web")} head={[say("a.f.step"),
           say("a.f.count"), say("a.f.rate"), say("a.f.drop")]}>
@@ -276,8 +277,8 @@ function Content(p: Panel) {
   const word = (k: string): string => say(`p.${k}` as WordKey);
   return (
     <>
-      <Missing api={p.api} on={p.hasWeb} what="a.web" />
-      <Missing api={p.api} on={p.hasSoc} what="a.soc" />
+      <Missing api={p.api} has={p.hasWeb} cap="website" what="a.web" />
+      <Missing api={p.api} has={p.hasSoc} cap="social" what="a.soc" />
       {p.hasSoc && (
         <div className={a["controls"]}>
           <label className={a["controlLabel"]} htmlFor="a-pf">
@@ -366,8 +367,8 @@ function Compare(p: Panel) {
         label={say("a.pd")} current={pd} options={[
           { v: "lw", text: say("a.pd.c.lw") },
           { v: "4w", text: say("a.pd.c.4w") }]} />
-      <Missing api={p.api} on={p.hasWeb} what="a.web" />
-      <Missing api={p.api} on={p.hasSoc} what="a.soc" />
+      <Missing api={p.api} has={p.hasWeb} cap="website" what="a.web" />
+      <Missing api={p.api} has={p.hasSoc} cap="social" what="a.soc" />
       {lead(p.hasWeb, c.web, "a.web")}
       {side("a.web", p.hasWeb, c.web)}
       {lead(p.hasSoc, c.soc, "a.soc")}
@@ -410,7 +411,7 @@ export function AnalysisView(p: { tab: string; params: Params }) {
     demo: used.some((d) => d?.origin === "demo") };
   const where: Where = { source: facts.source, lang };
   const panel: Panel = { api, tab, params: p.params,
-    web: tab === "acquisition" || web !== null ? rows.web : [],
+    web: rows.web,
     soc: tab === "acquisition" ? [] : rows.soc,
     hasWeb: web !== null, hasSoc: soc !== null && tab !== "acquisition",
     where };

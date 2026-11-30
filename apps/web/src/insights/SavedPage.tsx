@@ -19,7 +19,8 @@ function ViewPdf(p: { views: ViewsApi; view: SavedView }) {
   const { api } = p.views;
   const { say, lang, web, soc } = api;
   const doc = useMemo((): PdfDoc | null => {
-    try { return viewDoc(p.view, { lang, web, soc }); } catch {
+    try { return viewDoc(p.view, { lang, web, soc,
+      spend: api.can("spend") }); } catch {
       return null;
     }
   }, [p.view, lang, web, soc]);
