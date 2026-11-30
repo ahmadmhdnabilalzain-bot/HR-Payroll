@@ -44,13 +44,13 @@ From the audits and from the deal-kit script (`01-demo-script-20min.md`), the sa
 
 ## Re-check of the 13 gaps in `05-demo-gaps.md` against wave 8 head `b1f678a4`
 
-Checked on 30 Nov 2026 by opening each screen again on the new build (and by re-running the Hiring check). **None of the 13 is fixed.** The kit itself is the only thing that changed on wave 8 since the gaps were written (wave 8 merged `claude/deal-kit`).
+Checked on 30 Nov 2026 by opening each screen again on the new build (and by re-running the Hiring check). **12 of the 13 are still open; G3 (Purchase empty) is fixed on the newest wave 8 (`8ccd24f7`, which seeds Purchase).** The purchase module verdict below was made before that seed: it is now filled on a fresh load (Supplier quotes is still empty), so it would now read partly, fresh. The kit itself is the only thing that changed on wave 8 since the gaps were written (wave 8 merged `claude/deal-kit`).
 
 | Gap | Status | Evidence now |
 |---|---|---|
 | G1 Finding a page | **Open** | Search for "trial balance", "vat return", "stock valuation", "website insights", "supplier bills", "low stock" and Return still lands on `#/reports/<name>` and shows the Reports list; "pipeline" still lands on the Hiring board. The rail still has no Finance, Sales, Purchase or Stock entry. |
 | G2 Books carry payroll only | **Open** | Fresh: "Journals posted 0", "Nothing is posted yet". After the story: six accounts, AED 938,680.94, ties to net pay (2110 Cr 933,730.94). No sales, supplier or stock accounts; the balance sheet and cash flow show a negative asset (-4,950.00) and zero cash. |
-| G3 Purchase empty | **Open** | `#/purchase` still reads "Nothing has been raised yet". The automated walk (`purchase.spec.ts`, about 30 seconds) fills it and the screens then tie and carry 27 Oct dates. |
+| G3 Purchase empty | **FIXED** | Wave 8 `8ccd24f7` seeds Purchase (see `05-demo-gaps.md`). The finding below was made on the earlier head. |
 | G4 Reconciliation does not tie | **Open, worse** | After "Load and match": Payroll expected 1,100,558.21, Bank shows 1,032,193.21, Unexplained difference 68,440.00 (the two figures differ by 68,365.00). Lines dated 29 to 31 Oct show "Matched" after the demo day. |
 | G5 Budget against actual | **Open, worse** | Headline "Variance to date +AED 3,585,319.06" against a table total of +4,785,319.06 (fresh load shows +4,524,000.00); five cost centres at actual 0.00 "Favourable 100%". The budget plan total 8,308,800.00 differs from Cost and budget "Budget, year 11,422,800.00". |
 | G6 VAT Box 1 | **Open** | Box 1 still AED 4,354,200.00 against aged receivables AED 32,375.00. |

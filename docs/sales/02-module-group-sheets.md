@@ -71,13 +71,14 @@ still move.
 **Three screens to show.**
 1. Journals and Trial balance (`#/ledger/journals`, `#/ledger/trial`):
    after the pay run is signed off, "Journals posted 1" and "Debits
-   equal credits, exactly" at AED 938,680.94.
+   equal credits, exactly" at AED 938,680.94 (3 journals and AED
+   944,680.94 on an older build where Appendix A, the Purchase prep, was done).
 2. Supplier bills and Supplier payments (`#/payables/bills`,
    `#/payables/payments`): six bills, two paid, two booked (AED 4,725.00
    and AED 12,600.00); batch PB-0001 AED 5,250.00 "Account statement
    confirms".
 3. Bank reconciliation (`#/pay-run/recon`): "Load and match" gives
-   "30 of 37 matched, 6 exceptions"; "Accept all 5 proposals" leaves 1.
+   "31 of 38 matched" (30 of 37 before sign-off), 6 exceptions; "Accept all 5 proposals" leaves 1.
 
 **Say.** "A different person signs every bill and every payment batch.
 Closed months stay closed; a late item posts to the next open month."
@@ -141,11 +142,14 @@ that does not match what arrived. Stock nobody can value. A price above
 the order slipping through.
 
 **Three screens to show.**
-1. Purchase orders (`#/purchase/orders`), PO-0001 with its sign-off
-   route and PDF, then Bills to match (`#/purchase/bills`): one bill
-   "Does not match: Price above the order", one handed to Payables.
-2. Commitments and open orders (`#/purchase/commitments`): ordered,
-   received, billed, open.
+1. Purchase orders (`#/purchase/orders`): PO-0001 Cloudline AED
+   12,600.00 "All received, all billed", PO-0002 AED 3,570.00 "Partly
+   received", PO-0003 AED 5,139.75 "Waiting for sign-off"; then Bills to
+   match (`#/purchase/bills`): PI-0002 "Matched", PI-0003 "Does not
+   match: Price above the order", PI-0001 handed to Payables.
+2. Commitments and open orders (`#/purchase/commitments`): ordered AED
+   15,400.00, open commitment AED 3,400.00. Live: sign off REQ-0002 as
+   the team manager.
 3. Stock valuation (`#/stock/valuation`): "Value of stock AED
    12,120.00", weighted average cost, with Stock movements
    (`#/stock/movements`) showing the journal each movement posted.
@@ -154,10 +158,10 @@ the order slipping through.
 say.** That stock is large or multi-site (five office items, one
 store). Do not open Low stock, Counts or Count variances (empty).
 
-**Status.** NEEDS SETUP: Purchase starts empty ("Nothing has been
-raised yet"); build the chain with Appendix A of the demo script
-before the meeting. Stock is THIN but solid. Stock pages still say
-"The purchase module is not part of this copy" (gap 9).
+**Status.** Purchase is SEEDED on the newest wave 8 (no prep; Supplier
+quotes is still empty, "No request for quotes yet"). Stock is THIN but
+solid. Stock pages still say "The purchase module is not part of this
+copy" (gap 9).
 
 ---
 

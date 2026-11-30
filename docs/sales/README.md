@@ -12,6 +12,8 @@ request. Branch `claude/deal-kit`, built from
 | `03-objection-handling.md` | Answers for owners and finance heads using only what exists; says plainly where the repo does not support a claim. |
 | `04-pilot-offer-outline.md` | Pilot scope, weeks (indicative), what the client provides, gates, no prices. |
 | `05-demo-gaps.md` | Thirteen empty, thin or misleading screens, ranked by harm to a live demo, with a route to a build session. |
+| `06-scene-ready-modules.md` | Every module (114) judged scene-ready, partly or not, with the best features to film and a re-check of the 13 gaps. |
+| `07-what-not-to-click.md` | One page for the salesman: figures that change, buttons that trip, screens to leave closed. |
 
 ## House rules applied
 
@@ -72,8 +74,8 @@ contents of downloaded files.
 7. **Navigation.** Because the first row of the search bar can land on
    the Reports list, the script tells the presenter to click the row
    with the page name (and gives addresses as backup). See gap 1.
-8. **Purchase.** Because it starts empty, the kit includes a 10-minute
-   prep (Appendix A) and a short live fallback. See gap 3.
+8. **Purchase.** On the newest wave 8 Purchase is seeded, so no prep is
+   needed (Appendix A is kept only for older builds). See gap 3.
 9. **The sample is a bank.** The kit tells the presenter to say so in
    the first minute instead of hiding it. See gap 7.
 10. **Sign-off wording.** Where a route address contains the banned word

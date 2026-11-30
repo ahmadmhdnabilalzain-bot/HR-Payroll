@@ -41,7 +41,7 @@ tab: a reload keeps it, closing the tab or `?reset=1` clears it.
 | P1 | Open the demo link in a fresh private window on the laptop. Zoom to 110% or 125% for a big screen. | The top bar reads "MubinFlow demo: fictional data". |
 | P2 | On "Sign in to Zarqan Demo Bank" click "Fatima Al Ketbi, HR manager". If an opening film plays, press "Skip". | Home reads "2 bank details are missing. Pay is held until they are fixed." |
 | P3 | Insights data: add `#/insights/import` to the end of the address, press Return. Click "Use demo data for Website", then "Use demo data for Social media". | Open "Website insights": it says "Demo data: fictional figures, not from any real account." |
-| P4 | Purchase chain: follow Appendix A (about 10 minutes). Skip it only if you accept that Purchase starts empty (story 4 then uses the live fallback). | `#/purchase/orders` lists PO-0001. |
+| P4 | Purchase needs no prep on the newest build: it is seeded. Open `#/purchase/orders`. (Only on an older build where it reads "Nothing has been raised yet", use Appendix A.) | The list shows PO-0001, PO-0002 and PO-0003. |
 | P5 | Keep the offline copy of the demo on the desktop for a dead network. | It opens by double click. |
 | P6 | Go back to Home as Fatima. Do not close the tab. | Net pay still reads AED 933,730.94. |
 
@@ -103,9 +103,10 @@ Say: "Home answers one question first: can this month be paid? Every
 figure opens to show how it was worked out."
 
 **Step 1.2 Fix the two bank details (2:00 to 3:00).** Click "Enter bank
-details". Click "Fill from bank letter", then "Save and check". On the
-next item ("Bank account number has a typo") click "Enter IBAN", then
-"Fill from bank letter", then "Save and check".
+details". Click "Fill from bank letter", then "Save and check". The
+next item ("Bank account number has a typo") shows the same button
+again: click "Enter bank details" (not "Enter IBAN"), then "Fill from
+bank letter", then "Save and check".
 They see: Home reads "October pay is ready for sign-off"; "31 ready";
 "In the salary file AED 933,730.94"; "Held out: None".
 Say: "The system will not let a month be signed off while one person
@@ -113,7 +114,7 @@ cannot be paid, or an account number has a typo the bank would return.
 It catches it before payday."
 If it goes wrong: "Undo" shows for a few seconds; worst case open the
 person menu (top right) and choose "Reset the demo story", then redo
-1.2 (30 seconds). Remember a reset also clears Appendix A and P3.
+1.2 (30 seconds). Remember a reset also clears P3.
 
 **Step 1.3 Sign off as a second person (3:00 to 4:00).** Click the
 round initials at the top right, choose "KN General manager Khalid Al
@@ -176,7 +177,10 @@ steps that wait (salary file marked as paid, leaver settlement, expense
 claims). Open "Trial balance" (`#/ledger/trial`): "Everything posted",
 "Debits equal credits, exactly", total AED 938,680.94, six accounts
 including 2110 Salaries payable AED 933,730.94 and 5010 Salaries AED
-627,290.32. Click any figure with a dotted line to open its working.
+627,290.32. If Appendix A was done on an older build (goods received post
+AED 6,000.00) the screen reads "Journals posted 3" and AED 944,680.94;
+read what is on the screen and say "this is the sample company's
+figure". Click any figure with a dotted line to open its working.
 Say: "The journal posted the moment the General manager signed off. No
 retyping." Do not claim this is your full set of books: in the demo
 the ledger carries payroll only (gap 2).
@@ -194,7 +198,8 @@ This records and checks. It moves no money." (The page says so.)
 
 **Step 2.3 Bank reconciliation (8:00 to 9:00).** Switch to Fatima. Tab
 "Bank reconciliation" (`#/pay-run/recon`). Click "Load and match".
-They see "Matched 30 of 37", "6 exceptions", and the learned rule
+They see "Matched 31 of 38" (it reads 30 of 37 only before the pay run
+is signed off), "6 exceptions", and the learned rule
 "Debits that say ACCOUNT MAINTENANCE FEE are bank charges". Click
 "Accept all 5 proposals": "1 exception" is left. Say: "Nothing posts
 or pays without a sign-off. The statement file here is a demo file;
@@ -223,7 +228,8 @@ chance, weighted AED 212,500.00, "Stage 5 of 7", "To enter Won you
 need: Signed offer: Missing". Say: "A stage can ask for your own
 checklist before a deal moves."
 
-**Step 3.3 Quotation (10:30 to 11:00).** Click "Quotations", open Q-S01:
+**Step 3.3 Quotation (10:30 to 11:00).** Click the "Quotations" tab on the CRM page (address `#/crm/quotes`;
+there is no `#/crm/quotations`), open Q-S01:
 AED 63,000.00 including VAT at 5%, "Signed off by Rashid Al Falasi on
 13 October 2026", "Download PDF". Do not read the price-reduction columns aloud, and note the
 line "Sign off needed from the sales manager" sits beside the sign-off
@@ -244,21 +250,28 @@ and an invoice draft (not walked in the live script).
 Signed in as Khalid. Pain this removes: buying without a trail, bills
 paid that do not match what arrived, stock nobody can value.
 
-**Step 4.1 The finished chain (11:30 to 12:45)** (needs Appendix A).
-Tab "Purchase orders" (`#/purchase/orders`): PO-0001 to Gulf Peak
-Technology Trading LLC. Open it: the sign-off route (Department head,
-then General manager), "Download PDF". Open "Goods received": GRN-0001
-(6 chairs) and GRN-0002 (4). Open "Bills to match": PI-0001 "Does not
-match" ("Price above the order"), PI-0002 "Handed over" to Payables as
-a draft. Open "Commitments" (`#/purchase/commitments`): PO-0001 ordered
-AED 6,000.00 before VAT.
+**Step 4.1 The chain, already running (11:30 to 12:45).** Tab "Purchase
+requisitions" (`#/purchase/requisitions`): REQ-0001 "Docking stations
+for the operations floor" AED 3,400.00, "Ordered"; REQ-0002 "Archive
+boxes and labels" AED 2,050.00, "Waiting for sign-off". Open "Purchase
+orders" (`#/purchase/orders`): PO-0001 Cloudline Software FZ-LLC AED
+12,600.00 "All received, all billed" (the same AED 12,600.00 bill that
+is booked in Supplier bills); PO-0002 Gulf Peak Technology Trading LLC
+AED 3,570.00 "Partly received, not billed"; PO-0003 Desert Rose
+Stationery Trading AED 5,139.75 "Waiting for sign-off". Open "Goods
+received": GRN-0001 (1 Oct, delivery note CL-DN-5520) and GRN-0002 (20
+Oct, delivery note GP-DN-2291). Open "Bills to match": PI-0001 "Handed
+over"; PI-0002 (GP-2026-0431) "Matched"; PI-0003 (GP-2026-0436) "Does
+not match": 2 docking stations billed at AED 360.00 against AED 340.00
+ordered, "Price above the order". Open "Commitments"
+(`#/purchase/commitments`): ordered AED 15,400.00, open commitment AED
+3,400.00.
+Live action (30 seconds): switch to "AM Team manager Arjun Menon", open
+REQ-0002 (`#/purchase/requisitions/req-s2`) and click "Sign off": it
+reads "Signed off". Say: "Nobody signs their own request; the route
+depends on the amount."
 Say: "Three-way match: order, goods received, bill. A bill priced above
 the order does not go through."
-Live fallback if Appendix A was skipped: "Purchase requisitions", "Raise
-a requisition" (or `#/purchase/requisitions/new`), fill "What it is for",
-"Cost centre", "Needed by", a line, quantity and price, "Save the
-draft", "Send for sign-off". Say that the rest of the chain follows
-the same pattern.
 
 **Step 4.2 Stock (12:45 to 14:00).** Search bar, "stock items" (Reports)
 (`#/stock/items`): five items, each with a code, unit and cost: A4 copy
@@ -379,7 +392,11 @@ answer.
 - Anything not shown today: "This is a demo, not all workflows will
   run."
 
-## Appendix A. Purchase chain prep (about 10 minutes)
+## Appendix A. Purchase chain prep (ONLY for builds where Purchase is empty)
+
+On the newest wave 8 Purchase is seeded and this appendix is not needed
+(its requisition numbers would clash with the seed). Use it only on an
+older build where `#/purchase` reads "Nothing has been raised yet".
 
 Do this in the demo tab after P2 and before story 1. It builds one
 order through to a matched bill, using the same entries the automated

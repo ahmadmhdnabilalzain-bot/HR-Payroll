@@ -22,7 +22,7 @@ already owns the area; the controller decides.
 |---|---|---|---|---|
 | 1 | G1 | A | S to M | Finding a page: search traps and no entry for Finance, Sales, Purchase, Stock in the rail |
 | 2 | G2 | A | L | The books carry payroll only, and are empty until the pay run is signed off |
-| 3 | G3 | A | M | Purchase starts empty |
+| 3 | G3 | A | M | Purchase starts empty (FIXED on wave 8 `8ccd24f7`: seeded) |
 | 4 | G4 | B | S | Bank reconciliation headline does not tie to the pay run |
 | 5 | G5 | B | S | Budget against actual shows an absurd favourable variance |
 | 6 | G6 | B | S | VAT return Box 1 does not tie to the sales on screen |
@@ -67,7 +67,7 @@ land on the page when the words name an area, and give the rail (or
   Trial balance "Nothing here", Books "Nothing is posted yet", Journal
   export "Cannot export", Month-end close "0 of 8 steps done", Books
   integrity "0 journals checked", Bank feeds "Not read yet".
-- After sign-off: one journal PR-0001 (AED 938,680.94) and a six-account
+- After sign-off: one journal PR-0001 (AED 938,680.94; three journals and AED 944,680.94 if the Purchase chain was built first) and a six-account
   trial balance. Not in the trial balance: the six supplier bills (two
   booked, AED 17,325.00), the sales invoices (aged receivables AED
   32,375.00), stock (AED 12,120.00, "Less opening balance, not in the
@@ -82,30 +82,28 @@ seed (or post through the existing ports) opening journals for sales,
 payables, stock and assets so one trial balance, income statement and
 balance sheet show real figures.
 
-## G3. Purchase starts empty (A)
+## G3. Purchase starts empty (A): FIXED on wave 8
 
-**Evidence.** `#/purchase`: "Nothing has been raised yet. Start with a
-requisition." Requisitions, quotes, orders, goods received, bills to
-match, commitments and supplier performance all list nothing. The full
-chain takes about 10 minutes and 40 actions (Appendix A of the demo
-script) and the state lives only in the browser tab.
-**How it hurts.** The story needs a prepared tab; a closed tab or a
-reset loses it.
-**Workaround.** Appendix A before the meeting; live fallback is the
-requisition form only.
-**Route.** build-purchase: seed one finished chain (a requisition, an
-order, two receipts, a mismatched bill and a matched one handed to
-Payables) in the default demo story.
+**Status 30 Nov 2026.** Fixed on wave 8 (`8ccd24f7`, "Merge Purchase demo
+data"). `#/purchase` is now seeded: REQ-0001 (AED 3,400.00, ordered) and
+REQ-0002 (AED 2,050.00, waiting for sign-off); PO-0001 Cloudline AED
+12,600.00 (ties to the booked supplier bill CL-88107), PO-0002 Gulf Peak
+AED 3,570.00 partly received, PO-0003 Desert Rose AED 5,139.75 waiting;
+GRN-0001 and GRN-0002; bills PI-0001 handed over, PI-0002 matched,
+PI-0003 does not match; commitments AED 15,400.00 ordered, AED 3,400.00
+open. Still empty: Supplier quotes ("No request for quotes yet").
+Original finding (kept for the record): every Purchase screen was empty
+and the chain needed about 10 minutes of prep.
 
 ## G4. Bank reconciliation headline does not tie (B)
 
 **Evidence.** `#/pay-run/recon` after "Load and match": "Payroll
 expected AED 1,100,558.21", "Bank shows AED 1,032,193.21", "Unexplained
-difference AED 68,440.00", "Matched 30 of 37", "6 exceptions". The
+difference AED 68,440.00", "Matched 30 of 37" before the pay run is signed off and "31 of 38" after, "6 exceptions". The
 pay run's net pay is AED 933,730.94 and the salary file AED 933,730.94.
 **How it hurts.** The finance head compares the 1,100,558.21 with the
 net pay on Home and asks why they differ. Nothing on the screen says.
-**Workaround.** Do not read those two figures aloud; show "30 of 37" and
+**Workaround.** Do not read those two figures aloud; show the matched count and
 "Accept all 5 proposals".
 **Route.** build-finance-a: explain the expected figure (what is in it)
 on the page, or align the seeded statement with the run.
@@ -234,6 +232,6 @@ auditor seat were not opened.
 If the controller can only route three small things before the first
 meetings: (1) G7 generic wording and G12 rename, (2) G1 answer row
 lands on the page, (3) G4 and G5 so no figure on a finance screen
-contradicts another. If it can route one large thing: G2 and G3 as one
-"complete the sample company" session, because a finance head tests
+contradicts another. If it can route one large thing: G2 ("complete the
+sample company": sales, supplier and stock journals) as one session, because a finance head tests
 whether the books tie.
