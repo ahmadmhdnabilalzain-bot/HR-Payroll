@@ -48,8 +48,9 @@ def whoosh():
     n = int(0.36 * SR); t = np.arange(n) / n; x = rng.standard_normal(n); env = np.sin(np.pi * t) ** 2.2
     return bp(bp(x, 400, 1800) * (1 - t) + bp(x, 900, 4200) * t, 300, 9000) * env
 def hit():
-    n = int(0.4 * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * (46 + 34 * np.exp(-t / 0.045)) * t) * np.exp(-t / 0.11)
-    a_ = int(0.018 * SR); x[:a_] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(a_) / a_); x[-2400:] *= np.linspace(1, 0, 2400); return x
+    n = int(0.75 * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * (46 + 14 * np.exp(-t / 0.2)) * t) * np.exp(-np.maximum(0, t - 0.3) / 0.14)
+    a_ = int(0.30 * SR); x[:a_] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(a_) / a_)) ** 1.5   # a swell into the hit: nothing rises more than 10 dB in 100 ms
+    x[-2400:] *= np.linspace(1, 0, 2400); return x
 def tick():
     n = int(0.05 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * 2300 * t) * np.exp(-t / 0.009)
 fx = np.zeros((N, 2)); events = []
@@ -63,7 +64,8 @@ def put(t0, x, g, pan):
 for k, t0 in enumerate(C.get("cuts", [])):
     w = whoosh(); c = clear(t0 - 0.21, 0.42); events.append(("whoosh", t0, c is not None)); put((c if c is not None else t0 - 0.21), w / np.abs(w).max(), 1.0 if c is not None else 0.35, 0.3 if k % 2 else -0.3)
 for t0 in C.get("hits", []):
-    h = hit(); c = clear(t0, 0.25); events.append(("hit", t0, c is not None)); put(c if c is not None else t0, h / np.abs(h).max(), 1.0 if c is not None else 0.4, 0)
+    t0 = t0 - 0.24                                   # the swell starts early so its peak lands where the hit was
+    h = hit(); c = clear(t0, 0.6); events.append(("hit", t0, c is not None)); put(c if c is not None else t0, h / np.abs(h).max(), 1.0 if c is not None else 0.4, 0)
 target = st_max(v) + 4.0; fx *= gain(target - mom_max(fx[:, 0] + fx[:, 1]) + 3.0) if np.abs(fx).max() > 0 else 1
 # duck the music briefly under each event (fast in, 0.2 s out); the voice is untouched
 duck = np.ones(N)

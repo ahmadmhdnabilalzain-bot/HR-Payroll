@@ -18,6 +18,10 @@ const useT = () => useCurrentFrame() / F30;
 const W = 1920, H = 1080;
 export const VoCtx = React.createContext<any>(vo);
 export const DirCtx = React.createContext<string>("f30");
+/** One caption at a time: a shot's words appear only after the transition into it has finished (enter) and are gone
+ * before the transition out of it begins (exit). Frames are local to the shot. */
+export const CapCtx = React.createContext<{ enter: number; exit: number }>({ enter: 0, exit: 1e9 });
+export const useCap = () => { const c = React.useContext(CapCtx), f = useCurrentFrame(); const cl = (x: number) => Math.max(0, Math.min(1, x)); return cl((f - c.enter) / 6) * (1 - cl((f - (c.exit - 8)) / 8)); };
 const wordIn = (v: any, line: string, w: string) => { const l = v.lines.find((x: any) => x.id === line); const k = l.words.find((x: any) => x.w.toLowerCase().startsWith(w)); return k ? k.s : l.words[0].s; };
 const wordAt = (line: string, w: string) => { const l = (vo as any).lines.find((x: any) => x.id === line); const k = l.words.find((x: any) => x.w.toLowerCase().startsWith(w)); return k ? k.s : l.words[0].s; };
 
@@ -51,7 +55,7 @@ export const WhipDefs: React.FC = () => (
 /* ---------------------------------------------------------------- kinetic type */
 export const Slam: React.FC<{ text: string; at: number; size?: number; y?: number; x?: number; align?: "left" | "center"; sub?: string }> = ({ text, at, size = 210, y = 400, x = 130, align = "left", sub }) => {
   const t = useT();
-  const k = p(t, at, 0.2), live = t >= at ? 1 : 0;
+  const k = p(t, at, 0.2), live = (t >= at ? 1 : 0) * useCap();
   return (
     <div style={{ position: "absolute", left: align === "center" ? 0 : x, width: align === "center" ? W : undefined, top: y, textAlign: align, fontFamily: FONT, color: C.paper, opacity: live }}>
       {sub ? <div style={{ fontSize: 30, letterSpacing: 6, textTransform: "uppercase", color: C.warm, fontWeight: 500, marginBottom: 14, opacity: p(t, at + 0.05, 0.3) }}>{sub}</div> : null}
@@ -61,9 +65,9 @@ export const Slam: React.FC<{ text: string; at: number; size?: number; y?: numbe
 };
 export const Words: React.FC<{ line: string; size?: number; y: number; x?: number; hot?: string; center?: boolean; t0?: number }> = ({ line, size = 120, y, x = 130, hot, center, t0 = 0 }) => {
   const t = useT() + t0;
-  const l = React.useContext(VoCtx).lines.find((q: any) => q.id === line);
+  const l = React.useContext(VoCtx).lines.find((q: any) => q.id === line), cap = useCap();
   return (
-    <div style={{ position: "absolute", left: center ? 0 : x, width: center ? W : 1500, top: y, textAlign: center ? "center" : "left", fontFamily: FONT, fontSize: size, fontWeight: 600, letterSpacing: -size * 0.03, lineHeight: 1.04, color: C.paper, textShadow: "0 8px 60px rgba(0,0,0,0.6)" }}>
+    <div style={{ opacity: cap, position: "absolute", left: center ? 0 : x, width: center ? W : 1500, top: y, textAlign: center ? "center" : "left", fontFamily: FONT, fontSize: size, fontWeight: 600, letterSpacing: -size * 0.03, lineHeight: 1.04, color: C.paper, textShadow: "0 8px 60px rgba(0,0,0,0.6)" }}>
       {l.words.map((w: any, i: number) => {
         const k = p(t, w.s - 0.04, 0.18);
         const isHot = hot && w.w.toLowerCase().startsWith(hot);
@@ -121,10 +125,9 @@ export const Counter: React.FC<{ line?: string; t0?: number }> = ({ line = "o7_0
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.12) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + t * 0.05})` }} />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 150 + i * 130 + ((t * 90) % 130), height: 1, background: C.hair, opacity: 0.5 }} />)}
       <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.g5, fontWeight: 500, opacity: p(t, 0, 0.2) }}>OCTOBER · NET PAY</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 320, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: ((1 - k) * 5) > 0.05 ? `blur(${(1 - k) * 5}px)` : undefined }}>
-        <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 22, verticalAlign: "top", position: "relative", top: 40 }}>AED</span>
+        <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 26, verticalAlign: "baseline" }}>AED</span>
         <span style={{ fontSize: 300, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 120, fontWeight: 500, color: C.g3 }}>.{b}</span>
       </div>
       <div style={{ position: "absolute", left: W / 2 - 620 * lock, width: 1240 * lock, top: 700, height: 6, borderRadius: 3, background: C.warm }} />
@@ -143,7 +146,7 @@ const STOPS = [17.25, 17.8, 18.32, 18.86, 19.42, 19.98, 20.56, 21.2];   // film 
 export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stops?: number[]; gridAt?: number }> = ({ t0, list = FLY, stops = STOPS, gridAt = 21.75 }) => {
   const FLY_ = list, STOPS_ = stops;
   const t = useT() + t0;
-  const D = 1700, P = 1150;
+  const D = 1700, P = 1150, cap = useCap();
   let cam = -1400;                                           // camera depth
   for (let i = 0; i < STOPS_.length; i++) { const a = i ? STOPS_[i - 1] : t0, z0 = i ? (i - 1) * D - 240 : -1400; if (t >= a) cam = lerp(z0, i * D - 240, p(t, a, STOPS_[i] - a, "io")); }
   cam += (t - t0) * 9;                                      // never at rest
@@ -151,12 +154,11 @@ export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stop
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 65% at 50% 40%, rgba(201,204,209,0.13) 0%, rgba(201,204,209,0) 72%)", transform: `scale(${1 + (t - t0) * 0.02})` }} />
-      {[...Array(9)].map((_, i) => { const d = ((i * 600 - cam * 0.5) % 5400 + 5400) % 5400, s = P / (P + d); return <div key={i} style={{ position: "absolute", left: W / 2 - 1500 * s, width: 3000 * s, top: H / 2 + 520 * s, height: 1.5, background: C.hair, opacity: 0.9 * (1 - gout) * Math.min(1, d / 300) }} />; })}
       {FLY_.map((_, i) => i).reverse().map((i) => {
         const [label, src, region] = FLY_[i];
         const d = i * D - cam; if (d < -105 || d > 7000) return null;
         const s = P / (P + d), side = i % 2 ? 1 : -1, pw = 1320, ph = (pw * region[3]) / region[2];
-        const near = Math.max(0, Math.min(1, (150 - d) / 250)), far = Math.min(1, d / 4200), lab = Math.max(0, Math.min(1, (1500 - d) / 500));
+        const near = Math.max(0, Math.min(1, (150 - d) / 250)), far = Math.min(1, d / 4200), lab = Math.max(0, Math.min(1, (820 - d) / 260)) * Math.max(0, Math.min(1, (d - 150) / 110)) * cap;
         return (
           <div key={i} style={{ position: "absolute", left: W / 2, top: H / 2 - 20, transform: `translate(${side * (300 + near * 900) * s}px, ${(i % 3 - 1) * 40 * s}px) scale(${s}) rotateY(${-side * 13}deg) rotateX(3deg)`, opacity: (1 - near) * (1 - far * 0.75) * (1 - gout), filter: (far * 6) > 0.05 ? `blur(${far * 6}px)` : undefined }}>
             <div style={{ position: "absolute", left: -pw / 2, top: -ph / 2, width: pw, height: ph, borderRadius: 26, backgroundColor: "#fff", ...cropStyle(src, region, pw), boxShadow: "0 60px 160px rgba(0,0,0,0.6), 0 0 0 1.5px rgba(255,255,255,0.14)" }} />
@@ -191,9 +193,9 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
   const f = useCurrentFrame(), t = f / F30, dir = React.useContext(DirCtx);
   const swap = later && t >= later.at, s2 = swap ? later!.src : src, r = swap && later!.region ? later!.region : region;
   const ent = p(t, 0.1, 0.66, "io"), k = t / (len / F30);
-  const pw = 1060, ph = Math.min(700, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
-  const cx = side > 0 ? W - 110 - w2 / 2 : 110 + w2 / 2, cy = H / 2 + 6;
-  const ry = -side * (lerp(34, 13, ent) - k * 9), blur = 0;
+  const pw = 960, ph = Math.min(640, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
+  const cx = side > 0 ? W - 170 - w2 / 2 : 170 + w2 / 2, cy = H / 2 + 6;        // the plane stays inside a 5 % safe margin for the whole shot
+  const ry = -side * (lerp(24, 13, ent) - k * 8), blur = 0, cap = useCap();
   const sp = swap ? p(t, later!.at, 0.3) : 1;
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
@@ -204,10 +206,9 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
         <AbsoluteFill style={{ background: `linear-gradient(${side > 0 ? 90 : 270}deg, rgba(11,15,20,0.78) 0%, rgba(11,15,20,0.35) 55%, rgba(11,15,20,0.55) 100%)` }} />
       </>) : (<>
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at ${side > 0 ? 68 : 32}% 45%, rgba(201,204,209,0.14) 0%, rgba(201,204,209,0) 72%)`, transform: `scale(${1 + k * 0.08})` }} />
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} style={{ position: "absolute", top: 0, bottom: 0, left: ((i * 300 - t * 70 * side) % 2400 + 2400) % 2400 - 240, width: 1, background: C.hair, opacity: 0.45 }} />)}
       </>)}
-      <div style={{ position: "absolute", inset: 0, perspective: 1900, perspectiveOrigin: `${side > 0 ? 30 : 70}% 50%` }}>
-        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${side * (1 - ent) * 520}px) translateZ(${lerp(-260, 0, ent) + k * 120}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
+      <div style={{ position: "absolute", inset: 0, perspective: 2200, perspectiveOrigin: `${(cx / W) * 100}% 50%` }}>
+        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateZ(${lerp(-340, -40, ent) + k * 40}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
           <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
             <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 26}px) scale(${1 + k * 0.03})`, transformOrigin: "0 0" }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2), opacity: 1 - sp }} /> : null}
@@ -216,7 +217,7 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
           </div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: side > 0 ? 110 : undefined, right: side < 0 ? 110 : undefined, width: W - w2 - 300, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: FONT, color: C.paper, textAlign: side > 0 ? "left" : "right" }}>
+      <div style={{ position: "absolute", left: side > 0 ? 110 : undefined, right: side < 0 ? 110 : undefined, width: W - w2 - 420, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", fontFamily: FONT, color: C.paper, textAlign: side > 0 ? "left" : "right", opacity: cap }}>
         {kicker ? <div style={{ fontSize: 26, letterSpacing: 5, textTransform: "uppercase", color: C.warm, fontWeight: 500, marginBottom: 22, opacity: p(t, 0.05, 0.3) }}>{kicker}</div> : null}
         {head.map((ln, i) => { const q = p(t, 0.06 + i * 0.09, 0.32); return <div key={i} style={{ fontSize: 92, fontWeight: 600, lineHeight: 1.03, letterSpacing: -3, opacity: q, transform: `translateX(${(1 - q) * -side * 60}px) scale(${1 + t * 0.006})`, transformOrigin: side > 0 ? "0 50%" : "100% 50%", filter: ((1 - q) * 10) > 0.05 ? `blur(${(1 - q) * 10}px)` : undefined, textShadow: "0 8px 50px rgba(0,0,0,0.6)" }}>{ln}</div>; })}
       </div>
@@ -231,10 +232,9 @@ export const Num: React.FC<{ value: number; kicker: string; sub?: string }> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.13) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + t * 0.05})` }} />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 150 + i * 130 + ((t * 90) % 130), height: 1, background: C.hair, opacity: 0.5 }} />)}
       <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.warm, fontWeight: 500, opacity: p(t, 0, 0.2) }}>{kicker}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 360, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: ((1 - k) * 5) > 0.05 ? `blur(${(1 - k) * 5}px)` : undefined }}>
-        <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 22, verticalAlign: "top", position: "relative", top: 40 }}>AED</span>
+        <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 26, verticalAlign: "baseline" }}>AED</span>
         <span style={{ fontSize: 290, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 116, fontWeight: 500, color: C.g3 }}>.{b}</span>
       </div>
       <div style={{ position: "absolute", left: W / 2 - 560 * lock, width: 1120 * lock, top: 730, height: 6, borderRadius: 3, background: C.warm }} />
