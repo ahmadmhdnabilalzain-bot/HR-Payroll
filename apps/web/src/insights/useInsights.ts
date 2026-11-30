@@ -2,7 +2,8 @@ import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { meOf } from "../payrun/flow/view";
-import { loadSocial, loadWebsite, mayAct, type Loaded } from "./data";
+import { loadSocial, loadWebsite, type Loaded } from "./data";
+import { can, type Cap } from "./seats";
 import type { InsDraft, SocRow, WebRow } from "./model";
 import { whyNot, type Why } from "./model";
 import { useSay, type Say } from "./words";
@@ -10,8 +11,10 @@ import { useSay, type Say } from "./words";
 export interface InsightsApi {
   web: Loaded<WebRow> | null;
   soc: Loaded<SocRow> | null;
-  /** HR and the General manager may import and take reports. */
+  /** May this seat import (and is not read-only). */
   canAct: boolean;
+  /** One permission of the per-seat matrix (seats.ts). */
+  can(cap: Cap): boolean;
   say: Say;
   lang: "en" | "ar";
   /** Why a step would be refused, or null. */
@@ -33,9 +36,10 @@ export function useInsights(): InsightsApi {
   const today = d.payCalendar().asOf;
   const web = useMemo(() => loadWebsite(s.insLog), [s.insLog]);
   const soc = useMemo(() => loadSocial(s.insLog), [s.insLog]);
-  const check = (e: InsDraft): Why | null => mayAct(s)
-    ? whyNot(s.insLog, e) : "INS_NO_DATA";
-  return { web, soc, canAct: mayAct(s), say, lang, check, log: s.insLog,
+  const check = (e: InsDraft): Why | null => can(s, e.kind === "report"
+    ? "report" : "import") ? whyNot(s.insLog, e) : "INS_NO_DATA";
+  return { web, soc, canAct: can(s, "import"), can: (c) => can(s, c),
+    say, lang, check, log: s.insLog,
     add: (e) => {
       const why = check(e);
       if (why !== null) return why;

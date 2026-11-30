@@ -2,6 +2,11 @@
 // yet confirmed by a native speaker (the advisor method convention).
 import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
+import { WORDS_ANALYSIS } from "./words-analysis";
+import { WORDS_RULES } from "./words-rules";
+import { WORDS_SCHED } from "./words-sched";
+import { WORDS_SEATS } from "./words-seats";
+import { WORDS_VIEWS } from "./words-views";
 
 /**
  * The insights words, English and Arabic together. A test holds that
@@ -10,7 +15,7 @@ import { useLocale } from "../i18n/LocaleProvider";
  */
 type Pair = readonly [en: string, ar: string];
 
-export const WORDS = {
+const BASE = {
   "t.hub": ["Insights", "الرؤى"],
   "t.website": ["Website insights", "رؤى الموقع الإلكتروني"],
   "t.social": ["Social media insights", "رؤى وسائل التواصل"],
@@ -262,6 +267,9 @@ export const WORDS = {
   "why.INS_NO_DATA": ["There is no data for this report.",
     "لا بيانات لهذا التقرير."],
 } as const satisfies Record<string, Pair>;
+
+export const WORDS = { ...BASE, ...WORDS_ANALYSIS, ...WORDS_SCHED,
+  ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS } as const;
 
 export type WordKey = keyof typeof WORDS;
 export type Vars = Record<string, string | number>;

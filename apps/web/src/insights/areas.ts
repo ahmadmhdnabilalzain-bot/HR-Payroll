@@ -1,7 +1,7 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import type { Area } from "../nav/types";
 
-const OFFICE = ["hr", "gm"] as const;
+const OFFICE = ["hr", "gm", "manager"] as const;
 const at = (...rest: string[]) => ({ section: "insights" as const, rest });
 
 /**
