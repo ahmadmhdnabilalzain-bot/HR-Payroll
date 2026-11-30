@@ -16,6 +16,8 @@ export { MoreMenu } from "./Menu";
 export type { MenuItem } from "./Menu";
 export { PageHead } from "./PageHead";
 export type { Crumb } from "./PageHead";
+export { PageHeader } from "./PageHeader";
+export type { HeaderCrumb, HeaderTone } from "./PageHeader";
 export { KeyValues, RecordTabs } from "./RecordTabs";
 export type { RecordStat, RecordTab } from "./RecordTabs";
 export { BarChart, compact, Waterfall } from "./Chart";
