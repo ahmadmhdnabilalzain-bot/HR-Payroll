@@ -101,10 +101,10 @@ export function CompensationScreen() {
   };
 
   const primary = isHr ? (
-    <button type="button" className={`${b.btn} ${b.primary}`}
+    <button type="button" className={`${b.btn} ${b.secondary}`}
       onClick={() => setOpen(true)}>Propose an increase</button>
   ) : state.role === "gm" ? (
-    <button type="button" className={`${b.btn} ${b.primary}`}
+    <button type="button" className={`${b.btn} ${b.secondary}`}
       disabled={live.length === 0} onClick={signOff}>
       {live.length === 0 ? "Nothing to sign off yet"
         : `Sign off ${live.length} ${live.length === 1 ? "increase"
