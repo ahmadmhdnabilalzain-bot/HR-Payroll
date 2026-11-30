@@ -58,7 +58,9 @@ const RTL = `<!doctype html><html dir=rtl><meta name=viewport
  content="width=device-width"><body style="margin:0">
 <div style="position:absolute;left:-60px;width:100px;height:20px">x</div>`;
 
-async function measure(html: string) {
+// The probe is plain JS: its result is read by shape, not by type.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+async function measure(html: string): Promise<any> {
   const browser = await webkit.launch({ args: [] });
   try {
     const ctx = await browser.newContext({ ...devices["iPhone 14"] });
