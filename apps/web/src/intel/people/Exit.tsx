@@ -8,7 +8,7 @@ import {
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canExit, canRecordExit } from "./access";
 import { exitInterviewDoc } from "./docs";
 import { exitViewOf, type ExitView } from "./exitView";
@@ -43,9 +43,13 @@ function ExitList(p: { i: Intel }) {
     (i.is.regulated[x.id] ?? "none") !== "none");
   const rows = i.is.endings.map((e) => exitViewOf(i, e.employeeId))
     .filter((v): v is ExitView => v !== null);
+  const open = rows.reduce((n, v) => n + v.steps.filter((x) =>
+    x.state === "open" || x.state === "overdue").length, 0);
   return (
     <section className={s.page} aria-labelledby="ex-h">
       <PageHead id="ex-h" title="Regulated exits"
+        state={open > 0 ? { word: `${String(open)} steps open`,
+          tone: "warning" } : { word: "Up to date", tone: "success" }}
         lede={"Steps the Central Bank text asks for when a regulated person " +
           "leaves, with what is still open beside the settlement date. " +
           "As we read the text; HR decides who is regulated."}
@@ -53,13 +57,11 @@ function ExitList(p: { i: Intel }) {
           href: "#/people/moves/leavers" }} />
       <Strip items={[["Endings in hand", rows.length],
         ["Regulated people", flagged.length],
-        ["Steps open or overdue", rows.reduce((n, v) => n +
-          v.steps.filter((x) => x.state === "open" ||
-            x.state === "overdue").length, 0)]]} />
+        ["Steps open or overdue", open]]} />
       <div className={s.section}>
         <h2 className={s.h2}>Endings in hand</h2>
-        {rows.length === 0 ? <p className={s.muted}>
-          None. Plan an ending below to see its steps.</p> : (
+        {rows.length === 0 ? <Empty compact title="No endings in hand"
+          why="Plan an ending below to see its steps." /> : (
           <div className={s.tableWrap}>
             <table className={s.table}>
               <caption className="visually-hidden">Endings in hand

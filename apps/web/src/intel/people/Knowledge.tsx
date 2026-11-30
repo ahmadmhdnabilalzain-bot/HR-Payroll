@@ -5,7 +5,7 @@ import {
   KNOWLEDGE_QUESTIONS,
 } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canBrowseWiki, canReadWiki } from "./access";
 import { css as s, dayText, ihref, NotAvailable, Notice } from "./parts";
 import { useIntel } from "./useIntel";
@@ -31,6 +31,8 @@ export function KnowledgePage() {
   return (
     <section className={s.page} aria-labelledby="kn-h">
       <PageHead id="kn-h" title="Leaver knowledge"
+        state={{ word: `${String(rows.length)} entr${rows.length === 1
+          ? "y" : "ies"}` }}
         lede={"What people wrote or said before leaving, kept by the " +
           "company for the people who take over. No passwords or keys " +
           "are kept."}
@@ -59,7 +61,11 @@ export function KnowledgePage() {
             <p className={s.muted}>Kept until {dayText(w.expiresOn)}.</p>
           </li>))}
       </ul>
-      {rows.length === 0 && <p className={s.muted}>Nothing matches.</p>}
+      {rows.length === 0 && (word === ""
+        ? <Empty compact title="Nothing is kept yet"
+          why="Entries appear here when a leaver writes theirs." />
+        : <Empty compact filtered title="Nothing matches"
+          onClear={() => setQ("")} />)}
     </section>
   );
 }

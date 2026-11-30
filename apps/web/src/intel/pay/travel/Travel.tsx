@@ -12,7 +12,7 @@ import { useMemo, useState } from "react";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
@@ -45,9 +45,18 @@ function Body() {
     settings.perDiemDayCount));
   const act = canAct(viewer) && (viewer.role === "hr" ||
     viewer.role === "gm");
+  const isDone = (id: string): boolean =>
+    settled.some((e) => e.requestId === id);
+  const needRate = rows.filter((r) => r.blocked !== null &&
+    !isDone(r.request.id)).length;
+  const toSettle = rows.filter((r) => !isDone(r.request.id)).length;
   return (
     <section className={s.page} aria-labelledby="ip-tr">
       <PageHead id="ip-tr" title="Business travel"
+        state={needRate > 0
+          ? { word: `${String(needRate)} need a rate`, tone: "warning" }
+          : toSettle > 0 ? { word: `${String(toSettle)} to settle` }
+            : { word: "All settled", tone: "success" }}
         lede="Per-diem from the company's own rate table for signed-off trips,
           the days marked as business travel and an expense draft."
         actions={<DownloadDoc filename="business-travel"
@@ -69,7 +78,9 @@ function Body() {
               <p className={s.muted}>{r.request.purpose}. {day(
                 r.request.from)} to {day(r.request.to)}, signed off on {day(
                 r.request.approvedOn)} by {ip.name(r.request.approvedBy)}.</p>
-              {r.rate === null ? <p className={s.note}>{r.blocked}</p> : (
+              {r.rate === null ? <Empty compact kicker="Needs a rate"
+                title="No per-diem rate is entered" why={r.blocked ?? ""} />
+              : (
                 <p>{r.days} day(s) at <Money value={r.rate.perDay}
                   size="sm" /> a day = <strong><Money value={r.total!}
                   size="sm" /></strong>. Rate source: {r.rate.source}.</p>)}

@@ -15,7 +15,7 @@ import { useDemo } from "../../../demo/state";
 import { nextTaskId } from "../../../demo/tasks-state";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct } from "../access";
 import { Basis, Btn, Chip, Guard, Section, useDay } from "../parts";
 import { ofKind, useIp } from "../store";
@@ -66,9 +66,17 @@ function Body() {
     ip.step({ kind: "dep-renewal", depId, docKind, taskId },
       "Renewal task made. Share it with the PRO from the expiring papers");
   };
+  const nBlock = own ? 0 : blockers.length;
+  const word = nBlock > 0
+    ? { word: `${String(nBlock)} stop${nBlock === 1 ? "" : "s"}`,
+      tone: "warning" as const }
+    : due.length > 0
+      ? { word: `${String(due.length)} to renew` }
+      : { word: "Up to date", tone: "success" as const };
   return (
     <section className={s.page} aria-labelledby="ip-dep">
       <PageHead id="ip-dep" title="Dependants and allowances"
+        state={word}
         lede={`Family visas and Emirates IDs, and the school and air-ticket
           allowances, with the balance left. Renewals start ${String(
           settings.renewalLeadDays)} days before an expiry.`}
@@ -99,8 +107,9 @@ function Body() {
           <ul className={s.list}>{blockers.map((b) => (
             <li key={b.sponsorId}>{b.text}</li>))}</ul>
         </div>) : null}
-      {mine.length === 0 ? <p className={s.muted}>No dependants are
-        registered.</p> : (
+      {mine.length === 0 ? <Empty compact title="No dependants are registered"
+        why="Add them to the person's record to see visas and allowances."
+      /> : (
         <Section id="ip-dep-reg" title="Register">
           <div className={s.tableWrap}>
             <table className={s.table}>
@@ -146,8 +155,10 @@ function Body() {
           <p className={s.muted}>The dates are also in the expiring papers
             list: <a href="#/people/papers/expiring">open it</a>.</p>
         </Section>)}
-      {bal === null ? <p className={s.muted}>No allowance terms are entered
-        for this person.</p> : <Allowances sponsor={sponsor} claims={claims}
+      {bal === null ? <Empty compact
+        title="No allowance terms are entered for this person"
+        why="The contract's school and air-ticket terms appear here."
+      /> : <Allowances sponsor={sponsor} claims={claims}
         own={own} />}
       <Basis>{`${FAMILY_RULES_NOTE} Terms from the contract: ${
         ALLOWANCE_TERMS.find((t) => t.sponsorId === sponsor)?.clause
