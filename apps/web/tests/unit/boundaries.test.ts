@@ -146,6 +146,7 @@ describe("boundaries", () => {
       "src/intel/pay/data.ts",
       "src/labour/data.ts",
       // Pension and DEWS outcomes (LEDGER 24cx), the subpath only.
+      "src/pension/GccRecords.tsx",
       "src/pension/model.ts",
       "src/pension/state.ts",
       // DIFC leaver settlement lines, the same subpath.
