@@ -17042,49 +17042,171 @@ Works out the GPSSA pension of UAE nationals, as we read the law, from each pers
 ⌘K
 ## #/insights/website
 , General manager
+/ 3,037
+/about 2,697
+/careers 2,609
+/careers/accountant 140
+/careers/accountant 2,492
+/careers/hr-officer 269
+/careers/hr-officer 4,123
+/contact 2,865
+10.1% 28
+12 Oct
+13,901
 14
+14 Sep
+14% 140
+14.3%
+14.4%
+14.6% 0
+15.1% 0
+16.1% 0
+16.3%
+17% 0
+17,823
+19 Oct
 2
+2.9% 14
+20% 95
+21 Sep
+23.1% 269
+26% 156
+28 Sep
+2k
 31
+31 Aug
+32%
+33.9% 96
+3k
 4
+409
+5 Oct
+5.6%
+55%
+6.5%
+6.6%
+61.4%
 7
+7 Sep
+7.1% 20
+AE 9,806
 Add data by file
 Alert rules
 All pages
+Applications
+Applications are up 6% on the month before.
+Applications by source
+Applications per visit: 2.3%
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
-Company-owned website only. We read visit totals, sources, pages and sign-up or application counts. We add no tracking code and no cookies, and we never follow a person.
+Change on the previous 28 days: +18.9%
+Change on the previous 28 days: +5.5%
+Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Connect your website
+Connected (Demo connection, sample data)
+Copy as slide
+Countries
+Country Visits Share
+Daily unique visitors added up; a person who came on two days counts twice.
+Demo data: fictional figures, not from any real account.
+Device Visits Share
+Devices
+Direct 156
+Direct 4,628
+Disconnect
+Download CSV
+Download report
+EG 2,911
+Email 1,266
+Email 20
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
+Full report
 Hide amounts
 Hiring funnel
 Home
 How many people visited the company's website, where they came from and which pages they read. Totals only, never a person.
+How this is worked out: /
+How this is worked out: /about
+How this is worked out: /careers
+How this is worked out: /careers/accountant
+How this is worked out: /careers/hr-officer
+How this is worked out: /contact
+How this is worked out: AE
+How this is worked out: Applications
+How this is worked out: Applications per visit
+How this is worked out: Change on the previous 28 days
+How this is worked out: Direct
+How this is worked out: EG
+How this is worked out: Email
+How this is worked out: IN
+How this is worked out: Other
+How this is worked out: Other sites
+How this is worked out: SA
+How this is worked out: Search
+How this is worked out: Social
+How this is worked out: Unique visitors
+How this is worked out: Visits
+How this is worked out: Visits, change on the previous 28 days
+How this is worked out: desktop
+How this is worked out: direct
+How this is worked out: email
+How this is worked out: mobile
+How this is worked out: other
+How this is worked out: referral
+How this is worked out: search
+How this is worked out: social
+How this is worked out: tablet
+IN 2,566
 Import insights data
+In plain words
 Inbox
 KN
 Khalid Al Nuaimi
+Most visits come on mobile.
 MubinFlow demo: fictional data
 Open
 Operations
+Other 14
+Other 525
+Other sites 1,792
+Other sites 28
+Page Applications Applications per visit
+Page Visits Share Applications
 Pages and posts
+Pages that bring the most applications
 Pay
 People
 Privacy and data
 Reports
+SA 2,540
 Saved views
 Scheduled imports
+Search 6,043
+Search 96
+Search is your biggest source: 34% of visits.
 Search people and actions
 Seat permissions
 Setup
+Show as table
 Signed in as
 Skip to the page
+Social 3,569
+Social 95
 Social media insights
+Source Applications
+Source Visits Share Applications
+Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
+The Hr officer page was read the most: 4,123 visits.
+Top pages
+Unique visitors
 Visitor sources
+Visits
+Visits by week
 Website insights
+Where visits came from
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -17096,9 +17218,13 @@ Website insights
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
-[aria-label] Connect your website
+[aria-label] Applications
+[aria-label] Applications by source
+[aria-label] Countries
+[aria-label] Devices
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] In plain words
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17106,9 +17232,13 @@ Website insights
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Pages that bring the most applications
 [aria-label] Sections
 [aria-label] Suggested next steps
+[aria-label] Top pages
 [aria-label] Undo history
+[aria-label] Visits by week: 8 weeks
+[aria-label] Where visits came from
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -17126,62 +17256,182 @@ Website insights
 [title] Open another page
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
+desktop 5,701
+mobile 10,940
+tablet 1,182
 العربية
 ⌘K
 ## #/insights/social
 , General manager
+1,189
+1,230 (+25.4%)
+1,835
+12 Oct
+13,816 (+9.7%)
 14
+14 Sep
+18,489
+19 Oct
 2
+2,028
+2,216
+2,605 (+13.2%)
+21 Sep
+248
+28 Sep
+296
+3,750.00
+3,787
+302
 31
+31 Aug
+343
+375
+37k
+397
 4
+4,389
+4,393 (+7%)
+4,733
+4.2%
+4.3%
+4.4%
+4.5%
+424,890
+439
+459
+462
+468
+49k
+5 Oct
+5,580
+5,588 (+7.3%)
+50k
+51k
+525
+52k
+541
+553
+555
+59k
+60k
+628
+66k
+677
 7
+7 Sep
+AED
+AED 3,750.00
 Add data by file
 Alert rules
 All pages
+All platforms 11,221
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Around 19:00
 Ask, search or run a command
+Best time to post
+Best-performing post
+Boosted spend
 Campaign insights
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
 Connect the company's own accounts and see, in plain words, how each one is doing.
 Connect your account
+Connected · Demo connection
+Copy as slide
+Demo data: fictional figures, not from any real account.
+Disconnect
+Download CSV
+Download report
+Engagement rate
+Engagements
+Engagements by kind
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Facebook
+Facebook 3,379
 Fictional demo data. Rules as we read them.
 Fold the rail
+Followers
 Full report
 Hide amounts
 Hiring funnel
 Home
+How this is worked out: Best post
+How this is worked out: Best time to post
+How this is worked out: Boosted spend
+How this is worked out: Clicks
+How this is worked out: Comments
+How this is worked out: Engagement rate
+How this is worked out: Engagements
+How this is worked out: Followers
+How this is worked out: Likes
+How this is worked out: Most active platform
+How this is worked out: Most engaged platform
+How this is worked out: Most reach came from Facebook.
+How this is worked out: Posts at 19:00 do best.
+How this is worked out: Reach
+How this is worked out: Saves
+How this is worked out: Shares
+How this is worked out: X is your most engaged platform, down 9% on the four weeks before.
+How this is worked out: You gained 1,222 followers; Facebook grew most.
+How this is worked out: You posted most on Instagram: 25 posts.
+How this is worked out: Your Facebook followers grew by 7%, and 61% of engagements were likes.
+How this is worked out: Your Instagram followers grew by 13%, and 61% of engagements were likes.
+How this is worked out: Your LinkedIn followers grew by 7%, and 61% of engagements were likes.
+How this is worked out: Your X followers grew by 25%, and 61% of engagements were likes.
+How this is worked out: Your best post was "Weekly update 13" on Facebook with 387 engagements.
 Import insights data
+In plain words
 Inbox
 Instagram
+Instagram 2,867
 KN
 Khalid Al Nuaimi
 LinkedIn
+LinkedIn 2,308
+Most active platform
+Most engaged platform
+Most reach came from Facebook.
 MubinFlow demo: fictional data
 Not connected
 Open
+Open dashboard
 Operations
 Pages and posts
 Pay
 People
+Platform Likes Comments Shares Saves Clicks
+Posts at 19:00 do best.
 Privacy and data
+Reach
+Reach by week
 Reports
 Saved views
 Scheduled imports
 Search people and actions
 Seat permissions
 Setup
+Show as table
 Signed in as
 Skip to the page
 Snapchat
 Social media insights
+Source: Demo source. Owner account: demo-company-account. 224 rows, 2026-08-31 to 2026-10-25.
 TikTok
 Visitor sources
 Website insights
+Weekly update 13 (2026-10-11): 387 engagements
 X
+X 2,667
+X is your most engaged platform, down 9% on the four weeks before.
+You gained 1,222 followers; Facebook grew most.
+You posted most on Instagram: 25 posts.
 YouTube
+Your Facebook followers grew by 7%, and 61% of engagements were likes.
+Your Instagram followers grew by 13%, and 61% of engagements were likes.
+Your LinkedIn followers grew by 7%, and 61% of engagements were likes.
+Your X followers grew by 25%, and 61% of engagements were likes.
+Your best post was "Weekly update 13" on Facebook with 387 engagements.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -17193,23 +17443,26 @@ YouTube
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
-[aria-label] Connect your account: Facebook
-[aria-label] Connect your account: Instagram
-[aria-label] Connect your account: LinkedIn
 [aria-label] Connect your account: Snapchat
 [aria-label] Connect your account: TikTok
-[aria-label] Connect your account: X
 [aria-label] Connect your account: YouTube
 [aria-label] Display and language
+[aria-label] Engagements by kind
 [aria-label] Hide amounts
+[aria-label] In plain words
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
+[aria-label] Open dashboard: Facebook
+[aria-label] Open dashboard: Instagram
+[aria-label] Open dashboard: LinkedIn
+[aria-label] Open dashboard: X
 [aria-label] Open pages
 [aria-label] Platforms
+[aria-label] Reach by week: 8 weeks
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -17236,6 +17489,11 @@ YouTube
 , General manager
 14
 2
+20 October 2026 Demo setup Connected Social media, Facebook
+20 October 2026 Demo setup Connected Social media, Instagram
+20 October 2026 Demo setup Connected Social media, LinkedIn
+20 October 2026 Demo setup Connected Social media, X
+20 October 2026 Demo setup Connected Website, Website
 31
 4
 7
@@ -17250,9 +17508,12 @@ Bring in figures from the company's own accounts with a CSV file, or look around
 Campaign insights
 Check the file (dry run)
 Choose a CSV file
+Clear Social media data
+Clear Website data
 Company account that owns these figures
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
+Date By What Detail
 Demo source
 Download a sample Social media CSV
 Download a sample Website CSV
@@ -17274,7 +17535,6 @@ Most people connect an account instead: Social media insights, Website insights
 MubinFlow demo: fictional data
 Needed columns: date, platform, posts, reach, engagements
 Needed columns: date, source, page, visits, unique_visitors
-Nothing has been imported or taken yet.
 Open
 Operations
 Optional columns: device, country, campaign, conversions
@@ -17295,7 +17555,7 @@ Signed in as
 Skip to the page
 Social media
 Social media insights
-The first row names the columns, in any order. One line is one day. Dates are 2026-11-02. Numbers are whole. A file with any problem imports nothing, unless you choose to skip the rows with problems. A file over 1,000,000 characters is refused.
+The first row names the columns, in any order. One line is one day. Dates are 2026-10-19. Numbers are whole. A file with any problem imports nothing, unless you choose to skip the rows with problems. A file over 1,000,000 characters is refused.
 The id or name the company gives its own page or site, for example company-careers-site.
 The two layouts
 Use demo data for Social media
@@ -17355,48 +17615,160 @@ source is one of direct, search, social, email, referral, other. unique_visitors
 ⌘K
 ## #/insights/analysis/acquisition
 , General manager
+1,401
+1.6%
+10.1%
+12 Oct
+13,901
 14
+14 Sep
+156
+17,823
+19 Oct
 2
+2,783
+2.3%
+2.7%
+2.9%
+20
+20%
+21 Sep
+26%
+28
+28 Sep
+2k
+3,619
+3.4%
 31
+31 Aug
+33.9%
+3k
 4
+4,696
+409
+412
+5 Oct
 7
+7 Sep
+7.1%
+95
+96
+990
 Alert rules
+All data
 All pages
+Applications
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
+Change
+Change, %
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
+Conversion rate
+Copy as slide
+Daily unique visitors added up; a person who came on two days counts twice.
+Demo data: fictional figures, not from any real account.
+Direct 4,628
+Download CSV
+Download report
+Each row is one place visitors came from. Share is that source's visits over all visits. Applications are the sign-ups that followed, and the conversion rate is applications over visits. Change compares with the period of the same length just before. Press any figure to see how it was added up.
+Email 1,266
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
-Go to Import
 Hide amounts
 Hiring funnel
 Home
+How this is worked out: Applications: All sources
+How this is worked out: Applications: Direct
+How this is worked out: Applications: Email
+How this is worked out: Applications: Other
+How this is worked out: Applications: Other sites
+How this is worked out: Applications: Search
+How this is worked out: Applications: Social
+How this is worked out: Change, %: All sources
+How this is worked out: Change, %: Direct
+How this is worked out: Change, %: Email
+How this is worked out: Change, %: Other
+How this is worked out: Change, %: Other sites
+How this is worked out: Change, %: Search
+How this is worked out: Change, %: Social
+How this is worked out: Change: All sources
+How this is worked out: Change: Direct
+How this is worked out: Change: Email
+How this is worked out: Change: Other
+How this is worked out: Change: Other sites
+How this is worked out: Change: Search
+How this is worked out: Change: Social
+How this is worked out: Conversion rate: All sources
+How this is worked out: Conversion rate: Direct
+How this is worked out: Conversion rate: Email
+How this is worked out: Conversion rate: Other
+How this is worked out: Conversion rate: Other sites
+How this is worked out: Conversion rate: Search
+How this is worked out: Conversion rate: Social
+How this is worked out: Share: Direct
+How this is worked out: Share: Email
+How this is worked out: Share: Other
+How this is worked out: Share: Other sites
+How this is worked out: Share: Search
+How this is worked out: Share: Social
+How this is worked out: Unique visitors: All sources
+How this is worked out: Unique visitors: Direct
+How this is worked out: Unique visitors: Email
+How this is worked out: Unique visitors: Other
+How this is worked out: Unique visitors: Other sites
+How this is worked out: Unique visitors: Search
+How this is worked out: Unique visitors: Social
+How this is worked out: Visits: All sources
+How this is worked out: Visits: Direct
+How this is worked out: Visits: Email
+How this is worked out: Visits: Other
+How this is worked out: Visits: Other sites
+How this is worked out: Visits: Search
+How this is worked out: Visits: Social
+How to read this
 Import insights data
 Inbox
 KN
 Khalid Al Nuaimi
+Last 4 weeks
+Last week
 MubinFlow demo: fictional data
-No data yet. Import a CSV file or use the demo source.
+Name this view
+Not enough earlier data
+Not enough earlier data Not enough earlier data
 Open
 Operations
+Other 525
+Other sites 1,792
 Pages and posts
 Pay
 People
+Period
+Period 2026-08-31 to 2026-10-25
 Privacy and data
 Reports
+Save this view
 Saved views
 Scheduled imports
+Search 6,043
 Search people and actions
 Seat permissions
 Setup
+Show as table
 Signed in as
 Skip to the page
+Social 3,569
 Social media insights
+Source Visits Unique visitors Share Applications Conversion rate Previous period Change Change, %
+Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
+Unique visitors
 Visitor sources
+Visits
 Visits and visitors by traffic source, how many turned into applications, and the change on the period before.
+Visits by week
 Website insights
 Where visitors come from
 [aria-label] 14 waiting
@@ -17412,6 +17784,7 @@ Where visitors come from
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17419,9 +17792,13 @@ Where visitors come from
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Period
+[aria-label] Save this view
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
+[aria-label] Visits by week: 8 weeks
+[aria-label] Where visitors come from
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -17443,32 +17820,131 @@ Where visitors come from
 ⌘K
 ## #/insights/analysis/campaigns
 , General manager
+0
+0.00
+1,927
+1.4%
+1.6%
+101,015
+13,901
 14
+155,041
+168,834
+18,489
 2
+2,039
+2.1%
+2.3%
+2.5%
+2.9%
+20
+23
+257
+3,750.00
+30
 31
+37
 4
+4,332
+4.1%
+4.3%
+4.4%
+4.6%
+409
+42
+424,890
+6,981
 7
+7,176
+72
+8,089
+856
+990
+A campaign is a name the company put on its own lines. Lines with no name are grouped as No campaign. Website columns count visits and applications; social columns count posts, reach and engagements. No cost per application is worked out.
+AED
+AED 0.00
+AED 3,750.00
 Alert rules
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Campaign Visits Unique visitors Applications Conversion rate Posts Reach Engagements Engagement rate Boosted spend
 Campaign insights
 Campaigns
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
+Demo data: fictional figures, not from any real account.
+Download CSV
+Download report
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
-Go to Import
 Hide amounts
 Hiring funnel
 Home
+How this is worked out: Applications: All sources
+How this is worked out: Applications: No campaign
+How this is worked out: Applications: careers-newsletter
+How this is worked out: Applications: culture-week
+How this is worked out: Applications: linkedin-hiring
+How this is worked out: Applications: search-ads-careers
+How this is worked out: Boosted spend: All sources
+How this is worked out: Boosted spend: No campaign
+How this is worked out: Boosted spend: careers-newsletter
+How this is worked out: Boosted spend: culture-week
+How this is worked out: Boosted spend: linkedin-hiring
+How this is worked out: Boosted spend: search-ads-careers
+How this is worked out: Conversion rate: All sources
+How this is worked out: Conversion rate: No campaign
+How this is worked out: Conversion rate: careers-newsletter
+How this is worked out: Conversion rate: culture-week
+How this is worked out: Conversion rate: linkedin-hiring
+How this is worked out: Conversion rate: search-ads-careers
+How this is worked out: Engagement rate: All sources
+How this is worked out: Engagement rate: No campaign
+How this is worked out: Engagement rate: careers-newsletter
+How this is worked out: Engagement rate: culture-week
+How this is worked out: Engagement rate: linkedin-hiring
+How this is worked out: Engagement rate: search-ads-careers
+How this is worked out: Engagements: All sources
+How this is worked out: Engagements: No campaign
+How this is worked out: Engagements: careers-newsletter
+How this is worked out: Engagements: culture-week
+How this is worked out: Engagements: linkedin-hiring
+How this is worked out: Engagements: search-ads-careers
+How this is worked out: Posts: All sources
+How this is worked out: Posts: No campaign
+How this is worked out: Posts: careers-newsletter
+How this is worked out: Posts: culture-week
+How this is worked out: Posts: linkedin-hiring
+How this is worked out: Posts: search-ads-careers
+How this is worked out: Reach: All sources
+How this is worked out: Reach: No campaign
+How this is worked out: Reach: careers-newsletter
+How this is worked out: Reach: culture-week
+How this is worked out: Reach: linkedin-hiring
+How this is worked out: Reach: search-ads-careers
+How this is worked out: Unique visitors: All sources
+How this is worked out: Unique visitors: No campaign
+How this is worked out: Unique visitors: careers-newsletter
+How this is worked out: Unique visitors: culture-week
+How this is worked out: Unique visitors: linkedin-hiring
+How this is worked out: Unique visitors: search-ads-careers
+How this is worked out: Visits: All sources
+How this is worked out: Visits: No campaign
+How this is worked out: Visits: careers-newsletter
+How this is worked out: Visits: culture-week
+How this is worked out: Visits: linkedin-hiring
+How this is worked out: Visits: search-ads-careers
+How to read this
 Import insights data
 Inbox
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
-No data yet. Import a CSV file or use the demo source.
+Name this view
+No campaign 10,332
+Not computed
 Open
 Operations
 Pages and posts
@@ -17476,6 +17952,7 @@ Pay
 People
 Privacy and data
 Reports
+Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -17484,6 +17961,8 @@ Setup
 Signed in as
 Skip to the page
 Social media insights
+Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
+Total 17,823
 Visitor sources
 Website and social figures side by side, by the campaign the company named on each line.
 Website insights
@@ -17498,8 +17977,10 @@ Website insights
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
+[aria-label] Campaigns
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17507,6 +17988,7 @@ Website insights
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Save this view
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -17527,43 +18009,76 @@ Website insights
 [title] Open another page
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
+careers-newsletter 1,266
+culture-week 2,478
+linkedin-hiring 1,091
+search-ads-careers 2,656
 العربية
 ⌘K
 ## #/insights/analysis/funnel
 , General manager
 14
+17,267
 2
+2,609
 31
 4
+4.4%
+406,401
+51.8%
+6,206
+6.2%
+6.6%
 7
+71.7%
+8,599
+A step rate is the step's count over the count before it. The drop-off is what fell away.
 Alert rules
 All pages
+Applications 409
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
+Careers section visits 9,224
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
+Demo data: fictional figures, not from any real account.
+Download CSV
+Download report
+Each step is counted from the step before it. The step rate is the share that carried on; the drop-off is the number that did not. If the data has no applications figure, that step is left out rather than shown as nought.
+Engagements 18,489
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
-Go to Import
+Follower gain +1,222
 Hide amounts
 Hiring funnel
 Home
 How many visits reach the careers pages, a job page and an application, and where people drop away.
+How this is worked out: Applications
+How this is worked out: Careers section visits
+How this is worked out: Engagements
+How this is worked out: Follower gain
+How this is worked out: Job page visits
+How this is worked out: Reach
+How this is worked out: Visits
+How to read this
 Import insights data
 Inbox
+Job page visits 6,615
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
-No data yet. Import a CSV file or use the demo source.
+Name this view
 Open
 Operations
 Pages and posts
 Pay
 People
 Privacy and data
+Reach 424,890
 Reports
+Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -17571,8 +18086,13 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
+Social funnel
 Social media insights
+Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
+Step Count Step rate Drop-off
 Visitor sources
+Visits 17,823
+Website funnel
 Website insights
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -17587,6 +18107,7 @@ Website insights
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17594,9 +18115,12 @@ Website insights
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Save this view
 [aria-label] Sections
+[aria-label] Social funnel
 [aria-label] Suggested next steps
 [aria-label] Undo history
+[aria-label] Website funnel
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -17618,39 +18142,174 @@ Website insights
 ⌘K
 ## #/insights/analysis/content
 , General manager
+/ 3,037
+/about 2,697
+/careers 2,609
+/careers/accountant 2,492
+/careers/hr-officer 4,123
+/contact 2,865
+0
+0%
+107
+109
+124
+138
 14
+14%
+14.6%
+140
+144
+15.1%
+150
+159
+16.1%
+167
+168
+169
+17%
+198
 2
+2.1%
+2.2%
+2.4%
+2.6%
+201
+219
+23.1%
+237
+240
+253
+269
+273
+274
+3.2%
+3.3%
+3.4%
+3.5%
+3.6%
 31
+381
+387
 4
+4.1%
+4.3%
+4.4%
+4.7%
+5%
+5.1%
+5.6%
+5.8%
+6%
+6.4%
+6.5%
+6.6%
+6.8%
+66
+69
 7
+76
+88
+A note on our new careers page X 2026-09-06 4,230
 Alert rules
 All pages
+All platforms
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
+Demo data: fictional figures, not from any real account.
+Download CSV
+Download report
+Engagement rate
+Engagements
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Every website page and every titled post, ranked.
+Facebook
 Fictional demo data. Rules as we read them.
 Fold the rail
-Go to Import
 Hide amounts
 Hiring funnel
 Home
+How this is worked out: A note on our new careers page
+How this is worked out: Applications: /
+How this is worked out: Applications: /about
+How this is worked out: Applications: /careers
+How this is worked out: Applications: /careers/accountant
+How this is worked out: Applications: /careers/hr-officer
+How this is worked out: Applications: /contact
+How this is worked out: Conversion rate: /
+How this is worked out: Conversion rate: /about
+How this is worked out: Conversion rate: /careers
+How this is worked out: Conversion rate: /careers/accountant
+How this is worked out: Conversion rate: /careers/hr-officer
+How this is worked out: Conversion rate: /contact
+How this is worked out: Join our team
+How this is worked out: Life at the company
+How this is worked out: Meet the finance team
+How this is worked out: Office day in pictures
+How this is worked out: Our Emiratisation journey
+How this is worked out: Ramadan working hours
+How this is worked out: Share: /
+How this is worked out: Share: /about
+How this is worked out: Share: /careers
+How this is worked out: Share: /careers/accountant
+How this is worked out: Share: /careers/hr-officer
+How this is worked out: Share: /contact
+How this is worked out: Visits: /
+How this is worked out: Visits: /about
+How this is worked out: Visits: /careers
+How this is worked out: Visits: /careers/accountant
+How this is worked out: Visits: /careers/hr-officer
+How this is worked out: Visits: /contact
+How this is worked out: We are hiring in Dubai
+How this is worked out: Weekly update 1
+How this is worked out: Weekly update 10
+How this is worked out: Weekly update 11
+How this is worked out: Weekly update 12
+How this is worked out: Weekly update 13
+How this is worked out: Weekly update 14
+How this is worked out: Weekly update 15
+How this is worked out: Weekly update 16
+How this is worked out: Weekly update 17
+How this is worked out: Weekly update 2
+How this is worked out: Weekly update 3
+How this is worked out: Weekly update 4
+How this is worked out: Weekly update 5
+How this is worked out: Weekly update 6
+How this is worked out: Weekly update 7
+How this is worked out: Weekly update 8
+How this is worked out: Weekly update 9
+How this is worked out: Welcome our new colleagues
+How to read this
 Import insights data
 Inbox
+Instagram
+Join our team X 2026-08-31 4,057
 KN
 Khalid Al Nuaimi
+Life at the company LinkedIn 2026-09-13 2,648
+LinkedIn
+Meet the finance team LinkedIn 2026-09-18 3,842
 MubinFlow demo: fictional data
-No data yet. Import a CSV file or use the demo source.
+Name this view
+Office day in pictures Instagram 2026-08-31 2,774
 Open
 Operations
+Other
+Our Emiratisation journey LinkedIn 2026-09-06 3,997
+Page Visits Share Applications Conversion rate
 Pages and posts
 Pay
 People
+Platform
+Post Platform Date Reach Engagements Engagement rate
+Posts with a title
 Privacy and data
+Ramadan working hours Instagram 2026-09-01 3,880
+Reach
 Reports
+Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -17658,9 +18317,35 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
+Snapchat
 Social media insights
+Sort by
+Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
+The first table ranks every page by visits. The second ranks posts that have a title; choose a platform and what to sort by. A rate is engagements over reach.
+TikTok
 Visitor sources
+We are hiring in Dubai LinkedIn 2026-09-02 3,205
 Website insights
+Weekly update 1 Facebook 2026-09-02 4,772
+Weekly update 10 Facebook 2026-09-30 5,869
+Weekly update 11 Facebook 2026-10-05 5,789
+Weekly update 12 Facebook 2026-10-07 6,028
+Weekly update 13 Facebook 2026-10-11 6,026
+Weekly update 14 Facebook 2026-10-12 3,442
+Weekly update 15 Facebook 2026-10-15 5,308
+Weekly update 16 Facebook 2026-10-16 5,708
+Weekly update 17 Facebook 2026-10-17 3,201
+Weekly update 2 Facebook 2026-09-08 5,368
+Weekly update 3 Facebook 2026-09-11 4,812
+Weekly update 4 Facebook 2026-09-14 4,680
+Weekly update 5 Facebook 2026-09-15 5,300
+Weekly update 6 Facebook 2026-09-16 3,313
+Weekly update 7 Facebook 2026-09-20 5,324
+Weekly update 8 Facebook 2026-09-25 4,166
+Weekly update 9 Facebook 2026-09-26 4,874
+Welcome our new colleagues Instagram 2026-09-02 3,191
+X
+YouTube
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -17674,6 +18359,7 @@ Website insights
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17681,7 +18367,10 @@ Website insights
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Posts with a title
+[aria-label] Save this view
 [aria-label] Sections
+[aria-label] Sort by
 [aria-label] Suggested next steps
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
@@ -17704,40 +18393,85 @@ Website insights
 العربية
 ⌘K
 ## #/insights/analysis/compare
++0.2 pts
++173
++231
 , General manager
+-12.3%
+-16.7%
+-18.2%
+-3.4%
+-8.9%
+1,901
+11
 14
+148
 2
+2,422
+2,582
 31
 4
+4%
+4.3%
+59,520
+60
 7
+9.1%
+9.5%
+A period ends on the last day in the data, never on today's date. The previous period is the same length, just before.
 Alert rules
 All pages
+Applications 50
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
+Change in followers 143
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
+Demo data: fictional figures, not from any real account.
+Download CSV
+Download report
+Engagement rate 4.5%
+Engagements 2,353
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
+Figure Period A Period B Change Change, %
 Fold the rail
-Go to Import
 Hide amounts
 Hiring funnel
 Home
+How this is worked out: Applications
+How this is worked out: Change in followers
+How this is worked out: Engagement rate
+How this is worked out: Engagements
+How this is worked out: Posts
+How this is worked out: Reach
+How this is worked out: Unique visitors
+How this is worked out: Visits
+How to read this
 Import insights data
 Inbox
 KN
 Khalid Al Nuaimi
+Last 4 weeks against the 4 before
+Last week against the week before
 MubinFlow demo: fictional data
-No data yet. Import a CSV file or use the demo source.
+Name this view
 One period against the one before it, for the website and for social media.
 Open
 Operations
 Pages and posts
 Pay
 People
+Period
+Period A is the latest stretch in the data and period B is the stretch of the same length just before it. Both end on the last day in the data, never on today's date. Change is A minus B; percent change is that over B, and is not computed when B is nought.
+Period A: 2026-10-19 / 2026-10-25
+Period B: 2026-10-12 / 2026-10-18
+Posts 9
 Privacy and data
+Reach 52,174
 Reports
+Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -17745,8 +18479,13 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
+Social media
 Social media insights
+Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
+Unique visitors 2,074
 Visitor sources
+Visits 2,653
+Website
 Website insights
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -17761,6 +18500,7 @@ Website insights
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17768,9 +18508,13 @@ Website insights
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Period
+[aria-label] Save this view
 [aria-label] Sections
+[aria-label] Social media
 [aria-label] Suggested next steps
 [aria-label] Undo history
+[aria-label] Website
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -17789,6 +18533,11 @@ Website insights
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
+−10
+−2
+−229
+−5
+−7,346
 ⌘K
 ## #/insights/saved
 , General manager
@@ -17803,6 +18552,9 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Campaign insights
 Compare two periods
+Delete
+Download PDF
+Download the list as PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -17815,8 +18567,8 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 My views
+Name Page Settings Saved by Actions
 No views are saved yet. Use Save this view on a page.
-Nobody has shared a view yet.
 Open
 Operations
 Pages and posts
@@ -17834,8 +18586,11 @@ Shared with me
 Signed in as
 Skip to the page
 Social media insights
+Social, last four weeks against the four beforeShared Analysis: compare Last 4 weeks Demo setup, 20 October 2026
 Visitor sources
 Website insights
+Website, last four weeksShared Website insights Last 4 weeks Demo setup, 20 October 2026
+Where visitors come fromShared Analysis: acquisition Last 4 weeks Demo setup, 20 October 2026
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -17884,11 +18639,14 @@ Website insights
 , General manager
 14
 2
+20 October 2026 Demo setup Schedule Social media: Weekly
+20 October 2026 Demo setup Schedule Website: Weekly
 31
 4
 7
 Alert rules
 All pages
+Already up to date
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
@@ -17896,19 +18654,22 @@ Company-owned accounts only. These figures come from accounts the company owns. 
 Compare two periods
 Daily
 Data Source How often Last run Loaded through Next due Status Rows loaded Run
+Date By What Detail
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hide amounts
 Hiring funnel
 Home
+How this is worked out: Rows loaded, Social media
+How this is worked out: Rows loaded, Website
 Import insights data
 Inbox
 KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
-Never Nothing loaded - Schedule off 0 rows
-No schedule has been changed and nothing has been run yet.
+Never Nothing loaded 27 October 2026 Up to date 224 rows
+Never Nothing loaded 27 October 2026 Up to date 336 rows
 Nothing is due.
 Off
 Open
@@ -18008,6 +18769,8 @@ Crossed in earlier weeks
 Crosses when it
 Crossing now
 Data
+Delete
+Edit
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Falls by this percent on the week before
 Fictional demo data. Rules as we read them.
@@ -18026,8 +18789,8 @@ KN
 Khalid Al Nuaimi
 Manager
 MubinFlow demo: fictional data
+Name What it watches Who is told State Actions
 Name of the rule (up to 60 characters)
-No alert rules yet. Add one below, or add the example rules.
 No rule crossed in an earlier week.
 No rule is crossing in the last complete week.
 Open
@@ -18047,16 +18810,19 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
+Social engagement rate below 1 percent Social engagement rate is below 1% HR, General manager On
 Social media
 Social media insights
 Tell these seats
 Threshold
+Turn off
 Visitor sources
 Website
 Website applications
 Website insights
 Website unique visitors
 Website visits
+Website visits fall by 20 percent on the week Website visits falls by 20 percent on the week before HR, General manager On
 Window: the last complete week (Monday to Sunday) in the data. A change is against the week before.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -18072,7 +18838,11 @@ Window: the last complete week (Monday to Sunday) in the data. A change is again
 [aria-label] All pages in Setup
 [aria-label] Crossed in earlier weeks
 [aria-label] Crossing now
+[aria-label] Delete: Social engagement rate below 1 percent
+[aria-label] Delete: Website visits fall by 20 percent on the week
 [aria-label] Display and language
+[aria-label] Edit: Social engagement rate below 1 percent
+[aria-label] Edit: Website visits fall by 20 percent on the week
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -18084,6 +18854,8 @@ Window: the last complete week (Monday to Sunday) in the data. A change is again
 [aria-label] Rules
 [aria-label] Sections
 [aria-label] Suggested next steps
+[aria-label] Turn off: Social engagement rate below 1 percent
+[aria-label] Turn off: Website visits fall by 20 percent on the week
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -18251,7 +19023,7 @@ A connection reads: How many followers the account has, and how that changes; Th
 A connection reads: Visit totals for the website; Where the visits came from, as totals; Which pages were read, as totals; How many sign-ups or applications followed, as a count.
 A file with any of these column names is refused:
 Alert rules
-Alert rules: 0 entries in the log
+Alert rules: 2 entries in the log
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -18265,6 +19037,7 @@ Connections
 Data Source Owner account Rows Period
 Employee: nothing in Insights
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Facebook: Demo connection (sample data), account Demo account
 Fictional demo data. Rules as we read them.
 Fold the rail
 General manager: everything in Insights
@@ -18279,14 +19052,14 @@ Import insights data
 Import log: 0 imports, 0 clears, 0 reports
 In this demo, in your browser; nothing leaves it.
 Inbox
+Instagram: Demo connection (sample data), account Demo account
 KN
 Kept until cleared.
 Khalid Al Nuaimi
+LinkedIn: Demo connection (sample data), account Demo account
 Manager: nothing in Insights
 MubinFlow demo: fictional data
 Names, emails, phone numbers, IP addresses, cookie or device ids, handles, or any column about a private person. Only totals are kept.
-No account is connected.
-Nothing to clear.
 Open
 Open Social media insights
 Open Website insights
@@ -18298,28 +19071,30 @@ Privacy and data
 Reports
 Saved items and change logs
 Saved views
-Saved views: 0 entries in the log
+Saved views: 6 entries in the log
 Scheduled imports
-Schedules: 0 entries in the log
+Schedules: 2 entries in the log
 Search people and actions
 Seat permission changes: 0
 Seat permissions
 Setup
 Signed in as
 Skip to the page
-Social media Nothing imported
+Social media Demo connection demo-company-account 224 31 August 2026 - 25 October 2026
 Social media insights
 The IT manager never sees pay or spend.
 The rule
 To disconnect an account, open the module and disconnect it there. Disconnecting removes that account's sample data from the dashboards.
 Visitor sources
-Website Nothing imported
+Website Demo connection demo-company-account 336 31 August 2026 - 25 October 2026
 Website insights
+Website: Demo connection (sample data), account Demo account
 What Insights keeps, what it never keeps, where it lives and how to remove it. Worked out from what is stored now.
 What is never stored or collected
 What is stored
 Where it lives
 Who can read it
+X: Demo connection (sample data), account Demo account
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
