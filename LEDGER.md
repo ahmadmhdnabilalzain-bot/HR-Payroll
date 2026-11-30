@@ -5646,7 +5646,7 @@ Zoho research (docs/marketing/inventory/zoho-research.md) is merged.
 | 5 | Engagement surveys builder and recognition | Bayzat, Keka | Weekly pulse, closed results | PENDING BUILD |
 | 6 | 360 feedback and nine-box | Bayzat, Keka | Appraisal cycles, calibration, goals, OKRs | PENDING BUILD |
 | 7 | Project billing and timesheet billing | Bayzat, Keka | Not in product | PENDING BUILD |
-| 8 | Insurance brokerage, cards and global accounts | Bayzat | Cover and cards recorded only | PENDING BUILD (scope to confirm) |
+| 8 | Insurance brokerage, cards and global accounts | Bayzat | Cover and cards recorded only | NOT NEEDED (owner ruling 30 Nov: the bank deals with its PRO for insurance; not an advantage for competitors either) |
 | 9 | Named integrations and connectors (count) | Bayzat 80+, Keka 100+ | Open API, keys, webhooks; no named connectors | PENDING BUILD |
 | 10 | Biometric devices and face check-in | Bayzat, Keka | Device settings, check-in web/phone/kiosk | PENDING BUILD |
 | 11 | Payroll for several entities | Keka, Bayzat | One legal entity per account | PENDING BUILD |
@@ -5661,3 +5661,12 @@ Zoho research (docs/marketing/inventory/zoho-research.md) is merged.
 | 20 | Receipt scanning (OCR) as a product feature | Bayzat, Keka | Sample-document reader and text PDFs | PENDING BUILD |
 | 21 | Scheduled report delivery | Bayzat, Keka | Analysis builder, saved views; no scheduling | PENDING BUILD |
 | 22 | Intercompany chat (named in 24by) | named by the owner | Messages (direct threads) built | CHECK |
+
+### 24cw. Owner ruling: insurance brokerage is out of scope (30 Nov 2026)
+Insurance brokerage, insurance cards and global accounts are not needed:
+clients deal with their PRO for insurance, and it is not a real advantage
+for the competitors that offer it. Not a pending build, not a gap, and not
+a "they have, we do not" row in sales material. The existing recording of
+cover per person stays as built. Treat any other competitor feature that
+the client's own PRO or bank already handles the same way: flag it to the
+owner as "probably out of scope" rather than adding it as pending build.
