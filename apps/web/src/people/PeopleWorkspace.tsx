@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { reducedMotion } from "../demo/motion";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import {
@@ -44,6 +45,7 @@ export function PeopleWorkspace() {
   const [tab, setTab] = useState<Tab>("overview");
   const [hist, setHist] = useState(false);
   const list = useRef<HTMLUListElement>(null);
+  const record = useRef<HTMLElement>(null);
   const asOf = data.people.asOf;
   const mine = useMemo(() => {
     const ids = new Set(visibleIds(data, state));
@@ -133,7 +135,15 @@ export function PeopleWorkspace() {
               <li key={x.id} role="option"
                 aria-selected={cur?.id === x.id}>
                 <button type="button" className={s.row}
-                  onClick={() => setPicked(x.id)}>
+                  onClick={() => {
+                    setPicked(x.id);
+                    // One column on a phone: bring the record up.
+                    if (matchMedia("(max-width: 900px)").matches) {
+                      record.current?.scrollIntoView({
+                        behavior: reducedMotion() ? "auto" : "smooth",
+                        block: "start" });
+                    }
+                  }}>
                   <Avatar id={x.id} name={x.name.en} />
                   <span className={s.who}>
                     <span className={s.name}>{x.name[lang]}</span>
@@ -153,7 +163,7 @@ export function PeopleWorkspace() {
           {t("people.wsTable")}
         </a>
       </section>
-      <section className={s.record} aria-live="polite">
+      <section ref={record} className={s.record} aria-live="polite">
         {cur === null ? null : (
           <Record id={cur.id} tab={tab} onTab={setTab}
             onHistory={() => setHist(true)} />

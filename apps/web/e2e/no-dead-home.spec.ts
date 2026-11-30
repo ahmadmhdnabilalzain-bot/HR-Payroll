@@ -24,6 +24,12 @@ async function asRole(page: Page, name: string): Promise<void> {
 async function home(page: Page): Promise<void> {
   await page.evaluate(() => { location.hash = "#/home"; });
   await expect(page.locator("#run-title")).toBeVisible();
+  // The rest of Home (the old board, lists and charts) is one
+  // disclosure under the decision lists.
+  const rest = page.locator("details#all-priorities");
+  if (await rest.getAttribute("open") === null) {
+    await rest.locator("summary").click();
+  }
   await expect(page.locator("#dept-title")).toBeVisible();
 }
 

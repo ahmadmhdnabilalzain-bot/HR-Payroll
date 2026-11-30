@@ -95,7 +95,7 @@ test.describe("palette actions", () => {
 
 test.describe("spreadsheet mode", () => {
   test("keyboard edit, fix chip, undo, discard", async ({ page }) => {
-    await open(page, "/people");
+    await open(page, "/people/table");
     await page.getByRole("button", { name: "Spreadsheet view" }).click();
     const grid = page.getByRole("grid", { name: "People" });
     await expect(grid).toBeVisible();
@@ -114,7 +114,7 @@ test.describe("spreadsheet mode", () => {
   });
 
   test("paste a range, fill down, undo and redo", async ({ page }) => {
-    await open(page, "/people");
+    await open(page, "/people/table");
     await page.getByRole("button", { name: "Spreadsheet view" }).click();
     const grid = page.getByRole("grid", { name: "People" });
     await grid.getByRole("gridcell", { name: "Aisha Al Marri" }).click();
@@ -140,7 +140,7 @@ test.describe("spreadsheet mode", () => {
 
   test("save an IBAN: toast, audit trail diff with who and when",
     async ({ page }) => {
-      await open(page, "/people");
+      await open(page, "/people/table");
       await page.getByRole("button", { name: "Spreadsheet view" }).click();
       await page.getByRole("grid", { name: "People" }).getByRole("row")
         .filter({ hasText: missingName }).getByRole("gridcell").last()
@@ -162,7 +162,7 @@ test.describe("spreadsheet mode", () => {
     await page.evaluate(() => localStorage.setItem("signedIn", "it"));
     // The seat is read at load: a hash change alone stays HR.
     await page.reload();
-    await open(page, "/people");
+    await open(page, "/people/table");
     await page.getByRole("button", { name: "Spreadsheet view" }).click();
     await expect(page.getByRole("columnheader",
       { name: /Bank account/ })).toHaveCount(0);
@@ -196,7 +196,7 @@ test.describe("spreadsheet mode", () => {
 test.describe("density", () => {
   test("compact rows persist per person and shrink the grid", async ({
     page }) => {
-    await open(page, "/people");
+    await open(page, "/people/table");
     await page.getByRole("button", { name: "Spreadsheet view" }).click();
     const rows = page.getByRole("grid").getByRole("row");
     const h1 = (await rows.nth(2).boundingBox())!.height;
@@ -249,7 +249,7 @@ test.describe("see what changed", () => {
 });
 
 test("keyboard only: palette, grid and back out", async ({ page }) => {
-  await open(page, "/people");
+  await open(page, "/people/table");
   await page.keyboard.press("Control+k");
   await page.keyboard.type("compact rows");
   await expect(page.getByText(/Lists, grids and tables use compact/))

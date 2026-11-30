@@ -29,7 +29,7 @@ test("red flags: no account, an unjustified absence, the cut-off text",
     await expect(stop.locator("[data-flag=red]").first()).toContainText(
       /Stop: \d+ without a usable payment account/);
     await expect(stop).toContainText("held out of the salary file");
-    await go(page, "#/people");
+    await go(page, "#/people/table");
     const flags = main(page).locator("[data-flag=red]");
     await expect(flags.first()).toContainText(
       /No payment account|Payment account not valid/);
