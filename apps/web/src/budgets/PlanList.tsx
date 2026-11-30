@@ -52,7 +52,8 @@ export function PlanList(p: { bud: Bud }) {
               {say("plan.start")}</button>
           </div>
         </div>)}
-      <div className={b.seg} role="group" aria-label={say("plan.filter")}>
+      <div className={`${b.seg} ${b.segWrap}`} role="group"
+        aria-label={say("plan.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
             className={b.segItem}

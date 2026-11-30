@@ -55,8 +55,8 @@ export const BLURB: Readonly<Record<string, string>> = {
     "grade, tenure and rating?",
   "reports.okr": "Which objectives and key results are on track, and " +
     "which are not?",
-  "intel.latency": "Where do approvals wait, by department and kind?",
-  "intel.routing": "Which approval steps are stalled, and who stands in?",
+  "intel.latency": "Where do sign-offs wait, by department and kind?",
+  "intel.routing": "Which sign-off steps are stalled, and who stands in?",
   "intel.law": "Has a law or rule behind a policy changed?",
   "intel.gov-settings": "Which governance modules are on, and with what " +
     "numbers?",

@@ -32,7 +32,8 @@ export function cellsOf(r: RowData, bud: Bud): Cell[] {
     say("act.restricted")];
   const f = r.fig;
   return [r.name, m(f.budgetYtd), m(f.actualYtd), sm(f.varYtd),
-    pctText(f.bpsYtd), say(`rd.${f.reading}`), sm(f.varMtd),
+    f.reading === "none" ? "" : pctText(f.bpsYtd),
+    say(`rd.${f.reading}`), sm(f.varMtd),
     m(f.forecast), r.last];
 }
 

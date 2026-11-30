@@ -54,6 +54,14 @@ describe("variance: the sign convention", () => {
     });
   }
 
+  it("a line with a budget and nothing posted reads 'none'", () => {
+    const row = Array.from({ length: 12 }, () => 100);
+    const zero = Array.from({ length: 12 }, () => 0);
+    expect(figOf(false, row, zero, 5).reading).toBe("none");
+    expect(figOf(false, row, row, 5).reading).toBe("level");
+    expect(figOf(false, zero, zero, 5).reading).toBe("level");
+  });
+
   it("a percentage is whole basis points, empty without a budget", () => {
     expect(bpsOf(200, 1000)).toBe(2000);
     expect(bpsOf(-125, 1000)).toBe(-1250);
