@@ -135,8 +135,8 @@ describe("ageing buckets", () => {
     const b = g.rows.find((r) => r.supplierId === "sup-b")!;
     const e = explainAge(c, b, "d90");
     expect(e.inputs.map((x) => x.from)).toEqual([
-      "Payables bill, at #/payables/bills/b90",
-      "Payables bill, at #/payables/bills/b61"]);
+      "Payables bill B90",
+      "Payables bill B61"]);
     expect(contractProblems(explainWaiting(c, g.waiting))).toEqual([]);
   });
 

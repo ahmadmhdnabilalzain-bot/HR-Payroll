@@ -9,7 +9,7 @@ export const WHATSAPP_CONSENT_VERSION = 1;
 /** Arabic: draft, NEEDS NATIVE REVIEW; English is shown until then. */
 export const WHATSAPP_CONSENT_TEXT = {
   en: "I agree that {company} may send me work messages on WhatsApp, " +
-    "such as approval requests and notices, at the number below. " +
+    "such as sign-off requests and notices, at the number below. " +
     "Messages pass through Meta's WhatsApp service. I can stop at any " +
     "time in the app or by replying STOP.",
   ar: "أوافق على أن ترسل لي {company} رسائل عمل عبر واتساب، مثل طلبات " +

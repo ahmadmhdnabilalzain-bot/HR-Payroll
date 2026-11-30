@@ -55,7 +55,7 @@ const jitNeeds = (b: SsoSettingsBody) => !b.jitEmployees ||
     b.microsoftTenantIds.length > 0));
 
 export const SSO_NOTE = "Sign-in with Google or Microsoft does not " +
-  "replace the authenticator code needed for payroll approvals. Owners " +
+  "replace the authenticator code needed for payroll sign-offs. Owners " +
   "can always sign in with a password.";
 
 /**

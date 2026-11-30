@@ -68,7 +68,7 @@ export const EN_AGE = {
   "age.x.waitingBill": "{number}, {state}",
   "age.x.draft": "draft",
   "age.x.toSign": "waiting for sign-off",
-  "age.x.from": "Payables bill, at #/payables/bills/{id}",
+  "age.x.from": "Payables bill {number}",
   "age.x.cite": "Our own working, from Payables' bills here",
   "age.x.nothing": "No bill falls here.",
   "age.x.not": "Paid and declined bills are left out, and so are bills " +
@@ -140,7 +140,7 @@ export const AR_AGE: Record<keyof typeof EN_AGE, string> = {
   "age.x.waitingBill": "{number}، {state}",
   "age.x.draft": "مسودة",
   "age.x.toSign": "بانتظار التوقيع",
-  "age.x.from": "فاتورة في الذمم الدائنة، في #/payables/bills/{id}",
+  "age.x.from": "فاتورة الذمم الدائنة {number}",
   "age.x.cite": "حسابنا نحن، من فواتير الذمم الدائنة هنا",
   "age.x.nothing": "لا فاتورة هنا.",
   "age.x.not": "الفواتير المدفوعة والمرفوضة مستبعدة، وكذلك الفواتير غير " +

@@ -8,6 +8,13 @@
  */
 export const SINCE_KEY = "signedInSince";
 
+/**
+ * A mark older than this is from an earlier day, not this stretch (a
+ * tab closed without signing out): it is dropped when read at load, so
+ * the long-session notice does not greet a fresh visit with an old time.
+ */
+export const STALE_MS = 24 * 60 * 60 * 1000;
+
 let memory: number | null = null;
 
 export function readSince(): number | null {
@@ -20,10 +27,15 @@ export function readSince(): number | null {
   return memory;
 }
 
-/** Keeps the mark that is there, else sets it to `now`. */
-export function ensureSince(now: number): number {
+/**
+ * Keeps the mark that is there, else sets it to `now`. A mark older
+ * than `staleMs` (a day, unless told otherwise) is cleared first.
+ */
+export function ensureSince(now: number, staleMs: number = STALE_MS):
+  number {
   const had = readSince();
-  if (had !== null) return had;
+  if (had !== null && now - had <= staleMs) return had;
+  if (had !== null) clearSince();
   memory = now;
   try {
     localStorage.setItem(SINCE_KEY, String(now));

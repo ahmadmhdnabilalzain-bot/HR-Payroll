@@ -314,7 +314,7 @@ test("captions-open-what-they-name", async ({ page }) => {
   await page.goto("/");
   for (const [name, url] of [
     [/^Net pay to 31 people$/, /#\/pay-run\/pay$/],
-    [/^pays on 30 Oct$/, /#\/pay-run\/pay$/],
+    [/^planned pay date 30 Oct$/, /#\/pay-run\/pay$/],
     [/^Next: Rafiq Hossain, from 16 Nov$/, /#\/people\/emp-\d+$/],
     [/^Maria Santos Passport, 6 Oct$/,
       /#\/people\/files\/documents\/emp-\d+$/],

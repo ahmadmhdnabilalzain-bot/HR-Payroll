@@ -119,7 +119,7 @@ export const people: ArOf<typeof en> = {
   emailCopied: "تم نسخ البريد الإلكتروني: {email}",
   slipAside: "الدفع",
   paidTo: "يُدفع إلى",
-  paidOn: "يُدفع في",
+  paidOn: "تاريخ الدفع",
   howNet: "طريقة حساب صافي الراتب",
   next: "التالي",
   nextFix: "افتح التصحيح",

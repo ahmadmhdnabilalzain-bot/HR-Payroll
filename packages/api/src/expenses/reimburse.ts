@@ -11,7 +11,7 @@ const OWN_TRACE = (id: string) =>
   id.startsWith("reimb.") || id === "pay.net-with-reimbursements";
 
 function lineTrace(r: ComputedReimbursement): TraceLine {
-  return { id: r.traceId, label: r.label, formula: "approved expense claim",
+  return { id: r.traceId, label: r.label, formula: "signed-off expense claim",
     inputs: { claimId: r.claimId }, result: String(r.amount), rules: [] };
 }
 
@@ -40,7 +40,7 @@ export function applyReimbursements(slip: ComputedPayslip,
   if (lines.length > 0) {
     trace.push(...lines.map(lineTrace),
       { id: "reimb.total", label: "Reimbursements",
-        formula: "sum of approved expense claims",
+        formula: "sum of signed-off expense claims",
         inputs: { count: String(lines.length) }, result: String(total),
         rules: [] },
       { id: "pay.net-with-reimbursements", label: "Net pay",

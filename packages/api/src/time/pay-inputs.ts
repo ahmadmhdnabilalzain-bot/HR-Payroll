@@ -111,7 +111,7 @@ function employeeInputs(src: PayInputSource, e: Emp, s: Sheet)
   }
   if (s.stale) {
     c.manual.push(item(null, "TIMESHEET_STALE", "Records changed after " +
-      "approval; the approved sheet is shown unchanged"));
+      "sign-off; the signed-off sheet is shown unchanged"));
   }
   return { employeeId: e.employeeId, timesheetId: s.id,
     overtime: c.overtime, restDayWork: c.restDayWork,

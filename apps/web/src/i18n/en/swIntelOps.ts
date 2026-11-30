@@ -38,7 +38,7 @@ export const swIntelOps = {
     "tools it has switched on. Each shows what it read; none decides " +
     "for you.",
   frontNone: "Nothing here is on for your seat.",
-  frontJobBusFactor: "Who alone holds a skill, an approval or a system " +
+  frontJobBusFactor: "Who alone holds a skill, a sign-off or a system " +
     "right, and a cross-training plan to book.",
   frontJobSkills: "Skills you confirm yourself, and short internal " +
     "projects offered with your consent.",
@@ -60,11 +60,11 @@ export const swIntelOps = {
     "person.",
   // ---- BusFactorPage ----
   bfTitle: "Bus-factor",
-  bfLede: "Who alone holds a skill, an approval or a system right, so " +
+  bfLede: "Who alone holds a skill, a sign-off or a system right, so " +
     "you can train a second person before it matters. The list is " +
     "about the capability, not about anyone's worth.",
   bfKindAll: "All",
-  bfKindApproval: "Approvals",
+  bfKindApproval: "Sign-offs",
   bfKindAccess: "System rights",
   bfKindSkill: "Skills",
   bfKindProject: "Projects",

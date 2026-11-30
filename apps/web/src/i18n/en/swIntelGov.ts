@@ -19,7 +19,7 @@ export const swIntelGov = {
   fraudRanked: "Ranked by what to check first",
   fraudNone: "Nothing needs checking.",
   // ---- governance/GovernanceView ----
-  hubLede: "Checks, controls and watches that keep pay and approvals " +
+  hubLede: "Checks, controls and watches that keep pay and sign-offs " +
     "honest. A person decides every one of them.",
   hubSettings: "Settings and switches",
   hubNothing: "Nothing here is open to your seat.",
@@ -35,19 +35,19 @@ export const swIntelGov = {
   fixAddMore: "Add a little more, or leave the line empty.",
   fixSubmit: "Settle with this reason",
   // ---- governance/LatencyPage ----
-  latTitle: "Approval speed",
-  latLede: "Where approvals wait, by department and by kind of request. " +
+  latTitle: "Sign-off speed",
+  latLede: "Where sign-offs wait, by department and by kind of request. " +
     "This is about the process, not about people.",
   latCounted: "Requests counted",
   latFromTrail: "From the audit trail",
   latSmallest: "Smallest group shown",
   latGroupBy: "Group by",
   latByDept: "By department",
-  latByRole: "By approver role",
+  latByRole: "By signer role",
   latHoursDept: "Hours to decide, by requester's department",
-  latHoursRole: "Hours to decide, by approver role",
+  latHoursRole: "Hours to decide, by signer role",
   latCornerDept: "Department",
-  latCornerRole: "Approver role",
+  latCornerRole: "Signer role",
   latSample: "The records beyond the trail are a sample history for this " +
     "demo, marked as such. Change the smallest group in the governance " +
     "settings.",
@@ -137,7 +137,7 @@ export const swIntelGov = {
   passDispatchBtn: "Dispatch to this site",
   // ---- governance/RoutingPage ----
   undo: "Undo",
-  routeTitle: "Approval routing",
+  routeTitle: "Sign-off routing",
   routeLede: "When someone who must sign is away, has left or is late, " +
     "the step goes to the stand-in the signing table names. A person " +
     "still signs every step.",
@@ -146,8 +146,8 @@ export const swIntelGov = {
   routeNeedDecision: "Need a person's decision",
   routeRule: "The rule: {rule} A step is late after {sla} hours (set in " +
     "the governance settings).",
-  routeLiveTitle: "The live approvals",
-  routeLive: "{n} approvals wait in the product; {state}. The demo " +
+  routeLiveTitle: "The live sign-offs",
+  routeLive: "{n} sign-offs wait in the product; {state}. The demo " +
     "checks them and never moves them.",
   routeLiveNone: "none needs a stand-in today",
   routeLiveSome: "{n} wait for someone on leave",
@@ -200,7 +200,7 @@ export const swIntelGov = {
   stepStConfirm: "Waiting for the second device",
   stepStDone: "Confirmed",
   stepStDeclined: "Declined",
-  stepTitle: "Step-up approval",
+  stepTitle: "Step-up sign-off",
   stepLede: "A new salary account or an urgent payment needs a second " +
     "person and a code on that person's own phone. Asking for it by " +
     "phone, message or video is never enough.",
@@ -220,7 +220,7 @@ export const swIntelGov = {
   stepSignToast: "Signed off. The second device is next.",
   stepNobody: "Nobody can decide this.",
   stepWaitingFor: "Waiting for {who}. Nobody signs their own request.",
-  stepApproverNext: "Signed off. The approver confirms on their own " +
+  stepApproverNext: "Signed off. The signer confirms on their own " +
     "device next.",
   stepConfirmToast: "Confirmed on the second device (demo code).",
   stepSecondLabel: "Second device confirmation",
@@ -242,8 +242,8 @@ export const swIntelGov = {
   stepErrBadOnFile: "The account on file already fails its check, so it " +
     "cannot receive money. Correct it in the pay run's bank details fix.",
   stepErrSame: "That is the account already on file.",
-  stepRaiseToast: "Request raised. The other approver is next.",
-  stepAsk: "Ask for a step-up approval",
+  stepRaiseToast: "Request raised. The other signer is next.",
+  stepAsk: "Ask for a step-up sign-off",
   stepNewLabel: "New step-up request",
   stepWhatIs: "What is it",
   stepWhoFor: "Who is it for",

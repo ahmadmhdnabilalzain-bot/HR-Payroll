@@ -564,7 +564,7 @@ export const swPay = {
   bonToastDeclined: "Declined. HR can prepare it again",
   bonRemove: "Remove this draft",
   bonPdfTitle: "Bonus run: {label}",
-  bonPdfSub: "{status}. Paid on {date}.",
+  bonPdfSub: "{status}. Planned pay date {date}.",
   bonGross: "Gross bonus",
   bonNet: "Net bonus",
   bonPeopleRun: "People in the run",
@@ -578,7 +578,8 @@ export const swPay = {
   bonNextDraft: "HR has not sent this run yet.",
   bonNextWaitGm: "Check the figures, then sign off or decline.",
   bonNextWait: "Waiting for {who} to sign it off.",
-  bonNextSigned: "Signed off. It is in Other payments and is paid on {date}.",
+  bonNextSigned:
+    "Signed off. It is in Other payments. Planned pay date {date}.",
   bonNextDeclined: "Declined. HR can prepare a new run.",
   bonHistPrepared: "Prepared by {name}",
   bonHistSent: "Sent for sign-off by {name}",
@@ -592,8 +593,8 @@ export const swPay = {
     "No deductions are taken from this bonus, so each person is paid " +
     "the full amount.",
   bonRecLede: {
-    one: "An off-cycle bonus for {count} person, paid on {date}",
-    other: "An off-cycle bonus for {count} people, paid on {date}",
+    one: "An off-cycle bonus for {count} person, planned pay date {date}",
+    other: "An off-cycle bonus for {count} people, planned pay date {date}",
   },
   bonToPay: "Bonus to pay",
   bonNoDed: "No deductions",

@@ -72,7 +72,7 @@ const subjectOf = (c: RepCtx, r: AgeRow): string =>
   r.supplierId === "" ? c.say("age.x.all") : r.name;
 
 const fromOf = (c: RepCtx, b: Bill): string =>
-  c.say("age.x.from", { id: b.id });
+  c.say("age.x.from", { number: b.number || b.id });
 
 export function explainAge(c: RepCtx, r: AgeRow, f: AgeFigure)
   : Explanation {

@@ -58,7 +58,7 @@ export const LIABILITY_BASIS = "Computed entitlement: the labour-law " +
 export const FORECAST_ASSUMPTIONS: readonly string[] = [
   "Basic pay stays as it is today: no review, no promotion.",
   "Nobody leaves except the planned leavers entered by HR.",
-  "Leave already approved counts as taken; no further leave is assumed.",
+  "Leave already booked counts as taken; no further leave is assumed.",
   "Leave left at a year end carries to the next year in full: the " +
     "company's carry-over limit is not set here.",
   "Unpaid leave is counted as 0 days, as in the gratuity provision report.",

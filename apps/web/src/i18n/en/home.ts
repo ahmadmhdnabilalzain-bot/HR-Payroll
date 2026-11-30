@@ -35,7 +35,7 @@ export const home = {
       "{name} (HR) is fixing them." },
   netTo: { one: "Net pay to {count} person", other: "Net pay to {count} " +
     "people" },
-  paysOn: "pays on {date}",
+  paysOn: "planned pay date {date}",
   gross: "Gross pay",
   deductions: "Deductions",
   net: "Net pay",

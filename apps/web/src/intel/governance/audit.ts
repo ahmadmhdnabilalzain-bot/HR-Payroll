@@ -65,7 +65,7 @@ export function govAudit(a: GovAction, s: DemoState, d: DemoData,
     case "binder-download": return make("people.binder-downloaded",
       "people", sub, `${who} downloaded a case binder (${e.code}).`);
     case "route-apply": return make("people.route-applied", "people", sub,
-      `${who} applied a reroute on a sample approval: ${e.rule}`);
+      `${who} applied a reroute on a sample sign-off: ${e.rule}`);
     case "route-confirm": return make("people.route-proposal-confirmed",
       "people", sub, `${who} confirmed a routing proposal.`);
     case "setting": return make("setup.governance-setting", "setup", sub,
@@ -114,7 +114,7 @@ function subjectOf(e: GovEvent, s: DemoState, d: DemoData)
       String(e.seq)}`, label: "Case binder" };
     case "route-apply":
     case "route-confirm": return { kind: "routing", id: e.stepId,
-      label: "Approval routing" };
+      label: "Sign-off routing" };
     case "setting": return { kind: "setting", id: e.key,
       label: "Governance settings" };
     case "law-check": return { kind: "law-source", id: e.sourceId, label:

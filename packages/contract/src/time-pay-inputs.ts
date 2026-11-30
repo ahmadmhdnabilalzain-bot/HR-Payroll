@@ -4,7 +4,7 @@ import { TimesheetStatus } from "./time-timesheets";
 
 /** Exact wording shown with every pay-inputs export. */
 export const PAY_INPUTS_STATEMENT = "Time inputs for review. Nothing " +
-  "here is paid until HR enters it in a pay run and an owner approves " +
+  "here is paid until HR enters it in a pay run and an owner signs off " +
   "the run. Work-from-home tracking data is never included.";
 
 /** Plan 5 `OvertimeEntry`. */

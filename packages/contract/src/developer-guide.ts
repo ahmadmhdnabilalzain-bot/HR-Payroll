@@ -52,7 +52,7 @@ export function buildDeveloperGuide(baseUrl: string): DeveloperGuide {
     sections: [
       P("auth", "Authentication", ["Send the key as a bearer token and " +
         "X-Company-Id with the key's company. Keys cannot call routes " +
-        "that need an authenticator code (MFA), approval routes or " +
+        "that need an authenticator code (MFA), sign-off routes or " +
         "settings routes."]),
       P("scopes", "Scopes", ["A key reaches only the routes of its " +
         "scopes. Salary, bank and identity fields need payroll:read."]),

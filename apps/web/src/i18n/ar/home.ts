@@ -52,7 +52,7 @@ export const home: ArOf<typeof en> = {
     many: "صافي الرواتب لـ {count} موظفًا",
     other: "صافي الرواتب لـ {count} موظف",
   },
-  paysOn: "تُصرف في {date}",
+  paysOn: "تاريخ الدفع المخطط {date}",
   gross: "إجمالي الرواتب",
   deductions: "الخصومات",
   net: "صافي الرواتب",

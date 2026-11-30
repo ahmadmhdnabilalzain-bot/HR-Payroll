@@ -153,7 +153,7 @@ export function planAttendancePay(input: PayslipInput,
   if (extra.length > 0) {
     t.add({ id: "att.extra", label: "Extra hours from attendance",
       formula: "sum over the counted days of worked - standard - " +
-        "approved overtime already paid; night minutes are not read " +
+        "booked overtime already paid; night minutes are not read " +
         "from attendance (0)",
       inputs: { days: String(extra.length),
         carriedDays: String(carried.length) },
