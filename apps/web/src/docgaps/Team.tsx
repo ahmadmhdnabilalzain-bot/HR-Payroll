@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { Explainable } from "../components/explain/Explain";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { explainCount } from "./explain";
 import { countByKind, readGaps } from "./gaps";
 import { teamGaps } from "./model";
@@ -28,8 +28,9 @@ export function Team() {
         <Explainable explanation={total}><strong data-testid="dg-team-total">
           {gaps.length}</strong></Explainable></p>
       {by.length === 0 ? (
-        <p className={s.muted} data-testid="dg-team-none">
-          {say("teamNone")}</p>
+        <div data-testid="dg-team-none">
+          <Guide title={say("gT")} why={say("gW")}
+          steps={[say("g1"), say("g2"), say("g3")]} /></div>
       ) : (
         <ul className={s.list} data-testid="dg-team">
           {by.map(([k, n]) => (

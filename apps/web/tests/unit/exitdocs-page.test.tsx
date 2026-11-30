@@ -114,7 +114,7 @@ describe("the leaver's own settlement page", () => {
   it("another employee finds no document, and no one's figures", async () => {
     show({ role: "employee", meId: other });
     await screen.findByText(
-      "No settlement document has been issued for you.");
+      "Your settlement document appears here once HR issues it");
     expect(document.body.textContent).not.toMatch(/191,702|173,928/);
     expect(screen.queryByRole("button", { name: "Sign" })).toBeNull();
   });
@@ -124,7 +124,7 @@ describe("the leaver's own settlement page", () => {
       for (const role of ["manager", "gm", "hr"] as const) {
         const view = show({ role, meId: null });
         await screen.findByText(
-          "No settlement document has been issued for you.");
+          "Your settlement document appears here once HR issues it");
         expect(document.body.textContent).not.toMatch(/191,702/);
         view.unmount();
       }

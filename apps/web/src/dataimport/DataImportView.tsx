@@ -1,11 +1,11 @@
 import { useDemo } from "../demo/state";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
+import { PageFoot } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { BatchPage } from "./BatchPage";
 import { Flow } from "./Flow";
 import { Overview } from "./Overview";
 import { ImportSettingsPage } from "./SettingsPage";
-import { useSay } from "./shared";
 import s from "./dataimport.module.css";
 
 /**
@@ -21,14 +21,11 @@ import s from "./dataimport.module.css";
  * included, reads that the page is not open to it.
  */
 export function DataImportView(p: ViewProps) {
-  const say = useSay();
   const { state } = useDemo();
   if (state.role !== "hr" && state.role !== "gm") {
     return (
       <section className={s.frame}>
-        <PageHead title={say("title")} />
-        <p className={s.note} role="status" data-testid="di-outside">
-          {say("outside")}</p>
+        <div data-testid="di-outside"><Outside /></div>
         <PageFoot />
       </section>
     );

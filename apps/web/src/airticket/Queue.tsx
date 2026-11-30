@@ -6,7 +6,7 @@ import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { atClaimsVisible, atMayAct } from "./logic";
 import { Guard, StateWord, useDay } from "./Parts";
 import type { AtClaim } from "./state";
@@ -19,10 +19,12 @@ export function Queue() {
   const day = useDay();
   const toast = useToast();
   const { data, state, dispatch } = useDemo();
-  const [seg, setSeg] = useState<"mine" | "all">("mine");
+  const [pick, setSeg] = useState<"mine" | "all" | null>(null);
   const all = atClaimsVisible(data, state);
-  const rows = seg === "all" ? all
-    : all.filter((c) => atMayAct(data, state, c));
+  const mineRows = all.filter((c) => atMayAct(data, state, c));
+  // Open on what waits for me; when nothing does, on every claim.
+  const seg = pick ?? (mineRows.length > 0 ? "mine" : "all");
+  const rows = seg === "all" ? all : mineRows;
   const by = personFor(data, state.role);
   const act = (type: "at-claim-sign" | "at-claim-decline" |
     "at-claim-book", c: AtClaim): void => {
@@ -36,12 +38,16 @@ export function Queue() {
       <div className={s.frame}>
         <PageHead title={w("queueTitle")} lede={w("queueLede")} />
         <div className={s.tabs} role="group">
-          {(["mine", "all"] as const).map((k) => (
+          {(["mine", "all"] as const).filter((k) => k === "all" ||
+            seg === k || mineRows.length > 0).map((k) => (
             <button key={k} type="button" className={s.tab}
               aria-pressed={seg === k} onClick={() => setSeg(k)}>
               {w(k === "mine" ? "toAct" : "all")}</button>))}
         </div>
-        {rows.length === 0 ? <Empty compact title={w("nothingToDo")} />
+        {rows.length === 0 ? (
+          <Guide title={w("nothingToDo")} why={w("nothingWhy")}
+            steps={[w("nothingS1"), w("nothingS2"), w("nothingS3")]}
+            way={{ label: w("nothingWay"), href: hrefOf("home") }} />)
           : <ul className={s.list}>{rows.map((c) => (
             <li key={c.id} className={s.row}>
               <span className={s.cell}>

@@ -4,7 +4,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Unavailable } from "./Unavailable";
-import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { reasonText } from "./ReasonText";
 import type { Batch } from "./state";
 import s from "../asks/asks.module.css";
@@ -24,7 +24,13 @@ export function BatchList() {
       <PageHead title={t("mailmerge.batches")}
         back={{ label: t("mailmerge.back"), href: hrefOf("mailmerge") }} />
       {state.mmBatches.length === 0 ? (
-        <Empty compact title={t("mailmerge.batchesNone")} />) : (
+        <Guide title={t("mailmerge.batchesGt")}
+          why={t("mailmerge.batchesGw")}
+          steps={[t("mailmerge.batchesS1"), t("mailmerge.batchesS2"),
+            t("mailmerge.batchesS3")]}
+          way={{ label: t("mailmerge.batchesOpen"),
+            href: hrefOf("mailmerge") }} />
+      ) : (
         <ul className={s.cards}>
           {state.mmBatches.map((x) => (
             <li key={x.id}>

@@ -89,7 +89,8 @@ export function BillList(p: { pay: Pay }) {
         </>)}
       <h2 className={s.h2}>{say("bill.all")}</h2>
       <div className={s.actions} role="group" aria-label={say("bill.filter")}>
-        {FILTERS.map((f) => (
+        {FILTERS.filter((f) => f === "all" || filter === f ||
+          w.bills.some((x) => x.state === f)).map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
             className={`${b.btn} ${filter === f ? b.secondary : b.quiet}`}
             onClick={() => setFilter(f)}>{say(`bf.${f}`)}</button>))}

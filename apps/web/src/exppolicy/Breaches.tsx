@@ -6,7 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { breachExplanation } from "./explain";
 import { foundOf, mayOffice, type Found } from "./model";
 import { policyOf } from "./state";
@@ -100,7 +100,10 @@ export function Breaches(p: { mine: boolean }) {
     <div className={s.frame}>
       <PageHead title={say(p.mine ? "br.mineTitle" : "br.title")}
         lede={say(p.mine ? "br.mineLede" : "br.lede")} />
-      {claims.length === 0 ? <Empty compact title={say("br.none")} /> : (
+      {claims.length === 0 ? (
+        <Guide title={say(p.mine ? "br.gMine" : "br.gTitle")}
+          why={say("br.gWhy")}
+          steps={[say("br.gS1"), say("br.gS2"), say("br.gS3")]} />) : (
         <ul className={s.list}>
           {claims.map((c) => {
             const mine = all.filter((f) => f.claim.id === c.id);

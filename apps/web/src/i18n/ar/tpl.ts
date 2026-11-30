@@ -57,6 +57,7 @@ export const tpl: ArOf<typeof en> = {
   firstUse: "أول استخدام",
   noResults: "لا نتائج",
   emptyTitle: "لا شيء هنا بعد",
+  guideHow: "كيف تمتلئ هذه الصفحة",
   nothingHere: "لا شيء هنا",
   importSheet: "استيراد من جدول",
   copySlide: "نسخ كشريحة",

@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { Outside } from "../shell/Outside";
 import { PageHead } from "../ui/templates";
 import { MIN_CHOICES, partSettingOf } from "./state";
 import { Nav } from "./Nav";
@@ -21,7 +22,7 @@ export function PartSettings() {
   const [min, setMin] = useState(now.minMinutes);
   const [hours, setHours] = useState(now.hoursAllowed);
   if (state.role !== "hr" && state.role !== "gm") {
-    return <p className={s.muted}>{say("set.outside")}</p>;
+    return <Outside />;
   }
   const may = !state.readOnly;
   const last = state.partSettings.at(-1);

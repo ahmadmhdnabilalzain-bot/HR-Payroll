@@ -35,3 +35,4 @@ export type { Cell, ReportColumn } from "./ReportPage";
 export { SettingsPage } from "./SettingsPage";
 export type { ChangeLogEntry, Setting, SettingsGroup } from "./SettingsPage";
 export { Sheet } from "./Sheet";
+export { Guide } from "./Guide";

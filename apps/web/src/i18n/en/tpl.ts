@@ -56,6 +56,7 @@ export const tpl = {
   firstUse: "First use",
   noResults: "No results",
   emptyTitle: "Nothing here yet",
+  guideHow: "How this page fills",
   nothingHere: "Nothing here",
   importSheet: "Import from a sheet",
   copySlide: "Copy as slide",

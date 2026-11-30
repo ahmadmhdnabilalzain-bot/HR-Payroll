@@ -28,7 +28,8 @@ export function InvoiceList(p: { sal: Sales }) {
           href={hrefOf("sales", "invoices", "new")}>{say("inv.add")}</a>
       </div>}
       <div className={b.seg} role="group" aria-label={say("inv.filter")}>
-        {FILTERS.map((f) => (
+        {FILTERS.filter((f) => f === "all" || filter === f ||
+          w.invoices.some((x) => x.shown === f)).map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
             className={b.segItem}
             onClick={() => setFilter(f)}>{say(`if.${f}`)}</button>))}

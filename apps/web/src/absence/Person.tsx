@@ -14,6 +14,7 @@ import { Justify } from "./Justify";
 import { ProofLine } from "./Proof";
 import { KIND_WORD, spanDays } from "./rules";
 import type { AbsenceKind, AbsenceRecord } from "./state";
+import { Outside } from "../shell/Outside";
 import s from "./absence.module.css";
 
 const KINDS: readonly AbsenceKind[] = ["sick", "maternity", "parental",
@@ -111,11 +112,7 @@ export function PersonAbsence(p: { employeeId: string }) {
   const me = personFor(data, state.role);
   const may = leaveIds(data, state).includes(p.employeeId) &&
     state.role !== "it";
-  if (person === null || !may) return (
-    <div className={s.page}>
-      <PageHead title={t("absence.title")}
-        lede={t("absence.outside")} />
-    </div>);
+  if (person === null || !may) return <Outside />;
   const records = state.absences.filter((r) =>
     r.employeeId === p.employeeId);
   return (

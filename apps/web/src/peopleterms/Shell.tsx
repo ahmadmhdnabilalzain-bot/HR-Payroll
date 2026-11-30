@@ -28,12 +28,6 @@ export function Page(p: { id: string; title: string; lede?: string | undefined;
   );
 }
 
-/** The wall for a seat that may not read here. */
-export function Outside() {
-  const { w } = useW();
-  return (
-    <Page id="pt-out" title={w("title")}>
-      <p className={s.note} role="status">{w("outside")}</p>
-    </Page>
-  );
-}
+/** The wall for a seat that may not read here: the shared one, with
+ * its heading and way back. */
+export { Outside } from "../shell/Outside";

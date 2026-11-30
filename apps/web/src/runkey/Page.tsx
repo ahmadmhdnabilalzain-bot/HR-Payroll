@@ -7,6 +7,7 @@ import { nextKey } from "../payrun/runkey/key";
 import { RunKeyMessage } from "../payrun/runkey/RunKeyMessage";
 import { useCreateRun } from "../payrun/runkey/useCreateRun";
 import b from "../ui/button.module.css";
+import { Outside } from "../shell/Outside";
 import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import s from "./runkey.module.css";
@@ -20,7 +21,7 @@ export function StartRun(_p: ViewProps) {
   const [period, setPeriod] = useState<string>(MONTHS[1]);
   const run = useCreateRun();
   if (state.role !== "hr" && state.role !== "gm") {
-    return <p className={s.muted}>{t("runkey.outside")}</p>;
+    return <Outside />;
   }
   const may = state.role === "hr" && !state.readOnly;
   const month = (p: string) => formatMonth(p, lang);

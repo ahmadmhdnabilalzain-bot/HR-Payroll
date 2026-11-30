@@ -5,7 +5,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
-import { Empty, PageHead, StatusPill } from "../ui/templates";
+import { Guide, PageHead, StatusPill } from "../ui/templates";
 import { buildDraft } from "./calc";
 import { draftExplain } from "./explain";
 import type { InvoiceDraftHandoff } from "./handoff";
@@ -148,7 +148,10 @@ export function Drafts(p: { period: string }) {
         <h2 id="bill-recs" className={s.title}>
           {t("billing.draftsListTitle")} ({state.billDrafts.length})</h2>
         {state.billDrafts.length === 0 ? (
-          <Empty compact title={t("billing.draftsNone")} />) : (
+          <Guide title={t("billing.draftsNone")}
+            why={t("billing.draftsNoneWhy")}
+            steps={[t("billing.draftsNoneS1"), t("billing.draftsNoneS2"),
+              t("billing.draftsNoneS3")]} />) : (
           <ul className={s.stack}>
             {state.billDrafts.map((d) => (
               <DraftRecord key={d.id} d={d} onSaid={setSaid} />))}

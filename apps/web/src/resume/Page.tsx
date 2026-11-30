@@ -13,6 +13,7 @@ import { PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { longLeaves, notBack, type LongLeave } from "./model";
 import { MIN_DAYS_RANGE, minDaysOf } from "./state";
+import { Outside } from "../shell/Outside";
 import s from "./resume.module.css";
 
 /** Why a person is expected back on that day (the explain drawer). */
@@ -57,7 +58,7 @@ export function BackFromLeave(_p: ViewProps) {
   const min = minDaysOf(state);
   const [minText, setMinText] = useState(String(min));
   if (state.role !== "hr" && state.role !== "gm") {
-    return <p className={s.muted}>{t("resume.outside")}</p>;
+    return <Outside />;
   }
   const may = state.role === "hr" && !state.readOnly;
   const rows = longLeaves(data, state);

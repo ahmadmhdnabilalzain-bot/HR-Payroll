@@ -96,11 +96,11 @@ describe("HR", () => {
 describe("other seats", () => {
   it("IT cannot open the page", async () => {
     page("it", []);
-    expect(await screen.findByText("This page is not open to your role."))
+    expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
       .toBeTruthy();
     cleanup();
     page("it", ["mine"]);
-    expect(await screen.findByText("This page is not open to your role."))
+    expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
       .toBeTruthy();
   });
   it("the General manager cannot open the rules editor's controls",

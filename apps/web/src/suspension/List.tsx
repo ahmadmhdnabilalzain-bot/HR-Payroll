@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { Empty, PageFoot, PageHead, StatusPill, type StatusTone }
+import { Empty, Guide, PageFoot, PageHead, StatusPill, type StatusTone }
   from "../ui/templates";
 import { mayRun, shownOn, visibleCases, type Shown }
   from "./model";
@@ -58,9 +58,15 @@ export function SuspensionList() {
               href={hrefOf("suspension", "settings")}>
               {x("policyLink")}</a>
           </>)} />
-      {block(x("waiting"), open, "susp-open")}
-      {block(x("inForce"), live, "susp-live")}
-      {block(x("history"), past, "susp-past")}
+      {all.length === 0 ? (
+        <Guide title={x("gListT")} why={x("gListW")}
+          steps={[x("gS1"), x("gS2"), x("gS3")]}
+          way={{ label: x("policyLink"),
+            href: hrefOf("suspension", "settings") }} />
+      ) : (<>
+        {block(x("waiting"), open, "susp-open")}
+        {block(x("inForce"), live, "susp-live")}
+        {block(x("history"), past, "susp-past")}</>)}
       <PageFoot />
     </section>
   );

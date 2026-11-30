@@ -1,4 +1,4 @@
-import { Empty, PageHead } from "../../ui/templates";
+import { Guide, PageHead } from "../../ui/templates";
 import { Banner, useEmailView } from "./common";
 import { demoMailbox } from "./channel";
 import { COPY } from "./copy";
@@ -21,7 +21,9 @@ export function Mailbox() {
     <div className={s.page}>
       <PageHead title={t("mailTitle")} lede={t("mailLede")} />
       <Banner />
-      {rows.length === 0 ? <Empty compact title={t("mailEmpty")} /> : (
+      {rows.length === 0 ? (
+        <Guide title={t("mailEmpty")} why={t("mailWhy")}
+          steps={[t("mailS1"), t("mailS2"), t("mailS3")]} />) : (
         <ul className={s.mails}>
           {rows.map((e) => {
             const r = channel.prepare({ kind: e.kind, to: e.to,

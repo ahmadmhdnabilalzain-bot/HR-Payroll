@@ -106,6 +106,12 @@ export const EN = {
   "chk.lede": "Finance checks the cost of a request before the General " +
     "manager signs it off.",
   "chk.none": "No hiring request waits for a check.",
+  "chk.gt": "The list fills when HR sends a hiring request on",
+  "chk.gw": "A request reaches this list after HR has reviewed it and " +
+    "before the General manager signs it off.",
+  "chk.g1": "A manager raises a hiring request.",
+  "chk.g2": "HR reviews it and sends it on.",
+  "chk.g3": "Finance checks the cost here.",
   "chk.people": "{n} to hire, total a month each:",
   "chk.setup": "Open the hiring setup",
   "task.check": "Check the cost of the hiring request for {title}",
@@ -202,6 +208,12 @@ export const AR: Record<keyof typeof EN, string> = {
   "chk.title": "طلبات توظيف للمراجعة",
   "chk.lede": "تراجع المالية تكلفة الطلب قبل أن يوقّعه المدير العام.",
   "chk.none": "لا طلب توظيف ينتظر المراجعة.",
+  "chk.gt": "تمتلئ القائمة حين يحيل قسم الموارد البشرية طلب توظيف",
+  "chk.gw": "يصل الطلب إلى هذه القائمة بعد أن يراجعه قسم الموارد " +
+    "البشرية وقبل أن يوقّعه المدير العام.",
+  "chk.g1": "يرفع المدير طلب توظيف.",
+  "chk.g2": "يراجعه قسم الموارد البشرية ويحيله.",
+  "chk.g3": "يراجع القسم المالي التكلفة هنا.",
   "chk.people": "{n} للتعيين، المجموع الشهري لكل واحد:",
   "chk.setup": "افتح إعداد التوظيف",
   "task.check": "راجع تكلفة طلب التوظيف لمنصب {title}",

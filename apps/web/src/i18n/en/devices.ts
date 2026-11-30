@@ -19,8 +19,12 @@ export const devices = {
   colStatus: "Status",
   colLast: "Last punch",
   never: "None yet",
-  empty: "No device is registered yet. Register one, or import punches " +
-    "to see them here.",
+  empty: "The device list fills when the first reader is registered",
+  emptyWhy: "A reader is the machine that sends punches; the list holds " +
+    "the ones that are registered.",
+  emptyS1: "Register a reader, or import punches.",
+  emptyS2: "Each reader is listed with its last punch.",
+  emptyS3: "Its punches wait on the match page until each has a person.",
   segAll: "All",
   segActive: "Active",
   segDisabled: "Disabled",
@@ -93,10 +97,16 @@ export const devices = {
   autoBtn: "Match {n} by badge",
   unmatchedTitle: "Unmatched: these need a person",
   decidedTitle: "Decided",
-  noneWaiting: "No punch is waiting. Import punches or run the Demo " +
-    "device.",
-  noneUnmatched: "No unmatched punch.",
-  noneDecided: "Nothing decided yet.",
+  noneWaiting: "Punches wait here until they are matched. Import " +
+    "punches or run the Demo device.",
+  noneUnmatched: "Punches that match no badge are listed here.",
+  noneDecided: "Matched and declined punches are listed here.",
+  matchGTitle: "The match list fills when the first punch comes in",
+  matchGWhy: "A punch waits here until it is matched to a person or " +
+    "declined with a reason.",
+  matchGS1: "Import punches, or run the Demo device.",
+  matchGS2: "A punch whose badge is known matches in one step.",
+  matchGS3: "Any other punch waits for a person to be picked.",
   colWhen: "When",
   colDevice: "Device",
   colBadge: "Badge",

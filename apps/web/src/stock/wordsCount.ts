@@ -7,7 +7,14 @@ export const EN_CNT = {
     "difference from the freeze.",
   "cnt.banner": "Movements continue while you count; they are applied " +
     "on top, so nothing is lost or invented.",
-  "cnt.start": "Start a count", "cnt.none": "No counts yet.",
+  "cnt.start": "Start a count",
+  "cnt.none": "A count appears here once one is started",
+  "cnt.noneWhy": "A count is a check of what is on the shelf against " +
+    "what the system holds at one place.",
+  "cnt.noneS1": "Choose a place and the items to count.",
+  "cnt.noneS2": "Enter what is on the shelf for each line.",
+  "cnt.noneS3": "Close the count and only the difference is adjusted.",
+  "cnt.noneWay": "See stock by item",
   "cnt.back": "All counts",
   "cnt.row": "{place}, dated {day}: {done} of {total} lines counted",
   "cnt.s.open": "Open", "cnt.s.closed": "Closed",
@@ -87,7 +94,13 @@ export const AR_CNT: Record<keyof typeof EN_CNT, string> = {
     "على الرف، ثم لا يعدّل الإقفال إلا الفرق عن لحظة التجميد.",
   "cnt.banner": "تستمر الحركات أثناء الجرد؛ وتُطبَّق فوق الجرد، فلا " +
     "يضيع شيء ولا يُختلق شيء.",
-  "cnt.start": "ابدأ جرداً", "cnt.none": "لا توجد عمليات جرد بعد.",
+  "cnt.start": "ابدأ جرداً", "cnt.none": "يظهر الجرد هنا حين يبدأ أول جرد",
+  "cnt.noneWhy": "الجرد مطابقة ما على الرف مع ما يحتفظ به النظام في " +
+    "مكان واحد.",
+  "cnt.noneS1": "اختر المكان والبنود المراد جردها.",
+  "cnt.noneS2": "أدخل ما على الرف لكل سطر.",
+  "cnt.noneS3": "أقفل الجرد فيُعدَّل الفرق وحده.",
+  "cnt.noneWay": "عرض المخزون بحسب البند",
   "cnt.back": "كل عمليات الجرد",
   "cnt.row": "{place}، بتاريخ {day}: {done} من {total} بنداً مجرودة",
   "cnt.s.open": "مفتوح", "cnt.s.closed": "مقفل",

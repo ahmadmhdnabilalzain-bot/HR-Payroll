@@ -1,14 +1,13 @@
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import type { ViewProps } from "../kernel/ui";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
 import { SuspensionCase } from "./CasePage";
 import { SuspensionList } from "./List";
 import { NewSuspension } from "./NewForm";
 import { PersonSuspension } from "./Person";
 import { SuspensionSettings } from "./Settings";
 import { useS } from "./text";
-import s from "./suspension.module.css";
 
 /**
  * `#/suspension`: suspension as a lifecycle state.
@@ -27,13 +26,7 @@ export function SuspensionView(p: ViewProps) {
   const { data, state } = useDemo();
   const [page, id] = p.rest;
   if (state.role === "it") {
-    return (
-      <section className={`${s.page} ${s.frame}`}>
-        <PageHead title={x("title")} />
-        <p className={s.note} role="status">{x("outside")}</p>
-        <PageFoot />
-      </section>
-    );
+    return <Outside />;
   }
   const staff = state.role === "hr" || state.role === "gm";
   if (page === undefined) {

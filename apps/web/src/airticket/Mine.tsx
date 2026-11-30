@@ -9,7 +9,7 @@ import b from "../ui/button.module.css";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import { travelRows } from "../people/requests/model";
 import { accruedExplain, availableExplain } from "./explain";
 import { atPositionOf, atVisible } from "./logic";
@@ -56,7 +56,9 @@ function Body(p: { id: string; own: boolean; title: string }) {
     return (
       <div className={s.frame}>
         <PageHead title={p.title} lede={lede} />
-        <Empty compact title={w("notCovered")} />
+        <Guide title={w("notCovered")} why={w("notCoveredWhy")}
+          steps={[w("notCoveredS1"), w("notCoveredS2"),
+            w("notCoveredS3")]} />
       </div>
     );
   }

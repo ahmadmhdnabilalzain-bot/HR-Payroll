@@ -126,7 +126,7 @@ describe("Back from long leave", () => {
   it("default: no one listed", async () => {
     show(resume);
     await waitFor(() => expect(document.body.textContent)
-      .toContain("No one is on long leave"));
+      .toContain("People on long leave, and those back"));
   }, SLOW);
   it("HR lowers the setting, records a return, takes it back",
     async () => {

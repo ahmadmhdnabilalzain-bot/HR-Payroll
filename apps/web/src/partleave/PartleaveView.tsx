@@ -1,7 +1,8 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import b from "../ui/button.module.css";
+import { Outside } from "../shell/Outside";
 import type { ViewProps } from "../views";
 import { PartForm } from "./Form";
 import { Nav, tabsFor, type Tab } from "./Nav";
@@ -25,8 +26,13 @@ function Wall(p: { canSet: boolean }) {
 }
 
 function Rows(p: { rows: ReturnType<typeof visibleRequests>;
-  none: string }) {
-  return p.rows.length === 0 ? <Empty compact title={p.none} /> : (
+  of: "list" | "so" | "bk" }) {
+  const say = useWords();
+  return p.rows.length === 0 ? (
+    <Guide title={say(`g.${p.of}`)} why={say(`g.${p.of}Why`)}
+      steps={[say("g.s1"), say("g.s2"), say("g.s3")]}
+      way={{ label: say("page.title"), href: hrefOf("partleave") }} />
+  ) : (
     <ul className={s.list}>
       {p.rows.map((r) => <RequestRow key={r.id} r={r} />)}
     </ul>);
@@ -38,9 +44,7 @@ export function PartleaveView(p: ViewProps) {
   const say = useWords();
   const { data, state } = useDemo();
   const tab = (p.rest[0] ?? "mine") as Tab;
-  if (state.role === "it") {
-    return <p className={s.muted}>{say("outside")}</p>;
-  }
+  if (state.role === "it") return <Outside />;
   if (tab === "setup") return <PartSettings />;
   const canSet = state.role === "hr" || state.role === "gm";
   if (!isOn(state)) return <Wall canSet={canSet} />;
@@ -58,12 +62,12 @@ export function PartleaveView(p: ViewProps) {
           <h2 className={s.panelTitle}>{say(state.role === "employee"
             ? "list.mine" : "list.all")}</h2>
           <Rows rows={visibleRequests(data, state)}
-            none={say("list.none")} />
+            of="list" />
         </section></>)}
       {here === "signoff" && <Rows rows={signOffQueue(data, state)}
-        none={say("so.none")} />}
+        of="so" />}
       {here === "book" && <Rows rows={bookQueue(data, state)}
-        none={say("bk.none")} />}
+        of="bk" />}
     </div>
   );
 }

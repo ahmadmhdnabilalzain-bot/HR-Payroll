@@ -5,6 +5,7 @@ import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useReportsSource } from "../reports/load";
 import { Money } from "../ui/Money";
+import { Guide } from "../ui/templates";
 import s from "./PeopleWorkspace.module.css";
 
 const View = (p: { v: Side }) => "fils" in p.v
@@ -31,9 +32,13 @@ export function HistoryList(p: { personId: string }) {
       whenAdded: (i) => trail[trail.length - n + i]?.when ?? null })
       .filter((r) => r.personId === p.personId);
   }, [allowed, src, state, data, source, p.personId]);
-  if (!allowed) return <p className={s.muted}>{t("people.wsNoHistory")}</p>;
+  if (!allowed) {
+    return <Guide title={t("people.wsHideT")} why={t("people.wsHideW")} />;
+  }
   if (rows.length === 0) {
-    return <p className={s.muted}>{t("people.wsNoChanges")}</p>;
+    return (
+      <Guide title={t("people.wsGt")} why={t("people.wsGw")}
+        steps={[t("people.wsS1"), t("people.wsS2"), t("people.wsS3")]} />);
   }
   return (
     <ol className={s.history}>

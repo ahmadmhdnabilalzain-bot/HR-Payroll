@@ -5,7 +5,7 @@ import { DownloadPdf } from "../pdf";
 import p from "../pay/pay.module.css";
 import { Status, type Tone } from "../ui/Status";
 import { Outside } from "../shell/Outside";
-import { Empty, PageHead } from "../ui/templates";
+import { Guide, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { ownDoc } from "./access";
 import { DocLines } from "./Lines";
@@ -45,7 +45,10 @@ export function MyDocView(q: ViewProps) {
               : tr("exitdoc.notIssued"),
         tone: st === "signed" ? "success" : st === "refused" ? "danger"
           : "neutral" }} />
-      {doc === null && <Empty title={tr("exitdoc.myNone")} />}
+      {doc === null && (
+        <Guide title={tr("exitdoc.myGt")} why={tr("exitdoc.myGw")}
+          steps={[tr("exitdoc.myS1"), tr("exitdoc.myS2"),
+            tr("exitdoc.myS3")]} />)}
       {doc !== null && (
         <div className={p.stack}>
           <p><Status tone={TONE[st]}>{st === "signed"

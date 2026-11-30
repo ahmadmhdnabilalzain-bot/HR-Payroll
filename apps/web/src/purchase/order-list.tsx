@@ -6,7 +6,7 @@ import { rollOf, type Receiving } from "./derive";
 import type { Order, OrderState } from "./model";
 import { shownState } from "./order-state";
 import type { Pur } from "./usePur";
-import { Empty } from "../ui/templates";
+import { Guide } from "../ui/templates";
 import s from "../payables/payables.module.css";
 import x from "./purchase-po.module.css";
 
@@ -43,10 +43,15 @@ export function OrderList(p: { pur: Pur }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("purchase", "orders", "new")}>{say("po.new")}</a>
       </div> : <p className={s.muted}>{say("po.onlyBuyer")}</p>}
-      {st.orders.length === 0 ? <Empty compact title={say("po.none")} />
+      {st.orders.length === 0 ? (
+        <Guide title={say("po.none")} why={say("po.noneWhy")}
+          steps={[say("po.noneS1"), say("po.noneS2"), say("po.noneS3")]}
+          way={{ label: say("po.noneWay"),
+            href: hrefOf("purchase", "requisitions") }} />)
         : (<>
           <ul className={s.tiles}>
-            {(["waiting", "signed-off", "sent"] as const).map((k) => (
+            {(["waiting", "signed-off", "sent"] as const).filter((k) =>
+              state === k || count(k) > 0).map((k) => (
               <li key={k} className={s.tile}>
                 <button type="button" className={x.tileBtn}
                   aria-pressed={state === k} onClick={() => setState(k)}>

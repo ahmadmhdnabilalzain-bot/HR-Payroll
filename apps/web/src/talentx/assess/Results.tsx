@@ -6,6 +6,7 @@ import { CardsSummary, ScoreView } from "./blocks";
 import { useAssess, MeetingLink, whenText } from "./parts";
 import { bundleFor, visible } from "./results";
 import { Outside } from "../../shell/Outside";
+import { GuideEmpty } from "./GuideEmpty";
 import s from "./assess.module.css";
 
 export const candidateHref = (id: string): string =>
@@ -20,7 +21,7 @@ export function Results() {
   return (
     <div className={t.page}>
       <PageHead title={say("res.title")} lede={say("res.lede")} />
-      {rows.length === 0 ? <p className={s.muted}>{say("res.empty")}</p> : (
+      {rows.length === 0 ? <GuideEmpty a="res" /> : (
         <table className={s.table}>
           <thead><tr>
             <th scope="col">{say("res.cand")}</th>

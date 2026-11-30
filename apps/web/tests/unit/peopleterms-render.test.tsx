@@ -106,11 +106,11 @@ describe("policy page", () => {
         { name: "Save as a new version" })).toBeNull();
       cleanup();
       page("it", []);
-      expect(await screen.findByText("This page is not open to your role."))
+      expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
         .toBeTruthy();
       cleanup();
       page("it", ["person", jose]);
-      expect(await screen.findByText("This page is not open to your role."))
+      expect((await screen.findAllByText(/^This page is (for|outside)/))[0])
         .toBeTruthy();
     });
 });

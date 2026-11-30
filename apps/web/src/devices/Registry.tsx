@@ -2,7 +2,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { FilterList } from "../ui/templates";
+import { FilterList, Guide, PageHead } from "../ui/templates";
 import { counts, lastSeen, mayAct } from "./model";
 import type { DeviceRec } from "./state";
 import { atText, formatName, kindWord } from "./words";
@@ -18,6 +18,21 @@ export function Registry() {
     const at = lastSeen(d.code, state.devicePunches);
     return at === null ? t("devices.never") : atText(at);
   };
+  if (state.punchDevices.length === 0) {
+    return (
+      <section className={`${s.page} ${s.frame}`}>
+        <PageHead title={t("devices.title")} lede={t("devices.lede")} />
+        <Guide title={t("devices.empty")} why={t("devices.emptyWhy")}
+          steps={[t("devices.emptyS1"), t("devices.emptyS2"),
+            t("devices.emptyS3")]}
+          way={{ label: t("devices.toMatch", { n: waiting }),
+            href: hrefOf("devices", "match") }}
+          action={act ? <a className={`${b.btn} ${b.primary}`}
+            href={hrefOf("devices", "new")}>{t("devices.register")}</a>
+            : undefined} />
+      </section>
+    );
+  }
   return (
     <FilterList<DeviceRec> title={t("devices.title")}
       lede={t("devices.lede")}

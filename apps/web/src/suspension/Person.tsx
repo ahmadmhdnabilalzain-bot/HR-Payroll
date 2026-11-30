@@ -2,7 +2,8 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Guide, PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Outside } from "../shell/Outside";
 import { TONE } from "./List";
 import { isOwn, shownOn, visibleCases } from "./model";
 import { useS } from "./text";
@@ -21,13 +22,7 @@ export function PersonSuspension(p: { employeeId: string }) {
   const may = person !== null && state.role !== "it" &&
     (staff || isOwn(data, state, p.employeeId));
   if (!may) {
-    return (
-      <section className={`${s.page} ${s.frame}`}>
-        <PageHead title={x("myTitle")} />
-        <p className={s.note} role="status">{x("outside")}</p>
-        <PageFoot />
-      </section>
-    );
+    return <Outside />;
   }
   const today = data.people.asOf;
   const rows = visibleCases(data, state).filter((k) =>
@@ -55,7 +50,8 @@ export function PersonSuspension(p: { employeeId: string }) {
       </dl>
       {rows.length === 0 ? (
         <div data-testid="susp-person-none">
-          <Empty compact title={x("personNone")} /></div>
+          <Guide title={x("gPersT")} why={x("gPersW")}
+            steps={[x("gS1"), x("gS2"), x("gS3")]} /></div>
       ) : (
         <ul className={s.list} data-testid="susp-person-list">
           {rows.map((k) => (

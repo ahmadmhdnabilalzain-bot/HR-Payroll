@@ -4,7 +4,8 @@ import { useDemo } from "../demo/state";
 import { leaveIds, personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Outside } from "../shell/Outside";
+import { Guide, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { mayRecord } from "./actions";
 import { Balances } from "./Balances";
@@ -68,18 +69,22 @@ function Overview() {
             href={hrefOf("absence", "balances")}>
             {t("absence.balancesTitle")}</a>)} />
       <UnexplainedPanel />
-      <section className={s.block} aria-labelledby="await-title">
+      {all.length > 0 && (<section className={s.block}
+        aria-labelledby="await-title">
         <h2 id="await-title" className={s.title}>
           {t("absence.awaitedTitle")} ({awaited.length})</h2>
         <p className={s.lede}>{t("absence.awaitedLede")}</p>
         {awaited.length === 0 ? <p className={s.quiet}>
           {t("absence.awaitedNone")}</p> : (
           <RecordList records={awaited} />)}
-      </section>
+      </section>)}
       <section className={s.block} aria-labelledby="all-title">
         <h2 id="all-title" className={s.title}>
           {t("absence.recordsTitle")} ({all.length})</h2>
-        <RecordList records={all} />
+        {all.length === 0 ? (
+          <Guide title={t("absence.gT")} why={t("absence.gW")}
+            steps={[t("absence.g1"), t("absence.g2"), t("absence.g3")]} />
+        ) : <RecordList records={all} />}
       </section>
       {mayRecord(state) && <Settings />}
     </div>
@@ -91,11 +96,7 @@ function Overview() {
 export function Absences(p: ViewProps) {
   const { t } = useLocale();
   const { data, state } = useDemo();
-  if (state.role === "it") return (
-    <div className={s.page}>
-      <PageHead title={t("absence.title")}
-        lede={t("absence.outside")} />
-    </div>);
+  if (state.role === "it") return <Outside />;
   const [screen, id] = p.rest;
   const me = personFor(data, state.role);
   if (screen === "person") return <PersonAbsence employeeId={id ?? me} />;

@@ -1,8 +1,8 @@
 import { fils } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
 import { Money } from "../ui/Money";
-import { ReportPage, type Cell } from "../ui/templates";
-import { abs, useAcct } from "./bits";
+import { Guide, PageHead, ReportPage, type Cell } from "../ui/templates";
+import { Page, abs, useAcct } from "./bits";
 import { trialOf } from "./derive";
 import { useLedger } from "./sources";
 import { useSay } from "./words";
@@ -24,6 +24,17 @@ export function TrialPage() {
     ? "side.debit" : "side.credit")]);
   const ok = tb.balanced && tb.totals.debit === tb.totals.credit;
   const empty = tb.rows.length === 0;
+  if (empty) {
+    return (
+      <Page>
+        <PageHead title={say("t.title")} lede={say("t.lede")} />
+        <Guide title={say("t.none")} why={say("t.noneWhy")}
+          steps={[say("t.noneS1"), say("t.noneS2"), say("t.noneS3")]}
+          way={{ label: say("t.noneWay"),
+            href: hrefOf("ledger", "journals") }} />
+      </Page>
+    );
+  }
   return (
     <ReportPage title={say("t.title")} period={say("t.period")}
       figure={{ label: ok ? say("t.ok") : say("t.bad"),
@@ -35,10 +46,9 @@ export function TrialPage() {
         { label: say("col.balance"), end: true, money: true },
         { label: say("col.side") }]}
       rows={rows}
-      {...(empty ? {} : { total: [say("col.total"), money(tb.totals.debit),
-        money(tb.totals.credit), "", ""] })}
-      {...(empty ? { empty: { title: say("t.none") } } : {})}
-      note={empty ? undefined : say("t.note")}
+      total={[say("col.total"), money(tb.totals.debit),
+        money(tb.totals.credit), "", ""]}
+      note={say("t.note")}
       csvName="trial-balance-2026-10.csv"
       rowHref={(r) => {
         const row = tb.rows[r];

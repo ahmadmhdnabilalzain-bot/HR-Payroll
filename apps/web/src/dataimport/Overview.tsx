@@ -7,7 +7,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { RowLink } from "../ui/RowLink";
-import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Guide, PageFoot, PageHead } from "../ui/templates";
 import { daysPlain, keyOf, maskIban, toFils } from "./norm";
 import { balancesHeld, overlayPeople } from "./overlay";
 import { batchExplain, heldExplain } from "./explain";
@@ -72,8 +72,11 @@ export function Overview() {
       <section className={s.block} aria-labelledby="di-batches">
         <h2 className={s.h2} id="di-batches">{say("batches")}</h2>
         {batches.length === 0
-          ? <div data-testid="di-none">
-            <Empty compact title={say("none")} /></div> : (
+          ? (
+            <div data-testid="di-none">
+              <Guide title={say("none")} why={say("noneWhy")}
+                steps={[say("noneS1"), say("noneS2"), say("noneS3")]} />
+            </div>) : (
             <ul className={s.list}>
               {[...batches].reverse().map((x) => (
                 <li key={x.no}>

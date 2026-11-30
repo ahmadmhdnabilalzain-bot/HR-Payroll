@@ -30,6 +30,13 @@ export const mailmerge = {
   none: "Nothing matches.",
   batches: "Recent batches",
   batchesNone: "No batch yet.",
+  batchesGt: "Batches are listed here once a letter is made for a group",
+  batchesGw:
+    "Each batch shows the template used, who got a letter and who did not.",
+  batchesS1: "Pick a letter template.",
+  batchesS2: "Choose the people it is for.",
+  batchesS3: "Make the batch; it is listed here.",
+  batchesOpen: "Open the letter templates",
   batchLine: "{name}: {made} made, {failed} not made",
   newTitle: "New template",
   editTitle: "Template: {name}",

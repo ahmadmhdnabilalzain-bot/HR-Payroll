@@ -4,8 +4,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { payApprovals, payApprovalHref } from "../payfx/decisions";
 import { KIND_WORD } from "../payfx/notices";
 import { Money } from "../ui/Money";
-import { Empty, PageFoot, PageHead } from "../ui/templates";
+import { Empty, Guide, PageFoot, PageHead } from "../ui/templates";
 import { RowLink } from "../ui/RowLink";
+import { hrefOf } from "../demo/route";
 import { dayMonth, whoIs } from "./derive";
 import s from "./pay.module.css";
 
@@ -26,6 +27,16 @@ export function GmList() {
   return (
     <div className={s.page}>
       <PageHead title={t("payfx.gmTitle")} lede={t("payfx.gmLede")} />
+      {waiting.length === 0 && notes.length === 0 ? (
+        <div data-testid="gm-none">
+          <Guide title={t("payfx.gmGuideTitle")}
+            why={t("payfx.gmGuideWhy")}
+            steps={[t("payfx.gmGuide1"), t("payfx.gmGuide2"),
+              t("payfx.gmGuide3")]}
+            way={{ label: t("payfx.gmGuideWay"),
+              href: hrefOf("pay-run") }} />
+        </div>
+      ) : (<>
       <section aria-labelledby="gm-req">
         <h2 id="gm-req" className={s.sectionTitle}>
           {t("payfx.gmRequests")}</h2>
@@ -70,6 +81,7 @@ export function GmList() {
           </ul>
         )}
       </section>
+      </>)}
       <PageFoot />
     </div>
   );
