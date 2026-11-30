@@ -438,7 +438,7 @@ export const swDesk: ArOf<typeof en> = {
   safetyConfirmedLine: "المؤكَّدون: {counts}",
   safetyColDept: "القسم",
   safetyColConfirmed: "المؤكَّدون",
-  safetyMissing: "لم يؤكدوا بعد: {names}.",
+  safetyMissing: "لم يتم تأكيد قراءتهم بعد: {names}.",
   safetyOpen: "فتح هذا التدريب",
   // ---- table ----
   tableTitle: "إنشاء جدول موظفين",
