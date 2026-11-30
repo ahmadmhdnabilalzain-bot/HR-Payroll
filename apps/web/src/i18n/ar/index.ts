@@ -32,8 +32,9 @@ import { warnings } from "./warnings";
 import { welcome } from "./welcome";
 import { wfh } from "./wfh";
 import { devices } from "./devices";
+import { wpsroute } from "./wpsroute";
 
 export const ar: ArOf<EnCatalog> = { absence, billing, common, errors, shell,
   home, people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me,
   welcome, resign, flags, exitdoc, warnings, kit, nav, rot,
-  wfh, devices, attpay, resume, postings, mailmerge, learning };
+  wfh, devices, attpay, resume, postings, mailmerge, learning, wpsroute };

@@ -11,7 +11,7 @@ describe("config", () => {
   });
 
   it("unknown-mode-throws", () => {
-    expect(() => readConfig({ VITE_API_MODE: "live" }))
+    expect(() => readConfig({ VITE_API_MODE: "soon" }))
       .toThrow(/CONFIG_API_MODE/);
   });
 

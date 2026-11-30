@@ -1,0 +1,93 @@
+/* Salary file route: ink, paper and greys. Type and space from tokens. */
+.wrap {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-pad) var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+}
+@media (max-width: 600px) {
+  .wrap {
+    padding-inline: var(--space-4);
+  }
+}
+.muted {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.h2 {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+.nowWord {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.group legend {
+  padding: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-3);
+  min-block-size: 44px;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.option input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 2px 0 0;
+}
+.option:has(input:checked) {
+  border-width: 2px;
+  padding: calc(var(--space-3) - 1px);
+}
+.option:has(input:disabled) {
+  cursor: default;
+}
+.optionName {
+  display: block;
+  font-weight: 600;
+}
+.optionHelp {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}

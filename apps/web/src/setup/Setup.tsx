@@ -10,6 +10,7 @@ import { SetupErp } from "./erp";
 import { SetupPro } from "../pro/SetupPro";
 import { SetupPrivacy } from "./privacy/SetupPrivacy";
 import { SetupMore } from "./more";
+import { WpsRoute } from "./wps-route/WpsRoute";
 import { SetupRules } from "./rules/SetupRules";
 import { SetupRuleChange } from "./rule-change";
 import { SetupMigration } from "./migration/SetupMigration";
@@ -62,6 +63,7 @@ function SetupArea(p: ViewProps) {
   if (p.rest[0] === "pro") return <SetupPro />;
   if (p.rest[0] === "more") return <SetupMore {...p} />;
   if (p.rest[0] === "privacy") return <SetupPrivacy {...p} />;
+  if (p.rest[0] === "wps-route") return <WpsRoute />;
   if (p.rest[0] === "structure") return <SetupStructure {...p} />;
   if (p.rest[0] === "migration") return <SetupMigration {...p} />;
   if (p.rest[0] === "rule-change") return <SetupRuleChange {...p} />;
