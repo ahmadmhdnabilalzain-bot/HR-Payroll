@@ -119,7 +119,9 @@ const DESK_BATCH_2 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["time.absences", "time.leave-balances", "me.absence",
+  areas: ["people.hire-cost", "people.hire-emirati",
+    "reports.hire-cost", "setup.candidate-retention",
+    "time.absences", "time.leave-balances", "me.absence",
     "setup.pay-policy", "reports.pension-contributions",
     "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
@@ -177,7 +179,7 @@ const ADDED = {
     // The report builder, BI feed and statutory layouts (REP-018/20/21).
     "reports.builder", "reports.feed", "reports.statutory"],
   sections: [
-    "commissions", "regulated-roles", "labour", "ledger", "resign",
+    "hirecost", "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
@@ -190,7 +192,7 @@ const ADDED = {
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning"],
-  reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
+  reducers: ["hc", "agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
@@ -250,7 +252,8 @@ const ADDED = {
     // Warnings from attendance (24ce).
     "warn-book", "warn-decline", "warn-statement", "warn-letter",
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
-    "warn-settings",
+    "warn-settings", "warn-sick-open", "warn-sick-evidence",
+    "warn-sick-decide",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // Recurring and unit pay elements and their switches (24da).
@@ -316,7 +319,7 @@ const ADDED = {
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
-  stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
+  stateKeys: ["hireCost", "agentMonths", "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
@@ -349,7 +352,7 @@ const ADDED = {
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder"],
-  slices: 54,
+  slices: 55,
 };
 
 /**

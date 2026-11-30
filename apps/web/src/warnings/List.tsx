@@ -9,6 +9,8 @@ import { PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { TONE } from "./CasePage";
 import { ruleWord, rungWord } from "./letter";
 import { STATUS_KEY, visibleCases } from "./model";
+import { groundKey } from "./SickRaise";
+import { sickT } from "./sickWords";
 import { allSuggestions } from "./suggest";
 import s from "./warnings.module.css";
 
@@ -20,6 +22,7 @@ import s from "./warnings.module.css";
  */
 export function WarningsList() {
   const { lang, t } = useLocale();
+  const say = sickT(lang);
   const { data, state } = useDemo();
   const time = use(loadTimeSource()).data;
   const nm = (id: string): string => data.people.person(id)?.name[lang]
@@ -32,9 +35,14 @@ export function WarningsList() {
     <section className={`${s.page} ${s.frame}`} aria-labelledby="wl-h">
       <PageHead id="wl-h" title={t("warnings.title")}
         lede={t("warnings.lede")} actions={(
-          <a className={`${b.btn} ${b.secondary}`}
-            href={hrefOf("warnings", "settings")}>
-            {t("warnings.settings")}</a>)} />
+          <>
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("warnings", "sick")}>
+              {say("openList")}</a>
+            <a className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("warnings", "settings")}>
+              {t("warnings.settings")}</a>
+          </>)} />
       <div className={s.block}>
         <h2 className={s.h2}>{t("warnings.rulesNow")}</h2>
         <ul className={s.list} data-testid="warn-rules-now">
@@ -77,7 +85,9 @@ export function WarningsList() {
                 <a href={hrefOf("warnings", k.id)}>
                   {`${nm(k.employeeId)} · ${k.reference}`}</a>
                 <span className={s.lineEnd}>
-                  {`${rungWord(k.rung, lang)} · ${day(k.bookedOn)}`}</span>
+                  {`${k.sick === undefined ? rungWord(k.rung, lang)
+                    : say("listLine", { ground: say(groundKey(
+                      k.sick.ground)) })} · ${day(k.bookedOn)}`}</span>
                 <StatusPill tone={TONE[k.status]}>
                   {t(STATUS_KEY[k.status])}</StatusPill>
               </li>))}

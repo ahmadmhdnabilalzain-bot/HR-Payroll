@@ -12,6 +12,7 @@ import { reqByKey } from "../reqs";
 import type { Slot } from "../slots";
 import { draftMessage } from "../words";
 import { useRec } from "../useRec";
+import { CandRetention } from "../../hirecost/CandRetention";
 import { CandidateDecision } from "./CandidateDecision";
 import { CandidateOffer } from "./CandidateOffer";
 import { Scheduler } from "./Scheduler";
@@ -266,6 +267,7 @@ function DataTab(p: { c: CandView }) {
         <dt>Talent pool</dt><dd>{c.poolNow ? "In the pool, with consent"
           : "Not in the pool"}</dd>
       </dl>
+      <CandRetention c={c} />
       <div className={s.row}>
         {c.poolNow ? (
           <button type="button" className={`${b.btn} ${b.secondary}`}

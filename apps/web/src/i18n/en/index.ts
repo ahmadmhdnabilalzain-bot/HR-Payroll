@@ -21,6 +21,8 @@ import { reports } from "./reports";
 import { resume } from "./resume";
 import { rot } from "./rot";
 import { resign } from "./resign";
+import { ersick } from "./ersick";
+import { hirecost } from "./hirecost";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
@@ -32,7 +34,7 @@ import { devices } from "./devices";
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { absence, billing, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav, rot,
+  resign, ersick, hirecost, flags, exitdoc, warnings, kit, nav, rot,
   wfh, devices, attpay, resume, postings, mailmerge, learning };
 
 export type EnCatalog = typeof en;

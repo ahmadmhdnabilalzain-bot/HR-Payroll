@@ -49,8 +49,9 @@ export function stepFor(cases: readonly WarnCase[], set: WarnSettings,
   employeeId: string, today: string): { rung: Rung; nextRung: Rung | null;
     ended: boolean } {
   const used = cases.filter((c) => c.employeeId === employeeId &&
-    c.status === "issued" && daysBetween(c.issuedOn ?? c.bookedOn,
-    today) <= set.ladderDays).length;
+    c.sick === undefined && c.status === "issued" &&
+    daysBetween(c.issuedOn ?? c.bookedOn, today) <= set.ladderDays)
+    .length;
   const last = set.ladder.length - 1;
   const at = Math.min(used, last);
   return { rung: set.ladder[at] ?? "warning",
@@ -61,7 +62,8 @@ export function stepFor(cases: readonly WarnCase[], set: WarnSettings,
 /** Evidence dates a case already holds for this person and rule. */
 export const usedDates = (cases: readonly WarnCase[], employeeId: string,
   ruleId: RuleKind): Set<string> => new Set(cases.filter((c) =>
-  c.employeeId === employeeId && c.ruleId === ruleId)
+  c.sick === undefined && c.employeeId === employeeId &&
+  c.ruleId === ruleId)
   .flatMap((c) => c.evidence));
 
 export function suggestionsFor(d: DemoData, s: DemoState,

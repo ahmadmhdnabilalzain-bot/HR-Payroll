@@ -33,7 +33,8 @@ const quick = [
     "entities-fx")),
   shard("people", "quick", 25, spec("people-moves", "team", "papers",
     "expiry-papers", "exit-files", "esign-d5", "hiring", "recruiting",
-    "talent", "hiring-req", "appraisals", "org-grades-bb3", "okr", "learning",
+    "talent", "hiring-req",
+    "hire-cost", "appraisals", "org-grades-bb3", "okr", "learning",
     "policies-h15", "home-people-d", "job-postings", "mail-merge",
     "open-document", "docread", "entities-group", "entities-moves",
     "ats-depth", "engage", "review360")),
@@ -69,7 +70,7 @@ const quick = [
   shard("payables", "quick", 15, spec("payables", "red-flags", "stock",
     "assets", "budgets", "sales", "bank-channel")),
   shard("einvoice", "quick", 15, spec("einvoice-readiness")),
-  shard("warnings", "quick", 15, spec("warnings")),
+  shard("warnings", "quick", 15, spec("warnings"), spec("er-sick-misconduct")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
   // The phone matrix's known-answer checks and a smoke walk; the whole

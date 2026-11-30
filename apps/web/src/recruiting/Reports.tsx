@@ -4,6 +4,7 @@ import type { DemoData } from "../demo/data/types";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
+import { HireCostLinks } from "../hirecost/Links";
 import { analyticsOf, percent, type Analytics } from "./analytics";
 import { settingOf } from "./log";
 import { Scroll } from "./Scroll";
@@ -150,6 +151,7 @@ export function Reports() {
         <p className={s.quiet}>{data.recruiting.emiratisationNote}</p>
       </div>
       {hr && <Settings />}
+      <HireCostLinks />
     </section>
   );
 }
