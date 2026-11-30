@@ -82,9 +82,12 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS],
+    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS,
+    // The leaver's own settlement page (24cl).
+    "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv"],
+    "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
+    "exitdoc"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall"],
@@ -122,7 +125,9 @@ const ADDED = {
     "hp-chain", "hp-nationality", "hp-tpl-save", "hp-tpl-reset",
     "hp-tpl-add", "hp-tpl-remove", "hp-check", "hp-check-undo",
     "la-send", "la-sign", "la-decline", "la-undo", "la-withdraw",
-    "la-paid", "la-policy"],
+    "la-paid", "la-policy",
+    // The settlement settings and a person's contract notice (24cl).
+    "exit-policy-set", "exit-notice-set"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -132,7 +137,8 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
-    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv"],
+    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "exitPolicy",
+    "noticeOverrides"],
   slices: 15,
 };
 
@@ -255,8 +261,8 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
-        "gexport", "hirepol", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables", "payrun", "people-expiry", "people-more",
+        "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
+        "otherpay", "pay", "payables", "payrun", "people-expiry", "people-more",
         "resign"]);
   });
 
