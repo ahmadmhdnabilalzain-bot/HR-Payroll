@@ -97,12 +97,14 @@ export function PeopleWorkspace() {
     : t("people.title");
   return (
     <>
-    <PageHead id="ws-title" title={title}
-      actions={state.role === "hr" ? (
-        <a className={`${b.btn} ${b.primary}`}
-          href={hrefOf("people", "more")}>
-          {t("people.addEmployee")}
-        </a>) : undefined} />
+    <div className={s.head}>
+      <PageHead id="ws-title" title={title}
+        actions={state.role === "hr" ? (
+          <a className={`${b.btn} ${b.primary}`}
+            href={hrefOf("people", "more")}>
+            {t("people.addEmployee")}
+          </a>) : undefined} />
+    </div>
     <div className={s.page} data-drawer={hist && cur !== null ? "open"
       : undefined}>
       <section className={s.listPane} aria-labelledby="ws-title">

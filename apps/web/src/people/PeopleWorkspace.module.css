@@ -17,6 +17,14 @@
   padding-inline-end: var(--drawer-w, 400px);
 }
 
+/* The shared head sits in the template's frame (its top margin is
+ * negative: it assumes a padded page), so it clears the group tabs. */
+.head {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-4);
+}
+
 .listPane {
   position: sticky;
   inset-block-start: var(--ws-top);
