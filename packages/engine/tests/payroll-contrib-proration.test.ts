@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CONTRIB_PRORATION_PACKS,
+  GPSSA_PACKS,
   daysEmployedIn,
   fils,
   proratedContributions,
@@ -27,8 +28,25 @@ describe("the proration pack", () => {
 });
 
 describe("pro-rated contribution lines", () => {
-  it("are Not computed while the salary base has no source", () => {
+  it("use the sourced salary base: basic plus regular allowances", () => {
     const lines = proratedContributions(base);
+    expect(lines.map((l) => [l.side, l.computed, l.amount])).toEqual([
+      ["employee", true, 220000n], ["employer", true, 300000n]]);
+    const baseValue = lines[0]?.values.find((v) => v.key ===
+      "gpssaContributionSalaryBase");
+    expect(baseValue).toMatchObject({ value: "wage", status: "official" });
+    const rate = lines[0]?.values.find((v) => v.key ===
+      "gpssaDl57EmployeeBps");
+    expect(rate).toMatchObject({ value: "1100", status: "official" });
+    expect(rate?.source?.note).toMatch(/Decree-Law 57 of 2023/);
+  });
+
+  it("are Not computed while the salary base has no source", () => {
+    const unsourced = GPSSA_PACKS.map((p) => ({ ...p, params: { ...p.params,
+      gpssaContributionSalaryBase: { value: null, status: "unsourced" as const,
+        source: null } } }));
+    const lines = proratedContributions(base, undefined,
+      { gpssa: unsourced, proration: CONTRIB_PRORATION_PACKS });
     expect(lines.map((l) => [l.side, l.computed, l.amount])).toEqual([
       ["employee", false, null], ["employer", false, null]]);
     expect(lines[0]?.reasons.join(" ")).toMatch(
@@ -37,7 +55,6 @@ describe("pro-rated contribution lines", () => {
     const rate = lines[0]?.values.find((v) => v.key ===
       "gpssaDl57EmployeeBps");
     expect(rate).toMatchObject({ value: "1100", status: "official" });
-    expect(rate?.source?.note).toMatch(/Decree-Law 57 of 2023/);
   });
 
   it("DL57: a part month counts as a full month (no cut by days)", () => {
