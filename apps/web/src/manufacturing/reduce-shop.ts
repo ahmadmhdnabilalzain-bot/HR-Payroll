@@ -173,6 +173,8 @@ function undo<S extends Host>(s: S, a: Extract<ShopAction,
   if ("seed" in row && row.seed) return s;
   const o = orderOf(m, row.orderId);
   if (!live(o) || whyDate(s.ledgerLog, row.date) !== null) return s;
+  // History on a seeded order stays: its scrap rows carry no flag.
+  if (o.seed && (a.kind === "scrap" || a.kind === "oplog")) return s;
   switch (a.kind) {
     case "issue": {
       const r = row as (typeof m.issues)[number];

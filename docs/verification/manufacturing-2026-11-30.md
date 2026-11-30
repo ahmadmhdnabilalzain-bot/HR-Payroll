@@ -130,3 +130,19 @@ view), multi-currency, stock movements written into the stock module.
 - Known failing before this work, not touched: crm-removal (a stray
   api test file) and ui-conformance (stale audit JSON); group-tabs times
   out under load but passes alone.
+
+## Filled demo (owner order, 30 Nov 2026)
+Merged origin/claude/integration-wave8 first (registries are per-module
+files: `kernel.expect.ts`, `state.reviewed.ts`, `e2e/shards.d/`). The demo
+now opens filled: 12 parts (3 finished products, 2 sub-assemblies), 5
+bills (3 levels, alternatives), 3 work centres, 8 orders in every state
+(draft, released, in progress with the leg-set step out at the supplier,
+done with a standard-against-actual variance), held material, a partial
+issue, scrap and rework, an MRP run on the demo day with suggestions,
+capacity load and a schedule, and ten working days of OEE shifts. All
+history is dated on or before 2026-10-27 and posts nothing; an order with
+history (MO-0001, 4, 5, 7) and every later step on it also posts nothing.
+Known limit: opening workshop stock was never debited in the books (it is
+from before the books window, as in Stock), so issuing it on a live order
+credits 1320 or 1340 below the opening; the Stock tie page may then differ
+until an opening balance is booked.

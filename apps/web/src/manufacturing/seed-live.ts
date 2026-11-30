@@ -195,7 +195,7 @@ open(8, "part-s7", 10, "2026-10-28", "2026-11-06", "2026-10-27",
   "Tops for the two desk orders.");
 ord("mo-s8").seed = false;
 
-// Fourteen days of shifts at each centre (a Friday and weekend off).
+// Ten working days of shifts at each centre (the weekend off).
 const DAYS = ["2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15",
   "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-26",
   "2026-10-27"];

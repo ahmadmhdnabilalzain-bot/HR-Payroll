@@ -39,7 +39,7 @@ export function OrderHistory(p: { st: Mfg; ord: Order }) {
   }
   for (const x of m.scraps.filter((y) => y.orderId === ord.id &&
     y.kind === "scrap")) {
-    evs.push({ id: x.id, kind: "scrap", date: x.date, seed: false,
+    evs.push({ id: x.id, kind: "scrap", date: x.date, seed: ord.seed,
       text: say("ord.h.scrap", { n: st.num(x.qty), why: x.reason }),
       value: null });
   }
