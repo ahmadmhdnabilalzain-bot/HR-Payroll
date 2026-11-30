@@ -1,11 +1,11 @@
 // Merges findings/*.md tables into one ranked table (stdout, markdown).
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 const PRE = { shell: "NAV", hrpay: "HRP", finance: "FIN", crm: "CRM",
-  purchase: "PUR", hiring: "HIR", insights: "INS", motion: "MOT" };
+  purchase: "PUR", hiring: "HIR", insights: "INS", motion: "MOT", lead: "SYS" };
 const ORDER = { A: 0, B: 1, C: 2 }, EFF = { S: 0, M: 1, L: 2 };
 // Demo path areas first inside each severity band.
 const AREA = ["shell", "hrpay", "finance", "crm", "purchase", "hiring",
-  "insights", "motion"];
+  "insights", "motion", "lead"];
 const rows = [];
 for (const f of readdirSync("findings")) {
   const area = f.replace(".md", "");
@@ -24,8 +24,9 @@ for (const f of readdirSync("findings")) {
     sh = sh.replace(/`(?!shots\/)([^`]*\.jpg)`/g, (m, p) =>
       existsSync(`shots/${area}/${p.replace(/^.*\//, "")}`)
         ? "`shots/" + area + "/" + p.replace(/^.*\//, "") + "`" : m);
-    rows.push({ id: `${PRE[area]}-${id.replace(/^[A-Z]+-?/, "")
-      .padStart(2, "0")}`, s, e, route, role, vp, sh, wrong, fix,
+    const keep = area === "purchase" && /^[SX]/.test(id);
+    rows.push({ id: keep ? `PUR-${id}` : `${PRE[area]}-${id
+      .replace(/^[A-Z]+-?/, "").padStart(2, "0")}`, s, e, route, role, vp, sh, wrong, fix,
       file: file.join(" | "), area });
   }
 }

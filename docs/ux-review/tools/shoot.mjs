@@ -177,7 +177,9 @@ await ctx.addInitScript(([r, st, theme]) => {
     localStorage.setItem("opening", "seen");
     if (!sessionStorage.getItem("__ux_seeded")) {
       localStorage.setItem("signedIn", r);
-      if (theme) localStorage.setItem("theme", theme);
+      // The app keeps the theme in `prefs` JSON (lib/prefs.ts).
+      if (theme) localStorage.setItem("prefs",
+        JSON.stringify({ lang: "en", theme }));
       if (st) for (const [k, v] of Object.entries(st)) {
         sessionStorage.setItem(k, v);
       }
