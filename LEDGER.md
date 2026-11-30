@@ -6069,3 +6069,16 @@ days, with several accounts).
   erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
+
+## 24dp. Payroll depth 2 built (task 25, 30 Nov 2026)
+- PAY-031 mid-month change `#/midmonth` (engine `mid-month.ts`; policy
+  flag or prorate, default flag); PAY-032 deduction basis `#/dedbasis`
+  (engine `deduction-basis.ts`; default = today's behaviour); PAY-033
+  repeat-safe run creation (derived request key, in-flight guard, plain
+  message, `#/runkey`); PAY-038 server run from stored records, proved
+  equal to the demo for all 31 people, shown as a check line on the pay
+  run Review; PAY-049 selective payments `#/selpay` (pay part now, hold
+  the rest, release, undo; sign-off one or two).
+- Defaults leave the story untouched: net 933,730.94, gross 938,680.94,
+  file 908,430.94 with 25,300.00 held. Detail and limits:
+  docs/verification/payroll-depth-2-2026-11-30.md.
