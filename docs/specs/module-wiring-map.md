@@ -137,9 +137,9 @@ owns a state slice.
 
 ### Commercial (sold module by module, off in the sample company)
 These six ids are listed in `COMMERCIAL_IDS`
-(`packages/tenant/src/commercial.ts`). None of them has a `module.ts` yet:
-the manifests are stubs in `COMMERCIAL_STUBS`, all with `sectors: []`
-(off unless a pack or Setup switches them on).
+(`apps/web/tests/unit/helpers/optional-ids.ts`). None of them has a
+`module.ts` yet. The repo is the master with everything built and on; a
+client copy deletes what it did not buy (docs/ops/new-client-fork.md).
 
 | Id | Requires | Folder today | Owner |
 |---|---|---|---|
@@ -252,10 +252,10 @@ returning `OtherPosting[]`. Today it would be added in `sourcesOf`
 (`ledger/sources.ts`), as `otherPostings` and `supplierPostings` are, plus
 a new `Sources` array and loop (or a shared one) in `derive.ts`. Contract
 rule 4 says the controller wires this at merge; no commercial module has
-a `postings.ts` yet. The port side is in `COMMERCIAL_PORTS`.
+a `postings.ts` yet. The ports are in the table below.
 
 ### 2.7 Ports
-Declared in `COMMERCIAL_PORTS` (`packages/tenant/src/commercial.ts`):
+Declared by the contract (section 1.3):
 
 | Module | Other | When the other is off |
 |---|---|---|
@@ -355,7 +355,7 @@ Checklist:
   in 2.1); each needs a port or a move into the module's own folder.
 - The shell reads many areas directly (2.1), so removing a core-adjacent
   folder such as `okr` or `payables` still needs shell edits.
-- Setup "Modules" switches are not wired for the six commercial ids in the
-  web app yet; the pack tools (`packages/tenant`) already know the ids.
+- There are no module switches: a client copy removes modules with
+  `scripts/remove-module.mjs` (owner ruling, 30 Nov 2026).
 - Audit and Home provider lists in 2.3 and 2.8 were read from the code on
   the date above and can drift; the module table is the checked part.

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COMMERCIAL_IDS } from "@payroll/tenant";
+import { COMMERCIAL_IDS } from "./helpers/optional-ids";
 import {
   REPO, edgesOf, moduleOf, readRepo, realEdges, sourceFiles,
   type Edge,

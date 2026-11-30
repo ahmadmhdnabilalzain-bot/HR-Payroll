@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COMMERCIAL_IDS } from "@payroll/tenant";
+import { COMMERCIAL_IDS } from "./helpers/optional-ids";
 import { discoverModules } from "../../src/kernel/registry";
 
 /**
