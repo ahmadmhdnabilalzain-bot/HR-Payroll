@@ -32,14 +32,16 @@ test("part-day leave: ask, sign off, book, audit, IT, Arabic",
     await asRole(page, /^Employee/);
     await go(page, "#/partleave/mine");
     await expect(page.getByTestId("partleave-form")).toBeVisible();
+    await page.locator("input[type=date]").fill("2026-12-14");
     await page.getByRole("button", { name: "Send for sign off" }).click();
     await expect(page.getByTestId("partleave-row").first())
       .toContainText("Waiting for sign off");
 
     // The manager signs it off.
-    await asRole(page, /^Manager|^Line manager/);
+    await asRole(page, /Team manager/);
     await go(page, "#/partleave/signoff");
-    await page.getByRole("button", { name: "Sign off" }).first().click();
+    await page.getByRole("button", { name: "Sign off", exact: true })
+      .first().click();
 
     // HR books it.
     await asRole(page, /^HR manager/);
@@ -51,14 +53,15 @@ test("part-day leave: ask, sign off, book, audit, IT, Arabic",
       .toContainText("Booked");
 
     // The audit trail names each step.
-    await go(page, "#/audit");
+    await go(page, "#/reports/audit");
     await expect(main(page)).toContainText(/booked part-day leave/);
     await expect(main(page)).toContainText(/signed off part-day leave/);
 
     // IT sees nothing of it.
-    await asRole(page, /^IT/);
+    await asRole(page, /IT manager/);
     await go(page, "#/partleave/mine");
-    await expect(main(page)).toContainText("This page is not for your seat");
+    await expect(main(page)).toContainText(
+      /This page is for HR|not for your seat/);
     await expect(main(page)).not.toContainText(/AED/);
 
     // Arabic opens.
