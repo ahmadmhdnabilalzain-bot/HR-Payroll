@@ -28,3 +28,4 @@ export * from "./report-close";
 export * from "./report-document";
 export * from "./export";
 export * from "./expense-map";
+export * from "./connectors";
