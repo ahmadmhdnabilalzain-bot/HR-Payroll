@@ -185,3 +185,7 @@ export const people = {
   slipHeld: "Held",
   slipIssued: "Issued",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { people: typeof people }
+}

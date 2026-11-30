@@ -1,0 +1,17 @@
+{
+ "hr": [
+  "#/budgets/plan",
+  "#/budgets/actual",
+  "#/budgets/approval"
+ ],
+ "gm": [
+  "#/budgets/plan",
+  "#/budgets/actual",
+  "#/budgets/approval"
+ ],
+ "finance_officer": [
+  "#/budgets/plan",
+  "#/budgets/actual",
+  "#/budgets/approval"
+ ]
+}

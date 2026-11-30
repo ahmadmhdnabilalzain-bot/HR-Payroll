@@ -2,7 +2,7 @@ import { runApprovalId } from "../../demo/derive";
 import type { DemoData } from "../../demo/data/types";
 import { seatHolders } from "../../demo/seats";
 import type { DemoState } from "../../demo/state";
-import { personFor } from "../../demo/time-off";
+import { demoClockIso, meOf, stampNow } from "../../signoff/helpers";
 import { CHAINS, complete, nextStep, type Seat, type Signs } from "./chain";
 import {
   checkOf,
@@ -11,7 +11,7 @@ import {
   type EffectiveCheck,
   type RunFlow,
 } from "./model";
-import { decisionTime, demoClockIso, nowMs } from "../model";
+import { decisionTime } from "../model";
 
 /**
  * The pay run's chain read from the demo's state and data, with no
@@ -22,19 +22,11 @@ import { decisionTime, demoClockIso, nowMs } from "../model";
  * Finance seat, is handled below.
  */
 
-/** Who the signed-in person is: the persona, or the seat holder. */
-export const meOf = (d: DemoData, s: Pick<DemoState, "role" | "meId">)
-  : string => s.meId ?? personFor(d, s.role);
-
 /** The person who holds the Finance officer seat, or "". */
 export function financeHolder(d: DemoData): string {
   return Object.entries(seatHolders(d)).find(([, g]) =>
     g.includes("finance_officer"))?.[0] ?? "";
 }
-
-/** A moment on the demo's own clock (the run's day, from 09:42). */
-export const stampNow = (d: DemoData): string =>
-  demoClockIso(nowMs(), d.payCalendar().asOf, "09:30");
 
 export interface RunView {
   flow: RunFlow;
@@ -90,3 +82,5 @@ export function runView(d: DemoData, s: DemoState): RunView {
 export const readyForFinal = (v: RunView): boolean =>
   !v.financeWaiting && !v.signedOff &&
   complete(v.signs.slice(0, -1) as Signs);
+
+export { meOf, stampNow };

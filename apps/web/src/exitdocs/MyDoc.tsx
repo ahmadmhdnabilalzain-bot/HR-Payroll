@@ -3,7 +3,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../kernel/ui";
 import { DownloadPdf } from "../pdf";
 import p from "../pay/pay.module.css";
-import { Status, type Tone } from "../pay/parts";
+import { Status, type Tone } from "../ui/Status";
 import { Outside } from "../shell/Outside";
 import { Empty, PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";

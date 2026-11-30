@@ -1,0 +1,14 @@
+{
+  "core": ["safety"],
+  "people": [
+    "people-moves", "papers", "expiry-papers", "exit-files", "esign-d5",
+    "hiring", "recruiting", "talent", "hiring-req", "appraisals", "okr"
+  ],
+  "requests": ["requests-wp14", "it-requests", "pro-share"],
+  "time": ["time", "time-finish", "shifts", "clock", "fleet"],
+  "intel": ["emirati"],
+  "reports": ["verify-wp27"],
+  "resign": ["resign"],
+  "payables": ["red-flags"],
+  "warnings": ["warnings"]
+}

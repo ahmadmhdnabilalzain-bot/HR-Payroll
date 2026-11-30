@@ -12,6 +12,7 @@ import { AwardForm, Comparison, InviteForm, QuoteForm, SupplierPick }
   from "./rfq-parts";
 import { comparisonOf, rfqOfReq, rfqOrdered } from "./rfq-reduce";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import s from "../payables/payables.module.css";
 
 type Shown = Rfq["state"] | "ordered";
@@ -40,10 +41,10 @@ export function RfqList(p: { pur: Pur }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("purchase", "rfq", "new")}>{say("rfq.add")}</a>
       </div>}
-      <div className={s.actions} role="group" aria-label={say("rfq.filter")}>
+      <div className={b.seg} role="group" aria-label={say("rfq.filter")}>
         {FILTERS.map((x) => (
           <button key={x} type="button" aria-pressed={f.filter === x}
-            className={`${b.btn} ${f.filter === x ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => f.setFilter(x)}>{say(`rfq.f.${x}`)}</button>))}
       </div>
       <label className={s.field}>{say("rfq.search")}
@@ -51,8 +52,8 @@ export function RfqList(p: { pur: Pur }) {
           f.setQ(e.target.value)} /></label>
       <p className={s.muted} aria-live="polite">{say("rfq.count",
         { n: rows.length })}</p>
-      {rows.length === 0 && <p className={s.note}>{say(
-        pur.p.rfqs.length === 0 ? "rfq.none" : "rfq.noneMatch")}</p>}
+      {rows.length === 0 && <Empty compact title={say(
+        pur.p.rfqs.length === 0 ? "rfq.none" : "rfq.noneMatch")} />}
       <ul className={s.rows}>
         {rows.map((r) => {
           const st = rfqShown(pur.p, r);

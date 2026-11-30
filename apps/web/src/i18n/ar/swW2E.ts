@@ -45,3 +45,7 @@ export const swW2E: ArOf<typeof en> = {
   wpsNothingTitle: "لا شيء للإصلاح",
   wpsNothingWhy: "لا يجد الفحص أي مشكلة في هذه النسخة.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2E: typeof swW2E }
+}

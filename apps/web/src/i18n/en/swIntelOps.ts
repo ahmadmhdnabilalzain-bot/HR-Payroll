@@ -534,3 +534,7 @@ export const swIntelOps = {
   skRequestSent: "Request sent.",
   skNoFit: "No one who opted in fits yet.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swIntelOps: typeof swIntelOps }
+}

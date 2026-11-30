@@ -660,3 +660,7 @@ export const swRecruiting = {
   rqSavePost: "Save the post",
   rqAgain: "Start again from the role profile",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swRecruiting: typeof swRecruiting }
+}

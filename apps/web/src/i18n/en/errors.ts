@@ -2,6 +2,8 @@ import type { EnNamespace } from "../types";
 import { gapErrors } from "./errors-gaps";
 import { task33Errors } from "./errors-task33";
 import { timeErrors } from "./errors-time";
+import { payCorrectionErrors } from "./errors-pay-correction";
+import { otherPayErrors } from "./errors-other-pay";
 
 /** One message per API error code, plus client-only codes. */
 export const errors = {
@@ -33,6 +35,9 @@ export const errors = {
   PAYMENT_FILE_MISMATCH: "The file's count or total differs from the run " +
     "it was made for.",
   PAYMENT_NOT_SENT: "This run's file has not been sent yet.",
+  FILE_ALREADY_ISSUED: "This run's file was issued already. A second " +
+    "file is not issued.",
+  FILE_LIFE_RULE: "This step is not due for the run's file now.",
   PASSWORD_REJECTED: "Choose a different password. It must be at least " +
     "12 characters, not a common password, and not based on your name " +
     "or email.",
@@ -164,6 +169,8 @@ export const errors = {
   EXCLUDED_CLAIM_INVALID: "Only signed-off claims waiting for payment can " +
     "be left out of a run.",
   ...timeErrors,
+  ...payCorrectionErrors,
+  ...otherPayErrors,
   ...gapErrors,
   ...task33Errors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
@@ -404,3 +411,7 @@ export const errors = {
   PRIVACY_REMOVAL_OFF: "Removal on request is off in the company policy.",
   PRIVACY_REMOVAL_DECIDED: "This request already has a decision.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { errors: typeof errors }
+}

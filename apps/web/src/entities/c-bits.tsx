@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { PageHead } from "../ui/templates";
 import type { C } from "./c-use";
 import s from "./moves.module.css";
 
@@ -9,7 +10,7 @@ import s from "./moves.module.css";
 export function Page(p: { title: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} />
       {p.children}
     </div>
   );

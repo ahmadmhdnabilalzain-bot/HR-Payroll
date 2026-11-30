@@ -307,3 +307,7 @@ export const swRequests: ArOf<typeof en> = {
   trKvTo: "إلى",
   trSeeEntitlements: "عرض استحقاقات التذاكر",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swRequests: typeof swRequests }
+}

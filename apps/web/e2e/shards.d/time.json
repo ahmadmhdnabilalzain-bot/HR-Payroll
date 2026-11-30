@@ -1,0 +1,8 @@
+{
+  "time": [
+    "shift-rotation", "planning-wp25", "compoff-bradford", "wfh-agent",
+    "punch-devices", "devices", "billing", "dayrules", "staffing",
+    "partleave", "calsync", "attendance-pay", "meetings"
+  ],
+  "devices": ["devices"]
+}

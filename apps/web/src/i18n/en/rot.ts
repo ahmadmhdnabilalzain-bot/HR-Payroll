@@ -142,3 +142,7 @@ export const rot = {
   askedOn: "Asked on",
   askedFact: "Asked",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { rot: typeof rot }
+}

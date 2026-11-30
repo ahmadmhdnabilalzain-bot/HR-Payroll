@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
+import { PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Finder, Strips, Warnings } from "./Availability";
 import { addDays } from "./availability";
@@ -57,8 +58,7 @@ export function MeetingForm(p: { withId?: string | undefined;
   };
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{say("form.title")}</h1>
-      <p className={s.honest}>{say("form.lede")}</p>
+      <PageHead title={say("form.title")} lede={say("form.lede")} />
       <form className={s.form} noValidate data-meeting-form
         onSubmit={(e) => { e.preventDefault(); send(); }}>
         <label className={s.field}>{say("form.f.title")}

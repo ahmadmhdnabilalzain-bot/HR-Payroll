@@ -1,7 +1,7 @@
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { useMakerChecker } from "../pay/parts";
+import { useMakerChecker } from "../demo/makerChecker";
 import { VarList, VarRow } from "../pay/variable/rows";
 import b from "../ui/button.module.css";
 import { DownloadDoc } from "../ui/DownloadDoc";

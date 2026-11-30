@@ -5,7 +5,7 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
-import { StatusPill, type StatusTone } from "../ui/templates";
+import { Empty, StatusPill, type StatusTone } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { mayEdit, mayOpenPerson, maySign, seatOf } from "./access";
 import {
@@ -183,9 +183,10 @@ function Category(p: { employeeId: string }) {
   return (
     <div className={s.block} data-testid="pt-category">
       <h2 className={s.h2}>{w("assignTitle")}</h2>
-      <p>{cur === undefined ? w("noCat") : cur[lang]}{" "}
-        {cur?.contingent === true && (
-          <span className={s.mark}>{w("contingent")}</span>)}</p>
+      {cur === undefined ? <Empty compact title={w("noCat")} /> : (
+        <p>{cur[lang]}{" "}
+          {cur.contingent === true && (
+            <span className={s.mark}>{w("contingent")}</span>)}</p>)}
       {mayEdit(state) && (
         <div className={s.row}>
           <div className={s.field}>
@@ -217,7 +218,7 @@ function Category(p: { employeeId: string }) {
               toast.show(w("undoneCat"));
             }}>{w("undoCat")}</button>
         </div>)}
-      {lines.length === 0 ? <p className={s.muted}>{w("noAssign")}</p> : (
+      {lines.length === 0 ? <Empty compact title={w("noAssign")} /> : (
         <ul className={s.history} data-testid="pt-cat-history">
           {lines.map((a) => (
             <li key={a.id}>{w("catLine", {
@@ -278,7 +279,7 @@ export function PersonPage(p: { employeeId: string }) {
       <Category employeeId={p.employeeId} />
       <div className={s.block}>
         <h2 className={s.h2}>{w("history")}</h2>
-        {all.length === 0 ? <p className={s.muted}>{w("noRows")}</p> : (
+        {all.length === 0 ? <Empty compact title={w("noRows")} /> : (
           <ul className={s.list} data-testid="pt-versions">
             {all.map((x) => <Line key={x.id} c={x} />)}</ul>)}
       </div>

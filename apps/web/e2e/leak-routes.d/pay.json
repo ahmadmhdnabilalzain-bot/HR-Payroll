@@ -2,6 +2,7 @@
  "hr": [
   "#/pay-run/runs",
   "#/pay-run/off-cycle",
+  "#/pay-run/gm",
   "#/pay-run/corrections",
   "#/pay-run/revisions",
   "#/pay-run/expenses",
@@ -25,6 +26,7 @@
  "gm": [
   "#/pay-run/runs",
   "#/pay-run/off-cycle",
+  "#/pay-run/gm",
   "#/pay-run/corrections",
   "#/pay-run/revisions",
   "#/pay-run/expenses",

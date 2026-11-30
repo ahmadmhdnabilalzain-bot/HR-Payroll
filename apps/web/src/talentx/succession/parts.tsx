@@ -1,0 +1,110 @@
+import type { ReactNode } from "react";
+import { Button } from "../../ui/Button";
+import { Drawer } from "../../ui/Drawer";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { POINTS, READINESS, strengthOf, type Bench, type Counts,
+  type Payload, type Readiness, type Risk } from "./model";
+import type { SuccApi } from "./use";
+import { useSay, type Say, type WKey } from "./words";
+import s from "./succession.module.css";
+
+export const href = (...rest: string[]): string =>
+  `#/talent-succession/${rest.join("/")}`;
+
+export const readWord = (say: Say, r: Readiness): string =>
+  say(`r_${r}` as WKey);
+export const riskWord = (say: Say, r: Risk): string =>
+  say(`k_${r}` as WKey);
+export const benchWord = (say: Say, b: Bench): string =>
+  say(`b_${b}` as WKey);
+
+export function BenchPill(p: { level: Bench }) {
+  const say = useSay();
+  return <span className={`${s.pill} ${s[p.level]}`}>
+    {benchWord(say, p.level)}</span>;
+}
+
+export function Field(p: { label: string; value: string;
+  onChange(v: string): void; options?: readonly [string, string][];
+  placeholder?: string }) {
+  return (
+    <label className={s.field}>
+      <span>{p.label}</span>
+      {p.options === undefined
+        ? <input value={p.value} placeholder={p.placeholder}
+          onChange={(e) => p.onChange(e.target.value)} />
+        : (
+          <select value={p.value}
+            onChange={(e) => p.onChange(e.target.value)}>
+            {p.options.map(([v, l]) => <option key={v} value={v}>{l}
+            </option>)}
+          </select>)}
+    </label>
+  );
+}
+
+export const readOptions = (say: Say): [string, string][] =>
+  READINESS.map((r) => [r, readWord(say, r)]);
+export const riskOptions = (say: Say): [string, string][] =>
+  (["high", "medium", "low"] as const).map((r) => [r, riskWord(say, r)]);
+
+/** The working behind bench strength, for one role or the rule alone. */
+export function BenchDrawer(p: { open: boolean; onClose(): void;
+  counts?: Counts | undefined; roleTitle?: string | undefined }) {
+  const say = useSay();
+  const { lang } = useLocale();
+  const st = p.counts === undefined ? null : strengthOf(p.counts);
+  return (
+    <Drawer open={p.open} onClose={p.onClose} title={say("dTitle")}
+      lede={say("dLede")}>
+      {st !== null && p.counts !== undefined && (
+        <section className={s.section} lang={lang}>
+          <h3 className={s.h2}>{p.roleTitle ?? say("dCounts")}</h3>
+          <ul className={s.drawerList}>
+            {READINESS.map((r) => (
+              <li key={r}>{readWord(say, r)}: {say("dPoints", {
+                n: p.counts![r], p: POINTS[r],
+                t: p.counts![r] * POINTS[r] })}</li>))}
+          </ul>
+          <p>{say("dScore", { n: st.score })}</p>
+          <p className={s.hit}>{say("dHit", {
+            level: benchWord(say, st.level) })}</p>
+        </section>)}
+      <section className={s.section}>
+        <h3 className={s.h2}>{say("dRules")}</h3>
+        <ul className={s.drawerList}>
+          <li>{say("dGap")}</li><li>{say("dThin")}</li>
+          <li>{say("dCovered")}</li><li>{say("dStrong")}</li>
+        </ul>
+      </section>
+    </Drawer>
+  );
+}
+
+const STEP: Record<Payload["kind"], WKey> = { mark: "s_mark",
+  edit: "s_edit", unmark: "s_unmark", nominate: "s_nominate",
+  ready: "s_ready", withdraw: "s_withdraw", pool: "s_pool",
+  "pool-close": "s_pool_close", add: "s_add", drop: "s_drop" };
+
+/** The latest steps with an undo; the people are not named here. */
+export function Steps(p: { o: SuccApi; limit?: number }): ReactNode {
+  const { say, state, name, day, undo, edit } = p.o;
+  const rows = state.succEvents.slice(0, p.limit ?? 6);
+  return (
+    <section className={s.section} aria-labelledby="sx-steps">
+      <h2 id="sx-steps" className={s.h2}>{say("steps")}</h2>
+      {rows.length === 0 ? <p className={s.muted}>{say("noSteps")}</p> : (
+        <ul className={s.list}>
+          {rows.map((e) => (
+            <li key={e.id} className={s.row}>
+              <span>{say("stepBy", { what: say(STEP[e.p.kind]),
+                name: name(e.stamp.by), date: day(e.stamp.on) })}
+              {e.undone ? ` (${say("undone")})` : ""}</span>
+              {edit && !e.undone && (
+                <Button variant="quiet" onClick={() => undo(e.id)}>
+                  {say("undo")}</Button>)}
+            </li>))}
+        </ul>)}
+    </section>
+  );
+}

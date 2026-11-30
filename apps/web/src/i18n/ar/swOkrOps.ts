@@ -434,3 +434,7 @@ export const swOkrOps: ArOf<typeof en> = {
     "الشخص في الرئيسية.",
   opsTasksEmpty: "لا مهام هنا. اختر تصفية أخرى أو امسح البحث.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swOkrOps: typeof swOkrOps }
+}

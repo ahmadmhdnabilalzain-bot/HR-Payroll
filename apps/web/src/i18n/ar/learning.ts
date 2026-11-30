@@ -284,3 +284,7 @@ export const learning: ArOf<typeof en> = {
   errMandatory: "الدورة المطلوبة تُسند ولا تُختار.",
   errAlreadyIn: "أنت مسجّل في هذه الدورة بالفعل.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { learning: typeof learning }
+}

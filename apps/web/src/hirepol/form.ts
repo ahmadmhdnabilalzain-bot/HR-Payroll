@@ -1,5 +1,5 @@
 import { parseAmountInput } from "../i18n/amount-input";
-import { isFils } from "../payrun/flow/model";
+import { isFils } from "../signoff/helpers";
 import {
   NATIONALITY_ANY,
   whyNotExtras,

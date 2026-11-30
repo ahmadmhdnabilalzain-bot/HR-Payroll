@@ -119,3 +119,7 @@ export const wfh: ArOf<typeof en> = {
   back: "من قَبِل",
   outside: "هذه الصفحة غير متاحة لدورك.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { wfh: typeof wfh }
+}

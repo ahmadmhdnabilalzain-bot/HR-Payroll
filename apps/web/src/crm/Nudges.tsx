@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Page } from "./bits";
+import { Empty, Page } from "./bits";
 import { nudgeRows, recordHref, type NudgeRow } from "./renewal-view";
 import type { Crm } from "./useCrm";
 import s from "./crm-renewals.module.css";
@@ -35,8 +35,7 @@ export function NudgeView(p: { crm: Crm }) {
       {picked !== undefined && crm.canWork && (
         <Preview crm={crm} r={picked} onClose={() => setPick(null)} />)}
       <h2 className={s.boxTitle}>{say("nud.tasks")}</h2>
-      {tasks.length === 0 ? <p className={s.muted}>
-        {say("nud.tasks.none")}</p>
+      {tasks.length === 0 ? <Empty text={say("nud.tasks.none")} />
         : <ul className={s.tasks}>{tasks.map((a) => (
           <li key={a.id}>
             <a className={s.link} href={recordHref(a)}>{a.subject}</a>
@@ -47,7 +46,7 @@ export function NudgeView(p: { crm: Crm }) {
           </li>))}</ul>}
       <h2 className={s.boxTitle}>{say("nud.log")}</h2>
       <p className={s.muted}>{say("nud.demo")}</p>
-      {log.length === 0 ? <p className={s.muted}>{say("nud.log.none")}</p>
+      {log.length === 0 ? <Empty text={say("nud.log.none")} />
         : <ul className={s.tasks}>{log.map((m) => (
           <li key={m.id}>
             <span>{say("nud.log.line", { day: crm.day(m.on), ref:

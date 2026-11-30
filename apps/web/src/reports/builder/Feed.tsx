@@ -4,7 +4,7 @@ import type { Explanation } from "../../components/explain";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { downloadText } from "../../lib/download";
-import { useMakerChecker } from "../../pay/parts";
+import { useMakerChecker } from "../../demo/makerChecker";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";

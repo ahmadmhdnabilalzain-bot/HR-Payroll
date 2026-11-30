@@ -36,3 +36,7 @@ export const serverparity = {
     "are outside net pay.",
   scope: "UAE mainland rules",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { serverparity: typeof serverparity }
+}

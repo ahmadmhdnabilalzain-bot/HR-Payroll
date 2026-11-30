@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CrmTemplate, type CrmTemplateEdits } from "../api/contract";
+import { Empty as Nothing } from "../ui/templates";
 import { Amt, Page } from "./bits";
 import { FieldsEditor } from "./SetupFields";
 import { RulesEditor } from "./SetupRules";
@@ -49,7 +50,7 @@ function Orphans(p: { crm: Crm }) {
   return (
     <section className={s.panel} aria-labelledby="set-orph">
       <h2 className={s.h2} id="set-orph">{say("set.orphans")}</h2>
-      {lost.length === 0 ? <p className={s.muted}>{say("set.orphansNone")}</p>
+      {lost.length === 0 ? <Nothing compact title={say("set.orphansNone")} />
         : (
           <>
             <p className={s.muted}>{say("set.orphansBody")}</p>

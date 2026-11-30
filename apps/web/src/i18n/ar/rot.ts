@@ -141,3 +141,7 @@ export const rot: ArOf<typeof en> = {
   askedOn: "تاريخ الطلب",
   askedFact: "الطلب",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { rot: typeof rot }
+}

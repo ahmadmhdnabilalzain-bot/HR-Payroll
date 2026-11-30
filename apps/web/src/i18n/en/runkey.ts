@@ -25,3 +25,7 @@ export const runkey = {
   none: "No run started from this page yet.",
   listHead: "Runs started here",
 } as const satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { runkey: typeof runkey }
+}

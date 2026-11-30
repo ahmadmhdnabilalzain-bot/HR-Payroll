@@ -446,3 +446,7 @@ export const swHiring = {
   trErrDup: "A transfer is already waiting for this person.",
   trToastSent: "Transfer sent to {name}",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swHiring: typeof swHiring }
+}

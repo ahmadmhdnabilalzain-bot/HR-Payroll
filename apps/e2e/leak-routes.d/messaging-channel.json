@@ -1,0 +1,54 @@
+{
+ "hr": [
+  "#/messaging/setup",
+  "#/messaging/log",
+  "#/messaging"
+ ],
+ "gm": [
+  "#/messaging/setup",
+  "#/messaging/log",
+  "#/messaging"
+ ],
+ "manager": [
+  "#/messaging"
+ ],
+ "employee": [
+  "#/messaging"
+ ],
+ "it": [
+  "#/messaging"
+ ],
+ "finance_officer": [
+  "#/messaging"
+ ],
+ "accountant": [
+  "#/messaging"
+ ],
+ "pro_coordinator": [
+  "#/messaging"
+ ],
+ "office_admin": [
+  "#/messaging"
+ ],
+ "compliance_officer": [
+  "#/messaging"
+ ],
+ "fleet_manager": [
+  "#/messaging"
+ ],
+ "recruiter": [
+  "#/messaging"
+ ],
+ "branch_manager": [
+  "#/messaging"
+ ],
+ "auditor_readonly": [
+  "#/messaging"
+ ],
+ "sales_manager": [
+  "#/messaging"
+ ],
+ "sales_rep": [
+  "#/messaging"
+ ]
+}

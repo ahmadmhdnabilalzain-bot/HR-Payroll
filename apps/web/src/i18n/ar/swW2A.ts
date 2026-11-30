@@ -65,3 +65,7 @@ export const swW2A: ArOf<typeof en> = {
     other: "{count} إجابة",
   },
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2A: typeof swW2A }
+}

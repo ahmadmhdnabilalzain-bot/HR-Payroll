@@ -48,3 +48,7 @@ export const attpay: ArOf<typeof en> = {
   outside: "لا يقرأ هذه الصفحة إلا الموارد البشرية والمدير العام.",
   readOnly: "يقرأ المدير العام هذه الصفحة، وتغير الموارد البشرية السياسة.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { attpay: typeof attpay }
+}

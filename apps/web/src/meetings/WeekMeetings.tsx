@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { formatDayMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { RowChevron, RowLink } from "../ui/RowLink";
+import { Empty } from "../ui/templates";
 import { useWords } from "./words";
 
 /**
@@ -39,8 +40,8 @@ export function WeekMeetings(p: { monday: string; me: string }) {
               </li>))}
           </ul>)}
       <h3 className={s.meta}>{w("today.week.saved")}</h3>
-      {saved.length === 0 ? <p className={s.meta}>
-        {w("today.week.noMinutes")}</p> : (
+      {saved.length === 0 ? <Empty compact
+        title={w("today.week.noMinutes")} /> : (
         <ul className={s.list}>
           {saved.map((m) => (
             <li key={m.id}>

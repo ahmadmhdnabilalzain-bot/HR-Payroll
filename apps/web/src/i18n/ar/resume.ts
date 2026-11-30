@@ -33,3 +33,7 @@ export const resume: ArOf<typeof en> = {
   outside: "لا يقرأ هذه الصفحة إلا الموارد البشرية والمدير العام.",
   readOnly: "يقرأ المدير العام، وتسجل الموارد البشرية العودة.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { resume: typeof resume }
+}

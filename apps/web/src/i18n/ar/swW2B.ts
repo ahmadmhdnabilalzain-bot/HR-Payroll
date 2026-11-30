@@ -64,3 +64,7 @@ export const swW2B: ArOf<typeof en> = {
   wiMissingN: "{n} ناقصة",
   wiNothingMissing: "لا شيء ناقص",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2B: typeof swW2B }
+}

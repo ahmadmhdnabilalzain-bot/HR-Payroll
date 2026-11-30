@@ -99,3 +99,7 @@ export const swW2F: ArOf<typeof en> = {
   msgUnreadN: "{count} غير مقروءة",
   msgAllRead: "كلها مقروءة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2F: typeof swW2F }
+}

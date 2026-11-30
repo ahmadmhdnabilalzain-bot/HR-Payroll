@@ -74,3 +74,7 @@ export const tpl = {
   pdfNoArabic: "This document holds Arabic text, which a PDF cannot " +
     "show yet. Switch to English to download it.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { tpl: typeof tpl }
+}

@@ -451,3 +451,7 @@ export const swHiring: ArOf<typeof en> = {
   trErrDup: "توجد عملية نقل بانتظار هذا الشخص مسبقًا.",
   trToastSent: "أُرسل النقل إلى {name}",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swHiring: typeof swHiring }
+}

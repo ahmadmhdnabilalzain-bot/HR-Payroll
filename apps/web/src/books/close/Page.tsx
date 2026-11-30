@@ -21,7 +21,7 @@ import {
 } from "../../ledger/periods";
 import { maySee } from "../../ledger/LedgerView";
 import { seatOfSession } from "../../payrun/flow/model";
-import { Status } from "../../pay/parts";
+import { Status } from "../../ui/Status";
 import { useDemo } from "../../demo/state";
 import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";

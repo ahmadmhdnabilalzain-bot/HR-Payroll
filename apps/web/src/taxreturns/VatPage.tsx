@@ -121,7 +121,8 @@ export function VatPage(p: { t: Tax }) {
   const r = v.result;
   const b14 = vatLines(v).find((l) => l.box === "14")!;
   return (
-    <Page say={say} on="vat" title={say("vat.title", { period })}>
+    <Page say={say} on="vat" title={say("vat.title", { period })}
+      state={say(`stage.${stage}`)}>
       <p className={s.honest}>{say("vat.lede")}</p>
       <dl className={s.where}>
         <dt>{say("f.period")}</dt><dd>{period}</dd>

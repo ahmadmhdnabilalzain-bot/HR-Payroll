@@ -613,3 +613,7 @@ export const swMisc = {
   uiWaitingFor: "Waiting for {name}",
   uiUndo: "Undo",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swMisc: typeof swMisc }
+}

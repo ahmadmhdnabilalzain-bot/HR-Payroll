@@ -1,0 +1,21 @@
+{
+ "hr": [
+  "#/setup/erp/erp",
+  "#/setup/erp/gl",
+  "#/setup/erp/teams"
+ ],
+ "gm": [
+  "#/setup/erp/erp",
+  "#/setup/erp/gl",
+  "#/setup/erp/teams"
+ ],
+ "it": [
+  "#/setup/erp/erp",
+  "#/setup/erp/gl",
+  "#/setup/erp/teams"
+ ],
+ "finance_officer": [
+  "#/setup/erp/erp",
+  "#/setup/erp/gl"
+ ]
+}

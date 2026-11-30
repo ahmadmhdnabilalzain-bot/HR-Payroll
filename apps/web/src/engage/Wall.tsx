@@ -25,10 +25,11 @@ export function Wall() {
     <Page id="eg-wall" title={say("wl.title")} lede={say("wl.lede")}
       actions={canGive(viewer) ? <a className={`${b.btn} ${b.primary}`}
         href={hrefOf("engage", "give")}>{say("wl.give")}</a> : undefined}>
-      <div className={s.actions} role="group" aria-label={say("wl.filter")}>
+      <div className={`${b.seg} ${b.segWrap}`}
+        role="group" aria-label={say("wl.filter")}>
         {(["all", ...KUDO_CATEGORIES] as const).map((c) => (
           <button key={c} type="button" aria-pressed={cat === c}
-            className={`${b.btn} ${cat === c ? b.primary : b.secondary}`}
+            className={b.segItem}
             onClick={() => setCat(c)}>
             {c === "all" ? say("wl.all") : say(`cat.${c}`)}</button>))}
       </div>

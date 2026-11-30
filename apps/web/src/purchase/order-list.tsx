@@ -6,6 +6,7 @@ import { rollOf, type Receiving } from "./derive";
 import type { Order, OrderState } from "./model";
 import { shownState } from "./order-state";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import s from "../payables/payables.module.css";
 import x from "./purchase-po.module.css";
 
@@ -42,7 +43,7 @@ export function OrderList(p: { pur: Pur }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("purchase", "orders", "new")}>{say("po.new")}</a>
       </div> : <p className={s.muted}>{say("po.onlyBuyer")}</p>}
-      {st.orders.length === 0 ? <p className={s.note}>{say("po.none")}</p>
+      {st.orders.length === 0 ? <Empty compact title={say("po.none")} />
         : (<>
           <ul className={s.tiles}>
             {(["waiting", "signed-off", "sent"] as const).map((k) => (
