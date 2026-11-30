@@ -67,7 +67,9 @@ export interface TrendBar {
  * Figures follow hide-amounts.
  */
 export function TrendChart(p: { bars: TrendBar[]; label: string;
-  height?: number }) {
+  height?: number;
+  /** Each month opens its own page, by month key (the bar's link). */
+  hrefOf?: (key: string, label: string) => string }) {
   const { state } = useDemo();
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -166,6 +168,17 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
               x2={gutter + cross.at * slot + slot / 2} />
           )}
         </svg>
+      )}
+      {w > 0 && p.hrefOf !== undefined && (
+        <ul className={s.trendLinks}
+          style={{ paddingInlineStart: gutter }}>
+          {p.bars.map((b) => (
+            <li key={b.key}>
+              <a className={s.barLink} href={p.hrefOf?.(b.key, b.label)}
+                aria-label={`Variance, ${b.label}`} />
+            </li>
+          ))}
+        </ul>
       )}
       {hot !== undefined && (
         <span className={k["tip"]} role="status"

@@ -185,7 +185,6 @@ export const swReports = {
   lbColCounted: "People counted",
   lbColNotCounted: "Not counted",
   // ---- dash ----
-  cbAxis: "AED, change on the month before",
   itNothing: "Nothing open before sign-off.",
   itAria: "Before sign-off, item by item",
   itStopsPay: "Stops pay",
@@ -553,9 +552,7 @@ export const swReports = {
     "Sparklines run January to October; the dashed line is " +
     "September's level.",
   dbTrend: "Gross pay, month on month",
-  dbTrendNote: "Change against the month before, {from} to {to}",
-  dbChangeLabel: "Change in gross pay against the month before, " +
-    "February to October; October {run}",
+  dbChangeLabel: "Gross pay by month, February to October; October {run}",
   dbCost: "Cost per head by department",
   dbCostNote: "Gross pay over people, {month}; highest first",
   dbHeadMeta: "{people} · {share}% of gross",

@@ -17,10 +17,11 @@ import {
   execTiles,
   hrTiles,
   topSlices,
+  trendBars,
 } from "../dash/model";
 import { Panel, useIssuePhrase, useIssueWords } from "../dash/Panel";
 import { Tiles } from "../dash/Tiles";
-import { ChangeBars } from "../dash/ChangeBars";
+import { TrendChart } from "../dash/TrendChart";
 import { BeforeSignOffItems } from "../dash/Items";
 import { areaHref, deptHrefByName } from "../dash/itemSeam";
 import { hrefOf } from "../../demo/route";
@@ -181,9 +182,9 @@ export function DashboardExec() {
         </Panel>
         <Panel id="dash-trend" wide title={t("swReports.dbTrend")}
           href="#/reports/trend"
-          note={t("swReports.dbTrendNote", { from: src.months[1]!.label
+          note={t("swReports.trChartNote", { from: src.months[1]!.label
             .slice(0, 3), to: now.label })}>
-          <ChangeBars months={src.months}
+          <TrendChart bars={trendBars(src, runWord).slice(1)}
             hrefOf={(month) => hrefOf("reports", "variance", month)}
             label={t("swReports.dbChangeLabel",
               { run: runWord.toLowerCase() })} />
