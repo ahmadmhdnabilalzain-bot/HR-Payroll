@@ -1,0 +1,61 @@
+{
+ "hr": [
+  "#/people/esign/profiles",
+  "#/people/esign/links",
+  "#/people/esign/link"
+ ],
+ "gm": [
+  "#/people/esign/profiles",
+  "#/people/esign/links",
+  "#/people/esign/link"
+ ],
+ "manager": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "employee": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "it": [
+  "#/people/esign/profiles",
+  "#/people/esign/links",
+  "#/people/esign/link"
+ ],
+ "finance_officer": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "accountant": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "pro_coordinator": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "office_admin": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "compliance_officer": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "fleet_manager": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "recruiter": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "branch_manager": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "auditor_readonly": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ]
+}

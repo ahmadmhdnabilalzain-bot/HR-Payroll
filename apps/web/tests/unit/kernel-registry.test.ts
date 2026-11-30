@@ -87,10 +87,18 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // Task 20: leave policy, expense policy, air tickets.
+    "airticket.mine", "airticket.register", "airticket.claims",
+    "airticket.setup", "setup.calsync", "me.calsync", "setup.day-rules",
+    "time.days-from-hours", "exppolicy.setup", "exppolicy.breaches",
+    "exppolicy.reports", "exppolicy.mine", "time.partleave",
+    "time.partleave-signoff", "time.partleave-book", "setup.partleave",
+    "time.staffing", "setup.staffing"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "airticket", "calsync", "dayrules",
+  "exppolicy", "partleave", "staffing"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -135,7 +143,14 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // Task 20.
+    "at-settings", "at-entitle", "at-claim", "at-claim-sign",
+    "at-claim-decline", "at-claim-book", "at-link", "cal-settings",
+    "cal-connect", "cal-disconnect", "cal-sync", "cal-demo-change",
+    "dyr-policy", "exp-policy-save", "exp-policy-exception", "pl-settings",
+    "pl-raise", "pl-signoff", "pl-book", "pl-decline", "pl-withdraw",
+    "stf-save"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +161,11 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
+    "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
+    "partRequests", "staffingVersions"],
+  slices: 22,
 };
 
 /**

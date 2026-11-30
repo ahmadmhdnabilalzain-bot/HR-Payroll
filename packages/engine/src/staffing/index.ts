@@ -1,2 +1,13 @@
-// Filled by the staffing workstream (task 20).
-export {};
+export {
+  scopeOf as staffingScopeOf,
+  staffingCheck,
+  staffingWouldBreach,
+} from "./check";
+export type {
+  StaffingDay,
+  StaffingFlag,
+  StaffingMinimum,
+  StaffingPerson,
+  StaffingRequest,
+  StaffingScope,
+} from "./check";

@@ -7,6 +7,7 @@ import { registerTimeCorrectionRoutes } from "./time-corrections";
 import { registerTimesheetRoutes } from "./time-timesheets";
 import { registerTimeLeaveRoutes } from "./time-leave";
 import { registerTimeCalendarRoutes } from "./time-calendar";
+import { registerTimeStaffingRoutes } from "./time-staffing";
 import { registerWfhRoutes } from "./wfh";
 import { registerWfhDataRoutes } from "./wfh-data";
 
@@ -19,6 +20,7 @@ export function registerTimeRoutes(app: App, deps: AppDeps): void {
   registerTimesheetRoutes(app, deps);
   registerTimeLeaveRoutes(app, deps);
   registerTimeCalendarRoutes(app, deps);
+  registerTimeStaffingRoutes(app, deps);
   registerWfhRoutes(app, deps);
   registerWfhDataRoutes(app, deps);
 }

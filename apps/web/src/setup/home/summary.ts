@@ -47,6 +47,12 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "ip.settings": "Accrual method, hold-back and the pay intelligence choices",
   "setup.deductions": "Caps on what pay can be reduced by",
   "setup.pay-policy": "Payment account policy and the cut-off day",
+  "setup.day-rules": "The standard day, overtime windows and premiums",
+  "setup.calsync": "Calendar connectors and what they share",
+  "setup.staffing": "Staffing minimums per department",
+  "setup.partleave": "Part-day leave: shortest request and hours",
+  "airticket.setup": "Air ticket entitlement and allowance",
+  "exppolicy.setup": "Expense limits per category and grade",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
   "setup.wps": "Salary file format and bank",

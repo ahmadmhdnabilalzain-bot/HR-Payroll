@@ -1,0 +1,36 @@
+{
+ "hr": [
+  "#/reports",
+  "#/reports/trend",
+  "#/reports/variance",
+  "#/reports/overtime",
+  "#/reports/headcount",
+  "#/reports/leave",
+  "#/reports/dashboard-hr",
+  "#/reports/audit"
+ ],
+ "gm": [
+  "#/reports",
+  "#/reports/trend",
+  "#/reports/variance",
+  "#/reports/overtime",
+  "#/reports/headcount",
+  "#/reports/leave",
+  "#/reports/dashboard-hr",
+  "#/reports/dashboard-exec",
+  "#/reports/audit"
+ ],
+ "it": [
+  "#/reports/audit"
+ ],
+ "finance_officer": [
+  "#/reports/audit"
+ ],
+ "compliance_officer": [
+  "#/reports/headcount",
+  "#/reports/audit"
+ ],
+ "auditor_readonly": [
+  "#/reports/audit"
+ ]
+}

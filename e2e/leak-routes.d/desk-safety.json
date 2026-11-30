@@ -1,0 +1,44 @@
+{
+ "hr": [
+  "#/desk/safety"
+ ],
+ "gm": [
+  "#/desk/safety"
+ ],
+ "manager": [
+  "#/desk/safety"
+ ],
+ "employee": [
+  "#/desk/safety"
+ ],
+ "it": [
+  "#/desk/safety"
+ ],
+ "finance_officer": [
+  "#/desk/safety"
+ ],
+ "accountant": [
+  "#/desk/safety"
+ ],
+ "pro_coordinator": [
+  "#/desk/safety"
+ ],
+ "office_admin": [
+  "#/desk/safety"
+ ],
+ "compliance_officer": [
+  "#/desk/safety"
+ ],
+ "fleet_manager": [
+  "#/desk/safety"
+ ],
+ "recruiter": [
+  "#/desk/safety"
+ ],
+ "branch_manager": [
+  "#/desk/safety"
+ ],
+ "auditor_readonly": [
+  "#/desk/safety"
+ ]
+}

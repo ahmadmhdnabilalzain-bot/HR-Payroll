@@ -14,6 +14,7 @@ import { MONTH_END_ROUTES } from "./routes-month-end";
 import { PAYABLES_ROUTES } from "./routes-payables";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { TENANT_ROUTES } from "./routes-tenant";
+import { STAFFING_ROUTES } from "./routes-staffing";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 
 export type { Auth, Method, RouteDef } from "./route-def";
@@ -49,6 +50,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   PAY_CHAIN_ROUTES,
   PAYMENT_ROUTES,
   TENANT_ROUTES,
+  STAFFING_ROUTES,
   CHANNEL_ROUTES,
 ];
 

@@ -1,0 +1,29 @@
+{
+ "hr": [
+  "#/people/moves/requisitions",
+  "#/people/moves/board",
+  "#/people/moves/offers",
+  "#/people/moves/vacancies",
+  "#/people/moves/joiners",
+  "#/people/moves/leavers",
+  "#/people/moves/transfers",
+  "#/people/moves/end"
+ ],
+ "gm": [
+  "#/people/moves/requisitions",
+  "#/people/moves/board",
+  "#/people/moves/offers",
+  "#/people/moves/vacancies",
+  "#/people/moves/joiners",
+  "#/people/moves/leavers",
+  "#/people/moves/transfers",
+  "#/people/moves/end"
+ ],
+ "recruiter": [
+  "#/people/moves/board",
+  "#/people/moves/vacancies"
+ ],
+ "branch_manager": [
+  "#/people/moves/board"
+ ]
+}

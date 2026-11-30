@@ -76,7 +76,7 @@ export const GRANTS: readonly Grant[] = [
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
       "ledger.periods", "ledger.export",
       "payables.suppliers", "payables.bills", "payables.payments",
-      "payables.statement"],
+      "payables.statement", "exppolicy.breaches", "exppolicy.reports"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",
