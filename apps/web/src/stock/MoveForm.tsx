@@ -37,7 +37,8 @@ function actionOf(kind: Kind, f: Fields, st: Stock): MoveAction {
 
 /** `#/stock/movements/new[/<item>[/<kind>]]`: record stock in, out or
  * an adjustment. Every refusal is said in words before the button. */
-export function MoveForm(p: { st: Stock; itemId?: string; kind?: string }) {
+export function MoveForm(p: { st: Stock; itemId?: string; kind?: string;
+  resId?: string }) {
   const { st } = p;
   const { say, w } = st;
   const toast = useToast();

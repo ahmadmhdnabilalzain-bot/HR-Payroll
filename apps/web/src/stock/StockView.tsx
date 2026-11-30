@@ -64,7 +64,7 @@ function Overview(p: { st: Stock }) {
 
 function Routed(p: { st: Stock; rest: string[] }) {
   const { st } = p;
-  const [a, b, c, d] = p.rest;
+  const [a, b, c, d, e] = p.rest;
   if (a === "items") {
     if (b === "new") return <ItemForm st={st} id="" />;
     if (b === undefined) return <ItemList st={st} />;
@@ -74,7 +74,8 @@ function Routed(p: { st: Stock; rest: string[] }) {
   if (a === "movements") {
     if (b === "new") return <MoveForm st={st}
       {...(c === undefined ? {} : { itemId: c })}
-      {...(d === undefined ? {} : { kind: d })} />;
+      {...(d === undefined ? {} : { kind: d })}
+      {...(e === undefined ? {} : { resId: e })} />;
     return <MovementsPage st={st} />;
   }
   if (a === "locations") return <LocationsPage st={st}
