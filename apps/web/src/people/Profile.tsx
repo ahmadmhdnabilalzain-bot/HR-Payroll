@@ -1,6 +1,7 @@
 import { ResignBadge } from "../resign/Status";
 import { FlagsFor } from "../hrflags/RedFlag";
 import { EmiratiProfile } from "../emirati/ProfileBlock";
+import { profileCount } from "../warnings/model";
 import { detailsFor } from "../demo/people-overlay";
 import { EquipmentSection } from "../it/Equipment";
 import { AppraisalHistory } from "./appraisal/TrendChart";
@@ -433,6 +434,7 @@ function Leave(q: { person: Person }) {
   const sick = usedHalves(rows, q.person.id, "lt-sick");
   const unpaid = usedHalves(rows, q.person.id, "lt-unpaid");
   const own = personFor(data, state.role) === q.person.id;
+  const warned = profileCount(data, state, q.person.id);
   const leaveHref = own && state.role !== "hr" && state.role !== "gm"
     ? openable(seatOf(state), "me", "leave")
     : openable(seatOf(state), "time-off");
@@ -466,6 +468,13 @@ function Leave(q: { person: Person }) {
             <span className="tabular">{t("absence.profileCount", {
               n: state.absences.filter((r) => !r.voided &&
                 r.employeeId === q.person.id).length })}</span>
+          </Go>)}
+        {warned !== null && (
+          <Go className={s.line}
+            href={hrefOf("warnings", "person", q.person.id)}>
+            <span>{t("warnings.profileLine")}</span>
+            <span className="tabular">{t("warnings.profileCount",
+              { n: warned })}</span>
           </Go>)}
       </ul>
       {bal !== null && bal.basis !== null && (

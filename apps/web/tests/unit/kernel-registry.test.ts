@@ -82,12 +82,15 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS],
+    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    "me.warnings"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv"],
+    "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
+    "warnings"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall"],
-  fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall"],
+    "absence", "shortfall", "warning"],
+  fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
+    "warning"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -122,7 +125,11 @@ const ADDED = {
     "hp-chain", "hp-nationality", "hp-tpl-save", "hp-tpl-reset",
     "hp-tpl-add", "hp-tpl-remove", "hp-check", "hp-check-undo",
     "la-send", "la-sign", "la-decline", "la-undo", "la-withdraw",
-    "la-paid", "la-policy"],
+    "la-paid", "la-policy",
+    // Warnings from attendance (24ce).
+    "warn-book", "warn-decline", "warn-statement", "warn-letter",
+    "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
+    "warn-settings"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -132,8 +139,9 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
-    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv"],
-  slices: 15,
+    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
+    "warnSettings", "warnSeq"],
+  slices: 16,
 };
 
 /**
@@ -187,7 +195,7 @@ describe("the registry equals today's lists", () => {
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
-      "okr", "rec", "regrole", "resign", "shift", "shortfall"]);
+      "okr", "rec", "regrole", "resign", "shift", "shortfall", "warning"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -249,7 +257,7 @@ describe("the registry equals today's lists", () => {
         "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff"]);
+        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
@@ -257,7 +265,7 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "gexport", "hirepol", "hrflags", "leaveadv", "ledger", "otherpay",
         "pay", "payables", "payrun", "people-expiry", "people-more",
-        "resign"]);
+        "resign", "warnings"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

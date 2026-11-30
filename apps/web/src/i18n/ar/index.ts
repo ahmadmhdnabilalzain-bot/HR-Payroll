@@ -19,8 +19,9 @@ import { resign } from "./resign";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
+import { warnings } from "./warnings";
 import { welcome } from "./welcome";
 
 export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc };
+  resign, flags, exitdoc, warnings };

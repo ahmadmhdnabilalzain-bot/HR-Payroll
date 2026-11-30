@@ -5164,3 +5164,117 @@ deployed, not pushed, no pull request. Numbers unchanged: net
 - Finance seat: totals and the journals without person pay; a journal
   with a pay account line stays masked without `view-pay-cost` (the
   clearing journals touch 2110, so they are masked for that seat).
+
+### 24ce. Warnings from attendance (29 Nov)
+
+Status word: BUILT in the web demo (module folder `apps/web/src/warnings`,
+found by the kernel). The API is NOT built. Not deployed, not pushed, no
+pull request. Applies 24cc (disciplinary) with 24bj item 8 (absence needs
+a justification) and 24bl (hours below the standard). The research is
+`docs/research/2026-11-29-uae-warnings-discipline.md`: the law fixes the
+menu of sanctions (Decree-Law Article 39), the written procedure, the 30
+and 60 day limits and the grievance right (Executive Regulation), and
+leaves the thresholds and the order to the employer's own sanction list.
+Nothing here is a compliance claim.
+
+What a person can do
+- Rules and wording (`#/warnings/settings`, HR saves, the General manager
+  reads): per client, three rules (late arrival, absence without a
+  justification, hours below the standard day), each with "this many
+  events within this many days"; the ladder (up to five steps of written
+  caution or written warning); the standard working day (default 8 hours,
+  24bl); the wording of each letter in English and Arabic. Every rule
+  starts OFF and every number is an example until the client's own penalty
+  regulation is entered, so a fresh demo suggests nothing and Home does not
+  change. Each save is a numbered version in the audit trail.
+- A suggestion is derived, never stored: a rule suggests a letter when a
+  person has enough events inside the window that no case has used yet.
+  HR opens it (`#/warnings/suggest/<person>:<rule>`), reads the dates
+  with links to Attendance and Absences, sees the step on the ladder, the
+  30-day clock, and the letter that would be held, then books the case or
+  declines it with a reason. HR decides every one; nothing is automatic and
+  nothing is sent. A decline is kept as a case and uses the dates up, so
+  the same suggestion does not return until new events arrive.
+- A case (`#/warnings/<id>`): booking is the written notice. The person
+  writes a statement (or HR writes it down for them, marked as such). HR
+  can edit the letter (English and Arabic) while it is booked. Sign off is
+  refused until a statement is recorded (button and reducer) and holds the
+  letter in the file. The person may file one grievance; HR answers it in
+  writing; HR may take an issued letter back with a reason. Nothing is
+  ever deleted: a taken-back letter stays in the history.
+- Escalation ladder: an issued letter in the last year (a setting) moves
+  the next one up a step; when every step is used the page says so and
+  leaves the next step to HR. Only the two sanctions the law lists first
+  are built. Deduction, suspension, loss of a raise or promotion and
+  dismissal are NOT built and nothing leads to them automatically (they
+  stay with HR and the exit routes of the other research).
+- The 30-day (discovery to accusation) and 60-day (statement to imposing)
+  clocks are shown and never block, because the demo cannot tell
+  when a violation was discovered beyond the latest event.
+- History on the file: a "Warnings" line on the person's profile for HR,
+  the General manager and the person themselves, linking to
+  `#/warnings/person/<id>`; the person reads booked, held and taken-back
+  letters, never a declined suggestion (no notice was given). A line
+  manager reads nothing about their team. The IT manager reads nothing.
+- The letter prints from the case page: the tenant's letterhead and stamp
+  on the PDF only, a draft until signed off, English text only (the PDF
+  draws Latin only), no pay figure. The Arabic text is read on screen.
+- Home: HR gets To do rows and the bell for cases waiting for them and
+  grievances to answer, and (only once a rule is on and the Time data has
+  loaded) for suggestions; the person gets a bell row when a notice is
+  booked, a letter held or taken back. Rows hold no breach, rung or reason.
+- Audit: one line per action holding only the reference (`WRN-2026-0001`)
+  and what was done; never the name, breach, rung, reason, statement or
+  letter words, because the IT manager reads the trail. HR's own history
+  finds the lines by the person id carried on the subject.
+- Hide amounts: the module shows no amount anywhere (no deduction is
+  built), and the PDF carries the shared viewer rule. Client words come
+  from the tenant (`{theEmployer}` in the setup text; the company name in
+  the letter from the data); no new hard-coded institution word.
+- Nobody decides their own: HR cannot act on a case about themselves; the
+  General manager acts only on a case about HR.
+
+Checked (29 Nov, in a worktree whose `@payroll/*` packages resolve to the
+main checkout through symlinks, so a change under `packages/` was not
+exercised)
+- `pnpm lines` and `pnpm lines:test` pass; `tsc --noEmit` passes for the
+  web app and its node config.
+- Unit: `tests/unit/warnings.test.ts` (facts, suggestions, the ladder, the
+  reducer's holds, letters, who sees and acts, tasks, notes and a
+  no-leak check of every audit line), `warnings-render.test.tsx`, and the
+  kernel-registry ADDED lists (areas, section, item kind, fix kind, nine
+  action types, three state keys, one slice, notes and tasks providers).
+  The Arabic parity test passes with the glossary's sign-off words
+  (the approval words are forbidden in Arabic: "sign off" is "توقيع").
+  The leak-scan route list was regenerated (`e2e/leak-routes.d/warnings.json`).
+- e2e: `pnpm e2e:shard warnings` (two walks, desktop) passes. The
+  blank-ratchet reaches the warnings routes: `#/warnings` shows the rules in
+  force, and an empty own file is allow-listed for the seats that have no
+  warning (`e2e/blank-allow.ts`). The ratchet still fails for
+  `#/absence/person/emp-017` on the PRO seat (and others in the
+  `absence+desk` chunk): an absence-module page this change does not
+  touch (not re-checked on a clean tree).
+  `tests/unit/i18n.test.ts` "every-error-code-has-text" fails in this
+  worktree because the symlinked contract package is newer than the branch;
+  not related.
+
+Not built, and why
+- Hours below standard has no seeded rows (the seed has none); it is a pure
+  rule over the Time days, tested on synthetic days. A day's justification
+  (24bl) has no store yet, so none is excluded.
+- Late arrivals and unpaid days come from the Time data and absence records.
+  Today's live clock is not read.
+- The Arabic strings are authored by Claude and need native review, as the
+  other catalogues do.
+
+Owner decisions open
+1. The numbers: who sets each client's thresholds, ladder and wording from
+   their Ministry-approved penalty regulation? Until then all rules are off.
+2. Do the General manager and the line manager see warnings? Built: the GM
+   reads every case, the line manager none (privacy).
+3. Does the system ever send the letter? Built: no, HR hands it over.
+4. Written caution and written warning are both in the law; which does each
+   client use, and in what order?
+5. The Arabic text of the law's deduction limit ("not exceeding" in the
+   legislation portal, "not less than" in MOHRE's English PDF and u.ae) and
+   how the 5-days and 5% limits combine matter before any deduction is built.

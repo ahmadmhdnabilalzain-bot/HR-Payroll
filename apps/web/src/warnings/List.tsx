@@ -1,0 +1,89 @@
+import { use } from "react";
+import { loadTimeSource } from "../demo/data/time-load";
+import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { formatDate } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
+import b from "../ui/button.module.css";
+import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { TONE } from "./CasePage";
+import { ruleWord, rungWord } from "./letter";
+import { STATUS_KEY, visibleCases } from "./model";
+import { allSuggestions } from "./suggest";
+import s from "./warnings.module.css";
+
+/**
+ * `#/warnings`: HR's page (and the General manager's, to read). First
+ * what the attendance rules suggest (only when a rule is on), then the
+ * cases HR has booked or decided. Rules are all off until HR turns them
+ * on in the settings, so a fresh page says so and links there.
+ */
+export function WarningsList() {
+  const { lang, t } = useLocale();
+  const { data, state } = useDemo();
+  const time = use(loadTimeSource()).data;
+  const nm = (id: string): string => data.people.person(id)?.name[lang]
+    ?? id;
+  const day = (iso: string): string => formatDate(iso, lang);
+  const suggestions = allSuggestions(data, state, time);
+  const cases = visibleCases(data, state);
+  const on = state.warnSettings.rules.some((r) => r.enabled);
+  return (
+    <section className={`${s.page} ${s.frame}`} aria-labelledby="wl-h">
+      <PageHead id="wl-h" title={t("warnings.title")}
+        lede={t("warnings.lede")} actions={(
+          <a className={`${b.btn} ${b.secondary}`}
+            href={hrefOf("warnings", "settings")}>
+            {t("warnings.settings")}</a>)} />
+      <div className={s.block}>
+        <h2 className={s.h2}>{t("warnings.rulesNow")}</h2>
+        <ul className={s.list} data-testid="warn-rules-now">
+          {state.warnSettings.rules.map((r) => (
+            <li key={r.id} className={s.line}>
+              <a href={hrefOf("warnings", "settings")}>
+                {ruleWord(r.id, lang)}</a>
+              <span className={s.lineEnd}>{r.enabled
+                ? t("warnings.ruleOn", { n: r.threshold,
+                  days: r.windowDays }) : t("warnings.ruleOff")}</span>
+            </li>))}
+        </ul>
+      </div>
+      <div className={s.block}>
+        <h2 className={s.h2}>{t("warnings.suggestedTitle")}</h2>
+        {suggestions.length === 0 ? (
+          <p className={s.muted} data-testid="warn-none">
+            {on ? t("warnings.suggestedNone") : t("warnings.rulesOff")}</p>
+        ) : (
+          <ul className={s.list} data-testid="warn-suggestions">
+            {suggestions.map((g) => (
+              <li key={g.id} className={s.line}>
+                <a href={hrefOf("warnings", "suggest", g.id)}>
+                  {nm(g.employeeId)}</a>
+                <span className={s.lineEnd}>{t("warnings.suggestLine",
+                  { rule: ruleWord(g.ruleId, lang), count: g.facts.length,
+                    step: rungWord(g.rung, lang),
+                    day: day(g.lastDate) })}</span>
+              </li>))}
+          </ul>)}
+      </div>
+      <div className={s.block}>
+        <h2 className={s.h2}>{t("warnings.casesTitle")}</h2>
+        {cases.length === 0 ? (
+          <p className={s.muted}>{t("warnings.casesNone")}</p>
+        ) : (
+          <ul className={s.list} data-testid="warn-cases">
+            {cases.map((k) => (
+              <li key={k.id} className={s.line}>
+                <a href={hrefOf("warnings", k.id)}>
+                  {`${nm(k.employeeId)} · ${k.reference}`}</a>
+                <span className={s.lineEnd}>
+                  {`${rungWord(k.rung, lang)} · ${day(k.bookedOn)}`}</span>
+                <StatusPill tone={TONE[k.status]}>
+                  {t(STATUS_KEY[k.status])}</StatusPill>
+              </li>))}
+          </ul>)}
+      </div>
+      <PageFoot />
+    </section>
+  );
+}

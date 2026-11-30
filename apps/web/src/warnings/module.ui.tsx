@@ -1,0 +1,38 @@
+import { Suspense, use } from "react";
+import { loadTimeSource } from "../demo/data/time-load";
+import { useDemo } from "../demo/state";
+import { defineUi } from "../kernel/ui";
+import { CaseActions } from "./CaseActions";
+import { parseSuggestionId, suggestionsFor } from "./suggest";
+import { SuggestActions } from "./Suggest";
+import { WarningsView } from "./WarningsView";
+
+/** The actions, in place, on the item page: a suggestion's book and
+ * decline, or a case's statement, sign-off, grievance and take-back. */
+function SuggestFix(p: { id: string }) {
+  const { data, state } = useDemo();
+  const time = use(loadTimeSource()).data;
+  const at = parseSuggestionId(p.id);
+  const g = at === null ? undefined : suggestionsFor(data, state, time,
+    at.employeeId).find((x) => x.ruleId === at.ruleId);
+  return g === undefined ? null : <SuggestActions g={g} />;
+}
+
+function WarningFix(p: { id: string }) {
+  const { state } = useDemo();
+  if (p.id.includes(":")) {
+    return <Suspense fallback={null}><SuggestFix id={p.id} /></Suspense>;
+  }
+  const k = state.warnCases.find((x) => x.id === p.id);
+  return k === undefined ? null : <CaseActions k={k} />;
+}
+
+export default defineUi({
+  id: "warnings",
+  views: () => ({
+    warnings: WarningsView,
+  }),
+  fixes: () => ({
+    warning: (f) => <WarningFix id={f.id} />,
+  }),
+});

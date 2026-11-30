@@ -42,6 +42,15 @@ export const ALLOW: readonly Allow[] = [
       "for more; the others show the request that gave their role." },
   { key: "#/me/profile [E-signature]", seats: OWN_PAGE,
     why: "No paper waits for this person's signature: all clear." },
+  { key: "#/warnings/person/emp-017",
+    seats: [...OWN_PAGE.filter((s) => s !== "manager" &&
+      s !== "branch_manager"), "employee"],
+    why: "A person with no warning on file: all clear is the good state " +
+      "(24ce). The seeded story has none; HR books the first." },
+  { key: "#/warnings/person/emp-016",
+    seats: ["manager", "branch_manager"],
+    why: "A line manager's own file, with no warning on it: all clear " +
+      "(24ce). A manager reads nothing about their team." },
   { key: "#/fleet/mine", seats: NO_CAR,
     why: "A person with no traffic fine: all clear." },
   { key: "#/time-off/more/encash",

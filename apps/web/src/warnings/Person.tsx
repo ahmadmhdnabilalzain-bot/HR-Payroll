@@ -1,0 +1,63 @@
+import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
+import { formatDate } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
+import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { TONE } from "./CasePage";
+import { rungWord, ruleWord } from "./letter";
+import { STATUS_KEY, visibleCases } from "./model";
+import s from "./warnings.module.css";
+
+/** `#/warnings/person/<id>`: the warning history on a person's file.
+ * HR and the General manager read anyone's; a person reads their own
+ * (never a declined case). Nobody else reads it, and the IT role none. */
+export function PersonWarnings(p: { employeeId: string }) {
+  const { lang, t } = useLocale();
+  const { data, state } = useDemo();
+  const person = data.people.person(p.employeeId);
+  const me = personFor(data, state.role);
+  const hrView = state.role === "hr" || state.role === "gm";
+  const back = hrView ? { label: t("warnings.title"),
+    href: hrefOf("warnings") } : undefined;
+  const may = person !== null && state.role !== "it" &&
+    (hrView || me === p.employeeId);
+  if (!may) {
+    return (
+      <section className={`${s.page} ${s.frame}`}>
+        <PageHead title={t("warnings.myTitle")} />
+        <p className={s.note} role="status">{t("warnings.outside")}</p>
+        <PageFoot />
+      </section>
+    );
+  }
+  const rows = visibleCases(data, state).filter((k) =>
+    k.employeeId === p.employeeId);
+  const title = me === p.employeeId ? t("warnings.myTitle")
+    : t("warnings.personTitle", { name: person.name[lang] });
+  return (
+    <section className={`${s.page} ${s.frame}`} aria-labelledby="wp-h">
+      <PageHead id="wp-h" title={title} lede={t("warnings.personLede")}
+        back={back} />
+      {rows.length === 0 ? (
+        <p className={s.muted} data-testid="warn-person-none">
+          {t("warnings.personNone")}</p>
+      ) : (
+        <ul className={s.list} data-testid="warn-person-list">
+          {rows.map((k) => (
+            <li key={k.id} className={s.line}>
+              <a href={hrefOf("warnings", k.id)}>{k.reference}</a>
+              <span className={s.lineEnd}>
+                {`${rungWord(k.rung, lang)} · ${ruleWord(k.ruleId, lang)} · ${
+                  formatDate(k.bookedOn, lang)}`}</span>
+              <StatusPill tone={TONE[k.status]}>
+                {t(STATUS_KEY[k.status])}</StatusPill>
+            </li>))}
+        </ul>)}
+      {hrView && <p className={s.muted}>
+        <a href={hrefOf("absence", "person", p.employeeId)}>
+          {t("warnings.openAbsence")}</a></p>}
+      <PageFoot />
+    </section>
+  );
+}
