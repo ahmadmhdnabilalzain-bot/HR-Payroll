@@ -1,0 +1,70 @@
+{
+  "voice": "bm_george",
+  "speed": 0.94,
+  "scenes": [
+    { "id": "S01", "lead": 0, "tail": 4.2, "lines": [] },
+    { "id": "S02", "lead": 0.6, "tail": 1.0, "lines": [
+      { "text": "Every month, a company does the same quiet, difficult thing.", "say": "Every month, a company does the same quiet, difficult thing." },
+      { "text": "It pays its people.", "say": "It pays its people." } ] },
+    { "id": "S03", "lead": 0.5, "tail": 1.0, "lines": [
+      { "text": "The hours sit in one tool.", "say": "The hours sit in one tool." },
+      { "text": "The leave in another.", "say": "The leave in another." },
+      { "text": "The salaries in a spreadsheet.", "say": "The salaries in a spreadsheet." },
+      { "text": "The books belong to someone else.", "say": "The books belong to someone else." },
+      { "text": "And nothing agrees with anything.", "say": "And nothing agrees with anything." } ] },
+    { "id": "S04", "lead": 0.5, "tail": 1.8, "lines": [
+      { "text": "So the number that matters most arrives with a question nobody can answer.", "say": "So the number that matters most arrives with a question nobody can answer." },
+      { "text": "Why is it this?", "say": "Why is it this?" } ] },
+    { "id": "S05", "lead": 1.0, "tail": 1.2, "lines": [
+      { "text": "MubinFlow.", "say": "Moobeen Flow." },
+      { "text": "HR, payroll and finance for companies in the UAE.", "say": "H R, payroll and finance for companies in the U A E." },
+      { "text": "One platform.", "say": "One platform." } ] },
+    { "id": "S06", "lead": 0.9, "tail": 1.0, "lines": [
+      { "text": "This is October.", "say": "This is October." },
+      { "text": "Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty dir-hams, ninety-four fils.", "say": "Net pay for a hundred and forty-eight people. Nine hundred and thirty-three thousand, seven hundred and thirty dirhams, ninety-four fils." },
+      { "text": "It is waiting for one thing. A decision.", "say": "It is waiting for one thing. A decision." } ] },
+    { "id": "S07", "lead": 0.7, "tail": 0.9, "lines": [
+      { "text": "It starts with people.", "say": "It starts with people." },
+      { "text": "One record for each person, from the day they join.", "say": "One record for each person, from the day they join." },
+      { "text": "Their hours. Their leave. Their documents and letters.", "say": "Their hours. Their leave. Their documents and letters." },
+      { "text": "All kept in one place.", "say": "All kept in one place." } ] },
+    { "id": "S08", "lead": 0.7, "tail": 1.2, "lines": [
+      { "text": "Payroll starts from that record.", "say": "Payroll starts from that record." },
+      { "text": "It builds the salary file and checks it before anyone sends it.", "say": "It builds the salary file, and checks it before anyone sends it." },
+      { "text": "Nine hundred and eight thousand, four hundred and thirty dirhams, ninety-four fils, to a hundred and forty-six people.", "say": "Nine hundred and eight thousand, four hundred and thirty dir-hams, ninety-four fils, to a hundred and forty-six people." },
+      { "text": "Twenty-five thousand, three hundred held back, for two people with no valid payment account.", "say": "Twenty-five thousand, three hundred held back, for two people with no valid payment account." },
+      { "text": "Held, and shown.", "say": "Held, and shown." } ] },
+    { "id": "S09", "lead": 0.6, "tail": 1.2, "lines": [
+      { "text": "When someone leaves, gratuity and the final settlement come from the same record.", "say": "When someone leaves, gratuity and the final settlement come from the same record." },
+      { "text": "Expenses and supplier bills follow the same path.", "say": "Expenses and supplier bills follow the same path." },
+      { "text": "And when a run is signed off, it posts to the company's own ledger.", "say": "And when a run is signed off, it posts to the company's own ledger." },
+      { "text": "From attendance to ledger, one system.", "say": "From attendance to ledger, one system." } ] },
+    { "id": "S10", "lead": 0.6, "tail": 1.4, "lines": [
+      { "text": "People. Time and attendance. Leave. Payroll.", "say": "People. Time and attendance. Leave. Payroll." },
+      { "text": "Settlements. Expenses. Ledger. Reports.", "say": "Settlements. Expenses. Ledger. Reports." },
+      { "text": "Hiring. Documents. Governance.", "say": "Hiring. Documents. Governance." },
+      { "text": "One record underneath all of it.", "say": "One record underneath all of it." } ] },
+    { "id": "S11", "lead": 0.7, "tail": 1.2, "lines": [
+      { "text": "Any figure can be questioned.", "say": "Any figure can be questioned." },
+      { "text": "Open it, and it shows the rule, the inputs, and how well each rule is sourced.", "say": "Open it, and it shows the rule, the inputs, and how well each rule is sourced." },
+      { "text": "Why this number.", "say": "Why this number." } ] },
+    { "id": "S12", "lead": 0.7, "tail": 1.2, "lines": [
+      { "text": "Every payslip also says, plainly, what was not calculated.", "say": "Every payslip also says, plainly, what was not calculated." },
+      { "text": "A system that lists its limits is one you can plan around.", "say": "A system that lists its limits is one you can plan around." } ] },
+    { "id": "S13", "lead": 0.7, "tail": 1.2, "lines": [
+      { "text": "In a pay run, nobody signs off alone.", "say": "In a pay run, nobody signs off alone." },
+      { "text": "One person signs. A different person releases.", "say": "One person signs. A different person releases." },
+      { "text": "Every step lands in an audit trail that is chained, so if a line is changed, the check says so.", "say": "Every step lands in an audit trail that is chained, so if a line is changed, the check says so." } ] },
+    { "id": "S14", "lead": 0.6, "tail": 1.2, "lines": [
+      { "text": "One switch hides every amount.", "say": "One switch hides every amount." },
+      { "text": "On screen. In exports. On the PDF.", "say": "On screen. In exports. On the P D F." } ] },
+    { "id": "S15", "lead": 0.6, "tail": 1.4, "lines": [
+      { "text": "In Arabic and English.", "say": "In Arabic and English." },
+      { "text": "On a desktop, and on your phone.", "say": "On a desktop, and on your phone." },
+      { "text": "Ask in plain words, and it answers from your own records, with the source shown.", "say": "Ask in plain words, and it answers from your own records, with the source shown." } ] },
+    { "id": "S16", "lead": 1.0, "tail": 2.2, "lines": [
+      { "text": "MubinFlow.", "say": "Moobeen Flow." },
+      { "text": "Figures you can question, and a trail you can check.", "say": "Figures you can question, and a trail you can check." } ] },
+    { "id": "S17", "lead": 0, "tail": 5.0, "lines": [] }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+ "fps": 30,
+ "total": 204.8,
+ "totalFrames": 6144,
+ "scenes": [
+  {
+   "id": "S01",
+   "start": 0.0,
+   "startFrame": 0,
+   "dur": 4.2,
+   "frames": 126,
+   "lines": []
+  },
+  {
+   "id": "S02",
+   "start": 4.2,
+   "startFrame": 126,
+   "dur": 7.566666666666666,
+   "frames": 227,
+   "lines": [
+    {
+     "text": "Every month, a company does the same quiet, difficult thing.",
+     "start": 4.8,
+     "end": 8.758416666666665,
+     "rel": 0.6
+    },
+    {
+     "text": "It pays its people.",
+     "start": 9.258416666666665,
+     "end": 10.752999999999998,
+     "rel": 5.058416666666666
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "start": 11.766666666666666,
+   "startFrame": 353,
+   "dur": 13.7,
+   "frames": 411,
+   "lines": [
+    {
+     "text": "The hours sit in one tool.",
+     "start": 12.266666666666666,
+     "end": 14.515916666666666,
+     "rel": 0.5
+    },
+    {
+     "text": "The leave in another.",
+     "start": 14.895916666666665,
+     "end": 16.720374999999997,
+     "rel": 3.12925
+    },
+    {
+     "text": "The salaries in a spreadsheet.",
+     "start": 17.100375,
+     "end": 19.3155,
+     "rel": 5.333708333333333
+    },
+    {
+     "text": "The books belong to someone else.",
+     "start": 19.6955,
+     "end": 21.842458333333333,
+     "rel": 7.9288333333333325
+    },
+    {
+     "text": "And nothing agrees with anything.",
+     "start": 22.222458333333332,
+     "end": 24.434833333333334,
+     "rel": 10.455791666666666
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "start": 25.466666666666665,
+   "startFrame": 764,
+   "dur": 9.166666666666666,
+   "frames": 275,
+   "lines": [
+    {
+     "text": "So the number that matters most arrives with a question nobody can answer.",
+     "start": 25.966666666666665,
+     "end": 30.981166666666667,
+     "rel": 0.5
+    },
+    {
+     "text": "Why is it this?",
+     "start": 31.481166666666667,
+     "end": 32.8325,
+     "rel": 6.0145
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "start": 34.63333333333333,
+   "startFrame": 1039,
+   "dur": 9.733333333333333,
+   "frames": 292,
+   "lines": [
+    {
+     "text": "MubinFlow.",
+     "start": 35.63333333333333,
+     "end": 36.931333333333335,
+     "rel": 1.0
+    },
+    {
+     "text": "HR, payroll and finance for companies in the UAE.",
+     "start": 37.31133333333333,
+     "end": 41.32841666666666,
+     "rel": 2.678
+    },
+    {
+     "text": "One platform.",
+     "start": 41.82841666666667,
+     "end": 43.14633333333334,
+     "rel": 7.195083333333333
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "start": 44.36666666666667,
+   "startFrame": 1331,
+   "dur": 16.533333333333335,
+   "frames": 496,
+   "lines": [
+    {
+     "text": "This is October.",
+     "start": 45.266666666666666,
+     "end": 46.76179166666667,
+     "rel": 0.9
+    },
+    {
+     "text": "Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty dir-hams, ninety-four fils.",
+     "start": 47.14179166666667,
+     "end": 56.48945833333334,
+     "rel": 2.775125
+    },
+    {
+     "text": "It is waiting for one thing. A decision.",
+     "start": 56.98945833333333,
+     "end": 59.88875,
+     "rel": 12.622791666666668
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "start": 60.900000000000006,
+   "startFrame": 1827,
+   "dur": 13.466666666666667,
+   "frames": 404,
+   "lines": [
+    {
+     "text": "It starts with people.",
+     "start": 61.60000000000001,
+     "end": 63.07025000000001,
+     "rel": 0.7
+    },
+    {
+     "text": "One record for each person, from the day they join.",
+     "start": 63.450250000000004,
+     "end": 67.18054166666667,
+     "rel": 2.55025
+    },
+    {
+     "text": "Their hours. Their leave. Their documents and letters.",
+     "start": 67.68054166666667,
+     "end": 71.22262500000001,
+     "rel": 6.780541666666666
+    },
+    {
+     "text": "All kept in one place.",
+     "start": 71.72262500000001,
+     "end": 73.46529166666667,
+     "rel": 10.822624999999999
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "start": 74.36666666666667,
+   "startFrame": 2231,
+   "dur": 25.5,
+   "frames": 765,
+   "lines": [
+    {
+     "text": "Payroll starts from that record.",
+     "start": 75.06666666666668,
+     "end": 77.01279166666667,
+     "rel": 0.7
+    },
+    {
+     "text": "It builds the salary file and checks it before anyone sends it.",
+     "start": 77.39279166666667,
+     "end": 81.63833333333334,
+     "rel": 3.026125
+    },
+    {
+     "text": "Nine hundred and eight thousand, four hundred and thirty dirhams, ninety-four fils, to a hundred and forty-six people.",
+     "start": 82.13833333333334,
+     "end": 90.06450000000001,
+     "rel": 7.7716666666666665
+    },
+    {
+     "text": "Twenty-five thousand, three hundred held back, for two people with no valid payment account.",
+     "start": 90.56450000000001,
+     "end": 96.71066666666668,
+     "rel": 16.197833333333335
+    },
+    {
+     "text": "Held, and shown.",
+     "start": 97.21066666666667,
+     "end": 98.66612500000001,
+     "rel": 22.844
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "start": 99.86666666666667,
+   "startFrame": 2996,
+   "dur": 19.733333333333334,
+   "frames": 592,
+   "lines": [
+    {
+     "text": "When someone leaves, gratuity and the final settlement come from the same record.",
+     "start": 100.46666666666667,
+     "end": 105.99445833333334,
+     "rel": 0.6
+    },
+    {
+     "text": "Expenses and supplier bills follow the same path.",
+     "start": 106.49445833333334,
+     "end": 110.26750000000001,
+     "rel": 6.627791666666666
+    },
+    {
+     "text": "And when a run is signed off, it posts to the company's own ledger.",
+     "start": 110.76750000000001,
+     "end": 115.12741666666668,
+     "rel": 10.900833333333333
+    },
+    {
+     "text": "From attendance to ledger, one system.",
+     "start": 115.62741666666668,
+     "end": 118.37833333333334,
+     "rel": 15.76075
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "start": 119.60000000000001,
+   "startFrame": 3588,
+   "dur": 14.8,
+   "frames": 444,
+   "lines": [
+    {
+     "text": "People. Time and attendance. Leave. Payroll.",
+     "start": 120.2,
+     "end": 123.43629166666668,
+     "rel": 0.6
+    },
+    {
+     "text": "Settlements. Expenses. Ledger. Reports.",
+     "start": 123.93629166666668,
+     "end": 127.29416666666668,
+     "rel": 4.336291666666667
+    },
+    {
+     "text": "Hiring. Documents. Governance.",
+     "start": 127.67416666666668,
+     "end": 129.98208333333335,
+     "rel": 8.074166666666667
+    },
+    {
+     "text": "One record underneath all of it.",
+     "start": 130.36208333333335,
+     "end": 132.98012500000002,
+     "rel": 10.762083333333335
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "start": 134.4,
+   "startFrame": 4032,
+   "dur": 11.066666666666666,
+   "frames": 332,
+   "lines": [
+    {
+     "text": "Any figure can be questioned.",
+     "start": 135.1,
+     "end": 137.08254166666666,
+     "rel": 0.7
+    },
+    {
+     "text": "Open it, and it shows the rule, the inputs, and how well each rule is sourced.",
+     "start": 137.46254166666668,
+     "end": 142.465125,
+     "rel": 3.0625416666666663
+    },
+    {
+     "text": "Why this number.",
+     "start": 142.965125,
+     "end": 144.23716666666667,
+     "rel": 8.565124999999998
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "start": 145.46666666666667,
+   "startFrame": 4364,
+   "dur": 10.666666666666666,
+   "frames": 320,
+   "lines": [
+    {
+     "text": "Every payslip also says, plainly, what was not calculated.",
+     "start": 146.16666666666666,
+     "end": 150.50104166666665,
+     "rel": 0.7
+    },
+    {
+     "text": "A system that lists its limits is one you can plan around.",
+     "start": 151.00104166666668,
+     "end": 154.9105,
+     "rel": 5.534375
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "start": 156.13333333333333,
+   "startFrame": 4684,
+   "dur": 15.366666666666667,
+   "frames": 461,
+   "lines": [
+    {
+     "text": "In a pay run, nobody signs off alone.",
+     "start": 156.83333333333331,
+     "end": 159.79254166666664,
+     "rel": 0.7
+    },
+    {
+     "text": "One person signs. A different person releases.",
+     "start": 160.17254166666666,
+     "end": 163.58245833333334,
+     "rel": 4.039208333333333
+    },
+    {
+     "text": "Every step lands in an audit trail that is chained, so if a line is changed, the check says so.",
+     "start": 164.08245833333334,
+     "end": 170.27220833333334,
+     "rel": 7.9491249999999996
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "start": 171.5,
+   "startFrame": 5145,
+   "dur": 7.766666666666667,
+   "frames": 233,
+   "lines": [
+    {
+     "text": "One switch hides every amount.",
+     "start": 172.1,
+     "end": 174.45866666666666,
+     "rel": 0.6
+    },
+    {
+     "text": "On screen. In exports. On the PDF.",
+     "start": 174.83866666666665,
+     "end": 178.044875,
+     "rel": 3.3386666666666667
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "start": 179.26666666666668,
+   "startFrame": 5378,
+   "dur": 12.3,
+   "frames": 369,
+   "lines": [
+    {
+     "text": "In Arabic and English.",
+     "start": 179.86666666666667,
+     "end": 181.75825,
+     "rel": 0.6
+    },
+    {
+     "text": "On a desktop, and on your phone.",
+     "start": 182.13825,
+     "end": 184.49966666666666,
+     "rel": 2.871583333333333
+    },
+    {
+     "text": "Ask in plain words, and it answers from your own records, with the source shown.",
+     "start": 184.87966666666668,
+     "end": 190.13612500000002,
+     "rel": 5.6129999999999995
+    }
+   ]
+  },
+  {
+   "id": "S16",
+   "start": 191.5666666666667,
+   "startFrame": 5747,
+   "dur": 8.233333333333333,
+   "frames": 247,
+   "lines": [
+    {
+     "text": "MubinFlow.",
+     "start": 192.5666666666667,
+     "end": 193.8646666666667,
+     "rel": 1.0
+    },
+    {
+     "text": "Figures you can question, and a trail you can check.",
+     "start": 194.2446666666667,
+     "end": 197.59558333333337,
+     "rel": 2.678
+    }
+   ]
+  },
+  {
+   "id": "S17",
+   "start": 199.8,
+   "startFrame": 5994,
+   "dur": 5.0,
+   "frames": 150,
+   "lines": []
+  }
+ ]
+}
