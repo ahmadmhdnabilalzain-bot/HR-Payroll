@@ -15,14 +15,16 @@ import { markerOf } from "../../src/wiring/purchase-stock-reorder";
 import { line, order, receive, TODAY } from "./purchase-gr.fixture";
 
 /** Purchase <-> stock adapter: on (installed) and off (uninstalled). */
-const SEED_VALUE = 60 * 8_500;
+// MRK-WB (item-s12): 14 sets at AED 16.00, all at the default store.
+const SEED_QTY = 14;
+const SEED_VALUE = 22_400;
 const run = (s: DemoState, ...as: unknown[]): DemoState =>
   as.reduce<DemoState>((x, a) => reduce(x, a as Action), s);
 
 const base = (): DemoState => ({ ...INITIAL, role: "hr", seatGrants: [],
   readOnly: false, purchase: { ...PURCHASE_EMPTY, orders: [order({
-    lines: [line("ol-1", { description: "A4 paper", qtyMilli: 10_000,
-      unitFils: 9_000, itemId: "item-s1", account: "6110" }),
+    lines: [line("ol-1", { description: "Markers", qtyMilli: 10_000,
+      unitFils: 9_000, itemId: "item-s12", account: "6110" }),
     line("ol-2", { description: "Chairs", qtyMilli: 2_000,
       unitFils: 50_000, itemId: null, account: "6110" })] })] } });
 
@@ -30,7 +32,7 @@ const got = (s: DemoState, id: string) => world(s.stock).moves
   .filter((m) => m.ref === id);
 const IN = "gr:grn-1:ol-1";
 const out = (qty: number, date = "2026-11-26") => ({ type: "stk-out",
-  itemId: "item-s1", qty, reason: "used", ref: "Office use", date,
+  itemId: "item-s12", qty, reason: "used", ref: "Office use", date,
   by: "emp-028", on: TODAY });
 
 beforeEach(() => adapter.install());
@@ -40,7 +42,7 @@ describe("purchase to stock, stock on", () => {
   it("installs the real port", () => {
     expect(stockPort().on).toBe(true);
     expect(stockPort().account).toBe("1320");
-    expect(stockPort().hasItem("item-s1")).toBe(true);
+    expect(stockPort().hasItem("item-s12")).toBe(true);
     expect(stockPort().hasItem("item-99")).toBe(false);
   });
 
@@ -69,8 +71,8 @@ describe("purchase to stock, stock on", () => {
   it("valuation equals the movement values", () => {
     const s = run(base(), receive([["ol-1", 10_000]]));
     const row = valuation(world(s.stock), "2026-12-31")
-      .find((r) => r.item.id === "item-s1")!;
-    expect(row.qty).toBe(70);
+      .find((r) => r.item.id === "item-s12")!;
+    expect(row.qty).toBe(SEED_QTY + 10);
     expect(row.value).toBe(SEED_VALUE + 90_000);
     expect(totalValue(valuation(world(s.stock), "2026-12-31")))
       .toBeGreaterThan(SEED_VALUE);
@@ -83,13 +85,14 @@ describe("purchase to stock, stock on", () => {
     const w = world(s2.stock);
     expect(w.moves.filter((m) => m.kind === "void")).toHaveLength(1);
     const row = valuation(w, "2026-12-31")
-      .find((r) => r.item.id === "item-s1")!;
-    expect(row).toMatchObject({ qty: 60, value: SEED_VALUE });
+      .find((r) => r.item.id === "item-s12")!;
+    expect(row).toMatchObject({ qty: SEED_QTY, value: SEED_VALUE });
     expect(attention(s2)).toEqual({ unmoved: [], orphans: [] });
     // Receiving again moves stock again (the old move stays voided).
     const s3 = run(s2, receive([["ol-1", 10_000]]));
     expect(valuation(world(s3.stock), "2026-12-31")
-      .find((r) => r.item.id === "item-s1")!.qty).toBe(70);
+      .find((r) => r.item.id === "item-s12")!.qty)
+      .toBe(SEED_QTY + 10);
   });
 
   it("refuses the receipt whole when stock refuses the move", () => {
@@ -105,7 +108,7 @@ describe("purchase to stock, stock on", () => {
 
   it("refuses the take-back when the stock cannot be reversed", () => {
     const s1 = run(base(), receive([["ol-1", 10_000]]));
-    const s2 = run(s1, out(65));
+    const s2 = run(s1, out(20));
     const s3 = run(s2, { type: "pur-gr-undo", id: "grn-1", by: "emp-028" });
     expect(s3.purchase.receipts).toHaveLength(1);
     expect(world(s3.stock).moves.filter((m) => m.kind === "void"))
@@ -114,13 +117,13 @@ describe("purchase to stock, stock on", () => {
 
   it("a low item raises one requisition, once, with the marker", () => {
     const s1 = run(base(), receive([["ol-1", 10_000]]));
-    const s2 = run(s1, out(55));
+    const s2 = run(s1, out(17));
     const reqs = s2.purchase.requisitions;
     expect(reqs).toHaveLength(1);
     expect(reqs[0]).toMatchObject({ state: "draft",
-      note: markerOf("PAP-A4") });
-    expect(reqs[0]!.lines[0]).toMatchObject({ itemId: "item-s1",
-      qtyMilli: 25_000 });
+      note: markerOf("MRK-WB") });
+    expect(reqs[0]!.lines[0]).toMatchObject({ itemId: "item-s12",
+      qtyMilli: 17_000 });
     const s3 = run(s2, out(1, "2026-11-27"));
     expect(s3.purchase.requisitions).toHaveLength(1);
     const dec = { ...s3, purchase: { ...s3.purchase, requisitions:
@@ -131,7 +134,7 @@ describe("purchase to stock, stock on", () => {
   });
 
   it("an item above its level raises nothing", () => {
-    expect(run(base(), out(5)).purchase.requisitions).toHaveLength(0);
+    expect(run(base(), out(1)).purchase.requisitions).toHaveLength(0);
   });
 
   it("postings balance (books plus purchase)", () => {
@@ -168,7 +171,7 @@ describe("purchase to stock, stock off", () => {
     expect(stockIntents(s)).toEqual([]);
     const j = purchasePostings(s, "S");
     expect(j[0]!.lines[0]!.account).toBe("6110");
-    const low = run(s, out(59));
+    const low = run(s, out(21));
     expect(low.purchase.requisitions).toHaveLength(0);
     provideStock(null);
   });

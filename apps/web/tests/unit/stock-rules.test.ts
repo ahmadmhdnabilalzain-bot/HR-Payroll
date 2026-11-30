@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import { planMove, type MoveAction, type Why } from "../../src/stock/plan";
 import {
-  STOCK_INITIAL,
+  STOCK_BLANK,
   type ItemFields,
   type StockState,
 } from "../../src/stock/model";
@@ -14,10 +14,11 @@ import {
   outValue,
   roundHalfUp,
 } from "../../src/stock/rules";
-import { OPENING_VALUE, SEED_ITEMS, SEED_MOVES } from "../../src/stock/seed";
+import { OPENING_VALUE, SEED_ITEMS, SEED_MOVES, SEED_TRANSIT }
+  from "../../src/stock/seed";
 import { reduceStock, type StockAction } from "../../src/stock/state";
-import { positionOf, valuation, world, lowRows, reorderQty, totalValue }
-  from "../../src/stock/world";
+import { positionOf, valuation, world, lowRows, reorderQty, totalValue,
+  transitValue } from "../../src/stock/world";
 import type { LedgerEvent } from "../../src/ledger/state";
 
 const A = "emp-028";
@@ -29,7 +30,7 @@ const run = (s: StockState, ...as: StockAction[]): StockState =>
 
 const fields = (code: string, over: Partial<ItemFields> = {}): ItemFields =>
   ({ code, name: `Item ${code}`, nameAr: "", unit: "each", reorder: 5,
-    note: "", ...over, max: over.max ?? 0 });
+    note: "", ...over, cat: "office", max: over.max ?? 0 });
 const add = (code: string, over: Partial<ItemFields> = {}): StockAction =>
   ({ type: "stk-item-add", fields: fields(code, over), by: A, on: DAY });
 const inn = (itemId: string, qty: number, unitCost: number, date = DAY):
@@ -44,7 +45,7 @@ const why = (s: StockState, a: MoveAction, log: LedgerEvent[] = []):
   return r.ok ? null : r.why;
 };
 
-const base = (): StockState => run(STOCK_INITIAL, add("NEW-1"));
+const base = (): StockState => run(STOCK_BLANK, add("NEW-1"));
 
 describe("rounding and average cost", () => {
   it("rounds half up", () => {
@@ -245,38 +246,50 @@ describe("a movement is taken back by a counter-movement", () => {
 });
 
 describe("the seeds, low stock and valuation", () => {
-  it("are history: five items, none low, a fixed opening value", () => {
-    const w = world(STOCK_INITIAL);
-    expect(w.items).toHaveLength(SEED_ITEMS.length);
-    expect(lowRows(w, DAY)).toEqual([]);
-    expect(totalValue(valuation(w, DAY))).toBe(OPENING_VALUE);
-    expect(OPENING_VALUE).toBe(SEED_MOVES.reduce((n, m) => n + m.value, 0));
+  it("are history: 31 items in four categories, three low, a fixed " +
+    "opening value", () => {
+    const w = world(INITIAL.stock);
+    expect(w.items).toHaveLength(31);
+    expect(SEED_ITEMS).toHaveLength(31);
+    expect(new Set(SEED_ITEMS.map((i) => i.cat)).size).toBe(4);
+    expect(lowRows(w, DAY)).toHaveLength(3);
+    // The opening value counts the stock in transit, which no item holds.
+    expect(totalValue(valuation(w, DAY)) + transitValue(w))
+      .toBe(OPENING_VALUE);
+    expect(transitValue(w)).toBe(SEED_TRANSIT);
+    expect(OPENING_VALUE).toBe(1_212_000);
+    expect(OPENING_VALUE).toBe(SEED_MOVES.reduce((n, m) =>
+      n + m.dir * m.value, 0) + SEED_TRANSIT);
   });
 
   it("a stock out below the level makes an item low, with the rule's order",
     () => {
-      const s = run(STOCK_INITIAL, out("item-s2", 8));
-      const low = lowRows(world(s), DAY);
-      expect(low.map((r) => r.item.code)).toEqual(["TON-K1"]);
+      const s = run(STOCK_BLANK, add("LOW-1"), inn("item-1", 12, 31_000),
+        out("item-1", 8));
+      const mine = (st: StockState) => lowRows(world(st), DAY)
+        .filter((r) => r.item.code === "LOW-1");
+      const low = mine(s);
+      expect(low.map((r) => r.item.code)).toEqual(["LOW-1"]);
       // Level 5, 4 on hand: order to reach twice the level, 10 - 4.
       expect(reorderQty(low[0]!)).toBe(6);
-      expect(lowRows(world(run(s, inn("item-s2", 6, 31_000))), DAY))
-        .toEqual([]);
+      expect(mine(run(s, inn("item-1", 6, 31_000)))).toEqual([]);
     });
 
   it("an item with no level is never low", () => {
-    const s = run(STOCK_INITIAL, add("NO-LVL", { reorder: 0 }));
-    expect(lowRows(world(s), DAY)).toEqual([]);
+    const s = run(STOCK_BLANK, add("NO-LVL", { reorder: 0 }));
+    const mine = (st: StockState, code: string) => lowRows(world(st), DAY)
+      .filter((r) => r.item.code === code);
+    expect(mine(s, "NO-LVL")).toEqual([]);
     // A new item with a level and nothing on hand is low.
-    expect(lowRows(world(base()), DAY)).toHaveLength(1);
+    expect(mine(base(), "NEW-1")).toHaveLength(1);
   });
 
   it("only HR, the GM and an allowed seat may act", () => {
     for (const role of ["it", "manager", "employee"] as const) {
-      const s = seat(role, STOCK_INITIAL);
+      const s = seat(role, STOCK_BLANK);
       expect(reduceStock(s, add("X-1")).stock).toBe(s.stock);
     }
-    const ro = { ...seat("hr", STOCK_INITIAL), readOnly: true };
+    const ro = { ...seat("hr", STOCK_BLANK), readOnly: true };
     expect(reduceStock(ro, add("X-1")).stock).toBe(ro.stock);
   });
 

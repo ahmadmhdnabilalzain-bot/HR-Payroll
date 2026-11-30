@@ -60,6 +60,23 @@ describe("Stock pages", () => {
     }
   });
 
+  it("the overview tiles and the category chips read", async () => {
+    const o = await show([], "gm", false);
+    await screen.findByRole("heading", { level: 1 }, { timeout: 60_000 });
+    for (const label of ["Items", "Low stock", "Movements", "Stock value",
+      "Locations", "In transit", "Held", "Open counts"]) {
+      expect(o.container.textContent).toContain(label);
+    }
+    expect(o.container.textContent).not.toContain("only method");
+    expect(o.container.textContent).toContain("12,120.00");
+    cleanup();
+    const l = await show(["items"], "gm", false);
+    await screen.findByRole("heading", { level: 1 }, { timeout: 60_000 });
+    const g = screen.getByRole("group", { name: "Filter by category" });
+    expect(g.querySelectorAll("button[aria-pressed]").length).toBe(5);
+    expect(l.container.textContent).toContain("Office supplies");
+  });
+
   it("shows the opening value and the bridge when amounts show",
     async () => {
       const { container } = await show(["valuation"], "hr", false);

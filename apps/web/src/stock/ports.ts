@@ -38,6 +38,10 @@ export interface PurchasePort {
   /** "none" for the fallback, else the module's name. */
   id: string;
   present: boolean;
+  /** Where goods are received (a hash link), when purchase receives
+   * and moves the stock itself: stock then records no receipt of its
+   * own, and a second one would count the goods twice. */
+  receiveHref?: string;
   /** Open order lines. */
   incoming(host: unknown): readonly IncomingLine[];
   /** The purchase action that raises a requisition for these lines, to

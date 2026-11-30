@@ -13,30 +13,43 @@ export const BASE_EN = {
   "method.rounding": "any half fil is rounded up to the next whole fil " +
     "(round half up)",
   "ov.title": "Stock",
-  "ov.intro": "What the company keeps in stock, how it moves, what is " +
-    "running low and what it is worth, at cost.",
-  "ov.items": "Items", "ov.itemsNote": "On file, with a unit and a level",
+  "ov.intro": "Items kept in warehouses, locations and bins, how stock " +
+    "moves between them, what is held back, what is running low and " +
+    "what it is worth, at cost.",
+  "ov.items": "Items", "ov.itemsNote": "With a unit, a category and a " +
+    "reorder level",
   "ov.low": "Low stock", "ov.lowNote": "At or below the reorder level",
   "ov.moves": "Movements", "ov.movesNote": "In, out and adjustments",
-  "ov.value": "Stock value", "ov.valueNote": "At cost, as at today",
+  "ov.value": "Stock value", "ov.valueNote": "At cost, as at today, " +
+    "in places and in transit",
+  "ov.places": "Locations", "ov.placesNote": "Warehouses, locations " +
+    "and bins",
+  "ov.transit": "In transit", "ov.transitUnits": "{n} units",
+  "ov.transitNote": "Left a place, not yet received",
+  "ov.held": "Held", "ov.heldNote": "Units kept back by live holds",
+  "ov.counts": "Open counts", "ov.countsNote": "Counting, not yet " +
+    "reconciled",
   "ov.setting": "Company setting: valuation method",
   "ov.settingBody": "Weighted average cost. Every stock in adds its units " +
     "and its value, and the average cost is worked out again from what " +
     "is on hand. Every stock out leaves at the current average, so the " +
     "value left is never below zero. Fils: {rounding}.",
-  "ov.settingNote": "This is the only method in this version, so it " +
-    "cannot be changed here.",
+  "ov.settingNote": "The average is kept for each item at each place. " +
+    "Stock in transit keeps the value it left with.",
   "ov.steps": "How stock travels",
-  "ov.s1": "Add an item with its code, unit of measure and reorder level.",
+  "ov.s1": "Add an item with its code, unit of measure, category and " +
+    "reorder level. Stock is held per warehouse, location and bin.",
   "ov.s2": "Record stock in when goods arrive, with a supplier or " +
-    "opening reference and the cost of each unit.",
-  "ov.s3": "Record stock out when goods are sold, used or given as " +
-    "samples. It leaves at the average cost.",
-  "ov.s4": "Adjust for a count, a loss or damage, always with a reason. " +
-    "A movement is never deleted: take it back with a reason and a " +
+    "opening reference and the cost of each unit. Stock out leaves at " +
+    "the average cost of that place.",
+  "ov.s3": "Move stock between places with a transfer. It is in transit " +
+    "from the day it leaves until the other place receives it.",
+  "ov.s4": "A hold keeps units back for an order or a job, and stock " +
+    "out cannot take them. A count freezes a place, and what is found " +
+    "is reconciled against the movements since the freeze.",
+  "ov.s5": "Adjust for a loss or damage, always with a reason. A " +
+    "movement is never deleted: take it back with a reason and a " +
     "counter-movement is added.",
-  "ov.s5": "Every movement posts one journal to the books, and the " +
-    "valuation report shows what is on hand.",
   "ov.honest": "Stock in is booked as goods received (Accrued expenses), " +
     "to be matched when the supplier bill is booked. Nothing here is a " +
     "decision in the inbox of decisions.",
@@ -45,6 +58,9 @@ export const BASE_EN = {
     "reorder level. Quantity and cost come from its movements.",
   "items.add": "Add an item", "items.addTitle": "Add a stock item",
   "items.editTitle": "Edit the item", "items.back": "Back to items",
+  "items.cat": "Category", "items.catAll": "All",
+  "items.catFilter": "Filter by category",
+  "items.catChip": "{name} ({n})",
   "items.search": "Search by code or name", "items.none": "No items match.",
   "items.onHand": "{n} {unit} on hand", "items.low": "Low",
   "items.code": "Code (unique)", "items.name": "Name",
@@ -195,6 +211,7 @@ export const BASE_EN = {
   "why.bad-unit": "Choose a unit of measure.",
   "why.bad-level": "Enter the reorder level as a whole number, 0 or more.",
   "why.unit-locked": "The unit cannot change once an item has movements.",
+  "why.bad-cat": "Choose one of the four stock groups.",
 } as const;
 
 import { EN_LOC } from "./wordsLoc";

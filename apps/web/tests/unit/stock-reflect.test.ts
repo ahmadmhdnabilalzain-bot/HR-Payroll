@@ -11,9 +11,9 @@ import { inboxNotes, inboxTasks } from "../../src/home/inbox/model";
 import { accountLines, buildLedger, trialOf } from "../../src/ledger/derive";
 import { accountsFor, type Mode } from "../../src/ledger/accounts";
 import { ALL_AREAS } from "../../src/nav/areas";
-import { STOCK_INITIAL, type StockState } from "../../src/stock/model";
+import { STOCK_BLANK, type StockState } from "../../src/stock/model";
 import { stockPostings } from "../../src/stock/postings";
-import { OPENING_VALUE } from "../../src/stock/seed";
+import { OPENING_VALUE, SEED_TRANSIT } from "../../src/stock/seed";
 import type { StockAction } from "../../src/stock/state";
 import { totalValue, valuation, world } from "../../src/stock/world";
 
@@ -44,7 +44,7 @@ const src = (s: DemoState, mode: Mode) => ({ today: DAY, mode,
 
 const item = (code: string, reorder = 5): StockAction => ({ type:
   "stk-item-add", fields: { code, name: `Walk ${code}`, nameAr: "",
-  unit: "each", reorder, max: 0, note: "" }, by: hr, on: DAY });
+  unit: "each", reorder, cat: "office", max: 0, note: "" }, by: hr, on: DAY });
 const inn = (id: string, qty: number, c: number, date = DAY): StockAction =>
   ({ type: "stk-in", itemId: id, qty, unitCost: c, source: "supplier",
     ref: "Acme Supplies", date, by: hr, on: DAY });
@@ -64,16 +64,19 @@ describe("the untouched story does not move", () => {
     expect(String(h.heldNetFils)).toBe("2530000");
   });
 
-  it("posts nothing, and adds no row, task or count", () => {
+  it("posts nothing; its three low items show in the count only", () => {
     for (const mode of ["B", "S"] as const) {
       expect(stockPostings(INITIAL, mode)).toEqual([]);
     }
     for (const role of ["hr", "gm", "it", "manager", "employee"] as const) {
       const n = inboxNotes(d, as(role)).filter((x) => /^stk-/.test(x.id));
       const t = inboxTasks(d, as(role)).filter((x) => /^stk-/.test(x.id));
-      expect([n, t]).toEqual([[], []]);
+      const seen = role === "hr" || role === "gm";
+      // Low from the start, so quiet on Home: Home's counts are as before.
+      expect([n.length, t.length]).toEqual([0, 0]);
       for (const a of ALL_AREAS.filter((y) => y.id.startsWith("stock."))) {
-        expect(a.count?.({ data: d, state: as(role) }) ?? null).toBeNull();
+        const c = a.count?.({ data: d, state: as(role) }) ?? null;
+        expect(c).toBe(seen && a.id === "stock.low" ? 3 : null);
       }
     }
     expect(() => JSON.stringify(INITIAL.stock)).not.toThrow();
@@ -146,18 +149,23 @@ describe("a stock walk reaches the ledger", () => {
     const rows = valuation(world(w.s.stock), DAY);
     const mine = rows.find((r) => r.item.code === "WLK-1")!;
     expect(BigInt(mine.value)).toBe(books);
-    // Seeded opening stock is the whole of the difference.
-    expect(BigInt(totalValue(rows) - OPENING_VALUE)).toBe(books);
+    // Seeded opening stock (in transit included) is the whole of the
+    // difference.
+    expect(BigInt(totalValue(rows) + SEED_TRANSIT - OPENING_VALUE))
+      .toBe(books);
   });
 
-  it("selling seeded stock lowers the books by the same as the report",
+  it("selling new stock lowers the books by the same as the report",
     () => {
-      let v = go({ s: INITIAL, trail: [] }, "hr", out("item-s1", 10));
-      v = go(v, "hr", inn("item-s1", 5, 9_000));
+      let v = go({ s: INITIAL, trail: [] }, "hr", item("SEL-1"));
+      v = go(v, "hr", inn("item-1", 20, 9_000));
+      v = go(v, "hr", out("item-1", 10));
+      v = go(v, "hr", inn("item-1", 5, 9_000));
       const l = buildLedger(src(v.s, "B"));
       const books = accountLines(l.journals, "1320").at(-1)?.running ?? 0n;
       const rows = valuation(world(v.s.stock), DAY);
-      expect(BigInt(totalValue(rows) - OPENING_VALUE)).toBe(books);
+      expect(BigInt(totalValue(rows) + SEED_TRANSIT - OPENING_VALUE))
+        .toBe(books);
     });
 
   it("taking back removes nothing: it posts its own reversing journal",
@@ -214,7 +222,9 @@ describe("audit, notes and tasks", () => {
   it("a low item tells HR and the GM, not the IT manager, and holds no " +
     "amount", () => {
     let v: Walk = { s: INITIAL, trail: [] };
-    v = go(v, "hr", out("item-s2", 9));
+    v = go(v, "hr", item("LOW-9"));
+    v = go(v, "hr", inn("item-1", 10, 1_000));
+    v = go(v, "hr", out("item-1", 9));
     for (const role of ["hr", "gm"] as const) {
       const n = inboxNotes(d, as(role, v.s)).filter((x) =>
         /^stk-low-note/.test(x.id));
@@ -222,10 +232,12 @@ describe("audit, notes and tasks", () => {
         /^stk-low-task/.test(x.id));
       expect(n).toHaveLength(1);
       expect(t).toHaveLength(1);
-      expect(`${n[0]!.title} ${n[0]!.body} ${t[0]!.title} ${t[0]!.detail}`)
-        .not.toMatch(LEAK);
+      for (const i of [0]) {
+        expect(`${n[i]!.title} ${n[i]!.body} ${t[i]!.title} ` +
+          `${t[i]!.detail}`).not.toMatch(LEAK);
+      }
       const low = ALL_AREAS.find((a) => a.id === "stock.low")!;
-      expect(low.count?.({ data: d, state: as(role, v.s) })).toBe(1);
+      expect(low.count?.({ data: d, state: as(role, v.s) })).toBe(4);
     }
     for (const role of ["it", "manager", "employee"] as const) {
       expect(inboxNotes(d, as(role, v.s)).filter((x) =>

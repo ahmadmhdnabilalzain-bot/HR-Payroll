@@ -6808,6 +6808,13 @@ wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
 
+### 24dq (addendum). Stock demo fill (30 Nov 2026)
+The default demo has 31 items in four groups, three warehouses with
+bins, a month of history, one transfer received and one in transit, a
+hold, a half-done count and three low items, all posting nothing; the
+total stays AED 12,120.00 (in transit included). The stock side of the
+purchase port is installed by wiring. Golden text not regenerated here
+(figure proof in docs/verification/inventory-depth-2026-11-30.md).
 ### 24dy. Built: contracts and point of sale (30 Nov 2026)
 Branch claude/build-contracts-pos. Contract lifecycle module (register of
 five kinds, reminders a month before expiry and before notice, clause

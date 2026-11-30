@@ -11,6 +11,8 @@ import {
   MAX_QTY,
   OUT_REASONS,
   UNIT_IDS,
+  CAT_IDS,
+  type CatId,
   type AdjustReason,
   type InSource,
   type ItemFields,
@@ -38,7 +40,7 @@ export type Why =
   | "recv-over" | "place-code" | "place-bad-parent" | "place-name"
   | "place-used" | "count-bad" | "count-open" | "count-gone"
   | "count-closed" | "count-uncounted" | "count-empty" | "bad-max"
-  | "req-bad" | "req-gone" | "bad-until";
+  | "req-bad" | "req-gone" | "bad-until" | "bad-cat";
 
 export type MoveAction =
   | { type: "stk-in"; itemId: string; qty: number; unitCost: number;
@@ -249,6 +251,9 @@ export function itemFieldsOk(s: StockState, f: ItemFields, except: string):
   if (was !== undefined && used && was.unit !== f.unit) {
     return { ok: false, why: "unit-locked" };
   }
+  const cat = f.cat ?? "office";
+  if (!CAT_IDS.includes(cat)) return { ok: false, why: "bad-cat" };
   return { ok: true, fields: { code, name, nameAr: clean(f.nameAr, 200),
-    unit: f.unit, reorder: f.reorder, max, note: clean(f.note, 300) } };
+    unit: f.unit, cat: cat as CatId, reorder: f.reorder, max,
+    note: clean(f.note, 300) } };
 }

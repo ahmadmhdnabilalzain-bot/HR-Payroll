@@ -61,6 +61,10 @@ export function LowPage(p: { st: Stock }) {
     const asked = port.present ? port.requisition(st.state, [{
       itemId: r.row.item.id, code: r.row.item.code, name: r.row.item.name,
       qty: r.suggest }], st.me, st.today) : null;
+    if (port.present && asked === null) {
+      toast.show(say("reo.toast.already"));
+      return;
+    }
     st.act({ ...a, via: asked === null ? "stock" : "purchase" });
     if (asked !== null) st.dispatch(asked as Action);
     toast.show(say(asked === null ? "reo.toast.stock"
@@ -90,7 +94,9 @@ export function LowPage(p: { st: Stock }) {
       <p className={s.muted}>{say("low.intro")}</p>
       <p className={s.muted}>{say("reo.intro")}</p>
       <p className={s.honest}>{say(port.present ? "reo.viaPurchase"
-        : "reo.noPurchase")}</p>
+        : "reo.noPurchase")}{port.present && <>{" "}
+        <a href="#/purchase/requisitions">{say("reo.purchaseLink")}</a>
+      </>}</p>
       {rows.length === 0 && <Empty compact title={say("low.none")} />}
       {rows.length > 0 && <div className={s.actions}>
         <DownloadPdf doc={doc} menu={false} label={say("reo.pdf")}
