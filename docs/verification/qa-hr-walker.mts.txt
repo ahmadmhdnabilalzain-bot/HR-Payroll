@@ -33,7 +33,7 @@ if (hide === "1") {
 }
 async function measure(p: Page) {
   return p.evaluate((tok) => {
-    const T = new Set(tok as number[]);
+    const T = new Set(tok.t as number[]); const phone = tok.p as boolean;
     const main = (document.querySelector("main") ?? document.body) as HTMLElement;
     const text = main.innerText;
     const fs = new Map<string, number>(); let small = 0; const smallEx: string[] = [];
@@ -46,14 +46,14 @@ async function measure(p: Page) {
       if (own) { const f = Math.round(parseFloat(cs.fontSize)); if (!T.has(f)) fs.set(String(f), (fs.get(String(f)) ?? 0) + 1); }
       if (el.matches("button, a[href], [role=button], input:not([type=hidden]), select, [role=tab]")) {
         const hh = r.height, ww = r.width;
-        if (PHONE && (hh < 43.5 || ww < 43.5) && r.width > 0 && !el.closest("[aria-hidden=true]")) {
+        if (phone && (hh < 43.5 || ww < 43.5) && r.width > 0 && !el.closest("[aria-hidden=true]")) {
           small++; if (smallEx.length < 3) smallEx.push((el.textContent ?? el.getAttribute("aria-label") ?? "").trim().slice(0, 30) + ` ${Math.round(ww)}x${Math.round(hh)}`);
         }
       }
     }
     return { len: text.length, text, h1: document.querySelector("h1")?.textContent ?? "",
       hscroll: document.documentElement.scrollWidth - window.innerWidth, badFont: Object.fromEntries(fs), small, smallEx };
-  }, [...TOK]);
+  }, { t: [...TOK], p: PHONE });
 }
 async function snapshot(p: Page) { return p.evaluate(() => location.hash + "|" + (document.querySelector("main")?.innerHTML.length ?? 0) + "|" + document.querySelectorAll("[role=dialog],dialog[open]").length + "|" + (document.querySelector("main")?.innerText.length ?? 0)); }
 for (const r of routes) {
