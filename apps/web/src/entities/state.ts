@@ -85,12 +85,10 @@ const id = (p: string, n: number): string =>
 /** Why a rate row cannot be added, or null. */
 export function whyNotRate(ccy: string, date: string, rate: string,
   source: string): string | null {
-  if (!isCcy(ccy) || ccy === "AED") return "Choose a currency other than " +
-    "AED (AED is always 1).";
-  if (!isDate(date)) return "Give the date the rate is for.";
-  if (parseRate(rate) === null) return "The rate is dirhams for one " +
-    "unit, up to six decimals.";
-  if (clean(source, 120).length < 3) return "Say where the rate came from.";
+  if (!isCcy(ccy) || ccy === "AED") return "e.err.ccy";
+  if (!isDate(date)) return "e.err.rateDate";
+  if (parseRate(rate) === null) return "e.err.rateFmt";
+  if (clean(source, 120).length < 3) return "e.err.rateSource";
   return null;
 }
 
@@ -101,20 +99,20 @@ export function whyNotMove(s: EntitiesState, personId: string, to: string,
   const g = GROUP_EMPLOYEES.find((x) => x.id === personId);
   const home = g?.entityId ?? MAIN_ENTITY;
   const target = entityOf(to);
-  if (target === undefined) return "Choose the entity they move to.";
-  if (!isDate(effective)) return "Give the date the move takes effect.";
+  if (target === undefined) return "e.err.moveTo";
+  if (!isDate(effective)) return "e.err.moveDate";
   const from = placeOf(s, personId, home, g?.costCentre ?? "",
     effective).entityId;
-  if (from === to) return "They are already in that entity then.";
-  if (clean(reason, 200).length < 3) return "Say why they move.";
+  if (from === to) return "e.err.moveSame";
+  if (clean(reason, 200).length < 3) return "e.err.moveWhy";
   if (!target.costCentres.some((c) => c.code === costCentre)) {
-    return "Choose a cost centre of the entity they move to.";
+    return "e.err.moveCc";
   }
   if (g === undefined && to !== MAIN_ENTITY && pay === null) {
-    return "A person of the home company needs their new pay set in the move.";
+    return "e.err.movePay";
   }
   if (pay !== null && (pay.basic <= 0n || pay.housing < 0n ||
-    pay.transport < 0n || !isCcy(pay.ccy))) return "Check the pay lines.";
+    pay.transport < 0n || !isCcy(pay.ccy))) return "e.err.payLines";
   return null;
 }
 
@@ -122,17 +120,17 @@ export function whyNotMove(s: EntitiesState, personId: string, to: string,
 export function whyNotPost(s: EntitiesState, entityId: string,
   month: string): string | null {
   if (entityId === MAIN_ENTITY || entityOf(entityId) === undefined) {
-    return "The home company's pay is posted by its own pay run.";
+    return "e.err.postHome";
   }
   if (s.posts.some((p) => p.entityId === entityId && p.month === month)) {
-    return "That month is already posted for this entity.";
+    return "e.err.postDone";
   }
   try {
     const p = entityPay(s, entityId, month);
-    return p.lines.length === 0 ? "No one is paid in this entity." : null;
+    return p.lines.length === 0 ? "e.err.postNone" : null;
   } catch (e) {
     if (e instanceof NoRate) {
-      return `No ${e.ccy} rate on or before ${e.date}. Add one first.`;
+      return `e.err.postRate|${e.ccy}|${e.date}`;
     }
     throw e;
   }

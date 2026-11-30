@@ -106,3 +106,14 @@ describe("words", () => {
     }
   });
 });
+
+describe("why-not keys have Arabic", () => {
+  it("every e.err key is in both languages with the same holes", async () => {
+    const { EN_E, AR_E } = await import("../../src/entities/words-e");
+    expect(Object.keys(AR_E).sort()).toEqual(Object.keys(EN_E).sort());
+    for (const k of Object.keys(EN_E)) {
+      const holes = (t: string): string[] => t.match(/\{\w+\}/g) ?? [];
+      expect(holes(AR_E[k] ?? "")).toEqual(holes(EN_E[k] ?? ""));
+    }
+  });
+});

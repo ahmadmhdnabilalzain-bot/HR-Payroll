@@ -61,7 +61,7 @@ describe("where everyone is", () => {
   });
   it("needs pay for a bank person moving into a group entity", () => {
     expect(whyNotMove(on.entities, "emp-001", "e-digital", TODAY,
-      "Team change", "DIG-SUP", null)).toMatch(/needs their new pay/);
+      "Team change", "DIG-SUP", null)).toBe("e.err.movePay");
   });
 });
 

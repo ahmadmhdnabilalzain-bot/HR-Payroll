@@ -84,7 +84,7 @@ describe("group pay and journals", () => {
     const voids = ["RT-0010", "RT-0011", "RT-0012"].map((id) =>
       ({ id, by: "x", on: "d", reason: "wrong sheet" }));
     expect(whyNotPost({ ...E(s), voids }, "e-gulf", "2026-10"))
-      .toContain("SAR rate");
+      .toBe("e.err.postRate|SAR|2026-10-20");
   });
 });
 
@@ -126,7 +126,7 @@ describe("moves and consolidation", () => {
   it("needs the new pay for a person of the bank", () => {
     const s = on();
     expect(whyNotMove(E(s), "emp-010", "e-gulf", "2026-11-01", "Posting",
-      "GLF-SAL", null)).toContain("pay");
+      "GLF-SAL", null)).toBe("e.err.movePay");
   });
   it("totals headcount and cost in dirhams with the working", () => {
     const c = consolidate(ENTITIES_INITIAL.entities, "2026-10",

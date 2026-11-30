@@ -1,3 +1,4 @@
+import { sayWhy } from "./words";
 import { useState } from "react";
 import b from "../ui/button.module.css";
 import { MoneyField } from "./c-bits";
@@ -31,7 +32,7 @@ export function RechargeForm(p: { c: C }) {
   const problem = (): string | null => {
     if (minor === null) return say("c.p.badAmount");
     const why = whyNotRecharge(input);
-    if (why !== null) return why;
+    if (why !== null) return sayWhy(say, why);
     if (pv?.kind === "none" && pv.missing !== null) {
       return say("c.p.noRate", { ccy: pv.missing.ccy,
         date: c.day(pv.missing.date) });

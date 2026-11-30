@@ -1,3 +1,4 @@
+import { sayWhy } from "./words";
 import { useState } from "react";
 import b from "../ui/button.module.css";
 import { MoneyField } from "./c-bits";
@@ -46,7 +47,7 @@ export function MoveForm(p: { c: C }) {
       return;
     }
     const why = whyNotMove(e, who, to, date, reason, centre, pay);
-    if (why !== null) { setMsg(why); return; }
+    if (why !== null) { setMsg(sayWhy(say, why)); return; }
     c.dispatch({ type: "ent-move", personId: who, to, effective: date,
       reason, costCentre: centre, pay, by: c.me, on: c.stamp() });
     setMsg(null);

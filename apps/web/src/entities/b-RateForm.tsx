@@ -1,3 +1,4 @@
+import { sayWhy } from "./words";
 import { useState } from "react";
 import b from "../ui/button.module.css";
 import { RATE_CCYS } from "./b-fx";
@@ -15,7 +16,7 @@ export function RateForm(p: { fx: Fx }) {
   const [err, setErr] = useState<string | null>(null);
   const submit = (): void => {
     const why = whyNotRate(ccy, date, rate, source);
-    setErr(why);
+    setErr(why === null ? null : sayWhy(say, why));
     if (why !== null) return;
     p.fx.act({ type: "ent-rate-add", ccy, date, rate, source,
       by: p.fx.me, on: p.fx.stamp() });

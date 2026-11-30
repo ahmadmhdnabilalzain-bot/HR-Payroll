@@ -1,3 +1,4 @@
+import { sayWhy } from "./words";
 import { hrefOf } from "../demo/route";
 import { accountName, pairBalances, rateLabel, workingOf,
   type Preview } from "./c-recharge";
@@ -48,7 +49,7 @@ export function PreviewPair(p: { pv: Preview | null; i: RechargeInput;
       <h3 className={s.h3} id="c-prev">{say("c.v.title")}</h3>
       {pv === null && <p className={s.muted}>{say("c.v.wait")}</p>}
       {pv?.kind === "none" && pv.missing === null && (
-        <p className={s.muted}>{pv.reason}</p>)}
+        <p className={s.muted}>{sayWhy(say, pv.reason)}</p>)}
       {pv?.kind === "none" && pv.missing !== null && (
         <p className={s.muted}>{say("c.p.noRate", { ccy: pv.missing.ccy,
           date: c.day(pv.missing.date) })}{" "}

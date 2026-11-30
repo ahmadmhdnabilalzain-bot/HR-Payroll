@@ -1,3 +1,4 @@
+import { sayWhy } from "./words";
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
@@ -66,7 +67,7 @@ export function PayMonth() {
               month: GROUP_MONTH, by: fx.me, on: fx.stamp() })}>
             {say("b.pay.post")}</button>
           {why !== null && <span id="b-post-why" className={s.muted}>
-            {" "}{why}</span>}
+            {" "}{sayWhy(say, why)}</span>}
         </p>
       )}
     </Page>

@@ -51,10 +51,10 @@ export function rechargeJournals(c: Ctx, r: RechargeInput, id: string)
 
 /** Why a recharge cannot be recorded, or null. */
 export function whyNotRecharge(i: RechargeInput): string | null {
-  if (i.from === i.to) return "A recharge needs two different entities.";
-  if (i.amount <= 0n) return "The amount must be more than zero.";
-  if (i.memo.trim().length < 3) return "Say what the recharge is for.";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) return "Give the date.";
+  if (i.from === i.to) return "e.err.rcSame";
+  if (i.amount <= 0n) return "e.err.rcAmount";
+  if (i.memo.trim().length < 3) return "e.err.rcMemo";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(i.date)) return "e.err.rcDate";
   return null;
 }
 
