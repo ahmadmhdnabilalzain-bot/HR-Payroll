@@ -20,6 +20,7 @@ import { findNamed, type Named, type Query } from "./text";
 import type { ActionCtx, ActionDef, Offer } from "./types";
 import { salaryFile } from "../../tenant/say";
 import { checksInInApp } from "../../hrflags/workmode";
+import { groupViewAction } from "../../entities/a-palette";
 
 /** Words that carry no meaning of their own in a typed request. */
 const FILLER = ["the", "a", "an", "of", "for", "to", "with", "my", "please",
@@ -296,4 +297,5 @@ export const setDensityAction: ActionDef = {
 };
 
 export const CORE_ACTIONS: ActionDef[] = [setDensityAction, runPay,
-  renewPaper, sharePro, requestLetter, clockIn, explainNet, openDocument];
+  renewPaper, sharePro, requestLetter, clockIn, explainNet, openDocument,
+  groupViewAction];

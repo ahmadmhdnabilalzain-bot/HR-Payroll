@@ -952,3 +952,41 @@ a.ref {
     min-inline-size: 44px;
   }
 }
+
+/* The entity beside a colleague's name (Group view only). */
+.entity {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-grey-100);
+  box-shadow: inset 0 0 0 1px var(--color-hairline);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.filter button {
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-grey-100);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.filter button[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-surface);
+}

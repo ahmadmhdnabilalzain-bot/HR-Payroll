@@ -11,6 +11,8 @@ import { useMaskText } from "../ui/mask";
 import { Announcement } from "./Announcement";
 import { Bubble } from "./Bubble";
 import { Composer, type Draft } from "./Composer";
+import { convTag, entityTag, firstNameOf, groupJob, nameOf }
+  from "./cross";
 import { meOf, messagesIn, PRESENCE_WORD, titleOf } from "./model";
 import m from "./messages.module.css";
 
@@ -63,16 +65,20 @@ export function Thread(p: { conv: Conversation | null;
   const other = conv === null ? p.draftWith : conv.kind === "direct"
     ? conv.memberIds.find((x) => x !== me) ?? null : null;
   const person = other === null ? null : data.people.person(other);
-  const title = conv === null ? person?.name.en ?? ""
+  const title = conv === null ? other === null ? "" : nameOf(data, other)
     : titleOf(data, state, conv);
   const presence = other === null ? null : data.messages.presence(other);
-  const sub = person !== null ? [person.role.en, person.department.en,
-    presence === null ? null : PRESENCE_WORD[presence]]
-    .filter((x) => x !== null).join(" · ")
+  const across = other === null ? null : groupJob(other);
+  const tag = other !== null ? entityTag(data, state, other)
+    : conv === null ? null : convTag(data, state, conv, me);
+  const sub = across !== null ? across
+    : person !== null ? [person.role.en, person.department.en,
+      presence === null ? null : PRESENCE_WORD[presence]]
+      .filter((x) => x !== null).join(" · ")
     : conv?.kind === "announcements" ? "From HR and the general manager"
       : `${String(conv?.memberIds.length ?? 0)} people: ` +
         (conv?.memberIds.filter((x) => x !== me).map((x) =>
-          data.employee(x).name.en.split(" ")[0]).join(", ") ?? "");
+          firstNameOf(data, x)).join(", ") ?? "");
   const canPost = conv === null || conv.posterIds.includes(me);
   const days = groupByDay(msgs, data.messages.dayText);
   const byId = new Map(msgs.map((x) => [x.id, x]));
@@ -84,7 +90,7 @@ export function Thread(p: { conv: Conversation | null;
           <span>Messages</span>
         </a>
         {other !== null ? (
-          <Avatar id={other} name={person?.name.en ?? ""} size="md" />
+          <Avatar id={other} name={title} size="md" />
         ) : (
           <span className={m.glyph} aria-hidden="true">
             <Icon name={conv?.kind === "announcements" ? "bell"
@@ -93,12 +99,13 @@ export function Thread(p: { conv: Conversation | null;
         )}
         <div className={m.who}>
           <h2 className={m.threadTitle}>
-            {other !== null ? (
+            {person !== null && other !== null ? (
               <a href={hrefOf("people", other)}>{title}</a>
             ) : title}
             {person !== null && (
               <span className={m.grade}>Grade {person.grade}</span>
             )}
+            {tag !== null && <span className={m.entity}>{tag}</span>}
           </h2>
           <p className={m.muted}>{sub}</p>
         </div>
@@ -107,9 +114,9 @@ export function Thread(p: { conv: Conversation | null;
       <div className={m.scroller} ref={scroller} role="log"
         aria-label={`Messages with ${title}`} aria-live="polite">
         {msgs.length === 0 && (
-          <p className={m.start}>{person === null ? "No messages yet."
+          <p className={m.start}>{other === null ? "No messages yet."
             : `This is the start of your conversation with ` +
-              `${person.name.en}. Only the two of you can read it.`}</p>
+              `${title}. Only the two of you can read it.`}</p>
         )}
         {days.map(([day, list]) => (
           <section key={day} aria-label={day} className={m.day}>

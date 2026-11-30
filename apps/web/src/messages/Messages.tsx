@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { groupPerson, mayStartAcross } from "../entities/directory";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
 import { ItemThreads } from "./ItemThreads";
@@ -29,7 +30,9 @@ export function Messages(p: ViewProps) {
     if (head === "to") {
       const conv = directWith(data, state, arg);
       const person = data.people.person(arg);
-      if (person === null || (conv === null && person.status === "left")) {
+      const across = groupPerson(arg) !== undefined;
+      if (across ? conv === null && !mayStartAcross(state)
+        : person === null || (conv === null && person.status === "left")) {
         return <Missing />;
       }
       return <Thread key={conv?.id ?? `to-${arg}`} conv={conv}
