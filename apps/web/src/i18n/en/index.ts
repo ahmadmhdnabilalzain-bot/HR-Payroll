@@ -28,11 +28,12 @@ import { warnings } from "./warnings";
 import { welcome } from "./welcome";
 import { wfh } from "./wfh";
 import { devices } from "./devices";
+import { wpsroute } from "./wpsroute";
 
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { absence, billing, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
   resign, flags, exitdoc, warnings, kit, nav, rot,
-  wfh, devices, attpay, resume, postings, mailmerge, learning };
+  wfh, devices, attpay, resume, postings, mailmerge, learning, wpsroute };
 
 export type EnCatalog = typeof en;
