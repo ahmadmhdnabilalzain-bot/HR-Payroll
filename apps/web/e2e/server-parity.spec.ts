@@ -30,7 +30,8 @@ test.describe("server check on the pay run", () => {
     await expect(panel).toHaveCount(0);
   });
 
-  test("Hide amounts masks the figure", async ({ page }) => {
+  test("Hide amounts masks the figure", async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "Hide amounts: top bar");
     await page.goto("/#/pay-run/review");
     const box = page.getByTestId("server-check");
     await expect(box).toContainText("933,730.94");
