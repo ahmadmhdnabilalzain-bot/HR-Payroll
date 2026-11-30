@@ -10,7 +10,8 @@
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color var(--dur-fast) ease;
+  transition: background-color var(--d-hover, 120ms) var(--ease),
+    box-shadow var(--d-hover, 120ms) var(--ease);
 }
 
 .row[aria-disabled="true"] {
@@ -18,8 +19,11 @@
 }
 
 @media (hover: hover) {
+  /* Pointer arrives: a tint and a hairline above and below. */
   .row:hover:not([aria-disabled="true"]) {
     background-color: var(--color-surface-secondary);
+    box-shadow: inset 0 var(--hw, 1px) 0 var(--color-divider-strong),
+      inset 0 calc(-1 * var(--hw, 1px)) 0 var(--color-divider-strong);
   }
 
   .row:hover .chevron {

@@ -142,6 +142,7 @@
   --btn-m: 44px;
   --btn-s: 32px;
   --ctl-h: 44px;
+  --text-btn: 15px;
   /* Lines: a hairline, a rule (Sunlit draws it thicker) and the focus
    * ring, one width and offset everywhere. */
   --hw: 1px;
@@ -265,6 +266,7 @@
   --color-grey-700: #333333;
   --rule-w: 3px;
   --focus-w: 3px;
+  --hw: 2px;
   color-scheme: light;
 }
 

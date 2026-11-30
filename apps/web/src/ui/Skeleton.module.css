@@ -1,0 +1,112 @@
+/*
+ * Skeletons shaped by the layout they stand in for (24cr): the same
+ * row height, the same line heights, the same widths as the real thing,
+ * so nothing jumps when it arrives. Shown at once (inside 100 ms). A
+ * quiet tone band crosses each bone, moved by transform only; reduced
+ * motion keeps the bones and drops the band.
+ */
+.bone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-surface-secondary);
+}
+
+.bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent,
+    color-mix(in srgb, var(--color-text) 7%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: sweep 1400ms var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1))
+    infinite;
+}
+
+[dir="rtl"] .bone::after {
+  animation-name: sweep-rtl;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sweep-rtl {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* A line of text: the height of one body line at its type token. */
+.line {
+  block-size: 1em;
+  border-radius: var(--radius-control);
+}
+
+.t12 {
+  font-size: var(--text-2xs);
+}
+
+.t13 {
+  font-size: var(--text-xs);
+}
+
+.t15 {
+  font-size: var(--text-md);
+}
+
+.t17 {
+  font-size: var(--text-lg);
+}
+
+.t22 {
+  font-size: var(--text-xl);
+}
+
+.t28 {
+  font-size: var(--text-3xl);
+}
+
+.t56 {
+  font-size: var(--text-hero);
+}
+
+/* A table: rows at the density's row height, columns at set widths,
+ * a hairline between rows, as the real table draws them. */
+.table {
+  display: grid;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--cols, repeat(4, 1fr));
+  align-items: center;
+  gap: var(--space-4);
+  min-block-size: var(--row-h, 56px);
+  padding-inline: var(--space-3);
+  border-block-end: var(--hw, 1px) solid var(--color-divider);
+}
+
+.row > .bone {
+  block-size: 0.8em;
+  font-size: var(--text-md);
+}
+
+/* Numbers sit at the end of their column, like the figures will. */
+.row > [data-end="true"] {
+  justify-self: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone::after {
+    animation: none;
+    opacity: 0;
+  }
+}
