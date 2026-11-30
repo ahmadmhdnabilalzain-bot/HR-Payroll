@@ -1,7 +1,7 @@
 # Main film (3:07): cut list and voice timing
 
 Generated from `main210/script.json` (voice) and the take choices in `media/footage/higgsfield/selects.json`.
-Footage 62 s, designed motion 86 s, product proof 39 s of 187 s. Voice: 259 words, working voice am_fenrir,
+Footage 65 s, designed motion 86 s, product proof 36 s of 187 s. Voice: 259 words, working voice am_fenrir,
 stem `main210/vo_am_fenrir_working.m4a` (separate from music and effects). Clip times are seconds inside the 720p source clip.
 
 | Beat | In | Len | Tag | Picture | Source clips (take, in to out) | Voice (start) |
@@ -35,8 +35,8 @@ stem `main210/vo_am_fenrir_working.m4a` (separate from music and effects). Clip 
 | 27 | 2:33.0 | 4 s | F | The manager answers a colleague across a table | F27 take 2, 1.0 to 5.0 | So anyone who asks gets an answer. (2:33.5) |
 | 28 | 2:37.0 | 5 s | PP | The pay run's journal, posted to the books (AED 938,680.94) |  | Your books follow. (2:37.6) |
 | 29 | 2:42.0 | 5 s | DM (3D) | The chain: each change a link; Chain checked |  | Every change leaves a trail, so you can see who did what, and when. (2:42.2) |
-| 30 | 2:47.0 | 5 s | F | Evening. The manager picks up a jacket and leaves; the city at dusk | F31a take 2, 2.5 to 5.0; F31b take 1, 2.0 to 4.5 | The promise has not changed. Keeping it has. (2:48.0) |
-| 31 | 2:52.0 | 3 s | PP | The same figure on a phone, in a hand |  | (music) |
+| 30 | 2:47.0 | 5 s | F | Evening. The manager picks up a jacket and leaves; the city at dusk | F31a take 2, 2.5 to 5.0; F31b take 1, 1.5 to 4.0 | The promise has not changed. Keeping it has. (2:48.0) |
+| 31 | 2:52.0 | 3 s | F | The city at dusk; the lights come on | F31b take 1, 4.0 to 7.0 | (music) |
 | 32 | 2:55.0 | 4 s | DM (3D) | The lines converge and form the wordmark |  | (music) |
 | 33 | 2:59.0 | 8 s | DM | End card: MubinFlow. Everything in its place. Everything in flow. The descriptor. A place for the call to action |  | MubinFlow. Everything in its place. Everything in flow. (2:59.5) |
 
