@@ -9,6 +9,7 @@ export const home = {
   statusApprove: "{month} pay is ready for sign-off",
   statusApproveYou: "{month} pay waits for your sign-off",
   statusFile: "{month} salary file is next",
+  statusPaid: "{month} pay is marked as paid",
   statusDeclined: "{month} pay went back to HR",
   primaryIban: "Enter bank details",
   primaryApprove: "Sign off {month} pay",

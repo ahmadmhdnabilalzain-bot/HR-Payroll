@@ -1,4 +1,6 @@
 import { useRunApproval } from "../demo/actions";
+import { useDemo } from "../demo/state";
+import { CURRENT } from "../recon/model";
 import { hrefOf } from "../demo/route";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
@@ -12,6 +14,7 @@ import { Spine, type SpineState, type SpineStep } from "../ui/Spine";
 const HELD: SpineState[] = ["done", "now", "next", "later", "later"];
 const SIGN: SpineState[] = ["done", "done", "now", "next", "later"];
 const FILE: SpineState[] = ["done", "done", "done", "now", "next"];
+const PAID: SpineState[] = ["done", "done", "done", "done", "done"];
 
 const WORD: Record<SpineState, MessageKey> = {
   done: "home.spineDone", now: "home.spineHere", next: "home.spineNext",
@@ -27,7 +30,10 @@ const WORD: Record<SpineState, MessageKey> = {
 export function usePaySpine(): SpineStep[] {
   const { t } = useLocale();
   const run = useRunApproval();
-  const at = run.phase === "file" ? FILE
+  /* Once the books mark the issued file as paid, every step is done. */
+  const paid = useDemo().state.ledgerLog.some((e) => e.kind === "paid" &&
+    e.run === CURRENT);
+  const at = run.phase === "file" ? (paid ? PAID : FILE)
     : run.phase === "approve" ? SIGN : HELD;
   const held = run.blockedBy.length;
   const ids = ["check", "review", "approve", "file", "paid"] as const;

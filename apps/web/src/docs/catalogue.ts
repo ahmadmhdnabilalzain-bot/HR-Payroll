@@ -220,7 +220,8 @@ function paperDoc(c: DocCtx, kind: DocKind, subject: string):
   const r = blank(kind, subject);
   if (kind === "letter") {
     const l = c.d.papers.letters().find((x) => x.id === subject);
-    const p = l === undefined ? null : person(c, l.employeeId);
+    /* A leaver's letters (an experience letter) stay open. */
+    const p = l === undefined ? null : c.d.people.person(l.employeeId);
     if (l === undefined || p === null) return null;
     r.title = `Letter, ${l.kind.replace(/-/g, " ")}`;
     r.cls = l.kind === "salary-certificate" ? "pay" : "id";

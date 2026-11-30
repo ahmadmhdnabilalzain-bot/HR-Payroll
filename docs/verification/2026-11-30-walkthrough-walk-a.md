@@ -28,3 +28,30 @@ open (reason).
 | A16 | GM | #/otherpay/OP-0001 | Page chrome | tab title is the page | Tab strip still shows "File October pay"; "Take back my step" link is centred oddly; left rail scrolls ~32px under the bar on a long page | polish | open |
 | A17 | HR | Pay group tabs | Tab strip on #/otherpay | all tabs readable | 20 tabs; the last visible one is clipped ("R") with no fade or arrow | polish | open |
 | A18 | HR | person menu | Open menu | clear | "HR manager . HR manager" duplicated; "Access requests to sign" carries a tick icon that looks like a selected state | polish | open |
+| A19 | HR, GM | #/home, #/pay-run/* | After issue, send, mark paid and close | Home sentence, step tracker and "Step n of 5" follow the run to Paid | Home kept "October salary file is next" and "Step 4 of 5"; tracker kept File "You are here" | major | fixed (home/PaySpine.tsx, StatusLead.tsx, HomeHr.tsx; Arabic string added) |
+| A20 | HR | #/pay-run/pay, close | Close the pay run (Finance or GM) after reconciliation sign-off | closes | Works once A13 is cleared (verified end to end on the fixed build: exception settled, "Sign off reconciliation" by GM, "Close the pay run" shows Closed) | pass | none |
+| A21 | HR | #/people/papers/letters, #/doc/letter/lt-4 | Open the draft Experience letter for James Whitfield (leaver) | letter opens | "Document: It may have been removed, or the link is old." Every letter for a person who has left was unreachable | major | fixed (docs/catalogue.ts) |
+| A22 | HR | command surface (Ctrl+K) | 15 queries: Noora, leave balance, payslip, sign off pay run, salary file, new employee, warnings, resign, overtime, bank reconciliation, IBAN, visa expiring, why is net pay down, send a letter to Maria Santos, nonsense | sensible results | All real queries resolve with the right page or answer. "No match" suggestions offered "Explain Ahmad's net pay" (no Ahmad on this tenant). "send a letter to Maria Santos" finds nothing | minor | Ahmad fixed (shell/actions/registry.ts); letter phrasing open |
+| A23 | HR | Hide amounts | 32 routes with Hide amounts on; summary PDF | no figure visible anywhere | No digits leaked on any route; PDF shows "AED ••••••"; salary file download is disabled while hidden | pass | none |
+| A24 | HR | reports | Opened 28 reports and pressed every Download | PDF opens | All 28 give a PDF of plausible size; no CSV or Excel exists on most; "Download" beside "Download PDF" gives the same PDF (journal export gives a CSV) | polish | open (label which format) |
+| A25 | HR | #/people/moves/new | Faisal Chaudhry (offer) and a hand-added joiner; out-of-band basic pay | validation, sign-off chain | 99,999 for grade 4 refused with the band; GM sign-off from Inbox row; both join on their start date | pass | none |
+| A26 | HR | #/home, #/people/papers/letters, #/item/decision/ap-002 | Read "Waiting for a decision" and "To do" lists | only what waits on me | HR lists include items waiting on the line manager or the GM (leave for Rafiq, letters "Waiting for Khalid"); the item page says "nothing is waiting on you" | minor | open |
+| A27 | GM | #/home vs #/home/tasks | Compare Home and Inbox | same count | GM Home shows "Waiting for a decision 2" while the Inbox holds 4 sign-offs (hiring request, budget change, two new employees); "All 7 priorities" against 2 + 6 | minor | open |
+| A28 | Leaver (James Whitfield), HR | #/exitdoc, #/pay-run/settlements/emp-014 | HR issued the settlement document; James signed in, wrong name refused, right name signed; PDF; back as HR | gated, signed, cancellation unlocked | All correct; PDF reads well; total 191,702.27 matches the statement | pass | none |
+| A29 | Leaver | #/pay-run | Open a page the seat may not use | clear message | Message is clear; the tab label shows the raw slug "pay-run"; the Me tab strip lists about 45 tabs | polish | open |
+| A30 | HR | #/people/moves/leavers/emp-014 | Checklist vs bank statement | consistent | Checklist says "Final settlement paid: To do, due 29 Oct" while the bank statement matched the same payment on 29 Oct | minor | open |
+| A31 | HR | #/time-off/overtime | Accept a claim | consistent word | Button "Accept", toast "The claim signed off." | polish | open |
+| A32 | HR | iPhone 14, 9 routes | Home, pay run steps, people, profile, report, Other payment, leaver | no horizontal scroll | No horizontal scroll on any; sticky "Log arrival" bar covers content on every page for HR | polish | open |
+| A33 | HR | Ink theme, 1440 | Home, sign-off page, profile | readable | Fine; Sunlit and OLED not opened | pass | partial |
+| A34 | all | 309 routes from the All pages index (HR seat) | Visited every one | no blank, no console error, no sideways scroll | None found; six intelligence pages contain "not found" as normal wording | pass | none |
+
+## Not covered (be straight about it)
+
+Not walked: Arabic and RTL, Sunlit and OLED themes, Galaxy S22, webkit;
+salary change request and its chain; letters desk (paper, QR page);
+history drawer; shift swaps and attendance corrections; resignation,
+withdrawal of a settlement document, termination routes; warnings
+(settings, book, statement, letter); hiring requisition, offer and leave
+salary in advance; CSV or Excel exports beyond the above; Setup areas
+beyond the route crawl; pins and rail fold; the Finance-seat middle step
+beyond Other payments. The route crawl (A34) only proves each page opens.
