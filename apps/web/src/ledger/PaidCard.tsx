@@ -79,8 +79,7 @@ function ReconInner() {
   const api = useLedger();
   const say = useSay();
   const { lang } = useLocale();
-  const paid = api.s.ledgerLog.find((e) => e.kind === "paid" &&
-    e.run === RUN);
+  const paid = api.s.ledgerLog.find((e) => e.kind === "paid" && e.run === RUN);
   const stmt = api.ledger.standing.find((x) => x.event === "stmt-match");
   const text = paid === undefined ? say("recon.notPaid")
     : stmt?.waiting === null ? say(api.s.recon.signed[RUN] !== undefined
@@ -89,7 +88,7 @@ function ReconInner() {
         : say("recon.waiting", { date: formatDate(paid.on, lang) });
   return (
     <section className={s.card} aria-label={say("recon.title")}
-      {...(paid === undefined ? { "data-static": "" } : {})}>
+      data-static={paid === undefined ? "" : undefined}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{say("recon.title")}</h2>
         {paid !== undefined && (
