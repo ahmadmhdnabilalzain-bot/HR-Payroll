@@ -2578,6 +2578,215 @@ Visa or embassy letter
 [title] Search people and actions
 العربية
 ⌘K
+## #/bankchan
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank channel
+Bank reconciliation
+Bonus runs
+Branch pay
+Checks before pay
+Demo channel. This is a demonstration: nothing is sent to anyone and no institution is contacted. The result lines come from the demo's own rule. A real channel is connected when the client's own institution and its file template are known.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+File check
+File layouts
+Finance check
+Fold the rail
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Off-cycle
+Open the Pay step
+Operations
+Other payments
+Past runs
+Pay
+Pay run
+People
+Recurring charges
+Reports
+Salary file
+Salary file list
+Search people and actions
+See the audit trail
+Send the salary file or a supplier payment batch over a connected channel, read the result lines that come back, and see each line matched to the file by reference, account and amount.
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Supplier batches
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+The salary file is not issued yet. It is issued on the Pay step, after the final sign-off.
+What-if
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Bank channel pages
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/ledger/feed
+, General manager
+0
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank feeds
+Chart of accounts
+Corporate tax workings
+Cost and budget
+Data room
+Demo feed
+Duplicates skipped
+E-invoicing readiness
+Errors
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Explain
+Fictional demo data. Rules as we read them.
+Fold the rail
+Gratuity liability
+HR reads the feeds. You can see the figures.
+Hide amounts
+Home
+Inbox
+Invoice checks
+Invoice export
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Last read
+Lines already matched
+Lines received
+Lines that arrive by feed carry the tag Demo feed on the bank reconciliation.
+Live bank feed
+MubinFlow demo: fictional data
+No bank is connected, and none is assumed. A live feed refuses until a connection exists and the name of a secret is set.
+Not connected
+Not read yet
+Nothing has been read yet.
+Nothing real is contacted. The lines are fictional ones for the Payroll account, Zarqan Demo Bank, made the same way every time.
+Open bank reconciliation
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Reads
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Trial balance
+VAT return
+Which bank feeds are on, what each one last read, and what it added to bank reconciliation.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Demo feed
+[aria-label] Display and language
+[aria-label] Explain: Duplicates skipped, Demo feed
+[aria-label] Explain: Duplicates skipped, Live bank feed
+[aria-label] Explain: Errors, Demo feed
+[aria-label] Explain: Errors, Live bank feed
+[aria-label] Explain: Last read, Demo feed
+[aria-label] Explain: Last read, Live bank feed
+[aria-label] Explain: Lines already matched, Demo feed
+[aria-label] Explain: Lines already matched, Live bank feed
+[aria-label] Explain: Lines received, Demo feed
+[aria-label] Explain: Lines received, Live bank feed
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Live bank feed
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Reads
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/time-off/clock-log
 , General manager
 14
@@ -4971,6 +5180,417 @@ v2.2
 v3.1
 العربية
 ⌘K
+## #/einvoice
+, General manager
+1
+13 / 16
+14
+14 / 16
+15 / 16
+16
+2
+3
+31
+4
+50,000,000.00
+7
+8
+AED
+AED 50,000,000.00
+All pages
+Appoint a service provider by (large group) 30 October 2026
+Appoint a service provider by (small group) 31 March 2027
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank feeds
+Both numbers present and 15 digits long (an assumed shape, not a sourced rule).
+Chart of accounts
+Check Passed Failing
+Checks
+Corporate tax workings
+Cost and budget
+Data room
+Dates
+Dates and rules
+Days to issue after the supply 14 business days
+Deadline to report to the tax authority Not computed: no source found
+Download report (PDF)
+E-invoicing readiness
+Each row is read from the e-invoicing rule pack 2026-11-26. Press a date to see its rule, its source and its status. No date is compared with today.
+Each standard-rate tax is the net times the rate, within one fils; other codes carry none; the total is net plus tax.
+Enter it to see which group the company falls in. Left empty, nothing is worked out. It stays on this page.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Export
+Fictional demo data. Rules as we read them.
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Appoint a service provider by (large group)
+How this is worked out: Appoint a service provider by (small group)
+How this is worked out: Dates
+How this is worked out: Days to issue after the supply
+How this is worked out: Deadline to report to the tax authority
+How this is worked out: Mandatory fields
+How this is worked out: Numbering
+How this is worked out: Revenue threshold of the large group
+How this is worked out: Start of e-invoicing (large group)
+How this is worked out: Start of e-invoicing (small group)
+How this is worked out: Tax lines add up
+How this is worked out: Tax registration numbers
+How this is worked out: Voluntary start from
+Inbox
+Invoice checks
+Invoice export
+Invoices checked
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Mandatory fields
+MubinFlow demo: fictional data
+No number used twice; sales numbers run on in order with no gap.
+No source found
+Not worked out: revenue is not entered
+Number, date, both names, lines with a description, a decided tax code and the tax entered.
+Numbering
+Official source
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Readiness
+Real dates; not in the future; the due date not before the issue date.
+Reports
+Revenue of the last accounting period, AED
+Revenue threshold of the large group
+Rule Value Status
+Search people and actions
+Secondary source
+See what to fix
+Setup
+Signed in as
+Skip to the page
+Start of e-invoicing (large group) 1 January 2027
+Start of e-invoicing (small group) 1 July 2027
+Tax lines add up
+Tax registration numbers
+This is a generic structured export. No accredited service provider is appointed or connected. Nothing is sent to or accepted by any authority.
+Trial balance
+VAT return
+Voluntary start from 1 July 2026
+What your invoice data gets right and wrong today, and the dates the rule pack holds, each with its source. It checks the data only.
+With nothing to fix
+With something to fix
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Checks
+[aria-label] Dates and rules
+[aria-label] Display and language
+[aria-label] E-invoicing
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Print or share
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Print or share
+[title] Search people and actions
+العربية
+⌘K
+## #/einvoice/checks
+, General manager
+/ Expected
+1 to fix
+14
+2
+31
+4
+400.00
+500.00
+7
+AED
+AED 400.00
+AED 500.00
+Al Wasl Facilities Management LLC
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank feeds
+Chart of accounts
+Corporate tax workings
+Cost and budget
+Data room
+Dates
+Dates The issue date is still to come. Correct it, or issue the invoice on that day.
+E-invoicing readiness
+Every invoice with something to fix, and what to fix. Press a row to open the invoice.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Export
+Fictional demo data. Rules as we read them.
+Fold the rail
+GP-2026-0415
+Gratuity liability
+Gulf Peak Technology Trading LLC
+Hide amounts
+Home
+Inbox
+Invoice checks
+Invoice export
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Mandatory fields
+Mandatory fields The tax code of line 1 is not decided. Choose standard, zero, exempt or out of scope.
+MubinFlow demo: fictional data
+Noor Medical Supplies LLC
+Numbering
+Numbering 1 number(s) before this one are missing, from SI-2026-0006. Find them, or write down why they were not used.
+Numbering The number SI-2026-0005 is used on 2 invoices from the same seller. Give each its own number.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Readiness
+Reports
+Rimal Catering Services LLC
+SI-2026-0005
+SI-2026-0007
+SI-2026-0008
+SI-2026-0009
+SI-2026-0010
+SI-2026-0011
+Sales invoice
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Supplier bill
+Tax lines add up
+Tax lines add up The tax of line 1 is not the net times the rate. Correct the tax or the net. Stated
+Tax registration numbers
+Tax registration numbers The buyer's tax registration number is missing. Add it, or note that the buyer is not registered.
+Tax registration numbers The buyer's tax registration number is not 15 digits. Check it against their certificate.
+The sales invoices are fictional samples with a few faults left in on purpose. The supplier bills are the ones in Supplier bills.
+This is a generic structured export. No accredited service provider is appointed or connected. Nothing is sent to or accepted by any authority.
+Trial balance
+VAT return
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Check
+[aria-label] Display and language
+[aria-label] E-invoicing
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Invoice checks
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open GP-2026-0415
+[aria-label] Open SI-2026-0005
+[aria-label] Open SI-2026-0007
+[aria-label] Open SI-2026-0008
+[aria-label] Open SI-2026-0009
+[aria-label] Open SI-2026-0010
+[aria-label] Open SI-2026-0011
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/einvoice/export
+, General manager
+14
+16
+2
+20211 bytes
+31
+4
+7
+All invoices
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank feeds
+Chart of accounts
+Checksum (SHA-256)
+Checksum it should have
+Choose a file and give the checksum it should have. The file is read here and goes nowhere.
+Corporate tax workings
+Cost and budget
+Data room
+Download JSON
+Download XML
+E-invoicing readiness
+Every file and report made here, and every check of a file. It is also in the audit trail.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Export
+Fictional demo data. Rules as we read them.
+File name
+File to verify
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoice checks
+Invoice export
+Invoices in the file
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Nothing has been exported yet.
+Of the exact file you download. The same invoices on the same day always give the same file and the same checksum.
+Only invoices that pass every check
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Readiness
+Reports
+Sales invoices only
+Search people and actions
+Setup
+Signed in as
+Size
+Skip to the page
+Supplier bills only
+Take the checked invoices as one structured file in JSON or XML, with a checksum you can use to verify the file later.
+The file
+The file's layout
+This is a generic structured export. No accredited service provider is appointed or connected. Nothing is sent to or accepted by any authority.
+This product's own neutral layout, version 1.0. It is not the layout of any authority or provider.
+Trial balance
+Use the checksum above
+VAT return
+Verify
+Verify a file
+What was exported
+Which invoices
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] E-invoicing
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] The file
+[aria-label] The file's layout
+[aria-label] Verify a file
+[aria-label] What was exported
+[aria-label] Which invoices
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+a75b4b71ef8b7e4adbd77c86e6c06d8f54474919ec40ac786a9cbc6060f89f4c
+asOf: The day the checks ran (the demo date).
+invoice-export-all-2026-10-27.json
+invoices[].checks[]: id, passed, findings (codes, not words).
+invoices[].currency: AED.
+invoices[].id, kind: Our id; sales or supplier.
+invoices[].lines[]: n, description, taxCode, netFils, vatFils.
+invoices[].number, issueDate, dueDate: As held; dates are ISO.
+invoices[].seller, buyer: name and trn (15 digits or empty).
+invoices[].totals: netFils, vatFils, grossFils (sums of lines).
+notice: The plain statement above.
+schema, schemaVersion: Fixed: mubinflow.invoice-export and 1.0.
+العربية
+⌘K
 ## #/exitdoc
 , General manager
 14
@@ -5637,13 +6257,16 @@ Traffic fines report
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank feeds
 Byte order mark, so Excel reads the file as UTF-8
 Chart of accounts
 Checksum row above the header: record count and the total debits and credits
+Corporate tax workings
 Cost and budget
 Data room
 Download CSV
 Download Excel
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Export log
 Fictional demo data. Rules as we read them.
@@ -5654,6 +6277,8 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journal summary
 Journals
@@ -5680,6 +6305,7 @@ Skip to the page
 Take a period's posted journals as a file for the client's own records and auditors. Exporting reads the books and changes nothing.
 To
 Trial balance
+VAT return
 What the file holds
 Who exported what, when, with the file's hash, record count and totals. It is only added to.
 [aria-label] 14 waiting
@@ -5846,6 +6472,7 @@ Who signs off a hiring request
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -8237,6 +8864,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask the bank for the routing code that matches this person's account.
 Ask, search or run a command
+Bank channel
 Bank file check
 Bank reconciliation
 Bank rule notes
@@ -8376,6 +9004,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 At stake each month
+Bank channel
 Bank fee
 Bank reconciliation
 Billed after the car came back
@@ -10042,9 +10671,11 @@ Anti-bribery policy
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it.
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Code of conduct
 Contracts
+Corporate tax workings
 Cost and budget
 Data room
 Demo day: 27 Oct 2026.
@@ -10054,6 +10685,7 @@ Documents
 Documents for an investor, an auditor or the board, shared by a link that expires. Every open is logged and every page says who it was shared with.
 Download
 Download PDF
+E-invoicing readiness
 End-of-service liability, as at 27 Oct 2026
 End-of-service liability, as at the demo day
 Enter a document
@@ -10074,6 +10706,8 @@ Headcount and payroll evidence, October
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -10109,6 +10743,7 @@ Skip to the page
 The company's usual lifetime (72 hours)
 Title
 Trial balance
+VAT return
 Who it is for
 Who opened what
 [aria-label] 14 waiting
@@ -11846,12 +12481,15 @@ Your settlement document
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Copy link
+Corporate tax workings
 Cost and budget
 Data room
 Download
 Download PDF
+E-invoicing readiness
 Each row is a line of the posting matrix and where it stands now.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense claim signed off
@@ -11862,6 +12500,8 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal Date Source What it is Amount State
 Journal export
 Journals
@@ -11889,6 +12529,7 @@ Signed in as
 Skip to the page
 Statement line matched
 Trial balance
+VAT return
 Waits for HR to mark the salary file as paid
 Waits for a leaver's settlement to be signed off
 Waits for an expense claim to be signed off
@@ -12012,12 +12653,15 @@ Account Type Normal side Class Payroll account Holds
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Copy link
+Corporate tax workings
 Cost and budget
 Data room
 Download
 Download PDF
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -12025,6 +12669,8 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -12046,6 +12692,7 @@ Signed in as
 Skip to the page
 The accounts the books use. Payroll accounts are marked; each opens its lines, and each line opens its journal.
 Trial balance
+VAT return
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -12101,13 +12748,16 @@ Account Debit Credit Balance Side
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Copy link
+Corporate tax workings
 Cost and budget
 Data room
 Debits equal credits, exactly
 Download
 Download PDF
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Everything posted, to the demo's today
 Fictional demo data. Rules as we read them.
@@ -12116,6 +12766,8 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -12136,6 +12788,7 @@ Setup
 Signed in as
 Skip to the page
 Trial balance
+VAT return
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -12190,8 +12843,10 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Automatic, when the statement matches
 BM statement-match v1
+Bank feeds
 Cash is the settlement control account: the client's own ledger holds the cash.
 Chart of accounts
+Corporate tax workings
 Cost and budget
 Cr 1090 Payments released, not yet cleared net pay in the salary file
 Cr 1090 Payments released, not yet cleared the claim in full
@@ -12218,6 +12873,7 @@ Dr 5110 Employer social security employer social security (not computed in the d
 Dr 5210 Gratuity gratuity
 Dr 5220 Leave unused leave pay
 Dr the claim's expense account the claim before VAT
+E-invoicing readiness
 EP expense-paid v1
 EX expense-claim v1
 Event Posts Series Rule Where it stands
@@ -12231,6 +12887,8 @@ HR marks it
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -12258,6 +12916,7 @@ Skip to the page
 Statement line matched
 The General manager signs off
 Trial balance
+VAT return
 Waits for HR to mark the salary file as paid
 Waits for a leaver's settlement to be signed off
 Waits for an expense claim to be signed off
@@ -12316,12 +12975,15 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 August 2026
+Bank feeds
 Chart of accounts
 Closed
 Closed for good
+Corporate tax workings
 Cost and budget
 Data room
 December 2026
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -12329,6 +12991,8 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -12353,6 +13017,7 @@ Setup
 Signed in as
 Skip to the page
 Trial balance
+VAT return
 What was decided
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -18260,6 +18925,7 @@ All pages
 Anything paid outside the month's payroll is an Other payment: a bonus, a commission, a reimbursement, or a rectification. It has its own sign-off, its own payment record and its own entries in the books, and it never changes the month's payroll or its totals.
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank channel
 Bank reconciliation
 Bonus
 Bonus runs
@@ -18544,6 +19210,7 @@ A bonus paid off-cycle, outside the monthly run. HR prepares the run and the Gen
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Back to Home
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -18632,6 +19299,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 August 2026
 Back to Home
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -18722,6 +19390,7 @@ Amount
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Back to Home
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -19506,6 +20175,7 @@ All 31 payslips match their contract and grade band.
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Back to Home
+Bank channel
 Bank details for everyone paid
 Bank reconciliation
 Bonus runs
@@ -19596,6 +20266,7 @@ Ask, search or run a command
 Ayesha Siddiqui, Retail and branches
 Back to Home
 Back to the run
+Bank channel
 Bank reconciliation
 Basic salary, AED a month
 Bonus runs
@@ -19706,6 +20377,7 @@ Arjun Menon AE70 9990 0000 0000 0000 016 AED 43,600.00 27 October 2026 Pay
 Ask, search or run a command
 Ayesha Siddiqui AE22 9990 0000 0000 0000 007 AED 4,950.00 27 October 2026 Pay
 Back to Home
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -20071,13 +20743,16 @@ AED 938,680.94
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Copy link
+Corporate tax workings
 Cost and budget
 Data room
 Debits and credits balance, exactly
 Download
 Download PDF
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -20087,6 +20762,8 @@ Home
 How this is worked out: Credits
 How this is worked out: Debits
 Inbox
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -20150,6 +20827,7 @@ Skip to the page
 Taken from pay: Loan instalment Whole company – AED 4,950.00
 Total – AED 938,680.94
 Trial balance
+VAT return
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -20647,6 +21325,7 @@ Al Noor Auto Garage LLC
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank channel
 Bank reconciliation
 Bills
 Bonus runs
@@ -20770,6 +21449,7 @@ All bills
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank channel
 Bank reconciliation
 Bills
 Bonus runs
@@ -20897,6 +21577,7 @@ Account statement confirms
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank channel
 Bank reconciliation
 Bills
 Bonus runs
@@ -21004,6 +21685,7 @@ All pages
 Amount taken out
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank channel
 Bank reconciliation
 Bills
 Bonus runs
@@ -21111,6 +21793,7 @@ AED 933,730.94
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Back to Home
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -29257,6 +29940,7 @@ cases@gulfgate-docs.example
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Back to Home
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch pay
@@ -29993,6 +30677,7 @@ Why they fit
 4
 7
 A period's posted journals as a file for the client's own records and auditors.
+Accounting profit to taxable income and tax, to date.
 All pages
 All reports
 Analysis and trail
@@ -30005,19 +30690,23 @@ Ask for a report
 Ask for reports
 Ask, search or run a command
 Audit trail
+Bank feeds
 Bank reconciliation statement
 Board report
 Branch reports
 Chart of accounts
+Corporate tax workings
 Cost and budget
 Cost by department
 Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
+E-invoicing readiness
 Emiratisation optimiser
 Employer cost
 Error-remedy record
 Every account with its debits and credits, which balance.
+Every invoice with something to fix, and what to fix.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive dashboard
 Fictional demo data. Rules as we read them.
@@ -30041,10 +30730,13 @@ How long do IT requests take, and is the stock enough?
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
 How much gratuity is the company carrying, by department?
+How the invoice data stands, and the e-invoicing dates with their sources.
 IT dashboard
 IT requests report
 Inbox
 Inspection pack
+Invoice checks
+Invoice export
 Is access, the connections and the audit chain in order?
 Journal export
 Journals
@@ -30087,7 +30779,10 @@ Sign-off report
 Signed in as
 Skip to the page
 The accounts the books use, payroll accounts marked.
+The checked invoices as a generic JSON or XML file with a checksum.
+The quarter's VAT return, box by box, prepared for filing.
 Trial balance
+VAT return
 Variance
 What are the period's figures for the board?
 What did each pay element come to, against last month?
@@ -30105,6 +30800,7 @@ What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
+Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 Which department costs the most?
 Which documents can an investor or the board open, until when, and who has opened them?
 Which event posts to which accounts.
@@ -30147,6 +30843,7 @@ Workforce ESG report
 [aria-label] العربية - Switch to Arabic (right to left)
 [placeholder] For example: variance for September
 [title] A period's posted journals as a file for the client's own records and auditors.
+[title] Accounting profit to taxable income and tax, to date.
 [title] All pages
 [title] All pages in Operations
 [title] All pages in Pay
@@ -30157,6 +30854,7 @@ Workforce ESG report
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
+[title] Every invoice with something to fix, and what to fix.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
 [title] Group payroll, headcount, leave or overtime your own way.
@@ -30171,6 +30869,7 @@ Workforce ESG report
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
+[title] How the invoice data stands, and the e-invoicing dates with their sources.
 [title] Is access, the connections and the audit chain in order?
 [title] Messages
 [title] Notifications, 14 unread
@@ -30179,6 +30878,8 @@ Workforce ESG report
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] The checked invoices as a generic JSON or XML file with a checksum.
+[title] The quarter's VAT return, box by box, prepared for filing.
 [title] What are the period's figures for the board?
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
@@ -30195,6 +30896,7 @@ Workforce ESG report
 [title] Where do approvals wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
+[title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 [title] Which department costs the most?
 [title] Which documents can an investor or the board open, until when, and who has opened them?
 [title] Which event posts to which accounts.
@@ -30720,17 +31422,20 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it. James Whitfield has left; the gratuity is in the final settlement and not in this total. Figures with a dotted line open how they are worked out.
 As of 27 Oct 2026
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Company's accrued liability estimate
 Compliance
 Copy link
 Corporate banking
+Corporate tax workings
 Cost and budget
 Credit and risk
 Data room
 Department People counted Not counted Provision
 Download
 Download PDF
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office
 Fictional demo data. Rules as we read them.
@@ -30744,6 +31449,8 @@ How this is worked out: Gratuity liability
 Human resources
 Inbox
 Information technology
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -30765,6 +31472,7 @@ Signed in as
 Skip to the page
 Total
 Trial balance
+VAT return
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -31804,12 +32512,14 @@ All departments
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Bank feeds
 Chart of accounts
 Compliance
 Compliance AED 624,600.00 AED 520,500.00 AED 526,500.00 AED 6,000.00 over AED 633,600.00 (estimate) AED 9,000.00 over
 Copy link
 Corporate banking
 Corporate banking AED 2,686,200.00 AED 2,238,500.00 AED 2,218,358.07 AED 20,141.93 under AED 2,582,258.07 (estimate) AED 103,941.93 under
+Corporate tax workings
 Cost and budget
 Credit and risk
 Credit and risk AED 1,270,800.00 AED 1,059,000.00 AED 1,059,000.00 On budget AED 1,304,550.00 (estimate) AED 33,750.00 over
@@ -31817,6 +32527,7 @@ Data room
 Department Budget, year Budget to October Actual to October Over or under Year end Year end against budget
 Download
 Download PDF
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office
 Executive office AED 1,342,800.00 AED 1,119,000.00 AED 1,119,000.00 On budget AED 1,342,800.00 (estimate) On budget
@@ -31832,6 +32543,8 @@ Human resources AED 867,000.00 AED 722,500.00 AED 722,500.00 On budget AED 867,0
 Inbox
 Information technology
 Information technology AED 933,600.00 AED 778,000.00 AED 778,792.97 AED 792.97 over AED 934,392.97 (estimate) AED 792.97 over
+Invoice checks
+Invoice export
 Journal export
 Journals
 KN
@@ -31855,6 +32568,7 @@ Signed in as
 Skip to the page
 The 2026 budget is the January payroll, kept for twelve months: what the year's starting staff cost in the payroll. Growth seats opened during the year are not in it, so they show as over budget. January to October are the payroll's own runs, worked out again from today's pay and joining dates. November and December are estimates. They work the payroll out again for everyone employed in the month: the leaver is out, the October hire has a full month, accepted offers start on their joining dates, and October's back pay, overtime and unpaid leave do not repeat. No overtime or unpaid leave is assumed, and the 2027 increases start on 1 Jan 2027, after both months.
 Trial balance
+VAT return
 Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 under AED 11,379,979.79 (estimate) AED 42,820.21 under
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -31913,13 +32627,16 @@ Apr 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Aug 2026 Actual, paid AED 951,900.00 AED 953,441.67 AED 1,541.67 over –
+Bank feeds
 Chart of accounts
 Copy link
+Corporate tax workings
 Cost and budget
 Data room
 Dec 2026 Estimate AED 951,900.00 AED 940,900.00 AED 11,000.00 under Accepted offers start +AED 11,250.00 (Faisal Chaudhry from 16 Nov 2026)
 Download
 Download PDF
+E-invoicing readiness
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Feb 2026 Actual, paid AED 951,900.00 AED 951,192.86 AED 707.14 under –
 Fictional demo data. Rules as we read them.
@@ -31928,6 +32645,8 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice checks
+Invoice export
 Jan 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Journal export
 Journals
@@ -31958,6 +32677,7 @@ Setup
 Signed in as
 Skip to the page
 Trial balance
+VAT return
 Year end, estimate (AED 42,820.21 under against the plan)
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -32008,6 +32728,7 @@ Year end, estimate (AED 42,820.21 under against the plan)
 4
 7
 A period's posted journals as a file for the client's own records and auditors.
+Accounting profit to taxable income and tax, to date.
 All pages
 All reports
 Analysis and trail
@@ -32020,20 +32741,24 @@ Ask for a report
 Ask for reports
 Ask, search or run a command
 Audit trail
+Bank feeds
 Bank reconciliation statement
 Board report
 Branch reports
 Chart of accounts
+Corporate tax workings
 Cost and budget
 Cost by department
 Data room
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
+E-invoicing readiness
 Each report comes straight from this month's data. Download it as a spreadsheet or print it.
 Emiratisation optimiser
 Employer cost
 Error-remedy record
 Every account with its debits and credits, which balance.
+Every invoice with something to fix, and what to fix.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive dashboard
 Fictional demo data. Rules as we read them.
@@ -32057,10 +32782,13 @@ How long do IT requests take, and is the stock enough?
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
 How much gratuity is the company carrying, by department?
+How the invoice data stands, and the e-invoicing dates with their sources.
 IT dashboard
 IT requests report
 Inbox
 Inspection pack
+Invoice checks
+Invoice export
 Is access, the connections and the audit chain in order?
 Journal export
 Journals
@@ -32102,7 +32830,10 @@ Sign-off report
 Signed in as
 Skip to the page
 The accounts the books use, payroll accounts marked.
+The checked invoices as a generic JSON or XML file with a checksum.
+The quarter's VAT return, box by box, prepared for filing.
 Trial balance
+VAT return
 Variance
 What are the period's figures for the board?
 What did each pay element come to, against last month?
@@ -32120,6 +32851,7 @@ What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
+Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 Which department costs the most?
 Which documents can an investor or the board open, until when, and who has opened them?
 Which event posts to which accounts.
@@ -32162,6 +32894,7 @@ Workforce ESG report
 [aria-label] العربية - Switch to Arabic (right to left)
 [placeholder] For example: variance for September
 [title] A period's posted journals as a file for the client's own records and auditors.
+[title] Accounting profit to taxable income and tax, to date.
 [title] All pages
 [title] All pages in Operations
 [title] All pages in Pay
@@ -32172,6 +32905,7 @@ Workforce ESG report
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
+[title] Every invoice with something to fix, and what to fix.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
 [title] Group payroll, headcount, leave or overtime your own way.
@@ -32186,6 +32920,7 @@ Workforce ESG report
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
+[title] How the invoice data stands, and the e-invoicing dates with their sources.
 [title] Is access, the connections and the audit chain in order?
 [title] Messages
 [title] Notifications, 14 unread
@@ -32194,6 +32929,8 @@ Workforce ESG report
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] The checked invoices as a generic JSON or XML file with a checksum.
+[title] The quarter's VAT return, box by box, prepared for filing.
 [title] What are the period's figures for the board?
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
@@ -32210,6 +32947,7 @@ Workforce ESG report
 [title] Where do approvals wait, by department and kind?
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
+[title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
 [title] Which department costs the most?
 [title] Which documents can an investor or the board open, until when, and who has opened them?
 [title] Which event posts to which accounts.
@@ -38488,6 +39226,7 @@ Ask, search or run a command
 BR-100 23
 BR-210 4
 BR-220 4
+Bank channel
 Bank reconciliation
 Bonus runs
 Branch Own people Lent out Lent in Labour cost
@@ -38764,6 +39503,345 @@ Variance
 −
 −AED 19,325.52
 −AED 6,130.64
+⌘K
+## #/taxreturns/vat
+, General manager
+0.00
+1 July 2026 to 30 September 2026
+1,140,200.00
+1,800.00
+1,830,000.00
+14
+14 September 2026, standard-rated
+160.00
+2
+217,710.00
+22 September 2026, standard-rated
+28 October 2026
+3,200.00
+31
+360,000.00
+4
+4,354,200.00
+5,000.00
+57,010.00
+7
+90.00
+A preparer sends it, a second person reviews it, the General manager gives the final sign-off. The preparer never reviews or signs off their own.
+AED
+AED 0.00
+AED 1,140,200.00
+AED 1,800.00
+AED 1,830,000.00
+AED 160.00
+AED 217,710.00
+AED 3,200.00
+AED 360,000.00
+AED 4,354,200.00
+AED 5,000.00
+AED 57,010.00
+AED 90.00
+Adjustments to Boxes 1, 3, 9 and 10 are not entered in this demo (zero).
+Al Noor Auto Garage LLC, AN-77102
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank feeds
+Being prepared Not complete yet
+Box 1, standard-rated supplies, Abu Dhabi
+Box 1, standard-rated supplies, Dubai
+Box 10, reverse charge supplies (inputs)
+Box 11, totals (inputs)
+Box 12, total value of due tax for the period
+Box 13, total value of recoverable tax
+Box 14, payable tax
+Box 15, refund request Not applicable
+Box 2 is not entered from the authority's portal yet
+Box 2, tax refunds to tourists
+Box 3, reverse charge supplies received
+Box 4, zero-rated supplies
+Box 5, exempt supplies
+Box 6 is not entered from the authority's portal yet
+Box 6, goods imported into the UAE
+Box 7 is not entered from the authority's portal yet
+Box 7, adjustments to goods imported
+Box 8, totals (outputs)
+Box 9, standard-rated expenses
+Box Amount VAT Adjustment Status
+Boxes 2, 6 and 7 come from the authority's portal. They are never worked out here: a person copies them in, or records that there is nothing this period.
+Boxes entered from the authority's portal
+Chart of accounts
+Corporate tax
+Corporate tax workings
+Cost and budget
+Data room
+Decide the input tax claimed (Box 9): Gulf Peak Technology Trading LLC, GP-2026-0388; Al Noor Auto Garage LLC, AN-77102
+Download the prepared return (PDF)
+E-invoicing readiness
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Gratuity liability
+Gulf Peak Technology Trading LLC, GP-2026-0388
+Hide amounts
+Home
+How this is worked out: Box 1, standard-rated supplies, Abu Dhabi
+How this is worked out: Box 1, standard-rated supplies, Dubai
+How this is worked out: Box 10, reverse charge supplies (inputs)
+How this is worked out: Box 11, totals (inputs)
+How this is worked out: Box 12, total value of due tax for the period
+How this is worked out: Box 13, total value of recoverable tax
+How this is worked out: Box 14, payable tax
+How this is worked out: Box 15, refund request
+How this is worked out: Box 2, tax refunds to tourists
+How this is worked out: Box 3, reverse charge supplies received
+How this is worked out: Box 4, zero-rated supplies
+How this is worked out: Box 5, exempt supplies
+How this is worked out: Box 6, goods imported into the UAE
+How this is worked out: Box 7, adjustments to goods imported
+How this is worked out: Box 8, totals (outputs)
+How this is worked out: Box 9, standard-rated expenses
+How this is worked out: Return and payment due
+In the layout of the authority's 2021 returns guide, as the rule pack holds it. Open any figure to see its working, its rule source and its status.
+Inbox
+Input tax on purchases
+Input tax on staff expense claims is not brought into this return.
+Invoice checks
+Invoice export
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Not complete yet
+Not computed here
+Not decided yet
+Not entered yet
+Operations
+Pay
+Payable tax (Box 14)
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Prepared for filing. Nothing here is sent to the authority; a named person types the figures into its portal.
+Public holidays are not applied to the due date.
+Reports
+Return and payment due
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Tax period
+Tax refunds to tourists and imported goods: they come from the authority's portal and are entered, not computed.
+The box layout is read from the authority's 2021 returns guide, which may be outdated. Check the portal's form before typing the figures in.
+The return's Additional Reporting Requirements section.
+The return, box by box
+The supplier bills booked in the period. Whether each one's input tax is claimed is a person's decision; the product never decides it.
+To settle before it can be prepared (4)
+Trial balance
+VAT
+VAT return
+VAT return, 1 July 2026 to 30 September 2026
+Waiting for the General manager
+Waiting for the Preparer; your seat does not take this step.
+Waiting for the preparer
+Waiting for the reviewer
+Waits for the problems above
+Warnings
+Where it is
+Worked out
+Workings for the VAT return of the last period that has ended. Prepared for filing: nothing here is sent to the authority. Once signed off, a named person types the figures into the authority's portal.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Sign-off
+[aria-label] Tax returns
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/taxreturns/ct
+, General manager
+1 July 2026 to 30 June 2027
+10,287,200.00
+14
+2
+30 March 2028
+31
+375,000.00
+4
+7
+892,098.00
+9,912,200.00
+A preparer sends it, a second person reviews it, the General manager gives the final sign-off. The preparer never reviews or signs off their own.
+AED
+AED 10,287,200.00
+AED 375,000.00
+AED 892,098.00
+AED 9,912,200.00
+Accounting profit to date
+Adjustments
+All pages
+An election, with two answers it needs. The relief's last period is not sourced in the rule pack, so where every condition is met it is shown as not assessed.
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank feeds
+Being prepared
+Chart of accounts
+Corporate tax
+Corporate tax to date
+Corporate tax workings
+Corporate tax workings, 1 July 2026 to 30 June 2027
+Cost and budget
+Data room
+Download the prepared return (PDF)
+E-invoicing readiness
+Elect small business relief
+Election
+Entered by a person
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fee income, sales register (net of VAT)
+Fold the rail
+From accounting profit to tax
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Accounting profit to date
+How this is worked out: Corporate tax to date
+How this is worked out: Fee income, sales register (net of VAT)
+How this is worked out: Main band portion
+How this is worked out: Return and payment due
+How this is worked out: Small business relief
+How this is worked out: Tax before relief
+How this is worked out: Taxable income
+How this is worked out: Zero band portion
+Inbox
+Invoice checks
+Invoice export
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Late filing and late payment penalties.
+Line Amount Status
+Main band portion
+Months after today: the year is open and nothing is estimated.
+MubinFlow demo: fictional data
+No adjustment is entered.
+Not computed here
+Not elected
+Only what this product's ledger holds: the rest of the client's own books is not read.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Prepared for filing. Nothing here is sent to the authority; a named person types the figures into its portal.
+Qualifying free zone person rates.
+Reports
+Return and payment due
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Small business relief
+Tax before relief
+Tax group consolidation.
+Tax loss relief and losses carried forward.
+Tax period
+Taxable income
+The October pay run is not signed off yet, so its cost is not in the ledger.
+The tax period is open: these are the figures to 27 October 2026, not the year's.
+Total
+Trial balance
+VAT return
+Waiting for the General manager
+Waiting for the Preparer; your seat does not take this step.
+Waiting for the preparer
+Waiting for the reviewer
+Warnings
+What is added back to, or deducted from, accounting profit to reach taxable income. Each is a person's entry with a label.
+Where it is
+Worked out
+Workings for the corporate tax return of the open tax period, with the books as they stand on 27 October 2026. The year is still open: no later month is estimated. Prepared for filing only.
+Zero band portion
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Sign-off
+[aria-label] Tax returns
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
 ⌘K
 ## #/time-off/more/comp-off
 , General manager
