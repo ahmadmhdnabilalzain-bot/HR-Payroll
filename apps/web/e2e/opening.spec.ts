@@ -29,7 +29,8 @@ test.describe("laptop", () => {
     const stage = watchStage(page);
     await page.goto("/?film=1");
     await expect(film(page)).toBeVisible();
-    await expect(page.getByRole("button", { name: "Skip" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Skip", exact: true }))
+      .toBeVisible();
     await expect(page).toHaveTitle(home, { timeout: 20000 });
     /* The film itself, from its first frame to its hand-off. */
     const took = await page.evaluate(() =>
@@ -55,7 +56,7 @@ test.describe("laptop", () => {
     await page.getByRole("button", { name: /Sign in as Fatima Al Ketbi/ })
       .click();
     await expect(film(page)).toBeVisible();
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(film(page)).toHaveCount(0);
     await expect(page).toHaveTitle(home);
   });
@@ -63,7 +64,7 @@ test.describe("laptop", () => {
   test("skip-ends-it-at-once", async ({ page }) => {
     await page.goto("/?film=1");
     await expect(film(page)).toBeVisible();
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(film(page)).toHaveCount(0);
     await expect(page).toHaveTitle(home);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -72,7 +73,7 @@ test.describe("laptop", () => {
   test("a-deep-link-skips-it", async ({ page }) => {
     const stage = watchStage(page);
     await page.goto("/#/people");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
     await expect(film(page)).toHaveCount(0);
     expect(stage()).toBe(false);
   });
@@ -86,14 +87,14 @@ test.describe("laptop", () => {
       await expect(film(page)).toHaveCount(0);
       await page.evaluate(() => { location.hash = "#/welcome"; });
       await expect(still(page)).toBeVisible();
-      await expect(page.getByRole("button", { name: "Skip" }))
+      await expect(page.getByRole("button", { name: "Skip", exact: true }))
         .toBeVisible();
       expect(stage()).toBe(false);
     });
 
   test("replay-in-the-palette-for-hr-and-gm-only", async ({ page }) => {
     await page.goto("/?film=1");
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(page).toHaveTitle(home);
     const replay = async (): Promise<number> => {
       await page.keyboard.press("Control+k");
@@ -112,7 +113,7 @@ test.describe("laptop", () => {
     await page.getByRole("combobox").fill("replay");
     await page.keyboard.press("Enter");
     await expect(film(page)).toBeVisible();
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page.getByRole("button", { name: "Skip", exact: true }).click();
     await expect(page).toHaveTitle(home);
     await expect(page).toHaveURL(/#\/home$/);
     await page.getByRole("button", { name: /Signed in as/ }).click();

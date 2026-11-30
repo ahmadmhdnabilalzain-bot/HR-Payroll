@@ -225,6 +225,8 @@ export const payrun: ArOf<typeof en> = {
   nextStep: "خطوتك التالية",
   signNextTitle: "وقّع وأرسل للإصدار",
   signNextText: "يوقّع {name} هذه الدورة. ولا يوقّعها من أعدّها.",
+  signedTitle: "تم التوقيع",
+  signedText: "وقّع {name} هذه الدورة. يمكن إصدار الملف الآن.",
   ackText: "راجعتُ التغييرات والرواتب الموقوفة",
   ackNeed: "ضع علامة في المربع أعلاه للمتابعة.",
   saveLeave: "احفظ واخرج",

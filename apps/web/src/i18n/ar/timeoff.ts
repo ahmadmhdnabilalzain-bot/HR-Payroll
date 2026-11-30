@@ -112,4 +112,8 @@ export const timeoff: ArOf<typeof en> = {
   errService: "{type} متاحة بعد {years} سنوات في الشركة.",
   errProof: "أضف الملف أولًا: {proof}.",
   shortNotice: "أقل من {days} أيام إشعار: قد يحجزها مديرك رغم ذلك.",
+  acceptedClaim: "قُبلت المطالبة.",
+  declinedClaim: "رُفضت المطالبة.",
+  acceptedRequest: "قُبل الطلب.",
+  declinedRequest: "رُفض الطلب.",
 };

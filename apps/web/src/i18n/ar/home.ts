@@ -239,6 +239,7 @@ export const home: ArOf<typeof en> = {
   kpiAsks: "طلبات مفتوحة",
   decTitle: "بانتظار قرار",
   decAll: "كل الأولويات ({count})",
+  decMore: "و{count} أخرى",
   decDecide: "قرّر",
   decOpen: "افتح",
   decNone: "لا شيء بانتظار قرار.",

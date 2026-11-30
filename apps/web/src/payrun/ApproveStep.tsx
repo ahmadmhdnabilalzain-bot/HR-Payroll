@@ -85,10 +85,13 @@ export function ApproveStep(p: { go: Go }) {
       <aside className={g.side} aria-labelledby="step-title">
         <p className={g.eyebrowSide}>{t("payrun.nextStep")}</p>
         <h2 id="step-title" className={g.sideTitle}>
-          {t("payrun.signNextTitle")}
+          {verdict === "approve" ? t("payrun.signedTitle")
+            : t("payrun.signNextTitle")}
         </h2>
         <p className={g.sideText}>
-          {t("payrun.signNextText", { name: checker.name[lang] })}
+          {verdict === "approve"
+            ? t("payrun.signedText", { name: checker.name[lang] })
+            : t("payrun.signNextText", { name: checker.name[lang] })}
         </p>
         <ol className={s.chain} aria-label={t("payrun.chainLabel")}>
           <li className={s.chainItem} data-state="done">

@@ -21,7 +21,7 @@ test("time-hr-decides-overtime-and-undoes", async ({ page }) => {
   await page.getByRole("button", { name: "Accept" }).click();
   await expect(page.getByText(/Signed off by .*27 October/).first())
     .toBeVisible();
-  await expect(page.getByText("The claim signed off.")).toBeVisible();
+  await expect(page.getByText("Claim accepted.")).toBeVisible();
   await page.getByRole("button", { name: "Undo" }).first().click();
   await expect(page.getByRole("button", { name: "Accept" })).toBeVisible();
 });

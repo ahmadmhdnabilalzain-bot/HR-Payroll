@@ -237,6 +237,9 @@ export const payrun = {
   signNextTitle: "Sign off and send for release",
   signNextText: "{name} signs this run off. The person who prepared " +
     "it cannot.",
+  signedTitle: "Signed off",
+  signedText: "{name} signed this run off. The file can be issued " +
+    "next.",
   ackText: "I reviewed the changes and the held payments",
   ackNeed: "Tick the box above to continue.",
   saveLeave: "Save and leave",
