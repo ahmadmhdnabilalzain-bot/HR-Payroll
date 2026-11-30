@@ -8,8 +8,8 @@ import trk from "./data/trk_F05a2i.json";
 
 /* The second look: the same material in the middle rhythm. Shots of 3 to 4 s, transitions of 16 frames, a
  * different transition at every cut, voice without a gap. */
-export const LOOK2_FRAMES = 1085;
-const N = 16;
+export const LOOK2_FRAMES = 1200;
+const N = 18;
 type Fx = "cut" | "focus" | "sweep" | "left" | "right" | "up" | "iris" | "scale" | "push";
 const io = Easing.inOut(Easing.cubic);
 const FX: React.FC<{ type: Fx; children: React.ReactNode }> = ({ type, children }) => {

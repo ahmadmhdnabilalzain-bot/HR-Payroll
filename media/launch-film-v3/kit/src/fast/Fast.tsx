@@ -191,7 +191,7 @@ const DEF: Region = [232, 150, 1000, 625];
 export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, bgFrom = 0, side = 1, later, mark, len }) => {
   const f = useCurrentFrame(), t = f / F30, dir = React.useContext(DirCtx);
   const swap = later && t >= later.at, s2 = swap ? later!.src : src, r = swap && later!.region ? later!.region : region;
-  const ent = p(t, 0.1, 0.6, "io"), k = t / (len / F30);
+  const ent = p(t, 0.1, 0.66, "io"), k = t / (len / F30);
   const pw = 1060, ph = Math.min(700, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
   const cx = side > 0 ? W - 110 - w2 / 2 : 110 + w2 / 2, cy = H / 2 + 6;
   const ry = -side * (lerp(34, 13, ent) - k * 9), blur = 0;
