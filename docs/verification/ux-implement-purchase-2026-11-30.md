@@ -21,6 +21,8 @@ on top of `e5d9e3e9` (shared components). Area file:
 | P12 | partly | Commitments: order, due and late columns do not wrap (`nowrap` on `ReportColumn`, new, optional). The 150 px gap and the single Download control were not touched. |
 | P14 | done | Bills list: "Match result" column (dot + word, danger for does not match) before "Status". |
 | P15 | partly | Purchase overview: the two "posting hook" sentences and "It moves no money" are gone; "Take it back there, not here." gone. Overview tiles use shared `Tiles`/`Tile`. "Where this shows" folded into a "Related" fact on all four documents. Stock "Method" line left on every page (see skipped). |
+| S1, S2 | done (css) | Security review and Second step get the page gutter and top space (CSS only; text unchanged). |
+| S4 | done | Accounting map: rows that are not used yet say "Not used yet" instead of "Not mapped", so the header "All mapped" no longer contradicts them (en, ar). |
 | P17 | partly | Valuation: the 56 px figure and the table come first; the reconciliation is a closed "Agreement with the books" section under the table (new optional `after` slot on `ReportPage`). Seed and column split not done. |
 
 ## Skipped, and why
@@ -38,7 +40,7 @@ on top of `e5d9e3e9` (shared components). Area file:
   controls; converting them is its own change.
 - P4 phone stacked cards, P6 SignStamp, P12 gap and one Download, P13
   form errors, P17 seed and split columns, P18 empty states, P21 seed
-  accounts, P22 purchase settings, S1 to S11 (Setup, IT): not reached.
+  accounts, P22 purchase settings, S3 and S5 to S11 (Setup, IT): not reached.
 - Receipts "Orders waiting for goods" and Bills "Ready to bill" stay as
   action rows: each row has its own button, which a whole-row link would
   cover.
@@ -50,7 +52,7 @@ conversion of the four lists to tables changes their text on purpose
 (column headers, cell lines, no "PO-0002 v1", no "Operations, needed by
 ...", "Waiting for sign-off" etc.). `e2e/golden/*` was not edited. Lines
 that change: `#/purchase/{requisitions,orders,receipts,bills,commitments}`
-and `#/stock/{low,receipts,valuation}` (stale copy, one paragraph, the
+and `#/stock/{low,receipts,valuation}`, `#/setup/erp/gl` (stale copy, one paragraph, the
 agreement section). Regenerate with
 `GOLDEN_WRITE=1 ... playwright test e2e/golden-text.spec.ts`. Headline
 figures are untouched (no figure on these routes is a headline).
@@ -65,4 +67,5 @@ figures are untouched (no figure on these routes is a headline).
 - Updated: `purchase-req-render` (route text), `purchase-po-render`
   (no "v1" on a first version).
 - Run: `tsc --noEmit`, `pnpm lines`, purchase-*, stock-render,
-  stock-reorder unit tests, then the whole `tests/unit` (result below).
+  stock-reorder unit tests, then the whole `tests/unit`: 559 files,
+  6741 passed, 1 skipped. No Playwright run (integrator).
