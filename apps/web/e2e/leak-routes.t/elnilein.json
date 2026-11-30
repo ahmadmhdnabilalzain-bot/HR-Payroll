@@ -3054,7 +3054,8 @@
   "#/people/emp-002/payslip",
   "#/people/emp-003",
   "#/people/emp-003/payslip",
-  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/pro/c1-92d3ku"
  ],
  "service_manager": [
   "#/",
@@ -3171,7 +3172,8 @@
   "#/people/emp-002/payslip",
   "#/people/emp-003",
   "#/people/emp-003/payslip",
-  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/pro/c1-92d3ku"
  ],
  "service_agent": [
   "#/",
