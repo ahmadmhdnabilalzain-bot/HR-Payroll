@@ -9,6 +9,8 @@ import {
 } from "../data";
 import { typedFils } from "../money";
 import { useMemo, useState } from "react";
+import { useLocale } from "../../../i18n/LocaleProvider";
+import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
@@ -32,16 +34,17 @@ export function Travel() {
 function Body() {
   const ip = useIp();
   const day = useDay();
+  const { t } = useLocale();
   const { viewer, log, settings } = ip;
   const own = viewer.role === "employee";
   const rates: PerDiemRate[] = useMemo(() => [...SEED_RATES,
     ...ofKind(log, "rate").map((e) => ({ destination: e.destination,
       perDay: e.perDay, source: e.source, enteredBy: e.by,
       enteredOn: e.on }))], [log]);
-  const trips = BUSINESS_TRIPS.filter((t) => !own ||
-    t.employeeId === viewer.me);
+  const trips = BUSINESS_TRIPS.filter((b) => !own ||
+    b.employeeId === viewer.me);
   const settled = ofKind(log, "travel-settle");
-  const rows = trips.map((t) => settleTrip(t, rates,
+  const rows = trips.map((b) => settleTrip(b, rates,
     settings.perDiemDayCount));
   const act = canAct(viewer) && (viewer.role === "hr" ||
     viewer.role === "gm");
@@ -52,17 +55,17 @@ function Body() {
   const toSettle = rows.filter((r) => !isDone(r.request.id)).length;
   return (
     <section className={s.page} aria-labelledby="ip-tr">
-      <PageHead id="ip-tr" title="Business travel"
+      <PageHead id="ip-tr" title={t("swIntelPay.pageTravel")}
         state={needRate > 0
-          ? { word: `${String(needRate)} need a rate`, tone: "warning" }
-          : toSettle > 0 ? { word: `${String(toSettle)} to settle` }
-            : { word: "All settled", tone: "success" }}
-        lede="Per-diem from the company's own rate table for signed-off trips,
-          the days marked as business travel and an expense draft."
+          ? { word: t("swW2E.trNeedRate", { n: String(needRate) }),
+            tone: "warning" }
+          : toSettle > 0 ? { word: t("swW2E.trToSettle",
+            { n: String(toSettle) }) }
+            : { word: t("swW2E.trAllSettled"), tone: "success" }}
+        lede={t("swIntelPay.travelLede")}
         actions={<DownloadDoc filename="business-travel"
-          doc={() => travelDoc(rows, ip.name)} />} />
-      <Basis>{NOT_MODELLED} The trips are seeded for the demo; in the
-        product they come from signed-off travel requests.</Basis>
+          doc={() => travelDoc(t, rows, ip.name)} />} />
+      <Basis>{NOT_MODELLED} {t("swIntelPay.travelSeeded")}</Basis>
       <ul className={s.cards}>
         {rows.map((r) => {
           const done = settled.find((e) => e.requestId === r.request.id);
@@ -71,33 +74,38 @@ function Body() {
               <div className={s.cardHead}>
                 <h2 className={s.cardTitle}>{r.request.destination}: {
                   ip.name(r.request.employeeId)}</h2>
-                <Chip>{done !== undefined ? "Settled into a draft"
-                  : r.blocked !== null ? "Needs a rate" : "Ready to settle"}
-                </Chip>
+                <Chip>{done !== undefined ? t("swIntelPay.travelSettled")
+                  : r.blocked !== null ? t("swIntelPay.travelNeedsRate")
+                    : t("swIntelPay.travelReady")}</Chip>
               </div>
-              <p className={s.muted}>{r.request.purpose}. {day(
-                r.request.from)} to {day(r.request.to)}, signed off on {day(
-                r.request.approvedOn)} by {ip.name(r.request.approvedBy)}.</p>
-              {r.rate === null ? <Empty compact kicker="Needs a rate"
-                title="No per-diem rate is entered" why={r.blocked ?? ""} />
+              <p className={s.muted}>{t("swIntelPay.travelTripLine", {
+                purpose: r.request.purpose, from: day(r.request.from),
+                to: day(r.request.to), on: day(r.request.approvedOn),
+                by: ip.name(r.request.approvedBy) })}</p>
+              {r.rate === null ? <Empty compact
+                kicker={t("swIntelPay.travelNeedsRate")}
+                title={t("swW2E.trNoRate")} why={r.blocked ?? ""} />
               : (
-                <p>{r.days} day(s) at <Money value={r.rate.perDay}
-                  size="sm" /> a day = <strong><Money value={r.total!}
-                  size="sm" /></strong>. Rate source: {r.rate.source}.</p>)}
-              <p className={s.muted}>Attendance shows "Business travel" on:
+                <p>{r.days} {t("swIntelPay.travelDaysAt")} <Money
+                  value={r.rate.perDay} size="sm" /> {t(
+                  "swIntelPay.travelADayEq")} <strong><Money
+                  value={r.total!} size="sm" /></strong>. {t(
+                  "swIntelPay.travelRateSource", { source: r.rate.source })}
+                </p>)}
+              <p className={s.muted}>{t("swIntelPay.travelAttendance")}
                 {" "}{r.travelDays.map(day).join(", ")}.</p>
               {done !== undefined && r.draft !== null ? (
-                <p className={s.note}>Expense draft: {r.draft.title}, total
-                  {" "}<Money value={r.draft.total} size="sm" />. A draft
-                  only: it goes through the expense chain's own sign-off.
-                </p>) : null}
+                <p className={s.note}>{t("swIntelPay.travelExpenseDraft",
+                  { title: r.draft.title })}
+                  {" "}<Money value={r.draft.total} size="sm" />. {t(
+                  "swIntelPay.travelDraftOnly")}</p>) : null}
               <div className={s.actions}>
                 {done === undefined ? <Btn kind="primary"
-                  label="Settle into an expense draft"
+                  label={t("swIntelPay.travelSettle")}
                   disabled={!act || r.blocked !== null} onClick={() =>
                     ip.step({ kind: "travel-settle", requestId:
                       r.request.id }, "Draft made. Nothing is booked")} />
-                  : act ? <Btn label="Undo" onClick={() =>
+                  : act ? <Btn label={t("swIntelPay.undo")} onClick={() =>
                     ip.undo(done.seq)} /> : null}
               </div>
             </li>);
@@ -110,6 +118,7 @@ function Body() {
 
 function Rates(p: { rates: PerDiemRate[]; act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const day = useDay();
   const [dest, setDest] = useState("");
   const [aed, setAed] = useState("");
@@ -118,9 +127,8 @@ function Rates(p: { rates: PerDiemRate[]; act: boolean }) {
     ? typedFils(aed.trim()) : null;
   const mine = ofKind(ip.log, "rate");
   return (
-    <Section id="ip-tr-rates" title="Per-diem rates"
-      lede="The company's own table. A rate without a source cannot be
-        saved, and the product holds no rates of its own.">
+    <Section id="ip-tr-rates" title={t("swIntelPay.travelRates")}
+      lede={t("swIntelPay.travelRatesLede")}>
       <ul className={s.list}>
         {p.rates.map((r, i) => {
           const logged = mine.find((e) => e.destination === r.destination &&
@@ -128,29 +136,30 @@ function Rates(p: { rates: PerDiemRate[]; act: boolean }) {
             e.source === r.source);
           return (
             <li key={`${r.destination}${String(i)}`} className={s.item}>
-              <span>{r.destination}: <Money value={r.perDay} size="sm" /> a
-                day. Source: {r.source}{r.source === SAMPLE_SOURCE
-                  ? "" : ""}. Entered {day(r.enteredOn)}.</span>
-              {logged !== undefined && p.act ? <Btn label="Undo"
+              <span>{r.destination}: <Money value={r.perDay} size="sm" /> {t(
+                "swIntelPay.travelRateTail", { source: r.source,
+                  date: day(r.enteredOn) })}{r.source === SAMPLE_SOURCE
+                  ? "" : ""}</span>
+              {logged !== undefined && p.act ? <Btn label={t("swIntelPay.undo")}
                 onClick={() => ip.undo(logged.seq)} /> : null}
             </li>);
         })}
       </ul>
       {p.act ? (
         <div className={s.form}>
-          <div className={s.field}><label htmlFor="ip-r-dest">Destination
-          </label>
+          <div className={s.field}><label htmlFor="ip-r-dest">
+            {t("swIntelPay.travelDestination")}</label>
             <input id="ip-r-dest" className={s.input} value={dest}
               onChange={(e) => setDest(e.target.value)} /></div>
-          <div className={s.field}><label htmlFor="ip-r-aed">Rate a day
-            (AED)</label>
+          <div className={s.field}><label htmlFor="ip-r-aed">
+            {t("swIntelPay.travelRateDay")}</label>
             <input id="ip-r-aed" className={s.input} inputMode="decimal"
               value={aed} onChange={(e) => setAed(e.target.value)} /></div>
-          <div className={s.field}><label htmlFor="ip-r-src">Source (the
-            policy and its date)</label>
+          <div className={s.field}><label htmlFor="ip-r-src">
+            {t("swIntelPay.travelSource")}</label>
             <input id="ip-r-src" className={s.input} value={src}
               onChange={(e) => setSrc(e.target.value)} /></div>
-          <Btn kind="primary" label="Save the rate" disabled={
+          <Btn kind="primary" label={t("swIntelPay.travelSaveRate")} disabled={
             dest.trim() === "" || parsed === null || src.trim() === ""}
           onClick={() => {
             if (parsed === null) return;
@@ -163,13 +172,16 @@ function Rates(p: { rates: PerDiemRate[]; act: boolean }) {
   );
 }
 
-function travelDoc(rows: readonly Settlement[],
+function travelDoc(t: T, rows: readonly Settlement[],
   name: (id: string) => string): PdfDoc {
-  return { kind: "report", landscape: true, title: "Business travel",
-    sections: [{ table: { columns: ["Traveller", "Destination", "From",
-      "To", "Days", "Per diem"], rows: rows.map((r) => [
+  return { kind: "report", landscape: true,
+    title: t("swIntelPay.pageTravel"),
+    sections: [{ table: { columns: [t("swIntelPay.travelColTraveller"),
+      t("swIntelPay.travelDestination"), t("swIntelPay.travelColFrom"),
+      t("swIntelPay.travelColTo"), t("swIntelPay.travelColDays"),
+      t("swIntelPay.travelColPerDiem")], rows: rows.map((r) => [
       name(r.request.employeeId), r.request.destination, r.request.from,
-      r.request.to, r.days, r.total === null ? "Needs a rate"
-        : { fils: r.total }]) } },
-    { heading: "Basis", paragraphs: [NOT_MODELLED] }] };
+      r.request.to, r.days, r.total === null
+        ? t("swIntelPay.travelNeedsRate") : { fils: r.total }]) } },
+    { heading: t("swIntelPay.basis"), paragraphs: [NOT_MODELLED] }] };
 }

@@ -5928,6 +5928,14 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dz. Built: Arabic sweep (30 Nov 2026, branch claude/build-arabic-sweep)
+- Every hard-coded English string found by scripts/find-hardcoded-english.mjs
+  is now in the en and ar catalogues (0 hits; a unit test keeps it at zero).
+  English wording is unchanged. Glossary and a native-review pack (9,851
+  texts, 395 risky terms) are in docs/arabic. RTL e2e passes on desktop and
+  phone. Detail: docs/verification/build-arabic-sweep-2026-11-30.md.
+
+
 ### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
 - Built on claude/build-payroll-depth: gratuity accrual and liability
   report, loan self-request, recurring/unit/formula pay elements,
@@ -6108,6 +6116,22 @@ request types to wire into the workflow builder.
 - All of them: modules default OFF in the sample company; they merge
   tonight only if gated by 21:30 Dubai, otherwise they ship in the next
   deploy.
+
+## 24cw. Built: UI long-tail pass, concept D (30 Nov 2026)
+
+- Audit: `scripts/ui-conformance.mjs` walks 342 routed screens against
+  11 rules. Before: 0 of 342 conformed (`ui-conformance-before.md`).
+  After this pass: see `ui-conformance-after.md`.
+- The page head says one state word everywhere (default "Open"); OKR
+  heads say theirs. Hairline borders replace inset shadows and 2 to 3 px
+  side rules in CSS; shadow cards gone from the list, calendar and
+  chart cards. Home and Messages carry a Home crumb.
+- Ratchet: baseline 98 to 93 screens, every entry with a reason. The
+  rest are data lines that begin "No", amounts inside prose, one-word
+  filter chips and lazy pages; each is listed in the baseline.
+- Golden text regenerated for wording only, figures proven unchanged
+  (`golden-regeneration-2026-11-30.md`).
+- Not done: Arabic for the Intel module strings; the 360 and 768 walk.
 
 ### 24dm. Owner ruling: master repo, no packs; clients by duplicate and delete (30 Nov 2026)
 - The tenant, pack and edition idea does NOT apply. This repository is the

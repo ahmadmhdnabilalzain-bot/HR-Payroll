@@ -15,7 +15,7 @@ const W = M.cover;
 /** T23: leave on the November calendar, and the cost of cover. */
 export function Cover() {
   const { data } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t: tr } = useLocale();
   const names = useNames();
   const people = data.people.people().filter((x) => x.status !== "left" &&
     x.status !== "joining");
@@ -29,7 +29,8 @@ export function Cover() {
   const check = data.files.cover.check(extra ?? undefined);
   const events: CalEvent[] = base.map((l) => ({ rowId: l.employeeId,
     start: l.from, end: l.to, tone: l.waiting ? "waiting" : "booked",
-    label: l.waiting ? "Leave, waiting" : "Leave" }));
+    label: l.waiting ? tr("swShifts.tmLeaveWaiting")
+      : tr("swShifts.tmLeave") }));
   if (extra !== null) {
     events.push({ rowId: extra.employeeId, start: extra.from,
       end: extra.to, tone: "waiting", label: W.trying });

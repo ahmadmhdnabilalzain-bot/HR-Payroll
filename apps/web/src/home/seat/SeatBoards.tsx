@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { hrefOf, parseHash } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { canSee } from "../../demo/time-off";
 import { mayOpen } from "../../nav/registry";
 import { grantOf, seatOf, type GrantId } from "../../nav/seats";
@@ -12,6 +13,7 @@ import s from "./seat.module.css";
 /** The audit trail's size and whether its chain checks out. */
 function AuditLine() {
   const { state } = useDemo();
+  const { t } = useLocale();
   const reports = useReportsSource();
   const trail = reports.auditWith(state.auditAdded);
   const chain = state.auditCheck ?? trail.verify(null);
@@ -19,25 +21,26 @@ function AuditLine() {
     rest: ["audit"] });
   return (
     <p className={s.line}>
-      {open ? <a href={hrefOf("reports", "audit")}>Audit trail</a>
-        : "Audit trail"}
-      {`: ${String(trail.rows.length)} entries; ` +
-        (chain.ok ? "the chain checks out"
-          : `chain broken at entry ${String(chain.brokenAt)}`)}
+      {open ? <a href={hrefOf("reports", "audit")}>
+        {t("swMisc.seatAuditTrail")}</a> : t("swMisc.seatAuditTrail")}
+      {`: ${t("swMisc.seatEntries", { count: trail.rows.length })}; ` +
+        (chain.ok ? t("swMisc.seatChainOk")
+          : t("swMisc.seatChainBroken", { entry: String(chain.brokenAt) }))}
     </p>
   );
 }
 
 function Opens(p: { grant: GrantId }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const g = grantOf(p.grant);
   const areas = seatAreas(data, state, p.grant);
   return (
     <section className={s.opens} aria-label={`${g.label.en}: what it opens`}>
-      <h3 className={s.opensHead}>What this seat opens</h3>
+      <h3 className={s.opensHead}>{t("swMisc.seatOpens")}</h3>
       <p className={s.meta}>{g.job}</p>
       {areas.length === 0 ? (
-        <p className={s.meta}>No page of its own in this company yet.</p>
+        <p className={s.meta}>{t("swMisc.seatNoPage")}</p>
       ) : (
         <ul className={s.areas}>
           {areas.map((a) => (

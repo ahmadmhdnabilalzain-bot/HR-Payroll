@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { dayCountVars } from "../../people/words";
 import { ReportPage } from "../../ui/templates";
 import { useReportCrumbs } from "../fmt";
@@ -11,23 +12,24 @@ const days = (d: number): string => d === 0 ? "-" : n(d);
 export function Leave() {
   const src = useReportsSource();
   const crumbs = useReportCrumbs();
+  const { t } = useLocale();
   const rows = src.leave.map((x) => [x.name, x.department,
     n(x.annualLeft), days(x.annualTaken), days(x.sickDays),
     days(x.unpaidDays), days(x.waitingDays)]);
   return (
-    <ReportPage crumbs={crumbs} title="Leave and absence" period="2026 so far"
-      figure={{ label: "Annual leave left across everyone",
-        value: `${n(src.annualLeftTotal)} days`,
+    <ReportPage crumbs={crumbs} title={t("swReports.lvTitle")}
+      period={t("swReports.lvPeriod")}
+      figure={{ label: t("swReports.lvFigure"),
+        value: t("swReports.lvDays", { n: n(src.annualLeftTotal) }),
         explanation: src.explain["leave:annual-left"] }}
-      columns={[{ label: "Person" }, { label: "Department" },
-        { label: "Annual left", end: true },
-        { label: "Annual taken", end: true },
-        { label: "Sick", end: true }, { label: "Unpaid", end: true },
-        { label: "Waiting", end: true }]}
+      columns={[{ label: t("swReports.shPerson") },
+        { label: t("swReports.shDepartment") },
+        { label: t("swReports.lvAnnualLeft"), end: true },
+        { label: t("swReports.lvAnnualTaken"), end: true },
+        { label: t("swReports.lvSick"), end: true },
+        { label: t("swReports.lvUnpaid"), end: true },
+        { label: t("swReports.lvWaiting"), end: true }]}
       rows={rows} csvName="leave-and-absence-2026.csv"
-      note={`${src.leaveOthers} other people have taken no leave this ` +
-        "year and are not listed. Days are working days. Leave booked " +
-        "before October is only what the leave records hold. Sick " +
-        "days are unpaid only inside probation."} />
+      note={t("swReports.lvNote", { others: src.leaveOthers })} />
   );
 }

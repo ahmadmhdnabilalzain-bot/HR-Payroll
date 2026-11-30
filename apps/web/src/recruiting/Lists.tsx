@@ -5,17 +5,20 @@ import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
+import type { MessageKey } from "../i18n/t";
 import { Money } from "../ui/Money";
 import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candViews, intViews, isClosed, nameOf, postOf } from "./log";
-import { offerViews, OFFER_WORD, type OfferState } from "./offers";
+import { offerViews, OFFER_KEY, type OfferState } from "./offers";
 import { reqViews, type ReqView } from "./reqs";
 import { hubHref } from "./nav";
 import { theEmployer } from "../tenant/say";
 
-const IV_WORD = { booked: "Booked", held: "Waiting for scorecards",
-  done: "Done", cancelled: "Cancelled" } as const;
+const IV_WORD = { booked: "swRecruiting.ivWordBooked",
+  held: "swRecruiting.ivWordHeld", done: "swRecruiting.ivWordDone",
+  cancelled: "swRecruiting.ivWordCancelled" } as const satisfies
+  Record<string, MessageKey>;
 
 /** The viewer's own rows of a list as a document (CSV, Excel, PDF). */
 const doc = (title: string, columns: string[], rows: (string | number |
@@ -25,6 +28,7 @@ const doc = (title: string, columns: string[], rows: (string | number |
 /** Open positions, with where each one stands. */
 export function Requisitions() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const me = personFor(data, state.role);
   const rows = reqViews(data, state).filter((r) => state.role !== "manager"
     || r.hiringManagerId === me || r.request.raisedById === me);
@@ -32,38 +36,47 @@ export function Requisitions() {
   const open = (r: ReqView): number => cands.filter((c) =>
     c.requisitionId === r.key && !isClosed(c)).length;
   const pub = (r: ReqView): string => postOf(data, state, r).published
-    ? `Published inside ${theEmployer()}` : "Not published";
+    ? t("swRecruiting.reqPublishedInside", { employer: theEmployer() })
+    : t("swRecruiting.reqNotPublished");
   const em = state.role === "hr" || state.role === "gm";
   return (
-    <FilterList title="Requisitions" rows={rows}
-      lede="Open positions from the hiring requests, with the job post and
-        the pipeline."
-      back={{ label: "Recruiting", href: hubHref() }}
+    <FilterList title={t("swRecruiting.reqListTitle")} rows={rows}
+      lede={t("swRecruiting.reqListLede")}
+      back={{ label: t("swRecruiting.listBack"), href: hubHref() }}
       summary={[]} rowKey={(r) => r.key}
       rowHref={(r) => itemHref("rec-requisition", r.key)}
       searchText={(r) => `${r.title} ${r.departmentText} ${r.key}`}
-      segments={[{ id: "open", label: "Open", match: (r) =>
-        r.status === "open" }, { id: "hold", label: "On hold",
+      segments={[{ id: "open", label: t("swRecruiting.reqSegOpen"),
+        match: (r) => r.status === "open" }, { id: "hold",
+        label: t("swRecruiting.reqSegHold"),
         match: (r) => r.status === "on-hold" }, { id: "filled",
-        label: "Filled", match: (r) => r.status === "filled" },
-      { id: "all", label: "All", match: () => true }]}
+        label: t("swRecruiting.reqSegFilled"),
+        match: (r) => r.status === "filled" },
+      { id: "all", label: t("swRecruiting.listAll"), match: () => true }]}
       columns={[
-        { key: "t", label: "Position", render: (r) => r.title },
-        { key: "d", label: "Department", render: (r) => r.departmentText },
-        { key: "g", label: "Seats", render: (r) =>
-          `${r.headcount}, grade ${r.grade}` },
-        { key: "p", label: "In the pipeline", render: (r) =>
-          `${open(r)} open` },
-        { key: "j", label: "Job post", render: (r) => pub(r) },
-        ...(em ? [{ key: "e", label: "UAE nationals in the pipeline",
+        { key: "t", label: t("swRecruiting.reqColPosition"),
+          render: (r) => r.title },
+        { key: "d", label: t("swRecruiting.reqColDepartment"),
+          render: (r) => r.departmentText },
+        { key: "g", label: t("swRecruiting.reqColSeats"), render: (r) =>
+          t("swRecruiting.reqSeatsGrade", { seats: r.headcount,
+            grade: r.grade }) },
+        { key: "p", label: t("swRecruiting.reqColPipeline"), render: (r) =>
+          t("swRecruiting.reqOpenCount", { n: open(r) }) },
+        { key: "j", label: t("swRecruiting.reqColPost"),
+          render: (r) => pub(r) },
+        ...(em ? [{ key: "e", label: t("swRecruiting.reqColUae"),
           end: true, render: (r: ReqView) => String(cands.filter((c) =>
             c.requisitionId === r.key && !isClosed(c) &&
             c.uaeNational).length) }] : [])]}
-      pdf={(shown) => doc("Requisitions", ["Position", "Department",
-        "Seats", "Grade", "Open candidates", "Job post"], shown.map((r) =>
+      pdf={(shown) => doc(t("swRecruiting.reqListTitle"), [
+        t("swRecruiting.reqColPosition"), t("swRecruiting.reqColDepartment"),
+        t("swRecruiting.reqColSeats"), t("swRecruiting.reqPdfGrade"),
+        t("swRecruiting.reqPdfOpenCands"), t("swRecruiting.reqColPost")],
+      shown.map((r) =>
         [r.title, r.departmentText, r.headcount, r.grade, open(r),
           pub(r)]))}
-      empty="No open position yet. A signed-off hiring request opens one."
+      empty={t("swRecruiting.reqEmpty")}
     />
   );
 }
@@ -74,7 +87,7 @@ const IV_TONE: Record<keyof typeof IV_WORD, StatusTone> = { booked: "ok",
 /** The interviews the viewer may open. */
 export function Interviews() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const cands = candViews(data, state);
   const rows = intViews(data, state).filter((iv) => {
     const c = cands.find((x) => x.id === iv.candidateId);
@@ -83,32 +96,41 @@ export function Interviews() {
   const who = (id: string): string => cands.find((c) => c.id === id)
     ?.name ?? id;
   return (
-    <FilterList title="Interviews" rows={rows}
-      lede="Booked interviews, and the scorecards still due."
-      back={{ label: "Recruiting", href: hubHref() }}
+    <FilterList title={t("swRecruiting.ivListTitle")} rows={rows}
+      lede={t("swRecruiting.ivListLede")}
+      back={{ label: t("swRecruiting.listBack"), href: hubHref() }}
       summary={[]} rowKey={(i) => i.id}
       rowHref={(i) => itemHref("rec-interview", i.id)}
       searchText={(i) => `${who(i.candidateId)} ${i.stageName}`}
-      segments={[{ id: "up", label: "Booked", match: (i) =>
-        i.status === "booked" }, { id: "due", label: "Scorecards due",
-        match: (i) => i.status === "held" }, { id: "done", label: "Done",
-        match: (i) => i.status === "done" }, { id: "all", label: "All",
-        match: () => true }]}
+      segments={[{ id: "up", label: t("swRecruiting.ivSegBooked"),
+        match: (i) => i.status === "booked" }, { id: "due",
+        label: t("swRecruiting.ivSegDue"),
+        match: (i) => i.status === "held" }, { id: "done",
+        label: t("swRecruiting.ivSegDone"),
+        match: (i) => i.status === "done" }, { id: "all",
+        label: t("swRecruiting.listAll"), match: () => true }]}
       columns={[
-        { key: "c", label: "Candidate", render: (i) => who(i.candidateId) },
-        { key: "r", label: "Round", render: (i) => i.stageName },
-        { key: "w", label: "When", render: (i) =>
+        { key: "c", label: t("swRecruiting.listColCandidate"),
+          render: (i) => who(i.candidateId) },
+        { key: "r", label: t("swRecruiting.ivColRound"),
+          render: (i) => i.stageName },
+        { key: "w", label: t("swRecruiting.ivColWhen"), render: (i) =>
           `${formatDate(i.iso, lang)}, ${i.time}` },
-        { key: "p", label: "Panel", render: (i) => i.panelIds.map((p) =>
-          nameOf(data, p)).join(", ") },
-        { key: "s", label: "Status", end: true, render: (i) => (
-          <StatusPill tone={IV_TONE[i.status]}>{IV_WORD[i.status]}
+        { key: "p", label: t("swRecruiting.listColPanel"),
+          render: (i) => i.panelIds.map((p) => nameOf(data, p))
+            .join(", ") },
+        { key: "s", label: t("swRecruiting.listColStatus"), end: true,
+          render: (i) => (
+          <StatusPill tone={IV_TONE[i.status]}>{t(IV_WORD[i.status])}
           </StatusPill>) }]}
-      pdf={(shown) => doc("Interviews", ["Candidate", "Round", "Date",
-        "Time", "Panel", "Status"], shown.map((i) => [who(i.candidateId),
+      pdf={(shown) => doc(t("swRecruiting.ivListTitle"), [
+        t("swRecruiting.listColCandidate"), t("swRecruiting.ivColRound"),
+        t("swRecruiting.ivPdfDate"), t("swRecruiting.ivPdfTime"),
+        t("swRecruiting.listColPanel"), t("swRecruiting.listColStatus")],
+      shown.map((i) => [who(i.candidateId),
         i.stageName, i.iso, i.time, i.panelIds.map((p) => nameOf(data, p))
-          .join(", "), IV_WORD[i.status]]))}
-      empty="No interview yet. Book one from a candidate." />
+          .join(", "), t(IV_WORD[i.status])]))}
+      empty={t("swRecruiting.ivEmpty")} />
   );
 }
 
@@ -119,34 +141,41 @@ const OFFER_TONE: Record<OfferState, StatusTone> = { signing: "warn",
 /** Offers and where each one stands (HR and the General manager). */
 export function Offers() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rows = offerViews(data, state);
   return (
-    <FilterList title="Offers" rows={rows}
-      lede="Offers from the template, with who signs and the answer."
-      back={{ label: "Recruiting", href: hubHref() }}
+    <FilterList title={t("swRecruiting.offListTitle")} rows={rows}
+      lede={t("swRecruiting.offListLede")}
+      back={{ label: t("swRecruiting.listBack"), href: hubHref() }}
       summary={[]} rowKey={(o) => o.id}
       rowHref={(o) => itemHref("rec-offer", o.id)}
       searchText={(o) => `${o.candidateName} ${o.title} ${o.number}`}
-      segments={[{ id: "sign", label: "To sign", match: (o) =>
-        o.state === "signing" || o.state === "ready" },
-      { id: "out", label: "Out", match: (o) => o.state === "sent" },
-      { id: "answered", label: "Answered", match: (o) =>
-        o.state === "accepted" || o.state === "declined" },
-      { id: "all", label: "All", match: () => true }]}
+      segments={[{ id: "sign", label: t("swRecruiting.offSegSign"),
+        match: (o) => o.state === "signing" || o.state === "ready" },
+      { id: "out", label: t("swRecruiting.offSegOut"),
+        match: (o) => o.state === "sent" },
+      { id: "answered", label: t("swRecruiting.offSegAnswered"),
+        match: (o) => o.state === "accepted" || o.state === "declined" },
+      { id: "all", label: t("swRecruiting.listAll"), match: () => true }]}
       columns={[
-        { key: "c", label: "Candidate", render: (o) => o.candidateName },
-        { key: "t", label: "Role", render: (o) => o.title },
-        { key: "n", label: "Letter", render: (o) => o.number },
-        { key: "m", label: "Monthly pay", end: true, render: (o) => (
-          <Money value={o.gross} size="sm" />) },
-        { key: "s", label: "Status", end: true, render: (o) => (
-          <StatusPill tone={OFFER_TONE[o.state]}>{OFFER_WORD[o.state]}
+        { key: "c", label: t("swRecruiting.listColCandidate"),
+          render: (o) => o.candidateName },
+        { key: "t", label: t("swRecruiting.listColRole"),
+          render: (o) => o.title },
+        { key: "n", label: t("swRecruiting.offColLetter"),
+          render: (o) => o.number },
+        { key: "m", label: t("swRecruiting.offColPay"), end: true,
+          render: (o) => (<Money value={o.gross} size="sm" />) },
+        { key: "s", label: t("swRecruiting.listColStatus"), end: true,
+          render: (o) => (
+          <StatusPill tone={OFFER_TONE[o.state]}>{t(OFFER_KEY[o.state])}
           </StatusPill>) }]}
-      pdf={(shown) => doc("Offers", ["Candidate", "Role", "Letter",
-        "Monthly pay", "Status"], shown.map((o) => [o.candidateName,
-        o.title, o.number, { fils: o.gross }, OFFER_WORD[o.state]]))}
-      empty="No offer yet. Prepare one from a candidate in the Interview
-        stage." />
+      pdf={(shown) => doc(t("swRecruiting.offListTitle"), [
+        t("swRecruiting.listColCandidate"), t("swRecruiting.listColRole"),
+        t("swRecruiting.offColLetter"), t("swRecruiting.offColPay"),
+        t("swRecruiting.listColStatus")], shown.map((o) => [o.candidateName,
+        o.title, o.number, { fils: o.gross }, t(OFFER_KEY[o.state])]))}
+      empty={t("swRecruiting.offEmpty")} />
   );
 }
 

@@ -3,6 +3,8 @@ import type { CaptureMode } from "@payroll/time-client/clock";
 import { hhmmOf, type ClockEvent, type PhotoAccess }
   from "../demo/clock-state";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { personFor } from "../demo/time-off";
 import { useWho } from "../time/shared";
 import b from "../ui/button.module.css";
@@ -11,18 +13,21 @@ import { VAULT } from "./ports";
 import { mayOpenPhoto, todayOf } from "./model";
 import s from "./clock.module.css";
 
-const MODES: [CaptureMode, string][] = [["off", "Off"],
-  ["photo", "Photo when attendance is logged"],
-  ["photo+location", "Photo and location when attendance is logged"]];
-const ACCESS: [PhotoAccess, string][] = [["hr", "HR only"],
-  ["hr-gm", "HR and the General manager"],
-  ["hr-manager", "HR and the line manager"]];
-const KIND = { in: "In", out: "Out", "break-start": "Break starts",
-  "break-end": "Break ends" } as const;
+const MODES: [CaptureMode, MessageKey][] = [["off", "swMisc.clockModeOff"],
+  ["photo", "swMisc.clockModePhoto"],
+  ["photo+location", "swMisc.clockModePhotoPlace"]];
+const ACCESS: [PhotoAccess, MessageKey][] = [
+  ["hr", "swMisc.clockAccessHr"], ["hr-gm", "swMisc.clockAccessHrGm"],
+  ["hr-manager", "swMisc.clockAccessHrManager"]];
+const KIND = { in: "swMisc.clockKindIn", out: "swMisc.clockKindOut",
+  "break-start": "swMisc.clockKindBreakStart",
+  "break-end": "swMisc.clockKindBreakEnd" } as const satisfies
+  Record<string, MessageKey>;
 
 /** Settings for the capture: off, photo, or photo and location. */
 function Settings() {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const cur = state.clockSetting;
   const [mode, setMode] = useState<CaptureMode>(cur.mode);
   const [days, setDays] = useState(cur.retentionDays === null ? ""
@@ -31,7 +36,7 @@ function Settings() {
   const [err, setErr] = useState<string | null>(null);
   const save = (): void => {
     if (mode !== "off" && days === "") {
-      setErr("Choose how long photos are kept before turning this on.");
+      setErr(t("swMisc.clockChooseRetention"));
       return;
     }
     setErr(null);
@@ -40,30 +45,32 @@ function Settings() {
   };
   return (
     <section className={s.card} aria-labelledby="clk-set">
-      <h2 id="clk-set" className={s.title}>Attendance capture (tenant setting)
+      <h2 id="clk-set" className={s.title}>{t("swMisc.clockCaptureTitle")}
       </h2>
-      <p className={s.muted}>New companies start with this off. Each
-        person agrees first, and can log attendance without it.</p>
-      <label className={s.field}>Capture
+      <p className={s.muted}>{t("swMisc.clockCaptureNote")}</p>
+      <label className={s.field}>{t("swMisc.clockCapture")}
         <select value={mode} onChange={(e) =>
           setMode(e.target.value as CaptureMode)}>
-          {MODES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          {MODES.map(([v, l]) => (
+            <option key={v} value={v}>{t(l)}</option>))}
         </select></label>
-      <label className={s.field}>Keep photos for
+      <label className={s.field}>{t("swMisc.clockKeepPhotos")}
         <select value={days} onChange={(e) => setDays(e.target.value)}>
-          <option value="">Choose a retention period</option>
+          <option value="">{t("swMisc.clockChooseRetentionOption")}</option>
           {data.clock.retentionChoices.map((d) => (
-            <option key={d} value={d}>{d} days</option>))}
+            <option key={d} value={d}>
+              {t("swMisc.clockDays", { count: d })}</option>))}
         </select></label>
-      <label className={s.field}>Who may open a photo
+      <label className={s.field}>{t("swMisc.clockWhoMayOpen")}
         <select value={access} onChange={(e) =>
           setAccess(e.target.value as PhotoAccess)}>
-          {ACCESS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          {ACCESS.map(([v, l]) => (
+            <option key={v} value={v}>{t(l)}</option>))}
         </select></label>
       {err !== null && <p className={s.note} role="alert">{err}</p>}
       <div className={s.row}>
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={save}>Save setting</button>
+          onClick={save}>{t("swMisc.clockSaveSetting")}</button>
       </div>
     </section>
   );
@@ -77,6 +84,7 @@ function Settings() {
  */
 export function ClockLog() {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const who = useWho();
   const [shown, setShown] = useState<{ url: string; label: string } | null>(
     null);
@@ -93,40 +101,42 @@ export function ClockLog() {
     dispatch({ type: "clock-photo-view", eventId: e.id, by: me, on: date });
     setShown({ url: got.dataUrl, label: got.meta.label });
   };
-  const flag = (e: ClockEvent): string => [e.away ? "Away from site" : "",
-    e.gaps.length > 0 ? "No photo or place" : "",
-    e.queued ? "Waiting to send" : ""].filter((x) => x !== "").join(", ");
+  const flag = (e: ClockEvent): string => [
+    e.away ? t("swMisc.clockFlagAway") : "",
+    e.gaps.length > 0 ? t("swMisc.clockFlagGaps") : "",
+    e.queued ? t("swMisc.clockWaitingToSend") : ""].filter((x) => x !==
+      "").join(", ");
   return (
     <div className={s.page}>
-      <PageHead title="Attendance log"
-        lede="Today's clock events. Photos are records a person reviews; they
-          prove nothing about who someone is." />
+      <PageHead title={t("swMisc.clockLogTitle")}
+        lede={t("swMisc.clockLogLede")} />
       {hr && <Settings />}
       <section className={s.stack} aria-labelledby="clk-rows">
-        <h2 id="clk-rows" className={s.title}>Today</h2>
+        <h2 id="clk-rows" className={s.title}>{t("swMisc.clockToday")}</h2>
         {rows.length === 0 ? <p className={s.muted}>
-          No clock events yet today.</p> : (
+          {t("swMisc.clockNoEvents")}</p> : (
           <ul className={s.events}>
             {rows.map((e) => (
               <li key={e.id}>
-                <span>{who.name(e.employeeId)}: {KIND[e.kind]}{" "}
+                <span>{who.name(e.employeeId)}: {t(KIND[e.kind])}{" "}
                   {hhmmOf(e.minute)}{e.placeName !== null
                     ? `, at ${e.placeName}` : ""}
                 {hr && flag(e) !== "" ? ` (${flag(e)})` : ""}</span>
                 {may && e.photoRef !== null && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
-                    onClick={() => void open(e)}>Open photo</button>)}
+                    onClick={() => void open(e)}>
+                    {t("swMisc.clockOpenPhoto")}</button>)}
               </li>))}
           </ul>)}
-        {!may && <p className={s.muted}>Photos are opened by HR only.</p>}
+        {!may && <p className={s.muted}>{t("swMisc.clockPhotosHrOnly")}</p>}
       </section>
-      <Sheet open={shown !== null} title="Attendance photo"
+      <Sheet open={shown !== null} title={t("swMisc.clockPhotoTitle")}
         onClose={() => setShown(null)}>
         {shown !== null && (
           <div className={s.stack}>
             <img className={s.shot} src={shown.url} alt={shown.label} />
-            <p className={s.muted}>{shown.label}. This opening was logged.
-            </p>
+            <p className={s.muted}>{t("swMisc.clockOpeningLogged",
+              { label: shown.label })}</p>
           </div>)}
       </Sheet>
     </div>

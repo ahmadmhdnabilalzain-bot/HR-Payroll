@@ -1,4 +1,5 @@
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { Money } from "../ui/Money";
 import { VarList, VarRow } from "../pay/variable/rows";
@@ -15,33 +16,35 @@ import { AGENT_NOT_MODELLED, statementOf, windowDays } from "./source";
  */
 export function StatementFix(p: { f: { id: string } }) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const { month, actions } = useMonth();
   const days = windowDays(state);
   const st = statementOf(days, p.f.id);
   if (st === null) return null;
   return (
     <div className={s.stack ?? ""}>
-      <VarList label="Statement">
+      <VarList label={t("swMisc.comStatement")}>
         {st.lines.map((l) => (
           <VarRow key={l.line} title={l.label}
-            note={`${Number(l.rateBps) / 100}% of the premium collected`}
+            note={t("swMisc.comRateNote",
+              { rate: Number(l.rateBps) / 100 })}
             end={<Money value={l.commission} size="sm" />} />
         ))}
-        <VarRow title="Commission"
-          note="Before any commission given back"
+        <VarRow title={t("swMisc.comColCommission")}
+          note={t("swMisc.comBeforeGivenBack")}
           end={<Money value={st.commission} size="sm" />} />
-        <VarRow title="Given back on cancelled policies"
-          note={st.clawbacks.length === 0 ? "No policy was cancelled"
-            : `${st.clawbacks.length} cancelled; netted against commission`}
-          end={st.clawback === 0n ? "None"
+        <VarRow title={t("swMisc.comGivenBackOn")}
+          note={st.clawbacks.length === 0 ? t("swMisc.comNoneCancelledShort")
+            : t("swMisc.comNettedNote", { count: st.clawbacks.length })}
+          end={st.clawback === 0n ? t("swMisc.comNone")
             : <Money value={st.clawback} size="sm" />} />
-        <VarRow title="Balance carried in"
-          note="From the earlier statements"
-          end={st.carriedIn === 0n ? "None"
+        <VarRow title={t("swMisc.comBalanceIn")}
+          note={t("swMisc.comFromEarlier")}
+          end={st.carriedIn === 0n ? t("swMisc.comNone")
             : <Money value={st.carriedIn} size="sm" />} />
-        <VarRow title="Recorded as owed"
-          note={st.carriedOut > 0n ? "The balance is carried to the " +
-            "next statement" : AGENT_NOT_MODELLED}
+        <VarRow title={t("swMisc.comColOwed")}
+          note={st.carriedOut > 0n ? t("swMisc.comCarriedNext")
+            : AGENT_NOT_MODELLED}
           end={<Money value={st.payable} size="sm" />} />
       </VarList>
       {!state.readOnly && (

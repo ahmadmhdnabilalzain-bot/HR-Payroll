@@ -6,6 +6,7 @@ import { loadPayFx, payfxIfLoaded } from "../../payfx/load";
 import { useDemo } from "../../demo/state";
 import { deptHrefByName } from "../dash/itemSeam";
 import { useExtras } from "../../demo/data/payroll-extras-load";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { useCellMoney as useMoney } from "../../pay/gate/cell-money";
@@ -17,6 +18,7 @@ import { useCellMoney as useMoney } from "../../pay/gate/cell-money";
  */
 export function Journal() {
   const x = useExtras();
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const { m } = useMoney();
   const fx = payfxIfLoaded();
@@ -31,19 +33,21 @@ export function Journal() {
   const rows = [...j.lines.map((l) => [l.account, l.department,
     l.side === "debit" ? m(l.amount) : "", l.side === "credit"
       ? m(l.amount) : ""]),
-  ["Total", "", m(j.debits), m(j.credits)]];
+  [t("swReports.jnTotal"), "", m(j.debits), m(j.credits)]];
   return (
     <>
-    <ReportPage title="Payroll journal"
-      period={`${j.period}, a view for the finance team`}
-      figure={{ label: j.balanced ? "Debits and credits balance, " +
-        "exactly" : "Debits and credits do not balance",
+    <ReportPage title={t("swReports.jnTitle")}
+      period={t("swReports.jnPeriod", { period: j.period })}
+      figure={{ label: j.balanced ? t("swReports.jnBalanced")
+        : t("swReports.jnUnbalanced"),
       value: <Money value={j.debits} size="lg" tween={false} />,
       explanation: why.debits }}
       explain={(r, c) => r !== last ? undefined : c === 2 ? why.debits
         : c === 3 ? why.credits : undefined}
-      columns={[{ label: "Line" }, { label: "Department" },
-        { label: "Debit", end: true }, { label: "Credit", end: true }]}
+      columns={[{ label: t("swReports.jnColLine") },
+        { label: t("swReports.jnColDept") },
+        { label: t("swReports.jnColDebit"), end: true },
+        { label: t("swReports.jnColCredit"), end: true }]}
       rows={rows} csvName="payroll-journal-view-2026-10.csv"
       rowHref={(r) => {
         // A line opens its department's people; a line for the whole

@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useDemo } from "../../demo/state";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
@@ -20,6 +21,7 @@ import { countWords, IDEA, progressOf, type Progress } from "./model";
  * English only: a translation needs a native review before it is used.
  */
 export function Safety(p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const { state } = useDemo();
   const all = progressOf(c, state);
@@ -29,35 +31,32 @@ export function Safety(p: { rest: string[] }) {
   const counts = isOffice(c.viewer) || c.viewer.role === "manager";
   const mineDone = all.filter((x) => x.mine !== null).length;
   return (
-    <Page id="safety" title="Short safety trainings"
-      state={mineDone >= all.length ? { word: "All confirmed",
-        tone: "success" } : { word: `${String(all.length - mineDone)} to read`,
-        tone: "warning" }}
-      lede="Short texts from the company, a minute or two each. Read one
-        and tap to say you have."
-      {...(id === undefined ? {} : { back: { label: "Short trainings",
+    <Page id="safety" title={t("swDesk.safetyTitle")}
+      state={mineDone >= all.length ? { word: t("swW2F.safetyAll"),
+        tone: "success" } : { word: t("swW2F.safetyToRead",
+        { count: String(all.length - mineDone) }), tone: "warning" }}
+      lede={t("swDesk.safetyLede")}
+      {...(id === undefined ? {} : { back: { label: t("swDesk.safetyBack"),
         href: hrefOf("desk", "safety") } })}
       actions={isOffice(c.viewer) ? <DownloadDoc
         filename="safety-confirmations"
         doc={() => confirmationsDoc(all, c.asOf)} /> : undefined}>
-      <Strip items={[["Trainings", all.length],
-        ["You have confirmed", `${String(mineDone)} of ${String(all.length)}`]
+      <Strip items={[[t("swDesk.safetyStatTrainings"), all.length],
+        [t("swDesk.safetyStatMine"), t("swDesk.safetyOf",
+          { n: String(mineDone), total: String(all.length) })]
       ]} />
-      <ul className={s.list} aria-label="Trainings">
+      <ul className={s.list} aria-label={t("swDesk.safetyStatTrainings")}>
         {shown.map((x) => <Card key={x.training.id} x={x}
           counts={counts} whole={id !== undefined} />)}
       </ul>
-      <Basis>The texts are the company's own words, in English only. A
-        confirmation records that you read the text and tapped; it is not
-        a test, a certificate or proof of understanding. HR and the
-        General manager see counts and names; a line manager sees a count
-        only for a team of five or more, and no names.</Basis>
+      <Basis>{t("swDesk.safetyBasis")}</Basis>
     </Page>
   );
 }
 
 function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
   const { x } = p;
+  const { t } = useLocale();
   const c = useDeskLite();
   const act = useDo();
   const it = c.viewer.role === "it";
@@ -68,27 +67,31 @@ function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
     <li className={s.card}>
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{title}</h2>
-        <Pill strong={x.mine !== null}>{x.mine === null ? "Not yet read"
-          : `Confirmed ${formatDate(x.mine.on, "en")}`}</Pill>
+        <Pill strong={x.mine !== null}>{x.mine === null
+          ? t("swDesk.safetyNotRead")
+          : t("swDesk.safetyConfirmedOn",
+            { day: formatDate(x.mine.on, "en") })}</Pill>
       </div>
-      <p className={s.meta}>{String(x.training.minutes)} minutes</p>
-      <ol aria-label="The text">
+      <p className={s.meta}>{t("swDesk.safetyMinutes",
+        { n: String(x.training.minutes) })}</p>
+      <ol aria-label={t("swDesk.safetyText")}>
         {x.training.points.map((t) => <li key={t}>{t}</li>)}
       </ol>
       {x.mine === null && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => act.log({ idea: IDEA, kind: "safety-confirm",
-              ref: x.training.id }, "Confirmed. Thank you.")}>
-            I have read this</button>
+              ref: x.training.id }, t("swDesk.safetyToast"))}>
+            {t("swDesk.safetyReadBtn")}</button>
         </div>)}
       {p.counts && (
-        <p className={s.meta}>Confirmed:{" "}
-          {countWords(x.confirmed, x.total, x.masked)}</p>)}
+        <p className={s.meta}>{t("swDesk.safetyConfirmedLine", { counts:
+          countWords(x.confirmed, x.total, x.masked) })}</p>)}
       {p.whole && x.byDept.length > 0 && (
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <thead><tr><th>Department</th><th>Confirmed</th></tr></thead>
+            <thead><tr><th>{t("swDesk.safetyColDept")}</th>
+              <th>{t("swDesk.safetyColConfirmed")}</th></tr></thead>
             <tbody>
               {x.byDept.map((d) => (
                 <tr key={d.department}><td>{d.department}</td>
@@ -98,12 +101,12 @@ function Card(p: { x: Progress; counts: boolean; whole: boolean }) {
           </table>
         </div>)}
       {p.whole && x.missing.length > 0 && (
-        <p className={s.meta}>Not yet confirmed: {x.missing.join(", ")}.
-          </p>)}
+        <p className={s.meta}>{t("swDesk.safetyMissing",
+          { names: x.missing.join(", ") })}</p>)}
       {!p.whole && !it && (
         <RowLink href={itemHref("desk", deskItemId("safety",
           x.training.id))} className={s.meta}>
-          Open this training<RowChevron /></RowLink>)}
+          {t("swDesk.safetyOpen")}<RowChevron /></RowLink>)}
     </li>
   );
 }

@@ -4,6 +4,8 @@ import type {
   ScheduleRowData,
 } from "../demo/data/time-types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey, T } from "../i18n/t";
 import { dayText, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
 import { PageHead, StatusPill } from "../ui/templates";
@@ -23,7 +25,9 @@ import { ShiftPill } from "./parts";
 import { useDepts } from "./TeamToday";
 import s from "./ops.module.css";
 
-const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const DOW: readonly MessageKey[] = ["swOkrOps.opsDowMon",
+  "swOkrOps.opsDowTue", "swOkrOps.opsDowWed", "swOkrOps.opsDowThu",
+  "swOkrOps.opsDowFri", "swOkrOps.opsDowSat", "swOkrOps.opsDowSun"];
 
 /** Swipe left or right on phones: one day on, or one day back. */
 export function useSwipe(onSwipe: (dir: 1 | -1) => void) {
@@ -49,23 +53,27 @@ function daysOf(rows: ScheduleRowData[], from: string): string[] {
 
 /** A swap's words: "Jose Reyes and Rafiq Hossain swap 29 October". */
 export function swapLine(x: SwapView, name: (id: string) => string,
-  date: string): string {
-  return x.kind === "swap" ? `${name(x.fromId)} and ${name(x.toId)} ` +
-    `swap ${date}` : `${name(x.toId)} covers ${name(x.fromId)}, ${date}`;
+  date: string, t: T): string {
+  return x.kind === "swap" ? t("swOkrOps.opsSwapLineSwap", {
+    from: name(x.fromId), to: name(x.toId), date })
+    : t("swOkrOps.opsSwapLineCover", { from: name(x.fromId),
+      to: name(x.toId), date });
 }
 
-const STATE: Record<SwapView["state"], [string, "warn" | "ok" |
-  "neutral"]> = { waiting: ["Waiting", "warn"],
-  accepted: ["Agreed", "ok"], declined: ["Declined", "neutral"] };
+const STATE: Record<SwapView["state"], [MessageKey, "warn" | "ok" |
+  "neutral"]> = { waiting: ["swOkrOps.opsSwapWaiting", "warn"],
+  accepted: ["swOkrOps.opsSwapAgreed", "ok"],
+  declined: ["swOkrOps.opsSwapDeclined", "neutral"] };
 
 /** Accept or decline a swap (the person's manager, HR or the GM). */
 function SwapList(p: { swaps: SwapView[] }) {
+  const { t: tr } = useLocale();
   const who = useWho();
   const { data, dispatch } = useDemo();
   const toast = useToast();
   const on = data.people.asOf;
   if (p.swaps.length === 0) {
-    return <p className={s.muted}>No swap or cover requests.</p>;
+    return <p className={s.muted}>{tr("swOkrOps.opsSwapNone")}</p>;
   }
   return (
     <ul className={s.list}>
@@ -76,29 +84,31 @@ function SwapList(p: { swaps: SwapView[] }) {
         return (
           <li key={x.id} className={s.item}>
             <span className={s.itemMain}>
-              <strong>{swapLine(x, who.name, dayText(x.date, who.lang))}
-              </strong>
-              <span className={s.muted}>{x.reason || "No reason given."}
-                {" "}Decides: {who.name(x.deciderId)}.</span>
+              <strong>{swapLine(x, who.name, dayText(x.date, who.lang),
+                tr)}</strong>
+              <span className={s.muted}>
+                {x.reason || tr("swOkrOps.opsSwapNoReason")}{" "}
+                {tr("swOkrOps.opsSwapDecides",
+                  { name: who.name(x.deciderId) })}</span>
             </span>
             <span className={s.itemEnd}>
-              <StatusPill tone={tone}>{w}</StatusPill>
+              <StatusPill tone={tone}>{tr(w)}</StatusPill>
               {x.state === "waiting" && mine && x.fromId !== who.me && (
                 <>
                   <button type="button" className={`${b.btn} ${b.secondary}`
                     + ` ${s.btn}`} onClick={() => {
                     dispatch({ type: "swap-decide", id: x.id, verdict: {
                       verdict: "accept", by: who.me, on } });
-                    toast.show("Swap agreed. The schedule shows it.", () =>
+                    toast.show(tr("swOkrOps.opsSwapAgreedToast"), () =>
                       dispatch({ type: "swap-undecide", id: x.id }));
-                  }}>Agree</button>
+                  }}>{tr("swOkrOps.opsSwapAgree")}</button>
                   <button type="button" className={`${b.btn} ${b.quiet} ` +
                     s.btn} onClick={() => {
                     dispatch({ type: "swap-decide", id: x.id, verdict: {
                       verdict: "decline", by: who.me, on } });
-                    toast.show("Swap declined.", () =>
+                    toast.show(tr("swOkrOps.opsSwapDeclinedToast"), () =>
                       dispatch({ type: "swap-undecide", id: x.id }));
-                  }}>Decline</button>
+                  }}>{tr("swOkrOps.opsSwapDecline")}</button>
                 </>
               )}
             </span>
@@ -117,6 +127,7 @@ function SwapList(p: { swaps: SwapView[] }) {
  * swipe). HR and the GM see everyone; a manager sees their team.
  */
 export function Schedules() {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { data, state, dispatch } = useDemo();
@@ -153,28 +164,30 @@ export function Schedules() {
       x.toId === id));
   return (
     <div className={tpl.page}>
-      <PageHead title="Schedules"
-        lede={`${rangeText(week.from, week.to, who.lang)}. The working ` +
-          "week is Monday to Friday; leave and public holidays block " +
-          "the day."}
-        badge={published ? <StatusPill tone="ok" pill>Published
-        </StatusPill> : <StatusPill tone="warn" pill>Draft</StatusPill>}
+      <PageHead title={tr("swOkrOps.opsSchedTitle")}
+        lede={tr("swOkrOps.opsSchedLede",
+          { range: rangeText(week.from, week.to, who.lang) })}
+        badge={published ? <StatusPill tone="ok" pill>
+          {tr("swOkrOps.opsPublished")}</StatusPill>
+          : <StatusPill tone="warn" pill>{tr("swOkrOps.opsDraft")}
+          </StatusPill>}
         actions={canPublish ? (
           published ? (
             <button type="button" className={`${b.btn} ${b.quiet} ` +
               s.btn} onClick={() => dispatch({ type: "time-undo",
-              id: week.id })}>Undo publish</button>
+              id: week.id })}>
+              {tr("swOkrOps.opsSchedUndo")}</button>
           ) : (
             <button type="button" className={`${b.btn} ${b.primary} ` +
               s.btn} onClick={() => {
               dispatch({ type: "time-decide", id: week.id,
                 verdict: "accept", by: who.me });
-              toast.show("Week published to the team.", () =>
+              toast.show(tr("swOkrOps.opsSchedPublished"), () =>
                 dispatch({ type: "time-undo", id: week.id }));
-            }}>Publish week</button>
+            }}>{tr("swOkrOps.opsSchedPublish")}</button>
           )) : undefined}
         meta={(
-          <ul className={s.key} aria-label="Key">
+          <ul className={s.key} aria-label={tr("swOkrOps.opsSchedKey")}>
             {t.schedule.key.map((k) => (
               <li key={k.kind}><ShiftPill cell={{ date: "", kind: k.kind,
                 shiftId: null, hours: k.hours, pending: false,
@@ -193,37 +206,38 @@ export function Schedules() {
             s.btn} disabled={wi === 0} onClick={() => {
             setWi(wi - 1);
             setDay(0);
-          }}>Previous week</button>
+          }}>{tr("swOkrOps.opsSchedPrev")}</button>
           <button type="button" className={`${b.btn} ${b.secondary} ` +
             s.btn} disabled={wi === weeks.length - 1} onClick={() => {
             setWi(wi + 1);
             setDay(0);
-          }}>Next week</button>
+          }}>{tr("swOkrOps.opsSchedNext")}</button>
           {wi !== first && (
             <button type="button" className={`${b.btn} ${b.quiet} ` +
               s.btn} onClick={() => {
               setWi(first);
               setDay(todayIdx);
-            }}>This week</button>
+            }}>{tr("swOkrOps.opsSchedThis")}</button>
           )}
         </div>
         {d.picker}
       </div>
       <div className={s.weekView}>
         <div className={s.gridScroll} role="region" tabIndex={0}
-          aria-label="The week's shifts, scrolls sideways">
+          aria-label={tr("swOkrOps.opsSchedGridAria")}>
           <table className={s.grid}>
             <thead>
               <tr>
-                <th scope="col"><span className="visually-hidden">Who
-                </span></th>
+                <th scope="col"><span className="visually-hidden">
+                  {tr("swOkrOps.opsSchedWho")}</span></th>
                 {days.map((x, i) => (
                   <th key={x} scope="col" data-today={x === t.asOf}>
-                    {DOW[i]} {Number(x.slice(8))}
+                    {tr(DOW[i]!)} {Number(x.slice(8))}
                     {x === t.asOf && <span className="visually-hidden">
-                      , today</span>}
+                      {tr("swOkrOps.opsSchedTodayHidden")}</span>}
                     <br /><span className={s.cover}>
-                      {onShift(rows, x)} on shift</span>
+                      {tr("swOkrOps.opsSchedOnShift",
+                        { n: onShift(rows, x) })}</span>
                   </th>
                 ))}
               </tr>
@@ -253,11 +267,12 @@ export function Schedules() {
         </div>
       </div>
       <div className={s.dayView} {...swipe}>
-        <div className={s.days} role="group" aria-label="Day">
+        <div className={s.days} role="group"
+          aria-label={tr("swOkrOps.opsSchedDayAria")}>
           {days.map((x, i) => (
             <button key={x} type="button" aria-pressed={i === day}
               onClick={() => setDay(i)}>
-              {DOW[i]} {Number(x.slice(8))}{x === t.asOf ? " ·" : ""}
+              {tr(DOW[i]!)} {Number(x.slice(8))}{x === t.asOf ? " ·" : ""}
             </button>
           ))}
         </div>
@@ -265,7 +280,8 @@ export function Schedules() {
           today={t.asOf} />
       </div>
       <section className={s.section} aria-labelledby="swaps-title">
-        <h2 id="swaps-title" className={s.h2}>Swap and cover requests</h2>
+        <h2 id="swaps-title" className={s.h2}>
+          {tr("swOkrOps.opsSchedSwaps")}</h2>
         <SwapList swaps={swaps} />
       </section>
     </div>
@@ -275,6 +291,7 @@ export function Schedules() {
 /** One day: who is on which shift (phones). */
 function DayList(p: { date: string; rows: ScheduleRowData[];
   today: string }) {
+  const { t: tr } = useLocale();
   const who = useWho();
   if (p.date === "") return null;
   const items = p.rows.map((r) => ({ id: r.employeeId,
@@ -283,9 +300,9 @@ function DayList(p: { date: string; rows: ScheduleRowData[];
       x.cell !== undefined);
   return (
     <>
-      <p className={s.muted}>{dayText(p.date, who.lang)}
-        {p.date === p.today ? ", today" : ""}.{" "}
-        {onShift(p.rows, p.date)} on shift.</p>
+      <p className={s.muted}>{tr(p.date === p.today
+        ? "swOkrOps.opsSchedDayLineToday" : "swOkrOps.opsSchedDayLine",
+      { day: dayText(p.date, who.lang), n: onShift(p.rows, p.date) })}</p>
       <ul className={s.list}>
         {items.map((x) => (
           <li key={x.id} className={s.dayItem}>

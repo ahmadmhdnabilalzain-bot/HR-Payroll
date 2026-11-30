@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { Money } from "../ui/Money";
 import { reportDoc } from "./docs";
@@ -11,6 +12,7 @@ import s from "./shifts.module.css";
 
 function Block(p: { id: string; title: string; note: string;
   doc: ReactNode; children: ReactNode }) {
+  const { t } = useLocale();
   return (
     <section className={s.section} aria-labelledby={p.id}>
       <div className={s.bar}>
@@ -18,13 +20,15 @@ function Block(p: { id: string; title: string; note: string;
       </div>
       <p className={s.muted}>{p.note}</p>
       <div className={s.scroll} role="region" tabIndex={0}
-        aria-label={`${p.title}, scrolls sideways`}>{p.children}</div>
+        aria-label={t("swShifts.rpScrolls", { title: p.title })}>
+        {p.children}</div>
     </section>
   );
 }
 
 /** Branch reports: cost against budget, overtime, coverage against cost. */
 export function Reports(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const r = reportRows(d, v);
@@ -34,19 +38,20 @@ export function Reports(p: { where: Where; scope: Scope }) {
     tween={false} />;
   return (
     <Frame where={p.where} scope={p.scope} pick="none"
-      title="Branch reports"
-      lede={"Labour cost against budget, overtime by branch, and coverage " +
-        "against cost. Each can be downloaded as PDF, CSV or Excel."}>
-      <Block id="r-budget" title="Labour cost against budget"
-        note={"October, with loans of staff split by days. Budgets are " +
-          "samples set by the company."}
+      title={t("swShifts.rpTitle")}
+      lede={t("swShifts.rpLede")}>
+      <Block id="r-budget" title={t("swShifts.rpBudgetTitle")}
+        note={t("swShifts.rpBudgetNote")}
         doc={<DownloadDoc doc={() => reportDoc(d, v, "budget")}
           filename="labour-cost-against-budget.pdf" />}>
         <table className={s.grid}>
-          <thead><tr><th scope="col">Branch</th><th scope="col"
-            className={s.num}>Budget</th><th scope="col" className={s.num}>
-            Labour cost</th><th scope="col" className={s.num}>Left</th>
-          <th scope="col" className={s.num}>Used</th></tr></thead>
+          <thead><tr><th scope="col">{t("swShifts.rpColBranch")}</th>
+            <th scope="col" className={s.num}>{t("swShifts.rpColBudget")}
+            </th><th scope="col" className={s.num}>{t(
+              "swShifts.rpColCost")}</th><th scope="col"
+            className={s.num}>{t("swShifts.rpColLeft")}</th>
+          <th scope="col" className={s.num}>{t("swShifts.rpColUsed")}</th>
+          </tr></thead>
           <tbody>{r.budget.map((x) => (
             <tr key={x.id}><th scope="row">{x.name}</th>
               <td className={s.num}>{money(x.budget)}</td>
@@ -55,17 +60,18 @@ export function Reports(p: { where: Where; scope: Scope }) {
               <td className={s.num}>{x.used}%</td></tr>))}</tbody>
         </table>
       </Block>
-      <Block id="r-ot" title="Overtime and premiums by branch"
-        note={"Paid in October, and planned in the 8-week roster (the " +
-          "engine prices it from the day sheet and the payslip)."}
+      <Block id="r-ot" title={t("swShifts.rpOtTitle")}
+        note={t("swShifts.rpOtNote")}
         doc={<DownloadDoc doc={() => reportDoc(d, v, "overtime")}
           filename="overtime-by-branch.pdf" />}>
         <table className={s.grid}>
-          <thead><tr><th scope="col">Branch</th><th scope="col"
-            className={s.num}>Paid in October</th><th scope="col"
-            className={s.num}>Planned in the roster</th><th scope="col"
-            className={s.num}>Planned overtime, minutes</th><th scope="col"
-            className={s.num}>Rest-day or holiday days</th></tr></thead>
+          <thead><tr><th scope="col">{t("swShifts.rpColBranch")}</th>
+            <th scope="col" className={s.num}>{t("swShifts.rpColPaid")}
+            </th><th scope="col" className={s.num}>{t(
+              "swShifts.rpColPlanned")}</th><th scope="col"
+            className={s.num}>{t("swShifts.rpColPlanMin")}</th><th
+            scope="col" className={s.num}>{t("swShifts.rpColRestDays")}
+            </th></tr></thead>
           <tbody>{r.overtime.map((x) => (
             <tr key={x.id}><th scope="row">{x.name}</th>
               <td className={s.num}>{money(x.paid)}</td>
@@ -74,17 +80,19 @@ export function Reports(p: { where: Where; scope: Scope }) {
               <td className={s.num}>{x.restDays}</td></tr>))}</tbody>
         </table>
       </Block>
-      <Block id="r-cov" title="Coverage against cost"
-        note={"Rule hours are the hours a coverage rule applies to in the " +
-          "8 weeks. Short hours are rule hours below the minimum."}
+      <Block id="r-cov" title={t("swShifts.rpCovTitle")}
+        note={t("swShifts.rpCovNote")}
         doc={<DownloadDoc doc={() => reportDoc(d, v, "coverage")}
           filename="coverage-against-cost.pdf" />}>
         <table className={s.grid}>
-          <thead><tr><th scope="col">Branch</th><th scope="col"
-            className={s.num}>Rule hours</th><th scope="col" className={
-            s.num}>Short</th><th scope="col" className={s.num}>Over</th>
-          <th scope="col" className={s.num}>Covered</th><th scope="col"
-            className={s.num}>Planned extra pay</th></tr></thead>
+          <thead><tr><th scope="col">{t("swShifts.rpColBranch")}</th>
+            <th scope="col" className={s.num}>{t("swShifts.rpColRule")}
+            </th><th scope="col" className={s.num}>{t(
+              "swShifts.rpColShort")}</th><th scope="col"
+            className={s.num}>{t("swShifts.rpColOver")}</th>
+          <th scope="col" className={s.num}>{t("swShifts.rpColCovered")}
+          </th><th scope="col" className={s.num}>{t(
+            "swShifts.rpColExtra")}</th></tr></thead>
           <tbody>{r.coverage.map((x) => (
             <tr key={x.id}><th scope="row">{x.name}</th>
               <td className={s.num}>{x.hours} h</td>
@@ -94,14 +102,16 @@ export function Reports(p: { where: Where; scope: Scope }) {
               <td className={s.num}>{money(x.extra)}</td></tr>))}</tbody>
         </table>
       </Block>
-      <Block id="r-chg" title="October against September"
-        note="Net pay by branch. The branch changes add up to the company's."
+      <Block id="r-chg" title={t("swShifts.rpChgTitle")}
+        note={t("swShifts.rpChgNote")}
         doc={null}>
         <table className={s.grid}>
-          <thead><tr><th scope="col">Branch</th><th scope="col"
-            className={s.num}>September</th><th scope="col" className={
-            s.num}>October</th><th scope="col" className={s.num}>Change
-          </th></tr></thead>
+          <thead><tr><th scope="col">{t("swShifts.rpColBranch")}</th>
+            <th scope="col" className={s.num}>{t("swShifts.rpColSep")}
+            </th><th scope="col" className={s.num}>{t(
+              "swShifts.rpColOct")}</th><th scope="col"
+            className={s.num}>{t("swShifts.rpColChange")}</th>
+          </tr></thead>
           <tbody>{ch.map((x) => (
             <tr key={x.branchId}><th scope="row">{name(x.branchId)}</th>
               <td className={s.num}>{money(x.netBefore)}</td>

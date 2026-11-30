@@ -6,6 +6,7 @@ import type { CheckNote } from "../../demo/checks-state";
 import { useMakerChecker } from "../../pay/parts";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import { anomalyPdf } from "../../pdf/checks";
@@ -15,8 +16,9 @@ import s from "./checks.module.css";
 
 type Row = AnomalyFinding & { note: CheckNote | null };
 
-const statusOf = (r: Row): string => r.note === null ? "To check"
-  : r.note.mark === "reviewed" ? "Reviewed" : "Marked as expected";
+const statusOf = (r: Row, t: T): string => r.note === null
+  ? t("swReports.acStatusToCheck") : r.note.mark === "reviewed"
+    ? t("swReports.acStatusReviewed") : t("swReports.acStatusExpected");
 
 /** The findings as the state has them, marked or not. */
 export function anomalyRows(d: { checks: { anomalies(b: readonly string[]):
@@ -29,7 +31,7 @@ export function anomalyRows(d: { checks: { anomalies(b: readonly string[]):
 export function AnomaliesScreen() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   const mc = useMakerChecker();
   const report = data.checks.anomalies(Object.keys(state.ibans));
@@ -40,8 +42,9 @@ export function AnomaliesScreen() {
     dispatch({ type: "check-mark", id: r.id, employeeId: r.employeeId,
       note: { mark: kind, by: mc.makerId, role: state.role,
         on: mc.today } });
-    toast.show(kind === "reviewed" ? `Marked ${r.name} as reviewed`
-      : `Marked ${r.name} as expected`, () => dispatch({
+    toast.show(kind === "reviewed"
+      ? t("swReports.acMarkedReviewedToast", { name: r.name })
+      : t("swReports.acMarkedExpectedToast", { name: r.name }), () => dispatch({
       type: "check-unmark", id: r.id, employeeId: r.employeeId }));
   };
   const unmark = (r: Row): void => {
@@ -49,40 +52,44 @@ export function AnomaliesScreen() {
     dispatch({ type: "check-unmark", id: r.id,
       employeeId: r.employeeId });
     if (was !== null) {
-      toast.show(`Took back the mark on ${r.name}`, () => dispatch({
+      toast.show(t("swReports.acUnmarkToast", { name: r.name }), () =>
+        dispatch({
         type: "check-mark", id: r.id, employeeId: r.employeeId,
         note: was }));
     }
   };
   const who = (id: string): string => data.employee(id).name.en;
+  const markedText = (name: string, n: CheckNote): string => t(
+    n.mark === "reviewed" ? "swReports.acMarkReviewed"
+      : "swReports.acMarkExpected",
+    { name, who: who(n.by), date: formatDate(n.on, lang) });
 
   return (
     <>
-      <FilterList title="Anomaly checks"
-        lede={`${report.monthText} against ${report.againstText}. Plain ` +
-          "rules with sample thresholds. Each finding is a question for " +
-          "a person; marking it changes no pay."}
+      <FilterList title={t("swReports.acTitle")}
+        lede={t("swReports.acLede", { month: report.monthText,
+          against: report.againstText })}
         rows={rows} rowKey={(r) => r.id}
         pdf={(shown) => anomalyPdf(report, shown.map((r) => ({
-          finding: r, status: statusOf(r), markedText: r.note === null
-            ? null : `${r.name}: marked ${r.note.mark === "reviewed"
-              ? "reviewed" : "as expected"} by ${who(r.note.by)} on ${
-              formatDate(r.note.on, lang)}.` })))}
+          finding: r, status: statusOf(r, t), markedText: r.note === null
+            ? null : markedText(r.name, r.note) })))}
         searchText={(r) => `${r.name} ${r.departmentText} ${r.ruleLabel} ` +
           r.what}
         rowHref={(r) => hrefOf("people", r.employeeId)}
         segments={[
-          { id: "all", label: "All", match: () => true },
-          { id: "open", label: "To check", match: (r) => r.note === null },
-          { id: "rev", label: "Reviewed", match: (r) =>
-            r.note?.mark === "reviewed" },
-          { id: "exp", label: "Expected", match: (r) =>
+          { id: "all", label: t("swReports.shAll"), match: () => true },
+          { id: "open", label: t("swReports.acStatusToCheck"),
+            match: (r) => r.note === null },
+          { id: "rev", label: t("swReports.acStatusReviewed"),
+            match: (r) => r.note?.mark === "reviewed" },
+          { id: "exp", label: t("swReports.acSegExpected"), match: (r) =>
             r.note?.mark === "expected" },
         ]}
         columns={[
-          { key: "who", label: "Person", render: (r) => r.name },
-          { key: "rule", label: "Check", render: (r) => r.ruleLabel },
-          { key: "what", label: "What we found", render: (r) => (
+          { key: "who", label: t("swReports.shPerson"), render: (r) => r.name },
+          { key: "rule", label: t("swReports.acColCheck"),
+            render: (r) => r.ruleLabel },
+          { key: "what", label: t("swReports.acColFound"), render: (r) => (
             <span className={s.sentence}>
               <span>{r.what}</span>
               {r.figures.length > 0 && (
@@ -95,30 +102,32 @@ export function AnomaliesScreen() {
                 </span>
               )}
             </span>) },
-          { key: "st", label: "Status", render: (r) => (
+          { key: "st", label: t("swReports.shStatus"), render: (r) => (
             <span><span className={s.dot} aria-hidden="true" />
-              {statusOf(r)}</span>) },
+              {statusOf(r, t)}</span>) },
         ]}
         rowActions={(r) => (
           <RowDecision open={r.note === null} mine={mine}
-            waitingFor="HR or the General manager"
-            yes={{ label: "Reviewed", run: () => mark(r, "reviewed") }}
-            no={{ label: "Expected", run: () => mark(r, "expected") }}
+            waitingFor={t("swReports.acWaitingFor")}
+            yes={{ label: t("swReports.acStatusReviewed"),
+              run: () => mark(r, "reviewed") }}
+            no={{ label: t("swReports.acSegExpected"),
+              run: () => mark(r, "expected") }}
             {...(mine ? { undo: () => unmark(r) } : {})} />
         )}
-        empty="Nothing to check. Every rule ran and found nothing." />
+        empty={t("swReports.acEmpty")} />
       <div className={s.wrap}>
         <div className={s.scroll} tabIndex={0} role="region"
-          aria-label="The rules">
+          aria-label={t("swReports.acRules")}>
           <table className={s.table}>
             <caption className={s.basis}>
-              The rules, with their sample thresholds</caption>
+              {t("swReports.acRulesCaption")}</caption>
             <thead>
               <tr>
-                <th scope="col">Check</th>
-                <th scope="col">It asks</th>
-                <th scope="col">Sample threshold</th>
-                <th scope="col" data-end="true">Found</th>
+                <th scope="col">{t("swReports.acColCheck")}</th>
+                <th scope="col">{t("swReports.acThAsks")}</th>
+                <th scope="col">{t("swReports.acThSample")}</th>
+                <th scope="col" data-end="true">{t("swReports.acThFound")}</th>
               </tr>
             </thead>
             <tbody>
@@ -128,7 +137,8 @@ export function AnomaliesScreen() {
                   <td>{r.asks}</td>
                   <td>{mask(r.sample)}</td>
                   <td data-end="true">
-                    {r.count === 0 ? "Nothing found" : r.count}</td>
+                    {r.count === 0 ? t("swReports.acNothingFound")
+                      : r.count}</td>
                 </tr>
               ))}
             </tbody>
@@ -137,9 +147,7 @@ export function AnomaliesScreen() {
         <p className={s.basis}>{report.basis}</p>
         {rows.filter((r) => r.note !== null).map((r) => (
           <p key={r.id} className={s.basis}>
-            {`${r.name}: marked ${r.note!.mark === "reviewed" ? "reviewed"
-              : "as expected"} by ${who(r.note!.by)} on ` +
-              `${formatDate(r.note!.on, lang)}.`}</p>
+            {markedText(r.name, r.note!)}</p>
         ))}
       </div>
     </>

@@ -5,6 +5,7 @@ import { isBlocking, openIssues } from "../../demo/derive";
 import { useLiveExplain } from "../../demo/live-explain-load";
 import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { beforeApproval } from "../dash/model";
@@ -26,6 +27,7 @@ import { boardRows } from "./rows";
 /** X26: the period's figures for a board; each repeats its own report. */
 export function BoardPackScreen() {
   const { board, boardExplain, boardTotal } = useMoreSource();
+  const { t } = useLocale();
   const src = useReportsSource();
   const { data, state } = useDemo();
   const m = useTableMoney();
@@ -47,46 +49,48 @@ export function BoardPackScreen() {
   const people = row("On the October payroll");
   const cost = row("Gross plus employer cost");
   const columns: Column[] = [
-    { id: "changed", title: "What changed", points: [
+    { id: "changed", title: t("swReports.shChanged"), points: [
       { key: "gross", figure: <Money value={h.grossTotalFils}
-        tween={false} />, text: "October gross pay",
+        tween={false} />, text: t("swReports.bdGross"),
       meta: <><Money value={fils(h.grossTotalFils - sep.gross)} size="sm"
-        signed tween={false} /> against September</> },
+        signed tween={false} />{" "}
+        {t("swReports.shAgainstSep")}</> },
       { key: "ytd", figure: (
         <Explainable explanation={boardTotal}>
           <Money value={board.ytdGross} tween={false} />
         </Explainable>),
-        text: "Gross pay, January to October" },
+        text: t("swReports.bdYtd") },
       { key: "people", figure: <Count n={Number(people?.text ?? 0)} />,
-        text: "People on the October payroll" },
+        text: t("swReports.bdPeople") },
     ] },
-    { id: "decide", title: "Needs a decision", points: [
-      { key: "run", text: "October pay run", state: run,
+    { id: "decide", title: t("swReports.shDecide"), points: [
+      { key: "run", text: t("swReports.shRunOct"), state: run,
         meta: run.meta },
       { key: "stops", figure: <Count n={b.stops} unit={w.unit} />,
-        text: "Before sign-off", meta: w.sub },
+        text: t("swReports.shBeforeSignOff"), meta: w.sub },
     ] },
-    { id: "risk", title: "At risk", points: [
+    { id: "risk", title: t("swReports.shRisk"), points: [
       { key: "gratuity", figure: <Money value={fils(amount("Gratuity"))}
-        tween={false} />, text: "Gratuity if everyone left today",
-      meta: "An estimate, not a booked amount" },
+        tween={false} />, text: t("swReports.bdGratuity"),
+      meta: t("swReports.bdEstimate") },
       { key: "loans", figure: <Money value={fils(amount("Loans"))}
-        tween={false} />, text: "Loans and advances still owed" },
+        tween={false} />, text: t("swReports.bdLoans") },
       { key: "cost", figure: <Money value={fils(cost?.amount ?? 0n)}
-        tween={false} />, text: "Gross plus the employer cost we can " +
-        "work out", meta: "Partial: no pension figure for UAE nationals" },
+        tween={false} />, text: t("swReports.bdCost"),
+        meta: t("swReports.bdCostMeta") },
     ] },
   ];
   return (
-    <ReportPage title="Board report" period={board.period}
+    <ReportPage title={t("swReports.bdTitle")} period={board.period}
       crumbs={useReportCrumbs()}
-      chart={<Summary label="The period in brief"
+      chart={<Summary label={t("swReports.bdBrief")}
         columns={linkPoints(columns, areaHref,
         ["ytd"])} />}
       explain={(r, c) => c !== 2 ? undefined
         : board.rows[r]?.live === "issues-open" ? issuesWhy : boardExplain[r]}
-      columns={[{ label: "Measure" }, { label: "Note" },
-        { label: "Figure", end: true }]}
+      columns={[{ label: t("swReports.shMeasure") },
+        { label: t("swReports.shNote") },
+        { label: t("swReports.shFigure"), end: true }]}
       rowHref={(r) => areaHref(board.rows[r]?.measure ?? "")}
       rows={boardRows(board, figures(data, state), m).map((x, i) =>
         board.rows[i]?.live === "issues-open"

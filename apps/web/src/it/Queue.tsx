@@ -1,6 +1,7 @@
 import { longDate } from "../asks/parts";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { FilterList, StatusPill } from "../ui/templates";
 import type { PdfDoc } from "../pdf";
 import {
@@ -24,50 +25,58 @@ const todo = (r: ItRow): boolean => r.atIt && r.view !== "delivered" &&
  */
 export function Queue() {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const rows = itRows(data, state);
   const low = lowStock(data, state);
   const pdf = (xs: ItRow[]): PdfDoc => ({ kind: "list",
-    title: "IT requests", subtitle: `${xs.length} requests`,
-    sections: [{ table: { columns: ["Request", "Person", "Status",
-      "Technician", "Needed by"], rows: xs.map((r) => [r.name,
+    title: tr("swFleetIt.iqTitle"),
+    subtitle: tr("swFleetIt.iqSub", { n: xs.length }),
+    sections: [{ table: { columns: [tr("swFleetIt.iqColRequest"),
+      tr("swFleetIt.iqColPerson"), tr("swFleetIt.iqColStatus"),
+      tr("swFleetIt.iqColTech"), tr("swFleetIt.iqColNeeded")],
+      rows: xs.map((r) => [r.name,
       data.people.person(r.employeeId)?.name.en ?? "", r.viewText,
       data.it.team.find((t) => t.id === r.techId)?.name ?? "",
       r.choices.needed === undefined ? "" : longDate(
         r.choices.needed)]) } }] });
   return (
-    <FilterList title="IT requests"
-      lede={"What staff asked IT for, in the order to act on it. The " +
-        "stock is held for a request once its sign-offs are done."}
-      meta={<span>For IT: {forItCount(data, state)}
-        {low.length === 0 ? "" : ` (${low.length} below reorder ` +
-          "level)"}</span>}
+    <FilterList title={tr("swFleetIt.iqTitle")}
+      lede={tr("swFleetIt.iqLede")}
+      meta={<span>{low.length === 0 ? tr("swFleetIt.iqMeta", {
+        n: forItCount(data, state) }) : tr("swFleetIt.iqMetaLow", {
+        n: forItCount(data, state), low: low.length })}</span>}
       rows={rows} rowKey={(r) => r.id} pdf={pdf}
       searchText={(r) => `${r.name} ${r.choices.model ?? ""} ${
         data.people.person(r.employeeId)?.name.en ?? ""}`}
       rowHref={(r) => hrefOf("it", "requests", r.id)}
-      segments={[{ id: "act", label: "To fulfil", match: todo },
-        { id: "sign", label: "Waiting for sign-off",
+      segments={[{ id: "act", label: tr("swFleetIt.iqSegAct"),
+          match: todo },
+        { id: "sign", label: tr("swFleetIt.iqSegSign"),
           match: (r) => r.view === "waiting-signoff" },
-        { id: "done", label: "Done", match: (r) =>
+        { id: "done", label: tr("swFleetIt.iqSegDone"), match: (r) =>
           r.view === "delivered" || r.view === "declined" },
-        { id: "all", label: "All", match: () => true }]}
+        { id: "all", label: tr("swFleetIt.iqSegAll"),
+          match: () => true }]}
       columns={[
-        { key: "n", label: "Request", render: (r) => `${r.name}${
+        { key: "n", label: tr("swFleetIt.iqColRequest"),
+          render: (r) => `${r.name}${
           r.choices.model === undefined ? "" : `: ${r.choices.model}`}` },
-        { key: "p", label: "Person", render: (r) =>
+        { key: "p", label: tr("swFleetIt.iqColPerson"), render: (r) =>
           data.people.person(r.employeeId)?.name.en ?? "" },
-        { key: "s", label: "Status", render: (r) => (
+        { key: "s", label: tr("swFleetIt.iqColStatus"), render: (r) => (
           <StatusPill tone={TONE[r.view]}>{r.viewText}</StatusPill>) },
-        { key: "o", label: "Owner", render: (r) => ownerOf(data, r).name },
-        { key: "t", label: "Technician", render: (r) =>
+        { key: "o", label: tr("swFleetIt.iqColOwner"),
+          render: (r) => ownerOf(data, r).name },
+        { key: "t", label: tr("swFleetIt.iqColTech"), render: (r) =>
           r.atIt ? data.it.team.find((t) => t.id === r.techId)?.name ?? ""
-            : "Not yet" },
-        { key: "c", label: "Class", render: (r) => r.costClass === null
-          ? "None" : `Class ${r.costClass}` },
-        { key: "d", label: "Needed by", end: true, render: (r) =>
+            : tr("swFleetIt.iqNotYet") },
+        { key: "c", label: tr("swFleetIt.iqColClass"), render: (r) =>
+          r.costClass === null ? tr("swFleetIt.iqNone")
+            : tr("swFleetIt.iqClass", { class: r.costClass }) },
+        { key: "d", label: tr("swFleetIt.iqColNeeded"), end: true,
+          render: (r) =>
           r.choices.needed === undefined ? "" : longDate(
             r.choices.needed) }]}
-      empty={"No IT requests yet. A request from the Request something " +
-        "page appears here once it is sent."} />
+      empty={tr("swFleetIt.iqEmpty")} />
   );
 }

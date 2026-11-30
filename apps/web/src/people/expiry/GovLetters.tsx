@@ -48,13 +48,13 @@ function GovPill(p: { l: GovView; words: Record<string, string> }) {
  */
 export function GovLetters() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   if (state.role === "gm") {
     return (
       <div className={s.frame}>
-        <PageHead title="Government letters"
-          lede="Notices and queries from authorities, answered by HR." />
-        <p className={s.line}>HR is handling:{" "}
+        <PageHead title={t("swPeopleRest.govTitle")}
+          lede={t("swPeopleRest.govGmLede")} />
+        <p className={s.line}>{t("swPeopleRest.expHrHandling")}{" "}
           <strong>{hrHandling(data, state)}</strong></p>
         <PageFoot />
       </div>
@@ -64,40 +64,41 @@ export function GovLetters() {
   const n = governmentLetterCounts(data, state);
   const words = data.expiry.govStatusWord;
   return (
-    <FilterList title="Government letters"
-      lede="Letters and notices from authorities: who owns each one, when
-        the reply is due and where it stands. Overdue first."
+    <FilterList title={t("swPeopleRest.govTitle")}
+      lede={t("swPeopleRest.govLede")}
       rows={rows} rowKey={(l) => l.id}
       searchText={(l) => `${l.authority} ${l.subject} ${l.reference}`}
-      searchPlaceholder="Search an authority or a subject"
-      meta={<ul className={s.counts} aria-label="Counts">
-        <li>Open <strong>{n.open}</strong></li>
-        <li>Overdue <strong>{n.overdue}</strong></li>
-        <li>Due today <strong>{n.dueToday}</strong></li>
+      searchPlaceholder={t("swPeopleRest.govSearch")}
+      meta={<ul className={s.counts} aria-label={t(
+        "swPeopleRest.expCountsAria")}>
+        <li>{t("swPeopleRest.expOpen")} <strong>{n.open}</strong></li>
+        <li>{t("swPeopleRest.govOverdue")} <strong>{n.overdue}</strong></li>
+        <li>{t("swPeopleRest.govDueToday")} <strong>{n.dueToday}</strong></li>
       </ul>}
       segments={[
-        { id: "open", label: "Open", match: (l) => l.status === "new" ||
+        { id: "open", label: t("swPeopleRest.expOpen"),
+          match: (l) => l.status === "new" ||
           l.status === "in-progress" },
-        { id: "replied", label: "Replied", match: (l) =>
+        { id: "replied", label: t("swPeopleRest.govReplied"), match: (l) =>
           l.status === "replied" },
-        { id: "closed", label: "Closed", match: (l) =>
+        { id: "closed", label: t("swPeopleRest.govClosed"), match: (l) =>
           l.status === "closed" },
-        { id: "all", label: "All", match: () => true },
+        { id: "all", label: t("swPeopleRest.govAll"), match: () => true },
       ]}
       rowHref={(l) => itemHref("gov-letter", l.id)}
       columns={[
-        { key: "sub", label: "Letter", render: (l) => (
+        { key: "sub", label: t("swPeopleRest.govColLetter"), render: (l) => (
           <span>{l.subject}<span className={s.meta}>{" "}· {l.authority}
           </span></span>) },
-        { key: "due", label: "Reply due", render: (l) => (
+        { key: "due", label: t("swPeopleRest.govColReplyDue"), render: (l) => (
           <span>{dayText(l.dueOn, lang)}<span className={s.meta}>
             {" "}· {l.dueWords}</span></span>) },
-        { key: "own", label: "Owner", render: (l) =>
+        { key: "own", label: t("swPeopleRest.govColOwner"), render: (l) =>
           data.employee(l.ownerId).name[lang] },
-        { key: "st", label: "Status", render: (l) =>
+        { key: "st", label: t("swPeopleRest.expColStatus"), render: (l) =>
           <GovPill l={l} words={words} /> },
       ]}
-      empty="No letters here." />
+      empty={t("swPeopleRest.govEmpty")} />
   );
 }
 
@@ -108,10 +109,12 @@ export function GovLetters() {
  */
 function ReplyLetter(p: { l: GovView; text: string; by: string }) {
   const { data } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   return (
-    <Paper label="Letter" company={data.companyName[lang]}
-      title={`Re: ${p.l.subject}`} reference={p.l.reference}
+    <Paper label={t("swPeopleRest.govColLetter")}
+      company={data.companyName[lang]}
+      title={t("swPeopleRest.govRe", { subject: p.l.subject })}
+        reference={p.l.reference}
       date={dayText(data.expiry.asOf, lang)}
       sign={`${data.employee(p.by).name[lang]}, ` +
         data.employee(p.by).role[lang]}>
@@ -129,13 +132,14 @@ const draftOf = (l: GovView): string => `Thank you for your letter ` +
 /** One letter: what it asks, the reply, the comments, the owner. */
 export function GovLetterRecord(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const l = governmentLetters(data, state).find((x) => x.id === p.id);
   const [comment, setComment] = useState("");
   const [reply, setReply] = useState<string | null>(null);
   if (l === undefined || !isHr(seatOf(state))) {
-    return <NotFound what="letter" back="Government letters" href={LIST} />;
+    return <NotFound what="letter" back={t("swPeopleRest.govTitle")}
+      href={LIST} />;
   }
   const me = personFor(data, state.role);
   const on = data.expiry.asOf;
@@ -147,7 +151,8 @@ export function GovLetterRecord(p: { id: string }) {
   const setStatus = (to: GovView["status"]): void => {
     const prev = state.govStatus[l.id] ?? null;
     dispatch({ type: "gov-status", id: l.id, status: to });
-    toast.show(`Marked ${words[to].toLowerCase()}.`,
+    toast.show(t("swPeopleRest.govMarked",
+      { status: words[to].toLowerCase() }),
       () => dispatch({ type: "gov-status", id: l.id, status: prev }));
   };
   const saveReply = (text: string): void => {
@@ -155,7 +160,8 @@ export function GovLetterRecord(p: { id: string }) {
     dispatch({ type: "gov-reply", reply: { letterId: l.id, text, by: me,
       role: state.role, on } });
     setReply(null);
-    toast.show("Reply drafted.", () => dispatch(prev === undefined
+    toast.show(t("swPeopleRest.govReplyDrafted"),
+      () => dispatch(prev === undefined
       ? { type: "gov-unreply", letterId: l.id }
       : { type: "gov-reply", reply: prev }));
   };
@@ -165,51 +171,58 @@ export function GovLetterRecord(p: { id: string }) {
     dispatch({ type: "gov-comment", draft: { letterId: l.id, text, by: me,
       role: state.role, on } });
     setComment("");
-    toast.show("Comment added.");
+    toast.show(t("swPeopleRest.govCommentAdded"));
   };
   const assign = (to: string): void => {
     const prev = state.govOwner[l.id] ?? null;
     dispatch({ type: "gov-assign", id: l.id, ownerId: to });
-    toast.show(`Handed to ${name(to)}.`, () => dispatch({
+    toast.show(t("swPeopleRest.govHandedToast", { name: name(to) }),
+      () => dispatch({
       type: "gov-assign", id: l.id, ownerId: prev }));
   };
-  const history = [{ when: when(l.receivedOn), what: `Received from ` +
-    l.authority }, ...l.comments.map((c) => ({ when: when(c.on),
+  const history = [{ when: when(l.receivedOn),
+    what: t("swPeopleRest.govHistReceived",
+    { authority: l.authority }) }, ...l.comments.map((c) => ({ when: when(c.on),
     what: `${name(c.byId)}: ${c.text}` })),
   ...(l.reply === null ? [] : [{ when: when(l.reply.on),
-    what: `Reply drafted by ${name(l.reply.by)}` }]),
+    what: t("swPeopleRest.govHistDrafted",
+      { name: name(l.reply.by) }) }]),
   ...(l.repliedOn === null ? [] : [{ when: when(l.repliedOn),
-    what: "Replied" }]),
+    what: t("swPeopleRest.govReplied") }]),
   ...(state.govOwner[l.id] === undefined ? [] : [{ when: when(on),
-    what: `Handed to ${name(l.ownerId)}` }]),
+    what: t("swPeopleRest.govHistHanded",
+      { name: name(l.ownerId) }) }]),
   ...(state.govStatus[l.id] === undefined ? [] : [{ when: when(on),
-    what: `Marked ${words[l.status].toLowerCase()}` }])];
+    what: t("swPeopleRest.govHistMarked",
+      { status: words[l.status].toLowerCase() }) }])];
   return (
     <RecordTabs title={l.subject} lede={l.authority}
-      back={{ label: "Government letters", href: LIST }}
-      status={{ word: l.overdue ? `${words[l.status]}, overdue`
-        : words[l.status], tone: l.overdue ? "stop"
+      back={{ label: t("swPeopleRest.govTitle"), href: LIST }}
+      status={{ word: l.overdue ? t("swPeopleRest.govStatusOverdue",
+        { status: words[l.status] }) : words[l.status], tone: l.overdue ? "stop"
         : TONE[l.status] ?? "neutral" }}
-      stats={[{ label: "Reply due", value: when(l.dueOn) },
-        { label: "When", value: l.dueWords }]}
-      next={next === undefined ? "Nothing left to do."
-        : next === "in-progress" ? "Start work: read the asks and hand " +
-          "it to the right person." : next === "replied"
-          ? "Draft the reply, then mark it replied."
-          : "Close it once the authority has acknowledged the reply."}
+      stats={[{ label: t("swPeopleRest.govColReplyDue"),
+        value: when(l.dueOn) },
+        { label: t("swPeopleRest.govStatWhen"), value: l.dueWords }]}
+      next={next === undefined ? t("swPeopleRest.govNextNone")
+        : next === "in-progress" ? t("swPeopleRest.govNextStart")
+          : next === "replied" ? t("swPeopleRest.govNextReply")
+            : t("swPeopleRest.govNextClose")}
       {...(next === undefined ? {} : { actions: (
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => setStatus(next)}>
-          {next === "in-progress" ? "Start work" : next === "replied"
-            ? "Mark replied" : "Close"}</button>) })}
+          {next === "in-progress" ? t("swPeopleRest.govBtnStart")
+            : next === "replied" ? t("swPeopleRest.govBtnReplied")
+              : t("swPeopleRest.govBtnClose")}</button>) })}
       history={history}
       tabs={[
-        { id: "letter", label: "Letter", render: () => (
+        { id: "letter", label: t("swPeopleRest.govColLetter"), render: () => (
           <div className={s.field}>
             <p className={s.line}>{l.summary}</p>
             <ol className={s.asks}>{l.asks.map((x) => <li key={x}>{x}</li>)}
             </ol>
-            <ul className={s.chips} aria-label="Attachments">
+            <ul className={s.chips}
+              aria-label={t("swPeopleRest.govAttachments")}>
               {l.attachments.map((f) => (
                 <li key={f.name} className={s.chip}>
                   <OpenDocument kind="gov-letter" subject={l.id}>
@@ -217,22 +230,26 @@ export function GovLetterRecord(p: { id: string }) {
               ))}
             </ul>
             <KeyValues items={[
-              { label: "Reference", value: l.reference },
-              { label: "Received", value: when(l.receivedOn) },
-              { label: "About", value: l.employeeId === null
-                ? "The company" : name(l.employeeId) },
+              { label: t("swPeopleRest.govReference"), value: l.reference },
+              { label: t("swPeopleRest.govReceived"),
+                value: when(l.receivedOn) },
+              { label: t("swPeopleRest.govAbout"), value: l.employeeId === null
+                ? t("swPeopleRest.govCompany") : name(l.employeeId) },
             ]} />
           </div>) },
-        { id: "reply", label: "Reply", render: () => reply !== null ? (
+        { id: "reply", label: t("swPeopleRest.govTabReply"),
+          render: () => reply !== null ? (
           <div className={s.field}>
-            <label htmlFor="gov-reply">Reply</label>
+            <label htmlFor="gov-reply">{t("swPeopleRest.govTabReply")}</label>
             <textarea id="gov-reply" value={reply}
               onChange={(e) => setReply(e.target.value)} />
             <div className={s.row}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => saveReply(reply)}>Save the draft</button>
+                onClick={() => saveReply(reply)}>{t(
+                  "swPeopleRest.govSaveDraft")}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => setReply(null)}>Cancel</button>
+                onClick={() => setReply(null)}>{t(
+                  "swPeopleRest.cancel")}</button>
             </div>
           </div>) : (
           <div className={s.field}>
@@ -241,10 +258,12 @@ export function GovLetterRecord(p: { id: string }) {
             <div className={s.row}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => setReply(l.reply?.text ?? draftOf(l))}>
-                {l.reply === null ? "Reply" : "Edit the reply"}</button>
+                {l.reply === null ? t("swPeopleRest.govTabReply")
+                  : t("swPeopleRest.govEditReply")}</button>
             </div>
           </div>) },
-        { id: "comments", label: "Comments", render: () => (
+        { id: "comments", label: t("swPeopleRest.govTabComments"),
+          render: () => (
           <div className={s.field}>
             <ul className={s.thread}>
               {l.comments.map((c) => (
@@ -255,22 +274,23 @@ export function GovLetterRecord(p: { id: string }) {
                   {c.isNew && <button type="button"
                     className={`${b.btn} ${b.quiet}`} onClick={() =>
                       dispatch({ type: "gov-uncomment", id: c.id })}>
-                    Remove</button>}
+                    {t("swPeopleRest.revRemove")}</button>}
                 </li>
               ))}
             </ul>
-            <label htmlFor="gov-comment">Add a comment</label>
+            <label htmlFor="gov-comment">{t(
+              "swPeopleRest.govAddCommentLabel")}</label>
             <textarea id="gov-comment" value={comment}
               onChange={(e) => setComment(e.target.value)} />
             <div className={s.row}>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 disabled={comment.trim() === ""} onClick={addComment}>
-                Add comment</button>
+                {t("swPeopleRest.govAddComment")}</button>
             </div>
           </div>) },
-        { id: "owner", label: "Owner", render: () => (
+        { id: "owner", label: t("swPeopleRest.govColOwner"), render: () => (
           <div className={s.field}>
-            <label htmlFor="gov-owner">Handled by</label>
+            <label htmlFor="gov-owner">{t("swPeopleRest.govHandledBy")}</label>
             <select id="gov-owner" value={l.ownerId}
               onChange={(e) => assign(e.target.value)}>
               {hrPeople(data).map((id) => <option key={id} value={id}>

@@ -3,6 +3,7 @@ import { formatDate } from "../i18n/format";
 import { downloadText } from "../lib/download";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import { LAYOUTS, parseSocial, parseWebsite, SAMPLE, type Parsed,
   type Problem } from "./csv";
@@ -24,6 +25,7 @@ export function ImportPage() {
   const api = useInsights();
   const { say, lang, canAct } = api;
   const toast = useToast();
+  const { t } = useLocale();
   const [kind, setKind] = useState<DataKind>("website");
   const [owner, setOwner] = useState("");
   const [acct, setAcct] = useState<AccountType>("company");
@@ -45,7 +47,7 @@ export function ImportPage() {
   const check = (): void => {
     const parsed = kind === "website" ? parseWebsite(text)
       : parseSocial(text);
-    setResult({ kind, name: name === "" ? "pasted text" : name,
+    setResult({ kind, name: name === "" ? t("swW2G.imPasted") : name,
       parsed: parsed as Parsed<unknown> });
     setRefused(null);
   };

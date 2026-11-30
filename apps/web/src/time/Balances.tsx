@@ -18,28 +18,30 @@ export function Balances() {
   const left = (id: string): number | null =>
     annualNow(data, state, id)?.availableDays ?? null;
   return (
-    <FilterList title="Leave balances"
-      lede={"Annual leave left today, and sick and unpaid days used " +
-        "this year, for everyone active today (a leaver is not listed)."}
+    <FilterList title={t("swShifts.blTitle")}
+      lede={t("swShifts.blLede")}
       rows={ids} rowKey={(id) => id}
       searchText={(id) => `${who.name(id)} ${who.jobOf(id)}`}
       rowHref={(id) => hrefOf("people", id)}
       segments={[
-        { id: "all", label: "Active today", match: () => true },
-        { id: "low", label: "Under 5 days left", match: (id) =>
+        { id: "all", label: t("swShifts.blSegActive"),
+          match: () => true },
+        { id: "low", label: t("swShifts.blSegLow"), match: (id) =>
           (left(id) ?? 99) < 5 },
       ]}
       columns={[
-        { key: "n", label: "Person", render: (id) => who.name(id) },
-        { key: "a", label: "Annual left", end: true, render: (id) => {
+        { key: "n", label: t("swShifts.blColPerson"),
+          render: (id) => who.name(id) },
+        { key: "a", label: t("swShifts.blColAnnual"), end: true,
+          render: (id) => {
           const v = left(id);
-          return v === null ? "Not joined yet" : days(v * 2);
+          return v === null ? t("swShifts.blNotJoined") : days(v * 2);
         } },
-        { key: "s", label: "Sick used", end: true, render: (id) =>
+        { key: "s", label: t("swShifts.blColSick"), end: true, render: (id) =>
           days(usedHalves(rows, id, "lt-sick")) },
-        { key: "u", label: "Unpaid used", end: true, render: (id) =>
+        { key: "u", label: t("swShifts.blColUnpaid"), end: true, render: (id) =>
           days(usedHalves(rows, id, "lt-unpaid")) },
       ]}
-      empty="No one matches. Pick another filter or clear the search." />
+      empty={t("swShifts.blEmpty")} />
   );
 }

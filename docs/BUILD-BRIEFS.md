@@ -702,3 +702,111 @@ source' and a CSV import with validation and a rejection report,
 in-app inbox (a metric crossing a threshold), (5) per-seat permissions and a
 privacy page saying what is stored. No live platform calls and no
 partnership claims. Unit tests and an e2e spec.
+
+## LEDGER AUDIT RESULT (30 Nov 2026): tasks 32 to 37
+A line-by-line audit of LEDGER.md (docs/verification/ledger-audit-2026-11-30/
+ledger-part1..5.md: each row says BUILT, PARTLY, NOT BUILT, EXCLUDED or
+DEFERRED with evidence) found items that no task 1 to 31 covers. Read the
+rows named in your task (search the part files for the section numbers) and
+check the code before you build: some rows may have been fixed since.
+Respect owner rulings (24dm master repo, 24dp no deploy, primary sources only
+for law and rates, no compliance or acceptance claims, sign off / book /
+decline, no Keka, fictional data). packages/tenant is left alone: skip every
+tenant-pack item (signed-pack registry, tenant apply/review/rollback routes).
+
+### 32. build-api-pay (branch claude/build-api-pay)
+Pay-run and payments API completion (packages/contract, api, engine; the web
+demo exists, the server side does not): approvals-inbox kind per pay-run chain
+step and an approval chain per pay group; OTHER PAYMENTS API (routes, table,
+contract; the demo is apps/web/src/otherpay) with foreign currency, payment
+file and statement check; PAY CORRECTION AFTER APPROVAL (spec
+docs/specs/2026-11-29-api-pay-computation.md section 7); loan and fine
+ORIGINATION journal (engine/ledger/rules.ts:347 credits 1110 and nothing
+debits it); leaver claims, loans and fines worked into a payslip, loan
+running balance, a hold reaching Settlements; the leaver settlement inside
+the salary file and deduction amounts stored encrypted not in clear; the
+two file-clearing postings (2110, 1090, 1010) with a CALLER: file lifecycle
+and statement match; the payables Statement check wired into Pay > Bank
+reconciliation; leave-advance payments POSTING to the books; held salary,
+fines, bonus and commission sends with a recipient and a note, GM list for
+pay requests; web: mount ApiProvider and make VITE_API_MODE selectable
+(default stays mock for the demo), the Setup WPS-route screen and the pay-run
+correction screens (24ac). Named-bank SIF layouts (24da row 23): ONLY as
+layouts modelled on each bank's publicly documented file specification, each
+labelled 'as we read the bank's published specification', never a claim that
+a bank accepts it; any layout you cannot source stays out and is listed.
+### 33. build-api-people-ledger (branch claude/build-api-people-ledger)
+API completion for people and books: EXIT SETTLEMENT API exact leave share
+(not whole days; leave for 6 to 12 months of service derived), exit policy
+and notice-override company settings on the API (24cl), the visa-cancellation
+lock as a SERVER rule; WARNINGS API (contract and routes: sanctions
+deduction, suspension, dismissal; the day-justification store); expense claims
+reaching the API ledger (a claim event), per-group expense accounts, the 15
+new accounts for companies with a copied chart, claims repaid via the file
+matched to statement lines; hiring requisition API carrying the new extras
+and a one-step (HR alone) chain; payables API gaps (ageing, supplier IBAN
+mod-97 check, supplier threshold test, field reviews, XML mime), month-end
+blocked-reason codes and real-PostgreSQL race tests; e-invoicing slice F
+storage and route, dry-run flag masking decision (decide, document); the
+server-side PRO SHARE portal (token, expiry, revoke; contract and routes;
+the PRO demo is web only); API notice texts that still say 'clocked in'.
+### 34. build-ux-residuals (branch claude/build-ux-residuals)
+Web leftovers and the 24n interaction ideas: Finance-step demo seed and a
+returned-line sample list; 'Not a payroll' label on the commissions screen;
+item pages for pay-run steps and Other payments; the 'Re-issue in the next
+file' step (the owner call is: keep it unless a returned line is handled
+elsewhere; ask nothing, keep and note); Arabic letter templates and the
+settlement-document PDF in Arabic (the PDF engine takes lang; fix the '?'
+glyph in the Arabic resignation letter); new-hire residuals (gender field so
+a joiner is not treated as male, Arabic name and role, payslip, leave
+balance); resignation residuals (leaver checklist, the person moves to
+'left', shorter agreed notice, the palette finds resignations); Art 30(4)
+sick-child leave payslip step; docread text still saying 'a later step' and
+its spec; hard-coded 'bank' strings and ReqPanel.tsx:128 'central bank' for
+every client; Home sign-off confirmation sheet; the 24n ideas NOT BUILT:
+focus-tunnel mode, undo-history drawer with batch rollback, drag-to-delegate
+(keyboard equivalent required), floating context pill, onion profiles,
+empathetic mode (wording, not claims); leave picker coverage overlay, live
+letter preview, sample-import empty states. All ink/paper/grey, 44 px tap
+targets, fail-open motion, reduced-motion paths, Arabic parity.
+### 35. build-intel-ideas (branch claude/build-intel-ideas)
+The owner's intelligence ideas 24g to 24k that are NOT BUILT, each as a
+screen with an explain drawer, from the client's own data only (no market
+data claimed, no scraping): heat-index midday-break evidence; payroll
+cash-flow forecast; calendar focus protection and meeting cost (extends
+build-meetings: new files, a port); sales quota balancer; duplicate-work
+radar and building-systems port as CONNECTOR PORTS with a labelled demo
+adapter; corporate-tax disallowed-expense flags (fines, entertainment: rules
+shown, 'as we read it'); hiring ROI and revenue per head; policy against
+practice; declared-travel residence tracker; remittance split; office-space
+optimiser; IP-leak offboarding checklist. Skip any idea an owner ruling
+excludes (profiling, transcript scanning, wearables, LinkedIn, card
+auto-freeze unless the card feature exists: check first and say). Market
+salary radar only from the client's own imported survey data (benchmarks).
+### 36. build-labour-rules (branch claude/build-labour-rules)
+Labour-rule gaps, PRIMARY SOURCES ONLY for every number or deadline (official
+text, article, URL, retrieval date in docs/research/2026-11-30-labour-rules-
+sources.md; anything unconfirmed is NOT used and stays 'Not computed' with the
+reason): permit and labour-card deadlines as the client's own reminders (no
+filing, no authority claim); notice during leave; probation-once check;
+part-time workers; visa-cancellation due rule; cost of hire (beyond the
+hiring budget); candidate-data retention (PDPL) as a client setting; the
+email-in resignation route (the inbound mail intake exists); Emiratisation
+target on the requisition; the unsourced GCC end-of-service gratuity
+(UNSOURCED_PARAM in engine/gratuity.ts) only if confirmed; ILOE and the WPS
+85% test only if confirmed; plan 5 review items M1, M5, M10, M11: verify
+first and fix; ER misconduct case for unpaid sick leave. Rule packs carry
+source, tier and status; worked examples in engine tests; headline figures
+unchanged.
+### 37. build-hardening (branch claude/build-hardening)
+Security and CI hardening that the repository can prove: KMS adapter
+interface for the master key (rotation exists in crypto/rotate.ts; build the
+adapter interface and a local test adapter, document real providers);
+virus-scan hook for uploads (an interface and a labelled test scanner; no
+claim of a product); ext_code constraint validation and a contract pattern so
+a bad code is 400 not 500; rate counts that survive rollback for API keys,
+WhatsApp and inbound email; per-test pool leak in the real-PG tests;
+throttle-purge job scheduler; CI: pnpm audit, SAST, a browser smoke job, the
+postgres image pinned by digest; engine hygiene notes of section 7 (purity
+test aliased globals, source id, wording, Arabic comma); GlitchTip and ops
+steps documented as runnable scripts. Skip every tenant-pack item.

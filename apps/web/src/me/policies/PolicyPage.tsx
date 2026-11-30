@@ -22,7 +22,7 @@ const HOME = hrefOf("me", "policies");
 /** One policy: its owner, version, sections and the acknowledgement. */
 export function PolicyPage(props: { id: string; section: string | null }) {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const cited = useRef<HTMLLIElement | null>(null);
   const pol = data.policies.byId(props.id);
@@ -31,7 +31,8 @@ export function PolicyPage(props: { id: string; section: string | null }) {
     cited.current?.scrollIntoView({ block: "start" });
   }, [props.section]);
   if (pol === null) {
-    return <NotFound what="policy" back="Policies" href={HOME} />;
+    return <NotFound what="policy" back={t("swProMeDocs.polPolicies")}
+      href={HOME} />;
   }
   const ack = state.policyAcks[ackKey(me, pol.id)];
   const current = ack?.version === pol.version ? ack : undefined;
@@ -40,40 +41,43 @@ export function PolicyPage(props: { id: string; section: string | null }) {
   const give = (): void => {
     dispatch({ type: "policy-ack", policyId: pol.id, ack: { by: me,
       role: state.role, on: data.policies.asOf, version: pol.version } });
-    toast.show(`You acknowledged ${pol.title}, version ${pol.version}.`,
+    toast.show(t("swProMeDocs.polAckToast", { title: pol.title,
+      version: pol.version }),
       () => dispatch({ type: "policy-unack", policyId: pol.id, by: me }));
   };
   return (
     <div className={tpl.page}>
       <PageHead title={pol.title} lede={pol.summary}
-        back={{ label: "Policies", href: HOME }} />
+        back={{ label: t("swProMeDocs.polPolicies"), href: HOME }} />
       <div className={s.stack}>
         <dl className={p.meta}>
-          <div><dt>Owner: </dt><dd>{pol.owner}</dd></div>
-          <div><dt>Version: </dt><dd>{pol.version}</dd></div>
-          <div><dt>Last reviewed: </dt>
+          <div><dt>{t("swProMeDocs.polOwner")}</dt><dd>{pol.owner}</dd></div>
+          <div><dt>{t("swProMeDocs.polVersion")}</dt>
+            <dd>{pol.version}</dd></div>
+          <div><dt>{t("swProMeDocs.polLastReviewed")}</dt>
             <dd>{dayText(pol.reviewed, lang)}</dd></div>
         </dl>
         <p><OpenDocument kind="policy" subject={pol.id}
-          variant="button">Open as a document</OpenDocument></p>
+          variant="button">{t("swProMeDocs.polOpenDoc")}</OpenDocument></p>
         <div className={s.actions}>
           {current !== undefined ? (
             <>
               <span role="status">
-                {`Acknowledged by ${name(current.by)}, ` +
-                  `${ROLE_WORD[current.role]}, ${dayText(current.on, lang)}, ` +
-                  `version ${current.version}.`}
+                {t("swProMeDocs.polAckedBy", { name: name(current.by),
+                  role: ROLE_WORD[current.role],
+                  date: dayText(current.on, lang),
+                  version: current.version })}
               </span>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => {
                   dispatch({ type: "policy-unack", policyId: pol.id,
                     by: me });
-                  toast.show("Acknowledgement taken back.", give);
-                }}>Take back</button>
+                  toast.show(t("swProMeDocs.polTakenBack"), give);
+                }}>{t("swProMeDocs.polTakeBack")}</button>
             </>
           ) : (
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={give}>Acknowledge</button>
+              onClick={give}>{t("swProMeDocs.polAcknowledge")}</button>
           )}
         </div>
         <ol className={p.sections}>

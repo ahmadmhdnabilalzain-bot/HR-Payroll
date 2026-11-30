@@ -1,6 +1,8 @@
 import { addDays, fils } from "@payroll/engine";
 import { useMemo, useState } from "react";
 import { NotFound } from "../people/papers/Outside";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { acceptedQuote, invoiceReady } from "../demo/pro-state";
 import { caseHref } from "../pro/model";
 import b from "../ui/button.module.css";
@@ -40,18 +42,22 @@ const EXPECT: Record<Target, DocClass> = { expense: "receipt",
   payable: "invoice", "pro-quote": "quotation", fine: "fine-notice",
   "it-cost": "invoice", "employee-doc": "identity-document" };
 
-const LABEL: Record<FieldKey, string> = {
-  supplier: "Supplier", trn: "TRN", address: "Address",
-  number: "Invoice number", issueDate: "Date", dueDate: "Due date",
-  currency: "Currency", subtotal: "Subtotal", vat: "VAT", total: "Total",
-  iban: "IBAN", po: "PO reference", noticeNumber: "Notice number",
-  plate: "Plate", place: "Place", offenceDate: "Date of offence",
-  amount: "Amount", holder: "Name", docType: "Document",
-  idNumber: "Number", idIssued: "Date of issue", idExpires: "Date of expiry",
+const LABEL: Record<FieldKey, MessageKey> = {
+  supplier: "swRecon.fldSupplier", trn: "swRecon.fldTrn",
+  address: "swRecon.fldAddress", number: "swRecon.fldInvoiceNumber",
+  issueDate: "swRecon.fldDate", dueDate: "swRecon.fldDueDate",
+  currency: "swRecon.fldCurrency", subtotal: "swRecon.fldSubtotal",
+  vat: "swRecon.fldVat", total: "swRecon.fldTotal",
+  iban: "swRecon.fldIban", po: "swRecon.fldPo",
+  noticeNumber: "swRecon.fldNoticeNumber", plate: "swRecon.fldPlate",
+  place: "swRecon.fldPlace", offenceDate: "swRecon.fldOffenceDate",
+  amount: "swRecon.fldAmount", holder: "swRecon.fldName",
+  docType: "swRecon.fldDocument", idNumber: "swRecon.fldNumber",
+  idIssued: "swRecon.fldIssued", idExpires: "swRecon.fldExpiry",
 };
 
-const WORD: Record<Mark, string> = { sure: "Sure", check: "Check this",
-  unsure: "Unsure" };
+const WORD: Record<Mark, MessageKey> = { sure: "swRecon.markSure",
+  check: "swRecon.markCheck", unsure: "swRecon.markUnsure" };
 const RANK: Record<Mark, number> = { unsure: 0, check: 1, sure: 2 };
 
 export function MarkDot(p: { mark: Mark | "corrected" }) {
@@ -59,13 +65,14 @@ export function MarkDot(p: { mark: Mark | "corrected" }) {
 }
 
 export function Review(p: { id: string }) {
+  const { t } = useLocale();
   const dr = useDocread();
   const { state, data, me, seat, canSee, dispatch } = dr;
   const r = state.readings.find((x) => x.id === p.id);
   const [focus, setFocus] = useState<FieldKey | null>(null);
   const [error, setError] = useState("");
   const [subject, setSubject] = useState<string>("");
-  const back = { label: "Documents read", href: "#/docread" };
+  const back = { label: t("swRecon.listTitle"), href: "#/docread" };
   if (r === undefined) {
     return <NotFound what="reading" back={back.label} href={back.href} />;
   }
@@ -89,6 +96,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
   data: ReturnType<typeof useDocread>["data"];
   state: ReturnType<typeof useDocread>["state"]; canSee: boolean;
   me: string }) {
+  const { t } = useLocale();
   const { r, state, data, dispatch, canSee, me } = p;
   const res = r.result;
   const values = valuesOf(r);
@@ -130,24 +138,24 @@ function Body(p: { r: Reading; focus: FieldKey | null;
     p.setError("");
     if (blocked !== null) return p.setError(blocked);
     if (needsSubject && chosen === null) return p.setError(
-      r.target === "pro-quote" ? "Choose the PRO case." :
-        "Choose the IT request.");
+      r.target === "pro-quote" ? t("swRecon.errChoosePro") :
+        t("swRecon.errChooseIt"));
     if ((r.target === "payable" || r.target === "it-cost") &&
       (values.supplier ?? "") === "") return p.setError(
-      "Enter the supplier first.");
+      t("swRecon.errSupplier"));
     const itNoFigures = r.target === "it-cost" && p.dr.seat.role === "it";
     if ((r.target === "payable" || r.target === "it-cost" ||
       r.target === "expense") && !itNoFigures &&
       parseFils(values.total ?? "") === null) {
-      return p.setError("Enter the total first.");
+      return p.setError(t("swRecon.errTotal"));
     }
     if (r.target === "employee-doc") {
       if (findRow(data.expiry.feed(), values) === null) return p.setError(
-        "No paper on file for this name and document type.");
+        t("swRecon.errNoPaper"));
       const mine = data.people.person(me)?.name.en ?? "";
       if (p.dr.seat.role !== "hr" && (values.holder ?? "")
         .toLowerCase() !== mine.toLowerCase()) return p.setError(
-        "You can attach your own documents only.");
+        t("swRecon.errOwnOnly"));
     }
     const draft: Draft = { id: `dd-${r.id}`, readingId: r.id,
       target: r.target, subject: chosen, values, lines, state: "draft",
@@ -163,20 +171,20 @@ function Body(p: { r: Reading; focus: FieldKey | null;
       const c = state.proCases.find((x) => x.id === chosen);
       const fees = proFees(lines, values.subtotal ?? "");
       if (c === undefined || fees === null) return p.setError(
-        "I could not work out the fees. Enter them in the PRO case.");
+        t("swRecon.errFees"));
       if (state.proQuotes.some((x) => x.caseId === c.id &&
         state.proDecisions[x.id] === undefined)) return p.setError(
-        "A quotation on this case is already waiting for a decision.");
+        t("swRecon.errQuoteWaiting"));
       const total = fees.government + fees.service + fees.typing;
       if (state.proMoves.some((m) => m.caseId === c.id &&
-        m.step === "closed")) return p.setError("This case is closed.");
-      if (total <= 0n) return p.setError("There are no fees to add.");
+        m.step === "closed")) return p.setError(
+        t("swRecon.errCaseClosed"));
+      if (total <= 0n) return p.setError(t("swRecon.errNoFees"));
       const asInvoice = !(res.ok && res.docClass === "quotation");
       if (asInvoice ? !invoiceReady(state, c.id)
         : acceptedQuote(state, c.id) !== undefined) return p.setError(
-        asInvoice ? "An invoice comes after both acceptances and once the " +
-          "PRO says the work is done."
-          : "A quotation on this case is already accepted.");
+        asInvoice ? t("swW2D.revErrInvoiceNotReady")
+          : t("swW2D.revErrQuoteAccepted"));
       dispatch({ type: "docread-prepare", draft });
       dispatch({ type: "pro-quote", quote: { caseId: c.id,
         kind: asInvoice ? "invoice" : "quotation", days: null,
@@ -201,20 +209,24 @@ function Body(p: { r: Reading; focus: FieldKey | null;
 
   return (
     <div className={s.wrap}>
-      <p className={s.crumb}><a href="#/docread">Documents read</a></p>
+      <p className={s.crumb}>
+        <a href="#/docread">{t("swRecon.listTitle")}</a></p>
       <h1 className={s.h1}>{r.fileName}</h1>
       <p className={s.muted}>
-        {res.ok ? `Read as ${CLASS_WORD[res.docClass]} (${res.classBasis}).`
+        {res.ok ? t("swRecon.revReadAs", { cls: CLASS_WORD[res.docClass],
+          basis: res.classBasis })
           : res.message.includes(CANNOT_READ) ? res.message : CANNOT_READ}
-        {" "}File {sizeText(r.size)}, hash {r.hash.slice(0, 12)}.
+        {" "}{t("swRecon.revFile", { size: sizeText(r.size),
+          hash: r.hash.slice(0, 12) })}
       </p>
       <p className={s.honest}>{DEMO_STATEMENT}</p>
       {res.ok && res.notes.map((n) => <p key={n} className={s.muted}>
         {n}</p>)}
-      {r.status === "removed" && <p className={s.note}>This reading was
-        removed.</p>}
-      {r.status === "drafted" && <p className={s.note}>A draft was
-        prepared from this reading. <a href="#/docread">Open the list</a>.
+      {r.status === "removed" && <p className={s.note}>
+        {t("swRecon.revRemoved")}</p>}
+      {r.status === "drafted" && <p className={s.note}>
+        {t("swRecon.revDrafted")}{" "}
+        <a href="#/docread">{t("swRecon.revOpenList")}</a>.
       </p>}
       {r.status === "review" && (
       <div className={s.split}>
@@ -225,19 +237,18 @@ function Body(p: { r: Reading; focus: FieldKey | null;
           onPick={(k) => p.setFocus(k)} />
         ) : (
           <div className={s.pane}>
-            <p className={s.muted}>There is no page to show. Enter the
-              details.</p></div>
+            <p className={s.muted}>
+              {t("swRecon.revNoPage")}</p></div>
         )}
         <div className={s.side}>
-          <h2 className={s.h2}>Details</h2>
-          <p className={s.muted}>Doubtful fields come first. Tap a value to
-            correct it.</p>
+          <h2 className={s.h2}>{t("swRecon.revDetails")}</h2>
+          <p className={s.muted}>{t("swRecon.revDetailsLede")}</p>
           <ul className={s.fields}>
             {rows.map(({ k, f, mark }) => {
               const money = isMoneyKey(k);
               const hidden = money && !canSee;
               const label = k === "supplier" && docClass === "fine-notice"
-                ? "Issued by" : LABEL[k];
+                ? t("swRecon.fldIssuedBy") : t(LABEL[k]);
               const id = `f-${k}`;
               return (
                 <li key={k} className={s.field} data-focus={p.focus === k}>
@@ -249,9 +260,9 @@ function Body(p: { r: Reading; focus: FieldKey | null;
                       id: r.id, by: me, key: k, value: e.target.value })} />
                   <span className={s.markRow}>
                     <MarkDot mark={mark} />
-                    <span>{mark === "corrected" ? "Corrected by you"
-                      : f === undefined ? "Not found. Enter it."
-                        : WORD[mark]}</span>
+                    <span>{mark === "corrected" ? t("swRecon.markCorrected")
+                      : f === undefined ? t("swRecon.markNotFound")
+                        : t(WORD[mark])}</span>
                   </span>
                   {f !== undefined && mark !== "corrected" && (
                     <small className={s.basis}>{f.basis}</small>)}
@@ -261,7 +272,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
           </ul>
           {lines.length > 0 && (
             <>
-              <h2 className={s.h2}>Lines</h2>
+              <h2 className={s.h2}>{t("swRecon.revLines")}</h2>
               <ul className={s.lines}>
                 {lines.map((l, i) => (
                   <li key={i}><span>{l.description}</span>
@@ -270,49 +281,50 @@ function Body(p: { r: Reading; focus: FieldKey | null;
               </ul>
             </>
           )}
-          <h2 className={s.h2}>Checks</h2>
+          <h2 className={s.h2}>{t("swRecon.revChecks")}</h2>
           <ul className={s.checks}>
             {finds.length === 0 && mismatch === null && dup === null &&
-              <li>Nothing to flag.</li>}
+              <li>{t("swRecon.revNothingFlag")}</li>}
             {finds.map((f) => <li key={f.id}>{canSee ? f.text
               : f.text.replace(/\d[\d,]*\.\d{2}/g, MONEY_MASK)}</li>)}
             {mismatch !== null && <li>{mismatch}</li>}
-            {dup !== null && <li><strong>{dup.level === "near" ? "Near " +
-              "match" : "Duplicate"}.</strong> {dup.text}{" "}
-            <a href={`#/docread/r/${dup.of}`}>Open it</a></li>}
+            {dup !== null && <li><strong>{dup.level === "near"
+              ? t("swRecon.revNearMatch")
+              : t("swRecon.revDuplicate")}.</strong> {dup.text}{" "}
+            <a href={`#/docread/r/${dup.of}`}>{t("swRecon.revOpenIt")}</a></li>}
           </ul>
           {blocks(dup) && (
             <div className={s.fieldRow}>
-              <label htmlFor="dup-reason">Reason to go on anyway</label>
+              <label htmlFor="dup-reason">{t("swRecon.revDupReason")}</label>
               <input id="dup-reason" type="text" value={r.reason}
                 onChange={(e) => dispatch({ type: "docread-reason",
                   id: r.id, by: me, reason: e.target.value })} />
             </div>)}
           {(docClass === "invoice" || docClass === "quotation") && (
             <>
-              <h2 className={s.h2}>Supplier details to verify</h2>
+              <h2 className={s.h2}>{t("swRecon.revSupplierVerify")}</h2>
               <ul className={s.checks}>
                 {supplier.map((i) => <li key={i.id}>
                   <strong>{i.label}.</strong> {i.note}</li>)}
               </ul>
             </>
           )}
-          <h2 className={s.h2}>Where it goes</h2>
+          <h2 className={s.h2}>{t("swRecon.revWhere")}</h2>
           <div className={s.fieldRow}>
-            <label htmlFor="target">Target</label>
+            <label htmlFor="target">{t("swRecon.revTarget")}</label>
             <select id="target" value={r.target} onChange={(e) => {
               p.setSubject("");
               dispatch({ type: "docread-target", id: r.id, by: me,
                 target: e.target.value as Target, subject: null });
             }}>
-              {allowed.map((t) => <option key={t} value={t}>
-                {TARGET_WORD[t]}</option>)}
+              {allowed.map((x) => <option key={x} value={x}>
+                {TARGET_WORD[x]}</option>)}
             </select>
           </div>
           {needsSubject && (
             <div className={s.fieldRow}>
               <label htmlFor="subject">{r.target === "pro-quote"
-                ? "PRO case" : "IT request"}</label>
+                ? t("swRecon.revProCase") : t("swRecon.revItRequest")}</label>
               <select id="subject" value={chosen ?? ""}
                 onChange={(e) => {
                   p.setSubject(e.target.value);
@@ -320,7 +332,7 @@ function Body(p: { r: Reading; focus: FieldKey | null;
                     target: r.target, subject: e.target.value === ""
                       ? null : e.target.value });
                 }}>
-                <option value="">Choose</option>
+                <option value="">{t("swRecon.revChoose")}</option>
                 {subjects.map((x) => <option key={x.id} value={x.id}>
                   {x.label}</option>)}
               </select>
@@ -329,15 +341,14 @@ function Body(p: { r: Reading; focus: FieldKey | null;
             {p.error}</p>}
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={prepare}>Prepare draft</button>
+              onClick={prepare}>{t("swRecon.revPrepare")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {
                 dispatch({ type: "docread-remove", id: r.id, by: me });
                 location.hash = "#/docread";
-              }}>Remove this reading</button>
+              }}>{t("swRecon.revRemove")}</button>
           </div>
-          <p className={s.muted}>This is a draft. Nothing is booked, sent
-            or paid until a person signs it off.</p>
+          <p className={s.muted}>{t("swRecon.revDraftNote")}</p>
         </div>
       </div>)}
     </div>

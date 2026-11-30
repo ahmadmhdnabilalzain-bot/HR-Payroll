@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import type { OkrConfidence, OkrLevel } from "../demo/data/okr-types";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { useMaskText } from "../ui/mask";
 import { agoText, metricLine, pctText } from "./fmt";
 import type { Kr, Obj } from "./model";
@@ -11,8 +13,18 @@ import s from "./okr.module.css";
 export const WORD: Record<KrStatus, string> = { done: "Done",
   "on-track": "On track", "at-risk": "At risk", short: "Finished short" };
 
-export const CONF_WORD: Record<OkrConfidence, string> = {
-  "on-track": "On track", watch: "Watch", "off-track": "Off track" };
+export const WORD_KEY: Record<KrStatus, MessageKey> = {
+  done: "swOkrOps.okrStDone", "on-track": "swOkrOps.okrStOnTrack",
+  "at-risk": "swOkrOps.okrAtRisk", short: "swOkrOps.okrStShort" };
+
+export const CONF_KEY: Record<OkrConfidence, MessageKey> = {
+  "on-track": "swOkrOps.okrStOnTrack", watch: "swOkrOps.okrConfWatch",
+  "off-track": "swOkrOps.okrConfOffTrack" };
+
+export const LEVEL_KEY: Record<OkrLevel, MessageKey> = {
+  company: "swOkrOps.okrLevelCompany",
+  department: "swOkrOps.okrLevelDepartment",
+  personal: "swOkrOps.okrLevelPersonal" };
 
 export const LEVEL_WORD: Record<OkrLevel, string> = { company: "Company",
   department: "Department", personal: "Personal" };
@@ -50,18 +62,20 @@ function Shape(p: { kind: KrStatus | OkrConfidence }) {
 
 /** The computed state: a shape and a word. */
 export function StatusMark(p: { status: KrStatus }) {
+  const { t } = useLocale();
   return (
     <span className={s.mark} data-status={p.status}>
-      <Shape kind={p.status} />{WORD[p.status]}
+      <Shape kind={p.status} />{t(WORD_KEY[p.status])}
     </span>
   );
 }
 
 /** What the owner reported: a shape and a word. */
 export function ConfMark(p: { c: OkrConfidence }) {
+  const { t } = useLocale();
   return (
     <span className={s.mark} data-confidence={p.c}>
-      <Shape kind={p.c} />{CONF_WORD[p.c]}
+      <Shape kind={p.c} />{t(CONF_KEY[p.c])}
     </span>
   );
 }
@@ -69,13 +83,15 @@ export function ConfMark(p: { c: OkrConfidence }) {
 /** Progress, with a tick where the cycle says it should be. */
 export function Bar(p: { progress: number; expected?: number | undefined;
   label?: string | undefined }) {
+  const { t } = useLocale();
   const at = Math.round(p.progress * 100);
-  const text = `${pctText(p.progress)}${p.expected === undefined ? ""
-    : `, expected ${pctText(p.expected)}`}`;
+  const text = p.expected === undefined ? pctText(p.progress)
+    : t("swOkrOps.okrBarWithExpected", { pct: pctText(p.progress),
+      expected: pctText(p.expected) });
   return (
     <div className={s.barRow}>
       <div className={s.bar} role="img"
-        aria-label={`${p.label ?? "Progress"}: ${text}`}>
+        aria-label={`${p.label ?? t("swOkrOps.okrProgress")}: ${text}`}>
         <span className={s.fill} style={{ inlineSize: `${at}%` }} />
         {p.expected !== undefined && p.expected > 0 && p.expected < 1 && (
           <span className={s.tick}
@@ -84,7 +100,8 @@ export function Bar(p: { progress: number; expected?: number | undefined;
       </div>
       <div className={s.barText}><span>{pctText(p.progress)}</span>
         {p.expected !== undefined && (
-          <span>expected {pctText(p.expected)}</span>)}</div>
+          <span>{t("swOkrOps.okrBarExpected",
+            { pct: pctText(p.expected) })}</span>)}</div>
     </div>
   );
 }
@@ -97,6 +114,7 @@ export function useName(): (id: string) => string {
 
 /** A key result as one row: state, words, numbers, bar. */
 export function KrRow(p: { k: Kr; showObjective?: Obj | undefined }) {
+  const { t } = useLocale();
   const mask = useMaskText();
   const name = useName();
   const k = p.k;
@@ -106,9 +124,9 @@ export function KrRow(p: { k: Kr; showObjective?: Obj | undefined }) {
         <a href={krHref(k.id)}>{mask(k.title)}</a>
         <span className={s.meta}>
           {p.showObjective !== undefined && `${p.showObjective.title}. `}
-          {name(k.ownerId)}
-          {k.live ? ", updated by itself" : `, checked in ${agoText(
-            k.daysSince)}`}
+          {k.live ? t("swOkrOps.okrRowUpdated", { owner: name(k.ownerId) })
+            : t("swOkrOps.okrRowChecked", { owner: name(k.ownerId),
+              ago: agoText(k.daysSince) })}
         </span>
       </span>
       <span className={s.krTitle}>
@@ -125,6 +143,7 @@ export function KrRow(p: { k: Kr; showObjective?: Obj | undefined }) {
 /** An objective as a card with its key results. */
 export function ObjectiveCard(p: { o: Obj; kids?: ReactNode;
   compact?: boolean }) {
+  const { t } = useLocale();
   const name = useName();
   const o = p.o;
   return (
@@ -134,15 +153,17 @@ export function ObjectiveCard(p: { o: Obj; kids?: ReactNode;
           <a href={objHref(o.id)}>{o.title}</a></h3>
         <StatusMark status={o.status} />
       </div>
-      <p className={s.meta}>{LEVEL_WORD[o.level]}, {name(o.ownerId)}. {o.why}
+      <p className={s.meta}>{t(LEVEL_KEY[o.level])}, {name(o.ownerId)}. {o.why}
       </p>
       <Bar progress={o.progress} expected={o.status === "short"
         ? undefined : o.expected} label={o.title} />
       {p.compact === true ? (
         <p className={s.meta}>
-          <a href={objHref(o.id)}>{o.krs.length} key results</a>
-          {o.krs.some((k) => k.status === "at-risk") && `, ${o.krs.filter(
-            (k) => k.status === "at-risk").length} at risk`}
+          <a href={objHref(o.id)}>{t("swOkrOps.okrCardKrs",
+            { n: o.krs.length })}</a>
+          {o.krs.some((k) => k.status === "at-risk") && t(
+            "swOkrOps.okrCardAtRisk", { n: o.krs.filter(
+              (k) => k.status === "at-risk").length })}
         </p>
       ) : (
         <ul className={s.krs}>

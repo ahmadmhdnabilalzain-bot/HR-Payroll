@@ -18,17 +18,18 @@ import { SignBlock } from "../esign/Sign";
 /** The facts of one resignation, as a key-value grid. */
 export function EndingDetails(p: { end: EmploymentEndView }) {
   const { data } = useDemo();
+  const { t } = useLocale();
   const e = p.end;
   const by = data.people.person(e.acceptedBy.employeeId);
   return (
     <>
     <KeyValues items={[
-      { label: "Resignation received", value: e.submittedOn.display },
-      { label: "Last working day", value: e.lastWorkingDay.display },
-      { label: "Notice", value: e.noticeText },
-      { label: "Accepted by", value: `${e.acceptedBy.name}, ` +
+      { label: t("swHiring.endResReceived"), value: e.submittedOn.display },
+      { label: t("swHiring.gLastDay"), value: e.lastWorkingDay.display },
+      { label: t("swHiring.endNotice"), value: e.noticeText },
+      { label: t("swHiring.endAcceptedBy"), value: `${e.acceptedBy.name}, ` +
         `${by?.role.en ?? ""}, ${e.acceptedBy.on.display}` },
-      { label: "Reason given", value: e.reason }]} />
+      { label: t("swHiring.endReasonGiven"), value: e.reason }]} />
     <SignBlock docId={`resign:${e.employeeId}`} level={2} />
     </>
   );
@@ -83,22 +84,23 @@ export function Endings() {
       lastDay: e.lastWorkingDay.iso, state: "ended", mine: false }))];
   return (
     <>
-      <FilterList title="End employment" rows={rows}
-        lede="Resignations on record, and one more to record."
+      <FilterList title={t("swHiring.endTitle")} rows={rows}
+        lede={t("swHiring.endLede")}
         rowKey={(r) => r.id} searchText={(r) => r.name}
         rowHref={(r) => r.mine ? NO_LINK : r.res !== undefined
           ? rowHref(r.res)
           : hrefOf("people", "moves", "leavers", r.employeeId)}
         columns={[
-          { key: "n", label: "Person", render: (r) => r.name },
-          { key: "d", label: "Last working day",
+          { key: "n", label: t("swHiring.gPerson"), render: (r) => r.name },
+          { key: "d", label: t("swHiring.gLastDay"),
             render: (r) => dayText(r.lastDay, "en") },
-          { key: "s", label: "Status", end: true, render: (r) => r.mine ? (
+          { key: "s", label: t("swHiring.gStatus"), end: true,
+            render: (r) => r.mine ? (
             <span className={s.itemAct}>
               <Dot tone={r.res?.progress.phase === "accepted" ? "ok"
                 : r.res?.progress.phase === "declined" ? "neutral"
                   : "warn"}>{r.res === undefined
-                ? `Waiting for ${gm?.name.en}`
+                ? t("swHiring.gWaitingFor", { name: gm?.name.en ?? "" })
                 : statusText(data, r.res, t)}</Dot>
               {r.res !== undefined && <Decide row={r.res} />}
               {(r.res === undefined || r.res.progress.marks.length === 0) &&
@@ -106,43 +108,48 @@ export function Endings() {
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => {
                       dispatch({ type: "ending-undo", id: r.id });
-                      toast.show(`${r.name}: resignation withdrawn`);
-                    }}>Withdraw</button>
+                      toast.show(t("swHiring.endToastWithdrawn",
+                        { name: r.name }));
+                    }}>{t("swHiring.gWithdraw")}</button>
                 )}
             </span>
-          ) : <Dot tone="neutral">On record</Dot> }]}
-        empty="No resignations on record."
+          ) : <Dot tone="neutral">{t("swHiring.endOnRecord")}</Dot> }]}
+        empty={t("swHiring.endEmpty")}
         actions={
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setOpen(true)}>Record a resignation</button>
+            onClick={() => setOpen(true)}>
+            {t("swHiring.endRecord")}</button>
         } />
-      <ApprovalForm open={open} title="Record a resignation"
+      <ApprovalForm open={open} title={t("swHiring.endRecord")}
         maker={actor.name} checker={gm?.name.en ?? ""}
-        submitLabel="Send to the General manager"
+        submitLabel={t("swHiring.gSendGm")}
         onClose={() => setOpen(false)}
         fields={[
-          { key: "who", label: "Person", kind: "select", required: true,
-            options: [{ value: "", label: "Choose a person" },
+          { key: "who", label: t("swHiring.gPerson"), kind: "select",
+            required: true,
+            options: [{ value: "", label: t("swHiring.gChoosePerson") },
               ...staff.map((x) => ({ value: x.id, label: x.name.en }))] },
-          { key: "last", label: "Last working day", kind: "date",
-            required: true, help: "At least 30 days of notice is usual." },
-          { key: "reason", label: "Reason given", kind: "textarea" }]}
+          { key: "last", label: t("swHiring.gLastDay"), kind: "date",
+            required: true, help: t("swHiring.endHelp") },
+          { key: "reason", label: t("swHiring.endReasonGiven"),
+            kind: "textarea" }]}
         onSubmit={(v) => {
           const who = v["who"] ?? "";
           const last = v["last"] ?? "";
-          if (who === "") return "Choose the person who is leaving.";
+          if (who === "") return t("swHiring.endErrWho");
           if (last <= data.moves.asOf) {
-            return "The last working day must be after today.";
+            return t("swHiring.endErrDay");
           }
           if (rows.some((r) => r.employeeId === who) || made.some((x) =>
             x.employeeId === who && x.progress.phase === "waiting")) {
-            return "A resignation is already on record for this person.";
+            return t("swHiring.endErrDup");
           }
           dispatch({ type: "ending-new", draft: { employeeId: who,
             submittedOn: data.moves.asOf, lastDay: last,
             reason: v["reason"] ?? "", by: actor.id,
             checkerId: data.people.personas().gmId } });
-          toast.show("Resignation sent to " + (gm?.name.en ?? ""));
+          toast.show(t("swHiring.endToastSent",
+            { name: gm?.name.en ?? "" }));
           return null;
         }} />
     </>

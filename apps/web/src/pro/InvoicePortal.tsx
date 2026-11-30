@@ -167,7 +167,7 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => setFile({ name:
                       `invoice-${c.case.ref}.pdf`, size: "198 kB" })}>
-                    Use a sample file</button>
+                    {say("pf.sample")}</button>
                   {file !== null && <span className={s.chip}>{file.name}
                     {" "}({file.size})</span>}
                 </span>
