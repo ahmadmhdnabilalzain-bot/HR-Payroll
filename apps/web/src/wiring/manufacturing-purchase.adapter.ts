@@ -12,7 +12,7 @@ import type { Adapter } from "./adapter";
  * purchase requests and the plan works the same.
  */
 const COST_CENTRE = "CC-110";
-const MATERIAL = "5510";
+const MATERIAL = "6110";
 
 export const adapter: Adapter = {
   id: "manufacturing-purchase",

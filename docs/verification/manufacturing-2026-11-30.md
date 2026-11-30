@@ -94,7 +94,7 @@ registry tests' ADDED lists (kernel-registry, module-state).
    `mfg.*` areas there.
 6. **Nav**: a new "Manufacturing" group in the pay section (one line in
    nav/groups.ts), counts only its own open planned orders.
-7. **Purchase line account** 5510 for planned material requests; Purchase
+7. **Purchase line account** 6110 (the one stock reorders use: Purchase's own list has no materials account) for planned material requests; Purchase
    and Payables own the rest.
 8. **A seeded order and the opening quantities are history** (`seed`): no
    journal, so the default story's trial balance and all headline figures

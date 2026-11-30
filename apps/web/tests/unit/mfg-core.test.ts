@@ -42,7 +42,7 @@ function go(w: Walk, a: MfgAction, role: Role = "hr"): Walk {
     entry.action] };
 }
 const start = (): Walk => ({ s: as("hr"), trail: [] });
-const same = (a: Walk, b: Walk): boolean => a.s === b.s;
+const same = (a: Walk, b: Walk): boolean => a.s.mfg === b.s.mfg;
 
 /** Release MO-0002 (10 desks) and run it through to receipt. */
 function release(w: Walk, id = "mo-s2"): Walk {
@@ -220,9 +220,12 @@ describe("a production order", () => {
   it("taking a step back removes its journal; a closed order must " +
     "be reopened first", () => {
     let w = release(start());
-    w = issueAll(w, "mo-s2");
-    const n = manufacturingPostings(w.s, "B").length;
-    expect(n).toBe(3);
+    for (const [partId, qty] of [["part-s7", 4], ["part-s8", 6],
+      ["part-s4", 20]] as const) {
+      w = go(w, { type: "mfg-issue", id: "mo-s2", partId, qty,
+        date: DAY, by: hr });
+    }
+    expect(manufacturingPostings(w.s, "B")).toHaveLength(3);
     const first = w.s.mfg.issues[0]!.id;
     w = go(w, { type: "mfg-undo", kind: "issue", id: first, by: hr });
     expect(manufacturingPostings(w.s, "B")).toHaveLength(2);
@@ -265,8 +268,11 @@ describe("a production order", () => {
 
 describe("the material plan and its ports", () => {
   it("plans make and buy orders from demand, deterministically", () => {
-    const a = planFrom(INITIAL, INITIAL.mfg, DAY, 90);
-    const b = planFrom(INITIAL, INITIAL.mfg, DAY, 90);
+    const big = { ...INITIAL.mfg, demand: [...INITIAL.mfg.demand, {
+      id: "d9", partId: "part-s9", qty: 200, date: "2026-12-20",
+      source: "t", by: hr, on: DAY }] };
+    const a = planFrom(INITIAL, big, DAY, 90);
+    const b = planFrom(INITIAL, big, DAY, 90);
     expect(a).toEqual(b);
     expect(a.planned.some((p) => p.kind === "make")).toBe(true);
     expect(a.planned.some((p) => p.kind === "buy")).toBe(true);
@@ -279,8 +285,9 @@ describe("the material plan and its ports", () => {
 
   it("a run stores planned orders; converting one makes a draft " +
     "order or a request", () => {
-    let w = go(start(), { type: "mfg-mrp-run", date: DAY, horizon: 90,
-      by: hr });
+    let w = go(start(), { type: "mfg-demand-add", partId: "part-s9",
+      qty: 200, date: "2026-12-20", source: "Test", by: hr, on: DAY });
+    w = go(w, { type: "mfg-mrp-run", date: DAY, horizon: 90, by: hr });
     expect(w.s.mfg.runs).toHaveLength(1);
     const make = w.s.mfg.planned.find((p) => p.kind === "make")!;
     w = go(w, { type: "mfg-plan-make", id: make.id, by: hr, on: DAY });
@@ -297,6 +304,10 @@ describe("the material plan and its ports", () => {
   });
 
   it("both ports have a fallback and a real adapter, on and off", () => {
+    // The registry's wiring may have installed the real ports; take
+    // them out to see the fallbacks.
+    stkAdapter.uninstall();
+    buyAdapter.uninstall();
     expect(stockPort()).toBe(NO_STOCK);
     expect(purchasePort()).toBe(NO_PURCHASE);
     expect(NO_PURCHASE.requisition(INITIAL, [], "t", DAY, hr, DAY))

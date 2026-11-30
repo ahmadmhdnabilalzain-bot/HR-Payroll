@@ -1,0 +1,22 @@
+{
+ "hr": [
+  "#/mfg",
+  "#/mfg/parts",
+  "#/mfg/boms",
+  "#/mfg/routings",
+  "#/mfg/orders",
+  "#/mfg/mrp",
+  "#/mfg/capacity",
+  "#/mfg/costing"
+ ],
+ "gm": [
+  "#/mfg",
+  "#/mfg/parts",
+  "#/mfg/boms",
+  "#/mfg/routings",
+  "#/mfg/orders",
+  "#/mfg/mrp",
+  "#/mfg/capacity",
+  "#/mfg/costing"
+ ]
+}

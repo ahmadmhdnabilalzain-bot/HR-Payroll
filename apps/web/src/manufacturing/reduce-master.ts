@@ -157,7 +157,10 @@ export function reduceMaster<S extends Host>(s: S, a: MasterAction): S {
         version, status: "draft", note: clean(a.note, 200), lines,
         by: a.by, on: a.on };
       try {
-        explode([...m.boms, bom] as BomDef[], a.partId, 1,
+        // Test it as if live: a draft is never walked by the picker.
+        const live = { ...bom, status: "active" as const };
+        explode([...m.boms.filter((b) => b.partId !== a.partId ||
+          b.status !== "active"), live] as BomDef[], a.partId, 1,
           { maxDepth: 12 });
       } catch { return s; }
       return put(s, { boms: [...m.boms, bom],

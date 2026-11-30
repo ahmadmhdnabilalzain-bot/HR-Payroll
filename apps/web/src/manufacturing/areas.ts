@@ -39,7 +39,7 @@ export const AREAS: readonly Area[] = [
     "What each made part is built from, with versions and alternatives.",
     "bill of materials bom components versions alternatives scrap " +
     "where used multi level explode"),
-  a("routings", "Routings and work centres", "المسارات ومراكز العمل",
+  a("routings", "Routings", "المسارات",
     ["routings"], "The steps, times and rates that turn parts into goods.",
     "routing operations work centre work center labour rate overhead " +
     "subcontract supplier setup run time"),
@@ -47,7 +47,7 @@ export const AREAS: readonly Area[] = [
     "Draft, released, in progress and done, with material and cost.",
     "production order manufacturing order release issue reserve " +
     "material finished goods receipt scrap rework close wip"),
-  a("mrp", "Material plan (MRP)", "تخطيط المواد", ["mrp"],
+  a("mrp", "Material plan", "تخطيط المواد", ["mrp"],
     "Net requirements from demand, stock and open orders.",
     "mrp material requirements planning net requirements demand " +
     "planned orders purchase request lead time shortage",
