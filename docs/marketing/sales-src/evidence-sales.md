@@ -53,5 +53,5 @@ Taken from the evidence map's "Where they are ahead" list: native apps, direct p
 
 ## Added 30 Nov (technical set)
 
-Files: `MubinFlow-Technical-Brief.pdf` (3 pages), `MubinFlow-25-Reasons.pdf` (3 pages, 30 reasons; the file name keeps the owner's requested title), and the Comparison front now has a technical-depth panel. Claims are in `evidence-tech.md`.
+Files: `MubinFlow-Technical-Brief.pdf` (3 pages), `MubinFlow-30-Reasons.pdf` (3 pages, 30 reasons; the file name keeps the owner's requested title), and the Comparison front now has a technical-depth panel. Claims are in `evidence-tech.md`.
 Labels: BUILT (shown in today's demonstration or tested in code), INCLUDED AT HANDOVER (owner rulings 24cv, 24cx, 24db: promised, not in the demonstration, scope set in the agreement), COMING LATER (native iOS and Android apps, 24cz). Insurance brokerage is not mentioned (24cw); US-style benefits are not mentioned (24db). The device matrix is not cited (24cy moves it later). Technical panel cells for the open API (Bayzat: no developer portal found, inventory 9.14 and 19.10; Keka: API reference, sources 21 and 27) reuse existing numbered sources.

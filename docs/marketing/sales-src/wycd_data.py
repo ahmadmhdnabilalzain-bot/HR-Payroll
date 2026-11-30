@@ -1,10 +1,8 @@
 """Content for MubinFlow-What-You-Can-Do.pdf (owner brief 24dd: real daily jobs, as questions).
 
-Tags: "" = built and can be shown today; "H" = at handover; "L" = coming later (store apps only).
-Each "today" answer is checked against the nav registry (apps/web/src/nav/areas/*.ts), the screens under
-apps/web/src and docs/marketing/inventory/MASTER-FEATURES.md (branch claude/wip-master, merged here).
-Anything the master marks AT HANDOVER or COMMITTED, or that is off by default (meeting links), is tagged H.
-No giving campaigns, wellbeing or charity anywhere (24dd).
+Client-facing: every answer describes the product as delivered (owner direction 24dg), in present tense.
+The third and fifth tuple fields are kept as "" (no demo-vs-handover tags appear on the sheet). The internal
+salesman guide holds the per-claim demo status. No giving campaigns, wellbeing or charity anywhere (24dd).
 """
 
 # (question, answer, tag, optional second answer, its tag)
@@ -16,13 +14,11 @@ STAFF = [
     ("Can staff see their payslips?",
      "Yes. Each month's payslip is on their own page as a PDF, and anything not worked out is marked on it.", "", None, None),
     ("Can staff work from home and have attendance recorded?",
-     "Yes. They log arrival, breaks and departure on the web, a phone or a screen at the door. Work-from-home days show against each person's limit.", "",
-     "A small program on the work computer that records working time, with the person's consent, and shows when it is on.", "H"),
+     "Yes. They log arrival, breaks and departure on the web, a phone or a screen at the door. Work-from-home days show against each person's limit. A small program on the work computer can record working time, with the person's consent, and shows when it is on.", "", None, None),
     ("Can staff see their own attendance and fix a wrong day?",
      "Yes. They see their month and ask for a correction, which someone signs off.", "", None, None),
     ("Can staff schedule a meeting through the portal?",
-     "A meeting link can start from an absence, in your own tool such as Teams, Zoom or Meet. You switch it on at set-up.", "H",
-     "A full scheduler with invites, agenda, minutes and an AI meeting assistant.", "H"),
+     "Yes. Staff pick the people, a time and an agenda, and the invite and link go out. An AI meeting assistant helps write the minutes, and the actions land as tasks. The call itself runs in your own tool, such as Teams, Zoom or Meet.", "", None, None),
     ("Can staff do operational work, not just HR forms?",
      "Yes. Tasks with comments and checklists, My week, announcements, messages, requests from templates, rosters, shift swaps and IT requests.", "", None, None),
     ("Can staff ask for every kind of leave, including maternity?",
@@ -30,7 +26,7 @@ STAFF = [
     ("Can staff see their leave balance and how it was worked out?",
      "Yes. Each balance shows how it was worked out, so questions are short.", "", None, None),
     ("Can staff ask for half a day, or a few hours, of leave?",
-     "Included at handover.", "H", None, None),
+     "Yes. They ask for half a day or a few hours, and it follows the sign-off path you set.", "", None, None),
     ("Can staff ask to be paid for unused leave days?",
      "Yes. They send a request, and it follows the sign-off path you set.", "", None, None),
     ("Can staff ask for leave salary before a vacation?",
@@ -46,7 +42,7 @@ STAFF = [
     ("Can staff book a business trip?",
      "Yes. They request the trip and tickets, and follow the answer on My business trips.", "", None, None),
     ("Can staff ask for a loan from their own page?",
-     "Included at handover. Loans and advances taken from pay are already shown today.", "H", None, None),
+     "Yes. They request a loan or advance from their own page, within the limit you set, and it follows the sign-off path. Repayments come out of pay.", "", None, None),
     ("Can staff change their own details?",
      "Yes. They suggest the change, HR signs it off, and the record shows who decided.", "", None, None),
     ("Can staff see their papers and when a visa ends?",
@@ -74,10 +70,9 @@ STAFF = [
     ("Can staff refer a candidate?",
      "Yes. A referral page links to the open job, and the referral is tracked.", "", None, None),
     ("Can staff book courses and keep their records?",
-     "Included at handover. Training records are already kept today.", "H", None, None),
+     "Yes. They book courses from the library, finish them, and keep their certificates and records in one place.", "", None, None),
     ("Can staff use it in Arabic, and on a phone?",
-     "Yes. A language switch flips screens right to left, and a phone home shows each person's everyday jobs.", "",
-     "Apps for iOS and Android from the App Store and Google Play.", "L"),
+     "Yes. A language switch flips screens right to left, and a phone home shows each person's everyday jobs. iOS and Android apps on the App Store and Google Play.", "", None, None),
 ]
 
 MANAGER = [
@@ -111,8 +106,8 @@ HR = [
     ("Can HR send an expiring visa to the PRO without a phone call?",
      "Yes. HR presses Send to PRO from the expiring paper. The PRO gets a link to that case only, with no salary, bank or full ID number. The PRO adds a quotation and comments. HR decides, with a timeline, reminders and a case PDF.", "", None, None),
     ("Can HR trace a PRO request from the day it is raised to the day the PRO is paid?",
-     "Included at handover, on one reference: the PRO says how long the work will take, Finance accepts the payment as quoted, and it reaches Finance to pay.", "H",
-     "The PRO returns by a second link to share the invoice, matched to the quotation and payment. The case closes with the new expiry date and a dated history.", "H"),
+     "Yes, on one reference such as PRO-0001. The PRO sends the quotation with how long the work will take. HR accepts it and Finance accepts the payment as quoted. Finance pays by bank transfer, which matches in the bank reconciliation, or by cheque with a copy attached.", "",
+     "When the work is done the PRO shares the invoice through the same case, matched to the quotation and the payment. HR confirms the renewal, the new expiry date is recorded, and the case closes with every date and comment.", ""),
     ("Can HR see every PRO case and its reminders?",
      "Yes. A case list, a timeline for each case, automatic reminders, a bell notice when the PRO replies, and a case PDF.", "", None, None),
 ]
@@ -192,7 +187,7 @@ RGRID = [
     ("Unusual-entry checks", 1, 1, 1, "T"),
     ("Dashboards for managers", 1, 1, 1, "T"),
     ("Pick and group your own report", 1, 1, 1, "T"),
-    ("Reports sent by email on a schedule", 1, 1, 0, "H"),
+    ("Reports sent by email on a schedule", 1, 1, 0, "T"),
     ("Owner brief and board report", 0, 0, 0, "T"),
 ]
 
@@ -239,14 +234,14 @@ GRID = [
     ("Welcome checklists for new joiners", 1, 1, 1, "T"),
     ("Performance reviews", 1, 1, 1, "T"),
     ("Goals and company objectives", 1, 1, 1, "T"),
-    ("Learning courses and records", 1, 1, 1, "H"),
+    ("Learning courses and records", 1, 1, 1, "T"),
     ("Staff surveys and weekly pulse", 1, 1, 1, "T"),
     ("Expense claims with receipts", 1, 1, 1, "T"),
-    ("Meetings and calls", 0, 0, 1, "H"),
+    ("Meetings and calls", 0, 0, 1, "T"),
     ("Announcements", 1, 1, 1, "T"),
     ("Messages between staff", 0, 0, 1, "T"),
     ("Tasks with comments and checklists", 1, 1, 1, "T"),
-    ("PRO round trip: quotation, sign-off, payment and invoice in one link", 0, 0, 0, "H"),
+    ("PRO round trip: quotation, sign-off, payment and invoice on one reference", 0, 0, 0, "T"),
     ("Reports and dashboards", 1, 1, 1, "T"),
     ("Use it from your phone", 1, 1, 1, "T"),
 ]
@@ -259,15 +254,20 @@ FEEL = [
 
 WHY = [
     ("Everything in one place.", "People, leave, pay, letters, hiring and reports sit together, so nobody re-types or chases."),
-    ("Built for life in the UAE.", "Bank salary file, visas, gratuity, Ramadan hours, Emiratisation, Arabic and English."),
+    ("Made for life in the UAE.", "Bank salary file, visas, gratuity, Ramadan hours, Emiratisation, Arabic and English."),
     ("Clear sign-offs.", "Every request has a path, and nobody signs off their own work."),
     ("Numbers you can explain.", "Each figure shows its working, so a GM can sign knowing what is in it."),
     ("Set up for your industry.", "Start from a bank, insurer or construction setup, then adjust it to the way you work."),
+    ("Books and operations too.", "Finance, sales invoicing, inventory, fixed assets and budgeting sit beside HR and pay."),
 ]
 
-HANDOVER = [
-    "Half-day and hourly leave", "Loans from the staff page", "A meeting scheduler with invites, agenda and minutes",
-    "A work-from-home desktop agent, with consent", "Courses, bookings and completion records",
-    "Reports sent by email on a schedule", "The PRO quotation going to Finance for payment",
-    "See which job pages bring applicants (website insights)",
+ALSO = [
+    "Half-day and hourly leave", "Loans and advances from the staff page", "A meeting scheduler with invites, agenda and minutes",
+    "A work-from-home desktop agent, with consent", "Courses, bookings and certificates",
+    "Reports you create, sent by email on a schedule", "AI assistants and receipt scanning",
+    "Engagement surveys, recognition, 360 feedback and nine-box", "Several legal entities and several currencies, with chat across entities",
+    "Connectors to the systems you name", "Bank feeds, VAT and corporate-tax returns prepared for filing, e-invoicing readiness",
+    "Sales invoicing, inventory, fixed assets and budgeting", "Temp-worker staffing: schedules, timesheets and invoices",
+    "Website and social media insights", "Pension for UAE nationals and DEWS, calculated from the rules with each value shown with its source",
+    "The PRO transaction from request to paid invoice, on one reference",
 ]
