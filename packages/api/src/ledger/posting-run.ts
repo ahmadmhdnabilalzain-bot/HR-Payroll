@@ -107,7 +107,9 @@ const MEMO: Partial<Record<PostingEventType, string>> = {
   "prepayment-release": "Prepaid release",
   "expense-accrual": "Expense accrual",
   "salary-file-release": "Pay file released",
-  "statement-match": "Pay file matched to the statement" };
+  "statement-match": "Pay file matched to the statement",
+  "other-payment": "Other payment (not a payroll)",
+  "other-payment-release": "Other payment released (not a payroll)" };
 
 const memoOf = (e: EventRow) => `${MEMO[e.event] ?? e.event} ${
   e.entry_date.slice(0, 7)}`;

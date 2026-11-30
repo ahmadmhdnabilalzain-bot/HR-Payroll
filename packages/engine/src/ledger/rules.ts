@@ -31,6 +31,9 @@ export const POSTING_TERMS = [
   // The pay file's clearing steps (LEDGER 24bq): what was owed, what
   // was released and not yet cleared, and the cash side.
   "release.owed", "release.cleared", "release.cash",
+  // Other payments (LEDGER 24ba): owed in accrued expenses, or in
+  // reimbursements payable; never salaries payable.
+  "other.owed", "other.reimbursement",
 ] as const;
 export type PostingTerm = (typeof POSTING_TERMS)[number];
 
@@ -40,7 +43,7 @@ export const BILL_TERMS: readonly PostingTerm[] = ["bill.net", "bill.vat",
 
 /** Events that carry pay: their lines stay on pay-confidential accounts. */
 export const PAY_EVENTS = ["pay-run", "pay-run-correction",
-  "final-settlement"] as const;
+  "final-settlement", "other-payment", "other-payment-release"] as const;
 /** Supplier bills and credit notes (finance slice B). */
 export const BILL_EVENTS = ["bill", "bill-credit-note"] as const;
 export const POSTING_EVENTS = [...PAY_EVENTS, ...BILL_EVENTS,
