@@ -37,7 +37,8 @@ export function InsightsView(p: ViewProps) {
   if (!ok) return <Outside />;
   return (
     <Suspense fallback={<Loading label={say("t.hub")} page />}>
-      {page === "social" ? <SocialPage />
+      {page === "social" ? <SocialPage
+        params={decodeParams(tab)} />
         : page === "import" ? <ImportPage />
         : page === "analysis" ? <AnalysisView tab={tab ?? "acquisition"}
           params={decodeParams(params)} />
@@ -45,7 +46,8 @@ export function InsightsView(p: ViewProps) {
         : page === "schedules" ? <SchedPage />
         : page === "alerts" ? <AlertsPage />
         : page === "access" ? <AccessPage />
-        : page === "privacy" ? <PrivacyPage /> : <WebsitePage />}
+        : page === "privacy" ? <PrivacyPage />
+        : <WebsitePage params={decodeParams(tab)} />}
     </Suspense>
   );
 }

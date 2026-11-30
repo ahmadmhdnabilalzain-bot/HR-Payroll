@@ -54,6 +54,9 @@ interface Base {
   /** For the demo source only: the last day it has delivered (ISO). A
    * scheduled run moves it on; absent means the whole demo period. */
   through?: string;
+  /** For a CSV import in skip mode: the lines left out (a rejection
+   * report was offered for them). Absent means none. */
+  rejected?: number;
   /** The company's own account that owns these figures. */
   owner: string;
   accountType: AccountType;

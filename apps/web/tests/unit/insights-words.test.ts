@@ -80,7 +80,8 @@ describe("the insights words", () => {
     for (const a of AREAS) {
       expect([a.id, a.label.en !== "" && a.label.ar !== ""])
         .toEqual([a.id, true]);
-      expect([a.id, a.noIt, a.roles]).toEqual([a.id, true, ["hr", "gm"]]);
+      expect([a.id, a.noIt, a.roles]).toEqual(
+        [a.id, true, ["hr", "gm", "manager"]]);
     }
   });
 });

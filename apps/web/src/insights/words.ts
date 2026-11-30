@@ -168,6 +168,24 @@ const BASE = {
     "تجربة: {n} صفًا سليمًا. لم يُستورد شيء بعد."],
   "i.dryBad": ["Dry run: {n} problems. Nothing would be imported.",
     "تجربة: {n} مشكلة. لن يُستورد شيء."],
+  "i.skip": ["Import the good rows and skip the rest (a rejection " +
+    "report is kept)", "استورد الصفوف السليمة وتجاوز الباقي (يُحفظ تقرير " +
+    "الرفض)"],
+  "i.dryAccept": ["Dry run: {n} rows are fine and {m} would be skipped. " +
+    "Nothing is imported yet.", "تجربة: {n} صفًا سليمًا وسيُتجاوز {m}. " +
+    "لم يُستورد شيء بعد."],
+  "i.dryRefused": ["Dry run: the whole file is refused, even when " +
+    "skipping. Nothing would be imported.", "تجربة: الملف كله مرفوض، حتى " +
+    "مع التجاوز. لن يُستورد شيء."],
+  "i.report": ["Download rejection report", "نزّل تقرير الرفض"],
+  "i.reportKept": ["The rejection report of the last import is kept " +
+    "here.", "تقرير الرفض لآخر استيراد محفوظ هنا."],
+  "i.importedSkip": ["Imported {n} rows from {owner}; {m} rows skipped " +
+    "(a rejection report is kept).", "تم استيراد {n} صفًا من {owner}؛ " +
+    "وتم تجاوز {m} (تقرير الرفض محفوظ)."],
+  "i.ev.detail.importSkip": ["{kind}, {source}, owner {owner}, {n} " +
+    "rows, {m} rejected", "{kind}، {source}، المالك {owner}، {n} صفًا، " +
+    "{m} مرفوضًا"],
   "i.row": ["Row {row}", "الصف {row}"],
   "i.imported": ["Imported {n} rows from {owner}.",
     "تم استيراد {n} صفًا من {owner}."],
@@ -178,22 +196,29 @@ const BASE = {
   "i.layouts": ["The two layouts", "الصيغتان"],
   "i.layoutText": ["The first row names the columns, in any order. One " +
     "line is one day. Dates are 2026-11-02. Numbers are whole. A file " +
-    "with any problem imports nothing.", "يسمّي الصف الأول الأعمدة بأي " +
+    "with any problem imports nothing, unless you choose to skip the " +
+    "rows with problems. A file over 1,000,000 characters is refused.",
+  "يسمّي الصف الأول الأعمدة بأي " +
     "ترتيب. السطر الواحد يوم واحد. التواريخ بصيغة 2026-11-02. الأرقام " +
-    "صحيحة. أي ملف فيه مشكلة لا يُستورد منه شيء."],
+    "صحيحة. أي ملف فيه مشكلة لا يُستورد منه شيء، إلا إذا اخترت تجاوز " +
+    "الصفوف التي فيها مشكلة. يُرفض الملف الذي يزيد على مليون حرف."],
   "i.required": ["Needed columns", "الأعمدة المطلوبة"],
   "i.optional": ["Optional columns", "الأعمدة الاختيارية"],
   "i.sample": ["Download a sample {kind} CSV",
     "نزّل نموذج CSV لـ {kind}"],
   "i.colNote.website": ["source is one of direct, search, social, " +
-    "email, referral, other. unique_visitors may not be above visits.",
+    "email, referral, other. unique_visitors may not be above visits. " +
+    "campaign is the company's own campaign name (up to 60 characters). " +
+    "conversions is a whole number.",
   "المصدر أحد: direct أو search أو social أو email أو referral أو " +
-    "other. لا يزيد unique_visitors على visits."],
+    "other. لا يزيد unique_visitors على visits. campaign اسم حملة الشركة " +
+    "(حتى 60 حرفًا). conversions عدد صحيح."],
   "i.colNote.social": ["platform is one of linkedin, instagram, tiktok, " +
     "snapchat, x, other. engagements may not be above reach. spend_aed " +
-    "is an amount in dirhams.", "المنصة إحدى: linkedin وinstagram " +
+    "is an amount in dirhams. campaign is the company's own campaign " +
+    "name (up to 60 characters).", "المنصة إحدى: linkedin وinstagram " +
     "وtiktok وsnapchat وx وother. لا تزيد engagements على reach. " +
-    "spend_aed مبلغ بالدرهم."],
+    "spend_aed مبلغ بالدرهم. campaign اسم حملة الشركة (حتى 60 حرفًا)."],
   "i.logH": ["Saved imports and reports", "الاستيرادات والتقارير المحفوظة"],
   "i.logNone": ["Nothing has been imported or taken yet.",
     "لم يُستورد أو يُصدر شيء بعد."],
@@ -250,6 +275,11 @@ const BASE = {
     "التفاعلات أكثر من الوصول"],
   "e.INS_UNSAFE_TEXT": ["{column} starts with = + - or @, or a control " +
     "character", "{column} يبدأ بـ = أو + أو - أو @ أو رمز تحكم"],
+  "e.INS_DUPLICATE_ROW": ["This line repeats an earlier line (same " +
+    "day and the same other columns)", "هذا السطر يكرر سطرًا سابقًا " +
+    "(اليوم نفسه والأعمدة الأخرى نفسها)"],
+  "e.INS_FILE_TOO_BIG": ["The file is over 1,000,000 characters",
+    "الملف يزيد على مليون حرف"],
   "e.INS_TEXT_TOO_LONG": ["{column} is too long", "{column} طويل جدًا"],
   // Why a step was refused.
   "why.INS_OWNER_MISSING": ["Name the company account that owns the " +
