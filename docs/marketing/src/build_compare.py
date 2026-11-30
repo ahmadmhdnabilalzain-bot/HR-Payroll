@@ -223,7 +223,7 @@ def main():
     b5 = behind_table(R.BEHIND[BEHIND_ON_P4:])
     srcs = "".join(f"<li><b>{SRC_NO[k]}</b> {H(t)}</li>" for k, t in R.SOURCES)
     says = "".join(f"<div><b>&ldquo;{H(a)}&rdquo;</b> {H(renumber(b))}</div>" for a, b in R.SAYS)
-    foot = lambda i: f"<div class=\"foot\"><span>Based on public material retrieved {RETRIEVED}. Vendor pages were read by tool and are partial. Confirm in the demonstration.</span><span>{i} of {PAGES}</span></div>"
+    foot = lambda i: f"<div class=\"foot\"><span>Public material retrieved {RETRIEVED}; read by tool, so partial. Confirm in the demonstration.</span><span>{i} of {PAGES}</span></div>"
     top = lambda t: f"<div class=\"top\"><img src=\"wordmark-ink.svg\" alt=\"MubinFlow\"><span>{t}</span></div>"
     legend = ("<p class=\"legend\"><span class=\"lg\"><i class=\"mk nd\"></i><b>Not documented</b> nothing found in the pages we read for that thing (not a claim that it is absent).</span>"
               "<span class=\"lg\"><i class=\"mk pa\"></i><b>Partial</b> the vendor documents a subset, named in the cell.</span>"
@@ -268,7 +268,7 @@ def main():
 <section class="page" id="p5">
   {top("They have, we do not &middot; sources")}
   {b5}
-  <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here; full URLs in docs/research/*-sources.md)</h2>
+  <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (full URLs in docs/research)</h2>
   <ul class="src">{srcs}</ul>
   <p class="note">Our status comes from the product and its code (docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
   {foot(5)}
