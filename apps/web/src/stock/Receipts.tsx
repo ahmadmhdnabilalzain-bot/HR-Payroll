@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
+import { Empty } from "../ui/templates";
 import { AmountInput, Amt, crumb, Page, Tabs, WhyLine } from "./Bits";
 import { DEFAULT_LOC } from "./model";
 import { planMove, type MoveAction } from "./plan";
@@ -39,8 +40,8 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
       </p>}
       {via !== undefined && <p className={s.honest}>
         {say("rcv.viaPurchase")}</p>}
-      {present && lines.length === 0 && <p className={s.muted}>
-        {say("rcv.none")}</p>}
+      {present && lines.length === 0 && (
+        <Empty compact title={say("rcv.none")} />)}
       {lines.length > 0 && (
         <table className={s.rcvTable}>
           <thead><tr>

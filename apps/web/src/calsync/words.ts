@@ -88,8 +88,8 @@ export const EN = {
   "mine.noIn": "Busy time appears here once it comes in.",
   "mine.gTitle": "My calendar fills when leave is booked or busy time " +
     "comes in",
-  "mine.gWhy": "Nothing has gone out or come in yet, so there is " +
-    "nothing to show for you here.",
+  "mine.gWhy": "Until leave is booked or busy time comes in, there " +
+    "is nothing to show for you here.",
   "mine.gS1": "Book leave and it goes out as Out of office.",
   "mine.gS2": "Busy time from your own calendar comes in as Busy.",
   "mine.gS3": "Only Out of office and Busy are ever shared.",
