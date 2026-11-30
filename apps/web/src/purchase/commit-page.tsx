@@ -92,7 +92,7 @@ export function Commitments(p: { pur: Pur }) {
             : c.say("rep.commit.note")}
         csvName={c.say("rep.commit.file")}
         pdf={commitExtra(c, groups, by, built.ws)} />
-      <div className={s.wrap}>
+      <div className={`${s.wrap} ${r.below}`}>
         <Groups c={c} by={by} setBy={setBy} groups={groups}
           open={(key) => setF(by === "supplier"
             ? { ...f, supplier: key } : { ...f, centre: key })} />

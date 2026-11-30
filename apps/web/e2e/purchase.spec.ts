@@ -30,11 +30,11 @@ const heading = (page: Page, name: string | RegExp) =>
 const signOff = (page: Page) =>
   page.getByRole("button", { name: "Sign off", exact: true });
 
-/** Hide amounts: in the bar, or in the phone's account menu. */
-async function hideAmounts(page: Page, phone: boolean): Promise<void> {
+/** Hide or show amounts: in the bar, or in the phone's account menu. */
+async function toggleAmounts(page: Page, phone: boolean): Promise<void> {
   if (!phone) {
-    await page.getByRole("button", { name: "Hide amounts" }).first()
-      .click();
+    await page.getByRole("button", { name: /^(Hide|Show) amounts/ })
+      .first().click();
     return;
   }
   await page.getByRole("button", { name: /Signed in as/ }).click();
@@ -51,7 +51,7 @@ const moneyOn = async (page: Page): Promise<string[]> => {
     ...[...document.querySelectorAll("[placeholder], [aria-label]")]
       .map((e) => `${e.getAttribute("placeholder") ?? ""} ${
         e.getAttribute("aria-label") ?? ""}`)]);
-  return texts.flatMap((x) => findMoney(x));
+  return texts.flatMap((x) => findMoney(x).map((m) => String(m)));
 };
 
 /** A page that shows something: a heading and words under it. */
@@ -333,11 +333,11 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     // The reports load with figures.
     await go(page, "#/purchase/commitments");
     await expect(heading(page, "Commitments and open orders")).toBeVisible();
-    const po = page.getByRole("row", { name: /^PO-0001 Gulf Peak/ });
+    const po = page.getByRole("row", { name: /^PO-0001 .*Gulf Peak/ });
     await expect(po).toContainText("AED 6,000.00");
     await expect(po).toContainText("AED 3,600.00");
     await expect(po).toContainText("AED 2,400.00");
-    await expect(page.getByRole("row", { name: /^Total 1 order / }))
+    await expect(page.getByRole("row", { name: /^Total .*1 order / }))
       .toBeVisible();
     await go(page, "#/purchase/performance");
     await expect(heading(page, "Supplier performance")).toBeVisible();
@@ -353,6 +353,7 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     for (const hash of PAGES) {
       await go(page, hash);
       await notBlank(page, hash);
+      await fits(page, hash);
       await expect(page.locator("main h1").first(), hash).not
         .toHaveText(DEAD);
       for (const h of await page.locator("main a[href^='#/']")
@@ -367,13 +368,13 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     }
 
     // Hide amounts: no figure on any page, in text or inputs.
-    await hideAmounts(page, phone);
+    await toggleAmounts(page, phone);
     for (const hash of PAGES) {
       await go(page, hash);
       await expect(page.locator("main h1").first()).toBeVisible();
       expect(await moneyOn(page), hash).toEqual([]);
     }
-    await hideAmounts(page, phone);
+    await toggleAmounts(page, phone);
     await go(page, "#/purchase/commitments");
     await expect(page.locator("main")).toContainText("AED 2,400.00");
 
