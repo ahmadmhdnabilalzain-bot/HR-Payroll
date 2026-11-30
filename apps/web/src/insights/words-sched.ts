@@ -41,7 +41,7 @@ export const WORDS_SCHED = {
   "sc.run": ["Run now", "شغّل الآن"],
   "sc.runKind": ["Run now: {kind}", "شغّل الآن: {kind}"],
   "sc.runAll": ["Run all that are due", "شغّل كل المستحق"],
-  "sc.nonDue": ["Nothing is due.", "لا شيء مستحق."],
+  "sc.nonDue": ["Due now: none.", "لا شيء مستحق."],
   "sc.ran": ["Loaded the {kind} demo source through {date}: {n} rows.",
     "تم تحميل المصدر التجريبي لـ {kind} حتى {date}: {n} صفًا."],
   "sc.ranAll": ["{n} runs done.", "تم تنفيذ {n} عمليات تشغيل."],

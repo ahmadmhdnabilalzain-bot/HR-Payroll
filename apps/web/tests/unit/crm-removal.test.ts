@@ -174,6 +174,7 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "packages/contract/src/registry.ts": "adds the crm routes to the table",
   "packages/contract/src/routes.ts": "adds the crm route paths",
   "packages/engine/package.json": "the ./crm export",
+  "packages/engine/tests/purity.test.ts": "the ./crm entry point map",
 };
 /* Also removed with the module, but with no "crm" in the text:
  * apps/web/src/nav/groups.ts holds the group "sales" (only crm areas

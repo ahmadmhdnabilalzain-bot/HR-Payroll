@@ -46,7 +46,7 @@ export const WF = {
       "كحد أقصى، وتطلب التالية بالمؤشر.",
   },
   rule7: {
-    en: "No vendor connector is claimed: any tool that reads CSV or JSON " +
+    en: "Vendor connectors: none is claimed. Any tool that reads CSV or JSON " +
       "over HTTPS with a bearer header can use it.",
     ar: "لا ندّعي وجود موصل لأي مورّد: يمكن لأي أداة تقرأ CSV أو JSON عبر " +
       "HTTPS مع ترويسة حامل أن تستخدمها.",

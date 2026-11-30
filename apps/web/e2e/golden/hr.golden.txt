@@ -1,10 +1,12 @@
 ## #/
 +
++AED 1,635.77
 +AED 5,787.10
 , HR manager
 /
 1 person is out, 0 on leave
 1 person, payment account
+1,635.77
 12 within 60 days
 19,669.06
 2 bank details are missing. Pay is held until they are fixed.
@@ -114,6 +116,7 @@ October pay run
 October: prepared, not paid yet
 Open
 Operations
+Other changes
 Overtime above the daily limit
 Paid
 Pay
@@ -2133,6 +2136,7 @@ MubinFlow demo: fictional data
 My time card
 No proof is awaited.
 Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
+Nothing here
 Nothing recorded yet.
 Off
 Open
@@ -2480,6 +2484,7 @@ Month-end close
 MubinFlow demo: fictional data
 No accountant
 Not set
+Nothing here
 Nothing is shared yet. Share a closed period, a journal or a report.
 Open comments
 Operations
@@ -2586,6 +2591,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No air ticket entitlement is set for this person.
 Nothing here
@@ -2819,6 +2825,7 @@ Letter batches
 Letter library
 Letters
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for you.
 Open
 Operations
@@ -2935,7 +2942,6 @@ Mid-month salary change
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
-No version saved yet.
 Noora Al Shamsi
 Omar Farouk
 On. When switched off no page shows a figure.
@@ -2975,6 +2981,7 @@ Spouse
 Switch the air ticket allowance on
 Switch the allowance on, set the company default for each grade and give one person their own terms. A saved version is never edited: a change is a new version.
 Use this where a contract differs from the default.
+Version not saved yet.
 Vikram Rao
 WPS route
 Who is covered
@@ -3043,7 +3050,6 @@ Experience letter
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
-Find a screen
 Fold the rail
 For a bank: your job, joining date and salary.
 For an embassy, with your passport and job.
@@ -3066,6 +3072,7 @@ Letters and requests. Your details are already filled in; you choose what it is 
 More
 MubinFlow demo: fictional data
 My air ticket
+My project hours
 New equipment
 No-objection letter
 Operations
@@ -4062,9 +4069,9 @@ All reports
 Analysis builder
 Anomaly checks
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
-Ask
 Ask for reports
 Ask in your own words, or pick a question. Each answer names the rule it followed and the records it read.
+Ask question
 Ask, search or run a command
 Assistant
 Assistant rules
@@ -4592,6 +4599,7 @@ No bank is connected, and none is assumed. A live feed refuses until a connectio
 Not connected
 Not read yet
 Nothing has been read yet.
+Nothing here
 Nothing real is contacted. The lines are fictional ones for the Payroll account, Zarqan Demo Bank, made the same way every time.
 Open
 Open bank reconciliation
@@ -4943,7 +4951,7 @@ Inbox
 Make draft record
 MubinFlow demo: fictional data
 No draft records yet.
-No tax rate is set up for this company, so no tax is added.
+Nothing here
 October 2026
 One record for each project and month, built from signed-off billable hours. Handing a record to finance marks it and writes the audit line; it posts nothing and raises no invoice.
 Open
@@ -4960,7 +4968,146 @@ Setup
 Signed in as
 Skip to the page
 Systems migration support
+This company has no tax rate set up, so no tax is added.
 Treasury process map
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Earlier month
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Month: October 2026
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+‹
+›
+⌘K
+## #/billing/mine
+, HR manager
+0 h billable, 0 h not billable
+29
+3
+7
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Billable to the client
+Company news
+Credit review pack
+Date
+Demo mailbox
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Find a screen
+Fold the rail
+Give recognition
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+Hours
+Inbox
+Intranet pages
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave advance
+Leave or letter?
+Lina Khoury
+Loan request
+Log hours
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Message notices
+Moza Al Kaabi
+MubinFlow demo: fictional data
+My air ticket
+My feedback requests
+My learning
+My notifications
+My project hours
+My surveys
+Nimal Perera
+Noora Al Shamsi
+Nothing here
+October 2026
+Omar Farouk
+Open
+Operations
+Paste a request
+Pay
+Payments reconciliation support
+People
+People directory
+Person
+Policy answers
+Priya Nair
+Project
+Rafiq Hossain
+Raise a concern
+Rashid Al Falasi
+Remittance split
+Reports
+Request something
+Resignation
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Synced calendar
+Systems migration support
+The hours you logged on client projects, by month.
+Treasury process map
+Vikram Rao
+You have no project hours this month.
+Your settlement document
+Youssef Adel
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -6586,10 +6733,11 @@ My calendar
 Nimal Perera
 No Out of office entry to change yet: sync first.
 No sync has run yet.
-No version saved yet: calendar sync is off.
 Noora Al Shamsi
 Not connected for anyone yet.
 Not connected: needs the client's own app registration
+Not saved yet: calendar sync is off.
+Nothing here
 Omar Farouk
 Open
 Operations
@@ -6705,9 +6853,11 @@ My calendar
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No booked leave in the calendar yet.
 No busy time has come in yet.
+Nothing here
 Open
 Operations
 Paste a request
@@ -7280,6 +7430,7 @@ MubinFlow demo: fictional data
 November 2026
 Obligations
 Obligations not done and past their due day.
+Open
 Operations
 Overdue obligations
 Overview
@@ -7426,6 +7577,7 @@ Marsa Fresh Foods LLC
 MubinFlow demo: fictional data
 New contract
 Obligations
+Open
 Operations
 Overview
 Owner
@@ -7647,6 +7799,7 @@ Neither party is in breach for a delay or failure caused by an event outside its
 Neither party may pass its rights or duties under this agreement to anyone else without the other party's written agreement, which is not to be withheld without good reason.
 Notices
 Obligations
+Open
 Operations
 Overview
 Pay
@@ -7757,6 +7910,7 @@ Import
 Inbox
 MubinFlow demo: fictional data
 Obligations
+Open
 Operations
 Overview
 Owner of a new contract
@@ -7774,7 +7928,7 @@ Reminders reach the owner's To do and bell for contracts made in this company's 
 Reports
 Retention run
 Rules used
-Save
+Save settings
 Search people and actions
 Security review
 Setup
@@ -9243,6 +9397,7 @@ Import settings
 Inbox
 MubinFlow demo: fictional data
 No batch has been committed yet.
+Nothing here
 Open
 Opening balances file
 Operations
@@ -9359,7 +9514,6 @@ Night
 Night ends
 Night extra (added, in percent)
 Night starts
-No version saved yet: the starting values are shown.
 Nothing
 Only the minutes a person clocked as a break.
 Open
@@ -9409,6 +9563,7 @@ Type a day's clock times and see how the policy treats it. Nothing is saved.
 Under the minimum is an absence; up to the length is a half day; above it and under the standard day is below the standard.
 Unpaid break (minutes)
 Using the values in the form above, saved or not.
+Version not saved yet: the starting values are shown.
 What is taken off for breaks
 Worked
 Worked 540 min.
@@ -9682,7 +9837,8 @@ Net pay before this deduction
 Net pay of these people, today
 Net pay of these people, under the policy
 No one has this kind of deduction in the October 2026 run.
-No version saved yet: every deduction keeps its current basis.
+Not saved yet: every deduction keeps its current basis.
+Nothing here
 Open
 Operations
 Other deductions
@@ -10551,6 +10707,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Operations
 Paste a request
@@ -12295,6 +12452,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Operations
 Paste a request
@@ -12673,6 +12831,7 @@ My feedback requests
 My instructions
 My learning
 My notifications
+My project hours
 My surveys
 New instruction
 No instruction saved yet
@@ -13291,6 +13450,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Operations
 Paste a request
@@ -13649,7 +13809,7 @@ Missing now
 MubinFlow demo: fictional data
 No reminder sent yet.
 No requirement is waived.
-No rules yet, so nothing is flagged. Define the rules, or start from the suggested list and edit it.
+Nothing here
 Nothing is missing for this filter.
 Open
 Operations
@@ -13660,6 +13820,7 @@ Reminder log
 Reports
 Retail and branches
 Rules
+Rules are not defined yet, so nothing is flagged. Define them, or start from the suggested list and edit it.
 Search people and actions
 Setup
 Signed in as
@@ -14669,6 +14830,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 Nothing has been exported yet.
+Nothing here
 Of the exact file you download. The same invoices on the same day always give the same file and the same checksum.
 Only invoices that pass every check
 Open
@@ -14710,8 +14872,8 @@ This product's own neutral layout, version 1.0. It is not the layout of any auth
 Trial balance
 Use the checksum above
 VAT return
-Verify
 Verify a file
+Verify the file
 What was exported
 Which invoices
 [aria-label] 29 waiting
@@ -14758,8 +14920,8 @@ Which invoices
 [title] Open another page
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
-a75b4b71ef8b7e4adbd77c86e6c06d8f54474919ec40ac786a9cbc6060f89f4c
 asOf: The day the checks ran (the demo date).
+d400f8f5f4cbf9bcb265711a340a9cb317a19cac2597c29bff24b4f114f569ab
 invoice-export-all-2026-10-27.json
 invoices[].checks[]: id, passed, findings (codes, not words).
 invoices[].currency: AED.
@@ -14882,7 +15044,7 @@ Opens on
 Operations
 Pay
 People
-Publish
+Publish survey
 Questions
 Recognition wall
 Reports
@@ -15082,6 +15244,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Open
 Operations
@@ -15197,6 +15360,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Nimal Perera
 No cash value: leave out amounts, prices, rewards and points. 0 of 240 characters.
@@ -15306,6 +15470,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No settlement document has been issued for you.
 Not issued yet
@@ -15397,7 +15562,7 @@ Limits
 Limits for each category and grade, and the amount above which a receipt is needed. A saved policy is a new version; older versions stay on the list.
 Mid-month salary change
 MubinFlow demo: fictional data
-No version saved yet. No limits are set.
+Not saved yet. No limits are set.
 On, with no limits set until you add some. While off, nothing is checked.
 Open
 Operations
@@ -15480,6 +15645,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No claim breaks the policy.
+Nothing here
 Open
 Operations
 Pay
@@ -15879,6 +16045,7 @@ Download
 Download PDF
 Drag a PDF or a zip of PDFs here, paste one, or choose a file. I read it and fill in a draft. Nothing is sent until a person signs it off.
 Driver at the time
+Driver not on record
 Driver notified
 Drop a document
 Duplicate of the monitor invoice
@@ -15917,7 +16084,6 @@ My week
 NP
 New
 Nimal Perera
-No driver on record
 Not keeping a safe distance, Abu Dhabi 12 61794
 Operations
 PRO fee invoice: visa renewals
@@ -16752,13 +16918,13 @@ Hiring budget
 Hiring costs
 Hiring requests
 Home
+Hourly cost not set: interview time cannot be costed yet.
 Hourly cost, AED
 Inbox
 Interview slots
 Interviews
 Job postings
 MubinFlow demo: fictional data
-No hourly cost set: interview time cannot be costed yet.
 Offers
 Open
 Open positions
@@ -16996,6 +17162,7 @@ Leave
 Month Cost of hire Hires Per hire
 MubinFlow demo: fictional data
 Nationality
+Nothing here
 Nothing to show yet: no cost has been recorded.
 OKR report
 Open
@@ -17101,8 +17268,7 @@ Keep candidate data for this many months after a requisition closes
 Letter templates
 MubinFlow demo: fictional data
 No decision recorded yet.
-No retention period set: choose one
-No retention period set: choose one. Nothing is due while no period is set.
+Nothing here
 Open
 Operations
 PRO
@@ -17111,6 +17277,8 @@ Pay
 People
 Reports
 Request templates
+Retention period not set: choose one
+Retention period not set: choose one. Nothing is due while no period is set.
 Save the period
 Search people and actions
 Setup
@@ -17543,169 +17711,47 @@ Works out the GPSSA pension of UAE nationals, as we read the law, from each pers
 ⌘K
 ## #/insights/website
 , HR manager
-/ 3,037
-/about 2,697
-/careers 2,609
-/careers/accountant 140
-/careers/accountant 2,492
-/careers/hr-officer 269
-/careers/hr-officer 4,123
-/contact 2,865
-10.1% 28
-12 Oct
-13,901
-14 Sep
-14% 140
-14.3%
-14.4%
-14.6% 0
-15.1% 0
-16.1% 0
-16.3%
-17% 0
-17,823
-19 Oct
-2.9% 14
-20% 95
-21 Sep
-23.1% 269
-26% 156
-28 Sep
 29
-2k
 3
-31 Aug
-32%
-33.9% 96
-3k
-409
-5 Oct
-5.6%
-55%
-6.5%
-6.6%
-61.4%
 7
-7 Sep
-7.1% 20
-AE 9,806
 Add data by file
 Alert rules
 All pages
-Applications
-Applications are up 6% on the month before.
-Applications by source
-Applications per visit: 2.3%
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
-Change on the previous 28 days: +18.9%
-Change on the previous 28 days: +5.5%
-Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
+Company-owned website only. We read visit totals, sources, pages and sign-up or application counts. We add no tracking code and no cookies, and we never follow a person.
 Compare two periods
-Connected (Demo connection, sample data)
-Copy as slide
-Countries
-Country Visits Share
-Daily unique visitors added up; a person who came on two days counts twice.
-Demo data: fictional figures, not from any real account.
-Device Visits Share
-Devices
-Direct 156
-Direct 4,628
-Disconnect
-Download CSV
-Download report
-EG 2,911
-Email 1,266
-Email 20
+Connect your website
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
-Full report
 Hide amounts
 Hiring funnel
 Home
 How many people visited the company's website, where they came from and which pages they read. Totals only, never a person.
-How this is worked out: /
-How this is worked out: /about
-How this is worked out: /careers
-How this is worked out: /careers/accountant
-How this is worked out: /careers/hr-officer
-How this is worked out: /contact
-How this is worked out: AE
-How this is worked out: Applications
-How this is worked out: Applications per visit
-How this is worked out: Change on the previous 28 days
-How this is worked out: Direct
-How this is worked out: EG
-How this is worked out: Email
-How this is worked out: IN
-How this is worked out: Other
-How this is worked out: Other sites
-How this is worked out: SA
-How this is worked out: Search
-How this is worked out: Social
-How this is worked out: Unique visitors
-How this is worked out: Visits
-How this is worked out: Visits, change on the previous 28 days
-How this is worked out: desktop
-How this is worked out: direct
-How this is worked out: email
-How this is worked out: mobile
-How this is worked out: other
-How this is worked out: referral
-How this is worked out: search
-How this is worked out: social
-How this is worked out: tablet
-IN 2,566
 Import insights data
-In plain words
 Inbox
-Most visits come on mobile.
 MubinFlow demo: fictional data
 Open
 Operations
-Other 14
-Other 525
-Other sites 1,792
-Other sites 28
-Page Applications Applications per visit
-Page Visits Share Applications
 Pages and posts
-Pages that bring the most applications
 Pay
 People
 Privacy and data
 Reports
-SA 2,540
 Saved views
 Scheduled imports
-Search 6,043
-Search 96
-Search is your biggest source: 34% of visits.
 Search people and actions
 Seat permissions
 Setup
-Show as table
 Signed in as
 Skip to the page
-Social 3,569
-Social 95
 Social media insights
-Source Applications
-Source Visits Share Applications
-Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
-The Hr officer page was read the most: 4,123 visits.
-Top pages
-Unique visitors
 Visitor sources
-Visits
-Visits by week
 Website insights
-Where visits came from
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -17715,13 +17761,9 @@ Where visits came from
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
-[aria-label] Applications
-[aria-label] Applications by source
-[aria-label] Countries
-[aria-label] Devices
+[aria-label] Connect your website
 [aria-label] Display and language
 [aria-label] Hide amounts
-[aria-label] In plain words
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -17729,13 +17771,9 @@ Where visits came from
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Pages that bring the most applications
 [aria-label] Sections
 [aria-label] Suggested next steps
-[aria-label] Top pages
 [aria-label] Undo history
-[aria-label] Visits by week: 8 weeks
-[aria-label] Where visits came from
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -17753,180 +17791,60 @@ Where visits came from
 [title] Open another page
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
-desktop 5,701
-mobile 10,940
-tablet 1,182
 العربية
 ⌘K
 ## #/insights/social
 , HR manager
-1,189
-1,230 (+25.4%)
-1,835
-12 Oct
-13,816 (+9.7%)
-14 Sep
-18,489
-19 Oct
-2,028
-2,216
-2,605 (+13.2%)
-21 Sep
-248
-28 Sep
 29
-296
 3
-3,750.00
-3,787
-302
-31 Aug
-343
-375
-37k
-397
-4,389
-4,393 (+7%)
-4,733
-4.2%
-4.3%
-4.4%
-4.5%
-424,890
-439
-459
-462
-468
-49k
-5 Oct
-5,580
-5,588 (+7.3%)
-50k
-51k
-525
-52k
-541
-553
-555
-59k
-60k
-628
-66k
-677
 7
-7 Sep
-AED
-AED 3,750.00
 Add data by file
 Alert rules
 All pages
-All platforms 11,221
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
-Around 19:00
 Ask, search or run a command
-Best time to post
-Best-performing post
-Boosted spend
 Campaign insights
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
 Connect the company's own accounts and see, in plain words, how each one is doing.
 Connect your account
-Connected · Demo connection
-Copy as slide
-Demo data: fictional figures, not from any real account.
-Disconnect
-Download CSV
-Download report
-Engagement rate
-Engagements
-Engagements by kind
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Facebook
-Facebook 3,379
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
-Followers
 Full report
 Hide amounts
 Hiring funnel
 Home
-How this is worked out: Best post
-How this is worked out: Best time to post
-How this is worked out: Boosted spend
-How this is worked out: Clicks
-How this is worked out: Comments
-How this is worked out: Engagement rate
-How this is worked out: Engagements
-How this is worked out: Followers
-How this is worked out: Likes
-How this is worked out: Most active platform
-How this is worked out: Most engaged platform
-How this is worked out: Most reach came from Facebook.
-How this is worked out: Posts at 19:00 do best.
-How this is worked out: Reach
-How this is worked out: Saves
-How this is worked out: Shares
-How this is worked out: X is your most engaged platform, down 9% on the four weeks before.
-How this is worked out: You gained 1,222 followers; Facebook grew most.
-How this is worked out: You posted most on Instagram: 25 posts.
-How this is worked out: Your Facebook followers grew by 7%, and 61% of engagements were likes.
-How this is worked out: Your Instagram followers grew by 13%, and 61% of engagements were likes.
-How this is worked out: Your LinkedIn followers grew by 7%, and 61% of engagements were likes.
-How this is worked out: Your X followers grew by 25%, and 61% of engagements were likes.
-How this is worked out: Your best post was "Weekly update 13" on Facebook with 387 engagements.
 Import insights data
-In plain words
 Inbox
 Instagram
-Instagram 2,867
 LinkedIn
-LinkedIn 2,308
-Most active platform
-Most engaged platform
-Most reach came from Facebook.
 MubinFlow demo: fictional data
 Not connected
 Open
-Open dashboard
 Operations
 Pages and posts
 Pay
 People
-Platform Likes Comments Shares Saves Clicks
-Posts at 19:00 do best.
 Privacy and data
-Reach
-Reach by week
 Reports
 Saved views
 Scheduled imports
 Search people and actions
 Seat permissions
 Setup
-Show as table
 Signed in as
 Skip to the page
 Snapchat
 Social media insights
-Source: Demo source. Owner account: demo-company-account. 224 rows, 2026-08-31 to 2026-10-25.
 TikTok
 Visitor sources
 Website insights
-Weekly update 13 (2026-10-11): 387 engagements
 X
-X 2,667
-X is your most engaged platform, down 9% on the four weeks before.
-You gained 1,222 followers; Facebook grew most.
-You posted most on Instagram: 25 posts.
 YouTube
-Your Facebook followers grew by 7%, and 61% of engagements were likes.
-Your Instagram followers grew by 13%, and 61% of engagements were likes.
-Your LinkedIn followers grew by 7%, and 61% of engagements were likes.
-Your X followers grew by 25%, and 61% of engagements were likes.
-Your best post was "Weekly update 13" on Facebook with 387 engagements.
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -17936,26 +17854,23 @@ Your best post was "Weekly update 13" on Facebook with 387 engagements.
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
+[aria-label] Connect your account: Facebook
+[aria-label] Connect your account: Instagram
+[aria-label] Connect your account: LinkedIn
 [aria-label] Connect your account: Snapchat
 [aria-label] Connect your account: TikTok
+[aria-label] Connect your account: X
 [aria-label] Connect your account: YouTube
 [aria-label] Display and language
-[aria-label] Engagements by kind
 [aria-label] Hide amounts
-[aria-label] In plain words
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
-[aria-label] Open dashboard: Facebook
-[aria-label] Open dashboard: Instagram
-[aria-label] Open dashboard: LinkedIn
-[aria-label] Open dashboard: X
 [aria-label] Open pages
 [aria-label] Platforms
-[aria-label] Reach by week: 8 weeks
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -17980,11 +17895,6 @@ Your best post was "Weekly update 13" on Facebook with 387 engagements.
 ⌘K
 ## #/insights/import
 , HR manager
-20 October 2026 Demo setup Connected Social media, Facebook
-20 October 2026 Demo setup Connected Social media, Instagram
-20 October 2026 Demo setup Connected Social media, LinkedIn
-20 October 2026 Demo setup Connected Social media, X
-20 October 2026 Demo setup Connected Website, Website
 29
 3
 7
@@ -17999,12 +17909,9 @@ Bring in figures from the company's own accounts with a CSV file, or look around
 Campaign insights
 Check the file (dry run)
 Choose a CSV file
-Clear Social media data
-Clear Website data
 Company account that owns these figures
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Date By What Detail
 Demo source
 Download a sample Social media CSV
 Download a sample Website CSV
@@ -18026,6 +17933,8 @@ Most people connect an account instead: Social media insights, Website insights
 MubinFlow demo: fictional data
 Needed columns: date, platform, posts, reach, engagements
 Needed columns: date, source, page, visits, unique_visitors
+Nothing has been imported or taken yet.
+Nothing here
 Open
 Operations
 Optional columns: device, country, campaign, conversions
@@ -18046,7 +17955,7 @@ Signed in as
 Skip to the page
 Social media
 Social media insights
-The first row names the columns, in any order. One line is one day. Dates are 2026-10-19. Numbers are whole. A file with any problem imports nothing, unless you choose to skip the rows with problems. A file over 1,000,000 characters is refused.
+The first row names the columns, in any order. One line is one day. Dates are 2026-11-02. Numbers are whole. A file with any problem imports nothing, unless you choose to skip the rows with problems. A file over 1,000,000 characters is refused.
 The id or name the company gives its own page or site, for example company-careers-site.
 The two layouts
 Use demo data for Social media
@@ -18104,159 +18013,47 @@ source is one of direct, search, social, email, referral, other. unique_visitors
 ⌘K
 ## #/insights/analysis/acquisition
 , HR manager
-1,401
-1.6%
-10.1%
-12 Oct
-13,901
-14
-14 Sep
-156
-17,823
-19 Oct
-2,783
-2.3%
-2.7%
-2.9%
-20
-20%
-21 Sep
-26%
-28
-28 Sep
 29
-2k
 3
-3,619
-3.4%
-31 Aug
-33.9%
-3k
-4,696
-409
-412
-5 Oct
 7
-7 Sep
-7.1%
-95
-96
-990
 Alert rules
-All data
 All pages
-Applications
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
-Change
-Change, %
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Conversion rate
-Copy as slide
-Daily unique visitors added up; a person who came on two days counts twice.
-Demo data: fictional figures, not from any real account.
-Direct 4,628
-Download CSV
-Download report
-Each row is one place visitors came from. Share is that source's visits over all visits. Applications are the sign-ups that followed, and the conversion rate is applications over visits. Change compares with the period of the same length just before. Press any figure to see how it was added up.
-Email 1,266
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
+Go to Import
 Hide amounts
 Hiring funnel
 Home
-How this is worked out: Applications: All sources
-How this is worked out: Applications: Direct
-How this is worked out: Applications: Email
-How this is worked out: Applications: Other
-How this is worked out: Applications: Other sites
-How this is worked out: Applications: Search
-How this is worked out: Applications: Social
-How this is worked out: Change, %: All sources
-How this is worked out: Change, %: Direct
-How this is worked out: Change, %: Email
-How this is worked out: Change, %: Other
-How this is worked out: Change, %: Other sites
-How this is worked out: Change, %: Search
-How this is worked out: Change, %: Social
-How this is worked out: Change: All sources
-How this is worked out: Change: Direct
-How this is worked out: Change: Email
-How this is worked out: Change: Other
-How this is worked out: Change: Other sites
-How this is worked out: Change: Search
-How this is worked out: Change: Social
-How this is worked out: Conversion rate: All sources
-How this is worked out: Conversion rate: Direct
-How this is worked out: Conversion rate: Email
-How this is worked out: Conversion rate: Other
-How this is worked out: Conversion rate: Other sites
-How this is worked out: Conversion rate: Search
-How this is worked out: Conversion rate: Social
-How this is worked out: Share: Direct
-How this is worked out: Share: Email
-How this is worked out: Share: Other
-How this is worked out: Share: Other sites
-How this is worked out: Share: Search
-How this is worked out: Share: Social
-How this is worked out: Unique visitors: All sources
-How this is worked out: Unique visitors: Direct
-How this is worked out: Unique visitors: Email
-How this is worked out: Unique visitors: Other
-How this is worked out: Unique visitors: Other sites
-How this is worked out: Unique visitors: Search
-How this is worked out: Unique visitors: Social
-How this is worked out: Visits: All sources
-How this is worked out: Visits: Direct
-How this is worked out: Visits: Email
-How this is worked out: Visits: Other
-How this is worked out: Visits: Other sites
-How this is worked out: Visits: Search
-How this is worked out: Visits: Social
-How to read this
 Import insights data
 Inbox
-Last 4 weeks
-Last week
 MubinFlow demo: fictional data
-Name this view
-Not enough earlier data
-Not enough earlier data Not enough earlier data
+No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
-Other 525
-Other sites 1,792
 Pages and posts
 Pay
 People
-Period
-Period 2026-08-31 to 2026-10-25
 Privacy and data
 Reports
-Save this view
 Saved views
 Scheduled imports
-Search 6,043
 Search people and actions
 Seat permissions
 Setup
-Show as table
 Signed in as
 Skip to the page
-Social 3,569
 Social media insights
-Source Visits Unique visitors Share Applications Conversion rate Previous period Change Change, %
-Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
-Unique visitors
 Visitor sources
-Visits
 Visits and visitors by traffic source, how many turned into applications, and the change on the period before.
-Visits by week
 Website insights
 Where visitors come from
 [aria-label] 29 waiting
@@ -18270,7 +18067,6 @@ Where visitors come from
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
-[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -18278,13 +18074,9 @@ Where visitors come from
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Period
-[aria-label] Save this view
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
-[aria-label] Visits by week: 8 weeks
-[aria-label] Where visitors come from
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -18306,129 +18098,31 @@ Where visitors come from
 ⌘K
 ## #/insights/analysis/campaigns
 , HR manager
-0
-0.00
-1,927
-1.4%
-1.6%
-101,015
-13,901
-155,041
-168,834
-18,489
-2,039
-2.1%
-2.3%
-2.5%
-2.9%
-20
-23
-257
 29
 3
-3,750.00
-30
-37
-4,332
-4.1%
-4.3%
-4.4%
-4.6%
-409
-42
-424,890
-6,981
 7
-7,176
-72
-8,089
-856
-990
-A campaign is a name the company put on its own lines. Lines with no name are grouped as No campaign. Website columns count visits and applications; social columns count posts, reach and engagements. No cost per application is worked out.
-AED
-AED 0.00
-AED 3,750.00
 Alert rules
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
-Campaign Visits Unique visitors Applications Conversion rate Posts Reach Engagements Engagement rate Boosted spend
 Campaign insights
 Campaigns
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Demo data: fictional figures, not from any real account.
-Download CSV
-Download report
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
+Go to Import
 Hide amounts
 Hiring funnel
 Home
-How this is worked out: Applications: All sources
-How this is worked out: Applications: No campaign
-How this is worked out: Applications: careers-newsletter
-How this is worked out: Applications: culture-week
-How this is worked out: Applications: linkedin-hiring
-How this is worked out: Applications: search-ads-careers
-How this is worked out: Boosted spend: All sources
-How this is worked out: Boosted spend: No campaign
-How this is worked out: Boosted spend: careers-newsletter
-How this is worked out: Boosted spend: culture-week
-How this is worked out: Boosted spend: linkedin-hiring
-How this is worked out: Boosted spend: search-ads-careers
-How this is worked out: Conversion rate: All sources
-How this is worked out: Conversion rate: No campaign
-How this is worked out: Conversion rate: careers-newsletter
-How this is worked out: Conversion rate: culture-week
-How this is worked out: Conversion rate: linkedin-hiring
-How this is worked out: Conversion rate: search-ads-careers
-How this is worked out: Engagement rate: All sources
-How this is worked out: Engagement rate: No campaign
-How this is worked out: Engagement rate: careers-newsletter
-How this is worked out: Engagement rate: culture-week
-How this is worked out: Engagement rate: linkedin-hiring
-How this is worked out: Engagement rate: search-ads-careers
-How this is worked out: Engagements: All sources
-How this is worked out: Engagements: No campaign
-How this is worked out: Engagements: careers-newsletter
-How this is worked out: Engagements: culture-week
-How this is worked out: Engagements: linkedin-hiring
-How this is worked out: Engagements: search-ads-careers
-How this is worked out: Posts: All sources
-How this is worked out: Posts: No campaign
-How this is worked out: Posts: careers-newsletter
-How this is worked out: Posts: culture-week
-How this is worked out: Posts: linkedin-hiring
-How this is worked out: Posts: search-ads-careers
-How this is worked out: Reach: All sources
-How this is worked out: Reach: No campaign
-How this is worked out: Reach: careers-newsletter
-How this is worked out: Reach: culture-week
-How this is worked out: Reach: linkedin-hiring
-How this is worked out: Reach: search-ads-careers
-How this is worked out: Unique visitors: All sources
-How this is worked out: Unique visitors: No campaign
-How this is worked out: Unique visitors: careers-newsletter
-How this is worked out: Unique visitors: culture-week
-How this is worked out: Unique visitors: linkedin-hiring
-How this is worked out: Unique visitors: search-ads-careers
-How this is worked out: Visits: All sources
-How this is worked out: Visits: No campaign
-How this is worked out: Visits: careers-newsletter
-How this is worked out: Visits: culture-week
-How this is worked out: Visits: linkedin-hiring
-How this is worked out: Visits: search-ads-careers
-How to read this
 Import insights data
 Inbox
 MubinFlow demo: fictional data
-Name this view
-No campaign 10,332
-Not computed
+No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18436,7 +18130,6 @@ Pay
 People
 Privacy and data
 Reports
-Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -18445,8 +18138,6 @@ Setup
 Signed in as
 Skip to the page
 Social media insights
-Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
-Total 17,823
 Visitor sources
 Website and social figures side by side, by the campaign the company named on each line.
 Website insights
@@ -18459,10 +18150,8 @@ Website insights
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
-[aria-label] Campaigns
 [aria-label] Display and language
 [aria-label] Hide amounts
-[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -18470,7 +18159,6 @@ Website insights
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Save this view
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -18491,74 +18179,42 @@ Website insights
 [title] Open another page
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
-careers-newsletter 1,266
-culture-week 2,478
-linkedin-hiring 1,091
-search-ads-careers 2,656
 العربية
 ⌘K
 ## #/insights/analysis/funnel
 , HR manager
-17,267
-2,609
 29
 3
-4.4%
-406,401
-51.8%
-6,206
-6.2%
-6.6%
 7
-71.7%
-8,599
-A step rate is the step's count over the count before it. The drop-off is what fell away.
 Alert rules
 All pages
-Applications 409
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
-Careers section visits 9,224
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Demo data: fictional figures, not from any real account.
-Download CSV
-Download report
-Each step is counted from the step before it. The step rate is the share that carried on; the drop-off is the number that did not. If the data has no applications figure, that step is left out rather than shown as nought.
-Engagements 18,489
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
-Follower gain +1,222
+Go to Import
 Hide amounts
 Hiring funnel
 Home
 How many visits reach the careers pages, a job page and an application, and where people drop away.
-How this is worked out: Applications
-How this is worked out: Careers section visits
-How this is worked out: Engagements
-How this is worked out: Follower gain
-How this is worked out: Job page visits
-How this is worked out: Reach
-How this is worked out: Visits
-How to read this
 Import insights data
 Inbox
-Job page visits 6,615
 MubinFlow demo: fictional data
-Name this view
+No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
 Pay
 People
 Privacy and data
-Reach 424,890
 Reports
-Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -18566,13 +18222,8 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
-Social funnel
 Social media insights
-Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
-Step Count Step rate Drop-off
 Visitor sources
-Visits 17,823
-Website funnel
 Website insights
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -18585,7 +18236,6 @@ Website insights
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
-[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -18593,12 +18243,9 @@ Website insights
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Save this view
 [aria-label] Sections
-[aria-label] Social funnel
 [aria-label] Suggested next steps
 [aria-label] Undo history
-[aria-label] Website funnel
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -18620,172 +18267,38 @@ Website insights
 ⌘K
 ## #/insights/analysis/content
 , HR manager
-/ 3,037
-/about 2,697
-/careers 2,609
-/careers/accountant 2,492
-/careers/hr-officer 4,123
-/contact 2,865
-0
-0%
-107
-109
-124
-138
-14%
-14.6%
-140
-144
-15.1%
-150
-159
-16.1%
-167
-168
-169
-17%
-198
-2.1%
-2.2%
-2.4%
-2.6%
-201
-219
-23.1%
-237
-240
-253
-269
-273
-274
 29
 3
-3.2%
-3.3%
-3.4%
-3.5%
-3.6%
-381
-387
-4.1%
-4.3%
-4.4%
-4.7%
-5%
-5.1%
-5.6%
-5.8%
-6%
-6.4%
-6.5%
-6.6%
-6.8%
-66
-69
 7
-76
-88
-A note on our new careers page X 2026-09-06 4,230
 Alert rules
 All pages
-All platforms
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Demo data: fictional figures, not from any real account.
-Download CSV
-Download report
-Engagement rate
-Engagements
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Every website page and every titled post, ranked.
 FK
-Facebook
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
+Go to Import
 Hide amounts
 Hiring funnel
 Home
-How this is worked out: A note on our new careers page
-How this is worked out: Applications: /
-How this is worked out: Applications: /about
-How this is worked out: Applications: /careers
-How this is worked out: Applications: /careers/accountant
-How this is worked out: Applications: /careers/hr-officer
-How this is worked out: Applications: /contact
-How this is worked out: Conversion rate: /
-How this is worked out: Conversion rate: /about
-How this is worked out: Conversion rate: /careers
-How this is worked out: Conversion rate: /careers/accountant
-How this is worked out: Conversion rate: /careers/hr-officer
-How this is worked out: Conversion rate: /contact
-How this is worked out: Join our team
-How this is worked out: Life at the company
-How this is worked out: Meet the finance team
-How this is worked out: Office day in pictures
-How this is worked out: Our Emiratisation journey
-How this is worked out: Ramadan working hours
-How this is worked out: Share: /
-How this is worked out: Share: /about
-How this is worked out: Share: /careers
-How this is worked out: Share: /careers/accountant
-How this is worked out: Share: /careers/hr-officer
-How this is worked out: Share: /contact
-How this is worked out: Visits: /
-How this is worked out: Visits: /about
-How this is worked out: Visits: /careers
-How this is worked out: Visits: /careers/accountant
-How this is worked out: Visits: /careers/hr-officer
-How this is worked out: Visits: /contact
-How this is worked out: We are hiring in Dubai
-How this is worked out: Weekly update 1
-How this is worked out: Weekly update 10
-How this is worked out: Weekly update 11
-How this is worked out: Weekly update 12
-How this is worked out: Weekly update 13
-How this is worked out: Weekly update 14
-How this is worked out: Weekly update 15
-How this is worked out: Weekly update 16
-How this is worked out: Weekly update 17
-How this is worked out: Weekly update 2
-How this is worked out: Weekly update 3
-How this is worked out: Weekly update 4
-How this is worked out: Weekly update 5
-How this is worked out: Weekly update 6
-How this is worked out: Weekly update 7
-How this is worked out: Weekly update 8
-How this is worked out: Weekly update 9
-How this is worked out: Welcome our new colleagues
-How to read this
 Import insights data
 Inbox
-Instagram
-Join our team X 2026-08-31 4,057
-Life at the company LinkedIn 2026-09-13 2,648
-LinkedIn
-Meet the finance team LinkedIn 2026-09-18 3,842
 MubinFlow demo: fictional data
-Name this view
-Office day in pictures Instagram 2026-08-31 2,774
+No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
-Other
-Our Emiratisation journey LinkedIn 2026-09-06 3,997
-Page Visits Share Applications Conversion rate
 Pages and posts
 Pay
 People
-Platform
-Post Platform Date Reach Engagements Engagement rate
-Posts with a title
 Privacy and data
-Ramadan working hours Instagram 2026-09-01 3,880
-Reach
 Reports
-Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -18793,35 +18306,9 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
-Snapchat
 Social media insights
-Sort by
-Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
-The first table ranks every page by visits. The second ranks posts that have a title; choose a platform and what to sort by. A rate is engagements over reach.
-TikTok
 Visitor sources
-We are hiring in Dubai LinkedIn 2026-09-02 3,205
 Website insights
-Weekly update 1 Facebook 2026-09-02 4,772
-Weekly update 10 Facebook 2026-09-30 5,869
-Weekly update 11 Facebook 2026-10-05 5,789
-Weekly update 12 Facebook 2026-10-07 6,028
-Weekly update 13 Facebook 2026-10-11 6,026
-Weekly update 14 Facebook 2026-10-12 3,442
-Weekly update 15 Facebook 2026-10-15 5,308
-Weekly update 16 Facebook 2026-10-16 5,708
-Weekly update 17 Facebook 2026-10-17 3,201
-Weekly update 2 Facebook 2026-09-08 5,368
-Weekly update 3 Facebook 2026-09-11 4,812
-Weekly update 4 Facebook 2026-09-14 4,680
-Weekly update 5 Facebook 2026-09-15 5,300
-Weekly update 6 Facebook 2026-09-16 3,313
-Weekly update 7 Facebook 2026-09-20 5,324
-Weekly update 8 Facebook 2026-09-25 4,166
-Weekly update 9 Facebook 2026-09-26 4,874
-Welcome our new colleagues Instagram 2026-09-02 3,191
-X
-YouTube
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -18833,7 +18320,6 @@ YouTube
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
-[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -18841,10 +18327,7 @@ YouTube
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Posts with a title
-[aria-label] Save this view
 [aria-label] Sections
-[aria-label] Sort by
 [aria-label] Suggested next steps
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
@@ -18867,83 +18350,39 @@ YouTube
 العربية
 ⌘K
 ## #/insights/analysis/compare
-+0.2 pts
-+173
-+231
 , HR manager
--12.3%
--16.7%
--18.2%
--3.4%
--8.9%
-1,901
-11
-148
-2,422
-2,582
 29
 3
-4%
-4.3%
-59,520
-60
 7
-9.1%
-9.5%
-A period ends on the last day in the data, never on today's date. The previous period is the same length, just before.
 Alert rules
 All pages
-Applications 50
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
-Change in followers 143
 Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
 Compare two periods
-Demo data: fictional figures, not from any real account.
-Download CSV
-Download report
-Engagement rate 4.5%
-Engagements 2,353
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
-Figure Period A Period B Change Change, %
 Fold the rail
+Go to Import
 Hide amounts
 Hiring funnel
 Home
-How this is worked out: Applications
-How this is worked out: Change in followers
-How this is worked out: Engagement rate
-How this is worked out: Engagements
-How this is worked out: Posts
-How this is worked out: Reach
-How this is worked out: Unique visitors
-How this is worked out: Visits
-How to read this
 Import insights data
 Inbox
-Last 4 weeks against the 4 before
-Last week against the week before
 MubinFlow demo: fictional data
-Name this view
+No data yet. Import a CSV file or use the demo source.
+Nothing here
 One period against the one before it, for the website and for social media.
 Open
 Operations
 Pages and posts
 Pay
 People
-Period
-Period A is the latest stretch in the data and period B is the stretch of the same length just before it. Both end on the last day in the data, never on today's date. Change is A minus B; percent change is that over B, and is not computed when B is nought.
-Period A: 2026-10-19 / 2026-10-25
-Period B: 2026-10-12 / 2026-10-18
-Posts 9
 Privacy and data
-Reach 52,174
 Reports
-Save this view
 Saved views
 Scheduled imports
 Search people and actions
@@ -18951,13 +18390,8 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
-Social media
 Social media insights
-Source: Demo source. Owner account: demo-company-account. 336 rows, 2026-08-31 to 2026-10-25.
-Unique visitors 2,074
 Visitor sources
-Visits 2,653
-Website
 Website insights
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -18970,7 +18404,6 @@ Website insights
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
-[aria-label] How to read this
 [aria-label] In this group
 [aria-label] Loading
 [aria-label] Messages
@@ -18978,13 +18411,9 @@ Website insights
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Period
-[aria-label] Save this view
 [aria-label] Sections
-[aria-label] Social media
 [aria-label] Suggested next steps
 [aria-label] Undo history
-[aria-label] Website
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -19003,11 +18432,6 @@ Website insights
 [title] Search people and actions
 [title] Shortcut: Alt+Shift+P
 العربية
-−10
-−2
-−229
-−5
-−7,346
 ⌘K
 ## #/insights/saved
 , HR manager
@@ -19020,8 +18444,6 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Campaign insights
 Compare two periods
-Download PDF
-Download the list as PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -19034,8 +18456,9 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 My views
-Name Page Settings Saved by Actions
 No views are saved yet. Use Save this view on a page.
+Nobody has shared a view yet.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -19053,11 +18476,8 @@ Shared with me
 Signed in as
 Skip to the page
 Social media insights
-Social, last four weeks against the four beforeShared Analysis: compare Last 4 weeks Demo setup, 20 October 2026
 Visitor sources
 Website insights
-Website, last four weeksShared Website insights Last 4 weeks Demo setup, 20 October 2026
-Where visitors come fromShared Analysis: acquisition Last 4 weeks Demo setup, 20 October 2026
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -19102,14 +18522,11 @@ Where visitors come fromShared Analysis: acquisition Last 4 weeks Demo setup, 20
 ⌘K
 ## #/insights/schedules
 , HR manager
-20 October 2026 Demo setup Schedule Social media: Weekly
-20 October 2026 Demo setup Schedule Website: Weekly
 29
 3
 7
 Alert rules
 All pages
-Already up to date
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Campaign insights
@@ -19117,7 +18534,7 @@ Company-owned accounts only. These figures come from accounts the company owns. 
 Compare two periods
 Daily
 Data Source How often Last run Loaded through Next due Status Rows loaded Run
-Date By What Detail
+Due now: none.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -19126,14 +18543,12 @@ Fold the rail
 Hide amounts
 Hiring funnel
 Home
-How this is worked out: Rows loaded, Social media
-How this is worked out: Rows loaded, Website
 Import insights data
 Inbox
 MubinFlow demo: fictional data
-Never Nothing loaded 27 October 2026 Up to date 224 rows
-Never Nothing loaded 27 October 2026 Up to date 336 rows
-Nothing is due.
+Never Nothing loaded - Schedule off 0 rows
+No schedule has been changed and nothing has been run yet.
+Nothing here
 Off
 Open
 Operations
@@ -19228,8 +18643,6 @@ Crossed in earlier weeks
 Crosses when it
 Crossing now
 Data
-Delete
-Edit
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Falls by this percent on the week before
@@ -19248,10 +18661,11 @@ Is above the threshold
 Is below the threshold
 Manager
 MubinFlow demo: fictional data
-Name What it watches Who is told State Actions
 Name of the rule (up to 60 characters)
+No alert rules yet. Add one below, or add the example rules.
 No rule crossed in an earlier week.
 No rule is crossing in the last complete week.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -19269,19 +18683,16 @@ Seat permissions
 Setup
 Signed in as
 Skip to the page
-Social engagement rate below 1 percent Social engagement rate is below 1% HR, General manager On
 Social media
 Social media insights
 Tell these seats
 Threshold
-Turn off
 Visitor sources
 Website
 Website applications
 Website insights
 Website unique visitors
 Website visits
-Website visits fall by 20 percent on the week Website visits falls by 20 percent on the week before HR, General manager On
 Window: the last complete week (Monday to Sunday) in the data. A change is against the week before.
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -19295,11 +18706,7 @@ Window: the last complete week (Monday to Sunday) in the data. A change is again
 [aria-label] All pages in Setup
 [aria-label] Crossed in earlier weeks
 [aria-label] Crossing now
-[aria-label] Delete: Social engagement rate below 1 percent
-[aria-label] Delete: Website visits fall by 20 percent on the week
 [aria-label] Display and language
-[aria-label] Edit: Social engagement rate below 1 percent
-[aria-label] Edit: Website visits fall by 20 percent on the week
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -19311,8 +18718,6 @@ Window: the last complete week (Monday to Sunday) in the data. A change is again
 [aria-label] Rules
 [aria-label] Sections
 [aria-label] Suggested next steps
-[aria-label] Turn off: Social engagement rate below 1 percent
-[aria-label] Turn off: Website visits fall by 20 percent on the week
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -19364,6 +18769,7 @@ Inbox
 Manager
 MubinFlow demo: fictional data
 Nobody has changed anything yet. Every seat has its default.
+Nothing here
 Only the General manager can change this table. You can read it.
 Open
 Operations
@@ -19475,7 +18881,7 @@ A connection reads: How many followers the account has, and how that changes; Th
 A connection reads: Visit totals for the website; Where the visits came from, as totals; Which pages were read, as totals; How many sign-ups or applications followed, as a count.
 A file with any of these column names is refused:
 Alert rules
-Alert rules: 2 entries in the log
+Alert rules: 0 entries in the log
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -19490,7 +18896,6 @@ Data Source Owner account Rows Period
 Employee: nothing in Insights
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
-Facebook: Demo connection (sample data), account Demo account
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -19506,12 +18911,13 @@ Import insights data
 Import log: 0 imports, 0 clears, 0 reports
 In this demo, in your browser; nothing leaves it.
 Inbox
-Instagram: Demo connection (sample data), account Demo account
 Kept until cleared.
-LinkedIn: Demo connection (sample data), account Demo account
 Manager: nothing in Insights
 MubinFlow demo: fictional data
 Names, emails, phone numbers, IP addresses, cookie or device ids, handles, or any column about a private person. Only totals are kept.
+No account is connected.
+Nothing here
+Nothing to clear.
 Open
 Open Social media insights
 Open Website insights
@@ -19523,30 +18929,28 @@ Privacy and data
 Reports
 Saved items and change logs
 Saved views
-Saved views: 6 entries in the log
+Saved views: 0 entries in the log
 Scheduled imports
-Schedules: 2 entries in the log
+Schedules: 0 entries in the log
 Search people and actions
 Seat permission changes: 0
 Seat permissions
 Setup
 Signed in as
 Skip to the page
-Social media Demo connection demo-company-account 224 31 August 2026 - 25 October 2026
+Social media Nothing imported
 Social media insights
 The IT manager never sees pay or spend.
 The rule
 To disconnect an account, open the module and disconnect it there. Disconnecting removes that account's sample data from the dashboards.
 Visitor sources
-Website Demo connection demo-company-account 336 31 August 2026 - 25 October 2026
+Website Nothing imported
 Website insights
-Website: Demo connection (sample data), account Demo account
 What Insights keeps, what it never keeps, where it lives and how to remove it. Worked out from what is stored now.
 What is never stored or collected
 What is stored
 Where it lives
 Who can read it
-X: Demo connection (sample data), account Demo account
 [aria-label] 29 waiting
 [aria-label] 3 waiting
 [aria-label] 7 waiting
@@ -23124,7 +22528,7 @@ Price jump flagged above (percent)
 Reports
 Rule change preview
 Salary file settings
-Save
+Save the setting
 Search people and actions
 Setup
 Share held (%)
@@ -25530,6 +24934,7 @@ My entry
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 News
 News addressed to you, newest and pinned first.
@@ -25628,6 +25033,7 @@ My entry
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 New page
 News
@@ -25772,6 +25178,7 @@ My entry
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Name, job title, department or location
 Names, job titles, departments, locations and work contact details. No pay and no personal details.
@@ -25945,6 +25352,7 @@ New news item
 News
 News and pages
 No news written yet.
+Nothing here
 Open
 Operations
 Org chart
@@ -27121,7 +26529,6 @@ Medical fitness test of a new hire: Not computed. Reason: no official day count 
 Monthly basic salary, AED
 MubinFlow demo: fictional data
 Nationality
-No number is shown for these, because the sources we read do not confirm one.
 Not a payslip deduction here. Who must pay is not confirmed.
 Notice and leave
 OKR report
@@ -27144,6 +26551,7 @@ Signed in as
 Skip to the page
 Statutory reference
 Succession report
+These show no number, because the sources we read do not confirm one.
 This company's salary route is set as outside the Wage Protection System in Setup. The test below is for reference only.
 Transferred (the {salaryFile}), AED
 Type a monthly basic salary to see the amount in the notice.
@@ -27860,6 +27268,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 New joiner path
 Nothing here
@@ -28188,6 +27597,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No leave salary advance has been asked for yet.
 Only the General Manager changes these. HR reads them.
@@ -29205,6 +28615,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No loan has been asked for from the portal yet.
 Open
@@ -29326,6 +28737,7 @@ Library samples
 MubinFlow demo: fictional data
 New blank template
 No-objection letter
+Nothing here
 Offer
 Offer of employment
 Onboarding
@@ -29434,6 +28846,7 @@ Letter library
 Letters
 MubinFlow demo: fictional data
 No batch yet.
+Nothing here
 Open
 Operations
 Paper letters
@@ -29508,7 +28921,6 @@ Expenses policy
 FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
-Find a screen
 Find in policies
 Fold the rail
 Hide amounts
@@ -29522,6 +28934,7 @@ Leave policy
 More
 MubinFlow demo: fictional data
 My air ticket
+My project hours
 Not acknowledged
 Notice period policy
 Open
@@ -29811,6 +29224,7 @@ Messaging channel
 MubinFlow demo: fictional data
 Named connectors
 Nobody has turned notices on yet. Each person does it on their own page, Message notices.
+Nothing here
 Notice types
 Open
 Open the delivery log
@@ -29821,7 +29235,7 @@ People
 Pick someone who turned notices on and a kind. The message is queued in the delivery log. Nothing is sent to anyone.
 Reports
 Salaries sent for payment
-Save
+Save notices
 Search people and actions
 Send a test notice
 Send payroll notices and a locked payslip link to a phone, only to people who turned it on for themselves.
@@ -29905,6 +29319,7 @@ MubinFlow demo: fictional data
 Named connectors
 No message has been sent.
 Nobody has started.
+Nothing here
 Open
 Operations
 Pay
@@ -30000,6 +29415,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Off. You have not turned it on.
 Only you can turn this on. HR cannot do it for you.
@@ -30130,8 +29546,9 @@ New allowances a month, added, in dirhams
 New monthly basic, in dirhams
 Nimal Perera
 No salary change is dated inside this month.
-No version saved yet: a change is a flag only.
 Noora Al Shamsi
+Not saved yet: a change is a flag only.
+Nothing here
 Omar Farouk
 Once the General manager signs it off, the payslip of that month is worked out again: the days before the date at the old basic and allowances, the days from the date at the new.
 Open
@@ -31238,6 +30655,7 @@ Review
 Save and leave
 Search people and actions
 See all changes
+See what was prepared
 Sign off
 Sign off October pay
 Sign off and send for release
@@ -32881,6 +32299,7 @@ Leave
 Measure Where it stands State
 MubinFlow demo: fictional data
 Nationality
+Not checked yet
 OKR report
 Operations
 Owner brief
@@ -33691,6 +33110,7 @@ Leave · Rafiq Hossain
 Leave: Leave request
 Microsoft Teams
 MubinFlow demo: fictional data
+Nothing here
 Nothing posted yet.
 Open
 Operations
@@ -33816,6 +33236,7 @@ MubinFlow demo: fictional data
 Named connectors
 No figures are written in this message.
 Nothing has been sent yet.
+Nothing here
 Off. Nothing is sent while this is off.
 Open
 Operations
@@ -33929,6 +33350,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Notices I want
 Open
@@ -34028,6 +33450,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No mail has arrived.
 Nothing here
@@ -36637,6 +36060,7 @@ Leave liability
 Leave type
 MubinFlow demo: fictional data
 No part-day request yet.
+Nothing here
 Open
 Operations
 Part-day booking
@@ -36729,6 +36153,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for your sign off.
 Open
 Operations
@@ -36815,6 +36240,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits to be booked.
 Open
 Operations
@@ -36907,7 +36333,7 @@ If off, people can ask only for the first or the second half of a day.
 Inbox
 Mid-month salary change
 MubinFlow demo: fictional data
-No version saved yet. The company defaults apply.
+Not saved yet. The company defaults apply.
 Open
 Operations
 Part-day leave
@@ -37003,6 +36429,7 @@ FK
 Fatima Al Ketbi
 Fatima Al Ketbi Human resources Full-time (no hours set) Open
 Fold the rail
+Full-time week not set: previews cannot be worked out yet.
 Full-time week, hours
 Grace Wanjiru Human resources Full-time (no hours set) Open
 Hamdan Al Dhaheri Retail and branches Full-time (no hours set) Open
@@ -37030,7 +36457,6 @@ Mariam Al Suwaidi Retail and branches Full-time (no hours set) Open
 Moza Al Kaabi Retail and branches Full-time (no hours set) Open
 MubinFlow demo: fictional data
 Nimal Perera Operations Full-time (no hours set) Open
-No full-time week set: previews cannot be worked out yet.
 Noora Al Shamsi Retail and branches Full-time (no hours set) Open
 Offers
 Omar Farouk Corporate banking Full-time (no hours set) Open
@@ -37202,6 +36628,7 @@ Nimal Perera 28 January 2024 27 July 2024 6 No flag Explain 1 counted within the
 None recorded here yet.
 Noora Al Shamsi
 Note (needed for a different employer or separate company)
+Nothing here
 Offers
 Omar Farouk
 Open
@@ -38055,6 +37482,7 @@ MubinFlow demo: fictional data
 No note has been sent.
 No pay request waits for a decision.
 Notes sent to the General manager
+Nothing here
 Open
 Pay before joining
 Pay proposals
@@ -40342,7 +39770,7 @@ Issued 14 September 2026, due 14 October 2026
 Issued 2 October 2026, due 2 November 2026
 Issued 20 October 2026, due 20 November 2026
 Issued 22 September 2026, due 22 October 2026
-Issued 5 October 2026, due 5 November 2026
+Issued 5 October 2026, due 15 October 2026
 MubinFlow demo: fictional data
 No signed-off supplier invoice is waiting.
 Nothing here
@@ -40979,6 +40407,7 @@ Hiring checks
 MubinFlow demo: fictional data
 No correction has been prepared for this run.
 No recall once a file exists
+Nothing here
 Off-cycle
 Once the salary file is issued the run is not recalled and the file is not edited. A change then is a correction: money owed to a person is a rectification payment, money owed back is a deduction carried into next month's run.
 Open
@@ -49594,6 +49023,7 @@ Ask, search or run a command
 Ayesha Siddiqui
 Categories
 Category
+Category not set yet
 Category report
 Company grades
 Contingent: agency or contractor
@@ -49629,8 +49059,6 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 News and pages
 Nimal Perera
-No category yet
-No probation · 8 h a day · Not a shift worker
 Noora Al Shamsi
 Omar Farouk
 Open
@@ -49672,6 +49100,7 @@ Structure sandbox
 Terms and categories
 The terms and pay terms in force today, the category, and any change waiting for the General manager.
 Vikram Rao
+Without probation · 8 h a day · Not a shift worker
 Youssef Adel
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -49754,7 +49183,7 @@ MubinFlow demo: fictional data
 Nearest
 No cap set
 No day set
-No version saved yet: these are the starting values.
+Not saved yet: these are the starting values.
 One-off cap in AED (blank for none)
 Open
 Operations
@@ -49968,6 +49397,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Categories
+Category not set yet
 Category report
 Contingent
 Contingent: agency or contractor
@@ -49994,7 +49424,6 @@ Learning report
 Leave
 MubinFlow demo: fictional data
 Nationality
-No category yet
 OKR report
 Open
 Operations
@@ -50208,6 +49637,7 @@ Hide amounts
 Home
 Inbox
 MubinFlow demo: fictional data
+Open
 Open a shift to start selling
 Open the shift
 Operations
@@ -50292,6 +49722,7 @@ Demo only. The card terminal is a Demo terminal and nothing is sent to a bank or
 Discount sign-offs
 Discounts waiting
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every sale has synced.
 FK
 Fatima Al Ketbi
 Fold the rail
@@ -50301,8 +49732,8 @@ How this is worked out: Today's sales
 Inbox
 MubinFlow demo: fictional data
 No one has asked for a discount above their limit.
-No shift open
-Nothing is waiting to sync.
+Nothing here
+Open
 Open a shift at the till to start selling.
 Operations
 Overview
@@ -50317,6 +49748,7 @@ Saved on this till
 Search people and actions
 Setup
 Shift
+Shift closed
 Shifts
 Signed in as
 Skip to the page
@@ -50405,6 +49837,7 @@ Home
 Inbox
 Juma Al Zaabi
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -50534,6 +49967,7 @@ Home
 Inbox
 Juma Al Zaabi
 MubinFlow demo: fictional data
+Open
 Open a shift to start selling
 Open the shift
 Opened 28 September 2026
@@ -50625,6 +50059,7 @@ Hide amounts
 Home
 Inbox
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -50796,6 +50231,7 @@ Notebook, A4, ruled
 Notebook, A5, ruled
 OOS
 On the till
+Open
 Operations
 Overview
 PAP-A4 · 6290 0010 0005 9 · Stationery
@@ -50916,6 +50352,7 @@ How this is worked out: The VAT rate
 Inbox
 Manager
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -51399,10 +50836,15 @@ cases@gulfgate-docs.example
 ⌘K
 ## #/purchase/requisitions
 , HR manager
-0 shown
+2 shown
+2,050.00
 29
 3
+3,400.00
 7
+AED
+AED 2,050.00
+AED 3,400.00
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -51429,11 +50871,11 @@ Hiring checks
 Home
 Inbox
 MubinFlow demo: fictional data
-No requisition yet. Raise one to start a purchase.
-Nothing here
 Off-cycle
 Open
 Operations
+Operations, needed by 16 November 2026
+Operations, needed by 5 November 2026
 Ordered
 Orders
 Other payments
@@ -51446,6 +50888,8 @@ People
 Purchase orders
 Purchase requisitions
 Quotes
+REQ-0001 Docking stations for the operations floor
+REQ-0002 Archive boxes and labels
 Raise a requisition
 Receipts
 Recurring charges
@@ -51470,6 +50914,7 @@ Supplier quotes
 Supplier statement check
 Suppliers
 Waiting
+Waiting for sign-off
 What-if
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -51628,10 +51073,29 @@ What-if
 ⌘K
 ## #/purchase/orders
 , HR manager
+0
+1
+1 lines, Operations, delivery 1 October 2026
+1 lines, Operations, delivery 5 November 2026
+12,600.00
+2
+2 lines, Operations, delivery 10 November 2026
 29
 3
+3 of 3 orders shown
+3,570.00
+5,139.75
 7
+AED
+AED 12,600.00
+AED 3,570.00
+AED 5,139.75
 All pages
+All received
+All received, all billed
+All states
+Any
+Any supplier
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Bank channel
@@ -51639,8 +51103,13 @@ Bank reconciliation
 Bills to match
 Bonus runs
 Branch pay
+Cancelled
 Checks before pay
+Closed
+Cloudline Software FZ-LLC
 Commitments
+Desert Rose Stationery Trading
+Draft
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -51648,14 +51117,14 @@ File check
 Finance check
 Fold the rail
 Goods received
+Gulf Peak Technology Trading LLC
 Hide amounts
 Hiring checks
 Home
 Inbox
 MubinFlow demo: fictional data
 New order
-No purchase orders yet. Start one here, or from a signed-off requisition or an awarded quote.
-Nothing here
+Nothing received
 Off-cycle
 Open
 Operations
@@ -51663,6 +51132,11 @@ Orders
 Orders to suppliers: signed off by amount and cost centre, given to the supplier as a PDF on the letterhead, then received and matched to the supplier's bill.
 Other payments
 Overview
+PO-0001 v1
+PO-0002 v1
+PO-0003 v1
+Partly received
+Partly received, not billed
 Past runs
 Pay
 Pay run
@@ -51672,25 +51146,32 @@ Purchase orders
 Purchase requisitions
 Quotes
 Receipts
+Receiving
 Recurring charges
 Reports
 Requisitions
 Run corrections
 Salary file
 Salary file list
+Search
 Search people and actions
+Sent
 Settings
 Setup
 Sign-off
 Signed in as
+Signed off
 Skip to the page
 Start a run
+State
+Supplier
 Supplier bills
 Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
 Suppliers
+Waiting for sign-off
 What-if
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -51735,6 +51216,8 @@ What-if
 ⌘K
 ## #/purchase/receipts
 , HR manager
+1 October 2026, recorded by Fatima Al Ketbi
+20 October 2026, recorded by Fatima Al Ketbi
 29
 3
 7
@@ -51748,7 +51231,10 @@ Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Cloudline Software FZ-LLC
 Commitments
+Delivery note CL-DN-5520
+Delivery note GP-DN-2291
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Every receipt
 FK
@@ -51756,15 +51242,15 @@ Fatima Al Ketbi
 File check
 Finance check
 Fold the rail
+GRN-0001
+GRN-0002
 Goods received
+Gulf Peak Technology Trading LLC
 Hide amounts
 Hiring checks
 Home
 Inbox
 MubinFlow demo: fictional data
-No goods have been received yet. Receipts appear here once they are recorded against an order.
-No signed-off or sent order is waiting for goods.
-Nothing here
 Off-cycle
 Open
 Operations
@@ -51773,6 +51259,10 @@ Orders
 Orders waiting for goods
 Other payments
 Overview
+PO-0001
+PO-0001 Cloudline Software FZ-LLC
+PO-0002
+PO-0002 Gulf Peak Technology Trading LLC
 Past runs
 Pay
 Pay run
@@ -51782,6 +51272,7 @@ Purchase orders
 Purchase requisitions
 Quotes
 Receipts
+Record goods received
 Record what arrived against a signed-off or sent order. Each receipt adds to what is received; a bill is matched against it later.
 Recurring charges
 Reports
@@ -51796,6 +51287,7 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
+Some goods received
 Start a run
 Supplier
 Supplier bills
@@ -51862,6 +51354,8 @@ Bonus runs
 Branch pay
 Checks before pay
 Commitments
+Does not match
+Enter the supplier's bill
 Enter the supplier's bill against its order. It is matched three ways: order, goods received and bill. A bill that matches is handed to Payables to be signed off and paid.
 Entered
 Every bill entered here
@@ -51872,15 +51366,18 @@ File check
 Finance check
 Fold the rail
 Goods received
+Goods received, not yet billed
+Gulf Peak Technology Trading LLC
 Handed over
 Hide amounts
 Hiring checks
 Home
 Inbox
+Issued 12 October 2026, due 12 November 2026
+Issued 21 October 2026, due 20 November 2026
+Issued 23 October 2026, due 22 November 2026
+Matched
 MubinFlow demo: fictional data
-No order has goods waiting for a bill.
-No supplier's bill has been entered yet.
-Nothing here
 Off-cycle
 Open
 Operations
@@ -51888,6 +51385,12 @@ Orders
 Orders with goods received and not billed
 Other payments
 Overview
+PI-0001
+PI-0002
+PI-0003
+PO-0001 Cloudline Software FZ-LLC
+PO-0002
+PO-0002 Gulf Peak Technology Trading LLC
 Past runs
 Pay
 Pay run
@@ -51916,6 +51419,9 @@ Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
+Supplier's bill CL-88107
+Supplier's bill GP-2026-0431
+Supplier's bill GP-2026-0436
 Suppliers
 What-if
 With an exception
@@ -51964,11 +51470,23 @@ With an exception
 ## #/purchase/commitments
 , HR manager
 0.00
+1 October 2026 Not overdue
+12,000.00
+14,040.00
+15,400.00
+2,040.00
 29
 3
+3,400.00
+5 November 2026 Not overdue
 7
 AED
 AED 0.00
+AED 12,000.00
+AED 14,040.00
+AED 15,400.00
+AED 2,040.00
+AED 3,400.00
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -51980,6 +51498,8 @@ Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Cloudline Software FZ-LLC
+Cloudline Software FZ-LLC 1
 Commitments
 Commitments and open orders
 Copy link
@@ -51995,6 +51515,8 @@ File check
 Finance check
 Fold the rail
 Goods received
+Gulf Peak Technology Trading LLC
+Gulf Peak Technology Trading LLC 1
 Hide amounts
 Hiring checks
 Home
@@ -52005,9 +51527,7 @@ How this is worked out: Received, net
 How this is worked out: Received, not billed
 Inbox
 MubinFlow demo: fictional data
-No order is signed off or sent yet, so nothing is committed. Orders appear here once they are signed off. Figures with a dotted line open how they are worked out.
-No totals to show for these filters.
-Nothing here
+Net of VAT, at order prices. Open is ordered and not billed; accrued is received and not billed. Each row opens its order; each figure shows how it is worked out. Figures with a dotted line open how they are worked out.
 Off-cycle
 Open commitment
 Operations
@@ -52016,6 +51536,8 @@ Orders
 Other payments
 Overdue only
 Overview
+PO-0001 Cloudline Software FZ-LLC Operations
+PO-0002 Gulf Peak Technology Trading LLC Operations
 Past runs
 Pay
 Pay run
@@ -52043,13 +51565,14 @@ Signed off, no order yet
 Skip to the page
 Start a run
 Supplier
+Supplier Orders Ordered Received Billed Open Received, not billed
 Supplier bills
 Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
 Suppliers
-Total 0 orders –
+Total 2 orders –
 Totals by
 Totals by supplier
 What-if
@@ -52099,22 +51622,43 @@ What-if
 ⌘K
 ## #/purchase/performance
 , HR manager
+0
+0.0%
+0.00
+1
+1 bill is in draft or waiting for sign-off in Payables: not yet owed, so not counted above.
+1 of 1 (100.0%)
+12 days
+12,000.00
+12,600.00
+17,325.00
 29
 3
+4,725.00
 7
+AED
+AED 0.00
+AED 12,000.00
+AED 12,600.00
+AED 17,325.00
+AED 4,725.00
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As of 27 October 2026
 Ask, search or run a command
 Bank channel
 Bank reconciliation
+Bills booked in Payables and not paid yet, at their gross (net plus VAT), by how many days past the due date they are on 27 October 2026. Each row opens its bills; each figure shows how it is worked out.
 Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Cloudline Software FZ-LLC
+Cloudline Software FZ-LLC 1
 Commitments
 Counts of dates and differences of prices from the orders, receipts and bills here. Not a rating of the goods or of the supplier.
 Delivered by the promised date
+Desert Rose Stationery Trading 1
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -52124,15 +51668,31 @@ File check
 Finance check
 Fold the rail
 Goods received
+Gulf Peak Technology Trading LLC 1
 Hide amounts
 Hiring checks
 Home
+How this is worked out: 1 to 30 days
+How this is worked out: 31 to 60 days
+How this is worked out: 61 to 90 days
+How this is worked out: Billed, net
+How this is worked out: Delivered by the promised date
+How this is worked out: No due date
+How this is worked out: Not yet due
+How this is worked out: Not yet owed
+How this is worked out: Oldest overdue
+How this is worked out: Open orders
+How this is worked out: Orders
+How this is worked out: Over 90 days
+How this is worked out: Price difference
+How this is worked out: Total owed
 Inbox
 MubinFlow demo: fictional data
 Name
-No supplier has an order yet. Suppliers appear here once an order is raised for them.
-Nothing here
+None overdue
+None yet
 Off-cycle
+Oldest overdue
 Open
 Operations
 Orders
@@ -52160,14 +51720,21 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
-Sort by
+Sort ageing by
+Sort suppliers by
 Start a run
+Supplier Not yet due 1 to 30 days 31 to 60 days 61 to 90 days Over 90 days No due date Total owed Oldest overdue
+Supplier Orders Delivered by the promised date Price difference Difference in money Billed Open orders
+Supplier ageing: what is owed
 Supplier bills
 Supplier payments
 Supplier performance
 Supplier quotes
 Supplier statement check
 Suppliers
+Tamkeen Training Institute
+Total
+Total owed
 What-if
 Worked out from the records in this demo only. A date the supplier did not control still counts as a date here.
 [aria-label] 29 waiting
@@ -52193,6 +51760,7 @@ Worked out from the records in this demo only. A date the supplier did not contr
 [aria-label] Purchase
 [aria-label] Sections
 [aria-label] Suggested next steps
+[aria-label] Supplier ageing: what is owed
 [aria-label] Undo history
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -53662,9 +53230,9 @@ MubinFlow demo: fictional data
 Name
 Name of this view
 Nationality
-No filters: every row is used.
 No grouping (a plain list)
 No saved views yet. Save the report you built and it waits here.
+Nothing here
 Open
 Operations
 Overtime
@@ -53693,6 +53261,7 @@ Staff number Name Department Grade Nationality Joined on
 Status
 Statutory layouts
 Up
+Without filters, every row is used.
 ZB-0001 Khalid Al Nuaimi Executive office 10 AE 2018-04-19
 ZB-0002 Sara Haddad Executive office 3 JO 2014-03-20
 ZB-0003 Mariam Al Suwaidi Retail and branches 7 AE 2016-01-02
@@ -53856,7 +53425,7 @@ Link to BI tools
 MubinFlow demo: fictional data
 Name the client and tick at least one dataset.
 No token yet. Add one for each client.
-No vendor connector is claimed: any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
+Nothing here
 One token per client, and each token lists the datasets it may read. Any other dataset is refused.
 Open
 Operations
@@ -53885,6 +53454,7 @@ Statutory layouts
 Text that a spreadsheet would read as a formula is written with a leading apostrophe, so it stays text.
 The IT seat never reads pay, and its tokens are refused.
 Tokens
+Vendor connectors: none is claimed. Any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
 What the endpoint would return for your seat, from the demo's own data. The first 8 rows are shown.
 ZB-0004,Hamdan Al Dhaheri,Retail and branches,7,AE,2017-02-06,active
 ZB-0007,Ayesha Siddiqui,Retail and branches,2,PK,2025-10-08,active
@@ -57929,7 +57499,7 @@ MubinFlow demo: fictional data
 No changes yet.
 Not recorded yet.
 Not stated
-Nothing here claims any provider's location or certification.
+Nothing here
 Nothing written.
 On the company's own server
 Open
@@ -57952,6 +57522,7 @@ Setup
 Signed in as
 Skip to the page
 The demonstration host is not for client data. Do not enter real company or staff records into it.
+This page claims no provider's location or certification.
 This records where the company says its data is kept. It does not move data and it is not a statement about any provider.
 What this setting does and does not do
 Where it runs
@@ -58030,6 +57601,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 No resignations to show. Anyone on the staff list can send one.
 Nothing here yet
@@ -58521,6 +58093,7 @@ My air ticket
 My feedback requests
 My learning
 My notifications
+My project hours
 My surveys
 Open
 Operations
@@ -58611,6 +58184,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No run started from this page yet.
+Nothing here
 November 2026
 October 2026
 Off-cycle
@@ -59751,6 +59325,7 @@ Move on 5 minutes
 MubinFlow demo: fictional data
 No code has been asked for yet.
 Nothing has been changed yet.
+Nothing here
 Off
 Off: no screen asks for the step.
 Open
@@ -59762,7 +59337,7 @@ Permissions
 Reports
 Roles
 Salary change
-Save
+Save this limit
 Search people and actions
 Second step
 Sending a payment or a pay file
@@ -59985,8 +59560,9 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
 No pay is split. Choose a person above to pay part now.
-No version saved yet: one person sets a split.
 Noora Al Shamsi
+Not saved yet: one person sets a split.
+Nothing here
 Nothing is carried yet.
 Omar Farouk
 One person
@@ -64731,9 +64307,8 @@ Inbox
 Mid-month salary change
 MubinFlow demo: fictional data
 No change yet. The route is the company's starting setting.
-No salary file
-No salary file is made and its dates are not shown. Choose this only with written evidence kept with the company records.
 Not confirmed yet
+Nothing here
 Operations
 Part-day leave settings
 Pay
@@ -64748,6 +64323,7 @@ Payroll policy defaults
 People
 Reports
 Rule change preview
+Salary file not made
 Salary file required
 Salary file route
 Salary file settings
@@ -64756,6 +64332,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+The salary file is not made and its dates are not shown. Choose this only with written evidence kept with the company records.
 The salary file is still made, with a note that the route is not confirmed.
 WPS route
 Whether a monthly salary file is made for each pay run. Your company decides which route applies and keeps the evidence for it with the company records.
@@ -65678,6 +65255,7 @@ My schedule
 My shifts
 Next month
 No day in October 2026 is below a minimum.
+Nothing here
 October 2026
 Open
 Operations
@@ -65762,7 +65340,8 @@ Inbox
 Leave
 MubinFlow demo: fictional data
 No minimum yet.
-Nothing saved yet.
+Not saved yet.
+Nothing here
 Open
 Operations
 Pay
@@ -67446,6 +67025,7 @@ In force
 Inbox
 Midday-break evidence
 MubinFlow demo: fictional data
+Nothing here
 Nothing here yet.
 Open
 Open a suspension
@@ -67666,8 +67246,6 @@ Mona Elsayed
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
-No meeting link yet
-No scorecard yet.
 Noor Al Mazrouei
 Noora Al Shamsi
 Offers
@@ -67710,8 +67288,10 @@ Skip to the page
 Spread 0.8
 Tariq Bashir
 Tess Alvarez
+The meeting link is not set yet
 Time
 Vikram Rao
+Waiting for the first scorecard.
 Wen Zhao
 Youssef Adel
 [aria-label] 29 waiting
@@ -68640,6 +68220,7 @@ Nimal Perera
 Nine-box
 No step has been taken yet.
 Noora Al Shamsi
+Nothing here
 Omar Farouk
 Open
 Operations
@@ -68761,6 +68342,7 @@ MubinFlow demo: fictional data
 Named groups of people to grow for future roles. Add and remove members with a reason; every step can be undone.
 Nine-box
 No step has been taken yet.
+Nothing here
 Open
 Operations
 Pay
@@ -68952,6 +68534,7 @@ Letter templates
 Meeting links per interview slot, scorecards and skill question sets with an automatic score, shown on the candidate.
 MubinFlow demo: fictional data
 No changes yet.
+Nothing here
 On
 Open
 Operations
@@ -69192,6 +68775,7 @@ Months to keep (1 to 120)
 MubinFlow demo: fictional data
 Name of a new check type
 No changes yet.
+Nothing here
 On
 Open
 Operations
@@ -69568,6 +69152,7 @@ MubinFlow demo: fictional data
 No adjustment is entered.
 Not computed here
 Not elected
+Nothing here
 Only what this product's ledger holds: the rest of the client's own books is not read.
 Operations
 Pay
@@ -69695,6 +69280,7 @@ MubinFlow demo: fictional data
 My schedule
 My shifts
 No agency is registered yet.
+Nothing here
 Open
 Operations
 Pay
@@ -71339,6 +70925,7 @@ My time card
 Never captured, with no switch
 No one has decided yet. Each person agrees on their own work-from-home agent page.
 No screenshots or screen video. No keystrokes. No page contents. No window titles. No web addresses. No camera or microphone.
+Nothing here
 One yes or no per minute: active or idle. Only while you are clocked in for remote work and not paused. App categories are not collected by the demo agent.
 Open
 Operations

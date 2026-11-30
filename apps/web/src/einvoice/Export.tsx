@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { downloadBytes } from "../lib/download";
 import b from "../ui/button.module.css";
 import { amountsHidden } from "../ui/mask";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Frame } from "./Common";
 import { HEX64, type ExportScope } from "./model";
@@ -26,7 +27,7 @@ function Log(p: { api: EinvApi }) {
     <section className={l.card} aria-label={say("x.log")} data-static="">
       <h2 className={l.h2}>{say("x.log")}</h2>
       <p className={l.note}>{say("x.logLede")}</p>
-      {rows.length === 0 ? <p className={l.note}>{say("x.logNone")}</p> : (
+      {rows.length === 0 ? <Empty compact title={say("x.logNone")} /> : (
         <div className={x.scroll} role="region" tabIndex={0}
           aria-label={say("x.log")}>
           <table className={`${l.table} ${x.wide}`}>

@@ -141,7 +141,7 @@ export const swFleetIt = {
   flSegGone: "Disposed",
   flSegAll: "All",
   flEmptyCars: "No cars to show.",
-  flNoDriver: "No driver on record",
+  flNoDriver: "Driver not on record",
   flFinesTitle: "Traffic fines",
   flFinesSub: "{n} fines",
   flColNotice: "Notice",

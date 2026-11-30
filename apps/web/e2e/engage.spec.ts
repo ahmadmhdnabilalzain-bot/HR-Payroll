@@ -17,16 +17,16 @@ const go = async (page: Page, hash: string): Promise<void> => {
 test("HR builds a survey, publishes it, and it is listed", async ({ page }) => {
   await open(page, "#/engage/builder");
   await page.getByLabel("Survey title").fill("Tools check");
-  await page.getByRole("button", { name: "Publish" }).click();
+  await page.getByRole("button", { name: "Publish survey" }).click();
   await expect(page.getByText("Add at least one question.")).toBeVisible();
   await page.getByRole("button", { name: "Add a question" }).click();
   await page.getByLabel("Question 1: wording").fill("Do you have the tools?");
   await page.getByLabel("Question 1: kind").selectOption("yesno");
   await page.getByLabel(/Smallest group shown/).fill("3");
-  await page.getByRole("button", { name: "Publish" }).click();
+  await page.getByRole("button", { name: "Publish survey" }).click();
   await expect(page.getByText(/smallest group is five/)).toBeVisible();
   await page.getByLabel(/Smallest group shown/).fill("6");
-  await page.getByRole("button", { name: "Publish" }).click();
+  await page.getByRole("button", { name: "Publish survey" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Tools check" }))
     .toBeVisible();
   await go(page, "#/engage/surveys");

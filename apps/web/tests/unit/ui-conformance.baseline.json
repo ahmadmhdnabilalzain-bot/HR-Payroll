@@ -1,635 +1,567 @@
 {
-  "screens": {
-    "#/": {
-      "checks": [
-        "rows",
-        "flat",
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/absence": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/absence/balances": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/attpay": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/bulkexit": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/bulkexit/resettle": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/desk/fuel": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/hirepol/check": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel-pay/recurring": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/intel-pay/slider": {
-      "checks": [
-        "empty",
-        "numerals"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/intel-pay/wps": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/intel/bus-factor": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/contractors": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/equity": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/fraud": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/governance-settings": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/merge": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/one-on-one": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/report": {
-      "checks": [
-        "head",
-        "crumbs",
-        "state",
-        "primary",
-        "title"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/retention": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/routing": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/leaveadv": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/loanask": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/me/shifts": {
-      "checks": [
-        "flat",
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/timecard": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/okr/report": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/approve": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/bonus": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/fix": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/gate": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/gate/advice": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/gate/holds": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/gate/what-if": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/more/sandbox": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/pay": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/review": {
-      "checks": [
-        "flat",
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/pay-run/settlements/:id": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/payhist": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/paypolicy": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people": {
-      "checks": [
-        "head",
-        "state",
-        "title",
-        "flat",
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/growth/appraisals": {
-      "checks": [
-        "flat",
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/growth/appraisals/:id/calibration": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/growth/appraisals/:id/outcomes": {
-      "checks": [
-        "crumbs"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/growth/appraisals/:id/overview": {
-      "checks": [
-        "crumbs",
-        "flat",
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/growth/appraisals/:id/reports": {
-      "checks": [
-        "crumbs"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/growth/probation": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/more/cover": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/moves/board": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/moves/requisitions": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/moves/transfers": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/talent/skills": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/team/grades": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/team/org": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/verify/check": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/analysis": {
-      "checks": [
-        "flat",
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/ask": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/comp-plan": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/cost-budget": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/elements": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/error-remedies": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/forecast": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/journal": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/owner-brief": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/sign-offs": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/reports/templates": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/resign": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/resume": {
-      "checks": [
-        "empty"
-      ],
-      "why": "A data line that starts No/None, not an empty state."
-    },
-    "#/setup/access/rules": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/access/separation": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/auditor": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/data/import": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/migration/parallel": {
-      "checks": [
-        "flat",
-        "numerals"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/privacy/run": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/rule-change": {
-      "checks": [
-        "numerals"
-      ],
-      "why": "The letter is prose with amounts; maskMoney masks them."
-    },
-    "#/setup/rules/packs": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/structure/documents": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/structure/exemptions": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/structure/grades": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/setup/structure/sign-off": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off": {
-      "checks": [
-        "flat",
-        "empty",
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off/clock-log": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off/more/comp-off": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off/roster": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off/shifts": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off/shifts/pay": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/time-off/today": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/warnings": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/absence/person/:id": {
-      "checks": [
-        "crumbs"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/attendance": {
-      "checks": [
-        "buttons"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/clock": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/leave": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/requests": {
-      "checks": [
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/people/team/org/:id": {
-      "checks": [
-        "crumbs",
-        "flat"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/warnings/person/:id": {
-      "checks": [
-        "crumbs"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/intel/merge-shared": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/cover": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    },
-    "#/me/team-reviews": {
-      "checks": [
-        "empty"
-      ],
-      "why": "not yet migrated (audit before the area batch)"
-    }
+ "screens": {
+  "#/": {
+   "checks": [
+    "rows",
+    "flat",
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
   },
-  "suspense": [
-    "home/HomeHr.tsx:89",
-    "home/Kpis.tsx:49",
-    "home/PayRunHero.tsx:119",
-    "home/PeopleStrip.tsx:44",
-    "home/seat/SeatBoards.tsx:91",
-    "intel/pay/IntelPayView.tsx:49",
-    "item/ItemPage.tsx:120",
-    "leaveadv/LeaveAdvView.tsx:16",
-    "ledger/PaidCard.tsx:106",
-    "me/MyPayslips.tsx:56",
-    "payrun/RunBar.tsx:53",
-    "people/moves/Settlement.tsx:33",
-    "people/referrals/index.tsx:12",
-    "reports/Reports.tsx:70",
-    "reports/Reports.tsx:79",
-    "reports/analysis/index.tsx:15",
-    "setup/migration/Fields.tsx:31",
-    "setup/migration/SetupMigration.tsx:33",
-    "time/extra/MyTimeCard.tsx:26",
-    "warnings/module.ui.tsx:24"
-  ]
+  "#/absence": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/absence/balances": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/attpay": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/bulkexit": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/bulkexit/resettle": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/desk/fuel": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/hirepol/check": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel-pay/recurring": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/intel-pay/slider": {
+   "checks": [
+    "empty",
+    "numerals"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/intel-pay/wps": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/intel/bus-factor": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/contractors": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/equity": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/fraud": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/governance-settings": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/merge": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/one-on-one": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/report": {
+   "checks": [
+    "head",
+    "crumbs",
+    "state",
+    "primary",
+    "title"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/retention": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/routing": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/leaveadv": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/loanask": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/me/shifts": {
+   "checks": [
+    "flat",
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/me/timecard": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/okr/report": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/approve": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/bonus": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/fix": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/gate": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/gate/advice": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/gate/holds": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/gate/what-if": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/more/sandbox": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/pay": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/review": {
+   "checks": [
+    "flat",
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/pay-run/settlements/:id": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/payhist": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/paypolicy": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/growth/appraisals": {
+   "checks": [
+    "flat",
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/growth/appraisals/:id/calibration": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/growth/appraisals/:id/overview": {
+   "checks": [
+    "flat",
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/growth/probation": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/more/cover": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/moves/board": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/moves/requisitions": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/moves/transfers": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/talent/skills": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/team/grades": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/team/org": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/verify/check": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/analysis": {
+   "checks": [
+    "flat",
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/ask": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/cost-budget": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/elements": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/error-remedies": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/forecast": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/journal": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/owner-brief": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/sign-offs": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/reports/templates": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/resign": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/resume": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/setup/access/rules": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/access/separation": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/auditor": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/data/import": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/migration/parallel": {
+   "checks": [
+    "flat",
+    "numerals"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/privacy/run": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/rule-change": {
+   "checks": [
+    "numerals"
+   ],
+   "why": "The letter is prose with amounts; maskMoney masks them."
+  },
+  "#/setup/rules/packs": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/structure/documents": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/structure/exemptions": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/structure/grades": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/setup/structure/sign-off": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off": {
+   "checks": [
+    "flat",
+    "empty",
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off/clock-log": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off/more/comp-off": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off/roster": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off/shifts": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off/shifts/pay": {
+   "checks": [
+    "buttons"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/time-off/today": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/warnings": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/people/team/org/:id": {
+   "checks": [
+    "flat"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/intel/merge-shared": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/me/cover": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/me/team-reviews": {
+   "checks": [
+    "empty"
+   ],
+   "why": "not yet migrated (audit before the area batch)"
+  }
+ },
+ "suspense": [
+  "home/HomeHr.tsx:89",
+  "home/Kpis.tsx:49",
+  "home/PayRunHero.tsx:119",
+  "home/PeopleStrip.tsx:44",
+  "home/seat/SeatBoards.tsx:91",
+  "intel/pay/IntelPayView.tsx:49",
+  "item/ItemPage.tsx:120",
+  "leaveadv/LeaveAdvView.tsx:16",
+  "ledger/PaidCard.tsx:106",
+  "me/MyPayslips.tsx:56",
+  "people/moves/Settlement.tsx:33",
+  "people/referrals/index.tsx:12",
+  "reports/Reports.tsx:70",
+  "reports/Reports.tsx:79",
+  "reports/analysis/index.tsx:15",
+  "setup/migration/Fields.tsx:31",
+  "setup/migration/SetupMigration.tsx:33",
+  "time/extra/MyTimeCard.tsx:26"
+ ]
 }
