@@ -7,6 +7,9 @@ import { emirateName, EMIRATE_CODES, gccName } from "./data";
 import { Fig, RuleFlag } from "./Fig";
 import { emirateOf, sitesOf } from "./model";
 import { useEmirati } from "./useEmirati";
+import { PensionRecords } from "../pension/PensionRecords";
+import { pensionSettingsOf } from "../pension/state";
+import { useWords as usePensionWords } from "../pension/words";
 import type { WordKey } from "./words";
 
 const NEEDS: WordKey[] = ["up.n1", "up.n2", "up.n3", "up.n4", "up.n5",
@@ -86,10 +89,13 @@ function fundWord(code: string | null): WordKey {
 function National() {
   const e = useEmirati();
   const sites = sitesOf(e.seed.people);
+  const pw = usePensionWords();
+  const on = pensionSettingsOf(e.state).computePension;
   return (
     <div className={s.card} aria-labelledby="up-h" data-uae-pension="">
       <h2 id="up-h" className={s.h2}>{e.say("up.title")}</h2>
-      <p className={s.note}>{e.say("up.lede")}{" "}
+      <p className={s.note}>{on ? pw("rec.ledeOn") : e.say("up.lede")}
+        {" "}
         <RuleFlag keys={["emirati.pension.cohortRule"]} say={e.say} /></p>
       <h3 className={s.cardTitle}>{e.say("up.emirates")}</h3>
       <div className={s.tableWrap}>
@@ -126,6 +132,7 @@ function National() {
           </tbody>
         </table>
       </div>
+      <PensionRecords />
       <h3 className={s.cardTitle}>{e.say("up.needs")}</h3>
       <ul className={s.list}>
         {NEEDS.map((k, i) => (
