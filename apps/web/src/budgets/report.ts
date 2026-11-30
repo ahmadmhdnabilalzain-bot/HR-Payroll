@@ -48,7 +48,8 @@ export function figOf(income: boolean, budget: Row,
     budgetYear: sumRow(budget),
     forecast: forecastOf(budget, actual as Row, month),
     bpsYtd: bpsOf(varYtd, budgetYtd), bpsMtd: bpsOf(varMtd, budgetMtd),
-    reading: readingOf(varYtd) };
+    reading: actualYtd === 0 && budgetYtd !== 0 ? "none"
+      : readingOf(varYtd) };
 }
 
 /** Lines of a budget and its actuals; pay accounts are carried empty

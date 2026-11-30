@@ -116,8 +116,9 @@ export function ActualPage(p: { bud: Bud; cc?: string | undefined }) {
         : say("act.drill", { name: bud.ccName(drill) })}
       period={say("act.period", { date: bud.day(bud.today), year: r.v.year,
         version: r.v.version })}
-      figure={{ label: say("act.figure"), value: <Money tween={false}
-        size="lg" signed value={fils(BigInt(net))} />,
+      figure={{ label: say("act.figure"), value: ex.fig.actualYtd === 0 &&
+        inc.fig.actualYtd === 0 ? say("act.noActuals")
+        : <Money tween={false} size="lg" signed value={fils(BigInt(net))} />,
       explanation: working({ id: "bud:act:net", title: say("act.figure"),
         subject: say("act.company"), summary: say("ex.actSummary"),
         result: say("act.figure"), parts: [
