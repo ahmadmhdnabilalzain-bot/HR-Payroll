@@ -25,7 +25,7 @@ test("mid-month change: flag, sign-off, then pro-rated by days",
     await page.goto("/");
     await go(page, "#/midmonth");
     await expect(h1(page)).toHaveText("Mid-month salary change");
-    await expect(page.getByText("No version saved yet: a change is a " +
+    await expect(page.getByText("Not saved yet: a change is a " +
       "flag only.")).toBeVisible();
     await expect(page.getByText("No salary change is dated inside " +
       "this month.")).toBeVisible();
