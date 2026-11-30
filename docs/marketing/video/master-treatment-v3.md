@@ -1,8 +1,9 @@
 # MubinFlow main film: treatment v3 (Gate 0)
 
 30 Nov 2026. For the owner's approval. Nothing else is made until this is approved.
-Look frames: `treatment/look-1-footage-slate.png`, `look-2-designed-motion.png`, `look-3-product-proof.png`,
-`look-4-wordmark.png` (3840 x 2160 each).
+Look frames: `treatment/look-1a-footage-opening.png`, `look-1b-footage-late-office.png`,
+`look-1c-footage-payday.png`, `look-2-designed-motion.png`, `look-3-product-proof.png`, `look-4-wordmark.png`
+(3840 x 2160 each). Footage takes: `treatment/footage-contact-sheet.png`.
 
 ## Owner's direction, recorded
 
@@ -163,14 +164,71 @@ Arabic is complete, and the Arabic on screen is labelled not natively reviewed i
 
 | Frame | File | What it fixes for approval |
 |---|---|---|
-| 1. Footage-led | `treatment/look-1-footage-slate.png` | How type, the line and the grade sit on footage: 2.2:1 letterbox, footage pulled towards ink, one sentence of type, the line running through the picture. **The picture itself is a placeholder slate, clearly labelled; no clip exists yet.** |
+| 1a. Footage, opening | `treatment/look-1a-footage-opening.png` | Beat 01 with the first voice line: the city at first light, the line running along the horizon. |
+| 1b. Footage, the doubt | `treatment/look-1b-footage-late-office.png` | Beat 05: how type, the line and the grade sit on a person. 2.2:1 letterbox, picture pulled towards ink. |
+| 1c. Footage, payday | `treatment/look-1c-footage-payday.png` | Beat 24, the emotional top: "On the day you promised." |
 | 2. Designed motion | `treatment/look-2-designed-motion.png` | The payday figure as a subject in its own right, over the 3D structure out of focus, on the month ruler. |
 | 3. Product proof | `treatment/look-3-product-proof.png` | The 4.2 spatial style: the real sign-off record as a card in depth with a second card behind it out of focus, the seal, and one sentence beside it. The interface pixels are the product's own; the seal is a film graphic. |
 | 4. Wordmark | `treatment/look-4-wordmark.png` | The end frame with the brand line. |
 
 What these frames are and are not: they are composed stills at 4K that set type, colour, depth and layout.
-Frames 2 and 3 use layered 2.5D with a Blender plate behind; in the film the same shots are built with real
-3D camera moves and motion blur. They are not footage, and frame 1 does not show a real clip.
+Frames 1a to 1c use real frames of the owner's clips; the clips are 720p, so the picture is enlarged and
+softer than the final will be. Frames 2 and 3 use layered 2.5D with a Blender plate behind; in the film the
+same shots are built with real 3D camera moves and motion blur.
+
+## Footage received (30 Nov): takes chosen, what is still missing
+
+The owner generated 38 clips (19 shots, two takes each; Higgsfield, 720p, 24 frames a second, 5 to 8
+seconds, no sound). They are on the film branch in `media/footage/higgsfield/`; my choices are in
+`selects.json` there and on `treatment/footage-contact-sheet.png`. **Every footage beat of the beat sheet
+now has a usable clip.** I judged each take from three frames (start, middle, end), not at full speed, so
+the choices below still need one viewing in motion for hands and faces before the animatic is locked.
+
+| Shot | Beat | Take | Why |
+|---|---|---|---|
+| F01 city at first light | 01 | 1 | Gentle change of light. Take 2 swings from deep blue to orange too fast. |
+| F02a office floor, lights on | 02 | 1 | The lights come on down the floor. |
+| F02b arriving, from behind | 02 | 1 | Walking, whole figure. |
+| F02c coffee and laptop | 02 | 1 | Clean hands. In take 2 the hand and the cup merge. |
+| F05a late at the desk | 05 | 1 | Take 2 rejected: charts readable on the monitors. |
+| F05b phone call | 05 | 2 | Dark suit, matching F05a and F05c. |
+| F05c reading a page | 05 | 1 | Usable only reframed to the left: a blue map glows on a screen. |
+| F09 morning, calmer | 09 | 1 | Brighter: the change of light the beat needs. |
+| F10a team at a table | 10 | 1 | Natural; take 2 is an equal alternate. |
+| F10b a welcome | 10 | 2 | Bright floor and a gesture of welcome; take 1 is two silhouettes. |
+| F13 leaving the meeting | 13 | 2 | Take 1 rejected: he stares into the lens. |
+| F14a passport handed over | 14 | 2 | The less bad of two: both show a crest on the cover. |
+| F14b papers squared up | 14 | 1 | Clean. |
+| F17 calendar, colleague | 17 | 2 | Take 1 rejected: a readable "12" and a look into the lens. |
+| F24a phone lights up | 24 | 1 | Ends on the smile. Take 2 (a woman) is an equal alternate. |
+| F24b phone in a hand | 24 | 1 | The screen glows and cannot be read. |
+| F27 two people talk | 27 | 2 | UAE national dress and a suit, calm. |
+| F31a the manager leaves | 31 | 2 | Picks up the jacket and goes. |
+| F31b the city at dusk | 31 | 1 | The same cluster of towers as F01, so the film closes where it opened. |
+
+**Three problems to fix by regenerating, in order of weight.**
+
+1. **The manager is a different man in every shot** (F02b, F05a, F05b, F05c, F09, F31a). From behind it
+   passes; in the two profile shots it does not, and the story depends on one person carrying the promise.
+   Fix: make one reference picture of the manager and generate these six shots from it (image-to-video or
+   character reference), with the same wardrobe in every prompt: "the same man as the reference image, late
+   forties, short dark hair, charcoal suit, white shirt, no tie". Until then I will cut the profile shots
+   short and stay on backs and hands.
+2. **F14a, the passport, shows a national crest** that is not a UAE one. Regenerate: "Close-up of two pairs
+   of hands passing a plain dark-blue passport booklet across a dark wooden desk; the cover is completely
+   blank, no emblem, no crest, no lettering; a slim grey folder underneath; soft window light, city out of
+   focus behind; shallow depth of field; slow push-in; 6 seconds; no text anywhere."
+3. **F05c, a glowing blue map on a screen.** Regenerate: "Same man as the reference, seen in profile from
+   behind his shoulder, reading one printed page at a desk at dusk; a closed laptop on the desk; no screens
+   lit, no monitors; warm desk lamp, city lights out of focus through the window; slow push-in; 6 seconds;
+   no text readable on the page."
+
+For the final picture every chosen shot is generated again at 1080p or 4K with the same prompt and seed
+(the prompts and job numbers are in `manifest.json`); enlarging 720p to 4K will look soft beside the
+graphics. One business point: the people in these clips are computer-generated. YouTube asks uploaders to
+label realistic generated footage, and a buyer who notices an unreal face in a sales film may trust the
+film less. That is the reason for keeping faces small, brief or turned away, and it is an argument for
+licensing real footage for the three or four shots where a face is clearly seen (F10a, F24a, F27).
 
 ## (e) Sound and music
 
@@ -190,13 +248,13 @@ and effects as separate stems.
 ## (f) What is needed from the owner
 
 1. **Approval of this treatment**, or changes to the story, the beat sheet or any voice line.
-2. **Footage.** Eleven footage beats, about 20 clips, 66 seconds on screen. Either the owner licenses clips
-   to this list (beat sheet column "Notes"), or names the stock library to choose from. Preferred: one
-   consistent source so light and casting match; UAE settings; no recognisable brands on screen; licence
-   that covers advertising and YouTube. The clips are kept on the film branch only. From this machine one
-   request to a stock site was answered with a refusal (HTTP 403), so I cannot fetch or preview clips here.
-3. **Decision on AI-made atmosphere clips** (faceless only: skyline light, an empty office at dusk). None
-   will be made before a single test the owner sees. Never for screens, numbers, logos or readable text.
+2. **Footage.** Received: 38 generated clips; all eleven footage beats are covered (section above). Still
+   needed: the three regenerations listed there (one manager throughout, the passport, the reading shot),
+   then the chosen shots again at 1080p or 4K. Decide whether the shots with clear faces are licensed real
+   footage instead. From this machine one request to a stock site was refused (HTTP 403), so I cannot fetch
+   stock clips here.
+3. **Generated footage with people** is now in use by the owner's choice (the first plan allowed it only
+   for faceless atmosphere). It stays out of every screen, number, logo and readable text.
 4. **Voice.** Whether the final voice is a recorded human (recommended for the main sales film) or stays
    am_fenrir.
 5. **The call to action** on the end card: "Talk to us" with a web address, a QR code, or both.
@@ -216,9 +274,11 @@ Skills loaded in this session that bear on the film: design and motion guidance 
 impeccable, high-end-visual-design, canvas-design, brand), and general agents for parallel work. There is
 **no Remotion skill, no Blender or 3D skill, no video or stock-footage skill** loaded.
 
-Refused: adding plugin marketplaces from the command line (the Remotion skills, shader-skills and the
-Blender connector named in the setup script) was refused by the permission classifier. I did not work
-around it. To add them the owner types, in this chat:
+Update, after the owner typed the commands below in the chat: `/plugin` is not available in this cloud
+session, so I ran the same additions from the command line on his instruction. Added: shader-skills,
+3dviz-pro-max, open-3d-skills and the Blender connector's marketplace; the first three plugins are installed
+(they load from the next session start). `remotion-dev/skills` is not a plugin marketplace (it has no
+marketplace file), so it could not be added that way. The commands were:
 
 ```
 /plugin marketplace add remotion-dev/skills
