@@ -88,7 +88,8 @@ function ReconInner() {
       : stmt?.waiting === "file-differs" ? say("recon.differs")
         : say("recon.waiting", { date: formatDate(paid.on, lang) });
   return (
-    <section className={s.card} aria-label={say("recon.title")}>
+    <section className={s.card} aria-label={say("recon.title")}
+      {...(paid === undefined ? { "data-static": "" } : {})}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{say("recon.title")}</h2>
         {paid !== undefined && (

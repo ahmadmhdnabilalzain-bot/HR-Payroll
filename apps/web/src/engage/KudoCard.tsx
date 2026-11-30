@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { canSee } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
+import { LinkItem } from "../ui/RowLink";
 import { canModerate } from "./access";
 import { Pill, Problems } from "./parts";
 import { useEngage } from "./useEngage";
@@ -25,6 +26,7 @@ export function KudoCard(p: { k: Kudo }) {
   const hid = hiddenOf(state, p.k.id);
   const who = (id: string) => canSee(d, state, id)
     ? <a href={hrefOf("people", id)}>{nameOf(id)}</a> : nameOf(id);
+  const open = canSee(d, state, p.k.to);
   const hide = (): void => {
     if (reason.trim().length < REASON_MIN) {
       setBad([say("kd.reasonMin", { n: REASON_MIN })]);
@@ -35,8 +37,11 @@ export function KudoCard(p: { k: Kudo }) {
     setAsking(false);
   };
   return (
-    <li className={`${s.kudo} ${hid === undefined ? "" : s.kudoHidden}`}
-      data-kudo={p.k.id}>
+    // The post opens the thanked person's page when the viewer may see
+    // it; otherwise it is a read-only post.
+    <LinkItem className={`${s.kudo} ${hid === undefined ? "" : s.kudoHidden}`}
+      data-kudo={p.k.id} data-static={open ? undefined : ""}
+      href={open ? hrefOf("people", p.k.to) : undefined}>
       <div className={s.cardHead}>
         <span>{who(p.k.from)} {say("kd.thanked")} {who(p.k.to)}</span>
         <Pill>{say(`cat.${p.k.category}`)}</Pill>
@@ -67,6 +72,6 @@ export function KudoCard(p: { k: Kudo }) {
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => setAsking(true)}>{say("kd.hide")}</button>
         </div>))}
-    </li>
+    </LinkItem>
   );
 }
