@@ -36,5 +36,13 @@
   { "name": "payslip", "role": "hr", "route": "#/people/emp-005/payslip" },
   { "name": "ar-payrun", "role": "hr", "route": "#/pay-run/review", "acts": [["click", "button", "العربية"]] },
   { "name": "payables", "role": "gm", "route": "#/ledger/payables" },
-  { "name": "recon", "role": "gm", "route": "#/ledger/reconciliation" }
+  { "name": "recon", "role": "gm", "route": "#/ledger/reconciliation" },
+  { "name": "audit", "role": "hr", "route": "#/reports/audit" },
+  { "name": "expenses-hr", "role": "hr", "route": "#/pay-run/expenses" },
+  { "name": "bills", "role": "gm", "route": "#/payables/bills" },
+  { "name": "suppliers", "role": "gm", "route": "#/payables/suppliers" },
+  { "name": "statement", "role": "gm", "route": "#/payables/statement" },
+  { "name": "it-audit", "role": "it", "route": "#/reports/audit" },
+  { "name": "verify", "role": "hr", "route": "#/people/papers/letters", "acts": [["text", "Check a letter"]] },
+  { "name": "audit-checked", "role": "hr", "route": "#/reports/audit", "acts": [["click", "button", "Check the chain"], ["wait", 800]] }
 ]

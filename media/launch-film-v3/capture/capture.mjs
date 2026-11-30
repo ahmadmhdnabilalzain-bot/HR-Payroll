@@ -30,6 +30,7 @@ for (const s of SHOTS) {
     for (const a of s.acts ?? []) {
       if (a[0] === "click") await p.getByRole(a[1], { name: new RegExp(a[2], "i") }).first().click({ timeout: 4000 });
       else if (a[0] === "text") await p.getByText(a[1]).first().click({ timeout: 4000 });
+      else if (a[0] === "goto") await p.evaluate((h) => { location.hash = h; }, a[1]);
       else if (a[0] === "wait") await p.waitForTimeout(a[1]);
       else if (a[0] === "scroll") await p.evaluate((y) => { const m = document.querySelector("main") ?? document.scrollingElement; (m ?? document.body).scrollTo?.(0, y); window.scrollTo(0, y); }, a[1]);
       else if (a[0] === "key") await p.keyboard.press(a[1]);

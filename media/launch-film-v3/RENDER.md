@@ -2,7 +2,7 @@
 
 Status (30 Nov 2026): script, voice timings, product captures and per-scene stills exist. No video has been rendered. Do not render until the owner has approved `stills/contact-sheet.png`.
 
-Length: 185.5 s (3:05) at 30 fps = 5,566 frames, 1920x1080. Voice speech ends at 2:58; 371 spoken words (PLAN.md said 300 for 3:30; the brief's 3:00 to 3:45 with one beat per module needs more).
+Length: 203.7 s (3:24) at 30 fps = 6,111 frames, 1920x1080. Speech runs 0:10 to 3:16 (31 lines, 399 words); the first ten seconds are silent. PLAN.md said at most 300 words for 3:30; the brief's one beat per module needs more, so this is a stated deviation. Shots: 35 (PLAN asks for 70 to 90; each module has 1 to 3 shots cut on sentence starts; the kit's cursor, clicks, DimCallout and sampled-blur transitions are not used yet, which is the main remaining gap to the PLAN).
 
 ## Inputs (all in this folder)
 - `vo/script.json` voiceover text, per-line pauses and speed. Voice am_fenrir, Kokoro, `lang=en-us`. TTS-only respellings: "Mubeen Flow", "H R", "U A E", "W P S", "V A T", "P D F", "I T".
@@ -32,7 +32,7 @@ cd .. && flock /tmp/claude-0/media.lock nice -n 19 bash scripts/mux.sh   # conca
 Output: `/tmp/claude-0/media/v3/MubinFlow-launch-film-v3.mp4`. Cheap check first: `bash scripts/film.sh 0.25` gives 480x270 chunks (about a quarter of the pixel cost); delete `chunks/` before the full render.
 
 ## Estimated time
-Not measured (a video render was not allowed before approval). The only timing is the stills: 32 full-resolution frames rendered in well under a minute after bundling, so about 1 s per frame or less on this shared machine. The film has no `ShutterBlur` yet (all intros are plain transforms), so 5,566 frames at concurrency 1 should take about 60 to 120 minutes of wall time under `nice -n 19`, plus about 2 minutes for the mux. Add time if the transitions are later upgraded to the kit's sampled blurs (8 to 16 times the cost per frame).
+Not measured (a video render was not allowed before approval). The only timing is the stills: 32 full-resolution frames rendered in well under a minute after bundling, so about 1 s per frame or less on this shared machine. The film has no `ShutterBlur` yet (all intros are plain transforms), so 6,111 frames at concurrency 1 should take about 60 to 120 minutes of wall time under `nice -n 19`, plus about 2 minutes for the mux. Add time if the transitions are later upgraded to the kit's sampled blurs (8 to 16 times the cost per frame).
 
 ## Checks before sending (PLAN gate 4)
 - No flicker: compare each frame with its neighbours (`study/tools/`).

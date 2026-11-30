@@ -1,0 +1,101 @@
+{
+ "open": {
+  "start": 9.4,
+  "cuts": []
+ },
+ "reveal": {
+  "start": 25.306,
+  "cuts": []
+ },
+ "people": {
+  "start": 34.029,
+  "cuts": [
+   35.669
+  ]
+ },
+ "documents": {
+  "start": 44.203,
+  "cuts": [
+   47.513
+  ]
+ },
+ "leave": {
+  "start": 53.589,
+  "cuts": []
+ },
+ "attendance": {
+  "start": 58.441,
+  "cuts": [
+   62.281
+  ]
+ },
+ "expenses": {
+  "start": 66.053,
+  "cuts": [
+   73.633
+  ]
+ },
+ "hiring": {
+  "start": 76.241,
+  "cuts": []
+ },
+ "ops": {
+  "start": 82.338,
+  "cuts": []
+ },
+ "payroll": {
+  "start": 90.638,
+  "cuts": []
+ },
+ "explain": {
+  "start": 99.712,
+  "cuts": [
+   106.485
+  ]
+ },
+ "wps": {
+  "start": 111.341,
+  "cuts": [
+   116.631
+  ]
+ },
+ "signoff": {
+  "start": 121.747,
+  "cuts": [
+   125.827,
+   132.382
+  ]
+ },
+ "ledger": {
+  "start": 138.463,
+  "cuts": [
+   146.258
+  ]
+ },
+ "reports": {
+  "start": 151.749,
+  "cuts": [
+   154.224
+  ]
+ },
+ "hide": {
+  "start": 156.999,
+  "cuts": [
+   159.389
+  ]
+ },
+ "uae": {
+  "start": 166.901,
+  "cuts": [
+   174.471
+  ]
+ },
+ "arabic": {
+  "start": 179.812,
+  "cuts": []
+ },
+ "close": {
+  "start": 184.506,
+  "cuts": []
+ }
+}
