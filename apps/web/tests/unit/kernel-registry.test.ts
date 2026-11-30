@@ -56,6 +56,10 @@ const STOCK_AREAS = ["stock.items", "stock.movements", "stock.low",
 const BUDGETS_AREAS = ["budgets.plan", "budgets.actual",
   "budgets.approval"];
 
+/** Contracts: overview, register, obligations, library, setup. */
+const CONTRACTS_AREAS = ["contracts.overview", "contracts.register",
+  "contracts.obligations", "contracts.library", "contracts.setup"];
+
 /** Fixed assets: register, categories, run, report (Reports, Finance). */
 const ASSETS_AREAS = ["assets.register", "assets.categories",
   "assets.run", "assets.report"];
@@ -158,6 +162,7 @@ const ADDED = {
     "commissions.settings", "regroles.list", ...DESK_BATCH_2, ...DESK_BATCH_3,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
+    ...CONTRACTS_AREAS,
     ...FEED_AREAS,
     "me.resign",
     ...PURCHASE_AREAS,
@@ -250,7 +255,7 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff", "uxpeople"],
+    "tempstaff", "uxpeople", "contracts"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
     "tempsheet", "run-step", "other-payment"],
@@ -437,7 +442,12 @@ const ADDED = {
     // UX residuals: shell modes, people ideas, flow samples, notice edits.
     "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
     "ux-care-add", "ux-care-undo", "flow-sample-load",
-    "flow-sample-remove", "resign-change", "resign-change-undo"],
+    "flow-sample-remove", "resign-change", "resign-change-undo",
+    // The contracts module.
+    "con-save", "con-send", "con-signoff", "con-decline", "con-reopen",
+    "con-renew", "con-end", "con-ob-add", "con-ob-done", "con-ob-reopen",
+    "con-doc-add", "con-doc-remove", "con-link-add", "con-link-remove",
+    "con-setting"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -490,8 +500,8 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
-    "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+    "resignChanges", "uxPeople", "uxShell", "uxflow", "contracts"],
+  slices: 89,
 };
 
 /**
@@ -638,7 +648,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "assets", "budgets", "crm", "dataimport", "devices",
+        "absence", "assets", "budgets", "contracts", "crm", "dataimport",
+        "devices",
         "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
         "leaveadv", "ledger",
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
@@ -650,7 +661,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
-        "crm", "dataimport", "docgaps", "emirati",
+        "contracts", "crm", "dataimport", "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
         "people-expiry", "people-more", "peopleterms", "purchase", "resign",
