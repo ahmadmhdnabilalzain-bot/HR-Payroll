@@ -61,7 +61,7 @@ export function myRequestItems(d: DemoData, s: DemoState, me: string)
     .map((r): MyRequestItem => ({ id: r.id, kind: "Air ticket",
       on: r.raisedOn, title: r.title, word: TRAVEL_STATUS[r.status][0],
       tone: TRAVEL_STATUS[r.status][1], open: r.status === "open",
-      href: hrefOf("me", "hr-requests") }));
+      href: hrefOf("airticket", "my") }));
   const tickets = ticketRows(d, s).filter((t) => t.employeeId === me)
     .map((t): MyRequestItem => ({ id: t.id, kind: "Question to HR",
       on: t.raisedOn, title: t.subject, word: TICKET_STATUS[t.status][0],

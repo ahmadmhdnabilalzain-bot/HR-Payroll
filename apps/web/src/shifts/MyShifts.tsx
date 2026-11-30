@@ -85,7 +85,7 @@ export function MyShifts() {
                 return (
                   <li key={x} className={s.item}><div className={s.itemHead}>
                     <strong>{d.shifts.lib.dayWord(x)}</strong>
-                    <span><CellFace d={d} cell={c}
+                    <span className={s.face}><CellFace d={d} cell={c}
                       here={person.branchId} /></span>
                   </div></li>
                 );
