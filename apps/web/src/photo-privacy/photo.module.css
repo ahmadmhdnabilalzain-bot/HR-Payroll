@@ -77,3 +77,8 @@
   color: var(--color-text-muted);
   font-weight: 600;
 }
+
+.stack {
+  display: grid;
+  gap: var(--space-5);
+}

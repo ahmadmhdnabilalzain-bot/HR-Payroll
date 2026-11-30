@@ -44,9 +44,9 @@ export function PhotoPrivacy(_p: ViewProps) {
   };
   const gps = state.photoLog.filter((l) => l.gpsFound).length;
   return (
-    <>
+    <div className={s.page}>
       <PageHead title={say("title")} lede={say("lede")} />
-      <div className={s.page}>
+      <div className={s.stack}>
         <section className={s.card} aria-label={say("pick")}>
           <p className={s.note}>{say("alwaysOn")}</p>
           {canTry ? (
@@ -123,6 +123,6 @@ export function PhotoPrivacy(_p: ViewProps) {
           <p>{say("whyText")}</p>
         </>)}
       </Drawer>
-    </>
+    </div>
   );
 }
