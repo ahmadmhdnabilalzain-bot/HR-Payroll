@@ -265,7 +265,7 @@ BEHIND = [
     B("Duty resumption after long leave", "Keka: GCC help article.", [26],
       "Not in the product today.", "Ask how the client records a return to work."),
     B("Pay penalty for early leaving", "Keka: early-leaving penalisation and penalisation policies. Bayzat: attendance penalties.", [26, 3],
-      "A short day is flagged to HR with no pay effect.", "The company decides the pay effect."),
+      "A short day is flagged to HR; with no company policy set it has no pay effect.", "The company decides the pay effect."),
     B("Pay benchmarks", "Keka: pay bands, benchmarks and pay-gap checks; the client imports its own survey data.", [17],
       "A slider for a pay change; drafts for share plans and bonus pools; no market data.", "Bring the client's own benchmark file."),
     B("Workflow builder", "Bayzat Studio workflows.", [7],
