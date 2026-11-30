@@ -25,7 +25,7 @@ const Chip: React.FC = () => {
   const on = (g >= gStart("S06") + 60 && g < gStart("S10") + 20) || (g >= gStart("S11") + 10 && g < gStart("S16") - 4);
   if (!on) return null;
   return (
-    <div style={{ position: "absolute", left: 40, bottom: 30, display: "flex", alignItems: "center", gap: 10, fontFamily: FONT, fontSize: 17, color: PAPER.ink3, mixBlendMode: "multiply" }}>
+    <div style={{ position: "absolute", left: 40, bottom: 30, display: "flex", alignItems: "center", gap: 10, fontFamily: FONT, fontSize: 17, color: PAPER.ink3 }}>
       <span style={{ width: 9, height: 9, background: PAPER.warning }} />Fictional data. Every person and figure is made up.
     </div>
   );

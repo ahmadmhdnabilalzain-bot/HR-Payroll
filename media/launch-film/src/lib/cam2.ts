@@ -34,7 +34,7 @@ export function chain2Keys(): Key[] {
     { f: o8 + r("S08", 3), s: 1.8, x: PAY.x + 470, y: PAY.y + 470 },
     { f: o8 + e("S08", 4), s: 1.55, x: PAY.x + 560, y: PAY.y + 470 },
     // dive into the spine: it dissolves into the S09 chain
-    { f: off("S09") + 22, s: 2.6, x: PAY.x + 726, y: PAY.y + 223 },
+    { f: off("S09") + 22, s: 2.6, x: PAY.x + 726, y: PAY.y + 208 },
   ];
   return k;
 }

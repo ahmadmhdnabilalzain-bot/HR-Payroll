@@ -41,7 +41,7 @@ export const S06: React.FC = () => {
       <Grid color="rgba(21,20,15,0.05)" x={gx * 2.2} y={gy * 2.2} step={480} blur={2} op={0.8} />
       <MBlurDef id="mb2" bx={bx} by={by} />
       <div style={{ position: "absolute", inset: 0, opacity: (1 - out) * prog(f, 0, 16), filter: out > 0.01 ? `blur(${out * 10}px)` : undefined }}>
-        <div style={{ ...camStyle(cam), width: 10, height: 10, filter: mb ? "url(#mb2)" : undefined, willChange: "transform" }}>
+        <div style={{ ...camStyle(cam), width: 10, height: 10, filter: mb ? "url(#mb2)" : undefined }}>
           <Frame x={0} y={0} w={1440} h={1240} show={near(-200, o7)}>
             <HomeScreen start={0} rollStart={0} rollDur={1} staticFigure showBelow press={0} hideFigure />
           </Frame>
@@ -54,17 +54,17 @@ export const S06: React.FC = () => {
         </div>
       </div>
       {/* S06 closing beat: "A decision." over a defocused plate */}
-      <div style={{ position: "absolute", left: 960, top: 0, right: 0, bottom: 0, opacity: plate * (1 - prog(f, o7 - 8, 14)), backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)",
+      <div style={{ position: "absolute", left: 960, top: 0, right: 0, bottom: 0, opacity: plate * (1 - prog(f, o7 - 8, 14)), 
         background: `linear-gradient(to right, rgba(250,249,246,0) 0%, rgba(250,249,246,0.86) 28%)` }}>
         <div style={{ position: "absolute", left: 160, top: 250, width: 880 }}>
           <KWords words={c6.words(2).slice(0, 6)} display={["It", "is", "waiting", "for", "one", "thing."]} f={f - 0} size={52} weight={300} color={P.ink2} track="-0.02em" />
           <div style={{ marginTop: 6 }}>
-            <KWords words={c6.words(2).slice(6, 8).map((w) => ({ ...w, s: w.s + 0 }))} display={["A", "decision."]} f={f} size={196} weight={300} color={P.ink} track="-0.045em" lh={1} lead={6} blur={16} dur={26} />
+            <KWords words={c6.words(2).slice(6, 8).map((w) => ({ ...w, s: w.s + 0 }))} display={["A", "decision."]} f={f} size={150} weight={300} color={P.ink} track="-0.045em" lh={1} lead={6} blur={16} dur={26} />
           </div>
         </div>
       </div>
       {/* S08 beat: "Held, and shown." */}
-      <div style={{ position: "absolute", left: 980, top: 0, right: 0, bottom: 0, opacity: plate8, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)",
+      <div style={{ position: "absolute", left: 980, top: 0, right: 0, bottom: 0, opacity: plate8, 
         background: `linear-gradient(to right, rgba(250,249,246,0) 0%, rgba(250,249,246,0.9) 24%)` }}>
         <div style={{ position: "absolute", left: 130, top: 330, width: 760 }}>
           <KWords words={c8.words(4).map((w) => ({ ...w, s: w.s + o8 }))} display={["Held,", "and", "shown."]} f={f} size={150} weight={300} color={P.ink} track="-0.045em" lh={1} lead={6} blur={14} dur={24} />
@@ -86,7 +86,7 @@ export const S09: React.FC = () => {
   const o10 = d.off;
   const X0 = 270, X1 = 1650;
   const up = sp(f, c.start(2) - 4, { damping: 28, stiffness: 100 });
-  const CY = mix(650, 468, up);
+  const CY = mix(540, 468, up);
   const nodeX = (i: number) => X0 + (i * (X1 - X0)) / 5;
   const lit = [c.start(0) - 2, c.start(0) + 12, c.start(0) + 24, c.wordAt(0, 7) - 6, c.wordAt(1, 0), c.wordAt(2, 13) - 6];
   const sheet = sp(f, c.start(2) + 6, { damping: 24, stiffness: 90 });
@@ -96,8 +96,8 @@ export const S09: React.FC = () => {
   const defocus = iris * 6;
   // type per line
   const phrases: { line: number; idx: number[]; disp: string[]; size: number }[] = [
-    { line: 0, idx: [3, 4, 6, 7], disp: ["Gratuity", "and", "final", "settlement."], size: 156 },
-    { line: 1, idx: [0, 1, 2, 3], disp: ["Expenses", "and", "supplier", "bills."], size: 156 },
+    { line: 0, idx: [3, 4, 6, 7], disp: ["Gratuity", "and", "final", "settlement."], size: 140 },
+    { line: 1, idx: [0, 1, 2, 3], disp: ["Expenses", "and", "supplier", "bills."], size: 140 },
     { line: 2, idx: [8, 9, 10, 11, 12, 13], disp: ["Posts", "to", "the", "company's", "own", "ledger."], size: 120 },
     { line: 3, idx: [0, 1, 2, 3, 4, 5], disp: ["From", "attendance", "to", "ledger,", "one", "system."], size: 132 },
   ];
@@ -108,7 +108,7 @@ export const S09: React.FC = () => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT, overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, background: P.bg, opacity: prog(f, 8, 30) }} />
-      <div style={{ position: "absolute", inset: 0, opacity: prog(f, 0, 18), filter: defocus ? `blur(${defocus}px)` : undefined }}>
+      <div style={{ position: "absolute", inset: 0, display: iris >= 1 ? "none" : undefined, opacity: prog(f, 0, 18), filter: defocus ? `blur(${defocus}px)` : undefined }}>
         <Grid color="rgba(21,20,15,0.07)" x={-f * 0.5} y={-f * 0.15} step={120} />
         <Grid color="rgba(21,20,15,0.05)" x={-f * 1.3} y={-f * 0.4} step={480} blur={2} op={0.8} />
         {/* type plane */}
@@ -117,7 +117,7 @@ export const S09: React.FC = () => {
           const ex = prog(f, nextS - 8, 14, easeInOut);
           if (f < s - 20 || ex >= 1) return null;
           return (
-            <div key={p.line} style={{ position: "absolute", left: X0 - 6, top: mix(150, 100, up), width: 1400, opacity: 1 - ex, transform: `translateY(${-ex * 40}px)`, filter: ex > 0.02 ? `blur(${ex * 8}px)` : undefined }}>
+            <div key={p.line} style={{ position: "absolute", left: X0 - 6, top: mix(120, 90, up), width: 1400, opacity: 1 - ex, transform: `translateY(${-ex * 40}px)`, filter: ex > 0.02 ? `blur(${ex * 8}px)` : undefined }}>
               <KWords words={p.idx.map((i) => c.words(p.line)[i])} display={p.disp} f={f} size={p.size} weight={300} color={P.ink} track="-0.04em" lh={1.02} lead={6} blur={14} dur={24} />
             </div>
           );
@@ -164,7 +164,7 @@ export const S09: React.FC = () => {
       </div>
 
       {/* S10: ink, revealed by the iris from the Ledger node */}
-      <div style={{ position: "absolute", inset: 0, clipPath: `circle(${R}px at ${X1}px ${CY}px)`, background: dark.bg, color: dark.ink }}>
+      <div style={{ position: "absolute", inset: 0, clipPath: iris < 1 ? `circle(${R}px at ${X1}px ${CY}px)` : undefined, background: dark.bg, color: dark.ink }}>
         <Grid color="rgba(242,240,234,0.07)" x={-f * 0.4} y={-f * 0.1} step={120} />
         <Vignette strength={0.55} />
         <S10Body c={d} f={f - o10} />
