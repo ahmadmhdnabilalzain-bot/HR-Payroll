@@ -213,8 +213,8 @@ function Run(p: { run: BonusRun }) {
   const decide = (verdict: "signed" | "declined"): void => {
     dispatch({ type: "bonus-decide", id: r.id,
       decision: { ...stamp, verdict } });
-    undo(verdict === "signed" ? "Signed off. It shows in the pay run " +
-      "history" : "Declined. HR can prepare it again",
+    undo(verdict === "signed" ? "Signed off. It shows in Other " +
+      "payments" : "Declined. HR can prepare it again",
     () => dispatch({ type: "bonus-undecide", id: r.id }));
   };
   const isHr = state.role === "hr";
@@ -272,7 +272,7 @@ function Run(p: { run: BonusRun }) {
       `${mc.checker} to sign off.` : "HR has not sent this run yet.")
     : st === "waiting" ? (isGm ? "Check the figures, then sign off or " +
       "decline." : `Waiting for ${mc.checker} to sign it off.`)
-      : st === "signed" ? "Signed off. It is in the pay run history " +
+      : st === "signed" ? "Signed off. It is in Other payments " +
         `and is paid on ${v.bonus.payDateText}.`
         : "Declined. HR can prepare a new run.";
   const history = [

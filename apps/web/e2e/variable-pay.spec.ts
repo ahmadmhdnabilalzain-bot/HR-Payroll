@@ -13,7 +13,7 @@ async function asRole(page: Page, name: string): Promise<void> {
   await page.getByRole("menuitemradio", { name }).click();
 }
 
-test("bonus run: prepare, send, sign off, then the pay run history",
+test("bonus run: prepare, send, sign off, then Other payments",
   async ({ page }) => {
     await page.goto("/#/pay-run/off-cycle");
     await expect(page.getByRole("heading", { level: 1,
@@ -37,11 +37,15 @@ test("bonus run: prepare, send, sign off, then the pay run history",
       /How this is worked out: Bonus run, net/ }).first().click();
     await expect(page.getByRole("dialog")).toContainText("Bonus run, net");
     await page.keyboard.press("Escape");
-    await page.goto("/#/pay-run/runs");
-    await expect(page.getByText("Q3 performance bonus, off-cycle"))
+    // A bonus run is not a payroll: it is listed in Other payments.
+    await page.goto("/#/otherpay");
+    await expect(page.getByText("Q3 performance bonus").first())
       .toBeVisible();
+    await page.goto("/#/pay-run/runs");
+    await expect(page.getByText("Q3 performance bonus")).toHaveCount(0);
     await page.goto("/#/pay-run/off-cycle");
-    await expect(page.getByText(/Signed off, pays/)).toBeVisible();
+    await expect(page.getByText(/Signed off, paid as an Other payment/))
+      .toBeVisible();
   });
 
 test("commission: HR prepares, the GM signs off, the employee sees it",

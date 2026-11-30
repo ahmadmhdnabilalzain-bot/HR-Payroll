@@ -19,7 +19,7 @@ test("gate-to-what-if-to-hold-to-advice-to-parallel-run",
     await page.goto("/#/pay-run/gate");
     await expect(page.getByRole("heading", { level: 1,
       name: "Checks before pay" })).toBeVisible();
-    await expect(page.getByText("1 of 5 checks stop pay")).toBeVisible();
+    await expect(page.getByText("1 of 6 checks stop pay")).toBeVisible();
 
     await page.goto("/#/pay-run/gate/what-if");
     await expect(page.getByRole("heading", { level: 1, name: "What-if" }))
@@ -39,7 +39,9 @@ test("gate-to-what-if-to-hold-to-advice-to-parallel-run",
       name: "Release Maria Santos's salary" })).toBeVisible();
 
     await page.goto("/#/pay-run/gate/advice");
-    await expect(page.getByText("Held: do not pay")).toBeVisible();
+    await expect(page.getByText(
+      /Maria Santos is on hold by choice and not in the salary file/))
+      .toBeVisible();
     await page.goto("/#/pay-run/gate");
     await expect(page.getByText(/held by choice/)).toBeVisible();
     await page.goto("/#/pay-run/gate/holds");

@@ -66,7 +66,8 @@ function stepRoll(page: Page): Promise<string[]> {
 
 test("money-roll-never-shows-a-third-amount", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Enter IBAN" }).first().click();
+  await page.getByRole("button", { name: "Enter bank details" }).first()
+    .click();
   await page.getByRole("button", { name: "Fill from bank letter" }).click();
   const frames = stepRoll(page);
   await page.getByRole("button", { name: "Save and check" }).click();
