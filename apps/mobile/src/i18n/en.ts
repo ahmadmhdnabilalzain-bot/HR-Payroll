@@ -1,4 +1,6 @@
 import type { Msg } from "./types";
+import { enA } from "./en-a";
+import { enB } from "./en-b";
 
 export const en = {
   "app.name": "MubinFlow",
@@ -180,6 +182,8 @@ export const en = {
   "settings.demoPushDenied": "Notifications are not allowed here.",
   "settings.signOut": "Sign out",
   "settings.about": "Demo build: fictional data",
+  ...enA,
+  ...enB,
 } as const satisfies Record<string, Msg>;
 
 export type MessageKey = keyof typeof en;

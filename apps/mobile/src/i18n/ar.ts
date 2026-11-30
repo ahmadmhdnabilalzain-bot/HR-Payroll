@@ -2,6 +2,8 @@
 // native speaker. Western digits throughout.
 import type { en } from "./en";
 import type { Msg } from "./types";
+import { arA } from "./ar-a";
+import { arB } from "./ar-b";
 
 export const ar: Record<keyof typeof en, Msg> = {
   "app.name": "MubinFlow",
@@ -193,4 +195,6 @@ export const ar: Record<keyof typeof en, Msg> = {
   "settings.demoPushDenied": "الإشعارات غير مسموحة هنا.",
   "settings.signOut": "تسجيل الخروج",
   "settings.about": "نسخة تجريبية: بيانات وهمية",
+  ...arA,
+  ...arB,
 };

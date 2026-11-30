@@ -22,7 +22,8 @@ export function fill(text: string, params: Params): string {
 
 /**
  * Plural: English uses one/other; Arabic uses all six CLDR forms
- * (zero, one, two, few, many, other). The count is `params.count` (or `params.days`).
+ * (zero, one, two, few, many, other). The count is `params.count`
+ * (or `params.days`).
  */
 export function pick(msg: Msg, locale: Locale, params: Params): string {
   if (typeof msg === "string") return msg;

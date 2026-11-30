@@ -12,7 +12,7 @@ const Ctx = createContext<LocaleValue | null>(null);
 
 /**
  * Applies the direction: I18nManager on native (the whole app flips
- * fully after a restart; the `dir` prop flips this tree at once),
+ * fully after a restart; the `direction` style flips this tree at once),
  * and `dir` on the document on web.
  */
 function applyDirection(locale: Locale): void {
@@ -35,7 +35,7 @@ export function LocaleProvider(p: { locale: Locale; children: ReactNode }) {
   );
   return (
     <Ctx.Provider value={value}>
-      <View style={{ flex: 1 }} dir={value.rtl ? "rtl" : "ltr"}>
+      <View style={{ flex: 1, direction: value.rtl ? "rtl" : "ltr" }}>
         {p.children}
       </View>
     </Ctx.Provider>
