@@ -9,6 +9,7 @@ export const tpl = {
   stateEmpty: "Empty",
   stateReady: "Ready",
   stateSaved: "Saved",
+  stateNotConnected: "Not connected",
   stateOpen: "Open",
   close: "Close",
   cancel: "Cancel",

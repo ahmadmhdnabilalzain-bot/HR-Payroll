@@ -11,6 +11,7 @@ export const tpl: ArOf<typeof en> = {
   stateEmpty: "فارغة",
   stateReady: "جاهز",
   stateSaved: "محفوظ",
+  stateNotConnected: "غير متصل",
   stateOpen: "مفتوح",
   close: "إغلاق",
   cancel: "إلغاء",
