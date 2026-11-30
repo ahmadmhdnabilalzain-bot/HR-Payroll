@@ -6,8 +6,10 @@ import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { AmountInput } from "../../src/ui/AmountInput";
 import { MONEY_MASK } from "../../src/ui/mask";
 import { ApprovalForm } from "../../src/ui/templates/ApprovalForm";
+import { useFreshStory } from "../helpers/story";
 
 /** Money fields: the figure never sits in an input while hidden. */
+useFreshStory();
 afterEach(cleanup);
 
 const proto = HTMLDialogElement.prototype;
