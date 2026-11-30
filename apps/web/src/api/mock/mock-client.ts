@@ -3,6 +3,7 @@ import type { ApiClient, ApiMethod, AuthSource } from "../client";
 import { ApiError, errorBody, errorFromBody } from "../errors";
 import { parseResponse, type WireRequest } from "../transport";
 import type { Ctx, Handler } from "./context";
+import { PAY_CORRECTION_HANDLERS } from "../groups/pay-corrections";
 import { MockFail } from "./fail";
 import { authorise, validateRequest } from "./guard";
 import { AUDIT_HANDLERS } from "./handlers-audit";
@@ -23,6 +24,7 @@ const HANDLERS: Record<ApiMethod, Handler> = {
   ...PAYROLL_HANDLERS,
   ...SIF_HANDLERS,
   ...AUDIT_HANDLERS,
+  ...PAY_CORRECTION_HANDLERS,
 };
 
 const wait = (ms: number): Promise<void> => ms <= 0 ? Promise.resolve()

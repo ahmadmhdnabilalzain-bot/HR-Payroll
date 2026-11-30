@@ -155,7 +155,8 @@ describe("the Bank channel page", () => {
         { name: "Issue now" }));
       await screen.findByText(/is issued and is not taken back/);
       const page = screen.getByRole("heading", { level: 1,
-        name: "Bank channel" }).parentElement!;
+        name: "Bank channel" })
+        .closest("[data-d=head]")!.parentElement!;
       const q = within(page);
       fireEvent.change(q.getByLabelText(
         "Lines the demo rejects (numbers, optional)"),

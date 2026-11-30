@@ -1,0 +1,123 @@
+{
+ "hr": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree",
+  "#/okr/dashboard",
+  "#/okr/review/q4-2026",
+  "#/okr/report"
+ ],
+ "gm": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree",
+  "#/okr/dashboard",
+  "#/okr/review/q4-2026",
+  "#/okr/report"
+ ],
+ "manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree",
+  "#/okr/review/q4-2026",
+  "#/okr/report"
+ ],
+ "employee": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "it": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/tree"
+ ],
+ "finance_officer": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "accountant": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "pro_coordinator": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "office_admin": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "compliance_officer": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "fleet_manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "recruiter": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "branch_manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree",
+  "#/okr/review/q4-2026",
+  "#/okr/report"
+ ],
+ "auditor_readonly": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "sales_manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "sales_rep": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ]
+}

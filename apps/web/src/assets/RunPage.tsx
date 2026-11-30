@@ -13,6 +13,7 @@ import { runWhy } from "./rules";
 import type { Assets } from "./useAssets";
 import { assetOf, firstUnposted, runFor, runMonths, runOf }
   from "./world";
+import { Empty } from "../ui/templates";
 import s from "./assets.module.css";
 
 /** `#/assets/run`: the months to run, and every run so far. */
@@ -68,7 +69,7 @@ export function RunList(p: { a: Assets }) {
         })}
       </ul>
       <h2 className={s.h2}>{say("run.all")}</h2>
-      {w.runs.length === 0 && <p className={s.muted}>{say("run.none")}</p>}
+      {w.runs.length === 0 && <Empty compact title={say("run.none")} />}
       <ul className={s.rows}>
         {w.runs.map((r) => (
           <li key={r.id} className={s.row}>

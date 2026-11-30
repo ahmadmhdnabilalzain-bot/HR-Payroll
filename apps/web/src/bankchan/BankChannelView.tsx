@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { useState } from "react";
 import { DEFAULT_LAYOUT, LAYOUTS, layoutOf } from "@payroll/engine";
 import { hrefOf } from "../demo/route";
@@ -284,13 +285,13 @@ export function BankChannelView(p: ViewProps) {
   const { state } = useDemo();
   const [a, id] = p.rest;
   if (!mayUse(state)) {
-    return <div className={s.wrap}><h1 className={s.h1}>{say("na.title")}
-    </h1><p className={s.muted}>{say("na.body")}</p></div>;
+    return <div className={s.wrap}><PageHead title={say("na.title")} />
+    <p className={s.muted}>{say("na.body")}</p></div>;
   }
   const at = a === "supplier" || a === "layouts" ? a : "";
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{say("title")}</h1>
+      <PageHead title={say("title")} />
       <Tabs at={at} say={say} />
       <p className={s.muted}>{say("intro")}</p>
       <Badge say={say} />

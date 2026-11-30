@@ -2,7 +2,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { TONE } from "./List";
 import { isOwn, shownOn, visibleCases } from "./model";
 import { useS } from "./text";
@@ -54,8 +54,8 @@ export function PersonSuspension(p: { employeeId: string }) {
           </>)}
       </dl>
       {rows.length === 0 ? (
-        <p className={s.muted} data-testid="susp-person-none">
-          {x("personNone")}</p>
+        <div data-testid="susp-person-none">
+          <Empty compact title={x("personNone")} /></div>
       ) : (
         <ul className={s.list} data-testid="susp-person-list">
           {rows.map((k) => (

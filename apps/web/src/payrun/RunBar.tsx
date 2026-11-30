@@ -11,6 +11,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { downloadText } from "../lib/download";
 import { reducedMotion } from "../demo/motion";
 import { Icon } from "../ui/Icon";
+import { Skeleton } from "../ui/Skeleton";
 import { amountsHidden } from "../ui/mask";
 import { dur } from "../ui/templates/listEnter";
 import b from "../ui/button.module.css";
@@ -51,9 +52,7 @@ export function Primary(p: { step: StepId; go: Go }) {
   if (p.step === "approve") return null;
   if (p.step === "pay") {
     return (
-      <Suspense fallback={<button type="button" className={btn} disabled>
-        <Label full={t("payrun.download")} short={t("payrun.actDownload")} />
-      </button>}>
+      <Suspense fallback={<Skeleton height="44px" width="9rem" />}>
         <DownloadAction />
       </Suspense>
     );

@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import type { Role } from "../demo/state";
 
 /**
  * Pay requests and decisions made during the demo (WP6). They live in
@@ -49,8 +50,33 @@ export interface OtherDues {
   by: string;
 }
 
+/** What a notice is about: the pay line the sender is telling someone of. */
+export type NoticeKind = "held-salary" | "fine" | "bonus" | "commission";
+
+/**
+ * A held salary, fine, bonus or commission sent to a named person with
+ * a note (24aq): it reaches that person's bell and To-do. No amount is
+ * kept in it; the href opens the record.
+ */
+export interface PayNotice {
+  id: string;
+  kind: NoticeKind;
+  /** The pay line, in words (a name or a label, no amount). */
+  subject: string;
+  href: string;
+  recipientId: string;
+  note: string;
+  by: string;
+  role: Role;
+  on: string;
+  /** The recipient has opened it. */
+  read: boolean;
+}
+
 export interface PaySlice {
   payRequests: PayRequest[];
+  /** Sends of held pay lines to a named person (24aq). */
+  payNotices: PayNotice[];
   /** Leaver's employee id to the other dues added to the settlement. */
   otherDues: Record<string, OtherDues>;
   /** Counter for ids: made in the reducer, so StrictMode stays sound. */
@@ -60,6 +86,9 @@ export interface PaySlice {
 
 export type PayAction =
   | { type: "pay-request"; draft: PayDraft }
+  | { type: "pay-notice-send"; notice: Omit<PayNotice, "id" | "read"> }
+  | { type: "pay-notice-undo"; id: string }
+  | { type: "pay-notice-read"; id: string }
   | { type: "pay-withdraw"; id: string }
   | { type: "pay-restore"; id: string }
   | { type: "fine-decide"; id: string; decision: FineDecision }
@@ -68,7 +97,8 @@ export type PayAction =
   /** Undo puts back what was there before (none, or the old dues). */
   | { type: "dues-undo"; employeeId: string; previous: OtherDues | null };
 
-export const PAY_INITIAL: PaySlice = { payRequests: [], nextPay: 1,
+export const PAY_INITIAL: PaySlice = { payRequests: [], payNotices: [],
+  nextPay: 1,
   fineDecisions: {}, otherDues: {} };
 
 export function reducePay<S extends PaySlice>(s: S, a: PayAction): S {
@@ -79,6 +109,17 @@ export function reducePay<S extends PaySlice>(s: S, a: PayAction): S {
         approvalId: `pay-ap-${n}`, withdrawn: false };
       return { ...s, payRequests: [item, ...s.payRequests], nextPay: n + 1 };
     }
+    case "pay-notice-send": {
+      const n = s.nextPay;
+      return { ...s, nextPay: n + 1, payNotices: [{ ...a.notice,
+        id: `pay-note-${n}`, read: false }, ...s.payNotices] };
+    }
+    case "pay-notice-undo":
+      return { ...s, payNotices: s.payNotices.filter((x) =>
+        x.id !== a.id) };
+    case "pay-notice-read":
+      return { ...s, payNotices: s.payNotices.map((x) => x.id === a.id
+        ? { ...x, read: true } : x) };
     case "pay-withdraw":
     case "pay-restore":
       return { ...s, payRequests: s.payRequests.map((r) => r.id === a.id

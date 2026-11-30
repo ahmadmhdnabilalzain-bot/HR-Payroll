@@ -86,7 +86,7 @@ const PURCHASE_AREAS = ["purchase.requisitions", "purchase.rfq",
   "purchase.commitments", "purchase.performance", "purchase.settings"];
 
 /** The pay run's Finance check and Other payments (24bf). */
-const FLOW_AREAS = ["pay.check", "otherpay.list"];
+const FLOW_AREAS = ["pay.check", "otherpay.list", "pay.runcorr"];
 
 /** Website and social media insights (24dc). */
 const INSIGHTS_AREAS = ["insights.website", "insights.social",
@@ -145,7 +145,8 @@ const DESK_BATCH_3 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["people.labour-hire", "people.labour-exit",
+  areas: ["pay.gm", "setup.wps-route", "people.labour-hire",
+    "people.labour-exit",
     "people.labour-notice", "reports.labour-reference",
     "people.part-time", "people.probation-check",
     "people.hire-cost", "people.hire-emirati",
@@ -233,6 +234,11 @@ const ADDED = {
     "people.terms", "setup.pterms", "setup.pterms-categories",
     "reports.pterms-category", "me.pterms", "setup.data-import",
     "time.tempstaff",
+    // The talent extras (24dm).
+    "talentsw.setup", "assess.interviews", "assess.sets", "assess.results",
+    "payprop.proposals", "payprop.table", "payprop.report",
+    "succession.map", "succession.pools", "succession.report",
+    "verify.cases", "verify.settings",
     // People care (empathetic mode, delegation board).
     "uxpeople.care"],
   sections: [
@@ -250,7 +256,9 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff", "uxpeople"],
+    "tempstaff", "talent-extras", "talent-assess", "talent-payprop",
+    "talent-succession", "talent-verify",
+    "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
     "tempsheet", "run-step", "other-payment"],
@@ -395,6 +403,8 @@ const ADDED = {
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export",
+    "wps-route-set", "pay-notice-send", "pay-notice-undo",
+    "pay-notice-read", "pc-create", "pc-sign", "pc-decline", "pc-void",
     // Payroll depth 2 (task 25).
     "midmonth-policy", "midmonth-add", "midmonth-signoff",
     "dedbasis-policy", "runkey-create", "runkey-void",
@@ -434,14 +444,27 @@ const ADDED = {
     "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
     "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
     "tmp-invoice-take-back",
+    // The talent extras (24dm).
+    "talent-switch", "talent-switch-undo",
+    "assess-do", "assess-undo", "payprop-book", "payprop-comment",
+    "payprop-decide", "payprop-pool-set", "payprop-pool-undo",
+    "payprop-prepare", "payprop-submit", "payprop-table-set",
+    "payprop-table-undo", "payprop-unbook", "payprop-uncomment",
+    "payprop-undecide", "payprop-unprepare", "payprop-unsubmit",
+    "succ-do", "succ-undo", "verify-close", "verify-consent",
+    "verify-decide", "verify-doc", "verify-open", "verify-result",
+    "verify-retention", "verify-send", "verify-signoff", "verify-start",
+    "verify-type-add", "verify-type-on", "verify-undo",
     // UX residuals: shell modes, people ideas, flow samples, notice edits.
     "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
     "ux-care-add", "ux-care-undo", "flow-sample-load",
     "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
-    "fine-undo"],
-  stateKeys: ["labourRules", "partTime", "hireCost", "agentMonths",
+    "fine-undo", "pay-notice-send", "pay-notice-undo",
+    "pay-notice-read"],
+  stateKeys: ["payNotices", "wpsRoute", "payCorr", "labourRules",
+    "partTime", "hireCost", "agentMonths",
     "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
@@ -490,8 +513,12 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
+    // The talent extras (24dm).
+    "talentOn", "talentLog", "nextTalentEdit", "assessLog", "nextAssess",
+    "nextPp", "nextSucc", "ppPools", "ppProposals", "ppTable", "succEvents",
+    "verifyLog", "verifyNext",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+  slices: 95,
 };
 
 /**

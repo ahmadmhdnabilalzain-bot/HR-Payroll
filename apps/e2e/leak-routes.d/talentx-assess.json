@@ -1,0 +1,20 @@
+{
+ "hr": [
+  "#/talent-assess/interviews",
+  "#/talent-assess/sets",
+  "#/talent-assess/results"
+ ],
+ "gm": [
+  "#/talent-assess/interviews",
+  "#/talent-assess/sets",
+  "#/talent-assess/results"
+ ],
+ "manager": [
+  "#/talent-assess/interviews",
+  "#/talent-assess/results"
+ ],
+ "branch_manager": [
+  "#/talent-assess/interviews",
+  "#/talent-assess/results"
+ ]
+}

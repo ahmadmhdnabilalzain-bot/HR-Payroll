@@ -50,6 +50,8 @@ const REVIEWED: Record<string, string> = {
   "src/tenant/tenant.ts": "the tenant, read from the address at load",
   "src/intel/governance/modules.ts": "module flags, from the address",
   "src/intel/workforce/flags.ts": "module flags, from the tenant",
+  "src/talentx/switch/mirror.ts": "switch mirror: the reducer and the " +
+    "provider write it from state on every change, so a reload restores it",
   // The kept story itself (per company, with a last-load marker).
   "src/demo/persist.ts": "write timer and last copy, per page load",
   // Display only: motion, scroll, focus and one-shot hints.

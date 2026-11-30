@@ -1,11 +1,14 @@
 {
  "hr": [
-  "#/pay-run/check"
+  "#/pay-run/check",
+  "#/pay-run/run-corrections"
  ],
  "gm": [
-  "#/pay-run/check"
+  "#/pay-run/check",
+  "#/pay-run/run-corrections"
  ],
  "finance_officer": [
-  "#/pay-run/check"
+  "#/pay-run/check",
+  "#/pay-run/run-corrections"
  ]
 }

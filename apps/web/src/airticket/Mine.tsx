@@ -8,7 +8,7 @@ import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { travelRows } from "../people/requests/model";
 import { accruedExplain, availableExplain } from "./explain";
 import { atPositionOf, atVisible } from "./logic";
@@ -55,7 +55,7 @@ function Body(p: { id: string; own: boolean; title: string }) {
     return (
       <div className={s.frame}>
         <PageHead title={p.title} lede={lede} />
-        <p className={s.muted}>{w("notCovered")}</p>
+        <Empty compact title={w("notCovered")} />
       </div>
     );
   }

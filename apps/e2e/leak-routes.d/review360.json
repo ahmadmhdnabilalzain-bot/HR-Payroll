@@ -1,0 +1,68 @@
+{
+ "hr": [
+  "#/review360",
+  "#/people/growth/appraisals/cyc-2026-q4/nine-box",
+  "#/review360/requests"
+ ],
+ "gm": [
+  "#/review360",
+  "#/people/growth/appraisals/cyc-2026-q4/nine-box",
+  "#/review360/requests"
+ ],
+ "manager": [
+  "#/review360",
+  "#/review360/ninebox/cyc-2026-q4",
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-016"
+ ],
+ "employee": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "finance_officer": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "accountant": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "pro_coordinator": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "office_admin": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "compliance_officer": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "fleet_manager": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "recruiter": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "branch_manager": [
+  "#/review360",
+  "#/review360/ninebox/cyc-2026-q4",
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-016"
+ ],
+ "auditor_readonly": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "sales_manager": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "sales_rep": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ]
+}

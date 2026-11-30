@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { PageHead, type Crumb } from "../ui/templates";
 import { isFils, type Fils } from "./model";
 import type { Say, WordKey } from "./words";
 import s from "./assets.module.css";
@@ -48,10 +49,14 @@ export function AmountInput(p: { label: string; value: string;
   );
 }
 
-export function Page(p: { title: string; children: ReactNode }) {
+/** The shared D head (title at 28, breadcrumb, one state word) over
+ * the page; `actions` holds at most one filled button. */
+export function Page(p: { title: string; children: ReactNode;
+  lede?: string; actions?: ReactNode; crumbs?: Crumb[] }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} lede={p.lede} actions={p.actions}
+        crumbs={p.crumbs} />
       {p.children}
     </div>
   );

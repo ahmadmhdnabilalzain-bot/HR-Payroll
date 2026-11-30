@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import b from "../ui/button.module.css";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
 import { RowLink } from "../ui/RowLink";
+import { Empty } from "../ui/templates";
 import { activeIds } from "./access";
 import { categoriesOf, reportOf } from "./model";
 import { Page } from "./Shell";
@@ -68,7 +69,7 @@ export function CategoryPeople(p: { id: string }) {
   return (
     <Page id="pk-h" title={w("drillTitle", { cat: name })}
       back={{ label: w("navReport"), href: hrefOf("pterms", "report") }}>
-      {ids.length === 0 ? <p className={s.muted}>{w("noRows")}</p> : (
+      {ids.length === 0 ? <Empty compact title={w("noRows")} /> : (
         <ul className={s.list} data-testid="pt-drill">
           {ids.map((id) => (
             <li key={id}>

@@ -1,0 +1,34 @@
+{
+ "hr": [
+  "#/books/statements",
+  "#/books/close",
+  "#/books/recurring",
+  "#/books/import",
+  "#/books/payables",
+  "#/books/integrity"
+ ],
+ "gm": [
+  "#/books/statements",
+  "#/books/close",
+  "#/books/recurring",
+  "#/books/import",
+  "#/books/payables",
+  "#/books/integrity"
+ ],
+ "finance_officer": [
+  "#/books/statements",
+  "#/books/close",
+  "#/books/recurring",
+  "#/books/import",
+  "#/books/payables",
+  "#/books/integrity"
+ ],
+ "accountant": [
+  "#/books/statements",
+  "#/books/close",
+  "#/books/recurring",
+  "#/books/import",
+  "#/books/payables",
+  "#/books/integrity"
+ ]
+}

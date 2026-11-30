@@ -43,7 +43,7 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
     await expect(page.getByRole("heading", { level: 1,
       name: "Finance check of the pay run" })).toBeVisible();
     await page.getByRole("button", { name: "Take back my check" }).click();
-    await expect(page.getByText("Waiting for Finance")).toBeVisible();
+    await expect(page.getByText("Waiting for Finance").first()).toBeVisible();
     // Home says it too: a To-do for the Finance seat.
     await page.goto("/#/home");
     await expect(page.getByText("Check the pay run").first()).toBeVisible();

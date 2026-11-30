@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageHead } from "../../ui/templates";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
 import { ADDRESS_SHAPE } from "./channel";
@@ -14,6 +15,7 @@ import s from "./email.module.css";
 export function SetupEmail() {
   const v = useEmailView();
   const toast = useToast();
+  const { t: tl } = useLocale();
   const { ne, lang, t, canEdit, dispatch, by, data, day } = v;
   const [pl, setPl] = useState<"en" | "ar">(lang);
   const [to, setTo] = useState("");
@@ -88,7 +90,7 @@ export function SetupEmail() {
         <label className={s.field}>{t("previewLang")}
           <select value={pl} onChange={(e) =>
             setPl(e.target.value === "ar" ? "ar" : "en")}>
-            <option value="en">English</option>
+            <option value="en">{tl("common.english")}</option>
             <option value="ar">العربية</option>
           </select></label>
         <p className={s.muted}>{t("sample")}</p>
