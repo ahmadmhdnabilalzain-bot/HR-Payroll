@@ -27,17 +27,17 @@ p{margin:0 0 6px}
 .pains{border-top:1.5px solid var(--ink)}
 .ph,.pr{display:grid;grid-template-columns:150px 1fr 170px;column-gap:20px}
 .ph{padding:7px 0;border-bottom:1px solid var(--line)}
-.pr{padding:14px 0;border-bottom:1px solid var(--line)}
+.pr{padding:11px 0;border-bottom:1px solid var(--line)}
 .pr .pain{font-size:var(--t15);font-weight:600;line-height:1.25;color:var(--ink-2)}
 .pr .out h3{font-size:var(--t17);letter-spacing:-.01em;margin-bottom:3px}
 .pr .out p{margin:0;color:var(--ink-2)}
 .pr .how{font-size:var(--t12);color:var(--ink-3);line-height:1.4}
-.also{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:20px;margin-top:26px}
+.also{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:20px;margin-top:20px}
 .also div{border-top:1.5px solid var(--ink);padding-top:8px}
 .also p{color:var(--ink-2);margin:0}
 /* steps */
 .steps{border-top:1.5px solid var(--ink)}
-.st{display:grid;grid-template-columns:36px 1fr 130px;column-gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}
+.st{display:grid;grid-template-columns:36px 1fr 130px;column-gap:14px;padding:5px 0;border-bottom:1px solid var(--line)}
 .st .n{font-size:var(--t28);font-weight:300;line-height:1;color:var(--ink-3)}
 .st p{margin:0;color:var(--ink-2)}
 .st .proves{font-size:var(--t13);border-left:1px solid var(--line-strong);padding-left:12px;color:var(--ink)}
@@ -46,7 +46,7 @@ p{margin:0 0 6px}
 .two ul{margin:0;padding:0;list-style:none}
 .two li{padding:3px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
 .two li b{color:var(--ink);font-weight:600}
-.contact{margin-top:16px;border:1.5px solid var(--ink);padding:12px 18px;display:grid;grid-template-columns:1fr 1.25fr;column-gap:24px;align-items:center}
+.contact{margin-top:12px;border:1.5px solid var(--ink);padding:12px 18px;display:grid;grid-template-columns:1fr 1.25fr;column-gap:24px;align-items:center}
 .contact h2{margin:0 0 3px}
 .contact .f{display:grid;gap:7px}
 .contact .f div{border-bottom:1px solid var(--ink);padding-bottom:3px;font-size:var(--t15);color:var(--ink-3)}

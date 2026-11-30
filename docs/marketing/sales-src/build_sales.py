@@ -22,7 +22,7 @@ SRC = {old: i + 1 for i, (old, _) in enumerate(R.SOURCES)}
 SRC_TEXT = {SRC[o]: t for o, t in R.SOURCES}
 CELLS = {r["key"]: r for r in R.LEAD + R.TABLE}
 DATE = "30 November 2026"
-BANNED = [r"\bapproved?\b", r"complian", r"certified", r"\bkeka\b.*\bdoes not\b", r"\bprice\b"]
+BANNED = [r"\bapprov", r"complian", r"certified", r"\bkeka\b.*\bdoes not\b", r"\bprice\b"]
 
 
 def H(s):
@@ -51,26 +51,26 @@ PAINS = [
      "Problems stop the file, not follow it.",
      "Anyone with no valid payment account is held out of the file, with the reason. Each person's net pay "
      "change since last month is listed. Entry fixes propose a corrected IBAN, name or date.",
-     "Run checks · file check before pay · WPS route per company · net pay change breakdown"),
+     "Run checks · file check before pay · WPS route per company · net pay change breakdown. Proof: step 2"),
     ("The auditor asks: prove it.",
      "Hand over a test, not a promise.",
      "Check the audit trail and see whether any entry was changed. Give the auditor a read-only seat that "
      "ends on a date.",
-     "Hash-chained audit trail with a verify check · time-boxed auditor seat"),
+     "Hash-chained audit trail with a verify check · time-boxed auditor seat. Proof: step 5"),
     ("The GM signs a number he cannot trace.",
      "Sign knowing what is in it.",
-     "Click any figure for its rule, inputs and source. What the engine did not calculate, such as a UAE "
+     "Click a figure for its working, rules and source. What the engine did not calculate, such as a UAE "
      "national's pension, is marked Not computed. Whoever prepared a run cannot sign it.",
-     "Explain every figure · Not-computed marks · nobody signs twice"),
+     "Figure explanations · Not-computed marks · nobody signs twice. Proof: steps 1 and 3"),
     ("Visas and papers lapse unnoticed.",
-     "Renewals in a list, each with an owner.",
-     "Labour card, Emirates ID, passport and visa dates are listed by date, per person and per company, "
-     "beside PRO cases. Each item page names who owns the next step.",
-     "Document expiry list · visas and residence papers · item pages with an owner"),
+     "Renewals in a list, with the next step beside each.",
+     "Visas, labour cards, Emirates IDs, passports and licences that have ended or end within 90 days are "
+     "listed, expired first. Each row offers Start renewal and Share with PRO.",
+     "Documents expiring · visas and residence papers · PRO cases"),
     ("HR chases by email and phone.",
      "One inbox, with the route set.",
      "Requests and decisions land in one inbox. Each kind of letter follows the signing chain set for it, "
-     "and the record shows who signed and when.",
+     "and the record shows who signed and when. Item pages name who owns the item.",
      "Decisions inbox · sign-off chains · letters with fixed signing rules"),
 ]
 
@@ -93,18 +93,18 @@ Everything here is built and can be shown.</p>
 </div>
 {foot(NOTE, "Page 1 of 2")}</section>'''
     steps = [
-        ("3", "Click a figure", "Open a payslip, click a worked-out figure, then find a UAE national's pension.",
+        ("3", "Click a figure", "Open a settlement or payslip and click a worked-out figure. Then find a UAE national's pension.",
          "Rule, inputs, source status. Pension reads Not computed, with the reason.", "Nothing is hidden or guessed."),
-        ("3", "Review the month", "Open the October pay run review.",
-         "Two people held out of the file for no valid account; a reason for each change since September.", "Errors stop before the file."),
-        ("4", "Sign off", "Open the sign-off screen as HR, the preparer; then sign off as the GM.",
-         "The preparer cannot sign. The chain shows who prepared, checked and is waiting.", "Nobody signs twice."),
-        ("3", "Open the ledger", "Open the trial balance after sign-off.",
-         "The run's journal, posted once, and periods with a close another person signs.", "The books are inside."),
+        ("3", "Review the month", "Open the October review as HR and fix the two payment accounts.",
+         "People with no valid account are held out of the file until fixed; a reason for each change since September.", "Errors stop before the file."),
+        ("4", "Sign off as the GM", "Switch to the GM, tick the review box and sign off.",
+         "The screen says the preparer cannot sign; the chain shows who prepared, checked and is waiting.", "Nobody signs twice."),
+        ("3", "Open the ledger", "Open the journals and trial balance right after the sign-off.",
+         "The run's journal posted once, debits equal to credits, and periods and close.", "The books are inside."),
         ("3", "Test the audit trail", "Check the chain, edit one entry, check again.",
          "Every entry fits; after the edit, the break is named by entry number.", "Changes are detectable."),
         ("4", "Hide the money", "Switch on Hide amounts; open a payslip PDF; sign in as IT, then the auditor.",
-         "Amounts masked. IT sees no pay. The auditor's seat is read-only and ends on a date.", "Pay stays private."),
+         "Amounts masked. IT is turned away from pay pages. The auditor seat reads the trail and changes nothing.", "Pay stays private."),
     ]
     srows = "".join(
         f'<div class="st"><div class="n">{i}</div><div><h3>{H(t)} <span class="g">· {m} min</span></h3><p>{H(do)}</p>'
@@ -147,7 +147,7 @@ def vcell(key, who):
 
 ROWS = [  # (group or None, key for cells, label, override status per vendor)
     ("Control and audit", None, None, None),
-    (None, "why", "Click any figure: see the rule, the inputs and the source", None),
+    (None, "why", "Click a figure: see the working, the rules and the source", None),
     (None, "audit", "An audit trail you can test, with a verify check", None),
     (None, "nosigner", "Nobody signs a pay run twice, enforced on the server", None),
     (None, "auditor", "A read-only auditor seat that expires", None),
@@ -192,31 +192,39 @@ def compare_table():
     return "".join(out), used
 
 
+BEH = {b["what"]: sorted(SRC[x] for x in b["src"]) for b in R.BEHIND}
+
+
+def bsrc(*keys):
+    ids = sorted({n for k in keys for n in BEH[k]})
+    return "[" + ", ".join(map(str, ids)) + "]"
+
+
 AHEAD = [
     ("A native mobile app",
-     "Bayzat documents iOS and Android apps, Keka an Android app [12, 21].",
+     "Bayzat documents iOS and Android apps, Keka an Android app " + bsrc("Native mobile apps") + ".",
      "Screens adapt to a phone browser; no native app.",
-     "Approvers use a phone browser. Need a store app? Tell us first."),
+     "People who sign off use a phone browser. Need a store app? Tell us first."),
     ("Paying the bank directly",
-     "Bayzat names exchange-house routes [10]; Keka a SIF file [14].",
+     "Bayzat names exchange-house routes; Keka a SIF file " + bsrc("Paying the bank directly") + ".",
      "We make and check the file; a person records the reply.",
      "The last step stays with your bank, with the file checked first."),
     ("AI assistants",
-     "Bayzat documents assistants [8]; Keka a Copilot [18].",
+     "Bayzat documents assistants; Keka a Copilot " + bsrc("AI assistants") + ".",
      "Rule-based finders; no AI assistant today.",
      "Pay figures follow stated rules you can open."),
     ("Applicant-tracking depth",
-     "Both document AI CV ranking and video interviews [9, 19].",
+     "Both document AI CV ranking and video interviews " + bsrc("Applicant tracking depth") + ".",
      "Requisitions to a signed-off offer.",
      "Recruiting at volume? Keep a dedicated sourcing tool."),
     ("Several entities and currencies",
-     "Keka documents a payroll per trade licence [13]; Bayzat 130+ currencies [1].",
+     "Keka documents a payroll per trade licence; Bayzat 130+ currencies " + bsrc("Payroll for several entities", "Payroll in several currencies") + ".",
      "One legal entity and one currency per account.",
      "Built for one employer paying in dirhams. Groups should ask first."),
     ("UAE-national pension",
-     "Keka documents GPSSA contributions [14].",
+     "Keka documents GPSSA contributions " + bsrc("UAE-national pension") + ".",
      "Shown as Not computed, with the reason.",
-     "We mark the gap instead of guessing."),
+     "It is not computed. Raise it at the start; we quote no figure."),
 ]
 
 
@@ -240,10 +248,10 @@ def compare():
          "Check the chain; edit one entry and check again, and the break is named by entry. The page says it detects a change and is not a legal proof."),
         ("Can the person who prepared a pay run also sign it off? Where is that enforced?",
          "No. The preparer cannot sign; the rule is enforced on the server, not only on screen. Who signs each step is set per company."),
-        ("Pick any payslip figure. Show the rule, the inputs and where the rule came from. What if it cannot be calculated?",
-         "Click the figure for rule, inputs and a source status, with a PDF. A UAE national's pension reads Not computed, with the reason."),
-        ("Before the salary file leaves, what stops a wrong account or an unconfirmed WPS route?",
-         "A run check holds out anyone with no valid account; the file is checked on account numbers, routing and totals; the WPS route is recorded per company, with due date and late alert."),
+        ("Pick a payslip figure. Show the rule, the inputs and where the rule came from. What if it cannot be calculated?",
+         "Click the figure for its working, the rules used with a status label, and a PDF. A UAE national's pension reads Not computed, with the reason."),
+        ("Before the salary file leaves, what checks it, and where is our WPS route recorded?",
+         "A run check holds out anyone with no valid account; the file is checked on account numbers, routing and totals. The route is recorded per company (required, excluded or not yet confirmed) and the due date and late alert follow from it."),
         ("Can I give my external auditor access that expires, with the papers in one place?",
          "A read-only seat with an end date and an evidence room. The page lists what the seat can and cannot open."),
         ("Who in IT can see salaries? Can I hide amounts on screens, PDFs and exports?",
@@ -256,22 +264,20 @@ def compare():
     qrows = "".join(f'<div class="q"><div class="n">{i}</div><div><h3>{H(q)}</h3></div><div class="a"><p>{H(a)}</p></div></div>'
                     for i, (q, a) in enumerate(qs, 1))
     switch = [
-        ("Check your file first.", "The import check reads a sample file row by row and lists the problems."),
+        ("Draft before you commit.", "A pay-structure change is tried in a sandbox before it is committed."),
         ("Start from a sector profile.", "Then confirm each rule value, and preview a rule change before it applies."),
-        ("Try it on a copy.", "A what-if runs on a copy of a pay run and changes nothing."),
         ("Post to your own accounts.", "Journals export with your own account codes."),
-        ("Connect on your terms.", "API keys and webhooks are set up in Setup."),
-        ("Agree the plan with us.", "Data migration and timing are agreed per client."),
+        ("Agree the plan with us.", "Data migration and timing are agreed with the bank."),
     ]
     sw = "".join(f"<p><b>{H(a)}</b> {H(b)}</p>" for a, b in switch)
-    srcs = " · ".join(f"<b>{n}</b> {H(SRC_TEXT[n])}" for n in sorted(used | {12, 21, 10, 8, 19, 9, 18, 13, 14, 1}))
+    srcs = " · ".join(f"<b>{n}</b> {H(SRC_TEXT[n])}" for n in sorted(used | {n for k in ("Native mobile apps","Paying the bank directly","AI assistants","Applicant tracking depth","Payroll for several entities","Payroll in several currencies","UAE-national pension") for n in BEH[k]}))
     p2 = f'''<section class="page" id="c2">{top("Comparison · questions to ask any vendor")}
-<p class="kick">Back page</p>
 <h1 class="m">Eight questions to ask any vendor, us included.</h1>
 <p class="lead" style="margin-bottom:8px">Ask for the answer on a screen, not a slide. Here is what MubinFlow shows.</p>
 <div class="qs">{qrows}</div>
 <div class="strip"><h2 style="font-size:17px;margin:0">Switching is smaller than you think</h2><div class="l">{sw}</div></div>
-<p class="hd" style="margin:10px 0 0">Vendor sources, public pages, retrieved {DATE}</p>
+<p style="margin:10px 0 0;font-size:15px;font-weight:600">Ask for the 20-minute proof: page 2 of MubinFlow-Why-MubinFlow.pdf.</p>
+<p class="hd" style="margin:8px 0 0">Vendor sources, public pages, retrieved {DATE}</p>
 <p class="srcs">{srcs}</p>
 {foot("Sample data: Zarqan Demo Bank is fictional. No prices are compared.", "Back")}</section>'''
     return page("MubinFlow: comparison", p1 + p2)
@@ -341,8 +347,8 @@ def features():
 <p class="kick">What MubinFlow does for you</p>
 <h1 class="m">Run the month so that it can be defended.</h1>
 <p class="lead">Four things a reader can see in a demonstration. Every screen below is the product on sample data.</p>
-<div class="hero side"><div><h2>See why every figure is what it is</h2>
-<p class="t" style="font-size:15px">Click a figure on a payslip and see the rule, the inputs and where the rule came from. Export it as a PDF for the file.</p></div>{shot("explain.jpg")}</div>
+<div class="hero"><h2>See why a figure is what it is</h2>
+<p class="t">Click a figure and see how it is worked out, step by step, and what the rules behind it are. What is not worked out is said so. Export it as a PDF for the file.</p>{shot("explain.jpg")}</div>
 <div class="hero"><h2>Catch the error before the file exists</h2>
 <p class="t">The review holds out anyone who cannot be paid, says why, and lists what moved since last month. Hide amounts keeps the money off the screen.</p>{shot("hide.jpg", "Sample data · Hide amounts on")}</div>
 {foot(NOTE, "Page 1 of 4")}</section>'''
@@ -376,7 +382,7 @@ def features():
 <div><h3>Set up for your sector</h3><p>Bank, insurer or construction profiles change modules, wording and rule values offered.</p></div></div>
 {foot(NOTE, "Page 3 of 4")}</section>'''
     mods = [m for m in manifest_modules() if m[0] != "handover"]
-    grid = "".join(f"<div><h3>{H(m[1])}</h3><p>{H(m[2])}</p></div>" for m in mods)
+    grid = "".join(f"<div><h3>{H(m[1])}</h3><p>{H(m[2].replace('a paid run posts once', 'a signed-off run posts once'))}</p></div>" for m in mods)
     p4 = f'''<section class="page">{cover_top}
 <p class="kick">Every module</p>
 <h1 class="m">The whole product at a glance.</h1>
