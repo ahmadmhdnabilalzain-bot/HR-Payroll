@@ -1,6 +1,5 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { stockAdvice, stockPort } from "../../src/crm/ports";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, reduce, type Action, type DemoState, type Role }
   from "../../src/demo/state";
@@ -10,7 +9,7 @@ import type { SalesAction } from "../../src/sales/state";
 import { world as salesWorld } from "../../src/sales/world";
 import { totalValue, valuation, positionOf, world as stockWorld }
   from "../../src/stock/world";
-import { adapter, cannotIssueStock, freeStock, stockForLine }
+import { adapter, cannotIssueStock, freeStock }
   from "../../src/wiring/stock-sales.adapter";
 
 const d = buildDemoData();
@@ -44,32 +43,6 @@ function invoice(s: DemoState, n: number, desc: string, qty: number,
 
 beforeEach(() => adapter.install());
 afterEach(() => { adapter.uninstall(); adapter.install(); });
-
-describe("ON: CRM advice", () => {
-  it("shows free stock for a stocked line, null for others", () => {
-    const [a, b] = stockAdvice([
-      { offerType: "goods", description: "PAP-A4 paper", qtyMilli: 5000 },
-      { offerType: "service", description: "Consulting", qtyMilli: 1000 },
-    ], stockPort());
-    expect(a).toEqual({ available: 60, short: false });
-    expect(b).toBeNull();
-  });
-  it("flags a short line and follows later actions", () => {
-    const s = invoice(INITIAL, 1, "PAP-A4 paper", 10);
-    const [a] = stockAdvice([{ offerType: "goods", description: "PAP-A4",
-      qtyMilli: 55_000 }], stockPort());
-    expect(a).toEqual({ available: 50, short: true });
-    expect(freeStock(s, PAP)).toBe(50);
-  });
-  it("counts units waiting for sign-off as committed", () => {
-    const s = invoice(INITIAL, 1, "PAP-A4", 7, false);
-    expect(freeStock(s, PAP)).toBe(53);
-    expect(onHand(s)).toBe(60);
-    expect(stockForLine(s, { description: "PAP-A4", qty: 55 })?.short)
-      .toBe(true);
-    expect(stockForLine(s, { description: "Work", qty: 1 })).toBeNull();
-  });
-});
 
 describe("ON: sign-off issues stock", () => {
   it("issues once at average cost; undo restores", () => {
@@ -141,11 +114,8 @@ describe("ON: postings", () => {
 });
 
 describe("OFF: after uninstall", () => {
-  it("gives no advice, moves no stock, leaves sales unchanged", () => {
+  it("moves no stock, leaves sales unchanged", () => {
     adapter.uninstall();
-    expect(stockPort()).toBeNull();
-    expect(stockAdvice([{ offerType: "goods", description: "PAP-A4",
-      qtyMilli: 1000 }], stockPort())).toEqual([null]);
     const s = invoice(INITIAL, 1, "PAP-A4", 4);
     expect(s.stock.moves).toEqual([]);
     const inv = salesWorld(s.sales).invoices.find((i) => i.id === "inv-1")!;

@@ -1,4 +1,3 @@
-import { setStockPort } from "../crm/ports";
 import type { Action, DemoState } from "../demo/state";
 import type { EffectDef } from "../kernel/define";
 import { SEEDED_IDS } from "../sales/seed";
@@ -17,8 +16,9 @@ export { cannotIssueStock, freeStock, stockForLine }
 /**
  * Stock <-> sales (task 27). Two things:
  *
- * 1. CRM's stock advice. StockPort.check gets no state, so the adapter
- *    keeps `lastState`, refreshed by the effect below after every stock
+ * 1. The state CRM's stock advice reads (the CRM stock adapter). Its port
+ *    gets no state, so this adapter keeps `lastState`, refreshed by the
+ *    effect below after every stock
  *    and sales action. This is the one impure bit. It feeds advice on a
  *    CRM quote line only: never a posting, never a reducer's result.
  *    Before any action it falls back to the seed (empty slices).
@@ -88,20 +88,15 @@ const effect: EffectDef = {
   },
 };
 
+/** The last state an effect saw (advice only; see the note above). */
+export const lastSeen = (): Host => lastState ?? EMPTY_HOST;
+
 export const adapter: Adapter = {
   id: "stock-sales",
-  install() {
-    installed = true;
-    setStockPort({ check(line) {
-      const r = stockForLine(lastState ?? EMPTY_HOST,
-        { description: line.description });
-      return r === null ? null : { available: r.free };
-    } });
-  },
+  install() { installed = true; },
   uninstall() {
     installed = false;
     lastState = null;
-    setStockPort(null);
   },
   effects: [effect],
 };

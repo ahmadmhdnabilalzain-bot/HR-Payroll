@@ -8,7 +8,7 @@ import type { EffectDef } from "../kernel/define";
  * Nothing here is imported by ledger, payables, reports or the shell.
  */
 export interface Adapter {
-  /** "crm-sales": the two modules it joins. */
+  /** "a-b": the two modules it joins. */
   id: string;
   /** Sets the ports (both sides) to the real thing. Idempotent. */
   install(): void;

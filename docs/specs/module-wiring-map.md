@@ -16,7 +16,7 @@ imports an adapter.
 | crm to sales | `crm/ports.ts` SalesPort | `crm-sales.adapter.ts` (+ -port, -effect, -link) | `crm-quote-convert`: sales customer + invoice DRAFT, ids written back to the quote and CRM account | CRM keeps its own customer and draft |
 | purchase to stock | `purchase/ports.ts` StockPort (`provideStock`) | `purchase-stock.adapter.ts` (+ -items, -moves, -reorder, -effects) | `pur-gr-receive`/`pur-gr-undo`: `stk-in` / `stk-void` by receipt ref; stock out/adjust/void: one draft requisition per low item | receipt only, accrual to the line's own account, no requisition |
 | purchase to payables | `purchase/ports.ts` PayablesPort | `purchase-payables.adapter.ts` | `pur-inv-handoff`: refused whole when the supplier is not in Payables | order closes at receipt, no bill |
-| stock to sales | `crm/ports.ts` StockPort | `stock-sales.adapter.ts` (+ -read) | `sal-inv-decide` sign off: `stk-out` (reason sale); `sal-inv-undo`/`void`: void; `sal-void-undo`: re-issue | no advice, no movement |
+| stock to sales (and CRM stock advice) | `crm/ports.ts` StockPort | `stock-sales.adapter.ts` (+ -read); advice port in `crm-stock.adapter.ts` | `sal-inv-decide` sign off: `stk-out` (reason sale); `sal-inv-undo`/`void`: void; `sal-void-undo`: re-issue | no advice, no movement |
 
 Postings: only through the hook (`ledger/books.ts`): sales, stock, assets
 and purchase (`source: "purchase"`, series GR). With stock on, the
