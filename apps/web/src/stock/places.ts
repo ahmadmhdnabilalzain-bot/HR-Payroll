@@ -38,7 +38,7 @@ export function placeFieldsOk(s: StockState, f: PlaceFields,
   { ok: false; why: Why } {
   const w = world(s);
   const bad = (why: Why) => ({ ok: false as const, why });
-  const code = clean(f.code, 20).toUpperCase().replace(/\s+/g, "");
+  const code = clean(f.code, 100).toUpperCase().replace(/\s+/g, "");
   if (!/^[A-Z0-9][A-Z0-9-]{0,19}$/.test(code)) return bad("place-code");
   if (w.places.some((p) => p.id !== except && p.code === code)) {
     return bad("place-code");
