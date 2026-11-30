@@ -5413,3 +5413,14 @@ authored by Claude, not natively reviewed. No new "the bank" word.
 - Not changed, said so: `render.yaml` and `render.live.yaml` are byte
   identical (the live Blueprint); their comments still call render.yaml a
   placeholder. Left for the owner.
+
+### 24cm. Nothing is typed in by hand: notice served comes from attendance (owner, 30 Nov)
+
+- HR does not enter how many notice days a leaver served. It is linked
+  to the attendance system: the days served are derived from the notice
+  start, the last working date and the attendance record. Nothing about
+  it is entered manually; that is the point of the system.
+- Consequence: the settlement document has no "days served" input. The
+  notice shortfall (days short of the notice period, 40 by default) is
+  computed from records. HR can still remove the owed-allowance
+  deduction for a case with a reason (24ck), but cannot type a day count.
