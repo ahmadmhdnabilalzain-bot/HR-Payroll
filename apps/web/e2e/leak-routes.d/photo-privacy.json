@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/photo-privacy"
+ ],
+ "sales_manager": [
+  "#/photo-privacy"
+ ],
+ "sales_rep": [
+  "#/photo-privacy"
  ]
 }

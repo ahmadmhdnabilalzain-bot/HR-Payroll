@@ -75,5 +75,15 @@
   "#/learning/catalogue",
   "#/learning/paths",
   "#/learning/mine"
+ ],
+ "sales_manager": [
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/mine"
+ ],
+ "sales_rep": [
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/mine"
  ]
 }

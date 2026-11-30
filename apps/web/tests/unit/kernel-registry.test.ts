@@ -387,7 +387,7 @@ const ADDED = {
     "nextR360",
     "rbuilder",
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm"],
-  slices: 60,
+  slices: 64,
 };
 
 /**

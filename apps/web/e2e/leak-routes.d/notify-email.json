@@ -57,5 +57,13 @@
  "auditor_readonly": [
   "#/notify-email/mine",
   "#/notify-email/mailbox"
+ ],
+ "sales_manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "sales_rep": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
  ]
 }

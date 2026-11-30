@@ -73,4 +73,5 @@ export const ar: ArOf<EnCatalog> = { absence, billing, common, errors, shell,
   swIntelPay, swIntelPeople, swIntelOps, swIntelGov, swHiring, swRequests,
   swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk, swShifts,
   swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc, swW2A, swW2B, swW2C,
-  swW2D, swW2E, swW2F, swW2G, swW3A, midmonth, dedbasis, runkey, selpay, serverparity };
+  swW2D, swW2E, swW2F, swW2G, swW3A, midmonth, dedbasis, runkey, selpay,
+  serverparity };
