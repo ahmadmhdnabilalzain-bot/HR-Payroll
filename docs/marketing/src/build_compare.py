@@ -17,11 +17,11 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.getcwd()
 H = html.escape
 RETRIEVED = "30 November 2026"
-PAGE2_GROUPS = int(os.environ.get("SPLIT", "4"))   # table groups on page 2; the rest go on page 3
-BEHIND_ON_P3 = int(os.environ.get("BSPLIT", "11"))  # they-have rows that start on page 3; the rest go on page 4
+PAGE2_ROWS = int(os.environ.get("SPLIT", "15"))   # table rows on page 2; the rest go on page 3
+BEHIND_ON_P3 = int(os.environ.get("BSPLIT", "8"))  # they-have rows that start on page 3; the rest go on page 4
 PAGES = 4
 
-LABEL = {"ND": "not documented", "P": "partial"}
+LABEL = {"ND": "Not documented", "P": "Partial"}
 CLS = {"ND": "nd", "P": "pa"}
 
 # Server or engine tests chosen by hand per row (internal evidence only; not printed on the sheet).
@@ -96,30 +96,39 @@ def renumber(text):
     return re.sub(r"\[\[(\d+)\]\]", lambda m: f"[{SRC_NO[int(m.group(1))]}]", text)
 
 
+def thing_case(t):
+    w = t.split()[0]
+    return t if (w.isupper() and len(w) > 1) or w == "Arabic" else t[0].lower() + t[1:]
+
+
 def vend(v, thing):
     st, note, srcs = v
     n = f"<span class=\"nt\">{H(note)}<sup class=\"sr\">{refs(srcs)}</sup></span>"
-    return f"<span class=\"stt {CLS[st]}\"><i class=\"mk {CLS[st]}\"></i>{H(thing)}: {LABEL[st]}</span>{n}"
+    return f"<span class=\"stt {CLS[st]}\"><i class=\"mk {CLS[st]}\"></i>{LABEL[st]}: {H(thing_case(thing))}</span>{n}"
 
 
 def card(i, r):
     return (f"<div class=\"lead\"><div class=\"ln\">{i}</div><div class=\"lb\">"
             f"<h3 class=\"ch\">{H(r['head'])}</h3><p class=\"ll\">{H(r['line'])}</p>"
-            f"<div class=\"vs\"><div><span class=\"vn\">Bayzat</span>{vend(r['b'], r['thing'])}</div>"
-            f"<div><span class=\"vn\">Keka</span>{vend(r['k'], r['thing'])}</div></div></div></div>")
+            f"<div class=\"vs\"><div><span class=\"vn\">Bayzat</span><div>{vend(r['b'], r['thing'])}</div></div>"
+            f"<div><span class=\"vn\">Keka</span><div>{vend(r['k'], r['thing'])}</div></div></div></div></div>")
 
 
-def table(groups, start):
+def table(flat, start):
+    """flat = [(group name, row), ...]; a group header is printed at the top and whenever the group changes."""
     out = ["<table><colgroup><col class=\"c1\"><col class=\"c2\"><col class=\"c3\"></colgroup>",
            "<thead><tr><th>MubinFlow has</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>"]
-    n = start
-    for name, rows in groups:
-        out.append(f"<tr class=\"g\"><td colspan=\"3\">{H(name)}</td></tr>")
-        for r in rows:
-            n += 1
-            tag = "<span class=\"ho\">Available at handover</span>" if r["handover"] else ""
-            out.append(f"<tr><td><span class=\"rn\">{n}</span><b>{H(r['name'])}</b><span class=\"wy\">{tag}{H(r['why'])}</span></td>"
-                       f"<td>{vend(r['b'], r['thing'])}</td><td>{vend(r['k'], r['thing'])}</td></tr>")
+    n, prev, first = start, None, True
+    for name, r in flat:
+        if name != prev:
+            cont = " (continued)" if first and any(True for _ in [0]) and r.get("cont") else ""
+            out.append(f"<tr class=\"g\"><td colspan=\"3\">{H(name)}{cont}</td></tr>")
+            prev = name
+        first = False
+        n += 1
+        tag = "<span class=\"ho\">Available at handover</span>" if r["handover"] else ""
+        out.append(f"<tr><td><span class=\"rn\">{n}</span><b>{H(r['name'])}</b><span class=\"wy\">{tag}{H(r['why'])}</span></td>"
+                   f"<td>{vend(r['b'], r['thing'])}</td><td>{vend(r['k'], r['thing'])}</td></tr>")
     out.append("</tbody></table>")
     return "".join(out), n
 
@@ -151,7 +160,7 @@ def evidence_map(rows, counts, found):
              "|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         lines.append("| {} | {} | {} | {} {} | {} {} | bz {}; kk {} | {} | {} | {} | {} |".format(
-            i, r["feature"][:80].replace("|", "/"), "Available at handover (LEDGER 24w)" if r["handover"] else "Shown in demonstration",
+            i, r["feature"][:80].replace("|", "/"), "Available at handover (" + r.get("hsrc", "") + ")" if r["handover"] else "Shown in demonstration",
             r["b"][0], r["b"][1].replace("|", "/"), r["k"][0], r["k"][1].replace("|", "/"),
             r["ev"]["bz"], r["ev"]["kk"], r["ev"]["gap"], ", ".join(r["code"]) or "none (no screen)", ", ".join(r["api"]) or "none",
             ", ".join(r["tested"]) or "none"))
@@ -174,7 +183,7 @@ def cover(counts):
             f"<div class=\"seg h\" style=\"flex:{counts['handover']}\"><b>{counts['handover']}</b></div>"
             f"<div class=\"seg t\" style=\"flex:{counts['behind']}\"><b>{counts['behind']}</b></div></div>"
             f"<div class=\"key\"><span><i class=\"sw a\"></i><b>{counts['demo']}</b> we have, they do not, shown in the demonstration</span>"
-            f"<span><i class=\"sw h\"></i><b>{counts['handover']}</b> we have, they do not, available at handover</span>"
+            f"<span><i class=\"sw h\"></i><b>{counts['handover']}</b> available at handover</span>"
             f"<span><i class=\"sw t\"></i><b>{counts['behind']}</b> they have, we do not</span></div>"
             f"<p class=\"split\">Their rows are whole features or modules; ours are single mechanisms. The counts are not a score.</p></div>")
 
@@ -190,9 +199,11 @@ def main():
     n_ho = sum(1 for r in rows if r["handover"])
     counts = dict(total=total, demo=total - n_ho, handover=n_ho, behind=len(R.BEHIND))
     cards = "".join(card(i + 1, r) for i, r in enumerate(R.LEAD))
-    g = R.TABLE
-    t2, n2 = table(g[:PAGE2_GROUPS], len(R.LEAD))
-    t3, n3 = table(g[PAGE2_GROUPS:], n2)
+    flat = [(gn, r) for gn, rs in R.TABLE for r in rs]
+    t2, n2 = table(flat[:PAGE2_ROWS], len(R.LEAD))
+    if PAGE2_ROWS < len(flat) and flat[PAGE2_ROWS][0] == flat[PAGE2_ROWS - 1][0]:
+        flat[PAGE2_ROWS][1]["cont"] = True
+    t3, n3 = table(flat[PAGE2_ROWS:], n2)
     assert n3 == total, (n3, total)
     b3 = behind_table(R.BEHIND[:BEHIND_ON_P3])
     b4 = behind_table(R.BEHIND[BEHIND_ON_P3:])
@@ -239,7 +250,7 @@ def main():
   {b4}
   <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here)</h2>
   <ul class="src">{srcs}</ul>
-  <p class="note">Vendor pages were read through a tool that extracts each page; help-centre article bodies were not read, so a vendor may document more than we saw. Our status comes from the product and its code (evidence map: docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
+  <p class="note">Vendor pages were read by tool and help-centre article bodies were not, so a vendor may document more than we saw. Our status comes from the product and its code (docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
   {foot(4)}
 </section>
 </body></html>"""

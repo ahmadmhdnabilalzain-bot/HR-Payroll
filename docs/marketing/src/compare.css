@@ -105,3 +105,15 @@ h1{font-size:21.5pt}
 .sec{font-size:7.5pt;text-transform:uppercase;letter-spacing:.09em;font-weight:600;color:var(--ink-3);margin:0 0 2mm}
 .sec.h3b{margin-top:4mm}
 .lead h3.ch{font-size:11.5pt;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 1mm;text-transform:none;color:var(--ink)}
+
+/* lead cards: vendors stacked so the state words stay whole */
+.vs{display:block}
+.vs>div{display:grid;grid-template-columns:12mm 1fr;column-gap:1mm;padding:.5mm 0}
+.vn{margin:0;padding-top:.5mm}
+.vs>div+div{border-top:1px solid var(--line)}
+
+table.bh td{padding:.7mm 2.5mm .7mm 0}
+.src{line-height:1.2}
+.note{margin-top:1.5mm}
+
+#p4 .sec.h3b{margin-top:3mm}
