@@ -125,6 +125,10 @@ async function chainFlow(hit: Hitter, owner: string, owner2: string,
   await hit("getPayRunChain", owner, c);
   await hit("putPayRunChain", owner, c, {}, { steps: [
     { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
+  await hit("putPayGroupChain", owner, c, { group: "ops" }, { steps: [
+    { who: "hr", mfaStepUp: false }, { who: "owner", mfaStepUp: true }] });
+  await hit("getPayGroupChain", owner, c, { group: "ops" });
+  await hit("listPayGroupChains", owner, c);
   const run = await hit("createPayRun", owner, c, {},
     { period: { year: 2025, month: 10 }, entries: [],
       allowEarlierPeriod: true },
