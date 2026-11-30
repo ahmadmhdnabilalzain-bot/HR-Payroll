@@ -20,6 +20,7 @@ import { withHolds } from "../payfx/hold";
 import { withSplits } from "../payfx/selpay";
 import { registry } from "../kernel/registry";
 import { seedHistory } from "./history-seed";
+import { seedPro } from "./pro-seed";
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
 export type Role = "hr" | "gm" | "manager" | "employee" | "it";
@@ -212,8 +213,8 @@ const DemoContext = createContext<Demo | null>(null);
 export function DemoProvider(p: { source: DemoSource;
   children: ReactNode }) {
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
-    (s0) => signedInAtLoad(loadStory(seedHistory({ ...s0 },
-      p.source.at({}), reduce)), p.source));
+    (s0) => signedInAtLoad(loadStory(seedPro(seedHistory({ ...s0 },
+      p.source.at({}), reduce), p.source.at({}), reduce)), p.source));
   usePersistStory(state);
   mirrorTalent(state.talentOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,

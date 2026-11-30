@@ -1,6 +1,7 @@
 {
   "requests": [
-    "ask-words", "asks-bb1", "pro-transaction", "ops-bb4", "audit-room",
+    "ask-words", "asks-bb1", "pro-transaction", "pro-seeded", "ops-bb4",
+    "audit-room",
     "accountant-workspace", "audit-grows", "workflow-builder", "assist",
     "assist-ai", "ux-flow", "ux-shell-modes"
   ]
