@@ -131,6 +131,9 @@ function weekParts<R extends { date: string }>(rows: readonly R[],
     .map(([k, n]) => ({ text: say(lang, "x.step.week", { date: k }), n }));
 }
 
+/** The id key of the totals line on the campaigns page. */
+export const TOTAL_KEY = "\u0001";
+
 const webSubject = (lang: Lang): string => say(lang, "t.website");
 const conv = (r: WebRow): number => r.conversions ?? 0;
 const hasConv = (rows: readonly WebRow[]): boolean =>
@@ -201,14 +204,14 @@ export function explainAcquisition(id: string, rows: readonly WebRow[],
 /* ---------------------------------------------------------- 2 */
 
 /** "visits|unique|apps|rate|posts|reach|eng|srate|spend:<campaign>";
- * the empty key is the "No campaign" group, "all" the totals line. */
+ * the empty key is the "No campaign" group, TOTAL_KEY the totals. */
 export function explainCampaigns(id: string, web: readonly WebRow[],
   soc: readonly SocRow[], w: Where): Explanation | undefined {
   const { lang } = w;
   const c = campaignsOf(web, soc);
   if (c.empty) return undefined;
   const [kind, key] = split(id);
-  const all = key === "all";
+  const all = key === TOTAL_KEY;
   const line = all ? c.total : c.lines.find((x) => x.key === key);
   if (line === undefined) return undefined;
   const nm = (r: { campaign?: string | undefined }): boolean =>
