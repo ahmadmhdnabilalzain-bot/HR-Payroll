@@ -4,6 +4,7 @@ import { mayOpen } from "../nav/registry";
 import { requestRows, visibleIds } from "../demo/time-off";
 import { leaveHref } from "../timeoff/leaveHref";
 import { MonthCalendar, type CalEvent } from "../ui/templates";
+import { feedEntries } from "../meetings/feed";
 import { History } from "../people/papers/History";
 import { useRequests } from "../people/requests/useRequests";
 
@@ -58,6 +59,9 @@ export function MyCalendar() {
       .map((m): CalEvent => ({ rowId: m.employeeId ?? "", start: m.from,
         end: m.to, tone: "shift", label: `Training: ${m.label}`,
         href: to("people", "talent", "training") })),
+    ...feedEntries(p.state.meetings.items, me, month, p.lang).map(
+      (f): CalEvent => ({ rowId: me, start: f.day, end: f.day,
+        tone: "shift", label: f.label, href: f.href })),
   ];
   const [y, m] = month.split("-");
   const list = events.filter((e) => e.end >= `${month}-01` &&

@@ -38,6 +38,7 @@ export const absence: ArOf<typeof en> = {
   actUnauth: "تسجيل كغياب غير مأذون",
   actKeep: "إبقاؤه مفتوحًا",
   startCall: "بدء مكالمة",
+  scheduleMeeting: "جدولة اجتماع",
   sickNote: "تُحتسب الأيام إجازة مرضية عند وصول التقرير الطبي. حتى ذلك " +
     "الحين يظهر السجل بحالة المستند مطلوب.",
   noShowReason: "لم يحضر ولم يُبلغ أحدًا.",

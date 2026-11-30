@@ -14,7 +14,7 @@
 
 /** What a task is about: a goal, a project, a letter, a message... */
 export type TaskLinkType = "goal" | "project" | "letter" | "message" |
-  "request" | "person";
+  "request" | "person" | "meeting";
 
 export interface TaskLink {
   type: TaskLinkType;

@@ -6,11 +6,11 @@ Internal working document. Not for customers: it names competitors and open ques
 
 ## Summary
 
-**389 rows.** Counts are computed by the build script from the table below.
+**391 rows.** Counts are computed by the build script from the table below.
 
 | Status | Rows |
 |---|---|
-| BUILT-DEMO | 239 |
+| BUILT-DEMO | 241 |
 | BUILT-WIRED | 22 |
 | AT HANDOVER | 21 |
 | COMMITTED FOR HANDOVER | 90 |
@@ -18,7 +18,7 @@ Internal working document. Not for customers: it names competitors and open ques
 | EXCLUDED | 5 |
 | CERTIFICATION LATER | 1 |
 | OPEN QUESTION | 8 |
-| **Total** | **389** |
+| **Total** | **391** |
 
 12 of the COMMITTED rows were added under the 24cv standing rule from the gap table and are not among ledger rows 1 to 41 (each says so in its Note); the owner has not named them one by one.
 
@@ -37,7 +37,7 @@ Internal working document. Not for customers: it names competitors and open ques
 | Expenses and benefits | 8 | 1 | 2 | 3 | 0 | 3 | 0 | 0 | 17 |
 | Hiring | 9 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 13 |
 | Performance, learning and engagement | 17 | 0 | 0 | 7 | 0 | 0 | 0 | 1 | 25 |
-| Communication and tasks | 10 | 0 | 0 | 2 | 0 | 1 | 0 | 1 | 14 |
+| Communication and tasks | 12 | 0 | 0 | 2 | 0 | 1 | 0 | 1 | 16 |
 | Assets and IT | 8 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 9 |
 | Reports and dashboards | 16 | 1 | 0 | 4 | 0 | 0 | 0 | 0 | 21 |
 | UAE workforce | 7 | 3 | 1 | 5 | 0 | 0 | 0 | 1 | 17 |
@@ -45,7 +45,7 @@ Internal working document. Not for customers: it names competitors and open ques
 | Security, access and audit | 13 | 0 | 3 | 4 | 0 | 0 | 0 | 1 | 21 |
 | Workspace, language and display | 13 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 14 |
 | Platform: mobile, API, integrations, monitoring | 5 | 0 | 2 | 7 | 3 | 1 | 1 | 2 | 21 |
-| **Total** | 239 | 22 | 21 | 90 | 3 | 5 | 1 | 8 | **389** |
+| **Total** | 241 | 22 | 21 | 90 | 3 | 5 | 1 | 8 | **391** |
 
 ### Where MubinFlow is ahead, level or behind each competitor
 
@@ -432,7 +432,7 @@ Also all three 'not documented', but only promised so far: Suspension (PEO-025);
 | PER-024 | Performance-linked pay proposals | Appraisal outcomes become bonus or increment proposals into pay inputs. | COMMITTED FOR HANDOVER | none: ruling only | LEDGER 24cv standing rule; plan 10 T6; GAP PF-06; gap table PF-06 | not documented in the pages we read | not documented in the pages we read | documented | Added under the 24cv standing rule from the gap table; it is not one of ledger rows 1 to 41. |
 | PER-025 | Wellbeing and fitness challenges | Wellbeing programmes inside the product. | OPEN QUESTION | none: ruling only | LEDGER 24cv standing rule, 24cw; GAP SE-08; gap table SE-08 | documented | not documented in the pages we read | not documented in the pages we read | Bayzat documents it. Sits next to the excluded wellness perks (24cc); owner to say whether it is in or out. |
 
-### Communication and tasks (14)
+### Communication and tasks (16)
 
 | ID | Feature | Customer outcome | STATUS | Evidence | Source | Bayzat | Keka | Zoho | Note |
 |---|---|---|---|---|---|---|---|---|---|
@@ -450,6 +450,8 @@ Also all three 'not documented', but only promised so far: Suspension (PEO-025);
 | COM-012 | Company news, intranet pages and directory | Company news inside the app. | COMMITTED FOR HANDOVER | apps/web/src/messages/Announcement.tsx | LEDGER 24cv standing rule; plan 17 N1; GAP SE-02; gap table SE-02 | documented | documented | documented | Announcements and the anniversary tile exist. Added under the 24cv standing rule from the gap table; it is not one of ledger rows 1 to 41. |
 | COM-013 | In-app video meetings with lobby and recording | Excluded: each client names its own meeting tool and the app generates the link. | EXCLUDED | none: ruling only | LEDGER 24bh (owner direction 29 Nov: no in-app video); plan 14; GAP SE-05 | not mapped (not searched) | not mapped (not searched) | documented | Settled: the plan-14 code is on wip-api-plan-14 only, not in this tree. Meeting links from the client's tool are the built replacement (see the meeting-link row). |
 | COM-014 | AI meeting assistant (summary, minutes, proposed tasks) | Minutes and tasks from meetings, with consent and audit. | OPEN QUESTION | none: ruling only | LEDGER 24bh; GAP AI-04 | not mapped (not searched) | not mapped (not searched) | not mapped (not searched) | Ruled as later, optional and extra cost; owner to say whether it sits inside the handover promise. |
+| COM-015 | Meeting scheduler | Schedule a meeting with colleagues, see who is free, invite, accept, decline or propose another time; reminders and a calendar entry; the call itself stays in the client's own tool. | BUILT-DEMO | apps/web/src/meetings; apps/web/src/home/EmployeeHome.tsx; apps/web/src/timeoff/TeamCalendar.tsx; apps/web/src/absence/StartCall.tsx | LEDGER 24dd | not mapped (not searched) | not mapped (not searched) | not mapped (not searched) | Demo only: invites and reminders are bell notes and To-do rows, never decisions waiting for HR. In-app video stays excluded (COM-013). |
+| COM-016 | Meeting assistant | Paste the notes of a meeting; written rules propose a summary, minutes and tasks that the organiser accepts or skips. | BUILT-DEMO | apps/web/src/meetings/assistant.ts; apps/web/src/meetings/rules.ts | LEDGER 24dc | not mapped (not searched) | not mapped (not searched) | not mapped (not searched) | Demo only. It follows the rules shown on the page; it is not AI. Nothing is saved as a task until the organiser accepts it. |
 
 ### Assets and IT (9)
 

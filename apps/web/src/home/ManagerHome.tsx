@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor, requestRows, visibleIds } from "../demo/time-off";
 import { formatLongDay } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import { TodayMeetings } from "../meetings/TodayMeetings";
 import { HomeBoard } from "./board/HomeBoard";
 import { Inbox } from "./inbox/Inbox";
 import { TeamToday } from "./inbox/TeamToday";
@@ -50,6 +51,7 @@ export function ManagerHome(p: { above?: ReactNode } = {}) {
       <RequestList title={t("home.teamLeave")} rows={teamLeave} showName
         empty={t(n === 0 ? "home.teamLeaveEmpty"
           : "home.teamLeaveEmptyOther")} />
+      <TodayMeetings />
       <Inbox />
     </div>
   );
