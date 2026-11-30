@@ -11,6 +11,7 @@ import type { PayView } from "../pay/types";
 import { CURRENT, resolutionsOf } from "../recon/model";
 import { otherPostings } from "../otherpay/events";
 import { bulkExitPostings } from "../bulkexit/events";
+import { leaveAdvPostings } from "../leaveadv/events";
 import { rejectedFils, seatOfSession } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
@@ -80,7 +81,9 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     recon: reconIn(d, s), log: s.ledgerLog,
     rejected: BigInt(rejectedFils(s.runFlow)),
     others: [...otherPostings(s.otherPay),
-      ...bulkExitPostings(s.bulkExit)],
+      ...bulkExitPostings(s.bulkExit),
+      ...leaveAdvPostings(s.leaveAdv, modeOf() === "B" ? "books"
+        : "sub-ledger")],
     supplier: supplierPostings(s.payables, modeOf(), chequeRefs(s)),
     books: booksPostings(s, modeOf()),
     ...gratuityPostingsOf(d, s, run !== null &&
