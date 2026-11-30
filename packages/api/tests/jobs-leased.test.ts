@@ -47,8 +47,8 @@ describe("leased job", () => {
 describe("phone checks policy", () => {
   const reading = { lat: 25.2, lng: 55.27, accuracyM: 20 };
   const prev = { point: { lat: 25.9, lng: 55.27 },
-    at: new Date("2026-11-30T08:00:00Z") };
-  const now = new Date("2026-11-30T08:10:00Z");
+    atMs: Date.parse("2026-11-30T08:00:00Z") };
+  const now = Date.parse("2026-11-30T08:10:00Z");
   it("is off by default and applies nothing", () => {
     expect(DEFAULT_PHONE_CHECK_POLICY).toBe("off");
     expect(phoneChecks("off", DAY, reading, prev, now))
