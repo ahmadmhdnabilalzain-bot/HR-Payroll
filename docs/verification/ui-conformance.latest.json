@@ -2741,8 +2741,7 @@
   "detail": {
    "empty": [
     "\"Nobody is unexplained today. The check r\"",
-    "\"No proof is awaited.\"",
-    "\"Nothing recorded yet.\""
+    "\"No proof is awaited.\""
    ]
   },
   "threw": null
@@ -6883,6 +6882,34 @@
   "threw": null
  },
  {
+  "key": "#/pay-run/gm",
+  "hash": "#/pay-run/gm",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No pay request waits for a decision.\"",
+    "\"No note has been sent.\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/pay-run/groups",
   "hash": "#/pay-run/groups",
   "seat": "hr",
@@ -7126,6 +7153,33 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pay-run/run-corrections",
+  "hash": "#/pay-run/run-corrections",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payrun",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No correction has been prepared for this\""
+   ]
+  },
   "threw": null
  },
  {
@@ -11663,6 +11717,38 @@
   "threw": null
  },
  {
+  "key": "#/setup/wps-route",
+  "hash": "#/setup/wps-route",
+  "seat": "hr",
+  "rank": 0,
+  "module": "setup-wps-route",
+  "area": "Setup",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": false,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "state": [
+    "no state word"
+   ],
+   "empty": [
+    "\"No salary file\"",
+    "\"No salary file\"",
+    "\"No change yet. The route is the company'\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/staffing",
   "hash": "#/staffing",
   "seat": "hr",
@@ -12005,6 +12091,303 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-assess/interviews",
+  "hash": "#/talent-assess/interviews",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-assess",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No meeting link yet\"",
+    "\"No scorecard yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/talent-assess/results",
+  "hash": "#/talent-assess/results",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-assess",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-assess/sets",
+  "hash": "#/talent-assess/sets",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-assess",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-extras",
+  "hash": "#/talent-extras",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-switch",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No changes yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/talent-payprop/proposals",
+  "hash": "#/talent-payprop/proposals",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-payprop",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-payprop/report",
+  "hash": "#/talent-payprop/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-payprop",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-payprop/table",
+  "hash": "#/talent-payprop/table",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-payprop",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-succession/map",
+  "hash": "#/talent-succession/map",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-succession",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No step has been taken yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/talent-succession/pools",
+  "hash": "#/talent-succession/pools",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-succession",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No step has been taken yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/talent-succession/report",
+  "hash": "#/talent-succession/report",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-succession",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-verify",
+  "hash": "#/talent-verify",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-verify",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/talent-verify/settings",
+  "hash": "#/talent-verify/settings",
+  "seat": "hr",
+  "rank": 0,
+  "module": "talentx-verify",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No changes yet.\""
+   ]
+  },
   "threw": null
  },
  {
