@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { PRODUCT_NAME } from "../brand";
 import { useSignIn } from "../demo/actions";
 import { seatHolders, seatRole } from "../demo/seats";
-import { CHAIRMAN, otherStaff, personaOf, type SignedIn }
+import { CHAIRMAN, leaversToSignIn, otherStaff, personaOf, type SignedIn }
   from "../demo/sign-in";
 import { seatWords } from "../nav/seats";
 import { useDemo, type Role } from "../demo/state";
@@ -63,6 +63,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
     </li>
   );
   const staff = otherStaff(data).filter((id) => !(id in seatHolders(data)));
+  const leaving = leaversToSignIn(data);
   const seats = Object.entries(seatHolders(data));
   return (
     <main className={s.page}>
@@ -87,6 +88,16 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           {staff.map((id, i) => card(id, "employee",
             { role: "employee", meId: id }, ROLES.length + i))}
         </ul>
+        {leaving.length > 0 && (
+          <>
+            <h2 className={s.head}>{t("shell.signInLeaving")}</h2>
+            <p className={s.lede}>{t("shell.signInLeavingLede")}</p>
+            <ul className={s.list}>
+              {leaving.map((id, i) => card(id, "employee",
+                { role: "employee", meId: id }, ROLES.length + staff.length
+                  + i))}
+            </ul>
+          </>)}
         <h2 className={s.head}>{t("shell.signInSeats")}</h2>
         <p className={s.lede}>{t("shell.signInSeatsLede")}</p>
         <ul className={s.list}>

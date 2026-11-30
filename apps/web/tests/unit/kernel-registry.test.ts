@@ -83,10 +83,12 @@ const ADDED = {
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
-    "me.warnings"],
+    "me.warnings",
+    // The leaver's own settlement page (24cl).
+    "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings"],
+    "warnings", "exitdoc"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -129,7 +131,9 @@ const ADDED = {
     // Warnings from attendance (24ce).
     "warn-book", "warn-decline", "warn-statement", "warn-letter",
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
-    "warn-settings"],
+    "warn-settings",
+    // The settlement settings and a person's contract notice (24cl).
+    "exit-policy-set", "exit-notice-set"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -140,7 +144,7 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq"],
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
   slices: 16,
 };
 
@@ -263,9 +267,9 @@ describe("the registry equals today's lists", () => {
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
-        "gexport", "hirepol", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables", "payrun", "people-expiry", "people-more",
-        "resign", "warnings"]);
+        "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
+        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "people-more", "resign", "warnings"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

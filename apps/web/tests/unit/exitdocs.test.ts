@@ -17,7 +17,11 @@ import {
   stateOf,
 } from "../../src/exitdocs/model";
 import { settlementDocPdf } from "../../src/exitdocs/pdf";
-import { liveDoc, type SettleDraft } from "../../src/exitdocs/state";
+import {
+  CHOICES_DEFAULT,
+  liveDoc,
+  type SettleDraft,
+} from "../../src/exitdocs/state";
 import { createT, flatten } from "../../src/i18n/t";
 import { en } from "../../src/i18n/en";
 import { ar } from "../../src/i18n/ar";
@@ -48,8 +52,8 @@ function draft(s: DemoState, over: Partial<SettleDraft> = {}): SettleDraft {
   void s;
   return { employeeId: x.employeeId, route: "resignation", issuedBy: hr,
     issuedOn: d.people.asOf, lastDay: x.lastDay, payBy: x.due,
-    noticeDays: 30, noticeServedDays: 30, lines: b.lines, total: b.total,
-    ...over };
+    noticeDays: 30, noticeServedDays: 30, choices: CHOICES_DEFAULT,
+    lines: b.lines, total: b.total, ...over };
 }
 const issue = (s: DemoState): DemoState =>
   run(s, { type: "settle-doc-issue", draft: draft(s) });

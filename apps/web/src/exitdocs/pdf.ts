@@ -1,6 +1,8 @@
+import type { Fils } from "@payroll/engine";
 import type { DemoData } from "../demo/data/types";
 import { createT } from "../i18n/t";
 import type { PdfCell, PdfDoc } from "../pdf/types";
+import { shown } from "./model";
 import { hintWord, lineWord, routeWord, statusWord } from "./words";
 import type { SettleDoc } from "./state";
 
@@ -20,7 +22,7 @@ export function settlementDocPdf(d: DemoData, doc: SettleDoc): PdfDoc {
     l.basis, l.status === "note" || l.amount === null
       ? statusWord(t, l.status)
       : l.status === "computed" ? "" : statusWord(t, l.status),
-    l.amount === null ? "" : { fils: l.amount }]);
+    shown(l) === null ? "" : { fils: shown(l) as Fils }]);
   const sign = doc.sign;
   return {
     kind: "statement",
@@ -41,7 +43,9 @@ export function settlementDocPdf(d: DemoData, doc: SettleDoc): PdfDoc {
     align: ["start", "start", "start", "end"], money: [3] },
     paragraphs: [t("exitdoc.pdfDraftNote"), t("exitdoc.pdfAck"),
       ...(doc.lines.some((l) => l.id === "allowance-due" ||
-        l.id === "allowance-owed") ? [t("exitdoc.assumed")] : []),
+        l.id === "allowance-owed" || l.id === "allowance-closure-hr")
+        ? [t("exitdoc.assumed", { days: doc.choices.dailyDivisor })]
+        : []),
       ...(sign === null ? [t("exitdoc.pdfUnsigned")] : [])] }],
     ...(sign === null ? {} : { signers: [{
       name: sign.method === "typed" ? nm(doc.employeeId) : nm(sign.by),

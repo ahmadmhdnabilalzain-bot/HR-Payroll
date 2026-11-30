@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { fils } from "../src/money";
 import {
   EXIT_ROUTES,
+  NOTICE_MAX_DAYS,
+  NOTICE_MIN_DAYS,
+  noticeDaysAllowed,
   routeDues,
   type ExitRoute,
   type RouteInput,
@@ -41,12 +44,67 @@ describe("routeDues", () => {
     expect(line(r, "allowance-due")?.amount).toBe(1000000n);
   });
 
-  it("an employee leaving short owes it, but it is not deducted", () => {
+  it("an employee leaving short owes it, shown apart from the total", () => {
     const r = run("resignation", { noticeServedDays: 10 });
     expect(line(r, "allowance-owed")).toMatchObject({ amount: 2000000n,
       direction: "from-employee", inTotal: false });
-    expect(line(r, "allowance-deduction")?.status).toBe("needs-hr");
+  });
+
+  it("the deduction is its own line, on by default, and subtracts", () => {
+    const r = run("resignation", { noticeServedDays: 10 });
+    expect(line(r, "allowance-deduction")).toMatchObject({
+      amount: 2000000n, direction: "from-employee", inTotal: true,
+      status: "computed", basis: "DL Art 51(7), ER Art 29(1)" });
+    expect(r.value.total).toBe(-2000000n);
+  });
+
+  it("switched off, nothing is taken and the debt is only shown", () => {
+    const r = run("resignation", { noticeServedDays: 10,
+      deductOwed: false });
+    expect(line(r, "allowance-deduction")).toBeUndefined();
+    expect(line(r, "allowance-owed")?.amount).toBe(2000000n);
     expect(r.value.total).toBe(0n);
+  });
+
+  it("the deduction stops at what it is taken from, with the rest shown",
+    () => {
+      const r = run("resignation", { noticeServedDays: 10,
+        deductFrom: fils(500000n) });
+      expect(line(r, "allowance-deduction")?.amount).toBe(500000n);
+      expect(line(r, "allowance-remainder")).toMatchObject({
+        amount: 1500000n, inTotal: false, direction: "from-employee" });
+      expect(r.value.total).toBe(-500000n);
+      const none = run("resignation", { noticeServedDays: 10,
+        deductFrom: fils(0n) });
+      expect(line(none, "allowance-deduction")?.amount).toBe(0n);
+      expect(line(none, "allowance-remainder")?.amount).toBe(2000000n);
+    });
+
+  it("a fully served period has no deduction at the default", () => {
+    const r = run("resignation");
+    expect(r.value.dues.some((d) => d.id.startsWith("allowance")))
+      .toBe(false);
+    expect(r.value.total).toBe(0n);
+  });
+
+  it("the notice allowance uses the full last wage it is given", () => {
+    // Basic 20,000 plus 10,000 of cash allowances is the wage of Art 1;
+    // the allowance is that, not the basic alone (Art 43(3), 43(4)).
+    const basic = routeDues({ route: "notice", lastWageMonthly:
+      fils(2000000n), noticeDays: 30, noticeServedDays: 0 });
+    const full = routeDues({ route: "notice", lastWageMonthly:
+      fils(3000000n), noticeDays: 30, noticeServedDays: 0 });
+    expect(line(basic, "allowance-due")?.amount).toBe(2000000n);
+    expect(line(full, "allowance-due")?.amount).toBe(3000000n);
+  });
+
+  it("the notice range is Art 43(1): 30 to 90 days", () => {
+    expect(NOTICE_MIN_DAYS).toBe(30);
+    expect(NOTICE_MAX_DAYS).toBe(90);
+    for (const n of [30, 40, 90]) expect(noticeDaysAllowed(n)).toBe(true);
+    for (const n of [0, 29, 91, 40.5, Number.NaN]) {
+      expect(noticeDaysAllowed(n), String(n)).toBe(false);
+    }
   });
 
   it("probation uses the 14-day notice of Art 9, not the contract's", () => {
@@ -56,12 +114,16 @@ describe("routeDues", () => {
       basis: "DL Art 9(5)" });
   });
 
-  it("dismissal for failed duties has no notice line and asks HR", () => {
-    const r = run("duty-breach", { noticeServedDays: 0 });
-    expect(r.value.dues.some((d) => d.id.startsWith("allowance")))
-      .toBe(false);
-    expect(line(r, "gratuity-effect")).toMatchObject({ status: "needs-hr",
-      amount: null });
+  it("dismissal for failed duties has no notice line, gratuity unchanged",
+    () => {
+      const r = run("duty-breach", { noticeServedDays: 0 });
+      expect(r.value.dues.some((d) => d.id.startsWith("allowance")))
+        .toBe(false);
+      expect(line(r, "gratuity-effect")).toMatchObject({ status: "note",
+        amount: null, inTotal: false });
+      expect(r.value.total).toBe(0n);
+      expect(r.value.dues.some((d) => d.status === "needs-hr" &&
+        d.id === "gratuity-effect")).toBe(false);
     expect(r.value.steps.map((x) => x.id)).toEqual(["written-investigation",
       "two-warnings", "reasoned-decision"]);
   });
@@ -75,6 +137,29 @@ describe("routeDues", () => {
       expect(r.value.total).toBe(0n);
     }
   });
+
+  it("HR may add the notice line on closure, worked out, never default",
+    () => {
+      for (const route of ["closure", "insolvency"] as const) {
+        const r = run(route, { noticeServedDays: 0, hrNoticeDays: 10 });
+        // 30,000 / 30 x 10 days
+        expect(line(r, "allowance-closure-hr")).toMatchObject({
+          amount: 1000000n, direction: "to-employee", inTotal: true,
+          status: "computed" });
+        // The question stays, with no figure of its own.
+        expect(line(r, "allowance-closure")).toMatchObject({
+          status: "needs-hr", amount: null });
+        expect(r.value.total).toBe(1000000n);
+        expect(line(run(route, { noticeServedDays: 0 }),
+          "allowance-closure-hr")).toBeUndefined();
+        expect(line(run(route, { hrNoticeDays: 0 }),
+          "allowance-closure-hr")).toBeUndefined();
+      }
+      // HR cannot add notice days on a route that has its own rule.
+      expect(line(run("notice", { noticeServedDays: 30, hrNoticeDays: 5 }),
+        "allowance-closure-hr")).toBeUndefined();
+      expect(() => run("closure", { hrNoticeDays: 31 })).toThrow();
+    });
 
   it("the daily divisor is an assumption unless it is given", () => {
     const a = run("notice", { noticeServedDays: 0 });

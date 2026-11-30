@@ -9,7 +9,7 @@ import {
 } from "react";
 import type { DemoData, DemoSource } from "./data/types";
 import { seatHolders } from "./seats";
-import { otherStaff, readSignedIn, withMe } from "./sign-in";
+import { readSignedIn, signInStaff, withMe } from "./sign-in";
 import type { GrantId } from "../nav/seats";
 import { auditFor } from "./audit-actions";
 import { withSessionPeople } from "./people-overlay";
@@ -192,7 +192,7 @@ export interface Demo {
 /** A browser that signed in before starts signed in (sign-in.ts). */
 function signedInAtLoad(s: DemoState, src: DemoSource): DemoState {
   const d = src.at({});
-  const who = readSignedIn(otherStaff(d), seatHolders(d));
+  const who = readSignedIn(signInStaff(d), seatHolders(d));
   return who === null ? s : { ...s, role: who.role, meId: who.meId,
     seatGrants: who.grants ?? [], readOnly: who.readOnly === true,
     signedIn: true };
