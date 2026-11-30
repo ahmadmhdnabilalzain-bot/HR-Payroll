@@ -2,7 +2,7 @@ import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import { count, Explainable, money, text, type Explanation }
   from "../components/explain";
-import { Amt, DemoNote, mktHref, Page, Tabs } from "./bits";
+import { Amt, DemoNote, Empty, mktHref, Page, Tabs } from "./bits";
 import { consentOf, eventCounts, funnelOf, type Funnel } from "./calc";
 import { perfHref } from "./PerfBits";
 import type { Mkt } from "./useMarketing";
@@ -167,8 +167,8 @@ export function Overview(q: { mkt: Mkt; rest: string[] }) {
       </ul>
       <section aria-labelledby="mkt-ovw-ah">
         <h2 id="mkt-ovw-ah" className={s.h2}>{say("ovw.attn.title")}</h2>
-        {declined.length === 0 ? <p className={s.muted}>
-          {say("ovw.attn.none")}</p> : <ul className={s.list}>
+        {declined.length === 0 ? <Empty text={say("ovw.attn.none")} />
+          : <ul className={s.list}>
           {declined.map((c) => (
             <li key={c.id} className={s.item}>
               <span className={s.itemMain}>

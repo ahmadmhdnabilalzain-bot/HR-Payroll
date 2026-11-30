@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Money } from "../ui/Money";
+import { Empty as SharedEmpty, PageHead } from "../ui/templates";
 import { useDemo } from "../demo/state";
 import { useMarketing, type Mkt } from "./useMarketing";
 import type { WordKey } from "./words";
@@ -43,10 +44,7 @@ export function Page(p: { title: string; children: ReactNode;
   actions?: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <div className={s.head}>
-        <h1 className={s.h1}>{p.title}</h1>
-        {p.actions}
-      </div>
+      <PageHead title={p.title} actions={p.actions} />
       {p.children}
     </div>
   );
@@ -62,7 +60,7 @@ export function Field(p: { label: string; children: ReactNode;
 }
 
 export function Empty(p: { text: string }) {
-  return <p className={s.empty}>{p.text}</p>;
+  return <SharedEmpty compact title={p.text} />;
 }
 
 /** The standing label on anything that comes from a demo adapter. */

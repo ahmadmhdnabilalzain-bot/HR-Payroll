@@ -28,8 +28,8 @@ export const EN_CAMP = {
   "cmp.run.what": "Runs every scheduled campaign whose day has come " +
     "({n} due on {day}), in the demo. Nothing was sent: no e-mail, " +
     "message or post leaves this browser.",
-  "cmp.run.none": "No scheduled campaign is due on {day}, so there is " +
-    "nothing to run. Nothing was sent.",
+  "cmp.run.none": "On {day}, every scheduled campaign is still ahead, " +
+    "so there is nothing to run. Nothing was sent.",
   "cmp.run.done": "Ran {n} scheduled campaigns in the demo. Nothing " +
     "was sent.",
   "cmp.run.manager": "Only a manager runs the scheduled sends.",
