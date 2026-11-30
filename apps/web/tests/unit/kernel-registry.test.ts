@@ -93,10 +93,12 @@ const ADDED = {
     // Job postings and the pool match (postings module).
     "people.rec-postings", "people.rec-pool-match",
     // The workflow builder (24cv, gap 18).
-    "setup.workflows"],
+    "setup.workflows",
+    // The accountant workspace.
+    "accountant.workspace"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "benchmarks", "careers", "workflow"],
+    "warnings", "exitdoc", "benchmarks", "careers", "workflow", "accountant"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -147,7 +149,12 @@ const ADDED = {
     // Job postings, the career page and the pool match.
     "postings",
     // The workflow builder (24cv, gap 18).
-    "wf-save", "wf-switch"],
+    "wf-save", "wf-switch",
+    // The accountant workspace.
+    "acct-grant", "acct-ungrant", "acct-extend", "acct-extend-undo",
+    "acct-revoke", "acct-reinstate", "acct-share", "acct-unshare",
+    "acct-withdraw", "acct-rewind", "acct-comment", "acct-uncomment",
+    "acct-resolve", "acct-reopen", "acct-view"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -161,7 +168,9 @@ const ADDED = {
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "benchmarks",
     "postLog", "nextPost",
-    "wfChains", "wfLog", "nextWf"],
+    "wfChains", "wfLog", "nextWf",
+    "acctGrant", "acctRevoked", "acctChanges", "acctShares",
+    "acctComments", "acctResolved", "acctViews", "nextAcct"],
   slices: 17,
 };
 
