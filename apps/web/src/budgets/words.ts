@@ -22,6 +22,7 @@ export const EN = {
   "bs.declined": "Declined",
   "rd.favourable": "Favourable", "rd.adverse": "Adverse",
   "rd.level": "On budget",
+  "rd.unposted": "Nothing posted yet",
   "rs.given": "Given", "rs.waiting": "Waiting for sign-off",
   "rs.declined": "Declined",
   "kind.expense": "expense", "kind.income": "income",
