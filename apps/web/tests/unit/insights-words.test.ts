@@ -46,7 +46,8 @@ describe("the insights words", () => {
       .map(file).join("\n");
     expect(code).not.toMatch(/Zarqan|Najma|Mirsal|El Nilein|Keka/i);
     expect(code).not.toMatch(/new Date\(\s*\)|Date\.now\(/);
-    expect(code).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|document\.cookie/);
+    const bad = /\bfetch\(|XMLHttpRequest|sendBeacon|document\.cookie/;
+    expect(code).not.toMatch(bad);
   });
 
   it("fills its holes", () => {

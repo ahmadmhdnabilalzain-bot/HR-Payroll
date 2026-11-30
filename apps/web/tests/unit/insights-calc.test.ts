@@ -1,6 +1,11 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { calcSocial, calcWebsite, rate, weekStart } from "../../src/insights/calc";
+import {
+  calcSocial,
+  calcWebsite,
+  rate,
+  weekStart,
+} from "../../src/insights/calc";
 import { parseSocial, parseWebsite, SAMPLE } from "../../src/insights/csv";
 import { demoSocial, demoWebsite } from "../../src/insights/demoData";
 import { explainSocial, explainWebsite } from "../../src/insights/explain";
@@ -164,7 +169,8 @@ describe("the CSV reader", () => {
 
   it("refuses a column that would identify a person", () => {
     for (const col of ["email", "ip_address", "visitor_id", "user_id"]) {
-      const r = parseWebsite(`date,source,page,visits,unique_visitors,${col}\r\n` +
+      const head = `date,source,page,visits,unique_visitors,${col}`;
+      const r = parseWebsite(head + "\r\n" +
         "2026-11-02,search,/a,5,3,x\r\n");
       expect(r.problems.some((x) => x.code === "INS_PERSON_COLUMN"
         && x.column === col)).toBe(true);

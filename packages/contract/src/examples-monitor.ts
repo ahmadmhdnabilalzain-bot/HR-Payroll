@@ -7,7 +7,7 @@ const IT_USER = "7b1e0f84-0000-4000-8000-000000000e02";
 
 const report = { fingerprint: FP,
   message: "Cannot read properties of undefined (reading 'lines')",
-  route: "/pay/:id", release: "a1b2c3d", tenant: "zarqan-demo",
+  route: "/pay/:id", release: "a1b2c3d", tenant: "demo-bank",
   userHash: "9c1f0e2d3b4a5968", seat: "hr", at: AT, count: 1 };
 
 const group = { fingerprint: FP, message: report.message, firstSeen: AT,
