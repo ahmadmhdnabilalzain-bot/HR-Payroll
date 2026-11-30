@@ -243,13 +243,15 @@ function slipValue(e: DemoEmployee, input: PayslipInput): Fils {
   return r.value.gross;
 }
 
-/** What one claim adds to a month's gross pay, per the engine. */
+/** What one claim adds to a month's gross pay, per the engine. Claims
+ * are added in list order, so a person's claims sum to exactly what the
+ * pay run adds for that person (no cent lost to rounding each claim). */
 function claimValue(e: DemoEmployee, month: number, base: OvertimeEntry[],
   claim: OvertimeEntry): Fils {
   const input = payslipInput(e, { year: 2026, month });
-  const without = { ...input, overtime: base.filter((x) => x !== claim) };
-  return fils(slipValue(e, { ...without, overtime: [...without.overtime,
-    claim] }) - slipValue(e, without));
+  const before = base.slice(0, Math.max(0, base.indexOf(claim)));
+  return fils(slipValue(e, { ...input, overtime: [...before, claim] })
+    - slipValue(e, { ...input, overtime: before }));
 }
 
 export interface OvertimeClaim { id: string; employeeId: string;

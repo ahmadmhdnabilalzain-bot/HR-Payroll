@@ -101,10 +101,8 @@ describe("WP5 overtime claims (values through the engine)", () => {
         .reduce((n, l) => n + l.amount, 0n);
       const mine = paid.filter((x) => x.employeeId === e.id);
       const sum = mine.reduce((n, x) => n + x.value, 0n);
-      // Per-claim values are engine deltas; their sum is within the
-      // rounding of one fils per claim of the payslip's overtime.
-      expect(sum - ot <= BigInt(mine.length)).toBe(true);
-      expect(ot - sum <= BigInt(mine.length)).toBe(true);
+      // Claims are added in order, so the sum ties to the pay run.
+      expect(sum).toBe(ot);
     }
     const pending = claims.filter((x) => x.status === "pending");
     expect(pending.length).toBeGreaterThan(0);
