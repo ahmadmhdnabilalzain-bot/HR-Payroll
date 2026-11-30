@@ -115,8 +115,10 @@ export function refundShare(line: { qty: number; net: Fils; vat: Fils },
   if (done.qty + qty >= line.qty) {
     return { net: line.net - done.net, vat: line.vat - done.vat };
   }
-  return { net: mulDiv(line.net, qty, line.qty),
-    vat: mulDiv(line.vat, qty, line.qty) };
+  // Never more than what is left of the line (rounding on small lines).
+  return { net: Math.min(mulDiv(line.net, qty, line.qty),
+    line.net - done.net),
+  vat: Math.min(mulDiv(line.vat, qty, line.qty), line.vat - done.vat) };
 }
 
 /** The rate the engine used, and where the rule pack says it is from. */

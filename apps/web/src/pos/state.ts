@@ -195,6 +195,7 @@ function closeShift(s: Host, w: ReturnType<typeof world>,
   }
   const st = statsOf(w, sh);
   if (st.queued > 0) return null;
+  if (a.on < sh.openedOn) return null;
   const counted = countTotal(a.count);
   const variance = counted - st.expected;
   if (variance !== 0 && !reasonOk(a.reason)) return null;

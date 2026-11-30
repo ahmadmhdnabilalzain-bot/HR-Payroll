@@ -102,7 +102,11 @@ function reconcile(prev: DemoState, next: DemoState, a: Action):
   let s = next;
   const on = sale.date;
   for (const [code, qty] of want) {
-    if (port.taken(s, code, ref) === qty) continue;
+    const had = port.taken(s, code, ref);
+    if (had === qty) continue;
+    // Stock never took this receipt (refused at the sale): a later
+    // return or void must not take stock out for it.
+    if (a.type !== "pos-sale" && had === 0) continue;
     for (const step of port.putBack(s, code, ref, act.by, on,
       `Till sale ${sale.number} changed`)) s = apply(s, step);
     const step = qty > 0 ? port.take(s, code, qty, ref, act.by, on) : null;

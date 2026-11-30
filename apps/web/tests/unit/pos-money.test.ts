@@ -127,3 +127,17 @@ describe("a refund never gives back more than was sold", () => {
       }));
   });
 });
+
+import { refundShare as refundShareClamp } from "../../src/pos/vat";
+describe("refundShare never exceeds the line", () => {
+  it("four one-unit returns of a 5-unit, 3-fil line take 3 in all", () => {
+    const line = { qty: 5, net: 3, vat: 0 };
+    let done = { qty: 0, net: 0, vat: 0 };
+    for (let i = 0; i < 5; i += 1) {
+      const r = refundShareClamp(line, done, 1);
+      expect(r.net).toBeGreaterThanOrEqual(0);
+      done = { qty: done.qty + 1, net: done.net + r.net, vat: 0 };
+    }
+    expect(done.net).toBe(3);
+  });
+});

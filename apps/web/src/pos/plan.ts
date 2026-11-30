@@ -228,6 +228,7 @@ export function planReturn(w: World, c: Ctx, a: ReturnIn)
   const refunds: Refund[] = [];
   let ref = nextDemoRef(w);
   if (card > 0) {
+    if (w.offline) return no("offline-card");
     if (cardTerminal().refund(card).outcome !== "accepted") {
       return no("declined");
     }
