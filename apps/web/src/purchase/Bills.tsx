@@ -66,12 +66,18 @@ function ToBillRow(p: { pur: Pur; o: Order }) {
   const href = pur.can.match ? hrefOf("purchase", "bills", "new", o.id)
     : hrefOf("purchase", "orders", o.id);
   const row = useRowLink({ href });
+  /* Entered bills do not clear the order until they are handed over,
+   * so say they exist: the list must not invite a second entry. */
+  const waiting = pur.p.invoices.filter((i) => i.orderId === o.id &&
+    i.state === "entered").length;
   return (
     <li {...row} className={`${row.className} ${s.row}`}>
       <div className={s.rowMain}>
         <strong>{o.number}</strong>
         <span>{pur.supplier(o.supplierId)}</span>
         <span className={s.muted}>{pur.say("inv.receivedNotBilled")}</span>
+        {waiting > 0 && <span className={s.muted}>
+          {pur.say("inv.waitingHand", { n: waiting })}</span>}
       </div>
       <div className={s.rowSide}>
         <a className={`${b.btn} ${pur.can.match ? b.primary : b.quiet}`}
