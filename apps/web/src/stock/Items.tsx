@@ -6,6 +6,7 @@ import { useToast } from "../ui/Toast";
 import { Amt, crumb, Method, Page, Tabs, WhyLine } from "./Bits";
 import { UNITS, type ItemFields, type UnitId } from "./model";
 import { itemFieldsOk, type Why } from "./plan";
+import { lowList } from "./reorder";
 import { valuation } from "./world";
 import type { Stock } from "./useStock";
 import s from "./stock.module.css";
@@ -15,6 +16,8 @@ export function ItemList(p: { st: Stock }) {
   const { st } = p;
   const { say, w } = st;
   const [q, setQ] = useState("");
+  const lowIds = new Set(lowList(st.state, w, st.today)
+    .map((r) => r.row.item.id));
   const rows = valuation(w, st.today).filter((r) => {
     const t = q.trim().toLowerCase();
     return t === "" || `${r.item.code} ${r.item.name} ${r.item.nameAr}`
@@ -35,7 +38,7 @@ export function ItemList(p: { st: Stock }) {
       <ul className={s.rows}>
         {rows.map((r) => {
           const href = hrefOf("stock", "items", r.item.id);
-          const low = r.item.reorder > 0 && r.qty <= r.item.reorder;
+          const low = lowIds.has(r.item.id);
           return (
             <LinkItem key={r.item.id} href={href} className={s.row}>
               <div className={s.rowMain}>
@@ -69,7 +72,9 @@ export function ItemForm(p: { st: Stock; id: string }) {
       reorder: was.reorder, max: was.max, note: was.note });
   const [level, setLevel] = useState(String(f.reorder));
   const lv = /^\d{1,7}$/.test(level.trim()) ? Number(level) : -1;
-  const next = { ...f, reorder: lv };
+  const [top, setTop] = useState(String(f.max));
+  const mx = /^\d{1,7}$/.test(top.trim()) ? Number(top) : -1;
+  const next = { ...f, reorder: lv, max: mx };
   const r = itemFieldsOk(st.state.stock, next, p.id);
   const touched = f.code !== "" || f.name !== "";
   const why: Why | null = r.ok ? null : r.why;
@@ -122,6 +127,10 @@ export function ItemForm(p: { st: Stock; id: string }) {
           <input value={level} inputMode="numeric" dir="ltr"
             onChange={(e) => setLevel(e.target.value)} /></label>
         <p className={s.muted}>{say("items.reorderNote")}</p>
+        <label className={s.field}>{say("reo.itemMax")}
+          <input value={top} inputMode="numeric" dir="ltr"
+            onChange={(e) => setTop(e.target.value)} /></label>
+        <p className={s.muted}>{say("reo.itemMaxNote")}</p>
         <label className={s.field}>{say("items.note")}
           <input value={f.note} onChange={(e) =>
             setF({ ...f, note: e.target.value })} /></label>
