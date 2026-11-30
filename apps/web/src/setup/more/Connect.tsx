@@ -18,7 +18,7 @@ import { connectChoice } from "./state";
  */
 export function Connect(p: { page: string }) {
   const { pages } = useSetupMore();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const page = pages.find((x) => x.id === p.page);
@@ -64,10 +64,11 @@ export function Connect(p: { page: string }) {
     return null;
   };
 
-  const lede = `${page.notice} ${page.lede}` + (canEdit ? ""
+  const lede = `${page.lede} ${page.notice}` + (canEdit ? ""
     : " You can read these; HR and IT change them.");
   return (
     <SettingsPage title={page.title} lede={lede} groups={groups} log={log}
+      state={{ word: t("tpl.stateNotConnected") }}
       {...(canEdit ? { onSave } : {})} />
   );
 }

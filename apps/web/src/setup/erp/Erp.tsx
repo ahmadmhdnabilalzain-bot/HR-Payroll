@@ -24,7 +24,7 @@ import s from "./erp.module.css";
  */
 export function Erp(p: { page: string }) {
   const src = useSetupErp();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const page = src.pages.find((x) => x.id === p.page);
@@ -80,12 +80,12 @@ export function Erp(p: { page: string }) {
     return null;
   };
 
-  const lede = `${page.notice} ${page.lede}` + (canEdit ? ""
+  const lede = `${page.lede} ${page.notice}` + (canEdit ? ""
     : " You can read these; HR and IT change them.");
   return (
     <>
       <SettingsPage title={page.title} lede={lede} groups={groups}
-        log={log} {...(canEdit ? { onSave } : {})} />
+        state={{ word: t("tpl.stateNotConnected") }} log={log} {...(canEdit ? { onSave } : {})} />
       <div className={s.rest}>
         <TestConnection key={page.id} result={page.testResult} />
         <TeamsPreview src={src} />

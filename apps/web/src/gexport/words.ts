@@ -213,6 +213,10 @@ export const WORDS = {
     "system.",
   "لا موصّل مباشر مفعَّل. تصدير القيود متاح. تُضاف الموصّلات لكل عميل " +
     "عندما يسمّي نظامه."],
+  "e.state": ["Not connected", "غير متصل"],
+  "a.stWaiting": ["{n} waiting", "{n} بانتظار القرار"],
+  "a.stMissing": ["{n} not mapped", "{n} غير مربوط"],
+  "a.stOk": ["All mapped", "كلها مربوطة"],
   "e.openExport": ["Open Journal export", "افتح تصدير القيود"],
   "e.openAccounting": ["Open Accounting", "افتح المحاسبة"],
 } as const satisfies Record<string, Pair>;

@@ -3,6 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../button.module.css";
 import { Icon } from "../Icon";
 import { LinkItem } from "../RowLink";
+import { Empty } from "./Empty";
 import { PageFoot } from "./PageFoot";
 import { maskNode, useMaskText } from "../mask";
 import { PageHead } from "./PageHead";
@@ -117,7 +118,7 @@ export function SettingsPage(p: {
       {p.log !== undefined && (
       <section className={s.block} aria-label={t("tpl.changes")}>
         <h2 className={s.blockTitle}>{t("tpl.changes")}</h2>
-        {p.log.length === 0 ? <p className={s.empty}>{t("tpl.noChanges")}</p>
+        {p.log.length === 0 ? <Empty compact title={t("tpl.noChanges")} />
           : (
             <ul className={s.grouped}>
               {p.log.map((x, i) => (
