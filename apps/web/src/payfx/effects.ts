@@ -3,6 +3,7 @@ import { askRows } from "../asks/model";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import { effectsOf } from "../leaveadv/model";
+import { effectsOf as loanEffectsOf } from "../loanask/model";
 import type { NextRun } from "./engine";
 
 /**
@@ -44,7 +45,8 @@ export interface FxContext {
 }
 
 type Src = Pick<DemoState, "catAsks" | "askMarks" | "payRequests" |
-  "decided" | "fineDecisions" | "leaveAdv">;
+  "decided" | "fineDecisions" | "leaveAdv"> &
+  Partial<Pick<DemoState, "loanAsk">>;
 
 /** Every decided effect, in the order it was decided in the store. */
 export function fxItems(s: Src, c: FxContext): FxItem[] {
@@ -81,6 +83,13 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
       label: "Leave salary advance repayment", amount: a.instalment,
       direction: "take", wage: false, months: a.months,
       principal: a.principal, href: hrefOf("leaveadv", a.id) });
+  }
+  // A loan asked for from the portal and signed off (24da row 30).
+  for (const a of loanEffectsOf(s.loanAsk?.items ?? [], c.nextMonthKey)) {
+    out.push({ id: a.id, kind: "loan", employeeId: a.employeeId,
+      label: "Loan repayment", amount: a.instalment, direction: "take",
+      wage: false, months: a.months, principal: a.principal,
+      href: hrefOf("loanask", a.id) });
   }
   for (const f of c.fines) {
     if (s.fineDecisions[f.id]?.choice !== "recover") continue;
