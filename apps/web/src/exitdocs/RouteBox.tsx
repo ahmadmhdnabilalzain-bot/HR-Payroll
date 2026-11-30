@@ -4,40 +4,35 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import t from "../ui/templates/templates.module.css";
 import p from "../pay/pay.module.css";
-import { NOTICE_MAX, NOTICE_MIN } from "./model";
+import {
+  mayAddNotice,
+  NOTICE_MIN,
+  noticeFor,
+  resolveChoice,
+  choiceOk,
+  type RouteChoice,
+} from "./model";
+import { CompanySettings, ContractNotice } from "./Settings";
 import { basisWord, routeWord, stepWord } from "./words";
-
-/** The choices HR makes before the document is issued. */
-export interface RouteChoice {
-  route: ExitRoute;
-  period: string;
-  served: string;
-}
-
-/** Whole days, or NaN. */
-export const days = (s: string): number =>
-  /^\d{1,3}$/.test(s.trim()) ? Number(s) : Number.NaN;
-
-/** Are the notice figures usable for this route (Art 43(1), Art 9)? */
-export function choiceOk(c: RouteChoice): boolean {
-  const period = days(c.period);
-  const served = days(c.served);
-  if (Number.isNaN(period) || Number.isNaN(served)) return false;
-  if (c.route === "probation") return served <= PROBATION_NOTICE_DAYS;
-  return period >= NOTICE_MIN && period <= NOTICE_MAX && served <= period;
-}
 
 /**
  * Before the document is issued: how employment ends, the notice
  * figures, our reading of the article, and the steps the text names
  * (HR confirms them; nothing here checks them). Warnings on record
- * for the person are counted from the papers data.
+ * for the person are counted from the papers data. The notice period
+ * starts from the person's contract, else the company default (40
+ * days); the days served start as the whole period, so HR changes them
+ * only when the person did not work all of it. HR may take the owed
+ * allowance out of this one case, or add a notice line on closure, each
+ * with a reason that stays on the document.
  */
 export function RouteBox(p2: { employeeId: string; value: RouteChoice;
   onChange(v: RouteChoice): void }) {
   const { t: tr } = useLocale();
-  const { data } = useDemo();
+  const { data, state } = useDemo();
   const v = p2.value;
+  const contract = noticeFor(state, p2.employeeId);
+  const r = resolveChoice(v, state.exitPolicy, contract);
   const steps = routeDues({ route: v.route, lastWageMonthly: fils(0n),
     noticeDays: NOTICE_MIN, noticeServedDays: NOTICE_MIN }).value.steps;
   const warned = data.papers.warnings().filter((w) =>
@@ -45,6 +40,9 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
   const probation = v.route === "probation";
   const set = (patch: Partial<RouteChoice>): void =>
     p2.onChange({ ...v, ...patch });
+  const onRecord = data.moves.endings().find((e) =>
+    e.employeeId === p2.employeeId)?.noticeDays;
+  const text = (n: number): string => Number.isNaN(n) ? "" : String(n);
   return (
     <section className={p.section} aria-labelledby="xd-route">
       <h3 id="xd-route" className={p.rowText}>{tr("exitdoc.routeTitle")}</h3>
@@ -53,8 +51,8 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
           <span>{tr("exitdoc.routeLabel")}</span>
           <select value={v.route} onChange={(e) => set({
             route: e.target.value as ExitRoute })}>
-            {EXIT_ROUTES.map((r) => (
-              <option key={r} value={r}>{routeWord(tr, r)}</option>))}
+            {EXIT_ROUTES.map((x) => (
+              <option key={x} value={x}>{routeWord(tr, x)}</option>))}
           </select>
           <small>{tr("exitdoc.routeHelp")}</small>
         </label>
@@ -62,19 +60,27 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
         <label className={t.field}>
           <span>{tr("exitdoc.noticePeriod")}</span>
           <input inputMode="numeric" value={probation
-            ? String(PROBATION_NOTICE_DAYS) : v.period}
+            ? String(PROBATION_NOTICE_DAYS) : v.period ?? text(r.period)}
           disabled={probation}
           onChange={(e) => set({ period: e.target.value })} />
+          <small>{tr("exitdoc.noticeFrom", { days: contract })}</small>
         </label>
         <label className={t.field}>
           <span>{tr("exitdoc.noticeServed")}</span>
-          <input inputMode="numeric" value={v.served}
+          <input inputMode="numeric" value={v.served ?? text(r.served)}
             onChange={(e) => set({ served: e.target.value })} />
           <small>{tr("exitdoc.noticeHelp")}</small>
+          {onRecord !== undefined && (
+            <small>{tr("exitdoc.noticeOnRecord", { days: onRecord })}</small>
+          )}
         </label>
-        {!choiceOk(v) && (
+        {v.route === "resignation" && <Deduction value={v} set={set} />}
+        {mayAddNotice(v.route) && <HrNotice value={v} set={set} />}
+        {!choiceOk(r, v) && (
           <p className={t.error} role="alert">{tr("exitdoc.noticeBad")}</p>)}
       </div>
+      <ContractNotice employeeId={p2.employeeId} />
+      <CompanySettings />
       <h3 className={p.rowText}>{tr("exitdoc.stepsTitle")}</h3>
       <p className={p.note}>{tr("exitdoc.stepsLede")}</p>
       <ul className={p.list} aria-label={tr("exitdoc.stepsTitle")}>
@@ -89,5 +95,58 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
           ? tr("exitdoc.warningsNone")
           : tr("exitdoc.warnings", { count: warned })}</p>)}
     </section>
+  );
+}
+
+interface Part {
+  value: RouteChoice;
+  set(patch: Partial<RouteChoice>): void;
+}
+
+/** Resignation: the owed allowance is taken from the settlement unless
+ * the company has it off, or HR removes it here with a reason. */
+function Deduction(q: Part) {
+  const { t: tr } = useLocale();
+  const { state } = useDemo();
+  const off = !state.exitPolicy.deductOwed;
+  return (
+    <div className={t.field}>
+      <label>
+        <input type="checkbox" disabled={off}
+          checked={!off && !q.value.deductRemoved}
+          onChange={(e) => q.set({ deductRemoved: !e.target.checked })} />
+        {" "}{tr("exitdoc.deductCase")}
+      </label>
+      <small>{off ? tr("exitdoc.deductClientOff")
+        : tr("exitdoc.deductCaseHelp")}</small>
+      {!off && q.value.deductRemoved && (
+        <label className={t.field}>
+          <span>{tr("exitdoc.deductReason")}</span>
+          <input value={q.value.deductReason}
+            onChange={(e) => q.set({ deductReason: e.target.value })} />
+        </label>)}
+    </div>
+  );
+}
+
+/** Closure or insolvency: the question stays open with no figure; HR
+ * may add days of notice pay by hand, with a reason. */
+function HrNotice(q: Part) {
+  const { t: tr } = useLocale();
+  return (
+    <div className={t.field}>
+      <span>{tr("exitdoc.hrNoticeTitle")}</span>
+      <small>{tr("exitdoc.hrNoticeHelp")}</small>
+      <label className={t.field}>
+        <span>{tr("exitdoc.hrNoticeDays")}</span>
+        <input inputMode="numeric" value={q.value.hrNoticeDays}
+          onChange={(e) => q.set({ hrNoticeDays: e.target.value })} />
+      </label>
+      <label className={t.field}>
+        <span>{tr("exitdoc.hrNoticeReason")}</span>
+        <input value={q.value.hrNoticeReason}
+          onChange={(e) => q.set({ hrNoticeReason: e.target.value })} />
+      </label>
+    </div>
   );
 }

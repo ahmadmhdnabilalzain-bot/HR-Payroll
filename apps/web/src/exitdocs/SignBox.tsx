@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { meOf } from "../payrun/flow/view";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
@@ -31,14 +32,23 @@ function Fold(p2: { title: string; children: React.ReactNode }) {
  * sign. Every step has an Undo. Signing says the lines were read: it
  * is not a receipt for payment (that is the separate receipt paper).
  */
-export function SignBox(p2: { doc: SettleDoc; name: string }) {
+export function SignBox(p2: { doc: SettleDoc; name: string;
+  /** The leaver's own page: HR's tools are not drawn there. */
+  own?: boolean }) {
   const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const doc = p2.doc;
-  const me = personFor(data, state.role);
-  const isHr = state.role === "hr" && !state.readOnly;
-  const self = me === doc.employeeId && !state.readOnly;
+  // Who is signed in, by person (not by role): the leaver is not one of
+  // the five personas, so `meId` carries them.
+  const viewer = meOf(data, state);
+  const me = p2.own === true ? viewer : personFor(data, state.role);
+  const isHr = state.role === "hr" && !state.readOnly && p2.own !== true;
+  const self = viewer === doc.employeeId && !state.readOnly &&
+    state.role !== "it";
+  const record = data.people.person(doc.employeeId);
+  const names = [p2.name, record?.name.en ?? "", record?.name.ar ?? ""]
+    .filter((n) => n !== "");
   const st = stateOf(doc);
   const on = data.people.asOf;
   const [typed, setTyped] = useState("");
@@ -69,12 +79,12 @@ export function SignBox(p2: { doc: SettleDoc; name: string }) {
       {st !== "signed" && self && (
         <form className={t.form} noValidate onSubmit={(e) => {
           e.preventDefault();
-          if (!same(typed, p2.name)) {
+          if (!names.some((n) => same(typed, n))) {
             return setError(tr("exitdoc.nameMismatch", { name: p2.name }));
           }
           if (!agree) return setError(tr("exitdoc.consentNeeded"));
           dispatch({ type: "settle-doc-sign", id: doc.id, sign: {
-            by: me, on, method: "typed", typed: typed.trim() } });
+            by: viewer, on, method: "typed", typed: typed.trim() } });
           toast.show(tr("exitdoc.signedToast", { name: p2.name }), undo);
         }}>
           <p className={p.note}>{tr("exitdoc.signHelp")}</p>

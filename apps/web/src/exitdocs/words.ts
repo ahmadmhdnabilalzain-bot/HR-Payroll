@@ -1,5 +1,6 @@
 import type { DueStatus, ExitRoute } from "@payroll/engine";
 import { hasMessage, type MessageKey, type T } from "../i18n/t";
+import { carriesText } from "./model";
 import type { SettleLine } from "./state";
 
 /** "allowance-due" to "AllowanceDue". */
@@ -25,16 +26,17 @@ export const basisWord = (t: T, r: ExitRoute): string =>
   word(t, "basis", r);
 export const stepWord = (t: T, id: string): string => word(t, "step", id);
 
-/** A line's label: HR's own words for other dues, else the catalogue. */
+/** A line's label: HR's own words after a colon where the line carries
+ * them (other dues, a reason), else the catalogue alone. */
 export function lineWord(t: T, l: Pick<SettleLine, "id" | "text">):
   string {
   const base = word(t, "line", l.id);
-  return l.id === "dues" && l.text !== "" ? `${base}: ${l.text}` : base;
+  return carriesText(l.id) && l.text !== "" ? `${base}: ${l.text}` : base;
 }
 
 export const hintWord = (t: T, id: string): string => word(t, "hint", id);
 
-export function statusWord(t: T, s: DueStatus | "note"): string {
+export function statusWord(t: T, s: DueStatus): string {
   switch (s) {
     case "computed": return t("exitdoc.stComputed");
     case "needs-hr": return t("exitdoc.stNeedsHr");
@@ -46,6 +48,7 @@ export function statusWord(t: T, s: DueStatus | "note"): string {
 /** The ids the engine can return, for the catalogue test. */
 export const LINE_IDS = ["gratuity", "leave", "dues", "notice-wage",
   "allowance-due", "allowance-owed", "allowance-deduction",
-  "allowance-closure", "allowance-unknown", "gratuity-effect",
+  "allowance-deduction-off", "allowance-remainder", "allowance-closure",
+  "allowance-closure-hr", "allowance-unknown", "gratuity-effect",
   "ilo-insurance", "redundancy-pay", "savings-scheme", "deductions",
   "other-dues"] as const;

@@ -1,0 +1,61 @@
+import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { ViewProps } from "../kernel/ui";
+import { DownloadPdf } from "../pdf";
+import p from "../pay/pay.module.css";
+import { Status, type Tone } from "../pay/parts";
+import { Outside } from "../shell/Outside";
+import { PageHead } from "../ui/templates";
+import t from "../ui/templates/templates.module.css";
+import { ownDoc } from "./access";
+import { DocLines } from "./Lines";
+import { stateOf, type DocState } from "./model";
+import { settlementDocPdf } from "./pdf";
+import { SignBox } from "./SignBox";
+import { basisWord, routeWord } from "./words";
+
+const TONE: Record<DocState, Tone> = { none: "neutral", waiting: "check",
+  refused: "bad", signed: "done" };
+
+/**
+ * `#/exitdoc`: the signed-in person's OWN settlement document, where
+ * they read the lines and sign it with their typed name (owner answer
+ * 24ck). The address carries no id, and the document is looked up from
+ * the signed-in person (`ownDoc`), so no one can open another person's
+ * by changing the link: any extra part of the path is "not found". The
+ * IT manager and the chairman's board are turned away. HR's own tools
+ * (record a paper copy, withdraw) are on the Pay pages, not here.
+ */
+export function MyDocView(q: ViewProps) {
+  const { t: tr } = useLocale();
+  const { data, state } = useDemo();
+  if (q.rest.length > 0) return <Outside missing />;
+  if (state.readOnly || state.role === "it") return <Outside />;
+  const doc = ownDoc(data, state);
+  const name = doc === null ? "" : data.people.person(doc.employeeId)
+    ?.name.en ?? "";
+  const st = stateOf(doc);
+  return (
+    <div className={t.page}>
+      <PageHead title={tr("exitdoc.myTitle")}
+        lede={doc === null ? tr("exitdoc.myNone") : tr("exitdoc.myLede")} />
+      {doc !== null && (
+        <div className={p.stack}>
+          <p><Status tone={TONE[st]}>{st === "signed"
+            ? tr("exitdoc.docSigned") : st === "refused"
+              ? tr("exitdoc.docRefused") : tr("exitdoc.docWaiting")}
+          </Status></p>
+          <p>{routeWord(tr, doc.route)}</p>
+          <p className={p.note}>{basisWord(tr, doc.route)}</p>
+          <h2 className={p.rowText}>{tr("exitdoc.linesTitle")}</h2>
+          <DocLines lines={doc.lines} total={doc.total} />
+          <p className={p.note}>{tr("exitdoc.myHonest")}</p>
+          <SignBox doc={doc} name={name} own />
+          <div>
+            <DownloadPdf label="Download PDF" menu={false}
+              doc={() => settlementDocPdf(data, doc)} />
+          </div>
+        </div>)}
+    </div>
+  );
+}

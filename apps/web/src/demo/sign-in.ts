@@ -52,6 +52,19 @@ export function otherStaff(d: DemoData): string[] {
     .slice(0, 3).map((x) => x.id);
 }
 
+/** People who are leaving the company, so that the leaver can sign in
+ * and sign their own settlement document (owner answer 24ck). Left out
+ * of this list: anyone already among the other staff. */
+export function leaversToSignIn(d: DemoData): string[] {
+  const staff = new Set(otherStaff(d));
+  return d.moves.leavers().map((l) => l.employeeId)
+    .filter((id) => !staff.has(id) && d.people.person(id) !== null);
+}
+
+/** Everyone who may sign in as themselves, not as a persona. */
+export const signInStaff = (d: DemoData): string[] =>
+  [...otherStaff(d), ...leaversToSignIn(d)];
+
 /** The stored word as a sign-in, or null (unknown, or none). `seats`
  * maps a person id to the grants they hold (demo/seats.ts). */
 export function parseSignedIn(v: string | null,
