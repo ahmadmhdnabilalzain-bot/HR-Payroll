@@ -82,7 +82,7 @@ function Row(p: { r: Creep }) {
         <p role="status">{t("swIntelOps.crBooked")}</p>)}
       {r.state === "declined" && (
         <p className={s.meta}>{t("swIntelOps.cmnDeclined",
-          { reason: r.reason })}</p>)}
+          { reason: r.reason ?? "" })}</p>)}
       {r.state === "open" && can && (
         <div className={s.form}>
           <div className={s.actions}>

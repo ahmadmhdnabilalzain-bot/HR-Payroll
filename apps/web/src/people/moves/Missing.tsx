@@ -4,12 +4,12 @@ import type { MessageKey } from "../../i18n/t";
 import { PageHead } from "../../ui/templates";
 import s from "./moves.module.css";
 
-const TITLE: Record<"joiner" | "leaver" | "offer", MessageKey> = {
+const TITLE: Record<"joiner" | "leaver" | "offer" | "page", MessageKey> = {
   joiner: "swHiring.msJoiner", leaver: "swHiring.msLeaver",
-  offer: "swHiring.msOffer" };
+  offer: "swHiring.msOffer", page: "swHiring.msPage" };
 
 /** A record that does not exist: say so, and the way back. */
-export function Missing(p: { what: "joiner" | "leaver" | "offer" }) {
+export function Missing(p: { what: "joiner" | "leaver" | "offer" | "page" }) {
   const { t } = useLocale();
   return (
     <div className={s.frame}>

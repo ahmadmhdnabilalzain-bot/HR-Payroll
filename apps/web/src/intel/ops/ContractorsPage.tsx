@@ -77,7 +77,7 @@ function Row(p: { r: ContractorRow }) {
         <p role="status">{t("swIntelOps.ctBooked")}</p>)}
       {r.state === "declined" && (
         <p className={s.meta}>
-          {t("swIntelOps.cmnDeclined", { reason: r.reason })}</p>)}
+          {t("swIntelOps.cmnDeclined", { reason: r.reason ?? "" })}</p>)}
       {r.state === "open" && r.signals.length > 0 && can && (
         <div className={s.form}>
           <button type="button" className={`${b.btn} ${b.primary}`}

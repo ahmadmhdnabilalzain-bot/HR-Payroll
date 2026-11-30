@@ -358,6 +358,7 @@ export const swHiring = {
   msJoiner: "We cannot find that joiner",
   msLeaver: "We cannot find that leaver",
   msOffer: "We cannot find that offer",
+  msPage: "We cannot find that page",
   msLede: "It may have been removed. Go back to the list.",
   // ---- Offers.tsx ----
   ofNextDraft: "The General manager signs off before the letter goes out.",
