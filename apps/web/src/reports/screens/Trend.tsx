@@ -1,4 +1,5 @@
 import { fils } from "@payroll/engine";
+import { useRunApproval } from "../../demo/actions";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage, type Cell } from "../../ui/templates";
@@ -22,11 +23,14 @@ export function Trend() {
   const last = src.months.at(-1)!;
   const prev = src.months.at(-2)!;
   const runWord = useRunWord();
+  const signed = useRunApproval().phase === "file";
   const rows: Cell[][] = src.months.map((x, i) => {
     const before = src.months[i - 1];
     const diff = before === undefined ? null : x.gross - before.gross;
+    // Once the run is signed off the row says so, as the chart does.
     return [x.label, x.paid ? t("swReports.trPaid")
-      : t("swReports.fiWaiting"),
+      : signed && i === src.months.length - 1 ? runWord
+        : t("swReports.fiWaiting"),
       t("swReports.otPeople", { count: x.headcount }), { fils: x.gross },
       { fils: x.net }, before === undefined || diff === null
         ? t("swReports.trFirst") : { fils: fils(diff), signed: true },

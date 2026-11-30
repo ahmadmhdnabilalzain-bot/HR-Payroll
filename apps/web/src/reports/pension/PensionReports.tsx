@@ -10,19 +10,27 @@ import { reportSheet } from "../../lib/exportData";
 import { amountsHidden } from "../../ui/mask";
 import { useDemo } from "../../demo/state";
 import g from "../../ui/templates/templates.module.css";
-import { PageHead, ReportPage } from "../../ui/templates";
+import { Empty, PageHead, ReportPage } from "../../ui/templates";
+import { buttonClass } from "../../ui/Button";
+import { hrefOf } from "../../demo/route";
 import { useReportCrumbs } from "../fmt";
 import { dewsTable, gccPdfSections, gccTable, pensionTable,
   type Table } from "./tables";
 import { useWords } from "./words";
 
-/** Both settings' empty state: a plain line and no figure. */
+/**
+ * Both settings' empty state: in the report's own page shell (same
+ * margins, title under the tab strip) with the one way to turn it on.
+ */
 function Off(p: { title: string; line: string }) {
   const crumbs = useReportCrumbs();
+  const say = useWords();
   return (
-    <div>
+    <div className={g["page"]}>
       <PageHead title={p.title} crumbs={crumbs} />
-      <p>{p.line}</p>
+      <Empty compact title={p.line} action={
+        <a className={buttonClass("secondary")} href={hrefOf("paypolicy")}>
+          {say("off.open")}</a>} />
     </div>
   );
 }

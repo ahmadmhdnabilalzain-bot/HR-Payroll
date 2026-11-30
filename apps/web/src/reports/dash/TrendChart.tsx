@@ -1,8 +1,9 @@
-import { useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useRef } from "react";
 import { useDemo } from "../../demo/state";
 import { useChartMotion } from "../../ui/chartMotion";
 import { compact } from "../../ui/templates";
-import { CopySlide, HiddenChart, useCrosshair }
+import { axisTicks, CopySlide, HiddenChart, useContentWidth,
+  useCrosshair }
   from "../../ui/templates/ChartKit";
 import k from "../../ui/templates/ChartKit.module.css";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -10,35 +11,10 @@ import s from "./dash.module.css";
 
 const HIDDEN = "••";
 
-/** The element's content width, kept up to date. */
-export function useBoxWidth(ref: RefObject<HTMLElement | null>): number {
-  const [w, setW] = useState(0);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (el === null) return undefined;
-    const read = (): void => setW(el.clientWidth);
-    read();
-    const ro = new ResizeObserver(read);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return w;
-}
+/** The element's content width, kept up to date (ChartKit's hook). */
+export const useBoxWidth = useContentWidth;
 
-/** 1, 2, 2.5 or 5 times a power of ten, so the ticks read cleanly. */
-export function niceStep(raw: number): number {
-  if (raw <= 0) return 1;
-  const p = 10 ** Math.floor(Math.log10(raw));
-  const m = raw / p;
-  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
-}
-
-/** Zero-based axis ticks covering the largest value, in four steps. */
-export function axisTicks(max: number): number[] {
-  const step = niceStep(max / 4);
-  const n = Math.max(1, Math.ceil(max / step));
-  return Array.from({ length: n + 1 }, (_, i) => i * step);
-}
+export { axisTicks, niceStep } from "../../ui/templates/ChartKit";
 
 const GUTTER = 52;
 const slotOf = (w: number, n: number): number =>
@@ -57,6 +33,17 @@ export interface TrendBar {
   projected?: boolean;
 }
 
+/** The key for a month not paid yet: the same dashed outline as its bar. */
+function DashKey(p: { ink: boolean }) {
+  return (
+    <svg className={k["dashKey"]} viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="1" y="1" width="10" height="10" rx="2"
+        className={k["dashed"]} style={{ color: p.ink
+          ? "var(--color-text)" : "var(--color-grey-700)" }} />
+    </svg>
+  );
+}
+
 /**
  * Payroll by month as bars from zero, with a visible axis (AED ticks)
  * and every month named. The marked months (last paid, this run) carry
@@ -67,7 +54,9 @@ export interface TrendBar {
  * Figures follow hide-amounts.
  */
 export function TrendChart(p: { bars: TrendBar[]; label: string;
-  height?: number }) {
+  height?: number;
+  /** Each month opens its own page, by month key (the bar's link). */
+  hrefOf?: (key: string, label: string) => string }) {
   const { state } = useDemo();
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -93,6 +82,7 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
     return i >= 0 && i < p.bars.length ? i : -1;
   });
   const hot = cross.at < 0 ? undefined : p.bars[cross.at];
+  const projected = p.bars.some((b) => b.projected === true);
   const marked = p.bars.filter((b) => b.mark !== undefined).reverse();
   // Hide amounts: no chart at all, since a bar's height is a figure.
   if (hide) {
@@ -100,17 +90,18 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
       <div className={s.trendBox} ref={box}><HiddenChart height={h} /></div>
     );
   }
-  const projected = p.bars.some((b) => b.projected === true);
   return (
     <div className={s.trendBox} ref={box}>
       {marked.length > 0 && (
         <ul className={s.legend} aria-hidden="true">
           {marked.map((b) => (
             <li key={b.key}>
-              <span className={s.swatch} data-focus={b.focus === true} />
+              {b.projected === true ? <DashKey ink={b.focus === true} />
+                : <span className={s.swatch} data-focus={b.focus === true} />}
               {`${b.label}, ${b.mark?.toLowerCase() ?? ""}`}
             </li>
           ))}
+          {projected && <li>{t("tpl.unpaid")}</li>}
         </ul>
       )}
       {w > 0 && (
@@ -167,6 +158,17 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
           )}
         </svg>
       )}
+      {w > 0 && p.hrefOf !== undefined && (
+        <ul className={s.trendLinks}
+          style={{ paddingInlineStart: gutter }}>
+          {p.bars.map((b) => (
+            <li key={b.key}>
+              <a className={s.barLink} href={p.hrefOf?.(b.key, b.label)}
+                aria-label={`Variance, ${b.label}`} />
+            </li>
+          ))}
+        </ul>
+      )}
       {hot !== undefined && (
         <span className={k["tip"]} role="status"
           style={{ insetInlineStart: gutter + cross.at * slot + slot / 2,
@@ -174,15 +176,6 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
           {`${hot.label}${hot.mark === undefined ? ""
             : `, ${hot.mark.toLowerCase()}`}: AED ${compact(hot.value)}`}
         </span>
-      )}
-      {projected && (
-        <p className={s.legend}>
-          <svg className={k["dashKey"]} viewBox="0 0 12 12"
-            aria-hidden="true"><rect x="1" y="1" width="10" height="10"
-              rx="2" className={k["dashed"]} style={{ color:
-              "var(--color-text)" }} /></svg>
-          {t("tpl.unpaid")}
-        </p>
       )}
       <CopySlide host={box} title={p.label.split(";")[0] ?? p.label}
         name="chart" />
