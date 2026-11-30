@@ -1,3 +1,4 @@
+import { RUN_CHAIN_SEED } from "@payroll/demo-data/run-seed";
 import {
   applyIbanFix,
   approvalsInbox,
@@ -12,7 +13,6 @@ import {
   overtimePreApprovals,
   payCalendar,
   PENSION_NOT_COMPUTED,
-  RUN_CHAIN_SEED,
   sifSummary,
   type DemoCompany,
   type DemoIssue,

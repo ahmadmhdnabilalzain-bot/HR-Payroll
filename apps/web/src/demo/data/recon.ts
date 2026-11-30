@@ -1,3 +1,4 @@
+import { sampleReturnedLines } from "@payroll/demo-data/run-seed";
 import {
   aedText,
   buildStatement,
@@ -10,7 +11,6 @@ import {
   RECON_PERIODS,
   reconcile,
   RESOLUTION_WORD,
-  sampleReturnedLines,
   statementFiles,
   TOLERANCE_RULES,
   type DemoCompany,

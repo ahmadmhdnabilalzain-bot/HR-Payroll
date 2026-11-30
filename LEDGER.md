@@ -6241,3 +6241,14 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+### 24dq. Built: UX residuals (task 34, branch claude/build-ux-residuals)
+Finance-step seed, returned-line sample list, item pages for pay-run steps
+and Other payments, 'Not a payroll' on commissions, Arabic letters and
+settlement PDF, neutral regulator and bank wording, new-hire and resignation
+residuals, Art 30(4) companion leave, focus tunnel, undo-history drawer,
+context pill, drag-to-delegate (keyboard equivalent), onion profiles,
+empathetic mode (`#/uxpeople`), leave coverage overlay, live letter preview,
+sample-import empty states, Home sign-off sheet. The 'Re-issue in the next
+file' step is kept (owner call). Details: docs/verification/
+ux-residuals-2026-11-30.md.

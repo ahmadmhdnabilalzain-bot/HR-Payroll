@@ -175,7 +175,9 @@ const ADDED = {
     "people.review360", "people.ninebox", "me.feedback-requests",
     "me.360-result",
     // The report builder, BI feed and statutory layouts (REP-018/20/21).
-    "reports.builder", "reports.feed", "reports.statutory"],
+    "reports.builder", "reports.feed", "reports.statutory",
+    // People care (empathetic mode, delegation board).
+    "uxpeople.care"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -185,9 +187,10 @@ const ADDED = {
     "bankchan", "taxreturns", "einvoice",
     "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
-    "assist", "review360"],
+    "assist", "review360", "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall", "warning", "learning"],
+    "absence", "shortfall", "warning", "learning", "run-step",
+    "other-payment"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
@@ -312,7 +315,11 @@ const ADDED = {
     "assist-log", "r360-log", "r360-unlog",
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
-    "rb-token-add", "rb-token-revoke", "rb-export"],
+    "rb-token-add", "rb-token-revoke", "rb-export",
+    // UX residuals: shell modes, people ideas, flow samples, notice edits.
+    "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
+    "ux-care-add", "ux-care-undo", "flow-sample-load",
+    "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -348,8 +355,8 @@ const ADDED = {
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
-    "rbuilder"],
-  slices: 54,
+    "rbuilder", "resignChanges", "uxPeople", "uxShell", "uxflow"],
+  slices: 57,
 };
 
 /**

@@ -4,7 +4,7 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { StatusPill, PageHeader } from "../../ui/templates";
+import { Empty, StatusPill, PageHeader } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import type { CareKind } from "./model";
 import { quietPeople } from "./model";
@@ -102,7 +102,7 @@ export function CarePage() {
           <div className={s.section}>
             <h2 className={s.h2}>{say("c.hidden")}</h2>
             {!u.empathy && <p className={s.muted}>{say("c.offNote")}</p>}
-            {held.length === 0 ? <p className={s.muted}>{say("c.none")}</p>
+            {held.length === 0 ? <Empty compact title={say("c.none")} />
               : (
                 <ul className={s.plain} data-held="">
                   {held.map((h) => (

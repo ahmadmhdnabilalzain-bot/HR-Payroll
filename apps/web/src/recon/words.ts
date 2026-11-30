@@ -1,17 +1,18 @@
 import { useLocale } from "../i18n/LocaleProvider";
+import { payrollBank, PayrollBank } from "../tenant/say";
 
 /**
- * Words the returned-lines list and the re-issue note add to the bank
+ * Words the returned-lines list and the re-issue note add to the
  * reconciliation, in English and Arabic, here and not in the shared
  * catalogue. Same {placeholders} in both. Nothing here says a bank or
  * an authority accepted anything: the list is a demo list.
  */
 // NEEDS NATIVE REVIEW: the Arabic below is authored by Claude.
 export const EN = {
-  "ret.title": "Lines the bank returned",
-  "ret.sub": "Credits the bank gave back, so the person has not been " +
+  "ret.title": "Lines {bank} returned",
+  "ret.sub": "Credits {bank} gave back, so the person has not been " +
     "paid. This is a sample list for the demo: there is no live bank feed.",
-  "ret.none": "The bank returned no lines for {month}.",
+  "ret.none": "{Bank} returned no lines for {month}.",
   "ret.row": "{name}: {why}, returned on {date}",
   "ret.credit": "Credit {ref}",
   "ret.open": "Open the exception",
@@ -45,7 +46,8 @@ const fill = (text: string, v: Record<string, string | number>): string =>
     v[name] === undefined ? all : String(v[name]));
 
 export const sayIn = (lang: "en" | "ar"): Say => (k, v = {}) =>
-  fill((lang === "ar" ? AR : EN)[k], v);
+  fill((lang === "ar" ? AR : EN)[k],
+    { bank: payrollBank(), Bank: PayrollBank(), ...v });
 
 export function useReconWords(): Say {
   return sayIn(useLocale().lang);

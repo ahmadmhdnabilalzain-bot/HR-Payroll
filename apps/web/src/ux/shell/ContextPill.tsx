@@ -17,7 +17,7 @@ import s from "./ContextPill.module.css";
  * no model, no prediction, and the rule is said under them. It can be
  * dismissed (kept in the demo store), brought back from the palette,
  * and reached from the keyboard with Alt+Shift+P. It is hidden in the
- * focus tunnel and in print (ContextPill.module.css).
+ * focus tunnel and when printed (ContextPill.module.css).
  */
 export function ContextPill(p: { route: Route }) {
   const say = useWords();

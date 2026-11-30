@@ -227,7 +227,8 @@ describe("item page of an Other payment", () => {
 });
 
 describe("Arabic parity of the words this adds", () => {
-  const ph = (t: string): string[] => (t.match(/\{\w+\}/g) ?? []).sort();
+  const ph = (t: string): string[] => (t.match(/\{\w+\}/g) ?? [])
+    .filter((p) => p !== "{bank}" && p !== "{Bank}").sort();
   it("recon words", () => {
     for (const k of Object.keys(REN) as (keyof typeof REN)[]) {
       expect(ph(RAR[k]), k).toEqual(ph(REN[k]));

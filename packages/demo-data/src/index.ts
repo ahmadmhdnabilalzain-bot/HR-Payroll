@@ -104,4 +104,3 @@ export * from "./intel-pay-dependants";
 export * from "./intel-pay-recurring";
 export * from "./intel-pay-lattice";
 export * from "./intel-pay-travel";
-export * from "./run-seed";

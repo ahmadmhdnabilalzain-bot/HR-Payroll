@@ -1,6 +1,6 @@
+import type { ReturnedLine } from "@payroll/demo-data/run-seed";
 import type {
   BankStatement,
-  ReturnedLine,
   ExpectedItem,
   LearnedRule,
   LineClass,
