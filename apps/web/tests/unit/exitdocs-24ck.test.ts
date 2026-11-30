@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildPayView } from "../../src/demo/data/pay";
+import { buildTimeSource } from "../../src/demo/data/time";
 import { settlementTotal } from "../../src/demo/figures";
 import { leaversToSignIn, parseSignedIn, signInStaff }
   from "../../src/demo/sign-in";
@@ -18,6 +19,7 @@ import {
   resolveChoice,
   type DocInputs,
 } from "../../src/exitdocs/model";
+import { servedFor } from "../../src/exitdocs/served";
 import { exitDocTasks } from "../../src/exitdocs/work";
 import {
   CHOICES_DEFAULT,
@@ -30,6 +32,7 @@ import {
 const src = buildDemoSource();
 const d = src.at({});
 const x = buildPayView().settlements[0]!;
+const timeData = buildTimeSource().data;
 const hr = personFor(d, "hr");
 const wage = d.papers.contractSalary(x.employeeId)!;
 const as = (role: DemoState["role"], meId: string | null = null)
@@ -60,10 +63,13 @@ describe("the headline at the default settings (hard rule)", () => {
       const r = resolveChoice(CHOICE_INITIAL, s.exitPolicy,
         noticeFor(s, x.employeeId));
       expect(r.period).toBe(40);
-      expect(r.served).toBe(40);
+      // The days served are derived from the records (24cn), not typed.
+      const served = servedFor(d, s, timeData, x.employeeId, r.period);
+      expect(served.derivable).toBe(true);
+      expect(served.served).toBe(40);
       expect(choiceOk(r, CHOICE_INITIAL)).toBe(true);
       const built = buildDoc({ route: r.route, noticeDays: r.period,
-        noticeServedDays: r.served, wage,
+        noticeServedDays: served.served, wage,
         settlement: { gratuity: x.gratuity, leavePay: x.leavePay },
         dues: undefined, choices: r.choices });
       expect(x.total).toBe(19170227n);

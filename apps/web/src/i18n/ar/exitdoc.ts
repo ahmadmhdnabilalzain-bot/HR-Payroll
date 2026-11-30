@@ -53,7 +53,7 @@ export const exitdoc: ArOf<typeof en> = {
   servedDetail: "{elapsed} يومًا من بدء الإنذار إلى آخر يوم عمل: {worked} " +
     "يوم عمل، و{leave} في إجازة معتمدة، و{off} عطلة أو يوم راحة، و{absent} " +
     "غياب.",
-  servedNoRecord: "{days} من هذه الأيام تسبق بداية سجل الحضور ({from}); " +
+  servedNoRecord: "{days} يوم عمل تسبق بداية سجل الحضور ({from}); " +
     "لا يوجد غياب مسجل فيها، فتُحسب منقضية.",
   servedShort: "ينقص {days} يومًا عن مدة الإنذار. يُحسب بدل الإنذار عنها " +
     "أدناه.",

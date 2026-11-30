@@ -54,7 +54,7 @@ export const exitdoc = {
   servedDetail: "{elapsed} days from the notice start to the last working " +
     "date: {worked} worked, {leave} on approved leave, {off} rest days or " +
     "holidays, {absent} absent.",
-  servedNoRecord: "{days} of those days come before the attendance record " +
+  servedNoRecord: "{days} working days come before the attendance record " +
     "begins ({from}); no absence is on record for them, so they count as " +
     "served.",
   servedShort: "{days} days short of the notice period. The warning " +
