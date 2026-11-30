@@ -33,6 +33,7 @@ for (const s of SHOTS) {
       else if (a[0] === "goto") await p.evaluate((h) => { location.hash = h; }, a[1]);
       else if (a[0] === "wait") await p.waitForTimeout(a[1]);
       else if (a[0] === "scroll") await p.evaluate((y) => { const m = document.querySelector("main") ?? document.scrollingElement; (m ?? document.body).scrollTo?.(0, y); window.scrollTo(0, y); }, a[1]);
+      else if (a[0] === "eval") await p.evaluate(a[1]);
       else if (a[0] === "key") await p.keyboard.press(a[1]);
       await p.waitForTimeout(500);
     }

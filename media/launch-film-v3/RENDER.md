@@ -2,10 +2,12 @@
 
 Status (30 Nov 2026): script, voice timings, product captures and per-scene stills exist. No video has been rendered. Do not render until the owner has approved `stills/contact-sheet.png`.
 
-Length: 203.7 s (3:24) at 30 fps = 6,111 frames, 1920x1080. Speech runs 0:10 to 3:16 (31 lines, 399 words); the first ten seconds are silent. PLAN.md said at most 300 words for 3:30; the brief's one beat per module needs more, so this is a stated deviation. Shots: 35 (PLAN asks for 70 to 90; each module has 1 to 3 shots cut on sentence starts; the kit's cursor, clicks, DimCallout and sampled-blur transitions are not used yet, which is the main remaining gap to the PLAN).
+Length: 182.7 s (3:03) at 30 fps = 5,481 frames, 1920x1080. Speech runs 0:11 to 2:53 (28 lines, 328 words, under the 330 cap); the first eleven seconds are silent. Shots: 91 (PLAN asks for 70 to 90), listed in `kit/src/film/shotlist.ts`, each cut on the first word of the phrase it shows (`at: [line, word index]`). Every product shot is a crop of a real capture, zoomed to the one figure or control the line is about, with cursor, click ripple, a state swap on click (capture before/after), a highlight ring, a DimCallout, and kit transitions (WhipPan, MaskWipe, PushSlide, ShareElementMorph, in-shot blur-in). Stills only so far: no video has been rendered.
+
+Whisper check (faster-whisper small, `scripts/verify_vo.py`): WPS, dirhams (as 933,730 dirhams), PDF, UAE and the VAT read back correctly. MubinFlow is respelled "Moo-been Flow" for the TTS (the plain spelling is read "Myoo-bin"); Whisper writes it "MOBIN FLOW". Emiratization is spoken "Emiratization" and transcribed "Emeratization". Rerun the check after any change to the script.
 
 ## Inputs (all in this folder)
-- `vo/script.json` voiceover text, per-line pauses and speed. Voice am_fenrir, Kokoro, `lang=en-us`. TTS-only respellings: "Mubeen Flow", "H R", "U A E", "W P S", "V A T", "P D F", "I T".
+- `vo/script.json` voiceover text, per-line pauses and speed. Voice am_fenrir, Kokoro, `lang=en-us`. TTS-only respellings: "Moo-been Flow", "H R", "U A E" (line v04 only), "W P S", "V.A.T.", "P D F files", "I T", "Emiratization".
 - `vo/vo.json` generated timings (lines and words, seconds). `kit/src/film/vo.json` is a copy the compositions import.
 - `capture/` Playwright capture of the built demo (Zarqan Demo Bank, 1440x900, deviceScaleFactor 2, HR, GM, employee, IT roles). Output goes to `kit/public/cap/` (ignored by git).
 - `kit/src/film/` the compositions (`Film.tsx` order and timing from vo.json, `scenes.tsx` per-scene layout and camera, `parts.tsx` the capture window, ribbon, sample tag).
@@ -15,12 +17,12 @@ Length: 203.7 s (3:24) at 30 fps = 6,111 frames, 1920x1080. Speech runs 0:10 to 
 cd media/launch-film-v3
 nice -n 15 python3 -I scripts/tts.py          # voice stem + vo.json (about 1 minute)
 nice -n 15 python3 -I scripts/audio.py        # original music bed + preview mix
-# captures, only if the app changed (serve a build on a free port, not 4173):
+# captures (capture.mjs for pages, capture-ledger.mjs for the sign-off walk), only if the app changed (serve a build on a free port, not 4173):
 #   pnpm --filter @payroll/web build && (cd apps/web && pnpm exec vite preview --port 4190 --strictPort)
 #   CAP_OUT=/tmp/claude-0/media/v3/cap node capture/capture.mjs 2 && cp /tmp/claude-0/media/v3/cap/*.png kit/public/cap/
 cd kit && npm ci
-flock /tmp/claude-0/media.lock nice -n 15 node scripts/stills.mjs   # 1280x720 stills + stills.json
-cd .. && python3 -I scripts/contact.py                              # stills/contact-sheet.png
+flock /tmp/claude-0/media.lock nice -n 15 node scripts/stills.mjs   # one 1280x720 still per shot + stills.json
+cd .. && python3 -I scripts/contact.py                              # stills/contact-sheet.png and zoom-check.png
 ```
 
 ## Final render (after owner approval)

@@ -89,8 +89,8 @@ export const SampleTag: React.FC<{ color?: string }> = ({ color = C.onStage2 }) 
 );
 
 export const MODULES = [
-  "People", "Documents", "Leave", "Attendance", "Payroll", "Explain", "Salary file", "Sign-off", "Ledger", "Expenses", "Hiring",
-  "Operations", "Reports", "Privacy", "UAE workforce", "Arabic",
+  "People", "Documents", "Leave", "Attendance", "Expenses", "Hiring", "Operations", "Payroll", "Explain", "Salary file", "Sign-off", "Ledger",
+  "Reports", "Privacy", "UAE workforce", "Arabic",
 ] as const;
 
 /** The film's one line: a hairline with a tick per module; the current one is lit in the accent. */

@@ -88,30 +88,5 @@ doc = {"voice": cfg["voice"], "fps": 30, "total": round(total, 3), "totalFrames"
 json.dump(doc, open(os.path.join(ROOT, "vo", "vo.json"), "w"), indent=1)
 os.makedirs(os.path.join(ROOT, "kit", "src", "film"), exist_ok=True)
 shutil.copy(os.path.join(ROOT, "vo", "vo.json"), os.path.join(ROOT, "kit", "src", "film", "vo.json"))
-# shot cuts per scene, keyed to sentence starts (order.json: shots, at = sentence index each shot starts on)
-order = json.load(open(os.path.join(ROOT, "kit", "src", "film", "order.json")))
-cuts = {}
-for o in order:
-    ls = [l for l in lines if l["scene"] == o["id"]]
-    if not ls:
-        continue
-    sent = []
-    for l in ls:
-        new = True
-        for w in l["words"]:
-            if new:
-                sent.append(w["s"])
-            new = w["w"][-1] in ".?"
-    s0 = ls[0]["start"] - 0.6
-    n = o.get("shots", 1)
-    at = o.get("at")
-    c = []
-    for k in range(1, n):
-        if at and at[k] < len(sent):
-            c.append(round(sent[at[k]] - 0.25, 3))
-        else:
-            c.append(round(s0 + (ls[-1]["end"] + 0.6 - s0) * k / n, 3))
-    cuts[o["id"]] = {"start": round(s0, 3), "cuts": c}
-json.dump(cuts, open(os.path.join(ROOT, "kit", "src", "film", "cuts.json"), "w"), indent=1)
 words = sum(len(l["text"].split()) for l in lines)
 print("total", round(total, 1), "s; spoken words", words, "; first/last line", lines[0]["start"], lines[-1]["end"], "; LUFS in", round(loud, 1))
