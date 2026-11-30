@@ -14,9 +14,14 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     /* The Arabic PDF fonts (src/pdf/engine/arabic/fontData.ts). */
-    alias: { "plex-files": fileURLToPath(new URL(
-      "./node_modules/@fontsource/ibm-plex-sans-arabic/files",
-      import.meta.url)) },
+    alias: [
+      { find: "plex-files", replacement: fileURLToPath(new URL(
+        "./node_modules/@fontsource/ibm-plex-sans-arabic/files",
+        import.meta.url)) },
+      /* zod without its eval probe, for the strict CSP (zodJitless.ts). */
+      { find: /^zod$/, replacement: fileURLToPath(new URL(
+        "./src/zodJitless.ts", import.meta.url)) },
+    ],
   },
   /* Names this build, so a story kept in a tab by an older build is
    * dropped, not read by new code (src/demo/persist.ts). */
