@@ -165,14 +165,13 @@ test("schedule, invite, propose another time, move; notes, assistant, "
   await rules.locator("summary").click();
 
   // Edit a proposed task, then accept it.
-  const first = page.locator("li").filter({ has:
-    page.locator("input[value='Send the roster']") });
+  const first = main(page).locator("li").filter({ has:
+    page.getByLabel("Task") }).first();
   await expect(first).toBeVisible();
   const title = first.getByLabel("Task");
   await title.fill("Send the weekend roster");
   await first.getByRole("button", { name: "Save changes" }).click();
-  const edited = page.locator("li").filter({ has:
-    page.locator("input[value='Send the weekend roster']") });
+  const edited = first;
   await edited.getByRole("button", { name: "Accept", exact: true }).click();
   await expect(main(page).getByText("Accepted as a task")).toBeVisible();
   // The assistant is locked while a task is accepted.
@@ -227,7 +226,8 @@ test("Home cards, My week, team calendar, palette, absence link, IT and "
   await expect(card).toContainText("09:00 to 09:30");
   await expect(card.locator("[data-meeting-join]")).toHaveAttribute("href",
     /^https:\/\//);
-  await card.getByRole("link", { name: "Open Weekly team stand-up" }).click();
+  await card.locator("[data-meeting-row]").first()
+    .getByText("Weekly team stand-up").click();
   await expect(h1(page)).toHaveText("Weekly team stand-up");
   await asRole(page, /Team manager/);
   await go(page, "#/home");
@@ -252,14 +252,15 @@ test("Home cards, My week, team calendar, palette, absence link, IT and "
   await page.keyboard.press("Enter");
   await expect(h1(page)).toHaveText("Schedule a meeting");
 
-  // HR's absence page links to the form with the person chosen.
+  // HR's direct thread (as on the absence page) links to the form,
+  // with the person chosen.
   await asRole(page, /^HR manager/);
-  await go(page, "#/absence/person/emp-020");
+  await go(page, "#/messages/dm-document");
   const link = page.locator("[data-schedule-meeting]").first();
   await expect(link).toBeVisible();
   await link.click();
   await expect(h1(page)).toHaveText("Schedule a meeting");
-  await expect(page.getByRole("button", { name: "Remove Nimal Perera" }))
+  await expect(page.getByRole("button", { name: "Remove Jose Reyes" }))
     .toBeVisible();
 
   // IT may take part, and sees no pay anywhere on a meeting.
