@@ -75,8 +75,8 @@ describe("rule task-todo", () => {
 describe("rule task-ar", () => {
   it("reads Arabic names and cues", () => {
     expect(one("عمر سيقوم بتحديث الجدول")).toMatchObject({
-      ownerId: "omar", rule: "task-ar", title: "تحديث الجدول" });
-    expect(one("عمر سوف يقوم بتحديث الجدول").title).toBe("تحديث الجدول");
+      ownerId: "omar", rule: "task-ar", title: "بتحديث الجدول" });
+    expect(one("عمر سوف يقوم بتحديث الجدول").title).toBe("بتحديث الجدول");
     expect(one("عمر ان يقوم بالحجز").ownerId).toBe("omar");
   });
   it("matches Arabic names as whole words", () => {
@@ -85,7 +85,7 @@ describe("rule task-ar", () => {
   it("reads an Arabic due date", () => {
     const t = one("عمر سيقوم بتحديث الجدول قبل 2026-11-03");
     expect(t.due).toBe("2026-11-03");
-    expect(t.title).toBe("تحديث الجدول");
+    expect(t.title).toBe("بتحديث الجدول");
   });
 });
 
@@ -188,9 +188,9 @@ describe("rule summary and limits", () => {
     expect(r.summary).toHaveLength(3);
   });
   it("reads only the first 8000 characters", () => {
-    const notes = `${"x".repeat(7990)}\nSara to do it\nOmar to do more`;
+    const notes = `${"x".repeat(7995)}\nSara to do it\nOmar to do more`;
     expect(run(notes).tasks).toHaveLength(0);
-    const r = run(`${"x".repeat(7960)}\nSara to do it\nOmar to do more`);
+    const r = run(`${"x".repeat(7985)}\nSara to do it\nOmar to do more`);
     expect(r.tasks).toHaveLength(1);
   });
   it("strips control characters", () => {

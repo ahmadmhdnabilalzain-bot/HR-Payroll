@@ -31,6 +31,7 @@ export const EN: Record<string, string> = {
   "form.f.link": "Meeting link (https)",
   "form.linkHint": "The address of the call in your company's own tool, " +
     "for example Teams, Zoom or Meet. Leave empty to add it later.",
+  "form.prefill": "Catch-up with {name}",
   "form.add": "Add {name}",
   "form.remove": "Remove {name}",
   "form.count": "{n} of {max} people chosen",
@@ -108,6 +109,7 @@ export const AR: Record<string, string> = {
   "form.f.link": "رابط الاجتماع (https)",
   "form.linkHint": "عنوان المكالمة في أداة شركتك الخاصة، مثل Teams أو " +
     "Zoom أو Meet. اتركه فارغاً لإضافته لاحقاً.",
+  "form.prefill": "لقاء متابعة مع {name}",
   "form.add": "أضف {name}",
   "form.remove": "أزل {name}",
   "form.count": "اخترت {n} من {max} أشخاص",
