@@ -1,0 +1,38 @@
+# Deploys the demo site on Render. Runs when a commit on the deploy branch
+# carries "[deploy-demo]" in its message, or by hand. Needs the repository
+# secret RENDER_API_KEY. It only ever touches an hr-payroll-* service.
+name: deploy-demo
+
+on:
+  push:
+    branches: [claude/affectionate-carson-0qoxdu]
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch the demo site is built from
+        required: false
+        default: claude/affectionate-carson-0qoxdu
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-demo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      contains(github.event.head_commit.message, '[deploy-demo]') ||
+      contains(github.event.head_commit.message, '[deploy-check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: deploy and check
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          DEPLOY_BRANCH: ${{ github.event.inputs.branch || github.ref_name }}
+          CHECK_ONLY: ${{ contains(github.event.head_commit.message, '[deploy-check]') && '1' || '' }}
+        run: bash scripts/deploy-render-demo.sh
