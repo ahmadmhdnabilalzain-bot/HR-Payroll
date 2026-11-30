@@ -1,0 +1,6 @@
+{ "pages": [
+  { "page": "pro-papers", "states": 2 },
+  { "page": "pro-link", "states": 4 },
+  { "page": "pro-case", "states": 6 },
+  { "page": "pro-payable", "states": 3 }
+] }

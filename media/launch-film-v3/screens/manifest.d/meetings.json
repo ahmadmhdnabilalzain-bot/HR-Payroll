@@ -1,0 +1,5 @@
+{ "pages": [
+  { "page": "meet-scheduler", "states": 3 },
+  { "page": "meet-minutes", "states": 2 },
+  { "page": "my-week", "states": 2 }
+] }

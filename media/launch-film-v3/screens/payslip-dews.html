@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8"><title>October payslip</title>
+<!--
+  Scene 06. "Gratuity, pension, DEWS: worked from the rules, and shown."
+  Emily Carter, Zarqan Demo Services Ltd, DIFC (USD), October. Structurally identical to payslip-pension.html.
+  Earnings 5,000.00 + 1,500.00 = 6,500.00. No deductions. DEWS, employer contribution 5.83% x 5,000.00 = 291.50
+  (service under 5 years; not deducted from pay). Net 6,500.00.
+  s1: payslip with the DEWS line; the explain area in the right column is reserved (empty).
+  s2: the explain block and source open beside the line.
+  s1 focus: 292,737,585,48 (DEWS, employer contribution USD 291.50)
+  s2 focus: line 292,737,585,48 + explain block 957,408,415,303
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Pay" data-tab="Payslip"></script>
+<style>
+  ._page_4xofn_6 { gap: var(--space-5); padding-block-start: var(--space-6); }
+  .sl-tags { display: inline-flex; gap: var(--space-2); margin-inline-start: var(--space-2); }
+  .sl-tags ._mark_1v1mk_212 { color: var(--color-text); font-weight: 400; letter-spacing: 0; }
+  ._layout_xyk45_2.sl-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .sl-layout ._slip_xyk45_11 { gap: var(--space-4); padding-block: var(--space-5); }
+  .sl-layout ._docHead_xyk45_39 { padding-block-end: var(--space-4); }
+  .sl-layout ._netBlock_xyk45_240 { margin-block-start: var(--space-1); }
+  .sl-focal { position: relative; }
+  .sl-aside { align-content: start; gap: var(--space-4); position: static; }
+  .sl-aside ._asideFacts_xyk45_100 { grid-template-columns: auto auto; column-gap: var(--space-7); }
+  .sl-why { inline-size: 100%; min-block-size: 324px; border-block-start: 1px solid var(--color-divider); padding-block-start: var(--space-4); display: grid; align-content: start; gap: var(--space-3); }
+  .sl-why-title { margin: 0; font-size: 15px; font-weight: 600; }
+  .sl-why-sub { margin: 0; color: var(--color-text-muted); font-size: 13px; font-weight: 500; }
+  .sl-why ._steps_1oy2e_302 { margin-block-start: var(--space-1); }
+  .sl-why ._step_1oy2e_138 { grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--space-3); }
+  .sl-why ._step_1oy2e_138:before { display: none; }
+  .sl-why ._stepText_1oy2e_348 { font-size: 15px; }
+  .sl-why ._stepText_1oy2e_348 small { display: block; color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .sl-why ._rules_1oy2e_463 { background: var(--color-surface); }
+  .sl-why ._ruleText_1oy2e_485 { font-size: 15px; }
+  .sl-why ._ruleMeta_1oy2e_489 { font-size: 13px; }
+  .sl-why ._mark_1v1mk_212 { color: var(--color-text); }
+  .sl-none { box-sizing: border-box; block-size: 48px; display: flex; align-items: center; padding-block: 0; }
+</style>
+<template id="page">
+<div class="_page_4xofn_6 _headed_4xofn_18">
+  <header class="_head_1vb3v_17" data-tabs="false">
+    <nav class="_crumbs_1vb3v_38" aria-label="Location"><ol>
+      <li><a href="#/pay">Pay</a><span aria-hidden="true" class="_sep_1vb3v_80">/</span></li>
+      <li><a href="#/pay/payslips">Payslips</a><span aria-hidden="true" class="_sep_1vb3v_80">/</span></li>
+      <li><span aria-current="page">Emily Carter</span></li>
+    </ol></nav>
+    <div class="_headRow_1vb3v_86">
+      <div class="_titleWrap_1vb3v_102">
+        <h1 class="_title_1vb3v_102">October 2026 payslip</h1>
+        <span class="sl-tags"><span class="_mark_1v1mk_212">Zarqan Demo Services Ltd, DIFC</span><span class="_mark_1v1mk_212">USD</span></span>
+      </div>
+    </div>
+  </header>
+  <div class="_layout_xyk45_2 sl-layout">
+    <article class="_slip_xyk45_11" aria-label="October 2026 payslip">
+      <header class="_docHead_xyk45_39">
+        <span class="_employer_xyk45_47">Zarqan Demo Services Ltd, DIFC</span>
+        <span class="_period_xyk45_53">1 October to 31 October</span>
+        <span class="_person_xyk45_59">Emily Carter</span>
+        <span class="_meta_xyk45_66">Systems engineer · <span class="tabular">ZS-0004</span> · Information technology</span>
+      </header>
+      <section aria-labelledby="slip-earn">
+        <h2 id="slip-earn" class="_groupTitle_xyk45_179">Earnings</h2>
+        <dl class="_lines_xyk45_186">
+          <div class="_line_xyk45_186"><dt>Basic salary</dt><dd><button type="button" class="_trigger_1oy2e_3 _plain_xyk45_218" data-worked="true"><i data-m="USD 5,000.00"></i></button></dd></div>
+          <div class="_line_xyk45_186"><dt>Housing allowance</dt><dd><button type="button" class="_trigger_1oy2e_3 _plain_xyk45_218" data-worked="true"><i data-m="USD 1,500.00"></i></button></dd></div>
+          <div class="_total_xyk45_194" data-strong="false"><dt>Gross pay</dt><dd><button type="button" class="_trigger_1oy2e_3 " data-worked="true"><i data-m="USD 6,500.00"></i></button></dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="slip-ded">
+        <h2 id="slip-ded" class="_groupTitle_xyk45_179">Deductions</h2>
+        <dl class="_lines_xyk45_186">
+          <div class="_none_xyk45_258 sl-none">No deductions this month.</div>
+          <div class="_total_xyk45_194" data-strong="false"><dt>Total deductions</dt><dd><button type="button" class="_trigger_1oy2e_3 " data-worked="true"><i data-m="USD 0.00"></i></button></dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="slip-emp">
+        <h2 id="slip-emp" class="_groupTitle_xyk45_179">Paid by the employer, not deducted</h2>
+        <dl class="_lines_xyk45_186">
+          <div class="_line_xyk45_186 sl-focal" data-focus="1,2"><dt>DEWS, employer contribution</dt><dd><button type="button" class="_trigger_1oy2e_3 " data-worked="true"><i data-m="USD 291.50"></i></button></dd></div>
+        </dl>
+      </section>
+      <dl class="_netBlock_xyk45_240">
+        <div class="_total_xyk45_194" data-strong="true"><dt>Net pay</dt><dd><button type="button" class="_trigger_1oy2e_3 " data-worked="true"><i data-m="USD 6,500.00" data-size="lg"></i></button></dd></div>
+      </dl>
+    </article>
+
+    <aside class="_aside_xyk45_89 sl-aside" aria-label="Payment">
+      <dl class="_asideFacts_xyk45_100">
+        <div><dt>Paid to</dt><dd><a class="_asideLink_xyk45_116" href="#/people"><span dir="ltr" class="tabular">•••• 0004</span></a></dd></div>
+        <div><dt>Paid on</dt><dd><a class="_asideLink_xyk45_116" href="#/pay-run/runs">30 Oct</a></dd></div>
+      </dl>
+      <span class="_pair_1l7xa_2">
+        <span class="_wrap_13syn_2" data-pdf=""><button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _btn_13syn_8" aria-busy="false">Download PDF</button></span>
+        <button type="button" aria-busy="false" class="_btn_31nh3_4 _secondary_31nh3_6 _tall_4xofn_206 ">Print</button>
+      </span>
+      <section class="sl-why" aria-label="How this is worked out">
+        <div data-from="2" data-focus="2" style="display:grid;gap:var(--space-3)">
+          <div>
+            <p class="sl-why-sub">How this is worked out</p>
+            <p class="sl-why-title">DEWS, employer contribution</p>
+          </div>
+          <ol class="_steps_1oy2e_302">
+            <li class="_step_1oy2e_138" data-limit="false" data-total="false" data-check="false">
+              <span class="_stepText_1oy2e_348">5.83% of basic wage <i data-m="USD 5,000.00" data-size="sm"></i></span>
+              <span class="_stepValue_1oy2e_349"><i data-m="USD 291.50"></i></span>
+            </li>
+            <li class="_step_1oy2e_138" data-limit="false" data-total="false" data-check="false">
+              <span class="_stepText_1oy2e_348">Service under 5 years<small>Paid by the employer, not deducted from pay</small></span>
+              <span class="_stepValue_1oy2e_349"><span class="_textValue_1oy2e_458">5.83%</span></span>
+            </li>
+          </ol>
+          <ul class="_rules_1oy2e_463">
+            <li class="_rule_1oy2e_463">
+              <p class="_ruleText_1oy2e_485">5.83% of basic wage under 5 years of service, 8.33% from 5 years.</p>
+              <p class="_ruleMeta_1oy2e_489"><span class="_mark_1v1mk_212">As we read it</span><span class="_cite_1oy2e_521">DIFC Employment Law No. 2 of 2019, as amended</span></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+</template>
+<script>
+/* Expands <i data-m="AED 1,234.56" data-size="hero|lg|md|sm"> into the product's own Money markup (copied from the refs). */
+(function () {
+  var S = { hero: "_hero_rif5u_32", lg: "_lg_rif5u_56", md: "_md_rif5u_67", sm: "_sm_rif5u_72" };
+  document.getElementById("page").content.querySelectorAll("i[data-m]").forEach(function (el) {
+    var v = el.dataset.m, p = v.split(" "), num = p[1], d = num.indexOf(".");
+    el.outerHTML = '<span class="_money_rif5u_3 ' + S[el.dataset.size || "md"] + '" dir="ltr"><span class="visually-hidden">' + v +
+      '</span><span hidden=""></span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">' + p[0] +
+      '</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">' + num.slice(0, d) +
+      '<span class="_frac_rif5u_27">' + num.slice(d) + "</span></span></span></span>";
+  });
+})();
+</script>

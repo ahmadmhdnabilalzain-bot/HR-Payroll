@@ -1,0 +1,118 @@
+<!doctype html><meta charset="utf-8"><title>Website and social insights</title>
+<!--
+  Reach (scene 08): website and social figures beside the headcount report. Channels are generic.
+  s1 focus: 260,289,368,446 (Website card); all three cards 260,289,1136,446
+-->
+<script src="shared/frame.js" data-role="gm" data-area="Reports" data-tab="Website and social insights"></script>
+<style>
+  /* page-only: three report cards (product chart panel), the small bar strip, department bars */
+  .ri-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); align-items: stretch; }
+  .ri-card { display: grid; align-content: start; gap: var(--space-4); }
+  .ri-cardHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .ri-cardTitle { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -.01em; }
+  .ri-src { color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .ri-fig { display: grid; gap: var(--space-1); }
+  .ri-fig ._hero_rif5u_32 { line-height: 60px; }
+  .ri-lab { color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .ri-list { margin: 0; padding: 0; list-style: none; display: grid; }
+  .ri-list li { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-block-start: 1px solid var(--color-divider); font-size: 15px; }
+  .ri-list li span:last-child { font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+  .ri-sub { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--color-text-muted); }
+  .ri-pair { display: flex; gap: var(--space-6); }
+  .ri-pair dd { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ri-pair dt { color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .ri-strip { display: flex; align-items: flex-end; gap: 6px; block-size: 48px; justify-content: space-between; border-block-end: 1px solid var(--color-hairline); }
+  .ri-strip i { flex: 1; max-inline-size: 16px; border-radius: 2px 2px 0 0; background: var(--color-grey-300); }
+  .ri-strip i:last-child { background: var(--color-text); }
+  .ri-weeks { display: flex; justify-content: space-between; color: var(--color-text-muted); font-size: 13px; line-height: 18px; margin-block-start: calc(var(--space-3) * -1); }
+  .ri-depts { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+  .ri-depts li { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: var(--space-3); font-size: 13px; line-height: 18px; }
+  .ri-dv { font-variant-numeric: tabular-nums; }
+  .ri-bar { grid-column: 1 / -1; margin-block-start: 4px; max-inline-size: none; block-size: 4px; }
+  .ri-bar ._fill_1vb3v_1421 { background: var(--color-text); }
+  .ri-card ._figure_1u0w7_22 { padding-block-end: 30px; }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs">
+<div class="_line_zx20y_59">
+<ul class="_tabs_zx20y_9">
+<li><a class="_tab_zx20y_9">Analysis builder</a></li>
+<li><a class="_tab_zx20y_9">Sign-off report</a></li>
+<li><a class="_tab_zx20y_9">All reports</a></li>
+<li><a class="_tab_zx20y_9">Scheduled reports</a></li>
+<li><a class="_tab_zx20y_9" aria-current="page">Website and social insights</a></li>
+<li><a class="_tab_zx20y_9">Audit trail</a></li>
+<li><a class="_tab_zx20y_9">Ask for reports</a></li>
+<li><a class="_tab_zx20y_9">Inspection pack</a></li>
+<li><a class="_tab_zx20y_9">Error-remedy record</a></li>
+<li><a class="_tab_zx20y_9">Anomaly checks</a></li>
+<li><a class="_tab_zx20y_9">Report templates</a></li>
+</ul>
+</div>
+</nav>
+<div class="_page_1vb3v_2">
+<header class="_head_1vb3v_17" data-tabs="true">
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102"><h1 class="_title_1vb3v_102">Website and social insights</h1></div>
+<div class="_actions_1vb3v_130"><span class="_reportActs_1vb3v_170"><button type="button" class="_btn_31nh3_4 _primary_31nh3_5">Download PDF</button><button type="button" class="_btn_31nh3_4 _quiet_31nh3_7">Copy link</button></span></div>
+</div>
+<p class="_lede_1vb3v_118">How people find the company, beside who works here. October so far.</p>
+</header>
+<div class="ri-cards" id="cards">
+<section class="_chart_1vb3v_1282 ri-card" aria-label="Website" id="web">
+<div class="ri-cardHead"><h2 class="ri-cardTitle">Website</h2><span class="ri-src">Connected</span></div>
+<div class="ri-fig">
+<span class="ri-lab">Visits this month</span>
+<span class="_money_rif5u_3 _hero_rif5u_32"><span class="_settled_rif5u_134">12,480</span></span>
+</div>
+<section class="_trend_1u0w7_1">
+<figure class="_figure_1u0w7_22">
+<svg class="_chart_1u0w7_28" viewBox="0 0 400 80" aria-hidden="true" focusable="false"><path class="_line_1u0w7_45" d="M10.0 61.6 L86.0 51.8 L162.0 46.2 L238.0 36.4 L314.0 26.6 L390.0 14.3"></path></svg>
+<ol class="_points_1u0w7_63" style="bottom: 30px;"><li data-paid="true" style="inset-inline-start: 2.50%; inset-block-start: 77.000%;"></li><li data-paid="true" style="inset-inline-start: 21.50%; inset-block-start: 64.750%;"></li><li data-paid="true" style="inset-inline-start: 40.50%; inset-block-start: 57.750%;"></li><li data-paid="true" style="inset-inline-start: 59.50%; inset-block-start: 45.500%;"></li><li data-paid="true" style="inset-inline-start: 78.50%; inset-block-start: 33.250%;"></li><li data-paid="true" style="inset-inline-start: 97.50%; inset-block-start: 17.850%;"></li></ol>
+<div class="_months_1u0w7_150" aria-hidden="true"><a tabindex="-1">May</a><a tabindex="-1">Jun</a><a tabindex="-1">Jul</a><a tabindex="-1">Aug</a><a tabindex="-1">Sep</a><a tabindex="-1">Oct</a></div>
+</figure>
+</section>
+<div>
+<p class="ri-sub">Top pages</p>
+<ul class="ri-list" style="margin-block-start: var(--space-2);">
+<li><span>Careers</span><span>4,210</span></li>
+<li><span>About</span><span>2,960</span></li>
+<li><span>Contact</span><span>1,385</span></li>
+</ul>
+</div>
+</section>
+<section class="_chart_1vb3v_1282 ri-card" aria-label="Social">
+<div class="ri-cardHead"><h2 class="ri-cardTitle">Social</h2><span class="ri-src">2 channels</span></div>
+<div class="ri-fig">
+<span class="ri-lab">Followers</span>
+<span class="_money_rif5u_3 _hero_rif5u_32"><span class="_settled_rif5u_134">8,214</span></span>
+</div>
+<dl class="ri-pair" style="margin: 0;">
+<div><dt>Posts this month</dt><dd>9</dd></div>
+<div><dt>New followers</dt><dd>312</dd></div>
+</dl>
+<div>
+<p class="ri-sub" style="margin-block-end: var(--space-2);">Reach, week by week</p>
+<div class="ri-strip" aria-hidden="true"><i style="block-size: 33%;"></i><i style="block-size: 55%;"></i><i style="block-size: 44%;"></i><i style="block-size: 66%;"></i><i style="block-size: 55%;"></i><i style="block-size: 77%;"></i><i style="block-size: 66%;"></i><i style="block-size: 88%;"></i><i style="block-size: 77%;"></i><i style="block-size: 100%;"></i><i style="block-size: 88%;"></i><i style="block-size: 100%;"></i></div>
+</div>
+<p class="ri-weeks"><span>Aug</span><span>Sep</span><span>Oct</span></p>
+<ul class="ri-list">
+<li><span>Channel A</span><span>5,102</span></li>
+<li><span>Channel B</span><span>3,112</span></li>
+</ul>
+</section>
+<section class="_chart_1vb3v_1282 ri-card" aria-label="Headcount">
+<div class="ri-cardHead"><h2 class="ri-cardTitle">Headcount</h2><span class="ri-src">From payroll</span></div>
+<div class="ri-fig">
+<span class="ri-lab">People</span>
+<span class="_money_rif5u_3 _hero_rif5u_32"><span class="_settled_rif5u_134">31</span></span>
+</div>
+<div>
+<p class="ri-sub" style="margin-block-end: var(--space-3);">By department</p>
+<ul class="ri-depts"><li><span class="ri-dn">Retail and branches</span><span class="ri-dv">9</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 100.0%;"></span></span></li><li><span class="ri-dn">Corporate banking</span><span class="ri-dv">6</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 66.7%;"></span></span></li><li><span class="ri-dn">Operations</span><span class="ri-dv">5</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 55.6%;"></span></span></li><li><span class="ri-dn">Information technology</span><span class="ri-dv">4</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 44.4%;"></span></span></li><li><span class="ri-dn">Finance</span><span class="ri-dv">3</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 33.3%;"></span></span></li><li><span class="ri-dn">HR</span><span class="ri-dv">2</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 22.2%;"></span></span></li><li><span class="ri-dn">Executive office</span><span class="ri-dv">2</span><span class="_bar_1vb3v_1411 ri-bar"><span class="_fill_1vb3v_1421" style="inline-size: 22.2%;"></span></span></li></ul>
+</div>
+</section>
+</div>
+<footer class="_foot_1vb3v_1440 " data-page-foot=""><span>Fictional demo data. Visits and followers as the connected channels report them.</span></footer>
+</div>
+</template>

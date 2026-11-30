@@ -1,0 +1,44 @@
+{
+  "pages": [
+    {
+      "page": "grow-learning",
+      "states": 2
+    },
+    {
+      "page": "grow-engagement",
+      "states": 1
+    },
+    {
+      "page": "grow-360",
+      "states": 1
+    },
+    {
+      "page": "chat-entities",
+      "states": 2
+    },
+    {
+      "page": "report-scheduled",
+      "states": 2
+    },
+    {
+      "page": "insights",
+      "states": 1
+    },
+    {
+      "page": "phone-springboard",
+      "states": 2,
+      "vp": [
+        390,
+        844
+      ]
+    },
+    {
+      "page": "phone-leave",
+      "states": 1,
+      "vp": [
+        390,
+        844
+      ]
+    }
+  ]
+}

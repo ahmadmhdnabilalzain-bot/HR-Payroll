@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>October pay run</title>
+<!--
+  Scene 05. "Payroll across entities and currencies."
+  s1: October pay run, Zarqan Demo Bank PJSC (AED), state "Needs attention", 29 ready / 2 need bank details.
+  s2: same, state "Ready for sign-off", 31 ready.
+  s1 focus: 260,176,520,260 (title, "Needs attention", entity and currency tags, AED 933,730.94, 29 ready / 2 need bank details); secondary: By entity table 260,479,880,245
+  s2 focus: 260,176,520,260 (state now "Ready for sign-off" at 477,190,111,20; "31 ready" at 260,411,520,20); secondary: By entity table 260,479,880,245
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Pay" data-tab="Pay run"></script>
+<style>
+  .pe-tags { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; margin-block-start: var(--space-2); }
+  .pe-tags ._mark_1v1mk_212 { color: var(--color-text); }
+  .pe-switch { display: inline-flex; align-items: center; gap: var(--space-1); margin-inline-start: var(--space-3); padding: 0; border: 0; background: none; color: var(--color-text-muted); font: inherit; font-size: var(--text-xs); }
+  .pe-switch svg { flex: none; }
+  .pe-ready-state { color: var(--color-text); }
+  ._page_ye9in_1 > ._head_1h1mb_2 { margin-block-end: 0; }
+  .pe-net { display: grid; gap: var(--space-1); margin-block-start: var(--space-2); }
+  .pe-net ._hero_rif5u_32 { font-size: 56px; }
+  .pe-ready { max-inline-size: 520px; margin-block-start: var(--space-4); }
+  .pe-entities { margin-block-start: var(--space-7); max-inline-size: 880px; }
+  .pe-entities ._changes_198qi_558 { --cols: minmax(0, 1fr) 120px 200px; }
+  .pe-entities ._row_198qi_252 { align-items: center; }
+  .pe-count { font-size: var(--text-md); font-variant-numeric: tabular-nums; text-align: end; }
+  .pe-entities ._rowNet_198qi_582 * { color: var(--color-text); }
+</style>
+<template id="page">
+<div class="_page_ye9in_1">
+  <header class="_head_1h1mb_2" data-focus="1,2">
+    <nav class="_crumbs_1h1mb_8" aria-label="Location"><ol>
+      <li><span data-static="">Pay</span><span class="_sep_1h1mb_49" aria-hidden="true">/</span></li>
+      <li><a href="#/pay-run">Pay run</a><span class="_sep_1h1mb_49" aria-hidden="true">/</span></li>
+    </ol></nav>
+    <div class="_row_1h1mb_59" data-static="">
+      <h1 class="_title_1h1mb_66">October pay run</h1>
+      <span class="_state_1h1mb_74" data-tone="warning" data-only="1">
+        <svg class="_mark_1h1mb_94" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"></circle></svg>Needs attention</span>
+      <span class="_state_1h1mb_74 pe-ready-state" data-tone="neutral" data-from="2">
+        <svg class="_mark_1h1mb_94" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"></circle></svg>Ready for sign-off</span>
+    </div>
+    <div class="pe-tags">
+      <span class="_mark_1v1mk_212">Zarqan Demo Bank PJSC</span>
+      <span class="_mark_1v1mk_212">AED</span>
+      <button type="button" class="pe-switch" aria-haspopup="menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7.5h12.5M16 4l3.5 3.5L16 11M17 16.5H4.5M8 13l-3.5 3.5L8 20"></path></svg>
+        Zarqan Demo Services Ltd, DIFC · USD</button>
+    </div>
+  </header>
+
+  <section class="pe-body">
+    <div class="pe-net">
+      <p class="_figure_j7wbk_54" style="margin:0">
+        <button type="button" aria-haspopup="dialog" class="_trigger_1oy2e_3 " data-worked="true"><i data-m="AED 933,730.94" data-size="hero"></i></button>
+      </p>
+      <p class="_line_j7wbk_177">
+        <a class="_link_wvj2o_6" href="#/pay-run/pay">Net pay to 31 people</a>
+        <span class="_dot_j7wbk_186" aria-hidden="true"></span>
+        <a class="_link_wvj2o_6" href="#/pay-run/pay">pays on 30 Oct</a>
+      </p>
+    </div>
+
+    <div class="_ready_j7wbk_58 pe-ready">
+      <div class="_bar_j7wbk_13" aria-hidden="true" data-only="1">
+        <span class="_barHeld_j7wbk_19" style="--h: 0.06451612903225806; transform: scaleX(var(--h))"></span>
+        <span class="_barReady_j7wbk_93" style="--k: 0.9354838709677419; transform: scaleX(var(--k))"></span>
+      </div>
+      <div class="_bar_j7wbk_13" aria-hidden="true" data-from="2">
+        <span class="_barReady_j7wbk_93" style="--k: 1; transform: scaleX(1)"></span>
+      </div>
+      <a class="_readyLine_j7wbk_124 _link_wvj2o_6" href="#/pay-run/fix" data-only="1">
+        <span class="_readyCount_j7wbk_132">29 ready</span>
+        <span class="_heldCount_j7wbk_136"><span class="_heldDot_j7wbk_142" aria-hidden="true"></span>2 need bank details</span>
+      </a>
+      <a class="_readyLine_j7wbk_124 _link_wvj2o_6" href="#/pay-run/approve" data-from="2">
+        <span class="_readyCount_j7wbk_132">31 ready</span>
+      </a>
+    </div>
+
+    <section class="pe-entities" data-focus-b="1,2" aria-labelledby="ent-title">
+      <h3 id="ent-title" class="_blockTitle_198qi_96">By entity</h3>
+      <p class="_blockSub_198qi_111">Each entity is paid in its own currency, from its own run.</p>
+      <ul class="_group_198qi_97 _changes_198qi_558">
+        <li class="_changesHead_198qi_567" aria-hidden="true"><span>Entity</span><span class="_end_198qi_577">People</span><span class="_end_198qi_577">October net</span></li>
+        <li class="_row_198qi_252 _faceRow_198qi_562">
+          <span class="_rowMain_198qi_312"><span class="_name_198qi_282">Zarqan Demo Bank PJSC</span><span class="_reason_198qi_283">Mainland · AED</span></span>
+          <span class="pe-count">31</span>
+          <span class="_rowNet_198qi_582"><i data-m="AED 933,730.94" data-size="md"></i></span>
+        </li>
+        <li class="_row_198qi_252 _faceRow_198qi_562">
+          <span class="_rowMain_198qi_312"><span class="_name_198qi_282">Zarqan Demo Services Ltd, DIFC</span><span class="_reason_198qi_283">DIFC · USD</span></span>
+          <span class="pe-count">6</span>
+          <span class="_rowNet_198qi_582"><i data-m="USD 41,280.00" data-size="md"></i></span>
+        </li>
+      </ul>
+    </section>
+  </section>
+</div>
+</template>
+<script>
+/* Expands <i data-m="AED 1,234.56" data-size="hero|lg|md|sm"> into the product's own Money markup (copied from the refs). */
+(function () {
+  var S = { hero: "_hero_rif5u_32", lg: "_lg_rif5u_56", md: "_md_rif5u_67", sm: "_sm_rif5u_72" };
+  document.getElementById("page").content.querySelectorAll("i[data-m]").forEach(function (el) {
+    var v = el.dataset.m, p = v.split(" "), num = p[1], d = num.indexOf(".");
+    el.outerHTML = '<span class="_money_rif5u_3 ' + S[el.dataset.size || "md"] + '" dir="ltr"><span class="visually-hidden">' + v +
+      '</span><span hidden=""></span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">' + p[0] +
+      '</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">' + num.slice(0, d) +
+      '<span class="_frac_rif5u_27">' + num.slice(d) + "</span></span></span></span>";
+  });
+})();
+</script>

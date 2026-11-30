@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>Time off</title>
+<!--
+  Reach (scene 08): "And the app goes with you." The employee app at phone width, opened on the leave balance.
+  Mounted in the REAL employee shell at 390 px (the product's own phone top bar and bottom tab bar), not bare.
+  s1 focus: 16,194,358,266 (Annual leave card, 390x844 page)
+-->
+<script src="shared/frame.js" data-role="employee" data-area="Operations" data-tab="Time off"></script>
+<style>
+  /* page-only: the balance bar and the taken line */
+  .pl-bal { display: grid; gap: var(--space-2); }
+  .pl-big ._hero_rif5u_32 { line-height: 60px; gap: var(--space-2); }
+  .pl-unit { font-size: 22px; line-height: 28px; letter-spacing: -.01em; font-weight: 400; color: var(--color-text); }
+  .pl-track { block-size: 6px; border-radius: var(--radius-pill); background: var(--color-surface-2); overflow: hidden; margin-block-start: var(--space-2); }
+  .pl-track > i { display: block; block-size: 100%; background: var(--color-text); }
+  .pl-note { color: var(--color-text-muted); font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+  .pl-act { margin-block-start: var(--space-3); }
+  .pl-act ._btn_31nh3_4 { inline-size: 100%; }
+</style>
+<template id="page">
+<div class="_page_4xofn_6 _headed_4xofn_18">
+<header class="_head_1vb3v_17" data-tabs="true">
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102"><h1 class="_title_1vb3v_102">Time off</h1></div>
+</div>
+<p class="_lede_1vb3v_118">Your balance and requests, Jose.</p>
+</header>
+<section class="_section_4xofn_91" aria-labelledby="bal-title">
+<div class="_card_4xofn_110 pl-bal" id="focus">
+<h3 class="_balanceName_t57i4_18">Annual leave</h3>
+<p class="pl-big"><span class="_money_rif5u_3 _hero_rif5u_32"><span class="_settled_rif5u_134">22</span><span class="pl-unit">days left</span></span></p>
+<div class="pl-track" role="img" aria-label="8 of 30 days taken"><i style="inline-size: 73.3%;"></i></div>
+<p class="pl-note">8 taken · 30 a year</p>
+<div class="pl-act"><button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _large_31nh3_4">Ask for leave</button></div>
+</div>
+</section>
+<section class="_section_4xofn_91" aria-labelledby="req-title">
+<header class="_sectionHead_4xofn_99"><h2 id="req-title" class="_sectionTitle_4xofn_119">Your requests</h2></header>
+<ul class="_requests_t57i4_43">
+<li class="_request_t57i4_43 _row_40cal_5" data-state="booked">
+<div class="_reqMain_t57i4_127">
+<span class="_reqWhat_t57i4_158"><span>Annual leave</span><span class="_reqDates_t57i4_164">Thu 29 Oct</span><span class="_reqDays_t57i4_168 tabular">1 day</span></span>
+<span class="_reqReason_t57i4_172">Family visit</span>
+</div>
+<div class="_reqEnd_t57i4_177"><span class="_status_4xofn_136 _reqStatus_t57i4_101" data-tone="ok">Booked</span></div>
+</li>
+</ul>
+</section>
+</div>
+</template>
+<script>
+  // page-only: light the Operations tab in the real phone tab bar (time off lives under Operations)
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('nav[data-vt="phone"] a').forEach(function (a) {
+      a.removeAttribute("aria-current");
+      if (a.textContent.trim() === "Operations") a.setAttribute("aria-current", "page");
+    });
+  });
+</script>

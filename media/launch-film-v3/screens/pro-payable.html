@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8"><title>Payables, PRO-0001</title>
+<!--
+  PRO scene 04, page 4: Finance payables with the PRO case as one payable, then the bank line joined to it.
+  Markup from ref/bills.html and ref/statement.html (payables pages, _y4s5i_), finance group tabs as in finance-recon.html.
+  s1 focus: 260,394,800,94    (PRO-0001 payable row, "Ready to pay", AED 4,250.00)
+  s2 focus: 260,394,800,94    (same row, green "Paid · Bank transfer" at 910,411,134,26)
+  s3 focus: 260,683,800,109   (Bank reconciliation: bank line joined to payable PRO-0001, green "Matched" at 968,726,75,23)
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Finance" data-tab="Payables"></script>
+<style>
+  .mf-hide { visibility: hidden; }
+  .py-ref { display: flex; align-items: center; gap: var(--space-3); }
+  .py-ref ._chip_1q7sb_76 { flex: none; }
+  .py-row { padding: var(--space-4); align-items: center; }
+  .py-row ._rowMain_y4s5i_112 { gap: 2px; }
+  .py-row .py-what { font-size: var(--text-md); font-weight: 500; }
+  .py-row ._rowSide_y4s5i_118 { gap: var(--space-2); }
+  .py-row ._money_rif5u_3 { font-size: var(--text-lg); }
+  .py-row ._status_1vb3v_613 { font-size: var(--text-sm); font-weight: 500; }
+  .py-row ._rowSide_y4s5i_118 > :first-child { box-sizing: border-box; block-size: 26px; display: inline-flex; align-items: center; }
+  .py-focus { border-color: var(--color-divider-strong); }
+  .py-join { display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); padding: var(--space-4); }
+  .py-side { display: grid; gap: 2px; min-inline-size: 0; }
+  .py-side .py-k { color: var(--color-text-muted); font-size: var(--text-xs); }
+  .py-side .py-v { font-size: var(--text-md); font-weight: 500; min-block-size: 32px; display: flex; align-items: center; }
+  .py-side .py-s { color: var(--color-text-muted); font-size: var(--text-sm); display: flex; gap: var(--space-2); align-items: baseline; }
+  .py-link { position: relative; block-size: 8px; }
+  .py-link::before { content: ""; position: absolute; inset-inline: 4px; top: 3.5px; border-top: 1px solid var(--color-text); }
+  .py-link span { position: absolute; top: 0; inline-size: 8px; block-size: 8px; border-radius: var(--radius-pill); background: var(--color-text); }
+  .py-link span:first-child { inset-inline-start: 0; } .py-link span:last-child { inset-inline-end: 0; }
+  .py-narrow { max-inline-size: 800px; }
+  .py-v.py-ref { gap: var(--space-2); }
+  .py-match { font-size: var(--text-md); font-weight: 500; }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs"><div class="_line_zx20y_59"><ul class="_tabs_zx20y_9"><li><a class="_tab_zx20y_9" href="#/finance">Finance desk</a></li><li><a class="_tab_zx20y_9" href="#/finance">Bank reconciliation</a></li><li><a class="_tab_zx20y_9" href="#/finance">Expense claims</a></li><li><a class="_tab_zx20y_9" href="#/finance">Sales invoice</a></li><li><a class="_tab_zx20y_9" href="#/finance">VAT return pack</a></li><li><a class="_tab_zx20y_9" href="#/finance" aria-current="page">Supplier bills</a></li><li><a class="_tab_zx20y_9" href="#/finance">Journals</a></li><li><a class="_tab_zx20y_9" href="#/finance">Trial balance</a></li><li><a class="_tab_zx20y_9" href="#/finance">Chart of accounts</a></li></ul></div></nav>
+<div class="_wrap_y4s5i_2">
+  <h1 class="_h1_y4s5i_14">Payables</h1>
+  <nav aria-label="Supplier payables">
+    <ul class="_tabs_y4s5i_50">
+      <li><a href="#/payables" aria-current="page">Overview</a></li>
+      <li><a href="#/payables/suppliers">Suppliers</a></li>
+      <li><a href="#/payables/bills">Bills</a></li>
+      <li><a href="#/payables/payments">Payments</a></li>
+      <li><a href="#/payables/statement">Statement check</a></li>
+    </ul>
+  </nav>
+  <p class="_muted_y4s5i_25 py-narrow">Bills and accepted PRO quotations, in the state they are in. Nothing is paid until it is accepted.</p>
+
+  <h2 class="_h2_y4s5i_20">This week</h2>
+  <ul class="_rows_y4s5i_96 py-narrow">
+    <li class="_row_y4s5i_96 py-row py-focus" data-focus="payable">
+      <div class="_rowMain_y4s5i_112">
+        <span class="py-ref"><span class="_chip_1q7sb_76" data-focus="ref">PRO-0001</span><span class="py-what">Residence visa renewal · Hamdan Saeed, PRO</span></span>
+        <span class="_muted_y4s5i_25">HR accepted the quotation, Finance the payment as quoted, 27 Oct</span>
+      </div>
+      <div class="_rowSide_y4s5i_118">
+        <span class="_status_y4s5i_131" data-state="waiting" data-until="2" data-focus="state">Ready to pay</span>
+        <span class="_status_1vb3v_613" data-tone="ok" data-from="2" data-focus="state"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Paid · Bank transfer</span>
+        <span class="_money_rif5u_3 _md_rif5u_67" dir="ltr" data-focus="amount"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span>
+      </div>
+    </li>
+    <li class="_row_y4s5i_96 py-row">
+      <div class="_rowMain_y4s5i_112">
+        <span class="py-ref"><a href="#"><strong>B-0042</strong></a><span class="py-what">Supplier B (sample)</span></span>
+        <span class="_muted_y4s5i_25">Issued 14 Oct, due 13 Nov</span>
+      </div>
+      <div class="_rowSide_y4s5i_118">
+        <span class="_status_y4s5i_131" data-state="booked">Booked</span>
+        <span class="_money_rif5u_3 _md_rif5u_67" dir="ltr"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">3,360<span class="_frac_rif5u_27">.00</span></span></span></span>
+      </div>
+    </li>
+  </ul>
+
+  <section class="py-recon" data-class-until="3:mf-hide" aria-labelledby="recon-title">
+    <h2 class="_h2_y4s5i_20" id="recon-title">Bank reconciliation</h2>
+    <p class="_muted_y4s5i_25" style="margin-block: var(--space-2) var(--space-3)">A bank line matches when its amount is the payable total and its text carries the payee. A line is used once.</p>
+    <ul class="_rows_y4s5i_96 py-narrow">
+      <li class="_row_y4s5i_96 py-join" data-focus="recon">
+        <div class="py-side"><span class="py-k">Bank line, 27 Oct</span><span class="py-v">Transfer · Hamdan Saeed</span>
+          <span class="py-s"><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span></span></div>
+        <span class="py-link" aria-hidden="true"><span></span><span></span></span>
+        <div class="py-side"><span class="py-k">Payable</span><span class="py-v py-ref"><span class="_chip_1q7sb_76">PRO-0001</span>Residence visa renewal</span>
+          <span class="py-s"><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span></span></div>
+        <span class="_status_1vb3v_613 py-match" data-tone="ok" data-focus="matched"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Matched</span>
+      </li>
+    </ul>
+  </section>
+</div>
+</template>

@@ -1,0 +1,113 @@
+<!doctype html><meta charset="utf-8"><title>October roster review</title>
+<!--
+  Scene 03, shot 2: the meeting record after it ended. The minutes, then three actions with owners and due days.
+  s1 focus: 260,290,741,547   the minutes card and the three actions, "Make into tasks" ready (actions alone: 260,556,741,281)
+  s2 focus: 260,556,741,281   the three actions each show "Task created"; "3 tasks created in My week"
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Operations" data-tab="Meetings"></script>
+<style>
+  /* page-only helpers, product tokens only */
+  .mm-sec { display: grid; gap: var(--space-3); }
+  .mm-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: 44px; padding-inline: var(--space-4); }
+  .mm-head h2 { font-size: var(--text-lg); font-weight: 600; margin: 0; }
+  .mm-by { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .mm-quiet { color: var(--color-text-muted); font-size: var(--text-md); }
+  .mm-card { border-radius: var(--radius-panel); background: var(--color-surface); padding: var(--space-3) var(--space-4);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 4%, transparent), 0 8px 24px color-mix(in srgb, var(--color-shadow) 6%, transparent); }
+  .mm-notes { margin: 0; padding: 0; list-style: none; display: grid; }
+  .mm-notes li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-2); font-size: var(--text-md); line-height: 22px; }
+  .mm-notes li::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--color-text-muted); margin-block-start: 8px; }
+  .mm-act { display: grid; grid-template-columns: 36px minmax(0, 1fr) 140px; align-items: center; gap: var(--space-3); min-block-size: 76px; padding: var(--space-3) var(--space-4); }
+  .mm-act + .mm-act { position: relative; }
+  .mm-act + .mm-act::before { content: ""; position: absolute; top: 0; inset-inline: var(--space-4) 0; block-size: 1px; background: var(--color-divider); }
+  .mm-what { display: grid; gap: 2px; min-inline-size: 0; }
+  .mm-what b { font-size: var(--text-lg); font-weight: 500; line-height: 24px; }
+  .mm-what span { color: var(--color-text-muted); font-size: var(--text-md); }
+  .mm-what span strong { color: var(--color-text); font-weight: 500; }
+  .mm-end { justify-self: end; }
+  .mm-acts { padding: 0; }
+  .mm-people { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); inline-size: 100%; }
+  .mm-people li { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-md); }
+  .mm-people small { color: var(--color-text-muted); font-size: var(--text-sm); margin-inline-start: auto; }
+  .mm-side p { margin: 0; }
+</style>
+<template id="page">
+<div class="_page_1vb3v_2">
+<header class="_head_1vb3v_17" data-tabs="false">
+<nav class="_crumbs_1vb3v_38" aria-label="Location">
+<ol>
+<li><a href="#/meetings">Meetings</a><span aria-hidden="true" class="_sep_1vb3v_80">/</span></li>
+<li><span aria-current="page">October roster review</span></li>
+</ol>
+</nav>
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102">
+<h1 class="_title_1vb3v_102">October roster review</h1>
+</div>
+</div>
+<p class="_lede_1vb3v_118">Thu 29 Oct, 10:30 to 11:00 · ended · 4 people</p>
+</header>
+
+<div class="_grid_pydo0_91">
+<div class="_main_pydo0_98">
+  <section class="mm-sec" aria-labelledby="min-t">
+    <header class="mm-head">
+      <h2 id="min-t">Minutes</h2>
+      <span class="mm-by">Written by the AI meeting assistant</span>
+    </header>
+    <div class="mm-card">
+      <ul class="mm-notes">
+        <li>The November roster is ready; Arjun publishes it once the cover is settled.</li>
+        <li>Two night shifts at the Al Ain branch have nobody on cover yet.</li>
+        <li>October overtime ran higher than usual on the night shifts.</li>
+        <li>Finance needs the overtime totals before the November pay run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mm-sec" aria-labelledby="act-t">
+    <header class="mm-head">
+      <h2 id="act-t">Actions</h2>
+      <button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _tall_4xofn_206" data-until="2">Make into tasks</button>
+      <span class="mm-quiet" data-from="2">3 tasks created in My week</span>
+    </header>
+    <div class="mm-card mm-acts">
+      <div class="mm-act">
+        <span class="_avatar_jghk8_1 " data-tone="3" data-palette="neutral" aria-hidden="true">AM</span>
+        <span class="mm-what"><b>Publish the November roster</b><span><strong>Arjun Menon</strong> · due Thu 29 Oct</span></span>
+        <span class="mm-end"><span class="_status_1vb3v_613" data-tone="ok" data-from="2"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Task created</span></span>
+      </div>
+      <div class="mm-act">
+        <span class="_avatar_jghk8_1 " data-tone="4" data-palette="neutral" aria-hidden="true">GW</span>
+        <span class="mm-what"><b>Confirm cover for the two night shifts</b><span><strong>Grace Wanjiru</strong> · due Fri 30 Oct</span></span>
+        <span class="mm-end"><span class="_status_1vb3v_613" data-tone="ok" data-from="2"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Task created</span></span>
+      </div>
+      <div class="mm-act">
+        <span class="_avatar_jghk8_1 " data-tone="5" data-palette="neutral" aria-hidden="true">KS</span>
+        <span class="mm-what"><b>Send overtime totals to Finance</b><span><strong>Karim Saade</strong> · due Mon 2 Nov</span></span>
+        <span class="mm-end"><span class="_status_1vb3v_613" data-tone="ok" data-from="2"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Task created</span></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="_side_pydo0_99 mm-side">
+  <section class="_next_pydo0_351" aria-labelledby="who-t">
+    <h2 id="who-t" class="_nextLabel_pydo0_366">Attendees</h2>
+    <ul class="mm-people">
+      <li><span class="_avatar_jghk8_1 " data-size="sm" data-tone="1" data-palette="neutral" aria-hidden="true">FK</span>Fatima Al Ketbi<small>Organiser</small></li>
+      <li><span class="_avatar_jghk8_1 " data-size="sm" data-tone="3" data-palette="neutral" aria-hidden="true">AM</span>Arjun Menon</li>
+      <li><span class="_avatar_jghk8_1 " data-size="sm" data-tone="4" data-palette="neutral" aria-hidden="true">GW</span>Grace Wanjiru</li>
+      <li><span class="_avatar_jghk8_1 " data-size="sm" data-tone="5" data-palette="neutral" aria-hidden="true">KS</span>Karim Saade</li>
+    </ul>
+  </section>
+  <section class="_next_pydo0_351" aria-labelledby="ag-t">
+    <h2 id="ag-t" class="_nextLabel_pydo0_366">Agenda</h2>
+    <p class="_nextText_pydo0_378">1 The November roster</p>
+    <p class="_nextText_pydo0_378">2 Cover for the night shifts</p>
+    <p class="_nextText_pydo0_378">3 Overtime totals for Finance</p>
+  </section>
+</div>
+</div>
+</div>
+</template>

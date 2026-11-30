@@ -1,0 +1,192 @@
+<!doctype html><meta charset="utf-8"><title>PRO-0001, case record</title>
+<!--
+  PRO scene 04, page 3: HR's case record for PRO-0001.
+  Markup: record head from ref/person.html and ref/pro-cases.html (_1vb3v_), body grid, blocks, rows and the
+  signed chain from ref/payrun-approve.html (_c1rrd_, _198qi_), sign-off stamps from the product's SignStamp
+  component (apps/web/src/ui/SignStamp.tsx, classes _1fof6_ in app.css).
+  s1 focus: 260,293,728,323   (quotation AED 4,250.00, empty stamp outlines, "Accept quotation" / "Send back" at 260,572,728,44)
+  s2 focus: 260,470,728,86    (stamps: HR accepted, Fatima Al Ketbi, 27 Oct; Finance outline still empty)
+  s3 focus: 260,470,728,146   (both stamps + "Ready to pay"; status word at 667,205,104,23)
+  s4 focus: 260,632,728,69    (Paid by bank transfer, green "Matched in the bank reconciliation")
+  s5 focus: 260,701,728,69    (Invoice.pdf, green "Invoice matches the quotation and the payment")
+  s6 focus: 260,200,553,32 + 1036,293,360,449   (title, PRO-0001, "Closed"; complete history) and 260,583,418,23 (new expiry line)
+-->
+<script src="shared/frame.js" data-role="hr" data-area="People" data-tab="PRO-0001"></script>
+<style>
+  .mf-hide { visibility: hidden; }
+  .pc-ref { margin-inline-start: 0; }
+  .pc-status { font-size: var(--text-md); font-weight: 500; }
+  .pc-lede { margin-block-start: var(--space-1); }
+  .pc-grid { margin-block-start: var(--space-2); }
+  .pc-q ._blockHead_c1rrd_28 ._muted_c1rrd_41 { font-size: var(--text-sm); }
+  .pc-q ._figure_c1rrd_54 { margin-block-start: var(--space-4); }
+  .pc-q ._figure_c1rrd_54 { margin-block-end: var(--space-2); }
+  .pc-promise { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin: 0 0 var(--space-5); font-size: var(--text-md); }
+  .pc-promise ._chip_1q7sb_76 { gap: var(--space-2); }
+  .pc-stamps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+  .pc-stamps ._stamp_1fof6_2 { display: grid; align-items: start;  box-sizing: border-box; }
+  .pc-stamps ._seal_1fof6_55 { margin-block-start: 2px; }
+  /* reserved, not signed yet: the stamp's own outline, dashed and muted (the product's declined frame), nothing inside */
+  .pc-empty { background: transparent; }
+  .pc-empty ._frame_1fof6_16 { border-style: dashed; border-color: var(--color-divider-strong); }
+  .pc-empty ._seal_1fof6_55 { background: transparent; box-shadow: inset 0 0 0 1.5px var(--color-divider-strong); border-radius: var(--radius-pill); }
+  .pc-empty ._seal_1fof6_55 svg { visibility: hidden; }
+  .pc-empty ._text_1fof6_65 > :not(._label_1fof6_71) { visibility: hidden; }
+  .pc-acts { display: flex; align-items: center; gap: var(--space-3); min-block-size: 44px; margin-block-start: var(--space-4); }
+  .pc-acts ._status_1vb3v_613 { font-size: var(--text-md); }
+  .pc-rows { margin-block-start: var(--space-4); }
+  .pc-rows ._row_c1rrd_95 > div { display: grid; gap: 2px; }
+  .pc-rows ._note_c1rrd_42 { font-size: var(--text-sm); }
+  .pc-rows ._status_1vb3v_613 { font-size: var(--text-sm); font-weight: 500; }
+  /* history: the product's chain, one dated line per step */
+  .pc-hist ._chainItem_198qi_725 { padding-block-end: var(--space-4); gap: var(--space-3); }
+  .pc-hist ._chainItem_198qi_725:not(:last-child)::after { top: 30px; }
+  .pc-hist ._chainText_198qi_765 { padding-block-start: 3px; }
+  .pc-step { margin: 0; font-size: var(--text-md); font-weight: 600; }
+  .pc-hist [data-state="later"] ._chainNode_198qi_742 { border-color: var(--color-divider-strong); }
+  .pc-hist [data-state="later"] .pc-step { color: var(--color-text-muted); font-weight: 500; }
+</style>
+<template id="page">
+<div class="_page_1vb3v_2">
+  <header class="_head_1vb3v_17" data-tabs="false">
+    <nav class="_crumbs_1vb3v_38" aria-label="Location"><ol>
+      <li><a href="#/people">People</a><span aria-hidden="true" class="_sep_1vb3v_80">/</span></li>
+      <li><a href="#/people/papers/pro">PRO cases</a><span aria-hidden="true" class="_sep_1vb3v_80">/</span></li>
+      <li><span aria-current="page">PRO-0001</span></li>
+    </ol></nav>
+    <div class="_headRow_1vb3v_86">
+      <div class="_titleWrap_1vb3v_102">
+        <h1 class="_title_1vb3v_102">Residence visa renewal</h1>
+        <span class="_chip_1q7sb_76 pc-ref" data-focus="ref">PRO-0001</span>
+        <span class="_status_1vb3v_613 pc-status" data-tone="warn" data-only="1" data-focus="status"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Quotation received</span>
+        <span class="_status_1vb3v_613 pc-status" data-tone="warn" data-only="2" data-focus="status"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Waiting for Finance</span>
+        <span class="_status_1vb3v_613 pc-status" data-tone="done" data-only="3" data-focus="status"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Ready to pay</span>
+        <span class="_status_1vb3v_613 pc-status" data-tone="ok" data-only="4" data-focus="status"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Paid</span>
+        <span class="_status_1vb3v_613 pc-status" data-tone="ok" data-only="5" data-focus="status"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Invoiced</span>
+        <span class="_status_1vb3v_613 pc-status" data-tone="done" data-only="6" data-focus="status"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Closed</span>
+      </div>
+      <div class="_actions_1vb3v_130">
+        <a href="#" class="_btn_31nh3_4 _secondary_31nh3_6">Comments 2</a>
+        <div class="_menuWrap_1vb3v_177"><button type="button" class="_moreBtn_1vb3v_181" aria-label="More actions"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></div>
+      </div>
+    </div>
+    <p class="_lede_1vb3v_118 pc-lede">Rafiq Hossain · Residence visa ends 8 Nov · Hamdan Saeed, PRO</p>
+  </header>
+
+  <div class="_grid_c1rrd_3 pc-grid">
+    <div class="_main_c1rrd_17">
+      <section class="_block_c1rrd_23 pc-q" aria-labelledby="q-title">
+        <div class="_blockHead_c1rrd_28">
+          <h2 id="q-title" class="_blockTitle_c1rrd_35">Quotation</h2>
+          <span class="_muted_c1rrd_41">From Hamdan Saeed, PRO · 27 Oct</span>
+        </div>
+        <div data-focus="quote">
+          <p class="_figure_c1rrd_54">
+            <span class="_money_rif5u_3 _hero_rif5u_32" dir="ltr"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span>
+          </p>
+          <p class="pc-promise"><span>Promised in 5 working days</span>
+            <span class="_chip_1q7sb_76"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5"></path></svg>Quotation.pdf (212 kB)</span></p>
+        </div>
+
+        <div class="pc-stamps" data-focus="stamps">
+          <div class="_stamp_1fof6_2" data-seal="true" data-class-until="2:pc-empty" data-focus="stamp-hr">
+            <span class="_frame_1fof6_16" aria-hidden="true"></span>
+            <span class="_seal_1fof6_55" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <span class="_text_1fof6_65">
+              <span class="_label_1fof6_71" data-until="2">HR accepts the quotation</span>
+              <span class="_label_1fof6_71" data-from="2">HR accepted</span>
+              <span class="_name_1fof6_35">Fatima Al Ketbi</span>
+              <span class="_meta_1fof6_84">HR manager · 27 Oct</span>
+            </span>
+          </div>
+          <div class="_stamp_1fof6_2" data-seal="true" data-class-until="3:pc-empty" data-focus="stamp-fin">
+            <span class="_frame_1fof6_16" aria-hidden="true"></span>
+            <span class="_seal_1fof6_55" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+            <span class="_text_1fof6_65">
+              <span class="_label_1fof6_71" data-until="3">Finance accepts the payment</span>
+              <span class="_label_1fof6_71" data-from="3">Finance accepted the payment as quoted</span>
+              <span class="_name_1fof6_35">Karim Saade</span>
+              <span class="_meta_1fof6_84">Finance officer · 27 Oct</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="pc-acts" data-focus="acts">
+          <button type="button" class="_btn_31nh3_4 _primary_31nh3_5" data-only="1">Accept quotation</button>
+          <button type="button" class="_btn_31nh3_4 _secondary_31nh3_6" data-only="1">Send back</button>
+          <span class="_status_1vb3v_613" data-tone="warn" data-only="2"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Sent to Finance to accept the payment as quoted</span>
+          <span class="_status_1vb3v_613" data-tone="done" data-only="3"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Ready to pay. In Finance payables under PRO-0001.</span>
+          <span class="_status_1vb3v_613" data-tone="done" data-only="4,5"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Paid from Finance payables under PRO-0001</span>
+          <span class="_status_1vb3v_613" data-tone="ok" data-only="6" data-focus="newexpiry"><span class="_dot_1vb3v_631" aria-hidden="true"></span>New expiry recorded on Rafiq Hossain's papers: 8 Nov 2028</span>
+        </div>
+
+        <ul class="_rows_c1rrd_95 pc-rows">
+          <li class="_row_c1rrd_95" data-class-until="4:mf-hide" data-focus="paid">
+            <div><p class="_rowTitle_c1rrd_111">Paid by bank transfer</p><p class="_note_c1rrd_42">27 Oct · AED 4,250.00 · Karim Saade</p></div>
+            <span class="_status_1vb3v_613" data-tone="ok"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Matched in the bank reconciliation</span>
+          </li>
+          <li class="_row_c1rrd_95" data-class-until="5:mf-hide" data-focus="invoice">
+            <div><p class="_rowTitle_c1rrd_111">Invoice.pdf</p><p class="_note_c1rrd_42">From Hamdan Saeed, PRO · 3 Nov · AED 4,250.00</p></div>
+            <span class="_status_1vb3v_613" data-tone="ok"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Invoice matches the quotation and the payment</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="_side_c1rrd_184 pc-hist" aria-labelledby="hist-title" data-focus="history">
+      <p class="_eyebrowSide_c1rrd_199" id="hist-title">History of PRO-0001</p>
+      <ol class="_chain_198qi_718" aria-label="Steps of the case">
+        <li class="_chainItem_198qi_725" data-state="done">
+          <span class="_chainNode_198qi_742" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="_chainText_198qi_765"><p class="pc-step">Raised</p><p class="_chainWhen_198qi_772">Fatima Al Ketbi sent it to the PRO · 27 Oct</p></div>
+        </li>
+        <li class="_chainItem_198qi_725" data-state="done">
+          <span class="_chainNode_198qi_742" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="_chainText_198qi_765"><p class="pc-step">Quoted</p><p class="_chainWhen_198qi_772">Hamdan Saeed, PRO · 27 Oct</p></div>
+        </li>
+        <li class="_chainItem_198qi_725" data-state="later" data-focus="h-accepted">
+          <span class="_chainNode_198qi_742" aria-hidden="true"><svg data-from="3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="_chainText_198qi_765"><p class="pc-step">Accepted</p>
+            <p class="_chainWhen_198qi_772" data-until="2">HR: Fatima Al Ketbi · Not yet</p>
+            <p class="_chainWhen_198qi_772" data-from="2">HR: Fatima Al Ketbi · 27 Oct</p>
+            <p class="_chainWhen_198qi_772" data-until="3">Finance: Karim Saade · Not yet</p>
+            <p class="_chainWhen_198qi_772" data-from="3">Finance: Karim Saade · 27 Oct</p></div>
+        </li>
+        <li class="_chainItem_198qi_725" data-state="later" data-focus="h-paid">
+          <span class="_chainNode_198qi_742" aria-hidden="true"><svg data-from="4" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="_chainText_198qi_765"><p class="pc-step">Paid</p>
+            <p class="_chainWhen_198qi_772" data-until="4">Not yet</p>
+            <p class="_chainWhen_198qi_772" data-from="4">Bank transfer · 27 Oct</p></div>
+        </li>
+        <li class="_chainItem_198qi_725" data-state="later" data-focus="h-invoiced">
+          <span class="_chainNode_198qi_742" aria-hidden="true"><svg data-from="5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="_chainText_198qi_765"><p class="pc-step">Invoiced</p>
+            <p class="_chainWhen_198qi_772" data-until="5">Not yet</p>
+            <p class="_chainWhen_198qi_772" data-from="5">Hamdan Saeed, PRO · 3 Nov</p></div>
+        </li>
+        <li class="_chainItem_198qi_725" data-state="later" data-focus="h-closed">
+          <span class="_chainNode_198qi_742" aria-hidden="true"><svg data-from="6" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="_chainText_198qi_765"><p class="pc-step">Closed</p>
+            <p class="_chainWhen_198qi_772" data-until="6">Not yet</p>
+            <p class="_chainWhen_198qi_772" data-from="6">Fatima Al Ketbi · 4 Nov</p></div>
+        </li>
+      </ol>
+    </aside>
+  </div>
+</div>
+</template>
+<script>
+  // history nodes follow the state: done up to the reached step, dashed for the step being waited on
+  document.addEventListener("DOMContentLoaded", function () {
+    var S = +(new URLSearchParams(location.search).get("s") || 1);
+    setTimeout(function () {
+      var items = document.querySelectorAll(".pc-hist ._chainItem_198qi_725");
+      // index of the last done step per state: Raised 0, Quoted 1, Accepted 2, Paid 3, Invoiced 4, Closed 5
+      var done = [1, 1, 1, 2, 3, 4, 5][S] ;
+      var now = { 1: 2, 2: 2, 3: 3, 4: 4, 5: 5, 6: -1 }[S];
+      items.forEach(function (li, i) {
+        li.dataset.state = i <= done ? "done" : (i === now ? "now" : "later");
+      });
+    }, 0);
+  });
+</script>

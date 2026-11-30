@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><title>Sales invoice</title>
+<!--
+  Video-only screen, finance group (film scene 07). Role gm, area Finance.
+  s1 focus: 852,289,544,369   (E-invoicing readiness, four rows To check)
+  s2 focus: 876,378,496,256   (three Checked, one To check: customer tax number)  alt: 260,289,568,386 (invoice INV-0007)
+-->
+<script src="shared/frame.js" data-role="gm" data-area="Finance" data-tab="Sales invoice"></script>
+<style>
+  .mf-hollow { flex: none; inline-size: 8px; block-size: 8px; box-sizing: border-box; border-radius: var(--radius-pill); border: 1.5px solid var(--color-text-muted); }
+
+  .si-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,544px); gap: var(--space-5); align-items: start; }
+  .si-doc { display: grid; gap: var(--space-5); align-content: start; }
+  .si-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); }
+  .si-top h2 { font-size: var(--text-xl); font-weight: 600; margin: 0; line-height: 28px; }
+  .si-meta { display: grid; gap: 2px; color: var(--color-text-muted); font-size: var(--text-sm); }
+  .si-to { display: grid; text-align: end; font-size: var(--text-sm); color: var(--color-text-muted); }
+  .si-to strong { color: var(--color-text); font-size: var(--text-md); font-weight: 500; }
+  .si-lines { inline-size: 100%; border-collapse: collapse; font-size: var(--text-md); }
+  .si-lines th { color: var(--color-text-muted); font-size: 13px; font-weight: 500; text-align: start; padding: 0 0 var(--space-2); border-bottom: 1px solid var(--color-divider); }
+  .si-lines td { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-divider); }
+  .si-lines [data-end] { text-align: end; white-space: nowrap; }
+  .si-sums { display: grid; justify-content: end; gap: var(--space-2); }
+  .si-sum { display: grid; grid-template-columns: 120px 160px; align-items: baseline; }
+  .si-sum > span:first-child { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .si-sum > :last-child { justify-self: end; }
+  .si-sum.is-total { padding-block-start: var(--space-2); border-top: 1px solid var(--color-divider); }
+  .si-sum.is-total > span:first-child { color: var(--color-text); font-weight: 600; font-size: var(--text-md); }
+  .si-item { block-size: 64px; box-sizing: border-box; }
+  .si-t { font-weight: 500; }
+  .si-item small { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 18px; }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs"><div class="_line_zx20y_59"><ul class="_tabs_zx20y_9"><li><a class="_tab_zx20y_9" href="#/finance">Finance desk</a></li><li><a class="_tab_zx20y_9" href="#/finance">Bank reconciliation</a></li><li><a class="_tab_zx20y_9" href="#/finance">Expense claims</a></li><li><a class="_tab_zx20y_9" href="#/finance" aria-current="page">Sales invoice</a></li><li><a class="_tab_zx20y_9" href="#/finance">VAT return pack</a></li><li><a class="_tab_zx20y_9" href="#/finance">Supplier bills</a></li><li><a class="_tab_zx20y_9" href="#/finance">Journals</a></li><li><a class="_tab_zx20y_9" href="#/finance">Trial balance</a></li><li><a class="_tab_zx20y_9" href="#/finance">Chart of accounts</a></li></ul></div></nav>
+<article class="_page_1vb3v_2" aria-labelledby="report-title">
+<header class="_head_1vb3v_17" data-tabs="true"><div class="_headRow_1vb3v_86"><div class="_titleWrap_1vb3v_102"><h1 class="_title_1vb3v_102" id="report-title">Sales invoice INV-0007</h1></div><div class="_actions_1vb3v_130"><button type="button" class="_btn_31nh3_4 _primary_31nh3_5">Send to customer</button><button type="button" class="_btn_31nh3_4 _quiet_31nh3_7">Download PDF</button></div></div><p class="_lede_1vb3v_118">Draft. Check it, then send it to the customer.</p></header>
+<div class="si-grid">
+  <section class="_card_6wzb7_12 si-doc" aria-label="Invoice">
+    <div class="si-top">
+      <div><h2>INV-0007</h2><div class="si-meta"><span>Issued 27 Oct · due in 30 days</span><span>Zarqan Demo Bank PJSC</span></div></div>
+      <div class="si-to"><span>To</span><strong>Customer A (sample)</strong></div>
+    </div>
+    <table class="si-lines">
+      <thead><tr><th>Item</th><th data-end>VAT</th><th data-end>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Treasury advisory, October</td><td data-end>5%</td><td data-end><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span class="visually-hidden">AED 9,000.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">9,000<span class="_frac_rif5u_27">.00</span></span></span></span></td></tr>
+        <tr><td>Workshop, two days</td><td data-end>5%</td><td data-end><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span class="visually-hidden">AED 3,000.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">3,000<span class="_frac_rif5u_27">.00</span></span></span></span></td></tr>
+      </tbody>
+    </table>
+    <div class="si-sums">
+      <div class="si-sum"><span>Net</span><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span class="visually-hidden">AED 12,000.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">12,000<span class="_frac_rif5u_27">.00</span></span></span></span></div>
+      <div class="si-sum"><span>VAT 5%</span><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span class="visually-hidden">AED 600.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">600<span class="_frac_rif5u_27">.00</span></span></span></span></div>
+      <div class="si-sum is-total"><span>Total</span><span class="_money_rif5u_3 _lg_rif5u_56" dir="ltr"><span class="visually-hidden">AED 12,600.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">12,600<span class="_frac_rif5u_27">.00</span></span></span></span></div>
+    </div>
+  </section>
+  <section class="_card_6wzb7_12" aria-label="E-invoicing readiness">
+    <div><h2 class="_h2_6wzb7_28">E-invoicing readiness</h2><p class="_note_6wzb7_34" style="margin-block-start: var(--space-1)">Checks to run before you send. Nothing is sent to any authority from this page.</p></div>
+    <ul class="_list_6wzb7_48"><li class="_item_6wzb7_55 si-item"><span class="_itemMain_6wzb7_67"><span class="si-t">Customer tax number present</span></span><span class="_status_1s68d_12" data-only="1"><span class="mf-hollow" aria-hidden="true"></span>To check</span><span class="_status_1s68d_12" data-from="2"><span class="_dot_1s68d_19" data-tone="check" aria-hidden="true"></span>To check: customer tax number</span></li><li class="_item_6wzb7_55 si-item"><span class="_itemMain_6wzb7_67"><span class="si-t">Line VAT categories set</span></span><span class="_status_1s68d_12" data-only="1"><span class="mf-hollow" aria-hidden="true"></span>To check</span><span class="_status_1s68d_12" data-from="2"><span class="_dot_1s68d_19" data-tone="done" aria-hidden="true"></span>Checked</span></li><li class="_item_6wzb7_55 si-item"><span class="_itemMain_6wzb7_67"><span class="si-t">Invoice number sequence</span></span><span class="_status_1s68d_12" data-only="1"><span class="mf-hollow" aria-hidden="true"></span>To check</span><span class="_status_1s68d_12" data-from="2"><span class="_dot_1s68d_19" data-tone="done" aria-hidden="true"></span>Checked</span></li><li class="_item_6wzb7_55 si-item"><span class="_itemMain_6wzb7_67"><span class="si-t">Structured fields complete</span></span><span class="_status_1s68d_12" data-only="1"><span class="mf-hollow" aria-hidden="true"></span>To check</span><span class="_status_1s68d_12" data-from="2"><span class="_dot_1s68d_19" data-tone="done" aria-hidden="true"></span>Checked</span></li></ul>
+  </section>
+</div>
+<footer class="_foot_1vb3v_1440 " data-page-foot=""><span>Fictional demo data. Rules as we read them.</span></footer>
+</article>
+</template>

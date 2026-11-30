@@ -1,0 +1,258 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 90.0,
+ "speed": 0.92,
+ "scenes": [
+  {
+   "id": "s01",
+   "name": "The world of business",
+   "start": 0.0,
+   "end": 6.0,
+   "lead": 0.55,
+   "lines": [
+    {
+     "id": "a1",
+     "text": "Every month, a company pays its people.",
+     "spd": 0.98
+    },
+    {
+     "id": "a2",
+     "text": "And the same question comes back.",
+     "gap": 0.3,
+     "spd": 0.98
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "name": "The reveal",
+   "start": 6.0,
+   "end": 13.0,
+   "lead": 1.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "MubinFlow.",
+     "say": "Moo-been Flow.",
+     "spd": 0.86
+    },
+    {
+     "id": "b2",
+     "text": "HR, payroll and finance, on one connected system.",
+     "say": "H R, payroll and finance, on one connected system.",
+     "gap": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "name": "People, meetings and the work that follows",
+   "start": 13.0,
+   "end": 24.0,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "It starts with people.",
+     "spd": 0.92
+    },
+    {
+     "id": "c2",
+     "text": "One record for each person.",
+     "gap": 0.35
+    },
+    {
+     "id": "c3",
+     "text": "Book a meeting,",
+     "gap": 0.7
+    },
+    {
+     "id": "c4",
+     "text": "and the minutes become tasks,",
+     "gap": 1.25
+    },
+    {
+     "id": "c5",
+     "text": "each with an owner.",
+     "gap": 0.95
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "name": "The PRO round trip",
+   "start": 24.0,
+   "end": 37.0,
+   "lead": 0.2,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "A visa is about to expire."
+    },
+    {
+     "id": "d2",
+     "text": "One press sends it to your PRO.",
+     "say": "One press sends it to your P R O.",
+     "gap": 0.35
+    },
+    {
+     "id": "d3",
+     "text": "Quotation.",
+     "gap": 0.75,
+     "spd": 0.88
+    },
+    {
+     "id": "d4",
+     "text": "Acceptance.",
+     "gap": 1.0,
+     "spd": 0.88
+    },
+    {
+     "id": "d5",
+     "text": "Payment.",
+     "gap": 1.05,
+     "spd": 0.88
+    },
+    {
+     "id": "d6",
+     "text": "Invoice.",
+     "gap": 1.0,
+     "spd": 0.88
+    },
+    {
+     "id": "d7",
+     "text": "All on one reference.",
+     "gap": 0.5,
+     "spd": 0.9
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "name": "The payroll moment",
+   "start": 37.0,
+   "end": 53.0,
+   "lead": 0.6,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Payroll across entities and currencies."
+    },
+    {
+     "id": "e2",
+     "text": "Find what is missing before sign-off.",
+     "gap": 0.9
+    },
+    {
+     "id": "e3",
+     "text": "One person signs,",
+     "gap": 2.4
+    },
+    {
+     "id": "e4",
+     "text": "another releases.",
+     "gap": 0.75
+    },
+    {
+     "id": "e5",
+     "text": "And where your bank's channel is connected, the salary file goes out over it.",
+     "gap": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "name": "Every number has a reason",
+   "start": 53.0,
+   "end": 62.0,
+   "lead": 0.4,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "And every figure explains itself."
+    },
+    {
+     "id": "f2",
+     "text": "The rule, the inputs, the source.",
+     "gap": 0.35
+    },
+    {
+     "id": "f3",
+     "text": "Gratuity, pension, DEWS: worked from the rules, and shown.",
+     "say": "Gratuity, pension, dews: worked from the rules, and shown.",
+     "gap": 0.45
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "name": "The finance desk",
+   "start": 62.0,
+   "end": 72.0,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "g1",
+     "text": "Payroll posts to your books."
+    },
+    {
+     "id": "g2",
+     "text": "Bank lines are matched for you, VAT and tax packs are prepared, beside your people.",
+     "say": "Bank lines are matched for you, V.A.T. and tax packs are prepared, beside your people.",
+     "gap": 0.55
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "name": "One company, many views",
+   "start": 72.0,
+   "end": 82.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Your people grow in the system that pays them."
+    },
+    {
+     "id": "h2",
+     "text": "Reports arrive on schedule.",
+     "gap": 0.3
+    },
+    {
+     "id": "h3",
+     "text": "Every change leaves a trail.",
+     "gap": 0.45
+    },
+    {
+     "id": "h4",
+     "text": "And the app goes with you.",
+     "gap": 1.25
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "name": "Brand finale",
+   "start": 82.0,
+   "end": 90.0,
+   "lead": 1.4,
+   "lines": [
+    {
+     "id": "i1",
+     "text": "MubinFlow.",
+     "say": "Moo-been Flow.",
+     "spd": 0.86
+    },
+    {
+     "id": "i2",
+     "text": "Bringing your business into flow.",
+     "gap": 0.45,
+     "spd": 0.88
+    }
+   ]
+  }
+ ]
+}

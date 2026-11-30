@@ -1,0 +1,128 @@
+<!doctype html><meta charset="utf-8"><title>Messages</title>
+<!--
+  Reach (scene 08): a chat that crosses two companies of the group. Real messages page, thread open.
+  Focal: the two entity tags (Emily: Zarqan Demo Services Ltd, DIFC; Fatima: Zarqan Demo Bank PJSC).
+  s1 focus: 593,356,810,142 (the two sender lines with entity tags)    s2 focus: 593,356,810,363 (tags + the new fourth bubble 972,657,431,62)
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Inbox" data-tab="Messages"></script>
+<style>
+  /* page-only: sender line with the entity tag (the product's grade tag), and the self line in the head */
+  .rc-from { display: flex; align-items: center; gap: var(--space-2); padding-inline: var(--space-2); }
+  .rc-from ._from_1872v_382 { padding-inline: 0; }
+  ._msg_1872v_119[data-mine=true] .rc-from { justify-content: flex-end; }
+  ._page_1872v_11 { block-size: calc(100vh - 135px); }
+  .rc-ent { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; color: var(--color-text-muted); }
+</style>
+<template id="page">
+<div class="_page_1872v_11" data-chat-pane="open">
+<div class="_listPane_1872v_25">
+<div class="_list_1872v_25">
+<header class="_listHead_1872v_44">
+<h1 class="_title_1872v_51">Messages</h1>
+<a class="_newBtn_1872v_59" aria-label="New message"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+</header>
+<label class="_searchBox_1872v_90">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20"></path></svg>
+<input placeholder="Search messages" type="search" value="">
+</label>
+<ul class="_rows_1872v_117" aria-label="Conversations">
+<li>
+<a class="_row_1872v_117" aria-current="page" data-unread="false">
+<span class="_avatar_jghk8_1 " data-size="sm" data-tone="5" data-palette="neutral" data-face="" aria-hidden="true">EC</span>
+<span class="_rowMain_1872v_170">
+<span class="_rowTop_1872v_177"><span class="_rowTitle_1872v_185">Emily Carter</span><span class="_when_1872v_201"><span data-only="1">09:15</span><span data-only="2">09:17</span></span></span>
+<span class="_rowBottom_1872v_178"><span class="_preview_1872v_209"><span data-only="1">Good. Do you need anything from our side?</span><span data-only="2">You: Nothing more. Both companies are in the same October run.</span></span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="_row_1872v_117" data-unread="false">
+<span class="_glyph_1872v_159" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2ZM10 20.5a2 2 0 0 0 4 0"></path></svg></span>
+<span class="_rowMain_1872v_170">
+<span class="_rowTop_1872v_177"><span class="_rowTitle_1872v_185">Announcements</span><span class="_pinned_1872v_196"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5h6M10 4.5v5l-3 4h10l-3-4v-5M12 13.5V20"></path></svg></span><span class="_when_1872v_201">08:00</span></span>
+<span class="_rowBottom_1872v_178"><span class="_preview_1872v_209">You: Poll: Year-end gathering: which evening suits you best?</span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="_row_1872v_117" data-unread="false">
+<span class="_glyph_1872v_159" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h.5a2 2 0 0 1-2-2v-8Z"></path></svg></span>
+<span class="_rowMain_1872v_170">
+<span class="_rowTop_1872v_177"><span class="_rowTitle_1872v_185">October pay run</span><span class="_when_1872v_201">Mon</span></span>
+<span class="_rowBottom_1872v_178"><span class="_preview_1872v_209">You: I am on the second one this morning. Then it goes to the GM.</span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="_row_1872v_117" data-unread="false">
+<span class="_avatar_jghk8_1 " data-size="sm" data-tone="2" data-palette="neutral" data-face="" aria-hidden="true">JR</span>
+<span class="_rowMain_1872v_170">
+<span class="_rowTop_1872v_177"><span class="_rowTitle_1872v_185">Jose Reyes</span><span class="_when_1872v_201">Mon</span></span>
+<span class="_rowBottom_1872v_178"><span class="_preview_1872v_209">You: That copy is clear, thank you. We have started the renewal; no need to visit the office.</span></span>
+</span>
+</a>
+</li>
+</ul>
+<p class="_sub_1872v_237">Threads on your items</p>
+<ul class="_rows_1872v_117" aria-label="Threads on your items">
+<li>
+<a class="_row_1872v_117">
+<span class="_glyph_1872v_159" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5 6.5 5h11l2.5 8.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5.5ZM4 13.5h4.5l1 2h5l1-2H20"></path></svg></span>
+<span class="_rowMain_1872v_170"><span class="_rowTitle_1872v_185">Requests</span><span class="_preview_1872v_209">22 request threads</span></span>
+</a>
+</li>
+<li>
+<a class="_row_1872v_117">
+<span class="_glyph_1872v_159" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span class="_rowMain_1872v_170"><span class="_rowTitle_1872v_185">Tasks</span><span class="_preview_1872v_209">13 open tasks</span></span>
+</a>
+</li>
+</ul>
+<p class="_privacy_1872v_244">Private chats are visible only to the people in them. IT and admins cannot read them.</p>
+</div>
+</div>
+<section class="_pane_1872v_32" aria-label="Conversation">
+<div class="_thread_1872v_257">
+<header class="_threadHead_1872v_265">
+<span class="_avatar_jghk8_1 " data-size="md" data-tone="5" data-palette="neutral" data-face="" aria-hidden="true">EC</span>
+<div class="_who_1872v_288">
+<h2 class="_threadTitle_1872v_294">Emily Carter <span class="_grade_1872v_308">Zarqan Demo Services Ltd, DIFC</span></h2>
+<p class="_muted_1872v_250">Information technology. You are in Zarqan Demo Bank PJSC.</p>
+</div>
+</header>
+<div class="_scroller_1872v_319">
+<p class="_start_1872v_327">This chat crosses two companies of the group. Each person’s company shows beside their name.</p>
+<div class="_day_1872v_335">
+<p class="_dayRule_1872v_339"><span>Today</span></p>
+<ul class="_msgs_1872v_119">
+<li class="_msg_1872v_119" data-mine="false" id="m1">
+<span class="rc-from"><span class="_from_1872v_382">Emily Carter</span><span class="_grade_1872v_308">Zarqan Demo Services Ltd, DIFC</span></span>
+<div class="_bubble_1872v_388"><p class="_text_1872v_403">Hi Fatima, the October roster for the DIFC team is in. Two people moved to the late shift.</p></div>
+<span class="_meta_1872v_431">09:12</span>
+</li>
+<li class="_msg_1872v_119" data-mine="true" id="m2">
+<span class="rc-from"><span class="_from_1872v_382">Fatima Al Ketbi</span><span class="_grade_1872v_308">Zarqan Demo Bank PJSC</span></span>
+<div class="_bubble_1872v_388"><p class="_text_1872v_403">Thanks Emily, I see it. Their shift allowance follows the roster, so October pay picks it up.</p></div>
+<span class="_meta_1872v_431">09:14 <span class="_receipt_1872v_441">Read</span></span>
+</li>
+<li class="_msg_1872v_119" data-mine="false">
+<div class="_bubble_1872v_388"><p class="_text_1872v_403">Good. Do you need anything from our side?</p></div>
+<span class="_meta_1872v_431">09:15</span>
+</li>
+<li class="_msg_1872v_119" data-mine="true" data-from="2" id="m4">
+<div class="_bubble_1872v_388"><p class="_text_1872v_403">Nothing more. Both companies are in the same October run.</p></div>
+<span class="_meta_1872v_431">09:17</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="_composer_1872v_645">
+<div class="_composeRow_1872v_655">
+<label class="_field_1872v_661"><textarea rows="1" placeholder="Message Emily"></textarea></label>
+<button type="button" class="_send_1872v_687" data-ready="false" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</template>

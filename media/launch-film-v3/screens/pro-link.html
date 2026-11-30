@@ -1,0 +1,152 @@
+<!doctype html><meta charset="utf-8"><title>PRO-0001, shared case</title>
+<!--
+  PRO scene 04, page 2: the PRO's own page, opened from the link (bare: no MubinFlow rail).
+  Built from the product's PRO portal (apps/web/src/pro/ProPortal.tsx, PortalForms.tsx; classes _1q7sb_ from app.css).
+  s1 focus: 192,205,516,519   (title + PRO-0001 chip, The case, Not shared panel 192,572,516,152)
+  s2 focus: 732,299,516,432   (filled quotation form; amount 757,393,225,44, file chip 757,490,184,32)
+  s3 focus: 732,560,516,171   (file, comment and the status line "Quotation sent, waiting for HR" at 757,662,466,44)
+  s4 focus: 732,465,516,236   (Invoice: Invoice.pdf, total AED 4,250.00 at 757,588,466,49, green "Matches the quotation and the payment")
+-->
+<script src="shared/frame.js" data-role="hr" data-bare="1"></script>
+<style>
+  .mf-hide { visibility: hidden; }
+  body.mf-bare { min-block-size: 900px; }
+  .pl-bar { min-block-size: 64px; box-sizing: border-box; }
+  .pl-brand { display: inline-flex; align-items: center; gap: var(--space-4); }
+  .pl-brand .wordmark { block-size: 18px; inline-size: auto; color: var(--color-brand); }
+  .pl-brand .pl-rule { inline-size: 1px; block-size: 20px; background: var(--color-divider-strong); }
+  .pl-body { max-inline-size: 1120px; padding-block: 96px var(--space-6); }
+  .pl-head { display: grid; gap: var(--space-2); }
+  .pl-titleRow { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+  .pl-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .pl-col { display: grid; gap: var(--space-5); }
+  .pl-col ._section_1q7sb_256 { padding: var(--space-5); gap: var(--space-4); }
+  .pl-kv { grid-template-columns: 140px 1fr; row-gap: var(--space-3); }
+  .pl-kv dd { font-weight: 500; }
+  .pl-hidden { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+  .pl-hidden h2 { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--color-text); }
+  .pl-hidden ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .pl-hidden li { display: grid; grid-template-columns: 16px 140px 1fr; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
+  .pl-hidden li svg { color: var(--color-text-muted); }
+  .pl-hidden .pl-what { color: var(--color-text); }
+  .pl-hidden .pl-val { color: var(--color-text-muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .pl-form { display: grid; gap: var(--space-4); }
+  .pl-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+  .pl-form ._field_1q7sb_103 { max-inline-size: none; }
+  .pl-input { display: flex; align-items: center; box-sizing: border-box; min-block-size: 44px; padding-inline: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); color: var(--color-text); font-size: var(--text-base); gap: var(--space-2); }
+  .pl-input .pl-ph { color: var(--color-text-faint); opacity: .7; }
+  .pl-input .pl-unit { color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 500; letter-spacing: .04em; }
+  .pl-input.pl-area { align-items: flex-start; min-block-size: 72px; padding-block: var(--space-3); }
+  .pl-input.pl-sent { background: var(--color-surface-2); border-color: var(--color-divider-strong); }
+  .pl-file { display: flex; align-items: center; gap: var(--space-3); min-block-size: 44px; }
+  .pl-file ._chip_1q7sb_76 { gap: var(--space-2); }
+  .pl-ph-box { min-block-size: 32px; border-style: dashed; border-color: var(--color-divider-strong); font-size: var(--text-sm); }
+  .pl-actions { display: flex; align-items: center; gap: var(--space-3); min-block-size: 44px; }
+  .pl-status { font-size: var(--text-md); font-weight: 500; }
+  .pl-total { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-block: var(--space-3); border-block: 1px solid var(--color-divider); }
+  .pl-total span:first-child { font-size: var(--text-md); font-weight: 600; }
+  .pl-paid { display: grid; gap: var(--space-2); }
+  .pl-paid p { margin: 0; display: flex; justify-content: space-between; gap: var(--space-4); font-size: var(--text-sm); }
+  .pl-paid p span:first-child { color: var(--color-text-muted); }
+</style>
+<template id="page">
+<div class="_portal_1q7sb_213">
+  <header class="_portalBar_1q7sb_219 pl-bar">
+    <span class="pl-brand"><svg viewBox="0 0 5739.0 795.0" role="img" aria-label="MubinFlow" class="wordmark"><g transform="translate(0.0,787.0)" fill="currentColor"><path d="M83.0 0.0V-700.0H217.0L479.0 -265.0L737.0 -700.0H870.0L872.0 0.0H720.0L719.0 -420.0L513.0 -74.0H440.0L235.0 -411.0V0.0Z M1259.0 8.0Q1192.0 8.0 1139.5 -18.0Q1087.0 -44.0 1058.0 -97.5Q1029.0 -151.0 1029.0 -234.0V-538.0H1185.0V-257.0Q1185.0 -190.0 1213.5 -158.5Q1242.0 -127.0 1294.0 -127.0Q1330.0 -127.0 1358.0 -142.5Q1386.0 -158.0 1402.0 -190.5Q1418.0 -223.0 1418.0 -272.0V-538.0H1574.0V0.0H1426.0V-63.0Q1404.0 -37.0 1374.0 -21.0Q1321.0 8.0 1259.0 8.0Z M2042.0 8.0Q1971.0 8.0 1920.0 -22.0Q1893.0 -38.0 1873.0 -62.0V0.0H1724.0V-742.0H1880.0V-481.0Q1899.0 -502.0 1923.0 -516.0Q1974.0 -546.0 2042.0 -546.0Q2118.0 -546.0 2178.5 -512.0Q2239.0 -478.0 2274.5 -416.0Q2310.0 -354.0 2310.0 -269.0Q2310.0 -185.0 2274.5 -123.0Q2239.0 -61.0 2178.5 -26.5Q2118.0 8.0 2042.0 8.0ZM2015.0 -120.0Q2054.0 -120.0 2084.5 -138.0Q2115.0 -156.0 2133.5 -189.5Q2152.0 -223.0 2152.0 -269.0Q2152.0 -316.0 2133.5 -349.0Q2115.0 -382.0 2084.5 -400.0Q2054.0 -418.0 2015.0 -418.0Q1976.0 -418.0 1945.0 -400.0Q1914.0 -382.0 1896.0 -349.0Q1878.0 -316.0 1878.0 -269.0Q1878.0 -223.0 1896.0 -189.5Q1914.0 -156.0 1945.0 -138.0Q1976.0 -120.0 2015.0 -120.0Z M2419.0 0.0V-538.0H2575.0V0.0ZM2497.0 -613.0Q2454.0 -613.0 2427.0 -638.0Q2400.0 -663.0 2400.0 -700.0Q2400.0 -737.0 2427.0 -762.0Q2454.0 -787.0 2497.0 -787.0Q2540.0 -787.0 2567.0 -763.5Q2594.0 -740.0 2594.0 -703.0Q2594.0 -664.0 2567.5 -638.5Q2541.0 -613.0 2497.0 -613.0Z M2725.0 0.0V-538.0H2874.0V-474.0Q2897.0 -500.0 2929.0 -517.0Q2983.0 -546.0 3052.0 -546.0Q3116.0 -546.0 3166.5 -520.5Q3217.0 -495.0 3246.0 -442.5Q3275.0 -390.0 3275.0 -308.0V0.0H3119.0V-284.0Q3119.0 -349.0 3090.5 -380.0Q3062.0 -411.0 3010.0 -411.0Q2973.0 -411.0 2943.5 -395.5Q2914.0 -380.0 2897.5 -348.0Q2881.0 -316.0 2881.0 -266.0V0.0Z M3472.0 0.0V-700.0H3940.0V-654.0H3523.0V-355.0H3896.0V-309.0H3523.0V0.0Z M4092.0 0.0V-742.0H4142.0V0.0Z M4562.0 4.0Q4487.0 4.0 4428.5 -30.0Q4370.0 -64.0 4335.5 -124.0Q4301.0 -184.0 4301.0 -261.0Q4301.0 -339.0 4335.5 -398.5Q4370.0 -458.0 4428.5 -492.0Q4487.0 -526.0 4562.0 -526.0Q4637.0 -526.0 4696.0 -492.0Q4755.0 -458.0 4789.0 -398.5Q4823.0 -339.0 4823.0 -261.0Q4823.0 -184.0 4789.0 -124.0Q4755.0 -64.0 4696.0 -30.0Q4637.0 4.0 4562.0 4.0ZM4562.0 -41.0Q4622.0 -41.0 4670.0 -68.5Q4718.0 -96.0 4745.0 -146.0Q4772.0 -196.0 4772.0 -261.0Q4772.0 -327.0 4745.0 -376.5Q4718.0 -426.0 4670.0 -453.5Q4622.0 -481.0 4562.0 -481.0Q4502.0 -481.0 4454.5 -453.5Q4407.0 -426.0 4379.5 -376.5Q4352.0 -327.0 4352.0 -261.0Q4352.0 -196.0 4379.5 -146.0Q4407.0 -96.0 4454.5 -68.5Q4502.0 -41.0 4562.0 -41.0Z M5085.0 0.0 4887.0 -522.0H4935.0L5109.0 -56.0L5287.0 -522.0H5330.0L5507.0 -57.0L5683.0 -522.0H5729.0L5531.0 0.0H5484.0L5308.0 -453.0L5131.0 0.0Z"></path></g></svg><span class="pl-rule" aria-hidden="true"></span>
+      <span class="_letterhead_1q7sb_230"><strong>Zarqan Demo Bank</strong><span class="_meta_1q7sb_21">Case desk for external PROs</span></span></span>
+    <span class="_meta_1q7sb_21">Shared with you by Zarqan Demo Bank</span>
+  </header>
+  <main class="_portalBody_1q7sb_240 pl-body">
+    <div class="pl-head">
+      <span class="_meta_1q7sb_21">Hamdan Saeed, PRO</span>
+      <div class="pl-titleRow">
+        <h1>Residence visa renewal: Rafiq Hossain</h1>
+        <span class="_chip_1q7sb_76" data-focus="ref">PRO-0001</span>
+      </div>
+      <p class="_line_1q7sb_26" data-until="4">This link opens only this case.</p>
+      <p class="_line_1q7sb_26" data-from="4">Second link for this case: the payment is made. Share the invoice once the task is done.</p>
+    </div>
+    <div class="pl-cols">
+      <div class="pl-col">
+        <section class="_section_1q7sb_256" aria-label="Case package" data-focus="case">
+          <h2>The case</h2>
+          <dl class="_kv_1q7sb_40 pl-kv">
+            <dt>Employee</dt><dd>Rafiq Hossain</dd>
+            <dt>Paper</dt><dd>Residence visa</dd>
+            <dt>Request</dt><dd>Residence visa renewal</dd>
+            <dt>Nationality</dt><dd>Bangladesh</dd>
+            <dt>Ends</dt><dd data-until="4">8 Nov (in 12 days)</dd><dd data-from="4">8 Nov (in 5 days)</dd>
+          </dl>
+        </section>
+        <section class="_note_1q7sb_31 pl-hidden" aria-label="Not shared" data-focus="notshared">
+          <h2>Not shared: salary, bank account, full ID number</h2>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5l17 17M10 6c.6-.1 1.3-.2 2-.2 6 0 9.5 6.2 9.5 6.2a16 16 0 0 1-2.6 3.3M6.4 7.4A15.6 15.6 0 0 0 2.5 12s3.5 6.5 9.5 6.5c1.6 0 3-.4 4.2-1M9.9 10a2.5 2.5 0 0 0 3.6 3.5"></path></svg><span class="pl-what">Salary</span><span class="pl-val">—</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5l17 17M10 6c.6-.1 1.3-.2 2-.2 6 0 9.5 6.2 9.5 6.2a16 16 0 0 1-2.6 3.3M6.4 7.4A15.6 15.6 0 0 0 2.5 12s3.5 6.5 9.5 6.5c1.6 0 3-.4 4.2-1M9.9 10a2.5 2.5 0 0 0 3.6 3.5"></path></svg><span class="pl-what">Bank account</span><span class="pl-val">—</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5l17 17M10 6c.6-.1 1.3-.2 2-.2 6 0 9.5 6.2 9.5 6.2a16 16 0 0 1-2.6 3.3M6.4 7.4A15.6 15.6 0 0 0 2.5 12s3.5 6.5 9.5 6.5c1.6 0 3-.4 4.2-1M9.9 10a2.5 2.5 0 0 0 3.6 3.5"></path></svg><span class="pl-what">Full ID number</span><span class="pl-val" dir="ltr">784-••••-•••••••-4</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="pl-col">
+        <!-- s1 to s3: the quotation form -->
+        <section class="_section_1q7sb_256" aria-label="Your quotation" data-until="4" data-focus="form">
+          <h2>Your quotation</h2>
+          <div class="pl-form">
+            <div class="pl-two">
+              <div class="_field_1q7sb_103"><label>Amount</label>
+                <span class="pl-input" data-class-from="3:pl-sent" data-focus="amount">
+                  <span class="pl-unit">AED</span>
+                  <span class="pl-ph" data-only="1">0.00</span>
+                  <span class="_money_rif5u_3 _md_rif5u_67" dir="ltr" data-from="2"><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span>
+                </span></div>
+              <div class="_field_1q7sb_103"><label>Time the work will take</label>
+                <span class="pl-input" data-class-from="3:pl-sent" data-focus="time">
+                  <span class="pl-ph" data-only="1">For example, 5 working days</span>
+                  <span data-from="2">5 working days</span>
+                </span></div>
+            </div>
+            <div class="_field_1q7sb_103"><label>Attach quotation PDF</label>
+              <span class="pl-file">
+                                <span class="_chip_1q7sb_76" data-from="2" data-focus="file"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5"></path></svg>Quotation.pdf (212 kB)</span>
+                <button type="button" class="_btn_31nh3_4 _secondary_31nh3_6" data-until="3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 11.5 11 18a4 4 0 0 1-5.7-5.7l7-7a2.7 2.7 0 0 1 3.8 3.8l-7 7a1.3 1.3 0 0 1-1.9-1.9l6.3-6.3"></path></svg>Attach PDF</button>
+                <span class="_meta_1q7sb_21" data-only="1">No file yet</span>
+              </span></div>
+            <div class="_field_1q7sb_103"><label>Comment</label>
+              <span class="pl-input pl-area" data-class-from="3:pl-sent">
+                <span class="pl-ph" data-only="1">Anything HR should know</span>
+                <span data-from="2">Renewal of the residence visa, including the medical and the ID. Valid for 14 days.</span>
+              </span></div>
+            <div class="pl-actions" data-focus="send">
+              <button type="button" class="_btn_31nh3_4 _primary_31nh3_5" disabled data-only="1">Send quotation</button>
+              <button type="button" class="_btn_31nh3_4 _primary_31nh3_5" data-only="2">Send quotation</button>
+              <span class="_status_1vb3v_613 pl-status" data-tone="warn" data-from="3"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Quotation sent, waiting for HR</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- s4: the second link, after payment -->
+        <section class="_section_1q7sb_256" aria-label="Payment" data-from="4" data-focus="paid">
+          <h2>Quotation and payment</h2>
+          <div class="pl-paid">
+            <p><span>Quotation, 27 Oct</span><span>Accepted</span></p>
+            <p><span>Paid by bank transfer, 27 Oct</span><span class="_money_rif5u_3 _sm_rif5u_72" dir="ltr"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span></p>
+          </div>
+        </section>
+        <section class="_section_1q7sb_256" aria-label="Invoice" data-from="4" data-focus="invoice">
+          <h2>Invoice</h2>
+          <span class="pl-file">
+            <span class="_chip_1q7sb_76"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5"></path></svg>Invoice.pdf (198 kB)</span>
+            <span class="_meta_1q7sb_21">Shared 3 Nov</span>
+          </span>
+          <div class="pl-total" data-focus="total">
+            <span>Total</span>
+            <span class="_money_rif5u_3 _lg_rif5u_56" dir="ltr"><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85"><span class="_settled_rif5u_134">4,250<span class="_frac_rif5u_27">.00</span></span></span></span>
+          </div>
+          <span class="_status_1vb3v_613 pl-status" data-tone="ok" data-focus="match"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Matches the quotation and the payment</span>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</template>

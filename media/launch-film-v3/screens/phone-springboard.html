@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Phone home screen</title>
+<!--
+  Reach (scene 08): "And the app goes with you." A generic phone home screen (no real OS): soft grey paper,
+  plain time, seven neutral placeholder tiles, one real icon: MubinFlow.
+  s1 focus: 109,178,84,82 (MubinFlow icon and label, 390x844 page)
+  s2 focus: 109,178,84,82, icon pressed (darkened)
+-->
+<script src="shared/frame.js" data-bare="1"></script>
+<style>
+  body.mf-bare { min-block-size: 100vh; background: linear-gradient(180deg, var(--color-grey-200) 0%, var(--color-cine-paper) 100%); }
+  .ps-status { display: flex; align-items: center; block-size: 48px; padding-inline: 32px; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-text); }
+  .ps-grid { display: grid; grid-template-columns: repeat(4, 60px); justify-content: space-between; row-gap: var(--space-5); padding: var(--space-5) 32px 0; }
+  .ps-app { display: grid; justify-items: center; gap: 6px; inline-size: 60px; }
+  .ps-app i, .ps-app img { display: block; inline-size: 60px; block-size: 60px; border-radius: 14px; }
+  .ps-app span { inline-size: 84px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-text); white-space: nowrap; }
+  .ps-app.is-pressed img { filter: brightness(.85); }
+</style>
+<template id="page">
+<div class="ps-status">10:30</div>
+<div class="ps-grid">
+<div class="ps-app"><i style="background: #c9ccd1;"></i><span aria-hidden="true">&nbsp;</span></div>
+<div class="ps-app"><i style="background: #d5d7da;"></i><span aria-hidden="true">&nbsp;</span></div>
+<div class="ps-app"><i style="background: #c9ccd1;"></i><span aria-hidden="true">&nbsp;</span></div>
+<div class="ps-app"><i style="background: #d5d7da;"></i><span aria-hidden="true">&nbsp;</span></div>
+<div class="ps-app"><i style="background: #c9ccd1;"></i><span aria-hidden="true">&nbsp;</span></div>
+<div class="ps-app" id="app" data-class-from="2:is-pressed"><img src="shared/app-icon-512.png" alt="" width="60" height="60"><span>MubinFlow</span></div>
+<div class="ps-app"><i style="background: #c9ccd1;"></i><span aria-hidden="true">&nbsp;</span></div>
+<div class="ps-app"><i style="background: #d5d7da;"></i><span aria-hidden="true">&nbsp;</span></div>
+</div>
+</template>

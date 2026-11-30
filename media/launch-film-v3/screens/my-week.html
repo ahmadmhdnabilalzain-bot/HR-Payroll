@@ -1,0 +1,148 @@
+<!doctype html><meta charset="utf-8"><title>My week</title>
+<!--
+  Scene 03, shot 3: the tasks list. s2 adds the three tasks made from the meeting minutes, at the top.
+  s1 focus: 260,362,700,264   the list as it was: three tasks (Task + Owner columns)
+  s2 focus: 260,362,700,264   three new rows, each "From: October roster review", owner and due day (Task + Owner columns)
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Operations" data-tab="My week"></script>
+<style>
+  /* page-only helpers, product tokens only */
+  .mw ._listHead_1vb3v_435, .mw ._row_1vb3v_140 { grid-template-columns: 400px 248px 168px minmax(0, 1fr); grid-auto-flow: row; }
+  .mw ._row_1vb3v_140 { min-block-size: 76px; padding-block: var(--space-3); }
+  .mw ._what_psuee_82 { font-size: var(--text-lg); line-height: 24px; }
+  .mw ._meta_psuee_104 { line-height: 18px; }
+  .mw-owner { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-text); font-size: var(--text-md); font-weight: 500; white-space: nowrap; }
+  .mw-due { color: var(--color-text); font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+  .mw ._cell_1vb3v_524 ._status_4xofn_136 { font-size: var(--text-md); }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs">
+<div class="_line_zx20y_59">
+<ul class="_tabs_zx20y_9" data-glide="pill" data-glide-on="true">
+<li><a class="_tab_zx20y_9" href="#/time-off/today">Attendance today</a></li>
+<li><a class="_tab_zx20y_9" href="#/time-off/team-today">Team today</a></li>
+<li><a class="_tab_zx20y_9" href="#/time-off/tasks">Tasks</a></li>
+<li><a class="_tab_zx20y_9" href="#/me/tasks">My tasks</a></li>
+<li><a class="_tab_zx20y_9" href="#/desk/week" aria-current="page">My week</a></li>
+<li><a class="_tab_zx20y_9" href="#/meetings">Meetings</a></li>
+<li><a class="_tab_zx20y_9" href="#/home/notices">Announcements</a></li>
+</ul>
+<div class="_more_zx20y_70">
+<button type="button" class="_tab_zx20y_9" aria-expanded="false">More<span class="_chev_zx20y_89" aria-hidden="true">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"></path></svg>
+</span></button>
+</div>
+</div>
+</nav>
+<div class="_page_1vb3v_2 mw">
+<header class="_head_1vb3v_17" data-tabs="true">
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102">
+<h1 class="_title_1vb3v_102">My week</h1>
+</div>
+</div>
+<p class="_lede_1vb3v_118">Tasks you own or gave out, newest first.</p>
+</header>
+<div class="_toolbar_1vb3v_315">
+<div class="_segScroll_1vb3v_356" data-many="false">
+<div class="_segments_1vb3v_367" role="group" aria-label="Filter">
+<button type="button" aria-pressed="true">Open<span class="tabular" data-until="2">3</span><span class="tabular" data-from="2">6</span></button>
+<button type="button" aria-pressed="false">This week<span class="tabular" data-until="2">1</span><span class="tabular" data-from="2">3</span></button>
+<button type="button" aria-pressed="false">Done<span class="tabular">1</span></button>
+</div>
+</div>
+<span class="_shown_1vb3v_419" aria-live="polite"><span data-until="2">3 of 4</span><span data-from="2">6 of 7</span></span>
+</div>
+<div class="_host_pvmbq_7">
+<ul class="_list_1vb3v_426" aria-label="My week" data-avatar="false">
+<li aria-hidden="true">
+<span class="_listHead_1vb3v_435">
+<span data-end="false">Task</span>
+<span data-end="false">Owner</span>
+<span data-end="false">Due</span>
+<span data-end="false">Status</span>
+</span>
+</li>
+
+<li data-from="2">
+<div class="_row_1vb3v_140">
+<span class="_cellMain_1vb3v_537" data-row-main=""><span class="_cellText_1vb3v_546"><span class="_main_psuee_75">
+<a class="_what_psuee_82" href="#/me/tasks/mt-1">Publish the November roster</a>
+<span class="_meta_psuee_104">From: October roster review</span>
+</span></span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Owner</span><span class="mw-owner"><span class="_avatar_jghk8_1 " data-size="sm" data-tone="3" data-palette="neutral" aria-hidden="true">AM</span>Arjun Menon</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Due</span><span class="mw-due">Thu 29 Oct</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Status</span><span class="_status_4xofn_136" data-tone="ok">On track</span></span>
+</div>
+</li>
+<li data-from="2">
+<div class="_row_1vb3v_140">
+<span class="_cellMain_1vb3v_537" data-row-main=""><span class="_cellText_1vb3v_546"><span class="_main_psuee_75">
+<a class="_what_psuee_82" href="#/me/tasks/mt-2">Confirm cover for the two night shifts</a>
+<span class="_meta_psuee_104">From: October roster review</span>
+</span></span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Owner</span><span class="mw-owner"><span class="_avatar_jghk8_1 " data-size="sm" data-tone="4" data-palette="neutral" aria-hidden="true">GW</span>Grace Wanjiru</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Due</span><span class="mw-due">Fri 30 Oct</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Status</span><span class="_status_4xofn_136" data-tone="ok">On track</span></span>
+</div>
+</li>
+<li data-from="2">
+<div class="_row_1vb3v_140">
+<span class="_cellMain_1vb3v_537" data-row-main=""><span class="_cellText_1vb3v_546"><span class="_main_psuee_75">
+<a class="_what_psuee_82" href="#/me/tasks/mt-3">Send overtime totals to Finance</a>
+<span class="_meta_psuee_104">From: October roster review</span>
+</span></span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Owner</span><span class="mw-owner"><span class="_avatar_jghk8_1 " data-size="sm" data-tone="5" data-palette="neutral" aria-hidden="true">KS</span>Karim Saade</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Due</span><span class="mw-due">Mon 2 Nov</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Status</span><span class="_status_4xofn_136" data-tone="ok">On track</span></span>
+</div>
+</li>
+
+<li>
+<div class="_row_1vb3v_140">
+<span class="_cellMain_1vb3v_537" data-row-main=""><span class="_cellText_1vb3v_546"><span class="_main_psuee_75">
+<a class="_what_psuee_82" href="#/me/tasks/wt-2">Review joiner checklists</a>
+<span class="_meta_psuee_104">Given by Khalid Al Nuaimi</span>
+</span></span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Owner</span><span class="mw-owner"><span class="_avatar_jghk8_1 " data-size="sm" data-tone="1" data-palette="neutral" aria-hidden="true">FK</span>Fatima Al Ketbi</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Due</span><span class="mw-due">Fri 30 Oct</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Status</span><span class="_status_4xofn_136" data-tone="ok">On track</span></span>
+</div>
+</li>
+<li>
+<div class="_row_1vb3v_140">
+<span class="_cellMain_1vb3v_537" data-row-main=""><span class="_cellText_1vb3v_546"><span class="_main_psuee_75">
+<a class="_what_psuee_82" href="#/me/tasks/wt-3">Plan the appraisal timeline</a>
+<span class="_meta_psuee_104">Given by Khalid Al Nuaimi</span>
+</span></span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Owner</span><span class="mw-owner"><span class="_avatar_jghk8_1 " data-size="sm" data-tone="1" data-palette="neutral" aria-hidden="true">FK</span>Fatima Al Ketbi</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Due</span><span class="mw-due">Tue 3 Nov</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Status</span><span class="_status_4xofn_136" data-tone="ok">On track</span></span>
+</div>
+</li>
+<li>
+<div class="_row_1vb3v_140">
+<span class="_cellMain_1vb3v_537" data-row-main=""><span class="_cellText_1vb3v_546"><span class="_main_psuee_75">
+<a class="_what_psuee_82" href="#/me/tasks/wt-4">Renew the expiring visas</a>
+<span class="_meta_psuee_104">Given to Grace Wanjiru</span>
+</span></span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Owner</span><span class="mw-owner"><span class="_avatar_jghk8_1 " data-size="sm" data-tone="4" data-palette="neutral" aria-hidden="true">GW</span>Grace Wanjiru</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Due</span><span class="mw-due">Thu 5 Nov</span></span>
+<span class="_cell_1vb3v_524" data-end="false"><span class="_cellLabel_1vb3v_608">Status</span><span class="_status_4xofn_136" data-tone="ok">On track</span></span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</template>
+<script>
+/* The product draws the current group tab's pill from --glide-* (set by its own script); measure it the same way. */
+document.addEventListener("DOMContentLoaded", function () {
+  function glide() {
+    var ul = document.querySelector("._tabs_zx20y_9[data-glide]"), a = ul && ul.querySelector("[aria-current=page]");
+    if (!a) return; var u = ul.getBoundingClientRect(), r = a.getBoundingClientRect();
+    ul.style.cssText = "--glide-x:" + (r.left - u.left) + "px;--glide-y:" + (r.top - u.top) + "px;--glide-w:" + r.width + "px;--glide-h:" + r.height + "px";
+  }
+  glide(); document.fonts.ready.then(glide);
+});
+</script>

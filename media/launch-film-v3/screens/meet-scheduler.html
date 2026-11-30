@@ -1,0 +1,180 @@
+<!doctype html><meta charset="utf-8"><title>Book a meeting</title>
+<!--
+  Scene 03, shot 1: Fatima Al Ketbi books a meeting with Arjun Menon. Both calendars compared; no in-app calling.
+  s1 focus: 652,289,744,572   the "Free times" card: both calendars compared, "Both free" cells ink-outlined, nothing picked
+  s2 focus: 652,580,744,280   Thu 29 Oct 10:30 picked (ink cell, row 10:30) and the ready "Send invite" button below
+  s3 focus: 652,289,744,356   the confirmation card in place: meeting link line and the three-line agenda
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Operations" data-tab="Meetings"></script>
+<style>
+  /* page-only helpers, product tokens only */
+  .mt-layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .mt-form { display: grid; gap: var(--space-5); padding: var(--space-5); }
+  .mt-who { display: flex; align-items: center; gap: var(--space-3); min-block-size: 48px; padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-divider-strong); border-radius: var(--radius-control); background: var(--color-bg); }
+  .mt-who b { font-weight: 500; font-size: var(--text-md); }
+  .mt-who small { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .mt-who svg { margin-inline-start: auto; color: var(--color-text-muted); }
+  .mt-input { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-md); }
+  .mt-input svg { color: var(--color-text-muted); flex: none; }
+  .mt-seg { display: flex; }
+  .mt-seg button { flex: 1; justify-content: center; }
+  .mt-note { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 18px; margin: 0; }
+
+  .mt-card { padding: var(--space-5); display: grid; gap: var(--space-4); }
+  .mt-cardHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .mt-cardHead h2 { font-size: var(--text-lg); font-weight: 600; margin: 0; }
+  .mt-cardHead span { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .mt-legend { display: flex; gap: var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); margin-block-start: calc(var(--space-2) * -1); }
+  .mt-legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .mt-legend i { inline-size: 16px; block-size: 12px; border-radius: 4px; background: var(--color-surface-2); }
+  .mt-legend i.free { background: var(--color-surface); box-shadow: inset 0 0 0 1.5px var(--color-text); }
+
+  .mt-grid { display: grid; grid-template-columns: 56px repeat(5, minmax(0, 1fr)); gap: var(--space-2); }
+  .mt-day { block-size: 36px; display: flex; align-items: center; padding-inline: var(--space-3); border-radius: var(--radius-control);
+    background: var(--color-surface-secondary); color: var(--color-text); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+  .mt-time { display: flex; align-items: center; color: var(--color-text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .mt-cell { block-size: 48px; display: flex; align-items: center; padding-inline: var(--space-3); border-radius: var(--radius-control);
+    background: var(--color-surface-2); color: var(--color-text-muted); font-size: var(--text-sm); white-space: nowrap; }
+  .mt-cell.free { background: var(--color-surface); box-shadow: inset 0 0 0 1.5px var(--color-text); color: var(--color-text); font-weight: 500; }
+  .mt-cell.picked { background: var(--color-accent); box-shadow: none; color: var(--color-on-accent); font-weight: 600; justify-content: space-between; }
+  .mt-cell.picked svg { color: var(--color-on-accent); }
+
+  .mt-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-block-size: 64px;
+    padding-block-start: var(--space-4); border-block-start: 1px solid var(--color-divider); }
+  .mt-pick { display: grid; gap: 2px; }
+  .mt-pick b { font-size: var(--text-lg); font-weight: 600; }
+  .mt-pick span { color: var(--color-text-muted); font-size: var(--text-md); }
+  .mt-foot .mt-send { min-inline-size: 160px; }
+
+  .mt-done { padding: var(--space-5); display: grid; gap: var(--space-5); }
+  .mt-when { display: grid; gap: var(--space-1); }
+  .mt-when p { margin: 0; }
+  .mt-big { font-size: var(--text-xl); font-weight: 600; line-height: 28px; letter-spacing: -.2px; }
+  .mt-sub { color: var(--color-text-muted); font-size: var(--text-md); }
+  .mt-rows { display: grid; border-block-start: 1px solid var(--color-divider); }
+  .mt-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-4); padding-block: var(--space-4); border-block-end: 1px solid var(--color-divider); }
+  .mt-row:last-child { border-block-end: 0; padding-block-end: 0; }
+  .mt-row > span { color: var(--color-text-muted); font-size: var(--text-md); font-weight: 500; }
+  .mt-link { font-size: var(--text-lg); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .mt-agenda { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); font-size: var(--text-lg); counter-reset: ag; }
+  .mt-agenda li { display: flex; gap: var(--space-3); counter-increment: ag; }
+  .mt-agenda li::before { content: counter(ag); color: var(--color-text-muted); font-variant-numeric: tabular-nums; inline-size: 12px; }
+</style>
+<template id="page">
+<div class="_page_1vb3v_2">
+<header class="_head_1vb3v_17" data-tabs="false">
+<nav class="_crumbs_1vb3v_38" aria-label="Location">
+<ol>
+<li><a href="#/meetings">Meetings</a><span aria-hidden="true" class="_sep_1vb3v_80">/</span></li>
+<li><span aria-current="page">Book a meeting</span></li>
+</ol>
+</nav>
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102">
+<h1 class="_title_1vb3v_102">Book a meeting</h1>
+</div>
+</div>
+<p class="_lede_1vb3v_118">Your calendar and theirs side by side. Pick a time you are both free.</p>
+</header>
+
+<div class="mt-layout">
+  <form class="_card_4xofn_110 mt-form" onsubmit="return false">
+    <div class="_field_t57i4_304">
+      <span class="_label_t57i4_313">With</span>
+      <div class="mt-who">
+        <span class="_avatar_jghk8_1 " data-size="sm" data-tone="3" data-palette="neutral" aria-hidden="true">AM</span>
+        <span><b>Arjun Menon</b> <small>Operations</small></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </div>
+    </div>
+    <div class="_field_t57i4_304">
+      <label class="_label_t57i4_313">Title</label>
+      <div class="_input_t57i4_320 mt-input">October roster review</div>
+    </div>
+    <div class="_field_t57i4_304">
+      <span class="_label_t57i4_313">How long</span>
+      <div class="_segments_1vb3v_367 mt-seg" role="group" aria-label="How long">
+        <button type="button" aria-pressed="false">15 min</button>
+        <button type="button" aria-pressed="true">30 min</button>
+        <button type="button" aria-pressed="false">45 min</button>
+        <button type="button" aria-pressed="false">60 min</button>
+      </div>
+    </div>
+    <div class="_field_t57i4_304">
+      <label class="_label_t57i4_313">Where</label>
+      <div class="_input_t57i4_320 mt-input">Online, with a meeting link
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"></path></svg>
+      </div>
+      <p class="mt-note">The link opens in your own meeting tool.</p>
+    </div>
+  </form>
+
+  <section class="_card_4xofn_110 mt-card" aria-labelledby="free-t" data-until="3">
+    <div class="mt-cardHead">
+      <h2 id="free-t">Free times</h2>
+      <span>Wed 28 Oct to Tue 3 Nov</span>
+    </div>
+    <div class="mt-legend">
+      <span><i class="free"></i>Both free</span>
+      <span><i></i>Busy in one calendar or both</span>
+    </div>
+    <div class="mt-grid" role="grid" aria-label="Free times">
+      <span></span>
+      <span class="mt-day">Wed 28 Oct</span><span class="mt-day">Thu 29 Oct</span><span class="mt-day">Fri 30 Oct</span><span class="mt-day">Mon 2 Nov</span><span class="mt-day">Tue 3 Nov</span>
+
+      <span class="mt-time">09:00</span>
+      <span class="mt-cell">Arjun busy</span><span class="mt-cell">You are busy</span><span class="mt-cell">Both busy</span><span class="mt-cell free">Both free</span><span class="mt-cell">Arjun busy</span>
+
+      <span class="mt-time">09:30</span>
+      <span class="mt-cell">Arjun busy</span><span class="mt-cell">Arjun busy</span><span class="mt-cell">Both busy</span><span class="mt-cell">You are busy</span><span class="mt-cell">Arjun busy</span>
+
+      <span class="mt-time">10:00</span>
+      <span class="mt-cell">Both busy</span><span class="mt-cell">Arjun busy</span><span class="mt-cell">You are busy</span><span class="mt-cell">Arjun busy</span><span class="mt-cell">You are busy</span>
+
+      <span class="mt-time">10:30</span>
+      <span class="mt-cell">You are busy</span>
+      <span class="mt-cell free" data-class-from="2:picked"><span>Both free</span><svg data-from="2" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+      <span class="mt-cell">Arjun busy</span><span class="mt-cell">Arjun busy</span><span class="mt-cell">Both busy</span>
+
+      <span class="mt-time">11:00</span>
+      <span class="mt-cell free">Both free</span><span class="mt-cell free">Both free</span><span class="mt-cell">Arjun busy</span><span class="mt-cell">Both busy</span><span class="mt-cell free">Both free</span>
+
+      <span class="mt-time">11:30</span>
+      <span class="mt-cell">Arjun busy</span><span class="mt-cell">You are busy</span><span class="mt-cell">Both busy</span><span class="mt-cell">You are busy</span><span class="mt-cell free">Both free</span>
+    </div>
+    <div class="mt-foot">
+      <div class="mt-pick" data-only="1"><b>No time picked yet</b><span>Pick one of the times you are both free.</span></div>
+      <div class="mt-pick" data-only="2"><b>Thu 29 Oct, 10:30 to 11:00</b><span>30 minutes with Arjun Menon</span></div>
+      <button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _tall_4xofn_206 mt-send" data-only="1" disabled>Send invite</button>
+      <button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _tall_4xofn_206 mt-send" data-only="2">Send invite</button>
+    </div>
+  </section>
+
+  <section class="_card_4xofn_110 mt-done" aria-labelledby="sent-t" data-from="3">
+    <div class="mt-when">
+      <span class="_status_1vb3v_613" data-tone="ok" id="sent-t"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Invite sent to Arjun Menon</span>
+      <p class="mt-big" style="margin-block-start: var(--space-2)">Thu 29 Oct, 10:30 to 11:00</p>
+      <p class="mt-sub">October roster review · 30 minutes · in both calendars</p>
+    </div>
+    <div class="mt-rows">
+      <div class="mt-row">
+        <span>Meeting link</span>
+        <div class="mt-when">
+          <p class="mt-link">meet.zarqan.example/r/oct-roster</p>
+          <p class="mt-sub">Opens in your own meeting tool</p>
+        </div>
+      </div>
+      <div class="mt-row">
+        <span>Agenda</span>
+        <ol class="mt-agenda">
+          <li>The November roster</li>
+          <li>Cover for the night shifts</li>
+          <li>Overtime totals for Finance</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+</template>

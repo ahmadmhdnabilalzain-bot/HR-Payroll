@@ -1,0 +1,73 @@
+<!doctype html><meta charset="utf-8"><title>Finance desk</title>
+<!--
+  Video-only screen, finance group (film scene 07). Role gm, area Finance.
+  s1 focus: 260,289,1136,392 (three tiles). Single-tile crops: Inventory 260,289,363,392; Fixed assets 647,289,363,392; Budget 1033,289,363,392
+-->
+<script src="shared/frame.js" data-role="gm" data-area="Finance" data-tab="Finance desk"></script>
+<style>
+  .mf-hollow { flex: none; inline-size: 8px; block-size: 8px; box-sizing: border-box; border-radius: var(--radius-pill); border: 1.5px solid var(--color-text-muted); }
+
+  .ft-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-5); }
+  .ft-tile { align-content: start; grid-template-rows: auto auto auto 1fr; min-block-size: 392px; box-sizing: border-box; }
+  .ft-fig { display: grid; gap: var(--space-1); }
+  .ft-fig > span { color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .ft-fig strong { font-size: var(--text-title); line-height: var(--text-title-lh); font-weight: 600; letter-spacing: -.4px; font-variant-numeric: tabular-nums; }
+  .ft-fig strong ._money_rif5u_3 { font-size: inherit; font-weight: inherit; }
+  .ft-fig strong [class*=cur], .ft-fig strong [class*=frac] { font-size: var(--text-md); }
+  .ft-unit { font-size: var(--text-md); font-weight: 500; color: var(--color-text-muted); margin-inline-start: .3em; letter-spacing: 0; }
+  .ft-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); color: var(--color-text-muted); font-size: var(--text-sm); min-block-size: 20px; }
+  .ft-sub ._money_rif5u_3 { color: var(--color-text); }
+  .ft-sub strong { color: var(--color-text); font-weight: 600; }
+  .ft-foot { align-self: end; display: grid; gap: var(--space-2); }
+  .ft-cap { color: var(--color-text-muted); font-size: 13px; }
+  .ft-list { margin: 0; padding: 0; list-style: none; display: grid; align-self: end; }
+  .ft-list li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding-block: var(--space-3); font-size: var(--text-md); }
+  .ft-list li + li { border-block-start: 1px solid var(--color-divider); }
+  .ft-list .tabular { font-variant-numeric: tabular-nums; }
+  .ft-list ._status_1s68d_12 { font-variant-numeric: tabular-nums; }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs"><div class="_line_zx20y_59"><ul class="_tabs_zx20y_9"><li><a class="_tab_zx20y_9" href="#/finance" aria-current="page">Finance desk</a></li><li><a class="_tab_zx20y_9" href="#/finance">Bank reconciliation</a></li><li><a class="_tab_zx20y_9" href="#/finance">Expense claims</a></li><li><a class="_tab_zx20y_9" href="#/finance">Sales invoice</a></li><li><a class="_tab_zx20y_9" href="#/finance">VAT return pack</a></li><li><a class="_tab_zx20y_9" href="#/finance">Supplier bills</a></li><li><a class="_tab_zx20y_9" href="#/finance">Journals</a></li><li><a class="_tab_zx20y_9" href="#/finance">Trial balance</a></li><li><a class="_tab_zx20y_9" href="#/finance">Chart of accounts</a></li></ul></div></nav>
+<article class="_page_1vb3v_2 _report_1vb3v_170" aria-labelledby="report-title" data-record-head="">
+<header class="_head_1vb3v_17" data-tabs="true"><div class="_headRow_1vb3v_86"><div class="_titleWrap_1vb3v_102"><h1 class="_title_1vb3v_102" id="report-title">Finance desk</h1></div><div class="_actions_1vb3v_130"><span class="_reportActs_1vb3v_170"><span class="_wrap_13syn_2" data-pdf=""><button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _btn_13syn_8" aria-busy="false">Download PDF</button></span><button type="button" aria-busy="false" class="_btn_31nh3_4 _quiet_31nh3_7 _btn_13syn_8">Print</button><button type="button" class="_btn_31nh3_4 _quiet_31nh3_7">Copy link</button></span><span data-download=""><div class="_menuWrap_1vb3v_177"><button type="button" class="_moreBtn_1vb3v_181 _moreText_1vb3v_192" aria-haspopup="menu" aria-expanded="false" aria-label="Download as">Download</button></div></span></div></div><p class="_lede_1vb3v_118">Stock, assets and budget, beside your people.</p></header>
+<div class="ft-grid">
+  <section class="_card_6wzb7_12 ft-tile" aria-label="Inventory">
+    <h2 class="_h2_6wzb7_28">Inventory</h2>
+    <div class="ft-fig"><span>Items</span><strong><span class="tabular">248</span></strong></div>
+    <div class="ft-sub"><span>Value</span><span class="_money_rif5u_3 _md_rif5u_67" dir="ltr"><span class="visually-hidden">AED 412,300.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">412,300<span class="_frac_rif5u_27">.00</span></span></span></span></div>
+    <div class="ft-foot">
+      <span class="_status_1s68d_12"><span class="_dot_1s68d_19" data-tone="check" aria-hidden="true"></span>2 below reorder level</span>
+      <ul class="ft-list">
+        <li><span>Cheque books</span><span class="_status_1s68d_12"><span class="_dot_1s68d_19" data-tone="check" aria-hidden="true"></span>40</span></li>
+        <li><span>Debit card blanks</span><span class="_status_1s68d_12"><span class="_dot_1s68d_19" data-tone="check" aria-hidden="true"></span>180</span></li>
+        <li><span>Branch stationery</span><span class="tabular">28</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="_card_6wzb7_12 ft-tile" aria-label="Fixed assets">
+    <h2 class="_h2_6wzb7_28">Fixed assets</h2>
+    <div class="ft-fig"><span>Net book value</span><strong><span class="_money_rif5u_3 _md_rif5u_67" dir="ltr"><span class="visually-hidden">AED 1,284,000.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">1,284,000<span class="_frac_rif5u_27">.00</span></span></span></span></strong></div>
+    <div class="ft-sub"><span>Depreciation this month</span><span class="_money_rif5u_3 _md_rif5u_67" dir="ltr"><span class="visually-hidden">AED 21,400.00</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">21,400<span class="_frac_rif5u_27">.00</span></span></span></span></div>
+    <div class="ft-foot">
+      <span class="ft-cap">Net book value, Oct to Mar</span>
+      <svg width="312" height="96" viewBox="0 0 312 96" class="_chartSvg_1vb3v_1290" role="img" aria-label="Net book value, Oct to Mar"><line x1="0" x2="312" y1="72.5" y2="72.5" class="_axis_1vb3v_1296"></line><rect x="22" y="8.0" width="8" height="64" rx="2" class="_markInk_1vb3v_1307"></rect><text x="26" y="92" text-anchor="middle" class="_tickInk_1vb3v_1327">Oct</text><rect x="74" y="9.1" width="8" height="62.9" rx="2" class="_markGrey_1vb3v_1311"></rect><text x="78" y="92" text-anchor="middle" class="_tick_1vb3v_1321">Nov</text><rect x="126" y="10.1" width="8" height="61.9" rx="2" class="_markGrey_1vb3v_1311"></rect><text x="130" y="92" text-anchor="middle" class="_tick_1vb3v_1321">Dec</text><rect x="178" y="11.2" width="8" height="60.8" rx="2" class="_markGrey_1vb3v_1311"></rect><text x="182" y="92" text-anchor="middle" class="_tick_1vb3v_1321">Jan</text><rect x="230" y="12.3" width="8" height="59.7" rx="2" class="_markGrey_1vb3v_1311"></rect><text x="234" y="92" text-anchor="middle" class="_tick_1vb3v_1321">Feb</text><rect x="282" y="13.3" width="8" height="58.7" rx="2" class="_markGrey_1vb3v_1311"></rect><text x="286" y="92" text-anchor="middle" class="_tick_1vb3v_1321">Mar</text></svg>
+    </div>
+  </section>
+  <section class="_card_6wzb7_12 ft-tile" aria-label="Budget against actuals">
+    <h2 class="_h2_6wzb7_28">Budget against actuals</h2>
+    <div class="ft-fig"><span>Actual, October</span><strong><span class="_money_rif5u_3" dir="ltr"><span class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span>2.31m</span></span></strong></div>
+    <div class="ft-sub"><span>against AED 2.40m budget</span><strong>3.8% under</strong></div>
+    <div class="ft-foot">
+      <svg width="312" height="96" viewBox="0 0 312 96" class="_chartSvg_1vb3v_1290" role="img" aria-label="October, actual against budget">
+<text x="0" y="13" class="_tick_1vb3v_1321">Budget</text><text x="312" y="13" text-anchor="end" class="_value_1vb3v_1322">AED 2.40m</text>
+<rect x="0" y="22" width="312" height="16" rx="3" fill="var(--color-bar-3)"></rect>
+<text x="0" y="65" class="_tickInk_1vb3v_1327">Actual</text><text x="312" y="65" text-anchor="end" class="_valueInk_1vb3v_1328">AED 2.31m</text>
+<rect x="0" y="74" width="300.3" height="16" rx="3" fill="var(--color-bar-1)"></rect>
+<line x1="311.5" x2="311.5" y1="70" y2="94" class="_connector_1vb3v_1297"></line>
+</svg>
+    </div>
+  </section>
+</div>
+<footer class="_foot_1vb3v_1440 " data-page-foot=""><span>Fictional demo data. Rules as we read them.</span></footer>
+</article>
+</template>

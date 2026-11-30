@@ -1,0 +1,104 @@
+<!doctype html><meta charset="utf-8"><title>Engagement</title>
+<!--
+  Reach (scene 08): engagement survey result, modelled on the real review page (record layout, cycle pills, meters).
+  s1 focus: 260,418,736,134 (the "4.1 of 5" figure card); themes below: 260,574,736,240
+-->
+<script src="shared/frame.js" data-role="hr" data-area="People" data-tab="Engagement"></script>
+<style>
+  /* page-only: the overall figure line and the theme meters (thin ink bars, 4 px) */
+  .re-overall { display: grid; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface); }
+  .re-label { color: var(--color-text-muted); font-size: 13px; line-height: 18px; font-weight: 500; }
+  .re-fig { display: flex; align-items: baseline; gap: var(--space-3); }
+  .re-fig ._hero_rif5u_32 { line-height: 60px; }
+  .re-of { font-size: 22px; line-height: 28px; color: var(--color-text-muted); letter-spacing: -.01em; }
+  .re-note { margin-inline-start: var(--space-4); align-self: end; padding-block-end: 6px; color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .re-themes { display: grid; gap: var(--space-3); padding: var(--space-5); border-radius: var(--radius-panel); background: var(--color-surface); }
+  .re-theme { display: grid; grid-template-columns: 160px minmax(0,1fr) 40px; align-items: center; gap: var(--space-4); }
+  .re-theme b { font-weight: 500; }
+  .re-track { block-size: 4px; border-radius: var(--radius-pill); background: var(--color-surface-2); overflow: hidden; }
+  .re-track > i { display: block; block-size: 100%; background: var(--color-text); }
+  .re-val { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .re-anon { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs">
+<div class="_line_zx20y_59">
+<ul class="_tabs_zx20y_9">
+<li><a class="_tab_zx20y_9">Appraisals</a></li>
+<li><a class="_tab_zx20y_9">Goals</a></li>
+<li><a class="_tab_zx20y_9">Departments</a></li>
+<li><a class="_tab_zx20y_9">Skills</a></li>
+<li><a class="_tab_zx20y_9">Training and learning</a></li>
+<li><a class="_tab_zx20y_9" aria-current="page">Engagement surveys</a></li>
+<li><a class="_tab_zx20y_9">Compensation planning</a></li>
+<li><a class="_tab_zx20y_9">Workforce planning</a></li>
+<li><a class="_tab_zx20y_9">Calibration and sign-off</a></li>
+<li><a class="_tab_zx20y_9">Career lattice</a></li>
+</ul>
+</div>
+</nav>
+<div class="_page_1vb3v_2 _record_1vb3v_707" data-side="true">
+<div class="_recordHead_1vb3v_721" data-record-head="">
+<header class="_head_1vb3v_17" data-tabs="true">
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102">
+<h1 class="_title_1vb3v_102">October pulse</h1>
+<span class="_pill_1vb3v_614" data-tone="done"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Closed</span>
+</div>
+</div>
+<p class="_lede_1vb3v_118">27 of 31 people answered eight short questions.</p>
+</header>
+</div>
+<aside class="_aside_1vb3v_742" aria-label="Summary">
+<dl class="_asideFigures_1vb3v_751">
+<div><dt>Answered</dt><dd>27 of 31</dd></div>
+<div><dt>Questions</dt><dd>8</dd></div>
+<div><dt>Lowest theme</dt><dd>Workload</dd></div>
+</dl>
+<section class="_asideBlock_1vb3v_771" aria-label="Next">
+<p class="_nextText_1vb3v_790">Workload is the one to talk about. Share the result with managers and plan the next pulse.</p>
+<div class="_asideActions_1vb3v_795">
+<button type="button" class="_btn_31nh3_4 _primary_31nh3_5">Share with managers</button>
+<button type="button" class="_btn_31nh3_4 _secondary_31nh3_6">Plan November pulse</button>
+</div>
+</section>
+</aside>
+<div class="_recordMain_1vb3v_725">
+<div class="_tabs_1vb3v_401" role="tablist">
+<button type="button" role="tab" aria-selected="true">Results</button>
+<button type="button" role="tab" aria-selected="false">Questions</button>
+<button type="button" role="tab" aria-selected="false">Comments</button>
+<button type="button" role="tab" aria-selected="false">Setup</button>
+</div>
+<div class="_tabPanel_1vb3v_873">
+<div class="_stack_1oqge_4">
+<nav class="_cycleNav_1oqge_25" aria-label="Survey">
+<a>July pulse</a>
+<a>August pulse</a>
+<a>September pulse</a>
+<a aria-current="page">October pulse</a>
+</nav>
+<section class="re-overall" aria-label="Overall" id="focus">
+<span class="re-label">Overall, across 27 answers</span>
+<div class="re-fig">
+<span class="_money_rif5u_3 _hero_rif5u_32"><span class="_settled_rif5u_134">4.1</span></span>
+<span class="re-of">of 5</span>
+<span class="re-note">September: 3.9</span>
+</div>
+</section>
+<section class="_block_1oqge_9" aria-label="By theme">
+<h2 class="_blockTitle_1oqge_14">By theme</h2>
+<div class="re-themes">
+<div class="re-theme"><b>Workload</b><span class="re-track"><i style="inline-size: 72%;"></i></span><span class="re-val">3.6</span></div>
+<div class="re-theme"><b>Manager support</b><span class="re-track"><i style="inline-size: 88%;"></i></span><span class="re-val">4.4</span></div>
+<div class="re-theme"><b>Growth</b><span class="re-track"><i style="inline-size: 80%;"></i></span><span class="re-val">4.0</span></div>
+<div class="re-theme"><b>Recognition</b><span class="re-track"><i style="inline-size: 86%;"></i></span><span class="re-val">4.3</span></div>
+</div>
+<p class="re-anon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 10.5h11a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-7.5a1 1 0 0 1 1-1ZM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"></path></svg>Answers are anonymous. A group shows only when 5 or more people answered.</p>
+</section>
+</div>
+</div>
+</div>
+<footer class="_foot_1vb3v_1440 " data-page-foot=""><span>Fictional demo data. Rules as we read them.</span></footer>
+</div>
+</template>

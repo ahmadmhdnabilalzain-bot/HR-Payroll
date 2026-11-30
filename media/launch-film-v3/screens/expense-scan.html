@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Expense claims</title>
+<!--
+  Video-only screen, finance group (film scene 07). Role gm, area Finance.
+  s1 focus: 260,289,1136,500  (receipt dropped on the left, empty claim on the right)
+  s2 focus: 864,597,508,108   (VAT AED 12.50, Held until someone decides, Reclaim / Do not reclaim)  alt: 864,355,508,227 (filled fields)
+-->
+<script src="shared/frame.js" data-role="gm" data-area="Finance" data-tab="Expense claims"></script>
+<style>
+  .mf-hollow { flex: none; inline-size: 8px; block-size: 8px; box-sizing: border-box; border-radius: var(--radius-pill); border: 1.5px solid var(--color-text-muted); }
+
+  .xs-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-5); align-items: stretch; }
+  .xs-tray { border-radius: var(--radius-panel); background: var(--color-surface-2); display: grid; place-items: center; padding: var(--space-6) var(--space-5); }
+  .xs-paper { inline-size: 380px; box-sizing: border-box; background: var(--color-surface); border: 1px solid var(--color-divider); padding: var(--space-5) var(--space-5) var(--space-6); font-size: var(--text-md); line-height: 24px; font-variant-numeric: tabular-nums; color: var(--color-text); }
+  .xs-shop { text-align: center; font-weight: 600; font-size: var(--text-lg); letter-spacing: .02em; }
+  .xs-c { text-align: center; color: var(--color-text-muted); font-size: var(--text-sm); }
+  .xs-rule { border: 0; border-top: 1px dashed var(--color-divider-strong); margin: var(--space-3) 0; }
+  .xs-l { display: flex; justify-content: space-between; gap: var(--space-3); }
+  .xs-l.is-total { font-weight: 600; font-size: var(--text-lg); margin-block-start: var(--space-1); }
+  .xs-l span:last-child { white-space: nowrap; }
+  .xs-claim { align-content: start; }
+  .xs-read { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+  .xs-read small { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .xs-fields { display: grid; gap: var(--space-3); }
+  .xs-fields ._field_y4s5i_156 { color: var(--color-text-muted); }
+  .xs-fields input { font-size: var(--text-md); }
+  .xs-fields input::placeholder { color: var(--color-chart-compare); }
+  .xs-vat { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: var(--space-2) var(--space-4); padding-block: var(--space-3); border-block: 1px solid var(--color-divider); block-size: 108px; box-sizing: border-box; }
+  .xs-vat-main { display: grid; gap: var(--space-1); }
+  .xs-vat-k { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 18px; }
+  .xs-vat-label { display: flex; align-items: baseline; min-block-size: 30px; font-size: var(--text-xl); }
+  .xs-vat-acts { display: flex; gap: var(--space-1); margin-inline-end: calc(var(--space-2) * -1); }
+  .xs-vat .xs-wait { color: var(--color-chart-compare); font-size: var(--text-sm); }
+  .xs-send { display: flex; gap: var(--space-3); }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs"><div class="_line_zx20y_59"><ul class="_tabs_zx20y_9"><li><a class="_tab_zx20y_9" href="#/finance">Finance desk</a></li><li><a class="_tab_zx20y_9" href="#/finance">Bank reconciliation</a></li><li><a class="_tab_zx20y_9" href="#/finance" aria-current="page">Expense claims</a></li><li><a class="_tab_zx20y_9" href="#/finance">Sales invoice</a></li><li><a class="_tab_zx20y_9" href="#/finance">VAT return pack</a></li><li><a class="_tab_zx20y_9" href="#/finance">Supplier bills</a></li><li><a class="_tab_zx20y_9" href="#/finance">Journals</a></li><li><a class="_tab_zx20y_9" href="#/finance">Trial balance</a></li><li><a class="_tab_zx20y_9" href="#/finance">Chart of accounts</a></li></ul></div></nav>
+<div class="_page_1vb3v_2">
+<header class="_head_1vb3v_17" data-tabs="true"><div class="_headRow_1vb3v_86"><div class="_titleWrap_1vb3v_102"><h1 class="_title_1vb3v_102" id="report-title">New expense claim</h1></div></div><p class="_lede_1vb3v_118">From a receipt. Check what was read, then send it to be signed off.</p></header>
+<div class="xs-grid">
+  <div class="xs-tray" aria-label="Receipt">
+    <div class="xs-paper">
+      <div class="xs-shop">Corner Stationery (sample)</div>
+      <div class="xs-c">Tax invoice · 27 Oct</div>
+      <hr class="xs-rule">
+      <div class="xs-l"><span>A4 paper, 5 reams</span><span>125.00</span></div>
+      <div class="xs-l"><span>Printer ink, 2</span><span>95.00</span></div>
+      <div class="xs-l"><span>Folders, 10</span><span>30.00</span></div>
+      <hr class="xs-rule">
+      <div class="xs-l"><span>Subtotal</span><span>250.00</span></div>
+      <div class="xs-l"><span>VAT 5%</span><span>12.50</span></div>
+      <div class="xs-l is-total"><span>Total AED</span><span>262.50</span></div>
+      <hr class="xs-rule">
+      <div class="xs-c">Paid by card · Thank you</div>
+    </div>
+  </div>
+  <section class="_card_6wzb7_12 xs-claim" aria-label="Claim">
+    <div class="xs-read"><h2 class="_h2_6wzb7_28">Claim</h2><small data-only="1">Reading the receipt</small><small data-from="2">Read from the receipt by the AI assistant</small></div>
+    <div class="xs-fields">
+      <label class="_field_y4s5i_156">Merchant<input data-only="1" value="" placeholder="Merchant"><input data-from="2" value="Corner Stationery (sample)"></label>
+      <div class="_grid2_y4s5i_178">
+        <label class="_field_y4s5i_156">Day<input data-only="1" value="" placeholder="Day"><input data-from="2" value="27 Oct"></label>
+        <label class="_field_y4s5i_156">Amount (AED)<input data-only="1" value="" placeholder="0.00" inputmode="decimal" dir="ltr"><input data-from="2" value="262.50" inputmode="decimal" dir="ltr"></label>
+      </div>
+      <label class="_field_y4s5i_156">What it was for<input data-only="1" value="" placeholder="What it was for"><input data-from="2" value="Office stationery"></label>
+    </div>
+    <div class="xs-vat">
+      <div class="xs-vat-main">
+        <span class="xs-vat-k">VAT on this receipt</span><span class="xs-vat-label"><span data-only="1" class="_none_1vb3v_1407">–</span><span data-from="2"><span class="_money_rif5u_3 _lg_rif5u_56" dir="ltr"><span class="visually-hidden">AED 12.50</span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">AED</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">12<span class="_frac_rif5u_27">.50</span></span></span></span></span></span>
+        <span data-only="1" class="xs-wait">Waiting for the receipt to be read</span>
+        <span class="_status_1s68d_12" data-from="2"><span class="_dot_1s68d_19" data-tone="check" aria-hidden="true"></span>Held until someone decides</span>
+      </div>
+      <div class="xs-vat-acts" data-from="2"><button type="button" class="_btn_31nh3_4 _quiet_31nh3_7">Reclaim</button><button type="button" class="_btn_31nh3_4 _quiet_31nh3_7">Do not reclaim</button></div>
+    </div>
+    <div class="xs-send"><button type="button" class="_btn_31nh3_4 _primary_31nh3_5" data-from="2">Send for sign-off</button><button type="button" class="_btn_31nh3_4 _primary_31nh3_5" aria-disabled="true" data-only="1">Send for sign-off</button><button type="button" class="_btn_31nh3_4 _secondary_31nh3_6">Save as draft</button></div>
+  </section>
+</div>
+</div>
+</template>

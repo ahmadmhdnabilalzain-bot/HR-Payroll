@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><title>Salary file</title>
+<!--
+  Scene 06. "And where your bank's channel is connected, the salary file goes out over it."
+  s1: salary file prepared and checked; button "Send over the bank's channel".
+  s2: "Sent over the bank's channel" (22 px, green dot), "Where the bank's channel is connected" beneath.
+  The product only sends the file: no wording that the bank or any authority did anything.
+  s1 focus: 380,409,492,113 (status "Prepared and checked" and the send button 380,470,251,52); whole file card 260,249,644,304
+  s2 focus: 380,426,492,50 ("Sent over the bank's channel" 22 px and the sub-line); checks and sign-off card 936,249,460,395
+-->
+<script src="shared/frame.js" data-role="hr" data-area="Pay" data-tab="Salary file"></script>
+<style>
+  ._page_ye9in_1 > ._head_1h1mb_2 { margin-block-end: 0; }
+  .ps-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: start; }
+  .ps-grid ._fileCard_198qi_884 { margin-block-start: 0; }
+  .ps-file ._hero_rif5u_32 { font-size: 56px; }
+  .ps-slot { min-block-size: 112px; margin-block-start: var(--space-4); padding-block-start: var(--space-4); border-block-start: 1px solid var(--color-divider); display: grid; align-content: start; gap: var(--space-4); }
+  .ps-slot ._status_198qi_949 { color: var(--color-text); }
+  .ps-slot ._btn_31nh3_4 { justify-self: start; }
+  .ps-sent { display: grid; gap: var(--space-1); }
+  .ps-sent h2 { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; letter-spacing: -.01em; }
+  .ps-sent h2 .ps-dot { block-size: 10px; inline-size: 10px; border-radius: var(--radius-pill); background: var(--color-success); flex: none; }
+  .ps-sent p { margin: 0; padding-inline-start: 22px; color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .ps-side { gap: var(--space-5); }
+  .ps-checks { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .ps-checks ._status_1vb3v_613 { font-size: 15px; white-space: normal; }
+  .ps-sub { display: grid; gap: var(--space-3); padding-block-start: var(--space-4); border-block-start: 1px solid var(--color-divider); }
+  .ps-label { color: var(--color-text-muted); font-size: 13px; font-weight: 500; margin: 0; }
+  .ps-who { display: flex; align-items: center; gap: var(--space-3); margin: 0; font-size: 15px; }
+  .ps-who b { font-weight: 500; }
+  .ps-channel { margin: 0; font-size: 15px; font-weight: 500; }
+</style>
+<template id="page">
+<div class="_page_ye9in_1">
+  <header class="_head_1h1mb_2">
+    <nav class="_crumbs_1h1mb_8" aria-label="Location"><ol>
+      <li><span data-static="">Pay</span><span class="_sep_1h1mb_49" aria-hidden="true">/</span></li>
+      <li><a href="#/pay-run">Pay run</a><span class="_sep_1h1mb_49" aria-hidden="true">/</span></li>
+    </ol></nav>
+    <div class="_row_1h1mb_59" data-static="">
+      <h1 class="_title_1h1mb_66">Salary file · October</h1>
+    </div>
+  </header>
+
+  <div class="ps-grid">
+    <div class="_fileCard_198qi_884 ps-file" data-ready="true">
+      <span class="_fileGlyph_198qi_899" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5ZM14 3v5h5"></path></svg>
+      </span>
+      <div class="_fileCardText_198qi_928">
+        <p class="_fileLabel_198qi_934">Salary file</p>
+        <p class="_fileFigure_198qi_940"><i data-m="AED 933,730.94" data-size="hero"></i></p>
+        <p class="_fileMeta_198qi_944">31 people · Zarqan Demo Bank PJSC · pays on 30 Oct</p>
+        <div class="ps-slot" data-focus="1,2">
+          <p class="_status_198qi_949" data-only="1"><span class="_pip_198qi_603" aria-hidden="true"></span>Prepared and checked</p>
+          <button type="button" class="_btn_31nh3_4 _primary_31nh3_5 _large_31nh3_4" data-only="1">Send over the bank's channel</button>
+          <div class="ps-sent" role="status" data-from="2">
+            <h2><span class="ps-dot" aria-hidden="true"></span>Sent over the bank's channel</h2>
+            <p>Where the bank's channel is connected</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="_card_6wzb7_12 ps-side" aria-label="Before it goes out">
+      <div class="_cardHead_6wzb7_20"><h2 class="_h2_6wzb7_28">Checks</h2></div>
+      <ul class="ps-checks">
+        <li><span class="_status_1vb3v_613" data-tone="ok"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Every person has a valid IBAN</span></li>
+        <li><span class="_status_1vb3v_613" data-tone="ok"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Totals match the signed-off run</span></li>
+        <li><span class="_status_1vb3v_613" data-tone="ok"><span class="_dot_1vb3v_631" aria-hidden="true"></span>File format checked</span></li>
+      </ul>
+      <div class="ps-sub">
+        <p class="ps-who"><span class="_avatar_jghk8_1" data-size="sm" data-tone="3" data-palette="neutral" aria-hidden="true">KN</span><span>Signed off by <b>Khalid Al Nuaimi</b></span></p>
+        <p class="ps-who"><span class="_avatar_jghk8_1" data-size="sm" data-tone="5" data-palette="neutral" aria-hidden="true">FK</span><span>Released by <b>Fatima Al Ketbi</b></span></p>
+      </div>
+      <div class="ps-sub">
+        <p class="ps-label">Channel</p>
+        <p class="ps-channel">Zarqan Demo Bank · Sample data</p>
+      </div>
+    </section>
+  </div>
+</div>
+</template>
+<script>
+/* Expands <i data-m="AED 1,234.56" data-size="hero|lg|md|sm"> into the product's own Money markup (copied from the refs). */
+(function () {
+  var S = { hero: "_hero_rif5u_32", lg: "_lg_rif5u_56", md: "_md_rif5u_67", sm: "_sm_rif5u_72" };
+  document.getElementById("page").content.querySelectorAll("i[data-m]").forEach(function (el) {
+    var v = el.dataset.m, p = v.split(" "), num = p[1], d = num.indexOf(".");
+    el.outerHTML = '<span class="_money_rif5u_3 ' + S[el.dataset.size || "md"] + '" dir="ltr"><span class="visually-hidden">' + v +
+      '</span><span hidden=""></span><span aria-hidden="true" class="_lead_rif5u_15"><span class="_cur_rif5u_20">' + p[0] +
+      '</span></span><span class="_stack_rif5u_85" aria-hidden="true"><span class="_settled_rif5u_134">' + num.slice(0, d) +
+      '<span class="_frac_rif5u_27">' + num.slice(d) + "</span></span></span></span>";
+  });
+})();
+</script>

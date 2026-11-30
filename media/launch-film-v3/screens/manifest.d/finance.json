@@ -1,0 +1,24 @@
+{
+  "pages": [
+    {
+      "page": "finance-recon",
+      "states": 3
+    },
+    {
+      "page": "expense-scan",
+      "states": 2
+    },
+    {
+      "page": "sales-invoice",
+      "states": 2
+    },
+    {
+      "page": "vat-pack",
+      "states": 2
+    },
+    {
+      "page": "finance-tiles",
+      "states": 1
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html><meta charset="utf-8"><title>Calibration</title>
+<!--
+  Reach (scene 08): 360 view with the nine-box grid (Performance across, Potential up), Aisha Al Marri selected.
+  s1 focus: 772,289,624,465 (selected cell 772,358,224,132 with Aisha ring 827,396,36,36, plus her 360 panel 1028,289,368,446)
+-->
+<script src="shared/frame.js" data-role="hr" data-area="People" data-tab="Calibration"></script>
+<style>
+  /* page-only: the nine-box (hairline cells on one white panel) and the 360 source bars */
+  .r3-box { display: grid; grid-template-columns: 24px 40px minmax(0,1fr); grid-template-rows: auto auto; gap: 0; }
+  .r3-ylab { grid-row: 1; grid-column: 1; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: var(--color-text-muted); font-size: 13px; line-height: 18px; font-weight: 500; }
+  .r3-yticks { grid-row: 1; grid-column: 2; display: grid; grid-template-rows: repeat(3, 1fr); color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .r3-yticks span { align-self: center; }
+  .r3-grid { grid-row: 1; grid-column: 3; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); grid-auto-rows: 132px; border-radius: var(--radius-panel); background: var(--color-surface); overflow: hidden; }
+  .r3-cell { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-3); border-inline-start: 1px solid var(--color-divider); border-block-start: 1px solid var(--color-divider); }
+  .r3-cell:nth-child(3n+1) { border-inline-start: 0; }
+  .r3-cell:nth-child(-n+3) { border-block-start: 0; }
+  .r3-cell[aria-current="true"] { background: var(--color-surface-secondary); }
+  .r3-n { color: var(--color-text-muted); font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+  .r3-av { display: flex; flex-wrap: wrap; gap: 6px; }
+  .r3-sel { box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-text); }
+  .r3-xticks { grid-row: 2; grid-column: 3; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding-block-start: var(--space-2); color: var(--color-text-muted); font-size: 13px; line-height: 18px; text-align: center; }
+  .r3-xlab { grid-column: 1 / -1; margin-block-start: var(--space-1); font-weight: 500; }
+  .r3-who { display: flex; align-items: center; gap: var(--space-3); }
+  .r3-who b { display: block; font-size: 17px; line-height: 22px; font-weight: 600; }
+  .r3-who small { display: block; color: var(--color-text-muted); font-size: 13px; line-height: 18px; }
+  .r3-src { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .r3-src li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px var(--space-3); }
+  .r3-src .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .r3-track { grid-column: 1 / -1; block-size: 4px; border-radius: var(--radius-pill); background: var(--color-surface); overflow: hidden; }
+  .r3-track > i { display: block; block-size: 100%; background: var(--color-text); }
+</style>
+<template id="page">
+<nav class="_wrap_zx20y_3" aria-label="In this group" data-vt="tabs">
+<div class="_line_zx20y_59">
+<ul class="_tabs_zx20y_9">
+<li><a class="_tab_zx20y_9">Appraisals</a></li>
+<li><a class="_tab_zx20y_9">Goals</a></li>
+<li><a class="_tab_zx20y_9">Departments</a></li>
+<li><a class="_tab_zx20y_9">Skills</a></li>
+<li><a class="_tab_zx20y_9">Training and learning</a></li>
+<li><a class="_tab_zx20y_9">Engagement surveys</a></li>
+<li><a class="_tab_zx20y_9">Compensation planning</a></li>
+<li><a class="_tab_zx20y_9">Workforce planning</a></li>
+<li><a class="_tab_zx20y_9" aria-current="page">Calibration and sign-off</a></li>
+<li><a class="_tab_zx20y_9">Career lattice</a></li>
+</ul>
+</div>
+</nav>
+<div class="_page_1vb3v_2 _record_1vb3v_707" data-side="true">
+<div class="_recordHead_1vb3v_721" data-record-head="">
+<header class="_head_1vb3v_17" data-tabs="true">
+<div class="_headRow_1vb3v_86">
+<div class="_titleWrap_1vb3v_102">
+<h1 class="_title_1vb3v_102">Annual review</h1>
+<span class="_pill_1vb3v_614" data-tone="neutral"><span class="_dot_1vb3v_631" aria-hidden="true"></span>Calibration</span>
+</div>
+</div>
+<p class="_lede_1vb3v_118">Where each person sits on performance and potential. HR moves a person only with a reason.</p>
+</header>
+</div>
+<aside class="_aside_1vb3v_742" aria-label="Aisha Al Marri" id="panel">
+<div class="r3-who">
+<span class="_avatar_jghk8_1 " data-size="md" data-tone="3" data-palette="neutral" data-face="" aria-hidden="true">AM</span>
+<span><b>Aisha Al Marri</b><small>Corporate banking</small></span>
+</div>
+<section class="_asideBlock_1vb3v_771" aria-label="360 feedback">
+<h2 class="_asideTitle_1vb3v_783">360 feedback, from 7 people</h2>
+<ul class="r3-src">
+<li><span>Manager</span><span class="v">4.5</span><span class="r3-track"><i style="inline-size: 90%;"></i></span></li>
+<li><span>3 peers</span><span class="v">4.2</span><span class="r3-track"><i style="inline-size: 84%;"></i></span></li>
+<li><span>2 direct reports</span><span class="v">4.4</span><span class="r3-track"><i style="inline-size: 88%;"></i></span></li>
+<li><span>Self</span><span class="v">4.0</span><span class="r3-track"><i style="inline-size: 80%;"></i></span></li>
+</ul>
+</section>
+<section class="_asideBlock_1vb3v_771" aria-label="Next">
+<p class="_nextText_1vb3v_790">High performance, high potential. Peers and reports are shown together, never one by one.</p>
+<div class="_asideActions_1vb3v_795">
+<button type="button" class="_btn_31nh3_4 _secondary_31nh3_6">Open her review</button>
+</div>
+</section>
+</aside>
+<div class="_recordMain_1vb3v_725">
+<div class="_tabs_1vb3v_401" role="tablist">
+<button type="button" role="tab" aria-selected="false">Overview</button>
+<button type="button" role="tab" aria-selected="false">Reviews</button>
+<button type="button" role="tab" aria-selected="true">Calibration</button>
+<button type="button" role="tab" aria-selected="false">Outcomes</button>
+<button type="button" role="tab" aria-selected="false">Reports</button>
+<button type="button" role="tab" aria-selected="false">Setup</button>
+</div>
+<div class="_tabPanel_1vb3v_873">
+<div class="r3-box" aria-label="Nine-box">
+<span class="r3-ylab">Potential, low to high</span>
+<div class="r3-yticks"><span>High</span><span>Mid</span><span>Low</span></div>
+<div class="r3-grid">
+<div class="r3-cell"><span class="r3-n">1</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="1" data-palette="neutral" data-face="" aria-hidden="true">MH</span></span></div>
+<div class="r3-cell"><span class="r3-n">3</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="2" data-palette="neutral" data-face="" aria-hidden="true">GW</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="3" data-palette="neutral" data-face="" aria-hidden="true">SA</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="4" data-palette="neutral" data-face="" aria-hidden="true">LB</span></span></div>
+<div class="r3-cell" aria-current="true"><span class="r3-n">3</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="5" data-palette="neutral" data-face="" aria-hidden="true">NS</span><span class="_avatar_jghk8_1 r3-sel" data-size="md" data-tone="3" data-palette="neutral" data-face="" id="sel" aria-label="Aisha Al Marri">AM</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="7" data-palette="neutral" data-face="" aria-hidden="true">KS</span></span></div>
+<div class="r3-cell"><span class="r3-n">2</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="2" data-palette="neutral" data-face="" aria-hidden="true">OT</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="6" data-palette="neutral" data-face="" aria-hidden="true">HK</span></span></div>
+<div class="r3-cell"><span class="r3-n">8</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="3" data-palette="neutral" data-face="" aria-hidden="true">DM</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="1" data-palette="neutral" data-face="" aria-hidden="true">RP</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="4" data-palette="neutral" data-face="" aria-hidden="true">YA</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="7" data-palette="neutral" data-face="" aria-hidden="true">TN</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="5" data-palette="neutral" data-face="" aria-hidden="true">SB</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="1" data-palette="neutral" data-face="" aria-hidden="true">EC</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="2" data-palette="neutral" data-face="" aria-hidden="true">ZH</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="3" data-palette="neutral" data-face="" aria-hidden="true">BK</span></span></div>
+<div class="r3-cell"><span class="r3-n">4</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="4" data-palette="neutral" data-face="" aria-hidden="true">KI</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="5" data-palette="neutral" data-face="" aria-hidden="true">FA</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="6" data-palette="neutral" data-face="" aria-hidden="true">RH</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="7" data-palette="neutral" data-face="" aria-hidden="true">MR</span></span></div>
+<div class="r3-cell"><span class="r3-n">1</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="2" data-palette="neutral" data-face="" aria-hidden="true">NK</span></span></div>
+<div class="r3-cell"><span class="r3-n">5</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="6" data-palette="neutral" data-face="" aria-hidden="true">HS</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="3" data-palette="neutral" data-face="" aria-hidden="true">LT</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="1" data-palette="neutral" data-face="" aria-hidden="true">JR</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="4" data-palette="neutral" data-face="" aria-hidden="true">AS</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="7" data-palette="neutral" data-face="" aria-hidden="true">QW</span></span></div>
+<div class="r3-cell"><span class="r3-n">2</span><span class="r3-av"><span class="_avatar_jghk8_1 " data-size="md" data-tone="5" data-palette="neutral" data-face="" aria-hidden="true">CB</span><span class="_avatar_jghk8_1 " data-size="md" data-tone="1" data-palette="neutral" data-face="" aria-hidden="true">DT</span></span></div>
+</div>
+<div class="r3-xticks"><span>Low</span><span>Mid</span><span>High</span><span class="r3-xlab">Performance, low to high</span></div>
+</div>
+</div>
+</div>
+<footer class="_foot_1vb3v_1440 " data-page-foot=""><span>Fictional demo data. Rules as we read them.</span></footer>
+</div>
+</template>
