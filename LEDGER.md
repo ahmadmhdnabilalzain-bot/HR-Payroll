@@ -5605,3 +5605,51 @@ regulatory or compliance claims, no unbuilt feature presented as built,
 British spelling, ink/paper/grey design language. Voice: local neural TTS
 (no cloud TTS available). Renders run niced under a separate lock so the
 app builds are not starved.
+
+## 24cv. Owner ruling: competitor gaps become pending builds (30 Nov 2026)
+
+Owner direction: the plan is that MubinFlow has every capability the
+competitors have, combined, plus extra capabilities no competitor has.
+
+Standing rule (applies to every session and agent):
+- Whenever research shows a competitor (Bayzat, Keka, Zoho, or any other
+  named later) documents a capability that MubinFlow does not have, add it
+  to this ledger in the section "Competitor gaps: pending build" below
+  without asking. One row each: capability, who documents it, source
+  number and date, MubinFlow today, status PENDING BUILD.
+- PENDING BUILD is a backlog status only: no dates, no promise to a
+  customer, and sales material labels such items "Planned", never built.
+- When an item is built, change its status and move it to the built list.
+- Also keep a list of "no one has this" differentiators (features the
+  competitors do not document); sales material may call them ours only
+  as "not documented in the pages we read".
+
+### Competitor gaps: pending build (seed, from the 30 Nov comparison sheet)
+Source: docs/marketing/MubinFlow-Comparison-Evidence.pdf, page 4 to 5
+(retrieved 30 Nov 2026). Zoho and further gaps to be appended when the
+Zoho research (docs/marketing/inventory/zoho-research.md) is merged.
+
+| # | Capability | Documented by | MubinFlow today | Status |
+|---|-----------|---------------|-----------------|--------|
+| 1 | Native mobile apps (iOS, Android) | Bayzat, Keka | Phone layouts in the browser | PENDING BUILD |
+| 2 | Pay the bank directly (exchange-house and bank routes) | Bayzat | Files made and checked; Demo channel only | PENDING BUILD |
+| 3 | Applicant tracking depth (AI CV ranking, video interviews, job boards, career pages) | Bayzat, Keka | Requisitions, pipeline, scorecards, offers | PENDING BUILD |
+| 4 | Learning courses (LMS) | Bayzat, Keka | Completion records, short safety trainings | PENDING BUILD |
+| 5 | Engagement surveys builder and recognition | Bayzat, Keka | Weekly pulse, closed results | PENDING BUILD |
+| 6 | 360 feedback and nine-box | Bayzat, Keka | Appraisal cycles, calibration, goals, OKRs | PENDING BUILD |
+| 7 | Project billing and timesheet billing | Bayzat, Keka | Not in product | PENDING BUILD |
+| 8 | Insurance brokerage, cards and global accounts | Bayzat | Cover and cards recorded only | PENDING BUILD (scope to confirm) |
+| 9 | Named integrations and connectors (count) | Bayzat 80+, Keka 100+ | Open API, keys, webhooks; no named connectors | PENDING BUILD |
+| 10 | Biometric devices and face check-in | Bayzat, Keka | Device settings, check-in web/phone/kiosk | PENDING BUILD |
+| 11 | Payroll for several entities | Keka, Bayzat | One legal entity per account | PENDING BUILD |
+| 12 | Payroll in several currencies | Bayzat | One currency per account | PENDING BUILD |
+| 13 | UAE-national pension computation (GPSSA) | Keka | Shown as Not computed with the reason | PENDING BUILD (rule source to confirm) |
+| 14 | DEWS for DIFC | Keka, Bayzat | Not in product | PENDING BUILD |
+| 15 | Duty resumption after long leave | Keka | Not in product | PENDING BUILD |
+| 16 | Pay penalty for early leaving as a company policy | Keka, Bayzat | Flag only; no pay effect | PENDING BUILD |
+| 17 | Pay benchmarks and pay-gap checks (market data) | Keka | Compensation slider and drafts; no market data | PENDING BUILD |
+| 18 | Free-form workflow builder | Bayzat Studio | Configurable sign-off levels | PENDING BUILD |
+| 19 | AI assistants (Copilot, assistants, MCP server) | Bayzat, Keka | Rule-based finders; no AI assistant | PENDING BUILD |
+| 20 | Receipt scanning (OCR) as a product feature | Bayzat, Keka | Sample-document reader and text PDFs | PENDING BUILD |
+| 21 | Scheduled report delivery | Bayzat, Keka | Analysis builder, saved views; no scheduling | PENDING BUILD |
+| 22 | Intercompany chat (named in 24by) | named by the owner | Messages (direct threads) built | CHECK |
