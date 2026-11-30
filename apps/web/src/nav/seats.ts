@@ -74,6 +74,9 @@ export const GRANTS: readonly Grant[] = [
       // The pay run's Finance check (totals only), the ledger, supplier
       // payables and Other payments (LEDGER 24bf).
       "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
+      // Group view (24cx): rates, entity ledgers and recharges; never a
+      // person's payslip, so not entities.pay.
+      "entities.rates", "entities.ledger", "entities.recharges",
       "ledger.journals", "ledger.chart", "ledger.trial", "ledger.matrix",
       "ledger.periods", "ledger.export",
       "payables.suppliers", "payables.bills", "payables.payments",
@@ -92,7 +95,8 @@ export const GRANTS: readonly Grant[] = [
       "pay.loans", "reports.loans", "reports.journal", "ledger.journals",
       "ledger.chart", "ledger.trial", "ledger.matrix", "ledger.periods",
       "payables.suppliers", "payables.bills", "payables.payments",
-      "payables.statement"],
+      "payables.statement", "entities.rates", "entities.ledger",
+      "entities.recharges"],
     data: ["expense claims", "bank statement and its matches",
       "loans, fines and charges owed by staff", "ledger journal"],
     pay: "totals", assignedBy: ["gm", "hr"], hrNeedsGmSignOff: true,
