@@ -117,3 +117,24 @@ table.bh td{padding:.7mm 2.5mm .7mm 0}
 .note{margin-top:1.5mm}
 
 #p4 .sec.h3b{margin-top:3mm}
+
+/* by-area bar */
+.covh{font-size:9pt;margin:0 0 1.6mm;color:var(--ink-2)}
+.covh b{font-size:11pt;color:var(--ink)}
+.bar{border:1px solid var(--ink)}
+.seg{border-right:1px solid var(--bg)}
+.seg:last-child{border-right:0}
+.seg b{font-size:11pt}
+.key{flex-wrap:wrap;gap:.6mm 5mm;font-size:7.5pt}
+.split{font-size:8pt}
+col.c1{width:64mm}col.c2{width:61mm}col.c3{width:61mm}
+
+td{padding-top:.7mm;padding-bottom:.7mm}
+#p2 td,#p3 td,#p4 td{padding-top:.7mm;padding-bottom:.7mm}
+
+td:first-child{padding-left:6mm;text-indent:-6mm}
+.wy{text-indent:0;margin-left:0}
+.rn{text-indent:0}
+table.bh td:first-child{padding-left:0;text-indent:0}
+
+tr.g td:first-child{padding-left:2mm;text-indent:0}

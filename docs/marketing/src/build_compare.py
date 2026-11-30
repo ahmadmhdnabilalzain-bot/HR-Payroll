@@ -17,9 +17,10 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.getcwd()
 H = html.escape
 RETRIEVED = "30 November 2026"
-PAGE2_ROWS = int(os.environ.get("SPLIT", "15"))   # table rows on page 2; the rest go on page 3
-BEHIND_ON_P3 = int(os.environ.get("BSPLIT", "8"))  # they-have rows that start on page 3; the rest go on page 4
-PAGES = 4
+PAGE2_ROWS = int(os.environ.get("SPLIT", "14"))
+PAGE3_END = int(os.environ.get("SPLIT2", "29"))  # table rows up to here end on page 3; any left over start page 4   # table rows on page 2; the rest go on page 3
+BEHIND_ON_P4 = int(os.environ.get("BSPLIT", "8"))  # they-have rows that start on page 4; the rest go on page 5
+PAGES = 5
 
 LABEL = {"ND": "Not documented", "P": "Partial"}
 CLS = {"ND": "nd", "P": "pa"}
@@ -36,11 +37,17 @@ TESTS = {
     "vat": ["packages/api/tests/expense-check.test.ts"],
     "wfh": ["packages/api/tests/wfh-consent.test.ts"],
     "emi": ["packages/api/tests/emiratisation-api.test.ts", "packages/engine/tests/emiratisation.test.ts"],
+    "audit": ["packages/api/tests/audit.test.ts"],
+    "nosigner": ["packages/api/tests/pay-run-chain.test.ts"],
+    "correction": ["packages/api/tests/account-corrections.test.ts"],
+    "stepcheck": ["packages/api/tests/second-step.test.ts", "packages/api/tests/owner-step-up.test.ts"],
+    "routes": ["packages/engine/tests/termination.test.ts"],
+    "seats": ["packages/api/tests/assert-decidable.test.ts", "packages/api/tests/approvals-makers.test.ts"],
 }
 
 
 def all_rows():
-    return list(R.LEAD) + [r for _, g in R.TABLE for r in g]
+    return list(R.LEAD) + sorted(R.TABLE, key=lambda r: r["sec"])
 
 
 def check(rows):
@@ -154,7 +161,9 @@ def evidence_map(rows, counts, found):
              "Vendor evidence: `docs/research/2026-11-30-bayzat-feature-inventory.md` (bz = row number; about 230 distinct features) and `docs/research/2026-11-30-keka-feature-inventory.md` (kk = row, S-id or 23.x for the help-centre, API and review findings added 30 Nov; about 200 distinct features), with `2026-11-30-keka-api-and-reviews.md` and the help-centre raw file. Those feature counts are deliberately not on the sheet.",
              "Our evidence: code paths below (code is the truth); `gap` = row id in `docs/verification/2026-11-29-feature-gap-table.md`.",
              "Both inventories are partial reads (tool extraction of public pages; help-centre article bodies and the logged-in products not read).",
-             "No competitor price appears on the sheet (public figures conflict).", "",
+             "No competitor price appears on the sheet (public figures conflict).",
+             "Manifest review: all 262 entries of `docs/marketing/features-src/manifest.txt` were read. Where the specific mechanism is undocumented by a vendor it is a row; the rest are features both vendors document in kind (last line of the dropped list).",
+             "Words searched in all four vendor files (Bayzat inventory, Keka inventory, Keka help-centre raw file, Keka API and reviews note) for the restored and added rows: hash, tamper, maker-checker, re-auth, auditor, read-only, mask, sandbox, scenario, statement, reconcil, licence, regulated, alumni, minimum, duplicate, roll-call, undo, beneficiar, suggest, accommodation, previous employer, segregation. Hits are named in the cells; no hit means Not documented.", "",
              f"Counts: {counts['total']} rows where MubinFlow differs in our favour = {counts['demo']} shown in the product demonstration + {counts['handover']} available at handover; {counts['behind']} rows where they are ahead. Their rows are whole modules or single features; ours are single mechanisms, so the counts are not a score.", "",
              "| # | Row | Our status | Bayzat | Keka | Inventory refs | Gap row | Screen paths | Server or engine paths | Tests found |",
              "|---|---|---|---|---|---|---|---|---|---|"]
@@ -177,15 +186,17 @@ def evidence_map(rows, counts, found):
     open(os.path.join(SRC, "evidence-map.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
-def cover(counts):
-    return (f"<div class=\"cov\"><div class=\"bar\">"
-            f"<div class=\"seg a\" style=\"flex:{counts['demo']}\"><b>{counts['demo']}</b></div>"
-            f"<div class=\"seg h\" style=\"flex:{counts['handover']}\"><b>{counts['handover']}</b></div>"
-            f"<div class=\"seg t\" style=\"flex:{counts['behind']}\"><b>{counts['behind']}</b></div></div>"
-            f"<div class=\"key\"><span><i class=\"sw a\"></i><b>{counts['demo']}</b> we have, they do not, shown in the demonstration</span>"
-            f"<span><i class=\"sw h\"></i><b>{counts['handover']}</b> available at handover</span>"
-            f"<span><i class=\"sw t\"></i><b>{counts['behind']}</b> they have, we do not</span></div>"
-            f"<p class=\"split\">Their rows are whole features or modules; ours are single mechanisms. The counts are not a score.</p></div>")
+SHADES = [("#15140f", "#faf9f6"), ("#5c5a52", "#faf9f6"), ("#a6a399", "#15140f"), ("#d6d3ca", "#15140f")]
+
+
+def cover(rows, counts):
+    per = [sum(1 for r in rows if r["sec"] == i) for i in range(len(R.SECTIONS))]
+    segs = "".join(f'<div class="seg" style="flex:{n};background:{SHADES[i % 4][0]};color:{SHADES[i % 4][1]}"><b>{n}</b></div>' for i, n in enumerate(per))
+    key = "".join(f'<span><i class="sw" style="background:{SHADES[i % 4][0]}"></i>{H(R.SECTIONS[i])} <b>{n}</b></span>' for i, n in enumerate(per))
+    return (f'<div class="cov"><p class="covh"><b>{counts["total"]}</b> differences in our favour, by area '
+            f'({counts["demo"]} shown in the demonstration, {counts["handover"]} available at handover)</p>'
+            f'<div class="bar">{segs}</div><div class="key">{key}</div>'
+            f'<p class="split">Separate list, page 4: <b>{counts["behind"]}</b> features they have and we do not. Their entries are whole features or modules; ours are single mechanisms.</p></div>')
 
 
 def main():
@@ -199,14 +210,16 @@ def main():
     n_ho = sum(1 for r in rows if r["handover"])
     counts = dict(total=total, demo=total - n_ho, handover=n_ho, behind=len(R.BEHIND))
     cards = "".join(card(i + 1, r) for i, r in enumerate(R.LEAD))
-    flat = [(gn, r) for gn, rs in R.TABLE for r in rs]
+    flat = [(R.SECTIONS[r["sec"]], r) for r in sorted(R.TABLE, key=lambda r: r["sec"])]
     t2, n2 = table(flat[:PAGE2_ROWS], len(R.LEAD))
-    if PAGE2_ROWS < len(flat) and flat[PAGE2_ROWS][0] == flat[PAGE2_ROWS - 1][0]:
-        flat[PAGE2_ROWS][1]["cont"] = True
-    t3, n3 = table(flat[PAGE2_ROWS:], n2)
-    assert n3 == total, (n3, total)
-    b3 = behind_table(R.BEHIND[:BEHIND_ON_P3])
-    b4 = behind_table(R.BEHIND[BEHIND_ON_P3:])
+    for a in (PAGE2_ROWS, PAGE3_END):
+        if a < len(flat) and flat[a][0] == flat[a - 1][0]:
+            flat[a][1]["cont"] = True
+    t3, n3 = table(flat[PAGE2_ROWS:PAGE3_END], n2)
+    t4, n4 = table(flat[PAGE3_END:], n3) if PAGE3_END < len(flat) else ("", n3)
+    assert n4 == total, (n4, total)
+    b4 = behind_table(R.BEHIND[:BEHIND_ON_P4])
+    b5 = behind_table(R.BEHIND[BEHIND_ON_P4:])
     srcs = "".join(f"<li><b>{SRC_NO[k]}</b> {H(t)}</li>" for k, t in R.SOURCES)
     says = "".join(f"<div><b>&ldquo;{H(a)}&rdquo;</b> {H(renumber(b))}</div>" for a, b in R.SAYS)
     foot = lambda i: f"<div class=\"foot\"><span>Based on public material retrieved {RETRIEVED}. Vendor pages were read by tool and are partial. Confirm in the demonstration.</span><span>{i} of {PAGES}</span></div>"
@@ -222,7 +235,7 @@ def main():
   {top(f"Sales sheet &middot; public material, {RETRIEVED}")}
   <h1>Where MubinFlow differs from Bayzat and Keka</h1>
   <p class="lede">Only the differences, in both directions. What all three do is left out.</p>
-  {cover(counts)}
+  {cover(rows, counts)}
   {legend}
   <h2 class="sec">Lead with these ten</h2>
   <div class="leads">{cards}</div>
@@ -238,20 +251,26 @@ def main():
 <section class="page" id="p3">
   {top(f"Where MubinFlow differs &middot; rows {n2 + 1} to {n3}")}
   {t3}
-  <h2 class="sec h3b">When the client says&hellip;</h2>
-  <div class="obj">{says}</div>
-  <h2 class="sec h3b">They have, we do not</h2>
-  {b3}
   {foot(3)}
 </section>
 
 <section class="page" id="p4">
-  {top("They have, we do not &middot; sources")}
+  {top("They have, we do not")}
+  {t4}
+  <h2 class="sec{' h3b' if t4 else ''}">When the client says&hellip;</h2>
+  <div class="obj">{says}</div>
+  <h2 class="sec h3b">They have, we do not ({counts['behind']})</h2>
   {b4}
+  {foot(4)}
+</section>
+
+<section class="page" id="p5">
+  {top("They have, we do not &middot; sources")}
+  {b5}
   <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here)</h2>
   <ul class="src">{srcs}</ul>
   <p class="note">Vendor pages were read by tool and help-centre article bodies were not, so a vendor may document more than we saw. Our status comes from the product and its code (docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
-  {foot(4)}
+  {foot(5)}
 </section>
 </body></html>"""
     open(os.path.join(SRC, "page.html"), "w", encoding="utf-8").write(doc)
