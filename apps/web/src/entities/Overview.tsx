@@ -2,7 +2,7 @@ import { PageHead } from "../ui/templates";
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { formatDate } from "../i18n/format";
+import { formatDate, formatMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
@@ -27,6 +27,7 @@ import s from "./overview.module.css";
 export function Overview() {
   const { data, state } = useDemo();
   const say = useWords();
+  const { lang } = useLocale();
   const [which, setWhich] = useState<Which | null>(null);
   const acc = accessOf(state);
   const active = activeOf(state.entities.active, acc.consolidated);
@@ -44,7 +45,8 @@ export function Overview() {
   return (
     <section className={s.page}>
       <PageHead title={say("a.ov.title")} />
-      <p className={s.note}>{say("a.ov.month", { month: GROUP_MONTH })}</p>
+      <p className={s.note}>{say("a.ov.month",
+        { month: formatMonth(GROUP_MONTH, lang) })}</p>
       {active === ALL ? <AllTable c={g.c} open={setWhich} />
         : <Card c={g.c} id={active} open={setWhich}
           all={acc.consolidated} />}

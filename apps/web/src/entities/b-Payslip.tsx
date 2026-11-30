@@ -11,6 +11,7 @@ import { ForeignMoney } from "./ForeignMoney";
 import { GROUP_EMPLOYEES, GROUP_MONTH } from "./data";
 import { allRates, rateText } from "./money";
 import { entityNow, members } from "./pay";
+import { formatMonth } from "../i18n/format";
 import s from "./fx.module.css";
 
 /** `#/entities/pay/<personId>`: the payslip in the PAID currency, then
@@ -46,7 +47,7 @@ export function Payslip(p: { id: string }) {
         </header>
         <div className={s.kv}><span>{name(p.id)}{job !== undefined &&
           ` · ${job}`}</span><span>{say("b.slip.month",
-          { month: GROUP_MONTH })}</span></div>
+          { month: formatMonth(GROUP_MONTH, lang) })}</span></div>
         {rows.map(([k, v]) => (
           <div key={k} className={s.kv}><span>{say(k)}</span>
             <ForeignMoney minor={v} ccy={line.ccy} /></div>))}

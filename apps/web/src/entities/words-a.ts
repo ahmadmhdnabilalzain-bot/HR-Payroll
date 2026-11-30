@@ -48,7 +48,7 @@ export const EN_A: Record<string, string> = {
     "be added up. Add the rate first.",
   // Explain drawer
   "a.x.lede": "How this is worked out",
-  "a.x.dates": "Counted on {cut}; paid on {pay}, at that day's rate.",
+  "a.x.dates": "Counted on {cut}; pay date {pay}, at that day's rate.",
   "a.x.bank": "The main company's own figures come from its pay run, not " +
     "worked out here: {n} people, gross pay below.",
   "a.x.people": "People and their pay", "a.x.person": "Person",
@@ -136,7 +136,7 @@ export const AR_A: Record<string, string> = {
   "a.ov.noRate": "لا يوجد سعر {ccy} في {date} أو قبله، فلا يمكن جمع " +
     "المجموعة. أضف السعر أولاً.",
   "a.x.lede": "كيف حُسب هذا",
-  "a.x.dates": "الاحتساب في {cut}؛ والدفع في {pay} بسعر ذلك اليوم.",
+  "a.x.dates": "الاحتساب في {cut}؛ تاريخ الدفع {pay} بسعر ذلك اليوم.",
   "a.x.bank": "أرقام البنك نفسه من دورة رواتبه ولا تُحسب هنا: {n} " +
     "موظفاً، والإجمالي أدناه.",
   "a.x.people": "الأشخاص ورواتبهم", "a.x.person": "الشخص",

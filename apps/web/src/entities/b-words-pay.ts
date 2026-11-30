@@ -15,7 +15,7 @@ export const EN_PAY: Record<string, string> = {
   "b.pay.missing": "No {ccy} rate on or before {date}, so this month " +
     "cannot be worked out.",
   "b.pay.addRate": "Add the rate",
-  "b.pay.dates": "Counted to {cut}, paid on {pay}, in {ccy}.",
+  "b.pay.dates": "Counted to {cut}; pay date {pay}; in {ccy}.",
   "b.pay.posted": "Posted journals",
   "b.pay.postedBy": "{id} posted by {who} on {on}.",
   "b.pay.post": "Post this month",
@@ -64,7 +64,7 @@ export const AR_PAY: Record<string, string> = {
   "b.pay.missing": "لا يوجد سعر {ccy} في {date} أو قبله، فلا يمكن " +
     "احتساب هذا الشهر.",
   "b.pay.addRate": "أضف السعر",
-  "b.pay.dates": "محتسب حتى {cut}، يُدفع في {pay}، بعملة {ccy}.",
+  "b.pay.dates": "محتسب حتى {cut}؛ تاريخ الدفع {pay}؛ بعملة {ccy}.",
   "b.pay.posted": "القيود المرحّلة",
   "b.pay.postedBy": "رحّل {who} القيد {id} في {on}.",
   "b.pay.post": "رحّل هذا الشهر",

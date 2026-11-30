@@ -11,13 +11,14 @@ import { entityNow } from "./pay";
 import { whyNotPost } from "./state";
 import { GROUP_MONTH } from "./data";
 import { MAIN_ENTITY } from "./types";
+import { formatMonth } from "../i18n/format";
 import s from "./fx.module.css";
 
 /** `#/entities/pay`: one entity's month of pay, in each person's paid
  * currency and in the entity's own, with Post this month. */
 export function PayMonth() {
   const fx = useFx();
-  const { say, es, access, day } = fx;
+  const { say, es, access, day, lang } = fx;
   const [id, setId] = useState(startEntity(es.active, false));
   const [editing, setEditing] = useState<string | null>(null);
   const entity = entityNow(es, id);
@@ -27,7 +28,8 @@ export function PayMonth() {
   const why = whyNotPost(es, id, GROUP_MONTH);
   return (
     <Page title={say("b.pay.title")}>
-      <p className={s.muted}>{say("b.pay.lede", { month: GROUP_MONTH })}</p>
+      <p className={s.muted}>{say("b.pay.lede",
+        { month: formatMonth(GROUP_MONTH, lang) })}</p>
       <p className={s.muted}>{say("b.pay.bank")}{" "}
         <a href={hrefOf("pay-run")}>{say("b.pay.bankLink")}</a></p>
       <div className={s.bar}>
