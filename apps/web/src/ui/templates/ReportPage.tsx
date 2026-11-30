@@ -20,6 +20,7 @@ import { dur, easeOut, reduced, useEntrance, useReveal, veil }
 import { shareReport, sheetShare } from "./reportPdf";
 import b from "../button.module.css";
 import { useToast } from "../Toast";
+import { Empty } from "./Empty";
 import { PageFoot } from "./PageFoot";
 import { PageHead, type Crumb } from "./PageHead";
 import type { HeaderState } from "./StateWord";
@@ -105,6 +106,8 @@ export function ReportPage(p: {
   /** The head's state word; left out, "Ready". */
   state?: HeaderState;
   crumbs?: Crumb[];
+  /** When there are no rows: the designed empty state, not the table. */
+  empty?: { title: string; why?: string };
   /** Under the table, before the sources line (a count, a scope). */
   foot?: string;
   id?: string;
@@ -224,6 +227,10 @@ export function ReportPage(p: {
         </div>
       )}
       {p.chart}
+      {p.rows.length === 0 && p.empty !== undefined ? (
+        <Empty compact title={p.empty.title}
+          {...(p.empty.why === undefined ? {} : { why: p.empty.why })} />
+      ) : (
       <div className={s.tableScroll} role="region" tabIndex={0}
         aria-label={p.title}>
       <table className={s.table}>
@@ -274,6 +281,7 @@ export function ReportPage(p: {
         )}
       </table>
       </div>
+      )}
       {note !== "" && (
         <p className={s.note}>{masked ? maskMoney(note) : note}</p>)}
       <PageFoot extra={p.foot} />

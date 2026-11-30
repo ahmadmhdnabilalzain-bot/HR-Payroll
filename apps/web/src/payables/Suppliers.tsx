@@ -3,6 +3,7 @@ import { cleanIban, ibanValid, maskIbanTail, sampleIban }
   from "../demo/data/governance";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
 import { useToast } from "../ui/Toast";
 import { Amt, crumb, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -26,14 +27,17 @@ export function SupplierList(p: { pay: Pay }) {
   const { pay } = p;
   const { say, w } = pay;
   const work = mayWork(pay.seat);
+  const changes = w.suppliers.filter((x) =>
+    pendingChange(w, x.id) !== undefined).length;
   return (
-    <Page title={say("sup.title")}>
+    <Page title={say("sup.title")} lede={say("sup.intro")}
+      state={changes > 0
+        ? { word: say("ps.waiting", { n: changes }), tone: "warning" }
+        : { word: say("ps.suppliers", { n: w.suppliers.length }) }}
+      actions={work ? <a className={buttonClass("primary")}
+        href={hrefOf("payables", "suppliers", "new")}>{say("sup.add")}</a>
+        : undefined}>
       <Tabs at="suppliers" say={say} />
-      <p className={s.muted}>{say("sup.intro")}</p>
-      {work && <div className={s.actions}>
-        <a className={`${b.btn} ${b.primary}`}
-          href={hrefOf("payables", "suppliers", "new")}>{say("sup.add")}</a>
-      </div>}
       <ul className={s.rows}>
         {w.suppliers.map((x) => {
           const bills = w.bills.filter((y) => y.supplierId === x.id);

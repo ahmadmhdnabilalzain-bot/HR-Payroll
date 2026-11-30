@@ -1,24 +1,23 @@
 import { Money } from "../../ui/Money";
-import { ReportPage } from "../../ui/templates";
-import { plural, useMoney } from "../fmt";
+import { ReportPage, type Cell } from "../../ui/templates";
+import { plural } from "../fmt";
 import { useCostSource } from "./load";
 
 /** X07: gratuity liability by department, with the company total. */
 export function GratuityLiabilityScreen() {
   const src = useCostSource();
-  const { m } = useMoney();
   const g = src.gratuity;
-  const rows = g.byDepartment.map((d) => {
+  const rows: Cell[][] = g.byDepartment.map((d) => {
     const mine = g.rows.filter((r) => r.departmentId === d.departmentId);
     const counted = mine.filter((r) => r.amount !== null).length;
     const left = mine.length - counted;
     return [d.departmentText, plural(counted, "person", "people"),
       left === 0 ? "None" : `${left} not counted`,
-      counted === 0 ? "None counted" : m(d.amount)];
+      counted === 0 ? "None counted" : { fils: d.amount }];
   });
   rows.push(["Total", plural(g.counts.paid, "person", "people"),
     `${g.counts["not-eligible"] + g.counts["not-applicable"]} not counted`,
-    m(g.total)]);
+    { fils: g.total }]);
   const max = g.byDepartment.reduce((a, d) => d.amount > a ? d.amount : a,
     0n);
   const bars = [...g.byDepartment.map((d) => max === 0n ? 0

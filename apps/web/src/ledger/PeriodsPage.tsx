@@ -6,7 +6,7 @@ import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Status } from "../pay/parts";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Page, WhyLine } from "./bits";
 import { closeBlocker } from "./derive";
@@ -150,10 +150,14 @@ export function PeriodsPage() {
   const say = useSay();
   const { lang } = useLocale();
   const log = api.s.ledgerLog;
+  const waiting = waitingAsks(log).length;
   const done = log.flatMap((e) => e.kind === "period-decide" ? [e] : []);
   return (
     <Page>
       <PageHead title={say("p.title")} lede={say("p.lede")}
+        state={waiting > 0
+          ? { word: say("state.waiting", { n: waiting }), tone: "warning" }
+          : { word: say("state.upToDate"), tone: "success" }}
         crumbs={[{ label: say("journals.title"),
           href: hrefOf("ledger", "journals") }]} />
       <section className={s.card} aria-label={say("p.period")}>
@@ -166,7 +170,7 @@ export function PeriodsPage() {
       </section>
       <section className={s.card} aria-label={say("p.history")}>
         <h2 className={s.h2}>{say("p.history")}</h2>
-        {done.length === 0 ? <p className={s.note}>{say("p.noHistory")}</p>
+        {done.length === 0 ? <Empty compact title={say("p.noHistory")} />
           : (
             <ul className={s.list}>
               {done.map((e) => {

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
+import { buttonClass } from "../ui/Button";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -21,6 +23,7 @@ export function BillList(p: { pay: Pay }) {
   const toast = useToast();
   const [filter, setFilter] = useState<"all" | BillState>("all");
   const rows = w.bills.filter((x) => filter === "all" || x.state === filter);
+  const waiting = w.bills.filter((x) => x.state === "waiting").length;
   const used = new Set(w.bills.map((x) => x.fromDraft));
   const work = mayWork(pay.seat);
   const ready = state.drafts.filter((d) => d.target === "payable" &&
@@ -39,20 +42,21 @@ export function BillList(p: { pay: Pay }) {
     navigate("payables", "bills", newId);
   };
   return (
-    <Page title={say("bill.title")}>
+    <Page title={say("bill.title")} lede={say("bill.intro")}
+      state={waiting > 0
+        ? { word: say("ps.waiting", { n: waiting }), tone: "warning" }
+        : { word: say("ps.upToDate"), tone: "success" }}
+      actions={work ? <a className={buttonClass("primary")}
+        href={hrefOf("payables", "bills", "new")}>{say("bill.add")}</a>
+        : undefined}>
       <Tabs at="bills" say={say} />
-      <p className={s.muted}>{say("bill.intro")}</p>
-      {work && <div className={s.actions}>
-        <a className={`${b.btn} ${b.primary}`}
-          href={hrefOf("payables", "bills", "new")}>{say("bill.add")}</a>
-      </div>}
       {work && (
         <>
           <h2 className={s.h2}>{say("bill.fromDocs")}</h2>
           <p className={s.muted}>{say("bill.fromDocsNote")}</p>
-          {ready.length === 0 && <p className={s.muted}>
-            {say("bill.noDocs")} <a href={hrefOf("docread")}>
-              {say("bill.openDocs")}</a></p>}
+          {ready.length === 0 && <Empty compact title={say("bill.noDocs")}
+            action={<a className={buttonClass("secondary")}
+              href={hrefOf("docread")}>{say("bill.openDocs")}</a>} />}
           <ul className={s.rows}>
             {ready.map((d) => {
               const m = fromReading(d, state.readings.find((x) =>
@@ -87,10 +91,11 @@ export function BillList(p: { pay: Pay }) {
       <div className={s.actions} role="group" aria-label={say("bill.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
+            className={`${b.btn} ${filter === f ? b.secondary : b.quiet}`}
             onClick={() => setFilter(f)}>{say(`bf.${f}`)}</button>))}
       </div>
-      {rows.length === 0 && <p className={s.muted}>{say("bill.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("bill.none")}
+        filtered={filter !== "all"} onClear={() => setFilter("all")} />}
       <ul className={s.rows}>
         {rows.map((x) => (
           <li key={x.id} className={s.row}>

@@ -6,7 +6,8 @@ import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import type { Fils } from "./model";
 import type { Pay } from "./usePay";
-import type { Say, WordKey } from "./words";
+import { PageHead, type Crumb, type HeaderState } from "../ui/templates";
+import { useWords, type Say, type WordKey } from "./words";
 import s from "./payables.module.css";
 
 /** An amount: always through <Money/>, so Hide amounts masks it. */
@@ -33,10 +34,20 @@ export function AmountInput(p: { label: string; value: string;
   );
 }
 
-export function Page(p: { title: string; children: ReactNode }) {
+/** A page of Payables: the shared head (crumb back to the overview,
+ * one state word, the one primary action), then the module's tabs. */
+export function Page(p: { title: string; state?: HeaderState;
+  lede?: string; crumbs?: Crumb[]; actions?: ReactNode;
+  children: ReactNode }) {
+  const say = useWords();
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title}
+        crumbs={p.crumbs ?? [{ label: say("ov.title"),
+          href: hrefOf("payables") }]}
+        {...(p.state === undefined ? {} : { state: p.state })}
+        {...(p.lede === undefined ? {} : { lede: p.lede })}
+        {...(p.actions === undefined ? {} : { actions: p.actions })} />
       {p.children}
     </div>
   );
