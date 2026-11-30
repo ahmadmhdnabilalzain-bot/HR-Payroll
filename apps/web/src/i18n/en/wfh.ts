@@ -121,3 +121,7 @@ export const wfh = {
   back: "Who has agreed",
   outside: "This page is not open to your role.",
 } as const satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { wfh: typeof wfh }
+}

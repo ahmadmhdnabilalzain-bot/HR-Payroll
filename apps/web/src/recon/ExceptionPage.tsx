@@ -148,7 +148,10 @@ function Draft(p: { e: ReconException; period: ReconPeriod }) {
   const [text, setText] = useState(p.e.draft);
   const r = useRecon(p.period);
   const may = mayPrepare(state) && !r.locked && p.e.resolution === null;
-  const sent = p.e.resolution?.message;
+  // Only a message sent to the bank is shown here: the marker of a
+  // supplier payment link (recon/payLink.ts) is not one.
+  const sent = p.e.resolution?.kind === "raised"
+    ? p.e.resolution.message : undefined;
   return (
     <section className={s.stack}
       aria-label={t("swRecon.excMessageTo", { bank: payrollBank() })}>

@@ -107,8 +107,14 @@ const ID_KIND: Record<string, Kind> = {
   listApiKeys: null, listBiDatasets: null, getBiFeed: "biDataset",
   getBiAllowList: "apiKey",
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
-  getPayRunChain: null,
+  getPayRunChain: null, listPayGroupChains: null, getPayGroupChain: null,
+  listPayCorrections: "payRun", getPayCorrection: "payCorrection",
+  getPayLeaverSettings: null, listPayLoanBalances: null,
+  getPayRunLeaverSettlements: "payRun", getFileLife: "payRun",
   getPaymentChannel: null, getPayment: "payRun",
+  // Other payments: a run id is no payment id, so the read is a 404.
+  getOtherPaymentChain: null, listOtherPayments: null,
+  getOtherPayment: "payRun", downloadOtherPaymentFile: "payRun",
 };
 
 /** Query strings a route needs. */
@@ -139,7 +145,8 @@ function visible(role: Role, t: Target | null, kind: Kind): boolean {
 
 const NEUTRAL_FILE_IDS = new Set(["getSalaryFile", "downloadSalaryFile"]);
 /** The run was not sent: a status read answers 404 (24cb). */
-const UNSENT_IDS = new Set(["getPayment"]);
+const UNSENT_IDS = new Set(["getPayment", "getOtherPayment",
+  "downloadOtherPaymentFile"]);
 
 function expected(r: RouteDef, role: Role, t: Target | null): number {
   if (!r.roles.includes(role)) return 403;
@@ -173,6 +180,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let s: Seeded;
   let runId: string;
   let sifId: string;
+  let correctionId: string;
   let inboundId: string;
   let hr: HrSeeded;
   const slips = {} as Record<Target, string>;
@@ -199,6 +207,10 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
       { wps: { employerId: "0000000123456", bankRoutingCode: "802420101" } });
     sifId = (await call(ctx.app, s.hr.token, s.companyId, "POST",
       `/v1/pay-runs/${runId}/sif`)).body.id;
+    correctionId = (await call(ctx.app, s.hr.token, s.companyId, "POST",
+      `/v1/pay-runs/${runId}/pay-corrections`, { reason: "Leak fixture",
+        lines: [{ employeeId: s.emp.report, kind: "other",
+          direction: "owed-back", amount: "10.00" }] })).body.id;
     inboundId = await inboundItemFor(ctx, s);
     sheets = await sheetFixtures(ctx, s);
     await wfhFixtures(ctx, s);
@@ -221,6 +233,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "payslip" ? TARGETS.map((t) => [t, slips[t]])
     : kind === "payRun" ? [[null, runId]]
     : kind === "sifFile" ? [[null, sifId]]
+    : kind === "payCorrection" ? [[null, correctionId]]
     : kind === "inboundItem" ? [[null, inboundId]]
     : kind === "claim" ? TARGETS.map((t) => [t, exp.claims[t]])
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
@@ -234,7 +247,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     ID_KIND[r.id] === "employeeQuery"
       ? `${r.path}?from=2026-03-01&to=2026-03-01&employeeId=${id}`
       : (id === null ? r.path : r.path.replace("{id}", id)
-        .replace("{index}", "0").replace("{dataset}", "headcount")) +
+        .replace("{index}", "0").replace("{dataset}", "headcount"))
+          .replace("{group}", "ops") +
         (r.id === "expensePayouts" ? `?payRunId=${runId}`
           : QUERY[r.id] ?? "");
 
@@ -350,6 +364,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     const b = await signup(ctx.app, "other");
     const mfa = await enableMfa(ctx.app, ctx.clock, b);
     const kinds: Kind[] = ["employee", "payslip", "payRun", "sifFile",
+      "payCorrection",
       "claim", "receipt", "inboundItem", "timesheet", "leaveType",
       ...HR_KINDS];
     const allIds = kinds.flatMap((k) => idsFor(k).map(([, id]) => id!));

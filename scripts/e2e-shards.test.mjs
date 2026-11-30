@@ -3,7 +3,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { GROUPS, SHARDS } from "../apps/web/scripts/e2e-shards.mjs";
+import { checkShards, GROUPS, SHARDS }
+  from "../apps/web/scripts/e2e-shards.mjs";
 import { expand, parseArgs, playwrightArgs, summary }
   from "../apps/web/scripts/e2e-shard.mjs";
 
@@ -15,6 +16,10 @@ test("every spec file is in a shard", () => {
   const named = new Set(Object.values(SHARDS).flatMap((s) => s.files));
   const missing = specs.filter((f) => !named.has(f));
   assert.deepEqual(missing, []);
+});
+
+test("shards.d agrees with the spec files", () => {
+  assert.deepEqual(checkShards(), []);
 });
 
 test("every file a shard names exists", () => {

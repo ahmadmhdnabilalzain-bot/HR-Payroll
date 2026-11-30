@@ -133,3 +133,7 @@ export const resign = {
   pdfDate: "Date",
   pdfEmployee: "Employee",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { resign: typeof resign }
+}

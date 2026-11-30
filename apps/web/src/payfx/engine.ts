@@ -228,6 +228,29 @@ export function nextRunOf(c: DemoCompany, items: readonly FxItem[])
   return runOf(c, items, nextMonth(c));
 }
 
+/**
+ * The person's loans in a later month start from what was left after
+ * the run month's instalment (24ap): the October payslip's balance
+ * after, not the October opening balance. The run month itself is
+ * untouched, so the headline figures do not move.
+ */
+export function rolledLoans(c: DemoCompany, employeeId: string,
+  input: PayslipInput, when: { year: number; month: number }
+): PayslipInput {
+  const here = c.payRun.year * 12 + c.payRun.month;
+  if (when.year * 12 + when.month <= here || input.loans.length === 0) {
+    return input;
+  }
+  const slip = c.payRun.payslips.find((s) => s.employeeId === employeeId);
+  const left = new Map((slip?.payslip.loanBalances ?? [])
+    .map((l) => [l.ref, l.after]));
+  return { ...input, loans: input.loans.flatMap((l) => {
+    const after = left.get(l.ref);
+    if (after === undefined) return [l];
+    return after > 0n ? [{ ...l, balance: after }] : [];
+  }) };
+}
+
 /** The payslip of `when` of each person the effects touch: the next
  * month, or the run month for entries the cut-off day keeps in it. */
 export function runOf(c: DemoCompany, items: readonly FxItem[],
@@ -246,7 +269,7 @@ export function runOf(c: DemoCompany, items: readonly FxItem[],
           itemId: i.id, kind: i.kind, label: i.label, amount: i.amount,
           requested: i.amount, deferred: z })) };
     }
-    const input = payslipInput(e, when);
+    const input = rolledLoans(c, id, payslipInput(e, when), when);
     const before = slipOf(e, input);
     const asked: DeductionRequest[] = mine.filter((i) =>
       i.kind === "fine").map((i) => ({ ref: i.id, kind: "violation",

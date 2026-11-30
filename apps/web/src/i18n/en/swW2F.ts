@@ -83,3 +83,7 @@ export const swW2F = {
   msgUnreadN: "{count} unread",
   msgAllRead: "All read",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { swW2F: typeof swW2F }
+}

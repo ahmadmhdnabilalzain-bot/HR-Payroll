@@ -7,6 +7,7 @@ import { seedExpenseRows } from "./seed-rows-expenses";
 import { seedTenantConfigRows } from "./seed-rows-tenant";
 import { seedAccrualRows } from "./seed-rows-accrual";
 import { seedLedgerRows } from "./seed-rows-ledger";
+import { seedFileLifeRows } from "./seed-rows-file-life";
 import { seedPaymentRows } from "./seed-rows-payments";
 import { seedMessagingRows } from "./seed-rows-messaging";
 import { seedMonitorRows } from "./seed-rows-monitor";
@@ -170,6 +171,7 @@ async function seedOne(admin: Db, s: SeedCompany): Promise<void> {
   await seedLedgerRows(admin, c, s.userId);
   await seedAccrualRows(admin, c, s.userId);
   await seedPaymentRows(admin, c, s.userId);
+  await seedFileLifeRows(admin, c, s.userId);
   await seedMonitorRows(admin, c, s.userId);
   await seedProRows(admin, c, s.userId);
   await seedTask33Rows(admin, c, s.userId, rowId(c, "f1"));

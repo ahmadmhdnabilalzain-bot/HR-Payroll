@@ -13,6 +13,7 @@ import { centreOk, estimateOf, qtyText } from "./lines-req";
 import type { PurchaseState, Requisition } from "./model";
 import { maySignReq, nextStep, reqUsed } from "./reduce-req";
 import type { Pur } from "./usePur";
+import { Empty } from "../ui/templates";
 import s from "../payables/payables.module.css";
 
 type Shown = Requisition["state"] | "ordered";
@@ -40,10 +41,10 @@ export function ReqList(p: { pur: Pur }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("purchase", "requisitions", "new")}>
           {say("req.add")}</a></div>}
-      <div className={s.actions} role="group" aria-label={say("req.filter")}>
+      <div className={b.seg} role="group" aria-label={say("req.filter")}>
         {FILTERS.map((x) => (
           <button key={x} type="button" aria-pressed={f.filter === x}
-            className={`${b.btn} ${f.filter === x ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => f.setFilter(x)}>{say(`req.f.${x}`)}</button>))}
       </div>
       <label className={s.field}>{say("req.search")}
@@ -51,9 +52,8 @@ export function ReqList(p: { pur: Pur }) {
           f.setQ(e.target.value)} /></label>
       <p className={s.muted} aria-live="polite">{say("req.count",
         { n: rows.length })}</p>
-      {rows.length === 0 && <p className={s.note}>{say(
-        pur.p.requisitions.length === 0 ? "req.none" : "req.noneMatch")}
-      </p>}
+      {rows.length === 0 && <Empty compact title={say(
+        pur.p.requisitions.length === 0 ? "req.none" : "req.noneMatch")} />}
       <ul className={s.rows}>
         {rows.map((r) => {
           const st = shownState(pur.p, r);

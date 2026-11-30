@@ -510,3 +510,7 @@ export const swIntelPeople = {
     other: "HR only: of the unplanned leave, {count} days were sick leave.",
   },
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swIntelPeople: typeof swIntelPeople }
+}

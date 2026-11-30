@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { useMakerChecker } from "../pay/parts";
+import { useMakerChecker } from "../demo/makerChecker";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import type { StatusTone } from "../ui/templates";

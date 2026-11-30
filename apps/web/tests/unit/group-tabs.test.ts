@@ -27,8 +27,9 @@ describe("group tabs", () => {
           }
         }
       }
+      const bar = barFor(role);
       for (const a of areasFor(role)) {
-        if (barFor(role).includes(a.section) && !seen.has(a.id)) {
+        if (bar.includes(a.section) && !seen.has(a.id)) {
           missing.push(`${role}: ${a.id}`);
         }
       }

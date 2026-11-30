@@ -26,3 +26,13 @@ export type ArOf<T> = {
     : T[K] extends EnPlural ? ArPlural
       : ArOf<T[K]>;
 };
+
+/**
+ * The English catalogue, one member per `en/<name>.ts` file. Each file
+ * adds its own member with a module augmentation at its foot, so no
+ * central list names the files (see docs/ops/new-client-fork.md).
+ */
+export interface EnCatalogParts {}
+
+/** The Arabic twin: one member per `ar/<name>.ts` file. */
+export interface ArCatalogParts {}

@@ -5,7 +5,7 @@ import {
 } from "@payroll/engine";
 import { useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";

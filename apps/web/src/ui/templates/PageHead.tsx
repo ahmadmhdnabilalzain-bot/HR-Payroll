@@ -33,9 +33,14 @@ export function PageHead(p: { title: string; lede?: string | undefined;
   meta?: ReactNode;
   id?: string }) {
   const { t } = useLocale();
-  const underTabs = useGroupTabs(useRoute()) !== null;
+  const route = useRoute();
+  const underTabs = useGroupTabs(route) !== null;
   const mask = useMaskText();
-  const trail = p.crumbs ?? (p.back === undefined ? [] : [p.back]);
+  const atHome = route.section === "home" && route.rest.length === 0;
+  // No trail given: the way back is Home (a page is never a dead end).
+  const given = p.crumbs ?? (p.back === undefined ? [] : [p.back]);
+  const trail = given.length === 0 && !atHome
+    ? [{ label: t("home.crumbHome"), href: "#/" }] : given;
   return (
     <header className={s.head} data-tabs={underTabs} data-d="head">
       {underTabs ? null : trail.length === 0

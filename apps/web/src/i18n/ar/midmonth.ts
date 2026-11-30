@@ -54,3 +54,7 @@ export const midmonth: ArOf<typeof en> = {
   readOnly: "يوقّع المدير العام، وتُدخل الموارد البشرية التغييرات " +
     "وتحدد السياسة.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { midmonth: typeof midmonth }
+}

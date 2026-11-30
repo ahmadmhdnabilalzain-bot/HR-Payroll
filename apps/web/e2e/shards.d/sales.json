@@ -1,0 +1,11 @@
+{
+  "payables": [
+    "sales"
+  ],
+  "crm": [
+    "crm"
+  ],
+  "subscriptions": [
+    "subscriptions"
+  ]
+}

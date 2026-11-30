@@ -566,3 +566,7 @@ export const swReports = {
     "October; the dashed line is September's level. Open Variance " +
     "for the full split.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swReports: typeof swReports }
+}

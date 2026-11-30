@@ -58,4 +58,5 @@ export function uid(kind: number, n: number): string {
 export const KIND = {
   company: 1, user: 2, employee: 3, department: 4, leaveType: 5,
   leave: 6, attendance: 7, run: 8, payslip: 9, sif: 10, audit: 11,
+  payCorrection: 12, payCorrectionLine: 13,
 } as const;

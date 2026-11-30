@@ -14,6 +14,7 @@ import { isLive, itemOf, placeOf, positionOf, reservedQty }
   from "./world";
 import s from "./stock.module.css";
 import type { WordKey } from "./words";
+import { Empty } from "../ui/templates";
 
 const FILTERS = ["held", "expired", "used", "released", "all"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -84,7 +85,7 @@ function ResList(p: { st: Stock }) {
           href={hrefOf("stock", "reservations", "new")}>
           {say("res.new")}</a></div>}
       <h2 className={s.h2}>{say("res.sumTitle")}</h2>
-      {sums.length === 0 && <p className={s.muted}>{say("res.sumNone")}</p>}
+      {sums.length === 0 && <Empty compact title={say("res.sumNone")} />}
       <ul className={s.rows}>
         {sums.map((x) => (
           <li key={x.item.id} className={s.row}>
@@ -98,14 +99,14 @@ function ResList(p: { st: Stock }) {
             </div>
           </li>))}
       </ul>
-      <div className={s.seg} role="group" aria-label={say("res.filter")}>
+      <div className={b.seg} role="group" aria-label={say("res.filter")}>
         {FILTERS.map((k) => (
           <button key={k} type="button" aria-pressed={f === k}
-            className={`${b.btn} ${f === k ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setF(k)}>{say(`res.f.${k}` as WordKey)}
           </button>))}
       </div>
-      {rows.length === 0 && <p className={s.muted}>{say("res.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("res.none")} />}
       <ul className={s.rows}>
         {rows.map((r) => {
           const live = isLive(r, st.today);

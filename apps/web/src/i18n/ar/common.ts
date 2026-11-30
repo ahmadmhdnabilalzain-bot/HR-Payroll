@@ -35,3 +35,7 @@ export const common: ArOf<typeof en> = {
     other: "{count} يوم",
   },
 };
+
+declare module "../types" {
+  interface ArCatalogParts { common: typeof common }
+}

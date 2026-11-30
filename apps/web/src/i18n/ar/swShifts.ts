@@ -607,3 +607,7 @@ export const swShifts: ArOf<typeof en> = {
   tmLeaveWaiting: "إجازة، بانتظار القرار",
   tmLeave: "إجازة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swShifts: typeof swShifts }
+}

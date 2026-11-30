@@ -214,3 +214,7 @@ export const warnings = {
   noteGrievance: "Grievance filed on {ref}",
   noteGrievanceBody: "Answer it in writing.",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { warnings: typeof warnings }
+}

@@ -212,3 +212,7 @@ export const warnings: ArOf<typeof en> = {
   noteGrievance: "قُدّم تظلّم على {ref}",
   noteGrievanceBody: "ردّ عليه كتابةً.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { warnings: typeof warnings }
+}

@@ -246,3 +246,7 @@ export const payrun = {
   signNote: "Signing off is recorded with your name and the time. " +
     "You can take it back before the file is issued.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { payrun: typeof payrun }
+}

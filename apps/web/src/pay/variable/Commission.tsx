@@ -24,6 +24,7 @@ import type { CommissionStatement } from "./source";
 import { Clawback, varStyles as r } from "./rows";
 import { useHoldBackSections } from "../../intel/pay/holdback/HoldBackLines";
 import { statementPdf, StatementLines } from "./Statement";
+import { SendNotice } from "../notice/SendNotice";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import s from "../pay.module.css";
 
@@ -155,9 +156,15 @@ function Record(p: { st: CommissionStatement }) {
       lede={t("swPay.comJobDept", { job: x.jobText,
         department: x.departmentText })}
       back={{ label: t("swPay.comTitle"), href: LIST }}
-      actions={<DownloadDoc menu={false} doc={() => statementPdf(v, x,
-        t("swPay.comPdfTitle", { month: v.commission.monthText,
-          name: x.name }), hold, t)} />}
+      actions={(
+        <>
+          <SendNotice kind="commission" subject={x.name}
+            href={hrefOf("pay-run", "commission", x.employeeId)} />
+          <DownloadDoc menu={false} doc={() => statementPdf(v, x,
+            t("swPay.comPdfTitle", { month: v.commission.monthText,
+              name: x.name }), hold, t)} />
+        </>
+      )}
       avatar={{ id: x.employeeId, name: x.name }}
       status={{ word: t(COMMISSION_WORD[status]), tone: TONE[status] }}
       stats={[

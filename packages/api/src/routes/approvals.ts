@@ -5,6 +5,8 @@ import type {
 } from "@payroll/contract";
 import { listChains, putChain } from "../approvals/chains";
 import { decide, type Action } from "../approvals/decide";
+import { approvePayRunStep, payRunStepTasks } from
+  "../approvals/pay-run-steps";
 import { inbox } from "../approvals/requests";
 import type { SubjectHandlers } from "../approvals/subjects";
 import type { AppDeps } from "../deps";
@@ -17,10 +19,12 @@ const ACTIONS: [string, Action][] = [["approveStep", "approve"],
 export function registerApprovalRoutes(app: App, deps: AppDeps,
   handlers: SubjectHandlers): void {
   register(app, deps, "approvalInbox", async (ctx) =>
-    ({ items: await inbox(ctx, handlers) }));
+    ({ items: [...await inbox(ctx, handlers),
+      ...await payRunStepTasks(ctx)] }));
   for (const [id, action] of ACTIONS) {
-    register(app, deps, id, (ctx: DecideCtx) =>
-      decide(ctx, handlers, ctx.params.id, action));
+    register(app, deps, id, async (ctx: DecideCtx) =>
+      (action === "approve" ? await approvePayRunStep(ctx) : null)
+      ?? decide(ctx, handlers, ctx.params.id, action));
   }
   register(app, deps, "listApprovalChains", async (ctx) =>
     ({ items: await listChains(ctx.tx, ctx.tenant!.companyId,

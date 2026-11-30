@@ -34,8 +34,10 @@ export function CustomerList(p: { sal: Sales }) {
                   <strong>{c.name}</strong></a>
                 <span className={s.muted}>{say("cus.terms", { n: c.terms })}
                 </span>
-                <span className={s.muted}>{c.trn === "" ? say("cus.noTrn")
-                  : say("cus.trnShown", { trn: fmtTrn(c.trn) })}</span>
+                <dl className={s.fact}>
+                  <dd className={s.muted}>{c.trn === "" ? say("cus.noTrn")
+                    : say("cus.trnShown", { trn: fmtTrn(c.trn) })}</dd>
+                </dl>
               </div>
               <div className={s.rowSide}>
                 <span className={s.muted}>{say("cus.openCount",

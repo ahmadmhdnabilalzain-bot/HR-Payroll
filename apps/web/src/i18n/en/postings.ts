@@ -149,3 +149,7 @@ export const postings = {
   "skill.security": "security",
   "skill.leadership": "leadership",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { postings: typeof postings }
+}

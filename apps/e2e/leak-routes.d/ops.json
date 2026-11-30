@@ -1,0 +1,99 @@
+{
+ "hr": [
+  "#/time-off/today",
+  "#/time-off/team-today",
+  "#/time-off/tasks",
+  "#/me/tasks",
+  "#/home/notices",
+  "#/time-off/schedules",
+  "#/me/schedule"
+ ],
+ "gm": [
+  "#/time-off/today",
+  "#/time-off/team-today",
+  "#/time-off/tasks",
+  "#/me/tasks",
+  "#/home/notices",
+  "#/time-off/schedules",
+  "#/me/schedule"
+ ],
+ "manager": [
+  "#/time-off/today",
+  "#/time-off/team-today",
+  "#/time-off/tasks",
+  "#/me/tasks",
+  "#/home/notices",
+  "#/time-off/schedules",
+  "#/me/schedule"
+ ],
+ "employee": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "it": [
+  "#/time-off/today",
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "finance_officer": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "accountant": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "pro_coordinator": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "office_admin": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "compliance_officer": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "fleet_manager": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "recruiter": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "branch_manager": [
+  "#/time-off/today",
+  "#/time-off/team-today",
+  "#/time-off/tasks",
+  "#/me/tasks",
+  "#/home/notices",
+  "#/time-off/schedules",
+  "#/me/schedule"
+ ],
+ "auditor_readonly": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "sales_manager": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "sales_rep": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ]
+}

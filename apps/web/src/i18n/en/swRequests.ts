@@ -312,3 +312,7 @@ export const swRequests = {
   trKvTo: "To",
   trSeeEntitlements: "See ticket entitlements",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swRequests: typeof swRequests }
+}

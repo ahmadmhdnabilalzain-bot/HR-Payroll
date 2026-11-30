@@ -60,3 +60,7 @@ export const swW2B = {
   wiMissingN: "{n} missing",
   wiNothingMissing: "Nothing missing",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swW2B: typeof swW2B }
+}

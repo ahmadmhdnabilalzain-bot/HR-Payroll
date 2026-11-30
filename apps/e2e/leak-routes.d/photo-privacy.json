@@ -1,0 +1,50 @@
+{
+ "hr": [
+  "#/photo-privacy"
+ ],
+ "gm": [
+  "#/photo-privacy"
+ ],
+ "manager": [
+  "#/photo-privacy"
+ ],
+ "employee": [
+  "#/photo-privacy"
+ ],
+ "it": [
+  "#/photo-privacy"
+ ],
+ "finance_officer": [
+  "#/photo-privacy"
+ ],
+ "accountant": [
+  "#/photo-privacy"
+ ],
+ "pro_coordinator": [
+  "#/photo-privacy"
+ ],
+ "office_admin": [
+  "#/photo-privacy"
+ ],
+ "compliance_officer": [
+  "#/photo-privacy"
+ ],
+ "fleet_manager": [
+  "#/photo-privacy"
+ ],
+ "recruiter": [
+  "#/photo-privacy"
+ ],
+ "branch_manager": [
+  "#/photo-privacy"
+ ],
+ "auditor_readonly": [
+  "#/photo-privacy"
+ ],
+ "sales_manager": [
+  "#/photo-privacy"
+ ],
+ "sales_rep": [
+  "#/photo-privacy"
+ ]
+}

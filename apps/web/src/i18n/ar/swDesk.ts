@@ -552,3 +552,7 @@ export const swDesk: ArOf<typeof en> = {
   weekPhaseLate: "متأخرة",
   weekPhaseOpen: "مفتوحة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swDesk: typeof swDesk }
+}

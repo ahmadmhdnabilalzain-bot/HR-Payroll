@@ -6,6 +6,8 @@ export * from "./treatment";
 export * from "./rules";
 export * from "./bill";
 export * from "./clearing";
+export * from "./other-pay-rules";
+export * from "./origination";
 export * from "./dupes";
 export * from "./match";
 export * from "./xml-strict";

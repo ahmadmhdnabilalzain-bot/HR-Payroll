@@ -8,6 +8,7 @@ import { CATEGORIES, catName, type CatId } from "./model";
 import { whyNotChange } from "./rules";
 import type { Assets } from "./useAssets";
 import { pendingChange, settingOf } from "./world";
+import { Empty } from "../ui/templates";
 import s from "./assets.module.css";
 
 /** `#/assets/categories`: life and residual by category; a change is
@@ -120,8 +121,7 @@ export function Categories(p: { a: Assets }) {
           </div>
         </>)}
       <h2 className={s.h2}>{say("cat.history")}</h2>
-      {w.changes.length === 0 && <p className={s.muted}>
-        {say("cat.noHistory")}</p>}
+      {w.changes.length === 0 && <Empty compact title={say("cat.noHistory")} />}
       <ul className={s.rows}>
         {w.changes.map((c) => (
           <li key={c.id} className={s.row}>

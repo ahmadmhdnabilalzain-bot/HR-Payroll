@@ -7,7 +7,7 @@ import { useTimeData } from "../time/shared";
 import { DownloadPdf } from "../pdf";
 import type { SettlementView } from "../pay/types";
 import p from "../pay/pay.module.css";
-import { Status, type Tone } from "../pay/parts";
+import { Status, type Tone } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { DocLines } from "./Lines";
