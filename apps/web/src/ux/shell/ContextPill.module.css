@@ -1,0 +1,131 @@
+.pill {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  z-index: 18;
+  display: grid;
+  justify-items: end;
+  gap: var(--space-2);
+  max-inline-size: min(340px, calc(100vw - 2 * var(--space-4)));
+}
+
+/* Never over the phone's bottom bar (about 65 px) nor the clock strip
+ * docked on it (45 px, clock/clock.module.css): above both. */
+@media (max-width: 767px) {
+  .pill {
+    inset-block-end: calc(118px + var(--space-2) +
+      env(safe-area-inset-bottom));
+    inset-inline-end: var(--space-2);
+  }
+}
+
+:global(html[data-focus="on"]) .pill {
+  display: none;
+}
+
+@media print {
+  .pill {
+    display: none;
+  }
+}
+
+.fab,
+.btn,
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.fab {
+  border-radius: 22px;
+  padding-inline: var(--space-3);
+}
+
+.btn,
+.act {
+  padding-inline: var(--space-3);
+}
+
+.act {
+  justify-content: flex-start;
+  inline-size: 100%;
+  border-color: transparent;
+  text-align: start;
+}
+
+.fab:focus-visible,
+.btn:focus-visible,
+.act:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .fab:hover,
+  .btn:hover,
+  .act:hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--space-1);
+  inline-size: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: rise var(--dur-fast, 120ms) ease-out;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.context {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why,
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

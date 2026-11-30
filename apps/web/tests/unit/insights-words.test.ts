@@ -23,7 +23,8 @@ describe("the insights words", () => {
 
   it("writes the Arabic in Arabic letters (names of platforms aside) " +
     "and marks it for review", () => {
-    const names = /^p\.(linkedin|instagram|tiktok|snapchat|x)$/;
+    const names =
+      /^p\.(linkedin|instagram|facebook|youtube|tiktok|snapchat|x)$/;
     for (const [key, [, ar]] of pairs) {
       const bare = ar.replace(/\{\w+\}/g, "").replace(/[^\p{L}]/gu, "");
       if (names.test(key) || bare === "") continue;
@@ -80,7 +81,8 @@ describe("the insights words", () => {
     for (const a of AREAS) {
       expect([a.id, a.label.en !== "" && a.label.ar !== ""])
         .toEqual([a.id, true]);
-      expect([a.id, a.noIt, a.roles]).toEqual([a.id, true, ["hr", "gm"]]);
+      expect([a.id, a.noIt, a.roles]).toEqual(
+        [a.id, true, ["hr", "gm", "manager"]]);
     }
   });
 });

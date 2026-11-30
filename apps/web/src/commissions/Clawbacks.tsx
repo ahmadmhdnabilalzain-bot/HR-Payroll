@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import { FilterList } from "../ui/templates";
+import { NotPayroll } from "./NotPayroll";
 import {
   LINE_WORD,
   statements,
@@ -40,6 +41,7 @@ export function Clawbacks() {
   return (
     <FilterList title={t("swMisc.comCancelled")}
       lede={t("swMisc.comClawLede", { days })}
+      meta={<NotPayroll />}
       back={{ label: t("swMisc.comTitle"),
         href: "#/commissions/statements" }}
       rows={rows} rowKey={(x) => x.key} summary={[]}

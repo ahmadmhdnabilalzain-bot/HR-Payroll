@@ -25,11 +25,13 @@ export default defineModule({
   sections: ["assist"],
   slices: () => [
     slice<AssistAction>({ id: "assist", initial: ASSIST_INITIAL,
-      types: { "assist-log": true }, reduce: reduceAssist }),
+      types: { "assist-log": true, "assist-ai-settings": true },
+      reduce: reduceAssist }),
   ],
   areas: () => [{ group: "assist", areas: ASSIST_AREAS }],
   audit: () => [
-    audit<AssistAction>({ "assist-log": true }, (a, c) =>
+    audit<AssistAction>({ "assist-log": true,
+      "assist-ai-settings": true }, (a, c) =>
       assistAudit(a, c.make, c.who)),
   ],
 });

@@ -69,13 +69,12 @@ import { swW3A } from "./swW3A";
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { absence, billing, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, ersick, hirecost, parttime,
-  labourrules, flags, exitdoc, warnings, kit, nav, rot,
+  resign, flags, exitdoc, warnings, kit, nav, rot,
   wfh, devices, attpay, resume, postings, mailmerge, learning,
   swIntelPay, swIntelPeople, swIntelOps, swIntelGov, swHiring, swRequests,
   swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk, swShifts,
   swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc, swW2A, swW2B, swW2C,
   swW2D, swW2E, swW2F, swW2G, swW3A, midmonth, dedbasis, runkey, selpay,
-  serverparity };
+  serverparity, ersick, hirecost, parttime, labourrules };
 
 export type EnCatalog = typeof en;

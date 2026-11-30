@@ -2,6 +2,15 @@
 // yet confirmed by a native speaker (the advisor method convention).
 import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
+import { WORDS_ANALYSIS } from "./words-analysis";
+import { WORDS_CONNECT } from "./words-connect";
+import { WORDS_HUB } from "./words-hub";
+import { WORDS_SITE } from "./words-site";
+import { WORDS_SOCIAL } from "./words-social";
+import { WORDS_RULES } from "./words-rules";
+import { WORDS_SCHED } from "./words-sched";
+import { WORDS_SEATS } from "./words-seats";
+import { WORDS_VIEWS } from "./words-views";
 
 /**
  * The insights words, English and Arabic together. A test holds that
@@ -10,7 +19,7 @@ import { useLocale } from "../i18n/LocaleProvider";
  */
 type Pair = readonly [en: string, ar: string];
 
-export const WORDS = {
+const BASE = {
   "t.hub": ["Insights", "الرؤى"],
   "t.website": ["Website insights", "رؤى الموقع الإلكتروني"],
   "t.social": ["Social media insights", "رؤى وسائل التواصل"],
@@ -89,6 +98,8 @@ export const WORDS = {
   "f.why": ["Why this number", "لماذا هذا الرقم"],
   "p.linkedin": ["LinkedIn", "LinkedIn"],
   "p.instagram": ["Instagram", "Instagram"],
+  "p.facebook": ["Facebook", "Facebook"],
+  "p.youtube": ["YouTube", "YouTube"],
   "p.tiktok": ["TikTok", "TikTok"],
   "p.snapchat": ["Snapchat", "Snapchat"],
   "p.x": ["X", "X"],
@@ -163,6 +174,24 @@ export const WORDS = {
     "تجربة: {n} صفًا سليمًا. لم يُستورد شيء بعد."],
   "i.dryBad": ["Dry run: {n} problems. Nothing would be imported.",
     "تجربة: {n} مشكلة. لن يُستورد شيء."],
+  "i.skip": ["Import the good rows and skip the rest (a rejection " +
+    "report is kept)", "استورد الصفوف السليمة وتجاوز الباقي (يُحفظ تقرير " +
+    "الرفض)"],
+  "i.dryAccept": ["Dry run: {n} rows are fine and {m} would be skipped. " +
+    "Nothing is imported yet.", "تجربة: {n} صفًا سليمًا وسيُتجاوز {m}. " +
+    "لم يُستورد شيء بعد."],
+  "i.dryRefused": ["Dry run: the whole file is refused, even when " +
+    "skipping. Nothing would be imported.", "تجربة: الملف كله مرفوض، حتى " +
+    "مع التجاوز. لن يُستورد شيء."],
+  "i.report": ["Download rejection report", "نزّل تقرير الرفض"],
+  "i.reportKept": ["The rejection report of the last import is kept " +
+    "here.", "تقرير الرفض لآخر استيراد محفوظ هنا."],
+  "i.importedSkip": ["Imported {n} rows from {owner}; {m} rows skipped " +
+    "(a rejection report is kept).", "تم استيراد {n} صفًا من {owner}؛ " +
+    "وتم تجاوز {m} (تقرير الرفض محفوظ)."],
+  "i.ev.detail.importSkip": ["{kind}, {source}, owner {owner}, {n} " +
+    "rows, {m} rejected", "{kind}، {source}، المالك {owner}، {n} صفًا، " +
+    "{m} مرفوضًا"],
   "i.row": ["Row {row}", "الصف {row}"],
   "i.imported": ["Imported {n} rows from {owner}.",
     "تم استيراد {n} صفًا من {owner}."],
@@ -173,22 +202,34 @@ export const WORDS = {
   "i.layouts": ["The two layouts", "الصيغتان"],
   "i.layoutText": ["The first row names the columns, in any order. One " +
     "line is one day. Dates are 2026-11-02. Numbers are whole. A file " +
-    "with any problem imports nothing.", "يسمّي الصف الأول الأعمدة بأي " +
+    "with any problem imports nothing, unless you choose to skip the " +
+    "rows with problems. A file over 1,000,000 characters is refused.",
+  "يسمّي الصف الأول الأعمدة بأي " +
     "ترتيب. السطر الواحد يوم واحد. التواريخ بصيغة 2026-11-02. الأرقام " +
-    "صحيحة. أي ملف فيه مشكلة لا يُستورد منه شيء."],
+    "صحيحة. أي ملف فيه مشكلة لا يُستورد منه شيء، إلا إذا اخترت تجاوز " +
+    "الصفوف التي فيها مشكلة. يُرفض الملف الذي يزيد على مليون حرف."],
   "i.required": ["Needed columns", "الأعمدة المطلوبة"],
   "i.optional": ["Optional columns", "الأعمدة الاختيارية"],
   "i.sample": ["Download a sample {kind} CSV",
     "نزّل نموذج CSV لـ {kind}"],
   "i.colNote.website": ["source is one of direct, search, social, " +
-    "email, referral, other. unique_visitors may not be above visits.",
+    "email, referral, other. unique_visitors may not be above visits. " +
+    "campaign is the company's own campaign name (up to 60 characters). " +
+    "conversions is a whole number.",
   "المصدر أحد: direct أو search أو social أو email أو referral أو " +
-    "other. لا يزيد unique_visitors على visits."],
-  "i.colNote.social": ["platform is one of linkedin, instagram, tiktok, " +
-    "snapchat, x, other. engagements may not be above reach. spend_aed " +
-    "is an amount in dirhams.", "المنصة إحدى: linkedin وinstagram " +
-    "وtiktok وsnapchat وx وother. لا تزيد engagements على reach. " +
-    "spend_aed مبلغ بالدرهم."],
+    "other. لا يزيد unique_visitors على visits. campaign اسم حملة الشركة " +
+    "(حتى 60 حرفًا). conversions عدد صحيح."],
+  "i.colNote.social": ["platform is one of linkedin, instagram, " +
+    "facebook, tiktok, snapchat, x, youtube, other. engagements may not " +
+    "be above reach. spend_aed is an amount in dirhams. campaign is the " +
+    "company's own campaign name (up to 60 characters). likes, comments, " +
+    "shares, saves and clicks are whole numbers whose sum may not be " +
+    "above engagements. hour is a whole number from 0 to 23.",
+  "المنصة إحدى: linkedin وinstagram وfacebook وtiktok وsnapchat وx " +
+    "وyoutube وother. لا تزيد engagements على reach. spend_aed مبلغ " +
+    "بالدرهم. campaign اسم حملة الشركة (حتى 60 حرفًا). likes وcomments " +
+    "وshares وsaves وclicks أعداد صحيحة لا يزيد مجموعها على " +
+    "engagements. hour عدد صحيح من 0 إلى 23."],
   "i.logH": ["Saved imports and reports", "الاستيرادات والتقارير المحفوظة"],
   "i.logNone": ["Nothing has been imported or taken yet.",
     "لم يُستورد أو يُصدر شيء بعد."],
@@ -198,6 +239,9 @@ export const WORDS = {
   "i.col.detail": ["Detail", "التفاصيل"],
   "i.ev.import": ["Import", "استيراد"],
   "i.ev.clear": ["Cleared", "مسح"],
+  "i.ev.connect": ["Connected", "ربط"],
+  "i.ev.disconnect": ["Disconnected", "فصل"],
+  "i.ev.detail.conn": ["{kind}, {platform}", "{kind}، {platform}"],
   "i.ev.report": ["Report", "تقرير"],
   "i.ev.detail.import": ["{kind}, {source}, owner {owner}, {n} rows",
     "{kind}، {source}، المالك {owner}، {n} صفًا"],
@@ -243,8 +287,19 @@ export const WORDS = {
     "الزوار الفريدون أكثر من الزيارات"],
   "e.INS_ENGAGEMENT_ABOVE_REACH": ["Engagements are above reach",
     "التفاعلات أكثر من الوصول"],
+  "e.INS_SPLIT_ABOVE_ENGAGEMENTS": ["Likes, comments, shares, saves " +
+    "and clicks add up to more than engagements",
+  "مجموع الإعجابات والتعليقات والمشاركات والحفظ والنقرات أكبر من " +
+    "التفاعلات"],
+  "e.INS_BAD_HOUR": ["The hour is not a whole number from 0 to 23",
+    "الساعة ليست عددًا صحيحًا من 0 إلى 23"],
   "e.INS_UNSAFE_TEXT": ["{column} starts with = + - or @, or a control " +
     "character", "{column} يبدأ بـ = أو + أو - أو @ أو رمز تحكم"],
+  "e.INS_DUPLICATE_ROW": ["This line repeats an earlier line (same " +
+    "day and the same other columns)", "هذا السطر يكرر سطرًا سابقًا " +
+    "(اليوم نفسه والأعمدة الأخرى نفسها)"],
+  "e.INS_FILE_TOO_BIG": ["The file is over 1,000,000 characters",
+    "الملف يزيد على مليون حرف"],
   "e.INS_TEXT_TOO_LONG": ["{column} is too long", "{column} طويل جدًا"],
   // Why a step was refused.
   "why.INS_OWNER_MISSING": ["Name the company account that owns the " +
@@ -259,9 +314,19 @@ export const WORDS = {
     "هناك أكثر من 5000 سطر."],
   "why.INS_NOTHING_TO_CLEAR": ["There is nothing to clear.",
     "لا شيء لمسحه."],
+  "why.INS_ALREADY_CONNECTED": ["This account is already connected.",
+    "هذا الحساب متصل بالفعل."],
+  "why.INS_NOT_CONNECTED": ["This account is not connected.",
+    "هذا الحساب غير متصل."],
+  "why.INS_BAD_CONNECT": ["That connection cannot be made.",
+    "تعذّر إنشاء هذا الاتصال."],
   "why.INS_NO_DATA": ["There is no data for this report.",
     "لا بيانات لهذا التقرير."],
 } as const satisfies Record<string, Pair>;
+
+export const WORDS = { ...BASE, ...WORDS_ANALYSIS, ...WORDS_SCHED,
+  ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS, ...WORDS_HUB,
+  ...WORDS_SOCIAL, ...WORDS_SITE, ...WORDS_CONNECT } as const;
 
 export type WordKey = keyof typeof WORDS;
 export type Vars = Record<string, string | number>;

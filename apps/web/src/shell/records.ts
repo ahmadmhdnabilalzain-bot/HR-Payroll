@@ -7,6 +7,8 @@ import { mayOpen } from "../nav/registry";
 import { payablesRecords } from "../payables/records";
 import { sessionRequests } from "../people/papers/session-requests";
 import { salesRecords } from "../sales/records";
+import { createT } from "../i18n/t";
+import { rowHref, statusText, visibleRows } from "../resign/model";
 
 /**
  * Things made in the demo, for the command palette ("find the request
@@ -78,6 +80,12 @@ export function sessionRecords(d: DemoData, s: DemoState): SessionRecord[] {
     if (f.withdrawn || (f.employeeId !== me && f.checkerId !== me)) continue;
     add(f.id, `Time card correction, ${name(f.employeeId)}`, "Correction",
       "time card correction attendance fix", hrefOf("me", "timecard"));
+  }
+  // NEEDS NATIVE REVIEW: the Arabic search words (resignation, notice).
+  for (const r of visibleRows(d, s)) {
+    add(r.id, `Resignation, ${r.name}`, statusText(d, r, createT("en")),
+      `resignation resign notice last working day leaver exit ` +
+      `${r.reference} استقالة إشعار`, rowHref(r));
   }
   out.push(...payablesRecords(d, s));
   out.push(...salesRecords(d, s));

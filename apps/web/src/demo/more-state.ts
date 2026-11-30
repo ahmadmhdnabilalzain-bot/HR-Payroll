@@ -29,6 +29,11 @@ export interface NewHire {
   checkerId: string;
   requestedOn: string;
   withdrawn: boolean;
+  /** Asked on the form; absent on older records (read as male). */
+  gender?: "female" | "male";
+  /** Arabic name and job title, when typed (else the English shows). */
+  nameAr?: string;
+  roleAr?: string;
 }
 
 export type NewHireDraft = Omit<NewHire, "id" | "approvalId" | "withdrawn">;

@@ -175,7 +175,7 @@ export const swIntelPeople = {
   // ---- Exit ----
   exitTitle: "Regulated exits",
   exitLede:
-    "Steps the Central Bank text asks for when a regulated person " +
+    "Steps {regulator} text asks for when a regulated person " +
     "leaves, with what is still open beside the settlement date. As we " +
     "read the text; HR decides who is regulated.",
   exitBackMoves: "Joining and leaving",
@@ -213,13 +213,13 @@ export const swIntelPeople = {
   exitShowSteps: "Show the steps",
   exitWhoHead: "Who is regulated",
   exitWhoLede:
-    "Entered by HR from the Central Bank's list of authorised positions. " +
+    "Entered by HR from {regulator}'s list of authorised positions. " +
     "Which positions beyond the Board and Senior Management count was " +
     "not found in the text read, so it is never worked out here.",
   exitRegulatedAria: "Regulated as, {name}",
   exitNoEnding: "No ending is recorded for this person.",
   exitRecordLede: "{title}. {kind}.",
-  exitStepsHead: "Steps the Central Bank text asks for",
+  exitStepsHead: "Steps {regulator} text asks for",
   exitDayConfirmed: "Last day confirmed",
   exitConfirmDay: "Confirm the last working day",
   exitSettleHead: "Settlement and clearance",

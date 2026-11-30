@@ -7,6 +7,7 @@ import {
   type RegulatedClass,
   type RegStep,
 } from "./data";
+import { regulator, regulatorIn } from "../../tenant/say";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -44,7 +45,7 @@ export function ExitPage(p: { id?: string | undefined }) {
 
 function ExitList(p: { i: Intel }) {
   const { i } = p;
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const flagged = i.d.people.people().filter((x) =>
     (i.is.regulated[x.id] ?? "none") !== "none");
   const rows = i.is.endings.map((e) => exitViewOf(i, e.employeeId))
@@ -57,7 +58,8 @@ function ExitList(p: { i: Intel }) {
         state={open > 0 ? { word: t("swW2A.exitStateStepsOpen", { n: open }),
           tone: "warning" }
           : { word: t("swW2A.stateUpToDate"), tone: "success" }}
-        lede={t("swIntelPeople.exitLede")}
+        lede={t("swIntelPeople.exitLede",
+          { regulator: regulatorIn(lang) })}
         back={{ label: t("swIntelPeople.exitBackMoves"),
           href: "#/people/moves/leavers" }} />
       <Strip items={[[t("swIntelPeople.exitEndingsHead"), rows.length],
@@ -169,13 +171,14 @@ function PlanEnding(p: { i: Intel }) {
 /** HR enters who is regulated; the product never infers it. */
 function Flags(p: { i: Intel }) {
   const { i } = p;
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const rows = i.d.people.people().filter((x) => x.status !== "left");
   const edit = canRecordExit(i.viewer);
   return (
     <div className={s.section}>
       <h2 className={s.h2}>{t("swIntelPeople.exitWhoHead")}</h2>
-      <p className={s.muted}>{t("swIntelPeople.exitWhoLede")}</p>
+      <p className={s.muted}>{t("swIntelPeople.exitWhoLede",
+          { regulator: regulatorIn(lang) })}</p>
       <div className={s.tableWrap}>
         <table className={s.table}>
           <caption className="visually-hidden">
@@ -235,7 +238,7 @@ function ExitRecordPage(p: { i: Intel; id: string }) {
  * Used on the exit page and as a tab of the leaver's record. */
 export function ExitPanel(p: { id: string }) {
   const i = useIntel();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const v = exitViewOf(i, p.id);
   if (v === null) return <p className={s.muted}>
     {t("swIntelPeople.exitNoEnding")}</p>;
@@ -246,7 +249,8 @@ export function ExitPanel(p: { id: string }) {
       <Beside v={v} />
       {v.steps.length > 0 && (
         <div className={s.section}>
-          <h2 className={s.h2}>{t("swIntelPeople.exitStepsHead")}</h2>
+          <h2 className={s.h2}>{t("swIntelPeople.exitStepsHead",
+          { regulator: regulatorIn(lang) })}</h2>
           {v.steps.map((st) => (
             <StepCard key={st.id} i={i} v={v} step={st} write={canWrite} />))}
         </div>)}
@@ -330,7 +334,7 @@ function StepCard(p: { i: Intel; v: ExitView; step: RegStep;
             i.do({ type: "non-objection", employeeId: id, reference: ref,
               on });
             i.audit("people.non-objection-recorded", "Regulated exit",
-              `HR recorded a Central Bank non-objection for ${v.name}.`);
+              `HR recorded a non-objection from ${regulator()} for ${v.name}.`);
           }} /> : step.id === "notify" ? <Notify i={i} id={id} v={v} />
           : <Interview i={i} id={id} v={v} />)}
       {step.id === "notify" && v.record.notified !== null &&
@@ -382,7 +386,7 @@ function Notify(p: { i: Intel; id: string; v: ExitView }) {
         i.do({ type: "notified", employeeId: id, reference: ref, on,
           proofFile: file });
         i.audit("people.regulator-notified", "Regulated exit",
-          `HR recorded the notice to the Central Bank for ${v.name}.`);
+          `HR recorded the notice to ${regulator()} for ${v.name}.`);
       }
     }}>
       {v.record.noticeReceivedOn === null && (

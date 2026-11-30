@@ -152,6 +152,10 @@ export interface Basis {
 export interface RunPeople {
   makerId: string;
   checkerId: string;
+  /** The Finance step beside them: who checked, and the times. */
+  financeId: string;
+  makerAt: string;
+  financeAt: string;
 }
 
 /** One state of the demo company, as the screens read it. */

@@ -20,9 +20,10 @@ const ST: Record<NewsState, [WordKey, StatusTone]> = {
   live: ["stLive", "ok"], expired: ["stExpired", "done"],
   unpublished: ["stUnpublished", "neutral"] };
 
-const PROBLEM: Record<string, WordKey> = { title: "problemTitle",
-  body: "problemBody", audience: "problemAudience", date: "problemDate",
-  expiry: "problemExpiry" };
+const PROBLEM: Record<string, WordKey> = Object.fromEntries([
+  ["title", "problemTitle"], ["body", "problemBody"],
+  ["audience", "problemAudience"], ["date", "problemDate"],
+  ["expiry", "problemExpiry"]]);
 
 function Outside() {
   const { say } = useSay();

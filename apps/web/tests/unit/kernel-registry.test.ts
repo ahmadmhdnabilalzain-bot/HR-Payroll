@@ -90,7 +90,13 @@ const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
 /** Website and social media insights (24dc). */
 const INSIGHTS_AREAS = ["insights.website", "insights.social",
-  "insights.import"];
+  "insights.import",
+  // The deeper phases (24dp): analysis, saved views, schedules, alerts,
+  // seat permissions and the privacy page.
+  "insights.acquisition", "insights.campaigns", "insights.funnel",
+  "insights.content", "insights.compare", "insights.saved",
+  "insights.schedules", "insights.alerts", "insights.access",
+  "insights.privacy"];
 
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
@@ -218,10 +224,12 @@ const ADDED = {
     "people.net-manage", "people.docgaps", "me.docgaps",
     "people.terms", "setup.pterms", "setup.pterms-categories",
     "reports.pterms-category", "me.pterms", "setup.data-import",
-    "time.tempstaff"],
+    "time.tempstaff",
+    // People care (empathetic mode, delegation board).
+    "uxpeople.care"],
   sections: [
-    "labourrules", "parttime", "hirecost",
-    "commissions", "regulated-roles", "labour", "ledger", "resign",
+    "labourrules", "parttime", "hirecost", "commissions",
+    "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
@@ -234,10 +242,10 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff"],
+    "tempstaff", "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
-    "tempsheet"],
+    "tempsheet", "run-step", "other-payment"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning", "suspension",
     "tempsheet"],
@@ -295,7 +303,8 @@ const ADDED = {
     // The named connectors' log (24cv).
     "conn-log",
     // The insights log (24dc).
-    "insights-log",
+    "insights-log", "insights-sched", "insights-views", "insights-rules",
+    "insights-seats",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -374,7 +383,7 @@ const ADDED = {
     "learn-log", "learn-unlog", "engage-survey", "engage-answer",
     "engage-kudo", "engage-hide", "engage-unhide", "sched-add",
     "sched-pause", "sched-resume", "sched-delete", "sched-run",
-    "assist-log", "r360-log", "r360-unlog",
+    "assist-log", "assist-ai-settings", "r360-log", "r360-unlog",
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export",
@@ -416,12 +425,16 @@ const ADDED = {
     "tmp-worker-active", "tmp-place", "tmp-unplace", "tmp-copy-week",
     "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
     "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
-    "tmp-invoice-take-back"],
+    "tmp-invoice-take-back",
+    // UX residuals: shell modes, people ideas, flow samples, notice edits.
+    "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
+    "ux-care-add", "ux-care-undo", "flow-sample-load",
+    "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
-  stateKeys: ["labourRules", "partTime", "hireCost",
-    "agentMonths", "regRoleSignoffs", "agentSettings",
+  stateKeys: ["labourRules", "partTime", "hireCost", "agentMonths",
+    "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
@@ -446,7 +459,9 @@ const ADDED = {
     "proFinance", "proHandoffs", "proPayments", "proRenewed",
     "meetings",
     "bankFeed", "bankChan", "taxReturns", "einvoice",
-    "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
+    "insLog", "insNext", "insSched", "insSchedNext", "insViews",
+    "insViewsNext", "insRules", "insRulesNext", "insSeats", "insSeatsNext",
+    "msgLog", "nextMsg", "removalLog",
     "nextRemoval", "monLog", "nextMon",
     "pension",
     "entities",
@@ -455,7 +470,7 @@ const ADDED = {
     "acctComments", "acctResolved", "acctViews", "nextAcct",
     "mmTemplates", "mmBatches", "mmSeq",
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
-    "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
+    "schedRuns", "schedSeq", "assistLog", "aiSettings", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder",
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
@@ -466,8 +481,9 @@ const ADDED = {
     "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
-    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
-  slices: 81,
+    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
+    "resignChanges", "uxPeople", "uxShell", "uxflow"],
+  slices: 88,
 };
 
 /**
@@ -615,7 +631,8 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "assets", "budgets", "crm", "dataimport", "devices",
-        "docgaps", "gexport", "hrflags", "learning", "leaveadv", "ledger",
+        "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
+        "leaveadv", "ledger",
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
         "payrun", "people-expiry", "people-more", "people-requests",
         "peopleterms", "purchase", "resign", "sales", "schedule", "stock",

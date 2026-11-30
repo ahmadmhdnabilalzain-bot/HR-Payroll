@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
 import { mayAsk } from "./match";
@@ -16,7 +17,7 @@ import s from "./assist.module.css";
  * category words.
  */
 export function Rules() {
-  const { state } = useDemo();
+  const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
   const say = useSay();
   const i = lang === "ar" ? 1 : 0;
@@ -24,6 +25,24 @@ export function Rules() {
     <div className={s.page}>
       <PageHead title={say("r.title")} lede={say("r.lede")}
         back={{ label: say("r.back"), href: hrefOf("assist", "ask") }} />
+      <section aria-labelledby="rules-switch" className={s.card}>
+        <h2 id="rules-switch" className={s.h}>{say("ai.sw.head")}</h2>
+        {state.role === "hr" || state.role === "gm" ? (
+          <div className={s.switchRow}>
+            <button type="button" role="switch" className={s.switch}
+              aria-checked={state.aiSettings.enabled}
+              aria-label={say("ai.sw.head")}
+              onClick={() => dispatch({ type: "assist-ai-settings",
+                enabled: !state.aiSettings.enabled,
+                by: personFor(data, state.role), on: data.people.asOf })}>
+              {say(state.aiSettings.enabled ? "ai.sw.on" : "ai.sw.off")}
+            </button>
+            <p className={s.muted}>{say("ai.sw.note")}</p>
+          </div>) : (
+          <p className={s.muted}>{say("ai.sw.read", { state: say(
+            state.aiSettings.enabled ? "ai.sw.stateOn" : "ai.sw.stateOff")
+          })}</p>)}
+      </section>
       <ul className={s.rules}>
         {RULES.map((r) => {
           const mine = mayAsk(r, state.role);

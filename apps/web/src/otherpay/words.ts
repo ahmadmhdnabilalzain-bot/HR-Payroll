@@ -66,6 +66,7 @@ export const EN = {
   "form.line": "The returned line",
   "page.missing": "There is no such Other payment.",
   "page.back": "Back to Other payments",
+  "page.item": "History, owner and next step",
   "page.not": "Not a payroll. This does not change the month's payroll, " +
     "its totals or its file.",
   "page.payee": "Person paid", "page.amount": "Amount",
@@ -170,6 +171,7 @@ export const AR: Record<WordKey, string> = {
   "form.rectWhy": "ما الذي يُصحَّح", "form.line": "السطر المُعاد",
   "page.missing": "لا توجد دفعة أخرى بهذا الرقم.",
   "page.back": "عودة إلى الدفعات الأخرى",
+  "page.item": "السجل والمسؤول والخطوة التالية",
   "page.not": "ليست كشف رواتب. لا تغيّر كشف الشهر ولا مجاميعه ولا ملفه.",
   "page.payee": "الشخص المدفوع له", "page.amount": "المبلغ",
   "page.note": "السبب", "page.rect": "تصحّح",

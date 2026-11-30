@@ -77,6 +77,7 @@ test("J3 a new person: HR adds, GM signs, manager and employee see them",
     await page.goto("/#/people/more/new");
     await page.getByRole("button", { name: "Add employee" }).click();
     await page.getByLabel("Full name").fill("Noor Al Hashimi");
+    await page.getByLabel("Gender").selectOption("female");
     // Operations: the team manager's own department, so the new person
     // is on "Your team" (a manager lists their reports, not the company).
     await page.getByLabel("Department").selectOption({ label: "Operations" });

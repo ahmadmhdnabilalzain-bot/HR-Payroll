@@ -9,6 +9,7 @@ import {
 } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { configuredWindow, windowDays } from "./source";
+import { useSay } from "./words";
 
 const KEY = "clawbackWindowDays";
 
@@ -24,6 +25,7 @@ export function CommissionSettings() {
   const { data, state, dispatch } = useDemo();
   const { lang, t } = useLocale();
   const toast = useToast();
+  const say = useSay();
   const days = windowDays(state);
   const mayEdit = !state.readOnly;
   const groups: SettingsGroup[] = [{ title: t("swMisc.comCancelled"), items: [{

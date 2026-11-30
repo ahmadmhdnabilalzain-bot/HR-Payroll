@@ -22,7 +22,7 @@ describe("boundaries", () => {
   });
 
   it("no-other-workspace-imports", () => {
-    const ok = new RegExp("^@payroll/(engine(/crm)?|wps|contract|" +
+    const ok = new RegExp("^@payroll/(engine(/crm)?|wps|contract|ai|" +
       "demo-data(/[a-z0-9-]+)?|tenant|time-client/(clock|agent)|" +
       // The attendance device adapters (pure, src/devices only).
       "time-client/devices)$");
@@ -139,6 +139,12 @@ describe("boundaries", () => {
       "src/demo/data/appraisal.ts",
       "src/tenant/company.ts",
       "src/tenant/workforce.ts",
+      "src/ux/people/DelegateBoard.tsx",
+      "src/ux/people/audit.ts",
+      "src/ux/people/board.ts",
+      "src/ux/people/explain.ts",
+      "src/ux/people/model.ts",
+      "src/ux/people/state.ts",
       "src/commissions/source.ts",
       "src/regulated-roles/source.ts",
       "src/reports/builder/clock.ts",

@@ -5,6 +5,7 @@ import { canGive, canModerate } from "./access";
 import { KudoCard } from "./KudoCard";
 import { Page } from "./parts";
 import { useEngage } from "./useEngage";
+import { quietKudos } from "../ux/people/model";
 import { visibleKudos } from "./wall";
 import { KUDO_CATEGORIES, type KudoCategory } from "./types";
 import s from "./engage.module.css";
@@ -17,7 +18,8 @@ import s from "./engage.module.css";
 export function Wall() {
   const { view, s: state, viewer, say } = useEngage();
   const [cat, setCat] = useState<KudoCategory | "all">("all");
-  const all = visibleKudos(view.kudos, state, canModerate(viewer));
+  const all = quietKudos(state.uxPeople, view.today,
+    visibleKudos(view.kudos, state, canModerate(viewer)));
   const rows = all.filter((k) => cat === "all" || k.category === cat);
   return (
     <Page id="eg-wall" title={say("wl.title")} lede={say("wl.lede")}

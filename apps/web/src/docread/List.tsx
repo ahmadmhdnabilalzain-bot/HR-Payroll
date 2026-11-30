@@ -132,7 +132,9 @@ export function List(p: { bundle?: string }) {
                     : t("swRecon.listNoPaper")}</span>)}
                 {d.target === "payable" && d.state === "signed-off" && (
                   <span className={s.muted}>
-                    {t("swRecon.listReadyBooking")}</span>)}
+                    {t("swRecon.listReadyBooking")}{" "}
+                    <a href="#/payables/bills">{t("swRecon.listOpenBills")}
+                    </a></span>)}
                 {d.reason !== "" && <span>{d.reason}</span>}
               </div>
               <span className={s.status} data-state={d.state}>
