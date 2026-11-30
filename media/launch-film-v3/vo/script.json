@@ -1,0 +1,204 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "speed": 0.9,
+ "padAll": 1.0,
+ "lead": 11.0,
+ "tail": 9.0,
+ "lines": [
+  {
+   "id": "v01",
+   "scene": "open",
+   "text": "Every month, a company pays its people.",
+   "say": "Every month, a company pays its people.",
+   "spd": 0.88
+  },
+  {
+   "id": "v02",
+   "scene": "open",
+   "text": "And every month, the same question: why is it this number?",
+   "say": "And every month, the same question: why is it this number?",
+   "pre": 0.7,
+   "spd": 0.88
+  },
+  {
+   "id": "v02b",
+   "scene": "open",
+   "text": "Hours in one tool. Leave in another. Salaries in a spreadsheet.",
+   "say": "Hours in one tool. Leave in another. Salaries in a spreadsheet.",
+   "pre": 0.8,
+   "spd": 0.88
+  },
+  {
+   "id": "v03",
+   "scene": "reveal",
+   "text": "MubinFlow.",
+   "say": "Moo-been Flow.",
+   "pre": 1.1,
+   "spd": 0.86
+  },
+  {
+   "id": "v04",
+   "scene": "reveal",
+   "text": "HR, payroll and finance, for companies in the UAE. One system.",
+   "say": "H R, payroll and finance, for companies in the U A E. One system.",
+   "pre": 0.5
+  },
+  {
+   "id": "v05",
+   "scene": "people",
+   "text": "It starts with people. One record for each person, from the day they join.",
+   "say": "It starts with people. One record for each person, from the day they join.",
+   "pre": 0.9
+  },
+  {
+   "id": "v05b",
+   "scene": "people",
+   "text": "Hours, leave, papers. All in one record.",
+   "say": "Hours, leave, papers. All in one record.",
+   "pre": 0.45
+  },
+  {
+   "id": "v06",
+   "scene": "documents",
+   "text": "Letters are made from that record, and carry a code anyone can check.",
+   "say": "Letters are made from that record, and carry a code anyone can check.",
+   "pre": 0.6
+  },
+  {
+   "id": "v07",
+   "scene": "leave",
+   "text": "Leave is asked for, decided, and counted against a balance.",
+   "say": "Leave is asked for, decided, and counted against a balance.",
+   "pre": 0.6
+  },
+  {
+   "id": "v08",
+   "scene": "attendance",
+   "text": "Attendance and shifts come from the clocks and the roster. What does not match is flagged, not hidden.",
+   "say": "Attendance and shifts come from the clocks and the roster. What does not match is flagged, not hidden.",
+   "pre": 0.6
+  },
+  {
+   "id": "v14",
+   "scene": "expenses",
+   "text": "Expenses are claimed, checked and decided, with the VAT held until someone decides it. Supplier bills follow.",
+   "say": "Expenses are claimed, checked and decided, with the V.A.T. held until someone decides it. Supplier bills follow.",
+   "pre": 0.6
+  },
+  {
+   "id": "v15",
+   "scene": "hiring",
+   "text": "Hiring starts as a request, and each one shows who it is waiting on.",
+   "say": "Hiring starts as a request, and each one shows who it is waiting on.",
+   "pre": 0.6
+  },
+  {
+   "id": "v16",
+   "scene": "ops",
+   "text": "Tasks keep daily work moving: who is in today, what is overdue, who owns it.",
+   "say": "Tasks keep daily work moving: who is in today, what is overdue, who owns it.",
+   "pre": 0.6
+  },
+  {
+   "id": "v09",
+   "scene": "payroll",
+   "text": "Payroll starts from all of it. Net pay for October: nine hundred and thirty-three thousand, seven hundred and thirty dirhams.",
+   "say": "Payroll starts from all of it. Net pay for October: nine hundred and thirty-three thousand, seven hundred and thirty dirhams.",
+   "pre": 0.9
+  },
+  {
+   "id": "v10",
+   "scene": "explain",
+   "text": "Every figure explains itself: the rule, the inputs, and where each one came from.",
+   "say": "Every figure explains itself: the rule, the inputs, and where each one came from.",
+   "pre": 0.5
+  },
+  {
+   "id": "v10b",
+   "scene": "explain",
+   "text": "Every payslip says, plainly, what was not calculated.",
+   "say": "Every payslip says, plainly, what was not calculated.",
+   "pre": 0.5
+  },
+  {
+   "id": "v11",
+   "scene": "wps",
+   "text": "The WPS salary file is checked before anyone sends it. Two people with no valid account are held back, and shown.",
+   "say": "The W P S salary file is checked before anyone sends it. Two people with no valid account are held back, and shown.",
+   "pre": 0.7
+  },
+  {
+   "id": "v12",
+   "scene": "signoff",
+   "text": "One person signs off. A different person releases. Every step lands in a chained audit trail, so a changed line is caught.",
+   "say": "One person signs off. A different person releases. Every step lands in a chained audit trail, so a changed line is caught.",
+   "pre": 0.7
+  },
+  {
+   "id": "v12b",
+   "scene": "signoff",
+   "text": "Anyone can run the check.",
+   "say": "Anyone can run the check.",
+   "pre": 0.5
+  },
+  {
+   "id": "v13",
+   "scene": "ledger",
+   "text": "A signed-off run posts to the company's own ledger. The books live inside the product.",
+   "say": "A signed-off run posts to the company's own ledger. The books live inside the product.",
+   "pre": 0.7
+  },
+  {
+   "id": "v13b",
+   "scene": "ledger",
+   "text": "Supplier bills, and the bank statement check, sit in the same place.",
+   "say": "Supplier bills, and the bank statement check, sit in the same place.",
+   "pre": 0.5
+  },
+  {
+   "id": "v17",
+   "scene": "reports",
+   "text": "Reports carry a sources line, and leave as PDF files.",
+   "say": "Reports carry a sources line, and leave as P D F files.",
+   "pre": 0.6
+  },
+  {
+   "id": "v18",
+   "scene": "hide",
+   "text": "One switch hides every amount. The IT role never sees pay at all.",
+   "say": "One switch hides every amount. The I T role never sees pay at all.",
+   "pre": 0.7
+  },
+  {
+   "id": "v19",
+   "scene": "uae",
+   "text": "Emiratisation is counted, with what one hire would change. Pension for UAE nationals says, plainly, Not computed.",
+   "say": "Emiratization is counted, with what one hire would change. Pension for UAE nationals says, plainly, Not computed.",
+   "pre": 0.7
+  },
+  {
+   "id": "v20",
+   "scene": "arabic",
+   "text": "In Arabic and English. On a desktop, and on a phone.",
+   "say": "In Arabic and English. On a desktop, and on a phone.",
+   "pre": 0.7
+  },
+  {
+   "id": "v21",
+   "scene": "close",
+   "text": "MubinFlow.",
+   "say": "Moo-been Flow.",
+   "pre": 1.2,
+   "spd": 0.86
+  },
+  {
+   "id": "v22",
+   "scene": "close",
+   "text": "Figures you can question, and a trail you can check.",
+   "say": "Figures you can question, and a trail you can check.",
+   "pre": 0.6,
+   "spd": 0.88
+  }
+ ]
+}

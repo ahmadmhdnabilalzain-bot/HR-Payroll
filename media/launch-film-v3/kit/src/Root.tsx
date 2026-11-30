@@ -3,7 +3,8 @@ import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import { KitReel, REEL_FRAMES } from "./KitReel";
 import { GroundTest, MaskUpTest, TypeModes } from "./Tests";
-import { FPS, HEIGHT, WIDTH } from "./kit";
+import { HEIGHT, WIDTH } from "./kit";
+import { Film, FPS, TOTAL_FRAMES } from "./film/Film";
 
 // Fonts: IBM Plex Sans, three weights, loaded once; the render waits for them (no fallback-font flicker).
 const handle = delayRender("IBM Plex Sans");
@@ -18,6 +19,7 @@ Promise.all(
 
 export const Root: React.FC = () => (
   <>
+    <Composition id="Film" component={Film} durationInFrames={TOTAL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="KitReel" component={KitReel} durationInFrames={REEL_FRAMES} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="TypeModes" component={TypeModes} durationInFrames={90} fps={FPS} width={WIDTH} height={HEIGHT} />
     <Composition id="GroundTest" component={GroundTest} durationInFrames={11} fps={FPS} width={WIDTH} height={HEIGHT} />

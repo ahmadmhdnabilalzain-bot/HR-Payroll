@@ -1,0 +1,333 @@
+[
+ {
+  "name": "home",
+  "role": "hr",
+  "route": ""
+ },
+ {
+  "name": "why",
+  "role": "hr",
+  "route": "",
+  "acts": [
+   [
+    "click",
+    "button",
+    "Why this number"
+   ]
+  ]
+ },
+ {
+  "name": "payrun-review",
+  "role": "hr",
+  "route": "#/pay-run/review"
+ },
+ {
+  "name": "payrun-check",
+  "role": "hr",
+  "route": "#/pay-run/check"
+ },
+ {
+  "name": "payrun-fix",
+  "role": "hr",
+  "route": "#/pay-run/fix"
+ },
+ {
+  "name": "payrun-approve",
+  "role": "gm",
+  "route": "#/pay-run/approve"
+ },
+ {
+  "name": "payrun-pay",
+  "role": "hr",
+  "route": "#/pay-run/pay"
+ },
+ {
+  "name": "people",
+  "role": "hr",
+  "route": "#/people"
+ },
+ {
+  "name": "person",
+  "role": "hr",
+  "route": "#/people/emp-005"
+ },
+ {
+  "name": "letters",
+  "role": "hr",
+  "route": "#/people/papers/letters"
+ },
+ {
+  "name": "expiring",
+  "role": "hr",
+  "route": "#/people/papers/expiring"
+ },
+ {
+  "name": "timeoff",
+  "role": "hr",
+  "route": "#/time-off"
+ },
+ {
+  "name": "attendance",
+  "role": "hr",
+  "route": "#/time-off/attendance"
+ },
+ {
+  "name": "me-leave",
+  "role": "employee",
+  "route": "#/time-off"
+ },
+ {
+  "name": "me-clock",
+  "role": "employee",
+  "route": "#/me/clock"
+ },
+ {
+  "name": "me-shifts",
+  "role": "employee",
+  "route": "#/me/shifts"
+ },
+ {
+  "name": "me-expenses",
+  "role": "employee",
+  "route": "#/me/expenses"
+ },
+ {
+  "name": "tasks",
+  "role": "hr",
+  "route": "#/home/tasks"
+ },
+ {
+  "name": "ledger-journals",
+  "role": "gm",
+  "route": "#/ledger/journals"
+ },
+ {
+  "name": "hiring",
+  "role": "hr",
+  "route": "#/people/hiring/requests"
+ },
+ {
+  "name": "rep-variance",
+  "role": "hr",
+  "route": "#/reports/variance"
+ },
+ {
+  "name": "rep-summary",
+  "role": "hr",
+  "route": "#/reports/summary"
+ },
+ {
+  "name": "rep-nationality",
+  "role": "hr",
+  "route": "#/reports/nationality"
+ },
+ {
+  "name": "pension",
+  "role": "hr",
+  "route": "#/people/papers/pension"
+ },
+ {
+  "name": "whosigns",
+  "role": "hr",
+  "route": "#/setup/who-signs"
+ },
+ {
+  "name": "auditor",
+  "role": "hr",
+  "route": "#/setup/auditor"
+ },
+ {
+  "name": "it-home",
+  "role": "it",
+  "route": ""
+ },
+ {
+  "name": "ar-home",
+  "role": "hr",
+  "route": "",
+  "acts": [
+   [
+    "click",
+    "button",
+    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"
+   ]
+  ]
+ },
+ {
+  "name": "phone-home",
+  "role": "employee",
+  "route": "",
+  "vp": [
+   390,
+   844
+  ]
+ },
+ {
+  "name": "shifts",
+  "role": "hr",
+  "route": "#/time-off/shifts"
+ },
+ {
+  "name": "home-hidden",
+  "role": "hr",
+  "route": "",
+  "acts": [
+   [
+    "click",
+    "button",
+    "Hide amounts"
+   ]
+  ]
+ },
+ {
+  "name": "it-pay",
+  "role": "it",
+  "route": "#/pay-run/review"
+ },
+ {
+  "name": "audit-log",
+  "role": "hr",
+  "route": "#/setup/auditor",
+  "acts": [
+   [
+    "click",
+    "tab",
+    "View log"
+   ]
+  ]
+ },
+ {
+  "name": "payslip",
+  "role": "hr",
+  "route": "#/people/emp-005/payslip"
+ },
+ {
+  "name": "ar-payrun",
+  "role": "hr",
+  "route": "#/pay-run/review",
+  "acts": [
+   [
+    "click",
+    "button",
+    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"
+   ]
+  ]
+ },
+ {
+  "name": "payables",
+  "role": "gm",
+  "route": "#/ledger/payables"
+ },
+ {
+  "name": "recon",
+  "role": "gm",
+  "route": "#/ledger/reconciliation"
+ },
+ {
+  "name": "audit",
+  "role": "hr",
+  "route": "#/reports/audit"
+ },
+ {
+  "name": "expenses-hr",
+  "role": "hr",
+  "route": "#/pay-run/expenses"
+ },
+ {
+  "name": "bills",
+  "role": "gm",
+  "route": "#/payables/bills"
+ },
+ {
+  "name": "suppliers",
+  "role": "gm",
+  "route": "#/payables/suppliers"
+ },
+ {
+  "name": "statement",
+  "role": "gm",
+  "route": "#/payables/statement"
+ },
+ {
+  "name": "it-audit",
+  "role": "it",
+  "route": "#/reports/audit"
+ },
+ {
+  "name": "verify",
+  "role": "hr",
+  "route": "#/people/papers/letters",
+  "acts": [
+   [
+    "text",
+    "Check a letter"
+   ]
+  ]
+ },
+ {
+  "name": "audit-checked",
+  "role": "hr",
+  "route": "#/reports/audit",
+  "acts": [
+   [
+    "click",
+    "button",
+    "Check the chain"
+   ],
+   [
+    "wait",
+    800
+   ]
+  ]
+ },
+ {
+  "name": "emirati",
+  "role": "hr",
+  "route": "#/intel/emiratisation",
+  "acts": [
+   [
+    "eval",
+    "(()=>{const i=document.querySelector('input[type=date]');if(i){i.type='text';i.value='27 Oct 2026';}})()"
+   ]
+  ]
+ },
+ {
+  "name": "emirati-scroll",
+  "role": "hr",
+  "route": "#/intel/emiratisation",
+  "acts": [
+   [
+    "eval",
+    "(()=>{const i=document.querySelector('input[type=date]');if(i){i.type='text';i.value='27 Oct 2026';}})()"
+   ],
+   [
+    "eval",
+    "document.querySelectorAll('*').forEach(e=>{if(e.scrollHeight>e.clientHeight+50&&['auto','scroll'].includes(getComputedStyle(e).overflowY))e.scrollTop=420});window.scrollTo(0,420)"
+   ]
+  ]
+ },
+ {
+  "name": "attendance-flags",
+  "role": "hr",
+  "route": "#/time-off/attendance",
+  "acts": [
+   [
+    "click",
+    "button",
+    "Needs a look"
+   ]
+  ]
+ },
+ {
+  "name": "leave-form",
+  "role": "employee",
+  "route": "#/time-off",
+  "acts": [
+   [
+    "click",
+    "button",
+    "Request time off"
+   ]
+  ]
+ }
+]
