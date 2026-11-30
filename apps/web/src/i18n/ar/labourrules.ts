@@ -278,3 +278,7 @@ export const labourrules: ArOf<typeof en> = {
   whyGccGratuityAmount: "لا توجد صيغة: تاريخ دخول الشخص نظام " +
     "التمديد وقواعد الخدمة السابقة غير معطاة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { labourrules: typeof labourrules }
+}

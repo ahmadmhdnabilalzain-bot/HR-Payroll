@@ -1,7 +1,7 @@
 import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
 import type { NoteRow, TaskRow } from "../kernel/define";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { asksOf, waitingChanges } from "./model";
 import { say } from "./words";
 

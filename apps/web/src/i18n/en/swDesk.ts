@@ -538,3 +538,7 @@ export const swDesk = {
   weekPhaseLate: "late",
   weekPhaseOpen: "open",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swDesk: typeof swDesk }
+}

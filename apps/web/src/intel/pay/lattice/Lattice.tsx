@@ -92,7 +92,8 @@ function View(p: { l: LatticeData; money: boolean }) {
         {t("swIntelPay.latTop")}</p> : null}
       <ul className={s.cards}>
         {l.next.map((n) => (
-          <li key={n.step.code} className={s.card}>
+          // Information only: a map of roles, not a plan.
+          <li key={n.step.code} className={s.card} data-static="">
             <div className={s.cardHead}>
               <h2 className={s.cardTitle}>
                 {t("swIntelPay.latGrade", { code: n.step.code })}</h2>

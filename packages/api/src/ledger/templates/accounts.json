@@ -361,6 +361,25 @@
       "wrongSide": "show"
     },
     {
+      "code": "1330",
+      "name": "Card takings, demo terminal clearing",
+      "nameAr": "مقبوضات البطاقات، تسوية جهاز العرض",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
       "code": "1410",
       "name": "Input VAT, decided",
       "nameAr": "ضريبة المدخلات، تم تحديدها",
@@ -1287,6 +1306,25 @@
       "code": "6310",
       "name": "Account charges",
       "nameAr": "الرسوم البنكية",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "6320",
+      "name": "Cash over and short",
+      "nameAr": "زيادة ونقص الصندوق",
       "nameArReviewed": false,
       "type": "expense",
       "normalSide": "debit",

@@ -1,3 +1,4 @@
+import { EMPLOYMENT_PACKS } from "@payroll/engine";
 import { dispatchDue } from "../../src/channels/dispatch";
 import { withTenant } from "../../src/db/tenant";
 import type { Hitter } from "./api-flow";
@@ -116,6 +117,9 @@ async function calendarFlow(hit: Hitter, u: FlowUsers) {
   await hit("revokeCalendarFeed", u.emp, c, { id: f.body.id });
 }
 
+const NOTICE_MIN = EMPLOYMENT_PACKS[0]!.params.empNoticeMinDays!.value as
+  number;
+
 async function inboundFlow(hit: Hitter, u: FlowUsers) {
   const c = u.company;
   const cur = await hit("getInboundSettings", u.owner, c);
@@ -141,6 +145,26 @@ async function inboundFlow(hit: Hitter, u: FlowUsers) {
     employeeId: u.empId, attachmentIndexes: [0] });
   await hit("dismissInboundItem", u.owner, c, { id: b },
     { reason: "duplicate" });
+  // A resignation mail from a known employee: HR opens the exit request.
+  // Own employee, so no later flow finds an open exit on the shared one.
+  const who = await hit("createEmployee", u.owner, c, {}, {
+    number: "E-INB", fullName: "Emp Inbound", jobTitle: "Clerk",
+    nationality: "IN", workerClass: "expat-full-time",
+    joiningDate: "2019-01-01", labourPersonId: "00000000000077",
+    email: "emp.one@acme.test" });
+  await hit("putEmploymentTerms", u.owner, c, { id: who.body.id },
+    { probationMonths: 0, contractNoticeDays: NOTICE_MIN });
+  const mail = postmarkPayload({ from: "emp.one@acme.test",
+    hash: hashOf(rot.body.address), id: "msg-3",
+    subject: "Notice of resignation" });
+  mail.TextBody = "I resign. My last working day will be 2027-01-31.";
+  await hit("inboundEmailHook", null, null, { provider: "postmark" }, mail,
+    { headers: { authorization: basic } });
+  const after = await hit("listInboundItems", u.owner, c);
+  const res = after.body.items.find((x: { kind: string }) =>
+    x.kind === "resignation-mail");
+  await hit("openInboundResignation", u.owner, c, { id: res.id },
+    { noticeGivenDate: "2026-12-01" });
 }
 
 async function waHookFlow(hit: Hitter) {

@@ -162,3 +162,7 @@ export const billing: ArOf<typeof en> = {
   exResultDraft: "المجموع",
   exMinutesText: "{h} س",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { billing: typeof billing }
+}

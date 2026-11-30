@@ -34,3 +34,7 @@ export const welcome: ArOf<typeof en> = {
   decisions: "بانتظار قرار",
   allNet: "صافي الرواتب لهذا الشهر",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { welcome: typeof welcome }
+}

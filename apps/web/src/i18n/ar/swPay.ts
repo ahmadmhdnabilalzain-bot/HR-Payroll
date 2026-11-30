@@ -701,3 +701,7 @@ export const swPay: ArOf<typeof en> = {
   stmPdfAtt: "نسبة التحقق (المبيعات المسجلة مقابل الهدف)",
   stmPdfBand: "{label} ({rate} على المبيعات ضمن هذه الشريحة)",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swPay: typeof swPay }
+}

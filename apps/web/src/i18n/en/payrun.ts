@@ -134,6 +134,7 @@ export const payrun = {
   stepNav: "Previous and next step",
   ibanTypo: "In the file: IBAN typo",
   goFix: "Go to Fix",
+  seePrepared: "See what was prepared",
   onlyGm: "Only {name}, the General manager, can sign off this run.",
   openChecks: { one: "{count} check is not marked reviewed yet.",
     other: "{count} checks are not marked reviewed yet." },
@@ -246,3 +247,7 @@ export const payrun = {
   signNote: "Signing off is recorded with your name and the time. " +
     "You can take it back before the file is issued.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { payrun: typeof payrun }
+}

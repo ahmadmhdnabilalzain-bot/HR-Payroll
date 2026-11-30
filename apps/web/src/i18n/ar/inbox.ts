@@ -84,3 +84,7 @@ export const inbox: ArOf<typeof en> = {
   teamAway: "غائب",
   teamNoRecord: "لا سجل",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { inbox: typeof inbox }
+}

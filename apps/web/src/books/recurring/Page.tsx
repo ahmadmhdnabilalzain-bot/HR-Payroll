@@ -13,7 +13,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Page, useAcct } from "../../ledger/bits";
 import { maySee } from "../../ledger/LedgerView";
 import { useSay as useLedgerSay, whyWord } from "../../ledger/words";
-import { Status } from "../../pay/parts";
+import { Status } from "../../ui/Status";
 import { Outside } from "../../shell/Outside";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";

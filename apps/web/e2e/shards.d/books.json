@@ -1,0 +1,5 @@
+{
+  "ledger": ["bank-feed", "tax-returns", "books"],
+  "payables": ["assets", "budgets", "bank-channel"],
+  "einvoice": ["einvoice-readiness"]
+}

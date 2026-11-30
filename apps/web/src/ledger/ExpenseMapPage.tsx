@@ -5,7 +5,7 @@ import {
 } from "@payroll/engine";
 import { useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
@@ -143,7 +143,8 @@ export function ExpenseMapPage() {
           </li>
         </ul>
       </section>
-      <section className={s.card} aria-label={say("em.unmapped.title")}>
+      <section className={s.card} aria-label={say("em.unmapped.title")}
+        data-static="">
         <h2 className={s.h2}>{say("em.unmapped.title")}</h2>
         {own.length === 0 ? (
           <p className={s.note}>{say("em.unmapped.none")}</p>

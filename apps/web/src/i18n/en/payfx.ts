@@ -82,3 +82,7 @@ export const payfx = {
   settleFxNet: "Settlement after claims, loans and fines",
   settleFxOwed: "Still owed beyond the settlement, not recovered here:",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { payfx: typeof payfx }
+}

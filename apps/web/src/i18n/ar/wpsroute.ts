@@ -47,3 +47,7 @@ export const wpsroute: ArOf<typeof en> = {
   xNot: "لا يُحسم هنا هل ينطبق المسار على الشركة.",
   xScope: "إعداد خاص بالشركة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { wpsroute: typeof wpsroute }
+}

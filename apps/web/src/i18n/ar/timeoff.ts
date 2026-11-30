@@ -117,3 +117,7 @@ export const timeoff: ArOf<typeof en> = {
   acceptedRequest: "قُبل الطلب.",
   declinedRequest: "رُفض الطلب.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { timeoff: typeof timeoff }
+}

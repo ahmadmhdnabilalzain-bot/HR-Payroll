@@ -411,3 +411,7 @@ export const errors = {
   PRIVACY_REMOVAL_OFF: "Removal on request is off in the company policy.",
   PRIVACY_REMOVAL_DECIDED: "This request already has a decision.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { errors: typeof errors }
+}

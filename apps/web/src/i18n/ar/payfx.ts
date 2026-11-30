@@ -82,3 +82,7 @@ export const payfx: ArOf<typeof en> = {
   settleFxNet: "التسوية بعد المطالبات والقروض والمخالفات",
   settleFxOwed: "المتبقي بعد التسوية ولا يُسترد هنا:",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { payfx: typeof payfx }
+}

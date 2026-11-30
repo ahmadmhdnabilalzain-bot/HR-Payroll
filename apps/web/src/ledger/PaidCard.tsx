@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { runPhase } from "../demo/derive";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
@@ -79,8 +79,7 @@ function ReconInner() {
   const api = useLedger();
   const say = useSay();
   const { lang } = useLocale();
-  const paid = api.s.ledgerLog.find((e) => e.kind === "paid" &&
-    e.run === RUN);
+  const paid = api.s.ledgerLog.find((e) => e.kind === "paid" && e.run === RUN);
   const stmt = api.ledger.standing.find((x) => x.event === "stmt-match");
   const text = paid === undefined ? say("recon.notPaid")
     : stmt?.waiting === null ? say(api.s.recon.signed[RUN] !== undefined
@@ -88,7 +87,8 @@ function ReconInner() {
       : stmt?.waiting === "file-differs" ? say("recon.differs")
         : say("recon.waiting", { date: formatDate(paid.on, lang) });
   return (
-    <section className={s.card} aria-label={say("recon.title")}>
+    <section className={s.card} aria-label={say("recon.title")}
+      data-static={paid === undefined ? "" : undefined}>
       <div className={s.cardHead}>
         <h2 className={s.h2}>{say("recon.title")}</h2>
         {paid !== undefined && (

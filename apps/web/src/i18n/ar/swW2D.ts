@@ -26,3 +26,7 @@ export const swW2D: ArOf<typeof en> = {
   // ---- setup/erp/Erp, setup/more/Connect ----
   cnLedeFirst: "{lede} {notice}",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2D: typeof swW2D }
+}

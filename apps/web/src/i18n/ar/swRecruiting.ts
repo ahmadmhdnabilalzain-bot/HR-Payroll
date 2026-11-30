@@ -711,3 +711,7 @@ export const swRecruiting: ArOf<typeof en> = {
   rqSavePost: "حفظ الإعلان",
   rqAgain: "البدء من جديد من ملف الدور",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swRecruiting: typeof swRecruiting }
+}

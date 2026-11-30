@@ -59,3 +59,7 @@ export const reports = {
   fileDraft: "Draft, waiting for sign-off",
   fileReady: "Ready to upload (not confirmed by MOHRE or a bank test)",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { reports: typeof reports }
+}

@@ -76,3 +76,7 @@ export const selpay = {
   runOpen: "Open selective payments",
   fileNote: "The file pays only the part now for people with a split.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { selpay: typeof selpay }
+}

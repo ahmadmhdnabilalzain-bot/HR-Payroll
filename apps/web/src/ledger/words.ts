@@ -68,6 +68,7 @@ export const WORDS = {
     "أصل ثابت أو إهلاك أو استبعاد"],
   "source.purchase": ["Goods received, not yet billed",
     "بضاعة مستلمة لم تُفوتر بعد"],
+  "source.pos": ["Till shift takings", "مقبوضات وردية الصندوق"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +

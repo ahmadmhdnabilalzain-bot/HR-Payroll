@@ -91,7 +91,7 @@ function Log() {
   const { lang } = useLocale();
   const rows = [...state.bankFeed.pulls].reverse();
   return (
-    <section className={l.card} aria-label={say("log")}>
+    <section className={l.card} aria-label={say("log")} data-static="">
       <h2 className={l.h2}>{say("log")}</h2>
       {rows.length === 0 ? <p className={l.note}>{say("log.none")}</p> : (
         <div className={s.scroll} role="region" tabIndex={0}

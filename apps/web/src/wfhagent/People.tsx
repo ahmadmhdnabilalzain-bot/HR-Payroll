@@ -27,7 +27,9 @@ export function People() {
     <div className={s.page}>
       <PageHead title={t("wfh.peopleTitle")} lede={t("wfh.peopleLede")} />
       <NeverCaptured />
-      <section className={s.card} aria-labelledby="wfh-people">
+      {/* Each person row below links to their page; the tile is a list. */}
+      <section className={s.card} aria-labelledby="wfh-people"
+        data-static="">
         <h2 id="wfh-people" className={s.title}>{t("wfh.back")}</h2>
         {rows.length === 0 ? <p className={s.text}>
           {t("wfh.peopleEmpty")}</p> : (

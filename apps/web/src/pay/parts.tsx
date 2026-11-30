@@ -8,6 +8,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
 import { Icon } from "../ui/Icon";
 import b from "../ui/button.module.css";
+import { useMakerChecker } from "../demo/makerChecker";
+import { Status, type Tone } from "../ui/Status";
 import { useToast } from "../ui/Toast";
 import { Loading as Skeleton, PageHead, RowDecision }
   from "../ui/templates";
@@ -15,17 +17,8 @@ import { dayMonth, requestState, type RequestState, whoIs } from "./derive";
 import type { PayRequest } from "./pay-state";
 import s from "./pay.module.css";
 
-export type Tone = "neutral" | "done" | "check" | "bad";
-
-/** Status as a word beside an 8 px dot; the word stays neutral. */
-export function Status(p: { tone: Tone; children: ReactNode }) {
-  return (
-    <span className={s.status}>
-      <span className={s.dot} data-tone={p.tone} aria-hidden="true" />
-      {p.children}
-    </span>
-  );
-}
+export type { Tone };
+export { Status };
 
 export const REQUEST_WORD: Record<RequestState, MessageKey> = {
   waiting: "swPay.partsWaiting", agreed: "swPay.partsSignedOff",
@@ -195,20 +188,7 @@ export function RequestRow(p: { r: PayRequest | null; what: string }) {
   );
 }
 
-/**
- * Maker and checker for a new pay request: the viewer prepares it and
- * the General manager decides; when the GM prepares it, the HR manager
- * decides, so the two always differ (as with leave).
- */
-export function useMakerChecker(): { makerId: string; checkerId: string;
-  maker: string; checker: string; today: string } {
-  const { data, state } = useDemo();
-  const r = data.runPeople();
-  const makerId = personOf(data, state.role);
-  const checkerId = makerId === r.checkerId ? r.makerId : r.checkerId;
-  return { makerId, checkerId, maker: whoIs(data, makerId),
-    checker: whoIs(data, checkerId), today: data.payCalendar().asOf };
-}
+export { useMakerChecker };
 
 /** Pay records are HR's and the GM's: the shell's refusal. */
 export { Outside } from "../shell/Outside";

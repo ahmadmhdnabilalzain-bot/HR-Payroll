@@ -30,3 +30,7 @@ export const welcome = {
   decisions: "Waiting for a decision",
   allNet: "Net pay this month",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { welcome: typeof welcome }
+}

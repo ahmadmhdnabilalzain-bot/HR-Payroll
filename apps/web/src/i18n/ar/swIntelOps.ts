@@ -517,3 +517,7 @@ export const swIntelOps: ArOf<typeof en> = {
   skRequestSent: "أُرسل الطلب.",
   skNoFit: "لا أحد ممن اختاروا المشاركة يناسب بعد.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swIntelOps: typeof swIntelOps }
+}

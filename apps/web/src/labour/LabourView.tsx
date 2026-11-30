@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { navigate } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
-import { Outside } from "../pay/parts";
+import { Outside } from "../shell/Outside";
 import { useLabour } from "./act";
 import { CrewCard, Crews } from "./Crews";
 import { mayOpenCrews, mayOpenTrades } from "./model";

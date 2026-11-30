@@ -1,7 +1,7 @@
 import { runApprovalId } from "../demo/derive";
 import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { payrollBank, salaryFile } from "../tenant/say";
 import { waitingMapAsks } from "./mapLog";

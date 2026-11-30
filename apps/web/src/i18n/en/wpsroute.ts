@@ -47,3 +47,7 @@ export const wpsroute = {
   xNot: "Whether the route applies to the company is not decided here.",
   xScope: "A company setting",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { wpsroute: typeof wpsroute }
+}

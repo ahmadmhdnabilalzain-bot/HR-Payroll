@@ -25,3 +25,7 @@ export const swW2C = {
   opsFromMeeting: "From a meeting",
   opsNoSchedule: "No schedule",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { swW2C: typeof swW2C }
+}
