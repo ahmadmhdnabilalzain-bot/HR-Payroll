@@ -587,3 +587,19 @@ changes with figure proof). Task 18 is now the REMOVAL KIT: scripts/
 remove-module.mjs, the proof on a temporary copy per group, the import
 boundary test, the wiring map and docs/ops/new-client-fork.md. See LEDGER
 24dm and docs/specs/2026-11-30-commercial-modules-contract.md section 6.
+
+### 25. build-payroll-depth-2 (branch claude/build-payroll-depth-2)
+Started after build-payroll-depth was merged (LEDGER 24dl). PAY-031
+mid-month salary change (pro-rated by days, both rates shown, effective
+date, explain drawer); PAY-032 deduction basis (what a deduction is taken
+from: basic, gross, net; per deduction type, company policy); PAY-033
+repeat-safe pay-run creation (the same run cannot be created twice; a
+request key; a clear message; test the double click and the retry);
+PAY-038 server pay run computed from stored records (packages/api computes
+the run from stored records and the web demo reads the same result; a test
+proves both give the same figures for the sample company); PAY-049
+selective payments (pay some now, the rest later: a held and release flow
+per person on the run and in the salary file, audit entries). Headline
+figures must not change (net 933,730.94 etc.); new behaviour lives behind
+the company policy that selects it, with the default story untouched.
+Existing pay-shard e2e must keep passing: run `pay` and `golden` shards.
