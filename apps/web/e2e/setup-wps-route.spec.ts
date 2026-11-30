@@ -38,7 +38,7 @@ test("setup-wps-route: choose, save, explain, audit, IT sees no way in",
     await page.locator("button[aria-haspopup=menu]").click();
     await page.getByRole("menuitemradio", { name: "IT manager" }).click();
     await page.goto("/#/reports/audit");
-    await expect(page.getByText(/changed the salary file route from/)
+    await expect(page.getByText(/changed the WPS route from/)
       .first()).toBeVisible();
     await page.goto("/#/setup/wps-route");
     await expect(page.getByRole("heading", { level: 1,
