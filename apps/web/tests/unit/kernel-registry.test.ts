@@ -190,7 +190,13 @@ const ADDED = {
     "reports.builder", "reports.feed", "reports.statutory",
     // Payroll depth 2 (task 25).
     "setup.mid-month-change", "setup.deduction-basis", "pay.start-run",
-    "pay.selective-payments"],
+    "pay.selective-payments",
+    "airticket.mine", "airticket.register", "airticket.claims",
+    "airticket.setup", "setup.calsync", "me.calsync", "setup.day-rules",
+    "time.days-from-hours", "exppolicy.setup", "exppolicy.breaches",
+    "exppolicy.reports", "exppolicy.mine", "time.partleave",
+    "time.partleave-signoff", "time.partleave-book", "setup.partleave",
+    "time.staffing", "setup.staffing"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -202,7 +208,8 @@ const ADDED = {
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-cards", "notify-email", "security-review", "crm", "books"],
+    "notify-cards", "notify-email", "security-review", "crm", "books", "airticket", "calsync",
+    "dayrules", "exppolicy", "partleave", "staffing"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -351,7 +358,13 @@ const ADDED = {
     "crm-quote-submit", "crm-quote-decide", "crm-quote-takeback",
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
-    "crm-renewal-close"],
+    "crm-renewal-close",
+    "at-settings", "at-entitle", "at-claim", "at-claim-sign",
+    "at-claim-decline", "at-claim-book", "at-link", "cal-settings",
+    "cal-connect", "cal-disconnect", "cal-sync", "cal-demo-change",
+    "dyr-policy", "exp-policy-save", "exp-policy-exception", "pl-settings",
+    "pl-raise", "pl-signoff", "pl-book", "pl-decline", "pl-withdraw",
+    "stf-save"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -392,8 +405,11 @@ const ADDED = {
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder",
-    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm"],
-  slices: 65,
+    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
+    "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
+    "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
+    "partRequests", "staffingVersions"],
+  slices: 70,
 };
 
 /**

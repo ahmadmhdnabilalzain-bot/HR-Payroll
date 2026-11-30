@@ -6338,3 +6338,14 @@ Demo layout). One module `books`, own folders, ON in the master per owner
 ruling 24dm; it posts nothing in the default story. Goldens gained lines
 only. Details, tests and 'Registrations to remove':
 docs/verification/finance-core-2026-11-30.md.
+
+### 24dp. Built: leave policy, expense policy, air tickets (task 20, 30 Nov 2026)
+- Built and live in the master (24dm), each in its own folder with engine
+  rules and tests: dayrules (LEA-014, LEA-019), staffing (LEA-015, with
+  server route GET /v1/time/staffing), partleave (LEA-020), calsync
+  (LEA-021, Demo calendar only), exppolicy (EXP-011), airticket (EXP-017).
+- Policy values start neutral, so headline figures and goldens do not
+  move. Ports for later wiring: dayrulesPolicyIfOn, staffingBreachFor,
+  partleaveDaysTaken, exppolicyBreachesFor, airticketAllowanceFor.
+- Evidence and the list of registrations to remove:
+  docs/verification/leave-policy-2026-11-30.md.

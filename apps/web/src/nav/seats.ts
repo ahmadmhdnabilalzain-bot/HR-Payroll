@@ -98,7 +98,8 @@ export const GRANTS: readonly Grant[] = [
       // CRM and sales, read only (24dk).
       "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
       "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
-      "crm.reports"],
+      "crm.reports",
+      "exppolicy.breaches", "exppolicy.reports"],
     data: ["expense claims", "bank statement and its matches",
       "ledger journal and export", "cost against budget and forecast",
       "loans, fines and charges owed by staff", "provision totals",

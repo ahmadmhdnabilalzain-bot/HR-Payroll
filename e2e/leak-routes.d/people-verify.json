@@ -1,0 +1,57 @@
+{
+ "hr": [
+  "#/people/verify/letters",
+  "#/people/verify/check",
+  "#/people/verify/intake",
+  "#/people/verify/expiry"
+ ],
+ "gm": [
+  "#/people/verify/letters",
+  "#/people/verify/check",
+  "#/people/verify/intake",
+  "#/people/verify/expiry"
+ ],
+ "manager": [
+  "#/people/verify/check"
+ ],
+ "employee": [
+  "#/people/verify/check"
+ ],
+ "it": [
+  "#/people/verify/check"
+ ],
+ "finance_officer": [
+  "#/people/verify/check"
+ ],
+ "accountant": [
+  "#/people/verify/check"
+ ],
+ "pro_coordinator": [
+  "#/people/verify/letters",
+  "#/people/verify/check",
+  "#/people/verify/intake",
+  "#/people/verify/expiry"
+ ],
+ "office_admin": [
+  "#/people/verify/letters",
+  "#/people/verify/check",
+  "#/people/verify/intake",
+  "#/people/verify/expiry"
+ ],
+ "compliance_officer": [
+  "#/people/verify/check",
+  "#/people/verify/expiry"
+ ],
+ "fleet_manager": [
+  "#/people/verify/check"
+ ],
+ "recruiter": [
+  "#/people/verify/check"
+ ],
+ "branch_manager": [
+  "#/people/verify/check"
+ ],
+ "auditor_readonly": [
+  "#/people/verify/check"
+ ]
+}

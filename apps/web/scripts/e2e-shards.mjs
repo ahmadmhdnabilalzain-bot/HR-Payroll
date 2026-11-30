@@ -27,7 +27,7 @@ const quick = [
     "action-first", "session-reminder", "arabic-rtl", "entities-chat",
     "waiting-count")),
   shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
-    "report-builder",
+    "report-builder", "exppolicy", "airticket",
     "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
     "pdf", "sandbox-ledger", "rule-change", "checks-wp", "pay-chain",
     "leave-advance", "pay-elements", "payroll-depth-b",
@@ -48,7 +48,8 @@ const quick = [
   shard("time", "quick", 20, spec("time", "time-finish", "shifts", "clock",
     "shift-rotation",
     "planning-wp25", "fleet", "compoff-bradford",
-    "wfh-agent", "punch-devices", "devices", "billing",
+    "wfh-agent", "punch-devices", "devices", "billing", "dayrules",
+    "staffing", "partleave", "calsync",
     // Attendance in pay and back from long leave (payroll depth D).
     "attendance-pay", "meetings")),
   shard("intel", "quick", 25, spec("intel-governance-seats",
