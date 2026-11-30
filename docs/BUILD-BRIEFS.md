@@ -626,3 +626,79 @@ false losses, and valuation drifted until reports summed stored values.
 Postings only through stock/postings.ts and the hook; one-way dependency
 holds (ledger never imports stock). Master repo: everything ON (24dm); seeds
 post nothing to the default story.
+
+## NOT-STARTED ITEMS (owner: start them in parallel sub-sessions): tasks 27 to 31
+
+### 27. build-ports-wiring (branch claude/build-ports-wiring)
+The real adapters between the commercial modules, which were built in
+parallel against ports with fallbacks (contract rule 3). Start from this
+branch, then merge origin/claude/build-crm-sales and
+origin/claude/build-purchase (latest heads; they are still being finished:
+re-merge hourly). Write the adapters in NEW files only, never inside the
+other sessions' files: (1) crm <-> sales: a won quotation converts to a
+customer and a sales invoice DRAFT; the sales customer master links back to
+the CRM account; (2) purchase <-> stock: a goods receipt creates stock
+movements, replenishment raises a purchase requisition; (3) purchase <->
+payables: a matched bill reaches the supplier payables; (4) stock <-> sales:
+a quote line shows free stock; an invoice issues stock. Each adapter
+registers itself so that when the other module is absent the port's
+fallback runs: a test for BOTH cases per port (on and off), and the
+module-off tests of build-modularity's removal kit must still pass. Journals
+only through the posting hook; trial balance balances; one-way dependency
+(ledger never imports these). Docs: docs/specs/module-wiring-map.md updated.
+### 28. build-gaps-backend (branch claude/build-gaps-backend)
+Backend leftovers reported by finished sessions; one agent each:
+(a) Time extras: the attendance-device match endpoint needs a database
+migration and an owner for the attendance rows it creates (packages/api,
+packages/time-client, migrations; read docs/verification/time-extras-*);
+(b) Report builder: the BI feed's per-client dataset allow-list needs its
+migration and API enforcement (docs/verification/reports-builder-*);
+(c) Platform: the messaging-channel and privacy-removal API routes
+(docs/verification/platform-*, packages/contract and api): contract schemas,
+routes, tests, a scrub test that no PII leaves in payloads;
+(d) Hiring workflow: the expense-only wiring and the two shard misses it
+listed (docs/verification/hiring-workflow-*): wire the expense type to the
+custom workflow engine and fix the two shards. Each with unit tests and the
+relevant e2e; no change to headline figures.
+### 29. build-pension-gcc (branch claude/build-pension-gcc)
+UAE-015 'Other UAE pension schemes and GCC nationals' social security',
+PRIMARY SOURCES ONLY (LEDGER 24cx). The pension session recorded the GPSSA
+GCC rate table in docs/research/2026-11-30-pension-dews-sources.md and left
+it 'Not computed' because employees need a home-country field. Build: the
+home-country (nationality of the pension scheme) field on the employee
+record as an additive, optional field (new files and a setting; people-core
+is editing people records: extend, do not rewrite); the rule-pack values from
+the recorded GCC table with source, tier and status (anything unconfirmed
+stays 'Not computed' with the reason); contribution lines shown behind the
+existing 'Compute pension' setting (OFF by default in the sample company's
+pay run so headline figures do not move; ON in the pension pages); worked
+examples in engine tests; 'as we read it' wording; no acceptance or
+compliance claim. Re-verify each value against its official source before
+use; report which values stayed unconfirmed.
+### 30. build-ai-mcp (branch claude/build-ai-mcp)
+PLT-011 beyond the rule-based assistant, with no real model call and no
+claim of one: (1) an AI PROVIDER INTERFACE (packages/api or a new
+packages/ai): a typed request/response contract, guardrails (seat
+permissions, Hide amounts masking, IT sees no pay, no personal data in
+prompts, redaction before any provider call, a per-client switch and an
+audit trail of every question), a labelled 'Demo model' adapter that answers
+from the existing rule-based finders so the whole path works offline, and an
+interface where a real provider can be added later without touching the
+screens (document it); (2) a read-only MCP SERVER (packages/mcp) exposing a
+small tool set (search people by permitted fields, payslip explanation,
+leave balance, open approvals, report finder) that obeys the same seat and
+masking rules, with tests for each seat (IT sees no pay; Hide amounts masks)
+and a README on running it; (3) the Assistant panel's 'Rules used' drawer
+shows which path answered. No claim that a real AI model is in the product.
+### 31. build-insights-deep (branch claude/build-insights-deep)
+Website insights and social media insights, deeper phases beyond the first
+dashboards the platform session built (read docs/research for the two notes
+and docs/verification/platform-*): company-owned accounts only, no scraping
+of private data; (1) more dashboard views (acquisition by source, campaigns,
+funnel, content performance, period comparison with explain drawers),
+(2) scheduled imports through the connector registry with a labelled 'Demo
+source' and a CSV import with validation and a rejection report,
+(3) saved views and report PDFs on the letterhead, (4) alert rules to the
+in-app inbox (a metric crossing a threshold), (5) per-seat permissions and a
+privacy page saying what is stored. No live platform calls and no
+partnership claims. Unit tests and an e2e spec.
