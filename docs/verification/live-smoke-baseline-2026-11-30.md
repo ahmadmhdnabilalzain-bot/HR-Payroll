@@ -49,7 +49,7 @@ only samples 60 tablet routes, so it found 1 of the tablet overflows below).
 | `#/talent-assess/results` | hr/phone, manager/phone, gm/phone | 483px wide in 390px | - | table._table_1e26n_122 483px: Candidate Interviews Scorecard |
 | `#/talent-payprop/table` | hr/phone, gm/phone | 438px wide in 390px | 837px wide in 820px | input._input_xke48_96 438px:  |
 
-Reading: 10 of 16 are the page header strip (`header._head_7x55n_*`, the shared PageHeader with its "Open"
+Reading: 9 of 16 are the page header strip (`header._head_7x55n_*`, the shared PageHeader with its "Open"
 tab list), so one fix in that component clears them. The others: `#/setup/who-signs` and `#/hirepol` (a
 "The chain" span, 614 and 630px on phone, 1062px on tablet), `#/residency` (a span), `#/desk/access` (a
 button), `#/talent-assess/results` (a table), `#/talent-payprop/table` (an input), `#/ledger/journals`
