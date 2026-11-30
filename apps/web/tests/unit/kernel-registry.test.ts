@@ -89,10 +89,17 @@ const ADDED = {
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
     // The talent extras' switches (24dm); the four features add theirs.
-    "talentsw.setup"],
+    "talentsw.setup",
+    // The four talent extras (24dm).
+    "assess.interviews", "assess.sets", "assess.results",
+    "payprop.proposals", "payprop.table", "payprop.report",
+    "succession.map", "succession.pools", "succession.report",
+    "verify.cases", "verify.settings"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "talent-extras"],
+    "warnings", "exitdoc", "talent-extras",
+    "talent-assess", "talent-payprop", "talent-succession",
+    "talent-verify"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -139,7 +146,16 @@ const ADDED = {
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // The talent extras' switches (24dm).
-    "talent-switch", "talent-switch-undo"],
+    "talent-switch", "talent-switch-undo",
+    "assess-do", "assess-undo", "payprop-book", "payprop-comment",
+    "payprop-decide", "payprop-pool-set", "payprop-pool-undo",
+    "payprop-prepare", "payprop-submit", "payprop-table-set",
+    "payprop-table-undo", "payprop-unbook", "payprop-uncomment",
+    "payprop-undecide", "payprop-unprepare", "payprop-unsubmit",
+    "succ-do", "succ-undo", "verify-close", "verify-consent",
+    "verify-decide", "verify-doc", "verify-open", "verify-result",
+    "verify-retention", "verify-send", "verify-signoff", "verify-start",
+    "verify-type-add", "verify-type-on", "verify-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -151,8 +167,10 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "talentOn", "talentLog", "nextTalentEdit"],
-  slices: 17,
+    "talentOn", "talentLog", "nextTalentEdit", "assessLog", "nextAssess",
+    "nextPp", "nextSucc", "ppPools", "ppProposals", "ppTable", "succEvents",
+    "verifyLog", "verifyNext"],
+  slices: 21,
 };
 
 /**
