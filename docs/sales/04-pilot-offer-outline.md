@@ -110,8 +110,8 @@ records only.
 "Here is what I suggest, and you can say no to any part. We pick one
 area besides payroll. We take your structure, not your people's real
 records, and we run one of your past months beside your current system.
-You get the list of every difference and the likely cause. After about
-four weeks of work together you tell us, against a list you wrote,
+You get the list of every difference and the likely cause. At the end of
+a pilot length we set together you tell us, against a list you wrote,
 whether this is worth going further. I will send you a one-page
 outline. Who else should read it?"
 
@@ -133,6 +133,6 @@ written summary of what was missing, which goes to the controller.
 3. The pilot always includes HR and Payroll and its parallel run,
    because it is the strongest verified screen. The second group is the
    client's choice.
-4. No word about price, discount or "free" anywhere, including the
+4. No word about price or "free" anywhere, including the
    spoken script.
 5. No customer reference is offered.

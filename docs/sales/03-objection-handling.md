@@ -147,8 +147,8 @@ say what you showed.
 
 ### B1. "Is the salary file WPS compliant? Will the bank accept it?"
 
-**Say.** "We build the file in the standard bank file layout and check
-the layout and every account before it leaves. Your bank checks it
+**Say.** "We build the salary file in the layout the sample bank uses in
+the demo, and check the layout and every account before it leaves. Your bank checks it
 again when you upload it. We do not send money and we do not say any
 authority or bank has accepted our file."
 **Show.** `#/pay-run/pay`: "Ready to upload to Zarqan Demo Bank. Not
@@ -199,7 +199,7 @@ own setting; it is not a legal finding and no fine is worked out."
 **Show.** `#/people/recruiting/reports`, Emiratisation block ("14 of 30,
 46.7%"), and the page line "The target is the bank's own setting, to
 confirm with the bank. It is not a legal finding" (read "bank" as
-"your company"; gap 8).
+"your company"; gap 7).
 **Do not say.** "You will meet the quota."
 
 ---
@@ -273,8 +273,8 @@ that list.
 
 | Objection | Say | Do not say |
 |---|---|---|
-| "How much?" | "I would rather show you the pilot first. We agree the commercial terms with you after you have seen it on your structure." | Any figure, band or discount. |
-| "How long until we are live?" | "That depends on your data and your hosting choice. The pilot plan sets the weeks; we do not promise dates today." | A date or a number of days. |
+| "How much?" | "I would rather show you the pilot first. We agree the commercial terms with you after you have seen it on your structure." | Any figure or band. |
+| "How long until we are live?" | "That depends on your data and your hosting choice. We set the length together in the pilot plan; we do not promise dates today." | A date or a number of days. |
 | "Who else uses it?" | "I will not show you another company's data. The pilot is how you see it on yours." | A customer name, a count, a logo. |
 | "What if you stop supporting it?" | "You keep your exports: reports, the journal file, and the open interface. We will agree continuity terms in the pilot conversation." | A guarantee of continuity. |
 | "Can you build X for us?" | "Tell me the case. If it is not on the screens today I will say so and note it; I will not promise it." | A feature that is not shown. |

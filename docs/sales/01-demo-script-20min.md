@@ -134,8 +134,9 @@ Say: "We check the layout and every account before it leaves. Your bank
 checks it again when you upload. We do not send money."
 
 **Step 1.5 A leaver's settlement, explained (4:40 to 6:00).** Switch
-back to Fatima. Rail "Pay", then the tab "Final settlements" (address
-`#/pay-run/settlements`). Click "James Whitfield".
+back to Fatima. Press the search bar, type "settlements", click
+the row "Final settlements" (Pay), or use the address
+`#/pay-run/settlements` (the page tab reads "Settlements"). Click "James Whitfield".
 They see: gratuity AED 173,928.08; unused leave AED 17,774.19 (18.71
 days); notice pay, deductions and other dues marked "Not worked out"
 with "To add by hand before paying: use Add other dues"; "Gratuity and
@@ -224,14 +225,16 @@ checklist before a deal moves."
 
 **Step 3.3 Quotation (10:30 to 11:00).** Click "Quotations", open Q-S01:
 AED 63,000.00 including VAT at 5%, "Signed off by Rashid Al Falasi on
-13 October 2026", "Download PDF". Say: "The person who writes a
+13 October 2026", "Download PDF". Do not read the price-reduction columns aloud, and note the
+line "Sign off needed from the sales manager" sits beside the sign-off
+record. Say: "The person who writes a
 quotation cannot sign it off."
 
 **Step 3.4 Templates (11:00 to 11:30).** Click "Setup" in the rail, then
 "CRM templates" (`#/crm/templates`). They see four templates: General
 sales, Trading and materials, Bank products desk (in force), Insurer
 sales and renewals. Say: "A new kind of client is a new template, not
-new code." Do not switch the template in the meeting (gap 8).
+new code." Do not switch the template in the meeting (gap 7).
 Optional, if the room wants to see conversion: it is a sign-off, send,
 "Record: accepted", then "Convert to customer" which makes a customer
 and an invoice draft (not walked in the live script).
@@ -282,7 +285,7 @@ offer shows what is left."
 
 **Step 5.2 Pipeline board (14:45 to 15:30).** Search "recruiting"
 (`#/people/recruiting`): "2 Open positions, 10 Candidates in the
-pipeline, 1 Interviews booked, 1 Offers to sign". Click "Pipeline
+pipeline, 1 Interviews booked, 1 Offers to sign" (as HR; the General manager sees 0). Click "Pipeline
 board": stages Applied, Screening, Interview, Offer with owner and
 target days, "late" flags, and "Score 4.0 of 5 from 1 scorecard". Page
 text: "nothing moves or rejects anyone by itself."
@@ -297,7 +300,7 @@ relationship manager": fixed rules read the name, years and skills and
 list each rule beside its result; "Rank candidates": the ranking orders
 the list and decides nothing. Say: "A person decides every time."
 Note: the Emiratisation block here says "the bank's target"; say "your
-own target goes in this box" (gap 8).
+own target goes in this box" (gap 7).
 
 ## Story 6. Insights and Reports (16:30 to 19:00)
 
@@ -334,15 +337,16 @@ browser; it is not a legal proof."
 "Website insights" (loaded in P3): visits 17,823, applications 409,
 "Search is your biggest source: 34% of visits". Say: "These are the
 demo source's fictional figures. Real accounts are connected by the
-company; nothing here follows a person." Do not click "Connect" (gap 7).
+company; nothing here follows a person." Do not click "Connect" (gap 8).
 
 ## Story 7. Close (19:00 to 20:00)
 
 Press "Hide amounts" in the top bar: every figure masks. Press it again.
 Then say: "That was one month in one place.
 The next step is a pilot on your own structure. I will send you a
-one-page outline." Hand over `04-pilot-offer-outline.md` as a
-conversation, not a document with prices. Ask: "Who else needs to see
+one-page outline." Describe the pilot (section 8 of
+`04-pilot-offer-outline.md`) as a conversation, and send only the tidy
+one-page outline later, never the internal file. Ask: "Who else needs to see
 this, and what would you want proved in the pilot?" Write down the
 answer.
 

@@ -104,7 +104,7 @@ AED 579,000.00; weighted forecast AED 380,550.00.
 
 **The pain it removes.** Quotes lost in email. No view of what will
 close this quarter. Renewals missed. A salesperson signing their own
-discount.
+quotation.
 
 **Three screens to show.**
 1. CRM overview (`#/crm`): open pipeline, weighted forecast, leads,
@@ -221,4 +221,4 @@ connects its own; every social account reads "Not connected"); that the
 audit check proves anything legally (the page says it does not).
 
 **Status.** Reports SOLID. Insights NEEDS SETUP: load the demo source
-first (prep step P3), and its dates run past the demo's day (gap 7).
+first (prep step P3), and its dates run past the demo's day (gap 8).
