@@ -6,7 +6,8 @@ import { dayText } from "../people/words";
 import { Money } from "../ui/Money";
 import type { Fils } from "@payroll/engine";
 import { DEWS_NATIONAL_REASON } from "@payroll/engine";
-import { dewsExplain, pensionExplain, type PensionLine } from "./explain";
+import { dewsExplain, gccExplain, pensionExplain, type PensionLine }
+  from "./explain";
 import type { PensionRow } from "./model";
 import { useWords, type Say } from "./words";
 
@@ -39,6 +40,9 @@ const dewsReason = (r: string, say: Say): string =>
 /** The footer sentence about pension when a setting is on, else null. */
 export function pensionFoot(row: PensionRow | null, say: Say,
   lang: "en" | "ar"): string | null {
+  const g = row?.gcc;
+  if (g?.status === "computed") return say("slip.foot");
+  if (g?.status === "not-computed") return g.reason[lang];
   const o = row?.pension;
   if (o === undefined || o.status === "off" ||
     o.status === "not-applicable") return null;
@@ -52,7 +56,9 @@ export function PensionSlip(p: { row: PensionRow | null }) {
   if (r === null) return null;
   const o = r.pension;
   const d = r.dews;
-  if (o.status !== "computed" && d.status === "off") return null;
+  const g = r.gcc;
+  if (o.status !== "computed" && d.status === "off" &&
+    g.status !== "computed" && g.status !== "not-computed") return null;
   const who = { id: r.employeeId, name: r.name[lang] };
   const line = (k: PensionLine, key: Parameters<Say>[0], v: Fils) =>
     o.status === "computed" && <Fig label={say(key)} value={v}
@@ -68,12 +74,21 @@ export function PensionSlip(p: { row: PensionRow | null }) {
           {line("net", "slip.netAfter", o.netAfter)}
           {line("employer", "slip.employer", o.employerPayable)}
           {line("gov", "slip.gov", o.govSupport)}</>}
+        {g.status === "computed" && <>
+          <Fig label={say("slip.gccEmployee")} value={g.result.employee}
+            ex={gccExplain("employee", g, who, say)} />
+          <Fig label={say("slip.gccEmployer")} value={g.result.employer}
+            ex={gccExplain("employer", g, who, say)} /></>}
+        {g.status === "not-computed" && <NotComputed
+          label={say("slip.gccEmployee")} reason={g.reason[lang]} />}
         {d.status === "computed" && <Fig label={say("slip.dews")}
           value={d.result.amount} ex={dewsExplain(d, who, say,
             (iso) => dayText(iso, lang))} />}
         {d.status === "not-computed" && <NotComputed
           label={say("slip.dews")} reason={dewsReason(d.reason, say)} />}
       </dl>
+      {g.status === "computed" && <p className={s.none}>{say("gcc.due",
+        { date: dayText(g.result.dueBy, lang) })}</p>}
       {d.status === "computed" && <p className={s.none}>{say("slip.due",
         { date: dayText(d.result.dueBy, lang) })}</p>}
       <p className={s.none}>{say("slip.employerNote")}</p>

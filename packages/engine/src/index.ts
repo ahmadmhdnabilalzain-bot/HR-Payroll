@@ -17,6 +17,8 @@ export * from "./rules/payroll-pack";
 export * from "./rules/gpssa-pack";
 export * from "./rules/dews-pack";
 export * from "./difc-dews";
+export * from "./rules/gcc-pack";
+export * from "./gcc-pension";
 export * from "./rules/employment-pack";
 export * from "./rules/emiratisation-pack";
 export * from "./rules/deadlines-pack";

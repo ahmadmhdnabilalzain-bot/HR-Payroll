@@ -6401,3 +6401,12 @@ receipts from purchase orders through a port, counts that reconcile
 against movements since the freeze, valuation per item and place tied to
 1320, reports with PDFs, Arabic, audit lines. Headline figures unchanged.
 Details: docs/verification/inventory-depth-2026-11-30.md.
+### 24dq. Built: GCC nationals' pension (UAE-015, 30 Nov 2026)
+Branch claude/build-pension-gcc. Home-country field (additive, in the
+pension slice), GCC rule pack with source, tier and status, contribution
+lines behind `Compute pension` (OFF by default; headline figures cannot
+move), explain drawers, audit entries, report and payslip PDF sections,
+Arabic parity. Computed: Oman, Bahrain (with fixed allowance). Not
+computed: Saudi, Kuwait, Qatar (reasons shown). Unconfirmed and unused: the
+0.1% late penalty, Qatar's start date, KD and QR conversions. Details:
+docs/verification/pension-gcc-2026-11-30.md.
