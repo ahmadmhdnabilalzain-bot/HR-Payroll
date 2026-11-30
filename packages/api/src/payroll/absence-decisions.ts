@@ -74,7 +74,7 @@ export async function decideAbsence(ctx: ReqCtx<AbsenceDecisionInput>)
       at]);
   await appendAudit(tx, { companyId: c, at, actorUserId: ctx.user!.id,
     action: "pay-absence.decided", entityType: "employee",
-    entityId: body.employeeId, data: { decision: body.decision,
+    entityId: body.employeeId, data: { absenceDecision: body.decision,
       version: v!.next } });
   const row: DecisionRow = { employee_id: body.employeeId,
     date: body.date, version: v!.next, decision: body.decision,

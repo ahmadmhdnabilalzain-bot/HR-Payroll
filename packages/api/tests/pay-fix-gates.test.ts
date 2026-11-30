@@ -257,7 +257,7 @@ describe("HR's decision on an unexplained absence", () => {
         "SELECT data FROM audit_events WHERE action = 'pay-absence.decided'" +
         " ORDER BY seq");
       expect(events.map((e) => e.data)).toEqual([
-        { decision: "unpaid-leave", version: 1 },
-        { decision: "justified-leave", version: 2 }]);
+        { absenceDecision: "unpaid-leave", version: 1 },
+        { absenceDecision: "justified-leave", version: 2 }]);
     }, 120_000);
 });

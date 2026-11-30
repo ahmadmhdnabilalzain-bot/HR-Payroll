@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { claimAction } from "./helpers/expense-fixtures";
 import {
   APRIL,
+  MARCH_END,
   startApril,
   as,
   claim,
@@ -19,7 +20,7 @@ describe("reimbursement into payroll", () => {
   let claimId: string;
   let runId: string;
   beforeAll(async () => {
-    w = await world("reimb");
+    w = await world("reimb", undefined, MARCH_END);
     claimId = await claimOf(w, "250.00", "11.90");
   });
 

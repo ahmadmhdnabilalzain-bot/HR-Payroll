@@ -6,6 +6,7 @@ import {
 } from "./helpers/expense-fixtures";
 import {
   APRIL,
+  MARCH_END,
   startApril,
   as,
   claim,
@@ -61,7 +62,7 @@ describe("reimbursed_exactly_once (Review Focus 1)", () => {
   });
 
   it("(c) March and April at once: each claim in one run", async () => {
-    const w = await world("once-c");
+    const w = await world("once-c", undefined, MARCH_END);
     const ids = [await claimOf(w, "10.00"), await claimOf(w, "20.00")];
     startApril(w.ctx); // April has begun (24bo)
     const [m, a] = await Promise.all([run(w, "c-m"),

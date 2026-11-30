@@ -31,8 +31,7 @@ export async function wfhFixtures(ctx: { app: App }, s: Seeded) {
     "/v1/wfh/settings", { retentionDays: 30 });
   const r = await call(ctx.app, s.hr.token, s.companyId, "POST",
     "/v1/wfh/notices", {});
-  // 200: the run already made an approved sheet for the person.
-    if (r.status !== 201 && r.status !== 200) throw new Error(`notice ${r.status} ${r.text}`);
+  if (r.status !== 201) throw new Error(`notice ${r.status} ${r.text}`);
 }
 
 export const TIME_QUERY: Record<string, string> = {

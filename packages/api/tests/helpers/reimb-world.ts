@@ -1,5 +1,6 @@
 import {
   approvedClaim,
+  EXPENSE_START,
   meal,
   setupExpenses,
   type Cats,
@@ -14,11 +15,11 @@ import {
 import { call, makeApp } from "./test-app";
 
 /**
- * The last day of March, so April has begun in Dubai half an hour later (a run
- * for a later month is refused, LEDGER 24bo): tests move the clock with
- * `startApril`.
+ * The last evening of March: April has begun in Dubai half an hour
+ * later (a run for a later month is refused, LEDGER 24bo). A test that
+ * pays April starts its world here and calls `startApril`.
  */
-export const WORLD_START = "2026-03-31T19:30:00.000Z";
+export const MARCH_END = "2026-03-31T19:30:00.000Z";
 export const startApril = (ctx: { clock: { advance(ms: number): void } }) =>
   ctx.clock.advance(31 * 60_000);
 
@@ -30,10 +31,10 @@ export const APRIL = { period: { year: 2026, month: 4 }, entries: [] };
  * employee user's record on basic 4000.00 plus housing 1500.00. */
 export interface World { ctx: Ctx; s: Seeded; o2: SeedUser; cats: Cats }
 
-export async function world(name: string, db?: Ctx["deps"]["db"])
-  : Promise<World> {
-  const ctx = await makeApp(db === undefined ? { start: WORLD_START }
-    : { start: WORLD_START, db });
+export async function world(name: string, db?: Ctx["deps"]["db"],
+  start: string = EXPENSE_START): Promise<World> {
+  const ctx = await makeApp(db === undefined ? { start }
+    : { start, db });
   const s = await seedCompany(ctx, name);
   const o2 = await addOwner(ctx, s);
   const cats = await setupExpenses(ctx, s);

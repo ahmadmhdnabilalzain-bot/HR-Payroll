@@ -28,7 +28,7 @@ export const PAY_AUDIT_CHECKS: Record<string, Check> = {
   undecidedDays: isInt,
   heldLeftOut: isInt,
   heldPolicy: oneOf(["hold", "manual", "pay-next-month"]),
-  decision: oneOf(["justified-leave", "unpaid-leave", "unjustified"]),
+  absenceDecision: oneOf(["justified-leave", "unpaid-leave", "unjustified"]),
   sharedAccounts: isInt,
   earlierPeriod: (v) => v === true,
   secondPerson: (v) => typeof v === "boolean",

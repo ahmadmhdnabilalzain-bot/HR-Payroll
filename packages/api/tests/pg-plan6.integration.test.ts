@@ -13,6 +13,7 @@ import { guardCases } from "./helpers/freeze-cases";
 import { ADMIN_URL, closeAll, freshPgPair } from "./helpers/pg-env";
 import {
   APRIL,
+  MARCH_END,
   startApril,
   as,
   claimOf,
@@ -72,7 +73,7 @@ describe.skipIf(!ADMIN_URL)("Plan 6 on real PostgreSQL", () => {
   it("March and April runs created at once pay each claim once",
     async () => {
       const { db, admin } = await freshPgPair();
-      const w = await world("pgruns", db);
+      const w = await world("pgruns", db, MARCH_END);
       const ids: string[] = [];
       for (const a of ["10.00", "20.00", "30.00"]) {
         ids.push(await claimOf(w, a));

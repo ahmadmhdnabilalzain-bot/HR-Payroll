@@ -108,6 +108,11 @@ async function seedPay(admin: Db, c: string, emp: string): Promise<void> {
        signed_by, signed_at) VALUES ($1, $2, 1, $3, $4)`,
     [c, run, emp, AT]);
   await admin.query(
+    `INSERT INTO pay_absence_decisions (company_id, employee_id, date,
+       version, decision, decided_by, decided_at)
+     VALUES ($1, $2, '2026-01-12', 1, 'unpaid-leave', $2, $3)`,
+    [c, emp, AT]);
+  await admin.query(
     `INSERT INTO payroll_policy_versions (company_id, version,
        overtime_min_minutes, overtime_round_minutes, overtime_rounding,
        set_by, set_at) VALUES ($1, 1, 30, 15, 'down', $2, $3)`,
