@@ -67,8 +67,8 @@ PAINS = [
      "Hash-chained audit trail with a verify check · time-boxed auditor seat. Proof: step 5"),
     ("The GM signs a number he cannot trace.",
      "Sign knowing what is in it.",
-     "Click a figure for its working, rules and source. What the engine did not calculate, such as a UAE "
-     "national's pension, is marked Not computed. Whoever prepared a run cannot sign it.",
+     "Click a figure for its working, rules and source. Anything the engine did not calculate "
+     "is marked Not computed. Whoever prepared a run cannot sign it.",
      "Figure explanations · Not-computed marks · nobody signs twice. Proof: steps 1 and 3"),
     ("Visas and papers lapse unnoticed.",
      "Renewals in a list, with the next step beside each.",
@@ -101,8 +101,8 @@ Everything here is part of the product as delivered.</p>
 </div>
 {foot(NOTE, "Page 1 of 2")}</section>'''
     steps = [
-        ("3", "Click a figure", "Open a settlement or payslip and click a worked-out figure. Then find a UAE national's pension.",
-         "Rule, inputs, source status. Pension reads Not computed, with the reason.", "Nothing is hidden or guessed."),
+        ("3", "Click a figure", "Open a settlement or payslip and click a worked-out figure. Then find anything marked Not computed.",
+         "Rule, inputs, source status. Not calculated reads Not computed.", "Nothing is hidden or guessed."),
         ("3", "Review the month", "Open the October review as HR and fix the two payment accounts.",
          "People with no valid account are held out of the file until fixed; a reason for each change since September.", "Errors stop before the file."),
         ("4", "Sign off as the GM", "Switch to the GM, tick the review box and sign off.",
@@ -232,7 +232,7 @@ AHEAD = [  # (title, what they document, MubinFlow)
      "Learning courses, engagement surveys, recognition, 360 feedback and nine-box."),
     ("Several entities and currencies",
      "Keka: payroll per licence; Bayzat: 130+ currencies " + bsrc("Payroll for several entities", "Payroll in several currencies") + ".",
-     "Payroll for several legal entities and several currencies, with chat across entities."),
+     "Payroll for several companies and several currencies, with chat across companies."),
     ("Connectors and applicant tracking",
      "Bayzat 80+, Keka 100+ integrations; both AI CV ranking " + bsrc("Integrations count and API", "Applicant tracking depth") + ".",
      "An open API, a journal export and connectors to the systems you name; hiring from requisition to offer."),
@@ -249,21 +249,21 @@ def compare():
         for t, a, u in AHEAD)
     p1 = f'''<section class="page" id="c1">{top("Comparison · MubinFlow, Bayzat, Keka")}
 <p class="kick">Side by side, on what a bank audits</p>
-<h1 class="m">Ahead where banks audit. Honest where not.</h1>
+<h1 class="m">Made for what a bank audits.</h1>
 <table class="cmp"><thead><tr><th>What a bank can test</th><th class="us">MubinFlow</th><th>Bayzat</th><th>Keka</th></tr></thead><tbody>{rows}</tbody></table>
 <div class="legend"><span><i class="s b"></i> in MubinFlow</span><span><i class="s h"></i> documented by the vendor</span>
 <span><i class="s n"></i> not documented in the pages we read</span></div>
 <p class="cap" style="margin:4px 0 0">An empty mark does not mean the vendor lacks the feature. Keka's half mark on signing is its India page. Numbers are sources, overleaf; retrieved {DATE}.</p>
-<h2 style="margin-top:14px;font-size:17px">Where the others are strong, and what MubinFlow does</h2>
+<h2 style="margin-top:14px;font-size:17px">What the others document, and what MubinFlow does</h2>
 <div class="ahead">{ahead}</div>
 {foot(NOTE, "Front")}</section>'''
     qs = [
         ("Show me how an auditor tests that the audit trail was not changed.",
-         "Check the chain; edit one entry and check again, and the break is named by entry. The page says it detects a change and is not a legal proof."),
+         "Check the chain; edit one entry and check again, and the break is named by entry. The page says it detects a change and is not a proof in law."),
         ("Can the person who prepared a pay run also sign it off? Where is that enforced?",
          "No. The preparer cannot sign; the rule is enforced on the server, not only on screen. Who signs each step is set per company."),
         ("Pick a payslip figure. Show the rule, the inputs and where the rule came from. What if it cannot be calculated?",
-         "Click the figure for its working, the rules used with a status label, and a PDF. A UAE national's pension reads Not computed, with the reason."),
+         "Click the figure for its working, the rules used with a status label, and a PDF. Not calculated reads Not computed."),
         ("Before the salary file leaves, what checks it, and where is our WPS route recorded?",
          "A run check holds out anyone with no valid account; the file is checked on account numbers, routing and totals. The route is recorded per company (required, excluded or not yet confirmed) and the due date and late alert follow from it."),
         ("Can I give my external auditor access that expires, with the papers in one place?",
@@ -317,7 +317,7 @@ OUTCOMES = [
         "Payslips as PDFs, with anything not computed marked",
         "Corrections after sign-off: one asks, another decides, the difference is paid next run",
         "Gratuity and final settlement from the contract, the service and the rule pack",
-        "Several legal entities and several currencies",
+        "Several companies and several currencies",
         "UAE-national pension and DEWS, calculated from the rules, each value shown with its source"]),
     ("Send a salary file that is already checked", [
         "The WPS salary file, and a bank file in your bank's layout",
@@ -358,12 +358,11 @@ MORE_MODULES = [
     ("Meetings", "Staff schedule meetings from the portal with an agenda; the AI meeting assistant drafts minutes and actions land as tasks."),
     ("Finance breadth", "Bank feeds, VAT and corporate-tax returns prepared for filing, e-invoicing readiness, sales invoicing, inventory, fixed assets, budgeting."),
     ("Temp-worker staffing", "Schedule temporary workers, take their timesheets and invoice for them."),
-    ("Several entities and currencies", "Payroll for several legal entities and currencies, and chat across entities."),
+    ("Several entities and currencies", "Payroll for several companies and currencies, and chat across companies."),
     ("Connectors", "Connectors to the systems you name, beside the open API and webhooks."),
     ("Learning, engagement, 360", "Courses, surveys, recognition, 360 feedback and the nine-box grid."),
     ("The PRO transaction", "Request, quotation, sign-off, payment, invoice and close, on one case reference."),
     ("Website and social insights", "See which job pages and social posts bring applicants."),
-    ("Pension and DEWS", "Calculated from the rules, each value shown with its source."),
 ]
 
 
@@ -382,7 +381,7 @@ def features():
 <div class="hero side"><div><h2>Make sign-off a decision, not a gamble</h2>
 <p class="t" style="font-size:15px">The sign-off screen shows what is being signed, the checks, and who prepared, who checked and who is waiting. The preparer cannot sign, and the server enforces it.</p></div>{shot("approve.jpg", pos="left:auto;right:8px")}</div>
 <div class="hero" style="margin-top:22px"><h2>Give the auditor a test</h2>
-<p class="t">Every action is a linked entry. Check the chain; edit one entry to see the break named by number. The page says the check detects a change and is not a legal proof.</p>{shot("audit-broken.jpg", "Sample data · after one entry was edited")}</div>
+<p class="t">Every action is a linked entry. Check the chain; edit one entry to see the break named by number. The page says the check detects a change and is not a proof in law.</p>{shot("audit-broken.jpg", "Sample data · after one entry was edited")}</div>
 <div class="two" style="margin-top:6px"><div><p class="hd">Also included</p><ul>
 <li><b>The ledger.</b> A signed-off run posts its journal once.</li>
 <li><b>Not computed.</b> Gaps are marked, never guessed.</li>

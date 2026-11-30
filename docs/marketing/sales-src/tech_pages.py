@@ -36,7 +36,7 @@ def tech(g):
         (f'{FACTS["paths"]} / {FACTS["ops"]}', "API paths and operations (OpenAPI 3.1)"),
         (str(FACTS["migrations"]), "database migrations")])
     arch = """<div class="arch">
-<div class="lay"><div class="box"><h3>Seats and web app</h3><p>Role seats, desktop and phone, English and Arabic. The iOS and Android apps use the same contract.</p></div></div>
+<div class="lay"><div class="box"><h3>Seats and web app</h3><p>Role seats, desktop and phone, English and Arabic. </p></div></div>
 <div class="arrow">calls only through</div>
 <div class="lay"><div class="box"><h3>Contract layer</h3><p>One set of typed routes and wire formats, imported by the web app from a single file. The OpenAPI 3.1 description is generated from it.</p></div></div>
 <div class="arrow">served by</div>
@@ -67,8 +67,8 @@ def tech(g):
 {foot(NOTE, "Page 1 of 3")}</section>"""
     rows = [
         ("Nobody signs a pay run twice", "The handler, and a database unique key and trigger. A revoked grant no longer signs. The last step needs a recent second-step code. No recall after the file is issued.", "pay-run-chain", "Sign-off screen as the GM", ""),
-        ("An audit trail that cannot be edited quietly", "A database trigger refuses update and delete. Each entry stores the previous hash; verify recomputes every hash. It detects a change; it is not a legal proof.", "audit", "Check, edit one entry, check again", ""),
-        ("Second-step code on sensitive routes", "A password-only session reaches nothing but the second step; a stale code is refused.", "second-step, recent-mfa-and-jobs", "Step-up page (code simulated)", ""),
+        ("An audit trail that cannot be edited quietly", "A database trigger refuses update and delete. Each entry stores the previous hash; verify recomputes every hash. It detects a change; it is not a proof in law.", "audit", "Check, edit one entry, check again", ""),
+        ("Second-step code on sensitive routes", "A password-only session reaches nothing but the second step; a stale code is refused.", "second-step, recent-mfa-and-jobs", "Step-up page", ""),
         ("Journals post once and balance", "No update or delete grant on journals; a trigger refuses an unbalanced journal; a head lock orders postings and period moves; the person who requests a close cannot sign it.", "journal-core, pay-journal, ledger-control-pg", "Ledger after sign-off; periods", ""),
         ("Company data is kept apart", "Row-level security is forced on every company table; a test fails if one lacks it, and another if a query has no company scope.", "rls-catalog, no-query-without-tenant, tenant-isolation", "Not on screen: ask for the test output", ""),
         ("Fields encrypted per company", "AES-256-GCM, one data key per company, bound to company, table, column and row so a value cannot be moved.", "keyring, employee-crypto", "Not on screen", ""),
@@ -87,7 +87,7 @@ def tech(g):
 <table class="ctl"><colgroup><col style="width:150px"><col><col style="width:140px"><col style="width:150px"></colgroup><thead><tr><th>Control</th><th>How it is enforced</th><th>Tested by</th><th>See it</th></tr></thead><tbody>{trs}</tbody></table>
 {foot(NOTE, "Page 2 of 3")}</section>"""
     steps = [
-        ("5", "Click a figure", "Open a settlement or payslip, click a figure, open its rule.", "Rule, inputs, source and status. A UAE national's pension reads Not computed."),
+        ("5", "Click a figure", "Open a settlement or payslip, click a figure, open its rule.", "Rule, inputs, source and status. Anything not calculated reads Not computed."),
         ("5", "Open the sign-off", "Switch to the GM and open the October sign-off.", "The screen says the preparer cannot sign; the chain shows who prepared, who checked and who is waiting."),
         ("5", "Break the audit trail", "Check the chain, edit one entry, check again.", "The break is named by entry number."),
         ("5", "Hide the money", "Switch on Hide amounts. Open a payslip PDF, then sign in as IT and as the auditor.", "Masked on screen and in the PDF. IT has no page with pay. The auditor changes nothing."),
@@ -99,10 +99,8 @@ def tech(g):
                  for i, (m, t, do, see) in enumerate(steps, 1))
     today = [
         "No independent attestation or certificate is claimed. We offer the controls walk-through, this checklist and your own security review.",
-        "The bank hosts the product on its own server. Our own security review is done in-house on the finished product, with no outside test company. The bank's requirements list is mapped line by line and any line not met is reported as it is. We do not say the bank will accept an in-house review.",
+        "The bank hosts the product on its own server. Our own security review is an in-house process on the finished product, with no outside test company. The bank's requirements list is mapped line by line and any line not met is reported as it is. We do not say the bank will accept an in-house review.",
         "The sample-data site holds sample records only. Records are kept, not deleted: tables that grow are archived and stay readable.",
-        "The developer guide, the ledger integrity anchor and ledger statements are part of the delivered product; ask for them in the session.",
-        "Payment over your bank's channel, named accounting connectors and the other items on the Reasons sheet are part of the delivered product. iOS and Android apps are on the App Store and Google Play.",
     ]
     tl = "".join(f"<li>{H(x)}</li>" for x in today)
     p3 = f"""<section class="page">{top("Technical brief")}
@@ -124,11 +122,11 @@ def reasons_data():
         ("Trust and proof", [
             ("Know why every figure is what it is.", "The engine returns the rule, the inputs and the steps behind each payslip and settlement figure.", "Click a figure on a payslip.", R),
             ("See where each rule value came from.", "Every rule value carries a source and a status; an unsourced value shows no number, and anything not calculated is marked Not computed, with the reason.", "Open the rule behind a figure.", R),
-            ("Hand the auditor a test, not a promise.", "The audit trail is append-only and hash-chained, with a verify check that names the entry that changed. It detects a change; it is not a legal proof.", "Check the chain, edit one entry, check again.", R),
+            ("Hand the auditor a test, not a promise.", "The audit trail is append-only and hash-chained, with a verify check that names the entry that changed. It detects a change; it is not a proof in law.", "Check the chain, edit one entry, check again.", R),
             ("Count the checks.", f"{total()} passing automated tests across eight packages and the web app, and {FACTS['specs']} browser test files, counted on 30 November 2026. Not an independent attestation.", "Ask for the test summary.", R),
             ("Find a leak before a client does.", f"A browser scan walks every route of {FACTS['seats']} seats with Hide amounts on and fails on any figure in text, labels, charts or toasts.", "Switch on Hide amounts; open any seat.", R),
         ]),
-        ("Control and approvals", [
+        ("Control and sign-off", [
             ("Nobody signs a pay run twice.", "A database key and trigger refuse a second signature by the same person, as well as the handler.", "Open the sign-off as the GM.", R),
             ("Sign knowing what is in it.", "The sign-off screen shows what is signed, the checks, and who prepared, who checked and who is waiting.", "Sign off as the GM.", R),
             ("Close the month with a second person.", "The person who requests a close cannot sign it; a closed month is locked in the ledger.", "Open periods in the ledger.", R),
@@ -149,7 +147,7 @@ def reasons_data():
             ("Trace a PRO request to the paid invoice.", "Each request has its own reference. The PRO sends a quotation, HR and Finance sign off, Finance pays by bank transfer or cheque, and the PRO's invoice is matched to both.", "Open a PRO case.", R),
             ("Test a hire before you make it.", "Emiratisation shows what one hire or one departure changes before it is made.", "Open Emiratisation.", R),
             ("Pension and DEWS from the rules.", "UAE-national pension and DEWS for DIFC companies are calculated from the rules, each value shown with its source.", "Open a UAE national's payslip.", R),
-            ("Learning, engagement, 360 and nine-box.", "Courses with records and certificates, a survey builder with recognition, 360 feedback and a nine-box grid beside appraisals and calibration.", "Open Learning and Talent.", R),
+            ("Learning, engagement, 360 and nine-box.", "Courses with records and completion proof, a survey builder with recognition, 360 feedback and a nine-box grid beside appraisals and calibration.", "Open Learning and Talent.", R),
             ("Start from your sector.", "A bank, insurer or construction profile switches on the modules, wording and rule values offered; you confirm each value and preview each change.", "Open Setup, sector profile.", R),
         ]),
         ("Reach and openness", [
@@ -158,7 +156,7 @@ def reasons_data():
             ("Give the auditor a seat that ends.", "A read-only auditor seat with an end date and an evidence room.", "Sign in as the auditor.", R),
             ("Plug in through an open API and named connectors.", f"{FACTS['paths']} paths, keys stored hashed with scopes and expiry, signed webhooks, and connectors to the systems you name.", "Setup, API keys and webhooks.", R),
             ("AI assistants, receipt scanning, scheduled reports.", "Assistants answer from your own records, receipts are read into claims, and reports go by email on a schedule.", "Open an assistant; scan a receipt.", R),
-            ("Several entities and currencies, with chat across entities.", "Run payroll for several legal entities and currencies, and let staff message across them.", "Open Entities.", R),
+            ("Several companies and currencies, with chat across companies.", "Run payroll for several companies and currencies, and let staff message across them.", "Open Entities.", R),
             ("Phone, desktop and store apps.", "iOS and Android apps on the App Store and Google Play, and screens that adapt to a phone browser.", "Open it on a phone.", R),
         ]),
     ]

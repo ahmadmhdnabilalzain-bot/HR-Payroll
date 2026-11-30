@@ -70,7 +70,11 @@ STAFF = [
     ("Can staff refer a candidate?",
      "Yes. A referral page links to the open job, and the referral is tracked.", "", None, None),
     ("Can staff book courses and keep their records?",
-     "Yes. They book courses from the library, finish them, and keep their certificates and records in one place.", "", None, None),
+     "Yes. They book courses from the library, finish them, and keep their completion records in one place.", "", None, None),
+    ("Can staff scan a receipt instead of typing a claim?",
+     "Yes. They photograph the receipt, the amount, date and VAT are read into the claim, and they check it before sending.", "", None, None),
+    ("Can staff ask an assistant a question?",
+     "Yes. An AI assistant answers from your own handbook and records, and shows where the answer came from.", "", None, None),
     ("Can staff use it in Arabic, and on a phone?",
      "Yes. A language switch flips screens right to left, and a phone home shows each person's everyday jobs. iOS and Android apps on the App Store and Google Play.", "", None, None),
 ]
@@ -98,8 +102,19 @@ MANAGER = [
      "Yes. One area for managers and one for all staff.", "", None, None),
     ("Can my manager plan one-to-ones?",
      "Yes. A short agenda that both sides can add to, so every talk has a point.", "", None, None),
+    ("Can a manager get reports by email every Monday?",
+     "Yes. Build a report once, choose who gets it and when, and it arrives by email on schedule.", "", None, None),
     ("Can HR or the GM find a report by asking for it?",
      "Yes. Type what you want to know and the matching report opens.", "", None, None),
+]
+
+OPS = [
+    ("Can one account run several companies and currencies?",
+     "Yes. Payroll runs for each company in its own currency, and staff can message across companies.", "", None, None),
+    ("Can finance run the books and invoices here too?",
+     "Yes. Bank feeds, VAT and corporate-tax returns prepared for filing, e-invoicing readiness, sales invoicing, inventory, fixed assets and budgeting sit beside payroll.", "", None, None),
+    ("Can we staff temporary workers through it?",
+     "Yes. Schedule temps, take their timesheets and invoice for them.", "", None, None),
 ]
 
 HR = [
@@ -262,12 +277,7 @@ WHY = [
 ]
 
 ALSO = [
-    "Half-day and hourly leave", "Loans and advances from the staff page", "A meeting scheduler with invites, agenda and minutes",
-    "A work-from-home desktop agent, with consent", "Courses, bookings and certificates",
-    "Reports you create, sent by email on a schedule", "AI assistants and receipt scanning",
-    "Engagement surveys, recognition, 360 feedback and nine-box", "Several legal entities and several currencies, with chat across entities",
-    "Connectors to the systems you name", "Bank feeds, VAT and corporate-tax returns prepared for filing, e-invoicing readiness",
-    "Sales invoicing, inventory, fixed assets and budgeting", "Temp-worker staffing: schedules, timesheets and invoices",
+    "Half-day and hourly leave", "A work-from-home desktop agent, with consent",
+    "Engagement surveys, recognition, 360 feedback and nine-box", "Connectors to the systems you name",
     "Website and social media insights", "Pension for UAE nationals and DEWS, calculated from the rules with each value shown with its source",
-    "The PRO transaction from request to paid invoice, on one reference",
 ]

@@ -88,7 +88,8 @@ pages.append(pg(2, "Can my staff...?", f'''
 <p class="kick">The staff portal</p><h1 class="m">Can my staff...?</h1>
 <p class="lead">Questions a manager asks, with the one-line answer.</p>{legend}{cards(D.STAFF[:half])}'''))
 pages.append(pg(3, "Can my staff...?", f'''
-<p class="kick">The staff portal, continued</p>{cards(D.STAFF[half:])}'''))
+<p class="kick">The staff portal, continued</p>{cards(D.STAFF[half:])}
+<h2 class="dh">Can finance and operations run here too?</h2>{cards(D.OPS)}'''))
 pages.append(pg(4, "Can my manager...?", f'''
 <p class="kick">Managers and HR</p><h1 class="m">Can my manager...? Can HR...?</h1>
 <p class="lead">Sign-offs, cover, hiring and the PRO, without the chasing.</p>
@@ -133,7 +134,7 @@ pages.append(pg(8, "Why MubinFlow", f'''
 <p class="kick">What it feels like</p><h1 class="m">Calm mornings. Clear answers.</h1>
 <div class="feel">{feel}</div>
 <h2 class="dh">Why teams choose MubinFlow</h2><div class="whys">{why}</div>
-<div class="hov"><p class="hd">Also in MubinFlow</p><ul>{ho}</ul><p class="cap">iOS and Android apps on the App Store and Google Play.</p></div>
+<div class="hov"><p class="hd">More in MubinFlow</p><ul>{ho}</ul><p class="cap">iOS and Android apps on the App Store and Google Play.</p></div>
 <div class="contact"><div><h2>Talk to us</h2><p class="g" style="margin:0">See your own day in MubinFlow, on sample data.</p></div>
 <div class="f"><div><b>Name</b></div><div><b>Phone</b>+971 ·· ··· ····</div><div><b>Email</b>name@company.ae</div></div></div>'''))
 
@@ -143,7 +144,7 @@ doc = ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Mub
 bad = [w for w in [r"\bapprov", r"complian", r"certif", r"\bsecure", r"\blegal", r"\bprice", r"\bAPI\b", r"\bSIF\b", r"IBAN", r"hash", r"webhook",
                     r"wellbeing", r"charity", r"giving", r"brokerage", r"\b20\d\d\b(?<!2026)"] if re.search(w, re.sub(r"<[^>]+>", " ", doc), re.I)]
 open(os.path.join(OUT, "wycd.html"), "w").write(doc)
-nab = len(D.STAFF) + len(D.MANAGER) + len(D.HR)
+nab = len(D.STAFF) + len(D.MANAGER) + len(D.HR) + len(D.OPS)
 allq = D.STAFF + D.MANAGER + D.HR
 today = sum(1 for x in allq if x[2] == "")
 print("questions", nab, "today-lead", today, "handover/later lead", nab - today, "reports", sum(len(r) for g, r in D.REPORTS), "banned hits", bad)

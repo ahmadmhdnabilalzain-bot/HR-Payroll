@@ -31,7 +31,7 @@ CLAIMS = [
     ("Attendance by web, phone or kiosk; work-from-home days", "YES", "Clock (/#/me/clock) and Attendance (/#/me/attendance)."),
     ("Reports and dashboards, ask for a report by typing", "YES", "/#/reports, /#/reports/ask, /#/reports/dashboard-hr."),
     ("Emiratisation: what one hire or leaver changes", "YES", "Emiratisation page."),
-    ("Sector profiles: bank, insurer, construction", "YES", "Setup, sector profile."),
+    ("Sector profiles: bank, insurer, construction", "PARTLY", "Setup, sector profile (listed AT HANDOVER in the master inventory: show lightly)."),
     ("Arabic right to left; Arabic PDFs", "YES", "Press Arabic; download a payslip."),
     ("Open API with keys, scopes, expiry; signed webhooks", "YES", "Setup, API keys and webhooks."),
     ("Supplier payables with bank-change verification", "YES", "Payables, supplier bank change."),

@@ -30,7 +30,7 @@ Say it as it is, then show the nearest solid screen from the table. Do not add a
 | Attendance by web, phone or kiosk; work-from-home days | YES | Clock (/#/me/clock) and Attendance (/#/me/attendance). | Show it |
 | Reports and dashboards, ask for a report by typing | YES | /#/reports, /#/reports/ask, /#/reports/dashboard-hr. | Show it |
 | Emiratisation: what one hire or leaver changes | YES | Emiratisation page. | Show it |
-| Sector profiles: bank, insurer, construction | YES | Setup, sector profile. | Show it |
+| Sector profiles: bank, insurer, construction | PARTLY | Setup, sector profile (listed AT HANDOVER in the master inventory: show lightly). | This is a demo, not all workflows will run. |
 | Arabic right to left; Arabic PDFs | YES | Press Arabic; download a payslip. | Show it |
 | Open API with keys, scopes, expiry; signed webhooks | YES | Setup, API keys and webhooks. | Show it |
 | Supplier payables with bank-change verification | YES | Payables, supplier bank change. | Show it |
