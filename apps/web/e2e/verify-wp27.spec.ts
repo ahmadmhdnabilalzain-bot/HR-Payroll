@@ -20,10 +20,10 @@ test("letter-code-check-and-withdraw", async ({ page }) => {
   await page.getByRole("link", { name: "Open the check page" }).click();
   await h1(page, "Check a letter");
   await page.getByLabel("Letter code").fill("VL-AAAA-BBBB");
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
   await expect(live(page)).toContainText("Not found");
   await page.getByLabel("Letter code").fill(code.toLowerCase());
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
   await expect(live(page)).toContainText(/Issued by .* for /);
   await expect(live(page)).not.toContainText(/AED/);
   await clean(page);
@@ -32,7 +32,7 @@ test("letter-code-check-and-withdraw", async ({ page }) => {
   await page.getByRole("button", { name: "Withdraw this code" }).click();
   await page.goto("/#/people/verify/check");
   await page.getByLabel("Letter code").fill(code);
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Check", exact: true }).click();
   await expect(live(page)).toContainText("Withdrawn");
 });
 
