@@ -1,5 +1,5 @@
 import type { PayablesSlice } from "../payables/model";
-import { seatOfSession } from "../payrun/flow/model";
+import { seatOfSession } from "../signoff/helpers";
 import { whyNotDecline, whyNotStep, whyNotUndo, lastStep } from "./chain";
 import { ctReadyFor } from "./ct";
 import {

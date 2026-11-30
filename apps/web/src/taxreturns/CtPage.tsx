@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useLedger } from "../ledger/sources";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
 import { ctReady, ctView, type CtView } from "./ct";
 import { AdjForm, SbrForm } from "./CtParts";

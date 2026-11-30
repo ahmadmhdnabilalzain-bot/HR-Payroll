@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
+import { ChainList, type ChainRow } from "../signoff/ChainList";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import {
   STEPS,
   whyNotDecline,

@@ -4,7 +4,7 @@ import { seesNames } from "../otherpay/access";
 import { stateOf, waitingSeat, type OtherPayment }
   from "../otherpay/model";
 import { sayIn as otherSay } from "../otherpay/words";
-import { CHAINS } from "../payrun/flow/chain";
+import { CHAINS } from "../signoff/chain";
 import { runView, type RunView } from "../payrun/flow/view";
 import { salaryFile } from "../tenant/say";
 import type { Ctx, Fact, ItemModel, Resolver } from "./types";

@@ -1,7 +1,7 @@
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import { mayAsk, mayWork, seatOf, seesNames } from "./access";
 import type { LoanAskAction } from "./state";
 import { useWords } from "./words";

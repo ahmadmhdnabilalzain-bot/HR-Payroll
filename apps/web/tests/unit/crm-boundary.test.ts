@@ -151,7 +151,7 @@ describe("CRM reaches the core, never finance internals", () => {
     lib: "the shared CSV writer",
     i18n: "format helpers and the language provider",
     home: "session-rows: notes and tasks rows for Home",
-    payrun: "flow/view meOf only (as payables does): who is signed in",
+    signoff: "helpers meOf only (as payables does): who is signed in",
   };
 
   it("scans the module's files", () => {
@@ -181,11 +181,11 @@ describe("CRM reaches the core, never finance internals", () => {
     }
   });
 
-  it("takes only one helper from payrun and one from home", () => {
+  it("takes only one helper from signoff and one from home", () => {
     const specs = (folder: string): string[] => web.flatMap((f) =>
       importsOf(f).filter((i) => topFolder(f, i, WEB) === folder));
-    expect(new Set(specs("payrun"))).toEqual(new Set([
-      "../payrun/flow/view"]));
+    expect(new Set(specs("signoff"))).toEqual(new Set([
+      "../signoff/helpers"]));
     expect(new Set(specs("home"))).toEqual(new Set([
       "../home/inbox/session-rows"]));
   });

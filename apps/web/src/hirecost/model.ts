@@ -1,4 +1,4 @@
-import { isFils } from "../payrun/flow/model";
+import { isFils } from "../signoff/helpers";
 
 /**
  * Cost of hire, the Emiratisation plan on a requisition and the

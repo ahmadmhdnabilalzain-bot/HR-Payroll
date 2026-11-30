@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { AmountInput, tryAmt } from "../leaveadv/bits";
+import { AmountInput, tryAmt } from "../ui/AmountInput";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import type { CtView } from "./ct";
 import type { Effect, Sbr } from "./model";
 import type { Tax } from "./useTax";

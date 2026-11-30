@@ -17,7 +17,7 @@ import {
   type Rect,
 } from "./model";
 import type { Other } from "./useOther";
-import s from "./otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 const FIRST: OtherInput = { type: "bonus", payee: "", amount: 0,
   note: "", runMonth: null, line: null, rect: null };

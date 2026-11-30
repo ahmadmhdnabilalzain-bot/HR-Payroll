@@ -6,7 +6,7 @@ import { stateOf, waitingSeat } from "./model";
 import { LoanPolicyPanel } from "./Policy";
 import { useLoan } from "./useLoan";
 import { waitingFor } from "./work";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /**
  * Loan requests: the viewer's own, or every request for HR, the General

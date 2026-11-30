@@ -152,10 +152,26 @@
     "apps/web/src/recon/Rules.tsx",
     "apps/web/src/recon/Summary.tsx",
     "apps/web/src/recon/TwoColumn.tsx",
-    "apps/web/src/recon/recon.module.css",
     "apps/web/src/nav/areas/recon.ts",
     "apps/web/src/item/resolve-payflow.ts",
-    "apps/web/e2e/recon.spec.ts"
+    "apps/web/e2e/recon.spec.ts",
+    "apps/web/src/setup/wps-route",
+    "apps/web/src/nav/areas/wps-route.ts",
+    "apps/web/e2e/wps-route*",
+    "apps/web/tests/unit/wps-route*",
+    "apps/web/e2e/setup-wps-route.spec.ts",
+    "apps/web/e2e/payroll-depth-b.spec.ts",
+    "apps/web/e2e/mid-month-change.spec.ts",
+    "apps/web/e2e/deduction-basis.spec.ts",
+    "apps/web/e2e/repeat-safe-run.spec.ts",
+    "apps/web/e2e/selective-payments.spec.ts",
+    "apps/web/e2e/leaver-pay-depth.spec.ts",
+    "apps/web/e2e/pay-corrections.spec.ts",
+    "apps/web/e2e/pay-elements.spec.ts",
+    "apps/web/e2e/attendance-pay.spec.ts",
+    "apps/web/e2e/bank-channel.spec.ts",
+    "apps/web/e2e/bulk-settle.spec.ts",
+    "apps/web/e2e/ux-pay-items.spec.ts"
   ],
   "strip": [
     {
@@ -1141,8 +1157,89 @@
       "optional": true
     },
     {
+      "file": "apps/web/src/schedule/seed.ts",
+      "pattern": "^    case \"reports.summary\": return 6;\\n"
+    },
+    {
+      "file": "apps/web/src/schedule/model.ts",
+      "pattern": "^  [{] areaId: \"reports.(summary|files|trend)\".*\\n"
+    },
+    {
+      "file": "apps/web/src/schedule/model.ts",
+      "pattern": "^  . areaId: .reports[.](variance|overtime|nat).*\\n"
+    },
+    {
+      "file": "apps/web/src/security-review/data.ts",
+      "pattern": "^ +W [+] \"src/setup/rule-change/RuleChange.tsx\",\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/schedule.test.ts",
+      "pattern": "^  it[(]\"blocks a report with pay[^]*?^  [}][)];\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/schedule.test.ts",
+      "pattern": "^  it[(]\"masks pay in the file while[^]*?^  [}][)];\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/setup/Setup.tsx",
+      "pattern": "^import [{] WpsRoute [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/Setup.tsx",
+      "pattern": "^  if [(]p[.]rest.0. === \"wps-route\".*\\n"
+    },
+    {
+      "file": "apps/web/src/labourrules/RefPage.tsx",
+      "pattern": "^import [{] useRunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/labourrules/RefPage.tsx",
+      "pattern": "^  const run = useRunDetail.*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] leaveAdvPostings [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/desk/policygap/model.ts",
+      "pattern": "^function advances[^]*?(?=^/[*][*] The reviewed state)"
+    },
+    {
+      "file": "apps/web/tests/unit/desk-policygap.test.ts",
+      "pattern": "^  it[(]\"an advance sent under[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/labourrules.test.ts",
+      "pattern": "^  it[(]\"tests the current run[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/desk-policygap.test.ts",
+      "pattern": "^  it[(]\"builds nine comparisons[^]*?^  [}][)];\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/desk-render-policygap.test.tsx",
+      "pattern": "^  it[(]\"lists nine comparisons[^]*?^  [}][)];\\n"
+    },
+    {
       "file": "apps/web/src/setup/home/summary.ts",
       "pattern": "^ +\"setup[.]payelements\"[^]*?paid\",\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^ +\"(setup[.]payelements)\": .*\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^ +\"(payelements[.]contributions)\": .*\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^ +\"(payelements[.]list)\": .*\n",
       "optional": true
     },
     {
@@ -1287,27 +1384,32 @@
     },
     {
       "file": "apps/web/src/nav/short.ts",
-      "pattern": "^ +\"(pay[.]hold|pay[.]loans)\": .*\n",
+      "pattern": "^ +\"(pay[.]gm|pay[.]hold)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/nav/short.ts",
-      "pattern": "^ +\"(pay[.]myslip|pay[.]offcycle)\": .*\n",
+      "pattern": "^ +\"(pay[.]loans|pay[.]myslip)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/nav/short.ts",
-      "pattern": "^ +\"(pay[.]prior|pay[.]recon)\": .*\n",
+      "pattern": "^ +\"(pay[.]offcycle|pay[.]prior)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/nav/short.ts",
-      "pattern": "^ +\"(pay[.]resettle|pay[.]revisions)\": .*\n",
+      "pattern": "^ +\"(pay[.]recon|pay[.]resettle)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/nav/short.ts",
-      "pattern": "^ +\"(pay[.]run|pay[.]runs)\": .*\n",
+      "pattern": "^ +\"(pay[.]revisions|pay[.]run)\": .*\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "pattern": "^ +\"(pay[.]runcorr|pay[.]runs)\": .*\n",
       "optional": true
     },
     {
@@ -1471,6 +1573,11 @@
       "optional": true
     },
     {
+      "file": "apps/web/src/nav/short.ts",
+      "pattern": "^ +\"(setup[.]wps-route)\": .*\n",
+      "optional": true
+    },
+    {
       "file": "apps/web/src/reports/ask/interpret.ts",
       "pattern": "^ +\\[\"(bankchan[.]page)\"[^]*?\\]\\],\n",
       "optional": true
@@ -1607,27 +1714,32 @@
     },
     {
       "file": "apps/web/src/reports/ask/interpret.ts",
-      "pattern": "^ +\\[\"(pay[.]hold|pay[.]loans)\"[^]*?\\]\\],\n",
+      "pattern": "^ +\\[\"(pay[.]gm|pay[.]hold)\"[^]*?\\]\\],\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/ask/interpret.ts",
-      "pattern": "^ +\\[\"(pay[.]myslip|pay[.]offcycle)\"[^]*?\\]\\],\n",
+      "pattern": "^ +\\[\"(pay[.]loans|pay[.]myslip)\"[^]*?\\]\\],\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/ask/interpret.ts",
-      "pattern": "^ +\\[\"(pay[.]prior|pay[.]recon)\"[^]*?\\]\\],\n",
+      "pattern": "^ +\\[\"(pay[.]offcycle|pay[.]prior)\"[^]*?\\]\\],\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/ask/interpret.ts",
-      "pattern": "^ +\\[\"(pay[.]resettle|pay[.]revisions)\"[^]*?\\]\\],\n",
+      "pattern": "^ +\\[\"(pay[.]recon|pay[.]resettle)\"[^]*?\\]\\],\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/ask/interpret.ts",
-      "pattern": "^ +\\[\"(pay[.]run|pay[.]runs)\"[^]*?\\]\\],\n",
+      "pattern": "^ +\\[\"(pay[.]revisions|pay[.]run)\"[^]*?\\]\\],\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/reports/ask/interpret.ts",
+      "pattern": "^ +\\[\"(pay[.]runcorr|pay[.]runs)\"[^]*?\\]\\],\n",
       "optional": true
     },
     {
@@ -1791,6 +1903,11 @@
       "optional": true
     },
     {
+      "file": "apps/web/src/reports/ask/interpret.ts",
+      "pattern": "^ +\\[\"(setup[.]wps-route)\"[^]*?\\]\\],\n",
+      "optional": true
+    },
+    {
       "file": "apps/web/src/reports/more/index.tsx",
       "pattern": "^ +\"(bankchan[.]page)\": .*\n",
       "optional": true
@@ -1927,27 +2044,32 @@
     },
     {
       "file": "apps/web/src/reports/more/index.tsx",
-      "pattern": "^ +\"(pay[.]hold|pay[.]loans)\": .*\n",
+      "pattern": "^ +\"(pay[.]gm|pay[.]hold)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/more/index.tsx",
-      "pattern": "^ +\"(pay[.]myslip|pay[.]offcycle)\": .*\n",
+      "pattern": "^ +\"(pay[.]loans|pay[.]myslip)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/more/index.tsx",
-      "pattern": "^ +\"(pay[.]prior|pay[.]recon)\": .*\n",
+      "pattern": "^ +\"(pay[.]offcycle|pay[.]prior)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/more/index.tsx",
-      "pattern": "^ +\"(pay[.]resettle|pay[.]revisions)\": .*\n",
+      "pattern": "^ +\"(pay[.]recon|pay[.]resettle)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/reports/more/index.tsx",
-      "pattern": "^ +\"(pay[.]run|pay[.]runs)\": .*\n",
+      "pattern": "^ +\"(pay[.]revisions|pay[.]run)\": .*\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/reports/more/index.tsx",
+      "pattern": "^ +\"(pay[.]runcorr|pay[.]runs)\": .*\n",
       "optional": true
     },
     {
@@ -2111,6 +2233,11 @@
       "optional": true
     },
     {
+      "file": "apps/web/src/reports/more/index.tsx",
+      "pattern": "^ +\"(setup[.]wps-route)\": .*\n",
+      "optional": true
+    },
+    {
       "file": "apps/web/src/setup/home/summary.ts",
       "pattern": "^ +\"(bankchan[.]page)\": .*\n",
       "optional": true
@@ -2247,27 +2374,32 @@
     },
     {
       "file": "apps/web/src/setup/home/summary.ts",
-      "pattern": "^ +\"(pay[.]hold|pay[.]loans)\": .*\n",
+      "pattern": "^ +\"(pay[.]gm|pay[.]hold)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/setup/home/summary.ts",
-      "pattern": "^ +\"(pay[.]myslip|pay[.]offcycle)\": .*\n",
+      "pattern": "^ +\"(pay[.]loans|pay[.]myslip)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/setup/home/summary.ts",
-      "pattern": "^ +\"(pay[.]prior|pay[.]recon)\": .*\n",
+      "pattern": "^ +\"(pay[.]offcycle|pay[.]prior)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/setup/home/summary.ts",
-      "pattern": "^ +\"(pay[.]resettle|pay[.]revisions)\": .*\n",
+      "pattern": "^ +\"(pay[.]recon|pay[.]resettle)\": .*\n",
       "optional": true
     },
     {
       "file": "apps/web/src/setup/home/summary.ts",
-      "pattern": "^ +\"(pay[.]run|pay[.]runs)\": .*\n",
+      "pattern": "^ +\"(pay[.]revisions|pay[.]run)\": .*\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^ +\"(pay[.]runcorr|pay[.]runs)\": .*\n",
       "optional": true
     },
     {
@@ -2428,6 +2560,11 @@
     {
       "file": "apps/web/src/setup/home/summary.ts",
       "pattern": "^ +\"(setup[.]rule-change)\": .*\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^ +\"(setup[.]wps-route)\": .*\n",
       "optional": true
     },
     {
@@ -2515,32 +2652,6 @@
     {
       "file": "apps/web/src/reports/catalogue.ts",
       "pattern": "^  [.][.][.]RECON_BLURBS,\\n"
-    },
-    {
-      "file": "apps/web/src/schedule/seed.ts",
-      "pattern": "^    case \"reports.summary\": return 6;\\n"
-    },
-    {
-      "file": "apps/web/src/schedule/model.ts",
-      "pattern": "^  [{] areaId: \"reports.(summary|files|trend)\".*\\n"
-    },
-    {
-      "file": "apps/web/src/schedule/model.ts",
-      "pattern": "^  . areaId: .reports[.](variance|overtime|nat).*\\n"
-    },
-    {
-      "file": "apps/web/src/security-review/data.ts",
-      "pattern": "^ +W [+] \"src/setup/rule-change/RuleChange.tsx\",\\n"
-    },
-    {
-      "file": "apps/web/tests/unit/schedule.test.ts",
-      "pattern": "^  it[(]\"blocks a report with pay[^]*?^  [}][)];\\n",
-      "optional": true
-    },
-    {
-      "file": "apps/web/tests/unit/schedule.test.ts",
-      "pattern": "^  it[(]\"masks pay in the file while[^]*?^  [}][)];\\n",
-      "optional": true
     }
   ],
   "edits": [
@@ -4024,7 +4135,7 @@
     {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
       "find": "51 + ADDED.slices",
-      "replace": "113"
+      "replace": "119"
     },
     {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
@@ -4063,1377 +4174,6 @@
       "find": "toBeGreaterThan[(]20[)]",
       "replace": "toBeGreaterThan(10)",
       "regex": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(bankchan[.]page)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(commissions[.]clawbacks)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(commissions[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(commissions[.]settings)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(commissions[.]statements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(gratacc[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]dependants|ip[.]holdback)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]lattice|ip[.]liability)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]me-family)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]me-holdback)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]me-lattice|ip[.]me-slider)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]me-travel|ip[.]recurring)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]settings|ip[.]slider)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(ip[.]travel|ip[.]wps)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(leaveadv[.]list|loanask[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(me[.]leave-advance)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(me[.]loan-ask)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(me[.]settlement-doc)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(otherpay[.]list|pay[.]advice)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]approve)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]bank-records|pay[.]bonus)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]bulk-settle|pay[.]check)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]commission)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]corrections)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]deductions|pay[.]exit)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]expenses|pay[.]file)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]fines|pay[.]gate)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]hold|pay[.]loans)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]myslip|pay[.]offcycle)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]prior|pay[.]recon)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]resettle|pay[.]revisions)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]run|pay[.]runs)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]salary-history)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]sandbox)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]selective-payments)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]settlements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(pay[.]start-run|pay[.]what-if)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(payelements[.]contributions)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(payelements[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(regroles[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(regroles[.]register)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(regroles[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]analysis)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]dashboard-exec)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]dashboard-hr)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]elements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]files)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]journal)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]loans)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]nationality)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]overtime)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]recon)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]sign-offs)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]summary)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]trend)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(reports[.]variance)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]attendance-pay)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]custom-fields)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]deduction-basis)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]mid-month-change)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]parallel)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]payelements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]paygroups)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/seats.ts",
-      "find": "\"(setup[.]rule-change)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(bankchan[.]page)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(commissions[.]clawbacks)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(commissions[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(commissions[.]settings)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(commissions[.]statements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(gratacc[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]dependants|ip[.]holdback)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]lattice|ip[.]liability)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]me-family)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]me-holdback)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]me-lattice|ip[.]me-slider)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]me-travel|ip[.]recurring)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]settings|ip[.]slider)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(ip[.]travel|ip[.]wps)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(leaveadv[.]list|loanask[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(me[.]leave-advance)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(me[.]loan-ask)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(me[.]settlement-doc)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(otherpay[.]list|pay[.]advice)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]approve)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]bank-records|pay[.]bonus)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]bulk-settle|pay[.]check)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]commission)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]corrections)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]deductions|pay[.]exit)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]expenses|pay[.]file)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]fines|pay[.]gate)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]hold|pay[.]loans)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]myslip|pay[.]offcycle)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]prior|pay[.]recon)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]resettle|pay[.]revisions)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]run|pay[.]runs)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]salary-history)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]sandbox)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]selective-payments)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]settlements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(pay[.]start-run|pay[.]what-if)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(payelements[.]contributions)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(payelements[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(regroles[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(regroles[.]register)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(regroles[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]analysis)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]dashboard-exec)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]dashboard-hr)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]elements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]files)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]journal)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]loans)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]nationality)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]overtime)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]recon)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]sign-offs)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]summary)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]trend)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(reports[.]variance)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]attendance-pay)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]custom-fields)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]deduction-basis)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]mid-month-change)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]parallel)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]payelements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]paygroups)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\"(setup[.]rule-change)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(bankchan[.]page)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(commissions[.]clawbacks)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(commissions[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(commissions[.]settings)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(commissions[.]statements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(gratacc[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]dependants|ip[.]holdback)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]lattice|ip[.]liability)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]me-family)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]me-holdback)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]me-lattice|ip[.]me-slider)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]me-travel|ip[.]recurring)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]settings|ip[.]slider)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(ip[.]travel|ip[.]wps)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(leaveadv[.]list|loanask[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(me[.]leave-advance)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(me[.]loan-ask)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(me[.]settlement-doc)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(otherpay[.]list|pay[.]advice)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]approve)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]bank-records|pay[.]bonus)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]bulk-settle|pay[.]check)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]commission)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]corrections)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]deductions|pay[.]exit)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]expenses|pay[.]file)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]fines|pay[.]gate)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]hold|pay[.]loans)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]myslip|pay[.]offcycle)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]prior|pay[.]recon)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]resettle|pay[.]revisions)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]run|pay[.]runs)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]salary-history)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]sandbox)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]selective-payments)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]settlements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(pay[.]start-run|pay[.]what-if)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(payelements[.]contributions)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(payelements[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(regroles[.]list)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(regroles[.]register)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(regroles[.]report)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]analysis)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]dashboard-exec)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]dashboard-hr)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]elements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]files)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]journal)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]loans)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]nationality)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]overtime)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]recon)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]sign-offs)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]summary)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]trend)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(reports[.]variance)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]attendance-pay)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]custom-fields)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]deduction-basis)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]mid-month-change)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]parallel)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]payelements)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]paygroups)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/short.ts",
-      "find": "\"(setup[.]rule-change)\",? ?",
-      "replace": "",
-      "regex": true,
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "  hr: \\[\n    ",
-      "replace": "  hr: [\n    \"reports.headcount\", \"reports.leave\",\n    ",
-      "regex": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "  gm: \\[\"reports.owner-brief\",",
-      "replace": "  gm: [\"reports.owner-brief\",\n@@u1.1",
-      "regex": true
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "@@u1.1",
-      "replace": "    \"reports.headcount\", \"reports.leave\",\n@@u1.2"
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "@@u1.2",
-      "replace": "    \"setup.company\", \"setup.users\",\n@@u1.3"
-    },
-    {
-      "file": "apps/web/src/nav/phone.ts",
-      "find": "\n@@u1.3",
-      "replace": ""
     },
     {
       "file": "apps/web/src/schedule/seed.ts",
@@ -5475,6 +4215,1536 @@
     {
       "file": "apps/web/src/home/Columns.tsx",
       "find": "\n@@u1.4",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/src/talentx/payprop/Panel.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/labourrules/RefPage.tsx",
+      "find": "run[.]totals[.]net",
+      "replace": "fils(0n)",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/labourrules/RefPage.tsx",
+      "find": "run[.]file[.]total",
+      "replace": "fils(0n)",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/desk/policygap/model.ts",
+      "find": ", [.][.][.]advances[(]c, s[)], loans[(]s[)],\n +chain[(]s[)]",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/labourrules/RefPage.tsx",
+      "find": "run[.]month",
+      "replace": "\"2026-10\"",
+      "regex": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": ",\\s*\"(payroll-depth-b|mid-month-change|deduction-basis)\"",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": ",\\s*\"(repeat-safe-run|selective-payments|setup-wps-route)\"",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": ",\\s*\"(leaver-pay-depth|pay-corrections|pay-elements)\"",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": ",\\s*\"(attendance-pay|bank-channel|bulk-settle)\"",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/pay.json",
+      "find": ",\\s*\"(ux-pay-items)\"",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/shards.d/books.json",
+      "find": ", \"bank-channel\"",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/e2e/shards.d/time.json",
+      "find": ", \"attendance-pay\"",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/e2e/shards.d/shell.json",
+      "find": "\n  \"bulk\": [[]\"bulk-settle\"\\x5d,",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+      "find": "\"home/Kpis.tsx:49\"",
+      "replace": "\"home/Kpis.tsx:47\""
+    },
+    {
+      "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+      "find": "\"home/PeopleStrip.tsx:44\"",
+      "replace": "\"home/PeopleStrip.tsx:43\""
+    },
+    {
+      "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+      "find": "\"reports/Reports.tsx:70\"",
+      "replace": "\"reports/Reports.tsx:58\""
+    },
+    {
+      "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+      "find": "\"reports/Reports.tsx:79\"",
+      "replace": "\"reports/Reports.tsx:67\""
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(bankchan[.]page)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(commissions[.]clawbacks)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(commissions[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(commissions[.]settings)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(commissions[.]statements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(gratacc[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]dependants|ip[.]holdback)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]lattice|ip[.]liability)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]me-family)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]me-holdback)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]me-lattice|ip[.]me-slider)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]me-travel|ip[.]recurring)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]settings|ip[.]slider)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(ip[.]travel|ip[.]wps)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(leaveadv[.]list|loanask[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(me[.]leave-advance)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(me[.]loan-ask)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(me[.]settlement-doc)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(otherpay[.]list|pay[.]advice)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]approve)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]bank-records|pay[.]bonus)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]bulk-settle|pay[.]check)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]commission)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]corrections)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]deductions|pay[.]exit)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]expenses|pay[.]file)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]fines|pay[.]gate)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]gm|pay[.]hold)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]loans|pay[.]myslip)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]offcycle|pay[.]prior)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]recon|pay[.]resettle)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]revisions|pay[.]run)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]runcorr|pay[.]runs)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]salary-history)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]sandbox)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]selective-payments)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]settlements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(pay[.]start-run|pay[.]what-if)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(payelements[.]contributions)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(payelements[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(regroles[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(regroles[.]register)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(regroles[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]analysis)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]dashboard-exec)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]dashboard-hr)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]elements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]files)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]journal)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]loans)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]nationality)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]overtime)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]recon)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]sign-offs)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]summary)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]trend)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(reports[.]variance)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]attendance-pay)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]custom-fields)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]deduction-basis)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]mid-month-change)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]parallel)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]payelements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]paygroups)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]rule-change)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\"(setup[.]wps-route)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(bankchan[.]page)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(commissions[.]clawbacks)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(commissions[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(commissions[.]settings)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(commissions[.]statements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(gratacc[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]dependants|ip[.]holdback)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]lattice|ip[.]liability)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]me-family)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]me-holdback)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]me-lattice|ip[.]me-slider)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]me-travel|ip[.]recurring)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]settings|ip[.]slider)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(ip[.]travel|ip[.]wps)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(leaveadv[.]list|loanask[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(me[.]leave-advance)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(me[.]loan-ask)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(me[.]settlement-doc)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(otherpay[.]list|pay[.]advice)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]approve)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]bank-records|pay[.]bonus)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]bulk-settle|pay[.]check)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]commission)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]corrections)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]deductions|pay[.]exit)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]expenses|pay[.]file)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]fines|pay[.]gate)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]gm|pay[.]hold)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]loans|pay[.]myslip)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]offcycle|pay[.]prior)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]recon|pay[.]resettle)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]revisions|pay[.]run)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]runcorr|pay[.]runs)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]salary-history)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]sandbox)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]selective-payments)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]settlements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(pay[.]start-run|pay[.]what-if)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(payelements[.]contributions)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(payelements[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(regroles[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(regroles[.]register)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(regroles[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]analysis)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]dashboard-exec)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]dashboard-hr)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]elements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]files)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]journal)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]loans)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]nationality)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]overtime)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]recon)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]sign-offs)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]summary)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]trend)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(reports[.]variance)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]attendance-pay)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]custom-fields)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]deduction-basis)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]mid-month-change)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]parallel)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]payelements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]paygroups)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]rule-change)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\"(setup[.]wps-route)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(bankchan[.]page)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(commissions[.]clawbacks)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(commissions[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(commissions[.]settings)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(commissions[.]statements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(gratacc[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]dependants|ip[.]holdback)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]lattice|ip[.]liability)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]me-family)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]me-holdback)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]me-lattice|ip[.]me-slider)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]me-travel|ip[.]recurring)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]settings|ip[.]slider)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(ip[.]travel|ip[.]wps)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(leaveadv[.]list|loanask[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(me[.]leave-advance)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(me[.]loan-ask)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(me[.]settlement-doc)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(otherpay[.]list|pay[.]advice)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]approve)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]bank-records|pay[.]bonus)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]bulk-settle|pay[.]check)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]commission)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]corrections)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]deductions|pay[.]exit)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]expenses|pay[.]file)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]fines|pay[.]gate)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]gm|pay[.]hold)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]loans|pay[.]myslip)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]offcycle|pay[.]prior)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]recon|pay[.]resettle)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]revisions|pay[.]run)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]runcorr|pay[.]runs)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]salary-history)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]sandbox)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]selective-payments)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]settlements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(pay[.]start-run|pay[.]what-if)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(payelements[.]contributions)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(payelements[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(regroles[.]list)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(regroles[.]register)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(regroles[.]report)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]analysis)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]dashboard-exec)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]dashboard-hr)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]elements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]files)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]journal)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]loans)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]nationality)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]overtime)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]recon)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]sign-offs)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]summary)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]trend)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(reports[.]variance)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]attendance-pay)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]custom-fields)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]deduction-basis)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]mid-month-change)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]parallel)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]payelements)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]paygroups)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]rule-change)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/short.ts",
+      "find": "\"(setup[.]wps-route)\",? ?",
+      "replace": "",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "  hr: \\[\n    ",
+      "replace": "  hr: [\n    \"reports.headcount\", \"reports.leave\",\n    ",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "  gm: \\[\"reports.owner-brief\",",
+      "replace": "  gm: [\"reports.owner-brief\",\n@@u1.1",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "@@u1.1",
+      "replace": "    \"reports.headcount\", \"reports.leave\",\n@@u1.2"
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "@@u1.2",
+      "replace": "    \"setup.company\", \"setup.users\",\n@@u1.3"
+    },
+    {
+      "file": "apps/web/src/nav/phone.ts",
+      "find": "\n@@u1.3",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/src/desk/policygap/model.ts",
+      "find": "[.]map[(][(]g[)] => [(][{] [.][.][.]g, review.*;",
+      "replace": ".map((g) => ({\n@@u1.1",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/desk/policygap/model.ts",
+      "find": "@@u1.1",
+      "replace": "    ...g, review: reviewOf(s, g) }));\n@@u1.2"
+    },
+    {
+      "file": "apps/web/src/desk/policygap/model.ts",
+      "find": "\n@@u1.2",
       "replace": ""
     }
   ]

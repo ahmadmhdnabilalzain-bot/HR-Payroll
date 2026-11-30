@@ -6,7 +6,7 @@ import { Amt, AmountInput, tryAmt } from "./bits";
 import { RECOVERY_STARTS, whyNotPolicy, type AdvPolicy, type RecoveryStart }
   from "./model";
 import { useAdv } from "./useAdv";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 const fmt = (n: number): string => n === 0 ? "0"
   : (n / 100).toFixed(2).replace(/\.00$/, "");

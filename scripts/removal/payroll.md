@@ -11,6 +11,9 @@ Finance: the ledger keeps its trial balance, bills, books and journals.
   selpay, runkey, attpay, loanask, bulkexit, bankchan, settle-difc,
   payhist, gratacc; plus the pay-only files in demo, demo/data, nav/areas,
   home, people, me, absence, setup, reports, grid, item, schedule.
+- Wave 8: setup/wps-route and the pay.gm, pay corrections and pay notice
+  screens (inside pay); desk policygap loses its advance, loan and chain
+  comparisons; labourrules reads no run. Payroll e2e specs leave shards.d.
 - Their per-module files (shards.d, leak-routes.d, e2e and unit specs).
 - Edits (data) in every core file that reached into those folders; dead
   "pay-run" links go Home. Recon, pension, benchmarks, peopleterms,
@@ -18,15 +21,18 @@ Finance: the ledger keeps its trial balance, bills, books and journals.
   Finance or HR (recon keeps its model, state and audit; its pages
   lived under the pay run and go).
 
-## Master refactors the kit relies on (behaviour neutral)
-Patch `prep2.patch` (scratchpad) on top of the first one:
-1. Every non-payroll importer of `payrun/flow/{view,model,state,chain}`
-   uses `signoff/helpers` or `signoff/chain` (72 files); crm-boundary
-   test names `signoff`.
+## Master refactor: APPLY THIS PATCH FIRST
+`payroll.json` is valid for HEAD 97716df1 AFTER `prep3.patch` (scratchpad;
+behaviour neutral, proved: lines, typecheck and unit tests equal the
+baseline). Without it the kit leaves 65 type errors (Finance and HR
+modules still import payrun/flow, pay/derive, otherpay css).
+1. Non-payroll importers of `payrun/flow/{view,model,state,chain}` use
+   `signoff/helpers` or `signoff/chain` (76 files); crm-boundary test
+   names `signoff`.
 2. `signoff/ChainList.tsx` + `chain.module.css` (taxreturns).
-3. `lib/dayWho.ts` (dayMonth, whoIs: recon pure parts).
-4. `ui/payform.module.css` (was otherpay.module.css) and
-   `ui/AmountInput.tsx` (taxreturns forms).
+3. `lib/dayWho.ts` (dayMonth, whoIs) for the recon pure parts.
+4. `ui/payform.module.css` (was otherpay.module.css), `ui/AmountInput.tsx`
+   (AmountInput, tryAmt, filsOfInput) for taxreturns and talentx.
 
 ## After the kit runs (one command)
 `cd apps/web && LEAK_ROUTES_WRITE=1 npx vitest run \

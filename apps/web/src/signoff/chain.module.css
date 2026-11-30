@@ -1,0 +1,97 @@
+.chain {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chainItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: var(--space-4);
+  padding-block-end: var(--space-5);
+}
+
+.chainItem:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 30px 0;
+  inset-inline-start: 13px;
+  inline-size: 2px;
+  background: var(--color-divider-strong);
+}
+
+.chainNode {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: background-color 320ms var(--ease-out),
+    color 320ms var(--ease-out);
+}
+
+.chainItem[data-state="done"] .chainNode {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.chainItem[data-state="bad"] .chainNode {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.chainText {
+  display: grid;
+  gap: 2px;
+}
+
+.chainLabel,
+.chainRole,
+.chainWhen {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.chainLabel {
+  font-weight: 500;
+}
+
+.chainWho {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.chainItem[data-state="now"] .chainNode {
+  border-style: dashed;
+}
+
+.inlineLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%,
+    transparent);
+  text-underline-offset: 3px;
+}
+
+/* Undo, under the decision it takes back. */
+.chainUndo {
+  justify-self: start;
+  margin-block-start: var(--space-1);
+  margin-inline-start: calc(var(--space-3) * -1);
+}
+
+.chainItem > .chainUndo {
+  grid-column: 2;
+  margin-block-start: calc(var(--space-3) * -1);
+}

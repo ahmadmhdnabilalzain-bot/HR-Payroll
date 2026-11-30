@@ -1,4 +1,4 @@
-import { nextStep, type Seat, type Signs } from "../payrun/flow/chain";
+import { nextStep, type Seat, type Signs } from "../signoff/chain";
 
 /**
  * The sign-off of a prepared return: a preparer, a reviewer, then the

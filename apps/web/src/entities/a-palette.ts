@@ -1,5 +1,5 @@
 import type { ActionDef } from "../shell/actions/types";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { mayChange } from "./state";
 
 /**

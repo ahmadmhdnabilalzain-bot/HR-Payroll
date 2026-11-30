@@ -9,7 +9,7 @@ import { RowChevron } from "../ui/RowLink";
 import { useRowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
 import { Status } from "../ui/Status";
-import { dayMonth } from "../pay/derive";
+import { dayMonth } from "../lib/dayWho";
 import {
   acceptProposal,
   bulkable,

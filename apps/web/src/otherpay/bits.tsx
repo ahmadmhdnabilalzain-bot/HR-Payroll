@@ -10,7 +10,7 @@ import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { isFils } from "../payrun/flow/model";
 import type { OtherState } from "./model";
 import type { Say } from "./words";
-import s from "./otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /** An amount: always through <Money/>, so Hide amounts masks it. */
 export function Amt(p: { n: number }) {

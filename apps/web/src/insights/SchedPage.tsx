@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";

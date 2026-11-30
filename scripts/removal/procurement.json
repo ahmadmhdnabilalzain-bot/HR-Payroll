@@ -5,43 +5,123 @@
   ],
   "delete": [
     "apps/web/src/purchase",
-    "packages/contract/src/purchase",
-    "packages/contract/src/purchase*",
-    "packages/api/src/purchase",
-    "packages/api/src/purchase*",
-    "packages/engine/src/purchase",
-    "packages/engine/src/purchase*",
-    "packages/demo-data/src/purchase*",
-    "apps/web/e2e/purchase*",
-    "apps/web/tests/unit/purchase*",
+    "apps/web/e2e/purchase.spec.ts",
     "apps/web/e2e/leak-routes.d/purchase.json",
-    "apps/web/e2e/shards.d/procurement.json"
+    "apps/web/tests/unit/purchase*",
+    "apps/web/e2e/shards.d/procurement.json",
+    "packages/api/src/routes/purchase.ts",
+    "packages/api/tests/purchase-routes.test.ts",
+    "packages/api/tests/helpers/conformance-purchase.ts",
+    "packages/contract/src/purchase.ts",
+    "packages/contract/src/examples-purchase.ts",
+    "packages/contract/src/registry-purchase.ts",
+    "packages/contract/src/routes-purchase.ts",
+    "packages/contract/tests/purchase.test.ts",
+    "packages/engine/src/purchase",
+    "packages/engine/tests/purchase.test.ts",
+    "apps/web/src/wiring/purchase-*",
+    "apps/web/tests/unit/wiring-purchase-*"
   ],
   "strip": [
     {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^  \"purchase\\.settings\": [^\\n]*\\n"
+    },
+    {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "pattern": "^.*[\"']purchase[\"'].*\\n",
+      "pattern": "\"purchase\",? ?"
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^ +\\n",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/sources.ts",
-      "pattern": "^import \\{[^}]*purchasePostings[^}]*\\} from \"[^\"]*\";\\n",
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": " +$",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/sources.ts",
-      "pattern": "^[^\\n]*\\bpurchasePostings\\([^\\n]*\\n",
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^  \"src/wiring/purchase-stock[^\\n]*\\n(    [^\\n]*\\n)*"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "pattern": "^import[^;]*purchasePostings[^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "pattern": "^import[^;]*stockPort[^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "pattern": "^ +// Goods received.*\\n.*purchasePostings.*\\n.*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "pattern": "^/\\*\\*\\n \\* With stock on[\\s\\S]*?^\\}\\n"
+    },
+    {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/purchase[^\\n]*\\n[\\s\\S]*?(?=^## #/|(?![\\s\\S]))",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/derive.ts",
-      "pattern": "^import \\{[^}]*purchasePostings[^}]*\\} from \"[^\"]*\";\\n",
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/purchase[^\\n]*\\n[\\s\\S]*?(?=^## #/|(?![\\s\\S]))",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/derive.ts",
-      "pattern": "^[^\\n]*\\bpurchasePostings\\([^\\n]*\\n",
-      "optional": true
+      "file": "packages/api/src/expense-app.ts",
+      "pattern": "^import[^;]*registerPurchaseRoutes[^;]*;\\n"
+    },
+    {
+      "file": "packages/api/src/expense-app.ts",
+      "pattern": "^  registerPurchaseRoutes\\(app, deps\\);\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/api-flow.ts",
+      "pattern": "^import[^;]*purchaseFlow[^;]*;\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/api-flow.ts",
+      "pattern": "^  await purchaseFlow\\([^\\n]*\\n"
+    },
+    {
+      "file": "packages/contract/src/examples.ts",
+      "pattern": "^import[^;]*PURCHASE_EXAMPLES[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/examples.ts",
+      "pattern": "^  \\.\\.\\.PURCHASE_EXAMPLES,\\n"
+    },
+    {
+      "file": "packages/contract/src/index.ts",
+      "pattern": "^export \\* from \"\\./purchase\";\\n"
+    },
+    {
+      "file": "packages/contract/src/registry.ts",
+      "pattern": "^import[^;]*PURCHASE_SCHEMAS[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/registry.ts",
+      "pattern": "^  \\.\\.\\.PURCHASE_SCHEMAS,\\n"
+    },
+    {
+      "file": "packages/contract/src/routes.ts",
+      "pattern": "^import[^;]*PURCHASE_ROUTES[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/routes.ts",
+      "pattern": "^export \\{ PURCHASE_ROUTES \\} from [^\\n]*\\n"
+    },
+    {
+      "file": "packages/contract/src/routes.ts",
+      "pattern": "^  PURCHASE_ROUTES,\\n"
+    },
+    {
+      "file": "packages/engine/src/index.ts",
+      "pattern": "^export \\* from \"\\./purchase\";\\n"
     }
   ],
   "edits": []

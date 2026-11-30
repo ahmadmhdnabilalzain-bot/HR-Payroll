@@ -1,6 +1,6 @@
 import { grantsOpen, type GrantId } from "../nav/seats";
-import { seatOfSession } from "../payrun/flow/model";
-import type { Seat } from "../payrun/flow/chain";
+import { seatOfSession } from "../signoff/helpers";
+import type { Seat } from "../signoff/chain";
 
 /**
  * Who may open loan requests. Anyone but the IT manager may ask for

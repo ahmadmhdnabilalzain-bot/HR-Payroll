@@ -5,7 +5,7 @@ import { personFor } from "../demo/time-off";
 import { addDaysIso } from "../desk/ctx";
 import { formatDate, formatMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import { useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import type { LrKind } from "./model";

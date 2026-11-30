@@ -13,7 +13,7 @@ import { waitingFor } from "./work";
 import { buttonClass } from "../ui/Button";
 import b from "../ui/button.module.css";
 import { Empty } from "../ui/templates";
-import s from "./otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /**
  * The bonus runs, commission statements and leaver settlements keep

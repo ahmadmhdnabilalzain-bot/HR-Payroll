@@ -8,8 +8,8 @@ import {
   type ChainId,
   type Seat,
   type Signed,
-} from "../payrun/flow/chain";
-import { isFils } from "../payrun/flow/model";
+} from "../signoff/chain";
+import { isFils } from "../signoff/helpers";
 
 /**
  * A loan the employee asks for from the portal (LEDGER 24da row 30).

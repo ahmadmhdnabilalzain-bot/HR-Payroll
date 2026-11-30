@@ -12,7 +12,7 @@ import { fils } from "@payroll/engine";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { stateOf, type OtherPayment } from "./model";
 import type { Other } from "./useOther";
-import s from "./otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 function rowsOf(o: Other, x: OtherPayment): ChainRow[] {
   const { say, who, day } = o;

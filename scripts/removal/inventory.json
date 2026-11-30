@@ -1,46 +1,79 @@
 {
   "group": "inventory",
-  "needs": [],
+  "needs": [
+    "finance"
+  ],
   "delete": [
     "apps/web/src/stock",
-    "packages/contract/src/stock",
-    "packages/contract/src/stock*",
-    "packages/api/src/stock",
-    "packages/api/src/stock*",
-    "packages/engine/src/stock",
-    "packages/engine/src/stock*",
-    "packages/demo-data/src/stock*",
-    "apps/web/e2e/stock*",
-    "apps/web/tests/unit/stock*",
+    "apps/web/e2e/stock.spec.ts",
+    "apps/web/e2e/stock-depth.spec.ts",
     "apps/web/e2e/leak-routes.d/stock.json",
-    "apps/web/e2e/shards.d/inventory.json"
+    "apps/web/tests/unit/stock-*",
+    "apps/web/e2e/shards.d/inventory.json",
+    "apps/web/src/wiring/crm-stock.adapter.ts",
+    "apps/web/src/wiring/purchase-stock*",
+    "apps/web/src/wiring/stock-sales*",
+    "apps/web/tests/unit/wiring-crm-stock*",
+    "apps/web/tests/unit/wiring-purchase-stock*",
+    "apps/web/tests/unit/wiring-stock-sales*"
   ],
   "strip": [
     {
+      "file": "packages/mcp/src/report-catalogue.json",
+      "pattern": "^ \\{\\n  \"id\": \"stock\\.[\\s\\S]*?^ \\},?\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "pattern": "^import[^;]*stockPostings[^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "\"stock\\.[a-z-]+\",? ?",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "^ +\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": " +$",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/blank-allow.ts",
+      "pattern": "^  \\{ key: \"#/stock/[\\s\\S]*?\\},\\n"
+    },
+    {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "pattern": "^.*[\"']stock[\"'].*\\n",
+      "pattern": "\"stock\",? ?"
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^ +\\n",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/sources.ts",
-      "pattern": "^import \\{[^}]*stockPostings[^}]*\\} from \"[^\"]*\";\\n",
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": " +$",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/sources.ts",
-      "pattern": "^[^\\n]*\\bstockPostings\\([^\\n]*\\n",
-      "optional": true
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^  \"src/wiring/stock-sales[^\\n]*\\n(    [^\\n]*\\n)*"
     },
     {
-      "file": "apps/web/src/ledger/derive.ts",
-      "pattern": "^import \\{[^}]*stockPostings[^}]*\\} from \"[^\"]*\";\\n",
-      "optional": true
-    },
-    {
-      "file": "apps/web/src/ledger/derive.ts",
-      "pattern": "^[^\\n]*\\bstockPostings\\([^\\n]*\\n",
-      "optional": true
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^  \"src/wiring/purchase-stock[^\\n]*\\n(    [^\\n]*\\n)*"
     }
   ],
-  "edits": []
+  "edits": [
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "\\.\\.\\.stockPostings\\(s, mode\\),\\s*",
+      "replace": "",
+      "regex": true
+    }
+  ]
 }

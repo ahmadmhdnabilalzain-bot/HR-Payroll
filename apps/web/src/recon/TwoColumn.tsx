@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import { useRowLink } from "../ui/RowLink";
-import { dayMonth } from "../pay/derive";
+import { dayMonth } from "../lib/dayWho";
 import { exHref, useRecon } from "./model";
 import s from "./recon.module.css";
 import { SalaryFile } from "../tenant/say";

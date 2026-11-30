@@ -3,7 +3,7 @@
 import type { DemoData } from "../demo/data/types";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { maySign, mayView, mayViewPayCost, seatOfState } from "./access";

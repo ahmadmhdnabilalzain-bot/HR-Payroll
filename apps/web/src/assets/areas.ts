@@ -1,6 +1,6 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import type { Area, NavCtx } from "../nav/types";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { waitingFor } from "./work";
 
 const OFFICE = ["hr", "gm"] as const;

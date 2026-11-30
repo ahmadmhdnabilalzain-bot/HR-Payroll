@@ -1,4 +1,4 @@
-import { clean } from "../payrun/flow/state";
+import { clean } from "../signoff/helpers";
 import {
   DECISIONS,
   MAX_NOTE,

@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import type { ReconPeriod } from "../demo/data/recon-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { dayMonth } from "../pay/derive";
+import { dayMonth } from "../lib/dayWho";
 import { world } from "../payables/world";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";

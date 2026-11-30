@@ -123,7 +123,15 @@
   "packages/demo-data/tests/accrual-fixture.test.ts",
   "packages/api/tests/pay-run-chain.test.ts",
   "apps/web/e2e/shards.d/finance.json",
-  "apps/web/e2e/shards.d/finance-payroll.json"
+  "apps/web/e2e/shards.d/finance-payroll.json",
+  "apps/web/src/assets",
+  "apps/web/src/budgets",
+  "apps/web/e2e/assets.spec.ts",
+  "apps/web/e2e/budgets.spec.ts",
+  "apps/web/e2e/leak-routes.d/assets.json",
+  "apps/web/e2e/leak-routes.d/budgets.json",
+  "apps/web/tests/unit/assets-*",
+  "apps/web/tests/unit/budgets-*"
  ],
  "strip": [
   {
@@ -719,6 +727,54 @@
   {
    "file": "packages/engine/tests/no-tax-figures.test.ts",
    "pattern": "^describe\\(\"engine ledger[\\s\\S]*?\\n\\}\\);\\n\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"assets\\.[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "pattern": "^ \\{\\n  \"id\": \"budgets\\.[\\s\\S]*?^ \\},?\\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"assets\\.[a-z-]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"budgets\\.[a-z-]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/books.json",
+   "pattern": "\"assets\", ?"
+  },
+  {
+   "file": "apps/web/e2e/shards.d/books.json",
+   "pattern": "\"budgets\", ?"
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "pattern": "^  \\{ key: \"#/assets/[\\s\\S]*?\\},\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"assets\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"budgets\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "^ +\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": " +$",
+   "optional": true
   }
  ],
  "edits": [

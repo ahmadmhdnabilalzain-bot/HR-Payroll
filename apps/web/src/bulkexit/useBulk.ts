@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import { tenantCompany } from "../tenant/company";
 import { isGm, isHr, mayView } from "./access";
 import type { BulkExitAction } from "./state";

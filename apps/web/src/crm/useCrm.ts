@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { formatDate, formatMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { useMaskText } from "../ui/mask";
 import { crmAccess, mayManage, mayWork, seatOfState } from "./access";
 import type { CrmAction } from "./actions";

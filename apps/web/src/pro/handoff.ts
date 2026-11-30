@@ -5,7 +5,7 @@ import type { ProQuote } from "../demo/pro-state";
 import type { Action, DemoState } from "../demo/state";
 import { mayWork, seatOfState } from "../payables/access";
 import type { BillInput, LineInput } from "../payables/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { supplierFor } from "./money";
 import type { CaseView } from "./model";
 

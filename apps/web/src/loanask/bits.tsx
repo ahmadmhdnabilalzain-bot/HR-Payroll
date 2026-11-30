@@ -1,4 +1,4 @@
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import type { LoanState } from "./model";
 import type { Say } from "./words";
 

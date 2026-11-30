@@ -2,7 +2,7 @@ import { hrefOf } from "../../demo/route";
 import type { DemoState, Section } from "../../demo/state";
 import { requestRows } from "../../demo/time-off";
 import { payDates } from "../../absence/rules";
-import { CHAINS, type ChainId } from "../../payrun/flow/chain";
+import { CHAINS, type ChainId } from "../../signoff/chain";
 import { rowsOf } from "../../resign/model";
 import { addDaysIso, daysBetweenIso, isOffice, type DeskCtx, type Viewer }
   from "../ctx";

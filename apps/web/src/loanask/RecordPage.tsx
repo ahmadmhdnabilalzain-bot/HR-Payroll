@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { formatMonth } from "../i18n/format";
-import { whyNotSign, whyNotUndo, CHAINS } from "../payrun/flow/chain";
-import { ChainList, type ChainRow } from "../payrun/flow/ChainList";
+import { whyNotSign, whyNotUndo, CHAINS } from "../signoff/chain";
+import { ChainList, type ChainRow } from "../signoff/ChainList";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Amt, Page, Status } from "./bits";
 import { stateOf, type LoanAsk } from "./model";
 import { useLoan, type Loan } from "./useLoan";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 function rowsOf(o: Loan, x: LoanAsk): ChainRow[] {
   const { say, who, day } = o;

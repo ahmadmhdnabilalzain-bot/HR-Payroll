@@ -5,60 +5,252 @@
   ],
   "delete": [
     "apps/web/src/crm",
-    "packages/contract/src/crm",
-    "packages/contract/src/crm*",
-    "packages/api/src/crm",
-    "packages/api/src/crm*",
-    "packages/engine/src/crm",
-    "packages/engine/src/crm*",
-    "packages/demo-data/src/crm*",
-    "apps/web/e2e/crm*",
-    "apps/web/tests/unit/crm*",
-    "apps/web/e2e/leak-routes.d/crm.json",
     "apps/web/src/sales",
-    "packages/contract/src/sales",
-    "packages/contract/src/sales*",
-    "packages/api/src/sales",
-    "packages/api/src/sales*",
-    "packages/engine/src/sales",
-    "packages/engine/src/sales*",
-    "packages/demo-data/src/sales*",
-    "apps/web/e2e/sales*",
-    "apps/web/tests/unit/sales*",
+    "apps/web/e2e/crm.spec.ts",
+    "apps/web/e2e/sales.spec.ts",
+    "apps/web/e2e/leak-routes.d/crm.json",
     "apps/web/e2e/leak-routes.d/sales.json",
-    "apps/web/e2e/shards.d/sales.json"
+    "apps/web/e2e/shards.d/sales.json",
+    "apps/web/tests/unit/crm*",
+    "apps/web/tests/unit/sales-*",
+    "apps/web/tests/helpers/crm-tenant.ts",
+    "apps/web/tests/helpers/crm-walk.ts",
+    "packages/api/src/crm",
+    "packages/api/src/routes/crm.ts",
+    "packages/api/migrations/951_crm.sql",
+    "packages/api/tests/crm*",
+    "packages/api/tests/helpers/conformance-crm.ts",
+    "packages/api/tests/helpers/crm-world.ts",
+    "packages/api/tests/helpers/seed-rows-crm.ts",
+    "packages/contract/src/crm.ts",
+    "packages/contract/src/crm-api.ts",
+    "packages/contract/src/crm-templates.ts",
+    "packages/contract/src/errors-crm.ts",
+    "packages/contract/src/examples-crm.ts",
+    "packages/contract/src/registry-crm.ts",
+    "packages/contract/src/routes-crm.ts",
+    "packages/contract/tests/crm*",
+    "packages/engine/src/crm",
+    "packages/engine/tests/crm*",
+    "apps/web/src/wiring/crm-sales*",
+    "apps/web/src/wiring/crm-stock.adapter.ts",
+    "apps/web/src/wiring/stock-sales*",
+    "apps/web/tests/unit/wiring-crm-*",
+    "apps/web/tests/unit/wiring-stock-sales*"
   ],
   "strip": [
     {
-      "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "pattern": "^.*[\"']crm[\"'].*\\n",
+      "file": "packages/mcp/src/report-catalogue.json",
+      "pattern": "^ \\{\\n  \"id\": \"sales\\.[\\s\\S]*?^ \\},?\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "pattern": "^import[^;]*salesPostings[^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/shell/records.ts",
+      "pattern": "^import[^;]*salesRecords[^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/shell/records.ts",
+      "pattern": "^  out\\.push\\(\\.\\.\\.salesRecords\\([^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/nav/groups.ts",
+      "pattern": "^  g\\(\"pay\", \"sales\", [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/api/contract.ts",
+      "pattern": "^/\\*\\* CRM and sales[^\\n]*\\n[^\\n]*\\nexport [^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/api/contract.ts",
+      "pattern": "^export type \\{\\n  CrmActivity[^}]*\\} from [^\\n]*\\n\\n"
+    },
+    {
+      "file": "apps/web/src/setup/home/summary.ts",
+      "pattern": "^  \"setup\\.crm-templates\": [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/i18n/en/errors.ts",
+      "pattern": "^  CRM_[A-Z_]+: \"[^\"]*\"( \\+\\n    \"[^\"]*\")*,\\n"
+    },
+    {
+      "file": "apps/web/src/i18n/ar/errors.ts",
+      "pattern": "^  CRM_[A-Z_]+: \"[^\"]*\"( \\+\\n    \"[^\"]*\")*,\\n"
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "^  \\{ id: \"sales_[\\s\\S]*?\"employee\" \\},\\n"
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "^ *// CRM and sales, read only \\(24dk\\)\\.\\n"
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "\"crm\\.[a-z-]+\",? ?",
       "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "\"sales\\.[a-z-]+\",? ?",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "\"setup\\.crm-templates\",? ?",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": "^ +\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "pattern": " +$",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/blank-allow.ts",
+      "pattern": "^  \\{ key: \"#/sales/[\\s\\S]*?\\},\\n"
     },
     {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
-      "pattern": "^.*[\"']sales[\"'].*\\n",
+      "pattern": "\"sales\",? ?"
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "\"crm\",? ?"
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^ +\\n",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/sources.ts",
-      "pattern": "^import \\{[^}]*salesPostings[^}]*\\} from \"[^\"]*\";\\n",
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": " +$",
       "optional": true
     },
     {
-      "file": "apps/web/src/ledger/sources.ts",
-      "pattern": "^[^\\n]*\\bsalesPostings\\([^\\n]*\\n",
-      "optional": true
+      "file": "apps/web/tests/unit/module-boundary.test.ts",
+      "pattern": "^  \\{ from: \"[^\"]*\", to: \"sales\",\\n[^\\n]*\\n"
     },
     {
-      "file": "apps/web/src/ledger/derive.ts",
-      "pattern": "^import \\{[^}]*salesPostings[^}]*\\} from \"[^\"]*\";\\n",
-      "optional": true
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^  \"src/wiring/stock-sales[^\\n]*\\n(    [^\\n]*\\n)*"
     },
     {
-      "file": "apps/web/src/ledger/derive.ts",
-      "pattern": "^[^\\n]*\\bsalesPostings\\([^\\n]*\\n",
-      "optional": true
+      "file": "packages/api/src/app.ts",
+      "pattern": "^import[^;]*registerCrmRoutes[^;]*;\\n"
+    },
+    {
+      "file": "packages/api/src/app.ts",
+      "pattern": "^  registerCrmRoutes\\(app, deps\\);\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/api-flow.ts",
+      "pattern": "^import[^;]*crmFlow[^;]*;\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/api-flow.ts",
+      "pattern": "^import[^;]*setCrmModule[^;]*;\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/api-flow.ts",
+      "pattern": "^  await setCrmModule\\([^\\n]*\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/api-flow.ts",
+      "pattern": "^  await crmFlow\\([^\\n]*\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/seed-rows.ts",
+      "pattern": "^import[^;]*seedCrmRows[^;]*;\\n"
+    },
+    {
+      "file": "packages/api/tests/helpers/seed-rows.ts",
+      "pattern": "^  await seedCrmRows\\([^\\n]*\\n"
+    },
+    {
+      "file": "packages/api/tests/leak.test.ts",
+      "pattern": "^  CRM_ROUTES,\\n"
+    },
+    {
+      "file": "packages/api/tests/leak.test.ts",
+      "pattern": "\\.\\.\\.CRM_ROUTES,\\s*|,\\s*\\.\\.\\.CRM_ROUTES(?=\\])"
+    },
+    {
+      "file": "packages/contract/src/errors.ts",
+      "pattern": "^import[^;]*CRM_ERROR_STATUS[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/errors.ts",
+      "pattern": "^  \\.\\.\\.CRM_ERROR_STATUS,\\n"
+    },
+    {
+      "file": "packages/contract/src/examples.ts",
+      "pattern": "^import[^;]*CRM_EXAMPLES[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/examples.ts",
+      "pattern": "^  \\.\\.\\.CRM_EXAMPLES,\\n"
+    },
+    {
+      "file": "packages/contract/src/index.ts",
+      "pattern": "^export \\* from \"\\./crm(-templates|-api)?\";\\n"
+    },
+    {
+      "file": "packages/contract/src/registry.ts",
+      "pattern": "^import[^;]*CRM_SCHEMAS[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/registry.ts",
+      "pattern": "^  \\.\\.\\.CRM_SCHEMAS,\\n"
+    },
+    {
+      "file": "packages/contract/src/routes.ts",
+      "pattern": "^import[^;]*CRM_ROUTES[^;]*;\\n"
+    },
+    {
+      "file": "packages/contract/src/routes.ts",
+      "pattern": "^export \\{ CRM_ROUTES \\};\\n"
+    },
+    {
+      "file": "packages/contract/src/routes.ts",
+      "pattern": "^  CRM_ROUTES,\\n"
     }
   ],
-  "edits": []
+  "edits": [
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": "\\n  \\| \"sales_manager\" \\| \"sales_rep\";",
+      "replace": ";",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/nav/seats.ts",
+      "find": ",\\s*\"sales_manager\",\\s*\"sales_rep\"\\]",
+      "replace": "]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "\\.\\.\\.salesPostings\\(s, mode\\),\\s*",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "packages/engine/package.json",
+      "find": ",\n    \"./crm\": \"./src/crm/index.ts\"",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/tests/unit/seat-matrix.test.ts",
+      "find": "toHaveLength(14)",
+      "replace": "toHaveLength(12)"
+    }
+  ]
 }

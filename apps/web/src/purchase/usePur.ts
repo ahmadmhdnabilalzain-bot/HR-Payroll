@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useDemo } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { world as payWorld } from "../payables/world";

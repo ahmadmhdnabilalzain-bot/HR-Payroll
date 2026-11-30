@@ -15,7 +15,7 @@ import {
 } from "./model";
 import s from "./recon.module.css";
 import { useDemo } from "../demo/state";
-import { whoIs } from "../pay/derive";
+import { whoIs } from "../lib/dayWho";
 import { PayrollBank } from "../tenant/say";
 
 const TONE: Record<ReconStatus, "neutral" | "done" | "check" | "bad"> = {

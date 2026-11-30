@@ -2,7 +2,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import type { Fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";

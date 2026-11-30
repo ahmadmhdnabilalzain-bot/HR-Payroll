@@ -5,7 +5,7 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { meOf, stampNow } from "../../payrun/flow/view";
+import { meOf, stampNow } from "../../signoff/helpers";
 import { wps as tenantRoute } from "../../tenant/tenant";
 import b from "../../ui/button.module.css";
 import { Outside } from "../../shell/Outside";

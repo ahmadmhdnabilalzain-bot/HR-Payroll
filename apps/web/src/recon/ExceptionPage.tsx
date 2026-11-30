@@ -12,7 +12,7 @@ import { Money } from "../ui/Money";
 import { useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import { KeyValues, RecordTabs } from "../ui/templates";
-import { dayMonth, whoIs } from "../pay/derive";
+import { dayMonth, whoIs } from "../lib/dayWho";
 import { NotFound } from "../pay/parts";
 import {
   mayPrepare,

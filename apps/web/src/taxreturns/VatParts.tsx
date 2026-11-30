@@ -1,11 +1,11 @@
 import { fils } from "@payroll/engine";
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
-import { AmountInput, tryAmt } from "../leaveadv/bits";
+import { AmountInput, tryAmt } from "../ui/AmountInput";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import { Pill } from "./bits";
 import { docLabel } from "./explain-vat";
 import { PORTAL_BOXES, type PortalBox } from "./model";

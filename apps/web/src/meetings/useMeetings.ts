@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { requestRows, visibleIds } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import { buildView } from "../shifts/model";
 import { maySchedule, mayOpenBrief, mayRead, seesAll } from "./access";
 import type { Facts } from "./availability";

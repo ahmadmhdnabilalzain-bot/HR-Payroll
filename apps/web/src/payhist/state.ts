@@ -1,5 +1,5 @@
 import { checkSwift } from "@payroll/engine";
-import { clean } from "../payrun/flow/state";
+import { clean } from "../signoff/helpers";
 import {
   fileId,
   historyOf,

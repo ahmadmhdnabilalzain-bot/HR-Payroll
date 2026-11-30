@@ -6,7 +6,7 @@ import { AdvPolicyPanel } from "./Policy";
 import { stateOf, waitingSeat } from "./model";
 import { useAdv } from "./useAdv";
 import { waitingFor } from "./work";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /**
  * Leave salary in advance: the viewer's own requests, or every request

@@ -1,8 +1,8 @@
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { seatOfSession } from "../payrun/flow/model";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { seatOfSession } from "../signoff/helpers";
+import { meOf, stampNow } from "../signoff/helpers";
 import type { Ctx } from "./explain-vat";
 import type { TaxAction } from "./state";
 import { useWords } from "./words";

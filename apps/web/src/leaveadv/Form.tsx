@@ -21,7 +21,7 @@ import {
 import { idOf } from "./state";
 import { useAdv } from "./useAdv";
 import { limitLines } from "./limits";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /**
  * Ask for a leave salary advance: the planned vacation (picked from

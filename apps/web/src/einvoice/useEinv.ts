@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { mayView, seatOfState } from "../payables/access";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { runChecks, type Checked } from "./checks";
 import { companyOf, docsOf } from "./docs";
 import type { EinvDraft, EinvStep } from "./model";

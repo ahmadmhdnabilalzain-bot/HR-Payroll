@@ -20,7 +20,7 @@ import type { InboxNote } from "../home/inbox/model";
 import { amountsHidden, maskMoney } from "../ui/mask";
 import type { Lang } from "../i18n/types";
 import { mayView, seatOfState } from "../payables/access";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { moneyOf, type MoneyView } from "./money";
 import { sayIn } from "./words";
 

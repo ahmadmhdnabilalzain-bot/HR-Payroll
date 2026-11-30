@@ -9,7 +9,7 @@ import { useToast } from "../ui/Toast";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { stateOf, type LeaveAdvance } from "./model";
 import { useAdv, type Adv } from "./useAdv";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 function rowsOf(o: Adv, x: LeaveAdvance): ChainRow[] {
   const { say, who, day } = o;

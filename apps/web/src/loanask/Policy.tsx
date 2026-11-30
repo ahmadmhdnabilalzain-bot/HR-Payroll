@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { CHAIN_IDS, isChainId } from "../payrun/flow/chain";
+import { CHAIN_IDS, isChainId } from "../signoff/chain";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Amt, AmountInput, tryAmt } from "./bits";
 import { whyNotPolicy, type LoanPolicy } from "./model";
 import { useLoan } from "./useLoan";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 const fmt = (n: number): string => n === 0 ? "0"
   : (n / 100).toFixed(2).replace(/\.00$/, "");

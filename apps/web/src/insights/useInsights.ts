@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { loadSocial, loadWebsite, type Loaded } from "./data";
 import { can, type Cap } from "./seats";
 import type { InsDraft, SocRow, WebRow } from "./model";

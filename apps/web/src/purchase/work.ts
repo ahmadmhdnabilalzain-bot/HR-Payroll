@@ -4,7 +4,7 @@ import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { world } from "../payables/world";
 import { mayBuy, mayMatch, mayView, seatOfState, signRole } from
   "./access";

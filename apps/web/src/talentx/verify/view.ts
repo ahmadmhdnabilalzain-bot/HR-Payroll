@@ -2,7 +2,7 @@ import { useDemo, type DemoState } from "../../demo/state";
 import type { DemoData } from "../../demo/data/types";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { meOf } from "../../payrun/flow/view";
+import { meOf } from "../../signoff/helpers";
 import { candViews, type CandView } from "../../recruiting/log";
 import { rightsFor } from "../../recruiting/access";
 import { verifyRights } from "./access";

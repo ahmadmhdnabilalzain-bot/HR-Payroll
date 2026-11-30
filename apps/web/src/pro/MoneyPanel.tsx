@@ -7,7 +7,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { mayView, mayWork, seatOfState } from "../payables/access";
 import { sayIn as sayPay, type WordKey as PayKey } from "../payables/words";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";

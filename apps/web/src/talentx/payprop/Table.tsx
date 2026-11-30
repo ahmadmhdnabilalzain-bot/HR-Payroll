@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { filsOfInput } from "../../pay/derive";
+import { filsOfInput } from "../../ui/AmountInput";
 import { Button } from "../../ui/Button";
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";

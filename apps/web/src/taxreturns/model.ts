@@ -4,7 +4,7 @@ import {
   vatPeriods,
   type VatPeriod,
 } from "@payroll/engine";
-import type { Signed } from "../payrun/flow/chain";
+import type { Signed } from "../signoff/chain";
 
 /**
  * VAT and corporate tax return preparation (finance-b, tax): plain data

@@ -1,7 +1,7 @@
 import { PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { accessOf } from "./access";
 import { useWords } from "./words";

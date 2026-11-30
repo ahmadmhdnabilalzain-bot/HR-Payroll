@@ -4,7 +4,7 @@ import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { dayMonth } from "../pay/derive";
+import { dayMonth } from "../lib/dayWho";
 import { mayPrepare, useRecon } from "./model";
 import s from "./recon.module.css";
 

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Explainable } from "../components/explain";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
 import { docLabel, dueExplain, lineExplain, ncWords } from "./explain-vat";
 import { vatLines, type VatLine } from "./lines";

@@ -2,7 +2,7 @@ import type { ReconPeriod, ReturnedLine }
   from "../demo/data/recon-types";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { dayMonth } from "../pay/derive";
+import { dayMonth } from "../lib/dayWho";
 import { Money } from "../ui/Money";
 import { RowChevron, useRowLink } from "../ui/RowLink";
 import { useMaskText } from "../ui/mask";

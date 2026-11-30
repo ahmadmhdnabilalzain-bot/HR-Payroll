@@ -6,7 +6,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate, formatMonth } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
@@ -15,7 +15,7 @@ import { runExplain } from "./explain";
 import { runAccrual } from "./ledger";
 import { GA_METHODS, type GaMethod } from "./model";
 import { useWords } from "./words";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /**
  * The client's setting for posting the gratuity accrual, and what this

@@ -2,7 +2,7 @@ import { fils } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { formatDate, formatMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import { useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import type { HireCostAction, HireCostOp } from "./state";

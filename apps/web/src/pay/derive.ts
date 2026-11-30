@@ -4,6 +4,8 @@ import type { DemoState, Role } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
 import { formatDate } from "../i18n/format";
 import type { Lang } from "../i18n/types";
+import { dayMonth, whoIs } from "../lib/dayWho";
+import { filsOfInput } from "../ui/AmountInput";
 import type { PayRequest, PayRequestKind } from "./pay-state";
 import type { PayView } from "./types";
 
@@ -57,23 +59,4 @@ export function settlementsToSend(v: PayView, s: DemoState): number {
       requestState(s, r) !== "withdrawn")).length;
 }
 
-/** "Khalid Al Nuaimi, General manager". */
-export function whoIs(d: DemoData, id: string): string {
-  const e = d.employee(id);
-  return `${e.name.en}, ${e.role.en}`;
-}
-
-/** An amount typed in AED, in fils; null when it is not one. */
-export function filsOfInput(text: string): Fils | null {
-  try {
-    return parseAmountInput(text);
-  } catch {
-    return null;
-  }
-}
-
-/** "27 October", with the year only outside 2026 (as the data does). */
-export function dayMonth(iso: string, lang: Lang): string {
-  const full = formatDate(iso, lang);
-  return iso.startsWith("2026-") ? full.replace(/\s*2026$/, "") : full;
-}
+export { dayMonth, filsOfInput, whoIs };

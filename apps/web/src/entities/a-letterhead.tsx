@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
-import { meOf, stampNow } from "../payrun/flow/view";
+import { meOf, stampNow } from "../signoff/helpers";
 import b from "../ui/button.module.css";
 import { draftOf, readDraft, type Draft } from "./a-profile";
 import { accessOf } from "./access";

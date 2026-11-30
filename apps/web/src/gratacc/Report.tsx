@@ -15,7 +15,7 @@ import { peopleOf } from "./ledger";
 import { liabilityOf, whyNotRange } from "./model";
 import { PostingPanel } from "./Posting";
 import { useWords } from "./words";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 const firstOf = (iso: string): string => `${iso.slice(0, 7)}-01`;
 

@@ -1,5 +1,5 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import type { Area, AreaRoute, NavCtx } from "../nav/types";
 import { waitingFor, type Waiting } from "./work";
 

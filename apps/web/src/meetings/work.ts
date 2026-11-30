@@ -4,7 +4,7 @@ import type { DemoState } from "../demo/state";
 import { sessionNote, sessionTask, shortDate }
   from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { attendees, meetsOn, type Meeting } from "./model";
 import { sayIn } from "./words";
 

@@ -5,7 +5,7 @@ import { hrefOf } from "../demo/route";
 import { DownloadPdf, type PdfDoc } from "../pdf";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 import type { RetKind } from "./model";
 import type { Tax } from "./useTax";
 import type { Say } from "./words";

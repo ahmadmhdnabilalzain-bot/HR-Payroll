@@ -17,7 +17,7 @@ import { limitExplain } from "./explain";
 import { isOpen, limitOf, whyNotRequest } from "./model";
 import { idOf } from "./state";
 import { useLoan } from "./useLoan";
-import s from "../otherpay/otherpay.module.css";
+import s from "../ui/payform.module.css";
 
 /**
  * Ask for a loan from the portal. The limit is worked out before the

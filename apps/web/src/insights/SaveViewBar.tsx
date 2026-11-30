@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { useDemo } from "../demo/state";
 import { hrefOf } from "../demo/route";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
 import type { Params } from "./params";

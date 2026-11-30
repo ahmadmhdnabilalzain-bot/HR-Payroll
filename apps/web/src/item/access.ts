@@ -1,5 +1,5 @@
 import { canSee, canSeePay, personFor } from "../demo/time-off";
-import { seatOfSession } from "../payrun/flow/model";
+import { seatOfSession } from "../signoff/helpers";
 import type { Ctx, ItemModel } from "./types";
 
 /** What an IT person may open: work they were given, notices and the

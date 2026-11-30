@@ -6,7 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadPdf } from "../pdf";
 import { amountsHidden, maskMoney, useMaskText } from "../ui/mask";
 import { MoreMenu } from "../ui/templates";
-import { whoIs } from "../pay/derive";
+import { whoIs } from "../lib/dayWho";
 import { csvRows, reconDoc, type DocInput } from "./doc";
 import { useRecon } from "./model";
 
