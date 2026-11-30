@@ -8774,6 +8774,517 @@
    "file": "apps/web/tests/unit/ui-conformance.baseline.json",
    "find": "\"reports/Reports.tsx:79\"",
    "replace": "\"reports/Reports.tsx:63\""
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": "\"desk-hiroi\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": ",\\s*\"desk-hiroi\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": "\"desk-ipleak\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": ",\\s*\"desk-ipleak\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": "\"desk-midday\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": ",\\s*\"desk-midday\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": "\"desk-policygap\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/intel.json",
+   "find": ",\\s*\"desk-policygap\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": "\"pay-benchmarks\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": ",\\s*\"pay-benchmarks\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": "\"pension-dews\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": ",\\s*\"pension-dews\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": "\"pension-gcc\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": ",\\s*\"pension-gcc\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": "\"airticket\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": ",\\s*\"airticket\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"engage\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"engage\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"hire-cost\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"hire-cost\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"job-postings\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"job-postings\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"labour-rules\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"labour-rules\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"learning\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"learning\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"mail-merge\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"mail-merge\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"part-time\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"part-time\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"review360\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"review360\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"talentx-assess\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"talentx-assess\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"talentx-payprop\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"talentx-payprop\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"talentx-succession\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"talentx-succession\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"talentx-switch\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"talentx-switch\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"talentx-verify\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"talentx-verify\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"ux-people-ideas\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"ux-people-ideas\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"ux-people-lifecycle\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"ux-people-lifecycle\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"intranet\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"intranet\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"peopleterms\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"peopleterms\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"suspension\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"suspension\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": "\"tempstaff\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/people.json",
+   "find": ",\\s*\"tempstaff\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\"assist\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": ",\\s*\"assist\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": "\"assist-ai\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/requests.json",
+   "find": ",\\s*\"assist-ai\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"calsync\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"calsync\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"compoff-bradford\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"compoff-bradford\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"dayrules\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"dayrules\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"partleave\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"partleave\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"staffing\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"staffing\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"wfh-agent\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"wfh-agent\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/pay.json",
+   "find": ",?\\s*\"intel\": \\[\"pension-gcc\"\\]",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": "\"attendance-pay\", ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/shards.d/time.json",
+   "find": ",\\s*\"attendance-pay\"(?=\\s*\\])",
+   "replace": "",
+   "regex": true,
+   "optional": true
   }
  ]
 }
