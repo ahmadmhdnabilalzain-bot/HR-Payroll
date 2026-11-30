@@ -1,5 +1,6 @@
 import { navigate } from "../../demo/route";
 import type { ViewProps } from "../../views";
+import { ControlsPanel } from "./ControlsPanel";
 import { Hooks, HookRecord, Keys } from "./Connections";
 import { Import, Location } from "./Data";
 import { Review } from "./Review";
@@ -31,7 +32,8 @@ export function SetupAccess(p: ViewProps) {
       return id === undefined ? <WhoList d={d} />
         : <PermissionRecord d={d} id={id} />;
     case "access/rules": return <ApprovalRules d={d} />;
-    case "access/separation": return <Separation d={d} />;
+    case "access/separation":
+      return <><Separation d={d} /><ControlsPanel d={d} /></>;
     case "access/sign-in": return <SignIn d={d} />;
     case "access/review": return <Review d={d} />;
     case "connections/keys": return <Keys d={d} />;
