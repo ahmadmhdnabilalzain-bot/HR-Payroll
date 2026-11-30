@@ -670,6 +670,11 @@ a.row:focus-visible {
   background: var(--color-surface);
 }
 
+.emptyState[data-compact] {
+  min-block-size: 0;
+  padding-block: var(--space-5);
+}
+
 .emptyKicker {
   color: var(--color-text-muted);
   font-size: var(--text-xs);

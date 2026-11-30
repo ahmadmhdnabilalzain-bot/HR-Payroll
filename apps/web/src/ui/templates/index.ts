@@ -25,6 +25,7 @@ export type { RecordStat, RecordTab } from "./RecordTabs";
 export { BarChart, compact, Waterfall } from "./Chart";
 export type { BarDatum, WaterfallStep } from "./Chart";
 export { PageFoot } from "./PageFoot";
+export { Empty } from "./Empty";
 export { Loading } from "./Loading";
 export { RowDecision } from "./RowDecision";
 export type { RowChoice } from "./RowDecision";
