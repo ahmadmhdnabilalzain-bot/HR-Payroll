@@ -2004,6 +2004,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Days from hours
 Due to work, no attendance logged, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fold the rail
@@ -2132,6 +2133,8 @@ Noora Al Shamsi
 Omar Farouk
 Operations
 Parental leave 5 days full pay 0 5 Full pay Law
+Part-day leave
+Part-day sign off
 Pay
 People
 Person
@@ -2154,6 +2157,446 @@ Study leave 10 days full pay 0 10 Full pay Law
 Type What the rule gives Used Left Next day pays Whose rule
 Unpaid leave Only with the employer's agreement; unpaid. 0 - Unpaid Law
 Vikram Rao
+Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/airticket/my
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Find a screen
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Leave advance
+Leave or letter?
+Loan request
+MubinFlow demo: fictional data
+My air ticket
+No air ticket entitlement is set for this person.
+Operations
+Paste a request
+Pay
+People
+Policy answers
+Raise a concern
+Reports
+Request something
+Resignation
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Synced calendar
+Your settlement document
+Your ticket allowance, what you have claimed and what is left. The allowance comes from your contract or company policy.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/airticket/register
+, General manager
+0.00
+11,250.00
+12,750.00
+14
+16 December 2026
+16 November 2026
+17 March 2027
+18 February 2027
+19 July 2027
+2
+2 May 2027
+2,500.00
+20 March 2027
+23,000.00
+26,500.00
+27 January 2027
+28 January 2027
+28 June 2027
+29,250.00
+3,000.00
+31
+37,750.00
+39,750.00
+4
+41,500.00
+5 December 2026
+5 October 2027
+6 December 2026
+6 January 2027
+7
+7,250.00
+7,750.00
+8 October 2027
+8,000.00
+8,750.00
+9 March 2027
+AED
+AED 0.00
+AED 11,250.00
+AED 12,750.00
+AED 2,500.00
+AED 23,000.00
+AED 26,500.00
+AED 29,250.00
+AED 3,000.00
+AED 37,750.00
+AED 39,750.00
+AED 41,500.00
+AED 7,250.00
+AED 7,750.00
+AED 8,000.00
+AED 8,750.00
+Air ticket register
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Available
+Ayesha Siddiqui
+Company grades
+Cost centres
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Everyone
+Fold the rail
+Grace Wanjiru
+Group staff
+Hide amounts
+Home
+Home country
+How this is worked out: Air ticket allowance available
+Inbox
+Jose Reyes
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Lina Khoury
+Maria Santos
+MubinFlow demo: fictional data
+Next due
+Nimal Perera
+Omar Farouk
+Operations
+Org chart
+Overview
+Pay
+People
+Positions
+Priya Nair
+Rafiq Hossain
+Reports
+Sara Haddad
+Search people and actions
+Setup
+Shared structure drafts
+Signed in as
+Skip to the page
+The allowance, claims and balance of each person you may see.
+Vikram Rao
+Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/airticket/claims
+, General manager
+14
+2
+31
+4
+7
+Air ticket claims
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Check a letter
+Claims against the allowance. Each goes to the manager, then HR, then finance, then it is booked.
+E-signatures
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+For me
+HR help desk
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Letters
+MubinFlow demo: fictional data
+Nothing waits for you.
+Operations
+Paper letters
+Pay
+People
+Profile changes
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Staff requests
+Travel and tickets
+Verifiable letters
+Waiting on HR
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/airticket/setup
+, General manager
+14
+2
+31
+4
+7
+A person gets the band with the highest grade at or below theirs. UAE nationals are covered only by their own entitlement.
+Accrual starts on
+Add a band
+Air ticket entitlements
+Aisha Al Marri
+All pages
+Allow cash in lieu (client policy)
+Allowance per cycle (AED)
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Attendance in pay
+Ayesha Siddiqui
+Band 1
+Business
+Calendar sync
+Children
+Class
+Company default by grade
+Deductions
+Economy
+Emily Carter
+Employee
+End of service
+Every (months)
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Expense policy
+Fatima Al Ketbi
+Fold the rail
+From grade
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+Inbox
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Lapse after (months, client policy, blank: never)
+Lapsing and cash in lieu are the client's own policy, not a legal rule. They apply only when set here.
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+No version saved yet.
+Noora Al Shamsi
+Omar Farouk
+On. When switched off no page shows a figure.
+One person's own terms
+Operations
+Part-day leave settings
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Person
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Remove band 1
+Reports
+Route or destination
+Rule change preview
+Saeed Al Mazrouei
+Salary file settings
+Sara Haddad
+Save a new version
+Save this person's terms
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Spouse
+Switch the air ticket allowance on
+Switch the allowance on, set the company default for each grade and give one person their own terms. A saved version is never edited: a change is a new version.
+Use this where a contract differs from the default.
+Vikram Rao
+Who is covered
 Youssef Adel
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -2236,17 +2679,16 @@ IT and equipment
 Inbox
 KN
 Khalid Al Nuaimi
-Leave or letter?
 Leaving the company
 Letters
 Letters and requests. Your details are already filled in; you choose what it is for. Each one goes to the people who sign it, in order.
 More
 MubinFlow demo: fictional data
+My air ticket
 New equipment
 No-objection letter
 Operations
 Other IT request
-Paste a request
 Pay
 People
 Policy answers
@@ -2267,6 +2709,7 @@ Signed in as
 Skip to the page
 Software or licence
 Something you hold is broken or too old.
+Synced calendar
 That you work here, with your job and joining date.
 The company has no objection, for the purpose you pick.
 Visa or embassy letter
@@ -2587,15 +3030,18 @@ Visa or embassy letter
 4
 7
 A short day: early leaving, hours below the standard
+Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Calendar sync
 Deduct the minutes short
 Deductions
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Extra hours: time above the standard day
 Flag only
 Fold the rail
@@ -2611,6 +3057,7 @@ MubinFlow demo: fictional data
 No day below or above the standard in the counted days.
 No version saved yet: both are flags only.
 Operations
+Part-day leave settings
 Pay
 Pay as overtime
 Pay calendar
@@ -2834,6 +3281,235 @@ These leavers have a settlement and no payment on record. Record what was paid a
 [title] Search people and actions
 العربية
 ⌘K
+## #/calsync
+, General manager
+14
+2
+31
+4
+7
+A labelled stand-in kept in this demo. No outside calendar is called.
+Air ticket entitlements
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Attendance in pay
+Ayesha Siddiqui
+Both ways
+Busy time in the calendar shows here as busy blocks. Nothing is written.
+Calendar sync
+Calendar sync is on
+Calendars
+Connect for
+Connect the Demo calendar
+Deductions
+Demo calendar
+Direction
+Emily Carter
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Everyone in the company
+Expense accounts
+Expense policy
+Fatima Al Ketbi
+Fold the rail
+Google Calendar
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+In only
+Inbox
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave goes out as Out of office and busy time comes in.
+Leave goes to the calendar as Out of office. Nothing is read back.
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+My calendar
+Nimal Perera
+No Out of office entry to change yet: sync first.
+No sync has run yet.
+No version saved yet: calendar sync is off.
+Noora Al Shamsi
+Not connected for anyone yet.
+Not connected: needs the client's own app registration
+Omar Farouk
+Operations
+Out only
+Outlook calendar
+Part-day leave settings
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Reports
+Rule change preview
+Saeed Al Mazrouei
+Salary file settings
+Sara Haddad
+Save settings
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Switch calendar sync on and connect the Demo calendar first.
+Sync
+Sync log
+Sync now
+To see the rules work, change an Out of office entry there. Leave wins over an edit; a removal is flagged, not applied.
+Try a change in the Demo calendar
+Vikram Rao
+What is shared. Only Out of office busy time: the days, and nothing else. The leave type and the reason are never sent, and the title and details of an event in the other calendar are never read.
+While it is off nothing is written and nothing is read.
+Write booked leave to a calendar as busy time and bring busy time back. Only the Demo calendar works in this demo.
+Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Why this line
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/calsync/mine
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Busy time coming in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Find a screen
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Leave advance
+Leave going out
+Leave or letter?
+Loan request
+MubinFlow demo: fictional data
+My air ticket
+My calendar
+No booked leave in the calendar yet.
+No busy time has come in yet.
+Operations
+Paste a request
+Pay
+People
+Policy answers
+Raise a concern
+Reports
+Request something
+Resignation
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Synced calendar
+The leave type and the reason are never shared.
+Your booked leave as it goes out, and the busy time that came in. Only Out of office and busy are shared.
+Your calendar is not connected, or sync has not run yet.
+Your settlement document
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/time-off/clock-log
 , General manager
 14
@@ -2847,6 +3523,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Days from hours
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fold the rail
 Hide amounts
@@ -2873,6 +3550,336 @@ Today
 Today's clock events. Photos are records a person reviews; they prove nothing about who someone is.
 Warnings
 Work from home
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/dayrules
+, General manager
+0h
+14
+1h
+2
+31
+4
+540 min against a standard of 480 min: Full day.
+7
+8h
+9h
+9h 15m
+A multiplier of 1.25 pays a quarter more for that minute. The night extra is added to it.
+A shortfall or an overrun up to this is ignored.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance devices
+Break taken off: 60 min (rule: fixed).
+Break the clock recorded (minutes)
+Class
+Clocked from 480 to 1080.
+Clocked in
+Clocked out
+Counted as on time against the scheduled shift.
+Day and overtime policy
+Day rules
+Days of pay for each unjustified absent day
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed break applies from a span of (minutes)
+Fold the rail
+From
+Full day
+Grace for arriving late (minutes)
+Grace for leaving early (minutes)
+Half days and absences
+Half-day length (minutes)
+Half-day minimum (minutes)
+Hide amounts
+Holiday
+Holiday calendar
+Holidays
+Home
+Hours
+How this day is worked out
+In days, for example 1 or 0.5. Shown on the Days from hours page only; it changes no pay run.
+Inbox
+KN
+Khalid Al Nuaimi
+Kind of day
+Leave
+MubinFlow demo: fictional data
+Night
+Night ends
+Night extra (added, in percent)
+Night starts
+No version saved yet: the starting values are shown.
+Nothing
+Only the minutes a person clocked as a break.
+Open Days from hours
+Operations
+Overtime
+Overtime 60 min at 12500 basis points.
+Overtime multiplier (working and rest days)
+Overtime multiplier on a public holiday
+Overtime outside the window
+Overtime window 1020 to 1140: 60 min inside it.
+Overtime windows
+Pay
+People
+Premium-weighted
+Premium-weighted total: 5550000 basis-point minutes.
+Premiums
+Public holiday
+Public holiday Overtime counts
+Regular
+Reports
+Rest day
+Rest day Overtime counts
+Result
+Rules
+Save as a new version
+Search people and actions
+Setup
+Shift ends (for grace)
+Shift starts (for grace)
+Signed in as
+Skip to the page
+Staffing minimums
+Standard day (minutes)
+The break above comes off a span that reaches the length below.
+The break the clock recorded
+The clock window in which overtime counts for each kind of day. Overtime outside it is listed but paid as plain minutes.
+The day
+The unpaid break, once the span is long enough
+The whole clocked span counts.
+These are the client's rules, set here. They are not a statement of any law.
+To
+Tolerance (minutes)
+Tolerance and grace
+Try a day
+Type a day's clock times and see how the policy treats it. Nothing is saved.
+Under the minimum is an absence; up to the length is a half day; above it and under the standard day is below the standard.
+Unpaid break (minutes)
+Using the values in the form above, saved or not.
+What is taken off for breaks
+Worked
+Worked 540 min.
+Working day
+Working day Overtime counts
+Your company's own rules for the standard day, half days, an absent day, overtime, premiums, tolerance and grace.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/dayrules/days
+, General manager
+0 day(s)
+0.00
+0h
+14
+19 day(s)
+1h
+2
+2026-10
+2026-10-01 8h of 8h Full day How this day is worked out
+2026-10-02 8h of 8h Full day How this day is worked out
+2026-10-05 8h of 8h Full day How this day is worked out
+2026-10-06 8h of 8h Full day How this day is worked out
+2026-10-07 8h of 8h Full day How this day is worked out
+2026-10-08 8h of 8h Full day How this day is worked out
+2026-10-09 8h of 8h Full day How this day is worked out
+2026-10-12 8h of 8h Full day How this day is worked out
+2026-10-13 8h of 8h Full day How this day is worked out
+2026-10-14 8h of 8h Full day How this day is worked out
+2026-10-15 8h of 8h Full day How this day is worked out
+2026-10-16 8h of 8h Full day How this day is worked out
+2026-10-19 8h of 8h Full day How this day is worked out
+2026-10-20 8h of 8h Full day How this day is worked out
+2026-10-21 8h of 8h Full day How this day is worked out
+2026-10-22 8h of 8h Full day How this day is worked out
+2026-10-23 8h of 8h Full day How this day is worked out
+2026-10-26 8h of 8h Full day How this day is worked out
+2026-10-27 8h of 8h Full day How this day is worked out
+31
+4
+540 min against a standard of 480 min: Full day.
+7
+8h
+9h
+9h 15m
+A reading of the policy, not a deduction: no pay run is changed by this page.
+AED
+AED 0.00
+Absence
+Absences
+Absences with no leave, no record and no justification from HR.
+Absent days not justified
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Attendance corrections
+Attendance log
+Ayesha Siddiqui
+Below the standard
+Break taken off: 60 min (rule: fixed).
+Break the clock recorded (minutes)
+Class
+Clocked from 480 to 1080.
+Clocked in
+Clocked out
+Date Worked Class How
+Days from hours
+Days of pay
+Each working day of a month, classed from the hours worked under the client's day policy. Read only: nothing here is booked or changes a pay run.
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fatima Al Ketbi
+Fold the rail
+Full day
+Grace Wanjiru
+Half day
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Holiday
+Home
+How this day is worked out
+Inbox
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Kind of day
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Month
+Month at a glance
+Moza Al Kaabi
+MubinFlow demo: fictional data
+My time card
+Night
+Nimal Perera
+Noora Al Shamsi
+Omar Farouk
+On leave
+Operations
+Overtime
+Overtime 60 min at 12500 basis points.
+Overtime outside the window
+Overtime window 1020 to 1140: 60 min inside it.
+Pay
+Pay effect of these days
+People
+Person
+Phone attendance
+Premium-weighted
+Premium-weighted total: 5550000 basis-point minutes.
+Priya Nair
+Public holiday
+Punches
+Rafiq Hossain
+Rashid Al Falasi
+Register
+Regular
+Reports
+Rest day
+Result
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Setup
+Shamma Al Zaabi
+Shift ends (for grace)
+Shift starts (for grace)
+Signed in as
+Skip to the page
+These are the client's rules, set here. They are not a statement of any law.
+Today
+Try a day
+Type a day's clock times and see how the policy treats it. Nothing is saved.
+Vikram Rao
+Warnings
+Work from home
+Worked
+Worked 540 min.
+Working day
+Youssef Adel
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -3382,6 +4389,7 @@ Leave advance
 Leave or letter?
 Loan request
 MubinFlow demo: fictional data
+My air ticket
 Operations
 Paste a request
 Pay
@@ -3398,6 +4406,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Synced calendar
 What do you want to do?
 Where do I go?
 Where is my payslip
@@ -3452,6 +4461,7 @@ Your settlement document
 31
 4
 7
+Air ticket claims
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -3582,6 +4592,8 @@ Leave waiting for a decision
 Match returned transfers 2 November 2026 Before they go Jose Reyes Same role and department, in all through the span, 3 open tasks. ProposedDecline
 MubinFlow demo: fictional data
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 Rafiq Hossain
@@ -3686,6 +4698,8 @@ Leave grants
 Leave liability
 MubinFlow demo: fictional data
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 Pick the days you want off. The page shows how much of your team is in on each one, and anything in the company's calendar.
@@ -4127,6 +5141,7 @@ Leave advance
 Leave or letter?
 Loan request
 MubinFlow demo: fictional data
+My air ticket
 Operations
 Paste a request
 Pay
@@ -4142,6 +5157,7 @@ Setup
 Sick leave tomorrow, I have a fever
 Signed in as
 Skip to the page
+Synced calendar
 Type or paste what you want, such as a message you were about to send. The page shows what it understood. Nothing is sent until you press Send.
 Unpaid leave 15 Dec - 17 Dec
 Write a leave request
@@ -4410,6 +5426,7 @@ Leave advance
 Leave or letter?
 Loan request
 MubinFlow demo: fictional data
+My air ticket
 Operations
 Paste a request
 Pay
@@ -4424,6 +5441,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Synced calendar
 The questions are the company's. The answers are read from its own leave rules and letter catalogue; nothing here is advice on any law.
 Which leave fits?
 Which letter do I ask for?
@@ -5255,6 +6273,7 @@ Leave advance
 Leave or letter?
 Loan request
 MubinFlow demo: fictional data
+My air ticket
 No settlement document has been issued for you.
 Operations
 Paste a request
@@ -5269,6 +6288,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Synced calendar
 Your settlement document
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -5282,6 +6302,268 @@ Your settlement document
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
 [aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/exppolicy/setup
+, General manager
+14
+2
+31
+4
+7
+Add a limit
+Air ticket entitlements
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance in pay
+Block stops the claim until the person is asked again; flag lets it go on and shows it to HR. A missing receipt and a possible duplicate follow the category's rule, and a duplicate is always a flag.
+Calendar sync
+Check claims against this policy
+Deductions
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Expense policy
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Limits
+Limits for each category and grade, and the amount above which a receipt is needed. A saved policy is a new version; older versions stay on the list.
+MubinFlow demo: fictional data
+No version saved yet. No limits are set.
+On, with no limits set until you add some. While off, nothing is checked.
+Operations
+Part-day leave settings
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Reports
+Rule change preview
+Salary file settings
+Save as a new version
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Versions
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/exppolicy/breaches
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense claims checked against the policy in force. Each breach is signed off as an exception with a reason, or returned to the person.
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No claim breaks the policy.
+Operations
+Pay
+People
+Policy breaches
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Step-up approval
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/exppolicy/reports
+, General manager
+0
+1,180.00
+14
+2
+2026-10
+2026-10, as of 2026-10-27
+31
+4
+7
+AED
+AED 1,180.00
+All months
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+By category
+By cost centre
+By person
+Chart of accounts
+Claimed
+Copy link
+Cost and budget
+Data room
+Download
+Download PDF
+Each claim is counted once in the month of its date, VAT included. A cost centre is the person's department. Figures with a dotted line open how they are worked out.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
+Expenses by person, category and cost centre
+Fictional demo data. Rules as we read them.
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Amount
+How this is worked out: Total
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Month
+MubinFlow demo: fictional data
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Person Claims Amount Breaches
+Posting matrix
+Print
+Rashid Al Falasi 1
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Total 1
+Trial balance
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Expenses by person, category and cost centre
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -5908,6 +7190,7 @@ Data room
 Download CSV
 Download Excel
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
 Export log
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -6468,12 +7751,14 @@ What-if
 A claim, correction, loan, fine, bonus or reimbursement made on or before this day of the month goes into this month's payroll while it is not closed. After it, or with none set, once the pay is worked out, it goes into next month's. The planned dates on the Pay calendar are separate.
 A person with no usable payment account
 A worked-out pay figure is never typed over. To pay an amount the company covers, add a payment for next month with a category and a reason.
+Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance and absence numbers
 Attendance in pay
 Break
+Calendar sync
 Change these on the Absences page
 Count an unjustified absence as unpaid
 Cut-off day for entries that affect pay
@@ -6482,6 +7767,7 @@ Deductions
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fewest hours that count as a half day
 Fold the rail
 Half day length
@@ -6497,6 +7783,7 @@ No version saved yet. The defaults apply: hold, no cut-off day, and no pay effec
 None: after the pay is worked out
 Off by default. An unjustified absence is a red flag for HR and costs no pay until this company's policy says so. Extra hours, a half day and hours below the standard are flags only: no pay figure reads them. A person with no payment account is always held out of the salary file.
 Operations
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -6780,7 +8067,6 @@ Youssef Adel
 ⌘K
 ## #/intel/step-up
 , General manager
-/
 0
 14
 2
@@ -6809,7 +8095,6 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Fatima Al Ketbi
 Fill a sample account
 Fold the rail
-Governance
 Grace Wanjiru
 Hamdan Al Dhaheri
 Hessa Al Mheiri
@@ -6841,6 +8126,7 @@ Open
 Operations
 Pay
 People
+Policy breaches
 Priya Nair
 Rafiq Hossain
 Raise the request
@@ -6873,8 +8159,8 @@ Youssef Adel
 [aria-label] All pages in Setup
 [aria-label] Display and language
 [aria-label] Hide amounts
+[aria-label] In this group
 [aria-label] Loading
-[aria-label] Location
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] New step-up request
@@ -9708,6 +10994,7 @@ Accepted on
 Accrual method (required)
 Accrue from joining
 Actuarial figure supplied
+Air ticket entitlements
 All pages
 Allow earmark proposals on the liability ticker
 Applies
@@ -9715,6 +11002,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance in pay
 Banks are excluded under Ministerial Resolution 340 of 2026, Art 4(10) (read in the English and the Arabic text). Whether an insurer is covered was not found, so an insurer starts at "not confirmed" and is treated as in scope until a person records the evidence.
+Calendar sync
 Changes
 Commission hold-back
 Current: none chosen.
@@ -9728,6 +11016,7 @@ End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Evidence (who confirmed it, and where)
 Expense accounts
+Expense policy
 Fold the rail
 Hide amounts
 Home
@@ -9744,6 +11033,7 @@ Not confirmed
 Off by default. A proposal moves no money and needs sign-off and a bank connector; an escrow run by this product would need a licence, so it is not offered.
 Operations
 Other settings
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -10569,6 +11859,7 @@ End-of-service liability, as at the demo day
 Enter a document
 Entered by finance or HR as records. The product computes no grant or vesting figure. The end-of-service liability below is the payroll engine's own.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
 File name
 Finance officer, 14 Aug 2026, lease-head-office.pdf
 Finance officer, 2 Sep 2026, msa-payments-platform.pdf
@@ -11186,6 +12477,7 @@ of the wage
 4
 7
 A draft, not a decision: the live organisation is unchanged.
+Air ticket register
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -12289,6 +13581,7 @@ Most months to recover it over
 Most to ask for, AED (0 for no limit)
 Most to ask for, percent of one month's basic
 MubinFlow demo: fictional data
+My air ticket
 No leave salary advance has been asked for yet.
 Operations
 Paste a request
@@ -12305,6 +13598,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Synced calendar
 Who signs it off
 Your settlement document
 [aria-label] 14 waiting
@@ -12367,6 +13661,7 @@ Each row is a line of the posting matrix and where it stands now.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense claim signed off
 Expense claims repaid with the salary file
+Expense reports
 Fictional demo data. Rules as we read them.
 Fold the rail
 Gratuity liability
@@ -12530,6 +13825,7 @@ Data room
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
 Fictional demo data. Rules as we read them.
 Fold the rail
 Gratuity liability
@@ -12621,6 +13917,7 @@ Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Everything posted, to the demo's today
+Expense reports
 Fictional demo data. Rules as we read them.
 Fold the rail
 Gratuity liability
@@ -12735,6 +14032,7 @@ Event Posts Series Rule Where it stands
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense claim signed off
 Expense claims repaid with the salary file
+Expense reports
 Fictional demo data. Rules as we read them.
 Fold the rail
 Gratuity liability
@@ -12834,6 +14132,7 @@ Cost and budget
 Data room
 December 2026
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
 Fictional demo data. Rules as we read them.
 Fold the rail
 Gratuity liability
@@ -12919,10 +14218,12 @@ What was decided
 7
 A category with no entry
 A claim whose category has no entry posts to the account below with VAT Not decided, and says so on the journal. It is never blocked and never put on a guessed account.
+Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Calendar sync
 Categories claims use that have no entry
 Category Account VAT code Receipt Route Source State Change
 Change
@@ -12937,6 +14238,7 @@ End of service
 Every category in use has an entry.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fictional demo data. Rules as we read them.
 Flights 6610 Business travel, flights Not decided Required Claim Design choice, confirm with the accountant
 Fold the rail
@@ -12959,6 +14261,7 @@ Office supplies 6670 Office supplies Not decided Required Claim Design choice, c
 Operations
 Other approved expense 6690 Other claims, for review Not decided Required Claim Design choice, confirm with the accountant
 Parking
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -13084,6 +14387,7 @@ Loan requests
 Loans and advances
 Most months to repay
 MubinFlow demo: fictional data
+My air ticket
 No loan has been asked for from the portal yet.
 Operations
 Paste a request
@@ -13101,6 +14405,7 @@ Setup
 Share of the accrued gratuity, percent (0 is off)
 Signed in as
 Skip to the page
+Synced calendar
 This company's loan limits
 Who signs it off
 Your settlement document
@@ -13173,16 +14478,15 @@ How we dress, behave and speak up. Version 2.1, reviewed 10 April.
 Inbox
 KN
 Khalid Al Nuaimi
-Leave or letter?
 Leave policy
 More
 MubinFlow demo: fictional data
+My air ticket
 Not acknowledged
 Notice period policy
 Opening a job, choosing a person, making an offer. Version 1.3, reviewed 15 August.
 Operations
 Overtime policy
-Paste a request
 Pay
 People
 Policy answers
@@ -13194,6 +14498,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Synced calendar
 The probation period, the review and how it ends. Version 2.2, reviewed 29 June.
 Type a question. The answer quotes our written policy and says which section it came from.
 What can be claimed, with what proof, and by when. Version 1.4, reviewed 17 September.
@@ -13341,6 +14646,7 @@ AED 41,150.00
 AM
 AS
 Active
+Air ticket register
 Aisha Al Marri
 All 31
 All pages
@@ -13750,6 +15056,8 @@ Not paid: the days come off that month's pay.
 October 2026
 Omar Farouk
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 Person
@@ -18696,6 +20004,7 @@ Shamma Al Zaabi
 Shifts and branches
 Signed in as
 Skip to the page
+Staffing
 Swap and cover requests
 Vikram Rao
 Waiting
@@ -18933,6 +20242,284 @@ What-if
 [aria-label] Notifications, 14 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/partleave/mine
+, General manager
+14
+2
+31
+4
+4h off this day (0.5 of a standard day of 8h)
+7
+About 29.5 days of annual leave would be left.
+All pages
+Annual leave
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for part of a day
+Ask for the first half, the second half, or some hours of one day. Your manager signs it off, then HR books it.
+Ask, search or run a command
+Balances
+Check dates
+Comp-off days
+Cover while away
+Day
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+First half of the day
+Fold the rail
+From and to times
+Hide amounts
+Home
+How this is worked out: Effect on annual leave
+How this is worked out: Part of a day, as days
+Inbox
+KN
+Khalid Al Nuaimi
+Leave encashment
+Leave entitlements
+Leave grants
+Leave liability
+Leave type
+MubinFlow demo: fictional data
+No part-day request yet.
+Operations
+Part-day leave
+Part-day leave plus the hours worked cannot be more than the standard day.
+Part-day leave settings
+Part-day leave to sign off
+Part-day requests
+Part-day sign off
+Pay
+People
+Reason (optional)
+Reports
+Requests
+Return from leave
+Search people and actions
+Second half of the day
+Send for sign off
+Setup
+Signed in as
+Skip to the page
+Unpaid leave
+Which part of the day
+Would take 0.5 days of annual leave. Your balance is not changed until HR books it.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Part-day leave
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/partleave/signoff
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Balances
+Check dates
+Comp-off days
+Cover while away
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Leave encashment
+Leave entitlements
+Leave grants
+Leave liability
+MubinFlow demo: fictional data
+Nothing waits for your sign off.
+Operations
+Part-day leave
+Part-day leave settings
+Part-day leave to sign off
+Part-day sign off
+Pay
+People
+Reports
+Requests
+Requests from your team. Signing off sends it to HR to book; it does not change the balance.
+Return from leave
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Part-day leave
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/partleave/setup
+, General manager
+120 minutes
+14
+2
+30 minutes
+31
+4
+60 minutes
+7
+90 minutes
+Air ticket entitlements
+All pages
+Allow from and to times
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance in pay
+Calendar sync
+Deductions
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Expense policy
+Fold the rail
+Hide amounts
+Home
+If off, people can ask only for the first or the second half of a day.
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No version saved yet. The company defaults apply.
+Operations
+Part-day leave
+Part-day leave settings
+Part-day leave to sign off
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Reports
+Rule change preview
+Salary file settings
+Save these settings
+Search people and actions
+Setup
+Shortest request
+Signed in as
+Skip to the page
+Switch part-day leave on
+Switch part-day leave on, and set the shortest request and whether times are allowed. Each save is a new version.
+While off, nobody can ask and no other screen changes.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Part-day leave
 [aria-label] Sections
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -20166,6 +21753,7 @@ What is in it
 , General manager
 23
 8
+Air ticket entitlements
 Aisha Al Marri
 And 17 more
 And 2 more
@@ -20176,12 +21764,14 @@ Attendance in pay
 Ayesha Siddiqui
 Back to Home
 Branches, monthly
+Calendar sync
 Changes
 Deductions
 Emily Carter
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Grace Wanjiru
@@ -20199,6 +21789,7 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 No changes yet.
 Open
+Part-day leave settings
 Pay calendar
 Pay elements
 Pay exclusions
@@ -20238,12 +21829,14 @@ Who is paid together. Both groups are paid in the same monthly run; the payday i
 ⌘K
 ## #/pay-run/elements
 , General manager
+Air ticket entitlements
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
 Back pay on basic salary
 Back to Home
 Basic salary
+Calendar sync
 Changes
 Computed by the payroll from agreed hours
 Contract
@@ -20256,6 +21849,7 @@ End of service
 Entered; limited by the deduction limits
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fictional demo data. Rules as we read them.
 Fixed pay
 Hide amounts
@@ -20271,6 +21865,7 @@ Not in the file
 Other
 Overtime
 Owed minus paid, from two runs
+Part-day leave settings
 Pay calendar
 Pay elements
 Pay exclusions
@@ -20897,6 +22492,7 @@ Debits and credits balance, exactly
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
 Fictional demo data. Rules as we read them.
 Fold the rail
 Gratuity liability
@@ -22845,6 +24441,7 @@ Transfers
 55
 7
 84
+Air ticket claims
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -23076,6 +24673,8 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 Person
@@ -23209,6 +24808,8 @@ Operations
 Operations manager 22.5 AED 966.67 AED 21,750.00
 Operations officer 22.5 AED 333.33 AED 7,500.00
 Owed in unused leave
+Part-day leave
+Part-day sign off
 Pay
 Payments officer 17.5 AED 275.00 AED 4,812.50
 Payments officer 22.5 AED 266.67 AED 6,000.00
@@ -23313,6 +24914,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Days from hours
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -23412,6 +25014,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Days from hours
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -23510,6 +25113,7 @@ Ask, search or run a command
 Attendance corrections
 Attendance log
 Copy link
+Days from hours
 Download
 Download PDF
 Emily Carter Systems engineer 4 4 Within the limit
@@ -23700,6 +25304,7 @@ Shamma Al Zaabi
 Shifts and branches
 Signed in as
 Skip to the page
+Staffing
 T
 Try a leave
 Vikram Rao
@@ -23835,6 +25440,7 @@ Visas
 31
 4
 7
+Air ticket claims
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -25084,6 +26690,7 @@ Transfers
 7
 8 days
 8B
+Air ticket claims
 Air ticket for annual leave
 All
 All pages
@@ -25209,6 +26816,7 @@ What people have asked HR for. Open one to act on it.
 6A
 7
 7C
+Air ticket claims
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -26001,6 +27609,7 @@ Warnings
 4 of 20
 5 days
 7
+Air ticket claims
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -26106,6 +27715,7 @@ Waiting on HR
 31
 4
 7
+Air ticket claims
 All
 All pages
 Annual home-leave ticket
@@ -26209,6 +27819,7 @@ Waiting on HR
 7
 7 days
 Access
+Air ticket claims
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -27710,6 +29321,7 @@ Workforce planning
 31
 4
 7
+Air ticket register
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As of 27 Oct 2026. 31 on the October payroll, 30 active on 27 October (1 left on 15 October).
@@ -27847,6 +29459,7 @@ AED 67,000.00
 AED 8,000.00
 AML analyst
 Accountant
+Air ticket register
 Aisha Al Marri
 All
 All pages
@@ -28004,6 +29617,7 @@ to
 5
 7
 9
+Air ticket register
 Al Ain branch
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -28124,6 +29738,7 @@ AED 75,400.00
 AED 78,366.41
 AED 92,250.00
 AED 938,680.94
+Air ticket register
 All pages
 All together
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -28757,6 +30372,7 @@ Transfers
 8C
 9B
 AM
+Air ticket register
 All departments
 All grades
 All pages
@@ -29081,6 +30697,7 @@ AED 9,250.00
 AED 9,500.00
 AML analyst · Compliance
 Accountant · Finance
+Air ticket register
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Archive clerk · Operations
@@ -29548,6 +31165,7 @@ to
 4
 4 of 4
 7
+Air ticket claims
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
@@ -29653,6 +31271,7 @@ Withdrawn
 31
 4
 7
+Air ticket claims
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
@@ -31022,6 +32641,7 @@ Error-remedy record
 Every account with its debits and credits, which balance.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive dashboard
+Expense reports
 Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
@@ -31103,6 +32723,7 @@ What end-of-service gratuity comes to on a date, or how it moved over a range.
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
+What people claimed, by person, category and cost centre.
 What share of staff are Emirati nationals, and what would one hire or leaver change?
 What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
@@ -31194,6 +32815,7 @@ Workforce ESG report
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
+[title] What people claimed, by person, category and cost centre.
 [title] What share of staff are Emirati nationals, and what would one hire or leaver change?
 [title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
@@ -31738,6 +33360,7 @@ Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office
+Expense reports
 Fictional demo data. Rules as we read them.
 Finance
 Fold the rail
@@ -32826,6 +34449,7 @@ Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office
 Executive office AED 1,342,800.00 AED 1,119,000.00 AED 1,119,000.00 On budget AED 1,342,800.00 (estimate) On budget
+Expense reports
 Fictional demo data. Rules as we read them.
 Finance
 Finance AED 904,800.00 AED 754,000.00 AED 754,000.00 On budget AED 904,800.00 (estimate) On budget
@@ -32927,6 +34551,7 @@ Dec 2026 Estimate AED 951,900.00 AED 940,900.00 AED 11,000.00 under Accepted off
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense reports
 Feb 2026 Actual, paid AED 951,900.00 AED 951,192.86 AED 707.14 under –
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -33042,6 +34667,7 @@ Error-remedy record
 Every account with its debits and credits, which balance.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive dashboard
+Expense reports
 Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
@@ -33122,6 +34748,7 @@ What end-of-service gratuity comes to on a date, or how it moved over a range.
 What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
+What people claimed, by person, category and cost centre.
 What share of staff are Emirati nationals, and what would one hire or leaver change?
 What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
@@ -33213,6 +34840,7 @@ Workforce ESG report
 [title] What evidence can we hand an inspector for a month?
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
+[title] What people claimed, by person, category and cost centre.
 [title] What share of staff are Emirati nationals, and what would one hire or leaver change?
 [title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
@@ -34668,6 +36296,7 @@ Leave advance
 Leave or letter?
 Loan request
 MubinFlow demo: fictional data
+My air ticket
 No resignations to show. Anyone on the staff list can send one.
 Nothing here yet
 Operations
@@ -34686,6 +36315,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Synced calendar
 You can withdraw it until someone has decided on it.
 Your last working day follows your notice period: 90 days, ending 25 January 2027.
 Your settlement document
@@ -34760,6 +36390,8 @@ MubinFlow demo: fictional data
 No one is on long leave or back from it.
 No version saved yet.
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 People on leave of 14 calendar days or more, when they are expected back, and HR's record of the return.
@@ -36912,10 +38544,12 @@ Time and attendance
 50% to 60%
 7
 AED
+Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Calendar sync
 Change to the run's net pay
 Copy link
 Dear Vikram,
@@ -36926,6 +38560,7 @@ Download PDF
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fatima Al Ketbi (HR) decides first, then Khalid Al Nuaimi (General manager).
 Fatima Al Ketbi, HR manager
 Fatima Al Ketbi, Zarqan Demo Bank
@@ -36953,6 +38588,7 @@ Overtime at night would be paid at 60% above your hourly basic pay instead of 50
 Overtime uplift, day
 Overtime uplift, night
 Overtime uplift: day 25% to 30%, night 50% to 60%. Hypothetical, for demonstration. Not a change in the law. Next run: November 2026. 31 payslips re-run; 2 people change, 29 stay the same. The run's net pay moves by +AED 47.76.
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -37111,6 +38747,7 @@ Change log
 Day 1 of the next month
 Day 2 of the next month
 Day after notice
+Day rules
 Days of unpaid leave do not count as service.
 Deductions come off in a set order; a loan comes last.
 Dismissal without notice: zero days of notice is our reading. Take advice before relying on it.
@@ -37196,6 +38833,7 @@ Sick leave: the next 30 days on half pay.
 Signed in as
 Skip to the page
 Source
+Staffing minimums
 The days left over in a part year are counted out of 365.
 The employer gives 14 days of written notice to end probation.
 The final settlement is due within 14 days.
@@ -37297,6 +38935,7 @@ Carried to next year
 Cash in service, paid on
 Changes
 Company policy. Leave is credited month by month.
+Day rules
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Extra, unpaid
 Fictional demo data. Rules as we read them.
@@ -37351,6 +38990,7 @@ Sick leave: the first 15 days on full pay. From the law
 Sick leave: the next 30 days on half pay. From the law
 Signed in as
 Skip to the page
+Staffing minimums
 Study leave
 Time and leave: version 2022-02-02 in force
 Unpaid leave
@@ -37431,6 +39071,7 @@ Attendance devices
 Breaks add up to at least one hour in a working day. From the law
 Breaks in a day
 Changes
+Day rules
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -37478,6 +39119,7 @@ Shift workers are left out of the night overtime rate. From the law
 Shift workers at night
 Signed in as
 Skip to the page
+Staffing minimums
 The working day, and what extra work pays. You can read these; the HR manager changes them.
 Time and leave: version 2022-02-02 in force
 Week runs
@@ -37546,6 +39188,7 @@ Ask, search or run a command
 Attendance devices
 Changes
 Compensated
+Day rules
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expected dates. The Cabinet announces the final ones. New Year, 1 Jan 2026; Eid al-Fitr, 20 Mar 2026 to 22 Mar 2026; Arafat Day, 26 May 2026; Eid al-Adha, 27 May 2026 to 29 May 2026; Islamic New Year, 17 Jun 2026; Prophet's Birthday, 25 Aug 2026; UAE National Day, 2 Dec 2026 to 3 Dec 2026; New Year, 1 Jan 2027. Leave day counts skip the company weekend, Saturday and Sunday, which is a company choice.
 Extra pay
@@ -37581,6 +39224,7 @@ Setup
 Shorter working day
 Signed in as
 Skip to the page
+Staffing minimums
 The rule sets hold no Ramadan dates. The shorter day is not applied to any date yet.
 Time and leave: version 2022-02-02 in force
 Work on a holiday
@@ -37649,11 +39293,13 @@ Yes
 7
 90 days
 After the fifth year
+Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
 Basic wage
+Calendar sync
 Changes
 Counted from
 Counting service
@@ -37667,6 +39313,7 @@ End-of-service gratuity: version 2022-02-02 in force
 End-of-service rules
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fictional demo data. Rules as we read them.
 Final settlement
 First five years
@@ -37698,6 +39345,7 @@ Operations
 Our reading: the 14 days run from the last working day. Our working rule
 Part of a year
 Part of a year counts in proportion to the time worked. From the law
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -37790,12 +39438,14 @@ A scheme deduction needs written agreement. We ask for it in every case. Our wor
 A violation
 A violation deduction may not pass five days of wage a month. From the law
 Agreement and order
+Air ticket entitlements
 All deductions together
 All deductions together may not be more than half of the wage. From the law
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Calendar sync
 Changes
 Court-ordered debt
 Damage
@@ -37805,6 +39455,7 @@ Deductions rules
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fictional demo data. Rules as we read them.
 Fold the rail
 Hide amounts
@@ -37821,6 +39472,7 @@ Monthly pay: version 2022-02-02 in force
 MubinFlow demo: fictional data
 Operations
 Order taken
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -37922,15 +39574,18 @@ Yes
 7
 8
 9
+Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Calendar sync
 Cut-off for changes, 22 Oct
 Deductions
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 F
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -37944,6 +39599,7 @@ MubinFlow demo: fictional data
 Next
 October 2026
 Operations
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -38024,12 +39680,14 @@ Who
 31
 4
 7
+Air ticket entitlements
 All pages
 An IBAN that fails its check digits stops the pay run.
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
 Bank routing code
+Calendar sync
 Changes
 Check digits
 Checks before download
@@ -38038,6 +39696,7 @@ Employer
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fictional demo data. Rules as we read them.
 File
 Fold the rail
@@ -38053,6 +39712,7 @@ Made from the pay run; downloaded on the Pay step.
 MubinFlow demo: fictional data
 No changes yet.
 Operations
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -38913,17 +40573,20 @@ Who signs what
 4
 7
 A sick day inside probation is unpaid, as the leave rules say.
+Air ticket entitlements
 Aisha Al Marri, Relationship manager
 All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Calendar sync
 Deductions
 End of service
 End-of-service gratuity
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense accounts
+Expense policy
 Fatima Al Ketbi, HR manager
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -38955,6 +40618,7 @@ October pay run
 Operations
 Other
 Outside the run
+Part-day leave settings
 Pay
 Pay calendar
 Pay elements
@@ -39047,6 +40711,7 @@ Ask, search or run a command
 Attendance devices
 Attendance devices and feeds
 Branch reader
+Day rules
 Device
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
@@ -39082,6 +40747,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Staffing minimums
 To match
 Today
 Where
@@ -39177,6 +40843,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Arafat Day
 Ask, search or run a command
 Attendance devices
+Day rules
 December 2026
 Eid al-Adha
 Eid al-Fitr
@@ -39218,6 +40885,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Staffing minimums
 T
 The year
 UAE National Day
@@ -39351,6 +41019,7 @@ Shifts
 Shifts and branches
 Signed in as
 Skip to the page
+Staffing
 The rule pack and the company settings find nothing to say about this week.
 Vikram Rao
 Who works where, week by week. Patterns fill the weeks; people's own days off and leave are respected; each change says what it would do before you put it on.
@@ -39868,6 +41537,167 @@ Variance
 −AED 19,325.52
 −AED 6,130.64
 ⌘K
+## #/staffing
+, General manager
+14
+2
+31
+4
+7
+A flag is a warning for people to look at. It never stops a request or changes pay.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Days when fewer people are at work than the minimum you set, worked out from the roster and booked leave.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Late and absent
+Minimum on shift
+MubinFlow demo: fictional data
+My schedule
+My shifts
+Next month
+No day in October 2026 is below a minimum.
+October 2026
+Operations
+Pay
+People
+Planning
+Previous month
+Reports
+Rosters
+Schedules
+Search people and actions
+Setup
+Shifts and branches
+Signed in as
+Skip to the page
+Staffing
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Why this day
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/staffing/setup
+, General manager
+14
+2
+31
+4
+7
+Add a minimum
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance devices
+Check staffing minimums
+Day rules
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Holiday calendar
+Holidays
+Home
+Hours
+How many people must be at work. A change is saved as a new version; earlier versions are kept.
+Inbox
+KN
+Khalid Al Nuaimi
+Leave
+MubinFlow demo: fictional data
+No minimum yet.
+Nothing saved yet.
+Operations
+Pay
+People
+Reports
+Rules
+Save version
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Staffing minimums
+While off, no day is flagged and nothing else in the app changes.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/time-off/more/comp-off
 , General manager
 1 day to take
@@ -39913,6 +41743,8 @@ MubinFlow demo: fictional data
 None to take
 Noora Al Shamsi
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 Person
@@ -40014,6 +41846,8 @@ Omar Farouk
 One-off extra leave days given by the General manager. HR sends a grant and the General manager signs it off.
 Operations
 Operations manager
+Part-day leave
+Part-day sign off
 Pay
 People
 Person
@@ -40135,6 +41969,8 @@ Nimal Perera
 Noora Al Shamsi
 Omar Farouk
 Operations
+Part-day leave
+Part-day sign off
 Pay
 People
 Person
@@ -40254,6 +42090,7 @@ Attendance log
 Attendance today
 Ayesha Siddiqui
 Branch reader
+Days from hours
 Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Everyone
@@ -40395,6 +42232,7 @@ Attendance corrections
 Attendance log
 Attendance register
 Ayesha Siddiqui
+Days from hours
 Days in
 Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -40522,6 +42360,7 @@ Attendance log
 Badge
 DEMO-BADGE-0020
 DEMO-BADGE-0042
+Days from hours
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -40709,6 +42548,7 @@ Shifts and branches
 Shifts and rosters
 Signed in as
 Skip to the page
+Staffing
 T
 Vikram Rao H
 W
@@ -40814,6 +42654,7 @@ Setup
 Shifts and branches
 Signed in as
 Skip to the page
+Staffing
 Status
 Week
 [aria-label] 14 waiting
@@ -40931,6 +42772,7 @@ Shamma Al Zaabi 19 – – None None
 Shifts and branches
 Signed in as
 Skip to the page
+Staffing
 Vikram Rao 19 2 h 30 min 2 h 30 min None None
 Youssef Adel 19 – – 27 October (21 min) None
 [aria-label] 14 waiting
@@ -41178,6 +43020,7 @@ Ask, search or run a command
 Attendance corrections
 Attendance log
 Cases
+Days from hours
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail

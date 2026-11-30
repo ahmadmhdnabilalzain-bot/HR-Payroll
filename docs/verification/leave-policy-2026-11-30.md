@@ -32,6 +32,17 @@ pnpm lines ok; pnpm -r typecheck ok; web unit 3142 passed; engine 1171
 passed; api tests for staffing and calendar sync passed. Headline figures
 untouched (no existing file changed except the registries above).
 
+## Golden text and e2e
+Golden hr and gm files rewritten on purpose (24dm: the new pages are in
+the walk): about 1,890 added lines of new pages, no headline figure
+changed (net 933,730.94, gross 938,680.94, file 908,430.94, leaver
+191,702.27, Oct vs Sep 19,669.06: same counts before and after). One
+state-dependent back link ('Governance' and '/') on #/intel/step-up is
+absent in the new walk; that page was not touched. The rewritten files
+pass. The six new specs pass on desktop and phone (30 passed, 6 skipped:
+the role-menu checks are laptop-only). Rows to update in MASTER-FEATURES:
+LEA-014, 015, 019, 020, 021, EXP-011, EXP-017 now built.
+
 ## Known gaps
 Wiring of ports into existing screens (leave request sheet warning,
 claim form, air ticket request page, balance engine) is left to the
