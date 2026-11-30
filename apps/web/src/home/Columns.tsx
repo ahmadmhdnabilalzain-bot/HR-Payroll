@@ -90,7 +90,10 @@ export function Fixes() {
                   </span>
                   <span className={s.who}>{i.title[lang]}</span>
                 </span>
-                <span className={s.act}>{t("home.fixAct")}</span>
+                <span className={s.act}>
+                  {state.role === "hr" ? t("home.fixAct")
+                    : t("home.decOpen")}
+                </span>
               </a>
             </li>
           ))}

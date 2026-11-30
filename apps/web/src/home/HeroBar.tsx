@@ -10,8 +10,8 @@ import s from "./HeroBar.module.css";
  * The hero folds to a 56 px bar once its figure has scrolled away: the
  * month's net pay and one way to the next step. It sticks under the
  * shell's top bar (whatever its height) and never takes room in the
- * flow. Under reduced motion it simply appears. Hidden from assistive
- * tech until shown, so the figure is read once.
+ * flow. Under reduced motion it simply appears. Its content is
+ * mounted only while shown, so the figure and the link exist once.
  */
 export function HeroBar() {
   const { lang, t } = useLocale();
@@ -49,15 +49,19 @@ export function HeroBar() {
     <div ref={box} className={s.anchor}>
       <div className={s.bar} data-show={show} aria-hidden={!show}
         inert={!show}>
-        <span className={s.label}>
-          {t("home.heroBarLabel", { month: formatMonthName(h.runMonth,
-            lang) })}
-        </span>
-        <span className={s.fig}><Money value={h.netTotalFils}
-          size="lg" /></span>
-        <a className={s.next} href={currentStepHref(data, state)}>
-          {t("home.heroBarNext")}
-        </a>
+        {show && (
+          <>
+            <span className={s.label}>
+              {t("home.heroBarLabel", { month: formatMonthName(h.runMonth,
+                lang) })}
+            </span>
+            <span className={s.fig}><Money value={h.netTotalFils}
+              size="lg" /></span>
+            <a className={s.next} href={currentStepHref(data, state)}>
+              {t("home.heroBarNext")}
+            </a>
+          </>
+        )}
       </div>
     </div>
   );

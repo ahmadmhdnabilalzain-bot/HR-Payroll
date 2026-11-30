@@ -61,7 +61,8 @@ test("Home states the month: net, file, held, against September",
 test("HR Waiting for a decision is 4, and four people wait",
   async ({ page }) => {
     await page.goto("/");
-    await page.getByText("All priorities and the rest of Home", { exact: true }).click();
+    await page.getByText("All priorities and the rest of Home",
+      { exact: true }).click();
     const tile = page.locator("li", { has: page.getByText(
       "Waiting for a decision", { exact: true }) }).last();
     await expect(tile).toBeVisible();
