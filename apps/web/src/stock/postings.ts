@@ -1,10 +1,65 @@
 import type { DemoState } from "../demo/state";
 import type { Mode } from "../ledger/accounts";
 import type { BooksPosting } from "../ledger/derive";
+import {
+  ACCRUED,
+  COGS,
+  INVENTORY,
+  WRITTEN_OFF,
+  type Movement,
+} from "./model";
+import { itemOf, moveOf, world } from "./world";
 
-/** The journals this module asks for (ledger/books.ts). Filled in by
- * the module's own build; nothing posts until a person acts. */
-export function stockPostings(_s: DemoState, _mode: Mode)
-  : BooksPosting[] {
-  return [];
+/**
+ * The journals stock asks for (ledger/books.ts): one journal per
+ * movement, derived from the state, so nothing is stored and a journal
+ * posts once however often the ledger is rebuilt. Ids are
+ * `auto:stock:mov:<movement id>`.
+ *
+ * - Stock in:  Dr 1320 Inventory,  Cr 2020 Accrued expenses (goods
+ *   received; the supplier bill is matched to it later).
+ * - Stock out (sale, used, sample): Dr 5510 Cost of goods sold,
+ *   Cr 1320, at the average cost.
+ * - Written off, damaged or counted short: Dr 5520 Stock written off,
+ *   Cr 1320. Counted over: Dr 1320, Cr 5520.
+ * - A void is its own journal: the original's two lines, sides swapped,
+ *   on the void's date. The original stays.
+ *
+ * The seeded opening counts are history from before the ledger's
+ * window and post nothing. A movement worth nothing posts nothing.
+ */
+export const RULE = "stock-movement";
+
+type Lines = readonly [string, string];
+
+/** The accounts a movement debits and credits, in that order. */
+export function sidesOf(m: Movement, orig?: Movement): Lines {
+  if (m.kind === "void" && orig !== undefined) {
+    const [d, c] = sidesOf(orig);
+    return [c, d];
+  }
+  if (m.kind === "in") return [INVENTORY, ACCRUED];
+  if (m.kind === "out") return [COGS, INVENTORY];
+  return m.dir === 1 ? [INVENTORY, WRITTEN_OFF]
+    : [WRITTEN_OFF, INVENTORY];
+}
+
+const WORDS: Record<string, string> = { in: "Stock in", out: "Stock out",
+  adjust: "Stock adjustment", void: "Stock movement taken back" };
+
+export function stockPostings(s: DemoState, _mode: Mode): BooksPosting[] {
+  const w = world(s.stock);
+  const out: BooksPosting[] = [];
+  for (const m of s.stock.moves) {
+    if (m.value === 0) continue;
+    const [debit, credit] = sidesOf(m, m.voids === null ? undefined
+      : moveOf(w, m.voids));
+    const code = itemOf(w, m.itemId)?.code ?? m.itemId;
+    const v = BigInt(m.value);
+    out.push({ id: `auto:stock:mov:${m.id}`, date: m.date, by: m.by,
+      detail: `${WORDS[m.kind]}: ${code}`, source: "stock", ruleId: RULE,
+      lines: [{ account: debit, debit: v, credit: 0n },
+        { account: credit, debit: 0n, credit: v }] });
+  }
+  return out;
 }

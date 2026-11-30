@@ -32,6 +32,9 @@ const REVIEWED: Record<string, string> = {
   "src/setup/rules/data.ts": "built once from the rule packs",
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/desk/pages.ts": "list of pages, built once",
+  "src/budgets/missing.ts": "the report page's list of lines over the " +
+    "threshold, tied to the budgets and rule it came from; reasons are " +
+    "read fresh from the state",
   "src/desk/bonus/basic.ts": "basic pay from the demo company, read only",
   "src/kernel/registry.ts": "the module registry, built once",
   "src/kernel/ui.ts": "the module screens, built once",

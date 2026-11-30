@@ -45,6 +45,22 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
 
+/** Stock: items, movements, low stock, valuation (Reports, Finance). */
+const STOCK_AREAS = ["stock.items", "stock.movements", "stock.low",
+  "stock.valuation"];
+
+/** Budgets: plan, against actual, sign-off (Reports, Finance). */
+const BUDGETS_AREAS = ["budgets.plan", "budgets.actual",
+  "budgets.approval"];
+
+/** Fixed assets: register, categories, run, report (Reports, Finance). */
+const ASSETS_AREAS = ["assets.register", "assets.categories",
+  "assets.run", "assets.report"];
+
+/** Sales invoicing: customers, quotes, invoices, receipts, aging. */
+const SALES_AREAS = ["sales.customers", "sales.quotes", "sales.invoices",
+  "sales.receipts", "sales.aging"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -83,13 +99,17 @@ const ADDED = {
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
+    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
+    ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS,
+    "me.resign",
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
-    "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
+    "absence", "payables", "assets", "stock", "budgets", "otherpay",
+    "paypolicy", "sales",
+    "hirepol", "leaveadv",
     "warnings", "exitdoc"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
@@ -110,6 +130,22 @@ const ADDED = {
     "pay-bill-submit", "pay-bill-takeback", "pay-bill-decide",
     "pay-bill-undo", "pay-batch-create", "pay-batch-decide",
     "pay-batch-undo", "pay-batch-paid", "pay-stmt-add",
+    // The budgets module.
+    "bud-new", "bud-cc-save", "bud-submit", "bud-takeback", "bud-decide",
+    "bud-discard", "bud-reason", "bud-reason-decide", "bud-settings",
+    // The stock module: items and movements.
+    "stk-item-add", "stk-item-edit", "stk-in", "stk-out", "stk-adjust",
+    "stk-void",
+    // The fixed assets module.
+    "fa-asset-add", "fa-asset-edit", "fa-run-prepare", "fa-run-withdraw",
+    "fa-run-decide", "fa-dispose", "fa-cat-ask", "fa-cat-decide",
+    "fa-cat-withdraw",
+    // The sales invoicing module.
+    "sal-customer-add", "sal-customer-edit", "sal-quote-save",
+    "sal-quote-send", "sal-quote-decide", "sal-quote-convert",
+    "sal-inv-save", "sal-inv-submit", "sal-inv-takeback", "sal-inv-decide",
+    "sal-inv-undo", "sal-inv-void", "sal-void-undo", "sal-rcpt-add",
+    "sal-rcpt-undo", "sal-stmt-add",
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
@@ -143,11 +179,12 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
+    "absenceSettings", "absenceSeq", "payables", "assets", "stock", "budgets", "runFlow",
+    "otherPay", "sales",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+  slices: 20,
 };
 
 /**
@@ -293,18 +330,21 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
+        "absence", "assets", "budgets", "gexport", "hrflags", "leaveadv", "ledger",
+        "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "resign", "sales", "stock",
+        "timeoff",
+        "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "resign", "warnings"]);
+        "people-more", "resign", "sales", "stock", "warnings"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {
