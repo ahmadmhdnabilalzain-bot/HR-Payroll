@@ -109,7 +109,7 @@ async function pickSeat(page, seat) {
 async function settle(page) {
   let last = "";
   let same = 0;
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 150; i++) {
     const sig = await page.evaluate(() => {
       const m = document.querySelector("main");
       const n = m?.querySelectorAll("*").length;
@@ -118,7 +118,7 @@ async function settle(page) {
     });
     same = sig === last ? same + 1 : 0;
     last = sig;
-    if (same >= 3 && !sig.endsWith("true")) return;
+    if (same >= 8 && !sig.endsWith("true")) return;
     await page.waitForTimeout(80);
   }
 }
