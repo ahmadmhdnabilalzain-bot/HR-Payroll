@@ -5,7 +5,7 @@ import { DownloadPdf } from "../pdf";
 import type { PdfDoc } from "../pdf/types";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
-import { Guide, PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useViews, type ViewsApi } from "./SaveViewBar";
 import { listDoc, pageTitle, restOf, settingsText, viewDoc,
   type SavedView, type ViewWhy } from "./views";
