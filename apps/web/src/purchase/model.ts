@@ -11,6 +11,7 @@ import {
   SEED_RECEIPTS,
   SEED_REQS,
 } from "./seed";
+import { SEED_RFQS } from "./seed-rfq";
 
 /**
  * Purchase in the demo (task 17): requisitions, requests for quotation,
@@ -270,7 +271,8 @@ export const PURCHASE_EMPTY: PurchaseState = {
  */
 export const PURCHASE_INITIAL: PurchaseState = {
   ...PURCHASE_EMPTY,
-  requisitions: [...SEED_REQS], orders: [...SEED_ORDERS],
+  requisitions: [...SEED_REQS], rfqs: [...SEED_RFQS],
+  orders: [...SEED_ORDERS],
   receipts: [...SEED_RECEIPTS], invoices: [...SEED_INVOICES],
   next: { ...SEED_NEXT },
 };

@@ -15,7 +15,7 @@ import { source } from "../helpers/show";
  * heading and something to read; with Hide amounts on no figure reads
  * as an amount; the IT seat gets the not-available page. The demo's
  * seed (purchase/seed.ts) holds REQ-0001 and REQ-0002, so the rows made
- * here are REQ-0003 and REQ-0004 (lines from ln-8).
+ * here are REQ-0003 and REQ-0004 (lines from ln-10).
  */
 const DAY = "2026-11-30";
 const SEED: [Role, PurchaseAction][] = [
@@ -33,12 +33,12 @@ const SEED: [Role, PurchaseAction][] = [
   ["hr", { type: "pur-rfq-save", rfq: { id: "", reqId: "req-3", title: "",
     costCentre: "", lines: [], supplierIds: ["sup-s1", "sup-s3"] },
   by: "emp-028", on: DAY }],
-  ["hr", { type: "pur-rfq-quote", id: "rfq-1", quote: { supplierId:
+  ["hr", { type: "pur-rfq-quote", id: "rfq-3", quote: { supplierId:
     "sup-s1", leadDays: 4, validUntil: "2026-12-31", note: "",
-  prices: { "ln-10": 44_000 } }, by: "emp-028", on: DAY }],
-  ["hr", { type: "pur-rfq-quote", id: "rfq-1", quote: { supplierId:
+  prices: { "ln-12": 44_000 } }, by: "emp-028", on: DAY }],
+  ["hr", { type: "pur-rfq-quote", id: "rfq-3", quote: { supplierId:
     "sup-s3", leadDays: 9, validUntil: "2026-12-31", note: "",
-  prices: { "ln-10": 41_500 } }, by: "emp-028", on: DAY }],
+  prices: { "ln-12": 41_500 } }, by: "emp-028", on: DAY }],
 ];
 
 function Seeded(p: { role: Role; hide: boolean; children: ReactNode }) {
@@ -71,7 +71,7 @@ const PAGES: string[][] = [["requisitions"], ["requisitions", "new"],
   ["requisitions", "req-3"], ["requisitions", "req-4"],
   ["requisitions", "req-4", "edit"], ["requisitions", "nope"],
   ["rfq"], ["rfq", "new"], ["rfq", "new", "from", "req-3"],
-  ["rfq", "rfq-1"], ["rfq", "nope"]];
+  ["rfq", "rfq-3"], ["rfq", "nope"]];
 
 afterEach(() => {
   cleanup();
@@ -98,11 +98,11 @@ describe("requisition and quote pages", () => {
     await screen.findByRole("heading", { level: 1, name: "Requisition " +
       "REQ-0003" });
     expect(r.container.textContent).toContain("Step 1: Department head");
-    expect(r.container.textContent).toContain("RFQ-0001 (Open)");
+    expect(r.container.textContent).toContain("RFQ-0003 (Open)");
     expect(r.container.textContent).toContain("1,800.00");
     cleanup();
-    const q = show(["rfq", "rfq-1"]);
-    await screen.findByRole("heading", { level: 1, name: "Quotes RFQ-0001" });
+    const q = show(["rfq", "rfq-3"]);
+    await screen.findByRole("heading", { level: 1, name: "Quotes RFQ-0003" });
     const t = q.container.textContent ?? "";
     expect(t).toContain("Recommended: Desert Rose Stationery Trading");
     expect(t).toContain("415.00");
@@ -110,7 +110,7 @@ describe("requisition and quote pages", () => {
   });
 
   it("a department head reads quotes but cannot award them", async () => {
-    const q = show(["rfq", "rfq-1"], "manager");
+    const q = show(["rfq", "rfq-3"], "manager");
     await screen.findByRole("heading", { level: 1 });
     expect(q.container.textContent).not.toContain("Award the quote");
     expect(q.container.textContent).toContain("The purchasing officer");
