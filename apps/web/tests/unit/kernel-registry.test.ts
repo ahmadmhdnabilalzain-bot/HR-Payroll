@@ -87,14 +87,24 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // People core (24dl task 19).
+    "people.suspension", "setup.suspension", "me.suspension",
+    "me.net-news", "me.net-pages", "me.net-directory",
+    "people.net-manage", "people.docgaps", "me.docgaps",
+    "people.terms", "setup.pterms", "setup.pterms-categories",
+    "reports.pterms-category", "me.pterms", "setup.data-import",
+    "time.tempstaff"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "suspension", "intranet", "docgaps", "pterms",
+    "dimport", "tempstaff"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall", "warning"],
+    "absence", "shortfall", "warning", "suspension",
+    "tempsheet"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
-    "warning"],
+    "warning", "suspension",
+    "tempsheet"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -135,7 +145,23 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // People core (24dl task 19).
+    "susp-open", "susp-signoff", "susp-decline", "susp-takeback",
+    "susp-lift", "susp-review", "susp-policy", "net-news-save",
+    "net-news-publish", "net-news-unpublish", "net-news-read",
+    "net-page-save", "net-page-restore", "net-phone", "dg-starter",
+    "dg-rule-add", "dg-rule-edit", "dg-rule-active", "dg-remind",
+    "dg-waive", "dg-unwaive", "pt-policy-save", "pt-terms-propose",
+    "pt-terms-signoff", "pt-terms-decline", "pt-terms-takeback",
+    "pt-cat-save", "pt-cat-assign", "pt-cat-undo", "di-dryrun",
+    "di-commit", "di-rollback", "di-rollback-sign", "di-rollback-cancel",
+    "di-settings", "tmp-agency-add", "tmp-agency-check",
+    "tmp-agency-status", "tmp-worker-add", "tmp-worker-rate",
+    "tmp-worker-active", "tmp-place", "tmp-unplace", "tmp-copy-week",
+    "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
+    "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
+    "tmp-invoice-take-back"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +172,13 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "suspCases", "suspPolicy", "suspSeq", "dgRules", "dgReminders",
+    "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
+    "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
+    "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
+    "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
+  slices: 22,
 };
 
 /**
@@ -234,7 +265,8 @@ describe("the registry equals today's lists", () => {
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
-      "okr", "rec", "regrole", "resign", "shift", "shortfall", "warning"]);
+      "okr", "rec", "regrole", "resign", "shift", "shortfall", "suspension",
+      "tempsheet", "warning"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -293,18 +325,21 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables",
+        "absence", "dataimport", "docgaps", "gexport", "hrflags", "leaveadv",
+        "ledger", "otherpay", "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "peopleterms", "resign",
+        "suspension", "tempstaff", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "dataimport",
+        "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "resign", "warnings"]);
+        "people-more", "peopleterms", "resign", "suspension", "tempstaff",
+        "warnings"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/pterms/people",
+  "#/pterms",
+  "#/pterms/categories",
+  "#/pterms/report"
+ ],
+ "gm": [
+  "#/pterms/people",
+  "#/pterms",
+  "#/pterms/categories",
+  "#/pterms/report"
+ ],
+ "manager": [
+  "#/pterms/person/emp-016"
+ ],
+ "employee": [
+  "#/pterms/person/emp-017"
+ ],
+ "finance_officer": [
+  "#/pterms/person/emp-017"
+ ],
+ "accountant": [
+  "#/pterms/person/emp-017"
+ ],
+ "pro_coordinator": [
+  "#/pterms/person/emp-017"
+ ],
+ "office_admin": [
+  "#/pterms/person/emp-017"
+ ],
+ "compliance_officer": [
+  "#/pterms/person/emp-017"
+ ],
+ "fleet_manager": [
+  "#/pterms/person/emp-017"
+ ],
+ "recruiter": [
+  "#/pterms/person/emp-017"
+ ],
+ "branch_manager": [
+  "#/pterms/person/emp-016"
+ ],
+ "auditor_readonly": [
+  "#/pterms/person/emp-017"
+ ]
+}

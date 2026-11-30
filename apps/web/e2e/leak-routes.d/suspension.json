@@ -1,0 +1,43 @@
+{
+ "hr": [
+  "#/suspension",
+  "#/suspension/settings"
+ ],
+ "gm": [
+  "#/suspension",
+  "#/suspension/settings"
+ ],
+ "manager": [
+  "#/suspension/person/emp-016"
+ ],
+ "employee": [
+  "#/suspension/person/emp-017"
+ ],
+ "finance_officer": [
+  "#/suspension/person/emp-017"
+ ],
+ "accountant": [
+  "#/suspension/person/emp-017"
+ ],
+ "pro_coordinator": [
+  "#/suspension/person/emp-017"
+ ],
+ "office_admin": [
+  "#/suspension/person/emp-017"
+ ],
+ "compliance_officer": [
+  "#/suspension/person/emp-017"
+ ],
+ "fleet_manager": [
+  "#/suspension/person/emp-017"
+ ],
+ "recruiter": [
+  "#/suspension/person/emp-017"
+ ],
+ "branch_manager": [
+  "#/suspension/person/emp-016"
+ ],
+ "auditor_readonly": [
+  "#/suspension/person/emp-017"
+ ]
+}
