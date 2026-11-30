@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { hrefOf, parseHash } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { canSee } from "../../demo/time-off";
 import { mayOpen } from "../../nav/registry";
 import { grantOf, seatOf, type GrantId } from "../../nav/seats";
 import { useReportsSource } from "../../reports/load";
@@ -61,8 +62,17 @@ export function SeatBoards() {
   const { data, state } = useDemo();
   if (state.seatGrants.length === 0) return null;
   const seat = seatOf(state);
-  const open = (h: string | null | undefined): string | null =>
-    h != null && mayOpen(seat, parseHash(h)) ? h : null;
+  // A person's profile is a page the route guard lets a seat reach, but
+  // the profile itself is outside the view of a seat that does not see
+  // that person (a PRO coordinator opening a visa case's employee).
+  const open = (h: string | null | undefined): string | null => {
+    if (h == null) return null;
+    const r = parseHash(h);
+    if (!mayOpen(seat, r)) return null;
+    const who = r.section === "people" ? r.rest[0] : undefined;
+    return who !== undefined && data.people.person(who) !== null &&
+      !canSee(data, state, who) ? null : h;
+  };
   return (
     <div className={s.wrap}>
       {seatBoards(data, state).map((b) => (

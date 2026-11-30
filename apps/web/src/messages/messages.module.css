@@ -939,3 +939,16 @@ a.ref {
     transform: translateX(16px);
   }
 }
+
+/* A finger needs 44 px: Reply is always shown on touch, and a linked
+ * reference is a tap target. */
+@media (pointer: coarse) {
+  .replyBtn,
+  a.ref {
+    min-block-size: 44px;
+  }
+
+  .replyBtn {
+    min-inline-size: 44px;
+  }
+}

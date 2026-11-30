@@ -107,6 +107,14 @@
   border-radius: var(--radius-control);
 }
 
+/* iOS zooms into a field under 16 px when it takes focus. */
+@media (pointer: coarse) {
+  .field select,
+  .field input {
+    font-size: var(--text-lg);
+  }
+}
+
 .video {
   inline-size: 100%;
   max-block-size: 52vh;
