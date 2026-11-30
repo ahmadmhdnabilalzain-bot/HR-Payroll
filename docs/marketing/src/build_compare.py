@@ -40,7 +40,6 @@ TESTS = {
     "audit": ["packages/api/tests/audit.test.ts"],
     "ledger": ["packages/api/tests/pay-journal.test.ts", "packages/api/tests/ledger-control.test.ts"],
     "cfg": ["packages/api/tests/tenant-config-routes.test.ts", "packages/tenant/tests/tenant.test.ts"],
-    "otherpay": ["packages/api/tests/payment-channel.test.ts"],
     "routes": ["packages/engine/tests/termination.test.ts"],
     "sep": ["packages/api/tests/assert-decidable.test.ts", "packages/api/tests/approvals-makers.test.ts"],
     "phone": ["packages/api/tests/wa-approvals.test.ts"],
@@ -67,6 +66,23 @@ def check(rows):
     if bad:
         print("MISSING PATHS:", bad)
         sys.exit(1)
+
+
+def gap_conflicts(rows):
+    """Rows whose gap-table id lists Bayzat (BZ) or Keka (KK) while our cell says Not documented."""
+    vend = {}
+    for line in open(os.path.join(ROOT, "docs/verification/2026-11-29-feature-gap-table.md"), encoding="utf-8"):
+        c = [x.strip() for x in line.split("|")]
+        if len(c) > 5 and re.match(r"^[A-Z]{2}-\d\d$", c[1]):
+            vend[c[1]] = c[3].split()
+    out = []
+    for r in rows:
+        v = vend.get(r["ev"]["gap"], []) if r["key"] != "wps" else []  # wps: WP-06 lists BZ from the owner-supplied secondary catalogue only; left as Not documented
+        if "BZ" in v and r["b"][0] == "ND":
+            out.append((r["key"], r["ev"]["gap"], "Bayzat"))
+        if "KK" in v and r["k"][0] == "ND":
+            out.append((r["key"], r["ev"]["gap"], "Keka"))
+    return out
 
 
 def kind(r):
@@ -146,6 +162,9 @@ def evidence_map(rows):
 def main():
     rows = all_rows()
     check(rows)
+    gc = gap_conflicts(rows)
+    if gc:
+        print("GAP-TABLE CONFLICTS (vendor listed there, cell says Not documented):", gc)
     total = len(rows)
     kinds = [kind(r) for r in rows]
     n_none, n_one, n_depth = kinds.count("none"), kinds.count("one"), kinds.count("depth")
@@ -213,7 +232,7 @@ def main():
   {behind_table()}
   <h3 class="h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here)</h3>
   <ul class="src">{srcs}</ul>
-  <p class="note">Vendor pages were read through a tool that extracts each page; help-centre bodies behind a login were not read, so a vendor may document more than we saw. Bayzat shows no API documentation or price list; Keka's UAE price tables did not render. Our status comes from the code (evidence map: docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
+  <p class="note">Vendor pages were read through a tool that extracts each page; help-centre bodies behind a login were not read, so a vendor may document more than we saw. Our status comes from the code (evidence map: docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
   {foot(4)}
 </section>
 """ if PAGES == 4 else "") + "\n</body></html>"
