@@ -73,7 +73,7 @@ describe("Mid-month salary change page", () => {
   it("default: a flag only, nothing is listed in October", async () => {
     show();
     await waitFor(() => screen.getByTestId("midmonth-list"));
-    expect(document.body.textContent).toContain("No version saved yet");
+    expect(document.body.textContent).toContain("Not saved yet");
     expect(document.body.textContent).toContain(
       "No salary change is dated inside this month.");
     expect((screen.getByLabelText(/Flag only/) as HTMLInputElement)

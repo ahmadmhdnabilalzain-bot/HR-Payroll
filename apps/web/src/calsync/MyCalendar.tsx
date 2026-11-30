@@ -2,7 +2,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { settingOf } from "./state";
 import { leaveOf, syncedPeople } from "./sync";
 import { useCalWords } from "./words";
@@ -40,7 +40,7 @@ export function MyCalendar() {
       {!synced && <p className={s.muted}>{w("mine.notShared")}</p>}
       <section className={s.form} aria-labelledby="mine-out">
         <h2 id="mine-out" className={s.title}>{w("mine.out")}</h2>
-        {out.length === 0 ? <p className={s.muted}>{w("mine.noOut")}</p>
+        {out.length === 0 ? <Empty compact title={w("mine.noOut")} />
           : <ul className={s.list}>{out.map(([uid, m]) => (
             <li key={uid} className={s.row}>
               <span className={s.kind}>{w("mine.outLabel")}</span>
@@ -51,7 +51,7 @@ export function MyCalendar() {
       </section>
       <section className={s.form} aria-labelledby="mine-in">
         <h2 id="mine-in" className={s.title}>{w("mine.in")}</h2>
-        {inn.length === 0 ? <p className={s.muted}>{w("mine.noIn")}</p>
+        {inn.length === 0 ? <Empty compact title={w("mine.noIn")} />
           : <ul className={s.list}>{inn.map((x) => (
             <li key={x.remoteUid} className={s.row}>
               <span className={s.kind}>{w("mine.busyLabel")}</span>

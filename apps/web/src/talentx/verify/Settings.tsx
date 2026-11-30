@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "../../ui/Button";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import tp from "../../ui/templates/templates.module.css";
 import { PROVIDER_LABEL } from "./model";
 import { eventsOf, undoable, useVerify } from "./view";
@@ -90,7 +90,7 @@ export function VerifySettings() {
       </section>
       <section className={s.block} aria-labelledby="vs-log">
         <h2 id="vs-log" className={s.h2}>{say("set.log")}</h2>
-        {log.length === 0 ? <p className={s.muted}>{say("set.logNone")}</p>
+        {log.length === 0 ? <Empty compact title={say("set.logNone")} />
           : (
             <ul className={s.plain}>
               {log.map((e) => <li key={e.seq} className={s.text}>

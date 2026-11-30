@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { actorOf } from "../setup/rules/actor";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import type { ViewProps } from "../kernel/ui";
 import {
@@ -125,7 +125,7 @@ export function SecondStepPage(_p: ViewProps) {
       <section className={s.block} aria-labelledby="ss-log">
         <h2 id="ss-log" className={s.blockTitle}>{say("logTitle")}</h2>
         {state.secondStepLog.length === 0
-          ? <p className={s.note}>{say("logEmpty")}</p> : (
+          ? <Empty compact title={say("logEmpty")} /> : (
             <ul className={s.list}>
               {[...state.secondStepLog].reverse().map((e) => (
                 <li key={e.id} className={s.item}>
@@ -142,7 +142,7 @@ export function SecondStepPage(_p: ViewProps) {
         <h2 id="ss-chg" className={s.blockTitle}>
           {say("changesTitle")}</h2>
         {state.secondStepChanges.length === 0
-          ? <p className={s.note}>{say("changesEmpty")}</p> : (
+          ? <Empty compact title={say("changesEmpty")} /> : (
             <ul className={s.list}>
               {state.secondStepChanges.map((c) => (
                 <li key={c.id} className={s.item}>
@@ -186,7 +186,7 @@ function NumberField(p: { k: NumKey; label: string; value: number;
               if (!inBounds(p.k, n)) {
                 setError(say("badNumber", { min, max }));
               } else if (n !== p.value) p.onSave(n);
-            }}>{say("save")}</button>
+            }}>{say("saveLimit")}</button>
         )}
         <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
           aria-label={`${say("explain")}: ${p.label}`}

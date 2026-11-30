@@ -44,6 +44,12 @@ export function Overview(p: { period: string }) {
   const parts = rows.map((r) => ({ project: w.projectName(r.pj),
     minutes: r.shown.billableMinutes, fils: r.shown.totalFils }));
   const ex = { t, signedOnly };
+  /** The waiting list is lower on this page: bring it into view. */
+  const showWaiting = (): void => {
+    const h = document.getElementById("bill-wait");
+    h?.scrollIntoView({ block: "start" });
+    h?.focus();
+  };
   return (
     <div className={s.page}>
       <PageHead title={t("billing.title")} lede={t("billing.lede")}
@@ -70,14 +76,16 @@ export function Overview(p: { period: string }) {
             <Explainable explanation={rollupExplain("value", p.period,
               parts, ex)}><Money value={F(value)} /></Explainable></span>
         </div>
-        <div className={s.tile} data-testid="tile">
+        <RowLink className={s.tile} data-testid="tile"
+          onActivate={showWaiting}>
           <span className={s.tileLabel}>{t("billing.tileWaiting")}</span>
           <span className={s.tileValue}>{hours(waiting)}</span>
-        </div>
-        <div className={s.tile} data-testid="tile">
+        </RowLink>
+        <RowLink className={s.tile} data-testid="tile"
+          href={draftsHref(p.period)}>
           <span className={s.tileLabel}>{t("billing.tileDrafts")}</span>
           <span className={s.tileValue}>{drafts}</span>
-        </div>
+        </RowLink>
       </div>
       <section className={s.block} aria-labelledby="bill-proj">
         <h2 id="bill-proj" className={s.title}>

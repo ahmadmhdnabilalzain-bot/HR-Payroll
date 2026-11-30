@@ -65,7 +65,7 @@ export const WORDS = {
   remove: w("Remove", "احذف"),
   save: w("Save version", "احفظ الإصدار"),
   saved: w("Saved.", "تم الحفظ."),
-  noVersion: w("Nothing saved yet.", "لم يُحفظ شيء بعد."),
+  noVersion: w("Not saved yet.", "لم يُحفظ شيء بعد."),
   version: w("Version {n} saved on {on}.", "الإصدار {n} حُفظ في {on}."),
   rowsNone: w("No minimum yet.", "لا يوجد حد أدنى بعد."),
   openScreen: w("Open the staffing screen", "افتح شاشة التوظيف"),

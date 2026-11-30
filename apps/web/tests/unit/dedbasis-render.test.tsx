@@ -73,7 +73,7 @@ describe("Deduction basis page", () => {
     async () => {
       show();
       await waitFor(() => screen.getByTestId("dedbasis-list"));
-      expect(document.body.textContent).toContain("No version saved yet");
+      expect(document.body.textContent).toContain("Not saved yet");
       expect(document.body.textContent).toContain("Current: a fixed sum");
       const row = document.querySelector("[data-testid^='ded-row-']")!;
       expect(row.textContent).toContain("Stays as it is");

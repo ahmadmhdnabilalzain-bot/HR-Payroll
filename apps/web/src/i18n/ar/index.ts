@@ -1,3 +1,5 @@
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
 import { collectCatalogue } from "../catalogue";
 import type { ArCatalogParts, ArOf } from "../types";
 import type { EnCatalog } from "../en";

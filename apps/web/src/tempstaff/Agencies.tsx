@@ -2,7 +2,7 @@ import { useState } from "react";
 import { addMonths } from "./dates";
 import { formatDate } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { StatusPill } from "../ui/templates";
+import { Empty, StatusPill } from "../ui/templates";
 import { useTemp } from "./ctx";
 import { agencyUsable, mayAct } from "./model";
 import { Field } from "./parts";
@@ -140,8 +140,8 @@ export function Agencies() {
     <div className={s.block}>
       <p className={s.note} data-testid="temp-rule">{tx("rule")}</p>
       {state.tmpAgencies.length === 0 ? (
-        <p className={s.muted} data-testid="temp-no-agency">
-          {tx("noAgency")}</p>
+        <div data-testid="temp-no-agency">
+          <Empty compact title={tx("noAgency")} /></div>
       ) : (
         <ul className={s.list} data-testid="temp-agencies">
           {state.tmpAgencies.map((a) => <AgencyLine key={a.id} a={a} />)}
