@@ -525,3 +525,7 @@ export const swIntelPeople: ArOf<typeof en> = {
       "للموارد البشرية فقط: من الإجازة غير المخططة، {count} يوم كانت مرضية.",
   },
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swIntelPeople: typeof swIntelPeople }
+}

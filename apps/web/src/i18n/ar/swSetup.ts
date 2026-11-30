@@ -736,3 +736,7 @@ export const swSetup: ArOf<typeof en> = {
   cnLede: "{notice} {lede}",
   cnReadOnly: " يمكنك قراءتها؛ وتغيّرها الموارد البشرية وتقنية المعلومات.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swSetup: typeof swSetup }
+}

@@ -509,3 +509,7 @@ export const swRecon: ArOf<typeof en> = {
   twoTitle: "الكشف مقابل الرواتب",
   twoResult: "النتيجة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swRecon: typeof swRecon }
+}

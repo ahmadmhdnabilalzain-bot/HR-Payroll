@@ -1,0 +1,35 @@
+{
+ "hr": [
+  "#/people/papers/requests",
+  "#/people/papers/letters",
+  "#/people/papers/visas",
+  "#/people/papers/warnings",
+  "#/people/papers/compliance",
+  "#/people/papers/calendar",
+  "#/people/papers/emiratisation",
+  "#/people/papers/pension"
+ ],
+ "gm": [
+  "#/people/papers/requests",
+  "#/people/papers/letters",
+  "#/people/papers/visas",
+  "#/people/papers/warnings",
+  "#/people/papers/compliance",
+  "#/people/papers/calendar",
+  "#/people/papers/emiratisation",
+  "#/people/papers/pension"
+ ],
+ "pro_coordinator": [
+  "#/people/papers/visas",
+  "#/people/papers/calendar"
+ ],
+ "office_admin": [
+  "#/people/papers/visas",
+  "#/people/papers/calendar"
+ ],
+ "compliance_officer": [
+  "#/people/papers/compliance",
+  "#/people/papers/calendar",
+  "#/people/papers/emiratisation"
+ ]
+}

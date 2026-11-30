@@ -6,6 +6,7 @@ import { mayWork } from "./access";
 import type { Shown } from "./model";
 import type { Sales } from "./useSales";
 import { customerOf } from "./world";
+import { Empty } from "../ui/templates";
 import s from "./sales.module.css";
 
 const FILTERS: ("all" | Shown)[] = ["all", "draft", "waiting", "issued",
@@ -26,13 +27,13 @@ export function InvoiceList(p: { sal: Sales }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("sales", "invoices", "new")}>{say("inv.add")}</a>
       </div>}
-      <div className={s.actions} role="group" aria-label={say("inv.filter")}>
+      <div className={b.seg} role="group" aria-label={say("inv.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setFilter(f)}>{say(`if.${f}`)}</button>))}
       </div>
-      {rows.length === 0 && <p className={s.muted}>{say("inv.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("inv.none")} />}
       <ul className={s.rows}>
         {rows.map((x) => (
           <li key={x.id} className={s.row}>

@@ -10,13 +10,17 @@ import { CHANNEL_SCHEMAS } from "./registry-channels";
 import { CRM_SCHEMAS } from "./registry-crm";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
+import { FILE_LIFE_SCHEMAS } from "./registry-file-life";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
 import { MESSAGING_PRIVACY_SCHEMAS } from "./registry-messaging";
 import { MONITOR_SCHEMAS } from "./registry-monitor";
 import { WARNING_SCHEMAS } from "./registry-warnings";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
 import { PAYABLES_SCHEMAS } from "./registry-payables";
+import { OTHER_PAY_SCHEMAS } from "./registry-other-payments";
+import { PAY_CORRECTION_SCHEMAS } from "./registry-pay-corrections";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
+import { PAY_LEAVER_SCHEMAS } from "./registry-pay-leaver";
 import { EXIT_POLICY_SCHEMAS } from "./registry-exit-policy";
 import { PRO_SCHEMAS } from "./registry-pro";
 import { PURCHASE_SCHEMAS } from "./registry-purchase";
@@ -27,6 +31,7 @@ import * as lists from "./lists";
 import * as payroll from "./payroll";
 import * as absence from "./payroll-absence";
 import * as chain from "./payroll-chain";
+import * as chainGroups from "./payroll-chain-groups";
 import * as corrections from "./payroll-corrections";
 import * as records from "./payroll-records";
 import * as policy from "./payroll-policy";
@@ -68,6 +73,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...pick(corrections, ["AccountCorrection", "AccountCorrectionList"]),
   ...pick(policy, ["PayrollPolicyInput", "PayrollPolicy"]),
   ...pick(chain, ["PayRunChainInput", "PayRunChain", "PayRunApprovalChain"]),
+  ...pick(chainGroups, ["PayGroupChain", "PayGroupChainList"]),
   ...pick(records, ["PayTermsUpdate", "PayTerms", "PayDeductionCreate",
     "PayDeduction", "PayDeductionList"]),
   ...pick(sif, ["Finding", "SifFile", "SifText", "SalaryFile",
@@ -81,8 +87,12 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...DOCUMENT_SCHEMAS,
   ...LEDGER_SCHEMAS,
   ...PAYABLES_SCHEMAS,
+  ...PAY_CORRECTION_SCHEMAS,
   ...PAYMENT_SCHEMAS,
+  ...OTHER_PAY_SCHEMAS,
+  ...FILE_LIFE_SCHEMAS,
   ...MONTH_END_SCHEMAS,
+  ...PAY_LEAVER_SCHEMAS,
   ...TENANT_SCHEMAS,
   ...DEVICE_SCHEMAS,
   ...MONITOR_SCHEMAS,

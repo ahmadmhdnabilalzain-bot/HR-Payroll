@@ -22,3 +22,7 @@ export const swW2D = {
   // ---- setup/erp/Erp, setup/more/Connect ----
   cnLedeFirst: "{lede} {notice}",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swW2D: typeof swW2D }
+}

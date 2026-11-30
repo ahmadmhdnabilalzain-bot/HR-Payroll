@@ -61,7 +61,7 @@ export interface DbRow {
 export type Column = "salary_enc" | "iban_enc" | "labour_person_id_enc" |
   "emirates_id_enc" | "snapshot_enc" | "body_enc" | "text_enc" |
   "findings_enc" | "reason_enc" | "decision_note_enc" | "content" |
-  "settlement_enc" | "details_enc";
+  "settlement_enc" | "details_enc" | "amount_enc" | "instalment_enc";
 
 /**
  * One company's field crypto (the data key is unwrapped once). AAD is

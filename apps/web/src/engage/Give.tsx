@@ -46,10 +46,11 @@ export function Give() {
           </select></label>
         <fieldset className={s.fieldset}>
           <legend>{say("gv.cat")}</legend>
-          <div className={s.scale} role="group" aria-label={say("gv.cat")}>
+          <div className={`${b.seg} ${b.segWrap}`}
+            role="group" aria-label={say("gv.cat")}>
             {KUDO_CATEGORIES.map((c) => (
               <button key={c} type="button" aria-pressed={cat === c}
-                className={`${b.btn} ${cat === c ? b.primary : b.secondary}`}
+                className={b.segItem}
                 onClick={() => setCat(c)}>{say(`cat.${c}`)}</button>))}
           </div>
         </fieldset>
@@ -57,8 +58,8 @@ export function Give() {
           <textarea className={s.input} rows={4} maxLength={KUDO_MAX + 40}
             value={message} onChange={(x) => setMessage(x.target.value)} />
         </label>
-        <p className={s.meta}>{say("gv.nocash", { n: message.length,
-          max: KUDO_MAX })}</p>
+        <p className={s.meta}><small>{say("gv.nocash", { n: message.length,
+          max: KUDO_MAX })}</small></p>
       </div>
       <Problems list={bad} />
       <div className={s.actions}>

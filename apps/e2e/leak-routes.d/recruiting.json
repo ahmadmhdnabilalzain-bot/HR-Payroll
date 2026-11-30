@@ -1,0 +1,63 @@
+{
+ "hr": [
+  "#/people/recruiting",
+  "#/people/recruiting/board",
+  "#/people/recruiting/interviews",
+  "#/people/recruiting/offers",
+  "#/people/recruiting/reports",
+  "#/people/recruiting/referrals"
+ ],
+ "gm": [
+  "#/people/recruiting",
+  "#/people/recruiting/board",
+  "#/people/recruiting/interviews",
+  "#/people/recruiting/offers",
+  "#/people/recruiting/reports",
+  "#/people/recruiting/referrals"
+ ],
+ "manager": [
+  "#/people/recruiting",
+  "#/people/recruiting/board",
+  "#/people/recruiting/interviews",
+  "#/people/recruiting/referrals"
+ ],
+ "employee": [
+  "#/people/recruiting/referrals"
+ ],
+ "finance_officer": [
+  "#/people/recruiting/referrals"
+ ],
+ "accountant": [
+  "#/people/recruiting/referrals"
+ ],
+ "pro_coordinator": [
+  "#/people/recruiting/referrals"
+ ],
+ "office_admin": [
+  "#/people/recruiting/referrals"
+ ],
+ "compliance_officer": [
+  "#/people/recruiting/referrals"
+ ],
+ "fleet_manager": [
+  "#/people/recruiting/referrals"
+ ],
+ "recruiter": [
+  "#/people/recruiting/referrals"
+ ],
+ "branch_manager": [
+  "#/people/recruiting",
+  "#/people/recruiting/board",
+  "#/people/recruiting/interviews",
+  "#/people/recruiting/referrals"
+ ],
+ "auditor_readonly": [
+  "#/people/recruiting/referrals"
+ ],
+ "sales_manager": [
+  "#/people/recruiting/referrals"
+ ],
+ "sales_rep": [
+  "#/people/recruiting/referrals"
+ ]
+}

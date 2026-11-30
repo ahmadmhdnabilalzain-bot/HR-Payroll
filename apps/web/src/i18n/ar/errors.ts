@@ -5,6 +5,8 @@ import type { ArOf } from "../types";
 import { gapErrors } from "./errors-gaps";
 import { task33Errors } from "./errors-task33";
 import { timeErrors } from "./errors-time";
+import { payCorrectionErrors } from "./errors-pay-correction";
+import { otherPayErrors } from "./errors-other-pay";
 
 export const errors: ArOf<typeof en> = {
   generic: "حدث خطأ. حاول مرة أخرى.",
@@ -33,6 +35,8 @@ export const errors: ArOf<typeof en> = {
   PAYMENT_FILE_MISMATCH: "عدد الملف أو مجموعه يختلف عن الدفعة التي أُعدّ " +
     "لها.",
   PAYMENT_NOT_SENT: "لم يُرسل ملف هذه الدفعة بعد.",
+  FILE_ALREADY_ISSUED: "صدر ملف هذه الدفعة من قبل ولا يصدر ملف ثانٍ.",
+  FILE_LIFE_RULE: "هذه الخطوة ليست مستحقة الآن لملف الدفعة.",
   PASSWORD_REJECTED: "اختر كلمة مرور أخرى. يجب ألا تقل عن 12 حرفًا، وألا " +
     "تكون شائعة، وألا تستند إلى اسمك أو بريدك الإلكتروني.",
   RESET_TOKEN_INVALID: "رابط إعادة الضبط غير صالح أو انتهت مدته. اطلب " +
@@ -152,6 +156,8 @@ export const errors: ArOf<typeof en> = {
   EXCLUDED_CLAIM_INVALID: "لا يمكن استبعاد إلا المطالبات المتفق عليها التي " +
     "تنتظر الدفع من المسير.",
   ...timeErrors,
+  ...payCorrectionErrors,
+  ...otherPayErrors,
   ...gapErrors,
   ...task33Errors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
@@ -367,3 +373,7 @@ export const errors: ArOf<typeof en> = {
   PRIVACY_REMOVAL_OFF: "الحذف عند الطلب متوقف في سياسة الشركة.",
   PRIVACY_REMOVAL_DECIDED: "صدر قرار في هذا الطلب بالفعل.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { errors: typeof errors }
+}

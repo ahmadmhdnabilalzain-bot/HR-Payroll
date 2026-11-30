@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Page, useAcct } from "./bits";
 import { matrixOf, type MatrixRow } from "./matrix";

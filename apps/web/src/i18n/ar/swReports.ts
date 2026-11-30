@@ -599,3 +599,7 @@ export const swReports: ArOf<typeof en> = {
     "أكتوبر؛ والخط المتقطع هو مستوى سبتمبر. افتح الفروقات لعرض " +
     "التوزيع الكامل.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swReports: typeof swReports }
+}

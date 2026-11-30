@@ -1,0 +1,46 @@
+{
+ "hr": [
+  "#/time-off/balances",
+  "#/time-off/attendance",
+  "#/time-off/register",
+  "#/time-off/punches",
+  "#/time-off/roster",
+  "#/time-off/plan",
+  "#/time-off/against",
+  "#/time-off/overtime",
+  "#/time-off/overtime/crew"
+ ],
+ "gm": [
+  "#/time-off/balances",
+  "#/time-off/attendance",
+  "#/time-off/register",
+  "#/time-off/punches",
+  "#/time-off/roster",
+  "#/time-off/plan",
+  "#/time-off/against",
+  "#/time-off/overtime",
+  "#/time-off/overtime/crew"
+ ],
+ "manager": [
+  "#/time-off/balances",
+  "#/time-off/attendance",
+  "#/time-off/register",
+  "#/time-off/roster",
+  "#/time-off/against",
+  "#/time-off/overtime",
+  "#/time-off/overtime/crew"
+ ],
+ "it": [
+  "#/time-off/attendance",
+  "#/time-off/register"
+ ],
+ "branch_manager": [
+  "#/time-off/balances",
+  "#/time-off/attendance",
+  "#/time-off/register",
+  "#/time-off/roster",
+  "#/time-off/against",
+  "#/time-off/overtime",
+  "#/time-off/overtime/crew"
+ ]
+}

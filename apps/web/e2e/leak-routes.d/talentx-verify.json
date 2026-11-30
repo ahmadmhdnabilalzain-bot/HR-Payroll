@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/talent-verify",
+  "#/talent-verify/settings"
+ ],
+ "gm": [
+  "#/talent-verify",
+  "#/talent-verify/settings"
+ ],
+ "manager": [
+  "#/talent-verify"
+ ],
+ "branch_manager": [
+  "#/talent-verify"
+ ]
+}

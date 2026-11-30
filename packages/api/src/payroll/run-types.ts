@@ -153,4 +153,10 @@ export interface RunSnapshot {
    * the next month, LEDGER 24bo); absent: all inputs read were counted.
    */
   inputsAsOf?: string;
+  /**
+   * The company setting (24av) read when the run was made: a leaver's
+   * settlement net joins the salary file as its own line. Present only
+   * when on, so a run without it hashes as it always did.
+   */
+  settlementInFile?: true;
 }

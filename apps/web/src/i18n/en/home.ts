@@ -287,3 +287,7 @@ export const home = {
   other: "Net pay excludes pension for the {count} UAE nationals; to " +
     "be set up once the fund is confirmed" },
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { home: typeof home }
+}

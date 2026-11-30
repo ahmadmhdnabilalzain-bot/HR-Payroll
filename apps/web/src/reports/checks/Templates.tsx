@@ -12,7 +12,7 @@ import { PageHead } from "../../ui/templates";
 import { useEntrance, useListFlip } from "../../ui/templates/listEnter";
 import m from "../../ui/templates/motion.module.css";
 import tp from "../../ui/templates/templates.module.css";
-import { useMakerChecker } from "../../pay/parts";
+import { useMakerChecker } from "../../demo/makerChecker";
 import { useReportCrumbs } from "../fmt";
 import s from "./checks.module.css";
 import { seatOf } from "../../nav/seats";

@@ -105,3 +105,7 @@ export const mailmerge: ArOf<EnCatalog["mailmerge"]> = {
   catOnboarding: "التعيين",
   catGeneral: "عام",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { mailmerge: typeof mailmerge }
+}

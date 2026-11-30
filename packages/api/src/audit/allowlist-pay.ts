@@ -15,6 +15,7 @@ export const PAY_AUDIT_CHECKS: Record<string, Check> = {
   // The sign-off chain (LEDGER 24bg): who signed which step, by word.
   chainVersion: isInt,
   chainSteps: isInt,
+  payGroup: (v) => typeof v === "string" && /^[a-z0-9][a-z0-9-]{0,39}$/.test(v),
   signStep: isInt,
   signOf: isInt,
   signWho: oneOf(["hr", "finance", "owner"]),

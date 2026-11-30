@@ -1,0 +1,69 @@
+{
+ "hr": [
+  "#/notify-email/settings",
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "gm": [
+  "#/notify-email/settings",
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "employee": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "it": [
+  "#/notify-email/settings",
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "finance_officer": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "accountant": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "pro_coordinator": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "office_admin": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "compliance_officer": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "fleet_manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "recruiter": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "branch_manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "auditor_readonly": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "sales_manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "sales_rep": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ]
+}

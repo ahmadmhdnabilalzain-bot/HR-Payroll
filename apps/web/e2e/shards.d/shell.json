@@ -1,0 +1,14 @@
+{
+  "core": [
+    "smoke", "opening", "sign-in-access", "seats", "home-me", "w1c-misc",
+    "messages", "privacy", "messaging-channel", "monitoring",
+    "privacy-removal", "fix1-consistency", "fix4", "action-first",
+    "session-reminder", "arabic-rtl", "entities-chat", "waiting-count"
+  ],
+  "requests": ["waiting-count"],
+  "ui-conformance": ["ui-conformance"],
+  "session": ["session-reminder"],
+  "bulk": ["bulk-settle"],
+  "golden": ["golden-text"],
+  "scenarios": ["scenario-month", "scenario-flows", "scenario-journeys"]
+}

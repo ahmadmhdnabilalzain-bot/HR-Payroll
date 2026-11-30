@@ -17,6 +17,7 @@ import { freeQty, inTransit, itemOf, placeOf, positionOf, xferOf }
   from "./world";
 import s from "./stock.module.css";
 import type { WordKey } from "./words";
+import { Empty } from "../ui/templates";
 
 const f = (n: number): Fils => BigInt(n) as Fils;
 const FILTERS = ["in-transit", "received", "cancelled", "all"] as const;
@@ -91,14 +92,14 @@ function XferList(p: { st: Stock }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("stock", "transfers", "new")}>{say("xf.add")}</a>
       </div>}
-      <div className={s.actions} role="group" aria-label={say("xf.filter")}>
+      <div className={b.seg} role="group" aria-label={say("xf.filter")}>
         {FILTERS.map((k) => (
           <button key={k} type="button" aria-pressed={f2 === k}
-            className={`${b.btn} ${f2 === k ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setF(k)}>{say(`xf.s.${k}` as WordKey)}
           </button>))}
       </div>
-      {rows.length === 0 && <p className={s.muted}>{say("xf.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("xf.none")} />}
       <ul className={s.rows}>
         {rows.map((x) => {
           const item = itemOf(w, x.itemId);

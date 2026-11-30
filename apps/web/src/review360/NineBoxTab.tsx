@@ -1,6 +1,7 @@
 import { formatDate } from "../i18n/format";
 import { cycleViews, reviewViews } from "../people/appraisal/model";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import {
   maySignOff,
   mayNineBox,
@@ -93,7 +94,8 @@ export function NineBoxTab(p: { apprCycleId: string }) {
                     x.reason })}</small>)}</span>
           </li>))}
         {grid.history.length === 0 && (
-          <li className={s.row}>{w.noHistory}</li>)}
+          <li className={s.row}>
+            <Empty compact title={w.noHistory} /></li>)}
       </ul>
     </div>
   );

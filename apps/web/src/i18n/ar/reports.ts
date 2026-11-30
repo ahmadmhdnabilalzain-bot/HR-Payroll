@@ -59,3 +59,7 @@ export const reports: ArOf<typeof en> = {
   fileReady: "جاهز للرفع (لم يتم تأكيده من وزارة الموارد " +
     "البشرية والتوطين أو باختبار لدى البنك)",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { reports: typeof reports }
+}

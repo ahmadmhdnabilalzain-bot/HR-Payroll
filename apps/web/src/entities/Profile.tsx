@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -29,7 +30,7 @@ export function Profile(p: { id?: string | undefined }) {
   if (e === undefined) return <Outside missing />;
   return (
     <section className={s.page}>
-      <h1>{say("a.pf.title")}</h1>
+      <PageHead title={say("a.pf.title")} />
       <nav aria-label={say("a.pf.pick")}>
         <ul className={s.picker}>
           {ENTITIES.map((x) => (

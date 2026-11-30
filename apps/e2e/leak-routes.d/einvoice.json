@@ -1,0 +1,12 @@
+{
+ "hr": [
+  "#/einvoice",
+  "#/einvoice/checks",
+  "#/einvoice/export"
+ ],
+ "gm": [
+  "#/einvoice",
+  "#/einvoice/checks",
+  "#/einvoice/export"
+ ]
+}

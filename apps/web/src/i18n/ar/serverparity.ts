@@ -38,3 +38,7 @@ export const serverparity: ArOf<typeof en> = {
     "خارج صافي الراتب.",
   scope: "قواعد البر الرئيسي في الإمارات",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { serverparity: typeof serverparity }
+}

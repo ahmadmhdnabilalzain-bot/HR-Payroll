@@ -62,7 +62,8 @@ function breaches(text: string): string[] {
 }
 
 // Not inside a word or a string: `"import", "x"` is a list, not an import.
-const SPEC = /(?<![\w"'`])(?:from|import)\s*\(?\s*"([^"]+)"/g;
+// Not after a dot either: `"QA.from": {` is a key name, not an import.
+const SPEC = /(?<![\w"'`.])(?:from|import)\s*\(?\s*"([^"]+)"/g;
 
 function specifiers(text: string): string[] {
   return [...stripComments(text).matchAll(SPEC)].map((m) => m[1] ?? "");
@@ -115,6 +116,10 @@ describe("pure core", () => {
     expect(specifiers('import { x } from "node:fs";')).toEqual(
       ["node:fs"]);
   });
+  it("a key named like QA.from is not an import", () => {
+    expect(specifiers('"QA.from": { value: null, status: "x" },'))
+      .toEqual([]);
+  });
   it("the scanner flags planted breaches", () => {
     expect(breaches('import { x } from "node:fs";')).toEqual(
       ["node: import"]);
@@ -161,10 +166,10 @@ describe("pure core", () => {
 describe("package exports", () => {
   const pkg = JSON.parse(readFileSync(join(SRC, "..", "package.json"),
     "utf8")) as { name: string; exports: Record<string, string> };
-  it("maps . to the pure barrel and ./shell to the shell", () => {
+  it("maps . to the pure barrel, ./shell to the shell, ./crm to crm", () => {
     expect(pkg.name).toBe("@payroll/engine");
     expect(pkg.exports).toEqual({ ".": "./src/index.ts",
-      "./shell": "./src/shell.ts" });
+      "./shell": "./src/shell.ts", "./crm": "./src/crm/index.ts" });
     for (const target of Object.values(pkg.exports)) {
       expect(() => readFileSync(join(SRC, "..", target))).not.toThrow();
     }
@@ -175,6 +180,15 @@ describe("package exports", () => {
     expect(typeof core.calculateSettlement).toBe("function");
     expect(typeof shell.runCases).toBe("function");
     expect("runCases" in core).toBe(false);
+  });
+});
+
+describe("crm entry point", () => {
+  const { files, bare } = reach(join(SRC, "crm", "index.ts"));
+  it("is pure core: no bare import and no shell file", () => {
+    expect(files.size).toBeGreaterThan(1);
+    expect([...bare]).toEqual([]);
+    for (const f of files) expect(isCore(f), f).toBe(true);
   });
 });
 

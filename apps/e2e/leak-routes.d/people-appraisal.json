@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/people/growth/appraisals/cyc-2026-q4/calibration"
+ ],
+ "gm": [
+  "#/people/growth/appraisals/cyc-2026-q4/calibration"
+ ],
+ "manager": [
+  "#/me/appraisal"
+ ],
+ "employee": [
+  "#/me/appraisal"
+ ],
+ "finance_officer": [
+  "#/me/appraisal"
+ ],
+ "accountant": [
+  "#/me/appraisal"
+ ],
+ "pro_coordinator": [
+  "#/me/appraisal"
+ ],
+ "office_admin": [
+  "#/me/appraisal"
+ ],
+ "compliance_officer": [
+  "#/me/appraisal"
+ ],
+ "fleet_manager": [
+  "#/me/appraisal"
+ ],
+ "recruiter": [
+  "#/me/appraisal"
+ ],
+ "branch_manager": [
+  "#/me/appraisal"
+ ],
+ "auditor_readonly": [
+  "#/me/appraisal"
+ ],
+ "sales_manager": [
+  "#/me/appraisal"
+ ],
+ "sales_rep": [
+  "#/me/appraisal"
+ ]
+}

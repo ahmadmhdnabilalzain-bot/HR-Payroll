@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { Forms } from "./Admin";
 import { CompOffPerson } from "./Person";
@@ -49,8 +49,8 @@ export function CompOffView(p: ViewProps) {
       <section className={s.block} aria-labelledby="co-wait">
         <h2 id="co-wait" className={s.title}>
           {say("rq.waitTitle")} ({waits.length})</h2>
-        {waits.length === 0 ? <p className={s.quiet}>
-          {say("rq.waitNone")}</p> : <RequestList items={waits} showWho />}
+        {waits.length === 0 ? <Empty compact
+          title={say("rq.waitNone")} /> : <RequestList items={waits} showWho />}
       </section>
       <section className={s.block} aria-labelledby="co-team">
         <h2 id="co-team" className={s.title}>{say("page.team")}</h2>

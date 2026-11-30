@@ -1,3 +1,4 @@
+import { SettlementFx, SettlementHeld } from "./SettlementFx";
 import { fils } from "@payroll/engine";
 import { useState } from "react";
 import { Explainable } from "../components/explain";
@@ -59,9 +60,14 @@ function SentDecision(p: { x: SettlementView }) {
 function SentStatus(p: { x: SettlementView }) {
   const { t } = useLocale();
   const sent = useSent(p.x.employeeId);
-  return sent === undefined
-    ? <Status tone="check">{t("swPay.setToSend")}</Status>
-    : <RequestStatus r={sent} />;
+  return (
+    <>
+      {sent === undefined
+        ? <Status tone="check">{t("swPay.setToSend")}</Status>
+        : <RequestStatus r={sent} />}
+      <SettlementHeld employeeId={p.x.employeeId} />
+    </>
+  );
 }
 
 /** What the total holds so far, in plain words. */
@@ -255,6 +261,7 @@ function Statement(p: { x: SettlementView }) {
                     <Money value={total} size="md" /></span>
                 </li>
               </ul>
+              <SettlementFx employeeId={x.employeeId} total={total} />
               <p className={s.note}>{t("swPay.setPayByLead")}{" "}
                 <Explainable explanation={x.dueExplanation}>{x.due}
                 </Explainable>{t("swPay.setPayByTail")}</p>

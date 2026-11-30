@@ -1,0 +1,5 @@
+{
+  "setup": ["setup-erp"],
+  "ledger": ["ledger", "ledger-export"],
+  "payables": ["payables"]
+}

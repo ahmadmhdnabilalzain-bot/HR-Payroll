@@ -22,4 +22,12 @@ export const AREAS: readonly Area[] = [
     },
     keywords: "finance check pay run second person chain sign off " +
       "maker checker" },
+  { id: "pay.runcorr", section: "pay", group: "month",
+    label: { en: "Run corrections", ar: "تصحيحات الكشف" }, status: "live",
+    archetype: "custom", roles: ["hr", "gm"], noIt: true,
+    route: { section: "pay-run", rest: ["run-corrections"] },
+    count: (c) => c.state.payCorr.items.filter((x) =>
+      x.status === "draft").length || null,
+    keywords: "correction signed off run rectification deduction carried " +
+      "no recall mistake overtime owed back" },
 ];

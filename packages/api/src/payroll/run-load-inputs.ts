@@ -11,6 +11,7 @@ import {
 import { dubaiDate } from "../time/dubai";
 import { buildPayInputs } from "../time/pay-inputs";
 import { loadPayInputSource } from "../time/pay-inputs-load";
+import { amountOpener, sealLegacy } from "./deduction-seal";
 import type { FrozenPolicy } from "./policy";
 import {
   absencesOf,
@@ -106,7 +107,9 @@ export async function loadRunInputs(tx: Db, deps: HandlerDeps,
   const { first, last } = periodBounds(period);
   const kinds = await leaveTypeKinds(tx, companyId);
   const terms = await termsOf(tx, companyId);
-  const ded = await openDeductions(tx, companyId, asOf);
+  await sealLegacy(tx, deps, companyId);
+  const ded = await openDeductions(tx, companyId,
+    await amountOpener(tx, deps, companyId), asOf);
   const ids = people.map((p) => p.id);
   const leave = await leaveRows(tx, companyId, first, last, ids);
   const year = await leaveRows(tx, companyId, `${period.year}-01-01`, last,
