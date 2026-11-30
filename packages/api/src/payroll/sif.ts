@@ -8,6 +8,7 @@ import { ApiError } from "../http/errors";
 import { leaveDays, periodBounds } from "../leave/days";
 import { listEmployees } from "../people/employees";
 import { dubaiDate, dubaiTime } from "../time/dubai";
+import { settlementHasAccount, settlementNetOf } from "./leaver-settlement";
 import { accountOf, withCorrections } from "./payee-account";
 import { signedOffAccounts } from "./account-corrections";
 import type { SnapshotEmployee } from "./compute";
@@ -32,6 +33,12 @@ export interface SifInput {
   /** The approved run's employees: payment details, labour id. */
   snapshot: Map<string, SnapshotEmployee>;
   at: Date;
+  /**
+   * The company setting (24av): a leaver's settlement net joins the
+   * file, in the leave-encashment part of the person's one line (the
+   * format has one EDR per person). Off: the file is what it was.
+   */
+  settlementInFile?: boolean;
 }
 
 /**
@@ -68,7 +75,7 @@ function evpOf(b: Record<SifBucket, bigint>, personId: string,
 }
 
 function employeeLine(p: Payslip, s: SnapshotEmployee,
-  period: SifInput["period"]): SifEmployee {
+  period: SifInput["period"], withSettlement = false): SifEmployee {
   const { first, last } = periodBounds(period);
   const payStart = s.joiningDate > first ? s.joiningDate : first;
   const payEnd = s.lastWorkingDate !== null && s.lastWorkingDate < last
@@ -77,6 +84,9 @@ function employeeLine(p: Payslip, s: SnapshotEmployee,
   const acct = accountOf(s)!;
   const routing = acct.routingCode;
   const b = sifBuckets(p);
+  if (withSettlement && settlementHasAccount(s)) {
+    b.leaveEncashment += settlementNetOf(p, s);
+  }
   const variable = fils(EVP.reduce((n, k) => n + b[k], 0n));
   const edr = { personId, routingCode: routing, account: acct.iban,
     payStart, payEnd, days: leaveDays(payStart, payEnd),
@@ -124,7 +134,8 @@ export function buildSifBatch(i: SifInput): SifBatch {
     createdDate: dubaiDate(i.at), createdTime: dubaiTime(i.at).hhmmss,
     month: i.period,
     employees: paid.map((p) => employeeLine(p,
-      i.snapshot.get(p.employeeId)!, i.period)) };
+      i.snapshot.get(p.employeeId)!, i.period,
+      i.settlementInFile === true)) };
 }
 
 /**
@@ -158,7 +169,8 @@ export async function loadSifBatch(tx: Db, deps: HandlerDeps,
       : c?.wps_bank_routing ?? null,
     period: { year: run.year, month: run.month },
     payslips: await payslipsOfRun(tx, deps, companyId, run.id),
-    snapshot: new Map(effective.map((e) => [e.employeeId, e])), at });
+    snapshot: new Map(effective.map((e) => [e.employeeId, e])), at,
+    ...(snap.settlementInFile === true ? { settlementInFile: true } : {}) });
 }
 
 /**

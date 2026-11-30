@@ -28,6 +28,10 @@ import {
   listPayDeductions,
   putPayTerms,
 } from "../payroll/pay-records";
+import { getPayRunLeaverSettlements } from "../payroll/leaver-run";
+import { getPayLeaverSettings, putPayLeaverSettings }
+  from "../payroll/leaver-settings";
+import { listPayLoanBalances } from "../payroll/loan-balances";
 import { getPayRunChain, putPayRunChain, signOffPayRun } from
   "../payroll/chain";
 import { withApprovalChain } from "../payroll/chain-store";
@@ -75,6 +79,11 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "listPayDeductions", listPayDeductions);
   register(app, deps, "createPayDeduction", createPayDeduction);
   register(app, deps, "cancelPayDeduction", cancelPayDeduction);
+  register(app, deps, "getPayLeaverSettings", getPayLeaverSettings);
+  register(app, deps, "putPayLeaverSettings", putPayLeaverSettings);
+  register(app, deps, "listPayLoanBalances", listPayLoanBalances);
+  register(app, deps, "getPayRunLeaverSettlements",
+    getPayRunLeaverSettlements);
   register(app, deps, "listMyPayslips", async (ctx) => ({
     items: await myPayslips(ctx.tx, ctx.deps, ctx.tenant!) }));
   register(app, deps, "getPayslip", (ctx: IdCtx) =>

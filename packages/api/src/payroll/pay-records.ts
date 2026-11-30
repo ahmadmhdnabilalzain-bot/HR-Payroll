@@ -16,6 +16,9 @@ import type { Db } from "../db/db";
 import { parseAed, toMoney } from "../db/money";
 import type { ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import { sealerFor } from "../people/employees";
+import { amountOpener, sealAmounts, type OpenAmounts }
+  from "./deduction-seal";
 
 /**
  * The stored records a pay run computes from beyond salary, leave and
@@ -93,27 +96,30 @@ export async function putPayTerms(ctx: ReqCtx<PayTermsUpdate, unknown,
 }
 
 interface DedRow { id: string; employee_id: string; kind: string;
-  ref: string; amount_fils: bigint; instalment_fils: bigint | null;
+  ref: string; amount_fils: bigint | null; instalment_fils: bigint | null;
+  amount_enc: string | null; instalment_enc: string | null;
   consent_on_file: boolean; status: "open" | "cancelled";
   created_by: string; created_at: string; cancelled_at: string | null;
   taken: bigint }
 
 const DED = `SELECT d.id, d.employee_id, d.kind, d.ref, d.amount_fils,
-    d.instalment_fils, d.consent_on_file, d.status, d.created_by,
+    d.instalment_fils, d.amount_enc, d.instalment_enc, d.consent_on_file,
+    d.status, d.created_by,
     d.created_at, d.cancelled_at,
     coalesce((SELECT sum(t.taken_fils) FROM pay_deduction_takes t
       WHERE t.company_id = d.company_id AND t.deduction_id = d.id),
     0)::bigint AS taken
   FROM pay_deductions d`;
 
-function dedView(r: DedRow): PayDeduction {
-  const amount = BigInt(r.amount_fils);
+function dedView(r: DedRow, open: OpenAmounts): PayDeduction {
+  const a = open(r);
+  const amount = a.amount;
   const taken = BigInt(r.taken);
   return { id: r.id, employeeId: r.employee_id,
     kind: r.kind as PayDeduction["kind"], ref: r.ref,
     amount: toMoney(fils(amount)),
-    instalment: r.instalment_fils === null ? null
-      : toMoney(fils(BigInt(r.instalment_fils))),
+    instalment: a.instalment === null ? null
+      : toMoney(fils(a.instalment)),
     consentOnFile: r.consent_on_file, status: r.status,
     taken: toMoney(fils(taken)),
     remaining: toMoney(fils(amount > taken ? amount - taken : 0n)),
@@ -137,7 +143,8 @@ export async function listPayDeductions(ctx: ReqCtx<unknown,
       AND ($3::text IS NULL OR d.status = $3::text)
     ORDER BY d.created_at DESC, d.id`,
   [co(ctx), q.employeeId ?? null, q.status ?? null]);
-  return { items: rows.map(dedView) };
+  const open = await amountOpener(ctx.tx, ctx.deps, co(ctx));
+  return { items: rows.map((r) => dedView(r, open)) };
 }
 
 export async function createPayDeduction(ctx: ReqCtx<PayDeductionCreate>)
@@ -154,20 +161,23 @@ export async function createPayDeduction(ctx: ReqCtx<PayDeductionCreate>)
   }
   const id = ctx.deps.newId();
   const at = ctx.deps.now().toISOString();
+  // The amount and the instalment are stored sealed, never in clear.
+  const sealed = sealAmounts(
+    await sealerFor(tx, ctx.deps, c, "pay_deductions"), id,
+    parseAed(body.amount),
+    body.instalment === undefined ? null : parseAed(body.instalment));
   await tx.query(
     `INSERT INTO pay_deductions (id, company_id, employee_id, kind, ref,
-       amount_fils, instalment_fils, consent_on_file, status, created_by,
+       amount_enc, instalment_enc, consent_on_file, status, created_by,
        created_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'open', $9, $10)`,
-    [id, c, body.employeeId, body.kind, body.ref,
-      parseAed(body.amount).toString(),
-      body.instalment === undefined ? null
-        : parseAed(body.instalment).toString(),
-      body.consentOnFile, ctx.user!.id, at]);
+    [id, c, body.employeeId, body.kind, body.ref, sealed.amount_enc,
+      sealed.instalment_enc, body.consentOnFile, ctx.user!.id, at]);
   await appendAudit(tx, { companyId: c, at, actorUserId: ctx.user!.id,
     action: "pay-deduction.created", entityType: "pay-deduction",
     entityId: id, data: { employeeId: body.employeeId, kind: body.kind,
       consentOnFile: body.consentOnFile } });
-  return dedView(await loadDeduction(tx, c, id));
+  return dedView(await loadDeduction(tx, c, id),
+    await amountOpener(tx, ctx.deps, c));
 }
 
 /** Stops further takes; what was taken stays on record. */
@@ -186,5 +196,6 @@ export async function cancelPayDeduction(ctx: IdCtx): Promise<PayDeduction> {
   await appendAudit(tx, { companyId: c, at, actorUserId: ctx.user!.id,
     action: "pay-deduction.cancelled", entityType: "pay-deduction",
     entityId: d.id, data: { employeeId: d.employee_id, kind: d.kind } });
-  return dedView(await loadDeduction(tx, c, d.id));
+  return dedView(await loadDeduction(tx, c, d.id),
+    await amountOpener(tx, ctx.deps, c));
 }

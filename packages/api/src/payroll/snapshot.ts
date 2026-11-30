@@ -14,6 +14,7 @@ import { inPeriod, type RunSnapshot, type SnapshotEmployee } from "./compute";
 import { inputsAsOf } from "./cutoff";
 import { DEFAULT_POLICY, type FrozenPolicy } from "./policy";
 import { problemsError } from "./problems";
+import { loadSettlementInFile } from "./leaver-settings";
 import { loadPolicy } from "./policy-store";
 import { loadRunInputs } from "./run-load-inputs";
 import { EMPTY_INPUTS } from "./run-types";
@@ -93,7 +94,9 @@ export async function buildSnapshot(tx: Db, deps: HandlerDeps,
   return { period: body.period, employees, entries: body.entries,
     reimbursements, timeInputs: loaded.timeInputs,
     wpsRoute: await wpsRouteOf(tx, companyId),
-    policy, ...(asOf === null ? {} : { inputsAsOf: asOf }) };
+    policy, ...(asOf === null ? {} : { inputsAsOf: asOf }),
+    ...(await loadSettlementInFile(tx, companyId)
+      ? { settlementInFile: true as const } : {}) };
 }
 
 /** Keyed fingerprint under the company key (`Sealer.mac`). */

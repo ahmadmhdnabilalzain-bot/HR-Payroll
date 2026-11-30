@@ -14,6 +14,7 @@ export * from "./payroll-absence";
 export * from "./payroll-chain";
 export * from "./payroll-corrections";
 export * from "./payroll-records";
+export * from "./pay-leaver";
 export * from "./payroll-policy";
 export * from "./sif";
 export * from "./payment";

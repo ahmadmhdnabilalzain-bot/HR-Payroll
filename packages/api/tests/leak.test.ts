@@ -97,6 +97,8 @@ const ID_KIND: Record<string, Kind> = {
   listApiKeys: null,
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
   getPayRunChain: null,
+  getPayLeaverSettings: null, listPayLoanBalances: null,
+  getPayRunLeaverSettlements: "payRun",
   getPaymentChannel: null, getPayment: "payRun",
 };
 
