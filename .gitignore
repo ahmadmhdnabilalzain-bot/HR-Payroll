@@ -9,3 +9,4 @@ apps/web/src/pdf/brand-assets/
 .env
 .env.*
 !.env.example
+__pycache__/
