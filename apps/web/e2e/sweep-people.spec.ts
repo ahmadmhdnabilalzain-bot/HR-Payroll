@@ -10,6 +10,7 @@ test("new employee: HR adds from the offer, the GM signs off", async ({
   page }) => {
   await page.goto("/#/people/more/new");
   await page.getByRole("button", { name: /Add record: Faisal/ }).click();
+  await page.getByLabel("Gender").selectOption("male");
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await expect(page.getByText("Waiting for sign-off")).toBeVisible();
   await page.getByRole("button", { name:
@@ -28,6 +29,7 @@ test("new employee: a basic pay outside the band is refused", async ({
   page }) => {
   await page.goto("/#/people/more/new");
   await page.getByRole("button", { name: /Add record: Faisal/ }).click();
+  await page.getByLabel("Gender").selectOption("male");
   await page.getByLabel("Monthly basic pay (AED)").fill("90000");
   await page.getByRole("button", { name: "Send for sign-off" }).click();
   await expect(page.getByRole("alert")).toContainText("Basic pay for grade");

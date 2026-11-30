@@ -53,16 +53,19 @@ export function runView(d: DemoData, s: DemoState): RunView {
   const flow = s.runFlow;
   const run = runApprovalId(d) ?? "";
   const people = d.runPeople();
-  const holder = financeHolder(d);
+  const rp = d.runPeople();
+  // The Finance step is seeded from data (demo-data run-seed.ts); a
+  // roster without that person falls back to the seat's holder.
+  const holder = d.people.person(rp.financeId) !== null ? rp.financeId
+    : financeHolder(d);
   const asOf = d.payCalendar().asOf;
-  // HR prepared at 09:30; the seeded Finance check follows at 09:38.
-  const seed = { by: holder, on: `${asOf}T09:38:00+04:00` };
+  const seed = { by: holder, on: `${asOf}T${rp.financeAt}:00+04:00` };
   const at = decisionTime(run);
   const final = s.decided[run] === "approve"
     ? { by: people.checkerId, on: at === null ? asOf
       : demoClockIso(at, asOf, "09:30") } : null;
   const signs = runSigns(flow, { by: people.makerId,
-    on: `${asOf}T09:30:00+04:00` }, seed, final);
+    on: `${asOf}T${rp.makerAt}:00+04:00` }, seed, final);
   const seats = CHAINS[flow.chain];
   const next = nextStep(signs);
   const needsFinance = seats.includes("finance");

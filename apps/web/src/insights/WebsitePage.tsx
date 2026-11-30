@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { formatDayMonth, formatNumber } from "../i18n/format";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
+import { hrefOf } from "../demo/route";
 import { calcWebsite, type Slice } from "./calc";
 import { websiteDoc } from "./docs";
 import { explainWebsite, pct } from "./explain";
@@ -59,6 +60,8 @@ export function WebsitePage(p: { params?: Params }) {
           data="website" doc={() => websiteDoc(c, { lang,
             source: sourceText, owner: web.owner,
             demo: web.origin === "demo" })} />} />
+      <p className={l["note"]}>
+        <a href={hrefOf("insights", "website")}>{say("ws.back")}</a></p>
       <PeriodSelect value={pd} say={say} onChange={setPd} />
       <SaveViewBar page="website" params={pd === "all" ? {} : { pd }} />
       <SourceLine api={api} data={web === null ? null : { ...web, rows }}

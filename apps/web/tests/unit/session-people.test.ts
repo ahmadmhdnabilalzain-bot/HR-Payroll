@@ -95,10 +95,11 @@ describe("a signed-off new hire reflects across the demo", () => {
 
   it("calls by the new id do not throw", () => {
     const e = withSessionPeople(d, signed);
-    expect(e.people.payslip(hire.id)).toBeNull();
+    // A joiner has a first payslip now (people-lifecycle-hire.test.ts).
+    expect(e.people.payslip(hire.id)?.employeeId).toBe(hire.id);
     expect(e.people.documentsOf(hire.id)).toEqual([]);
     expect(e.people.emiratesIdFull(hire.id)).toBeNull();
-    expect(e.people.annualBalance(hire.id, [])).toBeNull();
+    expect(e.people.annualBalance(hire.id, [])?.employeeId).toBe(hire.id);
     expect(e.grades.of(hire.id) ?? null).toBeNull();
   });
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { itemHref } from "../item/href";
 import type { ViewProps } from "../kernel/ui";
 import { useToast } from "../ui/Toast";
 import { bonusRunRows, type BonusRunRow } from "./runs";
@@ -115,6 +116,9 @@ function List(p: { o: Other }) {
                 <a href={hrefOf("otherpay", x.id)}>
                   {x.id}: {say(`type.${x.type}`)}</a>
                 <span className={s.muted}>{o.payee(x.payee)}</span>
+                <a className={s.itemLink}
+                  href={itemHref("other-payment", x.id)}>
+                  {say("page.item")}</a>
                 <span className={s.muted}>
                   {waitingSeat(x) === null ? "" : say("list.waits",
                     { who: say(`seat.${waitingSeat(x) ?? "hr"}`) })}

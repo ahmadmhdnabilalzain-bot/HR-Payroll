@@ -5,12 +5,12 @@ import { COMMERCIAL_IDS } from "./helpers/optional-ids";
 import { discoverModules } from "../../src/kernel/registry";
 
 /**
- * docs/specs/module-wiring-map.md must name every registered module and
+ * docs/specs/module-inventory-map.md must name every registered module and
  * every commercial id in backticks, so the map cannot rot when a module
  * is added.
  */
 const DOC = readFileSync(join(__dirname, "../../../../docs/specs/" +
-  "module-wiring-map.md"), "utf8");
+  "module-inventory-map.md"), "utf8");
 
 describe("module wiring map", () => {
   it("names every registered module id", () => {

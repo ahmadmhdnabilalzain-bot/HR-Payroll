@@ -4,6 +4,13 @@ import type { DemoData, Employee } from "./data/types";
 import type { NewHire } from "./more-state";
 import type { DemoState } from "./state";
 import type { AuditAddition } from "./audit-state";
+import { leftBy, type LeftSource } from "../resign/left";
+import {
+  hireOfSlip,
+  joinerBalance,
+  joinerExplain,
+  joinerPayslipView,
+} from "./joiner-pay";
 
 /**
  * The company as the session has changed it: people who joined and
@@ -22,7 +29,7 @@ import type { AuditAddition } from "./audit-state";
  * With nothing to overlay the input object itself is returned.
  */
 export type OverlayState = Pick<DemoState, "newHires" | "decided" |
-  "reqSteps" | "reqMade">;
+  "reqSteps" | "reqMade"> & LeftSource;
 
 /** A person made in this session by a signed-off new employee record. */
 export interface Joiner {
@@ -141,6 +148,9 @@ function approverFor(h: NewHire, branch: string, people: readonly Person[],
   return (local[0] ?? senior[0])?.id ?? gmId;
 }
 
+const nonEmpty = (v: string | undefined, fallback: string): string =>
+  v === undefined || v.trim() === "" ? fallback : v.trim();
+
 function personFrom(d: DemoData, j: Joiner, people: readonly Person[]):
   Person {
   const h = j.hire;
@@ -155,15 +165,15 @@ function personFrom(d: DemoData, j: Joiner, people: readonly Person[]):
   const domain = people.find((x) => x.email.includes("@"))?.email
     .split("@")[1] ?? "";
   return { id: h.id, number: h.number,
-    name: { en: h.name, ar: h.name },
-    role: { en: j.jobTitle, ar: j.jobTitle }, departmentId: h.departmentId,
+    name: { en: h.name, ar: nonEmpty(h.nameAr, h.name) },
+    role: { en: j.jobTitle, ar: nonEmpty(h.roleAr, j.jobTitle) },
+    departmentId: h.departmentId,
     department: { en: j.department, ar: j.department },
     branch: { en: branch, ar: branch }, status, statusDate,
     joinedOn: h.startOn, leftOn: null, probationEndsOn: ends,
     grade: h.grade, nationality: h.nationality,
-    // The form has no gender field: not asked, so the leave rule that
-    // depends on it treats the record as male until it is filled.
-    gender: "male", uaeNational: h.nationality === "AE",
+    // Asked on the form; a record from before that reads as male.
+    gender: h.gender ?? "male", uaeNational: h.nationality === "AE",
     email: domain === "" ? "" : `${slug(h.name)}@${domain}`,
     emiratesIdMasked: "", ibanMasked: null,
     approverId: approverFor(h, branch, people, d.people.personas().gmId) };
@@ -197,26 +207,38 @@ function chartWith(root: OrgChartNode, add: readonly Person[]):
     : { ...out, children: [...out.children, ...lost] };
 }
 
+// NEEDS NATIVE REVIEW
+const scope = { en: "UAE mainland rules", ar: "قواعد البر الرئيسي" };
+const ends = (j: Joiner): string => addMonths(j.startOn,
+  j.hire.probationMonths);
+
 const seen = new WeakMap<DemoData, { key: string; out: DemoData }>();
 
 /** The key says whether the overlay changed since the last build. */
 const keyOf = (j: readonly Joiner[], x: readonly DetailLine[]): string =>
   JSON.stringify([j.map((y) => [y.id, y.name, y.startOn, y.hire.grade,
-    y.hire.departmentId, y.hire.location]),
+    y.hire.departmentId, y.hire.location, y.hire.gender,
+    y.hire.nameAr, y.hire.roleAr, String(y.hire.basic)]),
   x.map((y) => [y.requestId, y.value])]);
 
 export function withSessionPeople(d: DemoData, s: OverlayState): DemoData {
   const joiners = joinersOf(d, s);
   const names = detailsOf(d, s).filter((x) => x.fieldId === NAME_FIELD);
-  if (joiners.length === 0 && names.length === 0) return d;
-  const key = keyOf(joiners, names);
+  const left = leftBy(s, d.people.asOf, d.people.personas().gmId);
+  if (joiners.length === 0 && names.length === 0 && left.size === 0) {
+    return d;
+  }
+  const key = keyOf(joiners, names) + JSON.stringify([...left]);
   const hit = seen.get(d);
   if (hit !== undefined && hit.key === key) return hit.out;
   const rename = new Map(names.map((x) => [x.employeeId, x.value]));
   const base = d.people.people().map((p) => {
     const to = rename.get(p.id);
-    return to === undefined || to === "" ? p
+    const named = to === undefined || to === "" ? p
       : { ...p, name: { ...p.name, en: to } };
+    const gone = left.get(p.id);
+    return gone === undefined ? named : { ...named, status: "left" as const,
+      statusDate: gone, leftOn: gone };
   });
   const added = joiners.map((j) => personFrom(d, j, base));
   const all = [...base, ...added];
@@ -227,11 +249,28 @@ export function withSessionPeople(d: DemoData, s: OverlayState): DemoData {
   const people: DemoData["people"] = { ...d.people,
     people: () => all, person: (id) => byId.get(id) ?? null,
     approverOf: (id) => byId.get(id)?.approverId ?? d.people.approverOf(id),
-    payslip: (id) => isNew(id) ? null : d.people.payslip(id),
+    payslip: (id) => {
+      const j = joiners.find((x) => x.id === id);
+      return j === undefined ? d.people.payslip(id)
+        : joinerPayslipView(j.hire, ends(j), d.people.payslip(
+          d.people.personas().employeeId)?.rulesScope ?? scope);
+    },
+    explain: (slipId, traceId, title, lang) => {
+      const j = joiners.find((x) => x.id === hireOfSlip(slipId));
+      return j === undefined
+        ? d.people.explain(slipId, traceId, title, lang)
+        : joinerExplain(j.hire, ends(j), traceId, title, lang,
+          lang === "ar" ? nonEmpty(j.hire.nameAr, j.name) : j.name,
+          (d.people.payslip(d.people.personas().employeeId)?.rulesScope
+            ?? scope)[lang]);
+    },
     documentsOf: (id) => isNew(id) ? [] : d.people.documentsOf(id),
     emiratesIdFull: (id) => isNew(id) ? null : d.people.emiratesIdFull(id),
-    annualBalance: (id, uses) => isNew(id) ? null
-      : d.people.annualBalance(id, uses) };
+    annualBalance: (id, uses) => {
+      const j = joiners.find((x) => x.id === id);
+      return j === undefined ? d.people.annualBalance(id, uses)
+        : joinerBalance(j.hire, d.people.asOf);
+    } };
   const employee = (id: string): Employee => {
     const p = byId.get(id);
     return p === undefined || (!isNew(id) && !rename.has(id))

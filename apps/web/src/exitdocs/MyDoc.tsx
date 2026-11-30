@@ -27,7 +27,7 @@ const TONE: Record<DocState, Tone> = { none: "neutral", waiting: "check",
  * (record a paper copy, withdraw) are on the Pay pages, not here.
  */
 export function MyDocView(q: ViewProps) {
-  const { t: tr } = useLocale();
+  const { t: tr, lang } = useLocale();
   const { data, state } = useDemo();
   if (q.rest.length > 0) return <Outside missing />;
   if (state.readOnly || state.role === "it") return <Outside />;
@@ -60,7 +60,7 @@ export function MyDocView(q: ViewProps) {
           <SignBox doc={doc} name={name} own />
           <div>
             <DownloadPdf label={tr("swMisc.exitDownloadPdf")} menu={false}
-              doc={() => settlementDocPdf(data, doc)} />
+              doc={() => settlementDocPdf(data, doc, lang)} />
           </div>
         </div>)}
     </div>

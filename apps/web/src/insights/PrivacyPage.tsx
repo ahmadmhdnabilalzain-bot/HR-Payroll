@@ -1,12 +1,15 @@
+import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { PERSON_COLUMNS } from "./csv";
-import { loadSocial, loadWebsite, KINDS } from "./data";
-import { activeOf, type DataKind, type InsEvent } from "./model";
+import { CONNECTION_LABEL, loadSocial, loadWebsite, KINDS } from "./data";
+import { connectedOf, hasData, type DataKind,
+  type InsEvent } from "./model";
 import { CAPS, matrixFor } from "./seats";
+import { providerFor } from "./providers";
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import x from "./seats.module.css";
@@ -22,6 +25,8 @@ export interface StoredLine {
 /** Everything the page says it holds, counted from the real state. */
 export interface PrivacySummary {
   lines: StoredLine[];
+  /** The accounts connected for each kind (a Demo connection each). */
+  connections: { data: DataKind; platforms: string[] }[];
   imports: number;
   clears: number;
   reports: number;
@@ -47,16 +52,17 @@ const countOf = (log: readonly InsEvent[], kind: InsEvent["kind"])
 /** Pure: the numbers on the privacy page, equal to the logs. */
 export function privacySummary(s: PrivacyState): PrivacySummary {
   const lines = KINDS.map((data): StoredLine => {
-    const e = activeOf(s.insLog, data);
     const got = data === "website" ? loadWebsite(s.insLog)
       : loadSocial(s.insLog);
-    if (e === null || got === null) return { data, active: null };
+    if (got === null) return { data, active: null };
     const dates = got.rows.map((r) => r.date).sort();
     return { data, active: { origin: got.origin, owner: got.owner,
       label: got.label, rows: got.rows.length, from: dates[0] ?? "",
       to: dates[dates.length - 1] ?? "" } };
   });
-  return { lines, imports: countOf(s.insLog, "import"),
+  const connections = KINDS.map((data) => ({ data,
+    platforms: connectedOf(s.insLog, data) }));
+  return { lines, connections, imports: countOf(s.insLog, "import"),
     clears: countOf(s.insLog, "clear"),
     reports: countOf(s.insLog, "report"),
     views: s.insViews?.length ?? 0, rules: s.insRules?.length ?? 0,
@@ -79,6 +85,11 @@ export function PrivacyPage() {
       toast.show(say("pv.cleared", { kind: word(`pv.kind.word.${data}`) }));
     }
   };
+  const conns = sum.connections.flatMap((c) => c.platforms.map((p) => ({
+    data: c.data, platform: p,
+    name: c.data === "website" ? say("cn.site")
+      : word(`p.${p}`),
+    account: providerFor(c.data, p)?.describe().account ?? "" })));
   const roles = (["gm", "hr", "manager", "it", "employee"] as const)
     .map((r) => {
       const m = matrixFor(r, state.insSeats);
@@ -106,7 +117,8 @@ export function PrivacyPage() {
                 <th scope="row">{word(`pv.kind.${r.data}`)}</th>
                 {r.active === null ? (
                   <td colSpan={4}>{say("pv.nothing")}</td>) : (<>
-                  <td>{r.active.origin === "demo" ? say("pv.src.demo")
+                  <td>{r.active.label === CONNECTION_LABEL ? say("cn.demo.h")
+                    : r.active.origin === "demo" ? say("pv.src.demo")
                     : say("pv.src.csv", { label: r.active.label })}</td>
                   <td>{r.active.owner}</td>
                   <td>{num(r.active.rows)}</td>
@@ -125,6 +137,34 @@ export function PrivacyPage() {
             b: num(sum.clears), c: num(sum.reports) })}</li>
           <li>{say("pv.log.seats", { n: num(sum.seatChanges) })}</li>
         </ul>
+      </section>
+      <section className={l["card"]} aria-label={say("cn.pv.h")}>
+        <h2 className={l["h2"]}>{say("cn.pv.h")}</h2>
+        {conns.length === 0 ? (
+          <p className={l["note"]}>{say("cn.pv.none")}</p>) : (
+          <ul className={x["lines"]}>
+            {conns.map((c) => (
+              <li key={`${c.data}-${c.platform}`}>{say("cn.pv.line", {
+                name: c.name, account: c.account })}</li>))}</ul>)}
+        {(["social", "website"] as const).map((k) => {
+          const p = providerFor(k, k === "website" ? "website"
+            : "instagram");
+          return p === null ? null : (
+            <div key={k}>
+              <p className={l["note"]}>{say("cn.pv.reads", {
+                list: p.reads.map((w) => say(w)).join("; ") })}</p>
+              <p className={l["note"]}>{say("cn.pv.never", {
+                list: p.neverReads.map((w) => say(w)).join("; ") })}</p>
+            </div>);
+        })}
+        <p className={l["note"]}>{say("cn.pv.how")}</p>
+        <div className={l["acts"]}>
+          {(["social", "website"] as const).map((k) => (
+            <a key={k} className={`${b.btn} ${b.secondary}`}
+              href={hrefOf("insights", k)}>{say("cn.pv.go", {
+                module: say(k === "website" ? "t.website"
+                  : "t.social") })}</a>))}
+        </div>
       </section>
       <section className={l["card"]} aria-label={say("pv.never.h")}>
         <h2 className={l["h2"]}>{say("pv.never.h")}</h2>
@@ -152,7 +192,7 @@ export function PrivacyPage() {
         <div className={l["acts"]}>
           {KINDS.map((k) => (
             <button key={k} type="button" className={`${b.btn} ${b.secondary}`}
-              disabled={!canAct || activeOf(state.insLog, k) === null}
+              disabled={!canAct || !hasData(state.insLog, k)}
               onClick={() => clear(k)}>{word(`pv.clear.${k}`)}</button>))}
         </div>
         {sum.lines.every((r) => r.active === null) && (

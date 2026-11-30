@@ -20,6 +20,7 @@ import { gratuityLiability } from "./source";
 import { act, intelStore, type RoomDoc } from "./state";
 import { useStore } from "./store";
 import { useIntel, type Intel } from "./useIntel";
+import { SampleEmpty } from "../../ux/flow/SampleEmpty";
 
 const when = (ms: number): string => new Date(ms).toLocaleString("en-GB",
   { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
@@ -280,7 +281,7 @@ function Links(p: { i: Intel; write: boolean }) {
             </div>
           </div>
         </form>)}
-      {i.is.roomLinks.length === 0 ? <Empty compact
+      {i.is.roomLinks.length === 0 ? <SampleEmpty kind="links" compact
         title={t("swW2A.roomEmptyLinks")} /> : (
         <ul className={s.list}>
           {i.is.roomLinks.map((l) => {

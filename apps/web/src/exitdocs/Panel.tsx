@@ -57,7 +57,7 @@ function hrNotes(ids: readonly string[]): MessageKey[] {
  */
 export function SettleDocPanel(q: { settlement: SettlementView }) {
   const x = q.settlement;
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const live = liveDoc(state, x.employeeId);
@@ -142,7 +142,7 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
           <SignBox doc={live} name={x.name} />
           <div>
             <DownloadPdf label={t("swMisc.exitDownloadPdf")} menu={false}
-              doc={() => settlementDocPdf(data, live)} />
+              doc={() => settlementDocPdf(data, live, lang)} />
           </div>
         </>)}
     </div>

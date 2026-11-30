@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { downloadText } from "../lib/download";
 import b from "../ui/button.module.css";
@@ -7,7 +8,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import { LAYOUTS, parseSocial, parseWebsite, rejectionCsv, SAMPLE,
   type Parsed, type Problem } from "./csv";
-import { DEMO_OWNER, activeOf, type AccountType, type DataKind,
+import { DEMO_OWNER, hasData, type AccountType, type DataKind,
   type InsEvent } from "./model";
 import { useInsights } from "./useInsights";
 import { wordOf, type WordKey } from "./words";
@@ -110,12 +111,20 @@ export function ImportPage() {
       source: e.origin === "demo" ? say("r.src.demo") : e.label,
       owner: e.owner, n: e.origin === "demo" ? "-" : e.rows.length,
       m: e.rejected ?? 0 })
+    : e.kind === "connect" || e.kind === "disconnect"
+      ? say("i.ev.detail.conn", { kind: kindWord(e.data),
+        platform: e.platform === "website" ? say("cn.site")
+          : say(`p.${e.platform}` as WordKey) })
     : e.kind === "report" ? say("i.ev.detail.report",
       { kind: kindWord(e.data), format: e.format })
       : say("i.ev.detail.clear", { kind: kindWord(e.data) });
   return (
     <div className={l["page"]}>
-      <PageHead title={say("t.import")} lede={say("l.import")} />
+      <PageHead title={say("cn.file.title")} lede={say("l.import")} />
+      <p className={l["note"]}>{say("cn.file.note")}{" "}
+        <a href={hrefOf("insights", "social")}>{say("t.social")}</a>
+        {", "}
+        <a href={hrefOf("insights", "website")}>{say("t.website")}</a></p>
       <p className={l["note"]}>{say("r.rule")}</p>
       {!canAct && <p className={l["note"]}>{say("r.readOnly")}</p>}
       <section className={l["card"]} aria-label={say("i.demoH")}>
@@ -126,7 +135,7 @@ export function ImportPage() {
             <button key={k} type="button" className={`${b.btn} ${b.secondary}`}
               disabled={!canAct} onClick={() => demo(k)}>
               {say("i.useDemo", { kind: kindWord(k) })}</button>))}
-          {KINDS.map((k) => activeOf(api.log, k) !== null && (
+          {KINDS.map((k) => hasData(api.log, k) && (
             <button key={`c-${k}`} type="button"
               className={`${b.btn} ${b.quiet}`} disabled={!canAct}
               onClick={() => clear(k)}>

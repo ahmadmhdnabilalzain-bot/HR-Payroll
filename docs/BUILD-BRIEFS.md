@@ -810,3 +810,39 @@ throttle-purge job scheduler; CI: pnpm audit, SAST, a browser smoke job, the
 postgres image pinned by digest; engine hygiene notes of section 7 (purity
 test aliased globals, source id, wording, Arabic comma); GlitchTip and ops
 steps documented as runnable scripts. Skip every tenant-pack item.
+
+## ERP PORTS (owner's own earlier ERP): tasks 38 and 39
+The owner built an earlier ERP (his own repository). Whatever is portable is
+COPIED and adapted, not rewritten. Study docs: docs/catalogue/erp-port-
+inventory-hr-platform.md (and -ops.md when it exists): verdicts A1 (copy and
+run its tests), A2 (swap money to bigint fils and errors to EngineError, tests
+translate one to one), B (schema to SQL migrations), C (UI: rewrite).
+### 38. build-erp-port-1 (branch claude/build-erp-port-1)
+Port the top ready-to-port files in import/erp/ (41 files and 29 tests copied
+from the source), in this order, each as its own commit with its tests
+running in MubinFlow's vitest: (1) import engine (csv, fields, checks) into a
+data-import module that the existing people-core import uses; (2) approvals:
+field-conditions, delegation-rules, fallback-chain, bulk-rules, then chain,
+routing, sub-chains, expression as the ENGINE of a richer approval chain that
+the existing request/inbox engine can call (conditions, branches, delegation,
+bulk sign-off): keep the existing amount-only chains working as the default;
+(3) arabic-numbers (amount in Arabic words) and arabic-values for letters and
+cheques; (4) analysis engine, chart and types as the engine under
+build-reports-builder's builder (adapter, not a rewrite); (5) pay elements
+formula, calc, retro, proration, amounts (a formula language with retro pay)
+behind a company policy, default off, headline figures unchanged; (6) SSO
+claims and SCIM format helpers (pure), group rules (leave SAML libraries out
+for now: write down the library licences and what is needed); (7) segregation
+of duties matrix and access-review rules, customization field modes; (8) loan
+schedule, fine deductions, journal-entry testing rules (jet-rules), signing
+canonical and seal (the signature seal), webhook SSRF guard (extend url-guard
+with a DNS check); (9) the small A1 drop-ins: jobs lease and schedule, chat
+rules, leave tiers, vacancy calc, phone-clock calc; (10) the device protocol
+and grouping into the attendance-device layer WITHOUT naming any device
+vendor (generic adapter). For each: scrub client and system names, convert
+money to fils, errors to EngineError, text to catalogues (en and ar), constants
+into rule packs with source and status, add a screen or setting only where one
+is needed (new files; other sessions edit nearby code), unit tests, Arabic
+parity, audit entries; delete import/erp when done. Headline figures never
+change. Each ported module registers like a normal module (24dm: everything on,
+own pages).

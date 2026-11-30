@@ -137,6 +137,19 @@ export interface TileDef {
   provide(d: DemoData, s: DemoState): Tile;
 }
 
+/**
+ * A cross-module step (contract rule 3, task 27): runs after the slice
+ * reducer for one of `types` and may change OTHER slices of the state,
+ * so two optional modules meet without importing each other's screens.
+ * Pure: the same `prev`, `next` and action give the same result, and it
+ * must be safe to run twice (it checks what is already there).
+ */
+export interface EffectDef {
+  id: string;
+  types: readonly string[];
+  run(prev: DemoState, next: DemoState, a: Action): DemoState;
+}
+
 /** What a module adds to the app. */
 export interface ModuleDef extends ModuleManifest {
   /** Top-level route sections the module owns (`#/okr/...`). */
@@ -151,6 +164,11 @@ export interface ModuleDef extends ModuleManifest {
   tailNotes?: () => readonly TailNoteDef[];
   tasks?: () => readonly TaskDef[];
   tiles?: () => readonly TileDef[];
+  /** Cross-module steps run after a slice reducer (see EffectDef). */
+  effects?: () => readonly EffectDef[];
+  /** Runs once when the registry builds its slices (before the first
+   * render): a wiring module sets its ports here. Idempotent. */
+  install?: () => void;
 }
 
 export function defineModule<const M extends ModuleDef>(m: M): M {

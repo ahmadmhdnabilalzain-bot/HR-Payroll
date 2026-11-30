@@ -86,8 +86,10 @@ test("a supplier invoice: read, check, draft, signed off by another",
       .click();
     await expect(page.getByText("Signed off", { exact: true }).first())
       .toBeVisible();
-    await expect(page.getByText(/Booking comes with the finance ledger/))
+    await expect(page.getByText(/Ready to start a bill from/))
       .toBeVisible();
+    await expect(page.getByRole("link", { name: "Open Bills" }))
+      .toHaveAttribute("href", "#/payables/bills");
   });
 
 test("a picture says it could not be read; no values are invented",
