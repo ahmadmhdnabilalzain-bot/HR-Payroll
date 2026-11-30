@@ -38,7 +38,10 @@ const pay = buildPayView();
 const x = pay.settlements[0]!;
 const hr = personFor(d, "hr");
 const t = createT("en");
-const as = (role: DemoState["role"]): DemoState => ({ ...INITIAL, role });
+// These walk a document's life from nothing issued: the story's seeded
+// (signed) document is set aside (exitdocs-seed.test.ts covers it).
+const as = (role: DemoState["role"]): DemoState => ({ ...INITIAL, role,
+  settleDocs: [], nextSettleDoc: 1 });
 const run = (s: DemoState, ...a: Action[]): DemoState => a.reduce(reduce, s);
 
 const inputs = (over: Partial<Parameters<typeof buildDoc>[0]> = {}) =>

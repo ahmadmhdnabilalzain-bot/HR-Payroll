@@ -20,6 +20,19 @@ const go = async (page: Page, hash: string): Promise<void> => {
 
 const EXIT = "#/pay-run/more/exit/emp-014";
 
+/** The story starts with the leaver's document signed (exitdocs/
+ * seed.ts). HR takes the signature back and withdraws it, so the walk
+ * below starts from nothing issued. Call on the Settlement document tab.
+ */
+async function clearSeeded(page: Page): Promise<void> {
+  const main = page.locator("main");
+  await expect(main).toContainText("SD-2026-0001");
+  await main.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(main).toContainText("Waiting for the signature");
+  await main.getByRole("button", { name: "Withdraw", exact: true }).click();
+  await expect(main).toContainText("Not issued yet");
+}
+
 test("settlement document: locked, issued, signed, then cancellation opens",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "role menu is an avatar");
@@ -28,6 +41,9 @@ test("settlement document: locked, issued, signed, then cancellation opens",
     await asRole(page, /^HR/);
     await go(page, EXIT);
     const main = page.locator("main");
+    await page.getByRole("tab", { name: "Settlement document" }).click();
+    await clearSeeded(page);
+    await page.getByRole("tab", { name: "Steps" }).click();
 
     // The cancellation step is locked until the document is signed.
     const visa = main.locator("li", { hasText: "Residence visa cancelled" });
@@ -50,7 +66,7 @@ test("settlement document: locked, issued, signed, then cancellation opens",
     await page.getByRole("button", { name: "Issue the settlement document" })
       .click();
     await expect(main).toContainText("Waiting for the signature");
-    await expect(main).toContainText("SD-2026-0001");
+    await expect(main).toContainText("SD-2026-0002");
 
     // Still locked while it waits.
     await page.getByRole("tab", { name: "Steps" }).click();
@@ -85,9 +101,9 @@ info) => {
   await page.goto("/");
   await asRole(page, /^HR/);
   await go(page, EXIT);
+  // The story's seeded document is already issued and signed.
   await page.getByRole("tab", { name: "Settlement document" }).click();
-  await page.getByRole("button", { name: "Issue the settlement document" })
-    .click();
+  await expect(page.locator("main")).toContainText("SD-2026-0001");
   await asRole(page, /^IT/);
   await go(page, EXIT);
   const body = page.locator("main");
@@ -105,6 +121,9 @@ test("the cancellation lock holds on the People leavers page too",
     test.skip(info.project.name === "phone", "role menu is an avatar");
     await page.goto("/");
     await asRole(page, /^HR/);
+    await go(page, EXIT);
+    await page.getByRole("tab", { name: "Settlement document" }).click();
+    await clearSeeded(page);
     await go(page, "#/people/moves/leavers/emp-014");
     await page.getByRole("tab", { name: "Checklist" }).click();
     const visa = page.locator("main").locator("li",
