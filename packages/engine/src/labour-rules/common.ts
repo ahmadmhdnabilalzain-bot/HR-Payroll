@@ -9,7 +9,7 @@ import type { ParamValue, RulePack } from "../rules/types";
 import { traceRule } from "../trace";
 import type { TraceRule } from "../trace-types";
 
-export type Overrides = Record<string, ParamValue> | undefined;
+type Overrides = Record<string, ParamValue> | undefined;
 
 /** A value the engine does not compute, with the reason to show. */
 export interface NotComputed {
