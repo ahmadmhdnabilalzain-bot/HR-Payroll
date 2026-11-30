@@ -5875,3 +5875,26 @@ expiry date. All are COMMITTED FOR HANDOVER and are told to the client
 today as "ready at handover" (the demo shows steps 1 to 3 only).
 Sales wording: "A PRO request is traced from the day HR raises it to the day
 the PRO is paid and invoices, on one reference."
+
+### 24dg. Owner direction: client sheets describe the final product (30 Nov 2026)
+The client knows a demo is not the full product and does not expect to run
+operations on a demo link. What the client cares about is the final
+product; the demo is for the menus, navigation, smoothness, look and the
+general capabilities. The handover comes after many meetings; everything
+promised will be built (the owner expects to finish the builds within
+days, with several accounts).
+- CLIENT-FACING sales sheets (Why MubinFlow, 30 Reasons, Comparison,
+  What You Can Do, Features) describe the full product as delivered. No
+  "at handover", "included at handover", "not in today's demonstration"
+  or "coming later" markers on them. Footer instead: "MubinFlow as
+  delivered. Scope and delivery are set in the agreement." Store apps:
+  "iOS and Android apps on the App Store and Google Play" without a date.
+- Standing limits stay: no compliance, certification or regulator-
+  acceptance claims; "independent certification is planned"; no prices; no
+  dates; excluded items stay out; competitor statements stay sourced
+  ("not found in the pages we read").
+- INTERNAL salesman guide (never given to the client): per claim, whether
+  it is in today's demo, what to click, and what to say when asked to see
+  something not in the demo ("that is part of the full product we deliver;
+  let me show how the same area works in the demo"). The salesman must not
+  state that an unbuilt item works in the demo.
