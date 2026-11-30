@@ -12,6 +12,11 @@ async function go(page: Page, hash: string): Promise<void> {
 
 const html = (page: Page) => page.locator("html");
 
+async function ready(page: Page): Promise<void> {
+  await expect(page.getByRole("heading", { level: 1 }).first())
+    .toBeVisible();
+}
+
 async function openMenu(page: Page): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
 }
@@ -56,6 +61,8 @@ test("focus tunnel: fold, keep amounts and language, Esc, remembered",
     await expect(html(page)).not.toHaveAttribute("data-focus", "on");
     await expect(page.getByTestId("focus-enter")).toBeFocused();
     await page.reload();
+    await ready(page);
+    await expect(page.getByTestId("focus-enter")).toBeVisible();
     await expect(html(page)).not.toHaveAttribute("data-focus", "on");
     // The shortcut turns it on, and the visible exit turns it off.
     await page.keyboard.press("Alt+Shift+KeyF");
@@ -94,6 +101,7 @@ test("undo history: plain sentences, select two, confirm, roll back",
     test.setTimeout(120_000);
     await page.goto("/#/pay-run/fix");
     const enter = page.getByRole("button", { name: "Enter IBAN" });
+    await expect(enter.first()).toBeVisible();
     const before = await enter.count();
     expect(before).toBeGreaterThanOrEqual(2);
     for (let i = 0; i < 2; i++) {
@@ -132,14 +140,15 @@ test("undo history: plain sentences, select two, confirm, roll back",
     await go(page, "#/reports/audit");
     await expect(page.getByText(/cleared the bank account for/).first())
       .toBeVisible();
-    await expect(page.getByText(/rolled back 2 steps as a batch/))
-      .toBeVisible();
+    await expect(page.getByText(/rolled back 2 steps as a batch/)
+      .first()).toBeVisible();
   });
 
 test("undo history: empty at first, and the palette opens it",
   async ({ page }, info) => {
     test.skip(info.project.name === "phone", "keyboard palette, desktop");
     await page.goto("/#/home");
+    await ready(page);
     await page.keyboard.press("Control+k");
     await page.keyboard.type("undo history");
     await page.keyboard.press("Enter");
@@ -155,6 +164,7 @@ test("undo history: empty at first, and the palette opens it",
 test("context pill: page, three steps with their rule, dismiss, return",
   async ({ page }, info) => {
     await page.goto("/#/home");
+    await ready(page);
     const fab = page.getByRole("button", { name: "Suggested next steps" });
     await expect(fab).toBeVisible();
     const box = (await fab.boundingBox())!;
@@ -195,6 +205,7 @@ test("context pill: page, three steps with their rule, dismiss, return",
     await page.getByTestId("pill-dismiss").click();
     await expect(fab).toHaveCount(0);
     await page.reload();
+    await ready(page);
     await expect(fab).toHaveCount(0);
     await page.keyboard.press("Alt+Shift+KeyP");
     await expect(page.getByRole("region", { name: "Suggested next steps" }))

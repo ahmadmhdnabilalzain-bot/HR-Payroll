@@ -9,10 +9,10 @@ export const HIRE_EN = {
     "leave). Choose one.",
   female: "Female",
   male: "Male",
-  nameAr: "Arabic name",
+  nameAr: "Name in Arabic",
   nameArHelp: "Optional. Shown in the Arabic view; the English name " +
     "shows if left empty.",
-  roleAr: "Arabic job title",
+  roleAr: "Role in Arabic",
   roleArHelp: "Optional. The English title shows if left empty.",
 } as const;
 

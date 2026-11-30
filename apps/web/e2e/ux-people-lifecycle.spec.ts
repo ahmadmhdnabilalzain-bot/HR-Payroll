@@ -33,10 +33,10 @@ test("a joiner: gender, Arabic name and role, payslip, leave balance",
     await page.getByRole("button", { name: "Send for sign-off" }).click();
     await expect(page.getByRole("alert")).toContainText("Gender");
     await page.getByLabel("Gender").selectOption("female");
-    await page.getByLabel("Arabic name").fill("مريم السويدي");
-    await page.getByLabel("Arabic job title").fill("موظفة خدمة العملاء");
+    await page.getByLabel("Name in Arabic").fill("مريم السويدي");
+    await page.getByLabel("Role in Arabic").fill("موظفة خدمة العملاء");
     await page.getByLabel("Department").selectOption({ label: "Operations" });
-    await page.getByLabel("Job title", { exact: true })
+    await page.getByRole("combobox", { name: "Job title" })
       .selectOption("customer-service-officer");
     await page.getByRole("combobox", { name: "Grade" }).selectOption("3");
     await page.getByLabel("Place").selectOption({ index: 1 });
@@ -81,9 +81,9 @@ test("a resignation: checklist, settlement, shorter notice, left, palette",
 
     // The leaver checklist and the settlement figure.
     await page.getByRole("tab", { name: "Leaver checklist" }).click();
-    await expect(page.getByText("Laptop, access card and keys returned"))
-      .toBeVisible();
-    await page.getByRole("button", { name: /Mark done: Work handed over/ })
+    await expect(page.getByText("Laptop, access card and keys returned",
+      { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: /Mark done.*Work handed over/ })
       .click();
     await page.getByRole("link", { name: "Open the settlement figure" })
       .first().click();

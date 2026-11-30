@@ -83,7 +83,8 @@ const rules: readonly Rule[] = [
 ];
 
 /** A line that is itself an undo is not listed as a step to undo. */
-const isInverse = (e: AuditAddition): boolean => /undone$/.test(e.action);
+const isInverse = (e: AuditAddition): boolean =>
+  /undone$/.test(e.action) || e.action === "setup.batch-rollback";
 
 const takenBy = (r: Rule, e: AuditAddition, later: readonly AuditAddition[],
   s: Rows): boolean => r.live?.(e, s) === false ||

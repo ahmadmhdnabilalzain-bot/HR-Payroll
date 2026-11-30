@@ -54,7 +54,7 @@ test("leave picker: cover in words, keys, 44 px targets", async ({ page }) => {
   await expect(picker.getByText(/Chosen:/)).toBeVisible();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(picker.getByText(/Chosen: .*to/)).toBeVisible();
+  await expect(picker.getByText(/Chosen: \d+\D+\d+/)).toBeVisible();
   // The explain drawer says the minimum is a default.
   await picker.getByRole("button", { name: "How this is worked out" })
     .click();
@@ -125,9 +125,17 @@ test("sample data: load, labelled rows, remove, figures unchanged",
 
 test("Home sign-off: a confirmation sheet; the count holds until Confirm",
   async ({ page }) => {
-    await openAs(page, "hr", "#/home/decisions");
-    const card = page.locator("a[href='#approvals-title']").first();
-    await expect(card).toContainText("4");
+    // HR's count of 4 is the headline; the General manager has sign-offs.
+    await openAs(page, "hr", "#/home");
+    await expect(page.getByRole("heading",
+      { name: /^Waiting for a decision\s*4/ }).first()).toBeVisible();
+    await openAs(page, "gm", "#/home/decisions");
+    const head = page.getByRole("heading",
+      { name: /^Waiting for a decision\s*\d+/ }).first();
+    const num = async (): Promise<number> => Number(
+      ((await head.innerText()).match(/\d+/) ?? ["-1"])[0]);
+    const n0 = await num();
+    expect(n0).toBeGreaterThan(0);
     const panel = page.locator("section[aria-labelledby=approvals-title]");
     const rows = panel.locator("button:not([disabled])", { hasText:
       /^Sign off$/ });
@@ -139,12 +147,12 @@ test("Home sign-off: a confirmation sheet; the count holds until Confirm",
     await expect(sheet).toContainText("You are signing off");
     await expect(sheet).toContainText("Signing as");
     await expect(sheet).toContainText("What happens next");
-    await expect(sheet).toContainText("stays at 4");
+    await expect(sheet).toContainText(`stays at ${n0}`);
     // Esc closes it and nothing changes.
     await page.keyboard.press("Escape");
     await expect(sheet).toHaveCount(0);
     await expect(rows).toHaveCount(before);
-    await expect(card).toContainText("4");
+    expect(await num()).toBe(n0);
     // Focus stays inside the sheet while it is open.
     await rows.first().click();
     for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
@@ -152,7 +160,7 @@ test("Home sign-off: a confirmation sheet; the count holds until Confirm",
       document.activeElement?.closest("dialog") !== null)).toBe(true);
     await page.getByRole("button", { name: "Cancel" }).click();
     await expect(rows).toHaveCount(before);
-    await expect(card).toContainText("4");
+    expect(await num()).toBe(n0);
     // Confirm decides, and only then.
     await rows.first().click();
     await page.getByRole("button", { name: "Confirm sign-off" }).click();

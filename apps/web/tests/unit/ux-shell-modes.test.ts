@@ -225,6 +225,7 @@ describe("undo history", () => {
     expect(t.auditAdded.at(-1)!.summary).toContain("2 steps");
     // After the roll back there is nothing left to roll back.
     const after = historyOf(t.auditAdded, t, me, "You");
+    expect(after.some((x) => x.sentence.includes("batch"))).toBe(false);
     expect(after.filter(canRoll)).toHaveLength(0);
   });
   it("skips a step the store refuses and leaves it as it was", () => {
