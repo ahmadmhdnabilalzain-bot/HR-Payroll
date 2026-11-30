@@ -24,3 +24,7 @@ export function tryPct(text: string): number | null {
   const n = Number(t);
   return n <= 100 ? n : null;
 }
+
+/** A barcode in groups of four, so it never reads as an amount. */
+export const fmtBarcode = (code: string): string =>
+  code.replace(/(\d{4})(?=\d)/g, "$1 ");

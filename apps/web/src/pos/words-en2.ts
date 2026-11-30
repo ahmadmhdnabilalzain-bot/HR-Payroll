@@ -86,7 +86,7 @@ export const EN2 = {
   "sh.close": "Close and lock the shift",
   "sh.salesOf": "Sales in this shift",
   "sh.noSales": "No sales in this shift.",
-  "count.of": "How many of AED {d}",
+  "count.of": "Count of note or coin kind {n}",
   "count.total": "Counted",
   "rf.title": "Till returns",
   "rf.intro": "Find the receipt by its number or scan its barcode, " +

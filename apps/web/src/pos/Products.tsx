@@ -6,7 +6,7 @@ import { CATEGORIES, TAX_CODES, type ProductFields } from "./model";
 import { stockPort } from "./ports";
 import { cleanProduct, whyNotProduct } from "./rules";
 import type { Pos } from "./usePos";
-import { plainAmt, tryAmt } from "./util";
+import { fmtBarcode, plainAmt, tryAmt } from "./util";
 import { productOf } from "./world";
 import s from "./pos.module.css";
 
@@ -35,7 +35,7 @@ export function ProductList(p: { pos: Pos }) {
             <div className={s.rowMain}>
               <a href={hrefOf("pos", "products", x.id)}>
                 <strong>{pos.nameOf(x)}</strong></a>
-              <span className={s.muted}>{x.sku} · {x.barcode} ·{" "}
+              <span className={s.muted}>{x.sku} · {fmtBarcode(x.barcode)} ·{" "}
                 {pos.catOf(x)}</span>
               {x.stockCode !== "" && <span className={s.muted}>
                 {say("pr.linked", { code: x.stockCode })}</span>}

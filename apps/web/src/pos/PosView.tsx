@@ -6,19 +6,20 @@ import { ReturnForm, ReturnList, ReturnPage } from "./Returns";
 import { SalePage, SalesList } from "./Sales";
 import { SetupPage } from "./Setup";
 import { ShiftList, ShiftPage } from "./Shifts";
-import { Till } from "./Till";
+import { Till, useTillState } from "./Till";
 import { usePos } from "./usePos";
 import s from "./pos.module.css";
 
 /** `#/pos/...`: the one view of the module; it guards the seat. */
 export function PosView(p: ViewProps) {
   const pos = usePos();
+  const till = useTillState();
   const [a, b] = p.rest;
   if (!pos.allowed) {
     return <Page title={pos.say("na.title")}>
       <p className={s.muted}>{pos.say("na.body")}</p></Page>;
   }
-  if (a === "till") return <Till pos={pos} />;
+  if (a === "till") return <Till pos={pos} t={till} />;
   if (a === "sales") {
     return b === undefined ? <SalesList pos={pos} />
       : <SalePage pos={pos} id={b} />;

@@ -94,11 +94,11 @@ export function CountForm(p: { say: Say; value: Record<string, string>;
   return (
     <div className={s.count}>
       <ul className={s.denoms}>
-        {DENOMS.map((d) => (
+        {DENOMS.map((d, i) => (
           <li key={d} className={s.denom}>
             <span className={s.denomValue}><Amt n={d} /></span>
             <label className="visually-hidden" htmlFor={`d${d}`}>
-              {p.say("count.of", { d: String(d / 100) })}</label>
+              {p.say("count.of", { n: i + 1 })}</label>
             <input id={`d${d}`} inputMode="numeric" dir="ltr"
               value={p.value[String(d)] ?? ""} placeholder="0"
               onChange={(e) => p.onChange({ ...p.value,

@@ -27,11 +27,9 @@ function findSignoff(list: readonly Signoff[], me: string,
     !taken.includes(x.id));
 }
 
-/** `#/pos/till`: the checkout. Needs an open shift. */
-export function Till(p: { pos: Pos }) {
-  const { pos } = p;
-  const { say, w } = pos;
-  const sh = openShift(w);
+/** The till's working state: kept by the view, so the basket survives a
+ * visit to another page of the module (to see a sign-off, say). */
+export function useTillState(): TillState {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [salePct, setSalePct] = useState("");
   const [reason, setReason] = useState("");
@@ -43,11 +41,18 @@ export function Till(p: { pos: Pos }) {
   const [given, setGiven] = useState("");
   const [err, setErr] = useState("");
   const [done, setDone] = useState("");
+  return { cart, setCart, salePct, setSalePct, reason, setReason, query,
+    setQuery, code, setCode, note, setNote, cash, setCash, card, setCard,
+    given, setGiven, err, setErr, done, setDone };
+}
+
+/** `#/pos/till`: the checkout. Needs an open shift. */
+export function Till(p: { pos: Pos; t: TillState }) {
+  const { pos, t } = p;
+  const { say, w } = pos;
+  const sh = openShift(w);
   const body = sh === undefined ? <NoShift pos={pos} />
-    : <Selling pos={pos} state={{ cart, setCart, salePct, setSalePct,
-      reason, setReason, query, setQuery, code, setCode, note, setNote,
-      cash, setCash, card, setCard, given, setGiven, err, setErr, done,
-      setDone }} />;
+    : <Selling pos={pos} state={t} />;
   return (
     <Page title={say("till.title")}>
       <Tabs at="till" say={say} office={pos.canPrice} />
@@ -90,7 +95,7 @@ function Queue(p: { pos: Pos }) {
   );
 }
 
-interface TillState {
+export interface TillState {
   cart: CartLine[]; setCart: (c: CartLine[]) => void;
   salePct: string; setSalePct: (v: string) => void;
   reason: string; setReason: (v: string) => void;
