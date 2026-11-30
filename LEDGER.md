@@ -5590,3 +5590,18 @@ Arabic layout and no hover-only function, with screenshots looked at.
 Limit stated honestly: this machine has no iOS or Android simulator or real
 devices; WebKit and Chromium device emulation are the closest proxies, and
 a real-device pass is still worth doing once.
+
+### 24cu. Media and sales material (owner, 30 Nov)
+
+Deliverables the owner asked for, each confirmed by the advisor before it
+is reported: (1) a launch film of 3 to 4 minutes, motion graphics, male
+voiceover, Apple/SpaceX standard, naming every major module; (2) a
+training guide video of 10 to 15 minutes recorded on the final app; (3) a
+PDF listing every feature of MubinFlow (built features only; planned ones
+labelled); (4) a PDF of at most three pages on MubinFlow's advantages over
+Bayzat and Keka (every competitor statement sourced and dated; "not shown
+on their public pages" in place of "they do not have"). Rules: no
+regulatory or compliance claims, no unbuilt feature presented as built,
+British spelling, ink/paper/grey design language. Voice: local neural TTS
+(no cloud TTS available). Renders run niced under a separate lock so the
+app builds are not starved.
