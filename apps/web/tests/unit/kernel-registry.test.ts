@@ -135,7 +135,8 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set", "pro-fin-decide",
+    "pro-fin-undecide", "pro-handoff", "pro-pay", "pro-unpay"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,7 +147,8 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "proFinance", "proHandoffs",
+    "proPayments", "proRenewed"],
   slices: 16,
 };
 

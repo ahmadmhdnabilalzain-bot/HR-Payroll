@@ -256,7 +256,8 @@ describe("closing with the new end date", () => {
   }
   const close = (s: DemoState, day: string | undefined) => run(s,
     { type: "pro-move", move: { caseId: "pc-1", step: "closed", by: "hr",
-      who: "HR", on: asOf, ...(day === undefined ? {} : { expiresOn: day }) } });
+      who: "HR", on: asOf,
+      ...(day === undefined ? {} : { expiresOn: day }) } });
 
   it("will not close with the money side open", () => {
     const s = accepted();

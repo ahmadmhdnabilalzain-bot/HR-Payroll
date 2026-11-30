@@ -179,7 +179,8 @@ function Body(p: { r: Reading; focus: FieldKey | null;
           : "A quotation on this case is already accepted.");
       dispatch({ type: "docread-prepare", draft });
       dispatch({ type: "pro-quote", quote: { caseId: c.id,
-        kind: asInvoice ? "invoice" : "quotation", days: null, fees: { government: fils(fees.government),
+        kind: asInvoice ? "invoice" : "quotation", days: null,
+        fees: { government: fils(fees.government),
           service: fils(fees.service), typing: fils(fees.typing) },
         total: fils(total), description: `From document ` +
           `${values.number ?? ""}: net of VAT, ` +
