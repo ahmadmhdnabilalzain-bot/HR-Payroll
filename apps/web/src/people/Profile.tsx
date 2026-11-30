@@ -1,3 +1,4 @@
+import { PersonBand } from "../benchmarks/PersonBand";
 import { ResignBadge } from "../resign/Status";
 import { FlagsFor } from "../hrflags/RedFlag";
 import { EmiratiProfile } from "../emirati/ProfileBlock";
@@ -358,7 +359,7 @@ function Pay(q: { person: Person }) {
       </Section>
     );
   }
-  return (
+  return (<>
     <Section id="pay-title" title={t("people.pay")}>
       <ul className={s.group}>
         <Go className={s.line} href={slipHref}>
@@ -384,7 +385,8 @@ function Pay(q: { person: Person }) {
         <p className={s.foot}>{t("people.held")}. {slip.held}</p>
       )}
     </Section>
-  );
+    <PersonBand id={q.person.id} />
+  </>);
 }
 
 function Documents(q: { person: Person }) {
