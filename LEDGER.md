@@ -5927,3 +5927,14 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dj. Built: people extras (30 Nov 2026)
+Five modules on branch claude/build-people-extras: Learning (LMS),
+Engagement (survey builder, kudos wall), 360 feedback with nine-box,
+Scheduled reports, and the rule-based Assistant with receipt scanning.
+All demo-only, fictional data, no AI, email or compliance claim. The 360
+module hides the rater chooser from the subject and freezes rater removal
+once an answer exists (differencing risk). Employees can open the course
+catalogue and paths (self-enrol). Details and test counts:
+docs/verification/people-extras-2026-11-30.md. Open: the controller's
+e2e shard list (session-reminder in two shards, waiting-count in none).
