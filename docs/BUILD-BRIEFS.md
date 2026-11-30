@@ -401,3 +401,74 @@ for every bank role seat (finance_officer, accountant, pro_coordinator,
 office_admin, compliance_officer: one systematic cause: find it), and the
 session shard's session-reminder spec (timing after the idle default changed
 to 10 minutes).
+
+## COMMERCIAL MODULES (LEDGER 24dk): tasks 16 to 18
+Binding contract for all three: docs/specs/2026-11-30-commercial-modules-
+contract.md (read it first and obey it). Branch from the integration head
+(already created for you). Do NOT edit ledger/books.ts or ledger/derive.ts,
+nav registry files of other modules, or build-finance-a's folders (sales,
+stock, assets, budgets): they are not merged yet; write
+`<module>/postings.ts` and ports, the controller wires the hook at merge.
+Default OFF in the sample company. Same HARD RULES and DONE MEANS as the
+SHARED HEADER.
+
+### 16. build-crm-sales (branch claude/build-crm-sales)
+Module `crm` (apps/web/src/crm, packages/contract/crm, packages/api, engine
+for any arithmetic): leads and contacts and companies; opportunities in a
+pipeline board and list; activities (call, meeting, task, note) with due
+dates and an owner; QUOTATIONS (lines, validity, versions, sign-off route by
+amount, PDF on the letterhead) with a one-click conversion to a customer and
+a sales invoice DRAFT through the sales port (Finance A's sales module is
+not merged: define the port and an in-module fallback, test both); documents
+and attachments on every record; a dated timeline per record; RENEWALS (a
+won opportunity with a term creates a renewal date; a reminder task and
+notification N days before, default 30; a 'Due for renewal' list and a
+renewal pipeline stage); follow-up nudges for quotes without an answer
+(rules shown, tasks created, contact over the labelled Demo channel only);
+lost reasons; forecast by stage with probabilities (explain drawer);
+reports (pipeline, win rate, activity, renewals due) with PDFs; seat
+permissions (sales manager, sales rep, finance read-only, others none).
+TEMPLATES as data per the contract: generic, trading, bank-products,
+insurance-renewal, plus the test that a fifth template added as pure data
+runs end to end. A Setup page 'CRM templates' chooses the template and
+edits stages and custom fields. Audit trail for every action, notes and
+tasks into Home, command palette entries, nav under a new 'Sales' area.
+No real calling or sending; no KYC or insurance-regulation claim.
+
+### 17. build-purchase (branch claude/build-purchase)
+Module `purchase` (apps/web/src/purchase, contract, api, engine): purchase
+REQUISITIONS (request, sign-off route by amount and cost centre), RFQ and
+supplier QUOTE comparison, PURCHASE ORDERS (lines, terms, versions, PDF on
+the letterhead), GOODS RECEIPT (partial receipts) and THREE-WAY MATCH (order,
+receipt, supplier bill) with tolerances as a setting; the HANDOFF of a
+matched bill to the existing supplier payables flow (apps/web/src/payables:
+reuse the supplier master, bill and payment screens, never copy them); the
+stock port: receipt into stock when `stock` is on, receipt only when it is
+off (test both); commitments and open orders report; supplier performance
+(on-time, price variance); posting of the accrual for goods received not
+billed through `purchase/postings.ts` (balanced, once per event, taken back
+with the step). Seats: purchasing officer, department head, finance officer.
+Audit, notes, tasks, nav under Finance or a 'Purchasing' area, palette,
+Arabic parity, explain drawers.
+
+### 18. build-modularity (branch claude/build-modularity)
+The PROOF that modules can be removed. (1) Setup 'Modules' page: one switch
+per optional module (crm, sales, purchase, stock, assets, budgets and the
+existing optional modules), each showing what it needs and what depends on
+it (from `requires` and ports), a plain consequence line before switching,
+audit entry; sample company default OFF for the new ones. (2) Pack support:
+extend packages/tenant packs so a pack can set module switches and the CRM
+template (docs/specs section 4); document 'How to set up a new client' in
+docs/ops/new-client-pack.md with a worked example pack for a bank sales
+desk, a trader, an insurer and an HR-and-payroll-only client. (3) The import
+BOUNDARY test (tests/unit): finance and core never import optional
+modules; ports only through ports.ts. (4) The MODULE-OFF MATRIX
+(contract section 3) as a unit test over the registry plus one e2e that
+switches modules off in Setup and walks Home, Finance, Reports and the
+palette with no dead link and no blank page. (5) A wiring map doc
+docs/specs/module-wiring-map.md generated or hand-written from the real
+code: every cross-module link, port, posting source and shared master.
+Because other builds are not merged yet, write the matrix over the modules
+that exist on the integration head plus stubs for crm, purchase, sales,
+stock, assets, budgets declared through manifests, and make the test list
+new module ids from a single array so it extends when they merge.
