@@ -8,7 +8,13 @@ import { Spine } from "../ui/Spine";
 import { PageHeader } from "../ui/templates/PageHeader";
 import { Approvals } from "./Approvals";
 import { HomeBoard } from "./board/HomeBoard";
-import { ComingUp, Decisions, Fixes } from "./Columns";
+import { useRunApproval } from "../demo/actions";
+import { EverydayTiles } from "../ui/EverydayTiles";
+import { Decisions, Fixes, TodayDigest } from "./Columns";
+import { payStage } from "./payStage";
+import { columnOrder, homeMode, type ColumnId } from "./today/mode";
+import { ModeLine } from "./today/ModeLine";
+import b from "./today/List.module.css";
 import { Departments } from "./Departments";
 import { Expiries } from "./Expiries";
 import { HeroBar } from "./HeroBar";
@@ -27,12 +33,15 @@ import nt from "./NetTrend.module.css";
 import s from "./HomeHr.module.css";
 
 /**
- * Home for HR and the General manager (LEDGER 24cq, design D): one
- * headline decision, the figure, one ink action, the five-step spine,
- * four facts, what waits for a decision, what to fix and what is
- * coming up. Everything the old Home held is still here, under "All
+ * Home for HR and the General manager (LEDGER 24cq, design D): the
+ * Today board. One headline decision, the figure with its one ink
+ * action beside it, the five-step spine, four facts, then the top
+ * four waiting for a decision, the top four to fix and the day's
+ * digest, in the order the event mode asks for (pay day: what stops
+ * pay first). Everything the old Home held is still here, under "All
  * priorities and the rest of Home" (a disclosure that "All N
- * priorities" opens), so no item is lost.
+ * priorities" opens), so no item is lost. Phones read it top-down,
+ * with the everyday jobs under the facts.
  */
 export function HomeHr() {
   const { lang, t } = useLocale();
@@ -45,6 +54,9 @@ export function HomeHr() {
   const rest = useRef<HTMLDetailsElement>(null);
   const waiting = waitingRows(data, state).total;
   const month = formatMonthName(data.headline().runMonth, lang);
+  const phase = useRunApproval().phase;
+  const mode = homeMode(data.payCalendar(),
+    phase === "file" ? payStage(state) : null);
   const openAll = (): void => {
     setAll(true);
     requestAnimationFrame(() => rest.current?.scrollIntoView({
@@ -59,7 +71,7 @@ export function HomeHr() {
         tone: "neutral" }} />
       {/* A role switch starts the hero afresh (the slot keeps no
         height from the form someone else opened). */}
-      <PayRunHero key={state.role} />
+      <PayRunHero key={state.role} mode={mode} />
       <section className={s.spine} aria-labelledby="spine-title">
         <div className={s.spineHead}>
           <h2 id="spine-title" className={s.spineTitle}>
@@ -79,10 +91,12 @@ export function HomeHr() {
         </Suspense>
       )}
       <Kpis />
-      <div className={s.cols}>
-        <Decisions onAll={openAll} />
-        <Fixes />
-        <ComingUp />
+      {phone && <EverydayTiles />}
+      <div className={b.board}>
+        <ModeLine mode={mode} />
+        <div className={b.cols}>
+          {columnOrder(mode).map((id) => column(id, openAll, mode))}
+        </div>
       </div>
       <details ref={rest} id="all-priorities" className={s.rest}
         open={all} onToggle={(e) => setAll(e.currentTarget.open)}>
@@ -108,4 +122,14 @@ export function HomeHr() {
       </details>
     </div>
   );
+}
+
+/** One Today column by id, so the mode can reorder them. */
+function column(id: ColumnId, onAll: () => void,
+  mode: ReturnType<typeof homeMode>) {
+  if (id === "decide") {
+    return <Decisions key={id} onAll={onAll} mode={mode} />;
+  }
+  if (id === "fix") return <Fixes key={id} onAll={onAll} />;
+  return <TodayDigest key={id} />;
 }

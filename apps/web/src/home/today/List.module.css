@@ -1,0 +1,221 @@
+/* The Today board's ruled columns: a 2 px ink rule on top, hairline
+ * rows, no cards. */
+.col {
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+  border-block-start: var(--rule-w) solid var(--color-text);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-4) var(--space-3);
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-feature-settings: var(--nums);
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .all:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  border-block-start: var(--hw) solid var(--color-divider);
+}
+
+.rowLink {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+@media (hover: hover) {
+  .rowLink:hover {
+    background: var(--tone);
+  }
+}
+
+.rowLink:focus-visible {
+  outline: var(--focus-w) solid var(--color-focus);
+  outline-offset: calc(var(--focus-w) * -1);
+}
+
+.main {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.what {
+  font-size: var(--text-md);
+  line-height: 1.35;
+}
+
+.who {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* The row's verb (Decide, Fix) with its key: shown on every row (touch
+ * has no hover), the key chip only where there is a keyboard. */
+.act {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block-start: 2px;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.kbd {
+  display: none;
+  min-inline-size: 20px;
+  padding: 0 var(--space-1);
+  border: var(--hw) solid var(--color-divider-strong);
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kbd {
+    display: inline-block;
+  }
+}
+
+@media (hover: hover) {
+  .rowLink:hover .verb {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* Digest: a date and a sentence a line, the date column fixed. */
+.timeline {
+  justify-content: flex-start;
+}
+
+.when {
+  display: grid;
+  flex: 0 0 76px;
+  gap: 2px;
+  font-size: var(--text-md);
+  font-weight: 500;
+  font-feature-settings: var(--nums);
+}
+
+.when .who {
+  font-weight: 400;
+}
+
+.empty,
+.note {
+  margin: 0;
+  padding-block: var(--space-3);
+  border-block-start: var(--hw) solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Where a section's figures come from, and as of when (demo clock). */
+.prov {
+  margin: 0;
+  padding-block: var(--space-2) 0;
+  border-block-start: var(--hw) solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+/* The quiet word naming an event mode, above the board it reorders. */
+.mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.modeWord {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.modeWord::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  background: var(--color-text);
+}
+
+/* The board: three ruled columns; one, top-down, on narrow screens. */
+.board {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.cols[data-n="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .cols,
+  .cols[data-n="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
