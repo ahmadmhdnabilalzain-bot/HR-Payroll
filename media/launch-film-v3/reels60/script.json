@@ -1,0 +1,136 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 24,
+ "total": 58.0,
+ "speed": 0.94,
+ "scenes": [
+  {
+   "id": "r1",
+   "name": "Hook",
+   "start": 0,
+   "end": 8,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "a6",
+     "text": "Every month, it all comes down to one figure."
+    },
+    {
+     "id": "a7",
+     "text": "And someone has to ask: why is it this number?",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "MubinFlow",
+   "start": 8,
+   "end": 11,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "This is MubinFlow.",
+     "say": "This is Moo-been Flow.",
+     "spd": 0.9
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "Payday",
+   "start": 11,
+   "end": 16,
+   "lead": 0.9,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Payday. One figure, for thirty-one people."
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "name": "Missing",
+   "start": 16,
+   "end": 22,
+   "lead": 0.3,
+   "lines": [
+    {
+     "id": "e2",
+     "text": "Before anyone signs, it checks for what is missing."
+    }
+   ]
+  },
+  {
+   "id": "r6",
+   "name": "Answer",
+   "start": 22,
+   "end": 29,
+   "lead": 0.3,
+   "lines": [
+    {
+     "id": "e6",
+     "text": "And the answer is on the page: who left, who joined, and what changed."
+    }
+   ]
+  },
+  {
+   "id": "r7",
+   "name": "Sign",
+   "start": 29,
+   "end": 35,
+   "lead": 0.5,
+   "lines": [
+    {
+     "id": "e7",
+     "text": "So the one who asked can sign. One signs off, another releases."
+    }
+   ]
+  },
+  {
+   "id": "r8",
+   "name": "Sent",
+   "start": 35,
+   "end": 41,
+   "lead": 0.4,
+   "lines": [
+    {
+     "id": "e8",
+     "text": "And where your bank's channel is connected, the salary file is sent over it."
+    }
+   ]
+  },
+  {
+   "id": "r9",
+   "name": "Day",
+   "start": 41,
+   "end": 46,
+   "lead": 1.2,
+   "lines": [
+    {
+     "id": "e9",
+     "text": "Ready for the day you promised.",
+     "spd": 0.9
+    }
+   ]
+  },
+  {
+   "id": "r11",
+   "name": "End",
+   "start": 50,
+   "end": 58,
+   "lead": 0.6,
+   "lines": [
+    {
+     "id": "i2",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "say": "Moo-been Flow. Everything in its place. Everything in flow.",
+     "spd": 0.9
+    }
+   ]
+  }
+ ]
+}

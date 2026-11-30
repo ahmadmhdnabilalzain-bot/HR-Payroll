@@ -1,0 +1,137 @@
+{
+ "fps": 24,
+ "total": 58,
+ "beats": [
+  {
+   "n": 5,
+   "start": 0,
+   "len": 3,
+   "tag": "",
+   "clips": [
+    {
+     "shot": "F05a",
+     "take": 1,
+     "file": "F05a_take1.mp4",
+     "tin": 1.5,
+     "tout": 4.5
+    }
+   ],
+   "voice": [
+    "a6"
+   ]
+  },
+  {
+   "n": 6,
+   "start": 3,
+   "len": 5,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "a7"
+   ]
+  },
+  {
+   "n": 8,
+   "start": 8,
+   "len": 3,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "b1"
+   ]
+  },
+  {
+   "n": 16,
+   "start": 11,
+   "len": 5,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "e1"
+   ]
+  },
+  {
+   "n": 17,
+   "start": 16,
+   "len": 6,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "e2"
+   ]
+  },
+  {
+   "n": 20,
+   "start": 22,
+   "len": 7,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "e6"
+   ]
+  },
+  {
+   "n": 21,
+   "start": 29,
+   "len": 6,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "e7"
+   ]
+  },
+  {
+   "n": 22,
+   "start": 35,
+   "len": 6,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "e8"
+   ]
+  },
+  {
+   "n": 24,
+   "start": 41,
+   "len": 5,
+   "tag": "",
+   "clips": [
+    {
+     "shot": "F24b",
+     "take": 1,
+     "file": "F24b_take1.mp4",
+     "tin": 1.0,
+     "tout": 3.0
+    },
+    {
+     "shot": "F24a",
+     "take": 1,
+     "file": "F24a_take1.mp4",
+     "tin": 2.0,
+     "tout": 5.0
+    }
+   ],
+   "voice": [
+    "e9"
+   ]
+  },
+  {
+   "n": 32,
+   "start": 46,
+   "len": 4,
+   "tag": "",
+   "clips": [],
+   "voice": []
+  },
+  {
+   "n": 33,
+   "start": 50,
+   "len": 8,
+   "tag": "",
+   "clips": [],
+   "voice": [
+    "i2"
+   ]
+  }
+ ]
+}

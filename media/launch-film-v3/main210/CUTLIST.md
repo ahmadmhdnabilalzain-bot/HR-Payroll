@@ -25,7 +25,7 @@ stem `main210/vo_am_fenrir_working.m4a` (separate from music and effects). Clip 
 | 17 | 1:39.0 | 7 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected |  | Before anyone signs, MubinFlow checks for what is missing. (1:39.2) / A bank account not on file. A number typed wrong. (1:43.0) |
 | 18 | 1:46.0 | 3 s | DM | A gap in the line closes; the line runs clean to the payday mark |  | Fixed before payday, not after. (1:46.3) |
 | 19 | 1:49.0 | 4 s | F | The manager again, at the desk, looking at one page | F09 take 2, 1.0 to 5.0 | And the question from the start? (1:49.6) |
-| 20 | 1:53.0 | 7 s | PP | The answer, on the figure itself: lower than September by AED 19,669.06, and three names with the reason beside each: left, joined, loan |  | Now the answer is on the page. One person left. One joined. One loan repaid. (1:53.3) |
+| 20 | 1:53.0 | 7 s | PP | The answer, on the figure itself: lower than September by AED 19,669.06, and three names with the reason beside each: left, joined, loan |  | Now the answer is on the page: who left, who joined, and what changed. (1:53.3) |
 | 21 | 2:00.0 | 6 s | PP | The manager signs: the signature draws, the seal settles; a second name appears beside it |  | So the one who asked can sign. One signs off, another releases. (2:00.3) |
 | 22 | 2:06.0 | 6 s | DM | The salary file travels along the line and out of frame; on screen: Where your bank's channel is connected |  | And where your bank's channel is connected, the salary file is sent over it. (2:06.9) |
 | 23 | 2:12.0 | 3 s | PP | Sent over the bank's channel, with its condition at the same size beside it |  | (music) |

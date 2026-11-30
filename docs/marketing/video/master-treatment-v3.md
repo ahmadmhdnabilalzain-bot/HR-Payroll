@@ -156,7 +156,7 @@ as a separate stem so a recorded human voice can replace it (recommended for the
 | 17 | A bank account not on file. A number typed wrong. |
 | 18 | Fixed before payday, not after. |
 | 19 | And the question from the start? |
-| 20 | Now the answer is on the page. One person left. One joined. One loan repaid. |
+| 20 | Now the answer is on the page: who left, who joined, and what changed. |
 | 21 | So the one who asked can sign. One signs off, another releases. |
 | 22 | And where your bank's channel is connected, the salary file is sent over it. |
 | 24 | Ready for the day you promised. |
