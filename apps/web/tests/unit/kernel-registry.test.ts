@@ -134,6 +134,10 @@ const ADDED = {
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc", ...ENTITY_AREAS,
+    // Security and platform (task 24).
+    "setup.second-step", "setup.photo-privacy", "setup.residency",
+    "setup.config-versions", "setup.chat-cards", "setup.notify-email",
+    "me.notify-email", "me.demo-mailbox", "setup.security-review",
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -188,7 +192,9 @@ const ADDED = {
     "bankchan", "taxreturns", "einvoice",
     "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
-    "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay"],
+    "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
+    "second-step", "photo-privacy", "residency", "config-versions",
+    "notify-cards", "notify-email", "security-review"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -256,6 +262,12 @@ const ADDED = {
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
+    // Security and platform (task 24).
+    "second-step-config", "second-step-record", "second-step-tick",
+    "photo-stripped", "res-set", "res-propose", "res-book", "res-decline",
+    "res-withdraw", "notify-email-setting", "notify-email-pref",
+    "notify-email-test", "notify-email-batch", "notify-email-settle",
+    "ncards-setting", "ncards-test", "ncards-decision", "ncards-settle",
     // Recurring and unit pay elements and their switches (24da).
     "pel-create", "pel-change", "pel-end", "pel-setting",
     // Gratuity accrual posting setting (24da row 24).
@@ -335,6 +347,9 @@ const ADDED = {
     "connLog", "nextConn",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "secondStepConfig", "secondStepLog", "secondStepChanges",
+    "secondStepClock", "nextSecondStep", "photoLog", "residency",
+    "notifyEmail", "notifyCards",
     "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
     // Payroll depth D.
     "attPay", "resumes", "resumePolicy",

@@ -73,6 +73,9 @@ const quick = [
     "assets", "budgets", "sales", "bank-channel")),
   shard("einvoice", "quick", 15, spec("einvoice-readiness")),
   shard("warnings", "quick", 15, spec("warnings")),
+  shard("security-platform", "quick", 25, spec("second-step",
+    "photo-privacy", "residency", "config-versions", "notify-email",
+    "notify-cards", "security-review")),
   shard("golden", "quick", 25, spec("golden-text"),
     { project: "desktop" }),
   // The phone matrix's known-answer checks and a smoke walk; the whole

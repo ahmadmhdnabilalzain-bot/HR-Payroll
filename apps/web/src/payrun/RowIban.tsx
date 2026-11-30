@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { suggestIban } from "../autofix/iban";
 import { FixChip } from "../autofix/FixChip";
+import { useSecondStep } from "../second-step/useSecondStep";
 import { IssuedNote, useFileIssued } from "./flow/IssuedNote";
 import b from "../ui/button.module.css";
 import s from "./PayRun.module.css";
@@ -40,6 +41,7 @@ export function RowIban(p: { employeeId: string; name: string;
   const { lang, t } = useLocale();
   const { source, state } = useDemo();
   const issued = useFileIssued();
+  const second = useSecondStep("bank-detail-change");
   const id = useId();
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -57,12 +59,13 @@ export function RowIban(p: { employeeId: string; name: string;
   const submit = (e: FormEvent): void => {
     e.preventDefault();
     const r = source.tryIban(state.ibans, p.employeeId, clean);
-    if (r.ok) p.onSave(clean);
+    if (r.ok) second.gate(() => p.onSave(clean));
     else setError(r.reason[lang]);
   };
   // After the file is issued the account number is a rectification.
   if (issued) return <IssuedNote />;
   return (
+    <>
     <form className={s.iban} onSubmit={submit} noValidate>
       <label className="visually-hidden" htmlFor={id}>
         {t("home.ibanLabel", { name: p.name })}
@@ -100,5 +103,7 @@ export function RowIban(p: { employeeId: string; name: string;
         setError(null);
       }} />
     </form>
+    {second.dialog}
+    </>
   );
 }

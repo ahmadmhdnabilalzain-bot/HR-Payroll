@@ -125,6 +125,28 @@ function checkMasterKey(env, problems) {
   if (key === null) return;
   const why = masterKeyProblem(key);
   if (why !== null) problems.push(`PAYROLL_MASTER_KEY ${why}`);
+  checkPreviousKeys(env, key, problems);
+}
+
+/**
+ * Same rule as packages/api/src/config-ops.ts: older master keys for a
+ * rotation, newest first, comma separated, 32 bytes of base64 each, no
+ * repeats (and none equal to the current key).
+ */
+function checkPreviousKeys(env, current, problems) {
+  const list = (env.PAYROLL_MASTER_KEY_PREVIOUS ?? "").trim();
+  if (list === "") return;
+  const parts = list.split(",").map((p) => p.trim());
+  for (const part of parts) {
+    if (!BASE64.test(part) || Buffer.from(part, "base64").length !== 32) {
+      problems.push("PAYROLL_MASTER_KEY_PREVIOUS must be 32 bytes " +
+        "base64 each, comma separated");
+      return;
+    }
+  }
+  if (new Set([current, ...parts]).size !== parts.length + 1) {
+    problems.push("PAYROLL_MASTER_KEY_PREVIOUS repeats a key");
+  }
 }
 
 function checkPort(env, name, problems) {

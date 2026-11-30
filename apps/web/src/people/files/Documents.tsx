@@ -1,4 +1,5 @@
 import { useLocale } from "../../i18n/LocaleProvider";
+import { stripPhoto } from "../../photo-privacy/strip";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
@@ -108,8 +109,11 @@ function Upload(p: { open: boolean; employeeId: string | null;
         </select>
       </Field>
       <Field label={D.choose} help={data.files.files.note}>
-        <input type="file" onChange={(e) =>
-          setFile(e.target.files?.[0] ?? null)} />
+        <input type="file" onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f === undefined) setFile(null);
+          else void stripPhoto(f).then(setFile);
+        }} />
       </Field>
       <Field label={D.note} help={D.noteHelp}>
         <input value={note} onChange={(e) => setNote(e.target.value)} />
