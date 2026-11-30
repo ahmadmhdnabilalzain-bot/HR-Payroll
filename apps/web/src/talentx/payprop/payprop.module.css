@@ -89,11 +89,16 @@
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: var(--space-1);
   font-size: var(--text-sm);
 }
 
 .input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
   min-block-size: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--color-border);

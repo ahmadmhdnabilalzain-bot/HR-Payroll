@@ -175,4 +175,16 @@ textarea {
     min-block-size: 44px;
     min-inline-size: 44px;
   }
+
+  /* An inline box ignores min-block-size: a link that is the whole
+   * content of a cell or a heading becomes a flex box so it can reach
+   * 44 px (links inside running text stay inline). */
+  td > a,
+  th > a,
+  h2 > a,
+  h3 > a,
+  h4 > a {
+    display: inline-flex;
+    align-items: center;
+  }
 }

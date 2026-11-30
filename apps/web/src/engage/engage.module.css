@@ -102,6 +102,10 @@
   font-size: var(--text-sm);
 }
 
+.meta small {
+  font-size: inherit;
+}
+
 .basis {
   margin: 0;
   padding: var(--space-3);
