@@ -9,6 +9,7 @@ import { WORDS_SITE } from "./words-site";
 import { WORDS_SOCIAL } from "./words-social";
 import { WORDS_RULES } from "./words-rules";
 import { WORDS_SCHED } from "./words-sched";
+import { WORDS_SEED } from "./words-seed";
 import { WORDS_SEATS } from "./words-seats";
 import { WORDS_VIEWS } from "./words-views";
 
@@ -327,7 +328,7 @@ const BASE = {
 
 export const WORDS = { ...BASE, ...WORDS_ANALYSIS, ...WORDS_SCHED,
   ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS, ...WORDS_HUB,
-  ...WORDS_SOCIAL, ...WORDS_SITE, ...WORDS_CONNECT } as const;
+  ...WORDS_SOCIAL, ...WORDS_SITE, ...WORDS_CONNECT, ...WORDS_SEED } as const;
 
 export type WordKey = keyof typeof WORDS;
 export type Vars = Record<string, string | number>;

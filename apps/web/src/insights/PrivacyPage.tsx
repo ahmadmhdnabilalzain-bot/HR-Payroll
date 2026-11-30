@@ -10,6 +10,7 @@ import { connectedOf, hasData, type DataKind,
   type InsEvent } from "./model";
 import { CAPS, matrixFor } from "./seats";
 import { providerFor } from "./providers";
+import { seedNameOf } from "./seed-names";
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
 import x from "./seats.module.css";
@@ -89,7 +90,8 @@ export function PrivacyPage() {
     data: c.data, platform: p,
     name: c.data === "website" ? say("cn.site")
       : word(`p.${p}`),
-    account: providerFor(c.data, p)?.describe().account ?? "" })));
+    account: seedNameOf(
+      providerFor(c.data, p)?.describe().account ?? "", say) })));
   const roles = (["gm", "hr", "manager", "it", "employee"] as const)
     .map((r) => {
       const m = matrixFor(r, state.insSeats);
@@ -120,7 +122,7 @@ export function PrivacyPage() {
                   <td>{r.active.label === CONNECTION_LABEL ? say("cn.demo.h")
                     : r.active.origin === "demo" ? say("pv.src.demo")
                     : say("pv.src.csv", { label: r.active.label })}</td>
-                  <td>{r.active.owner}</td>
+                  <td>{seedNameOf(r.active.owner, say)}</td>
                   <td>{num(r.active.rows)}</td>
                   <td>{r.active.from === "" ? "-"
                     : `${formatDate(r.active.from, lang)} - ` +

@@ -8,6 +8,7 @@ import { pct } from "./explain";
 import { signed } from "./explain-deep";
 import type { SocRow, WebRow } from "./model";
 import type { Params } from "./params";
+import { postNameIn, seedNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -64,7 +65,8 @@ function head(f: DeepFacts, title: WordKey, period: string,
   return { kind: "report", lang, title: t(lang, title),
     subtitle: t(lang, "d.rule"), meta: [[t(lang, "d.source"), f.demo
       ? t(lang, "d.demo") + ` (${f.source})` : f.source],
-    [t(lang, "d.owner"), f.owner], [t(lang, "d.period"), period],
+    [t(lang, "d.owner"),
+    seedNameIn(f.owner, lang)], [t(lang, "d.period"), period],
     [t(lang, "d.rows"), formatNumber(rows, lang)]] };
 }
 
@@ -169,7 +171,8 @@ function content(p: Params, r: Rows, f: DeepFacts): PdfDoc {
     sections.push({ heading: t(lang, "a.posts"), table: { columns: [
       t(lang, "f.post"), t(lang, "f.platform"), t(lang, "f.date"),
       t(lang, "f.reach"), t(lang, "f.engagements"), t(lang, "f.rate")],
-    rows: c.posts.map((x) => [x.post, t(lang, `p.${x.platform}` as
+    rows: c.posts.map((x) => [postNameIn(x.post, lang),
+      t(lang, `p.${x.platform}` as
       WordKey), x.date, n(x.reach), n(x.engagements),
     pctText(x.rate, lang)]) } });
   }

@@ -11,6 +11,7 @@ import { signed } from "./explain-deep";
 import type { Where } from "./explain";
 import { PLATFORMS, type Platform, type SocRow } from "./model";
 import { platformReading, readingEntries, topKind } from "./readings";
+import { postNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -187,7 +188,8 @@ function bestPost(c: Ctx): Explanation {
   }
   return frame(c, { title: t, summary: "h.x.rule.bestPost",
     rules: ["h.x.rule.bestPost"], result: cnt(b.engagements, lang),
-    inputs, steps: [{ text: say(lang, "h.x.step.post", { post: b.post,
+    inputs, steps: [{ text: say(lang, "h.x.step.post", {
+      post: postNameIn(b.post, lang),
       platform: name(b.platform, lang), date: b.date, n: num(
         titled.length, lang) }), value: cnt(b.engagements, lang) }] });
 }

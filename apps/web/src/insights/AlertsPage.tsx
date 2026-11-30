@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { Fils } from "@payroll/engine";
+import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { meOf } from "../payrun/flow/view";
@@ -15,6 +16,7 @@ import { COMPARES, METRICS_OF, rulesOf, SEATS, thresholdRange, whyNot,
   type Seat } from "./rules";
 import type { DataKind } from "./model";
 import { useInsights } from "./useInsights";
+import { seedNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import a from "./alerts.module.css";
 import s from "./insights.module.css";
@@ -45,6 +47,7 @@ const same = (r: Rule, f: Omit<RuleFields, "name">): boolean =>
 export function AlertsPage() {
   const api = useInsights();
   const { say, lang, web, soc } = api;
+  const nm = (n: string): string => seedNameOf(n, say);
   const { data: d, state, dispatch } = useDemo();
   const toast = useToast();
   const rules = useMemo(() => rulesOf(state.insRules), [state.insRules]);
@@ -106,12 +109,12 @@ export function AlertsPage() {
     if (fail(run({ kind: "toggle", rule: r.seq, enabled: !r.enabled }))) {
       return;
     }
-    toast.show(say(r.enabled ? "al.t.off" : "al.t.on", { name: r.name }));
+    toast.show(say(r.enabled ? "al.t.off" : "al.t.on", { name: nm(r.name) }));
   };
   const remove = (r: Rule): void => {
     setAsking(null);
     if (fail(run({ kind: "delete", rule: r.seq }))) return;
-    toast.show(say("al.t.deleted", { name: r.name }));
+    toast.show(say("al.t.deleted", { name: nm(r.name) }));
     if (editing === r.seq) reset();
   };
   const examples = (): void => {
@@ -161,7 +164,7 @@ export function AlertsPage() {
             source: sourceText(r.data) }) : undefined;
           return (
             <tr key={`${f.ruleSeq}-${f.weekStart}`}>
-              <td>{r.name}<br /><span className={l["note"]}>
+              <td>{nm(r.name)}<br /><span className={l["note"]}>
                 {ok ? watch(r) : say("al.noSeeing")}</span></td>
               <td>{formatDate(f.weekStart, lang)}</td>
               <td>{ok ? <Cell why={why}>{valueNode(r, f.value)}</Cell>
@@ -180,7 +183,7 @@ export function AlertsPage() {
     const r = named(x.ruleSeq);
     return r !== undefined && visible(r) &&
       ev.lastWeek[r.data] === x.weekStart;
-  }).map((x) => named(x.ruleSeq)?.name ?? "");
+  }).map((x) => nm(named(x.ruleSeq)?.name ?? ""));
   const range = thresholdRange(form.metric, form.compare);
   const unit = form.compare === "fallsByPct" || form.compare ===
     "risesByPct" ? "pct" : form.metric === "rate" ? "bp"
@@ -211,7 +214,7 @@ export function AlertsPage() {
                 const ok = visible(r);
                 return (
                   <tr key={r.seq}>
-                    <td>{r.name}</td>
+                    <td>{nm(r.name)}</td>
                     <td>{ok ? watch(r) : say("al.noSeeing")}</td>
                     <td>{r.notify.map((x) =>
                       say(`al.seat.${x}` as WordKey)).join(", ")}</td>
@@ -221,8 +224,8 @@ export function AlertsPage() {
                     {canEdit && (
                       <td>{asking === r.seq ? (
                         <span className={a["sure"]} role="group"
-                          aria-label={say("al.sure", { name: r.name })}>
-                          {say("al.sure", { name: r.name })}
+                          aria-label={say("al.sure", { name: nm(r.name) })}>
+                          {say("al.sure", { name: nm(r.name) })}
                           <button type="button" disabled={!ok}
                             className={`${b.btn} ${b.danger}`}
                             onClick={() => remove(r)}>
@@ -236,18 +239,18 @@ export function AlertsPage() {
                           <button type="button" disabled={!ok}
                             className={`${b.btn} ${b.secondary}`}
                             aria-label={`${say(r.enabled ? "al.turnOff"
-                              : "al.turnOn")}: ${r.name}`}
+                              : "al.turnOn")}: ${nm(r.name)}`}
                             onClick={() => toggle(r)}>
                             {say(r.enabled ? "al.turnOff" : "al.turnOn")}
                           </button>
                           <button type="button" disabled={!ok}
                             className={`${b.btn} ${b.secondary}`}
-                            aria-label={`${say("al.edit")}: ${r.name}`}
+                            aria-label={`${say("al.edit")}: ${nm(r.name)}`}
                             onClick={() => edit(r)}>{say("al.edit")}
                           </button>
                           <button type="button" disabled={!ok}
                             className={`${b.btn} ${b.quiet}`}
-                            aria-label={`${say("al.delete")}: ${r.name}`}
+                            aria-label={`${say("al.delete")}: ${nm(r.name)}`}
                             onClick={() => setAsking(r.seq)}>
                             {say("al.delete")}</button>
                         </span>)}</td>)}
@@ -343,7 +346,12 @@ export function AlertsPage() {
       <section className={l["card"]} aria-label={say("al.now.h")}
         data-static="">
         <h2 className={l["h2"]}>{say("al.now.h")}</h2>
-        {now.length === 0 ? <Empty compact title={say("al.now.none")} />
+        {now.length === 0 ? (
+          <Empty compact title={say("al.now.none")}
+            why={say("al.now.why")} action={
+              <a className={`${b.btn} ${b.secondary}`}
+                href={hrefOf("insights", "website")}>
+                {say("al.now.go")}</a>} />)
           : crossings(now)}
         {skipped.length > 0 && <p className={l["note"]}>
           {say("al.notComputed", { names: skipped.join(", ") })}</p>}

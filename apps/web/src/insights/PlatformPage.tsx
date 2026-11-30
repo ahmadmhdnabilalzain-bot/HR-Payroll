@@ -13,6 +13,7 @@ import { Cell, ReportButtons, SourceLine } from "./parts";
 import { platformReading } from "./readings";
 import { Dashboard, DisconnectButton, factsOf } from "./SocialHub";
 import { useInsights } from "./useInsights";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
 import s from "./insights.module.css";
@@ -87,7 +88,8 @@ export function PlatformPage(p: { platform: Platform }) {
                 <th scope="col" className={s["num"]}>
                   {say("f.rate")}</th></tr></thead>
               <tbody>{posts.map((r) => (
-                <tr key={`${r.date}-${r.post}`}><td>{r.post}</td>
+                <tr key={`${r.date}-${r.post}`}>
+                <td>{postNameOf(r.post, say)}</td>
                   <td>{r.date}</td>
                   <td className={s["num"]}>{num(r.reach)}</td>
                   <td className={s["num"]}>{num(r.engagements)}</td>

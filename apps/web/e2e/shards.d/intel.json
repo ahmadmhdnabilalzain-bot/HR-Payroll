@@ -1,7 +1,8 @@
 {
   "intel": [
     "intel-governance-seats", "intel-governance", "intel-ops", "intel-people",
-    "intel-workforce", "insights", "insights-deep", "desk-midday",
+    "intel-workforce", "insights", "insights-deep", "insights-audit-dates",
+    "insights-audit-empty", "insights-audit-money", "desk-midday",
     "desk-residence", "desk-cashflow", "desk-remit", "desk-focus",
     "desk-space", "desk-quota", "desk-hiroi", "desk-dupwork", "desk-building",
     "desk-ctflags", "desk-policygap", "desk-ipleak"
