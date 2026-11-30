@@ -95,8 +95,8 @@ const BY_MODULE = [
   ["Assets and IT", /^(it|fleet)$/],
   ["Security", /^(setup-access|setup-privacy|privacy|desk-access)$/],
   ["Setup", /^(setup-structure|setup-rules|setup-erp|setup-rule-change)$/],
-  ["Operations", new RegExp("^(ops|asks|messages|desk-.*|requests|people-requests|" +
-    "sweep.*)$")],
+  ["Operations", new RegExp("^(ops|asks|messages|desk-.*|requests|" +
+    "people-requests|sweep.*)$")],
   ["Reports", /^(reports.*|intel.*|verify.*)$/],
   ["Pay", new RegExp("^(pay|payrun|pay-variable|pay-sandbox|otherpay|" +
     "sales-commission|resign)$")],
