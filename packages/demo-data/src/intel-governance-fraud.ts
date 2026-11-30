@@ -231,7 +231,7 @@ export function fraudFindings(facts: FraudFacts,
       out.push(make("no-papers-new-joiner",
         "Paid in this run with no papers on file", [p.id],
         [`Joined ${day(p.joinedOn)}, ${age} days ago.`,
-          "Residence, labour card and ID papers are not on file."],
+          "No residence, labour card or ID papers are on file."],
         "The papers feed (sample gap in this demo)."));
     }
     if (p.lastActivityOn !== null && p.onLeaveSince === null) {
@@ -240,7 +240,7 @@ export function fraudFindings(facts: FraudFacts,
         out.push(make("dormant-paid", "Paid with no recent activity",
           [p.id], [`Last activity ${day(p.lastActivityOn)}, ${idle} days ` +
             `ago (the limit is ${s.dormantDays}).`,
-          "Approved leave does not cover the gap."],
+          "No approved leave covers the gap."],
         `Activity from the ${p.activitySource}.`));
       }
     }

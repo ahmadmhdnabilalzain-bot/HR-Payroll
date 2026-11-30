@@ -39,7 +39,7 @@ export const GOV_SETTINGS: readonly GovSetting[] = [
       "checking." },
   { key: "fraud.dormantDays", module: "fraud", unit: "days",
     label: "Paid with no activity for", default: 45, min: 14, max: 180,
-    note: "Attendance, sign-in and approved leave are all absent for this long." },
+    note: "No attendance, sign-in or approved leave for this long." },
   { key: "fraud.newJoinerDays", module: "fraud", unit: "days",
     label: "A new joiner is someone who joined within", default: 60,
     min: 14, max: 120, note: "New joiners with no papers on file are " +
