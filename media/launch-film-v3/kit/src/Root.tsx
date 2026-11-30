@@ -3,6 +3,8 @@ import { Composition, continueRender, delayRender, staticFile } from "remotion";
 import { Fast, FAST_FRAMES } from "./fast/Fast";
 import { Look2, LOOK2_FRAMES } from "./fast/Look2";
 import { LogoDir } from "./logo/Dirs";
+import { Cover } from "./logo/Cover";
+import COVERS from "./logo/covers.json";
 import { Sting, STING, BUG } from "./logo/Sting";
 import { loadFont } from "@remotion/fonts";
 import { KitReel, REEL_FRAMES } from "./KitReel";
@@ -33,6 +35,7 @@ export const Root: React.FC = () => (
     <Composition id="StingArTall" component={Sting} durationInFrames={STING} fps={30} width={1080} height={1920} defaultProps={{ lang: "ar", bug: false, cta: false, audio: true }} />
     <Composition id="StingBugWide" component={Sting} durationInFrames={BUG} fps={30} width={1920} height={1080} defaultProps={{ lang: "en", bug: true, cta: false, audio: true }} />
     <Composition id="StingBugTall" component={Sting} durationInFrames={BUG} fps={30} width={1080} height={1920} defaultProps={{ lang: "en", bug: true, cta: false, audio: true }} />
+    {(COVERS as any[]).map((c) => <Composition key={c.id} id={`Cover-${c.id}`} component={Cover as any} durationInFrames={1} fps={30} width={c.tall ? 1080 : 1920} height={c.tall ? 1920 : 1080} defaultProps={c} />)}
     <Composition id="Look2" component={Look2} durationInFrames={LOOK2_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="Fast" component={Fast} durationInFrames={FAST_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="MainWide" component={Main} durationInFrames={MAIN_FRAMES} fps={24} width={1920} height={1080} defaultProps={{ audio: true }} />

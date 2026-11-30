@@ -1,0 +1,294 @@
+[
+ {
+  "id": "reel1-A",
+  "tall": true,
+  "ground": "ink",
+  "label": "HR and Payroll",
+  "hook": [
+   "Check the",
+   "pay run before",
+   "it is sent."
+  ],
+  "src": "L8-signed",
+  "region": [
+   940,
+   372,
+   380,
+   174
+  ]
+ },
+ {
+  "id": "reel1-B",
+  "tall": true,
+  "ground": "paper",
+  "label": "HR and Payroll",
+  "hook": [
+   "Two people.",
+   "One account."
+  ],
+  "kicker": "Payroll checks, before sign-off",
+  "src": "w8-intel-fraud",
+  "region": [
+   258,
+   566,
+   640,
+   304
+  ]
+ },
+ {
+  "id": "reel2-A",
+  "tall": true,
+  "ground": "ink",
+  "label": "CRM and Sales",
+  "hook": [
+   "See what",
+   "should close",
+   "this month."
+  ],
+  "src": "w8-crm-pipeline",
+  "region": [
+   262,
+   470,
+   640,
+   400
+  ]
+ },
+ {
+  "id": "reel2-B",
+  "tall": true,
+  "ground": "paper",
+  "label": "CRM and Sales",
+  "hook": [
+   "Your pipeline,",
+   "in one view."
+  ],
+  "kicker": "Open pipeline",
+  "figure": "579,000.00"
+ },
+ {
+  "id": "reel3-A",
+  "tall": true,
+  "ground": "ink",
+  "label": "Purchase and Inventory",
+  "hook": [
+   "From request",
+   "to bill.",
+   "No gaps."
+  ],
+  "src": "w8-payables",
+  "region": [
+   255,
+   325,
+   640,
+   330
+  ]
+ },
+ {
+  "id": "reel3-B",
+  "tall": true,
+  "ground": "paper",
+  "label": "Purchase and Inventory",
+  "hook": [
+   "Where did",
+   "the stock go?"
+  ],
+  "kicker": "Stock by place, with its value",
+  "src": "w8-stock-valuation",
+  "region": [
+   232,
+   150,
+   900,
+   500
+  ]
+ },
+ {
+  "id": "reel4-A",
+  "tall": true,
+  "ground": "ink",
+  "label": "Finance and Bookkeeping",
+  "hook": [
+   "Month-end",
+   "without",
+   "the chase."
+  ],
+  "src": "L10-journal-pr",
+  "region": [
+   240,
+   160,
+   600,
+   300
+  ]
+ },
+ {
+  "id": "reel4-B",
+  "tall": true,
+  "ground": "paper",
+  "label": "Finance and Bookkeeping",
+  "hook": [
+   "Every",
+   "figure ties."
+  ],
+  "kicker": "Payroll, posted to the ledger",
+  "figure": "938,680.94"
+ },
+ {
+  "id": "reel5-A",
+  "tall": true,
+  "ground": "ink",
+  "label": "Hiring and Talent",
+  "hook": [
+   "From job post",
+   "to day one."
+  ],
+  "src": "w8-recruit-board",
+  "region": [
+   255,
+   300,
+   640,
+   420
+  ]
+ },
+ {
+  "id": "reel5-B",
+  "tall": true,
+  "ground": "paper",
+  "label": "Hiring and Talent",
+  "hook": [
+   "The hire",
+   "you almost",
+   "missed."
+  ],
+  "kicker": "Every stage has an owner",
+  "src": "x-rec-reports",
+  "region": [
+   240,
+   520,
+   900,
+   330
+  ]
+ },
+ {
+  "id": "reel6-A",
+  "tall": true,
+  "ground": "ink",
+  "label": "Insights and Reports",
+  "hook": [
+   "Ask",
+   "your data."
+  ],
+  "kicker": "Every answer names its rule",
+  "src": "w8-assist",
+  "region": [
+   205,
+   410,
+   740,
+   320
+  ]
+ },
+ {
+  "id": "reel6-B",
+  "tall": true,
+  "ground": "paper",
+  "label": "Insights and Reports",
+  "hook": [
+   "Build the",
+   "report you were",
+   "asked for."
+  ],
+  "src": "w8-rep-builder",
+  "region": [
+   262,
+   300,
+   640,
+   420
+  ]
+ },
+ {
+  "id": "overview-A-tall",
+  "tall": true,
+  "ground": "ink",
+  "label": "The platform",
+  "hook": [
+   "One platform.",
+   "Every module."
+  ],
+  "wall": [
+   "x-people",
+   "home",
+   "L8-signed",
+   "L10-journal-pr",
+   "w8-payables",
+   "w8-crm-pipeline",
+   "w8-rep-builder",
+   "w8-assist",
+   "x-exec"
+  ]
+ },
+ {
+  "id": "overview-A-wide",
+  "tall": false,
+  "ground": "ink",
+  "label": "The platform",
+  "hook": [
+   "One platform.",
+   "Every module."
+  ],
+  "wall": [
+   "x-people",
+   "home",
+   "L8-signed",
+   "L10-journal-pr",
+   "w8-payables",
+   "w8-crm-pipeline",
+   "w8-rep-builder",
+   "w8-assist",
+   "x-exec"
+  ]
+ },
+ {
+  "id": "overview-B-wide",
+  "tall": false,
+  "ground": "paper",
+  "label": "The platform",
+  "hook": [
+   "Run the",
+   "company from",
+   "one place."
+  ],
+  "src": "x-exec",
+  "region": [
+   232,
+   150,
+   1000,
+   625
+  ]
+ },
+ {
+  "id": "bankfilm-A-wide",
+  "tall": false,
+  "ground": "ink",
+  "label": "For the board",
+  "hook": [
+   "Why is it",
+   "this number?"
+  ],
+  "figure": "933,730.94"
+ },
+ {
+  "id": "bankfilm-B-wide",
+  "tall": false,
+  "ground": "paper",
+  "label": "For the board",
+  "hook": [
+   "Every figure,",
+   "explained."
+  ],
+  "src": "home",
+  "region": [
+   880,
+   296,
+   540,
+   356
+  ]
+ }
+]
