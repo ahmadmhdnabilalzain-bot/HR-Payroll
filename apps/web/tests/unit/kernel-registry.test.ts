@@ -137,7 +137,8 @@ const DESK_BATCH_2 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["pay.gm", "setup.wps-route", "people.part-time", "people.probation-check",
+  areas: ["pay.gm", "setup.wps-route", "people.part-time",
+    "people.probation-check",
     "people.hire-cost", "people.hire-emirati",
     "reports.hire-cost", "setup.candidate-retention",
     "time.absences", "time.leave-balances", "me.absence",
@@ -428,7 +429,8 @@ const ADDED = {
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo", "pay-notice-send", "pay-notice-undo",
     "pay-notice-read"],
-  stateKeys: ["payNotices", "wpsRoute", "payCorr", "partTime", "hireCost", "agentMonths", "regRoleSignoffs",
+  stateKeys: ["payNotices", "wpsRoute", "payCorr", "partTime", "hireCost",
+    "agentMonths", "regRoleSignoffs",
     "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
