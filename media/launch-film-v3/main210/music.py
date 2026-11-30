@@ -82,6 +82,10 @@ class Bus:
             a = (pan + 1) * np.pi / 4
             sig = sig[:, None] * np.array([np.cos(a), np.sin(a)]) * np.sqrt(2)
         sig = sig[: N - i] * gain
+        k = min(len(sig) // 4, int(0.006 * SR))                       # every sound enters and leaves over 6 ms: no sample step
+        if k > 2:
+            r = (0.5 - 0.5 * np.cos(np.pi * np.arange(k) / k))
+            sig[:k] *= r[:, None] if sig.ndim == 2 else r; sig[-k:] *= r[::-1, None] if sig.ndim == 2 else r[::-1]
         self.dry[i:i + len(sig)] += sig
         if send:
             self.send[i:i + len(sig)] += sig * send

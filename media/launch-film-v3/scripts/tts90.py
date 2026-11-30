@@ -71,7 +71,9 @@ for sc in cfg["scenes"]:
         if i > 0: cursor += ln.get("gap", 0.4)
         say = ln.get("say", ln["text"])
         y, sr = k.create(say, voice=cfg["voice"], speed=ln.get("spd", cfg["speed"]), lang=cfg["lang"]); assert sr == SR
-        y = trim(y.astype(np.float32)); d = len(y) / SR
+        y = trim(y.astype(np.float32)).copy(); d = len(y) / SR
+        fi, fo = min(len(y) // 4, int(0.010 * SR)), min(len(y) // 4, int(0.025 * SR))      # every line fades in and out: no hard edge
+        y[:fi] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fi) / fi)).astype(np.float32); y[-fo:] *= (0.5 + 0.5 * np.cos(np.pi * np.arange(fo) / fo)).astype(np.float32)
         words = ln["text"].split()
         wt = whisper_times(y, say.split()) if len(say.split()) == len(words) else None
         if wt: aligned += 1

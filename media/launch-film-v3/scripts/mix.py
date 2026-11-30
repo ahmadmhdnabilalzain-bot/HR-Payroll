@@ -23,6 +23,11 @@ def fit(x): x = x[:N]; return np.pad(x, ((0, N - len(x)), (0, 0)))
 gain = lambda db: 10 ** (db / 20)
 # voice
 v, sr = sf.read(vo_path); v = st(resample_poly(v, SR, sr) if sr != SR else v); v = fit(v)
+hi = sosfilt(butter(2, 4500, btype='high', fs=SR, output='sos'), v, axis=0)                                      # de-esser: the band above 4.5 kHz
+w_ = int(0.004 * SR); env = np.sqrt(np.convolve(hi[:, 0] ** 2, np.ones(w_) / w_, "same")); thr_ = np.percentile(env[env > 1e-5], 70) if (env > 1e-5).any() else 1
+gr = np.minimum(1.0, (thr_ / np.maximum(env, 1e-9)) ** 0.75); gr = np.maximum(gr, gain(-12)); k_ = np.hanning(int(0.012 * SR)); gr = np.convolve(gr, k_ / k_.sum(), "same")
+v = v - hi * (1 - gr)[:, None] - 0.2 * hi * gr[:, None]                                                          # hard consonants are held back, the rest loses about 2 dB of top
+sf.write(os.path.splitext(out_path)[0] + "_voice.wav", v, SR, subtype="PCM_24")
 v *= gain(-18.0 - st_max(v))
 vo_gate = np.convolve((np.abs(v[:, 0]) > 0.01).astype(float), np.ones(int(0.03 * SR)), "same") > 0          # where a word is sounding
 # music
@@ -32,10 +37,10 @@ m *= gain((meter.integrated_loudness(v) - 9.0) - meter.integrated_loudness(m))
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], btype="band", fs=SR, output="sos"), x)
 def whoosh():
     n = int(0.42 * SR); t = np.arange(n) / n; x = rng.standard_normal(n); env = np.sin(np.pi * t) ** 2.2
-    return (bp(x, 500, 2400) * (1 - t) + bp(x, 1400, 6500) * t) * env
+    return bp(bp(x, 400, 1800) * (1 - t) + bp(x, 900, 4200) * t, 300, 9000) * env
 def hit():
     n = int(0.9 * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * (46 + 34 * np.exp(-t / 0.045)) * t) * np.exp(-t / 0.22)
-    x[:200] *= np.linspace(0, 1, 200); c = bp(rng.standard_normal(int(0.04 * SR)), 900, 5000) * np.exp(-np.arange(int(0.04 * SR)) / (0.007 * SR)); x[:len(c)] += 0.35 * c; return x
+    a_ = int(0.018 * SR); x[:a_] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(a_) / a_); x[-4800:] *= np.linspace(1, 0, 4800); return x
 def tick():
     n = int(0.05 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * 2300 * t) * np.exp(-t / 0.009)
 fx = np.zeros((N, 2)); events = []
@@ -50,22 +55,29 @@ for k, t0 in enumerate(C.get("cuts", [])):
     w = whoosh(); c = clear(t0 - 0.21, 0.42); events.append(("whoosh", t0, c is not None)); put((c if c is not None else t0 - 0.21), w / np.abs(w).max(), 1.0 if c is not None else 0.35, 0.3 if k % 2 else -0.3)
 for t0 in C.get("hits", []):
     h = hit(); c = clear(t0, 0.25); events.append(("hit", t0, c is not None)); put(c if c is not None else t0, h / np.abs(h).max(), 1.0 if c is not None else 0.4, 0)
-for t0 in C.get("ticks", []): put(t0, tick(), 0.12, 0)
 target = st_max(v) + 4.0; fx *= gain(target - mom_max(fx[:, 0] + fx[:, 1]) + 3.0) if np.abs(fx).max() > 0 else 1
 # duck the music briefly under each event (fast in, 0.2 s out); the voice is untouched
 duck = np.ones(N)
 for kind, t0, ok in events:
     if not ok: continue
     a = int(max(0, t0 - 0.03) * SR); b = int(min(C["total"], t0 + (0.4 if kind == "whoosh" else 0.5)) * SR); r = int(0.2 * SR)
-    duck[a:b] = np.minimum(duck[a:b], gain(-7)); e = min(N, b + r); duck[b:e] = np.minimum(duck[b:e], np.linspace(gain(-7), 1, e - b))
+    ri = int(0.03 * SR); a0 = max(0, a - ri); duck[a0:a] = np.minimum(duck[a0:a], np.linspace(1, gain(-7), a - a0)); duck[a:b] = np.minimum(duck[a:b], gain(-7)); e = min(N, b + r); duck[b:e] = np.minimum(duck[b:e], np.linspace(gain(-7), 1, e - b))
 m *= duck[:, None]
 mix = v + m + fx
 g1 = gain(-14.0 - meter.integrated_loudness(mix)); v *= g1; m *= g1; fx *= g1; mix = v + m + fx     # one gain for all stems, so the report shows them as delivered
-over = tp(mix) + 1.0
-if over > 0:                        # soft limit, then trim so the true peak is at or below -1 dBTP
-    thr = gain(-1.0 - over * 0.5 - 1.5); mix = np.where(np.abs(mix) > thr, np.sign(mix) * (thr + (1 - thr) * np.tanh((np.abs(mix) - thr) / (1 - thr))), mix)
-    mix *= gain(-14.0 - meter.integrated_loudness(mix)); mix *= gain(min(0, -1.05 - tp(mix)))
-sf.write(out_path, mix, SR)
+def limit(x, ceil_db=-1.2, look=0.004, rel=0.08):               # look-ahead peak limiter on the 4x oversampled envelope
+    up = np.abs(resample_poly(x, 4, 1, axis=0)).max(1); env = up[: len(x) * 4].reshape(-1, 4).max(1); c = gain(ceil_db)
+    g = np.minimum(1.0, c / np.maximum(env, 1e-9)); L = int(look * SR)
+    g = np.array([g[max(0, i - L): i + L + 1].min() for i in range(len(g))]) if (g < 1).any() else g           # hold the reduction around each peak
+    k = np.hanning(2 * L + 1); k /= k.sum(); g = np.minimum(g, np.convolve(g, k, "same"))                       # ramp into and out of it
+    return x * g[:, None]
+mix = limit(mix)
+for _ in range(2):
+    mix *= gain(-14.0 - meter.integrated_loudness(mix)); mix = limit(mix)
+edge = int(0.012 * SR); mix[:edge] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(edge) / edge))[:, None]; mix[-edge * 4:] *= np.linspace(1, 0, edge * 4)[:, None]
+mix = mix + (rng.random(mix.shape) - rng.random(mix.shape)) / (2 ** 23)                                          # TPDF dither, once, for the 24-bit master
+sf.write(out_path, mix, SR, subtype='PCM_24')
+sf.write(os.path.splitext(out_path)[0] + '_effects.wav', fx, SR, subtype='PCM_24'); sf.write(os.path.splitext(out_path)[0] + '_music.wav', m, SR, subtype='PCM_24')
 row = lambda n_, x: f"| {n_} | {meter.integrated_loudness(x):.1f} | {st_max(x):.1f} | {tp(x):.1f} |"
 k = gain(0); placed = sum(1 for e in events if e[2]); 
 rep = [f"### {name}", "", f"Mix file `{os.path.basename(out_path)}`, {C['total']:.1f} s. Effects placed clear of words: {placed} of {len(events)} (the rest are played at reduced level).", "",
