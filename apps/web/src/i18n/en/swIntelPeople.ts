@@ -52,6 +52,9 @@ export const swIntelPeople = {
   concernsStatusNew: "New",
   concernsStatusOpen: "Open",
   concernsStatusClosed: "Closed",
+  concernsMarkNew: "new",
+  concernsMarkOpen: "open",
+  concernsMarkClosed: "closed",
   concernsStatCases: "Cases",
   concernsCaption: "Concern cases",
   concernsColCase: "Case",
@@ -445,7 +448,7 @@ export const swIntelPeople = {
   surveyLede:
     "Thirty days after the last day, with the leaver's consent given at " +
     "exit. HR sees groups, never a single answer.",
-  surveyStatAnswers: "Answers",
+  surveyStatAnswers: "Answers so far",
   surveyStatConsents: "Consents given",
   surveyStatWaiting: "Surveys waiting",
   surveyWhyHead: "Why people left",

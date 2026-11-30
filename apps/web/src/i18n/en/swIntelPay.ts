@@ -106,7 +106,7 @@ export const swIntelPay = {
   depAllowancesLeft: "Allowances left",
   depColAllowance: "Allowance",
   depColLeft: "Left",
-  depSchoolNamed: "School, {name}",
+  depSchoolNamed: "School fees, {name}",
   depAirTickets: "Air tickets",
   depOfLeft: "{rest} of {allowed}",
   depOfLeftTail: "{rest} of {allowed} left",

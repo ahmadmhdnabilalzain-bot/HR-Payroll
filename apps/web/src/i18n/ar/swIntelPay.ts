@@ -103,7 +103,7 @@ export const swIntelPay: ArOf<typeof en> = {
   depAllowancesLeft: "البدلات المتبقية",
   depColAllowance: "البدل",
   depColLeft: "المتبقي",
-  depSchoolNamed: "الدراسة، {name}",
+  depSchoolNamed: "الرسوم الدراسية، {name}",
   depAirTickets: "تذاكر الطيران",
   depOfLeft: "{rest} من {allowed}",
   depOfLeftTail: "المتبقي {rest} من {allowed}",

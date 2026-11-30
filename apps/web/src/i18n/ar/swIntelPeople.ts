@@ -56,6 +56,9 @@ export const swIntelPeople: ArOf<typeof en> = {
   concernsStatusNew: "جديد",
   concernsStatusOpen: "مفتوح",
   concernsStatusClosed: "مغلق",
+  concernsMarkNew: "جديد",
+  concernsMarkOpen: "مفتوح",
+  concernsMarkClosed: "مغلق",
   concernsStatCases: "الحالات",
   concernsCaption: "حالات البلاغات",
   concernsColCase: "الحالة",
@@ -434,7 +437,7 @@ export const swIntelPeople: ArOf<typeof en> = {
   surveyLede:
     "بعد ثلاثين يوماً من آخر يوم، بإقرار المغادر المقدّم عند المغادرة. " +
     "ترى الموارد البشرية المجموعات، ولا ترى إجابة فردية أبداً.",
-  surveyStatAnswers: "الإجابات",
+  surveyStatAnswers: "الإجابات حتى الآن",
   surveyStatConsents: "الإقرارات المقدمة",
   surveyStatWaiting: "استبيانات بالانتظار",
   surveyWhyHead: "سبب مغادرة الموظفين",

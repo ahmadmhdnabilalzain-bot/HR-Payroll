@@ -25,9 +25,9 @@ const LEVEL: Record<Level, MessageKey> = {
   gm: "swIntelPeople.concernsLevelGm",
   chair: "swIntelPeople.concernsLevelChair" };
 const STATUS: Record<Case["status"], MessageKey> = {
-  new: "swIntelPeople.concernsStatusNew",
-  open: "swIntelPeople.concernsStatusOpen",
-  closed: "swIntelPeople.concernsStatusClosed" };
+  new: "swIntelPeople.concernsMarkNew",
+  open: "swIntelPeople.concernsMarkOpen",
+  closed: "swIntelPeople.concernsMarkClosed" };
 /** Audit entries are kept in English whatever the screen language. */
 const EN = createT("en");
 const catWord = (id: string): string =>
