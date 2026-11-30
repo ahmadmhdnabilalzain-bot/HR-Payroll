@@ -15,6 +15,7 @@ import { useRecent } from "./shell/useRecent";
 import { Outside } from "./shell/Outside";
 import { RouteBoundary } from "./shell/RouteBoundary";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
+import { ProgressLine } from "./ui/ProgressLine";
 import clockCss from "./clock/clock.module.css";
 import { LongSessionNotice } from "./session/LongSessionNotice";
 import { SignIn } from "./shell/SignIn";
@@ -164,6 +165,7 @@ export function App() {
         <button type="button" className={s.skipMain}
           onClick={() => main.current?.focus()}>
           {t("shell.skipToMain")}</button>
+        <ProgressLine />
         <IndicatorBar />
         <TopBar route={route} onSearch={open} />
         <LongSessionNotice />

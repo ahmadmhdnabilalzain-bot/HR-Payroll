@@ -1,3 +1,4 @@
+import { Pending } from "../ProgressLine";
 import { Skeleton, SkeletonGroup, SkeletonTable } from "../Skeleton";
 import m from "./motion.module.css";
 import s from "./templates.module.css";
@@ -16,6 +17,7 @@ export function Loading(p: { label: string; rows?: number;
   const rows = Math.max(1, Math.min(p.rows ?? 4, 8));
   const bones = (
     <SkeletonGroup label={p.label} className={m["skeleton"] ?? ""}>
+      <Pending />
       <Skeleton type={28} width="min(320px, 60%)" />
       <Skeleton type={17} width="min(440px, 80%)" />
       <SkeletonTable rows={rows} widths={["34%", "18%", "22%", "14%"]}

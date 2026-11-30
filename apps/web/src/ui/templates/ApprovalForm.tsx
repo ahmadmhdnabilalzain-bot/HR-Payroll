@@ -4,6 +4,7 @@ import { Button } from "../Button";
 import b from "../button.module.css";
 import { Sheet } from "./Sheet";
 import s from "./templates.module.css";
+import { trackWork } from "../work";
 
 export type FieldKind = "text" | "number" | "date" | "select" | "textarea";
 
@@ -64,7 +65,7 @@ export function ApprovalForm(p: {
       return;
     }
     setSaving(true);
-    void out.then(done, () => done(t("tpl.saveFailed")));
+    void trackWork(out).then(done, () => done(t("tpl.saveFailed")));
   };
   const set = (k: string, v: string): void => {
     setValues({ ...values, [k]: v });

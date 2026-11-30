@@ -1,0 +1,62 @@
+/*
+ * The thin progress line (24cr). Ink on paper, 2 px, transform and
+ * opacity only, 160 ms in and out. Never takes a click.
+ */
+.line {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 60;
+  block-size: 2px;
+  overflow: hidden;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms var(--ease, ease-out);
+}
+
+.line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-text);
+  transform-origin: left center;
+  transform: scaleX(0.04);
+}
+
+[dir="rtl"] .line::before {
+  transform-origin: right center;
+}
+
+.line[data-on="true"] {
+  opacity: 1;
+}
+
+.line[data-on="true"]::before {
+  animation: progress-run 1400ms var(--ease, ease-out) infinite;
+}
+
+@keyframes progress-run {
+  0% {
+    transform: scaleX(0.04);
+  }
+  80% {
+    transform: scaleX(0.9);
+  }
+  100% {
+    transform: scaleX(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .line[data-on="true"] {
+    transition: none;
+  }
+
+  .line[data-on="true"]::before {
+    animation: none;
+    transform: scaleX(1);
+    opacity: 0.5;
+  }
+}

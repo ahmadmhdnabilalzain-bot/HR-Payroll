@@ -20,6 +20,7 @@ import { RunHead } from "./RunHead";
 import s from "./PayRun.module.css";
 import { FAIL_OPEN_MS } from "../ui/seen";
 import { safeAnimate } from "../ui/safeAnimate";
+import { Loading } from "../ui/templates/Loading";
 
 export type Go = (to: StepId) => void;
 
@@ -115,8 +116,8 @@ function RunSteps(p: ViewProps) {
     <RunHead step={step} go={go} />
     <div className={s.page}>
       <div key={step} className={s.swap} data-dir={dir} ref={swap}>
-        <Suspense fallback={<p className={s.loading}>
-          {t("payrun.loading")}</p>}>
+        <Suspense fallback={<Loading page={false}
+          label={t("payrun.loading")} />}>
           {step === "review" && <ReviewStep />}
           {step === "fix" && <FixStep />}
           {step === "approve" && <ApproveStep go={go} />}
