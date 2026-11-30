@@ -317,7 +317,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "devices", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
+        "absence", "devices", "gexport", "hrflags", "leaveadv", "ledger",
+        "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
