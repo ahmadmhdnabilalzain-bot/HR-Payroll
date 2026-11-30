@@ -2,14 +2,14 @@
  "voice": "am_fenrir",
  "lang": "en-us",
  "fps": 24,
- "total": 56.0,
+ "total": 61.0,
  "speed": 0.95,
  "scenes": [
   {
    "id": "s0",
    "name": "footage",
    "start": 0.0,
-   "end": 3.0,
+   "end": 4.0,
    "lead": 0.35,
    "lines": [
     {
@@ -21,8 +21,8 @@
   {
    "id": "s1",
    "name": "question",
-   "start": 3.0,
-   "end": 9.0,
+   "start": 4.0,
+   "end": 10.0,
    "lead": 0.35,
    "lines": [
     {
@@ -34,8 +34,8 @@
   {
    "id": "s2",
    "name": "wordmark",
-   "start": 9.0,
-   "end": 12.0,
+   "start": 10.0,
+   "end": 13.0,
    "lead": 0.35,
    "lines": [
     {
@@ -47,78 +47,92 @@
   },
   {
    "id": "s3",
-   "name": "card",
-   "start": 12.0,
-   "end": 20.0,
+   "name": "footage",
+   "start": 13.0,
+   "end": 17.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l3",
-     "text": "Every opportunity sits at its stage, with its value and its chance beside it."
+     "text": "Too often, the answer walked out of the room."
     }
    ]
   },
   {
    "id": "s4",
-   "name": "card",
-   "start": 20.0,
-   "end": 27.0,
+   "name": "stations",
+   "start": 17.0,
+   "end": 25.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l4",
-     "text": "So the forecast is a figure you can explain, not a guess."
+     "text": "With MubinFlow, every opportunity moves stage by stage, and nothing is left in someone's head.",
+     "say": "With Moo-been Flow, every opportunity moves stage by stage, and nothing is left in someone's head."
     }
    ]
   },
   {
    "id": "s5",
    "name": "card",
-   "start": 27.0,
-   "end": 34.0,
+   "start": 25.0,
+   "end": 32.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l5",
-     "text": "A quotation above the limit waits for a second person to sign off."
+     "text": "Each one shows its value and its chance."
     }
    ]
   },
   {
    "id": "s6",
-   "name": "card",
-   "start": 34.0,
-   "end": 41.0,
+   "name": "figure",
+   "start": 32.0,
+   "end": 38.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l6",
-     "text": "And the questions you ask every week are already answered."
+     "text": "So the forecast is a figure you can explain, not a guess."
     }
    ]
   },
   {
    "id": "s7",
-   "name": "footage",
-   "start": 41.0,
-   "end": 44.0,
+   "name": "card",
+   "start": 38.0,
+   "end": 45.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l7",
-     "text": "From the first conversation to the invoice."
+     "text": "And a quotation above the limit waits for a second person to sign off."
     }
    ]
   },
   {
    "id": "s8",
-   "name": "end",
-   "start": 44.0,
-   "end": 56.0,
-   "lead": 0.8,
+   "name": "footage",
+   "start": 45.0,
+   "end": 49.0,
+   "lead": 0.35,
    "lines": [
     {
      "id": "l8",
+     "text": "From the first conversation to the invoice."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "end",
+   "start": 49.0,
+   "end": 61.0,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "l9",
      "text": "MubinFlow. Everything in its place. Everything in flow.",
      "say": "Moo-been Flow. Everything in its place. Everything in flow."
     }

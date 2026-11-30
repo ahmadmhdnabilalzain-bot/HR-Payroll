@@ -22,7 +22,7 @@
    "id": "s1",
    "name": "question",
    "start": 4.0,
-   "end": 10.0,
+   "end": 9.0,
    "lead": 0.35,
    "lines": [
     {
@@ -34,8 +34,8 @@
   {
    "id": "s2",
    "name": "wordmark",
-   "start": 10.0,
-   "end": 13.0,
+   "start": 9.0,
+   "end": 12.0,
    "lead": 0.35,
    "lines": [
     {
@@ -47,61 +47,62 @@
   },
   {
    "id": "s3",
-   "name": "card",
-   "start": 13.0,
-   "end": 20.0,
+   "name": "footage",
+   "start": 12.0,
+   "end": 16.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l3",
-     "text": "Every open position shows who it is waiting on."
+     "text": "Meanwhile, the best candidate takes another offer."
     }
    ]
   },
   {
    "id": "s4",
-   "name": "card",
-   "start": 20.0,
-   "end": 28.0,
+   "name": "stations",
+   "start": 16.0,
+   "end": 24.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l4",
-     "text": "Candidates move stage by stage, and each stage has an owner."
+     "text": "With MubinFlow, every candidate moves stage by stage, and each stage has an owner.",
+     "say": "With Moo-been Flow, every candidate moves stage by stage, and each stage has an owner."
     }
    ]
   },
   {
    "id": "s5",
    "name": "card",
-   "start": 28.0,
-   "end": 35.0,
+   "start": 24.0,
+   "end": 31.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l5",
-     "text": "From the first day, everyone can see what they are working towards."
+     "text": "You can see who is waiting, and for how long."
     }
    ]
   },
   {
    "id": "s6",
    "name": "card",
-   "start": 35.0,
-   "end": 42.0,
+   "start": 31.0,
+   "end": 38.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l6",
-     "text": "And learning sits in the same place: courses, and who has taken them."
+     "text": "And from the first day, everyone can see what they are working towards."
     }
    ]
   },
   {
    "id": "s7",
    "name": "footage",
-   "start": 42.0,
-   "end": 46.0,
+   "start": 38.0,
+   "end": 42.0,
    "lead": 0.35,
    "lines": [
     {
@@ -112,13 +113,26 @@
   },
   {
    "id": "s8",
+   "name": "statement",
+   "start": 42.0,
+   "end": 46.0,
+   "lead": 0.35,
+   "lines": [
+    {
+     "id": "l8",
+     "text": "Hire well. Keep them growing."
+    }
+   ]
+  },
+  {
+   "id": "s9",
    "name": "end",
    "start": 46.0,
    "end": 58.0,
    "lead": 0.8,
    "lines": [
     {
-     "id": "l8",
+     "id": "l9",
      "text": "MubinFlow. Everything in its place. Everything in flow.",
      "say": "Moo-been Flow. Everything in its place. Everything in flow."
     }

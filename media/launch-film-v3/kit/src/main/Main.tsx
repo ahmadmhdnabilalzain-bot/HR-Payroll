@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
-import { Books, Breakdown, Chain, FileTravels, Figure, GapCloses, LineBorn, Phone, Question, Stations, Threads, Wordmark } from "./beats";
+import { Books, Breakdown, Chain, FileTravels, Figure, GapCloses, LineBorn, Phone, Question, Statement, Stations, Threads, Wordmark } from "./beats";
 import { C, Card3D, Clip, FPS, Footage, Seal, Seq3D, cropStyle, pr, useL } from "./parts";
 import cut from "./data/cutlist.json";
 import cutReels from "./data/cut_reels.json";
@@ -98,7 +98,7 @@ export const Reels: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
 );
 
 /* ---- the six module reels: data-driven (src/main/data/reels.json, written by ../../reels/build.py) */
-type RBeat = { type: string; start: number; len: number; clips?: Beat["clips"]; text?: string; mark?: string; w?: number; src?: string; region?: [number, number, number, number]; kicker?: string; lines?: string[]; sub?: string; n?: number };
+type RBeat = { type: string; start: number; len: number; words?: string[]; seals?: number; value?: string; cents?: string; caption?: string; clips?: Beat["clips"]; text?: string; mark?: string; w?: number; src?: string; region?: [number, number, number, number]; kicker?: string; lines?: string[]; sub?: string; n?: number };
 type Reel = { id: string; group: string; total: number; beats: RBeat[] };
 export const REELS = reelsData as unknown as Reel[];
 const rEl = (b: RBeat, group: string): React.ReactNode => {
@@ -108,7 +108,10 @@ const rEl = (b: RBeat, group: string): React.ReactNode => {
     case "wordmark": return <Wordmark len={b.len} />;
     case "card": return <Card3D src={b.src!} region={b.region!} kicker={b.kicker} lines={b.lines ?? []} sub={b.sub} />;
     case "chain": return <Chain len={b.len * FPS} frames={F3.c} />;
-    case "figure": return <Figure len={b.len} />;
+    case "figure": return <Figure len={b.len} value={b.value} cents={b.cents} kicker={b.kicker} caption={b.caption} ruler={!b.value} />;
+    case "stations": return <Stations len={b.len} words={b.words} kicker={b.kicker} seals={b.seals ?? 99} />;
+    case "statement": return <Statement lines={b.lines ?? []} len={b.len} />;
+    case "books": return <Books len={b.len} />;
     case "missing": return beatEl({ n: 17, start: 0, len: b.len, tag: "", clips: [], voice: [] }, { lines: [] });
     case "answer": return <Answer />;
     case "sig": return <Sig />;

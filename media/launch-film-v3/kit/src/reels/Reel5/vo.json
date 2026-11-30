@@ -14,46 +14,52 @@
    "id": "s1",
    "name": "question",
    "start": 4.0,
-   "end": 10.0
+   "end": 9.0
   },
   {
    "id": "s2",
    "name": "wordmark",
-   "start": 10.0,
-   "end": 13.0
+   "start": 9.0,
+   "end": 12.0
   },
   {
    "id": "s3",
-   "name": "card",
-   "start": 13.0,
-   "end": 20.0
+   "name": "footage",
+   "start": 12.0,
+   "end": 16.0
   },
   {
    "id": "s4",
-   "name": "card",
-   "start": 20.0,
-   "end": 28.0
+   "name": "stations",
+   "start": 16.0,
+   "end": 24.0
   },
   {
    "id": "s5",
    "name": "card",
-   "start": 28.0,
-   "end": 35.0
+   "start": 24.0,
+   "end": 31.0
   },
   {
    "id": "s6",
    "name": "card",
-   "start": 35.0,
-   "end": 42.0
+   "start": 31.0,
+   "end": 38.0
   },
   {
    "id": "s7",
    "name": "footage",
+   "start": 38.0,
+   "end": 42.0
+  },
+  {
+   "id": "s8",
+   "name": "statement",
    "start": 42.0,
    "end": 46.0
   },
   {
-   "id": "s8",
+   "id": "s9",
    "name": "end",
    "start": 46.0,
    "end": 58.0
@@ -177,284 +183,279 @@
    "id": "l2",
    "scene": "s2",
    "text": "This is MubinFlow.",
-   "start": 10.35,
-   "end": 11.487,
+   "start": 9.35,
+   "end": 10.487,
    "words": [
     {
      "w": "This",
-     "s": 10.367,
-     "e": 10.64
+     "s": 9.367,
+     "e": 9.64
     },
     {
      "w": "is",
-     "s": 10.64,
-     "e": 10.69
+     "s": 9.64,
+     "e": 9.69
     },
     {
      "w": "MubinFlow.",
-     "s": 10.69,
-     "e": 11.44
+     "s": 9.69,
+     "e": 10.44
     }
    ]
   },
   {
    "id": "l3",
    "scene": "s3",
-   "text": "Every open position shows who it is waiting on.",
-   "start": 13.35,
-   "end": 15.981,
+   "text": "Meanwhile, the best candidate takes another offer.",
+   "start": 12.35,
+   "end": 15.008,
    "words": [
     {
-     "w": "Every",
-     "s": 13.35,
-     "e": 13.61
+     "w": "Meanwhile,",
+     "s": 12.35,
+     "e": 12.71
     },
     {
-     "w": "open",
-     "s": 13.61,
-     "e": 13.91
+     "w": "the",
+     "s": 12.71,
+     "e": 13.03
     },
     {
-     "w": "position",
-     "s": 13.91,
-     "e": 14.29
+     "w": "best",
+     "s": 13.03,
+     "e": 13.27
     },
     {
-     "w": "shows",
-     "s": 14.29,
-     "e": 14.65
+     "w": "candidate",
+     "s": 13.27,
+     "e": 13.67
     },
     {
-     "w": "who",
-     "s": 14.65,
-     "e": 14.97
+     "w": "takes",
+     "s": 13.67,
+     "e": 14.03
     },
     {
-     "w": "it",
-     "s": 14.97,
-     "e": 15.15
+     "w": "another",
+     "s": 14.03,
+     "e": 14.41
     },
     {
-     "w": "is",
-     "s": 15.15,
-     "e": 15.29
-    },
-    {
-     "w": "waiting",
-     "s": 15.29,
-     "e": 15.53
-    },
-    {
-     "w": "on.",
-     "s": 15.53,
-     "e": 15.89
+     "w": "offer.",
+     "s": 14.41,
+     "e": 14.75
     }
    ]
   },
   {
    "id": "l4",
    "scene": "s4",
-   "text": "Candidates move stage by stage, and each stage has an owner.",
-   "start": 20.35,
-   "end": 24.057,
+   "text": "With MubinFlow, every candidate moves stage by stage, and each stage has an owner.",
+   "start": 16.35,
+   "end": 21.746,
    "words": [
     {
-     "w": "Candidates",
-     "s": 20.35,
-     "e": 20.89
+     "w": "With",
+     "s": 16.367,
+     "e": 16.51
     },
     {
-     "w": "move",
-     "s": 20.89,
-     "e": 21.15
+     "w": "MubinFlow,",
+     "s": 16.51,
+     "e": 17.49
+    },
+    {
+     "w": "every",
+     "s": 17.49,
+     "e": 18.11
+    },
+    {
+     "w": "candidate",
+     "s": 18.11,
+     "e": 18.76
+    },
+    {
+     "w": "moves",
+     "s": 18.76,
+     "e": 19.24
     },
     {
      "w": "stage",
-     "s": 21.15,
-     "e": 21.51
+     "s": 19.24,
+     "e": 19.35
     },
     {
      "w": "by",
-     "s": 21.51,
-     "e": 21.81
+     "s": 19.35,
+     "e": 19.65
     },
     {
      "w": "stage,",
-     "s": 21.81,
-     "e": 22.31
+     "s": 19.65,
+     "e": 20.0
     },
     {
      "w": "and",
-     "s": 22.57,
-     "e": 22.65
+     "s": 20.0,
+     "e": 20.21
     },
     {
      "w": "each",
-     "s": 22.65,
-     "e": 22.87
+     "s": 20.21,
+     "e": 20.52
     },
     {
      "w": "stage",
-     "s": 22.87,
-     "e": 23.21
+     "s": 20.52,
+     "e": 20.7
     },
     {
      "w": "has",
-     "s": 23.21,
-     "e": 23.49
+     "s": 20.7,
+     "e": 20.97
     },
     {
      "w": "an",
-     "s": 23.49,
-     "e": 23.63
+     "s": 20.97,
+     "e": 21.04
     },
     {
      "w": "owner.",
-     "s": 23.63,
-     "e": 23.85
+     "s": 21.04,
+     "e": 21.706
     }
    ]
   },
   {
    "id": "l5",
    "scene": "s5",
-   "text": "From the first day, everyone can see what they are working towards.",
-   "start": 28.35,
-   "end": 31.982,
+   "text": "You can see who is waiting, and for how long.",
+   "start": 24.35,
+   "end": 26.61,
    "words": [
     {
-     "w": "From",
-     "s": 28.35,
-     "e": 28.49
-    },
-    {
-     "w": "the",
-     "s": 28.49,
-     "e": 28.63
-    },
-    {
-     "w": "first",
-     "s": 28.63,
-     "e": 28.87
-    },
-    {
-     "w": "day,",
-     "s": 28.87,
-     "e": 29.21
-    },
-    {
-     "w": "everyone",
-     "s": 29.45,
-     "e": 29.77
+     "w": "You",
+     "s": 24.35,
+     "e": 24.47
     },
     {
      "w": "can",
-     "s": 29.77,
-     "e": 30.05
+     "s": 24.47,
+     "e": 24.61
     },
     {
      "w": "see",
-     "s": 30.05,
-     "e": 30.33
+     "s": 24.61,
+     "e": 24.81
     },
     {
-     "w": "what",
-     "s": 30.33,
-     "e": 30.53
+     "w": "who",
+     "s": 24.81,
+     "e": 24.97
     },
     {
-     "w": "they",
-     "s": 30.53,
-     "e": 30.71
+     "w": "is",
+     "s": 24.97,
+     "e": 25.11
     },
     {
-     "w": "are",
-     "s": 30.71,
-     "e": 30.89
+     "w": "waiting,",
+     "s": 25.11,
+     "e": 25.39
     },
     {
-     "w": "working",
-     "s": 30.89,
-     "e": 31.21
+     "w": "and",
+     "s": 25.39,
+     "e": 25.77
     },
     {
-     "w": "towards.",
-     "s": 31.21,
-     "e": 31.63
+     "w": "for",
+     "s": 25.77,
+     "e": 25.91
+    },
+    {
+     "w": "how",
+     "s": 25.91,
+     "e": 26.13
+    },
+    {
+     "w": "long.",
+     "s": 26.13,
+     "e": 26.39
     }
    ]
   },
   {
    "id": "l6",
    "scene": "s6",
-   "text": "And learning sits in the same place: courses, and who has taken them.",
-   "start": 35.35,
-   "end": 39.096,
+   "text": "And from the first day, everyone can see what they are working towards.",
+   "start": 31.35,
+   "end": 35.199,
    "words": [
     {
      "w": "And",
-     "s": 35.35,
-     "e": 35.49
+     "s": 31.35,
+     "e": 31.49
     },
     {
-     "w": "learning",
-     "s": 35.49,
-     "e": 35.83
-    },
-    {
-     "w": "sits",
-     "s": 35.83,
-     "e": 36.13
-    },
-    {
-     "w": "in",
-     "s": 36.13,
-     "e": 36.37
+     "w": "from",
+     "s": 31.49,
+     "e": 31.63
     },
     {
      "w": "the",
-     "s": 36.37,
-     "e": 36.49
+     "s": 31.63,
+     "e": 31.79
     },
     {
-     "w": "same",
-     "s": 36.49,
-     "e": 36.75
+     "w": "first",
+     "s": 31.79,
+     "e": 32.01
     },
     {
-     "w": "place:",
-     "s": 36.75,
-     "e": 37.15
+     "w": "day,",
+     "s": 32.01,
+     "e": 32.41
     },
     {
-     "w": "courses,",
-     "s": 37.55,
-     "e": 37.75
+     "w": "everyone",
+     "s": 32.67,
+     "e": 32.99
     },
     {
-     "w": "and",
-     "s": 37.75,
-     "e": 38.17
+     "w": "can",
+     "s": 32.99,
+     "e": 33.27
     },
     {
-     "w": "who",
-     "s": 38.17,
-     "e": 38.31
+     "w": "see",
+     "s": 33.27,
+     "e": 33.55
     },
     {
-     "w": "has",
-     "s": 38.31,
-     "e": 38.43
+     "w": "what",
+     "s": 33.55,
+     "e": 33.75
     },
     {
-     "w": "taken",
-     "s": 38.43,
-     "e": 38.71
+     "w": "they",
+     "s": 33.75,
+     "e": 33.93
     },
     {
-     "w": "them.",
-     "s": 38.71,
-     "e": 38.99
+     "w": "are",
+     "s": 33.93,
+     "e": 34.11
+    },
+    {
+     "w": "working",
+     "s": 34.11,
+     "e": 34.41
+    },
+    {
+     "w": "towards.",
+     "s": 34.41,
+     "e": 34.83
     }
    ]
   },
@@ -462,54 +463,88 @@
    "id": "l7",
    "scene": "s7",
    "text": "People grow in the system that pays them.",
-   "start": 42.35,
-   "end": 44.339,
+   "start": 38.35,
+   "end": 40.339,
    "words": [
     {
      "w": "People",
-     "s": 42.35,
-     "e": 42.61
+     "s": 38.35,
+     "e": 38.61
     },
     {
      "w": "grow",
-     "s": 42.61,
-     "e": 42.89
+     "s": 38.61,
+     "e": 38.89
     },
     {
      "w": "in",
-     "s": 42.89,
-     "e": 43.07
+     "s": 38.89,
+     "e": 39.07
     },
     {
      "w": "the",
-     "s": 43.07,
-     "e": 43.19
+     "s": 39.07,
+     "e": 39.19
     },
     {
      "w": "system",
-     "s": 43.19,
-     "e": 43.49
+     "s": 39.19,
+     "e": 39.49
     },
     {
      "w": "that",
-     "s": 43.49,
-     "e": 43.69
+     "s": 39.49,
+     "e": 39.69
     },
     {
      "w": "pays",
-     "s": 43.69,
-     "e": 43.95
+     "s": 39.69,
+     "e": 39.95
     },
     {
      "w": "them.",
-     "s": 43.95,
-     "e": 44.23
+     "s": 39.95,
+     "e": 40.23
     }
    ]
   },
   {
    "id": "l8",
    "scene": "s8",
+   "text": "Hire well. Keep them growing.",
+   "start": 42.35,
+   "end": 43.793,
+   "words": [
+    {
+     "w": "Hire",
+     "s": 42.35,
+     "e": 42.59
+    },
+    {
+     "w": "well.",
+     "s": 42.59,
+     "e": 42.83
+    },
+    {
+     "w": "Keep",
+     "s": 42.99,
+     "e": 43.09
+    },
+    {
+     "w": "them",
+     "s": 43.09,
+     "e": 43.27
+    },
+    {
+     "w": "growing.",
+     "s": 43.27,
+     "e": 43.53
+    }
+   ]
+  },
+  {
+   "id": "l9",
+   "scene": "s9",
    "text": "MubinFlow. Everything in its place. Everything in flow.",
    "start": 46.8,
    "end": 50.247,

@@ -93,9 +93,9 @@ export const Wordmark: React.FC<{ end?: boolean; len: number; group?: string }> 
 };
 
 /** 13: one travelling move through five lit moments. */
-export const Stations: React.FC<{ len: number }> = ({ len }) => {
+export const Stations: React.FC<{ len: number; words?: string[]; kicker?: string; seals?: number }> = ({ len, words, kicker = "ONE VISA · ONE TRAIL", seals = 2 }) => {
   const { W, H, tall, t } = useL();
-  const S = ["Expires soon", "Sent", "Agreed", "Paid", "Invoice"];
+  const S = words ?? ["Expires soon", "Sent", "Agreed", "Paid", "Invoice"];
   const gap = tall ? 760 : 980, size = tall ? 104 : 132, cy = H * 0.46;
   const pos = pr(t, 0.3, len - 1.1, "io") * (S.length - 1);
   return (
@@ -108,29 +108,29 @@ export const Stations: React.FC<{ len: number }> = ({ len }) => {
           <React.Fragment key={s}>
             <div style={{ position: "absolute", left: x - 500, width: 1000, top: cy - size * 0.6, textAlign: "center", fontFamily: FONT, fontSize: size, fontWeight: 500, letterSpacing: -3.2, color: C.paper, opacity: 0.16 + 0.84 * near, transform: `scale(${0.82 + 0.18 * near})`, filter: `blur(${(1 - near) * 7}px)` }}>{s}</div>
             <div style={{ position: "absolute", left: x - 7, top: cy + size * 0.95 - 6, width: 14, height: 14, borderRadius: 7, background: i <= pos + 0.05 ? C.paper : C.g7 }} />
-            {i === 2 ? [0, 1].map((k) => {
-              const sp = pr(pos, 1.82 + k * 0.14, 0.16, "back");
+            {i === seals ? [0, 1].map((k) => {
+              const sp = pr(pos, seals - 0.18 + k * 0.14, 0.16, "back");
               return <div key={k} style={{ position: "absolute", left: x - 70 + k * 78, top: cy + size * 1.25, transform: `scale(${sp}) rotate(${-8 + k * 14}deg)`, opacity: sp > 0 ? 1 : 0 }}><Seal size={tall ? 70 : 64} text="" /></div>;
             }) : null}
           </React.Fragment>
         );
       })}
       <div style={{ position: "absolute", left: W / 2 - 9, top: cy + size * 0.95 - 8, width: 18, height: 18, borderRadius: 9, background: C.warm }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.2 : 150, textAlign: "center", fontFamily: FONT, fontSize: tall ? 28 : 24, letterSpacing: 3.2, color: C.g5, fontWeight: 500, opacity: pr(t, 0.2, 0.5) }}>ONE VISA · ONE TRAIL</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.2 : 150, textAlign: "center", fontFamily: FONT, fontSize: tall ? 28 : 24, letterSpacing: 3.2, color: C.g5, fontWeight: 500, opacity: pr(t, 0.2, 0.5) }}>{kicker}</div>
     </Stage>
   );
 };
 
 /** 16: the pay figure rolls into place. */
-export const Figure: React.FC<{ len: number }> = ({ len }) => {
+export const Figure: React.FC<{ len: number; value?: string; cents?: string; kicker?: string; caption?: string; ruler?: boolean }> = ({ len, value = "933,730", cents = ".94", kicker = "October · payday in three days", caption = "What thirty-one people are owed this month.", ruler = true }) => {
   const { W, H, tall, t } = useL();
   const size = tall ? 176 : 292, lh = size * 1.0;
-  const chars = "933,730".split("");
+  const chars = value.split("");
   let di = 0;
   return (
     <Stage>
       <Img src={staticFile("3d/a/a_0061.png")} style={{ position: "absolute", inset: -80, width: W + 160, height: H + 160, objectFit: "cover", filter: "blur(16px) brightness(0.5)", opacity: 0.7 * pr(t, 0, 0.6), transform: `scale(${1.1 + 0.04 * pr(t, 0, len, "io")})` }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.3 : 232, textAlign: "center", fontFamily: FONT, fontSize: tall ? 28 : 24, letterSpacing: 3.2, textTransform: "uppercase", color: C.g5, fontWeight: 500, opacity: pr(t, 0.1, 0.5) }}>October · payday in three days</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.3 : 232, textAlign: "center", fontFamily: FONT, fontSize: tall ? 28 : 24, letterSpacing: 3.2, textTransform: "uppercase", color: C.g5, fontWeight: 500, opacity: pr(t, 0.1, 0.5) }}>{kicker}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: tall ? H * 0.36 : 330, display: "flex", justifyContent: "center", alignItems: "flex-start", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, height: lh, overflow: "hidden" }}>
         <span style={{ fontSize: size * 0.22, letterSpacing: 2, color: C.g5, fontWeight: 500, marginTop: size * 0.13, marginRight: size * 0.09, opacity: pr(t, 0.2, 0.4) }}>AED</span>
         {chars.map((ch, i) => {
@@ -146,11 +146,11 @@ export const Figure: React.FC<{ len: number }> = ({ len }) => {
             </span>
           );
         })}
-        <span style={{ fontSize: size * 0.41, lineHeight: 1, color: C.g5, marginLeft: size * 0.03, marginTop: size * 0.47, opacity: pr(t, 1.9, 0.4) }}>.94</span>
+        <span style={{ fontSize: size * 0.41, lineHeight: 1, color: C.g5, marginLeft: size * 0.03, marginTop: size * 0.47, opacity: pr(t, 1.9, 0.4) }}>{cents}</span>
       </div>
-      <div style={{ position: "absolute", left: 60, right: 60, top: tall ? H * 0.36 + lh + 50 : 690, textAlign: "center", fontFamily: FONT, fontSize: tall ? 36 : 34, color: C.g3, opacity: pr(t, 2.3, 0.6) }}>What thirty-one people are owed this month.</div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: tall ? H * 0.36 + lh + 50 : 690, textAlign: "center", fontFamily: FONT, fontSize: tall ? 36 : 34, color: C.g3, opacity: pr(t, 2.3, 0.6) }}>{caption}</div>
       <Line d={`M -40 ${tall ? H * 0.66 : 812} L ${W + 40} ${tall ? H * 0.66 : 812}`} draw={pr(t, 0.2, 2.4, "io")} head />
-      <Ruler at={0.3} />
+      {ruler ? <Ruler at={0.3} /> : null}
       <SampleTag />
     </Stage>
   );
@@ -282,6 +282,17 @@ export const Phone: React.FC<{ len: number }> = ({ len }) => {
         </div>
       </div>
       <SampleTag />
+    </Stage>
+  );
+};
+/** A closing statement: large type, the line drawing under it. */
+export const Statement: React.FC<{ lines: string[]; len: number }> = ({ lines, len }) => {
+  const { W, H, tall, t } = useL();
+  const size = tall ? 92 : 104, top = H * 0.5 - (lines.length * size * 1.12) / 2 - 30;
+  return (
+    <Stage>
+      {lines.map((ln, i) => { const p = pr(t, 0.25 + i * 0.22, 0.6, "soft"); return <div key={i} style={{ position: "absolute", left: 60, right: 60, top: top + i * size * 1.12, textAlign: "center", fontFamily: FONT, fontSize: size, fontWeight: 500, letterSpacing: -2.6, color: C.paper, opacity: p, transform: `translateY(${(1 - p) * 28}px)`, filter: `blur(${(1 - p) * 8}px)` }}>{ln}</div>; })}
+      <Line d={`M -40 ${top + lines.length * size * 1.12 + 70} L ${W + 40} ${top + lines.length * size * 1.12 + 70}`} draw={pr(t, 0.2, len - 0.8, "io")} head />
     </Stage>
   );
 };

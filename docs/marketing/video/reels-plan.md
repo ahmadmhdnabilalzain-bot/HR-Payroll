@@ -4,9 +4,34 @@
 look, voice, music and limits as the main film. This is the plan and the words. **Nothing is rendered**: the
 render of any video is waiting for the owner's own go-ahead in the film session's chat.
 
-Shape of every reel (58 to 60 s): hook (3 s, footage) · the pain (one sentence, designed type) · two or three
-product-proof moments (the real screen as a card in depth, 6 to 8 s each) · one closing line · end card with
-the group name (8 s). Built with the main film's components (`kit/src/main`), which already lay out for 9:16.
+## The house standard for every MubinFlow marketing video (owner, 30 Nov)
+
+These are marketing films for owners, executives and managers. None of them is a tour of the dashboard. Every
+video, long or short, is made of three kinds of picture in turn, in about the proportions of the main film:
+
+| Kind | Share | What it is |
+|---|---|---|
+| Footage | about a fifth to a third | People, offices, the city: the human problem and the human result |
+| Designed motion | about half | The line, large type, a figure rolling into place, stages lighting in turn, 3D |
+| Product proof | about a quarter at most | The real screen as one large, close card in depth, 6 to 8 seconds, never a page being browsed |
+
+Shape of a 60-second reel: hook (footage) · the question (type) · the wordmark · the problem (footage) · a
+designed moment · proof · a designed moment or a second proof · proof · the human result (footage) · a closing
+line · end card with the group name. Plain words throughout; no feature lists.
+
+As built on 30 Nov (measured from the reel definitions in `media/launch-film-v3/reels/build.py`):
+
+| Reel | Length | Footage | Designed motion | Product proof |
+|---|---|---|---|---|
+| 1 HR and Payroll | 57 s | 23 % | 54 % | 23 % (two moments) |
+| 2 CRM and Sales | 61 s | 20 % | 57 % | 23 % (two moments) |
+| 4 Finance and Bookkeeping | 58 s | 21 % | 53 % | 26 % (two moments) |
+| 5 Hiring and Talent | 58 s | 21 % | 55 % | 24 % (two moments) |
+| 6 Insights and Reports | 59 s | 20 % | 56 % | 24 % (two moments) |
+| Main film, for comparison | 3:07 | 33 % | 49 % | 18 % |
+
+The scripts further down were written before this standard was fixed and list more proof moments than are
+now used; `reels/build.py` is the current definition of each reel.
 
 ## What can be shown from the real app (checked 30 Nov on `origin/claude/integration-wave8`)
 

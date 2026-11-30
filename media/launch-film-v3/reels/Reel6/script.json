@@ -2,14 +2,14 @@
  "voice": "am_fenrir",
  "lang": "en-us",
  "fps": 24,
- "total": 55.0,
+ "total": 59.0,
  "speed": 0.95,
  "scenes": [
   {
    "id": "s0",
    "name": "footage",
    "start": 0.0,
-   "end": 3.0,
+   "end": 4.0,
    "lead": 0.35,
    "lines": [
     {
@@ -21,8 +21,8 @@
   {
    "id": "s1",
    "name": "question",
-   "start": 3.0,
-   "end": 9.0,
+   "start": 4.0,
+   "end": 10.0,
    "lead": 0.35,
    "lines": [
     {
@@ -34,8 +34,8 @@
   {
    "id": "s2",
    "name": "wordmark",
-   "start": 9.0,
-   "end": 12.0,
+   "start": 10.0,
+   "end": 13.0,
    "lead": 0.35,
    "lines": [
     {
@@ -47,78 +47,92 @@
   },
   {
    "id": "s3",
-   "name": "card",
-   "start": 12.0,
-   "end": 20.0,
+   "name": "footage",
+   "start": 13.0,
+   "end": 17.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l3",
-     "text": "Ask for a report in plain words. Each one comes straight from this month's data."
+     "text": "A number nobody can explain is a number nobody trusts."
     }
    ]
   },
   {
    "id": "s4",
    "name": "card",
-   "start": 20.0,
-   "end": 28.0,
+   "start": 17.0,
+   "end": 24.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l4",
-     "text": "This month sits beside last month, and every change is shown."
+     "text": "With MubinFlow, you ask for a report in plain words.",
+     "say": "With Moo-been Flow, you ask for a report in plain words."
     }
    ]
   },
   {
    "id": "s5",
-   "name": "card",
-   "start": 28.0,
-   "end": 34.0,
+   "name": "figure",
+   "start": 24.0,
+   "end": 30.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l5",
-     "text": "Who joined, who left, department by department."
+     "text": "The figure comes with its reason."
     }
    ]
   },
   {
    "id": "s6",
-   "name": "chain",
-   "start": 34.0,
-   "end": 40.0,
+   "name": "card",
+   "start": 30.0,
+   "end": 37.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l6",
-     "text": "And every change leaves a trail."
+     "text": "This month sits beside last month, and every change is shown."
     }
    ]
   },
   {
    "id": "s7",
-   "name": "footage",
-   "start": 40.0,
+   "name": "chain",
+   "start": 37.0,
    "end": 43.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l7",
-     "text": "So the numbers can be trusted."
+     "text": "And every change leaves a trail."
     }
    ]
   },
   {
    "id": "s8",
-   "name": "end",
+   "name": "footage",
    "start": 43.0,
-   "end": 55.0,
-   "lead": 0.8,
+   "end": 47.0,
+   "lead": 0.35,
    "lines": [
     {
      "id": "l8",
+     "text": "Numbers you can stand behind."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "name": "end",
+   "start": 47.0,
+   "end": 59.0,
+   "lead": 0.8,
+   "lines": [
+    {
+     "id": "l9",
      "text": "MubinFlow. Everything in its place. Everything in flow.",
      "say": "Moo-been Flow. Everything in its place. Everything in flow."
     }

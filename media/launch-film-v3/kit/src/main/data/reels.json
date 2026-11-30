@@ -2,7 +2,7 @@
  {
   "id": "Reel1",
   "group": "HR and Payroll",
-  "total": 59.0,
+  "total": 57.0,
   "beats": [
    {
     "type": "footage",
@@ -32,29 +32,38 @@
     "start": 9.0
    },
    {
-    "type": "figure",
-    "len": 5,
+    "type": "footage",
+    "len": 4,
+    "clips": [
+     {
+      "shot": "F17",
+      "take": 2,
+      "file": "F17_take2.mp4",
+      "tin": 1.0,
+      "tout": 5.0
+     }
+    ],
     "start": 12.0
    },
    {
-    "type": "missing",
-    "len": 6,
-    "start": 17.0
+    "type": "figure",
+    "len": 5,
+    "start": 16.0
    },
    {
     "type": "answer",
     "len": 7,
-    "start": 23.0
+    "start": 21.0
    },
    {
     "type": "sig",
     "len": 6,
-    "start": 30.0
+    "start": 28.0
    },
    {
     "type": "file",
     "len": 6,
-    "start": 36.0,
+    "start": 34.0,
     "w": 0.47
    },
    {
@@ -76,30 +85,30 @@
       "tout": 5.0
      }
     ],
-    "start": 42.0
+    "start": 40.0
    },
    {
     "type": "end",
     "len": 12,
-    "start": 47.0
+    "start": 45.0
    }
   ]
  },
  {
   "id": "Reel2",
   "group": "CRM and Sales",
-  "total": 56.0,
+  "total": 61.0,
   "beats": [
    {
     "type": "footage",
-    "len": 3,
+    "len": 4,
     "clips": [
      {
       "shot": "F10a",
       "take": 1,
       "file": "F10a_take1.mp4",
       "tin": 1.0,
-      "tout": 4.0
+      "tout": 5.0
      }
     ],
     "start": 0.0
@@ -109,17 +118,45 @@
     "len": 6,
     "text": "Who is following this up?",
     "mark": "this",
-    "start": 3.0,
+    "start": 4.0,
     "w": 1.29
    },
    {
     "type": "wordmark",
     "len": 3,
-    "start": 9.0
+    "start": 10.0
+   },
+   {
+    "type": "footage",
+    "len": 4,
+    "clips": [
+     {
+      "shot": "F13",
+      "take": 2,
+      "file": "F13_take2.mp4",
+      "tin": 0.5,
+      "tout": 4.5
+     }
+    ],
+    "start": 13.0
+   },
+   {
+    "type": "stations",
+    "len": 8,
+    "words": [
+     "Lead",
+     "Contacted",
+     "Meeting",
+     "Quoted",
+     "Won"
+    ],
+    "kicker": "ONE CUSTOMER \u00b7 ONE TRAIL",
+    "seals": 99,
+    "start": 17.0
    },
    {
     "type": "card",
-    "len": 8,
+    "len": 7,
     "src": "w8-crm-pipeline",
     "region": [
      262,
@@ -133,25 +170,16 @@
      "at its stage."
     ],
     "sub": "With its value and its chance beside it.",
-    "start": 12.0
+    "start": 25.0
    },
    {
-    "type": "card",
-    "len": 7,
-    "src": "w8-crm",
-    "region": [
-     255,
-     330,
-     420,
-     175
-    ],
-    "kicker": "Forecast",
-    "lines": [
-     "A figure you",
-     "can explain."
-    ],
-    "sub": "Each opportunity counts at its stage's chance.",
-    "start": 20.0
+    "type": "figure",
+    "len": 6,
+    "value": "380,550",
+    "cents": ".00",
+    "kicker": "WEIGHTED FORECAST",
+    "caption": "What the pipeline is worth, stage by stage.",
+    "start": 32.0
    },
    {
     "type": "card",
@@ -169,72 +197,54 @@
      "signs off."
     ],
     "sub": "Above the limit, never your own.",
-    "start": 27.0
-   },
-   {
-    "type": "card",
-    "len": 7,
-    "src": "w8-crm-reports",
-    "region": [
-     262,
-     285,
-     720,
-     330
-    ],
-    "kicker": "Sales reports",
-    "lines": [
-     "The weekly questions,",
-     "already answered."
-    ],
-    "sub": null,
-    "start": 34.0
+    "start": 38.0
    },
    {
     "type": "footage",
-    "len": 3,
+    "len": 4,
     "clips": [
      {
       "shot": "F27",
       "take": 2,
       "file": "F27_take2.mp4",
       "tin": 1.0,
-      "tout": 4.0
+      "tout": 5.0
      }
     ],
-    "start": 41.0
+    "start": 45.0
    },
    {
     "type": "end",
     "len": 12,
-    "start": 44.0
+    "start": 49.0
    }
   ]
  },
  {
   "id": "Reel4",
   "group": "Finance and Bookkeeping",
-  "total": 56.0,
+  "total": 58.0,
   "beats": [
    {
     "type": "footage",
-    "len": 3,
+    "len": 4,
     "clips": [
      {
       "shot": "F14b",
       "take": 1,
       "file": "F14b_take1.mp4",
       "tin": 0.5,
-      "tout": 3.5
+      "tout": 4.5
      }
     ],
     "start": 0.0
    },
    {
     "type": "question",
-    "len": 6,
+    "len": 5,
     "text": "Who checked this?",
     "mark": "checked",
-    "start": 3.0,
+    "start": 4.0,
     "w": 1.67
    },
    {
@@ -243,8 +253,22 @@
     "start": 9.0
    },
    {
+    "type": "footage",
+    "len": 4,
+    "clips": [
+     {
+      "shot": "F05b",
+      "take": 2,
+      "file": "F05b_take2.mp4",
+      "tin": 1.0,
+      "tout": 5.0
+     }
+    ],
+    "start": 12.0
+   },
+   {
     "type": "card",
-    "len": 8,
+    "len": 7,
     "src": "L10-journal-pr",
     "region": [
      240,
@@ -255,28 +279,15 @@
     "kicker": "Payroll",
     "lines": [
      "Signed off.",
-     "Posted to your books."
+     "In your books."
     ],
     "sub": "By itself, the moment it is signed off.",
-    "start": 12.0
+    "start": 16.0
    },
    {
-    "type": "card",
+    "type": "books",
     "len": 7,
-    "src": "w8-sales-aging",
-    "region": [
-     255,
-     200,
-     760,
-     380
-    ],
-    "kicker": "Customers",
-    "lines": [
-     "What you are owed,",
-     "by age."
-    ],
-    "sub": null,
-    "start": 20.0
+    "start": 23.0
    },
    {
     "type": "card",
@@ -294,44 +305,35 @@
      "prepared."
     ],
     "sub": "Prepared for filing. Nothing is sent to the authority.",
-    "start": 27.0
-   },
-   {
-    "type": "card",
-    "len": 6,
-    "src": "w8-einvoice-checks",
-    "region": [
-     255,
-     210,
-     760,
-     400
-    ],
-    "kicker": "Invoices",
-    "lines": [
-     "Checked before",
-     "they go out."
-    ],
-    "sub": null,
-    "start": 35.0
+    "start": 30.0
    },
    {
     "type": "footage",
-    "len": 3,
+    "len": 4,
     "clips": [
      {
       "shot": "F27",
       "take": 2,
       "file": "F27_take2.mp4",
       "tin": 1.0,
-      "tout": 4.0
+      "tout": 5.0
      }
     ],
-    "start": 41.0
+    "start": 38.0
+   },
+   {
+    "type": "statement",
+    "len": 4,
+    "lines": [
+     "Nothing paid twice.",
+     "Nothing unseen."
+    ],
+    "start": 42.0
    },
    {
     "type": "end",
     "len": 12,
-    "start": 44.0
+    "start": 46.0
    }
   ]
  },
@@ -356,7 +358,7 @@
    },
    {
     "type": "question",
-    "len": 6,
+    "len": 5,
     "text": "Who is waiting on whom?",
     "mark": "waiting",
     "start": 4.0,
@@ -365,29 +367,39 @@
    {
     "type": "wordmark",
     "len": 3,
-    "start": 10.0
+    "start": 9.0
+   },
+   {
+    "type": "footage",
+    "len": 4,
+    "clips": [
+     {
+      "shot": "F10a",
+      "take": 1,
+      "file": "F10a_take1.mp4",
+      "tin": 1.0,
+      "tout": 5.0
+     }
+    ],
+    "start": 12.0
+   },
+   {
+    "type": "stations",
+    "len": 8,
+    "words": [
+     "Applied",
+     "Screening",
+     "Interview",
+     "Offer",
+     "Hired"
+    ],
+    "kicker": "ONE CANDIDATE \u00b7 ONE TRAIL",
+    "seals": 99,
+    "start": 16.0
    },
    {
     "type": "card",
     "len": 7,
-    "src": "w8-hiring",
-    "region": [
-     255,
-     190,
-     760,
-     330
-    ],
-    "kicker": "Recruiting",
-    "lines": [
-     "Open positions.",
-     "Who is waiting."
-    ],
-    "sub": null,
-    "start": 13.0
-   },
-   {
-    "type": "card",
-    "len": 8,
     "src": "w8-recruit-board",
     "region": [
      255,
@@ -401,7 +413,7 @@
      "stage by stage."
     ],
     "sub": "Each stage has an owner and a target in days.",
-    "start": 20.0
+    "start": 24.0
    },
    {
     "type": "card",
@@ -419,37 +431,28 @@
      "clear objectives."
     ],
     "sub": null,
-    "start": 28.0
-   },
-   {
-    "type": "card",
-    "len": 7,
-    "src": "w8-learning",
-    "region": [
-     255,
-     210,
-     760,
-     380
-    ],
-    "kicker": "Learning",
-    "lines": [
-     "Courses, and who",
-     "has taken them."
-    ],
-    "sub": null,
-    "start": 35.0
+    "start": 31.0
    },
    {
     "type": "footage",
     "len": 4,
     "clips": [
      {
-      "shot": "F10a",
+      "shot": "F02b",
       "take": 1,
-      "file": "F10a_take1.mp4",
+      "file": "F02b_take1.mp4",
       "tin": 1.0,
       "tout": 5.0
      }
+    ],
+    "start": 38.0
+   },
+   {
+    "type": "statement",
+    "len": 4,
+    "lines": [
+     "Hire well.",
+     "Keep them growing."
     ],
     "start": 42.0
    },
@@ -463,18 +466,18 @@
  {
   "id": "Reel6",
   "group": "Insights and Reports",
-  "total": 55.0,
+  "total": 59.0,
   "beats": [
    {
     "type": "footage",
-    "len": 3,
+    "len": 4,
     "clips": [
      {
       "shot": "F01",
       "take": 1,
       "file": "F01_take1.mp4",
       "tin": 2.0,
-      "tout": 5.0
+      "tout": 6.0
      }
     ],
     "start": 0.0
@@ -484,17 +487,31 @@
     "len": 6,
     "text": "Where did this figure come from?",
     "mark": "this",
-    "start": 3.0,
+    "start": 4.0,
     "w": 2.29
    },
    {
     "type": "wordmark",
     "len": 3,
-    "start": 9.0
+    "start": 10.0
+   },
+   {
+    "type": "footage",
+    "len": 4,
+    "clips": [
+     {
+      "shot": "F09",
+      "take": 2,
+      "file": "F09_take2.mp4",
+      "tin": 1.0,
+      "tout": 5.0
+     }
+    ],
+    "start": 13.0
    },
    {
     "type": "card",
-    "len": 8,
+    "len": 7,
     "src": "w8-reports",
     "region": [
      255,
@@ -508,11 +525,20 @@
      "in plain words."
     ],
     "sub": "Each report comes straight from this month's data.",
-    "start": 12.0
+    "start": 17.0
+   },
+   {
+    "type": "figure",
+    "len": 6,
+    "value": "19,669",
+    "cents": ".06",
+    "kicker": "OCTOBER AGAINST SEPTEMBER \u00b7 LOWER BY",
+    "caption": "And the report says why.",
+    "start": 24.0
    },
    {
     "type": "card",
-    "len": 8,
+    "len": 7,
     "src": "w8-rep-summary",
     "region": [
      255,
@@ -526,49 +552,31 @@
      "beside last month."
     ],
     "sub": null,
-    "start": 20.0
-   },
-   {
-    "type": "card",
-    "len": 6,
-    "src": "w8-rep-headcount",
-    "region": [
-     255,
-     210,
-     760,
-     400
-    ],
-    "kicker": "Headcount",
-    "lines": [
-     "Who joined.",
-     "Who left."
-    ],
-    "sub": null,
-    "start": 28.0
+    "start": 30.0
    },
    {
     "type": "chain",
     "len": 6,
-    "start": 34.0
+    "start": 37.0
    },
    {
     "type": "footage",
-    "len": 3,
+    "len": 4,
     "clips": [
      {
       "shot": "F31a",
       "take": 2,
       "file": "F31a_take2.mp4",
       "tin": 2.5,
-      "tout": 5.5
+      "tout": 6.5
      }
     ],
-    "start": 40.0
+    "start": 43.0
    },
    {
     "type": "end",
     "len": 12,
-    "start": 43.0
+    "start": 47.0
    }
   ]
  }

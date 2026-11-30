@@ -1,4 +1,4 @@
-"""The module reels (9:16, 58 s each): one definition per reel -> voice script, voice stem and timings, and the
+"""The module reels (9:16, about 60 s each): one definition per reel -> voice script, voice stem and timings, and the
 data file the ReelFilm composition reads (kit/src/main/data/reels.json).
 Run from media/launch-film-v3:  python3 -I reels/build.py [reel ids...]      then  bash kit/scripts/syncmain.sh
 Every product-proof moment is a real capture (kit/public/cap); regions are page px of the 1440-wide capture."""
@@ -13,48 +13,58 @@ def card(l, src, region, kicker, lines, sub, say): return dict(type="card", len=
 WM = dict(type="wordmark", len=3, say="This is MubinFlow.")
 def end(): return dict(type="end", len=12, say=END)
 
+def st(l, words, kicker, say, seals=99): return dict(type="stations", len=l, words=words, kicker=kicker, seals=seals, say=say)
+def fig(l, value, cents, kicker, caption, say): return dict(type="figure", len=l, value=value, cents=cents, kicker=kicker, caption=caption, say=say)
+def stmt(l, lines, say): return dict(type="statement", len=l, lines=lines, say=say)
+
+# The standard of the main film, kept in every reel: footage, designed motion and product proof in turn.
+# Product proof is two moments (about a quarter of the running time); nothing is a tour of screens.
 REELS = {
  "Reel1": ("HR and Payroll", [
   dict(foot(4, ("F05a", 1, 1.5, 5.5)), say="Every month, it all comes down to one figure."),
   q(5, "Why is it this number?", "this", "And someone has to ask: why is it this number?"), WM,
-  dict(type="figure", len=5, say="Payday. One figure, for thirty-one people."),
-  dict(type="missing", len=6, say="Before anyone signs, it checks for what is missing."),
+  dict(foot(4, ("F17", 2, 1.0, 5.0)), say="Payday is three days away."),
+  dict(type="figure", len=5, say="One figure, for thirty-one people."),
   dict(type="answer", len=7, say="And the answer is on the page: who left, who joined, and what changed."),
   dict(type="sig", len=6, say="So the one who asked can sign. One signs off, another releases."),
   dict(type="file", len=6, say="And where your bank's channel is connected, the salary file is sent over it.", wword="where"),
   dict(foot(5, ("F24b", 1, 1.0, 3.0), ("F24a", 1, 2.0, 5.0)), say="Ready for the day you promised."), end()]),
  "Reel2": ("CRM and Sales", [
-  dict(foot(3, ("F10a", 1, 1.0, 4.0)), say="A sale starts as a conversation."),
+  dict(foot(4, ("F10a", 1, 1.0, 5.0)), say="A sale starts as a conversation."),
   q(6, "Who is following this up?", "this", "Then someone asks: who is following this up? And what is it worth?"), WM,
-  card(8, "w8-crm-pipeline", [262, 440, 800, 420], "Pipeline", ["Every opportunity,", "at its stage."], "With its value and its chance beside it.", "Every opportunity sits at its stage, with its value and its chance beside it."),
-  card(7, "w8-crm", [255, 330, 420, 175], "Forecast", ["A figure you", "can explain."], "Each opportunity counts at its stage's chance.", "So the forecast is a figure you can explain, not a guess."),
-  card(7, "w8-crm", [940, 330, 450, 175], "Quotations", ["A second person", "signs off."], "Above the limit, never your own.", "A quotation above the limit waits for a second person to sign off."),
-  card(7, "w8-crm-reports", [262, 285, 720, 330], "Sales reports", ["The weekly questions,", "already answered."], None, "And the questions you ask every week are already answered."),
-  dict(foot(3, ("F27", 2, 1.0, 4.0)), say="From the first conversation to the invoice."), end()]),
+  dict(foot(4, ("F13", 2, 0.5, 4.5)), say="Too often, the answer walked out of the room."),
+  st(8, ["Lead", "Contacted", "Meeting", "Quoted", "Won"], "ONE CUSTOMER · ONE TRAIL", "With MubinFlow, every opportunity moves stage by stage, and nothing is left in someone's head."),
+  card(7, "w8-crm-pipeline", [262, 440, 800, 420], "Pipeline", ["Every opportunity,", "at its stage."], "With its value and its chance beside it.", "Each one shows its value and its chance."),
+  fig(6, "380,550", ".00", "WEIGHTED FORECAST", "What the pipeline is worth, stage by stage.", "So the forecast is a figure you can explain, not a guess."),
+  card(7, "w8-crm", [940, 330, 450, 175], "Quotations", ["A second person", "signs off."], "Above the limit, never your own.", "And a quotation above the limit waits for a second person to sign off."),
+  dict(foot(4, ("F27", 2, 1.0, 5.0)), say="From the first conversation to the invoice."), end()]),
  "Reel4": ("Finance and Bookkeeping", [
-  dict(foot(3, ("F14b", 1, 0.5, 3.5)), say="Month end. The books have to agree."),
-  q(6, "Who checked this?", "checked", "And every month, someone asks: who checked this?"), WM,
-  card(8, "L10-journal-pr", [240, 160, 600, 300], "Payroll", ["Signed off.", "Posted to your books."], "By itself, the moment it is signed off.", "When payroll is signed off, it goes into your books by itself."),
-  card(7, "w8-sales-aging", [255, 200, 760, 380], "Customers", ["What you are owed,", "by age."], None, "What customers owe you is in front of you, by age."),
-  card(8, "w8-tax-vat", [255, 190, 760, 380], "VAT return", ["The workings,", "prepared."], "Prepared for filing. Nothing is sent to the authority.", "And the workings for your VAT return are prepared, with what still needs settling."),
-  card(6, "w8-einvoice-checks", [255, 210, 760, 400], "Invoices", ["Checked before", "they go out."], None, "Invoices are checked before they go out."),
-  dict(foot(3, ("F27", 2, 1.0, 4.0)), say="So when someone asks, there is an answer."), end()]),
+  dict(foot(4, ("F14b", 1, 0.5, 4.5)), say="Month end. The books have to agree."),
+  q(5, "Who checked this?", "checked", "And every month, someone asks: who checked this?"), WM,
+  dict(foot(4, ("F05b", 2, 1.0, 5.0)), say="Usually, the answer is a phone call."),
+  card(7, "L10-journal-pr", [240, 160, 600, 300], "Payroll", ["Signed off.", "In your books."], "By itself, the moment it is signed off.", "With MubinFlow, when payroll is signed off, it goes into your books by itself."),
+  dict(type="books", len=7, say="Bank lines meet their matches, and what does not match is left for you to decide."),
+  card(8, "w8-tax-vat", [255, 190, 760, 380], "VAT return", ["The workings,", "prepared."], "Prepared for filing. Nothing is sent to the authority.", "The workings for your VAT return are prepared, with what still needs settling."),
+  dict(foot(4, ("F27", 2, 1.0, 5.0)), say="So when someone asks, there is an answer."),
+  stmt(4, ["Nothing paid twice.", "Nothing unseen."], "Nothing paid twice. Nothing unseen."), end()]),
  "Reel5": ("Hiring and Talent", [
   dict(foot(4, ("F10b", 2, 1.5, 5.5)), say="A good hire is easy to lose in a spreadsheet."),
-  q(6, "Who is waiting on whom?", "waiting", "Who is waiting on whom? Nobody is quite sure."), WM,
-  card(7, "w8-hiring", [255, 190, 760, 330], "Recruiting", ["Open positions.", "Who is waiting."], None, "Every open position shows who it is waiting on."),
-  card(8, "w8-recruit-board", [255, 300, 760, 420], "Pipeline", ["Candidates,", "stage by stage."], "Each stage has an owner and a target in days.", "Candidates move stage by stage, and each stage has an owner."),
-  card(7, "w8-okr-dashboard", [255, 200, 760, 400], "Objectives", ["From the first day,", "clear objectives."], None, "From the first day, everyone can see what they are working towards."),
-  card(7, "w8-learning", [255, 210, 760, 380], "Learning", ["Courses, and who", "has taken them."], None, "And learning sits in the same place: courses, and who has taken them."),
-  dict(foot(4, ("F10a", 1, 1.0, 5.0)), say="People grow in the system that pays them."), end()]),
+  q(5, "Who is waiting on whom?", "waiting", "Who is waiting on whom? Nobody is quite sure."), WM,
+  dict(foot(4, ("F10a", 1, 1.0, 5.0)), say="Meanwhile, the best candidate takes another offer."),
+  st(8, ["Applied", "Screening", "Interview", "Offer", "Hired"], "ONE CANDIDATE · ONE TRAIL", "With MubinFlow, every candidate moves stage by stage, and each stage has an owner."),
+  card(7, "w8-recruit-board", [255, 300, 760, 420], "Pipeline", ["Candidates,", "stage by stage."], "Each stage has an owner and a target in days.", "You can see who is waiting, and for how long."),
+  card(7, "w8-okr-dashboard", [255, 200, 760, 400], "Objectives", ["From the first day,", "clear objectives."], None, "And from the first day, everyone can see what they are working towards."),
+  dict(foot(4, ("F02b", 1, 1.0, 5.0)), say="People grow in the system that pays them."),
+  stmt(4, ["Hire well.", "Keep them growing."], "Hire well. Keep them growing."), end()]),
  "Reel6": ("Insights and Reports", [
-  dict(foot(3, ("F01", 1, 2.0, 5.0)), say="Monday morning. The board wants numbers."),
+  dict(foot(4, ("F01", 1, 2.0, 6.0)), say="Monday morning. The board wants numbers."),
   q(6, "Where did this figure come from?", "this", "And the first question is always: where did this figure come from?"), WM,
-  card(8, "w8-reports", [255, 195, 760, 400], "Reports", ["Ask for a report", "in plain words."], "Each report comes straight from this month's data.", "Ask for a report in plain words. Each one comes straight from this month's data."),
-  card(8, "w8-rep-summary", [255, 200, 820, 420], "Payroll summary", ["This month,", "beside last month."], None, "This month sits beside last month, and every change is shown."),
-  card(6, "w8-rep-headcount", [255, 210, 760, 400], "Headcount", ["Who joined.", "Who left."], None, "Who joined, who left, department by department."),
+  dict(foot(4, ("F09", 2, 1.0, 5.0)), say="A number nobody can explain is a number nobody trusts."),
+  card(7, "w8-reports", [255, 195, 760, 400], "Reports", ["Ask for a report", "in plain words."], "Each report comes straight from this month's data.", "With MubinFlow, you ask for a report in plain words."),
+  fig(6, "19,669", ".06", "OCTOBER AGAINST SEPTEMBER · LOWER BY", "And the report says why.", "The figure comes with its reason."),
+  card(7, "w8-rep-summary", [255, 200, 820, 420], "Payroll summary", ["This month,", "beside last month."], None, "This month sits beside last month, and every change is shown."),
   dict(type="chain", len=6, say="And every change leaves a trail."),
-  dict(foot(3, ("F31a", 2, 2.5, 5.5)), say="So the numbers can be trusted."), end()]),
+  dict(foot(4, ("F31a", 2, 2.5, 6.5)), say="Numbers you can stand behind."), end()]),
 }
 only = sys.argv[1:] or list(REELS)
 out = []

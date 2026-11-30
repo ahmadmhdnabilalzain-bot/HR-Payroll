@@ -2,7 +2,7 @@
  "voice": "am_fenrir",
  "lang": "en-us",
  "fps": 24,
- "total": 59.0,
+ "total": 57.0,
  "speed": 0.95,
  "scenes": [
   {
@@ -47,35 +47,35 @@
   },
   {
    "id": "s3",
-   "name": "figure",
+   "name": "footage",
    "start": 12.0,
-   "end": 17.0,
+   "end": 16.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l3",
-     "text": "Payday. One figure, for thirty-one people."
+     "text": "Payday is three days away."
     }
    ]
   },
   {
    "id": "s4",
-   "name": "missing",
-   "start": 17.0,
-   "end": 23.0,
+   "name": "figure",
+   "start": 16.0,
+   "end": 21.0,
    "lead": 0.35,
    "lines": [
     {
      "id": "l4",
-     "text": "Before anyone signs, it checks for what is missing."
+     "text": "One figure, for thirty-one people."
     }
    ]
   },
   {
    "id": "s5",
    "name": "answer",
-   "start": 23.0,
-   "end": 30.0,
+   "start": 21.0,
+   "end": 28.0,
    "lead": 0.35,
    "lines": [
     {
@@ -87,8 +87,8 @@
   {
    "id": "s6",
    "name": "sig",
-   "start": 30.0,
-   "end": 36.0,
+   "start": 28.0,
+   "end": 34.0,
    "lead": 0.35,
    "lines": [
     {
@@ -100,8 +100,8 @@
   {
    "id": "s7",
    "name": "file",
-   "start": 36.0,
-   "end": 42.0,
+   "start": 34.0,
+   "end": 40.0,
    "lead": 0.35,
    "lines": [
     {
@@ -113,8 +113,8 @@
   {
    "id": "s8",
    "name": "footage",
-   "start": 42.0,
-   "end": 47.0,
+   "start": 40.0,
+   "end": 45.0,
    "lead": 0.35,
    "lines": [
     {
@@ -126,8 +126,8 @@
   {
    "id": "s9",
    "name": "end",
-   "start": 47.0,
-   "end": 59.0,
+   "start": 45.0,
+   "end": 57.0,
    "lead": 0.8,
    "lines": [
     {
