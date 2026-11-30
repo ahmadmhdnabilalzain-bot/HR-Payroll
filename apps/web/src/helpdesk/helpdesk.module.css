@@ -313,6 +313,9 @@
   color: var(--color-bg);
 }
 .rowLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   color: var(--color-text);
   font-weight: 600;
   text-decoration: underline;

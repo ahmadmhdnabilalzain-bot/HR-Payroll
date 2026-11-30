@@ -128,7 +128,8 @@ export function DemoClock() {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => move(1440)}>{say("core.clock.day")}</button>
         <button type="button" className={`${b.btn} ${b.quiet}`}
-          disabled={desk.state.helpdesk.clockOffset === 0}
+          disabled={desk.state.helpdesk.clockOffset === 0 ||
+            desk.state.helpdesk.tickets.some((t) => t.autoLevel > 0)}
           onClick={() => desk.act({ type: "hd-clock-reset", by: desk.me,
             at: desk.now - desk.state.helpdesk.clockOffset })}>
           {say("core.clock.reset")}</button>

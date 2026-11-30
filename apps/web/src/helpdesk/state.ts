@@ -5,6 +5,7 @@ import { deskAccess, mayManage, mayOpen, mayWork, seatOfState,
   type Seat } from "./access";
 import type { DeskAction } from "./actions";
 import { dayOf } from "./clock";
+import { PRIORITIES } from "./model";
 import type { DeskSlice, DeskState, Message, MessageKind, Status, Ticket,
   World } from "./model";
 import { visitPort } from "./ports";
@@ -20,11 +21,14 @@ export type { DeskAction } from "./actions";
 
 /** The state plus the seat the signed-in person holds. */
 export type DeskHost = DeskSlice & { role: Seat["role"];
+  meId?: string | null;
   seatGrants: readonly GrantId[]; readOnly: boolean; nextTask: number };
 
 type A<T extends DeskAction["type"]> = Extract<DeskAction, { type: T }>;
 
-interface Cx { d: DeskState; w: World; acc: DeskAccess }
+interface Cx { d: DeskState; w: World; acc: DeskAccess;
+  /** Is `by` the signed-in person? (Checked when the session knows.) */
+  me(by: string): boolean }
 
 const MAX = { subject: 160, body: 4000, name: 120, note: 4000 };
 
@@ -79,6 +83,9 @@ function create(c: Cx, a: A<"hd-ticket-create">): boolean {
   const subject = clean(x.subject, MAX.subject);
   const body = cleanBody(x.body, MAX.body);
   if (subject === "" || body === "" || !isMinute(a.at)) return false;
+  if (!["customer", "staff"].includes(x.kind) ||
+    !["email", "web", "manual", "staff"].includes(x.channel) ||
+    (x.priority !== null && !PRIORITIES.includes(x.priority))) return false;
   if (!emailOk(clean(x.requesterEmail, 120))) return false;
   // A requester may open a staff ticket; opening a customer ticket
   // takes an agent (manual, e-mail in, web form entry).
@@ -90,7 +97,9 @@ function create(c: Cx, a: A<"hd-ticket-create">): boolean {
     : { queueId: x.queueId, why: "chosen" };
   const q = route === null ? undefined : queueOf(c.w, route.queueId);
   if (q === undefined || q.kind !== x.kind) return false;
-  const pr = x.priority === null ? routePriority(text)
+  const asRequester = c.acc === "requester";
+  if (asRequester && !c.me(a.by)) return false;
+  const pr = x.priority === null || asRequester ? routePriority(text)
     : { priority: x.priority, why: "chosen" };
   const to = pickAssignee(q, c.w.tickets);
   const n = c.d.next.ticket;
@@ -100,7 +109,8 @@ function create(c: Cx, a: A<"hd-ticket-create">): boolean {
     category: clean(x.category, 60),
     requesterName: clean(x.requesterName, MAX.name),
     requesterEmail: clean(x.requesterEmail, 120),
-    customerRef: clean(x.customerRef, 60), employeeId: x.employeeId,
+    customerRef: clean(x.customerRef, 60),
+    employeeId: asRequester ? a.by : x.employeeId,
     assignee: to, createdAt: a.at, firstResponseAt: null,
     resolvedAt: null, closedAt: null, pauses: [], autoLevel: 0,
     escalatedTo: null, escalationReason: "", survey: null, taskId: null,
@@ -130,7 +140,8 @@ function emailIn(c: Cx, a: A<"hd-email-in">): boolean {
   if (v.kind === "ignored") return false;
   if (v.kind === "reply") {
     const t = ticketByRef(c.w, v.ref);
-    if (t !== undefined && t.status !== "closed" && mayTouch(c, t)) {
+    if (t !== undefined && t.kind === "customer" &&
+      t.status !== "closed" && mayTouch(c, t)) {
       return customerSays(c, t, m.body === "" ? m.subject : m.body, a);
     }
     const from = t === undefined ? null : t.id;
@@ -176,6 +187,9 @@ function reply(c: Cx, a: A<"hd-ticket-reply">): boolean {
   const t = ticketOf(c.w, a.id);
   const text = cleanBody(a.text, MAX.body);
   if (!workOk(c, t) || text === "" || !isMinute(a.at)) return false;
+  if (!["open", "pending", "resolved"].includes(a.then)) return false;
+  if (a.then !== t.status && t.status !== "new" &&
+    !ALLOWED[t.status].includes(a.then)) return false;
   let n: Ticket = { ...t, firstResponseAt: t.firstResponseAt ?? a.at,
     status: t.status === "new" ? "open" : t.status };
   if (n.assignee === null) n = { ...n, assignee: a.by };
@@ -196,10 +210,9 @@ function move(c: Cx, t: Ticket, to: Status, a: { by: string; at: number }):
       ? { ...p, to: a.at } : p) };
   }
   if (to === "resolved") {
-    n = { ...n, resolvedAt: a.at, firstResponseAt: n.firstResponseAt ??
-      a.at };
-  }
-  if (to === "open" && t.status === "resolved") {
+    n = { ...n, resolvedAt: t.status === "resolved" ? t.resolvedAt : a.at,
+      firstResponseAt: n.firstResponseAt ?? a.at };
+  } else if (t.resolvedAt !== null) {
     n = { ...n, resolvedAt: null };
   }
   if (to === "closed") {
@@ -250,7 +263,8 @@ function queue(c: Cx, a: A<"hd-ticket-queue">): boolean {
 
 function priority(c: Cx, a: A<"hd-ticket-priority">): boolean {
   const t = ticketOf(c.w, a.id);
-  if (!workOk(c, t) || t.priority === a.priority) return false;
+  if (!workOk(c, t) || t.priority === a.priority ||
+    !PRIORITIES.includes(a.priority) || !isMinute(a.at)) return false;
   save(c, { ...t, priority: a.priority });
   sys(c, t, a.by, a.at, "priority", a.priority);
   return true;
@@ -278,8 +292,10 @@ function survey(c: Cx, a: A<"hd-survey-answer">): boolean {
   const t = ticketOf(c.w, a.id);
   if (t === undefined || t.survey === null || t.survey.score !== null ||
     !Number.isInteger(a.score) || a.score < 1 || a.score > 5) return false;
-  const own = t.employeeId !== null && t.employeeId === a.by;
-  if (!own && !mayWork(c.acc)) return false;
+  if (c.acc === "read" || !isMinute(a.at)) return false;
+  const own = t.employeeId !== null && t.employeeId === a.by &&
+    c.me(a.by);
+  if (!own && !(mayWork(c.acc) && mayTouch(c, t))) return false;
   save(c, { ...t, survey: { ...t.survey, score: a.score,
     comment: clean(a.comment, 400), answeredAt: a.at, by: a.by } });
   sys(c, t, a.by, a.at, "survey");
@@ -315,7 +331,9 @@ function visitRequest(c: Cx, a: A<"hd-visit-request">): boolean {
 
 function visitSet(c: Cx, a: A<"hd-visit-set">): boolean {
   const v = world(c.d).visits.find((x) => x.id === a.id);
-  if (v === undefined || !mayWork(c.acc)) return false;
+  if (v === undefined || !mayWork(c.acc) || !isMinute(a.at) ||
+    !["requested", "booked", "done", "declined"].includes(a.state) ||
+    (a.state === "booked" && a.assignee === null)) return false;
   const t = ticketOf(c.w, v.ticketId);
   if (t === undefined || !mayTouch(c, t)) return false;
   c.d.visits = put(c.d.visits, { ...v, state: a.state,
@@ -379,7 +397,8 @@ function manage(c: Cx, a: DeskAction): boolean {
     }
     case "hd-policy-save": {
       const x = a.policy;
-      const ok = Object.values(x.targets).every((t) =>
+      const ok = PRIORITIES.every((k) => x.targets[k] !== undefined) &&
+        Object.values(x.targets).every((t) =>
         Number.isInteger(t.firstMin) && Number.isInteger(t.resolveMin) &&
         t.firstMin > 0 && t.resolveMin >= t.firstMin &&
         t.resolveMin <= 60 * 24 * 60);
@@ -420,7 +439,7 @@ function run(c: Cx, a: DeskAction, s: DeskHost): boolean {
       if (t === undefined) return false;
       // An agent records it; a staff requester writes on their own ticket.
       const own = t.kind === "staff" && t.employeeId === a.by &&
-        c.acc !== "read";
+        c.acc !== "read" && c.me(a.by);
       return (own || (mayWork(c.acc) && mayTouch(c, t))) &&
         customerSays(c, t, a.text, a);
     }
@@ -430,7 +449,8 @@ function run(c: Cx, a: DeskAction, s: DeskHost): boolean {
     case "hd-visit-set": return visitSet(c, a);
     case "hd-article-vote": {
       const x = c.w.articles.find((y) => y.id === a.id);
-      if (x === undefined || !x.published) return false;
+      if (x === undefined || !x.published || c.acc === "read" ||
+        (c.acc === "requester" && x.audience === "customers")) return false;
       c.d.articles = put(c.d.articles, a.helpful
         ? { ...x, helpful: x.helpful + 1 }
         : { ...x, notHelpful: x.notHelpful + 1 });
@@ -442,7 +462,8 @@ function run(c: Cx, a: DeskAction, s: DeskHost): boolean {
       c.d.clockOffset += a.minutes;
       return true;
     case "hd-clock-reset":
-      if (!mayWork(c.acc)) return false;
+      if (!mayWork(c.acc) || c.w.tickets.some((t) => t.autoLevel > 0 &&
+        c.d.tickets.some((y) => y.id === t.id))) return false;
       c.d.clockOffset = 0;
       return true;
     default: return manage(c, a);
@@ -453,8 +474,8 @@ function run(c: Cx, a: DeskAction, s: DeskHost): boolean {
  * is not allowed or not valid changes nothing. */
 export function reduceDesk<S extends DeskHost>(s: S, a: DeskAction): S {
   const d: DeskState = { ...s.helpdesk, next: { ...s.helpdesk.next } };
-  const c: Cx = { d, w: world(d),
-    acc: deskAccess(seatOfState(s)) };
+  const c: Cx = { d, w: world(d), acc: deskAccess(seatOfState(s)),
+    me: (by) => s.meId === null || s.meId === undefined || by === s.meId };
   if (!run(c, a, s)) return s;
   sweep(c, a.at);
   return { ...s, helpdesk: d };

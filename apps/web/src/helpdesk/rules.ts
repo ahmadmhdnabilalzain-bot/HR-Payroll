@@ -36,7 +36,7 @@ export function routeQueue(text: string, kind: "customer" | "staff",
 }
 
 const URGENT = ["urgent", "outage", "down", "emergency", "عاجل", "متوقف"];
-const HIGH = ["asap", "cannot", "blocked", "failed", "error", "لا يعمل"];
+const HIGH = ["asap", "cannot", "blocked", "failed", "error", "متعطل"];
 
 /** Priority from the words used: urgent words, then high words, else
  * normal. An agent can always change it. */

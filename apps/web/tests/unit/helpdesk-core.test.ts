@@ -448,4 +448,39 @@ describe("the reducer", () => {
       expect(auditFor(a as unknown as Action, s, d), t).not.toBeNull();
     }
   });
+  it("review fixes: survey seat, reply table, e-mail on staff, enums", () => {
+    const it: DemoState = { ...INITIAL, role: "it", helpdesk:
+      { ...hr.helpdesk, tickets: [] } };
+    const closed = SEED_TICKETS.find((t) => t.id === "tk-s6")!;
+    const blank = run(it, { type: "hd-survey-answer", id: closed.id,
+      score: 4, comment: "", by: "emp-016", at: NOW });
+    expect(blank).toBe(it);
+    const s = create(hr, { queueId: "q-s1", priority: "normal" });
+    const id = last(s).id;
+    const res = run(s, { type: "hd-ticket-status", id, status: "resolved",
+      by: "emp-011", at: NOW + 10 });
+    const again = run(res, { type: "hd-ticket-reply", id, text: "ok",
+      cannedId: null, then: "resolved", by: "emp-011", at: NOW + 99 });
+    expect(last(again).resolvedAt).toBe(NOW + 10);
+    expect(run(res, { type: "hd-ticket-reply", id, text: "ok",
+      cannedId: null, then: "pending", by: "emp-011", at: NOW + 99 }))
+      .toBe(res);
+    expect(run(s, { type: "hd-ticket-priority", id, priority: "x",
+      by: "emp-011", at: NOW })).toBe(s);
+    expect(create(hr, { priority: "x" })).toBe(hr);
+    const staff = create(hr, { kind: "staff", queueId: "q-s3",
+      employeeId: "emp-013", channel: "staff" });
+    const sref = last(staff).ref;
+    const mail = run(staff, { type: "hd-email-in", from: "a@b.example",
+      fromName: "A", subject: `Re: ${sref}`, body: "hi", by: "emp-011",
+      at: NOW + 5 });
+    expect(last(staff).id).toBe(staff.helpdesk.tickets.at(-1)!.id);
+    expect(mail.helpdesk.messages.filter((m) => m.ticketId ===
+      last(staff).id && m.kind === "customer")).toHaveLength(1);
+    const adv = run(s, { type: "hd-clock-advance", minutes: 3000,
+      by: "emp-011", at: NOW + 3000 });
+    expect(last(adv).autoLevel).toBeGreaterThan(0);
+    expect(run(adv, { type: "hd-clock-reset", by: "emp-011",
+      at: NOW })).toBe(adv);
+  });
 });
