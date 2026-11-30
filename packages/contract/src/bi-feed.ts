@@ -81,3 +81,15 @@ export const BiFeed = z.object({
   nextCursor: z.string().nullable(),
 });
 export type BiFeed = z.infer<typeof BiFeed>;
+
+/** The datasets one client key may read (empty: none, default deny). */
+export const BiAllowList = z.object({
+  apiKeyId: z.uuid(),
+  datasets: z.array(BiDatasetId).max(60),
+});
+export type BiAllowList = z.infer<typeof BiAllowList>;
+export const BiAllowSet = z.object({
+  datasets: z.array(BiDatasetId).max(60)
+    .refine((l) => new Set(l).size === l.length, "datasets must be unique"),
+});
+export type BiAllowSet = z.infer<typeof BiAllowSet>;

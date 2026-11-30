@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { CHANNEL_ERROR_STATUS } from "./errors-channels";
 import { LEDGER_ERROR_STATUS } from "./errors-ledger";
+import { MESSAGING_PRIVACY_ERROR_STATUS } from "./errors-messaging";
 import { MONITOR_ERROR_STATUS } from "./errors-monitor";
 import { MONTH_END_ERROR_STATUS } from "./errors-month-end";
 import { PAYABLES_ERROR_STATUS } from "./errors-payables";
@@ -142,6 +143,7 @@ export const ERROR_STATUS = {
   ...PAY_FIX_ERROR_STATUS,
   ...PAYMENT_ERROR_STATUS,
   ...MONITOR_ERROR_STATUS,
+  ...MESSAGING_PRIVACY_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

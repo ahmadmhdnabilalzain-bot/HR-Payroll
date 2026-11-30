@@ -23,6 +23,8 @@ import { registerAuditRoutes } from "./routes/audit";
 import { registerUserRoutes } from "./routes/users";
 import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
+import { registerMessagingRoutes } from "./messaging-channel/register";
+import { registerPrivacyRoutes } from "./privacy-removal/register";
 import { registerMonitorRoutes } from "./routes/monitor";
 import {
   DEFAULT_SUBJECTS,
@@ -95,6 +97,8 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerTimeRoutes(app, deps);
   registerHrRoutes(app, deps);
   registerMonitorRoutes(app, deps);
+  registerMessagingRoutes(app, deps);
+  registerPrivacyRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
   registerBiRoutes(app, deps);

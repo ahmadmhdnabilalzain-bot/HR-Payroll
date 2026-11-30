@@ -6228,3 +6228,12 @@ ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
 masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
 headline figures unchanged. Details and the list of registrations to remove:
 docs/verification/reports-builder-2026-11-30.md.
+
+## 24do. Built: backend leftovers (task 28)
+Branch claude/build-gaps-backend. (a) device match writes one attendance
+row (migration 2095, owner = matched employee); (b) BI feed per-key dataset
+allow-list with migration 2094 and owner routes, default deny; (c) messaging
+channel and privacy removal API routes (migration 2096, ten contract
+routes, PII scrub test; removal off by default); (d) expense already wired
+to the custom workflow engine, two shard misses fixed. Details and known
+failures not from this task: docs/verification/gaps-backend-2026-11-30.md.

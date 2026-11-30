@@ -8,6 +8,7 @@ import { channelFlow } from "./api-flow-channels";
 import { documentFlow } from "./api-flow-documents";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
+import { messagingFlow } from "./conformance-messaging";
 import { monitorFlow } from "./conformance-monitor";
 import { recoveryFlow } from "./conformance-recovery";
 import { tenantFlow } from "./conformance-tenant";
@@ -112,6 +113,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
   await recoveryFlow(ctx, hit, owner, c);
   await monitorFlow(ctx, hit, { owner, c });
+  await messagingFlow(ctx, hit, { owner, c });
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });
   await hit("verifyAuditChain", owner, c);

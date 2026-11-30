@@ -73,6 +73,11 @@ export interface AppDeps {
   monitorStores?: MonitorStores;
   /** This process's uptime record (the probes write it). */
   uptime?: UptimeLog;
+  /**
+   * Whether removal on request is on for a company (default: the
+   * tenant setting `retention.removalOnRequest`, OFF unless set).
+   */
+  removalPolicy?: (tx: Db, companyId: string) => Promise<boolean>;
 }
 
 /** What handlers get: everything but the raw database. */
