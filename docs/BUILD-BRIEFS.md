@@ -1,0 +1,403 @@
+# Build briefs for the MubinFlow sessions (30 Nov 2026)
+
+Use: to restart a build, create a NEW session (create_session) with
+source_url https://github.com/ahmadmhdnabilalzain-bot/HR-Payroll and
+source_revision = the session's branch, and give it: the SHARED HEADER
+below, then its TASK, then this line: "You are RESUMING: first read
+docs/verification/<task>-checkpoint-2026-11-30.md on your branch (what is
+DONE, what REMAINS, the exact next step, the test commands). Do not redo
+finished work." Each session pushes ONLY to its own branch.
+
+## SHARED HEADER (give to every build session)
+You are a build session for MubinFlow (HR, payroll, finance and operations
+for UAE companies; pnpm monorepo; apps/web = React 19 + Vite + CSS modules +
+a browser-only demo store; packages engine, wps, contract, api, demo-data,
+time-client, monitor, tenant, glossary). Repo:
+ahmadmhdnabilalzain-bot/HR-Payroll. Start from your branch (checked out).
+Run `pnpm install --frozen-lockfile`. Push ONLY to the branch named in your
+TASK (never to claude/affectionate-carson-0qoxdu, no pull requests, never
+touch Render). Own CPUs: Playwright with --workers=1 --trace off, at most 2
+heavy processes.
+READ FIRST: HANDOVER.md (START HERE), LEDGER.md sections 22 to 24di (owner
+rulings; 24cv to 24di are the committed builds), docs/engineering-standards.md,
+docs/marketing/inventory/MASTER-FEATURES.md (status of every feature),
+apps/web/src/nav/areas/*.ts (navigation registry),
+tests/unit/kernel-registry.test.ts and tests/unit/module-state.test.ts (new
+modules and state must be registered), and the existing feature closest to
+your task as the pattern.
+HARD RULES: lines at most 80 characters (`pnpm lines` from the repo root);
+type tokens only 12/13/15/17/22/28/56 px; ink/paper/grey only, 44 px tap
+targets, motion fail-open (ui/safeAnimate.ts for any .animate(; content
+visible and clickable by default), reduced-motion path; British spelling;
+Arabic parity for every new string (en and ar, same placeholders; never the
+word 'approved': use sign off / book / decline); no Date.now() or new Date()
+outside main.tsx (use the demo's AS_OF clock); product name only via
+src/brand.ts; the vendor 'Keka' never on screen; IT sees no pay and Hide
+amounts masks everywhere (Money component and mask helpers); headline
+figures must not change (net 933,730.94; gross 938,680.94; file 908,430.94
+with 25,300.00 held; Oct vs Sep -19,669.06 with U+2212 minus; leaver
+settlement 191,702.27; HR 'Waiting for a decision' 4; hiring totals
+1,395,284.67 / 340,659.67 / 759,600.00 / 295,025.00) and the golden text
+files in apps/web/e2e/golden must keep passing: new features that add
+numbers to the default story must be behind a setting that is OFF by default
+or live on new pages not in the golden walk; no compliance, certification or
+regulator/authority-acceptance claim anywhere; no prices; fictional data only
+('Zarqan Demo Bank'). New module-level state needs an entry in
+tests/unit/module-state.test.ts REVIEWED; new modules follow the module
+pattern (module.ts manifest, registry, kernel-registry ADDED lists). Every
+new screen needs unit tests, an e2e spec added to the right shard in
+apps/web/scripts/e2e-shards.mjs (`pnpm e2e:shard verify` must pass), an
+explain drawer for any figure, an audit-trail entry for every action, and no
+dead clicks (shared RowLink/useRowLink patterns).
+DONE MEANS: `pnpm lines`, `pnpm -r typecheck`, `cd apps/web && npx vitest run
+tests/unit` all pass; your e2e spec passes alone on desktop and phone
+(preview on a non-4173 port); headline figures unchanged; write
+docs/verification/<task>-2026-11-30.md (what was built, routes, tests, what
+remains) and a short 'built' note under a new LEDGER.md section. Commit small
+commits ending with these two lines:
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VEtrwiojZPAR3EzGZsctYW
+Before finishing call the advisor tool once if you have it, for a hard
+critique, and fix what it flags. Report in under 150 words to the controller.
+
+## TASKS
+
+### 1. build-pro-transaction (branch claude/build-pro-transaction) ~90% done
+Build the PRO transaction from A to Z exactly as LEDGER.md 24df specifies: a
+case REFERENCE (PRO-0001...) per request; the PRO's promised duration as data
+(set in the PRO portal with the quotation; drives reminders); Finance's own
+acceptance of the payment as quoted (separate sign-off from HR's acceptance,
+recorded with date and person); the hand-off: an accepted quotation reaches
+the finance module as a payable on that reference (reuse the supplier
+payables flow in apps/web/src/payables; the PRO firm becomes a supplier);
+payment method recorded: bank transfer (appears in the bank reconciliation
+and matches there) or cheque (the account holder attaches a copy); the PRO's
+second link to share the INVOICE after the work is done, matched to quotation
+and payment (flag a different total or duplicate); closing with the new
+expiry date written back to the person's papers; a dated history on the case
+(raised, quoted, accepted by HR, accepted by Finance, paid, invoiced, closed)
+and notifications for HR and Finance. Extend apps/web/src/pro, the demo
+state (apps/web/src/demo/pro-state.ts) and the PRO portal pages; keep the
+existing PRO e2e specs passing. KNOWN GAPS to fix: a declined payables bill
+leaves a case stuck; Finance decline is a dead end for the PRO; legacy
+strings English only; the Finance bell for non-GM seats links to a page they
+cannot open; the full unit run was not repeated after the last fixes.
+
+### 2. build-meetings (branch claude/build-meetings) ~85% done
+Build the MEETING SCHEDULER and the AI MEETING ASSISTANT (owner rulings 24dd,
+24dc). Staff and managers schedule a meeting from the portal: pick people
+(search by name; availability from leave, shifts and existing meetings), a
+time slot, duration, title and agenda; an invite goes to each person (in-app
+notification and calendar feed entry); a meeting link field for the client's
+own tool (Teams, Zoom, Meet; the existing 'meeting link from an absence'
+feature becomes one entry point); accept, decline or propose another time;
+reminders; recurring one-to-ones link to the existing one-to-one briefs. The
+assistant is deterministic and rule-based (no external AI call): after a
+meeting the organiser pastes or dictates notes and it produces a summary,
+minutes (decisions and open points) and PROPOSED TASKS with owner and due
+date extracted by simple documented rules; the organiser accepts or edits
+each, and accepted ones become Tasks assigned to the person; minutes are
+stored on the meeting and listed on 'My week'. Place it in Operations, add to
+the nav registry and the command palette, show 'Today's meetings' on the
+employee and manager Home, add meetings to the team calendar. Audit trail for
+every action. State the assistant's rules in an explain drawer ('Rules
+used'). Call it 'Meeting assistant'; no claim of real AI in the UI wording.
+
+### 3. build-finance-a (branch claude/build-finance-a) ~55% done
+Extend the finance module (apps/web/src/ledger, payables, and the engine and
+api ledger) with SALES INVOICING (customers, quotes to invoices, numbering,
+VAT lines at the rules' default rate with the rule source shown, statements,
+receipts matched to the bank statement, aged receivables report, a journal
+posted once per invoice and per receipt like the payroll posting), INVENTORY
+(items, units, stock in and out, valuation method shown, low-stock list,
+stock movement journals), FIXED ASSETS (register, categories, straight-line
+depreciation schedule with a monthly run posting a journal, disposal, a
+register report) and BUDGETING (budget per cost centre and account per month;
+budget against actual from the ledger; variance with reasons; the existing
+hiring budget stays; approval chain). Follow supplier payables patterns
+(LEDGER 24ax, 24bq). Everything posts through the existing journal engine so
+the trial balance still balances and period locks apply. Reports for each
+(receivables aging, stock valuation, asset register, budget against actual)
+with PDFs on the letterhead. Nav under Finance. No e-invoicing claim in this
+task. Sales lacks tests and e2e so far.
+
+### 4. build-finance-b (branch claude/build-finance-b) ~70% done
+(1) VAT 201 and CORPORATE TAX return PREPARATION screens (engine pieces exist
+with no screen: grep vat201, corporate, e-invoic; read
+docs/research/2026-11-25-vat-corporate-tax-einvoicing.md): VAT workings from
+the ledger (output, input, adjustments, due amount) and corporate-tax
+workings, each line with rule source and status in the explain drawer, a
+prepared return PDF on the letterhead, a sign-off chain. Wording 'prepared
+for filing'; never claim an authority accepts, files or approves anything.
+(2) E-INVOICING READINESS: invoice data checks (mandatory fields, TRN shape,
+VAT lines, numbering), a readiness report and an export in a generic
+structured format (JSON/XML) with a checksum; no claim of any accredited
+provider or authority acceptance. (3) BANK FEEDS: a connector interface plus a
+clearly labelled 'Demo feed' channel (like the Demo payment channel, LEDGER
+24cb) delivering statement lines into the bank reconciliation with a feed
+status page. (4) PAYMENT OVER THE BANK'S OWN CHANNEL: extend the payment
+channel interface so the salary file and supplier batches can be sent over a
+connected bank channel (Demo channel only in the demo) with the bank's result
+lines matched to the file, a per-bank layout registry with 3 clearly
+fictional layouts, status per employee. Keep the 'Demo channel' label.
+Remaining: tax e2e spec, regenerated leak-route files, full gates, LEDGER.
+
+### 5. build-entities (branch claude/build-entities) ~75% done
+MULTI-ENTITY and MULTI-CURRENCY for payroll and finance plus CHAT ACROSS
+ENTITIES (committed 24cv, 24cx; read packages/tenant, apps/web/src/demo/data,
+the company profile in Setup). (1) a group of legal entities under one
+account: entity switcher in the top bar, per-entity company profile and
+letterhead, employees, cost centres, pay calendar, WPS establishment and
+salary file, ledger and chart of accounts, an 'All entities' consolidated view
+for the GM and chairman; transfers as a recorded staff move; intercompany
+payables or recharges posted as a pair of journals. (2) multi-currency: a
+currency per entity and per employee pay (AED default; USD, EUR, GBP, SAR,
+INR, PKR, PHP shown), an exchange rates table with source and date entered by
+the finance officer (no live feed claimed), pay converted at the pay-date
+rate, payslip showing paid currency with the rate and working in the explain
+drawer, ledger in the entity's base currency with the foreign amount kept, a
+realised difference line. (3) chat across entities: Messages can address
+colleagues in other entities, entity shown beside the name, seat permissions
+respected. The headline sample company stays ONE entity in AED and its figures
+must not change: add the group as extra fictional entities behind a Setup
+switch 'Group view' that is OFF by default so goldens and headline numbers
+are untouched. Remaining: agent A's screens (2 typecheck errors, 1 long
+line), full unit suite, golden text, docs.
+
+### 6. build-people-extras (branch claude/build-people-extras) ~85% done
+(1) LEARNING (LMS): catalogue, enrol or assign, learning paths, completion
+with proof, certificates, expiring mandatory trainings (existing short safety
+trainings and records are the base), manager view, reports; (2) ENGAGEMENT: a
+survey BUILDER (question types, anonymous option with a minimum group size,
+schedule, close, results by team) and RECOGNITION (a wall of kudos, categories,
+shown on Home and the profile; no cash value); (3) 360 FEEDBACK (raters chosen
+by manager and HR, anonymous aggregation with a minimum rater count) feeding
+the appraisal cycles and calibration, and a NINE-BOX grid with keyboard
+placement; (4) SCHEDULED REPORTS: any report or saved view scheduled (daily,
+weekly, monthly, recipients, PDF or CSV), a schedule list and run log
+(delivery shown as 'queued to the in-app inbox'; no email claim); (5)
+ASSISTANTS AND RECEIPT SCANNING: a rule-based 'Assistant' panel answering from
+the user's own records with the existing finders and the report finder
+(documented rules shown, no generative AI claim), and a receipt scanner that
+reads a pasted or sample receipt text into a draft expense claim (the docread
+pattern). Remaining: lines, typecheck and full unit run on the merged tree;
+learning.spec and assist.spec unrun.
+
+### 7. build-payroll-depth (branch claude/build-payroll-depth) ~75% done
+(packages/engine, packages/api, apps/web/src/pay*). (1) gratuity ACCRUAL
+posted to the ledger after each signed-off pay run and a gratuity liability
+report by date or range; (2) BULK final settlement from an imported CSV paste
+with unpaid leave counted for gratuity, and a RESETTLEMENT pay run; (3)
+RECURRING and unit-based or formula EARNINGS (quarterly to biennial, per-unit
+rates, basic from gross, air-travel allowance) as pay elements with explain
+drawers; (4) pro-rated employer and employee social-security lines by days
+worked as rule-pack values with source and status (unsourced values show Not
+computed); (5) import of past salary revision history and SWIFT code on bank
+records; (6) EARLY-LEAVING PAY PENALTY as a company POLICY (off by default;
+flag-only stays the default, LEDGER 24ch) and DUTY RESUMPTION after long
+leave; (7) wire ATTENDANCE into the pay run (hours below standard and extra
+hours feed pay elements only when the policy flag is on) and make the CUT-OFF
+DAY reach the pay engine (apps/web/src/payfx ignores it: fix and test); (8)
+LOAN self-request with a limit computed from accrued gratuity or policy,
+chain and audit. Existing pay-shard e2e specs must keep passing. Status:
+items 1,3,4,6,7,8 built with e2e; 2 and 5 built without e2e; goldens not
+regenerated.
+
+### 8. build-time-extras (branch claude/build-time-extras) ~85% done
+(apps/web/src/clock, absence, attendance, roster, packages/time-client). (1)
+COMPENSATORY OFF (earned, grants with expiry, request and use) and the
+BRADFORD score with the rule shown; (2) SHIFT ROTATION and PATTERNS (templates
+generating rosters) and shift CHANGE requests with sign-off; (3) the
+WORK-FROM-HOME desktop agent with consent: documented protocol and page
+(consent text, on-screen indicator, pause, retention limit, evidence list per
+day; read docs/research/2026-11-25-remote-work-tracking-feasibility.md); in
+the demo a clearly labelled 'Demo agent' posts active and idle minutes to the
+WFH evidence views; (4) BIOMETRIC and device integration LAYER: device
+registry, a punch import (CSV or pasted lines plus an API endpoint contract in
+packages/contract and packages/api) creating register punches awaiting a
+match, a match screen, unmatched list; 3 fictional vendor adapters behind one
+interface and a 'Demo device'; no real vendor claims; (5) PROJECT and
+TIMESHEET BILLING: projects with clients and rates, timesheets feeding
+billable hours, draft invoices handed to finance as DRAFTS only (another
+session owns invoicing: only a handoff record type and list). Remaining:
+shifts e2e failing locators, devices e2e not written, golden regeneration,
+full gates.
+
+### 9. build-hiring-workflow (branch claude/build-hiring-workflow) ~85% done
+(1) APPLICANT TRACKING DEPTH on recruiting and hiring: CV intake with a
+rule-based CV reader (rules shown; no AI claim), ranking by criteria weights
+set on the requisition (explain drawer), interview scheduling with a
+video-link field and slots, JOB BOARD posting abstraction (registry of boards
+with a Demo board), a public CAREER PAGE (standalone route listing vacancies
+and taking applications), talent pool and alumni match; (2) a free-form
+WORKFLOW BUILDER: an admin builds a sign-off route from steps (who or role,
+condition on amount or department, parallel or sequential, escalate after N
+days, notify), stored per company and used by the request/inbox engine for
+the types switched to custom (existing chains stay the defaults); (3) PAY
+BENCHMARKS: the client imports its own survey data (CSV paste) into pay bands
+per grade and job family; compa-ratio and position in band (HR and GM only,
+masked with Hide amounts), pay-gap check by group; no market data claimed;
+(4) ACCOUNTANT COLLABORATION workspace: an external accountant seat with a
+time-boxed workspace (read-only plus comments) extending the auditor seat and
+evidence room; (5) MAIL MERGE and an e-signature TEMPLATE LIBRARY for HR
+documents: merge fields with a per-person preview, bulk generation, a library
+by category, the signing chain per template (verdict points 10 and 11b).
+Remaining: 1 failing workflow-render test; full unit suite and all e2e specs
+unrun.
+
+### 10. build-platform (branch claude/build-platform) ~55% done
+(1) NAMED CONNECTORS framework: a registry (id, name, direction, mapping,
+status, last run, error log) with a Setup page and 8 export/import MAPPERS (no
+live calls; each has a 'Demo run' that produces and validates the file): Xero,
+QuickBooks, Zoho Books, Tally, SAP, Oracle, Odoo, Dynamics: chart-of-accounts
+mapping, journal export per layout, supplier and customer import; keep the
+journal export with account mapping (24bx); LEDGER 24cj removed Xero and
+QuickBooks layouts: it is superseded by 24cv; write that note in the ledger;
+connectors are mappers, never claim a vendor certified or endorses them; (2)
+ERROR MONITORING and uptime (finish packages/monitor backend; LEDGER 24al):
+an error report endpoint contract in packages/contract and packages/api,
+storage, an IT monitoring page (errors grouped by fingerprint, first seen,
+count, seat, route), an uptime status page with /healthz and /readyz routes
+specified in the api, alert rules to the in-app inbox; no PII in payloads (a
+scrub test); (3) PRIVACY REMOVAL as a client POLICY SETTING (owner ruling
+24dc): ON or OFF per client; when ON a removal request follows HR then GM,
+anonymises personal fields while keeping payroll and audit records the
+retention setting requires, with an audit entry; when OFF the screen explains
+the policy; extend the privacy register and retention run; (4) WEBSITE
+INSIGHTS and SOCIAL MEDIA INSIGHTS (read the two research notes in
+docs/research): an Insights area with two dashboards fed by manual CSV import
+or a 'Demo source', company-owned accounts only, no scraping of private data,
+reports with PDFs; (5) a MESSAGING CHANNEL abstraction for the WhatsApp
+payslip bot: a channel interface with a labelled 'Demo channel' delivering a
+password-protected payslip PDF link and payroll notices, opt-in per employee,
+delivery log; the 'decisions by message' feature (LEDGER 24.14) uses the same
+interface. Remaining: monitoring backend 45% and web module not started;
+insights test files have long lines; full unit and e2e not run.
+
+### 11. build-pension-dews (branch claude/build-pension-dews) ~85% done
+Pension and DEWS from PRIMARY SOURCES ONLY (LEDGER 24cx). Read
+docs/research/2026-11-25-gpssa-emiratisation-nafis.md and
+2026-11-25-labour-law-rules.md, the rule packs and how values carry source and
+status. (1) RESEARCH first with web tools, only official texts: the UAE
+federal pension law and GPSSA contribution tables for UAE nationals in the
+private sector, the DIFC DEWS regulations and DIFC Employment Law pages; quote
+article numbers, effective dates, shares, base and caps; record URL and
+retrieval date for each value in docs/research/2026-11-30-pension-dews-sources.md;
+anything not confirmed from an official page is UNCONFIRMED and not used as a
+number. (2) BUILD from confirmed values only: rule-pack values with source,
+tier and status (engine tests with worked examples), pension contributions
+for UAE nationals as pay lines from the rule values, DEWS employer
+contribution and statement for DIFC companies (company setting 'DIFC
+employer', default off), the payslip showing each line with 'Rules used',
+pension record view, reports with PDFs, the gratuity-versus-DEWS interplay.
+(3) GATE: every UNCONFIRMED value keeps 'Not computed' with the reason; behind
+a company setting 'Compute pension' OFF by default so the default sample story,
+goldens and headline numbers do not change. Never claim acceptance, approval
+or compliance with any authority; wording 'as we read it' with the source.
+Remaining: golden text regeneration (new labels only; figure proof required).
+
+### 12. build-arabic-sweep (branch claude/build-arabic-sweep) ~55% done
+The 'Arabic sweep for screens outside the catalogues'. (1) FIND every
+user-visible hard-coded English string (scripts/find-hardcoded-english.mjs:
+JSX text, aria-labels, placeholders, titles, toasts, table headings, ignoring
+figures, names, codes, test ids); (2) MOVE each into the catalogues (apps/web/
+src/i18n/en and ar) with a stable key and an Arabic translation (modern
+standard Arabic, business register; placeholders identical; never the word for
+'approved': use sign off / book / decline equivalents; figures stay Western
+digits like the existing Arabic surfaces; 'MubinFlow' stays Latin), a glossary
+docs/arabic/glossary-2026-11-30.md (reuse packages/glossary); (3) make the
+parity audit enforce that no new hard-coded English can be added (a unit test
+over src with a baseline of zero); (4) RTL polish with e2e arabic-rtl on
+desktop and phone; (5) docs/arabic/native-review-pack-2026-11-30.md: all
+Arabic strings (key, English, Arabic) by area for a native reviewer plus the
+risky legal/pay terms. English wording unchanged except extraction; headline
+figures and English goldens unchanged. Status: about 13 of 18 areas converted
+(about 6,000 strings); parity and surfaces tests red; e2e and RTL not run.
+
+### 13. build-mobile-app (branch claude/build-mobile-app) COMPLETE, not merged
+Expo (React Native) app in apps/mobile: sign-in with named people, per-role
+Home, clock in/out, leave, payslips with 'Why this number' and Hide amounts,
+requests, announcements, messages, tasks, documents to sign, approvals,
+Arabic/RTL with a parity test, offline cache, biometric gate, demo push, deep
+links, EAS config, docs/mobile/RELEASE.md, 87 tests. Not verified on a real
+device or simulator. Needs a design pass (generic icons, plain cards) before
+any store submission. Merge after the Arabic sweep; check that Render's build
+command (which installs only the web app's packages) is unaffected.
+
+### 14. build-ui-longtail (branch claude/build-ui-longtail) ~35% done
+Concept D 'Ledger console' (LEDGER 24cq, 24cr; docs/design/concepts/D/
+RATIONALE.md and the HTML sheets; docs/design/2026-11-30-ui-program.md). Other
+sessions build features in parallel: touch only presentation, small
+file-scoped commits. (1) AUDIT: scripts/ui-conformance.mjs walks the nav
+registry and every routed screen and checks the D template (page header with
+breadcrumb, title, state word, one primary action; the shared Row/RowLink;
+hairline section rules; Skeleton; designed Empty and Filtered-empty states;
+the D button family; numerals via Money; no side-tab accent borders); write
+docs/verification/ui-conformance-before.md. (2) MIGRATE non-conforming
+screens by AREA in batches of 15 to 30 (People, Pay, Time, Documents and PRO,
+Reports, Setup, Finance, Hiring, Performance, Operations, Assets and IT,
+Security) reusing apps/web/src/ui/templates (add a missing template once);
+after each batch take 1440x900 screenshots of 5 screens in Paper and Ink into
+docs/verification/ui-screens/<area>/ and look at them (fix order: spacing,
+colour, icons, copy, type, layout, details, visuals, motion). (3) a
+tests/unit/ui-conformance.test.ts ratchet with a baseline that only shrinks.
+(4) ink/paper/grey only, no purple gradients or glows, no emoji labels; Hide
+amounts masks everything including charts and print; no new .animate( outside
+ui/safeAnimate.ts. (5) WALKTHROUGH at 1440, 1024, 768, 360, Paper and Ink,
+English and Arabic: no sideways scroll, nothing cut off, no console errors, no
+dead clicks (nodead shards) and a contrast check for all four themes
+(docs/design/concepts/D/contrast.py wired as a script). Golden text only
+changes in wording (regenerate with `pnpm e2e:shard golden` with figure proof).
+Status: audit, ratchet, contrast script and shared templates built; eight area
+branches merged; unit tests, audit and screenshots not re-run since.
+
+### 15. build-ui-home (branch claude/build-ui-home) ~35% done
+You own ONLY: apps/web/src/home/*, apps/web/src/people (workspace and list),
+apps/web/src/ui/Row* and row motion, apps/web/src/theme/*, the motion system
+files. (1) HOME as the 'Today' board per concept D for every role (HR, GM,
+manager, employee, IT, chairman): a hero with ONE figure and ONE action and
+its provenance, a KPI strip with hairline sparklines (explain drawers), the
+top four priorities ('All N' opens the rest), a 'Today' digest instead of a
+feed, hero folding to a 56 px bar on scroll, provenance footers, phone
+everyday tiles, event modes (payday, audit) as a priority-order change; under
+about 2,000 px tall at 1440 for HR and GM; keep every existing Home link and
+bell behaviour (nodead-home must pass), HR 'Waiting for a decision' 4 and
+#/home/decisions. (2) PEOPLE workspace and list per concept D: list-and-record
+split with the history drawer, tabs for open people, density control
+(remembered per person), sticky headers, row actions on hover and focus,
+grades beside names. (3) ROW MOTION: row reveal, route cross-fade via
+routeMotion.ts (view transitions stay OFF; do NOT enable SNAPSHOT_MOTION),
+figure rolling with the mask-width rule, tab and drawer motion, command-surface
+stagger, all with reduced-motion paths. (4) THEME: four themes on one token
+set; add --tone, --tone-2, --ink-hover, --ink-press, --rule-w, motion
+durations, --nums; numeric typography as a system; wire contrast.py into a
+check covering all four themes (WCAG 2.2 AA). (5) screenshots at 1440x900 and
+390x844 (DPR 2) in Paper and Ink into docs/verification/ui-home/ and look at
+them. Status: theme, contrast and numerals done and gated; Home and People/row
+motion are work in progress; typecheck fails on in-progress ui/Row.tsx; 2
+unidentified unit failures.
+
+## RELEASE GATE sessions (run after everything is merged)
+Gate A (leak scans): `cd apps/web && node scripts/e2e-shard.mjs
+leak-bank-hidden|leak-bank-action|leak-najma|leak-mirsal|leak-elnilein
+--rebuild` (first run; later `--resume`). Gate B: nodead-home, nodead-bell,
+nodead-dashboards, blank-bank, nodead-clicks, blank-ratchet, blank-najma,
+blank-mirsal, blank-elnilein. Gate C: failopen-weak-graphics,
+failopen-hr-desktop, -gm-desktop, -hr-phone, -gm-phone, then manager,
+employee, it desktop and phone. Each: run in the background with nohup and
+poll with bounded loops, report PASS or FAIL per shard; for a failure rerun
+alone once, then classify: STALE TEST (update the test, on a gate-fixes
+branch), FLAKY, or REAL BUG (report route, role, viewport, element,
+screenshot; do not fix product code in a gate session). Never skip, delete or
+weaken a test. Accepted known item: one transparent fade layer (data-veil)
+on #/reports/dashboard-hr in the 'browser APIs removed' walk.
+Results so far (on the earlier release candidate): leak-bank-hidden PASS (14),
+leak-bank-action PASS (14), failopen-weak-graphics PASS, failopen-hr-desktop
+8 parts passed 0 failures when stopped, nodead-home PASS; FAILS to fix:
+nodead-bell employee-bell-and-notices-open-real-pages (2 list items without a
+link), nodead-dashboards waiting-rows-open-the-decisions-list (Decisions
+heading not focused after #/home/decisions), blank-bank part 1 of 3 failing
+for every bank role seat (finance_officer, accountant, pro_coordinator,
+office_admin, compliance_officer: one systematic cause: find it), and the
+session shard's session-reminder spec (timing after the idle default changed
+to 10 minutes).

@@ -109,7 +109,7 @@ function MapTable(p: { api: GexApi; say: Say }) {
   const [removing, setRemoving] = useState<string | null>(null);
   const [why, setWhy] = useState("");
   return (
-    <section className={l.card} aria-label={say("a.map")}>
+    <section className={l.card}>
       <h2 className={l.h2}>{say("a.map")}</h2>
       <div className={x.scroll} role="region" tabIndex={0}
         aria-label={say("a.map")}>

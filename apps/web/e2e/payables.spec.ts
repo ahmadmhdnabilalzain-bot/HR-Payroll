@@ -149,7 +149,7 @@ test("a supplier bill: entered, signed off, paid, confirmed by the bank",
       .toContainText("Confirmed");
     await go(page, "#/payables/suppliers");
     await expect(page.locator("li", { hasText: "E2E Supplies LLC" })
-      .first()).toContainText("1 bills");
+      .first()).toContainText("1 bill");
 
     // Hide amounts: no figure on any page of the walk, in text or inputs.
     await asRole(page, /HR manager/);
