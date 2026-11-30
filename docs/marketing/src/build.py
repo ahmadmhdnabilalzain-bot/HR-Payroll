@@ -110,7 +110,7 @@ def parse_manifest():
 
 
 SERVER = [
-    ("6.09", "Timesheets and hours to pay", "Prepare, submit and approve timesheets; approved hours become pay inputs."),
+    ("6.09", "Timesheets and hours to pay", "Prepare, submit and sign off timesheets; signed off hours become pay inputs."),
     ("1.04", "Employee record, terms and pay terms", "Read and change employee details, terms of employment, pay terms and the company payroll policy."),
     ("9.02", "Expense policy", "Caps, duplicate checks and policy rules for claims."),
     ("9.03", "Expense reports", "Summary, VAT register, ageing, unpaid and payouts."),
@@ -163,7 +163,7 @@ def verify(modules, inv, corp):
 NOT_COMPUTED_SLIP = [
     ("Personal income tax", "Not applicable. No income tax rule is held in the rule packs."),
     ("Unemployment insurance (ILOE) premium", "Not computed."),
-    ("Bonuses, commissions and benefits in kind", "Not computed. The pay engine takes no input for them. People can record and approve amounts, and the engine does not work them out."),
+    ("Bonuses, commissions and benefits in kind", "Not computed. The pay engine takes no input for them. People can record and sign off amounts, and the engine does not work them out."),
     ("UAE-national pension", "Contributions are not computed on the payslip, nor are reductions for unpaid leave, late-payment additions, the unpaid maternity extension, the government support rate or the rules for government employers. Which fund applies to a company's UAE nationals is for the company to confirm."),
     ("144 working hours in three weeks", "Not checked."),
     ("Ramadan reduced hours in pay", "Not applied. The calendar shows the reduced hours; the pay run does not use them."),
@@ -367,7 +367,7 @@ def build(modules, pages):
  ("HR", "Home, People, Time, Pay, Reports and Setup. Runs payroll, leave, documents and hiring."),
  ("General manager (GM)", "The same areas as HR, and the executive dashboard and board pack. Signs off what HR prepares."),
  ("IT", "Home, People, Time, Reports and Setup. No Pay section, and no one's pay: money is masked for IT on screens, PDFs and exports."),
- ("Manager", "Home, Pay, Time, Requests and Me, for their own pay items, expense claims and approvals, and their team's requests and leave."),
+ ("Manager", "Home, Pay, Time, Requests and Me, for their own pay items, expense claims and sign-offs, and their team's requests and leave."),
  ("Employee", "The same areas as Manager, limited to their own records."),
 ])}
 <h3>Seats</h3>
@@ -380,14 +380,14 @@ def build(modules, pages):
 <p>Payslips, reports and the explanation of each figure can be produced as Arabic PDFs with embedded Arabic fonts, drawn right to left, with copy and search in reading order. Digits are Western unless the company chooses Arabic-Indic digits. The settlement document PDF is English. Letters have Arabic starter wording. The Arabic wording was written for the product and is awaiting a review by a native reader.</p></section>
 
 <section class="gen" id="devices"><h2>Phone and desktop</h2>
-<p>The screens adapt to phones and to desks. Staff check in and out, request leave, read payslips, approve items and sign on a phone. There is a light theme and a dark theme, which follow the system setting.</p>
+<p>The screens adapt to phones and to desks. Staff check in and out, request leave, read payslips, sign off items and sign on a phone. There is a light theme and a dark theme, which follow the system setting.</p>
 <p>A native mobile app is not built. The web product is the phone experience.</p></section>
 
 <section class="gen" id="controls"><h2>Security and audit controls</h2>
 <p class="purpose">These are controls the product enforces in its own screens and records. They describe how MubinFlow works. They are not statements about any outside standard.</p>
 {li([
  "Append-only audit trail, hash-chained, with a verify check.",
- "No manual typing over a computed figure. Changes to pay go in as corrections, loans, settlements or revisions with an approval.",
+ "No manual typing over a computed figure. Changes to pay go in as corrections, loans, settlements or revisions with an sign-off.",
  "Two-person rules: pay-run sign-off with no repeat signer, owner-signed corrections with a second check, bank-detail changes verified by someone else, reconciliation signed by someone other than the preparer, ledger rule and mapping changes asked for by one person and signed by another.",
  "Hide amounts: one switch masks money on screens, PDFs, exports and document reading. With amounts hidden, the journal export makes no file.",
  "Role and seat separation: IT sees no one's pay, and a seat never opens one person's salary.",
