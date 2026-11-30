@@ -627,7 +627,7 @@ export const swMisc: ArOf<typeof en> = {
   csTileOfGoals: "من أصل {count} من الأهداف ومؤشرات الأداء",
   csDocsExpiring: "مستندات قاربت على الانتهاء",
   csWithin30: "خلال 30 يومًا أو انتهت بالفعل",
-  csObjAtRisk: "أهداف OKR المعرّضة للخطر",
+  csObjAtRisk: "الأهداف والنتائج الرئيسية المعرّضة للخطر",
   csOfKeyResults:
     "من أصل {count} من النتائج الرئيسية المفتوحة (الشركة والأقسام)",
   csHeldByOne: "يشغلها شخص واحد أو لا أحد",

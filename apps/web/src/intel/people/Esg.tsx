@@ -111,7 +111,7 @@ export function EsgPage() {
         </ul>
         {em.computed && em.factor !== null && (
           <p className={s.muted}>{t("swIntelPeople.esgFactorLine", {
-            kg: em.factor.kgPerKm, mode: em.factor.mode,
+            kg: em.factor.kgPerKm ?? "", mode: em.factor.mode,
             source: em.factor.source })}</p>)}
         <Entries i={i} edit={edit} />
       </div>
