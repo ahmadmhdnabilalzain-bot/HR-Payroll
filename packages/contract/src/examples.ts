@@ -3,12 +3,14 @@ import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
 import { LEDGER_EXAMPLES } from "./examples-ledger";
+import { MONITOR_EXAMPLES } from "./examples-monitor";
 import { MONTH_END_EXAMPLES } from "./examples-month-end";
 import { PAYABLES_EXAMPLES } from "./examples-payables";
 import { PAYMENT_EXAMPLES } from "./examples-payment";
 import { PAY_EXAMPLES } from "./examples-pay";
 import { PEOPLE_EXAMPLES } from "./examples-people";
 import { TENANT_EXAMPLES } from "./examples-tenant";
+import { DEVICE_EXAMPLES } from "./examples-time-devices";
 import { TIME_EXAMPLES } from "./examples-time";
 
 export {
@@ -31,4 +33,6 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...PAYMENT_EXAMPLES,
   ...MONTH_END_EXAMPLES,
   ...TENANT_EXAMPLES,
+  ...DEVICE_EXAMPLES,
+  ...MONITOR_EXAMPLES,
 };

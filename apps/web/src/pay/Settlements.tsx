@@ -37,6 +37,8 @@ import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
 import { salaryFile } from "../tenant/say";
 import { SettleDocPanel } from "../exitdocs/Panel";
+import { GratuityRows } from "../settle-difc/Lines";
+import { useDifc } from "../settle-difc/use";
 
 type Kv = [string, PdfCell];
 
@@ -118,9 +120,11 @@ function Statement(p: { x: SettlementView }) {
   const [open, setOpen] = useState(false);
   const [duesOpen, setDuesOpen] = useState(false);
   const [tab, setTab] = useState("statement");
-  const ex = detail.explain[x.explainId];
+  const dz = useDifc(x.employeeId);
+  const ex = dz.gratuityWhy ?? detail.explain[x.explainId];
   const dues = state.otherDues[x.employeeId];
-  const total = settlementTotal(x.total, state, x.employeeId);
+  const total = dz.total(settlementTotal(x.total, state, x.employeeId));
+  const gratuity = dz.gratuity ?? x.gratuity;
   const isHr = state.role === "hr";
   const { t } = useLocale();
   const setDues = (next: OtherDues | null): void => {
@@ -137,12 +141,15 @@ function Statement(p: { x: SettlementView }) {
       : dispatch({ type: "dues-set", employeeId: x.employeeId,
         dues: previous }));
   };
+  const how = dz.view.kind === "difc" ? dz.say("gratuity")
+    : "How the gratuity is worked out";
   const statement = (): PdfDoc => ({ kind: "statement",
     title: `Final settlement statement: ${x.name}`,
     subtitle: `Last working day ${x.lastDay}. Pay by ${x.due}. ` +
       `Paid on its own, outside the ${salaryFile()}.`,
     sections: [{ kvs: [
-      ["End-of-service gratuity", { fils: x.gratuity }],
+      ...(dz.view.kind === "difc" ? dz.pdfKvs() : [
+        ["End-of-service gratuity", { fils: x.gratuity }] as Kv]),
       [`Unused annual leave (${x.unusedLeave}, at basic salary)`,
         { fils: x.leavePay }],
       ...(dues === undefined ? [] : [[`Other dues: ${
@@ -152,9 +159,10 @@ function Statement(p: { x: SettlementView }) {
         .toUpperCase() + n.slice(1), "Not worked out"]),
       [settlementLabel(state, x.employeeId), { fils: total }]],
     paragraphs: [dues === undefined ? SETTLEMENT_NOTE
-      : "Other dues added by HR are in the total."] },
-    ...(ex === undefined ? [] : [{ heading: "How the gratuity " +
-      "is worked out" }, ...explainSections(ex, explainWords(t))])] });
+      : "Other dues added by HR are in the total.",
+    ...(dz.view.kind === "difc" ? [dz.say("dewsHint")] : [])] },
+    ...(ex === undefined ? [] : [{ heading: how },
+      ...explainSections(ex, explainWords(t))])] });
   return (
     <>
       <RecordTabs title={x.name}
@@ -185,7 +193,7 @@ function Statement(p: { x: SettlementView }) {
             <Money value={total} size="lg" />) },
           { label: "Gratuity", value: (
             <Explainable explanation={ex}>
-              <Money value={x.gratuity} size="lg" />
+              <Money value={gratuity} size="lg" />
             </Explainable>) },
           { label: "Unused leave", value: (
             <Money value={x.leavePay} size="lg" />) },
@@ -194,6 +202,7 @@ function Statement(p: { x: SettlementView }) {
           { id: "statement", label: "Statement", render: () => (
             <div className={s.stack}>
               <ul className={s.list} aria-label="Statement">
+                <GratuityRows d={dz}>
                 <li className={s.row}>
                   <span className={s.rowText}>End-of-service gratuity
                     <small>Worked out from service and last basic</small>
@@ -201,6 +210,7 @@ function Statement(p: { x: SettlementView }) {
                   <span className={s.rowEnd}>
                     <Money value={x.gratuity} size="sm" /></span>
                 </li>
+                </GratuityRows>
                 <li className={s.row}>
                   <span className={s.rowText}>Unused annual leave
                     <small>{x.unusedLeave}, at basic salary</small>

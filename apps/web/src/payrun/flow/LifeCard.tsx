@@ -19,7 +19,7 @@ import {
 } from "./model";
 import { closeCtx } from "./close";
 import { CloseCard } from "./CloseCard";
-import { DemoLines, DemoRead, DemoSendForm, FundsLine }
+import { DemoLines, DemoMatched, DemoRead, DemoSendForm, FundsLine }
   from "./DemoChannel";
 import { useRunFlow } from "./useRunFlow";
 import type { WordKey } from "./words";
@@ -165,9 +165,10 @@ export function LifeCard() {
       )}
 
       {life === "submitted" && hr && f.submit?.via === "demo" && (
-        <DemoRead known={known} />)}
+        <DemoRead known={known} records={file.records} />)}
       {f.result?.source === "demo" && (
         <DemoLines lines={f.result.lines} known={known} />)}
+      {f.result?.source === "demo" && <DemoMatched records={file.records} />}
 
       {life === "submitted" && hr && f.submit?.via !== "demo" && (
         <div className={s.lifeForm}>

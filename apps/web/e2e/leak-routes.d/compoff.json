@@ -1,0 +1,41 @@
+{
+ "hr": [
+  "#/compoff"
+ ],
+ "gm": [
+  "#/compoff"
+ ],
+ "manager": [
+  "#/compoff"
+ ],
+ "employee": [
+  "#/compoff"
+ ],
+ "finance_officer": [
+  "#/compoff"
+ ],
+ "accountant": [
+  "#/compoff"
+ ],
+ "pro_coordinator": [
+  "#/compoff"
+ ],
+ "office_admin": [
+  "#/compoff"
+ ],
+ "compliance_officer": [
+  "#/compoff"
+ ],
+ "fleet_manager": [
+  "#/compoff"
+ ],
+ "recruiter": [
+  "#/compoff"
+ ],
+ "branch_manager": [
+  "#/compoff"
+ ],
+ "auditor_readonly": [
+  "#/compoff"
+ ]
+}

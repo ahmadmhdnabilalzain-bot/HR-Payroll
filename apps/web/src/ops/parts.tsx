@@ -84,12 +84,14 @@ export function linkHref(role: Viewer, l: { type: string;
   id: string } | null): string | null {
   if (l === null) return null;
   const t = l.type as TaskLinkType;
+  if (t === "meeting") return hrefIfOpen(role, "meetings", l.id);
   return t === "goal" ? hrefIfOpen(role, "people", "growth", "goals")
     : null;
 }
 
 /** "Goal: Payments sent before the daily cut-off", "Project: ...". */
 export function linkWords(l: TaskView["linkedTo"]): string | null {
+  if (l !== null && l.type === "meeting") return "From a meeting";
   if (l === null || l.label === "") return null;
   return `${l.type === "goal" ? "Goal" : "Project"}: ${l.label}`;
 }

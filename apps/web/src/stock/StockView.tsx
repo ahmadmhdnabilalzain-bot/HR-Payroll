@@ -1,0 +1,90 @@
+import { Suspense, type ReactNode } from "react";
+import { hrefOf } from "../demo/route";
+import type { ViewProps } from "../kernel/ui";
+import { Loading } from "../ui/templates";
+import { Amt, Method, Page, Tabs } from "./Bits";
+import { ItemForm, ItemList } from "./Items";
+import { ItemPage } from "./ItemPage";
+import { LowPage } from "./Low";
+import { MoveForm } from "./MoveForm";
+import { MovementsPage } from "./Movements";
+import { useStock, type Stock } from "./useStock";
+import { ValuationPage } from "./Valuation";
+import { lowRows, totalValue, valuation } from "./world";
+import s from "./stock.module.css";
+
+function Overview(p: { st: Stock }) {
+  const { st } = p;
+  const { say, w } = st;
+  const rows = valuation(w, st.today);
+  const total = totalValue(rows);
+  const tiles: [string, ReactNode, string[], string][] = [
+    [say("ov.items"), st.num(w.items.length), ["items"],
+      say("ov.itemsNote")],
+    [say("ov.low"), st.num(lowRows(w, st.today).length), ["low"],
+      say("ov.lowNote")],
+    [say("ov.moves"), st.num(w.moves.length), ["movements"],
+      say("ov.movesNote")],
+    [say("ov.value"), <Amt n={total} />, ["valuation"],
+      say("ov.valueNote")],
+  ];
+  return (
+    <Page title={say("ov.title")}>
+      <Tabs at="" say={say} />
+      <Method say={say} />
+      <p className={s.muted}>{say("ov.intro")}</p>
+      <ul className={s.tiles}>
+        {tiles.map(([label, n, rest, note]) => (
+          <li key={label} className={s.tile}>
+            <a href={hrefOf("stock", ...rest)}>{label}</a>
+            <span className={s.tileNum}>{n}</span>
+            <span className={s.muted}>{note}</span>
+          </li>))}
+      </ul>
+      <h2 className={s.h2}>{say("ov.setting")}</h2>
+      <p className={s.note}>{say("ov.settingBody", { rounding:
+        say("method.rounding") })}</p>
+      <p className={s.muted}>{say("ov.settingNote")}</p>
+      <h2 className={s.h2}>{say("ov.steps")}</h2>
+      <ol className={s.checks}>
+        {(["ov.s1", "ov.s2", "ov.s3", "ov.s4", "ov.s5"] as const)
+          .map((k) => <li key={k}>{say(k)}</li>)}
+      </ol>
+      <p className={s.honest}>{say("ov.honest")}</p>
+    </Page>
+  );
+}
+
+function Routed(p: { st: Stock; rest: string[] }) {
+  const { st } = p;
+  const [a, b, c, d] = p.rest;
+  if (a === "items") {
+    if (b === "new") return <ItemForm st={st} id="" />;
+    if (b === undefined) return <ItemList st={st} />;
+    return c === "edit" ? <ItemForm st={st} id={b} />
+      : <ItemPage st={st} id={b} />;
+  }
+  if (a === "movements") {
+    if (b === "new") return <MoveForm st={st}
+      {...(c === undefined ? {} : { itemId: c })}
+      {...(d === undefined ? {} : { kind: d })} />;
+    return <MovementsPage st={st} />;
+  }
+  if (a === "low") return <LowPage st={st} />;
+  if (a === "valuation") return <ValuationPage st={st} />;
+  return <Overview st={st} />;
+}
+
+/** `#/stock/...`: the one view of the module; it guards the seat. */
+export function StockView(p: ViewProps) {
+  const st = useStock();
+  if (!st.allowed) {
+    return <Page title={st.say("na.title")}>
+      <p className={s.muted}>{st.say("na.body")}</p></Page>;
+  }
+  return (
+    <Suspense fallback={<Loading label={st.say("loading")} page />}>
+      <Routed st={st} rest={p.rest} />
+    </Suspense>
+  );
+}

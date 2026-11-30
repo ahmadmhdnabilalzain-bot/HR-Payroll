@@ -1,3 +1,4 @@
+import { layoutOf } from "@payroll/engine";
 import type { AuditAddition } from "../../demo/audit-state";
 import type { AuditCtx } from "../../kernel/define";
 import { salaryFile } from "../../tenant/say";
@@ -45,7 +46,9 @@ export function runFlowAudit(a: RunFlowAction, c: AuditCtx):
     case "rf-submit": return a.via === "demo"
       ? make("pay.file-demo-sent", "pay", run, `${who} sent the ${file} ` +
         "through the Demo channel. Nothing left the system; the funds " +
-        `answer was ${a.demo?.funds ?? "not given"} by the demo rule.`)
+        `answer was ${a.demo?.funds ?? "not given"} by the demo rule.` +
+        (a.demo?.layout === undefined ? "" : ` Written in ${layoutOf(
+          a.demo.layout)?.name ?? "a demo layout"}.`))
       : make("pay.file-submitted", "pay", run,
         `${who} recorded where the ${file} went (${a.via}).`);
     case "rf-result": {

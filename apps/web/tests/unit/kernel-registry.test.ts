@@ -45,11 +45,47 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
 
+/** Stock: items, movements, low stock, valuation (Reports, Finance). */
+const STOCK_AREAS = ["stock.items", "stock.movements", "stock.low",
+  "stock.valuation"];
+
+/** Budgets: plan, against actual, sign-off (Reports, Finance). */
+const BUDGETS_AREAS = ["budgets.plan", "budgets.actual",
+  "budgets.approval"];
+
+/** Fixed assets: register, categories, run, report (Reports, Finance). */
+const ASSETS_AREAS = ["assets.register", "assets.categories",
+  "assets.run", "assets.report"];
+
+/** Sales invoicing: customers, quotes, invoices, receipts, aging. */
+const SALES_AREAS = ["sales.customers", "sales.quotes", "sales.invoices",
+  "sales.receipts", "sales.aging"];
+
+/** The bank feed status page (24dj), in Reports under Finance links. */
+const FEED_AREAS = ["ledger.feed"];
+
+/** E-invoicing readiness: checks, dates, report, structured export. */
+const EINV_AREAS = ["einvoice.readiness", "einvoice.checks",
+  "einvoice.export"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
+/** Website and social media insights (24dc). */
+const INSIGHTS_AREAS = ["insights.website", "insights.social",
+  "insights.import"];
+
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
+
+/** The named connectors page (24cv). */
+const CONN_AREAS = ["setup.connectors"];
+/** The messaging channel's pages (24cw): setup, delivery log, mine. */
+/** Error monitoring (24al, 24cy): errors, uptime, alert rules. */
+const MON_AREAS = ["monitor.errors", "monitor.uptime",
+  "setup.monitor-rules"];
+const MSG_AREAS = ["setup.messaging", "setup.messaging-log",
+  "me.messaging"];
 
 /** The hiring requisition's settings and Finance check, and leave
  * salary in advance (24cf). */
@@ -79,12 +115,17 @@ const DESK_BATCH_2 = [
  */
 const ADDED = {
   areas: ["time.absences", "time.leave-balances", "me.absence",
-    "setup.pay-policy",
+    "setup.pay-policy", "reports.pension-contributions",
+    "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
+    ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
+    ...FEED_AREAS,
+    "me.resign",
+    ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
+    ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
@@ -98,11 +139,26 @@ const ADDED = {
     "pay.bulk-settle", "pay.resettle", "pay.salary-history",
     "pay.bank-records",
     // Attendance in pay and back from long leave (payroll depth D).
-    "setup.attendance-pay", "time.duty-resumption"],
-  sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
+    "setup.attendance-pay", "time.duty-resumption",
+    // Comp-off ledger and the Bradford score (time extras, slice a).
+    "time.bradford", "time.comp-off-ledger", "me.comp-off",
+    // The work-from-home desktop agent (slice c, 30 Nov).
+    "me.wfh-agent", "time.wfh-agent",
+    // Attendance devices (IT's panel only).
+    "time.devices", "time.device-punches",
+    // Project billing (build-time-extras, slice e).
+    "time.billing", "time.billing-drafts", "me.project-hours",
+    "ops.meetings",
+    // The bank channel page and the tax returns (finance-b).
+    "bankchan.page", "taxreturns.vat", "taxreturns.ct"],
+  sections: [
+    "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
-    "payhist", "attpay", "resume"],
+    "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
+    "billing", "meetings", "assets", "stock", "budgets", "sales",
+    "bankchan", "taxreturns", "einvoice",
+    "insights", "messaging", "monitor"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -116,12 +172,30 @@ const ADDED = {
     // The absence module (24bb).
     "absence-record", "absence-void", "absence-proof", "absence-keep-open",
     "absence-policy", "absence-settings", "absence-call",
+    // The e-invoicing readiness module (finance B).
+    "einv-log",
     // The payables module (24ax).
     "pay-supplier-add", "pay-supplier-edit", "pay-acct-request",
     "pay-acct-decide", "pay-acct-undo", "pay-bill-save",
     "pay-bill-submit", "pay-bill-takeback", "pay-bill-decide",
     "pay-bill-undo", "pay-batch-create", "pay-batch-decide",
     "pay-batch-undo", "pay-batch-paid", "pay-stmt-add",
+    // The budgets module.
+    "bud-new", "bud-cc-save", "bud-submit", "bud-takeback", "bud-decide",
+    "bud-discard", "bud-reason", "bud-reason-decide", "bud-settings",
+    // The stock module: items and movements.
+    "stk-item-add", "stk-item-edit", "stk-in", "stk-out", "stk-adjust",
+    "stk-void",
+    // The fixed assets module.
+    "fa-asset-add", "fa-asset-edit", "fa-run-prepare", "fa-run-withdraw",
+    "fa-run-decide", "fa-dispose", "fa-cat-ask", "fa-cat-decide",
+    "fa-cat-withdraw",
+    // The sales invoicing module.
+    "sal-customer-add", "sal-customer-edit", "sal-quote-save",
+    "sal-quote-send", "sal-quote-decide", "sal-quote-convert",
+    "sal-inv-save", "sal-inv-submit", "sal-inv-takeback", "sal-inv-decide",
+    "sal-inv-undo", "sal-inv-void", "sal-void-undo", "sal-rcpt-add",
+    "sal-rcpt-undo", "sal-stmt-add",
     // The pay run's chain and the file's life, and Other payments (24bf).
     "rf-chain", "rf-check", "rf-check-undo", "rf-resubmit", "rf-issue",
     "rf-submit", "rf-result", "rf-close", "op-save", "op-send", "op-sign",
@@ -133,6 +207,10 @@ const ADDED = {
     "emirati",
     // The journal export log (24bx).
     "gex-log",
+    // The named connectors' log (24cv).
+    "conn-log",
+    // The insights log (24dc).
+    "insights-log",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -161,7 +239,34 @@ const ADDED = {
     "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
     "ph-store", "ph-unstore", "ph-swift",
     // Attendance in pay and back from long leave (payroll depth D).
-    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy"],
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy",
+    // Comp-off (time extras, slice a).
+    "co-work", "co-ask", "co-sign", "co-decline", "co-undo", "co-withdraw",
+    "co-rule",
+    "wfha-consent", "wfha-withdraw", "wfha-start", "wfha-send",
+    "wfha-pause", "wfha-resume", "wfha-stop", "wfha-history",
+    "wfha-retention",
+    // Attendance devices: registry, import, match.
+    "dev-add", "dev-edit", "dev-status", "dev-import", "dev-match",
+    "dev-decline", "dev-reopen",
+    // Project billing (slice e).
+    "bill-log", "bill-unlog", "bill-sign", "bill-unsign", "bill-draft",
+    "bill-hand", "bill-withdraw",
+    "pro-fin-decide",
+    "pro-fin-undecide", "pro-handoff", "pro-pay", "pro-unpay",
+    "pro-unhandoff",
+    "meeting-create", "meeting-reply", "meeting-reply-undo",
+    "meeting-take-time", "meeting-cancel", "meeting-minutes",
+    "meeting-task-edit", "meeting-task-accept", "meeting-task-skip",
+    "meeting-task-undo",
+    // Bank feed, bank channel and tax returns (finance-b).
+    "feed-pull", "bc-send", "bc-read",
+    "tax-claim", "tax-portal", "tax-adj-add", "tax-adj-remove", "tax-sbr",
+    "tax-step", "tax-undo", "tax-decline", "tax-pdf",
+    // Messaging, monitoring and removal on request (platform).
+    "msg-log", "mon-log", "removal",
+    // Pension and DEWS settings and the cohort record (24cx).
+    "pension"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -169,14 +274,27 @@ const ADDED = {
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
-    "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
+    "absenceSettings", "absenceSeq", "payables", "assets", "stock",
+    "budgets", "runFlow",
+    "otherPay", "sales",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
+    "connLog", "nextConn",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
     // Payroll depth D.
-    "attPay", "resumes", "resumePolicy"],
-  slices: 23,
+    "attPay", "resumes", "resumePolicy",
+    // Time extras.
+    "compOff", "wfhAgent",
+    "punchDevices", "devicePunches", "deviceSeq",
+    "billLogs", "billSigned", "billDrafts", "billSeq",
+    "proFinance", "proHandoffs", "proPayments", "proRenewed",
+    "meetings",
+    "bankFeed", "bankChan", "taxReturns", "einvoice",
+    "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
+    "nextRemoval", "monLog", "nextMon",
+    "pension"],
+  slices: 42,
 };
 
 /**
@@ -322,18 +440,23 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "loanask",
-        "otherpay", "pay", "payables",
+        "absence", "assets", "budgets", "devices", "gexport", "hrflags",
+        "leaveadv", "ledger", "loanask", "meetings", "monitor", "otherpay",
+        "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "resign", "sales", "stock",
+        "timeoff",
+        "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
     expect(r.tasks().map((t) => t.id))
-      .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
+      .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
+        "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "resign", "warnings"]);
+        "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
+        "people-expiry", "people-more", "resign", "sales", "stock",
+        "warnings"]);
   });
 
   it("demo-data exports: the barrel is frozen", () => {

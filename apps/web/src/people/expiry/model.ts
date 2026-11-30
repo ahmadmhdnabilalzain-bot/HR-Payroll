@@ -1,3 +1,4 @@
+import { daysBetween } from "@payroll/engine";
 import type {
   ExpiryCounts,
   ExpiryKind,
@@ -23,6 +24,7 @@ import { asSeat, seatOf, seesAllPapers, worksPapers, type Viewer }
 import { personFor } from "../../demo/time-off";
 import { letterRows, requestIsOpen, requestRows } from "../papers/model";
 import { LETTER_KIND } from "../papers/words";
+import { dayText } from "../words";
 import {
   changeIsOpen,
   changeRows,
@@ -130,9 +132,27 @@ export interface ExpiryView extends ExpiryRow {
 
 /** expiryFeed(): every paper with an end date, with the demo's steps. */
 export function expiryFeed(d: DemoData, s: DemoState): ExpiryView[] {
-  return d.expiry.feed().map((r) => ({ ...r,
+  return d.expiry.feed().map((r) => ({ ...renewedBy(d, s, r),
     renewal: s.renewals[r.id] ?? null,
     upload: s.expiryUploads[r.id] ?? null }));
+}
+
+/**
+ * A paper whose PRO case closed carries the new end date the case wrote
+ * back (LEDGER 24df): its date, days left and bucket follow. Nothing is
+ * changed in the data; the demo's own record is laid over the row.
+ */
+function renewedBy(d: DemoData, s: DemoState, r: ExpiryRow): ExpiryRow {
+  const w = s.proRenewed[r.id];
+  if (w === undefined) return r;
+  const daysLeft = daysBetween(d.expiry.asOf, w.expiresOn);
+  const bucket = d.expiry.bucketOf(daysLeft);
+  return { ...r, expiresOn: w.expiresOn, daysLeft, bucket,
+    display: { ...r.display, expires: dayText(w.expiresOn, "en"),
+      when: daysLeft === 0 ? "Expires today" : daysLeft > 0
+        ? `${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
+        : `Expired ${-daysLeft} ${daysLeft === -1 ? "day" : "days"} ago`,
+      bucket: d.expiry.bucketWord[bucket] } };
 }
 
 /** The rows a role may see: HR and the GM all, anyone else their own. */

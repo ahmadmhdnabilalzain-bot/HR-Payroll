@@ -21,6 +21,12 @@ export const AREAS: readonly Area[] = [
     route: { section: "absence", rest: ["balances"] },
     keywords: "leave balance entitlement sick maternity parental " +
       "bereavement study unpaid half pay full pay days left policy" },
+  { id: "time.bradford", section: "time", group: "attendance",
+    label: { en: "Bradford score", ar: "مؤشر برادفورد" }, status: "live",
+    archetype: "custom", roles: ["hr", "gm"], noIt: true,
+    route: { section: "absence", rest: ["bradford"] },
+    keywords: "bradford score factor absence spells days sick short " +
+      "repeated trigger band flag hr conversation" },
   { id: "me.absence", section: "me", group: "mine",
     label: { en: "My absences", ar: "غيابي" },
     status: "live", archetype: "custom", roles: ["employee", "manager"],

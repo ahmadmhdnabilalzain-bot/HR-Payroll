@@ -17,6 +17,7 @@ import { Hono } from "hono";
 import type { Db } from "../db/db";
 import { pingDb } from "../db/ping";
 import { securityHeaders } from "../http/security-headers";
+import type { UptimeLog } from "./uptime-log";
 
 export const READY_CACHE_MS = 5000;
 const READY_TIMEOUT_MS = 2000;
@@ -38,6 +39,8 @@ export interface HealthOpts {
   db: Db;
   build: string;
   now: () => number;
+  /** Where each answer is written down (the uptime record). */
+  log?: UptimeLog;
 }
 
 export function healthApp(h: HealthOpts): Hono {
@@ -45,7 +48,15 @@ export function healthApp(h: HealthOpts): Hono {
   let cached: { at: number; ok: boolean } | null = null;
   let pending: Promise<boolean> | null = null;
   app.use("*", securityHeaders());
-  app.get("/healthz", (c) => c.json({ status: "ok", build: h.build }));
+  // Only a real database check is written down, once per check (at
+  // most one per READY_CACHE_MS): a caller cannot add entries, and
+  // /healthz (which checks nothing) never counts as "up".
+  const note = (ok: boolean) =>
+    h.log?.record({ at: new Date(h.now()).toISOString(), target: "readyz",
+      ok });
+  app.get("/healthz", (c) => {
+    return c.json({ status: "ok", build: h.build });
+  });
   app.get("/readyz", async (c) => {
     const t = h.now();
     const fresh = cached !== null && t >= cached.at &&
@@ -59,6 +70,7 @@ export function healthApp(h: HealthOpts): Hono {
       // become a burst of queries.
       pending ??= pingDb(h.db, READY_TIMEOUT_MS).then((r) => {
         cached = { at: t, ok: r };
+        note(r);
         pending = null;
         return r;
       });

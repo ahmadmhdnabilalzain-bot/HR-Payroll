@@ -25,6 +25,7 @@ import { PLANNING_SCREENS } from "./planning";
 import { SAFETY_SCREENS } from "../people/safety/Report";
 import { INSPECTION_SCREENS } from "./inspection";
 import { MORE_SCREENS } from "./more";
+import { PENSION_SCREENS } from "./pension";
 import { ANALYSIS_SCREENS } from "./analysis";
 import { ASK_SCREENS } from "./ask";
 import { Audit } from "./screens/Audit";
@@ -50,6 +51,7 @@ const SCREENS: Record<string, { view: ComponentType<ViewProps>;
   ...CHECKS_SCREENS,
   ...SAFETY_SCREENS,
   ...MORE_SCREENS,
+  ...PENSION_SCREENS,
   ...INSPECTION_SCREENS,
   ...ANALYSIS_SCREENS,
   ...ASK_SCREENS,

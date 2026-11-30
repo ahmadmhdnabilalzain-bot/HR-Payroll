@@ -17,6 +17,8 @@ import type {
 } from "../demo/data/shifts-types";
 import {
   pubKey,
+  type ChangeReq,
+  type ChangeVerdict,
   type Claim,
   type OpenMade,
   type ShiftsState,
@@ -58,6 +60,10 @@ export interface SwapView extends SwapReq {
   made: boolean;
 }
 
+export interface ChangeView extends ChangeReq {
+  decided: ChangeVerdict | null;
+}
+
 export interface ShiftsView {
   s: ShiftsState;
   assignments: PatternAssignment[];
@@ -72,6 +78,7 @@ export interface ShiftsView {
   warnings: ShiftWarning[];
   opens: OpenView[];
   swaps: SwapView[];
+  changes: ChangeView[];
   loans: LoanSeed[];
 }
 
@@ -118,11 +125,13 @@ export function buildView(d: DemoData, s: ShiftsState): ShiftsView {
     ...x.seed.swaps.map((w) => ({ ...w, made: false }))]
     .filter((w) => !s.swapGone.includes(w.id)).map((w): SwapView => ({
       ...w, decided: s.swapDecided[w.id] ?? null }));
+  const changes = (s.changeReqs ?? []).map((c): ChangeView => ({ ...c,
+    decided: s.changeDecided?.[c.id] ?? null }));
   const loans = [...x.seed.loans, ...s.loans].filter((l) =>
     !s.loanGone.includes(l.id));
   const v: ShiftsView = { s, assignments, away, settings, rows, dates, ctx,
     grid, gaps: x.lib.gaps(grid), overs: x.lib.gaps(grid, true), warnings,
-    opens, swaps, loans };
+    opens, swaps, changes, loans };
   per.set(s, v);
   return v;
 }

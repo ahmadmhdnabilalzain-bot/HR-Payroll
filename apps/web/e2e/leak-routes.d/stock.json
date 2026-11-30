@@ -1,0 +1,26 @@
+{
+ "hr": [
+  "#/stock/items",
+  "#/stock/movements",
+  "#/stock/low",
+  "#/stock/valuation"
+ ],
+ "gm": [
+  "#/stock/items",
+  "#/stock/movements",
+  "#/stock/low",
+  "#/stock/valuation"
+ ],
+ "finance_officer": [
+  "#/stock/items",
+  "#/stock/movements",
+  "#/stock/low",
+  "#/stock/valuation"
+ ],
+ "accountant": [
+  "#/stock/items",
+  "#/stock/movements",
+  "#/stock/low",
+  "#/stock/valuation"
+ ]
+}

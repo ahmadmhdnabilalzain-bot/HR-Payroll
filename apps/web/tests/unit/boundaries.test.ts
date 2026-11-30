@@ -23,12 +23,15 @@ describe("boundaries", () => {
 
   it("no-other-workspace-imports", () => {
     const ok = new RegExp("^@payroll/(engine|wps|contract|" +
-      "demo-data(/[a-z0-9-]+)?|tenant|time-client/clock)$");
-    // The error monitor (packages/monitor) is read by one web file only.
+      "demo-data(/[a-z0-9-]+)?|tenant|time-client/(clock|agent)|" +
+      // The attendance device adapters (pure, src/devices only).
+      "time-client/devices)$");
+    // The error monitor (packages/monitor) is read by the monitor module
+    // only (its pure parts; the SDK loads from init.ts alone).
     const monitor = /^@payroll\/monitor(\/browser)?$/;
     const bad = filesImporting(/^@payroll\//).filter((f) =>
       importsOf(f).some((i) => i.startsWith("@payroll/") && !ok.test(i) &&
-        !(monitor.test(i) && f === "src/monitor/init.ts")));
+        !(monitor.test(i) && f.startsWith("src/monitor/"))));
     expect(bad).toEqual([]);
   });
 
@@ -141,6 +144,11 @@ describe("boundaries", () => {
       "src/desk/data.ts",
       "src/intel/pay/data.ts",
       "src/labour/data.ts",
+      // Pension and DEWS outcomes (LEDGER 24cx), the subpath only.
+      "src/pension/model.ts",
+      "src/pension/state.ts",
+      // DIFC leaver settlement lines, the same subpath.
+      "src/settle-difc/model.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

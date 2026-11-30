@@ -107,6 +107,7 @@ export const EN = {
     "from the institution's own file template or connection details.",
   "demo.rejectLabel": "Lines the demo returns (numbers, optional)",
   "demo.shortLabel": "Demo rule: say the funds are short",
+  "demo.layoutLabel": "File layout",
   "demo.send": "Send through the Demo channel",
   "demo.sent": "Sent through the Demo channel. Reference {ref}, made by " +
     "the demo. The payments are not paid yet.",
@@ -250,6 +251,7 @@ export const AR: Record<WordKey, string> = {
     "تُربط القناة الحقيقية لاحقاً من نموذج ملف الجهة أو بيانات اتصالها.",
   "demo.rejectLabel": "الأسطر التي تعيدها القناة التجريبية (أرقام، اختياري)",
   "demo.shortLabel": "قاعدة تجريبية: اعتبر الرصيد غير كافٍ",
+  "demo.layoutLabel": "تنسيق الملف",
   "demo.send": "أرسل عبر القناة التجريبية",
   "demo.sent": "أُرسل عبر القناة التجريبية. المرجع {ref} من صنع العرض. " +
     "الدفعات لم تُدفع بعد.",

@@ -21,13 +21,13 @@ import type { SupplierPosting } from "./derive";
 const seeded = new Set<string>([...SEED_BILLS.map((b) => b.id),
   ...SEED_BATCHES.map((b) => b.id)]);
 
-export function supplierPostings(p: PayablesState, mode: Mode)
-  : SupplierPosting[] {
+export function supplierPostings(p: PayablesState, mode: Mode,
+  extraRefs: Readonly<Record<string, string>> = {}): SupplierPosting[] {
   const w = world(p);
   const mine = new Set(p.batches.filter((b) => b.state === "paid")
     .flatMap((b) => b.billIds));
   const out: SupplierPosting[] = [];
-  for (const e of ledgerEvents(p, cashAccount(mode))) {
+  for (const e of ledgerEvents(p, cashAccount(mode), extraRefs)) {
     const lines = e.lines.map((l) => ({ account: l.account,
       debit: l.debit as bigint, credit: l.credit as bigint }));
     if (e.kind === "bill-booked") {

@@ -1,5 +1,7 @@
 import { nextChatId } from "../demo/messages-state";
 import { useDemo } from "../demo/state";
+import { hrefOf } from "../demo/route";
+import { maySchedule } from "../meetings/access";
 import { useLocale } from "../i18n/LocaleProvider";
 import { directWith, meOf } from "../messages/model";
 import b from "../ui/button.module.css";
@@ -17,10 +19,10 @@ export function StartCall(p: { personId: string; className?: string }) {
   const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const me = meOf(data, state);
-  if (state.role !== "hr" || state.readOnly || p.personId === me ||
-    callsProvider(state) === "off") return null;
   const person = data.people.person(p.personId);
-  if (person === null || person.status === "left") return null;
+  if (person === null || person.status === "left" ||
+    p.personId === me || !maySchedule(state)) return null;
+  const calls = state.role === "hr" && callsProvider(state) !== "off";
   const start = (): void => {
     const bytes = new Uint8Array(12);
     crypto.getRandomValues(bytes);
@@ -46,12 +48,19 @@ export function StartCall(p: { personId: string; className?: string }) {
       at, url } });
     window.open(url, "_blank", "noopener");
   };
+  const cls = `${b.btn} ${b.secondary} ${p.className ?? ""}`;
   return (
-    <button type="button" data-start-call=""
-      className={`${b.btn} ${b.secondary} ${p.className ?? ""}`}
-      onClick={start}>
-      <Icon name="chat" />
-      <span>{t("absence.startCall")}</span>
-    </button>
+    <>
+      {calls && (
+        <button type="button" data-start-call="" className={cls}
+          onClick={start}>
+          <Icon name="chat" />
+          <span>{t("absence.startCall")}</span>
+        </button>)}
+      <a data-schedule-meeting="" className={cls}
+        href={hrefOf("meetings", "new", "with", p.personId)}>
+        <span>{t("absence.scheduleMeeting")}</span>
+      </a>
+    </>
   );
 }

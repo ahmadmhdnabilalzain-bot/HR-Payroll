@@ -1,5 +1,6 @@
 import { absence } from "./absence";
 import { attpay } from "./attpay";
+import { billing } from "./billing";
 import { common } from "./common";
 import { errors } from "./errors";
 import { exitdoc } from "./exitdoc";
@@ -15,17 +16,20 @@ import { payrun } from "./payrun";
 import { people } from "./people";
 import { reports } from "./reports";
 import { resume } from "./resume";
+import { rot } from "./rot";
 import { resign } from "./resign";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
 import { warnings } from "./warnings";
 import { welcome } from "./welcome";
+import { wfh } from "./wfh";
+import { devices } from "./devices";
 
 /** The English catalog; the Arabic one is typed from it. */
-export const en = { absence, common, errors, shell, home, people,
+export const en = { absence, billing, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav,
-  attpay, resume };
+  resign, flags, exitdoc, warnings, kit, nav, rot,
+  wfh, devices, attpay, resume };
 
 export type EnCatalog = typeof en;

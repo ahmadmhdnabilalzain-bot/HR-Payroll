@@ -4,6 +4,9 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { actorOf } from "../rules/actor";
 import { usePrivacy } from "./load";
+import { personFor } from "../../demo/time-off";
+import { removalDefault } from "./policy";
+import { policyOn } from "./removal";
 import { privacyValue, type PrivacyStamp } from "./state";
 import s from "./privacy.module.css";
 
@@ -36,8 +39,13 @@ export function usePrivacyView() {
     on: actor.on });
   const stampText = (x: PrivacyStamp): string =>
     `${x.who}, ${x.role}, ${formatDate(x.on, lang)}`;
-  return { src, state, dispatch, lang, months, days, canEdit, stamp,
-    stampText };
+  // Removal on request (24dc): off unless the client's policy says on.
+  const removalOn = policyOn(state.removalLog, removalDefault());
+  const meId = personFor(data, state.role);
+  const nameOf = (id: string): string =>
+    data.people.person(id)?.name.en ?? id;
+  return { src, data, state, dispatch, lang, months, days, canEdit, stamp,
+    stampText, removalOn, meId, nameOf };
 }
 
 export type PrivacyView = ReturnType<typeof usePrivacyView>;
