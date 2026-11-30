@@ -54,7 +54,7 @@ export const beatEl = (b: Beat, v: Vo): React.ReactNode => {
     case 16: return <Figure len={L} />;
     case 17: return <>
       <Sequence durationInFrames={90}><Card3D src="L1-fix" region={[110, 548, 770, 350]} kicker="Before anyone signs" lines={["What is missing", "is found first."]} wideW={900} /></Sequence>
-      <Sequence from={90}><Card3D src="w8-intel-fraud" region={[258, 566, 640, 304]} kicker="Before the money moves" lines={["What needs a second", "look is shown."]} wideW={900} /></Sequence>
+      <Sequence from={90}><Card3D src="w8-intel-fraud" region={[258, 566, 640, 304]} kicker="Before the money moves" lines={["What needs", "a second look."]} wideW={900} /></Sequence>
     </>;
     case 18: return <GapCloses len={L} />;
     case 20: return <Answer />;
