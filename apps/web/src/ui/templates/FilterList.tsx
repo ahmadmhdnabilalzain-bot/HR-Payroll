@@ -138,6 +138,8 @@ export function FilterList<T>(p: {
   empty: string;
   /** One action under the empty sentence. */
   emptyAction?: ReactNode;
+  /** Where a sheet import lives, when this list has one (U24). */
+  importHref?: string;
   actions?: ReactNode;
   /** A line under the lede (a figure, a status, page controls). */
   meta?: ReactNode;
@@ -237,11 +239,13 @@ export function FilterList<T>(p: {
       )}
       <div className={m.host} ref={host}>
         {shown.length === 0 ? (
-          <div className={s.emptyState}>
+          <div className={s.emptyState} role="status">
             {p.rows.length > 0 && (words.length > 0 ||
               (active !== undefined && active !== p.segments?.[0])) ? (
               <>
-                <p>{t("tpl.noMatch")}</p>
+                <span className={s.emptyKicker}>{t("tpl.noResults")}</span>
+                <h2 className={s.emptyTitle}>{t("tpl.noMatchTitle")}</h2>
+                <p>{t("tpl.noMatch", { n: p.rows.length })}</p>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => {
                     setQRaw("");
@@ -251,8 +255,16 @@ export function FilterList<T>(p: {
               </>
             ) : (
               <>
+                <span className={s.emptyKicker}>{t("tpl.firstUse")}</span>
+                <h2 className={s.emptyTitle}>{t("tpl.emptyTitle")}</h2>
                 <p>{p.empty}</p>
-                {p.emptyAction}
+                <span className={s.emptyActs}>
+                  {p.emptyAction}
+                  {p.importHref !== undefined && (
+                    <a className={s.emptyLink} href={p.importHref}>
+                      {t("tpl.importSheet")}</a>
+                  )}
+                </span>
               </>
             )}
           </div>
