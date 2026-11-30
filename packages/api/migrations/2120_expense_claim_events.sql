@@ -12,14 +12,16 @@ ALTER TABLE posting_rule_versions
     'bill-credit-note', 'accrual-run', 'accrual-adjustment',
     'payroll-accrual', 'prepayment-release', 'expense-accrual',
     'salary-file-release', 'statement-match', 'expense-claim',
-    'expense-claim-void', 'expense-paid'));
+    'expense-claim-void', 'expense-paid', 'staff-origination',
+    'other-payment', 'other-payment-release'));
 ALTER TABLE posting_events DROP CONSTRAINT posting_events_event_check;
 ALTER TABLE posting_events ADD CONSTRAINT posting_events_event_check
   CHECK (event IN ('pay-run', 'pay-run-correction', 'final-settlement',
     'bill', 'bill-credit-note', 'accrual-run', 'accrual-adjustment',
     'payroll-accrual', 'prepayment-release', 'expense-accrual',
     'salary-file-release', 'statement-match', 'expense-claim',
-    'expense-claim-void', 'expense-paid'));
+    'expense-claim-void', 'expense-paid', 'staff-origination',
+    'other-payment', 'other-payment-release'));
 
 -- The two claim rules ship with the product (version 1, from the epoch
 -- date), like the pay and clearing rules: the guard names them too.
@@ -43,7 +45,8 @@ BEGIN
     IF NEW.version <> 1 OR NEW.status <> 'active'
       OR NEW.rule_id NOT IN ('pay-run', 'final-settlement',
         'salary-file-release', 'statement-match', 'expense-claim',
-        'expense-paid')
+        'expense-paid', 'staff-origination', 'other-payment',
+        'other-payment-release')
       OR NEW.effective_from <> DATE '2000-01-01'
       OR NEW.decided_by IS NOT NULL THEN
       RAISE EXCEPTION 'only version 1 of a shipped rule is built in';

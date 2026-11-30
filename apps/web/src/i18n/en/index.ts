@@ -37,6 +37,7 @@ import { warnings } from "./warnings";
 import { welcome } from "./welcome";
 import { wfh } from "./wfh";
 import { devices } from "./devices";
+import { wpsroute } from "./wpsroute";
 
 
 import { swIntelPay } from "./swIntelPay";
@@ -70,7 +71,7 @@ import { swW3A } from "./swW3A";
 export const en = { absence, billing, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
   resign, flags, exitdoc, warnings, kit, nav, rot,
-  wfh, devices, attpay, resume, postings, mailmerge, learning,
+  wfh, devices, attpay, resume, postings, mailmerge, learning, wpsroute,
   swIntelPay, swIntelPeople, swIntelOps, swIntelGov, swHiring, swRequests,
   swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk, swShifts,
   swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc, swW2A, swW2B, swW2C,

@@ -1,5 +1,6 @@
 import { PayRunChain, PayRunChainInput } from "./payroll-chain";
 import { PayRun } from "./payroll";
+import { PAY_GROUP_CHAIN_ROUTES } from "./routes-pay-chain-groups";
 import { IdParams } from "./primitives";
 import { OWNER, PAYROLL, ten, type RouteDef } from "./route-def";
 
@@ -20,4 +21,5 @@ export const PAY_CHAIN_ROUTES: readonly RouteDef[] = [
   ten(PAYROLL, { id: "signOffPayRun", method: "POST",
     path: "/v1/pay-runs/{id}/sign-off", params: IdParams,
     response: PayRun }),
+  ...PAY_GROUP_CHAIN_ROUTES,
 ];

@@ -11,6 +11,7 @@ import {
   type WirePayslip,
   type WireSifFile,
 } from "./contract";
+import { payCorrectionMethods } from "./groups/pay-corrections";
 import type { Transport, WireRequest } from "./transport";
 
 type Items<T> = { items: T[] };
@@ -30,6 +31,7 @@ export function buildClient(send: Transport): ApiClient {
     ...peopleMethods(call, items, byId),
     ...timeMethods(call, items, byId),
     ...payMethods(call, items, byId),
+    ...payCorrectionMethods(call, items, byId),
   };
 }
 

@@ -27,6 +27,7 @@ import type {
   Role,
   WpsRouteUpdate,
 } from "./contract";
+import type { PayCorrectionsClient } from "./groups/pay-corrections";
 
 export type LeaveListQuery = {
   employeeId?: string;
@@ -41,7 +42,7 @@ export type UserRow = CompanyUser;
 export type AuditPage = { events: AuditEvent[]; nextBefore: number | null };
 
 /** Every server call. Each method maps to one ROUTES entry. */
-export interface ApiClient {
+export interface ApiClient extends PayCorrectionsClient {
   login(r: LoginRequest): Promise<LoginResponse>;
   logout(): Promise<void>;
   me(): Promise<Me>;

@@ -86,7 +86,7 @@ const PURCHASE_AREAS = ["purchase.requisitions", "purchase.rfq",
   "purchase.commitments", "purchase.performance", "purchase.settings"];
 
 /** The pay run's Finance check and Other payments (24bf). */
-const FLOW_AREAS = ["pay.check", "otherpay.list"];
+const FLOW_AREAS = ["pay.check", "otherpay.list", "pay.runcorr"];
 
 /** Website and social media insights (24dc). */
 const INSIGHTS_AREAS = ["insights.website", "insights.social",
@@ -145,7 +145,8 @@ const DESK_BATCH_3 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["people.labour-hire", "people.labour-exit",
+  areas: ["pay.gm", "setup.wps-route", "people.labour-hire",
+    "people.labour-exit",
     "people.labour-notice", "reports.labour-reference",
     "people.part-time", "people.probation-check",
     "people.hire-cost", "people.hire-emirati",
@@ -402,6 +403,8 @@ const ADDED = {
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export",
+    "wps-route-set", "pay-notice-send", "pay-notice-undo",
+    "pay-notice-read", "pc-create", "pc-sign", "pc-decline", "pc-void",
     // Payroll depth 2 (task 25).
     "midmonth-policy", "midmonth-add", "midmonth-signoff",
     "dedbasis-policy", "runkey-create", "runkey-void",
@@ -458,8 +461,10 @@ const ADDED = {
     "flow-sample-remove", "resign-change", "resign-change-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
-    "fine-undo"],
-  stateKeys: ["labourRules", "partTime", "hireCost", "agentMonths",
+    "fine-undo", "pay-notice-send", "pay-notice-undo",
+    "pay-notice-read"],
+  stateKeys: ["payNotices", "wpsRoute", "payCorr", "labourRules",
+    "partTime", "hireCost", "agentMonths",
     "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
@@ -513,7 +518,7 @@ const ADDED = {
     "nextPp", "nextSucc", "ppPools", "ppProposals", "ppTable", "succEvents",
     "verifyLog", "verifyNext",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 93,
+  slices: 95,
 };
 
 /**

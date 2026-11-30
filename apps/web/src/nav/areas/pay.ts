@@ -32,6 +32,11 @@ export const AREAS: readonly Area[] = [
     label: { en: "Extra pay run", ar: "مدفوعات خارج الدورة" },
     status: "live", archetype: "LF", roles: HR_GM, route: pay("off-cycle"),
     keywords: "off cycle outside run settlement advance bonus" },
+  { id: "pay.gm", section: "pay", group: "changes",
+    label: { en: "General manager list", ar: "قائمة المدير العام" },
+    status: "live", archetype: "LF", roles: HR_GM, route: pay("gm"),
+    keywords: "general manager gm list pay requests waiting sign off " +
+      "notes held salary fine bonus commission" },
   { id: "pay.corrections", section: "pay", group: "changes",
     label: { en: "Pay corrections", ar: "تصحيحات الرواتب" },
     status: "live", archetype: "FA", roles: HR_GM,

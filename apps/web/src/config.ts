@@ -10,9 +10,11 @@ export interface AppConfig {
 export function readConfig(
   env: Record<string, string | undefined>,
 ): AppConfig {
-  const mode = env["VITE_API_MODE"] ?? "mock";
+  const raw = env["VITE_API_MODE"] ?? "mock";
+  // `live` is the plain word for `http`: the real transport.
+  const mode = raw === "live" ? "http" : raw;
   if (mode !== "mock" && mode !== "http") {
-    throw new Error(`CONFIG_API_MODE: unknown VITE_API_MODE "${mode}"`);
+    throw new Error(`CONFIG_API_MODE: unknown VITE_API_MODE "${raw}"`);
   }
   return { apiMode: mode, apiBase: env["VITE_API_BASE"] ?? "" };
 }

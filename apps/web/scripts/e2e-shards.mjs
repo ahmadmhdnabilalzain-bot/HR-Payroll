@@ -32,7 +32,8 @@ const quick = [
     "pdf", "sandbox-ledger", "rule-change", "checks-wp", "pay-chain",
     "ux-pay-items",
     "leave-advance", "pay-elements", "payroll-depth-b",
-    "entities-fx",
+    "entities-fx", "setup-wps-route", "leaver-pay-depth",
+    "recon-payables", "pay-corrections",
     // Payroll depth 2 (task 25).
     "mid-month-change", "deduction-basis", "repeat-safe-run",
     "server-parity", "selective-payments")),

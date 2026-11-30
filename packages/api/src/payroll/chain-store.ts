@@ -17,6 +17,10 @@ export const LATEST = `SELECT version, steps, set_by, set_at
   FROM pay_run_chain_versions WHERE company_id = $1
   ORDER BY version DESC LIMIT 1`;
 
+export const GROUP_LATEST = `SELECT version, steps, set_by, set_at
+  FROM pay_group_chain_versions WHERE company_id = $1 AND pay_group = $2
+  ORDER BY version DESC LIMIT 1`;
+
 export async function chainView(tx: Db, companyId: string)
   : Promise<PayRunChain> {
   const [r] = await tx.query<VersionRow>(LATEST, [companyId]);
@@ -32,13 +36,19 @@ export async function chainView(tx: Db, companyId: string)
  * company has no chain (the run keeps the two-step behaviour).
  */
 export async function startChain(tx: Db, companyId: string, runId: string,
-  creatorId: string, at: string): Promise<number | null> {
-  const [r] = await tx.query<VersionRow>(LATEST, [companyId]);
+  creatorId: string, at: string, payGroup: string | null = null)
+  : Promise<number | null> {
+  // A group's own chain first, else the company chain (the null group).
+  const own = payGroup === null ? undefined
+    : (await tx.query<VersionRow>(GROUP_LATEST, [companyId, payGroup]))[0];
+  const [r] = own !== undefined ? [own]
+    : await tx.query<VersionRow>(LATEST, [companyId]);
   if (r === undefined) return null;
   await tx.query(
-    `UPDATE pay_runs SET chain = $3::jsonb, chain_version = $4
-     WHERE company_id = $1 AND id = $2`,
-    [companyId, runId, JSON.stringify(r.steps), r.version]);
+    `UPDATE pay_runs SET chain = $3::jsonb, chain_version = $4,
+       pay_group = $5 WHERE company_id = $1 AND id = $2`,
+    [companyId, runId, JSON.stringify(r.steps), r.version,
+      own === undefined ? null : payGroup]);
   await tx.query(
     `INSERT INTO pay_run_signoffs (company_id, pay_run_id, step,
        signed_by, signed_at) VALUES ($1, $2, 1, $3, $4)`,
