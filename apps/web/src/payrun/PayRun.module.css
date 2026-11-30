@@ -1305,6 +1305,15 @@
   }
 }
 
+/* Touch: a person's name in the file list is a 44 px tap area. */
+@media (pointer: coarse) {
+  .linkRow .name {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+
 /* Sums, not working: no dotted rule at rest (it returns on hover). */
 .totals .plainFig:not(:hover):not(:focus-visible) {
   border-block-end-color: transparent;

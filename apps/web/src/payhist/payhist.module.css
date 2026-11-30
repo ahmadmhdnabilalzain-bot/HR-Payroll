@@ -280,3 +280,12 @@
 .textarea {
   min-block-size: 160px;
 }
+
+/* Touch: a name link in a table is a 44 px tap area. */
+@media (pointer: coarse) {
+  .table td a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
