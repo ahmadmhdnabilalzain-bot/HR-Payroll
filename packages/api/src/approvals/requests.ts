@@ -19,6 +19,7 @@ import { ApiError } from "../http/errors";
 import { dubaiDate } from "../time/dubai";
 import { getChain } from "./chains";
 import { resolveChain, type ResolvedStep } from "./resolve";
+import { richSteps } from "./rich-chain";
 import {
   noGrantHolders,
   type SubjectHandlers,
@@ -141,7 +142,9 @@ export async function openRequest(ctx: ReqCtx, handlers: SubjectHandlers,
   const excluded = [...new Set([submitterUserId, ...facts.claimantUserIds,
     ...facts.makerUserIds, ...(facts.claimantUserId === null ? []
       : [facts.claimantUserId])])].sort();
-  const steps = resolveChain({ ...facts, submitterUserId,
+  const rich = await richSteps(ctx, { type, subjectId, facts,
+    submitterUserId, excluded });
+  const steps = resolveChain({ ...facts, submitterUserId, rich,
     alsoExcluded: excluded, mode: reg.chainMode,
     grantHolders: await grantHoldersFor(ctx, c, chain.tiers,
       { type, id: subjectId }),

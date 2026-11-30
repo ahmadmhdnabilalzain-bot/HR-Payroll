@@ -22,6 +22,8 @@ export interface ResolveInput {
   alsoExcluded?: string[];
   lineManagerUserId: string | null;
   members: { userId: string; role: Role }[];
+  /** Steps from the richer chain adapter (rich-chain.ts); else tiers. */
+  rich?: ResolvedStep[] | undefined;
 }
 
 export interface ResolvedStep {
@@ -93,6 +95,7 @@ function stepFor(a: ApproverSpec, order: number, i: ResolveInput,
  * eligible.
  */
 export function resolveChain(i: ResolveInput): ResolvedStep[] {
+  if (i.rich !== undefined) return i.rich;
   const specs = appliedTiers(i);
   if (specs.length === 0 || specs.length > MAX_STEPS) {
     throw new ApiError("NO_ELIGIBLE_APPROVER");
