@@ -47,7 +47,9 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
     if (p.mode === "grant") {
       if (v.name.trim() === "") return setError(t("swSetup.audErrName"));
       if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) {
-        return setError(t("swSetup.audErrEmail"));
+        return setError(t("swSetup.audErrEmail",
+          // i18n-ok: an example address
+          { example: "name@firm.example" }));
       }
     }
     const from = p.mode === "grant" ? v.from : g?.fromIso ?? v.from;

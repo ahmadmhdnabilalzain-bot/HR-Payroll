@@ -217,7 +217,7 @@ export const swSetup: ArOf<typeof en> = {
   whoSelf: "يستطيع كل موظف فعل هذا لنفسه.",
   // ---- AuditorAccess ----
   audErrName: "أدخل اسم المدقق.",
-  audErrEmail: "أدخل البريد الإلكتروني للمدقق، مثل name@firm.example.",
+  audErrEmail: "أدخل البريد الإلكتروني للمدقق، مثل {example}.",
   audGranted: "مُنحت صلاحية القراءة فقط إلى {name} حتى {date}.",
   audEndsNow: "تنتهي الصلاحية الآن في {date}.",
   audFill: "تعبئة من الخطاب",

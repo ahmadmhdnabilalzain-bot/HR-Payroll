@@ -209,7 +209,7 @@ export const swSetup = {
   whoSelf: "Every employee can do this for themselves.",
   // ---- AuditorAccess ----
   audErrName: "Enter the auditor's name.",
-  audErrEmail: "Enter the auditor's e-mail, for example name@firm.example.",
+  audErrEmail: "Enter the auditor's e-mail, for example {example}.",
   audGranted: "Read-only access given to {name} until {date}.",
   audEndsNow: "Access now ends {date}.",
   audFill: "Fill from letter",

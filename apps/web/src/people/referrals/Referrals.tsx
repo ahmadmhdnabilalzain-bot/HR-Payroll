@@ -53,7 +53,7 @@ export function Referrals() {
     }
     const sub = r.stage === "probation" && r.payableFrom !== null
       ? t("swPeopleRest.refSubProbation", { date: r.payableFrom.display,
-        days: r.daysToPayable })
+        days: r.daysToPayable ?? 0 })
       : r.stage === "open" && r.payableFrom !== null
         ? t("swPeopleRest.refSubOpen", { date: r.payableFrom.display })
         : r.stage === "payable" ? t("swPeopleRest.refSubDone") : "";

@@ -317,7 +317,7 @@ export const swRecruiting: ArOf<typeof en> = {
   addPhone: "الهاتف",
   addSource: "المصدر",
   addCvFile: "اسم ملف السيرة الذاتية",
-  addCvPlaceholder: "اسم السيرة الذاتية.pdf",
+  addCvPlaceholder: "السيرة الذاتية PDF",
   addAsked: "الأجر الأساسي الشهري الذي طلبه، درهم",
   addNationality: "الجنسية (لاحتساب التوطين؛ للموارد البشرية فقط)",
   addNote: "ملاحظة",
@@ -420,7 +420,7 @@ export const swRecruiting: ArOf<typeof en> = {
   cpSaveNote: "حفظ الملاحظة",
   cpDocAdded: "تمت إضافة اسم المستند.",
   cpAttachByName: "إرفاق مستند بالاسم",
-  cpDocPlaceholder: "شهادة التخرج.pdf",
+  cpDocPlaceholder: "شهادة التخرج PDF",
   cpAttach: "إرفاق",
   cpNoInterview: "لا توجد مقابلة بعد.",
   cpWaitingCards: {

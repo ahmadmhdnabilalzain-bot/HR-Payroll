@@ -38,7 +38,8 @@ export function SettingsPage() {
       back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       <p className={s.note}>{t("swIntelGov.setNote", {
         kind: tn.kind === "demo" ? t("swIntelGov.setDemoTenant")
-          : t("swIntelGov.setRealTenant"), sector: tn.sector })}</p>
+          : t("swIntelGov.setRealTenant"), sector: tn.sector,
+        a: "?sector=insurer", b: "?sector=sme", c: "?tenant=real" })}</p>
       <Block id="gset-modules" title={t("swIntelGov.setModules")}>
         <ul className={s.list}>
           {GOV_MODULES.map((m) => {

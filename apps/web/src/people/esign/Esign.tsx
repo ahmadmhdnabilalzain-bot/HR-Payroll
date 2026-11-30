@@ -38,7 +38,7 @@ export const linkHref = (key: string): string =>
 
 function Profiles() {
   const { world } = useEsign();
-  const { t } = useLocale();
+  const { t: tr } = useLocale();
   const { data } = useDemo();
   return (
     <FilterList title={E.profiles} lede={E.profilesLede}
@@ -48,7 +48,7 @@ function Profiles() {
         ? hrefOf("people", r.key) : linkHref(r.key)}
       segments={[
         { id: "all", label: E.all, match: () => true },
-        { id: "new", label: t("swPeopleRest.esNewPeople"), match: (r) =>
+        { id: "new", label: tr("swPeopleRest.esNewPeople"), match: (r) =>
           r.source !== "staff" },
       ]}
       columns={[
@@ -73,7 +73,7 @@ function Profiles() {
 interface LinkRow { key: string; name: string; text: string }
 
 function Links() {
-  const { t } = useLocale();
+  const { t: tr } = useLocale();
   const { world, rows } = useEsign();
   const packs: LinkRow[] = world.packs.map((p) => {
     const n = packCount(rows, p);
@@ -87,8 +87,8 @@ function Links() {
       text: `${r.doc.title}: ${r.progress.word}` }] : [];
   });
   return (
-    <FilterList title={t("swPeopleRest.esLinksTitle")}
-      lede={t("swPeopleRest.esLinksLede")}
+    <FilterList title={tr("swPeopleRest.esLinksTitle")}
+      lede={tr("swPeopleRest.esLinksLede")}
       rows={[...packs, ...candidates]} rowKey={(r) => r.key}
       searchText={(r) => r.name} rowHref={(r) => linkHref(r.key)}
       columns={[
@@ -100,11 +100,11 @@ function Links() {
 }
 
 function LinkHelp() {
-  const { t } = useLocale();
+  const { t: tr } = useLocale();
   return (
     <div className={`${t.page} ${s.page}`}>
-      <PageHead title={t("swPeopleRest.esLinkTitle")}
-        lede={t("swPeopleRest.esLinkLede")} />
+      <PageHead title={tr("swPeopleRest.esLinkTitle")}
+        lede={tr("swPeopleRest.esLinkLede")} />
     </div>
   );
 }

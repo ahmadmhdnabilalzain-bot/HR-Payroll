@@ -178,7 +178,7 @@ export const swIntelGov = {
   setNote: "{kind}, {sector} sector. The company decides its own legal " +
     "settings and remains the controller of its data. Nothing on these " +
     "pages says that a use is lawful. To see another tenant, add " +
-    "?sector=insurer, ?sector=sme or ?tenant=real to the address.",
+    "{a}, {b} or {c} to the address.",
   setModules: "Modules",
   setOn: "Switched on",
   setOff: "Switched off",

@@ -109,7 +109,7 @@ export function Stamp(p: { mark: EsignMark; fingerprint: string;
 /** Signers in order, each with their stamp or whose turn it is. */
 function Signers(p: { row: EsignRow; fingerprint: string;
   styleOf(by: string): string | undefined }) {
-  const { t } = useLocale();
+  const { t: tr } = useLocale();
   const next = p.row.progress.next;
   return (
     <ol className={s.signers} aria-label={E.signers}>
@@ -124,8 +124,8 @@ function Signers(p: { row: EsignRow; fingerprint: string;
                 style={p.styleOf(l.mark.by)} />
             ) : (
               <span className={s.muted}>{next?.order === l.signer.order
-                ? t("swPeopleRest.esAwaiting")
-                : t("swPeopleRest.esSignsAfter")}
+                ? tr("swPeopleRest.esAwaiting")
+                : tr("swPeopleRest.esSignsAfter")}
               </span>)}
           </span>
         </li>))}
@@ -140,7 +140,7 @@ function Signers(p: { row: EsignRow; fingerprint: string;
  */
 export function SignBlock(p: { docId: string; as?: Signer;
   heading?: boolean; level?: 2 | 3; compact?: boolean }) {
-  const { t } = useLocale();
+  const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { world, rows } = useEsign();
   const me = useSigner();
@@ -214,8 +214,8 @@ export function SignBlock(p: { docId: string; as?: Signer;
         {row.progress.signed > 0 && (
           <DownloadDoc doc={() => esignPdf(row, fp)} menu={false}
             label={row.progress.word === "Signed"
-              ? t("swPeopleRest.esDownloadSigned")
-              : t("swPeopleRest.esDownloadPdf")} />)}
+              ? tr("swPeopleRest.esDownloadSigned")
+              : tr("swPeopleRest.esDownloadPdf")} />)}
         {row.progress.word === "Awaiting signature" &&
           row.progress.next?.personId !== who.by &&
           (state.role === "hr" || state.role === "gm") && (
@@ -294,7 +294,7 @@ const same = (a: string, b: string): boolean =>
  */
 export function SignSheet(p: { row: EsignRow; who: Signer;
   fingerprint: string; onClose(): void; open?: boolean }) {
-  const { t } = useLocale();
+  const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { world } = useEsign();
   const toast = useToast();
@@ -389,8 +389,8 @@ export function SignSheet(p: { row: EsignRow; who: Signer;
                 <span>{l.signer.name}, {l.signer.role}
                   <span className={s.muted}> · {l.mark === null
                     ? (next?.order === l.signer.order
-                      ? t("swPeopleRest.esAwaiting")
-                      : t("swPeopleRest.esSignsAfter"))
+                      ? tr("swPeopleRest.esAwaiting")
+                      : tr("swPeopleRest.esSignsAfter"))
                     : l.mark.verdict === "signed" ? `${E.signed} ${
                       l.mark.on.display}, ${l.mark.time}` : E.declined}
                   </span></span>

@@ -174,8 +174,8 @@ export const swIntelGov: ArOf<typeof en> = {
   setRealTenant: "الإعدادات الافتراضية للجهة الفعلية",
   setNote: "{kind}، قطاع {sector}. تقرر الشركة إعداداتها النظامية " +
     "بنفسها وتبقى المتحكّمة في بياناتها. لا شيء في هذه الصفحات يقول " +
-    "إن استخدامًا ما جائز. لعرض جهة أخرى أضف ?sector=insurer أو " +
-    "?sector=sme أو ?tenant=real إلى العنوان.",
+    "إن استخدامًا ما جائز. لعرض جهة أخرى أضف {a} أو {b} أو {c} " +
+    "إلى العنوان.",
   setModules: "الوحدات",
   setOn: "مفعّلة",
   setOff: "معطّلة",
@@ -371,7 +371,7 @@ export const swIntelGov: ArOf<typeof en> = {
   emSkilledOnly: "الوظائف الماهرة فقط",
   emAllStaff: "كل الموظفين",
   emNotEntered: "غير مُدخل",
-  emMohre: "MoHRE (50 موظفًا فأكثر)",
+  emMohre: "MOHRE (50 موظفًا فأكثر)",
   emCbuae: "هدف القطاع لدى CBUAE",
   emTitle: "محسّن التوطين",
   emLede: "نسبة المواطنين مقابل هدفك، والفجوة في الوظائف، وما يغيّره " +
