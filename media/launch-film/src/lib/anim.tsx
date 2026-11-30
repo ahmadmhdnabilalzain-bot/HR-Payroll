@@ -61,7 +61,7 @@ export const Amt: React.FC<{ v: number; size: number; weight?: number; cur?: boo
   const d = masked ? "••" : dec;
   return (
     <span style={{ fontFamily: FONT, fontFeatureSettings: NUMS, fontSize: size, fontWeight: weight, color: color ?? tone.ink, whiteSpace: "nowrap", display: "inline-flex", alignItems: "baseline" }}>
-      {cur && <span style={{ fontSize: curSize ?? (size < 30 ? size * 0.85 : size * 0.4), fontWeight: 400, color: tone.ink2, marginRight: size * 0.14 }}>AED</span>}
+      {cur && <span style={{ fontSize: curSize ?? (size <= 13 ? 12 : size <= 15 ? 13 : size <= 17 ? 15 : size <= 22 ? 17 : size <= 28 ? 22 : size * 0.4), fontWeight: 400, color: tone.ink2, marginRight: size * 0.14 }}>AED</span>}
       <span style={masked ? { fontSize: "0.7em", letterSpacing: "0.14em", alignSelf: "center" } : undefined}>{neg ? "−" : sign ? "+" : ""}{w}</span>
       <span style={{ color: decColor ?? tone.ink3, ...(masked ? { fontSize: "0.7em", letterSpacing: "0.14em", alignSelf: "center" } : {}) }}>.{d}</span>
     </span>

@@ -23,20 +23,20 @@ export const WhyDrawer: React.FC<{ open: number; rows: number; start: number }> 
       <div style={{ padding: "16px 20px 0", fontSize: 13, color: tone.ink2, lineHeight: 1.45 }}>October net pay moved by 7,320.76 because of 6 changes.</div>
       <div style={{ padding: "6px 20px 0" }}>
         {R.map(([a, v], i) => (
-          <Rise key={a} start={start + i * 7} dy={6} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "11px 0", borderBottom: `1px solid ${tone.line}`, fontSize: 14 }}>
-            <span style={{ maxWidth: 230 }}>{a}</span><Amt v={v} size={14} cur={false} sign={sign(v) && i > 0} decColor={tone.ink3} />
+          <Rise key={a} start={start + i * 7} dy={6} style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", padding: "11px 0", borderBottom: `1px solid ${tone.line}`, fontSize: 13 }}>
+            <span style={{ maxWidth: 230 }}>{a}</span><Amt v={v} size={13} cur={false} sign={sign(v) && i > 0} decColor={tone.ink3} />
           </Rise>
         ))}
-        <Rise start={start + 7 * 7} dy={6} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: `2px solid ${tone.ink}`, fontSize: 14, fontWeight: 500, marginTop: -1 }}>
-          <span>Net pay, October</span><Amt v={933730.94} size={14} cur={false} weight={500} />
+        <Rise start={start + 7 * 7} dy={6} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: `2px solid ${tone.ink}`, fontSize: 13, fontWeight: 500, marginTop: -1 }}>
+          <span>Net pay, October</span><Amt v={933730.94} size={13} cur={false} weight={500} />
         </Rise>
         {[["Gross pay", 938680.94], ["Deductions", -4950], ["Held, 2 people", -25300]].map(([a, v], i) => (
-          <Rise key={a as string} start={start + 8 * 7 + i * 5} dy={6} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid ${tone.line}`, fontSize: 14, marginTop: i === 0 ? 16 : 0 }}>
-            <span>{a}</span><Amt v={v as number} size={14} cur={false} decColor={tone.ink3} />
+          <Rise key={a as string} start={start + 8 * 7 + i * 5} dy={6} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: `1px solid ${tone.line}`, fontSize: 13, marginTop: i === 0 ? 16 : 0 }}>
+            <span>{a}</span><Amt v={v as number} size={13} cur={false} decColor={tone.ink3} />
           </Rise>
         ))}
-        <Rise start={start + 11 * 7} dy={6} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: `2px solid ${tone.ink}`, fontSize: 14, fontWeight: 500 }}>
-          <span>In the file</span><Amt v={908430.94} size={14} cur={false} weight={500} />
+        <Rise start={start + 11 * 7} dy={6} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: `2px solid ${tone.ink}`, fontSize: 13, fontWeight: 500 }}>
+          <span>In the file</span><Amt v={908430.94} size={13} cur={false} weight={500} />
         </Rise>
         <Rise start={start + 12 * 7} dy={6} style={{ fontSize: 12, color: tone.ink2, lineHeight: 1.45, marginTop: 6 }}>Source: 148 pay records, time closed 27 Oct, 6 change records. Last changed by Aisha Rahman, 14:02.</Rise>
       </div>
@@ -47,7 +47,7 @@ export const WhyDrawer: React.FC<{ open: number; rows: number; start: number }> 
 /** Source-status legend shown in the "Why this number" scene. */
 export const SourceLegend: React.FC<{ start: number }> = ({ start }) => {
   const tone = useTone();
-  const items: [string, string][] = [["Official", "A primary source is read"], ["Secondary", "Reported by a reputable source"], ["Convention", "Common practice, not law"], ["Unsourced", "No source found"]];
+  const items: [string, string][] = [["Official", "From the law"], ["Secondary", "From a secondary source"], ["Convention", "Our own convention"], ["Unsourced", "Not sourced at all"]];
   return (
     <div style={{ fontFamily: FONT }}>
       {items.map(([a, b], i) => (
@@ -95,7 +95,7 @@ export const PayslipSheet: React.FC<{ hl: number; hlOn: number; start: number; m
             {NOT_COMPUTED.map((l, i) => {
               const on = prog(frame, hl + i * hlOn, 12, easeUI);
               return (
-                <div key={l} style={{ display: "flex", gap: 14, padding: "12px 10px", margin: "0 -10px", borderBottom: `1px solid ${tone.line}`, fontSize: 14, background: `rgba(128,124,112,${0.16 * on})`, color: on > 0.4 ? tone.ink : tone.ink2 }}>
+                <div key={l} style={{ display: "flex", gap: 14, padding: "12px 10px", margin: "0 -10px", borderBottom: `1px solid ${tone.line}`, fontSize: 13, background: `rgba(128,124,112,${0.16 * on})`, color: on > 0.4 ? tone.ink : tone.ink2 }}>
                   <span style={{ width: 8, height: 8, marginTop: 6, border: `1px solid ${tone.ink}`, background: on > 0.4 ? tone.ink : "transparent", flex: "none" }} />{l}
                 </div>
               );
@@ -112,15 +112,15 @@ export const MiniPdf: React.FC = () => {
   const tone = useTone();
   return (
     <div style={{ width: 360, height: 470, background: "#fffefb", border: `1px solid ${tone.line}`, borderRadius: 3, padding: 26, boxSizing: "border-box", fontFamily: FONT, color: "#15140f" }}>
-      <div style={{ fontSize: 11, color: "#66635a" }}>Payslip</div>
-      <div style={{ fontSize: 19, fontWeight: 500, marginTop: 2 }}>October 2026</div>
-      <div style={{ fontSize: 11, color: "#66635a", marginTop: 4 }}>Priya Nair, Senior accountant, Finance</div>
+      <div style={{ fontSize: 12, color: "#66635a" }}>Payslip</div>
+      <div style={{ fontSize: 17, fontWeight: 500, marginTop: 2 }}>October 2026</div>
+      <div style={{ fontSize: 12, color: "#66635a", marginTop: 4 }}>Priya Nair, Senior accountant, Finance</div>
       <div style={{ borderTop: "2px solid #15140f", marginTop: 14 }} />
       {[["Basic", 14500], ["Housing and transport", 5000]].map(([a, v]) => (
         <div key={a as string} style={{ display: "flex", justifyContent: "space-between", padding: "10px 0", borderBottom: "1px solid #dcd9d0", fontSize: 12 }}><span>{a}</span><Amt v={v as number} size={12} cur={false} color="#15140f" decColor="#66635a" /></div>
       ))}
       <div style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: "2px solid #15140f", fontSize: 13, fontWeight: 600, marginTop: -1 }}><span>Net pay</span><Amt v={19500} size={13} weight={600} color="#15140f" decColor="#15140f" /></div>
-      <div style={{ marginTop: 18, fontSize: 11, color: "#66635a" }}>Not computed on this payslip</div>
+      <div style={{ marginTop: 18, fontSize: 12, color: "#66635a" }}>Not computed on this payslip</div>
       {[0.9, 0.7, 0.8].map((w, i) => <div key={i} style={{ height: 3, width: `${w * 100}%`, background: "#dcd9d0", marginTop: 10 }} />)}
     </div>
   );
@@ -130,14 +130,14 @@ export const ExportGrid: React.FC = () => {
   const tone = useTone();
   const rows: [string, number][] = [["Aisha Rahman", 21400], ["Omar Haddad", 14500], ["Priya Nair", 19500], ["Fatima Al Mansoori", 17250], ["Sara Al Hashimi", 10800], ["Hassan Karimi", 12900]];
   return (
-    <div style={{ width: 460, border: `1px solid ${tone.lineStrong}`, background: tone.bg, fontFamily: FONT, fontSize: 14, color: tone.ink }}>
+    <div style={{ width: 460, border: `1px solid ${tone.lineStrong}`, background: tone.bg, fontFamily: FONT, fontSize: 13, color: tone.ink }}>
       <div style={{ display: "flex", background: tone.tone2, fontWeight: 600, borderBottom: `1px solid ${tone.lineStrong}` }}>
         {["A", "B", "C"].map((c) => <div key={c} style={{ flex: c === "A" ? 1.4 : 1, padding: "6px 10px", color: tone.ink2, fontSize: 12, borderRight: `1px solid ${tone.line}` }}>{c}</div>)}
       </div>
       <div style={{ display: "flex", fontWeight: 600, borderBottom: `1px solid ${tone.line}` }}><div style={{ flex: 1.4, padding: "9px 10px" }}>Name</div><div style={{ flex: 1, padding: "9px 10px" }}>Currency</div><div style={{ flex: 1, padding: "9px 10px", textAlign: "right" }}>Net pay</div></div>
       {rows.map(([n, v]) => (
         <div key={n} style={{ display: "flex", borderBottom: `1px solid ${tone.line}` }}><div style={{ flex: 1.4, padding: "9px 10px" }}>{n}</div><div style={{ flex: 1, padding: "9px 10px", color: tone.ink2 }}>AED</div>
-          <div style={{ flex: 1, padding: "9px 10px", textAlign: "right" }}><Amt v={v} size={14} cur={false} decColor={tone.ink} /></div></div>
+          <div style={{ flex: 1, padding: "9px 10px", textAlign: "right" }}><Amt v={v} size={13} cur={false} decColor={tone.ink} /></div></div>
       ))}
     </div>
   );
@@ -167,7 +167,7 @@ export const Phone: React.FC<{ rise: number }> = ({ rise }) => {
           ))}
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 60, borderTop: `1px solid ${tone.line}`, display: "flex", justifyContent: "space-around", alignItems: "center", fontSize: 11, background: tone.bg }}>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 60, borderTop: `1px solid ${tone.line}`, display: "flex", justifyContent: "space-around", alignItems: "center", fontSize: 12, background: tone.bg }}>
         {["Home", "Pay", "Time", "Requests", "Me"].map((t, i) => <div key={t} style={{ textAlign: "center", fontWeight: i === 0 ? 600 : 400, color: i === 0 ? tone.ink : tone.ink2 }}>{t}</div>)}
       </div>
     </div>
@@ -182,7 +182,7 @@ export const ArabicHome: React.FC<{ start: number }> = ({ start }) => {
     <div dir="rtl" style={{ position: "relative", width: 1440, height: 700, background: tone.bg, border: `1px solid ${tone.line}`, fontFamily: FONT, color: tone.ink, overflow: "hidden" }}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 56, borderBottom: `1px solid ${tone.line}` }}>
         <div style={{ position: "absolute", right: 16, top: 14, display: "flex", alignItems: "center", gap: 8, fontWeight: 600, fontSize: 17 }}><div style={{ width: 28, height: 28, borderRadius: 4, background: tone.ink, color: tone.onInk, display: "grid", placeItems: "center", fontSize: 15, fontWeight: 700 }}>M</div>MubinFlow</div>
-        <div dir="rtl" style={{ position: "absolute", right: 240, top: 10, width: 640, height: 36, border: `1px solid ${tone.lineStrong}`, borderRadius: 4, display: "flex", alignItems: "center", gap: 10, padding: "0 12px", fontSize: 14, color: tone.ink3 }}><Icon n="search" s={18} c={tone.ink2} />اسأل أو انتقل إلى…</div>
+        <div dir="rtl" style={{ position: "absolute", right: 240, top: 10, width: 640, height: 36, border: `1px solid ${tone.lineStrong}`, borderRadius: 4, display: "flex", alignItems: "center", gap: 10, padding: "0 12px", fontSize: 13, color: tone.ink3 }}><Icon n="search" s={18} c={tone.ink2} />اسأل أو انتقل إلى…</div>
         <div style={{ position: "absolute", left: 24, top: 0, height: 56, display: "flex", alignItems: "center", gap: 20, fontSize: 13 }}><span style={{ width: 36, height: 36, borderRadius: 18, border: `1px solid ${tone.ink}`, display: "grid", placeItems: "center", fontSize: 12 }}>هم</span><span>إخفاء المبالغ</span><span style={{ borderBottom: `2px solid ${tone.ink}`, paddingBottom: 2 }}>English</span></div>
       </div>
       <div style={{ position: "absolute", right: 0, top: 56, bottom: 0, width: 216, borderLeft: `1px solid ${tone.line}`, padding: "12px 8px" }}>
@@ -222,7 +222,7 @@ export const CommandSurface: React.FC<{ chars: number; res: number }> = ({ chars
               <div style={{ fontSize: 12, letterSpacing: "0.04em", color: tone.ink3, padding: "16px 18px 6px" }}>{g}</div>
               {items.map(([a, b]: string[], ii: number) => (
                 <div key={a} style={{ padding: "10px 18px", background: gi === 0 ? `rgba(128,124,112,.16)` : "transparent" }}>
-                  <div style={{ fontSize: 16 }}>{a}</div><div style={{ fontSize: 13, color: tone.ink2, marginTop: 2 }}>{b}</div>
+                  <div style={{ fontSize: 15 }}>{a}</div><div style={{ fontSize: 13, color: tone.ink2, marginTop: 2 }}>{b}</div>
                 </div>
               ))}
             </div>
@@ -231,9 +231,9 @@ export const CommandSurface: React.FC<{ chars: number; res: number }> = ({ chars
         <div style={{ flex: 1, padding: 24, background: tone.tone }}>
           <div style={{ fontSize: 13, color: tone.ink2 }}>Answer</div>
           <div style={{ fontSize: 22, marginTop: 10 }}>Overtime in October</div>
-          <div style={{ marginTop: 18 }}><Amt v={18940} size={36} weight={300} curSize={22} /></div>
+          <div style={{ marginTop: 18 }}><Amt v={18940} size={28} weight={300} curSize={22} /></div>
           <div style={{ fontSize: 13, color: tone.ink2, marginTop: 14, lineHeight: 1.5 }}>Time records closed 27 Oct, 212 h at 1.25. Reads 4 sources.</div>
-          <div style={{ marginTop: 20, display: "inline-flex", gap: 10, alignItems: "center", background: tone.ink, color: tone.onInk, padding: "10px 14px", borderRadius: 4, fontSize: 14, fontWeight: 500 }}>Open overtime cost</div>
+          <div style={{ marginTop: 20, display: "inline-flex", gap: 10, alignItems: "center", background: tone.ink, color: tone.onInk, padding: "10px 14px", borderRadius: 4, fontSize: 13, fontWeight: 500 }}>Open overtime cost</div>
         </div>
       </div>
       <div style={{ borderTop: `1px solid ${tone.line}`, padding: "12px 18px", fontSize: 12, color: tone.ink2, display: "flex", justifyContent: "flex-end", opacity: res }}>Answers come from your own records, with the source shown.</div>

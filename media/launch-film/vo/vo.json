@@ -8,7 +8,7 @@
       { "text": "It pays its people.", "say": "It pays its people." } ] },
     { "id": "S03", "lead": 0.5, "tail": 1.0, "lines": [
       { "text": "The hours sit in one tool.", "say": "The hours sit in one tool." },
-      { "text": "The leave in another.", "say": "The leave in another." },
+      { "text": "Leave requests in another.", "say": "Leave requests in another." },
       { "text": "The salaries in a spreadsheet.", "say": "The salaries in a spreadsheet." },
       { "text": "The books belong to someone else.", "say": "The books belong to someone else." },
       { "text": "And nothing agrees with anything.", "say": "And nothing agrees with anything." } ] },
@@ -21,7 +21,7 @@
       { "text": "One platform.", "say": "One platform." } ] },
     { "id": "S06", "lead": 0.9, "tail": 1.0, "lines": [
       { "text": "This is October.", "say": "This is October." },
-      { "text": "Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty dir-hams, ninety-four fils.", "say": "Net pay for a hundred and forty-eight people. Nine hundred and thirty-three thousand, seven hundred and thirty dirhams, ninety-four fils." },
+      { "text": "Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty durr-hams, ninety-four fils.", "say": "Net pay for a hundred and forty-eight people. Nine hundred and thirty-three thousand, seven hundred and thirty dirhams, ninety-four fils." },
       { "text": "It is waiting for one thing. A decision.", "say": "It is waiting for one thing. A decision." } ] },
     { "id": "S07", "lead": 0.7, "tail": 0.9, "lines": [
       { "text": "It starts with people.", "say": "It starts with people." },
@@ -31,7 +31,7 @@
     { "id": "S08", "lead": 0.7, "tail": 1.2, "lines": [
       { "text": "Payroll starts from that record.", "say": "Payroll starts from that record." },
       { "text": "It builds the salary file and checks it before anyone sends it.", "say": "It builds the salary file, and checks it before anyone sends it." },
-      { "text": "Nine hundred and eight thousand, four hundred and thirty dirhams, ninety-four fils, to a hundred and forty-six people.", "say": "Nine hundred and eight thousand, four hundred and thirty dir-hams, ninety-four fils, to a hundred and forty-six people." },
+      { "text": "Nine hundred and eight thousand, four hundred and thirty dirhams, ninety-four fils, to a hundred and forty-six people.", "say": "Nine hundred and eight thousand, four hundred and thirty durr-hams, ninety-four fils, to a hundred and forty-six people." },
       { "text": "Twenty-five thousand, three hundred held back, for two people with no valid payment account.", "say": "Twenty-five thousand, three hundred held back, for two people with no valid payment account." },
       { "text": "Held, and shown.", "say": "Held, and shown." } ] },
     { "id": "S09", "lead": 0.6, "tail": 1.2, "lines": [
@@ -52,7 +52,7 @@
       { "text": "Every payslip also says, plainly, what was not calculated.", "say": "Every payslip also says, plainly, what was not calculated." },
       { "text": "A system that lists its limits is one you can plan around.", "say": "A system that lists its limits is one you can plan around." } ] },
     { "id": "S13", "lead": 0.7, "tail": 1.2, "lines": [
-      { "text": "In a pay run, nobody signs off alone.", "say": "In a pay run, nobody signs off alone." },
+      { "text": "In a pay run, no one signs off on their own.", "say": "In a pay run, no one signs off on their own." },
       { "text": "One person signs. A different person releases.", "say": "One person signs. A different person releases." },
       { "text": "Every step lands in an audit trail that is chained, so if a line is changed, the check says so.", "say": "Every step lands in an audit trail that is chained, so if a line is changed, the check says so." } ] },
     { "id": "S14", "lead": 0.6, "tail": 1.2, "lines": [

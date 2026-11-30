@@ -1,7 +1,8 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame } from "remotion";
 import { INK, PAPER, Tone, easeInOut, prog } from "./theme";
-import { SceneProvider, scenes } from "./lib/scene";
+import { SceneProvider, scenes, useTone } from "./lib/scene";
+import { FONT } from "./theme";
 import timeline from "./timeline.json";
 import { S01, S02, S03, S04, S05 } from "./scenes/act1";
 import { S06, S07, S08, S09, S10 } from "./scenes/act2";
@@ -31,6 +32,16 @@ const ORDER: { id: string; C: React.FC; tone: Tone; enter: Enter }[] = [
   { id: "S17", C: S17, tone: PAPER, enter: "wipe" },
 ];
 
+const CHIP = new Set(["S06", "S07", "S08", "S09", "S11", "S12", "S13", "S14", "S15"]);
+const Chip: React.FC = () => {
+  const tone = useTone();
+  return (
+    <div style={{ position: "absolute", left: 40, bottom: 30, display: "flex", alignItems: "center", gap: 10, fontFamily: FONT, fontSize: 17, color: tone.ink3 }}>
+      <span style={{ width: 9, height: 9, background: tone.warning }} />Fictional data. Every person and figure is made up.
+    </div>
+  );
+};
+
 const Enter: React.FC<{ kind: Enter; children: React.ReactNode }> = ({ kind, children }) => {
   const f = useCurrentFrame();
   if (kind === "none") return <>{children}</>;
@@ -51,7 +62,7 @@ export const Film: React.FC = () => (
       return (
         <Sequence key={id} from={s.startFrame} durationInFrames={s.frames + (last ? 0 : OV + 8)} layout="none">
           <SceneProvider id={id} tone={tone}>
-            <Enter kind={enter}><C /></Enter>
+            <Enter kind={enter}><C />{CHIP.has(id) && <Chip />}</Enter>
           </SceneProvider>
         </Sequence>
       );

@@ -57,10 +57,10 @@ export const Shell: React.FC<{
           <div style={{ width: 28, height: 28, borderRadius: 4, background: tone.ink, color: tone.onInk, display: "grid", placeItems: "center", fontSize: 15, fontWeight: 700 }}>M</div>
           MubinFlow
         </div>
-        <div style={{ position: "absolute", left: 240, top: 10, width: 640, height: 36, border: `1px solid ${askFocus ? tone.ink : tone.lineStrong}`, borderRadius: 4, display: "flex", alignItems: "center", paddingLeft: 12, gap: 10, color: askText ? tone.ink : tone.ink3, fontSize: 14 }}>
+        <div style={{ position: "absolute", left: 240, top: 10, width: 640, height: 36, border: `1px solid ${askFocus ? tone.ink : tone.lineStrong}`, borderRadius: 4, display: "flex", alignItems: "center", paddingLeft: 12, gap: 10, color: askText ? tone.ink : tone.ink3, fontSize: 13 }}>
           <Icon n="search" s={18} c={tone.ink2} />
           {askText ?? "Ask, search or run a command"}
-          <div style={{ marginLeft: "auto", marginRight: 10, fontSize: 11, border: `1px solid ${tone.lineStrong}`, borderRadius: 3, padding: "1px 6px", color: tone.ink2 }}>⌘K</div>
+          <div style={{ marginLeft: "auto", marginRight: 10, fontSize: 12, border: `1px solid ${tone.lineStrong}`, borderRadius: 3, padding: "1px 6px", color: tone.ink2 }}>⌘K</div>
         </div>
         <div style={{ position: "absolute", right: 24, top: 0, height: 56, display: "flex", alignItems: "center", gap: 20, fontSize: 13 }}>
           <span style={{ borderBottom: `2px solid ${tone.ink}`, paddingBottom: 2 }}>العربية</span>

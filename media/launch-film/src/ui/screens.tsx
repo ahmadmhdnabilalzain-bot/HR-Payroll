@@ -47,7 +47,7 @@ export const PeopleScreen: React.FC<{ start: number; select: number; tab: number
           return (
             <Rise key={n} start={start + 6 + i * 3} dy={8} style={{ position: "relative", height: 52, display: "flex", alignItems: "center", gap: 12, padding: "0 16px", borderBottom: `1px solid ${tone.line}`,
               background: isSel ? `rgba(128,124,112,${0.16 * sel})` : "transparent" }}>
-              <div style={{ width: 28, height: 28, borderRadius: 14, border: `1px solid ${tone.lineStrong}`, display: "grid", placeItems: "center", fontSize: 11, fontWeight: 600 }}>{ab}</div>
+              <div style={{ width: 28, height: 28, borderRadius: 14, border: `1px solid ${tone.lineStrong}`, display: "grid", placeItems: "center", fontSize: 12, fontWeight: 600 }}>{ab}</div>
               <div style={{ flex: 1 }}><div style={{ fontSize: 15 }}>{n}</div><div style={{ fontSize: 12, color: tone.ink2 }}>{d}</div></div>
               <div style={{ fontSize: 13, color: st.startsWith("Account") ? tone.warning : tone.ink2 }}>{st.startsWith("Account") && <Mark kind="warn" tone={tone} size={7} />}{st}</div>
             </Rise>
@@ -58,7 +58,7 @@ export const PeopleScreen: React.FC<{ start: number; select: number; tab: number
       <div style={{ position: "absolute", left: 432, right: 32, top: 24, opacity: sel, transform: `translateX(${(1 - sel) * 24}px)` }}>
         <div style={{ fontSize: 13, color: tone.ink2 }}>People / Everyone / <span style={{ color: tone.ink }}>Priya Nair</span></div>
         <div style={{ display: "flex", alignItems: "center", marginTop: 12 }}>
-          <div style={{ fontSize: 32, fontWeight: 500, letterSpacing: "-0.01em" }}>Priya Nair</div>
+          <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: "-0.01em" }}>Priya Nair</div>
           <div style={{ marginLeft: 16, fontSize: 13 }}><Mark tone={tone} size={7} />Leave request</div>
           <div style={{ marginLeft: "auto" }}><Btn label="Decide on leave" /></div>
         </div>

@@ -1,12 +1,17 @@
-"""Round-trip each scene's voiceover through a local recogniser (pocketsphinx,
-model bundled in the wheel; Whisper weights are on a blocked host) as a rough
-intelligibility check. Low accuracy is expected; look for dropped words only."""
-import glob, os, subprocess
-from pocketsphinx import Decoder, Config
+"""Round-trip each scene's voiceover through Whisper small.en (sherpa-onnx, weights from the
+sherpa-onnx 'asr-models' release) to catch mispronounced words and figures.
+Model dir: /tmp/claude-0/media/asr/sherpa-onnx-whisper-small.en"""
+import glob, os
+import numpy as np, soundfile as sf
+import sherpa_onnx
 
+D = "/tmp/claude-0/media/asr/sherpa-onnx-whisper-small.en"
+rec = sherpa_onnx.OfflineRecognizer.from_whisper(
+    encoder=f"{D}/small.en-encoder.int8.onnx", decoder=f"{D}/small.en-decoder.int8.onnx",
+    tokens=f"{D}/small.en-tokens.txt", language="en", task="transcribe", num_threads=2)
 for f in sorted(glob.glob("/tmp/claude-0/media/vo/S*.wav")):
-    raw = subprocess.run(["ffmpeg", "-v", "quiet", "-i", f, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
-                         capture_output=True).stdout
-    d = Decoder(Config(loglevel="FATAL"))
-    d.start_utt(); d.process_raw(raw, full_utt=True); d.end_utt()
-    print(os.path.basename(f), "|", d.hyp().hypstr if d.hyp() else "")
+    y, sr = sf.read(f, dtype="float32")
+    if np.abs(y).max() < 0.01:
+        print(os.path.basename(f), "| (silent)"); continue
+    st = rec.create_stream(); st.accept_waveform(sr, y); rec.decode_stream(st)
+    print(os.path.basename(f), "|", st.result.text.strip())

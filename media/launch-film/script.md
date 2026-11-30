@@ -1,6 +1,6 @@
 # MubinFlow launch film: script (as recorded)
 
-Voice: Kokoro 82M, bm_george (British male), speed 0.94, local, no cloud. Length 204.8 s. 1920x1080, 30 fps.
+Voice: Kokoro 82M, bm_george (British male), speed 0.94, local, no cloud. Length 205.2 s. 1920x1080, 30 fps.
 
 All people and figures are the product's fictional demo data. Rules held: ink, paper and grey only; Sign off / Decide / Fix; no compliance or approval claims; no vendor names; nothing that is not built (no direct bank payment, no native app, no model calls: the command surface is described as answering from your own records).
 
@@ -22,19 +22,19 @@ Voice:
 > Every month, a company does the same quiet, difficult thing.
 > It pays its people.
 
-### S03 (11.8 s, 13.7 s)
+### S03 (11.8 s, 13.9 s)
 
 Screen: Four sheets (Hours, Leave, Salaries, Books) arrive with their own headcounts (illustrative), then drift apart under a large not-equal sign.
 
 Voice:
 
 > The hours sit in one tool.
-> The leave in another.
+> Leave requests in another.
 > The salaries in a spreadsheet.
 > The books belong to someone else.
 > And nothing agrees with anything.
 
-### S04 (25.5 s, 9.2 s)
+### S04 (25.6 s, 9.2 s)
 
 Screen: One figure, AED 933,730.94, with no context. 'Why is it this?' A silent beat.
 
@@ -46,7 +46,7 @@ Voice:
 
 ## Act II. One system that does the job properly
 
-### S05 (34.6 s, 9.7 s)
+### S05 (34.8 s, 9.7 s)
 
 Screen: A paper plane rises over the ink. Wordmark, a hairline, the descriptor, 'One platform.'
 
@@ -56,17 +56,17 @@ Voice:
 > HR, payroll and finance for companies in the UAE.
 > One platform.
 
-### S06 (44.4 s, 16.5 s)
+### S06 (44.5 s, 16.5 s)
 
 Screen: Home: the figure rolls up under a close camera that pulls back to the pay-run spine and KPI strip, then pushes to 'Review and sign off'.
 
 Voice:
 
 > This is October.
-> Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty dir-hams, ninety-four fils.
+> Net pay for a hundred and forty-eight people: nine hundred and thirty-three thousand, seven hundred and thirty durr-hams, ninety-four fils.
 > It is waiting for one thing. A decision.
 
-### S07 (60.9 s, 13.5 s)
+### S07 (61.1 s, 13.5 s)
 
 Screen: People workspace: list, record, tabs Time then Documents.
 
@@ -77,7 +77,7 @@ Voice:
 > Their hours. Their leave. Their documents and letters.
 > All kept in one place.
 
-### S08 (74.4 s, 25.5 s)
+### S08 (74.5 s, 25.4 s)
 
 Screen: Pay-run sign-off: the in-the-file figure rolls to 908,430.94; the held row is highlighted and the two Fix rows (14,500.00 and 10,800.00) appear.
 
@@ -89,7 +89,7 @@ Voice:
 > Twenty-five thousand, three hundred held back, for two people with no valid payment account.
 > Held, and shown.
 
-### S09 (99.9 s, 19.7 s)
+### S09 (100.0 s, 19.7 s)
 
 Screen: A six-node chain, Attendance to Ledger, lights as spoken; a sample payroll posting (938,680.94 = 933,730.94 + 4,950.00).
 
@@ -100,7 +100,7 @@ Voice:
 > And when a run is signed off, it posts to the company's own ledger.
 > From attendance to ledger, one system.
 
-### S10 (119.6 s, 14.8 s)
+### S10 (119.7 s, 14.8 s)
 
 Screen: Ink. Eleven module names light in turn; 'One record underneath all of it.'
 
@@ -114,7 +114,7 @@ Voice:
 
 ## Act III. The proof
 
-### S11 (134.4 s, 11.1 s)
+### S11 (134.5 s, 11.1 s)
 
 Screen: Home dims; the Why this number drawer lists the six changes from September's 926,410.18 to 933,730.94 and the file; then the four source statuses.
 
@@ -124,7 +124,7 @@ Voice:
 > Open it, and it shows the rule, the inputs, and how well each rule is sourced.
 > Why this number.
 
-### S12 (145.5 s, 10.7 s)
+### S12 (145.6 s, 10.7 s)
 
 Screen: Payslip sheet; the camera travels to 'Not computed on this payslip' and each line highlights.
 
@@ -133,17 +133,17 @@ Voice:
 > Every payslip also says, plainly, what was not calculated.
 > A system that lists its limits is one you can plan around.
 
-### S13 (156.1 s, 15.4 s)
+### S13 (156.2 s, 15.7 s)
 
 Screen: Two named people (signs off, releases); a chained audit table; one entry edited; the check line reads 'Chain broken at entry 11: its fingerprint no longer matches'.
 
 Voice:
 
-> In a pay run, nobody signs off alone.
+> In a pay run, no one signs off on their own.
 > One person signs. A different person releases.
 > Every step lands in an audit trail that is chained, so if a line is changed, the check says so.
 
-### S14 (171.5 s, 7.8 s)
+### S14 (171.9 s, 7.8 s)
 
 Screen: The Hide amounts switch flips; the screen, an export grid and the payslip PDF all mask their figures.
 
@@ -152,7 +152,7 @@ Voice:
 > One switch hides every amount.
 > On screen. In exports. On the PDF.
 
-### S15 (179.3 s, 12.3 s)
+### S15 (179.7 s, 12.3 s)
 
 Screen: Arabic Home (strings from the product's right-to-left page), the phone Home, then the command surface answering 'overtime in october' from records.
 
@@ -165,7 +165,7 @@ Voice:
 
 ## Close
 
-### S16 (191.6 s, 8.2 s)
+### S16 (192.0 s, 8.2 s)
 
 Screen: Ink. 'Figures you can question, and a trail you can check.'
 
@@ -174,7 +174,7 @@ Voice:
 > MubinFlow.
 > Figures you can question, and a trail you can check.
 
-### S17 (199.8 s, 5.0 s)
+### S17 (200.2 s, 5.0 s)
 
 Screen: Paper. MubinFlow wordmark only. No voice.
 

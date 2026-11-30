@@ -124,8 +124,8 @@ export const S13: React.FC = () => {
           );
         })}
         <div style={{ marginTop: 30, fontSize: 34, display: "flex", alignItems: "center", opacity: prog(c.frame, rowsStart + 62, 16, easeUI) }}>
-          {tOn ? <><Mark kind="warn" tone={tone} size={12} /><span style={{ color: tone.warning }}>Chain broken at entry 11: its fingerprint no longer matches</span></>
-            : <><Mark kind="done" tone={tone} size={12} />Chain checked: all 15 entries fit</>}
+          {tOn ? <><Mark kind="warn" tone={tone} size={12} /><span>Chain broken at entry 11: its fingerprint no longer matches</span></>
+            : <><Mark kind="done" tone={tone} size={12} />Chain checked: all 14 entries fit</>}
         </div>
       </div>
     </Fill>
