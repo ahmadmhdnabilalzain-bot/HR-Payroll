@@ -59,6 +59,10 @@ export const WORDS = {
   "source.other-payment": ["Other payment, not a payroll",
     "دفعة أخرى، ليست كشف رواتب"],
   "source.supplier": ["Supplier bill or payment", "فاتورة مورّد أو دفعة"],
+  "source.sales": ["Sales invoice or receipt", "فاتورة مبيعات أو إيصال"],
+  "source.stock": ["Stock movement", "حركة مخزون"],
+  "source.assets": ["Fixed asset, depreciation or disposal",
+    "أصل ثابت أو إهلاك أو استبعاد"],
   // What posts next.
   "next.title": ["What posts next", "ما سيُرحَّل لاحقًا"],
   "next.sub": ["Each row is a line of the posting matrix and where it " +

@@ -14,6 +14,7 @@ import { rejectedFils, seatOfSession } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
 import { claimsOf } from "./claims";
+import { booksPostings } from "./books";
 import { supplierPostings } from "./supplier";
 import {
   buildLedger,
@@ -76,7 +77,8 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     recon: reconIn(d, s), log: s.ledgerLog,
     rejected: BigInt(rejectedFils(s.runFlow)),
     others: otherPostings(s.otherPay),
-    supplier: supplierPostings(s.payables, modeOf()) };
+    supplier: supplierPostings(s.payables, modeOf()),
+    books: booksPostings(s, modeOf()) };
 }
 
 export interface LedgerApi {

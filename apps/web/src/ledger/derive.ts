@@ -79,6 +79,16 @@ export interface Sources {
   others?: readonly OtherPosting[];
   /** Journals for booked bills and paid proposals (ledger/supplier). */
   supplier?: readonly SupplierPosting[];
+  /** Journals of the books modules: sales, stock, fixed assets
+   * (ledger/books.ts). One journal per event, posted once. */
+  books?: readonly BooksPosting[];
+}
+
+/** A journal a books module asks for: plain lines, balanced. */
+export interface BooksPosting extends OtherPosting {
+  source: "sales" | "stock" | "assets";
+  /** The module's own rule id, kept on the journal for the trace. */
+  ruleId: string;
 }
 
 /** The same shape: plain lines, balanced, with the step's date. */
@@ -106,7 +116,8 @@ export interface JLine {
 export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim" | "expense-paid" | "manual" |
-  "reversal" | "other-payment" | "supplier";
+  "reversal" | "other-payment" | "supplier" | "sales" | "stock" |
+  "assets";
 
 export interface Journal {
   id: string;
@@ -163,7 +174,7 @@ export interface Ledger {
 }
 
 const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
-  other: "OP", supplier: "AP" };
+  other: "OP", supplier: "AP", sales: "SI", stock: "IM", assets: "FA" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -466,6 +477,19 @@ export function buildLedger(src: Sources): Ledger {
       detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
       period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
       postedBy: o.by, ruleId: "supplier-payables", ruleVersion: 1,
+      rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
+        l.account, l.debit, l.credit, null)) }, count), o.id,
+    "unbalanced");
+  }
+
+  // Sales, stock and fixed assets: each event is one journal, once.
+  for (const o of src.books ?? []) {
+    const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+    if (p === null) continue;
+    add(seal({ ...base(o.id, SERIES[o.source], "system", o.source),
+      detail: o.detail, entryDate: o.date, postingDate: p.postingDate,
+      period: periodOf(p.postingDate), originalPeriod: p.originalPeriod,
+      postedBy: o.by, ruleId: o.ruleId, ruleVersion: 1,
       rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
         l.account, l.debit, l.credit, null)) }, count), o.id,
     "unbalanced");
