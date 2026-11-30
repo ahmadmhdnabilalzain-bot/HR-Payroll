@@ -1,5 +1,7 @@
-import type { DemoCompany } from "@payroll/demo-data";
+import type { tenantCompany } from "../tenant/company";
 import { SETTLE_COLUMNS, type LeaverFacts } from "@payroll/engine";
+
+type DemoCompany = ReturnType<typeof tenantCompany>;
 
 /**
  * A sample file for the presenter, from the demo company's own staff:

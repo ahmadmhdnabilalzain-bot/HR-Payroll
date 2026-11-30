@@ -5,7 +5,7 @@ import {
   type LeaverFacts,
   type TraceLine,
 } from "@payroll/engine";
-import type { DemoCompany } from "@payroll/demo-data";
+import type { tenantCompany } from "../tenant/company";
 import { settlementTotal } from "../demo/figures";
 import type { DemoState } from "../demo/state";
 import {
@@ -15,6 +15,8 @@ import {
   runState,
   type BulkExitSlice,
 } from "./model";
+
+type DemoCompany = ReturnType<typeof tenantCompany>;
 
 /**
  * What the screens read from the employee record and from the state,
