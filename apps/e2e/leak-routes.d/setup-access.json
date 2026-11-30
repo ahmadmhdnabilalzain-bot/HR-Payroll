@@ -1,0 +1,41 @@
+{
+ "hr": [
+  "#/setup/access/users",
+  "#/setup/access/roles",
+  "#/setup/access/who",
+  "#/setup/access/rules",
+  "#/setup/access/separation",
+  "#/setup/access/sign-in",
+  "#/setup/access/review",
+  "#/setup/connections/keys",
+  "#/setup/connections/hooks",
+  "#/setup/data/import",
+  "#/setup/data/location"
+ ],
+ "gm": [
+  "#/setup/access/users",
+  "#/setup/access/roles",
+  "#/setup/access/who",
+  "#/setup/access/rules",
+  "#/setup/access/separation",
+  "#/setup/access/sign-in",
+  "#/setup/access/review",
+  "#/setup/connections/keys",
+  "#/setup/connections/hooks",
+  "#/setup/data/import",
+  "#/setup/data/location"
+ ],
+ "it": [
+  "#/setup/access/users",
+  "#/setup/access/roles",
+  "#/setup/access/who",
+  "#/setup/access/rules",
+  "#/setup/access/separation",
+  "#/setup/access/sign-in",
+  "#/setup/access/review",
+  "#/setup/connections/keys",
+  "#/setup/connections/hooks",
+  "#/setup/data/import",
+  "#/setup/data/location"
+ ]
+}

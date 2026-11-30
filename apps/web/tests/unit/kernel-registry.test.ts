@@ -233,6 +233,11 @@ const ADDED = {
     "people.terms", "setup.pterms", "setup.pterms-categories",
     "reports.pterms-category", "me.pterms", "setup.data-import",
     "time.tempstaff",
+    // The talent extras (24dm).
+    "talentsw.setup", "assess.interviews", "assess.sets", "assess.results",
+    "payprop.proposals", "payprop.table", "payprop.report",
+    "succession.map", "succession.pools", "succession.report",
+    "verify.cases", "verify.settings",
     // People care (empathetic mode, delegation board).
     "uxpeople.care"],
   sections: [
@@ -250,7 +255,9 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff", "uxpeople"],
+    "tempstaff", "talent-extras", "talent-assess", "talent-payprop",
+    "talent-succession", "talent-verify",
+    "uxpeople"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
     "tempsheet", "run-step", "other-payment"],
@@ -434,6 +441,17 @@ const ADDED = {
     "tmp-sheet-enter", "tmp-sheet-sign", "tmp-sheet-decline",
     "tmp-sheet-reopen", "tmp-invoice-total", "tmp-invoice-handoff",
     "tmp-invoice-take-back",
+    // The talent extras (24dm).
+    "talent-switch", "talent-switch-undo",
+    "assess-do", "assess-undo", "payprop-book", "payprop-comment",
+    "payprop-decide", "payprop-pool-set", "payprop-pool-undo",
+    "payprop-prepare", "payprop-submit", "payprop-table-set",
+    "payprop-table-undo", "payprop-unbook", "payprop-uncomment",
+    "payprop-undecide", "payprop-unprepare", "payprop-unsubmit",
+    "succ-do", "succ-undo", "verify-close", "verify-consent",
+    "verify-decide", "verify-doc", "verify-open", "verify-result",
+    "verify-retention", "verify-send", "verify-signoff", "verify-start",
+    "verify-type-add", "verify-type-on", "verify-undo",
     // UX residuals: shell modes, people ideas, flow samples, notice edits.
     "ux-pill", "ux-delegate", "ux-undelegate", "ux-empathy-set",
     "ux-care-add", "ux-care-undo", "flow-sample-load",
@@ -490,8 +508,12 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
+    // The talent extras (24dm).
+    "talentOn", "talentLog", "nextTalentEdit", "assessLog", "nextAssess",
+    "nextPp", "nextSucc", "ppPools", "ppProposals", "ppTable", "succEvents",
+    "verifyLog", "verifyNext",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+  slices: 93,
 };
 
 /**

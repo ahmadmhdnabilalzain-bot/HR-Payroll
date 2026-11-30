@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/exitdoc"
+ ],
+ "gm": [
+  "#/exitdoc"
+ ],
+ "manager": [
+  "#/exitdoc"
+ ],
+ "employee": [
+  "#/exitdoc"
+ ],
+ "finance_officer": [
+  "#/exitdoc"
+ ],
+ "accountant": [
+  "#/exitdoc"
+ ],
+ "pro_coordinator": [
+  "#/exitdoc"
+ ],
+ "office_admin": [
+  "#/exitdoc"
+ ],
+ "compliance_officer": [
+  "#/exitdoc"
+ ],
+ "fleet_manager": [
+  "#/exitdoc"
+ ],
+ "recruiter": [
+  "#/exitdoc"
+ ],
+ "branch_manager": [
+  "#/exitdoc"
+ ],
+ "auditor_readonly": [
+  "#/exitdoc"
+ ],
+ "sales_manager": [
+  "#/exitdoc"
+ ],
+ "sales_rep": [
+  "#/exitdoc"
+ ]
+}

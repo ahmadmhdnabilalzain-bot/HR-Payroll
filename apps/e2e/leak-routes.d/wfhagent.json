@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/wfh-agent/people"
+ ],
+ "gm": [
+  "#/wfh-agent/people"
+ ],
+ "manager": [
+  "#/wfh-agent/me"
+ ],
+ "employee": [
+  "#/wfh-agent/me"
+ ],
+ "finance_officer": [
+  "#/wfh-agent/me"
+ ],
+ "accountant": [
+  "#/wfh-agent/me"
+ ],
+ "pro_coordinator": [
+  "#/wfh-agent/me"
+ ],
+ "office_admin": [
+  "#/wfh-agent/me"
+ ],
+ "compliance_officer": [
+  "#/wfh-agent/me"
+ ],
+ "fleet_manager": [
+  "#/wfh-agent/me"
+ ],
+ "recruiter": [
+  "#/wfh-agent/me"
+ ],
+ "branch_manager": [
+  "#/wfh-agent/me"
+ ],
+ "auditor_readonly": [
+  "#/wfh-agent/me"
+ ],
+ "sales_manager": [
+  "#/wfh-agent/me"
+ ],
+ "sales_rep": [
+  "#/wfh-agent/me"
+ ]
+}

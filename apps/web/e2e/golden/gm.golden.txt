@@ -2841,6 +2841,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -3202,6 +3203,7 @@ All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Bank letter
 Candidate data retention
 Checklist templates
@@ -3256,6 +3258,7 @@ Skip to the page
 Software or licence
 Status
 Suspension pay policy
+Talent extras
 Template
 The letters and requests staff can ask for, with the text and who signs. Staff fill nothing in: their record does.
 Visa or embassy letter
@@ -4252,6 +4255,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -6481,6 +6485,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -8908,6 +8913,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -9112,7 +9118,9 @@ Agency placements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
 Ayesha Siddiqui
+Background checks
 Book the follow-up
 Candidates
 Cost of hire
@@ -9133,6 +9141,7 @@ Hold the fee
 Home
 Inbox
 Inside the guarantee
+Interview slots
 Interviews
 Job postings
 KN
@@ -9151,6 +9160,7 @@ Pipeline board
 Placements
 Pool and alumni
 Probation check
+Question sets
 Rana Haddad
 Read from: the fees ledger (who was hired through an agency and the fee), the staff list (start and leaving dates) and the guarantee days the company entered from each agreement. A proposal only; the agreement's own words decide.
 Recruiting
@@ -9370,6 +9380,7 @@ Nothing here
 Operations
 Pay
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 People
 People on probation are in the split
@@ -14528,6 +14539,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -15689,6 +15701,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -15784,6 +15797,8 @@ Agency placements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidate data retention
 Candidates
 Clear it
@@ -15802,6 +15817,7 @@ Hiring requests
 Home
 Hourly cost, AED
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -15818,6 +15834,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -15895,6 +15912,8 @@ Agency placements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidate data retention
 Candidates
 Cost of hire
@@ -15909,6 +15928,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -15926,6 +15946,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Reason
 Recruiting
 Recruiting offers
@@ -16118,6 +16139,7 @@ Workforce ESG report
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Candidate data retention
 Checklist templates
 Clear the period
@@ -16160,6 +16182,7 @@ Setup
 Signed in as
 Skip to the page
 Suspension pay policy
+Talent extras
 The company's retention period
 This is the company's own choice. The law gives no number. The storage-limitation principle of the personal data law (Federal Decree-Law 45 of 2021) is the reason to choose one, as we read it.
 [aria-label] 14 waiting
@@ -16219,6 +16242,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Archive clerk
 Ask, search or run a command
+Background check settings
 Branch manager
 Candidate data retention
 Checklist templates
@@ -16275,6 +16299,7 @@ Signed in as
 Skip to the page
 Suspension pay policy
 Systems engineer
+Talent extras
 Teller
 The chain
 The request always records it for HR. Whether a post may name it is for this client to decide with its adviser.
@@ -16506,6 +16531,7 @@ Pay groups
 Pay intelligence settings
 Pay manually
 Pay next month
+Pay proposal table
 Pay settings
 Payroll policy defaults
 Pension and DEWS
@@ -20471,6 +20497,7 @@ Omar Farouk
 Operations
 Pay
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Payable now
 People
@@ -20615,6 +20642,7 @@ Operations
 Parking and fuel allowance in kind: 0 step of AED 200 a month
 Pay
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 People
 Person
@@ -20748,6 +20776,7 @@ No per-diem rate is entered for Singapore. Enter a rate with its source.
 Operations
 Pay
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 People
 Per-diem from the company's own rate table for signed-off trips, the days marked as business travel and an expense draft.
@@ -21037,6 +21066,8 @@ Shamma Al Zaabi
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 The same level as now: no new skills are asked, only more time and results in the role.
 Training and learning
 Vikram Rao
@@ -21146,6 +21177,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -24372,6 +24404,8 @@ Shamma Al Zaabi 6 3 0 0 2
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 To confirm
 Training and learning
 Vikram Rao 5 3 0 0 1
@@ -24522,6 +24556,8 @@ Signed in as
 Skills
 Skip to the page
 Spreadsheet skills
+Succession
+Talent pools
 Technology and security
 Time
 To confirm
@@ -24637,6 +24673,8 @@ Setup
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 The yearly compliance courses, in the order to take them.
 To confirm
 Training and learning
@@ -24785,6 +24823,8 @@ Shamma Al Zaabi
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 To confirm
 Training and learning
 Within 30 days
@@ -26110,6 +26150,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -27151,6 +27192,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -28459,6 +28501,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -28598,6 +28641,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -28696,6 +28740,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -29114,6 +29159,7 @@ MubinFlow demo: fictional data
 No record
 None entered
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Person
 Prior-employment pay
@@ -29569,6 +29615,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -29657,6 +29704,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -29738,6 +29786,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -33879,6 +33928,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -33948,7 +33998,9 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon Operations Full-time (no hours set) Open
 Ask, search or run a command
+Assessment results
 Ayesha Siddiqui Retail and branches Full-time (no hours set) Open
+Background checks
 Candidates
 Clear it
 Cost of hire
@@ -33966,6 +34018,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interviews
 James Whitfield Corporate banking Full-time (no hours set) Open
 Job postings
@@ -33999,6 +34052,7 @@ Pipeline board
 Pool and alumni
 Priya Nair Credit and risk Full-time (no hours set) Open
 Probation check
+Question sets
 Rafiq Hossain Operations Full-time (no hours set) Open
 Rashid Al Falasi Corporate banking Full-time (no hours set) Open
 Record each person's contract hours a week and see their annual leave and gratuity share as a preview. Preview only: the company's leave policy decides.
@@ -34107,8 +34161,10 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Arjun Menon
 Arjun Menon 19 July 2022 18 January 2023 6 No flag Explain 1 counted within the service period Open
 Ask, search or run a command
+Assessment results
 Ayesha Siddiqui
 Ayesha Siddiqui 8 October 2025 7 April 2026 6 No flag Explain 1 counted within the service period Open
+Background checks
 Candidates
 Choose a person
 Cost of hire
@@ -34128,6 +34184,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interviews
 James Whitfield
 Job postings
@@ -34168,6 +34225,7 @@ Priya Nair
 Priya Nair 27 January 2023 26 July 2023 6 No flag Explain 1 counted within the service period Open
 Probation check
 Probations recorded here
+Question sets
 Rafiq Hossain
 Rafiq Hossain 5 December 2025 4 June 2026 6 No flag Explain 1 counted within the service period Open
 Rashid Al Falasi
@@ -34481,6 +34539,7 @@ None saved yet. Try a change, then choose Save as draft plan.
 Open
 Overtime uplift: day 30%, night 60%
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Pick a change to start. October is worked out again in the sandbox; the real run never moves.
 Raise housing allowance 5% for grade G4
@@ -34551,7 +34610,9 @@ Amount
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Ask, search or run a command
+Assessment results
 Ayesha Siddiqui
+Background checks
 Bonuses for staff who referred a hire and fees for agencies, and when each is payable. Draft for the November 2026 run. Nothing is added to the pay run.
 Candidates
 Closed
@@ -34574,6 +34635,7 @@ Home
 How this is worked out: Outstanding
 If hired on time, payable from 1 March 2027
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -34600,6 +34662,7 @@ Person
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Rafiq Hossain
 Rashid Al Falasi
 Recruiting
@@ -34985,6 +35048,7 @@ Nimal Perera
 Owed
 Pay before joining
 Pay corrections
+Pay proposals
 Pay-structure sandbox
 Pays in November
 Person
@@ -35070,6 +35134,7 @@ New basic
 None
 Omar Farouk
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Person
 Revise a salary
@@ -35153,6 +35218,7 @@ Leave advances
 Loan requests
 MubinFlow demo: fictional data
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Person
 RF
@@ -35242,6 +35308,7 @@ MubinFlow demo: fictional data
 Offence
 Parking, company car
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Recover
 Revisions
@@ -35326,6 +35393,7 @@ Month
 MubinFlow demo: fictional data
 October 2026
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Person
 Revisions
@@ -35569,6 +35637,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payday
 Payroll policy defaults
@@ -35650,6 +35719,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 Phone allowance
@@ -36135,6 +36205,7 @@ Noora Al Shamsi
 Omar Farouk
 Operations
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Person
 Priya Nair
@@ -36233,6 +36304,7 @@ Overtime
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -36832,6 +36904,7 @@ Vikram Rao AED 54,816.41 AED 54,722.01 +AED 94.40 Differs The old system pays ni
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Candidate data retention
 Changes
 Checklist templates
@@ -36886,6 +36959,7 @@ Signed in as
 Skip to the page
 Staff badge number
 Suspension pay policy
+Talent extras
 Text. Optional. Head office only.
 Text. Optional. Matches the door badge.
 Text. Optional. Shown masked on screen.
@@ -37837,6 +37911,8 @@ Sign off and share results
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 The bar is now; the line is the target.
 Training and learning
 Waiting for HR to lock the ratings.
@@ -39641,6 +39717,8 @@ All departments
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Budgeted
 Candidates
 Change waiting
@@ -39672,6 +39750,7 @@ How this is worked out: Offered
 In hiring
 Inbox
 Information technology
+Interview slots
 Interviews
 Job postings
 KN
@@ -39692,6 +39771,7 @@ Pool and alumni
 Position
 Positions the General manager has budgeted, by department, and what is spent against each.
 Probation check
+Question sets
 Rashid Al Falasi
 Recruiting
 Recruiting offers
@@ -39785,6 +39865,8 @@ All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidates
 Closed
 Compliance
@@ -39805,6 +39887,7 @@ Home
 In review
 Inbox
 Information technology
+Interview slots
 Interviews
 Job postings
 KN
@@ -39821,6 +39904,7 @@ Pipeline board
 Plan
 Pool and alumni
 Probation check
+Question sets
 Raised by
 Recruiting
 Recruiting offers
@@ -39901,6 +39985,8 @@ All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidates
 Corporate banking
 Cost of hire
@@ -39919,6 +40005,7 @@ Hiring requests
 Home
 Inbox
 Information technology
+Interview slots
 Interviews
 Job postings
 KN
@@ -39937,6 +40024,7 @@ Pipeline board
 Place
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -40019,6 +40107,8 @@ Anika Rao
 Applied
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidate
 Candidates
 Collect the panel's feedback
@@ -40040,6 +40130,7 @@ Ibrahim Yusuf
 Inbox
 Interview
 Interview on 29 Oct 2026
+Interview slots
 Interviews
 Job postings
 Joins on 16 Nov 2026
@@ -40064,6 +40155,7 @@ Peter Lindqvist
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -40159,6 +40251,8 @@ Anika Rao
 Answered
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidate
 Candidates
 Cost of hire
@@ -40176,6 +40270,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -40201,6 +40296,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -40283,6 +40379,8 @@ Agency placements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Basic pay band
 Candidates
 Corporate banking
@@ -40301,6 +40399,7 @@ Hiring requests
 Home
 In this list
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -40316,6 +40415,7 @@ Pipeline board
 Place
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -43239,7 +43339,9 @@ Signed in as
 Skills
 Skills tracked
 Skip to the page
+Succession
 Systems engineer
+Talent pools
 Teller
 Training and learning
 Vikram Rao
@@ -43357,6 +43459,8 @@ Signed in as
 Skills
 Skip to the page
 Status
+Succession
+Talent pools
 Training and learning
 Workforce planning
 [aria-label] 1 Optional: show these
@@ -43458,7 +43562,9 @@ Skills
 Skip to the page
 Staff pulse surveys: results for the closed one and the date of the next.
 Status
+Succession
 Survey
+Talent pools
 Training and learning
 Workforce planning
 [aria-label] 14 waiting
@@ -44112,6 +44218,8 @@ Signed in as
 Skills
 Skip to the page
 Stages
+Succession
+Talent pools
 Training and learning
 Turn the rule off
 Who is late
@@ -44281,7 +44389,9 @@ Skip to the page
 Staff engagement score
 Staff trained on AML rules
 Status
+Succession
 Supplier invoices paid on time
+Talent pools
 Training and learning
 Watch-list accounts reviewed each month
 Workforce planning
@@ -44417,6 +44527,8 @@ Setup
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 The rating is the average of the finalised mid-year review. Goal status compares progress with the pace of the year.
 Training and learning
 Workforce planning
@@ -45240,6 +45352,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Archive clerk · Operations
 Ask, search or run a command
+Background check settings
 Basic pay band:
 Branch manager · Retail and branches
 Candidate data retention
@@ -45341,6 +45454,7 @@ Starts at 8A, Senior manager
 Starts at 9A, Head of division
 Suspension pay policy
 Systems engineer · Information technology
+Talent extras
 Teller · Retail and branches
 The grade ladder, the pay band of each grade and sub-grade, and where each position starts.
 Your grade
@@ -46127,6 +46241,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payment account policy
 Payment accounts must be
@@ -46198,6 +46313,7 @@ A category is never removed: people may be placed in it.
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Candidate data retention
 Categories
 Category report
@@ -46240,6 +46356,7 @@ Setup
 Signed in as
 Skip to the page
 Suspension pay policy
+Talent extras
 The company's list. Each flag is the client's own policy; the starting values are only a place to begin.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -46512,6 +46629,8 @@ Agency placements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Boards
 Candidates
 Corporate banking
@@ -46530,6 +46649,7 @@ Hiring requests
 Home
 How a posting is built: the board takes the requisition's job post (title, summary, duties, what you need, closing date). The Demo board refuses a post with no title, a summary under 20 characters, no duties, no closing date or a closing date that has passed.
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -46548,6 +46668,7 @@ Positions HR marked as published also show on the career page, which anyone can 
 Post an open requisition to a job board, close it and post it again. Boards here are simulated: nothing is sent outside the demo.
 Postings by requisition and board
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -46615,6 +46736,8 @@ Alumni
 Alumni matches
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidates
 Cost of hire
 Credit analyst, Credit and risk
@@ -46628,6 +46751,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -46648,6 +46772,7 @@ Pipeline board
 Pool and alumni
 Pool and alumni match
 Probation check
+Question sets
 Rania Khoury Relationship officer 45 of 100 Skills: client relationships, sales. Same department
 Recruiting
 Recruiting offers
@@ -46806,6 +46931,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Assigned PRO
+Background check settings
 Candidate data retention
 Checklist templates
 Contact
@@ -46850,6 +46976,7 @@ Setup
 Signed in as
 Skip to the page
 Suspension pay policy
+Talent extras
 The outside firm that handles visas, cards, licences and cover with the authorities. HR shares a paper with it from Documents expiring.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -47932,6 +48059,8 @@ Agency placements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidates
 Candidates in the pipeline
 Cost of hire
@@ -47946,6 +48075,7 @@ Hiring requests
 Hiring: 0 waiting for you
 Home
 Inbox
+Interview slots
 Interview slots and links
 Interviews
 Interviews booked
@@ -47966,6 +48096,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Rank candidates
 Read a CV
 Recruiting
@@ -48049,6 +48180,8 @@ Anika Rao
 Applied
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidates
 Candidates by stage. Each stage has an owner and a target in days. A person moves everyone; nothing moves or rejects anyone by itself.
 Closed, 6
@@ -48071,6 +48204,7 @@ Home
 Ibrahim Yusuf
 Inbox
 Interview
+Interview slots
 Interviews
 Job postings
 KN
@@ -48097,6 +48231,7 @@ Pipeline board
 Pool and alumni
 Priya Nair
 Probation check
+Question sets
 Recruiter (HR), target 3 days
 Recruiter (HR), target 7 days
 Recruiting
@@ -48184,6 +48319,8 @@ All
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Booked
 Booked interviews, and the scorecards still due.
 Candidate
@@ -48201,6 +48338,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interview with the hiring manager
 Interviews
 Job postings
@@ -48218,6 +48356,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Rashid Al Falasi, Grace Wanjiru, Arjun Menon
 Recruiting
 Recruiting offers
@@ -48301,6 +48440,8 @@ Anika Rao
 Answered
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
+Background checks
 Candidate
 Candidates
 Cost of hire
@@ -48316,6 +48457,7 @@ Hiring budget
 Hiring requests
 Home
 Inbox
+Interview slots
 Interviews
 Job postings
 KN
@@ -48335,6 +48477,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -48416,7 +48559,9 @@ Applied 17
 Applied 2 3 1
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Assessment results
 Average time to hire (2 hires)
+Background checks
 Candidate data retention
 Candidates
 Candidates in the pipeline
@@ -48439,6 +48584,7 @@ In the pipeline
 Inbox
 Interview 2 9 0
 Interview 9 75%
+Interview slots
 Interviews
 Job portal 9 4 2 1
 Job postings
@@ -48459,6 +48605,7 @@ People
 Pipeline board
 Pool and alumni
 Probation check
+Question sets
 Recruiting
 Recruiting offers
 Recruiting reports
@@ -48754,6 +48901,7 @@ Pages of insights with their settings, saved by name, shared on request, each wi
 Pay
 Pay elements report
 Pay equity
+Pay proposal report
 Pay reports
 Payroll forecast
 Payroll journal
@@ -48809,6 +48957,7 @@ Stock receipts
 Stock reservations
 Stock transfers
 Stock valuation
+Succession report
 Supplier extras
 The accounts the books use, payroll accounts marked.
 The checked invoices as a generic JSON or XML file with a checksum.
@@ -50308,6 +50457,7 @@ Operations
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -51118,6 +51268,8 @@ Skills
 Skip to the page
 Spreadsheet view
 Status
+Succession
+Talent pools
 The guideline gives no increase at this rating
 Training and learning
 Up to 1 step
@@ -51255,6 +51407,8 @@ Setup
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 The 2027 payroll budget is an estimate: twelve months of gross pay for each seat, from the payroll. A filled seat is its holder's pay for a full month. A seat being backfilled is the leaver's pay package. A new seat is the accepted offer for it. A seat with no accepted offer is not priced, and a seat on hold is left out until it is confirmed. Pay increases and employer costs are not included.
 Training and learning
 Whole company 33 30 3 1 30 31 2
@@ -51825,6 +51979,7 @@ Pages of insights with their settings, saved by name, shared on request, each wi
 Pay
 Pay elements report
 Pay equity
+Pay proposal report
 Pay reports
 Payroll forecast
 Payroll journal
@@ -51879,6 +52034,7 @@ Stock receipts
 Stock reservations
 Stock transfers
 Stock valuation
+Succession report
 Supplier extras
 The accounts the books use, payroll accounts marked.
 The checked invoices as a generic JSON or XML file with a checksum.
@@ -52245,6 +52401,7 @@ Overtime cost
 Paid
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -52386,6 +52543,7 @@ Overtime Jose Reyes, Vikram Rao
 Overtime cost
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -52543,6 +52701,7 @@ Overtime cost by month
 Overtime paid this year
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -52930,6 +53089,7 @@ Setup
 Signed in as
 Skip to the page
 Stops pay
+Succession report
 To check
 Turnover this year 3.3%
 United Arab Emirates
@@ -53167,6 +53327,7 @@ Setup
 Signed in as
 Skip to the page
 Stops pay
+Succession report
 To check
 Waiting for your decision 2
 Workforce ESG report
@@ -53911,6 +54072,8 @@ Setup
 Signed in as
 Skills
 Skip to the page
+Succession
+Talent pools
 Training and learning
 Workforce planning
 [aria-label] 14 waiting
@@ -54072,6 +54235,8 @@ Steady results; the backbone of the team.
 Strong results and room to take a bigger role.
 Strong results in a specialist role.
 Strong results in the current role.
+Succession
+Talent pools
 The grid
 Training and learning
 Trusted expert, 0
@@ -54444,6 +54609,7 @@ Not prepared HR has not prepared them yet.
 OF
 Omar Farouk
 Pay before joining
+Pay proposals
 Pay-structure sandbox
 Payments officer
 Person
@@ -55647,6 +55813,7 @@ Operations
 Pay
 Pay before joining
 Pay part of a person's net now and hold the rest until you release it. The payment file pays only the part now. A salary hold still keeps a whole salary back.
+Pay proposals
 Pay-structure sandbox
 People
 Reports
@@ -57906,6 +58073,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -58671,6 +58839,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -58802,6 +58971,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 Pension, court debt, overpayment, violation, damage, scheme, loan
@@ -58933,6 +59103,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay run date
 Pay settings
 Payday, 30 Oct
@@ -59051,6 +59222,7 @@ Pay exclusions
 Pay for someone with no bank account stays out of the file until an IBAN is entered.
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -59268,6 +59440,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Archive clerk
 Ask, search or run a command
+Background check settings
 Branch manager
 Candidate data retention
 Checklist templates
@@ -59342,6 +59515,7 @@ Signed in as
 Skip to the page
 Suspension pay policy
 Systems engineer
+Talent extras
 Teller
 The job titles in use and the pay grades behind them. A grade sets the range a person's basic pay sits in.
 [aria-label] 14 waiting
@@ -59398,6 +59572,7 @@ All staff. 2 copies on file; 1 ending soon
 All staff. No copies on file
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Candidate data retention
 Changes
 Checklist templates
@@ -59448,6 +59623,7 @@ Setup
 Signed in as
 Skip to the page
 Suspension pay policy
+Talent extras
 The papers kept for each person, and how early a reminder is raised before one ends.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -59505,6 +59681,7 @@ The papers kept for each person, and how early a reminder is raised before one e
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Candidate data retention
 Checklist templates
 Custom fields
@@ -59542,6 +59719,7 @@ Signed by
 Signed in as
 Skip to the page
 Suspension pay policy
+Talent extras
 The wording behind each letter HR issues. Open one to see it filled in for a person.
 Used
 [aria-label] 14 waiting
@@ -59601,6 +59779,7 @@ Used
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Before the first day checklist
 Candidate data retention
 Checklist
@@ -59638,6 +59817,7 @@ Signed in as
 Skip to the page
 Steps
 Suspension pay policy
+Talent extras
 The steps made for each new joiner and each leaver, who owns them and when they fall due.
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -59697,6 +59877,7 @@ Appraisal forms finished on time
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Archive requests answered in a day
 Ask, search or run a command
+Background check settings
 Budget variances explained
 Candidate data retention
 Checklist templates
@@ -59785,6 +59966,7 @@ Staff engagement score
 Staff trained on AML rules
 Supplier invoices paid on time
 Suspension pay policy
+Talent extras
 The goals departments pick from, and the review periods they are scored in.
 Watch-list accounts reviewed each month
 [aria-label] 14 waiting
@@ -59995,6 +60177,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 Pension
@@ -60903,6 +61086,7 @@ Paid in October, and planned in the 8-week roster (the engine prices it from the
 Patterns and rules
 Pay
 Pay elements report
+Pay proposal report
 Payroll summary
 Payroll trend
 Pension contributions
@@ -62827,6 +63011,7 @@ Waiting for the General manager
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Background check settings
 Candidate data retention
 Checklist templates
 Custom fields
@@ -62864,6 +63049,7 @@ Setup
 Signed in as
 Skip to the page
 Suspension pay policy
+Talent extras
 The figure is shown and exported only. It is not applied to the pay run.
 Unpaid
 Version 0

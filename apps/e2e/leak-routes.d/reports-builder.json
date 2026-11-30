@@ -1,0 +1,12 @@
+{
+ "hr": [
+  "#/reports/builder",
+  "#/reports/feed",
+  "#/reports/statutory"
+ ],
+ "gm": [
+  "#/reports/builder",
+  "#/reports/feed",
+  "#/reports/statutory"
+ ]
+}

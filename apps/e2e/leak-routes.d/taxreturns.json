@@ -1,0 +1,14 @@
+{
+ "hr": [
+  "#/taxreturns/vat",
+  "#/taxreturns/ct"
+ ],
+ "gm": [
+  "#/taxreturns/vat",
+  "#/taxreturns/ct"
+ ],
+ "finance_officer": [
+  "#/taxreturns/vat",
+  "#/taxreturns/ct"
+ ]
+}
