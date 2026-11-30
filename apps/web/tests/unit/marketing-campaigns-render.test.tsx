@@ -218,10 +218,8 @@ describe("Campaign page", () => {
     });
 
   it("a draft goes for sign-off when it is ready", async () => {
-    show("exec", "en", ["camp-s5"]);
+    show("manager", "en", ["camp-s5"]);
     await screen.findByRole("heading", { level: 1 });
-    const mine = last!.w.campaigns.find((c) => c.id === "camp-s5");
-    if (mine!.owner !== last!.me) return;
     fireEvent.click(screen.getByRole("button",
       { name: "Send for sign-off" }));
     await screen.findByText("Sent for sign-off.");

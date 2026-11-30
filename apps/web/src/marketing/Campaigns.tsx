@@ -77,8 +77,10 @@ function CampaignList(p: { mkt: Mkt }) {
                     <span className={c.rowName}>{m.name(x)}</span>
                     <span className={c.rowMeta}>{channelLine(m, x)}
                     </span>
-                    <span className={c.rowMeta}>{say("cmp.row.audience",
-                      { name: audienceName(m, x) })}</span>
+                    <span className={c.rowMeta}>{x.channel === "social" ||
+                      x.segmentId === "" ? audienceName(m, x)
+                      : say("cmp.row.audience",
+                        { name: audienceName(m, x) })}</span>
                     <span className={c.rowMeta}>{day}. {say(
                       "cmp.row.owner", { name: m.who(x.owner) })}</span>
                   </span>

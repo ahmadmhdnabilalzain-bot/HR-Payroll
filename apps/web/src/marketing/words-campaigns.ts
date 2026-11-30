@@ -17,7 +17,7 @@ export const EN_CAMP = {
   "cmp.f.all": "All",
   "cmp.none": "No campaign matches these filters.",
   "cmp.noneAny": "There are no campaigns yet.",
-  "cmp.aud.social": "No audience: a social post",
+  "cmp.aud.social": "A social post has no audience",
   "cmp.aud.unset": "No audience chosen yet",
   "cmp.row.audience": "Audience: {name}",
   "cmp.row.scheduled": "Scheduled for {day}",
@@ -29,7 +29,7 @@ export const EN_CAMP = {
     "({n} due on {day}), in the demo. Nothing was sent: no e-mail, " +
     "message or post leaves this browser.",
   "cmp.run.none": "No scheduled campaign is due on {day}, so there is " +
-    "nothing to run.",
+    "nothing to run. Nothing was sent.",
   "cmp.run.done": "Ran {n} scheduled campaigns in the demo. Nothing " +
     "was sent.",
   "cmp.run.manager": "Only a manager runs the scheduled sends.",
@@ -276,7 +276,7 @@ export const AR_CAMP: Record<keyof typeof EN_CAMP, string> = {
   "cmp.f.all": "الكل",
   "cmp.none": "لا توجد حملة تطابق هذه التصفية.",
   "cmp.noneAny": "لا توجد حملات بعد.",
-  "cmp.aud.social": "بلا جمهور: منشور اجتماعي",
+  "cmp.aud.social": "المنشور الاجتماعي بلا جمهور",
   "cmp.aud.unset": "لم يُختر جمهور بعد",
   "cmp.row.audience": "الجمهور: {name}",
   "cmp.row.scheduled": "مجدولة ليوم {day}",
@@ -288,7 +288,7 @@ export const AR_CAMP: Record<keyof typeof EN_CAMP, string> = {
     "{day}) في العرض التجريبي. لم يُرسل شيء: لا يغادر أي بريد أو " +
     "رسالة أو منشور هذا المتصفح.",
   "cmp.run.none": "لا توجد حملة مجدولة مستحقة في {day}، فلا شيء " +
-    "للتشغيل.",
+    "للتشغيل. لم يُرسل شيء.",
   "cmp.run.done": "شُغّلت {n} حملة مجدولة في العرض التجريبي. لم يُرسل " +
     "شيء.",
   "cmp.run.manager": "المدير وحده يشغّل الإرسال المجدول.",
