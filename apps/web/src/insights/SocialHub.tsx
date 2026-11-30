@@ -15,6 +15,7 @@ import type { Platform } from "./model";
 import { Cell, Kpi, ReportButtons, SourceLine } from "./parts";
 import { platformReading, readingEntries } from "./readings";
 import { useInsights, type InsightsApi } from "./useInsights";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
 import s from "./insights.module.css";
@@ -146,7 +147,8 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
       <div className={s["kpis"]}>
         <Kpi label={say("sh.bestPost")} why={why("best-post")}
           value={figs.bestPost === null ? say("sh.none")
-            : say("sh.bestPostLine", { post: figs.bestPost.post,
+            : say("sh.bestPostLine", {
+              post: postNameOf(figs.bestPost.post, say),
               date: figs.bestPost.date,
               n: num(figs.bestPost.engagements) })} />
         <Kpi label={say("sh.bestHour")} why={why("best-hour")}

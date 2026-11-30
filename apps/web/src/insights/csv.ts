@@ -276,13 +276,14 @@ const LINE_CUT = 120;
 
 /**
  * The rejection report: one CSV line per problem (row, column, code,
- * the reason in English, and the original line cut to 120 characters).
+ * the reason in the reader's language, and the original line cut to
+ * 120 characters).
  * Every cell goes through the shared writer, so a cell that starts with
  * = + - @ or a tab gets an apostrophe in front and a spreadsheet cannot
  * run it. CRLF lines, a byte order mark so Excel reads UTF-8. Pure.
  */
 export function rejectionCsv(problems: readonly Problem[],
-  sourceText: string): string {
+  sourceText: string, lang: "en" | "ar" = "en"): string {
   const lines: string[] = [];
   if (sourceText.length <= MAX_CHARS) {
     const recs = parseCsv(sourceText).filter((r) =>
@@ -291,7 +292,7 @@ export function rejectionCsv(problems: readonly Problem[],
   }
   const reason = (p: Problem): string => {
     const k = wordOf("e.", p.code);
-    return k === null ? p.code : say("en", k, { column: p.column ?? "" });
+    return k === null ? p.code : say(lang, k, { column: p.column ?? "" });
   };
   const out: string[][] = [["row", "column", "code", "reason", "line"]];
   for (const p of problems) {

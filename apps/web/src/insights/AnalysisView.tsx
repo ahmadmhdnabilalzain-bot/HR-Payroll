@@ -17,6 +17,7 @@ import { Cell, Kpi, NoData, ReportButtons, SourceLine } from "./parts";
 import { encodeParams, type Params } from "./params";
 import { SaveViewBar } from "./SaveViewBar";
 import { useInsights, type InsightsApi } from "./useInsights";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import a from "./analysis.module.css";
 import s from "./insights.module.css";
@@ -316,7 +317,7 @@ function Content(p: Panel) {
             say("f.engagements"), say("f.rate")]}>
             {c.posts.map((x, i) => (
               <tr key={`${x.date}-${x.platform}-${x.post}-${i}`}>
-                <td>{x.post}</td><td>{word(x.platform)}</td>
+                <td>{postNameOf(x.post, say)}</td><td>{word(x.platform)}</td>
                 <td>{x.date}</td>
                 {N(why(`preach:${i}`), num(x.reach))}
                 {N(why(`peng:${i}`), num(x.engagements))}

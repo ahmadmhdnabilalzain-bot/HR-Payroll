@@ -3,6 +3,7 @@ import { count, text, type ExplainStep, type Explanation }
 import { PRODUCT_NAME } from "../brand";
 import type { Lang } from "../i18n/types";
 import type { Role } from "../demo/state";
+import { SEED_BY, SEED_ON } from "./seed-const";
 import { say, type WordKey } from "./words";
 
 /**
@@ -36,7 +37,12 @@ export type SeatsEvent = SeatsDraft & { seq: number; by: string;
   on: string };
 
 export interface SeatsSlice { insSeats: SeatsEvent[]; insSeatsNext: number }
-export const SEATS_INITIAL: SeatsSlice = { insSeats: [], insSeatsNext: 1 };
+/** Two set-up steps by the demo setup (each seat reset to its defaults),
+ * so the change log opens with a line and nobody gains access. */
+export const SEATS_INITIAL: SeatsSlice = {
+  insSeats: SEATS.map((seat, i): SeatsEvent => ({ kind: "reset", seat,
+    seq: i + 1, by: SEED_BY, on: SEED_ON })),
+  insSeatsNext: SEATS.length + 1 };
 
 /** The part of the demo state these rules read. */
 export interface SeatState { role: Role; readOnly: boolean;

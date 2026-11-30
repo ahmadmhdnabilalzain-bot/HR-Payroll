@@ -8,6 +8,7 @@ import { socialDoc, websiteDoc } from "./docs";
 import { analysisDoc } from "./docs-deep";
 import type { SocRow, WebRow } from "./model";
 import { decodeParams, encodeParams, type Params } from "./params";
+import { seedNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -266,7 +267,7 @@ export function listDoc(views: readonly SavedView[],
       : { table: { columns: [t("v.col.name"), t("v.col.page"),
         t("v.col.settings"), t("v.doc.owner"), t("v.doc.saved"),
         t("v.doc.shared")],
-      rows: views.map((v) => [v.name, pageTitle(lang, v.page),
+      rows: views.map((v) => [seedNameIn(v.name, lang), pageTitle(lang, v.page),
         settingsText(lang, v.params), c.who(v.by),
         formatDate(v.on, lang),
         t(v.shared ? "v.doc.yes" : "v.doc.no")]) } }] };

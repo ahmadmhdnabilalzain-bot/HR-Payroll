@@ -16,7 +16,7 @@ import type { Role } from "../../src/demo/state";
 
 type St = typeof SEATS_INITIAL & { role: Role; readOnly: boolean };
 const st = (role: Role = "gm", readOnly = false): St =>
-  ({ ...SEATS_INITIAL, role, readOnly });
+  ({ ...SEATS_INITIAL, insSeats: [], insSeatsNext: 1, role, readOnly });
 const act = (s: St, e: SeatsDraft): St => reduceSeats(s,
   { type: "insights-seats", event: { ...e, by: "e1", on: "2026-11-30" } });
 const run = (...e: SeatsDraft[]): St => e.reduce(act, st());

@@ -6,6 +6,7 @@ import { formatNumber } from "../i18n/format";
 import type { Lang } from "../i18n/types";
 import { calcSocial, calcWebsite, rate, weekStart } from "./calc";
 import type { SocRow, WebRow } from "./model";
+import { postNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -200,7 +201,8 @@ export function explainSocial(id: string, rows: readonly SocRow[],
   if (kind === "post") {
     const t = c.topPosts[Number(key)];
     if (t === undefined) return undefined;
-    return ratioOf({ id: `ins-soc-post-${key}`, title: t.post, subject,
+    return ratioOf({ id: `ins-soc-post-${key}`, title: postNameIn(t.post, lang),
+      subject,
       summary: say(lang, "x.rule.top"), num: t.engagements, den: t.reach,
       numLabel: say(lang, "f.engagements"), denLabel: say(lang, "f.reach"),
       rows: 1, what: t.post, rule: "x.rule.rate", w });

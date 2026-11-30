@@ -9,6 +9,7 @@ import { acquisitionOf, campaignsOf, compareOf, contentOf, funnelOf,
   inRange, type Preset, type SortKey, CAREERS, JOB } from "./calc-deep";
 import { pct, type Where } from "./explain";
 import type { SocRow, WebRow } from "./model";
+import { postNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -336,7 +337,7 @@ export function explainContent(id: string, web: readonly WebRow[],
   if (kind.startsWith("p") && kind !== "page") {
     const p = c.posts[Number(key)];
     if (p === undefined) return undefined;
-    const b: Base = { id: `ins-con-${id}`, title: p.post,
+    const b: Base = { id: `ins-con-${id}`, title: postNameIn(p.post, lang),
       subject: say(lang, "t.social"), rules: ["a.x.post"], w };
     const one = say(lang, "a.x.onePost", { source: w.source });
     if (kind === "preach" || kind === "peng") {

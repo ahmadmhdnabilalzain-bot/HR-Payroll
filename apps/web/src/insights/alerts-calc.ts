@@ -8,6 +8,7 @@ import { weekStart } from "./calc";
 import { pct } from "./explain";
 import type { SocRow, WebRow } from "./model";
 import type { Metric, Rule } from "./rules";
+import { seedNameIn } from "./seed-names";
 import { say, type WordKey } from "./words";
 
 /**
@@ -243,7 +244,7 @@ export function explainAlert(rule: Rule, f: Fired,
   const ruleFrom = say(lang, "al.x.fromRule");
   const showChange = f.compared !== null && f.compared > 0;
   return { id: `ins-alert-${rule.seq}-${f.weekStart}`,
-    title: say(lang, "al.why"), subject: rule.name,
+    title: say(lang, "al.why"), subject: seedNameIn(rule.name, lang),
     summary: rule.metric === "spend"
       ? say(lang, "al.x.sumM", { watch, week: f.weekStart })
       : say(lang, "al.x.sum", { watch, week: f.weekStart,

@@ -12,6 +12,11 @@ export const WORDS_VIEWS = {
   "v.sharedH": ["Shared with me", "مشاركة معي"],
   "v.none": ["No views are saved yet. Use Save this view on a page.",
     "لا عروض محفوظة بعد. استخدم احفظ هذا العرض في أي صفحة."],
+  "v.noneWhy": ["Every view here was set up for the demo and shared. " +
+    "Yours appear in this list once you save one.",
+    "كل العروض هنا أُعدّت للعرض التجريبي ومُشاركة. تظهر عروضك " +
+    "في هذه القائمة بعد أن تحفظ عرضًا."],
+  "v.noneGo": ["Open the website figures", "افتح أرقام الموقع"],
   "v.noneShared": ["Nobody has shared a view yet.",
     "لم يشارك أحد عرضًا بعد."],
   "v.col.name": ["Name", "الاسم"],

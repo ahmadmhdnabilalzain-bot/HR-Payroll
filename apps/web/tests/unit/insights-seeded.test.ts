@@ -7,7 +7,9 @@ import { CONNECTION_LABEL, loadSocial, loadWebsite }
 import { connectedOf, INS_INITIAL } from "../../src/insights/model";
 import { readingEntries, readingsOf } from "../../src/insights/readings";
 import { siteReadings } from "../../src/insights/readings-site";
-import { RULES_INITIAL } from "../../src/insights/rules";
+import { evaluateAll } from "../../src/insights/alerts-calc";
+import { RULES_INITIAL, rulesOf } from "../../src/insights/rules";
+import { matrixOf, SEATS_INITIAL } from "../../src/insights/seats";
 import { SCHED_INITIAL } from "../../src/insights/sched";
 import { VIEWS_INITIAL } from "../../src/insights/views";
 
@@ -51,7 +53,8 @@ describe("the seeded default: connected data", () => {
 describe("the seeded default: the privacy page", () => {
   const p = privacySummary({ insLog: log,
     insViews: VIEWS_INITIAL.insViews, insRules: RULES_INITIAL.insRules,
-    insSched: SCHED_INITIAL.insSched });
+    insSched: SCHED_INITIAL.insSched,
+    insSeats: SEATS_INITIAL.insSeats });
   it("counts the connected platforms and says Demo connection", () => {
     expect(p.connections.map((c) => [c.data, c.platforms.length]))
       .toEqual([["website", 1], ["social", 4]]);
@@ -63,7 +66,7 @@ describe("the seeded default: the privacy page", () => {
     expect([p.imports, p.clears, p.reports]).toEqual([0, 0, 0]);
   });
   it("counts the seeded logs", () => {
-    expect([p.views, p.rules, p.schedules]).toEqual([6, 2, 2]);
+    expect([p.views, p.rules, p.schedules]).toEqual([6, 3, 2]);
   });
 });
 
@@ -91,13 +94,29 @@ describe("the seeded default: the hub readings", () => {
 describe("nothing in the seed contradicts the demo day", () => {
   it("dates every seeded event before 2026-10-27", () => {
     const on = [...log, ...SCHED_INITIAL.insSched, ...VIEWS_INITIAL.insViews,
-      ...RULES_INITIAL.insRules].map((e) => e.on);
-    expect(on.length).toBe(5 + 2 + 6 + 2);
+      ...RULES_INITIAL.insRules, ...SEATS_INITIAL.insSeats].map((e) => e.on);
+    expect(on.length).toBe(5 + 2 + 6 + 3 + 2);
     expect(on.every((d) => d < DEMO_DAY)).toBe(true);
   });
   it("seeds no import, clear or run that would out-date the data", () => {
     expect(log.every((e) => e.kind === "connect")).toBe(true);
     expect(SCHED_INITIAL.insSched.every((e) => e.kind === "set-cadence"))
       .toBe(true);
+  });
+});
+
+describe("the seeded default: no screen is empty", () => {
+  it("opens the seat change log with set-up lines, no new access", () => {
+    expect(SEATS_INITIAL.insSeats.map((e) => e.seq)).toEqual([1, 2]);
+    expect(SEATS_INITIAL.insSeatsNext).toBe(3);
+    const m = matrixOf(SEATS_INITIAL.insSeats);
+    expect(Object.values(m.manager).some(Boolean)).toBe(false);
+    expect(Object.values(m.hr).every(Boolean)).toBe(true);
+  });
+  it("has one earlier crossing and none in the last week", () => {
+    const rs = rulesOf(RULES_INITIAL.insRules);
+    const ev = evaluateAll(rs, web.rows, soc.rows);
+    expect(ev.fired.map((f) => [f.ruleSeq, f.weekStart]))
+      .toEqual([[3, "2026-09-28"]]);
   });
 });

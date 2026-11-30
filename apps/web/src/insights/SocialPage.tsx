@@ -13,6 +13,7 @@ import type { Params } from "./params";
 import { PeriodSelect, SaveViewBar } from "./SaveViewBar";
 import { useInsights } from "./useInsights";
 import { inPeriod, periodOf } from "./views";
+import { postNameOf } from "./seed-names";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
 import l from "../ledger/ledger.module.css";
@@ -115,7 +116,8 @@ export function SocialPage(p: { params?: Params }) {
                         {say("f.rate")}</th></tr></thead>
                     <tbody>{c.topPosts.map((p, i) => (
                       <tr key={`${p.date}-${p.platform}-${p.post}`}>
-                        <td>{p.post}</td><td>{plat(p.platform)}</td>
+                        <td>{postNameOf(p.post, say)}</td>
+                        <td>{plat(p.platform)}</td>
                         <td>{p.date}</td>
                         <td className={s["num"]}>{num(p.engagements)}</td>
                         <td className={s["num"]}>
