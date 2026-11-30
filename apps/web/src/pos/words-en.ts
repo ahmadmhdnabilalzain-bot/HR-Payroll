@@ -1,8 +1,8 @@
 /**
  * English words of the till screens, first half: the till itself, how
  * the customer pays, the receipt, the offline queue, discounts and the
- * plain reasons a step is refused. British spelling. The word "approved"
- * is never used: sign off, book or decline.
+ * plain reasons a step is refused. British spelling. A manager signs
+ * off or declines; nothing here uses any other word for that.
  */
 export const EN1 = {
   "who.team": "The team",
