@@ -26,7 +26,7 @@ const TYPES = { "ga-setting": true } as const;
  */
 const AREAS: readonly Area[] = [
   { id: "gratacc.report", section: "reports", group: "pay",
-    label: { en: "Gratuity liability", ar: "التزام مكافأة نهاية الخدمة" },
+    label: { en: "Gratuity by date", ar: "المكافأة حسب التاريخ" },
     status: "live", archetype: "RP", roles: ["hr", "gm"], noIt: true,
     route: { section: "gratacc" },
     blurb: "What end-of-service gratuity comes to on a date, or how it " +

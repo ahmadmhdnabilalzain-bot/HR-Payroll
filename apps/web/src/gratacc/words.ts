@@ -8,7 +8,7 @@ import { useLocale } from "../i18n/LocaleProvider";
  */
 // NEEDS NATIVE REVIEW: the Arabic below is authored by Claude.
 export const EN = {
-  "page.title": "Gratuity liability",
+  "page.title": "Gratuity liability by date or range",
   "page.lede": "What each person's end-of-service gratuity comes to on " +
     "a date, or how it moved over a range, from the engine.",
   "page.basis": "Computed entitlement: the labour-law formula run on the " +
@@ -82,7 +82,7 @@ export const EN = {
 };
 
 export const AR: Record<keyof typeof EN, string> = {
-  "page.title": "التزام مكافأة نهاية الخدمة",
+  "page.title": "التزام مكافأة نهاية الخدمة حسب التاريخ أو الفترة",
   "page.lede": "ما تبلغه مكافأة نهاية الخدمة لكل شخص في تاريخ، أو كيف " +
     "تغيّرت خلال فترة، من المحرّك.",
   "page.basis": "استحقاق محسوب: معادلة قانون العمل على آخر أجر أساسي، " +

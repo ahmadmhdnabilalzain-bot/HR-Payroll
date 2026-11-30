@@ -89,10 +89,12 @@ const ADDED = {
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
-    "gratacc.report"],
+    "gratacc.report",
+    // Loans asked for from the portal (24da row 30).
+    "me.loan-ask", "loanask.list"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "gratacc"],
+    "warnings", "exitdoc", "gratacc", "loanask"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -139,7 +141,10 @@ const ADDED = {
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // Gratuity accrual posting setting (24da row 24).
-    "ga-setting"],
+    "ga-setting",
+    // Loans asked for from the portal (24da row 30).
+    "lr-send", "lr-sign", "lr-decline", "lr-undo", "lr-withdraw",
+    "lr-paid", "lr-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -151,8 +156,8 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "gratAcc"],
-  slices: 17,
+    "gratAcc", "loanAsk"],
+  slices: 18,
 };
 
 /**
@@ -298,8 +303,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables",
+        "absence", "gexport", "hrflags", "leaveadv", "ledger", "loanask",
+        "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -308,7 +313,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "warnings"]);
   });
 

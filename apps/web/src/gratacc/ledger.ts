@@ -5,7 +5,8 @@ import { personFor } from "../demo/time-off";
 import { tenantCompany } from "../tenant/company";
 import type { AccrualPosting } from "../ledger/derive";
 import { CURRENT } from "../recon/model";
-import { accrualOf, accrualPeople, gaPostings } from "./model";
+import { accrualOf, accrualPeople, gaPostings, liabilityOf }
+  from "./model";
 
 /**
  * The bridge from the demo to the engine and the ledger. The people are
@@ -30,4 +31,20 @@ export function gratuityPostingsOf(d: DemoData, s: DemoState,
   if (!s.gratAcc.posting) return {};
   return { gratuity: gaPostings(runAccrual(d, s, signed), true,
     d.payCalendar().asOf, personFor(d, "gm")) };
+}
+
+/**
+ * A person's accrued gratuity on a date, by the same engine function
+ * as the report (a range of one day), for the loan limit. Null when
+ * nothing is accrued (under a year, not applicable, refused), with the
+ * engine's outcome so the screen can say why.
+ */
+export function accruedOn(d: DemoData, s: DemoState, id: string,
+  date: string): { accrued: bigint | null; outcome: string } {
+  const people = peopleOf(d).filter((p) => p.ref === id);
+  const l = liabilityOf(people, date, date, s.gratAcc.method);
+  const r = l.rows[0];
+  if (r === undefined) return { accrued: null, outcome: "not-started" };
+  return { accrued: r.closing > 0n ? r.closing : null,
+    outcome: r.outcome };
 }
