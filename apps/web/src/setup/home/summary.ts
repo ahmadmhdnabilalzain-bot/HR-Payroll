@@ -133,6 +133,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.security-review": "In-house security review, not a certificate",
   "setup.help": "Guides, and who to ask",
   "purchase.settings": "Purchase tolerances and sign-off routes",
+  "contracts.setup": "How early contracts remind, and who owns a new one",
   "intel.ops-settings": "Switches for the insight tools, and your own dates",
 };
 
