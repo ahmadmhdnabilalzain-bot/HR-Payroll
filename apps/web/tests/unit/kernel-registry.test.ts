@@ -497,12 +497,10 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "assets", "budgets", "devices", "gexport", "hrflags",
-        "leaveadv", "ledger", "loanask", "meetings", "monitor", "otherpay",
-        "pay", "payables",
-        "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "sales", "stock",
-        "timeoff",
-        "warnings", "workflow", "learning", "schedule"]);
+        "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
+        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "people-more", "people-requests", "resign", "sales", "schedule",
+        "stock", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);

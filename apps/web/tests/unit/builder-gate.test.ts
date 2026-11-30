@@ -1,3 +1,4 @@
+import { GROUP_AREA_IDS } from "../../src/entities/areaIds";
 import { describe, expect, it } from "vitest";
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import { builderHiddenIds, builderOn } from "../../src/reports/builder/gate-on";
@@ -22,8 +23,10 @@ describe("builder gate", () => {
   });
   it("tolerates a state without the slice", () => {
     expect(builderOn({})).toBe(false);
+    // The group's areas are hidden too: without the entities slice
+    // Group view is off.
     expect(seatOf({ role: "hr", seatGrants: [], readOnly: false }).hidden)
-      .toEqual(IDS);
+      .toEqual([...IDS, ...GROUP_AREA_IDS]);
   });
   for (const role of ["hr", "gm"] as const) {
     it(`${role}: unlisted while OFF, listed while ON`, () => {
