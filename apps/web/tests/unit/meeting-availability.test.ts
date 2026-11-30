@@ -110,7 +110,8 @@ describe("busy title privacy", () => {
     const hidden = statusOf(facts({ canSee: () => false }), "emp-017",
       "2026-10-27", "09:15", 30);
     expect(hidden).toEqual({ kind: "busy" });
-    const none = statusOf(facts({ canSee: undefined }), "emp-017",
+    const { canSee: _c, ...bare } = facts();
+    const none = statusOf(bare, "emp-017",
       "2026-10-27", "09:15", 30);
     expect(none).toEqual({ kind: "busy" });
   });
