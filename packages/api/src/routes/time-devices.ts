@@ -7,6 +7,7 @@ import type {
 import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
 import { audit, co, nowIso } from "../time/ctx";
+import { writeDeviceAttendance } from "../time/device-attendance";
 import {
   assertEmployee,
   awaitingPunch,
@@ -49,8 +50,11 @@ async function match(ctx: IdCtx<DevicePunchMatch>) {
        decided_by = $4, decided_at = $5
      WHERE company_id = $1 AND id = $2 RETURNING *`,
     [co(ctx), r.id, ctx.body.employeeId, ctx.user!.id, nowIso(ctx)]);
+  const a = await writeDeviceAttendance(ctx.tx, r, {
+    companyId: co(ctx), employeeId: ctx.body.employeeId,
+    actorId: ctx.user!.id, now: nowIso(ctx), newId: ctx.deps.newId });
   await audit(ctx, "device-punch.matched", "device-punch", r.id,
-    { employeeId: ctx.body.employeeId });
+    { employeeId: ctx.body.employeeId, attendanceId: a.attendanceId });
   return toDevicePunch(u!);
 }
 
