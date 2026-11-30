@@ -170,3 +170,24 @@ See (2) Schedule 1 list (Schedule 1 "Interpretation", para 3 "Defined terms").
 - "DEWS Plan Rules" (trust deed/plan rules) not read; DFSA DEWS rules not read.
 - No 2026 amendment to Art 65/66 found; the DIFC page lists amendments only up to Law No. 1 of 2025 (Consolidated v5 July 2025 is what I read). Whether a newer consolidation exists after July 2025: UNCONFIRMED.
 - Amendment 4/2020 and 4/2021 PDFs not read individually (consolidated text used).
+
+## UAE-015: GCC nationals, home-country rates (retrieved 2026-11-30)
+Source: https://www.gpssa.gov.ae/pages/en/services/gcc-overview (page
+"Last Updated 08/04/2025"). Rates as the page's tables show them, current
+rows only. Employer's share may not exceed the share for UAE nationals;
+the employee bears any variance (page text).
+- Bahrain, government: employer 17%, employee 7% (from Jan 2023), basic
+  salary + social allowance. Private: employer 15%, employee 7% from Jan
+  2026 (16% from Jan 2027, 17% from Jan 2028), basic + fixed allowance.
+- Oman (both sectors, from 1/1/2024): employer 11%, employee 7.5%; salary
+  as for insured Emiratis (government) / total salary (private).
+- Saudi Arabia (government and private): employer 9%, employee 9%; basic
+  (private: + housing allowance + commission or profit/sales share).
+- Kuwait: employer 11%, employee 7.5% + 2.5% on the part up to KD 1,500;
+  salary capped KD 2,750 (from Jan 2012) and floored KD 230.
+- Qatar (from 3/1/2023): employer 14%, employee 7%; basic + social +
+  housing allowance up to QR 6,000.
+Why still Not computed: the demo records "GCC national" without home
+country or sector; Kuwait and Qatar caps are in KD and QR and no sourced
+conversion to AED is held; the Bahrain schedule changes by year. Nothing
+here is used as a number in code.

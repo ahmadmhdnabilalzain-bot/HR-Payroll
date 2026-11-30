@@ -33,3 +33,9 @@ Branch claude/build-pension-dews. Sources: docs/research/2026-11-30-pension-dews
 All DEWS and GPSSA values match recorded quotes. GPSSA article quotes sit in
 docs/research/2026-11-26-gpssa-primary.md. GCC national rate, DEWS national
 top-up and DEWS cap are unsourced in code and never used as numbers.
+
+## UAE-015 (GCC nationals): not built, sourced only
+The GPSSA GCC table is recorded with URL and date in the research note.
+GCC national pension stays Not computed: no home country or sector in the
+data, KD/QR caps cannot be converted without a sourced rate. Needs a home
+country field first.
