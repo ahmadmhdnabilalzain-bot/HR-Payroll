@@ -102,7 +102,7 @@ export function EsgPage() {
         <h2 className={s.h2}>{t("swIntelPeople.esgCommuteHead")}</h2>
         {em.computed ? (
           <p className={s.body}>{t("swIntelPeople.esgCommuteAbout", {
-            tonnes: em.tonnes, people: em.people,
+            tonnes: em.tonnes ?? "", people: em.people,
             skipped: em.skipped })}</p>) : (
           <Notice strong title={t("swIntelPeople.esgNotComputed")}>
             {em.reason}</Notice>)}

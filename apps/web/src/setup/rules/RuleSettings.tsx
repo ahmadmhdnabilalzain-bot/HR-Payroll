@@ -115,8 +115,8 @@ export function RuleSettings(p: { spec: PageSpec }) {
   const onSave = (key: string, text: string): string | null => {
     const item = items.find((i) => i.key === key);
     const edit = item?.edit;
-    if (item === undefined || edit === undefined) return
-      t("swSetup.rsNotEditable");
+    if (item === undefined || edit === undefined) return t(
+      "swSetup.rsNotEditable");
     const n = parseChoice(text, edit.unit);
     if (n === null) {
       return `Enter a number of ${edit.unit === "%" ? "per cent" : edit.unit}` +
