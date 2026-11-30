@@ -63,7 +63,7 @@ describe("a shift", () => {
   it("refuses a float count that is not whole numbers or a kind", () => {
     const bad = go(start(), "hr", openShift(hr, { "10000": -1 }));
     expect(bad.s.pos.shifts).toHaveLength(0);
-    const odd = go(start(), "hr", openShift(hr, { "7": 2 }));
+    const odd = go(start(), "hr", openShift(hr, { "7": 2 } as never));
     expect(odd.s.pos.shifts).toHaveLength(0);
   });
 
@@ -117,7 +117,7 @@ describe("a shift", () => {
 
   it("every denomination counted adds to the float exactly", () => {
     const count = Object.fromEntries(DENOMS.map((d) => [String(d), 1]));
-    const w = go(start(), "hr", openShift(hr, count));
+    const w = go(start(), "hr", openShift(hr, count as never));
     expect(w.s.pos.shifts[0]!.float).toBe(DENOMS.reduce((a, b) => a + b,
       0));
   });

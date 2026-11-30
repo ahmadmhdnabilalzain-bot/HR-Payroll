@@ -166,7 +166,7 @@ describe("a shift posts once, when it closes", () => {
     expect(whyNotDated([], "2026-09-15")).toBe("locked");
     expect(whyNotDated([], DAY)).toBeNull();
     const w = start();
-    const late = go(w, "hr", { ...openShift(), on: "2026-09-15" });
+    const late = go(w, "hr", { ...openShift(), on: "2026-09-15" } as never);
     expect(late.s.pos).toBe(w.s.pos);
   });
 });
