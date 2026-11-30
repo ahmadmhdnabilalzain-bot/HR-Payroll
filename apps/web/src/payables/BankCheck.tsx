@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
@@ -30,13 +31,16 @@ export function BankCheck(p: { pay: Pay }) {
     toast.show(say("stm.added"));
   };
   return (
-    <Page title={say("stm.title")}>
+    <Page title={say("stm.title")} lede={say("stm.intro")}
+      state={rec.unexplained.length > 0
+        ? { word: say("ps.unexplained", { n: rec.unexplained.length }),
+          tone: "warning" }
+        : { word: say("ps.allMatched"), tone: "success" }}>
       <Tabs at="statement" say={say} />
-      <p className={s.muted}>{say("stm.intro")}</p>
       <p className={s.honest}>{say("stm.honest")}</p>
       <h2 className={s.h2}>{say("stm.matched")}</h2>
-      {rec.matched.length === 0 && <p className={s.muted}>
-        {say("stm.noneMatched")}</p>}
+      {rec.matched.length === 0 && <Empty compact
+        title={say("stm.noneMatched")} />}
       <ul className={s.rows}>
         {rec.matched.map((m) => {
           const bt = batchOf(w, m.batchId);
@@ -57,8 +61,8 @@ export function BankCheck(p: { pay: Pay }) {
         })}
       </ul>
       <h2 className={s.h2}>{say("stm.notOn")}</h2>
-      {rec.notOnStatement.length === 0 && <p className={s.muted}>
-        {say("stm.noneMissing")}</p>}
+      {rec.notOnStatement.length === 0 && <Empty compact
+        title={say("stm.noneMissing")} />}
       <ul className={s.rows}>
         {rec.notOnStatement.map((id) => {
           const bt = batchOf(w, id);
@@ -78,8 +82,8 @@ export function BankCheck(p: { pay: Pay }) {
       </ul>
       <h2 className={s.h2}>{say("stm.unexplained")}</h2>
       <p className={s.muted}>{say("stm.unexplainedNote")}</p>
-      {rec.unexplained.length === 0 && <p className={s.muted}>
-        {say("stm.noneUnexplained")}</p>}
+      {rec.unexplained.length === 0 && <Empty compact
+        title={say("stm.noneUnexplained")} />}
       <ul className={s.rows}>
         {rec.unexplained.map((l) => (
           <li key={l.id} className={s.row}>
