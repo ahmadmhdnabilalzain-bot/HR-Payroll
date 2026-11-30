@@ -212,12 +212,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"You have no project hours this month.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -3407,6 +3411,204 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/contracts",
+  "hash": "#/contracts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/contracts/library",
+  "hash": "#/contracts/library",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/contracts/obligations",
+  "hash": "#/contracts/obligations",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/contracts/register",
+  "hash": "#/contracts/register",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/contracts/setup",
+  "hash": "#/contracts/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "contracts",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "one-word primary \"Save\""
+   ]
+  },
   "threw": null
  },
  {
@@ -9004,6 +9206,287 @@
   "threw": null
  },
  {
+  "key": "#/pos",
+  "hash": "#/pos",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"No shift open\"",
+    "\"Nothing is waiting to sync.\"",
+    "\"No one has asked for a discount above th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pos/products",
+  "hash": "#/pos/products",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pos/returns",
+  "hash": "#/pos/returns",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pos/sales",
+  "hash": "#/pos/sales",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": false,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "buttons": [
+    "one-word primary \"All\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pos/setup",
+  "hash": "#/pos/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pos/shifts",
+  "hash": "#/pos/shifts",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/pos/till",
+  "hash": "#/pos/till",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pos",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/pterms",
   "hash": "#/pterms",
   "seat": "hr",
@@ -9110,7 +9593,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -9133,12 +9616,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
-   "buttons": true,
+   "empty": null,
+   "buttons": false,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "buttons": [
+    "raw button \"Cloudline Software FZ-LLC\" +1"
+   ]
+  },
   "threw": null
  },
  {
@@ -9156,7 +9643,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -9179,7 +9666,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -9202,7 +9689,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -9225,7 +9712,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
