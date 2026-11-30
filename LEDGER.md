@@ -6329,3 +6329,25 @@ docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
 - Process change (controller): remaining build sessions merge the newest
   integration wave into their own branch and fix their own conflicts BEFORE
   reporting done, so the controller's merges are clean and fast.
+
+### 24eb. Owner master plan: one main app with every module (30 Nov 2026)
+- MubinFlow is the ONE main app, built to hold literally every module a
+  company needs (the owner expects about 100 in time): HR, payroll, finance,
+  sales, inventory, procurement and, to come, shipping, logistics,
+  manufacturing, projects, service, marketing and more. Each client gets a
+  duplicate of the repository with the modules not bought deleted (24dm), then
+  customised. Goal: a company can run its whole business on MubinFlow.
+- Method: catalogue every module of Odoo and of Zoho from their own public
+  pages (docs/catalogue/odoo-modules.md and zoho-modules.md), merge and
+  remove duplicates, compare with what MubinFlow has (mubinflow-baseline.md),
+  build all their features plus upgrades from our side. Feature lists are
+  written from the public product descriptions: we never copy Odoo or Zoho
+  code, text or assets, never name them on screens, and never imply a
+  partnership.
+- The owner's earlier ERP (built for a scaffolding factory, his own
+  repository) is a SOURCE OF READY FEATURES: copy and adapt what is portable
+  (pure logic with tests, schema and rules), rewrite the UI, leave the
+  client-specific parts. Inventory: docs/catalogue/erp-port-inventory-*.md.
+- Process: a master catalogue (docs/catalogue/MASTER-CATALOGUE.md) groups
+  the modules into product groups with priorities; sessions then build from
+  it in waves.
