@@ -102,7 +102,7 @@ const SampleTag: React.FC = () => (
   <div style={{ position: "absolute", right: 110, bottom: 26, fontFamily: FONT, fontSize: 24, color: M.g500, letterSpacing: 0.2 }}>Sample data · Zarqan Demo Bank</div>
 );
 
-/** The film's line: six stations, the current one lit; a paper head marks where the story is. */
+/** The film's line: six stations, the current one lit; a warm head marks where the story is. */
 export const STATIONS = ["People", "PRO", "Payroll", "The working", "The books", "Reach"] as const;
 const Ribbon: React.FC<{ index: number; first: boolean }> = ({ index, first }) => {
   const f = useKitFrame();
@@ -204,7 +204,7 @@ const UiBody: React.FC<{ u: UiShot; len: number }> = ({ u, len }) => {
                 if (hp <= 0) return null;
                 const q = m(h.r[0], h.r[1]);
                 return (
-                  <div key={i} style={{ position: "absolute", left: q.x - 12, top: q.y - 10, width: h.r[2] * q.s + 24, height: h.r[3] * q.s + 20, borderRadius: 14, border: `3px solid ${M.ring}`, boxShadow: `0 0 0 4000px rgba(16,21,28,${0.34 * hp})`, opacity: hp }} />
+                  <div key={i} style={{ position: "absolute", left: q.x - 12, top: q.y - 10, width: h.r[2] * q.s + 24, height: h.r[3] * q.s + 20, borderRadius: 14, border: `3px solid ${M.accent}`, boxShadow: `0 0 0 4000px rgba(16,21,28,${0.34 * hp})`, opacity: hp }} />
                 );
               })}
               {(u.click ?? []).map((c) => {
@@ -358,7 +358,7 @@ const Seq3dBody: React.FC<{ s: Seq3dShot; len: number }> = ({ s, len }) => {
       <Img src={staticFile(`3d/${s.seq}/${s.seq}_${pad(n)}.png`)} style={{ position: "absolute", inset: 0, width: W, height: H }} />
       {s.label && node ? (
         <div style={{ position: "absolute", left: (node.bbox[2] + 0.02) * W, top: node.centre[1] * H - 26, display: "flex", alignItems: "center", gap: 14, fontFamily: FONT, fontSize: 40, fontWeight: 500, color: M.paper, opacity: lp, transform: `translateX(${(1 - lp) * 18}px)` }}>
-          <span style={{ width: 14, height: 14, borderRadius: 7, background: M.paper }} />
+          <span style={{ width: 14, height: 14, borderRadius: 7, background: "#7fbf9c" }} />
           {s.label.text}
         </div>
       ) : null}

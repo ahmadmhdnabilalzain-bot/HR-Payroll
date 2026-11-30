@@ -115,7 +115,14 @@ export const SHOTS: Shot[] = [
       { src: "v-chat-entities-s2", cam: [862, 442, 560], box: [975, 610, 835, 330], label: "Chat across entities", delay: 9 },
     ],
   },
-  ui(8, "reports-on-schedule", ["h2", 0, -0.2], "v-report-scheduled-s1", [660, 400, 840], { b: [640, 400, 800], swaps: [{ src: "v-report-scheduled-s2", t: 0.5 }] }),
+  {
+    // strategy scene 08 beat 2: a scheduled report arrives, and the website and social insights panel opens beside it
+    k: "multi", scene: 8, slug: "reports-on-schedule", at: ["h2", 0, -0.2],
+    panels: [
+      { src: "v-report-scheduled-s2", cam: [490, 402, 500], box: [110, 200, 835, 740], label: "Scheduled reports", delay: 0 },
+      { src: "v-insights-s1", cam: [636, 500, 760], box: [975, 200, 835, 740], label: "Website and social insights", delay: 12 },
+    ],
+  },
   { k: "3d", scene: 8, slug: "audit-chain", at: ["h3", 0, -0.25], seq: "c", f0: 0, f1: 71, copy: C8, stillAt: 0.97, label: { text: "Chain checked", node: 6, t: 0.95 } },
   ui(8, "chain-checked", ["h3", 4, 0.15], "audit-checked", [600, 300, 780], { b: [580, 300, 720], hl: [{ r: [258, 322, 236, 28], t: 0.3 }], copy: C8, copyKeep: true }),
   { k: "pin", scene: 8, slug: "app-icon", at: ["h4", 0, -0.3], variant: "phone", src: "v-phone-springboard-s1", swaps: [{ src: "v-phone-springboard-s2", t: 0.7 }], f0: 0, f1: 47 },
