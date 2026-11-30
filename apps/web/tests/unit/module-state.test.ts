@@ -15,6 +15,7 @@ const REVIEWED: Record<string, string> = {
   "src/demo/live-explain-load.ts": "loader cache",
   "src/pay/load.ts": "loader cache",
   "src/pay/more/load.ts": "loader cache",
+  "src/pay/elements/load.ts": "loader cache",
   "src/pay/sandbox/load.ts": "loader cache",
   "src/pay/variable/load.ts": "loader cache",
   "src/payfx/load.ts": "loader cache",
