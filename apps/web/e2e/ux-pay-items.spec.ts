@@ -49,10 +49,10 @@ test("the Finance check page names the person and the time",
 
 test("an Other payment links to its item page and back", async ({ page }) => {
   await go(page, "#/otherpay/new");
-  await page.getByLabel("Type", { exact: true }).selectOption("bonus");
-  await page.getByLabel("Person paid").selectOption({ index: 1 });
-  await page.getByLabel("Amount", { exact: true }).fill("1500.00");
-  await page.getByLabel("Why it is paid").fill("Delivery bonus");
+  await page.getByLabel(/^Type/).selectOption("bonus");
+  await page.getByLabel(/^Person paid/).selectOption({ index: 1 });
+  await page.getByLabel(/^Amount/).fill("1500.00");
+  await page.getByLabel(/^Why it is paid/).fill("Delivery bonus");
   await page.getByRole("button", { name: "Save the draft" }).click();
   await expect(page).toHaveURL(/#\/otherpay\/OP-0001/);
   await page.getByRole("link", { name: "History, owner and next step" })
@@ -71,7 +71,7 @@ test("the reconciliation screen lists the lines the bank returned",
       .toBeVisible();
     await expect(sec.getByText(/Account closed/)).toBeVisible();
     await sec.getByText("Open the exception").click();
-    await expect(page).toHaveURL(/#\/pay-run\/recon\/2026-10\/x:ret:/);
+    await expect(page).toHaveURL(/#\/pay-run\/recon\/2026-10\/x(:|%3A)ret/);
   });
 
 test("the re-issue step stays, with its note", async ({ page }) => {

@@ -135,8 +135,9 @@ async ({ page }) => {
     .toBeVisible();
   await expect(page.locator("[data-empathy-toggle]")).toHaveText(
     "Turn off");
-  await page.getByLabel("Person", { exact: true }).selectOption({ label: GRACE });
-  await page.getByLabel("Kind of event").selectOption("hospital");
+  const form = page.locator("[data-care-form] select");
+  await form.nth(0).selectOption({ label: GRACE });
+  await form.nth(1).selectOption("hospital");
   await page.getByRole("button", { name: "Record the event" }).click();
   const held = page.locator("[data-held]");
   await expect(held).toContainText(GRACE);

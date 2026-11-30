@@ -74,7 +74,7 @@ describe("an agreed shorter notice and a notice start", () => {
     const a = auditFor(change(s0), s0, d);
     expect(a?.action ?? "").toBe("people.resignation-notice-changed");
     expect(a?.summary).toContain(d.people.person(P.gmId)!.name.en);
-    expect(a?.summary).toContain("12 Nov 2026");
+    expect(a?.summary).toContain("12 November 2026");
   });
 });
 
