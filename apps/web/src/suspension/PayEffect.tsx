@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Explainable } from "../components/explain";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { formatMoney } from "../i18n/format";
+import { formatMoney, formatMonth } from "../i18n/format";
 import { amountsHidden } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { DownloadData } from "../ui/DownloadData";
@@ -58,7 +58,8 @@ export function PayEffect(p: { employeeId: string; start: string }) {
         <label className={s.label} htmlFor="susp-month">{x("peMonth")}</label>
         <select id="susp-month" className={s.input} value={month}
           onChange={(ev) => setMonth(ev.target.value)}>
-          {list.map((m) => <option key={m} value={m}>{m}</option>)}
+          {list.map((m) => (
+            <option key={m} value={m}>{formatMonth(m, lang)}</option>))}
         </select>
       </div>
       {e === null ? <p className={s.muted}>{x("peNoGross")}</p> : (

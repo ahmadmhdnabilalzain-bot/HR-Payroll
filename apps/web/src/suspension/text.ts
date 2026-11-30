@@ -98,8 +98,8 @@ const EN = {
   peTitle: "Pay effect for the month",
   peMonth: "Month",
   peLede: "Following the client's policy (version {version}): {mode}. " +
-    "This is shown and exported as a figure. It is not applied to the " +
-    "pay run; the pay run can read it later through suspensionPayEffect.",
+    "This is shown and exported as a figure only. It is not applied to " +
+    "the pay run.",
   peGross: "Monthly gross (latest payslip)",
   peDays: "Days suspended",
   peDaily: "Day's rate",
@@ -258,8 +258,7 @@ const AR: Record<Key, string> = {
   peTitle: "أثر الإيقاف على راتب الشهر",
   peMonth: "الشهر",
   peLede: "وفق سياسة العميل (النسخة {version}): {mode}. يظهر هذا ويُصدَّر " +
-    "كرقم فقط. لا يُطبَّق على دورة الرواتب؛ تستطيع دورة الرواتب قراءته " +
-    "لاحقًا عبر suspensionPayEffect.",
+    "كرقم فقط. لا يُطبَّق على دورة الرواتب.",
   peGross: "الإجمالي الشهري (آخر قسيمة راتب)",
   peDays: "أيام الإيقاف",
   peDaily: "أجر اليوم",
