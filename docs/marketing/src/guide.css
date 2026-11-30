@@ -1,0 +1,115 @@
+/* MubinFlow feature guide. Same language as the product's "Ledger console" tokens:
+   ink on paper, hairline rules, tabular numerals, seven type sizes. System fonts only. */
+:root {
+  --bg: #ffffff; --paper: #faf9f6; --tone: #f1efe9; --tone2: #e7e4dc;
+  --line: #dcd9d0; --line-strong: #85817a;
+  --ink: #15140f; --ink-2: #46443c; --ink-3: #66635a;
+  --warning: #8a5300; --success: #2d6a4f;
+  --font: "Liberation Sans", Arial, Helvetica, system-ui, "Segoe UI", Roboto, "Noto Sans", "DejaVu Sans", sans-serif;
+}
+@page { size: A4; margin: 22mm 16mm 20mm 16mm;
+  @top-left { content: "MubinFlow"; font: 600 7.5pt "Liberation Sans", Arial, sans-serif; color: #15140f; letter-spacing: .02em; vertical-align: bottom; padding-bottom: 3mm; border-bottom: .5pt solid #85817a; }
+  @top-right { content: "Feature guide"; font: 400 7.5pt "Liberation Sans", Arial, sans-serif; color: #66635a; vertical-align: bottom; padding-bottom: 3mm; border-bottom: .5pt solid #85817a; }
+  @bottom-left { content: "Fictional data in all examples. "; font: 400 7.5pt "Liberation Sans", Arial, sans-serif; color: #66635a; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: counter(page); font: 400 7.5pt "Liberation Sans", Arial, sans-serif; color: #15140f; font-variant-numeric: tabular-nums; vertical-align: top; padding-top: 3mm; }
+}
+@page :first { margin: 0; @top-left { content: none; border: 0 } @top-right { content: none; border: 0 } @bottom-left { content: none } @bottom-right { content: none } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: var(--font); font-size: 9pt; line-height: 1.45; color: var(--ink); background: var(--bg);
+  font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; hyphens: manual; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
+p { margin: 0 0 3mm; max-width: 150mm; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* cover */
+.cover { page: auto; width: 210mm; height: 297mm; padding: 22mm 20mm 18mm 20mm; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--paper); break-after: page; }
+.cover .wm { width: 78mm; height: auto; display: block; }
+.cv-kicker { font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6mm; border-top: .75pt solid var(--ink); padding-top: 4mm; width: 40mm; }
+.cover h1 { font-size: 30pt; line-height: 1.12; font-weight: 600; max-width: 150mm; letter-spacing: -.02em; }
+.cv-sub { font-size: 12pt; color: var(--ink-2); margin-top: 8mm; max-width: 120mm; }
+.cv-foot dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 0 8mm; border-top: .5pt solid var(--line-strong); }
+.cv-foot dl > div { padding: 3mm 4mm 0 0; }
+.cv-foot dt { font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.cv-foot dd { margin: 1mm 0 0; font-size: 10.5pt; font-weight: 500; }
+.cv-note { font-size: 8pt; color: var(--ink-3); margin: 0; }
+
+/* front matter */
+.front, .gen, .mod { break-inside: auto; }
+.front { break-after: page; }
+.front h2.plain, .gen h2, .mod h2 { font-size: 17pt; }
+.front h2.plain { margin: 0 0 7mm; padding-bottom: 3mm; border-bottom: .75pt solid var(--ink); }
+.lead { font-size: 11.5pt; line-height: 1.4; max-width: 150mm; margin-bottom: 4mm; }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { border-bottom: .5pt solid var(--line); }
+.toc a { display: flex; align-items: baseline; padding: 1.45mm 0; color: var(--ink); text-decoration: none; font-size: 10pt; }
+.toc .tl { flex: 1; }
+.toc .tp { width: 10mm; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* module */
+.mod { margin-top: 11mm; }
+.mod:first-of-type { margin-top: 0; }
+.mh { display: flex; align-items: baseline; gap: 4mm; padding-bottom: 2.5mm; border-bottom: .75pt solid var(--ink); break-after: avoid; }
+.mnum { font-size: 9pt; color: var(--ink-3); font-weight: 500; width: 7mm; }
+.mh h2 { flex: 1; }
+.mcount { font-size: 8pt; color: var(--ink-3); }
+.purpose { margin: 3.5mm 0 4.5mm; color: var(--ink-2); font-size: 9.3pt; max-width: 160mm; }
+.mod .purpose { break-after: avoid; }
+
+table { border-collapse: collapse; width: 100%; }
+table.ft { table-layout: fixed; font-size: 8.3pt; }
+col.c1 { width: 31mm; } col.c2 { width: auto; } col.c3 { width: 37mm; } col.c4 { width: 19mm; }
+table.ft thead { display: table-header-group; }
+table.ft thead th { text-align: left; font-weight: 500; font-size: 7.3pt; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+  padding: 1.6mm 2mm 1.6mm 0; border-bottom: .75pt solid var(--ink); }
+table.ft tbody tr { break-inside: avoid; }
+table.ft tbody th, table.ft tbody td { text-align: left; vertical-align: top; padding: 2mm 3mm 2mm 0; border-bottom: .5pt solid var(--line); }
+table.ft tbody th { font-weight: 600; }
+table.ft tbody td { color: var(--ink-2); }
+table.ft td.who { padding-right: 1mm; }
+.chip { display: inline-block; font-size: 6.6pt; font-weight: 500; line-height: 1; padding: .9mm 1.3mm; margin: 0 .8mm .8mm 0; border: .5pt solid var(--line-strong);
+  border-radius: 1mm; color: var(--ink); background: var(--bg); white-space: nowrap; }
+.chip.c-gm { background: var(--tone); } .chip.c-it { border-style: dashed; } .chip.c-se { background: var(--tone2); border-color: var(--ink-3); }
+.st { display: block; font-size: 7.6pt; font-weight: 600; white-space: nowrap; }
+.st::before { content: ""; display: inline-block; width: 1.6mm; height: 1.6mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: .1mm; }
+.st-a { color: var(--success); } .st-a::before { background: var(--success); }
+.st-p { color: var(--warning); } .st-p::before { background: var(--bg); border: .8pt solid var(--warning); }
+.st-sub { display: block; font-size: 6.8pt; color: var(--ink-3); margin-top: .5mm; padding-left: 2.8mm; }
+td.stc { padding-right: 0; }
+
+.example { margin-top: 6mm; padding: 3mm 4mm; background: var(--tone); border-left: 1.5pt solid var(--ink); break-inside: avoid; max-width: 100mm; }
+.ex-h { font-size: 7.6pt; font-weight: 600; letter-spacing: .04em; margin-bottom: 2mm; }
+table.fig { font-size: 8.6pt; } table.fig th { text-align: left; font-weight: 400; padding: .8mm 0; } table.fig td { text-align: right; font-weight: 600; padding: .8mm 0; }
+
+/* general sections */
+.gen { margin-top: 12mm; }
+.gen h2 { padding-bottom: 2.5mm; border-bottom: .75pt solid var(--ink); break-after: avoid; margin-bottom: 4mm; }
+.gen h3 { font-size: 10.5pt; margin: 6mm 0 2.5mm; break-after: avoid; }
+.gen p.purpose { margin-top: 0; }
+.small { font-size: 8.3pt; color: var(--ink-2); }
+table.kv { font-size: 8.5pt; margin-bottom: 3mm; }
+table.kv th, table.kv td { text-align: left; vertical-align: top; padding: 1.9mm 4mm 1.9mm 0; border-bottom: .5pt solid var(--line); }
+table.kv thead th { font-size: 7.3pt; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: .75pt solid var(--ink); }
+table.kv tbody th { font-weight: 600; width: 58mm; }
+table.kv td { color: var(--ink-2); }
+table.kv tr { break-inside: avoid; }
+table.summary tbody th { width: auto; font-weight: 500; }
+table.summary td.num, table.summary th.num { width: 22mm; }
+table.summary tr.tot th, table.summary tr.tot td { font-weight: 700; color: var(--ink); border-bottom: .75pt solid var(--ink); }
+table.nc tbody th { width: 70mm; }
+ul { margin: 0 0 3mm; padding-left: 4.5mm; max-width: 165mm; }
+li { margin: 0 0 1.5mm; }
+.gen.last .end { margin-top: 10mm; padding-top: 3mm; border-top: .5pt solid var(--line-strong); font-size: 8pt; color: var(--ink-3); }
+#notcomputed, #planned, #roles, #status { break-before: page; }
+#roles { margin-top: 0; }
+#lang, #devices, #controls, #integrations { margin-top: 10mm; }
+#notcomputed, #planned, #status { margin-top: 0; }
+a { color: inherit; }
+table.kv th.num, table.kv td.num { text-align: right; }
+.front + .mod, .mod:first-of-type { margin-top: 0; }
+#lang, #integrations { break-before: page; margin-top: 0; }
+.mod .purpose { break-inside: avoid; }
+table.ft thead { break-after: avoid; }
+table.ft tbody tr:first-child { break-before: avoid; }
+.mod table.ft { break-before: avoid; }

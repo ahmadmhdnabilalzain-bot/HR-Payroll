@@ -1,0 +1,284 @@
+# MubinFlow client feature manifest.
+# Module line:  ## key | Title | Purpose paragraph
+# Feature line: ID | Feature | What it does | STATUS | roles override (optional) | evidence (optional, path: tokens)
+# ID is an inventory row (docs/verification/2026-11-29-feature-inventory.md) or N.. for features built after it (LEDGER sections noted).
+# STATUS: A available, P partial (the line says what is there), O available as a sector option.
+# Roles default to the inventory "Who" column. Evidence for inventory rows is read from the inventory and checked against the code by build.py.
+
+## people | People and records | The employee file and the company around it: who works here, where they sit, what is on record and who can change it. Staff see and correct their own details; changes that matter go through a request and an approval, and every decision is logged.
+1.01 | Employee directory and search | Finds anyone by name, department or site, with a sortable staff table as a second view. | A
+1.02 | Employee profile | One page per person with role, team, dates and papers; staff open their own. | A
+1.03 | Add a new employee | Records a new joiner from an accepted offer, with the approvals the company has set. | A
+1.05 | Salary and bank record | Holds pay terms and bank details per person; staff change their own account number on Home, and showing a full account number needs a second check. | A
+1.07 | Profile-change requests | Staff ask to change details; HR approves or declines and the decision is kept. | A
+1.08 | Probation tracking | Shows who is in probation, when it ends, and records the decision. | A
+1.09 | Emirates ID hide and show | Identity numbers stay masked on records until someone chooses to show them. | A | HR,GM,IT | path:apps/web/src/people/EmiratesId.tsx
+1.10 | Dependants and family records | Keeps dependants for each person, with staff able to see their own. | A
+1.11 | Custom fields | Adds company-specific fields to records from a settings page. | A
+1.12 | Company profile | Legal name, address, letterhead and details used across letters and files. | A
+1.13 | Departments and cost centres | Lists departments and cost centres with their people and cost. Read-only view. | A
+1.14 | Grades, jobs and levels | The company grade structure and the jobs inside it. | A
+1.15 | Pension record view | Shows pension records for UAE nationals. The contribution itself is not computed (see Not computed). | A
+1.16 | Employee self-service | Home, My profile, My documents and My calendar for every member of staff. | A
+1.17 | Reporting line | Shows each person who they report to and who reports to them. | A
+1.19 | Company by date | Shows the company as it stood on any past date. | A
+1.20 | Find a screen and paste a request | A rule-based finder opens the right screen from a few words; pasting a request routes it. No AI model is involved. | A
+1.21 | Regulated-roles register | Tracks the licences and training of jobs that need them. | O | HR,GM
+1.18 | Data import file check | Checks a sample import file row by row and reports problems. It does not yet load data or roll it back. | P
+2.01 | Org chart | The company structure, drawn from the records. | A
+2.02 | Positions | Open and filled positions in one view. Read-only. | A
+2.03 | Sites and locations | The company's sites, with people per site. | A
+2.04 | Structure sandbox | Try a merge or reshape of teams on a copy and share the draft with the General manager. Nothing changes in the real records. | A
+2.05 | Career lattice | Moves between jobs that the company allows, visible to staff. | A
+2.06 | Workforce planning | Plans headcount by team against open positions. | A
+2.07 | Bus-factor view | Flags work that only one person knows. | A
+2.08 | Role review prompts | Prompts a review when a role has grown beyond its description. | A
+
+## docs | Documents, letters and signatures | Company documents, personal papers, letters from templates and signing, with who has read and who has signed kept as a record.
+3.01 | Document library | Company documents with versions, audiences and read receipts. | A
+3.02 | Employee document register | Each person's papers, with verification and version history. | A
+3.03 | Document expiry list | Lists papers that expire soon, per person and per company, with alerts. | A
+3.04 | Letters from templates | Issues, previews and downloads letters such as salary and employment letters; Arabic starter templates are included and await native review. | A
+3.05 | Letters with a check code | Each letter carries a code; anyone can enter it on a check page to confirm the letter was issued. | A
+3.06 | Letter template editor | Edits template wording with a preview. In the demonstration nothing is issued or sent. | A
+3.07 | Paper letters by courier | Tracks printed letters sent by courier. | A
+3.08 | Signing on screen | Signing profiles and links so a person can sign on a phone with a typed name. This records who agreed and when. It is not a qualified electronic signature. | A
+3.09 | Who signs what | Sets who signs each kind of document and keeps request templates. | A
+3.11 | Government letters and PRO papers | Registers letters from authorities and papers handled by a PRO. | A
+3.12 | Policies and acknowledgements | Staff read and acknowledge policies; answers to policy questions come from a plain text lookup. | A
+3.13 | Privacy register and requests | A register of personal data held, requests from individuals with decisions and sign-off, and a retention run. | A
+3.14 | Documents to read and sign | One stack of what a person still has to read or sign. | A
+3.10 | Reading a PDF | Reads text already in a PDF and checks money fields, with amounts masked where required. It is not a scanner and does not read images. | P
+
+## join | Joining and leaving | From accepted offer to final day: checklists, resignation, exit steps, the settlement document and the lines each kind of ending produces.
+4.01 | Joiners list and onboarding steps | Tracks each new joiner through the steps the company set. | A
+4.02 | Checklist templates | Onboarding and exit checklists the company edits. | A
+4.03 | First-weeks plan | A week-by-week plan for a new hire, visible to the hire and the manager. | A
+4.04 | Arrival trainings | Short safety trainings assigned on arrival. | A
+4.05 | Leavers list and exit workflow | Notice, exit steps, access removal and leaver logins in one flow. | A
+4.06 | Resignation | An employee submits a resignation; it follows the company's approval chain into the exit flow. | A
+4.07 | Exit interviews | Records exit interviews. | A | HR,GM
+4.08 | Exit access review | Lists what a leaver can open and records its removal. | A
+4.09 | Leaver knowledge capture and follow-up | Captures handover knowledge and an exit follow-up survey. | A
+4.10 | Staff moves | Records transfers between teams and sites. | A | HR,GM
+4.11 | Pay before joining | Records pay earned before the system start date. | A | HR,GM
+4.12 | Retention prompts | Prompts for a team conversation when someone may be at risk of leaving. | A | HR,MG
+4.13 | Hiring request | A manager asks for a hire; HR and the General manager sign off. | A
+N1 | Settlement document | HR issues a document from the computed settlement (gratuity, unused leave, route lines). It is a snapshot, flagged out of date if figures move, and the cancellation step stays locked until it is signed. | A | HR,GM | path:apps/web/src/exitdocs
+N2 | Leaver signs in the app | The leaver reads the document on their own page and signs with a typed name and a tick; nobody else can see or sign it. | A | EM | path:apps/web/src/exitdocs/MyDoc.tsx
+N3 | Termination routes | Resignation, ending by the company with notice, probation, dismissal for failing duties, closure and insolvency. Each route shows its own lines; where no figure can be worked out it says "Needs HR decision". HR confirms each step. | A | HR,GM | path:packages/engine/src/termination.ts
+N4 | Notice served from attendance | Days of notice served are worked out from the attendance record, so nobody types them in. The shortfall against the notice period follows. | A | HR,GM | path:apps/web/src/exitdocs/served.ts
+
+## time | Leave and time off | Requests, balances, entitlements and the calendar that shows who is away, with the rules for each leave type set per company.
+5.01 | Leave requests and approvals | Employees request; managers and HR approve. | A
+5.02 | Leave types and policies | Accrual, carry-over and blackout dates per leave type. | A
+5.03 | Balances and entitlements | Each person's balance and how it was built. | A | HR,GM,MG
+5.04 | Record leave for someone | HR records leave on a person's behalf. | A | HR
+5.05 | Leave encashment | Records an encashment request. Unused days are paid in the final settlement. | A
+5.06 | Leave liability | Shows the accrued leave the company owes. | A | HR,GM
+5.07 | Comp-off days and grants | Grants extra days with a reason. | A | HR,GM
+5.08 | Absence records | Sick, unpaid and other absences, with proof of illness. | A
+5.09 | Holidays and Ramadan hours | The public holiday calendar and reduced Ramadan hours. | A | HR,GM,IT
+5.10 | Team calendar and minimum cover | Who is away and whether a team keeps its minimum cover. | A
+5.11 | Calendar feeds | Subscribe to your own leave and dates in a calendar app. | A
+5.12 | Cover while away | Names who decides on your behalf while you are away. | A | HR,GM,MG
+N5 | Leave salary in advance | An employee asks for salary before a planned vacation. The company sets the limits (share of basic, notice, months to recover over), the chain of approvals and when recovery starts. | A | HR,GM,EM,SE | path:apps/web/src/leaveadv
+N6 | Unjustified absence flag | A no-show stays flagged beside the person's name until HR records a justification. | A | HR,GM | path:apps/web/src/absence
+N7 | Half-day and absence policy | The company sets the standard day, break, half-day length and days of pay per unjustified day; days are classified from the hours. | A | HR | path:apps/web/src/absence/classify.ts
+
+## attendance | Attendance and shifts | Check in and out, rosters, shifts, overtime and the hours that become pay inputs.
+6.01 | Check in and check out | From the web, a phone or a kiosk screen. No hardware devices are connected in the demonstration. | A
+6.02 | Attendance register | The log of check-ins and device punches, with punches to match. | A
+6.03 | Attendance corrections | Request and approve a correction to a day. | A | HR,GM,SE
+6.04 | Work sites and geofence | Checks the position of a check-in against the work site. | A | HR,GM,IT
+6.05 | Rosters | Build, rotate and publish rosters. | A
+6.06 | Shifts, branches and branch pay | Shift definitions and pay per branch (branch pay and reports are demonstration screens only). | A
+6.07 | Shift swaps | Staff swap shifts with approval. | A | HR,GM,MG
+6.08 | Attendance against shifts | Compares what happened with what was rostered. | A | HR,GM,MG
+6.11 | Overtime requests and cost | Request, approve and cost overtime; the pay engine applies the overtime, night and rest-day uplifts. | A | HR,GM,MG
+6.12 | Work from home evidence | A desktop agent samples activity with the person's consent, an on-screen indicator, pause and a retention limit; HR sees a summary. | A | HR,GM,IT
+6.13 | Time clock consent bar | Shows staff that the time clock is active and records their consent. | A | MG,EM
+6.15 | Calendar clash check | Finds dates that collide before they are approved. | A | HR,GM,MG
+6.16 | Company cars and fines | Cars, fines and reminders; fines can feed pay deductions. | A | HR,GM,MG,EM
+6.17 | Attendance devices | Settings for the company's own attendance devices. | A | HR,GM,IT
+6.18 | My week and My tasks | A personal view of the week and open tasks. | A
+6.14 | Roll-call | Starts a roll-call in an emergency and shows the prompt in the app. Messages by text, push or messaging app are not connected. | P
+N8 | Hours below the standard day | A completed day shorter than the company's standard is flagged to HR and shown to the employee, who can write to HR with a reason. HR marks it justified or not. No pay is deducted. | A | HR,EM | path:apps/web/src/hrflags/Short.tsx
+N9 | Warnings from attendance | Rules (late arrival, unjustified absence, hours below standard) suggest a written caution or warning when events pile up. HR decides each case, the person writes a statement, one grievance is allowed, nothing is deleted. Every rule starts switched off. | A | HR,GM | path:apps/web/src/warnings
+
+## payroll | Payroll | The monthly run from calculation to sign-off, with every figure traceable to a rule and every exception listed on the payslip.
+7.01 | Monthly pay run | Calculates, reviews and signs off the month; steps and signers are configurable and nobody signs twice. | A
+7.02 | Payslips | Employee and HR views, downloadable as PDF, with the not-computed list printed on each. | A
+7.03 | Past runs | History of every run. | A | HR,GM
+7.04 | Corrections after approval | Account corrections after a run is approved, signed by the owner with a second check. | A | HR,GM
+7.05 | Salary revisions | Records a raise and its arrears for approval. | A | HR,GM
+7.06 | Bonus runs | Records and approves bonus amounts that a person enters. The pay engine does not calculate bonuses (see Not computed). | A | HR,GM
+7.07 | Commission statements | Records commission statements and clawbacks entered by people. Amounts are not calculated by the pay engine. | O
+7.08 | Loans and advances | Instalments taken from pay. | A
+7.09 | Deductions | Fines, requests and recurring charges taken from pay. | A
+7.10 | Traffic fines to decide | A list of fines awaiting a decision to charge or absorb. | A
+7.11 | Overtime, rest-day and night lines | Computed from time inputs. | A | HR,GM
+7.12 | End-of-service gratuity | Calculated from the contract, service and rule pack. | A
+7.13 | Final settlement | Notice, leave pay and gratuity on one sheet. | A | HR,GM
+7.14 | Extra pay run | Other payments with draft, send, sign and pay steps. | A | HR,GM,SE
+7.15 | Pay groups and pay elements | Groups of staff and the elements that make up pay. | A | HR,GM,IT
+7.16 | Pay calendar and file settings | When the month closes and how the salary file is set. | A | HR,GM,IT
+7.17 | Salary hold and release | Holds one person's pay and releases it. | A | HR,GM
+7.18 | What-if | Tries a change on a copy of a run; nothing is saved. | A | HR,GM
+7.19 | Pay-structure sandbox | Tries a structure change before committing. | A | HR,GM
+7.20 | Compensation planning | A slider to see the trade-off before proposing a pay change. | A | HR,GM,EM
+7.21 | Pay equity analysis | Compares pay across groups. | A | HR,GM
+7.22 | Share plans and bonus pool drafts | Drafts for equity plans and bonus pools. | A | HR,GM
+N10 | Red flag for no payment account | A person with no account, or an invalid one, is flagged on Checks, the run review, the People list and Home. The company chooses whether to hold their pay, pay manually or pay next month. | A | HR,GM | path:apps/web/src/hrflags/RedFlag.tsx
+N11 | Cut-off day | A company setting that says which month's payroll an expense, correction, loan or bonus goes into, shown at the moment of entry. | A | HR,GM | path:apps/web/src/hrflags/cutoff.ts
+24.01 | Why this number | Click any figure to see the rule, inputs and source status behind it, with a PDF export. | A | HR,GM,IT,MG,EM
+24.02 | Not-computed list on every payslip | States what the engine did not calculate for that payslip. | A | HR,GM,MG,EM
+24.03 | Two-person controls | Pay-run chain with no repeat signer, owner-signed corrections, verified supplier bank changes, bank reconciliation signed by someone other than the preparer, ledger rule and period-close sign-off. | A | HR,GM,SE
+
+## wps | Salary file and payments | The file that pays staff, checked before it leaves, and an honest record of where it went.
+8.01 | WPS salary file (SIF) | Generates the salary information file with a signed chain and validates it. | A | HR,GM
+8.02 | Bank salary file | A non-SIF bank file. | A | HR,GM
+8.03 | File check before pay | Checks account numbers, routing and totals. | A | HR,GM
+8.04 | WPS route setting | Per company: required, excluded or not yet confirmed; tracks late-file fines. | A | HR,GM,IT
+8.10 | Bank reconciliation | Imports a statement, matches, signs off. Preparer and signer must differ. The demonstration reads sample files, with no live bank feed. | A | HR,GM,SE
+8.11 | Supplier payments | Batches of supplier payments. | A | HR,GM,SE
+8.12 | Other payments | Non-payroll payouts, kept apart from payroll. | A | HR,GM,SE
+8.13 | Payee account changes | A change of bank details is requested by one person and verified by another. | A | HR,GM
+8.05 | Record where the file went | A person records the route used (portal, email, host to host, exchange house) and pastes the bank's result lines. Nothing is sent to a bank. | P | HR,GM
+8.09 | Payment status | Status per employee from the pasted results, or from the demo channel. No automatic tracking. | P | HR,GM
+N12 | Payment channel interface and Demo channel | One interface for sending a file, with a clearly labelled Demo channel that shows how status and funds confirmation would look. The Demo channel sends nothing to anyone. Direct payment to a bank is not built. | A | HR,GM | path:packages/engine/src/payments
+
+## expenses | Expenses, travel and benefits | Claims with receipts, travel records and the benefits that sit beside pay.
+9.01 | Expense claims | Submit with receipts, categories and VAT; approve and pay. The server checks caps, duplicates and freezes. | A
+9.04 | Approvals inbox and chains | One inbox for approvals with configurable chains. | A | MG
+9.05 | Business travel and tickets | Travel requests and tickets. | A | HR,GM,EM
+9.06 | Fuel card fills | Records fuel card use. | A | HR,GM
+10.01 | Health insurance cover and cards | Cover per person; mark cards as issued. No link to an insurer. | A
+10.03 | Allowances as pay elements | Housing, transport and other allowances. | A | HR,GM,IT
+10.05 | Housing and beds | Company accommodation. | A | HR,GM
+10.06 | Kit and uniform | Issue and return of kit. | A
+10.07 | Gratuity provision view | The amount set aside for gratuity. | A
+10.02 | ILOE status | A read-only status per person. Premiums are not calculated and nothing is sent to an authority. | P | HR,GM
+N13 | Expense category to account map | Each expense category maps to a ledger account, tax code and receipt rule, with a fallback account for unknown categories. A design choice to be confirmed with the company's accountant. | A | HR,GM,SE | path:packages/engine/src/ledger/expense-map.ts
+
+## hiring | Hiring | From requisition to offer, with the people involved seeing only their part.
+11.01 | Open positions and requisitions | Approve and close requisitions. | A | HR,GM,MG
+11.02 | Candidate pipeline | A board of applications by stage. | A
+11.03 | Interviews and scorecards | Schedule interviews and record scores. | A | HR,GM,MG
+11.04 | Offers | Draft, approve, respond, withdraw and hire. | A | HR,GM
+11.06 | Recruiting reports | Pipeline and source reports. | A | HR,GM
+11.07 | Referrals and agency placements | Track referrals and agency hires. | A
+11.05 | Vacancies | An internal list of vacancies. Posting to job boards is not built. | P
+N14 | Requisition templates | The hiring request gains templates (for example a teller), an allowance breakdown, years of experience and nationality asked. The company can add a Finance cost check before the General manager signs. | A | HR,GM,MG,SE | path:apps/web/src/hirepol
+
+## performance | Performance, learning and engagement | Reviews, goals, conduct and the signals that tell HR how people are doing.
+12.01 | Appraisal cycles | Manager review and acknowledgement. | A
+12.02 | Calibration | Calibrate and sign off ratings. | A | HR,GM
+12.03 | Goals with check-ins | Goals and progress updates. | A
+12.04 | OKRs | Company, department and personal objectives with a tree, dashboard and quarterly review. | A
+12.05 | Performance view | Ratings and trends in one place. | A | HR,GM
+12.06 | KPI library | Define KPIs and track your own. | A
+12.07 | One-to-one briefs | Briefs for a manager's one-to-one. | A
+12.08 | Warnings record | The disciplinary record, including letters issued. | A | HR,GM
+13.02 | Skills register and gigs | Skills held and short assignments. | A
+13.03 | Short trainings | Safety trainings with completion. | A
+14.02 | Weekly pulse | A short weekly question to staff. | A
+14.03 | Concerns line | A route for staff to raise a concern. | A
+14.04 | Workforce ESG report | A report on workforce measures. | A | HR,GM
+14.07 | Anniversaries on Home | The next work anniversary shows on Home. | A | HR,GM,MG,EM | path:apps/web/src/home/board/tiles.ts
+13.01 | Training records | Read-only records and counts per course. No course authoring or booking. | P
+14.01 | Engagement survey results | Shows closed results with a minimum group size. No survey builder. | P | HR,GM
+
+## comms | Communication, requests and tasks | The conversations and requests that happen around HR work, kept as records.
+15.01 | Messages | Direct threads with votes and read marks. | A
+15.03 | Announcements | Company announcements. | A
+15.06 | Email in | Forward an email and it becomes an item. | A | HR,GM,IT
+24.14 | Decisions by phone | Approve from a messaging app or email, by opt-in. | A | HR,GM,IT
+16.01 | HR help desk | Staff ask questions and raise requests. | A
+16.02 | Request something | Ask using templates, with the signing path shown. | A
+16.03 | Access and role requests | Staff ask for access; owners decide. | A
+16.04 | Change sign-off | Sets who approves what. | A | HR,GM,IT
+16.05 | Sign-off levels and separation of duties | Levels, with a rule that the author cannot approve their own change. | A | HR,GM,IT
+16.06 | Pay-run sign-off chain | Configurable steps, no repeat signer. | A | HR,GM
+16.07 | Tasks | Tasks with comments and checklists. | A
+16.09 | Waiting on HR | The queue of items waiting for HR. | A | HR,GM
+15.05 | Decisions by message settings | Settings and change log for approving by message. Nothing is connected in the demonstration. | P | HR,GM,IT
+
+## assets | Assets and IT | Equipment, stock and access, with IT seeing no pay.
+17.01 | IT requests | Requests to IT. | A | HR,GM,IT
+17.02 | IT stock | Stock held by IT. | A | HR,GM,IT
+17.03 | Equipment records | Assets assigned to people. | A
+17.04 | Company cars and fines | Cars, fines and costs. | A | HR,GM,MG
+17.05 | Access review | Who can open what. | A | HR,GM,IT
+17.06 | Outsourced vendors | Vendors supplying staff. | A | HR,GM
+17.07 | Site crews and trades | Labour crews by site and trade. | O | HR,GM
+17.08 | IT dashboard | Counts and open items for IT. | A | HR,GM,IT
+
+## reports | Reports and dashboards | What the numbers say, for the people who need them, without exposing pay to those who should not see it.
+18.01 | Report catalogue | All reports with a short description, opened by role. | A | HR,GM
+18.02 | Payroll reports | Summary, cost by department, pay elements, salary file register, journal and sign-offs. | A
+18.03 | Payroll trend and forecast | Trend, variance, forecast, cost against budget, employer cost. | A | HR,GM,SE
+18.04 | People reports | Headcount, turnover, nationalities, leave, absence and overtime cost. | A
+18.05 | Dashboards and board report | HR and executive dashboards, owner brief and a board report. Executive dashboard and board pack are for the General manager. | A
+18.06 | Analysis builder | Pick fields and group over a fixed set of data. | A | HR,GM
+18.07 | Report templates and saved views | Save a view and reuse it. | A | HR,GM
+18.08 | Anomaly checks | Rule checks for unusual payroll entries. They are rules, not learning. | A
+18.09 | Error remedy and inspection pack | Records how an error was fixed and builds a pack for an inspector. | A
+18.10 | Ask for a report in words | A phrase table opens the matching report. No AI model. | A | HR,GM
+18.11 | CSV and PDF export | Exports are masked when amounts are hidden or the role is IT. | A | HR,GM,IT,MG,EM | path:apps/web/src/pdf/report.ts
+18.12 | Ledger reports | Trial balance, general ledger, profit and loss, balance sheet, cash and close checklist. | A | HR,GM,SE
+18.13 | Audit trail report | Who did what and when. | A
+18.14 | Gratuity, loans and reconciliation reports | Liability and reconciliation reports. | A | HR,GM,SE
+18.15 | Liability ticker and compensation reports | Live liability figures. | A | HR,GM,SE
+18.16 | Decision log and approval speed | How decisions were made and how quickly. | A | HR,GM,SE
+18.17 | Data room | Shared evidence for reviewers. | A | HR,GM,SE
+21.13 | Hide amounts | One switch masks money on screens, PDFs, exports and document reading, and IT never sees pay. | A | HR,GM,IT,MG,EM | path:apps/web/src/ui/mask.ts
+
+## uae | UAE workforce rules | Records and views for the rules that apply to UAE employers. Figures are indicative, each shows its source and status, and none says that a company meets a requirement.
+19.01 | Emiratisation tracking | Headcount by nationality against a dated target, with source status per figure. | A
+19.02 | Emiratisation optimiser | Tests hiring options against the target. | A | HR,GM
+19.03 | Visas and residence papers | Tracks papers and renewal dates. | A
+19.04 | PRO cases | Cases, quotes and sharing with the PRO. | A
+19.05 | Authority correspondence | Registers letters to and from authorities. | A
+19.06 | Labour card, Emirates ID and passport expiry | Expiry feeds for each. | A
+19.10 | Safety incidents | Records incidents and reports. | A
+19.11 | Labour-law what-if and law watch | Tries a rule change and tracks rule changes. | A | HR,GM
+19.12 | Site passport and case binder | A binder per site. | O | HR,GM
+19.13 | Policy acknowledgement | Records who acknowledged which policy. | A
+19.15 | Contractor signals | Signals that a contractor may be working like an employee. | A | HR,GM
+N15 | Emiratisation and Nafis rules | A rule pack of 67 rules (headcount band, dated target, gap, hiring needed, salary test, contribution exposure, GCC share) with status and source tier on every rule; Emirati records; a Nafis enrolment and change list; GCC and pension view. A change that moves the count needs a second person's sign-off. | A | HR,GM,SE | path:apps/web/src/emirati
+
+## finance | Accounting and finance | The books are part of the system: a paid run posts once, and everything else reads from the ledger.
+20.01 | General ledger | Journals, chart of accounts, trial balance, posting matrix, periods and close. | A
+20.03 | Supplier payables | Suppliers, bills, bank-change verification and statement check. | A | HR,GM,SE
+20.06 | Payroll journal posting | An approved run posts its journal to the ledger. | A | HR,GM,SE
+20.07 | Bank reconciliation statement | The reconciliation as a statement. | A | HR,GM,SE
+N16 | Journal export with account mapping | Exports journals as a generic or summary file with the client's own account codes. The file must tie to the trial balance, every export is logged with a checksum, and a mapping change needs two people. No file is made while amounts are hidden. | A | HR,GM,SE | path:apps/web/src/gexport
+20.05 | ERP and ledger export settings | Settings pages and a preview of what would be sent. Nothing is connected. | P | HR,GM,IT,SE
+24.10 | Rules and sources page | Each rule with its source and status. | A | HR,GM,IT
+
+## security | Security, access and audit | Who can sign in, what each seat can see and the record of what happened.
+21.01 | Users, invites and roles | Invite people and assign a role. | A | HR,GM,IT
+21.02 | Seats | Twelve grants on a base role (for example finance officer, PRO coordinator, auditor, chairman board). A grant never opens one person's pay, and some pairs cannot be held together. | A | HR,GM,IT
+21.03 | Sign-in settings and single sign-on | Sign-in options, including an OIDC flow on the server. | A | HR,GM,IT
+21.04 | Second-step check | Enrol and confirm a second check for sensitive routes. The demonstration uses a simulated phone code. | A | HR,GM
+21.05 | Audit trail | Append-only and hash-chained, with a verify check and a tamper demonstration. | A
+21.06 | API keys and webhooks | Create keys and webhook endpoints. | A | HR,GM,IT
+21.07 | Periodic access review | Review who has access. | A | HR,GM,IT
+21.08 | Auditor access | Time-boxed, read-only access. | A | HR,GM,IT
+21.10 | Privacy settings and retention | Data requests and the retention run. | A | HR,GM,IT
+21.11 | Rule packs and rule-change preview | See rule values and preview a change before it applies. | A | HR,GM,IT
+21.14 | Long-session reminder | A reminder before a session runs long. | A | HR,GM,IT,MG,EM | path:apps/web/src/session/LongSessionNotice.tsx
+24.04 | Chairman read-only board | A read-only seat with separation-of-duties exclusions. | A | GM
+24.07 | Undo | Every action in the demonstration can be undone, and the undo is logged. | A | HR,GM,IT,MG,EM | path:apps/web/src/shell/actions/ActionHost.tsx
+21.09 | Data location setting | A page where the company states where data should live. It is a stated choice. | P | HR,GM,IT
+
+## everyday | Language, devices and everyday use | The same product in two languages, on a phone or at a desk.
+23.01 | Home | Approvals inbox, what needs doing and the pay run summary. | A | HR,GM,IT,MG,EM
+23.02 | Command palette | Search every screen you can reach. | A | HR,GM,IT,MG,EM | path:apps/web/src/shell/CommandPalette.tsx
+23.03 | Arabic and English | Right-to-left layout in Arabic. The Arabic wording is awaiting a native review. | A | HR,GM,IT,MG,EM | path:apps/web/src/i18n/LocaleProvider.tsx
+N17 | Arabic option in the top bar | A visible switch between Arabic and English on every screen. | A | HR,GM,IT,MG,EM | path:apps/web/src/shell/TopBar.tsx
+N18 | Arabic PDF output | PDFs can be drawn right to left with embedded Arabic fonts and keep copy and search in reading order. Arabic letter templates are not included. | A | HR,GM,IT,MG,EM | path:apps/web/src/pdf
+23.04 | Light, dark, density and phone layout | Themes, a compact density, and layouts for phones. | A | HR,GM,IT,MG,EM | path:apps/web/src/theme/tokens.css
+24.05 | Sector configurations | Switches modules, wording and rule values for a sector (bank, insurer, contractor). | A | HR,GM
+24.16 | Guided desks | First weeks, week view, cover while away, date checks. | A
