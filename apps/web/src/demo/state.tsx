@@ -172,8 +172,12 @@ export function reduce(s: DemoState, a: Action): DemoState {
     case "notes-unread": return { ...s,
       notesRead: s.notesRead.filter((x) => !a.ids.includes(x)) };
     default: {
-      const slice = registry().slices().reducers.get(a.type);
-      return slice === undefined ? s : slice.reduce(s, a);
+      const reg = registry();
+      const slice = reg.slices().reducers.get(a.type);
+      if (slice === undefined) return s;
+      // Cross-module steps (task 27): none unless a wiring module is in.
+      return reg.effectsFor(a.type).reduce((n, e) => e.run(s, n, a),
+        slice.reduce(s, a));
     }
   }
 }
