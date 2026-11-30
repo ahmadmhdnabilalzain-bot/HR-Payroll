@@ -1,5 +1,5 @@
 import {
-  employeeById, homeRolePersonas, type HomeRole,
+  employeeById, homeRolePersonas, type DemoCompany, type HomeRole,
 } from "@payroll/demo-data";
 import { ApiError } from "../api";
 import type { Person, RoleId } from "../views";
@@ -13,8 +13,7 @@ const ROLE_WORD: Record<RoleId, string> = { employee: "Employee",
   manager: "Team manager", hr: "HR manager", gm: "General manager" };
 
 /** Employee id to seat for the four phone roles (IT is skipped). */
-export function phoneRoles(c: Parameters<typeof homeRolePersonas>[0])
-  : Map<string, RoleId> {
+export function phoneRoles(c: DemoCompany): Map<string, RoleId> {
   const out = new Map<string, RoleId>();
   for (const p of homeRolePersonas(c)) {
     const seat = SEAT[p.role];

@@ -1,8 +1,8 @@
 import { buildDemoCompany, type DemoCompany } from "@payroll/demo-data";
 import type { Clock } from "../clock";
-import type {
-  ClockEventView, Decision, MyRequestView, RoleId,
-} from "../views";
+import type { ClockEventView, Decision, MyRequestView, RoleId }
+  from "../views";
+import { phoneRoles } from "./people";
 
 /** A leave request made through the mock, with its day count. */
 export interface ExtraLeave { view: MyRequestView; typeId: string;
@@ -24,8 +24,8 @@ export interface MockCtx {
   roles: Map<string, RoleId>;
 }
 
-export function makeCtx(clock: Clock | null, roles: Map<string, RoleId>)
-  : MockCtx {
-  return { c: buildDemoCompany(), clock, roles, state: {
+export function makeCtx(clock: Clock | null): MockCtx {
+  const c = buildDemoCompany();
+  return { c, clock, roles: phoneRoles(c), state: {
     events: new Map(), decisions: new Map(), extraLeave: new Map() } };
 }
