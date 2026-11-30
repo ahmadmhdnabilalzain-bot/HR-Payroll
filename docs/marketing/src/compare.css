@@ -85,7 +85,7 @@ td{padding:.9mm 3mm .9mm 0;line-height:1.26}
 table.bh td{padding:1.1mm 2.5mm 1.1mm 0}
 .obj div{padding:1.2mm 0}
 
-.wy .ho{display:table;margin:0 0 .6mm 0}
+.wy .ho{display:table;margin:0 0 .8mm 0;padding:1mm 1.8mm;line-height:1.15}
 
 #p2 td{padding-top:.75mm;padding-bottom:.75mm}
 
@@ -151,3 +151,4 @@ table.bh .wy{margin-top:0}
 
 #p3 td,#p4 td{padding-top:.6mm;padding-bottom:.6mm}
 #p4 table.bh td{padding-top:.45mm;padding-bottom:.45mm}
+.wy .ho{padding:1mm 1.8mm !important;line-height:1.2 !important;box-sizing:border-box}

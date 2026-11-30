@@ -110,7 +110,6 @@ NEW-12 | My attendance | A person's own month of logged attendance. | A | path:a
 6.06 | Shifts and branch pay | Shift definitions and pay per branch. | A
 6.07 | Shift swaps | Swaps between staff, with sign-off. | A
 6.08 | Attendance against shifts | What happened compared with what was rostered. | A
-6.09+6.10 | Timesheets | Timesheets prepared, submitted and signed off, with signed-off hours becoming pay inputs. | A
 6.11 | Overtime requests and cost | Overtime requested, signed off and costed; the pay engine applies overtime, night and rest-day uplifts. | A
 6.12+24.15 | Work-from-home days | HR's summary of work-from-home days against each person's limit, for the month. | A
 6.13 | Time clock consent bar | A bar that shows staff the time clock is active and records their consent. | A
@@ -151,13 +150,12 @@ N11 | Cut-off day | A company setting for which month's payroll an expense, corr
 24.01 | Why this number | For a worked-out figure, the rule, inputs and source status behind it, with a PDF export. | A
 24.02 | Not-computed marks | A payslip marks what the engine did not calculate, such as a UAE national's pension; a settlement lists open dues. | A
 24.03 | Two-person controls | No repeat signer, corrections decided by a second person, verified supplier bank changes, reconciliation signed by someone other than the preparer. | A
-24.11 | Repeat-safe pay-run creation | Creating a pay run twice returns the same run, and expense claims are frozen into it. | A
 
 ## wps | Salary file and payments | The file that pays staff, checked before it leaves, and a record of where it went.
 8.01 | WPS salary file (SIF) | Generates the salary information file with a signed chain and validates it. | A
 8.02 | Bank salary file | A bank salary file in a layout other than SIF. | A
 8.03 | File check before pay | Checks account numbers, routing and totals before the file is used. | A
-8.04+19.07 | WPS route setting | Per company: required, excluded or not yet confirmed, with late-file fines tracked. | A
+8.04+19.07 | WPS route setting | Per company: required, excluded or not yet confirmed, with the due date, late alert and fine values set from it. | A
 8.05 | Record where the file went | Records the route used and the bank's result lines. | A
 8.09 | Payment status | Status per employee, from pasted results or the demonstration channel. | A
 N12 | Payment channel interface | One interface that payment channels plug into, with a clearly labelled Demo channel. | A
@@ -168,8 +166,6 @@ N12 | Payment channel interface | One interface that payment channels plug into,
 
 ## expenses | Expenses, travel and benefits | Claims with receipts, travel records and the benefits that sit beside pay.
 9.01 | Expense claims | Claims with receipts, categories and VAT, signed off and paid. | A
-9.02 | Expense policy | Caps, duplicate checks and policy rules for claims. | A
-9.03 | Expense reports | Summary, VAT register, ageing, unpaid and payouts. | A
 9.07 | Receipt capture | Receipts attached to claims. | A
 9.04 | Decisions inbox | One inbox of pending decisions, with configurable chains. | A
 9.05 | Business travel and tickets | Travel requests and tickets for business trips. | A
@@ -213,8 +209,8 @@ N9 | Warnings case record | A caution or warning case with the person's written 
 
 ## comms | Communication, requests and tasks | The conversations and requests around HR work, kept as records.
 15.01 | Messages | Direct threads with votes and read marks. | A
+15.04 | Notifications | A bell with the notices that wait for each person. | A
 15.03 | Announcements | Company announcements, with one area for managers and one for staff. | A
-15.04 | Notifications | In-app and email notifications with preferences, fallback and quiet hours. | A
 15.06 | Email in | A forwarded email that becomes an item. | A
 15.05+24.14 | Decisions by message | Sign-off from a messaging app or email by opt-in, with settings and a change log. | A
 16.01 | HR help desk | Questions and requests from staff. | A
@@ -256,8 +252,8 @@ NEW-17 | Chart tools | Charts with a crosshair, dashed unpaid values and copy as
 21.13+24.06 | Hide amounts | One switch masks money on screens, PDFs and document reading and keeps it out of exports; IT never sees pay. | A
 
 ## uae | UAE workforce | Records and views for rules that apply to UAE employers; figures are indicative and show their source and status.
-19.01 | Emiratisation tracking | Headcount by nationality against a dated target, with source status per figure. | A
-19.02 | Emiratisation optimiser | Tests hiring options against the Emiratisation target. | A
+19.01 | Emiratisation tracking | Headcount by nationality against the target the client confirms, with source status per figure. | A
+19.02 | Emiratisation optimiser | Shows what one hire or one departure changes against the Emiratisation target. | A
 N15 | Emiratisation and Nafis rules | A rule pack with status and source tier on every rule, Emirati records, and a Nafis enrolment and change list. | A
 19.03 | Visas and residence papers | Papers and renewal dates. | A
 19.04 | PRO cases | Cases, quotes and sharing with the PRO. | A
@@ -270,10 +266,8 @@ N15 | Emiratisation and Nafis rules | A rule pack with status and source tier on
 20.01 | General ledger | Journals, chart of accounts, trial balance, posting matrix, periods and close. | A
 20.06 | Payroll journal posting | A signed-off run posts its journal to the ledger. | A
 20.03 | Supplier payables | Suppliers, bills, bank-change verification and statement check. | A
-20.04 | E-invoice import | Supplier invoices supplied as XML, read into bills. | A
 N16 | Journal export with account mapping | Journals exported as a generic or summary file with the client's own account codes, logged with a checksum. | A
 20.05 | ERP and ledger export settings | Settings and a preview of what an ERP or ledger export would contain. | A
-24.09 | Ledger integrity check | A tamper anchor on the ledger and a check that compares against it. | A
 
 ## security | Security, access and audit | Who can sign in, what each seat can see and the record of what happened.
 21.01 | Users, invites and roles | Invitations and role assignment. | A
@@ -287,8 +281,6 @@ N16 | Journal export with account mapping | Journals exported as a generic or su
 21.14 | Long-session reminder | A reminder before a session runs long. | A
 24.07 | Undo | Actions can be undone, and each undo is logged. | A
 21.09 | Data location setting | A page where the company states where its data should live; it records a stated choice. | A
-21.12 | Configuration versions | Versioned company configuration and signed packs. | A
-24.13 | Developer guide and OpenAPI | A developer guide and OpenAPI description served by the API. | A
 
 ## everyday | Workspace, language and display | The shell around the work: Home, search, navigation, languages and themes.
 23.01 | Home by role | HR and the General manager see the next step, figures and decisions; managers their team; employees their own pay day. | A
@@ -311,9 +303,15 @@ H-PR-26 | Deduction basis | Records the basis for each deduction when it is appl
 H-CH-08 | Suspension | Suspension as a recorded state in the employee lifecycle. | H
 H-WP-02 | Bank salary file layouts | Salary file layouts for each client's bank, once that bank is known. | H
 H-WP-07 | Salary file reconciliation | Matches salary file results and rejected records against what was sent. | H
-H-LA-05 | Air tickets | Air ticket entitlement and the claims made against it. | H
 H-UC-02 | Pension contribution rules | Contribution rules for UAE nationals, added once a primary source has been read and signed off. | H
 H-AD-05 | Hospitality and logistics profiles | Starting profiles for hospitality and logistics companies. | H
 H-TA-15 | Work-from-home desktop agent | A desktop agent samples activity with consent, shows an indicator, can pause, and keeps records for a set period. | H
 H-LE-03 | Ledger statements | Profit and loss, balance sheet and cash reports read from the ledger. | H
+H-EX-02 | Expense policy and reports | Caps and duplicate checks on claims, and summary, VAT register, ageing and payout reports. | H
+H-LE-04 | E-invoice import | Supplier invoices supplied as XML, read into bills. | H
+H-TS-01 | Timesheets | Timesheets prepared, submitted and signed off, with signed-off hours becoming pay inputs. | H
+H-PR-27 | Repeat-safe pay-run creation | Creating a pay run twice returns the same run, and expense claims are frozen into it. | H
+H-LE-05 | Ledger integrity check | A tamper anchor on the ledger and a check that compares against it. | H
+H-SE-01 | Configuration versions and developer guide | Versioned company configuration with signed packs, and a developer guide and OpenAPI description served by the API. | H
+H-NT-04 | Email notifications | Email notifications with preferences, fallback and quiet hours. | H
 H-LE-02 | Month-end close | Accruals, provisions, expense schedules and a close checklist, signed off and booked. | H
