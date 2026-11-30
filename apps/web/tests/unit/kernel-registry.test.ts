@@ -175,6 +175,10 @@ const ADDED = {
     "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",
     "crm.activities", "crm.quotes", "crm.renewals", "crm.nudges",
     "crm.reports", "setup.crm-templates",
+    // The service desk (24dy).
+    "helpdesk.overview", "helpdesk.tickets", "helpdesk.intake",
+    "helpdesk.articles", "helpdesk.visits", "helpdesk.reports",
+    "helpdesk.my", "setup.helpdesk",
     // Recurring and unit pay, contributions by days worked (24da).
     "payelements.list", "payelements.contributions",
     // Gratuity liability and its accrual posting (24da rows 24, 25).
@@ -247,7 +251,8 @@ const ADDED = {
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-cards", "notify-email", "security-review", "crm", "books",
+    "notify-cards", "notify-email", "security-review", "crm",
+    "helpdesk", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
     "tempstaff", "uxpeople"],
@@ -410,6 +415,15 @@ const ADDED = {
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
     "crm-renewal-close",
+    // The service desk (24dy).
+    "hd-ticket-create", "hd-email-in", "hd-ticket-assign",
+    "hd-ticket-queue", "hd-ticket-priority", "hd-ticket-reply",
+    "hd-ticket-note", "hd-ticket-status", "hd-ticket-escalate",
+    "hd-customer-message", "hd-survey-answer", "hd-handoff-task",
+    "hd-visit-request", "hd-visit-set", "hd-canned-save",
+    "hd-canned-remove", "hd-article-save", "hd-article-publish",
+    "hd-article-vote", "hd-queue-save", "hd-policy-save",
+    "hd-settings-set", "hd-clock-advance", "hd-clock-reset",
     "at-settings", "at-entitle", "at-claim", "at-claim-sign",
     "at-claim-decline", "at-claim-book", "at-link", "cal-settings",
     "cal-connect", "cal-disconnect", "cal-sync", "cal-demo-change",
@@ -482,6 +496,7 @@ const ADDED = {
     "nextR360",
     "rbuilder",
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
+    "helpdesk",
     "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
     "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
     "partRequests", "staffingVersions", "purchase",
@@ -491,7 +506,7 @@ const ADDED = {
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+  slices: 89,
 };
 
 /**
@@ -639,7 +654,8 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "assets", "budgets", "crm", "dataimport", "devices",
-        "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
+        "docgaps", "gexport", "helpdesk", "hrflags", "insights-alerts",
+        "learning",
         "leaveadv", "ledger",
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
         "payrun", "people-expiry", "people-more", "people-requests",
@@ -651,7 +667,8 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
         "crm", "dataimport", "docgaps", "emirati",
-        "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
+        "exitdocs", "gexport", "helpdesk", "hirepol", "hrflags", "leaveadv",
+        "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
         "people-expiry", "people-more", "peopleterms", "purchase", "resign",
         "sales", "stock", "suspension", "tempstaff",
