@@ -14,9 +14,8 @@
   display: grid;
   align-content: start;
   min-inline-size: 0;
-  padding: 6px;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  padding: 0;
+  border-block-start: var(--rule-w, 2px) solid var(--color-text);
 }
 
 .tileHead {
@@ -166,9 +165,8 @@ a.tileHead:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4) var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
+  padding: var(--space-4) 0;
+  border-block-start: var(--rule-w, 2px) solid var(--color-text);
 }
 
 .chainText {

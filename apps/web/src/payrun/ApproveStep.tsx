@@ -1,16 +1,16 @@
 import { switchLabel } from "../demo/sign-in";
 import { useRunApproval, useSwitchRole } from "../demo/actions";
-import { isBlocking, openIssues, runApprovalId } from "../demo/derive";
+import { runApprovalId } from "../demo/derive";
 import { decisionLocked, useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { formatDate, formatTime } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
-import { Money } from "../ui/Money";
 import { ScriptSignature, SignStamp } from "../ui/SignStamp";
-import { useRef } from "react";
-import { useHeightTween } from "../ui/heightTween";
+import { useState } from "react";
 import { ReleaseStatus } from "./ReleaseStatus";
+import { ApproveAction } from "./RunBar";
+import { SignChanges, SignChecks, SignFigures } from "./SignMain";
 import b from "../ui/button.module.css";
 import { ChainItem } from "./flow/ChainList";
 import { financeRow } from "./flow/rows";
@@ -18,6 +18,7 @@ import { useRunFlow } from "./flow/useRunFlow";
 import { decisionTime, demoClockIso, nowMs } from "./model";
 import { useDecide } from "./useDecide";
 import type { Go } from "./PayRun";
+import g from "./Sign.module.css";
 import s from "./PayRun.module.css";
 
 /** A list of names in a sentence: "A", "A and B", "A, B and C". */
@@ -37,7 +38,6 @@ export function ApproveStep(p: { go: Go }) {
   const a = useRunApproval();
   const detail = useRunDetail();
   const switchRole = useSwitchRole();
-  const h = data.headline();
   const cal = data.payCalendar();
   const people = data.runPeople();
   const maker = data.employee(people.makerId);
@@ -45,10 +45,9 @@ export function ApproveStep(p: { go: Go }) {
   const id = runApprovalId(data);
   const verdict = id === null ? undefined : state.decided[id];
   const at = id === null ? null : decisionTime(id);
-  const open = openIssues(data, state).filter((i) => !isBlocking(i))
-    .length;
   const blockedNames = a.blockedBy.map((x) => data.employee(x).name[lang]);
   const { decide, undo } = useDecide();
+  const [ack, setAck] = useState(false);
   const flow = useRunFlow();
   const fin = financeRow(flow, true);
   // Undo sits under the decision it takes back (the stamp, or "Sent
@@ -63,8 +62,6 @@ export function ApproveStep(p: { go: Go }) {
   const fresh = at !== null && nowMs() - at < 2000;
   // The card loses "Send back" and the reason as the run is signed:
   // its height eases (250 ms) rather than jumping.
-  const box = useRef<HTMLDivElement>(null);
-  useHeightTween(box, verdict);
   const blocked = a.blockedBy.length > 0;
   // Why Approve, or Continue to Pay, cannot be pressed yet, in words.
   const reason = !waiting ? null
@@ -79,13 +76,20 @@ export function ApproveStep(p: { go: Go }) {
       time: formatTime(demoClockIso(at, detail.preparedOn,
         detail.preparedAt), lang) });
   return (
-    <section aria-labelledby="step-title" className={s.step}>
-      <h2 id="step-title" className={s.stepTitle}>
-        {t("payrun.approveTitle")}
-      </h2>
-      <p className={s.stepSub}>{t("payrun.approveSub")}</p>
-
-      <div className={s.approveGrid}>
+    <div className={g.grid}>
+      <div className={g.main}>
+        <SignFigures />
+        <SignChecks />
+        <SignChanges />
+      </div>
+      <aside className={g.side} aria-labelledby="step-title">
+        <p className={g.eyebrowSide}>{t("payrun.nextStep")}</p>
+        <h2 id="step-title" className={g.sideTitle}>
+          {t("payrun.signNextTitle")}
+        </h2>
+        <p className={g.sideText}>
+          {t("payrun.signNextText", { name: checker.name[lang] })}
+        </p>
         <ol className={s.chain} aria-label={t("payrun.chainLabel")}>
           <li className={s.chainItem} data-state="done">
             <span className={s.chainNode} aria-hidden="true">
@@ -134,66 +138,56 @@ export function ApproveStep(p: { go: Go }) {
             )}
           </li>
         </ol>
-
-        <div ref={box} className={s.approveBox}>
-          <div className={s.approveHead}>
-            <h3 className={s.blockTitle}>{t("payrun.whatYouApprove")}</h3>
-            <ReleaseStatus released={verdict === "approve"}
-              fresh={verdict === "approve" && fresh} />
+        <ReleaseStatus released={verdict === "approve"}
+          fresh={verdict === "approve" && fresh} />
+        {reason !== null && (
+          <div className={s.why} data-tone={blocked ? "bad" : "info"}
+            role="status">
+            <span className={s.dot8} aria-hidden="true"
+              data-tone={blocked ? "bad" : "info"} />
+            <div className={s.whyText}>
+              <p id="approve-why">{reason}</p>
+              {blocked && (
+                <a href="#/pay-run/fix" className={s.inlineLink}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    p.go("fix");
+                  }}>{t("payrun.goFix")}</a>
+              )}
+              {!blocked && !a.isChecker && (
+                <button type="button"
+                  className={`${b.btn} ${b.secondary} ${s.act}`}
+                  onClick={() => switchRole("gm")}>
+                  {switchLabel(data, "gm")}
+                </button>
+              )}
+            </div>
           </div>
-          <dl className={s.approveFigures}>
-            <div>
-              <dt>{t("payrun.netTo", { count: h.headcount })}</dt>
-              <dd className={s.approveLead}>
-                <Money value={h.netTotalFils} size="hero" /></dd>
-            </div>
-            <div>
-              <dt>{t("payrun.fileTo", { count: h.sifPeople })}</dt>
-              <dd><Money value={h.sifTotalFils} size="lg" /></dd>
-            </div>
-          </dl>
-          <p className={s.checksLine}>
-            {open === 0 ? t("payrun.allChecked")
-              : t("payrun.openChecks", { count: open })}
-          </p>
-
+        )}
+        {waiting && a.isChecker && (
+          <label className={g.ack}>
+            <input type="checkbox" checked={ack}
+              onChange={(e) => setAck(e.target.checked)} />
+            <span>{t("payrun.ackText")}</span>
+          </label>
+        )}
+        <ApproveAction go={p.go} acked={ack || !waiting} />
+        {waiting && a.isChecker && !ack && (
+          <p className={g.need}>{t("payrun.ackNeed")}</p>
+        )}
+        <div className={g.acts}>
+          <a className={`${b.btn} ${b.quiet}`} href="#/home">
+            {t("payrun.saveLeave")}
+          </a>
           {waiting && a.isChecker && (
-            <div className={s.approveActions}>
-              <button type="button"
-                className={`${b.btn} ${b.quiet} ${b.large} ${s.act}`}
-                disabled={!a.canDecide}
-                onClick={() => decide("decline")}>
-                {t("payrun.declineBtn")}
-              </button>
-            </div>
-          )}
-
-          {reason !== null && (
-            <div className={s.why} data-tone={blocked ? "bad" : "info"}
-              role="status">
-              <span className={s.dot8} aria-hidden="true"
-                data-tone={blocked ? "bad" : "info"} />
-              <div className={s.whyText}>
-                <p id="approve-why">{reason}</p>
-                {blocked && (
-                  <a href="#/pay-run/fix" className={s.inlineLink}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      p.go("fix");
-                    }}>{t("payrun.goFix")}</a>
-                )}
-                {!blocked && !a.isChecker && (
-                  <button type="button"
-                    className={`${b.btn} ${b.secondary} ${s.act}`}
-                    onClick={() => switchRole("gm")}>
-                    {switchLabel(data, "gm")}
-                  </button>
-                )}
-              </div>
-            </div>
+            <button type="button" className={`${b.btn} ${b.danger}`}
+              disabled={!a.canDecide} onClick={() => decide("decline")}>
+              {t("payrun.declineBtn")}
+            </button>
           )}
         </div>
-      </div>
-    </section>
+        <p className={g.sideText}>{t("payrun.signNote")}</p>
+      </aside>
+    </div>
   );
 }
