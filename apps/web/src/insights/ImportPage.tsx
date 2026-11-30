@@ -109,6 +109,10 @@ export function ImportPage() {
       source: e.origin === "demo" ? say("r.src.demo") : e.label,
       owner: e.owner, n: e.origin === "demo" ? "-" : e.rows.length,
       m: e.rejected ?? 0 })
+    : e.kind === "connect" || e.kind === "disconnect"
+      ? say("i.ev.detail.conn", { kind: kindWord(e.data),
+        platform: e.platform === "website" ? say("cn.site")
+          : say(`p.${e.platform}` as WordKey) })
     : e.kind === "report" ? say("i.ev.detail.report",
       { kind: kindWord(e.data), format: e.format })
       : say("i.ev.detail.clear", { kind: kindWord(e.data) });
