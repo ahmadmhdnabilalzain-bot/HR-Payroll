@@ -6,7 +6,7 @@ import { useDemo } from "../../demo/state";
 import { nextTaskId } from "../../demo/tasks-state";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { PageHead, type HeaderState } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import type { ClashWarning } from "./clash";
 import { ctxOf, type Ctx } from "./source";
@@ -94,10 +94,10 @@ export function useAct(): Act {
 
 export function Page(p: { id: string; title: string; lede: string;
   back?: { label: string; href: string };
-  actions?: ReactNode; children: ReactNode }) {
+  state?: HeaderState; actions?: ReactNode; children: ReactNode }) {
   return (
     <section className={s.page} aria-labelledby={p.id}>
-      <PageHead id={p.id} title={p.title} lede={p.lede}
+      <PageHead id={p.id} title={p.title} lede={p.lede} state={p.state}
         back={p.back ?? { label: "Insight and operations",
           href: hrefOf("intel") }} actions={p.actions} />
       {p.children}

@@ -21,7 +21,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -53,6 +53,8 @@ export function StepUpPage(p: { id?: string | undefined }) {
     r.stage === "confirm").length;
   return (
     <GovPage id="step-h" title="Step-up approval"
+      state={open > 0 ? { word: `${String(open)} open`, tone: "warning" }
+        : { word: "None open", tone: "success" }}
       lede="A new salary account or an urgent payment needs a second
         person and a code on that person's own phone. Asking for it by
         phone, message or video is never enough."
@@ -62,7 +64,7 @@ export function StepUpPage(p: { id?: string | undefined }) {
       {p.id === undefined && canAct(v, "stepup") && <NewRequest />}
       <Block id="step-list" title={p.id === undefined ? "Requests"
         : "This request"}>
-        {shown.length === 0 ? <p className={s.muted}>No requests yet.</p>
+        {shown.length === 0 ? <Empty compact title="No requests yet" />
           : (
             <ul className={s.list}>
               {shown.map((r) => <Row key={r.id} r={r} />)}

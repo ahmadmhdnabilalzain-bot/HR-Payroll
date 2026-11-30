@@ -20,6 +20,7 @@ export function Inspection(p: ViewProps) {
   return (
     <div className={s.page}>
       <PageHead title="Inspection pack"
+        state={{ word: live.statusText }}
         lede="Evidence for one month: payroll register, sign-offs, salary
           file, exceptions, the audit chain check and policy versions. It
           is not an authority filing."

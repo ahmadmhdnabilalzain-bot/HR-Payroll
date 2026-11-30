@@ -4,11 +4,26 @@ import { isOffice, mayAct } from "./access";
 import { expiryFor, kitItems, reorders, stockRows, visibleKit, type KitItem }
   from "./ppe";
 import { addDaysIso } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
 const STATE = { held: "Held", expiring: "Expires soon", expired: "Expired",
   returned: "Returned" } as const;
+
+function kitState(mine: readonly KitItem[]) {
+  const n = (k: KitItem["state"]): number =>
+    mine.filter((i) => i.state === k).length;
+  if (n("expired") > 0) {
+    return { word: `${String(n("expired"))} expired`,
+      tone: "danger" as const };
+  }
+  if (n("expiring") > 0) {
+    return { word: `${String(n("expiring"))} expiring`,
+      tone: "warning" as const };
+  }
+  return { word: "All in date", tone: "success" as const };
+}
 
 /**
  * `#/intel/ppe` (Kit and uniform; My kit for a person): what was issued,
@@ -28,6 +43,7 @@ export function PpePage() {
   const gone = mine.filter((i) => i.notReturned);
   return (
     <Page id="intel-ppe" title={office ? "Kit and uniform" : "My kit"}
+      state={kitState(mine)}
       lede="Protective kit and uniform that were issued, when each runs out,
         and what has to come back.">
       <Strip items={[["Items held", mine.filter((i) => i.state !== "returned")
@@ -65,7 +81,7 @@ export function PpePage() {
         <h2 className={s.h2} id="ppe-held">Issued</h2>
         <ul className={s.list} aria-label="Issued kit">
           {mine.map((i) => <Item key={i.id} i={i} can={can && office} />)}
-          {mine.length === 0 && <li className={s.muted}>Nothing issued.</li>}
+          {mine.length === 0 && <li><Empty compact title="Nothing issued" /></li>}
         </ul>
       </section>
       {office && <Stock rows={stock} />}

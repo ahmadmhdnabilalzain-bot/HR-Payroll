@@ -98,6 +98,8 @@ export function WhatIf() {
   return (
     <section className={s.page} aria-labelledby="wi-h">
       <PageHead id="wi-h" title="Labour-law what-if"
+        state={out.missing > 0 ? { word: `${String(out.missing)} missing`,
+          tone: "warning" } : { word: "Nothing missing", tone: "success" }}
         lede={"Pick a person and a change. See the exact end-of-service, " +
           "notice, caps and dates from the engine, and what the rules " +
           "need that is still missing. Nothing here changes anything."}

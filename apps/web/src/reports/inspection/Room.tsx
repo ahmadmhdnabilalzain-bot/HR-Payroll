@@ -2,7 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
-import { FilterList, PageHead } from "../../ui/templates";
+import { Empty, FilterList, PageHead } from "../../ui/templates";
 import { DownloadPdf } from "../../pdf";
 import { PackBody, packPdf } from "./Pack";
 import { RemediesList } from "./Remedies";
@@ -40,13 +40,16 @@ export function Room() {
     return (
       <div className={s.page}>
         <PageHead title="Auditor's view" back={{ label: "Inspection pack",
-          href: hrefOf("reports", "inspection") }} />
+          href: hrefOf("reports", "inspection") }}
+          state={{ word: g === null ? "No access"
+            : status === "ended" ? "Ended" : status === "expired"
+              ? "Expired" : "Not started", tone: "warning" }} />
         <div className={s.gate}>
-          <p role="status">{g === null ? "No auditor has access."
-            : status === "ended" ? "Access was ended by a person."
-              : status === "expired" ? "Access has expired."
-                : "Access has not started yet."} The auditor sees
-            nothing until access is active.</p>
+          <Empty compact title={g === null ? "No auditor has access"
+            : status === "ended" ? "Access was ended by a person"
+              : status === "expired" ? "Access has expired"
+                : "Access has not started yet"}
+          why="The auditor sees nothing until access is active." />
           <a className={`${b.btn} ${b.primary} ${s.tap}`}
             href={hrefOf("setup", "auditor")}>Open auditor access</a>
         </div>
@@ -64,6 +67,7 @@ export function Room() {
   return (
     <div className={s.page}>
       <PageHead title="Auditor's view"
+        state={{ word: "Access active", tone: "success" }}
         back={{ label: "Inspection pack",
           href: hrefOf("reports", "inspection") }}
         lede={`${g.name}, ${g.firm}. Read only. Access ends ${

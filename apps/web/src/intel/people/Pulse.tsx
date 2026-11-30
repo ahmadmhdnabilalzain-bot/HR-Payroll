@@ -10,7 +10,7 @@ import {
 } from "./data";
 import { addDays } from "@payroll/engine";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canReadGroups, mayAnswerPulse } from "./access";
 import { Bar, css as s, dayText, NotAvailable, Notice } from "./parts";
 import { useIntel, type Intel } from "./useIntel";
@@ -42,9 +42,13 @@ export function PulsePage() {
     return <NotAvailable />;
   }
   const week = weekOf(i.today, weekday);
+  const latest = [...i.is.pulse].map((x) => x.week).sort().pop();
+  const n = i.is.pulse.filter((x) => x.week === latest).length;
   return (
     <section className={s.page} aria-labelledby="pu-h">
       <PageHead id="pu-h" title="Weekly pulse"
+        state={{ word: n === 0 ? "No answers yet"
+          : `${String(n)} ${n === 1 ? "answer" : "answers"}` }}
         lede={"One tap on Fridays. Answers are anonymous and shown only " +
           "for groups of five or more. There is no view of one person."}
         back={{ label: "Home", href: "#/home" }} />

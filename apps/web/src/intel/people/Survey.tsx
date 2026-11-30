@@ -7,7 +7,7 @@ import {
   type Alumnus,
 } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canSurvey } from "./access";
 import { Bar, css as s, dayText, ihref, NotAvailable, Notice, OutsideFrame,
   Strip } from "./parts";
@@ -44,6 +44,8 @@ export function SurveyPage() {
   return (
     <section className={s.page} aria-labelledby="sv-h">
       <PageHead id="sv-h" title="Exit follow-up survey"
+        state={{ word: `${String(all)} ${all === 1 ? "answer"
+          : "answers"}` }}
         lede={"Thirty days after the last day, with the leaver's consent " +
           "given at exit. HR sees groups, never a single answer."}
         back={{ label: "Joining and leaving",

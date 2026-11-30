@@ -57,11 +57,11 @@ export function briefLive(i: BriefItem, x: BriefLiveInput): LiveRow {
 }
 
 /** The owner brief's table rows: item, what next, figure. */
-export function briefRows(brief: OwnerBrief, x: BriefLiveInput,
-  m: (f: Fils) => string): string[][] {
+export function briefRows<C = string>(brief: OwnerBrief,
+  x: BriefLiveInput, m: (f: Fils) => C): (string | C)[][] {
   const rows = brief.items.map((i) => {
     const n = briefLive(i, x);
-    const figure = n.amount !== null ? m(n.amount)
+    const figure: string | C = n.amount !== null ? m(n.amount)
       : n.count !== null ? String(n.count) : "";
     return [`${i.area}: ${n.item}`, `${n.text} ${n.next}`, figure];
   });
@@ -92,8 +92,8 @@ export function itRows(it: ItDashboard, check: { ok: boolean;
 }
 
 /** The board pack's rows, the live ones read from the shared figures. */
-export function boardRows(board: BoardPack, fig: Figures,
-  m: (f: Fils) => string): string[][] {
+export function boardRows<C = string>(board: BoardPack, fig: Figures,
+  m: (f: Fils) => C): (string | C)[][] {
   return board.rows.map((r) => {
     const text = r.live === "issues-open" ? String(fig.open) : r.text;
     return [`${r.topic}: ${r.measure}`, r.note,

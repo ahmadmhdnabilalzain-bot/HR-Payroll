@@ -32,6 +32,8 @@ export function Settings() {
   };
   return (
     <Page id="intel-set" title="Insight and operations"
+      state={{ word: `${String(OPS_MODULES.filter((m) =>
+        enabled(set, m.id)).length)} of ${String(OPS_MODULES.length)} on` }}
       lede="Switch modules on or off, and enter the dates and limits your
         company follows. Nothing here is built in as official.">
       <section className={s.section} aria-labelledby="set-sector">

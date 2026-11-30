@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { PageHead, type HeaderState } from "../../ui/templates";
 import s from "./gov.module.css";
 
 export const govHref = (...rest: string[]): string =>
@@ -10,10 +10,10 @@ export const govHref = (...rest: string[]): string =>
 /** A page of the module: head, then children. */
 export function GovPage(p: { id: string; title: string; lede: string;
   back?: { label: string; href: string } | undefined;
-  actions?: ReactNode; children: ReactNode }) {
+  state?: HeaderState; actions?: ReactNode; children: ReactNode }) {
   return (
     <section className={s.page} aria-labelledby={p.id}>
-      <PageHead id={p.id} title={p.title} lede={p.lede}
+      <PageHead id={p.id} title={p.title} lede={p.lede} state={p.state}
         back={p.back ?? { label: "Home", href: hrefOf("home") }}
         actions={p.actions} />
       {p.children}

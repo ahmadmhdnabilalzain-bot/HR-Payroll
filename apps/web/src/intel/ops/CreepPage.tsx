@@ -3,6 +3,7 @@ import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { creepRows, type Creep } from "./creep";
 import { addDaysIso } from "./source";
+import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
@@ -19,6 +20,9 @@ export function CreepPage() {
   const th = c.set.creep;
   return (
     <Page id="intel-creep" title="Role review prompts"
+      state={prompts.length === 0 ? { word: "No prompts", tone: "success" }
+        : { word: `${String(prompts.length)} to look at`,
+          tone: "warning" }}
       lede="When the work a person was given no longer matches their role
         profile, here is a prompt to look at the role or the grade. It
         never changes either.">
@@ -28,7 +32,8 @@ export function CreepPage() {
       <ul className={s.list} aria-label="Role review prompts">
         {prompts.map((r) => <Row key={r.employeeId} r={r} />)}
         {prompts.length === 0 && (
-          <li className={s.muted}>No one is above the threshold.</li>)}
+          <li><Empty compact title="No one is above the threshold"
+            why="Nobody has enough tasks outside their profile." /></li>)}
       </ul>
       {rows.length > prompts.length && (
         <section className={s.section} aria-labelledby="cr-all">
