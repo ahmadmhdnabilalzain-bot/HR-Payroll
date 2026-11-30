@@ -5639,7 +5639,7 @@ Zoho research (docs/marketing/inventory/zoho-research.md) is merged.
 
 | # | Capability | Documented by | MubinFlow today | Status |
 |---|-----------|---------------|-----------------|--------|
-| 1 | Native mobile apps (iOS, Android) | Bayzat, Keka | Phone layouts in the browser | PENDING BUILD |
+| 1 | Native mobile apps (iOS, Android), App Store and Google Play | Bayzat, Keka | Phone layouts in the browser | COMING LATER (owner, 30 Nov; see 24cz) |
 | 2 | Pay the bank directly (exchange-house and bank routes) | Bayzat | Files made and checked; Demo channel only | PENDING BUILD |
 | 3 | Applicant tracking depth (AI CV ranking, video interviews, job boards, career pages) | Bayzat, Keka | Requisitions, pipeline, scorecards, offers | PENDING BUILD |
 | 4 | Learning courses (LMS) | Bayzat, Keka | Completion records, short safety trainings | PENDING BUILD |
@@ -5703,3 +5703,12 @@ promises like every other pending build (24cv). Build conditions:
   material says "Included at handover", never "built".
 - STILL OPEN, not a build question: "data is never deleted" (24ak) against
   a person's privacy removal request. Needs the owner's legal ruling.
+
+### 24cz. Owner direction: App Store and Google Play later (30 Nov 2026)
+MubinFlow will be available as native apps on the Apple App Store and
+Google Play later. Timing: later, after handover (not part of the
+handover promise in 24cv; gap row 1, native mobile apps, is re-labelled
+"COMING LATER: App Store and Google Play"). Sales wording: "Native iOS
+and Android apps, on the App Store and Google Play, are coming." No date,
+no store ratings or approval claims, never "available now". Until then
+the product runs in the phone browser (built).
