@@ -181,13 +181,13 @@ describe("the stock port", () => {
     adapter.install();
     expect(stockPort().present).toBe(true);
     let w = withShift();
-    expect(onHand(w.s, "PAP-A4")).toBe(60);
-    w = go(w, "gm", saleA(w.s, [["PAP-A4", 2], ["PEN-B10", 1]], gm));
-    expect(onHand(w.s, "PAP-A4")).toBe(58);
+    expect(onHand(w.s, "CBL-C6")).toBe(370);
+    w = go(w, "gm", saleA(w.s, [["CBL-C6", 2], ["PEN-B10", 1]], gm));
+    expect(onHand(w.s, "CBL-C6")).toBe(368);
     const out = w.s.stock.moves.filter((m) => m.kind === "out");
     expect(out).toHaveLength(1);
     expect(out[0]).toMatchObject({ qty: 2, reason: "sale",
-      ref: "POS T1-0006", value: 17_000 });
+      ref: "POS T1-0006", value: 600 });
     const l = buildLedger(src(w.s, "B"));
     const stock = l.journals.filter((j) => j.source === "stock");
     expect(stock).toHaveLength(1);
@@ -199,11 +199,11 @@ describe("the stock port", () => {
   it("ON: a manager's sale still moves stock; a void puts it back", () => {
     adapter.install();
     let w = go(start(), "manager", openShift(mgr));
-    w = go(w, "manager", saleA(w.s, [["TON-K1", 3]], mgr));
-    expect(onHand(w.s, "TON-K1")).toBe(9);
+    w = go(w, "manager", saleA(w.s, [["CBL-C6", 3]], mgr));
+    expect(onHand(w.s, "CBL-C6")).toBe(367);
     w = go(w, "manager", { type: "pos-void", saleId: "sale-6",
       reason: "Entered twice", by: mgr, on: DAY });
-    expect(onHand(w.s, "TON-K1")).toBe(12);
+    expect(onHand(w.s, "CBL-C6")).toBe(370);
     expect(w.s.stock.moves.filter((m) => m.kind === "void")).toHaveLength(
       1);
   });
@@ -212,24 +212,24 @@ describe("the stock port", () => {
     () => {
       adapter.install();
       let w = withShift();
-      w = go(w, "gm", saleA(w.s, [["CLN-FL", 10]], gm));
-      expect(onHand(w.s, "CLN-FL")).toBe(110);
+      w = go(w, "gm", saleA(w.s, [["CBL-C6", 10]], gm));
+      expect(onHand(w.s, "CBL-C6")).toBe(360);
       const sale = w.s.pos.sales[0]!;
       const ret = (n: number) => go(w, "gm", { type: "pos-return",
         saleId: sale.id, lines: [{ lineId: sale.lines[0]!.id, qty: n }],
         reason: "Wrong tin", by: gm, on: DAY });
       w = ret(4);
-      expect(onHand(w.s, "CLN-FL")).toBe(114);
+      expect(onHand(w.s, "CBL-C6")).toBe(364);
       w = ret(6);
-      expect(onHand(w.s, "CLN-FL")).toBe(120);
+      expect(onHand(w.s, "CBL-C6")).toBe(370);
     });
 
   it("ON: refuses more than is on hand, as stock does", () => {
     adapter.install();
     const w = withShift();
-    expect(go(w, "gm", saleA(w.s, [["PAP-A4", 61]], gm)).s.pos)
+    expect(go(w, "gm", saleA(w.s, [["CBL-C6", 371]], gm)).s.pos)
       .toBe(w.s.pos);
-    expect(go(w, "gm", saleA(w.s, [["PAP-A4", 60]], gm)).s.pos.sales)
+    expect(go(w, "gm", saleA(w.s, [["CBL-C6", 370]], gm)).s.pos.sales)
       .toHaveLength(1);
   });
 
@@ -247,9 +247,9 @@ describe("the stock port", () => {
       adapter.uninstall();
       expect(stockPort().present).toBe(false);
       let w = withShift();
-      w = go(w, "gm", saleA(w.s, [["PAP-A4", 61]], gm));
+      w = go(w, "gm", saleA(w.s, [["CBL-C6", 371]], gm));
       expect(w.s.pos.sales).toHaveLength(1);
-      expect(onHand(w.s, "PAP-A4")).toBe(60);
+      expect(onHand(w.s, "CBL-C6")).toBe(370);
       expect(w.s.stock.moves).toEqual([]);
       const l = buildLedger(src(w.s, "B"));
       expect(l.journals.filter((j) => j.source === "stock")).toEqual([]);
