@@ -207,6 +207,7 @@ export const home = {
   kpiAsks: "Requests open",
   decTitle: "Waiting for a decision",
   decAll: "All {count} priorities",
+  decMore: "{count} more",
   decDecide: "Decide",
   decOpen: "Open",
   decNone: "Nothing is waiting for a decision.",

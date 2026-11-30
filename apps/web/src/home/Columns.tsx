@@ -10,7 +10,7 @@ import { areaHref } from "./inbox/model";
 import s from "./Columns.module.css";
 
 /** Rows each list shows before "All priorities". */
-const TOP = 4;
+const TOP = 6;
 
 /**
  * "Waiting for a decision": the top four, each a whole-row link with
@@ -57,6 +57,12 @@ export function Decisions(p: { onAll(): void }) {
               </li>
             );
           })}
+          {all.length > TOP && (
+            <li className={s.row}>
+              <a className={s.all} href={hrefOf("home", "decisions")}>
+                {t("home.decMore", { count: all.length - TOP })}</a>
+            </li>
+          )}
         </ul>
       )}
     </section>
