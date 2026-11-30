@@ -27,6 +27,7 @@ import { rot } from "./rot";
 import { resign } from "./resign";
 import { ersick } from "./ersick";
 import { hirecost } from "./hirecost";
+import { parttime } from "./parttime";
 import { shell } from "./shell";
 import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
@@ -37,5 +38,5 @@ import { devices } from "./devices";
 
 export const ar: ArOf<EnCatalog> = { absence, billing, common, errors, shell,
   home, people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me,
-  welcome, resign, ersick, hirecost, flags, exitdoc, warnings, kit, nav, rot,
+  welcome, resign, ersick, hirecost, parttime, flags, exitdoc, warnings, kit, nav, rot,
   wfh, devices, attpay, resume, postings, mailmerge, learning };

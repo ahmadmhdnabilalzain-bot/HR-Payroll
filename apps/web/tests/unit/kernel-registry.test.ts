@@ -119,7 +119,8 @@ const DESK_BATCH_2 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["people.hire-cost", "people.hire-emirati",
+  areas: ["people.part-time", "people.probation-check",
+    "people.hire-cost", "people.hire-emirati",
     "reports.hire-cost", "setup.candidate-retention",
     "time.absences", "time.leave-balances", "me.absence",
     "setup.pay-policy", "reports.pension-contributions",
@@ -179,7 +180,7 @@ const ADDED = {
     // The report builder, BI feed and statutory layouts (REP-018/20/21).
     "reports.builder", "reports.feed", "reports.statutory"],
   sections: [
-    "hirecost", "commissions", "regulated-roles", "labour", "ledger", "resign",
+    "parttime", "hirecost", "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
@@ -192,7 +193,7 @@ const ADDED = {
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
     "warning", "learning"],
-  reducers: ["hc", "agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
+  reducers: ["pt", "hc", "agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
@@ -319,7 +320,7 @@ const ADDED = {
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
-  stateKeys: ["hireCost", "agentMonths", "regRoleSignoffs", "agentSettings",
+  stateKeys: ["partTime", "hireCost", "agentMonths", "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
@@ -352,7 +353,7 @@ const ADDED = {
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder"],
-  slices: 55,
+  slices: 56,
 };
 
 /**

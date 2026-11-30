@@ -34,7 +34,7 @@ const quick = [
   shard("people", "quick", 25, spec("people-moves", "team", "papers",
     "expiry-papers", "exit-files", "esign-d5", "hiring", "recruiting",
     "talent", "hiring-req",
-    "hire-cost", "appraisals", "org-grades-bb3", "okr", "learning",
+    "hire-cost", "part-time", "appraisals", "org-grades-bb3", "okr", "learning",
     "policies-h15", "home-people-d", "job-postings", "mail-merge",
     "open-document", "docread", "entities-group", "entities-moves",
     "ats-depth", "engage", "review360")),
