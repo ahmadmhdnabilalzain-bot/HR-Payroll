@@ -2004,6 +2004,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Bradford score
 Due to work, no attendance logged, no leave and no message after 10:00. HR decides what the day is; pay follows.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fold the rail
@@ -2037,6 +2038,7 @@ Unexplained absence today (0)
 Warnings
 Who did not turn up, what HR recorded, and the proof still awaited. Pay for each day follows what is recorded here.
 Work from home
+Work-from-home agent
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -2094,6 +2096,7 @@ Balances
 Bereavement leave 5 days full pay 0 5 Full pay Law
 Check dates
 Comp-off days
+Comp-off ledger
 Cover while away
 Days used and left this year, and what the next day pays. Read from the rule packs; each rule names its source.
 Emily Carter
@@ -2154,6 +2157,85 @@ Type What the rule gives Used Left Next day pays Whose rule
 Unpaid leave Only with the employer's agreement; unpaid. 0 - Unpaid Law
 Vikram Rao
 Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/absence/bradford
+, General manager
+14
+2
+31
+4
+7
+A flag for a conversation: the spells of unplanned absence, squared, times the days absent, over the last 52 weeks. It changes no pay and no record.
+Absences
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance corrections
+Attendance log
+Bradford score
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+My time card
+Operations
+Pay
+People
+Phone attendance
+Punches
+Register
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+The Bradford score is switched off, so no score is shown anywhere. HR can switch it on below.
+Today
+Warnings
+Work from home
+Work-from-home agent
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -2578,6 +2660,254 @@ Visa or embassy letter
 [title] Search people and actions
 العربية
 ⌘K
+## #/billing
+, General manager
+0
+0 h
+0.00
+1,500.00
+109.5 h
+110.5 of 80 h, over budget
+124 of 100 h, over budget
+13,720.00
+14
+191.5 h
+2
+239.92 h
+24,890.00
+28 h
+298 of 120 h, over budget
+31
+329.67 of 160 h, over budget
+4
+47,810.00
+49 h
+5 h
+7
+7,700.00
+94.5 of 100 h
+AED
+AED 0.00
+AED 1,500.00
+AED 13,720.00
+AED 24,890.00
+AED 47,810.00
+AED 7,700.00
+Active
+Aisha Al Marri, 23.25 h billable
+Al Noor Logistics
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Billable hours
+Billable hours on these timesheets are left out of the figures until someone signs them off.
+Billable value
+Budget used
+Compliance health check
+Count only hours on signed-off timesheets
+Credit review pack
+Draft invoice records
+Draft records
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Falcon Ridge Holdings
+Fold the rail
+Gulf Harbour Trading
+Hessa Al Mheiri, 18 h billable
+Hide amounts
+Home
+Hours worked on client projects, what is billable, and the draft invoice records for finance. Nothing here posts to the books.
+How this is worked out: Billable hours
+How this is worked out: Billable hours, Compliance health check
+How this is worked out: Billable hours, Credit review pack
+How this is worked out: Billable hours, Payments reconciliation support
+How this is worked out: Billable hours, Systems migration support
+How this is worked out: Billable hours, Treasury process map
+How this is worked out: Billable value
+How this is worked out: Billable value, Compliance health check
+How this is worked out: Billable value, Credit review pack
+How this is worked out: Billable value, Payments reconciliation support
+How this is worked out: Billable value, Systems migration support
+How this is worked out: Billable value, Treasury process map
+Inbox
+Jose Reyes, 91.5 h billable
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+My project hours
+October 2026
+On hold
+Operations
+Pay
+Payments reconciliation support
+People
+Priya Nair, 42.67 h billable
+Project
+Project billing
+Projects
+Rafiq Hossain, 38.5 h billable
+Reports
+Search people and actions
+Setup
+Sign off
+Signed in as
+Skip to the page
+Status
+Switch off to see every billable hour, signed off or not.
+Systems migration support
+Timesheets waiting for sign-off (7)
+Treasury process map
+Value
+Vikram Rao, 4 h billable
+Waiting for sign-off
+Youssef Adel, 22 h billable
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Compliance health check
+[aria-label] Credit review pack
+[aria-label] Display and language
+[aria-label] Earlier month
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Month: October 2026
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Payments reconciliation support
+[aria-label] Sections
+[aria-label] Sign off Aisha Al Marri's month
+[aria-label] Sign off Hessa Al Mheiri's month
+[aria-label] Sign off Jose Reyes's month
+[aria-label] Sign off Priya Nair's month
+[aria-label] Sign off Rafiq Hossain's month
+[aria-label] Sign off Vikram Rao's month
+[aria-label] Sign off Youssef Adel's month
+[aria-label] Systems migration support
+[aria-label] Treasury process map
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+‹
+›
+⌘K
+## #/billing/drafts
+, General manager
+1,500.00
+13,720.00
+14
+2
+24,890.00
+31
+4
+7
+7,700.00
+AED
+AED 1,500.00
+AED 13,720.00
+AED 24,890.00
+AED 7,700.00
+Al Noor Logistics, 2026-10,
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Credit review pack
+Draft invoice records
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Gulf Harbour Trading, 2026-10,
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Make draft record
+MubinFlow demo: fictional data
+No draft records yet.
+No tax rate is set up for this company, so no tax is added.
+October 2026
+One record for each project and month, built from signed-off billable hours. Handing a record to finance marks it and writes the audit line; it posts nothing and raises no invoice.
+Operations
+Pay
+Payments reconciliation support
+People
+Project billing
+Ready to draft (4)
+Records (0)
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Systems migration support
+Treasury process map
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Earlier month
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Month: October 2026
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+‹
+›
+⌘K
 ## #/time-off/clock-log
 , General manager
 14
@@ -2591,6 +2921,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Bradford score
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fold the rail
 Hide amounts
@@ -2617,6 +2948,7 @@ Today
 Today's clock events. Photos are records a person reviews; they prove nothing about who someone is.
 Warnings
 Work from home
+Work-from-home agent
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -2629,6 +2961,91 @@ Work from home
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
 [aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/compoff
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Balances
+Check dates
+Comp-off days
+Comp-off ledger
+Cover while away
+Days off earned by working a public holiday or a rest day, worked out from the punches. A day can be taken until its expiry date, then it lapses. This is a register of days off: it changes no pay and no annual leave balance.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+Jose Reyes 2.5 days 1.5 days 0 days 1 day
+KN
+Khalid Al Nuaimi
+Khalid Al Nuaimi 0.5 days 0 days 0 days 0.5 days
+Leave encashment
+Leave entitlements
+Leave grants
+Leave liability
+MubinFlow demo: fictional data
+Nothing waits for your sign-off.
+Operations
+Pay
+People
+People with comp-off
+Person Earned To take Waiting for sign-off Lapsed
+Rafiq Hossain 1 day 1 day 0 days 0 days
+Reports
+Requests
+Search people and actions
+Setup
+Shamma Al Zaabi 1 day 1 day 0 days 0 days
+Signed in as
+Skip to the page
+Waiting for you (0)
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Earned
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
@@ -3304,6 +3721,7 @@ Balances
 Check dates
 Clear the payment exception queue 29 October 2026 Before they go Jose Reyes Same role and department, in all through the span, 3 open tasks. ProposedDecline
 Comp-off days
+Comp-off ledger
 Cover booked
 Cover can be booked once the leave is decided.
 Cover while away
@@ -3406,6 +3824,7 @@ Balances
 Check dates
 Check dates before you ask
 Comp-off days
+Comp-off ledger
 Cover looks fine on every day.
 Cover while away
 Days checked
@@ -13105,6 +13524,7 @@ Balances
 Booked
 Check dates
 Comp-off days
+Comp-off ledger
 Cover while away
 Declined
 Emily Carter
@@ -22058,6 +22478,7 @@ Ask, search or run a command
 Balances
 Check dates
 Comp-off days
+Comp-off ledger
 Cover while away
 Days to turn into pay
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -22157,6 +22578,7 @@ Branch manager 22.5 AED 916.67 AED 20,625.00
 Branch manager 22.5 AED 941.67 AED 21,187.50
 Check dates
 Comp-off days
+Comp-off ledger
 Compliance officer 22.5 AED 683.33 AED 15,375.00
 Copy link
 Cover while away
@@ -22311,6 +22733,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Bradford score
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -22350,6 +22773,7 @@ To check
 Today
 Warnings
 Work from home
+Work-from-home agent
 Youssef Adel
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -22410,6 +22834,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Bradford score
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 Fold the rail
@@ -22449,6 +22874,7 @@ Try logging attendance
 Warnings
 When
 Work from home
+Work-from-home agent
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -22507,6 +22933,7 @@ Arjun Menon Operations manager 4 4 Within the limit
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Bradford score
 Copy link
 Download
 Download PDF
@@ -22556,6 +22983,7 @@ Today
 Vikram Rao IT manager 4 4 Within the limit
 Warnings
 Work from home
+Work-from-home agent
 Youssef Adel AML analyst 4 2 Over by 2
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -38319,17 +38747,30 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Arjun Menon
 Ask for a swap
+Ask for the change
+Ask to change a shift
 Ask to swap
 Ask, search or run a command
+Change to
 Choose a colleague
 Choose a day
+Choose a day you are on shift and the shift you would rather have. Your manager signs it off or declines with a reason.
+Choose a shift
 Day
+Day plus 2 hours, 08:00 to 19:00
+Day, 08:00 to 17:00
 Day08:00 to 17:00
+Early, 07:00 to 16:00
 Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fatima Al Ketbi
 Fold the rail
+Fri 13 November: Day
+Fri 20 November: Day
+Fri 27 November: Day
+Fri 4 December: Day
 Fri 6 November
+Fri 6 November: Day
 Grace Wanjiru
 Hessa Al Mheiri
 Hide amounts
@@ -38356,14 +38797,22 @@ KN
 Karim Saade
 Khalid Al Nuaimi
 Late and absent
+Late, 11:00 to 20:00
 Latifa Al Hammadi
 Lina Khoury
 Majid Al Ketbi
+Mon 16 November: Day
 Mon 2 November
+Mon 2 November: Day
+Mon 23 November: Day
+Mon 30 November: Day
+Mon 7 December: Day
+Mon 9 November: Day
 More
 MubinFlow demo: fictional data
 My schedule
 My shifts
+Night, 22:00 to 06:00
 Nimal Perera
 None right now.
 Not published yet
@@ -38380,16 +38829,32 @@ Rashid Al Falasi
 Reports
 Rosters
 Sara Haddad
+Saturday counter, 08:00 to 13:00
 Schedules
 Search people and actions
 Setup
 Shamma Al Zaabi
 Signed in as
 Skip to the page
+Split, 08:00 to 12:00 and 16:00 to 20:00
+Thu 12 November: Day
+Thu 19 November: Day
+Thu 26 November: Day
 Thu 5 November
+Thu 5 November: Day
+Tue 1 December: Day
+Tue 10 November: Day
+Tue 17 November: Day
+Tue 24 November: Day
 Tue 3 November
+Tue 3 November: Day
 Vikram Rao
+Wed 11 November: Day
+Wed 18 November: Day
+Wed 25 November: Day
 Wed 4 November
+Wed 4 November: Day
+Why
 With
 Your manager has not published this week. Tell us the days you cannot work; the roster is made around them.
 Your published roster, the days you cannot work, open shifts you can take and swaps. Rule checks run before anything is sent.
@@ -38409,6 +38874,7 @@ Youssef Adel
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
+[aria-label] Day
 [aria-label] Display and language
 [aria-label] Hide amounts
 [aria-label] In this group
@@ -38419,6 +38885,7 @@ Youssef Adel
 [aria-label] Open another page
 [aria-label] Open pages
 [aria-label] Sections
+[aria-label] Why
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -38785,6 +39252,7 @@ Ask, search or run a command
 Balances
 Check dates
 Comp-off days
+Comp-off ledger
 Cover while away
 Days off earned by working a public holiday, how many are left to take and when they run out.
 Days to take
@@ -38890,6 +39358,7 @@ Balances
 Check dates
 Closed the half-year client review after hours
 Comp-off days
+Comp-off ledger
 Cover while away
 Covered the Eid week on call
 Days
@@ -38996,6 +39465,7 @@ Ayesha Siddiqui
 Balances
 Check dates
 Comp-off days
+Comp-off ledger
 Cover while away
 Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -39147,6 +39617,7 @@ Attendance corrections
 Attendance log
 Attendance today
 Ayesha Siddiqui
+Bradford score
 Branch reader
 Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -39209,6 +39680,7 @@ Vikram Rao
 Warnings
 Where
 Work from home
+Work-from-home agent
 Youssef Adel
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -39289,6 +39761,7 @@ Attendance corrections
 Attendance log
 Attendance register
 Ayesha Siddiqui
+Bradford score
 Days in
 Emily Carter
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -39348,6 +39821,7 @@ Unpaid absence
 Vikram Rao
 Warnings
 Work from home
+Work-from-home agent
 Worked
 Youssef Adel
 [aria-label] 14 waiting
@@ -39414,6 +39888,7 @@ Ask, search or run a command
 Attendance corrections
 Attendance log
 Badge
+Bradford score
 DEMO-BADGE-0020
 DEMO-BADGE-0042
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -39449,6 +39924,7 @@ Warnings
 What happened
 When
 Work from home
+Work-from-home agent
 [aria-label] 14 waiting
 [aria-label] 2 To match: show these
 [aria-label] 2 waiting
@@ -40071,6 +40547,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance corrections
 Attendance log
+Bradford score
 Cases
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
@@ -40102,6 +40579,7 @@ Suggested by the attendance rules
 Today
 Warnings
 Work from home
+Work-from-home agent
 [aria-label] 14 waiting
 [aria-label] 2 waiting
 [aria-label] 31 waiting
@@ -40142,5 +40620,95 @@ Work from home
 absence without a justification
 hours below the standard day
 late arrival
+العربية
+⌘K
+## #/wfh-agent/people
+, General manager
+14
+2
+31
+4
+7
+Absences
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance corrections
+Attendance log
+Bradford score
+Each person decides for themselves. HR sees daily totals only, never the hour by hour detail.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+How long samples are kept
+Inbox
+KN
+Keep samples for (days)
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+My time card
+Never captured, with no switch
+No one has decided yet. Each person agrees on their own work-from-home agent page.
+No screenshots or screen video. No keystrokes. No page contents. No window titles. No web addresses. No camera or microphone.
+One yes or no per minute: active or idle. Only while you are clocked in for remote work and not paused. App categories are not collected by the demo agent.
+Operations
+Pay
+People
+Phone attendance
+Punches
+Register
+Reports
+Samples older than 30 days leave use and move to the archive. Product default 30 days; the company sets its own.
+Save and archive
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Today
+Warnings
+What the agent counts
+Who has agreed
+With 30 days, nothing stored would move.
+Work from home
+Work-from-home agent
+Work-from-home agent: who has agreed
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
 العربية
 ⌘K

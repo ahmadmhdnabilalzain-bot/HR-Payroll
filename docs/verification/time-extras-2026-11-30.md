@@ -24,3 +24,9 @@ Branch `claude/build-time-extras` (merge of five slices a to e).
   `attendance.source` check and a decision on who owns the row).
 - Phone and desktop runs are single runs; some shifts specs were flaky once
   under load (a 300 ms persistence race; waits added).
+
+## Golden text
+Regenerated (GOLDEN_WRITE=1) after the merge. Diff against the previous
+golden: 0 lines removed; added 601 (hr) and 568 (gm), new pages and
+billing hours only. Headline figures unchanged and present (933,730.94;
+938,680.94; 908,430.94; 191,702.27).
