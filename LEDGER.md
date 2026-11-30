@@ -5684,3 +5684,22 @@ promises like every other pending build (24cv). Build conditions:
   certification for any of the three.
 - Intercompany chat extends the built Messages (direct threads) across
   legal entities, which depends on the multi-entity build (gap 11).
+
+### 24cy. Owner rulings: sign-out, device matrix, monitoring, partly wired items (30 Nov 2026)
+- AUTOMATIC SIGN-OUT: a signed-in person is signed out automatically after
+  10 minutes of inactivity, for safety. Code today: 15 minutes
+  (apps/web/src/session/defaults.ts, packages/tenant/layers/base.ts value
+  and max rule), then a 60 second countdown; change both to 10 and keep
+  the countdown. Tests that hard-code 15 follow (session-machine.test.ts
+  and the e2e session-reminder spec).
+- PHONE DEVICE MATRIX (24ct): moved to later; not part of today's gate.
+  The phone checks already in the suite stay as they are.
+- ERROR MONITORING: built fully at handover (the package exists; the
+  backend and uptime routes are completed then).
+- THE REST: every partly wired item found by the 30 Nov inventory (for
+  example attendance feeding the pay run, the cut-off day reaching the pay
+  engine, features present in the web demo without a working server side)
+  is completed for handover. The same promise rule as 24cv applies: sales
+  material says "Included at handover", never "built".
+- STILL OPEN, not a build question: "data is never deleted" (24ak) against
+  a person's privacy removal request. Needs the owner's legal ruling.
