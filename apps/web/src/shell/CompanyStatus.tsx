@@ -23,6 +23,7 @@ import { useReportsSource } from "../reports/load";
 import { todayRows } from "../time/Today";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
+import { AmountsToggle } from "./TopBar";
 import { Wordmark } from "./Wordmark";
 import s from "./CompanyStatus.module.css";
 
@@ -56,7 +57,8 @@ function Tile(p: { label: string; value: ReactNode; sub: string;
  * from the same selectors as the product (no figure is typed). No
  * buttons that decide or change anything, and no links into pages
  * that do: underneath it reads as the General manager, with nothing to
- * click. Sign out is the only action.
+ * click. Hide amounts (a display choice, not a decision) and Sign out
+ * are the only controls.
  */
 export default function CompanyStatus() {
   const { lang } = useLocale();
@@ -69,6 +71,7 @@ export default function CompanyStatus() {
           <span className={s.who}>
             {`Signed in as ${CHAIRMAN.name[lang]}, ${CHAIRMAN.job[lang]}`}
           </span>
+          <AmountsToggle />
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={signOut}>Sign out</button>
         </header>

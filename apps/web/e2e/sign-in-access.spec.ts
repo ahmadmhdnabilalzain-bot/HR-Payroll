@@ -69,8 +69,15 @@ test("the-chairman-sees-one-read-only-board", async ({ page }) => {
   await expect(page.getByText("Waiting on the General manager"))
     .toBeVisible();
   await expect(page.getByText("Audit trail")).toBeVisible();
-  /* Read only: the one button is Sign out. */
-  await expect(page.getByRole("button")).toHaveCount(1);
+  /* Read only: two buttons, Hide amounts (a display choice) and Sign out. */
+  await expect(page.getByRole("button")).toHaveCount(2);
+  const tile = page.getByRole("listitem").filter({
+    hasText: "Hiring budget left" });
+  await expect(tile).toContainText(/AED\s*[\d,]+/);
+  await page.getByRole("button", { name: "Hide amounts" }).click();
+  await expect(tile).not.toContainText(/[\d,]{4,}/);
+  await expect(page.getByRole("button", { name: "Show amounts" }))
+    .toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(h1(page)).toHaveText("Sign in to Zarqan Demo Bank");
 });

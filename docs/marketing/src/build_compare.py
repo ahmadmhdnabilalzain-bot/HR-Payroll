@@ -32,14 +32,11 @@ TESTS = {
     "wps": ["packages/api/tests/wps-route.test.ts", "packages/engine/tests/deadlines.test.ts"],
     "ledger": ["packages/api/tests/pay-journal.test.ts", "packages/api/tests/ledger-control.test.ts"],
     "cfg": ["packages/api/tests/tenant-config-routes.test.ts", "packages/tenant/tests/tenant.test.ts"],
-    "close": ["packages/api/tests/month-end-routes.test.ts", "packages/api/tests/ledger-control.test.ts"],
     "supp": ["packages/api/tests/payables-routes.test.ts"],
-    "vat": ["packages/api/tests/expense-check.test.ts"],
     "wfh": ["packages/api/tests/wfh-consent.test.ts"],
     "emi": ["packages/api/tests/emiratisation-api.test.ts", "packages/engine/tests/emiratisation.test.ts"],
     "audit": ["packages/api/tests/audit.test.ts"],
     "nosigner": ["packages/api/tests/pay-run-chain.test.ts"],
-    "correction": ["packages/api/tests/account-corrections.test.ts"],
     "stepcheck": ["packages/api/tests/second-step.test.ts", "packages/api/tests/owner-step-up.test.ts"],
     "routes": ["packages/engine/tests/termination.test.ts"],
     "seats": ["packages/api/tests/assert-decidable.test.ts", "packages/api/tests/approvals-makers.test.ts"],
@@ -220,10 +217,11 @@ def evidence_map(rows, counts, found):
              "Rule applied: only differences. A row stays if the specific thing named is not documented by the vendor (the cell says what the vendor does document nearby), or only a genuine subset is (Partial, named). Rows where both vendors document the same thing as we do are dropped (list below).",
              "Status words: Not documented = nothing found in the public pages read for that specific thing; Partial = the vendor documents a subset of it, named in the cell. Neither means the vendor lacks the feature.", "",
              "Vendor evidence: `docs/research/2026-11-30-bayzat-feature-inventory.md` (bz = row number; about 230 distinct features) and `docs/research/2026-11-30-keka-feature-inventory.md` (kk = row, S-id or 23.x for the help-centre, API and review findings added 30 Nov; about 200 distinct features), with `2026-11-30-keka-api-and-reviews.md` and the help-centre raw file. Those feature counts are deliberately not on the sheet.",
+             "Screen check: every row and the lead ten were opened on a build of the product on 30 Nov; the result per row is in `docs/marketing/src/screen-verification.md`. Rows that did not show what they claimed were reworded or moved to Available at handover.",
              "Our evidence: code paths below (code is the truth); `gap` = row id in `docs/verification/2026-11-29-feature-gap-table.md`.",
              "Both inventories are partial reads (tool extraction of public pages; help-centre article bodies and the logged-in products not read).",
              "No competitor price appears on the sheet (public figures conflict).",
-             "Manifest review: all 262 entries of `docs/marketing/features-src/manifest.txt` were read. Where the specific mechanism is undocumented by a vendor it is a row; the rest are features both vendors document in kind (last line of the dropped list).",
+             "Manifest review: all entries of `docs/marketing/features-src/manifest.txt` were read. Where the specific mechanism is undocumented by a vendor it is a row; the rest are features both vendors document in kind (last line of the dropped list).",
              "Words searched in the vendor evidence files for the restored and added rows (the lead and older rows were read from the inventories row by row): " + ", ".join(k.strip() for k in open(os.path.join(SRC, "vendor-keywords.txt"), encoding="utf-8") if k.strip()) + ". Counts and snippets are in `vendor-search-results.md` (regenerate with `python3 -B docs/marketing/src/search_vendors.py`). Hits are named in the cells; no hit means Not documented.", "",
              f"Counts: {counts['total']} rows where MubinFlow differs in our favour = {counts['demo']} shown in the product demonstration + {counts['handover']} available at handover; {counts['behind']} rows where they are ahead. Their rows are whole modules or single features; ours are single mechanisms, so the counts are not a score.", "",
              "| # | Row | Our status | Bayzat | Keka | Inventory refs | Gap row | Manifest id (tag) | Screen paths | Server or engine paths | Tests found | Mechanism found at |",
@@ -239,6 +237,9 @@ def evidence_map(rows, counts, found):
     lines += ["", "## Gap-table conflicts (vendor listed there while our cell says Not documented) and why each cell stands", ""]
     for key, gid, vendor in found:
         lines.append(f"- {key} / {gid} / {vendor}: {R.GAP_ALLOW[(key, vendor)]}")
+    lines += ["", "## Grading notes (the same evidence gets the same grade for both vendors)", ""]
+    for what, why in R.GRADE_NOTES:
+        lines.append(f"- {what}: {why}")
     lines += ["", "## Rows considered and dropped (the drop test: both vendors document something nearby that matches ours in kind, or the evidence is thin)", ""]
     for what, why in R.DROPPED:
         lines.append(f"- {what}: {why}")

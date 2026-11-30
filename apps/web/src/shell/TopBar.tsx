@@ -109,7 +109,9 @@ export function PhoneTabs(p: { route: Route }) {
   );
 }
 
-function AmountsToggle() {
+/** Hide amounts: one switch for the whole demo; the chairman's board
+ * carries it too (shell/CompanyStatus.tsx). */
+export function AmountsToggle() {
   const { t } = useLocale();
   const { state, dispatch } = useDemo();
   const label = state.hideAmounts ? t("shell.showAmounts")
