@@ -111,17 +111,22 @@ const firstWord = (n: string): string =>
  * Which statement lines confirm which paid batch. A line covers a
  * batch when its amount is the batch total and its text carries the
  * batch's reference. Failing that, a batch of one bill is covered by a
- * line of the bill's amount that names the supplier. A line is used
- * once. Nothing is guessed from an amount alone.
+ * line of the bill's amount that names the supplier. A payment may also
+ * carry a second reference (a cheque number, from `extraRefs` by batch
+ * id). A line is used once. Nothing is guessed from an amount alone.
  */
-export function reconcile(w: World): Reconciliation {
+export function reconcile(w: World,
+  extraRefs: Readonly<Record<string, string>> = {}): Reconciliation {
   const used = new Set<string>();
   const matched: Matched[] = [];
   const notOn: string[] = [];
   for (const b of w.batches.filter((x) => x.state === "paid")) {
     const total = batchTotal(w, b);
+    // A reference a payment also carries (a PRO cheque's number).
+    const refs = [alnum(b.ref), alnum(extraRefs[b.id] ?? "")]
+      .filter((r) => r !== "");
     const byRef = w.statement.find((l) => !used.has(l.id) &&
-      l.amount === total && alnum(l.text).includes(alnum(b.ref)));
+      l.amount === total && refs.some((r) => alnum(l.text).includes(r)));
     if (byRef !== undefined) {
       used.add(byRef.id);
       matched.push({ batchId: b.id, lineIds: [byRef.id], how: "reference" });

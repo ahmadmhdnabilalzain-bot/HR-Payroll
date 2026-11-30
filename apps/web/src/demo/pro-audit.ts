@@ -85,6 +85,30 @@ export function proAudit(a: ProAction, s: DemoState, d: DemoData,
       return m === undefined ? null : on(m.caseId, "step-undone",
         (c) => `A step on ${c.ref} was taken back.`);
     }
+    case "pro-fin-decide": {
+      const q = s.proQuotes.find((x) => x.id === a.decision.quoteId);
+      return q === undefined ? null : on(q.caseId, a.decision.outcome ===
+        "signed-off" ? "finance-accepted" : "finance-declined", (c) =>
+        `${who} ${a.decision.outcome === "signed-off" ? "accepted for " +
+          "Finance" : "declined for Finance"} the quotation on ${c.ref}.`,
+      "pay");
+    }
+    case "pro-fin-undecide": {
+      const q = s.proQuotes.find((x) => x.id === a.quoteId);
+      return q === undefined ? null : on(q.caseId, "finance-undone",
+        (c) => `${who} took back Finance's acceptance on ${c.ref}.`,
+        "pay");
+    }
+    case "pro-handoff": return on(a.handoff.caseId, "handed-to-payables",
+      (c) => `${who} sent the accepted quotation on ${c.ref} to supplier ` +
+        "payables.", "pay");
+    case "pro-pay": return on(a.payment.caseId, a.payment.method ===
+      "cheque" ? "paid-cheque" : "paid-transfer", (c) =>
+      `${who} recorded ${c.ref} as paid by ${a.payment.method === "cheque"
+        ? "cheque, with a copy attached" : "bank transfer"}.`, "pay");
+    case "pro-unpay": return on(a.caseId, "payment-undone",
+      (c) => `${who} took back the payment record on ${c.ref}.`,
+      "pay");
     case "pro-set": return make("setup.pro-assigned", "setup",
       { kind: "setup", id: "pro", label: "Assigned PRO" },
       a.pro === null ? `${who} reset the assigned PRO to the default.`

@@ -15,6 +15,7 @@ import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
 import { claimsOf } from "./claims";
 import { supplierPostings } from "./supplier";
+import { chequeRefs } from "../pro/money";
 import {
   buildLedger,
   postedSystemIds,
@@ -76,7 +77,7 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     recon: reconIn(d, s), log: s.ledgerLog,
     rejected: BigInt(rejectedFils(s.runFlow)),
     others: otherPostings(s.otherPay),
-    supplier: supplierPostings(s.payables, modeOf()) };
+    supplier: supplierPostings(s.payables, modeOf(), chequeRefs(s)) };
 }
 
 export interface LedgerApi {

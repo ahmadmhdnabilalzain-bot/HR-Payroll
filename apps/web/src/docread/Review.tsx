@@ -1,6 +1,7 @@
 import { addDays, fils } from "@payroll/engine";
 import { useMemo, useState } from "react";
 import { NotFound } from "../people/papers/Outside";
+import { acceptedQuote, invoiceReady } from "../demo/pro-state";
 import { caseHref } from "../pro/model";
 import b from "../ui/button.module.css";
 import { MONEY_MASK } from "../ui/mask";
@@ -170,10 +171,15 @@ function Body(p: { r: Reading; focus: FieldKey | null;
       if (state.proMoves.some((m) => m.caseId === c.id &&
         m.step === "closed")) return p.setError("This case is closed.");
       if (total <= 0n) return p.setError("There are no fees to add.");
+      const asInvoice = !(res.ok && res.docClass === "quotation");
+      if (asInvoice ? !invoiceReady(state, c.id)
+        : acceptedQuote(state, c.id) !== undefined) return p.setError(
+        asInvoice ? "An invoice comes after both acceptances and once the " +
+          "PRO says the work is done."
+          : "A quotation on this case is already accepted.");
       dispatch({ type: "docread-prepare", draft });
       dispatch({ type: "pro-quote", quote: { caseId: c.id,
-        kind: res.ok && res.docClass === "quotation" ? "quotation"
-          : "invoice", fees: { government: fils(fees.government),
+        kind: asInvoice ? "invoice" : "quotation", days: null, fees: { government: fils(fees.government),
           service: fils(fees.service), typing: fils(fees.typing) },
         total: fils(total), description: `From document ` +
           `${values.number ?? ""}: net of VAT, ` +
