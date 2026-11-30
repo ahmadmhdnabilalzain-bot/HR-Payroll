@@ -5,7 +5,7 @@ import { reqAudit } from "../../src/purchase/audit-req";
 import { compareExplain } from "../../src/purchase/explain-req";
 import type { LineInput } from "../../src/purchase/lines-req";
 import {
-  PURCHASE_INITIAL,
+  PURCHASE_EMPTY,
   type Order,
   type PurchaseState,
 } from "../../src/purchase/model";
@@ -33,7 +33,7 @@ const line = (over: Partial<LineInput> = {}): LineInput => ({
   account: "6110", itemId: null, ...over });
 
 /** A requisition of two lines, sent and signed off by a head. */
-const signed = (): PurchaseState => step(run(PURCHASE_INITIAL,
+const signed = (): PurchaseState => step(run(PURCHASE_EMPTY,
   { type: "pur-req-save", req: { id: "", title: "Office supplies",
     costCentre: "CC-110", neededBy: "2026-12-15", note: "",
     lines: [line(), line({ description: "Toner", qtyMilli: 2000 })] },
@@ -87,7 +87,7 @@ describe("requests for quotes", () => {
     expect(step(s, a, "gm").rfqs).toHaveLength(1);
   });
   it("makes one from scratch with its own checked lines", () => {
-    const p0 = PURCHASE_INITIAL;
+    const p0 = PURCHASE_EMPTY;
     const mk = (over: Partial<RfqInput>) => step(p0, { type:
       "pur-rfq-save", rfq: rfqIn({ reqId: null, title: "Chairs",
       costCentre: "CC-120", lines: [line()], ...over }), by: BUYER,

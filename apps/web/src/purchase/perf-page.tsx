@@ -5,12 +5,14 @@ import { DownloadPdf } from "../pdf";
 import { DownloadData } from "../ui/DownloadData";
 import { Money } from "../ui/Money";
 import { Amt, Page, Tabs } from "./Bits";
+import { AgeingSection } from "./ageing-section";
+import type { AgeSort } from "./ageing-rows";
 import {
   explainPerf, onTimeText, varianceText, type PerfFigure,
 } from "./perf-explain";
 import { perfRows, sortPerf, type PerfRow, type PerfSort } from
   "./perf-rows";
-import { perfColumns, perfDoc } from "./perf-table";
+import { ageingPart, perfColumns, perfDoc } from "./perf-table";
 import { ctxOf, money, qtyText, type RepCtx } from "./report-ctx";
 import type { Pur } from "./usePur";
 import r from "./purchase-rep.module.css";
@@ -25,6 +27,7 @@ export function Performance(p: { pur: Pur }) {
   const c = ctxOf(p.pur);
   const [sort, setSort] = useState<PerfSort>("name");
   const [open, setOpen] = useState<string | null>(null);
+  const [age, setAge] = useState<AgeSort>("total");
   const base = useMemo(() => {
     try {
       return perfRows(c, "name");
@@ -39,7 +42,7 @@ export function Performance(p: { pur: Pur }) {
   }
   const rows = sortPerf(base, sort);
   const cols = perfColumns(c);
-  const doc = () => perfDoc(c, rows);
+  const doc = () => perfDoc(c, rows, ageingPart(c, p.pur.seat, age));
   const fig = (x: PerfRow, f: PerfFigure, body: ReactNode) =>
     <Explainable explanation={explainPerf(c, x, f)}>{body}</Explainable>;
   return (
@@ -49,7 +52,7 @@ export function Performance(p: { pur: Pur }) {
         {c.say("rep.asOf", { date: c.day(c.today) })}</p>
       <p className={s.muted}>{c.say("rep.perf.note")}</p>
       <div className={r.bar}>
-        <label>{c.say("rep.f.sort")}
+        <label>{c.say("rep.f.sortPerf")}
           <select value={sort} onChange={(e) =>
             setSort(e.target.value as PerfSort)}>
             <option value="name">{c.say("rep.f.byName")}</option>
@@ -87,6 +90,7 @@ export function Performance(p: { pur: Pur }) {
                 <td colSpan={cols.length}><Drill c={c} x={x} /></td></tr>}
             </Fragment>))}
           </tbody></table></div>}
+      <AgeingSection c={c} seat={p.pur.seat} sort={age} onSort={setAge} />
       <p className={s.honest}>{c.say("rep.perf.honest")}</p>
     </Page>
   );
