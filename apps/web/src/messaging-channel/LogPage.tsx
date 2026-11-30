@@ -66,7 +66,7 @@ export function LogPage() {
             </table>
           </div>)}
       </section>
-      <section className={l.card} aria-label={say("l.consents")}>
+      <section className={l.card} aria-label={say("l.consents")} data-static="">
         <h2 className={l.h2}>{say("l.consents")}</h2>
         <p className={l.note}>{say("l.consentsHelp")}</p>
         {consents(log).length === 0 ? <p className={l.note}>

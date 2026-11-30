@@ -131,7 +131,7 @@ export function HirePage() {
           <p className={s.line}>{say("ncLede")}</p>
           <ul className={s.list} data-not-computed-list="">
             {HIRE_NOT_COMPUTED.map((k) => (
-              <li key={k} className={s.card}>
+              <li key={k} className={s.card} data-static="">
                 <NotComputed lead={labelOf(o, k)} why={reasonOf(o, k)} />
               </li>))}
           </ul>

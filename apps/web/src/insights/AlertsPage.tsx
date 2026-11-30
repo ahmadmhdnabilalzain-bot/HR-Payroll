@@ -341,14 +341,16 @@ export function AlertsPage() {
         </section>)}
       {canEdit === false && refused !== null && (
         <p className={l["alert"]} role="alert">{refused}</p>)}
-      <section className={l["card"]} aria-label={say("al.now.h")}>
+      <section className={l["card"]} aria-label={say("al.now.h")}
+        data-static="">
         <h2 className={l["h2"]}>{say("al.now.h")}</h2>
         {now.length === 0 ? <p className={l["note"]}>{say("al.now.none")}</p>
           : crossings(now)}
         {skipped.length > 0 && <p className={l["note"]}>
           {say("al.notComputed", { names: skipped.join(", ") })}</p>}
       </section>
-      <section className={l["card"]} aria-label={say("al.hist.h")}>
+      <section className={l["card"]} aria-label={say("al.hist.h")}
+        data-static="">
         <h2 className={l["h2"]}>{say("al.hist.h")}</h2>
         {history.length === 0 ? <p className={l["note"]}>
           {say("al.hist.none")}</p> : crossings(history)}
