@@ -6,12 +6,11 @@ import { runChecks } from "../../src/einvoice/checks";
 import { checkExplanation, dateExplanation, valueText }
   from "../../src/einvoice/explain";
 import { DATE_KEYS, bandFor, dateRows } from "../../src/einvoice/readiness";
-import { say as sayIn } from "../../src/einvoice/words";
+import { say as sayIn, type Say } from "../../src/einvoice/words";
 import { SEED_SALES } from "../../src/einvoice/seed";
 
 const TODAY = "2026-10-27";
-const en = (k: never, v?: Record<string, string | number>): string =>
-  sayIn("en", k, v);
+const en: Say = (k, v) => sayIn("en", k, v);
 const day = (iso: string): string => iso;
 
 describe("the readiness dates", () => {
