@@ -209,7 +209,7 @@ describe("the privacy summary", () => {
       (p.lines[1]?.active?.to ?? "")).toBe(true);
   });
   it("is empty on an empty state, with logs missing", () => {
-    const p = privacySummary({ insLog: INS_INITIAL.insLog });
+    const p = privacySummary({ insLog: [] });
     expect([p.imports, p.views, p.rules, p.schedules, p.seatChanges])
       .toEqual([0, 0, 0, 0, 0]);
     expect(p.lines.every((x) => x.active === null)).toBe(true);

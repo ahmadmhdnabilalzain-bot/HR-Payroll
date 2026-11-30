@@ -4,6 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { meOf } from "../payrun/flow/view";
 import { loadSocial, loadWebsite, type Loaded } from "./data";
 import { can, type Cap } from "./seats";
+import { SEED_BY } from "./seed-const";
 import type { InsDraft, SocRow, WebRow } from "./model";
 import { whyNot, type Why } from "./model";
 import { useSay, type Say } from "./words";
@@ -49,5 +50,6 @@ export function useInsights(): InsightsApi {
         on: today } });
       return null;
     },
-    who: (id) => d.employee(id).name[lang] };
+    who: (id) => id === SEED_BY ? say("i.seedBy")
+      : d.employee(id).name[lang] };
 }

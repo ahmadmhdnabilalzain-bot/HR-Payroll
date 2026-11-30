@@ -6820,3 +6820,7 @@ cash count and variance, returns, offline queue label, stock through a port
 with fallback; one journal per shift close). The first client is a bank, so
 contracts come first and point of sale is a removable retail module.
 Details: docs/verification/contracts-pos-2026-11-30.md.
+- Filled default (owner order, Deal Kit G8): Insights opens with Demo
+  connections, weekly schedules, three shared saved views and two example
+  alert rules already in place, data dated up to 25 Oct 2026 (before the demo
+  day), labelled demo; goldens changed for the Insights routes only.

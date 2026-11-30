@@ -306,20 +306,20 @@ export function rejectionCsv(problems: readonly Problem[],
 export const SAMPLE: Record<DataKind, string> = {
   website: ["date,source,page,visits,unique_visitors,device,country," +
     "campaign,conversions",
-    "2026-11-02,search,/careers,120,96,mobile,AE,search-ads-careers,6",
-    "2026-11-02,direct,/,80,64,desktop,AE,,0",
-    "2026-11-03,social,/careers/hr-officer,45,40,mobile,AE," +
+    "2026-10-19,search,/careers,120,96,mobile,AE,search-ads-careers,6",
+    "2026-10-19,direct,/,80,64,desktop,AE,,0",
+    "2026-10-20,social,/careers/hr-officer,45,40,mobile,AE," +
       "linkedin-hiring,3",
-    "2026-11-04,email,/careers,30,26,desktop,SA,careers-newsletter,2",
-    "2026-11-05,referral,/about,22,19,desktop,AE,,0"].join("\r\n") +
+    "2026-10-21,email,/careers,30,26,desktop,SA,careers-newsletter,2",
+    "2026-10-22,referral,/about,22,19,desktop,AE,,0"].join("\r\n") +
     "\r\n",
   social: ["date,platform,posts,reach,engagements,followers,post," +
     "spend_aed,campaign,likes,comments,shares,saves,clicks,hour",
-    "2026-11-02,linkedin,1,5200,260,4100,We are hiring in Dubai,0," +
+    "2026-10-19,linkedin,1,5200,260,4100,We are hiring in Dubai,0," +
       "linkedin-hiring,150,30,40,10,30,9",
-    "2026-11-03,instagram,1,3100,186,2300,Meet the finance team,150.00," +
+    "2026-10-20,instagram,1,3100,186,2300,Meet the finance team,150.00," +
       "culture-week,120,20,16,20,10,18",
-    "2026-11-04,x,2,1800,54,980,,0,,,,,,,",
-    "2026-11-05,linkedin,0,2200,66,4125,,0,,,,,,,"].join("\r\n") +
+    "2026-10-21,x,2,1800,54,980,,0,,,,,,,",
+    "2026-10-22,linkedin,0,2200,66,4125,,0,,,,,,,"].join("\r\n") +
     "\r\n",
 };

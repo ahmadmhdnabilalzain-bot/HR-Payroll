@@ -1,3 +1,4 @@
+import { SEED_BY, SEED_ON } from "./seed-const";
 import type { DataKind } from "./model";
 import { can } from "./seats";
 
@@ -57,7 +58,18 @@ export interface Rule extends RuleFields {
 }
 
 export interface RulesSlice { insRules: RuleEvent[]; insRulesNext: number }
-export const RULES_INITIAL: RulesSlice = { insRules: [], insRulesNext: 1 };
+/** Two example rules, set up for the demo (the inbox only). */
+export const RULES_INITIAL: RulesSlice = {
+  insRules: [
+    { kind: "add", name: "Website visits fall by 20 percent on the week",
+      data: "website", metric: "visits", compare: "fallsByPct",
+      threshold: 20, window: "week", notify: ["hr", "gm"], seq: 1,
+      by: SEED_BY, on: SEED_ON },
+    { kind: "add", name: "Social engagement rate below 1 percent",
+      data: "social", metric: "rate", compare: "below", threshold: 100,
+      window: "week", notify: ["hr", "gm"], seq: 2, by: SEED_BY,
+      on: SEED_ON }],
+  insRulesNext: 3 };
 
 /** Who is acting: the signed-in seat, as seats.ts reads it. */
 export type Actor = Parameters<typeof can>[0];

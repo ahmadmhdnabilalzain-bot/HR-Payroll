@@ -25,6 +25,14 @@ const lastSeq = (log: readonly InsEvent[], data: DataKind): number =>
   log.reduce((n, e) => e.data === data && e.kind !== "report"
     ? e.seq : n, 0);
 
+/** The accounts whose Demo connection feeds the dashboards: none while a
+ * CSV import is in force (the file's figures stand alone). */
+export function liveConnections(log: readonly InsEvent[], data: DataKind)
+  : string[] {
+  const a = activeOf(log, data);
+  return a !== null && a.origin === "csv" ? [] : connectedOf(log, data);
+}
+
 export const CONNECTION_LABEL = "Demo connection";
 
 export function loadWebsite(log: readonly InsEvent[])
@@ -35,7 +43,7 @@ export function loadWebsite(log: readonly InsEvent[])
       rows: e.origin === "demo" ? upTo(demoWebsite(), e.through)
         : e.rows };
   }
-  if (!connectedOf(log, "website").includes("website")) return null;
+  if (!liveConnections(log, "website").includes("website")) return null;
   return { origin: "demo", owner: DEMO_OWNER, label: CONNECTION_LABEL,
     seq: lastSeq(log, "website"), rows: demoWebsite() };
 }
@@ -50,8 +58,10 @@ export function loadSocial(log: readonly InsEvent[])
     : base.origin === "demo" ? upTo(demoSocial(), base.through) : base.rows;
   const have = new Set<string>(baseRows.map((r) => r.platform));
   const extra: SocRow[] = [];
-  for (const p of connectedOf(log, "social")) {
-    if (!have.has(p)) extra.push(...demoPlatform(p as Platform));
+  for (const p of liveConnections(log, "social")) {
+    if (!have.has(p)) {
+      extra.push(...upTo(demoPlatform(p as Platform), base?.through));
+    }
   }
   if (base === null && extra.length === 0) return null;
   const rows = [...baseRows, ...extra];

@@ -124,6 +124,14 @@ test("schedules, alert rules and the inbox", async ({ page }) => {
   await page.goto("/");
   await go(page, "#/insights/schedules");
   await expect(h1(page)).toHaveText("Scheduled imports");
+  // The seeded Demo connection already holds the whole demo period, so
+  // a run is refused; clearing the website data lets a run load it.
+  await expect(page.getByRole("row", { name: /^Website/ }).first())
+    .toContainText("Up to date");
+  await go(page, "#/insights/import");
+  await page.getByRole("button", { name: /^Clear .*Website.* data$/i })
+    .click();
+  await go(page, "#/insights/schedules");
   await page.getByRole("button", { name: "Run now: Website" }).click();
   await expect(page.getByText(/Loaded the Website demo source through/)
     .first()).toBeVisible();
@@ -137,7 +145,9 @@ test("schedules, alert rules and the inbox", async ({ page }) => {
   await go(page, "#/insights/alerts");
   await expect(h1(page)).toHaveText("Alert rules");
   await page.getByRole("button", { name: "Add example rules" }).click();
-  await expect(page.getByText("3 example rules added").first())
+  // Two of the three examples are already the seeded rules, so only
+  // the missing one is added.
+  await expect(page.getByText(/^\d example rules added/).first())
     .toBeVisible();
   const now = page.getByRole("region", { name: "Rule" });
   const crossed = page.getByRole("button", { name: /worked out/ });
@@ -221,29 +231,25 @@ test("seats, privacy, IT turned away, hide amounts", async ({ page }, info) => {
 test("the hubs: connect, dashboards, disconnect, outside",
   async ({ page }, info) => {
     test.setTimeout(120_000);
-    await page.goto("/");
-    await go(page, "#/insights/social");
+    await page.goto("/#/insights/social");
     await expect(h1(page)).toHaveText("Social media insights");
     const cards = page.getByRole("list", { name: "Platforms" })
       .getByRole("listitem");
     await expect(cards).toHaveCount(7);
-    await expect(page.getByText("Not connected")).toHaveCount(7);
+    // Opens filled: four connected, TikTok, Snapchat and YouTube not.
+    await expect(page.getByText("Not connected")).toHaveCount(3);
+    await expect(page.getByRole("link", { name: /^Open dashboard/ }))
+      .toHaveCount(4);
     await expect(page.getByRole("link", { name: /^Connect your account/ }))
-      .toHaveCount(7);
-    for (let i = 0; i < 7; i++) {
-      await expect(cards.nth(i).locator("a.primary, a[class*=primary]"))
-        .toHaveCount(1);
-    }
+      .toHaveCount(3);
+    await expect(page.getByText("Most active platform").first())
+      .toBeVisible();
 
-    // Connect Instagram through the consent screen.
-    for (const name of ["Instagram", "LinkedIn"]) {
+    // Connect TikTok and Snapchat through the consent screen.
+    for (const name of ["TikTok", "Snapchat"]) {
       await go(page, "#/insights/social");
-      const lnk = page.getByRole("link",
-        { name: `Connect your account: ${name}` });
-      // Demo figures may already cover a later platform; the consent
-      // screen is still reached by its route.
-      if (await lnk.count() > 0) await lnk.click();
-      else await go(page, `#/insights/social/connect/${name.toLowerCase()}`);
+      await page.getByRole("link",
+        { name: `Connect your account: ${name}` }).click();
       await expect(h1(page)).toHaveText(`Connect ${name}`);
       await expect(page.getByText("What we read")).toBeVisible();
       await expect(page.getByText("What we never read")).toBeVisible();
@@ -256,6 +262,8 @@ test("the hubs: connect, dashboards, disconnect, outside",
 
     // Back on the hub: the main dashboard.
     await go(page, "#/insights/social");
+    await expect(page.getByRole("link", { name: /^Open dashboard/ }))
+      .toHaveCount(6);
     await expect(page.getByText("Most active platform").first())
       .toBeVisible();
     await expect(page.getByText("Most engaged platform").first())
@@ -285,17 +293,32 @@ test("the hubs: connect, dashboards, disconnect, outside",
       }
     }
 
-    // Disconnect one platform, with its confirm.
-    await page.getByRole("button", { name: "Disconnect" }).first()
-      .click();
+    // Disconnect Instagram, with its confirm.
+    await cards.filter({ hasText: "Instagram" })
+      .getByRole("button", { name: "Disconnect" }).click();
     await page.getByRole("button", { name: "Confirm disconnect" })
       .click();
     await expect(page.getByRole("link",
       { name: "Connect your account: Instagram" })).toBeVisible();
 
-    // The website module.
+    // The website module opens filled, with its Demo connection.
     await go(page, "#/insights/website");
     await expect(h1(page)).toHaveText("Website insights");
+    await expect(page.getByText(/Connected \(Demo connection/).first())
+      .toBeVisible();
+    await expect(page.getByRole("link", { name: "Connect your website" }))
+      .toHaveCount(0);
+    for (const n of ["Where visits came from", "Top pages",
+      "Applications", "In plain words"]) {
+      await expect(page.getByRole("region", { name: n }).first())
+        .toBeVisible();
+    }
+    await explain(page);
+
+    // Disconnect it, then connect it again.
+    await page.getByRole("button", { name: "Disconnect" }).click();
+    await page.getByRole("button", { name: "Press again to disconnect" })
+      .click();
     await expect(page.getByRole("link", { name: "Connect your website" }))
       .toHaveCount(1);
     await page.getByRole("link", { name: "Connect your website" })
@@ -304,12 +327,8 @@ test("the hubs: connect, dashboards, disconnect, outside",
     await page.getByRole("button", { name: "Connect", exact: true })
       .click();
     await expect(h1(page)).toHaveText("Website insights");
-    for (const n of ["Where visits came from", "Top pages",
-      "Applications", "In plain words"]) {
-      await expect(page.getByRole("region", { name: n }).first())
-        .toBeVisible();
-    }
-    await explain(page);
+    await expect(page.getByRole("region", { name: "Top pages" }).first())
+      .toBeVisible();
 
     // The file link reaches the import page.
     await page.getByRole("link", { name: "Add data by file" }).first()

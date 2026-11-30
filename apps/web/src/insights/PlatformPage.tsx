@@ -7,7 +7,8 @@ import { hubOf, platformOf } from "./calc-hub";
 import { socialHubDoc } from "./docs-social-hub";
 import { explainHub } from "./explain-hub";
 import { pct } from "./explain";
-import { connectedOf, type Platform } from "./model";
+import { liveConnections } from "./data";
+import type { Platform } from "./model";
 import { Cell, ReportButtons, SourceLine } from "./parts";
 import { platformReading } from "./readings";
 import { Dashboard, DisconnectButton, factsOf } from "./SocialHub";
@@ -40,7 +41,8 @@ export function PlatformPage(p: { platform: Platform }) {
   const hub = useMemo(() => hubOf(rows), [rows]);
   const own = useMemo(() => hubOf(mine), [mine]);
   const ph = platformOf(own, platform);
-  const connected = connectedOf(log, "social").includes(platform);
+  const connected = liveConnections(log, "social")
+    .includes(platform);
   const back = (
     <a className={c["link"]} href={hrefOf("insights", "social")}>
       {say("sh.backAll")}</a>);

@@ -70,9 +70,10 @@ export function SchedPage() {
     const run: SchedDraft = { kind: "run", data: k, from: plan.from,
       through: plan.through, rows: n };
     if (whyNot(log, run) !== null) return { why: whyWord("SC_BAD_THROUGH") };
+    const refused = api.add(imp);
+    if (refused !== null) return { why: say(`why.${refused}` as WordKey) };
     dispatch({ type: "insights-sched", event: { ...run, by: me,
       on: today } });
-    api.add(imp);
     return { n };
   };
   const runNow = (k: DataKind): void => {

@@ -10,7 +10,7 @@ import { siteOf, type SiteSlice } from "./calc-site";
 import { siteDoc } from "./docs-site";
 import { pct } from "./explain";
 import { explainSite } from "./explain-site";
-import { connectedOf } from "./model";
+import { liveConnections } from "./data";
 import { Cell, ReportButtons, SourceLine } from "./parts";
 import { readingsOf } from "./readings-site";
 import { useInsights } from "./useInsights";
@@ -29,7 +29,8 @@ export function WebsiteHub() {
   const [sure, setSure] = useState(false);
   const rows = useMemo(() => web?.rows ?? [], [web]);
   const site = useMemo(() => siteOf(rows), [rows]);
-  const viaConnection = connectedOf(log, "website").includes("website");
+  const viaConnection = liveConnections(log, "website")
+    .includes("website");
   const num = (n: number): string => formatNumber(n, lang);
   if (web === null) {
     return (
