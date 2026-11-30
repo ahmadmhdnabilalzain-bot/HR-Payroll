@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import { Strip } from "./bits";
@@ -14,6 +15,7 @@ import s from "./okr.module.css";
  * the department work this person owns and nothing personal.
  */
 export function Person(p: { id: string | "me" }) {
+  const { t: tr } = useLocale();
   const { view, viewer, d } = useOkr();
   const id = p.id === "me" ? viewer.me : p.id;
   const who = d.people.person(id);
@@ -26,20 +28,21 @@ export function Person(p: { id: string | "me" }) {
   const t = tally(objs, krs);
   return (
     <section className={s.page} aria-labelledby="per-h">
-      <PageHead id="per-h" title={mine ? "My OKRs" : who.name.en}
-        lede={mine ? "Your objectives and key results, and how they line " +
-          "up with your department's." : `${who.role.en}, ${
+      <PageHead id="per-h" title={mine ? tr("swOkrOps.okrPerMine")
+        : who.name.en}
+        lede={mine ? tr("swOkrOps.okrPerLede") : `${who.role.en}, ${
           who.department.en}.`}
-        back={{ label: "Objectives", href: okrHref() }}
+        back={{ label: tr("swOkrOps.okrObjectives"), href: okrHref() }}
         actions={mine && !viewer.readOnly ? (
           <a className={`${b.btn} ${b.primary}`} href={okrHref("new")}>
-            Draft my next OKRs</a>) : undefined} />
-      <Strip items={[["Objectives", t.objectives], ["Key results", t.krs],
-        ["At risk", atRisk(krs).length], ["Check-ins due", t.due]]} />
+            {tr("swOkrOps.okrPerDraft")}</a>) : undefined} />
+      <Strip items={[[tr("swOkrOps.okrObjectives"), t.objectives],
+        [tr("swOkrOps.okrKeyResults"), t.krs],
+        [tr("swOkrOps.okrAtRisk"), atRisk(krs).length],
+        [tr("swOkrOps.okrCheckInsDue"), t.due]]} />
       {objs.length === 0 ? (
-        <p className={s.muted}>{mine ? "You have no objective yet. " +
-          "Draft one from your role and the last cycle: it takes a minute."
-          : "There is nothing here that you may see."}</p>
+        <p className={s.muted}>{mine ? tr("swOkrOps.okrPerNone")
+          : tr("swOkrOps.okrPerHidden")}</p>
       ) : (
         <ul className={s.list}>
           {objs.map((o) => <ObjectiveCard key={o.id} o={o} />)}

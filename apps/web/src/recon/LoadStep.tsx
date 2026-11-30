@@ -16,7 +16,7 @@ import { payrollBank } from "../tenant/say";
  * and the lines found are shown, then the matching runs at once.
  */
 export function LoadStep(p: { period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const who = useWho();
   const { data, state, dispatch } = useDemo();
@@ -29,46 +29,47 @@ export function LoadStep(p: { period: ReconPeriod }) {
   if (r.locked) return null;
   if (r.loaded !== null) {
     return (
-      <section className={s.card} aria-label="Bank statement">
+      <section className={s.card} aria-label={t("swRecon.loadStatement")}>
         <div className={s.cardHead}>
-          <h2 className={s.h2}>Bank statement</h2>
+          <h2 className={s.h2}>{t("swRecon.loadStatement")}</h2>
           {mayPrepare(state) && (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {
                 dispatch({ type: "recon-unload", period: p.period });
-                toast.show("Statement taken back", () => dispatch(
+                toast.show(t("swRecon.loadTakenBack"), () => dispatch(
                   { type: "recon-load", period: p.period,
                     loaded: r.loaded! }));
-              }}>Take back the statement</button>
+              }}>{t("swRecon.loadTakeBack")}</button>
           )}
         </div>
         <p className={s.note}><span className={s.mono}>{r.loaded.file}
-        </span>: {formatNumber(r.statement.lines.length, lang)} lines
-        found, loaded by {data.employee(r.loaded.by).name.en}.</p>
+        </span>: {t("swRecon.loadFound", {
+          n: formatNumber(r.statement.lines.length, lang),
+          who: data.employee(r.loaded.by).name.en })}</p>
       </section>
     );
   }
   return (
-    <section className={s.card} aria-label="Load bank statement">
-      <h2 className={s.h2}>Load bank statement</h2>
-      <p className={s.note}>Pick the statement file {payrollBank()} sent. This
-        demo has no live bank feed: the files below are demo files, and
-        nothing is uploaded.</p>
+    <section className={s.card} aria-label={t("swRecon.loadTitle")}>
+      <h2 className={s.h2}>{t("swRecon.loadTitle")}</h2>
+      <p className={s.note}>
+        {t("swRecon.loadLede", { bank: payrollBank() })}</p>
       <ul className={s.files}>
         {files.map((f) => (
           <li key={f.name}>
             <button type="button" className={s.file}
               aria-pressed={pick === f.name} onClick={() => setPick(f.name)}>
               <span className={s.mono}>{f.name}</span>
-              <span className={s.note}>{formatNumber(f.sizeKb, lang)} KB,
-                {" "}{formatNumber(f.lines, lang)} lines found</span>
+              <span className={s.note}>{t("swRecon.loadFileMeta", {
+                kb: formatNumber(f.sizeKb, lang),
+                n: formatNumber(f.lines, lang) })}</span>
             </button>
           </li>
         ))}
       </ul>
       {!fits && (
-        <p className={s.note} role="status">This file is for another
-          month. Pick the one for {r.label}.</p>
+        <p className={s.note} role="status">
+          {t("swRecon.loadWrongMonth", { label: r.label })}</p>
       )}
       {mayPrepare(state) ? (
         <div className={s.acts}>
@@ -76,12 +77,12 @@ export function LoadStep(p: { period: ReconPeriod }) {
             disabled={!fits} onClick={() => {
               dispatch({ type: "recon-load", period: p.period,
                 loaded: { ...who, file: pick } });
-              toast.show("Statement loaded and matched", () => dispatch(
+              toast.show(t("swRecon.loadDone"), () => dispatch(
                 { type: "recon-unload", period: p.period }));
-            }}>Load and match</button>
+            }}>{t("swRecon.loadAndMatch")}</button>
         </div>
       ) : (
-        <p className={s.note}>HR loads the statement.</p>
+        <p className={s.note}>{t("swRecon.loadHr")}</p>
       )}
     </section>
   );

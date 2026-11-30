@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { ConversationList } from "./ConversationList";
 import { ItemThreads } from "./ItemThreads";
@@ -17,6 +18,7 @@ import m from "./messages.module.css";
  * viewer is not in does not open: it shows "not found", never content.
  */
 export function Messages(p: ViewProps) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const [head = "", arg = ""] = p.rest;
   const phone = usePhone();
@@ -47,7 +49,7 @@ export function Messages(p: ViewProps) {
       <div className={m.listPane} hidden={phone && pane !== null}>
         <ConversationList active={active} />
       </div>
-      <section className={m.pane} aria-label="Conversation"
+      <section className={m.pane} aria-label={t("swRecon.msgConversation")}
         hidden={phone && pane === null}>
         {pane ?? <Empty />}
       </section>
@@ -56,23 +58,25 @@ export function Messages(p: ViewProps) {
 }
 
 function Empty() {
+  const { t } = useLocale();
   return (
     <div className={m.empty}>
-      <p className={m.emptyTitle}>Pick a conversation</p>
-      <p className={m.muted}>Or start one: talk to anyone here instead of
-        sending an email.</p>
+      <p className={m.emptyTitle}>{t("swRecon.msgPick")}</p>
+      <p className={m.muted}>{t("swRecon.msgPickLede")}</p>
       <a className={m.linkBtn} href={hrefOf("messages", "new")}>
-        New message</a>
+        {t("swRecon.msgNew")}</a>
     </div>
   );
 }
 
 function Missing() {
+  const { t } = useLocale();
   return (
     <div className={m.empty}>
-      <p className={m.emptyTitle}>This conversation is not here</p>
-      <p className={m.muted}>You can only open conversations you are in.</p>
-      <a className={m.linkBtn} href={hrefOf("messages")}>All messages</a>
+      <p className={m.emptyTitle}>{t("swRecon.msgMissing")}</p>
+      <p className={m.muted}>{t("swRecon.msgMissingLede")}</p>
+      <a className={m.linkBtn} href={hrefOf("messages")}>
+        {t("swRecon.msgAll")}</a>
     </div>
   );
 }

@@ -3,6 +3,7 @@ import type { DemoData } from "../demo/data/types";
 import { item } from "../demo/shifts-state";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
@@ -33,6 +34,7 @@ const nameOf = (d: DemoData, id: string): string => d.shifts.people.find(
 
 /** One open shift, its claims and bids, and the manager's sign off. */
 export function OpenCard(p: { o: OpenView; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
@@ -52,41 +54,46 @@ export function OpenCard(p: { o: OpenView; scope: Scope }) {
           <strong>{d.shifts.branch(o.branchId).name}: {def.label},
             {" "}{d.shifts.lib.dayWord(o.date)}</strong></a>
         <StatusPill tone={o.filledBy === null ? "warn" : "ok"}>
-          {o.filledBy === null ? "Open" : `Filled by ${nameOf(d,
-            o.filledBy)}`}</StatusPill>
+          {o.filledBy === null ? t("swShifts.osOpen")
+            : t("swShifts.osFilledBy", { name: nameOf(d, o.filledBy) })}
+        </StatusPill>
       </div>
       <span className={s.muted}>{d.shifts.roleWord[o.role]}, {d.shifts.lib
         .hours(def, false, o.date)}. {o.reason}</span>
-      {o.claims.length === 0 && <span className={s.muted}>No claims yet.
-        People who can take it see it on My shifts.</span>}
+      {o.claims.length === 0 && <span className={s.muted}>{t(
+        "swShifts.osNoClaims")}</span>}
       <ul className={s.why}>
         {o.claims.map((c) => {
           const chk = claimCheck(d, v, o, c.employeeId);
           const done = c.decided !== null;
           return (
             <li key={c.id}>
-              <strong>{nameOf(d, c.employeeId)}</strong>, {c.kind === "bid"
-                ? "bid" : "claim"}: {c.note || "no note"}.{" "}
-              {chk.blocks.length > 0 && <>Cannot go ahead: {chk.blocks
-                .join(" ")} </>}
+              <strong>{nameOf(d, c.employeeId)}</strong>
+              {t("swShifts.osClaimLine",
+                { kind: c.kind === "bid" ? t("swShifts.osBidWord")
+                  : t("swShifts.osClaimWord"),
+                note: c.note || t("swShifts.osNoNote") })}{" "}
+              {chk.blocks.length > 0 && <>{t("swShifts.osCannot", {
+                text: chk.blocks.join(" ") })} </>}
               {chk.blocks.length === 0 && chk.cost > 0n && p.scope.sawCost
-                && <>Extra pay <Money value={chk.cost} size="sm"
-                  tween={false} />. </>}
+                && <>{t("swShifts.osExtraPay")} <Money value={chk.cost}
+                  size="sm" tween={false} />. </>}
               {done ? <em>{c.decided!.verdict === "sign-off"
-                ? "Signed off." : "Declined."}</em> : o.filledBy !== null
-                ? <em>Not chosen.</em> : may && (
+                ? t("swShifts.osDoneSigned") : t("swShifts.osDoneDeclined")}
+              </em> : o.filledBy !== null
+                ? <em>{t("swShifts.osNotChosen")}</em> : may && (
                 <span className={s.row}>
                   <button type="button" className={`${b.btn} ${b.primary}`}
                     disabled={!chk.ok} onClick={() => act(
                       signOffClaimOps(d, v, new Ids(state.shifts.nextN),
                         doer(d, state.role, me), o, c), sub("signed-off"),
                       `${nameOf(d, c.employeeId)} is on the shift.`)}>
-                    Sign off</button>
+                    {t("swShifts.osSignOff")}</button>
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => act(declineClaimOps(d,
                       new Ids(state.shifts.nextN), doer(d, state.role, me),
                       o, c), sub("declined"), "Claim declined.")}>
-                    Decline</button>
+                    {t("swShifts.osDecline")}</button>
                 </span>
               )}
             </li>
@@ -99,7 +106,8 @@ export function OpenCard(p: { o: OpenView; scope: Scope }) {
             onClick={() => act([{ k: "pull", f: "opens", id: o.id }],
               audit("time.open-shift-withdrawn", "{who} withdrew an open " +
                 "shift.", "shift", o.id, "Open shift", "shift-claim"),
-              "Open shift withdrawn.")}>Withdraw it</button>
+              "Open shift withdrawn.")}>{t("swShifts.osWithdraw")}
+          </button>
         </div>
       )}
     </li>
@@ -108,6 +116,7 @@ export function OpenCard(p: { o: OpenView; scope: Scope }) {
 
 /** A swap, the rule checks on it, and the manager's sign off. */
 export function SwapCard(p: { w: SwapView; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
@@ -124,19 +133,22 @@ export function SwapCard(p: { w: SwapView; scope: Scope }) {
     <li className={s.item}>
       <div className={s.itemHead}>
         <a className={s.link} href={itemHref("shift-swap", w.id)}>
-          <strong>{nameOf(d, w.fromId)} and {nameOf(d, w.toId)} swap
-            {" "}{d.shifts.lib.dayWord(w.date)}</strong></a>
+          <strong>{t("swShifts.osSwapTitle", {
+            from: nameOf(d, w.fromId), to: nameOf(d, w.toId),
+            day: d.shifts.lib.dayWord(w.date) })}</strong></a>
         <StatusPill tone={w.decided === null ? "warn" : "ok"}>
-          {w.decided === null ? "Waiting" : w.decided.verdict ===
-            "sign-off" ? "Signed off" : "Declined"}</StatusPill>
+          {w.decided === null ? t("swShifts.osWaiting")
+            : w.decided.verdict === "sign-off"
+              ? t("swShifts.osSignedOff") : t("swShifts.osDeclined")}
+        </StatusPill>
       </div>
       <span className={s.muted}>{w.reason}</span>
       {w.decided === null && (
         <ul className={s.why}>
           {chk.blocks.map((x) => <li key={x}>{x}</li>)}
           {chk.notes.map((x) => <li key={x}>{x}</li>)}
-          {chk.ok && chk.notes.length === 0 && <li>No rule or setting is
-            hit, no extra pay, no new gap.</li>}
+          {chk.ok && chk.notes.length === 0 && <li>{t(
+            "swShifts.osSwapClean")}</li>}
         </ul>
       )}
       {w.decided === null && may && (
@@ -144,11 +156,13 @@ export function SwapCard(p: { w: SwapView; scope: Scope }) {
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!chk.ok} onClick={() => act(signOffSwapOps(d, v,
               new Ids(state.shifts.nextN), doer(d, state.role, me), w),
-            sub("signed-off"), "Swap signed off.")}>Sign off</button>
+            sub("signed-off"), "Swap signed off.")}>{t(
+              "swShifts.osSignOff")}</button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => act(declineSwapOps(d, new Ids(
               state.shifts.nextN), doer(d, state.role, me), w),
-            sub("declined"), "Swap declined.")}>Decline</button>
+            sub("declined"), "Swap declined.")}>{t(
+              "swShifts.osDecline")}</button>
         </div>
       )}
     </li>
@@ -157,6 +171,7 @@ export function SwapCard(p: { w: SwapView; scope: Scope }) {
 
 /** Make an open shift by hand. */
 function NewOpen(p: { where: Where }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const act = useShiftsAct();
   const roles = [...new Set(d.shifts.rules.filter((r) => r.branchId ===
@@ -176,28 +191,29 @@ function NewOpen(p: { where: Where }) {
   };
   return (
     <div className={s.form}>
-      <label className={s.field}><span>Date</span>
+      <label className={s.field}><span>{t("swShifts.osFDate")}</span>
         <input type="date" value={date} min={d.shifts.from}
           onChange={(e) => setDate(e.target.value)} /></label>
-      <label className={s.field}><span>Shift</span>
+      <label className={s.field}><span>{t("swShifts.osFShift")}</span>
         <select value={shiftId} onChange={(e) => setShift(e.target.value)}>
           {d.shifts.shifts.map((x) => <option key={x.id} value={x.id}>
             {x.label}</option>)}
         </select></label>
-      <label className={s.field}><span>Role</span>
+      <label className={s.field}><span>{t("swShifts.osFRole")}</span>
         <select value={role} onChange={(e) => setRole(
           e.target.value as typeof role)}>
           {roles.map((r) => <option key={r} value={r}>{d.shifts.roleWord[r]}
           </option>)}
         </select></label>
       <button type="button" className={`${b.btn} ${b.primary}`}
-        disabled={date.length !== 10} onClick={go}>Make an open shift
-      </button>
+        disabled={date.length !== 10} onClick={go}>{t(
+        "swShifts.osMake")}</button>
     </div>
   );
 }
 
 export function OpenShifts(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const sc = scopeOf(d, state);
@@ -206,20 +222,20 @@ export function OpenShifts(p: { where: Where; scope: Scope }) {
     x.id === w.fromId)?.branchId === p.where.branchId);
   return (
     <Frame where={p.where} scope={p.scope} pick="branch"
-      title="Open shifts and swaps"
-      lede={"A shift nobody holds yet can be claimed or bid for by anyone " +
-        "trained for it. A swap is checked against rest, hours and pay " +
-        "before it is sent. A manager signs off or declines."}>
+      title={t("swShifts.osTitle")}
+      lede={t("swShifts.osLede")}>
       <section className={s.section} aria-labelledby="os-h">
-        <h2 className={s.h2} id="os-h">Open shifts</h2>
-        {opens.length === 0 ? <p className={s.muted}>None for this branch.
-        </p> : <ul className={s.list}>{opens.map((o) => (
-          <OpenCard key={o.id} o={o} scope={sc} />))}</ul>}
+        <h2 className={s.h2} id="os-h">{t("swShifts.osOpenHead")}</h2>
+        {opens.length === 0 ? <p className={s.muted}>{t(
+          "swShifts.osNoneBranch")}</p> : <ul className={s.list}>
+          {opens.map((o) => <OpenCard key={o.id} o={o} scope={sc} />)}
+        </ul>}
         {sc.canPlan(p.where.branchId) && <NewOpen where={p.where} />}
       </section>
       <section className={s.section} aria-labelledby="sw-h">
-        <h2 className={s.h2} id="sw-h">Swaps</h2>
-        {swaps.length === 0 ? <p className={s.muted}>No swap requests.</p>
+        <h2 className={s.h2} id="sw-h">{t("swShifts.osSwapsHead")}</h2>
+        {swaps.length === 0 ? <p className={s.muted}>{t(
+          "swShifts.osNoSwaps")}</p>
           : <ul className={s.list}>{swaps.map((w) => (
             <SwapCard key={w.id} w={w} scope={sc} />))}</ul>}
       </section>

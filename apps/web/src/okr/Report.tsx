@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { useMaskText } from "../ui/mask";
 import { PageHead } from "../ui/templates";
@@ -17,6 +18,7 @@ import s from "./okr.module.css";
  * what the viewer may see. Hide amounts masks money in all of them.
  */
 export function Report(p: { cycleId?: string | undefined }) {
+  const { t: tr } = useLocale();
   const { view } = useOkr();
   const name = useName();
   const mask = useMaskText();
@@ -28,23 +30,27 @@ export function Report(p: { cycleId?: string | undefined }) {
   const t = tally(objs, krs);
   return (
     <section className={s.page} aria-labelledby="rep-h">
-      <PageHead id="rep-h" title="OKR report"
-        lede={`${cycle.label}: every objective and key result you may see,
-          as one table.`}
-        back={{ label: "Objectives", href: okrHref() }}
+      <PageHead id="rep-h" title={tr("swOkrOps.okrRepTitle")}
+        lede={tr("swOkrOps.okrRepLede", { cycle: cycle.label })}
+        back={{ label: tr("swOkrOps.okrObjectives"), href: okrHref() }}
         actions={<DownloadDoc doc={() => reportDoc(view, cycle, name)}
           filename={`okr-report-${id}`} />} />
       <CycleBar current={id} to={(c) => okrHref("report", c)} />
-      <Strip items={[["Objectives", t.objectives], ["Key results", t.krs],
-        ["At risk", t.atRisk], ["Reached", t.done]]} />
+      <Strip items={[[tr("swOkrOps.okrObjectives"), t.objectives],
+        [tr("swOkrOps.okrKeyResults"), t.krs],
+        [tr("swOkrOps.okrAtRisk"), t.atRisk],
+        [tr("swOkrOps.okrRepReached"), t.done]]} />
       <div className={s.tableWrap}>
         <table className={s.table}>
-          <caption className="visually-hidden">Key results of {cycle.label}
-          </caption>
-          <thead><tr><th scope="col">Objective</th>
-            <th scope="col">Key result</th><th scope="col">Owner</th>
-            <th scope="col">Now</th><th scope="col">Target</th>
-            <th scope="col">Progress</th><th scope="col">State</th></tr>
+          <caption className="visually-hidden">
+            {tr("swOkrOps.okrRepCaption", { cycle: cycle.label })}</caption>
+          <thead><tr><th scope="col">{tr("swOkrOps.okrObjective")}</th>
+            <th scope="col">{tr("swOkrOps.okrKeyResult")}</th>
+            <th scope="col">{tr("swOkrOps.okrOwner")}</th>
+            <th scope="col">{tr("swOkrOps.okrRepNow")}</th>
+            <th scope="col">{tr("swOkrOps.okrTarget")}</th>
+            <th scope="col">{tr("swOkrOps.okrProgress")}</th>
+            <th scope="col">{tr("swOkrOps.okrState")}</th></tr>
           </thead>
           <tbody>
             {krs.map((k) => (

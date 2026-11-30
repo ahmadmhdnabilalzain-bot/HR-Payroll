@@ -52,7 +52,7 @@ export function MyDocView(q: ViewProps) {
           <p className={p.note}>{tr("exitdoc.myHonest")}</p>
           <SignBox doc={doc} name={name} own />
           <div>
-            <DownloadPdf label="Download PDF" menu={false}
+            <DownloadPdf label={tr("swMisc.exitDownloadPdf")} menu={false}
               doc={() => settlementDocPdf(data, doc)} />
           </div>
         </div>)}

@@ -1,6 +1,7 @@
 import { GOV_MODULES } from "../../demo/data/governance";
 import type { GovModuleId } from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import type { ViewProps } from "../../views";
 import { canOpen, viewerOf, type GovModuleKey } from "./access";
@@ -51,14 +52,14 @@ export function GovernanceView(p: ViewProps) {
 }
 
 function Hub() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const mine = GOV_MODULES.filter((m) => canOpen(v, m.id as
     GovModuleKey));
   return (
-    <GovPage id="gov-h" title="Governance"
-      lede="Checks, controls and watches that keep pay and approvals
-        honest. A person decides every one of them.">
+    <GovPage id="gov-h" title={t("swIntelGov.govName")}
+      lede={t("swIntelGov.hubLede")}>
       {mine.length === 0 ? (
         <NotOpenInline />
       ) : (
@@ -75,12 +76,14 @@ function Hub() {
       )}
       {canOpen(v, "settings") && (
         <p><a className={`${b.btn} ${b.secondary}`}
-          href={govHref("governance-settings")}>Settings and switches</a></p>)}
+          href={govHref("governance-settings")}>
+          {t("swIntelGov.hubSettings")}</a></p>)}
       <SceneNote />
     </GovPage>
   );
 }
 
 function NotOpenInline() {
-  return <p className={s.muted}>Nothing here is open to your seat.</p>;
+  const { t } = useLocale();
+  return <p className={s.muted}>{t("swIntelGov.hubNothing")}</p>;
 }

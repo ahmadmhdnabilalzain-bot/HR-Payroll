@@ -1,4 +1,5 @@
 import { STAGE_WORD, type Chain } from "../../demo/access-chain";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { RowDecision } from "../../ui/templates";
 import type { HistoryItem } from "../papers/History";
 import type { AccessRow } from "./model";
@@ -58,14 +59,17 @@ export function chainHistory(p: Requests, r: AccessRow, c: Chain)
 /** The row's sign or decline, for the next signer only. */
 export function ChainDecision(props: { p: Requests; r: AccessRow }) {
   const { p, r } = props;
+  const { t } = useLocale();
   const c = r.chain;
   if (c === null) return null;
   const last = c.steps.at(-1);
   return (
     <RowDecision open={c.status === "waiting"} mine={signsNext(p, c)}
       waitingFor={c.next === null ? undefined : p.nameOf(c.next.personId)}
-      yes={{ label: "Sign", run: () => signChain(p, r, true) }}
-      no={{ label: "Decline", run: () => signChain(p, r, false) }}
+      yes={{ label: t("swRequests.btnSign"),
+        run: () => signChain(p, r, true) }}
+      no={{ label: t("swRequests.btnDecline"),
+        run: () => signChain(p, r, false) }}
       undo={last !== undefined && last.by === p.me
         ? () => p.dispatch({ type: "req-chain-undo", id: r.id })
         : undefined} />

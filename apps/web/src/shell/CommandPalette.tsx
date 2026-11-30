@@ -202,6 +202,7 @@ function Palette(p: { onClose(): void; mode: CommandMode }) {
             setQuery(e.target.value);
             setAt(0);
           }} />
+        {/* i18n-ok: keycap legend */}
         <kbd className={s.esc}>Esc</kbd>
       </div>
       <div className={s.cols}>

@@ -1,28 +1,32 @@
 import type { Fils } from "@payroll/engine";
 import { useState, type ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import type { StructureData } from "./data";
 import s from "./structure.module.css";
 import { NotFound } from "./ui";
 
+// i18n-ok: purposes and addressee are the letter's own English wording
 const PURPOSES = ["a bank account", "a rental contract",
   "a visa application", "a loan application"];
 
 export function LettersList(p: { d: StructureData }) {
+  const { t } = useLocale();
   return (
-    <FilterList title="Letter templates"
-      lede="The wording behind each letter HR issues. Open one to see
-        it filled in for a person."
-      rows={p.d.letters} rowKey={(t) => t.id}
-      rowHref={(t) => hrefOf("setup", "structure", "letters", t.id)}
-      searchText={(t) => t.name}
+    <FilterList title={t("swSetup.ltTitle")}
+      lede={t("swSetup.ltLede")}
+      rows={p.d.letters} rowKey={(x) => x.id}
+      rowHref={(x) => hrefOf("setup", "structure", "letters", x.id)}
+      searchText={(x) => x.name}
       columns={[
-        { key: "n", label: "Letter", render: (t) => t.name },
-        { key: "u", label: "Used", render: (t) => t.display.usage },
-        { key: "s", label: "Signed by", render: (t) => t.signedBy }]}
-      empty="No letter templates." />
+        { key: "n", label: t("swSetup.ltColLetter"), render: (x) => x.name },
+        { key: "u", label: t("swSetup.ltColUsed"),
+          render: (x) => x.display.usage },
+        { key: "s", label: t("swSetup.shSigned"),
+          render: (x) => x.signedBy }]}
+      empty={t("swSetup.ltEmpty")} />
   );
 }
 
@@ -43,34 +47,34 @@ function Filled(p: { text: string; salary: Fils }) {
 
 function Preview(p: { d: StructureData; id: string }) {
   const { d } = p;
+  const { t } = useLocale();
   const [who, setWho] = useState(d.people[0]!.id);
   const [purpose, setPurpose] = useState(PURPOSES[0]!);
-  const [to, setTo] = useState("The Embassy of Sample Land");
+  const [to, setTo] = useState("The Embassy of Sample Land"); // i18n-ok: sample
   const person = d.people.find((x) => x.id === who)!;
   return (
     <div className={s.section}>
       <div className={s.controls}>
-        <label className={s.field}>Person
+        <label className={s.field}>{t("swSetup.shPerson")}
           <select value={who} onChange={(e) => setWho(e.target.value)}>
             {d.people.map((x) => (
               <option key={x.id} value={x.id}>{x.name}</option>))}
           </select>
         </label>
-        <label className={s.field}>For
+        <label className={s.field}>{t("swSetup.ltFor")}
           <select value={purpose}
             onChange={(e) => setPurpose(e.target.value)}>
             {PURPOSES.map((x) => <option key={x}>{x}</option>)}
           </select>
         </label>
-        <label className={s.field}>Addressed to
+        <label className={s.field}>{t("swSetup.ltAddressed")}
           <input value={to} onChange={(e) => setTo(e.target.value)} />
         </label>
       </div>
       <Filled text={d.render(p.id, who, purpose, to)}
         salary={person.salary} />
       <p className={s.note}>
-        A preview only. Nothing is issued or sent. Demo letter, not an
-        official document.
+        {t("swSetup.ltPreviewOnly")}
       </p>
     </div>
   );
@@ -78,26 +82,28 @@ function Preview(p: { d: StructureData; id: string }) {
 
 export function LetterRecord(p: { d: StructureData; id: string;
   tab: string; onTab(t: string): void }) {
-  const t = p.d.letters.find((x) => x.id === p.id);
-  if (t === undefined) return <NotFound back={hrefOf("setup",
-    "structure", "letters")} label="Letter templates" />;
+  const { t } = useLocale();
+  const lt = p.d.letters.find((x) => x.id === p.id);
+  if (lt === undefined) return <NotFound back={hrefOf("setup",
+    "structure", "letters")} label={t("swSetup.ltTitle")} />;
   return (
-    <RecordTabs title={t.name}
-      lede="The wording is fixed. The fields in braces are filled in
-        from the person's record."
-      back={{ label: "Letter templates",
+    <RecordTabs title={lt.name}
+      lede={t("swSetup.ltRecordLede")}
+      back={{ label: t("swSetup.ltTitle"),
         href: hrefOf("setup", "structure", "letters") }}
-      stats={[{ label: "Issued", value: String(t.issued) },
-        { label: "Waiting", value: String(t.waiting) }]}
+      stats={[{ label: t("swSetup.ltIssued"), value: String(lt.issued) },
+        { label: t("swSetup.ltWaiting"), value: String(lt.waiting) }]}
       tab={p.tab || "preview"} onTab={p.onTab}
       tabs={[
-        { id: "preview", label: "Preview",
-          render: () => <Preview d={p.d} id={t.id} /> },
-        { id: "wording", label: "Wording", render: () => (
+        { id: "preview", label: t("swSetup.shPreview"),
+          render: () => <Preview d={p.d} id={lt.id} /> },
+        { id: "wording", label: t("swSetup.ltWording"), render: () => (
           <div className={s.section}>
-            <KeyValues items={[{ label: "Signed by", value: t.signedBy },
-              { label: "Filled in", value: t.fields.join(", ") }]} />
-            <p className={s.paper}>{t.body}</p>
+            <KeyValues items={[{ label: t("swSetup.shSigned"),
+              value: lt.signedBy },
+              { label: t("swSetup.ltFilledIn"),
+                value: lt.fields.join(", ") }]} />
+            <p className={s.paper}>{lt.body}</p>
           </div>) },
       ]} />
   );

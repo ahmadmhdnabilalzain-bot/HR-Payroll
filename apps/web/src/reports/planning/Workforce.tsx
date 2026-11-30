@@ -2,7 +2,8 @@ import { fils } from "@payroll/engine";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { useDemo } from "../../demo/state";
-import { plural, useMoney } from "../fmt";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { useMoney } from "../fmt";
 import { usePlanningSource } from "./load";
 import s from "./planning.module.css";
 
@@ -12,47 +13,56 @@ export function WorkforceScreen() {
   const w = src.workforce;
   const { state } = useDemo();
   const { m } = useMoney();
+  const { t } = useLocale();
   const merit = (dept: string): bigint => state.planBatches.flatMap((x) =>
     x.items).filter((i) => i.departmentId === dept)
     .reduce((n, i) => n + (i.to - i.from) * 12n, 0n);
   const all = w.rows.reduce((n, r) => n + merit(r.departmentId), 0n);
-  const mer = (v: bigint): string => v === 0n ? "None yet" : m(fils(v));
+  const mer = (v: bigint): string => v === 0n
+    ? t("swReports.wfNoneYet") : m(fils(v));
   const rows = w.rows.map((r) => [r.departmentText, String(r.seats),
     String(r.filled), String(r.vacant), String(r.onHold), String(r.now),
-    String(r.yearEnd), r.gap === 0 ? "None" : String(r.gap),
-    m(r.budget.total) + " (estimate)", mer(merit(r.departmentId))]);
-  const t = w.totals;
-  rows.push(["Whole company", String(t.seats), String(t.filled),
-    String(t.vacant), String(t.onHold), String(t.now), String(t.yearEnd),
-    String(w.rows.reduce((n, r) => n + r.gap, 0)),
-    m(t.budget) + " (estimate)", mer(all)]);
+    String(r.yearEnd), r.gap === 0 ? t("swReports.shNone") : String(r.gap),
+    t("swReports.cbuEstimateSuffix", { amount: m(r.budget.total) }),
+    mer(merit(r.departmentId))]);
+  const tot = w.totals;
+  rows.push([t("swReports.wfWhole"), String(tot.seats), String(tot.filled),
+    String(tot.vacant), String(tot.onHold), String(tot.now),
+    String(tot.yearEnd), String(w.rows.reduce((n, r) => n + r.gap, 0)),
+    t("swReports.cbuEstimateSuffix", { amount: m(tot.budget) }),
+    mer(all)]);
   return (
     <>
-      <ReportPage title="Workforce planning"
-        period={`${w.year} plan, people as of ${w.asOfText}`}
-        figure={{ label: `${w.year} payroll budget, estimate`,
-          value: <Money value={t.budget} size="lg" tween={false} /> }}
-        columns={[{ label: "Department" }, { label: "Seats", end: true },
-          { label: "Filled", end: true }, { label: "Vacant", end: true },
-          { label: "On hold", end: true }, { label: "People now", end: true },
-          { label: "Expected at year end", end: true },
-          { label: "Still to fill", end: true },
-          { label: `${w.year} budget`, end: true },
-          { label: "Signed-off increases, a year", end: true }]}
+      <ReportPage title={t("swReports.wfTitle")}
+        period={t("swReports.wfPeriod", { year: w.year,
+          asOf: w.asOfText })}
+        figure={{ label: t("swReports.wfFigure", { year: w.year }),
+          value: <Money value={tot.budget} size="lg" tween={false} /> }}
+        columns={[{ label: t("swReports.shDepartment") },
+          { label: t("swReports.wfSeats"), end: true },
+          { label: t("swReports.wfFilled"), end: true },
+          { label: t("swReports.wfVacant"), end: true },
+          { label: t("swReports.wfOnHold"), end: true },
+          { label: t("swReports.wfNow"), end: true },
+          { label: t("swReports.wfExpected"), end: true },
+          { label: t("swReports.wfToFill"), end: true },
+          { label: t("swReports.wfBudget", { year: w.year }), end: true },
+          { label: t("swReports.wfIncreases"), end: true }]}
         rows={rows} csvName="workforce-plan-2027.csv" note={w.basis} />
       <div className={s.wrap}>
         {w.leavers.map((l) => (
           <p key={l.name} className={s.basis}>
-            {`Leaver: ${l.name}, ${l.departmentText}, last day ` +
-              `${l.lastDay}. ${l.seatText}.`}</p>
+            {t("swReports.wfLeaver", { name: l.name,
+              dept: l.departmentText, day: l.lastDay,
+              seat: l.seatText })}</p>
         ))}
         {w.joiners.map((j) => (
           <p key={j.name} className={s.basis}>
-            {`Joiner: ${j.name}, ${j.departmentText}, joins ${j.joins}.`}</p>
+            {t("swReports.wfJoiner", { name: j.name,
+              dept: j.departmentText, joins: j.joins })}</p>
         ))}
         <p className={s.basis}>
-          {`${plural(t.unpriced, "open seat has", "open seats have")} no ` +
-            "accepted offer, so it is counted as a seat but not priced."}
+          {t("swReports.wfUnpriced", { count: tot.unpriced })}
         </p>
       </div>
     </>

@@ -35,8 +35,7 @@ export function Catalogue(p: { autoFocusAsk?: boolean }) {
             href: hrefOf("reports") }]} />
       ) : <PageHead title={t("reports.title")} lede={t("reports.sub")} />}
       {groups.length === 0 && (
-        <p className={s.sub}>Reports are for the HR manager and the
-          General manager.</p>
+        <p className={s.sub}>{t("swReports.catNoGroups")}</p>
       )}
       {canAsk(ctx.state.role) && (
         <AskBox autoFocus={p.autoFocusAsk === true}

@@ -1,6 +1,7 @@
 import { add } from "@payroll/engine";
 import { useDemo } from "../demo/state";
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { PageFoot, PageHead } from "../ui/templates";
@@ -17,6 +18,7 @@ import s from "../asks/asks.module.css";
  */
 export function FleetReport() {
   const { data } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const cars = carCosts(data, w);
   const drivers = driverCosts(data, w);
@@ -25,31 +27,36 @@ export function FleetReport() {
   const nm = (id: string): string => data.people.person(id)?.name.en ?? id;
   return (
     <div className={`${s.page} ${s.frame}`}>
-      <PageHead title="Fleet report"
-        back={{ label: "Company cars", href: hrefOf("fleet", "vehicles") }}
-        lede={"The cars, the fines and what each car and each driver " +
-          "costs. A fine counts as a cost once the General manager has " +
-          "signed off the payment."} />
+      <PageHead title={tr("swFleetIt.frTitle")}
+        back={{ label: tr("swFleetIt.frBack"),
+          href: hrefOf("fleet", "vehicles") }}
+        lede={tr("swFleetIt.frLede")} />
       <section className={s.form} aria-labelledby="fr-docs">
-        <h2 id="fr-docs" className={s.sectionTitle}>Reports to download</h2>
+        <h2 id="fr-docs" className={s.sectionTitle}>
+          {tr("swFleetIt.frDocsH")}</h2>
         <ul className={s.mine}>
-          <li className={s.mineRow}><span>Company cars report</span>
+          <li className={s.mineRow}><span>{tr("swFleetIt.frCarsReport")}</span>
             <DownloadDoc doc={() => carsDoc(data, w)}
               filename="company-cars-report" /></li>
-          <li className={s.mineRow}><span>Traffic fines report</span>
+          <li className={s.mineRow}><span>{tr("swFleetIt.frFinesReport")}</span>
             <DownloadDoc doc={() => finesDoc(data, w)}
               filename="traffic-fines-report" /></li>
-          <li className={s.mineRow}><span>Cost per car and per driver</span>
+          <li className={s.mineRow}><span>{tr("swFleetIt.frCostsReport")}</span>
             <DownloadDoc doc={() => costsDoc(data, w)}
               filename="fleet-cost-report" /></li>
         </ul>
       </section>
       <section className={s.form} aria-labelledby="fr-car">
-        <h2 id="fr-car" className={s.sectionTitle}>Cost per car</h2>
+        <h2 id="fr-car" className={s.sectionTitle}>
+          {tr("swFleetIt.frCarH")}</h2>
         <table className={s.table}>
-          <thead><tr><th>Car</th><th>Fuel</th><th>Service and repair</th>
-            <th>Tolls and parking</th><th>Fines paid</th><th>Fines open</th>
-            <th>Total</th></tr></thead>
+          <thead><tr><th>{tr("swFleetIt.frColCar")}</th>
+            <th>{tr("swFleetIt.frColFuel")}</th>
+            <th>{tr("swFleetIt.frColService")}</th>
+            <th>{tr("swFleetIt.frColTollsParking")}</th>
+            <th>{tr("swFleetIt.frColFinesPaid")}</th>
+            <th>{tr("swFleetIt.frColFinesOpen")}</th>
+            <th>{tr("swFleetIt.frColTotal")}</th></tr></thead>
           <tbody>
             {cars.map((c) => {
               const v = w.vehicles.find((x) => x.id === c.vehicleId)!;
@@ -68,13 +75,17 @@ export function FleetReport() {
         </table>
       </section>
       <section className={s.form} aria-labelledby="fr-driver">
-        <h2 id="fr-driver" className={s.sectionTitle}>Cost per driver</h2>
-        <p className={s.muted}>From the driver at the time of each line.
-          It is cost to the company, not a deduction.</p>
+        <h2 id="fr-driver" className={s.sectionTitle}>
+          {tr("swFleetIt.frDriverH")}</h2>
+        <p className={s.muted}>{tr("swFleetIt.frDriverNote")}</p>
         <table className={s.table}>
-          <thead><tr><th>Driver</th><th>Fuel</th><th>Tolls</th>
-            <th>Parking</th><th>Fines paid</th><th>Fines open</th>
-            <th>Total</th></tr></thead>
+          <thead><tr><th>{tr("swFleetIt.frColDriver")}</th>
+            <th>{tr("swFleetIt.frColFuel")}</th>
+            <th>{tr("swFleetIt.frColTolls")}</th>
+            <th>{tr("swFleetIt.frColParking")}</th>
+            <th>{tr("swFleetIt.frColFinesPaid")}</th>
+            <th>{tr("swFleetIt.frColFinesOpen")}</th>
+            <th>{tr("swFleetIt.frColTotal")}</th></tr></thead>
           <tbody>
             {drivers.map((c) => (
               <tr key={c.employeeId}><td>{nm(c.employeeId)}</td>
@@ -89,12 +100,12 @@ export function FleetReport() {
       </section>
       <section className={s.form} aria-labelledby="fr-manual">
         <h2 id="fr-manual" className={s.sectionTitle}>
-          Manual steps before and after</h2>
-        <p>Before: {before} manual steps for these six jobs. After:{" "}
-          {after}. The count is a demo assumption from a spreadsheet and
-          messages process, not a measurement.</p>
+          {tr("swFleetIt.frManualH")}</h2>
+        <p>{tr("swFleetIt.frManualP", { before, after })}</p>
         <table className={s.table}>
-          <thead><tr><th>Job</th><th>Before</th><th>After</th></tr></thead>
+          <thead><tr><th>{tr("swFleetIt.frColJob")}</th>
+            <th>{tr("swFleetIt.frColBefore")}</th>
+            <th>{tr("swFleetIt.frColAfter")}</th></tr></thead>
           <tbody>
             {STEPS.map((x) => (
               <tr key={x.job}><td>{x.job}</td><td>{x.before}</td>

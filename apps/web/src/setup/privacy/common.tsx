@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { T } from "../../i18n/t";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -42,8 +43,6 @@ export function usePrivacyView() {
 
 export type PrivacyView = ReturnType<typeof usePrivacyView>;
 
-export const monthsText = (n: number): string => n === 0 ? "At leaving"
-  : `${n} ${n === 1 ? "month" : "months"} after leaving`;
-
-export const READ_ONLY = " You can read this; HR and the General " +
-  "manager change it.";
+export const monthsText = (n: number, t: T): string => n === 0
+  ? t("swSetup.privMonthsLeaving")
+  : t("swSetup.privMonthsAfter", { count: n });

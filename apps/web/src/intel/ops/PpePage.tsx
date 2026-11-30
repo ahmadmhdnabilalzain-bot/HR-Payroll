@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { isOffice, mayAct } from "./access";
 import { expiryFor, kitItems, reorders, stockRows, visibleKit, type KitItem }
@@ -7,8 +9,10 @@ import { addDaysIso } from "./source";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
-const STATE = { held: "Held", expiring: "Expires soon", expired: "Expired",
-  returned: "Returned" } as const;
+const STATE: Record<KitItem["state"], MessageKey> = {
+  held: "swIntelOps.ppeStateHeld", expiring: "swIntelOps.ppeStateExpiring",
+  expired: "swIntelOps.ppeStateExpired",
+  returned: "swIntelOps.ppeStateReturned" };
 
 /**
  * `#/intel/ppe` (Kit and uniform; My kit for a person): what was issued,
@@ -19,6 +23,7 @@ const STATE = { held: "Held", expiring: "Expires soon", expired: "Expired",
 export function PpePage() {
   const c = useOps();
   const act = useAct();
+  const { t } = useLocale();
   const all = kitItems(c);
   const mine = visibleKit(c, all);
   const office = isOffice(c.viewer) || c.viewer.role === "manager";
@@ -27,53 +32,57 @@ export function PpePage() {
   const stock = office ? stockRows(c) : [];
   const gone = mine.filter((i) => i.notReturned);
   return (
-    <Page id="intel-ppe" title={office ? "Kit and uniform" : "My kit"}
-      lede="Protective kit and uniform that were issued, when each runs out,
-        and what has to come back.">
-      <Strip items={[["Items held", mine.filter((i) => i.state !== "returned")
-        .length], ["Expiring within " + String(c.set.reorderDays) + " days",
-      mine.filter((i) => i.state === "expiring").length],
-      ["Expired", mine.filter((i) => i.state === "expired").length],
-      ["Not returned by leavers", gone.length]]} />
+    <Page id="intel-ppe" title={office ? t("swIntelOps.ppeTitleOffice")
+      : t("swIntelOps.ppeTitleMine")} lede={t("swIntelOps.ppeLede")}>
+      <Strip items={[[t("swIntelOps.ppeStripHeld"), mine.filter((i) =>
+        i.state !== "returned").length],
+      [t("swIntelOps.ppeStripExpiring", { days: String(c.set.reorderDays) }),
+        mine.filter((i) => i.state === "expiring").length],
+      [t("swIntelOps.ppeStateExpired"), mine.filter((i) =>
+        i.state === "expired").length],
+      [t("swIntelOps.ppeStripGone"), gone.length]]} />
       {office && orders.length > 0 && (
         <section className={s.section} aria-labelledby="ppe-re">
-          <h2 className={s.h2} id="ppe-re">Reorders proposed</h2>
+          <h2 className={s.h2} id="ppe-re">{t("swIntelOps.ppeReorders")}</h2>
           <ul className={s.list}>
             {orders.map((o) => (
               <li key={o.key} className={s.card}>
                 <div className={s.cardHead}>
-                  <strong>{`${String(o.count)} x ${o.typeName}, size ` +
-                    o.size}</strong>
-                  <span className={s.meta}>Soonest runs out {o.soonest}
-                  </span>
+                  <strong>{t("swIntelOps.ppeReorderRow", { count: String(
+                    o.count), type: o.typeName, size: o.size })}</strong>
+                  <span className={s.meta}>{t("swIntelOps.ppeSoonest",
+                    { date: o.soonest })}</span>
                 </div>
-                {o.booked ? <p role="status">Reorder booked as a task.</p>
+                {o.booked ? <p role="status">
+                  {t("swIntelOps.ppeReorderBooked")}</p>
                   : can && (
                     <button type="button" className={`${b.btn} ${b.primary}`}
-                      onClick={() => act.book({ title: `Reorder ` +
-                        `${String(o.count)} x ${o.typeName} (${o.size})`,
+                      onClick={() => act.book({
+                        title: t("swIntelOps.ppeReorderTitle",
+                        { count: String(o.count), type: o.typeName,
+                          size: o.size }),
                       assigneeId: c.d.people.personas().hrId,
-                      dueDate: addDaysIso(c.asOf, 7), note: `Items run ` +
-                        `out from ${o.soonest}.` }, (taskId) => ({
+                      dueDate: addDaysIso(c.asOf, 7),
+                      note: t("swIntelOps.ppeReorderNote",
+                        { date: o.soonest }) }, (taskId) => ({
                         kind: "ppe-order", key: o.key, taskId }),
-                      "Reorder booked as a task.")}>Book the reorder
-                    </button>)}
+                      t("swIntelOps.ppeReorderBooked"))}>
+                      {t("swIntelOps.ppeReorderBtn")}</button>)}
               </li>))}
           </ul>
         </section>)}
       <section className={s.section} aria-labelledby="ppe-held">
-        <h2 className={s.h2} id="ppe-held">Issued</h2>
-        <ul className={s.list} aria-label="Issued kit">
+        <h2 className={s.h2} id="ppe-held">{t("swIntelOps.cmnIssued")}</h2>
+        <ul className={s.list} aria-label={t("swIntelOps.ppeIssuedAria")}>
           {mine.map((i) => <Item key={i.id} i={i} can={can && office} />)}
-          {mine.length === 0 && <li className={s.muted}>Nothing issued.</li>}
+          {mine.length === 0 && (
+            <li className={s.muted}>{t("swIntelOps.ppeNothing")}</li>)}
         </ul>
       </section>
       {office && <Stock rows={stock} />}
       {office && can && <Issue />}
-      <Basis>Read from: the items issued here and the stock list. A reorder
-        is proposed {String(c.set.reorderDays)} days before an item expires
-        (a setting). This page records and reminds; it does not say what
-        the law requires.</Basis>
+      <Basis>{t("swIntelOps.ppeBasis",
+        { days: String(c.set.reorderDays) })}</Basis>
     </Page>
   );
 }
@@ -81,37 +90,48 @@ export function PpePage() {
 function Item(p: { i: KitItem; can: boolean }) {
   const c = useOps();
   const act = useAct();
+  const { t } = useLocale();
   const i = p.i;
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
-        <strong>{i.typeName}, size {i.size}</strong>
+        <strong>{t("swIntelOps.ppeItemTitle",
+          { type: i.typeName, size: i.size })}</strong>
         <Pill strong={i.state === "expired"}>{i.notReturned
-          ? "Not returned" : STATE[i.state]}</Pill>
+          ? t("swIntelOps.ppeNotReturned") : t(STATE[i.state])}</Pill>
       </div>
-      <p className={s.meta}>{`${c.name(i.employeeId)}. Issued ${i.issuedOn}, ` +
-        `runs out ${i.expiresOn}${i.state === "returned" ? ""
-          : i.daysLeft < 0 ? ` (${String(-i.daysLeft)} days ago)`
-            : ` (in ${String(i.daysLeft)} days)`}.`}</p>
+      <p className={s.meta}>{i.state === "returned"
+        ? t("swIntelOps.ppeMetaDone", { name: c.name(i.employeeId),
+          on: i.issuedOn, exp: i.expiresOn })
+        : i.daysLeft < 0 ? t("swIntelOps.ppeMetaAgo",
+          { name: c.name(i.employeeId), on: i.issuedOn, exp: i.expiresOn,
+            n: String(-i.daysLeft) })
+          : t("swIntelOps.ppeMetaIn", { name: c.name(i.employeeId),
+            on: i.issuedOn, exp: i.expiresOn,
+            n: String(i.daysLeft) })}</p>
       {p.can && i.state !== "returned" && (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => act.log({ kind: "ppe-return", issueId: i.id },
-            "Item marked as returned.")}>Mark as returned</button>)}
+            t("swIntelOps.ppeReturnedToast"))}>
+          {t("swIntelOps.ppeMarkReturned")}</button>)}
     </li>
   );
 }
 
 function Stock(p: { rows: ReturnType<typeof stockRows> }) {
+  const { t } = useLocale();
   return (
     <section className={s.section} aria-labelledby="ppe-stock">
-      <h2 className={s.h2} id="ppe-stock">Stock</h2>
+      <h2 className={s.h2} id="ppe-stock">{t("swIntelOps.ppeStock")}</h2>
       <div className={s.tableWrap}>
         <table className={s.table}>
-          <caption className="visually-hidden">Stock on hand against need
-          </caption>
-          <thead><tr><th scope="col">Item</th><th scope="col">Size</th>
-            <th scope="col">On hand</th><th scope="col">Needed</th>
-            <th scope="col">Short by</th></tr></thead>
+          <caption className="visually-hidden">
+            {t("swIntelOps.ppeStockCaption")}</caption>
+          <thead><tr><th scope="col">{t("swIntelOps.cmnItem")}</th>
+            <th scope="col">{t("swIntelOps.cmnSize")}</th>
+            <th scope="col">{t("swIntelOps.ppeColOnHand")}</th>
+            <th scope="col">{t("swIntelOps.ppeColNeeded")}</th>
+            <th scope="col">{t("swIntelOps.ppeColShort")}</th></tr></thead>
           <tbody>
             {p.rows.map((r) => (
               <tr key={r.key}><td>{r.typeName}</td><td>{r.size}</td>
@@ -127,32 +147,33 @@ function Stock(p: { rows: ReturnType<typeof stockRows> }) {
 function Issue() {
   const c = useOps();
   const act = useAct();
+  const { t } = useLocale();
   const people = c.viewer.role === "manager"
     ? c.staff.filter((p) => c.viewer.reports.has(p.id)) : c.staff;
   const types = c.d.intelOps.itemTypes;
   const [who, setWho] = useState(people[0]?.id ?? "");
   const [typeId, setTypeId] = useState(types[0]?.id ?? "");
-  const type = types.find((t) => t.id === typeId);
+  const type = types.find((k) => k.id === typeId);
   const [size, setSize] = useState("");
   const useSize = size !== "" && type?.sizes.includes(size) === true
     ? size : type?.sizes[0] ?? "";
   return (
     <section className={s.section} aria-labelledby="ppe-issue">
-      <h2 className={s.h2} id="ppe-issue">Issue an item</h2>
+      <h2 className={s.h2} id="ppe-issue">{t("swIntelOps.ppeIssueHead")}</h2>
       <div className={s.row}>
-        <label className={s.field}><span>To</span>
+        <label className={s.field}><span>{t("swIntelOps.ppeTo")}</span>
           <select className={s.input} value={who}
             onChange={(e) => setWho(e.target.value)}>
             {people.map((p) => (
               <option key={p.id} value={p.id}>{p.name.en}</option>))}
           </select></label>
-        <label className={s.field}><span>Item</span>
+        <label className={s.field}><span>{t("swIntelOps.cmnItem")}</span>
           <select className={s.input} value={typeId}
             onChange={(e) => { setTypeId(e.target.value); setSize(""); }}>
-            {types.map((t) => (
-              <option key={t.id} value={t.id}>{t.name}</option>))}
+            {types.map((k) => (
+              <option key={k.id} value={k.id}>{k.name}</option>))}
           </select></label>
-        <label className={s.field}><span>Size</span>
+        <label className={s.field}><span>{t("swIntelOps.cmnSize")}</span>
           <select className={s.input} value={useSize}
             onChange={(e) => setSize(e.target.value)}>
             {(type?.sizes ?? []).map((z) => (
@@ -164,7 +185,8 @@ function Issue() {
             issueId: act.nextId("iss"), employeeId: who, typeId,
             size: useSize, issuedOn: c.asOf,
             expiresOn: expiryFor(c, typeId, c.asOf) },
-          "Item issued. Stock went down by one.")}>Issue</button>
+          t("swIntelOps.ppeIssuedToast"))}>
+          {t("swIntelOps.ppeIssueBtn")}</button>
       </div>
     </section>
   );

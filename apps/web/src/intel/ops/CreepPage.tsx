@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { creepRows, type Creep } from "./creep";
@@ -14,41 +15,38 @@ import s from "./ops.module.css";
  */
 export function CreepPage() {
   const c = useOps();
+  const { t } = useLocale();
   const rows = creepRows(c);
   const prompts = rows.filter((r) => r.prompt);
   const th = c.set.creep;
   return (
-    <Page id="intel-creep" title="Role review prompts"
-      lede="When the work a person was given no longer matches their role
-        profile, here is a prompt to look at the role or the grade. It
-        never changes either.">
-      <Strip items={[["Prompts to look at", prompts.length],
-        ["People checked", rows.length], ["Prompt at", `${String(
-          th.minItems)} items, ${String(th.sharePct)}%`]]} />
-      <ul className={s.list} aria-label="Role review prompts">
+    <Page id="intel-creep" title={t("swIntelOps.crTitle")}
+      lede={t("swIntelOps.crLede")}>
+      <Strip items={[[t("swIntelOps.crStripPrompts"), prompts.length],
+        [t("swIntelOps.crStripChecked"), rows.length],
+        [t("swIntelOps.crStripAt"), t("swIntelOps.crStripAtValue",
+          { items: String(th.minItems), pct: String(th.sharePct) })]]} />
+      <ul className={s.list} aria-label={t("swIntelOps.crTitle")}>
         {prompts.map((r) => <Row key={r.employeeId} r={r} />)}
         {prompts.length === 0 && (
-          <li className={s.muted}>No one is above the threshold.</li>)}
+          <li className={s.muted}>{t("swIntelOps.crNone")}</li>)}
       </ul>
       {rows.length > prompts.length && (
         <section className={s.section} aria-labelledby="cr-all">
-          <h2 className={s.h2} id="cr-all">Below the threshold</h2>
-          <p className={s.muted}>Shown so the numbers can be checked. None of
-            these is a prompt.</p>
+          <h2 className={s.h2} id="cr-all">{t("swIntelOps.crBelow")}</h2>
+          <p className={s.muted}>{t("swIntelOps.crBelowNote")}</p>
           <ul className={s.list}>
             {rows.filter((r) => !r.prompt).map((r) => (
               <li key={r.employeeId} className={s.cardHead}>
-                <span>{c.name(r.employeeId)}, {r.roleTitle}</span>
-                <span className={s.meta}>{`${String(r.outside.length)} of ` +
-                  `${String(r.items.length)} tasks outside the profile`}
-                </span>
+                <span>{t("swIntelOps.crPersonRole",
+                  { name: c.name(r.employeeId), role: r.roleTitle })}</span>
+                <span className={s.meta}>{t("swIntelOps.crOutsideMeta",
+                  { out: String(r.outside.length),
+                    all: String(r.items.length) })}</span>
               </li>))}
           </ul>
         </section>)}
-      <Basis>Read from: tasks given in the last 60 days and the next 30, and
-        each person's role profile (responsibilities, purpose and KPIs).
-        A task matches by shared words. Nothing is written to a grade, and
-        the people checked are told nothing by this page.</Basis>
+      <Basis>{t("swIntelOps.crBasis")}</Basis>
     </Page>
   );
 }
@@ -56,6 +54,7 @@ export function CreepPage() {
 function Row(p: { r: Creep }) {
   const c = useOps();
   const act = useAct();
+  const { t } = useLocale();
   const r = p.r;
   const [reason, setReason] = useState("");
   const can = mayAct(c.viewer);
@@ -64,39 +63,46 @@ function Row(p: { r: Creep }) {
     <li className={s.card}>
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{c.name(r.employeeId)}</h2>
-        <Pill strong>{`${String(r.sharePct)}% outside the profile`}</Pill>
+        <Pill strong>{t("swIntelOps.crPill",
+          { pct: String(r.sharePct) })}</Pill>
       </div>
-      <p className={s.meta}>{r.roleTitle}. {r.gradeText}.</p>
-      <p>{`${String(r.outside.length)} of ${String(r.items.length)} tasks ` +
-        "do not match the profile:"}</p>
+      <p className={s.meta}>{t("swIntelOps.crRoleGrade",
+        { role: r.roleTitle, grade: r.gradeText })}</p>
+      <p>{t("swIntelOps.crMismatch", { out: String(r.outside.length),
+        all: String(r.items.length) })}</p>
       <ul>
         {r.outside.map((i) => (
-          <li key={i.id}>{i.title}, due {i.due}
-            {i.higherRole === null ? "" : ` (looks like ${i.higherRole}` +
-              " work)"}</li>))}
+          <li key={i.id}>{i.higherRole === null
+            ? t("swIntelOps.crTaskDue", { title: i.title, due: i.due })
+            : t("swIntelOps.crTaskDueHigher", { title: i.title,
+              due: i.due, role: i.higherRole })}</li>))}
       </ul>
       <p className={s.basis}>{r.basis}</p>
-      {r.state === "booked" && <p role="status">A review is booked.</p>}
-      {r.state === "declined" && <p className={s.meta}>Declined: {r.reason}
-      </p>}
+      {r.state === "booked" && (
+        <p role="status">{t("swIntelOps.crBooked")}</p>)}
+      {r.state === "declined" && (
+        <p className={s.meta}>{t("swIntelOps.cmnDeclined",
+          { reason: r.reason })}</p>)}
       {r.state === "open" && can && (
         <div className={s.form}>
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => act.book({ title: `Review the role of ` +
-                `${c.name(r.employeeId)}`, assigneeId: mgr,
+              onClick={() => act.book({ title: t("swIntelOps.crTaskTitle",
+                { name: c.name(r.employeeId) }), assigneeId: mgr,
               dueDate: addDaysIso(c.asOf, 14), note: r.basis },
               (taskId) => ({ kind: "cr-book", employeeId: r.employeeId,
-                taskId }), "Review booked as a task.")}>
-              Book a review</button>
+                taskId }), t("swIntelOps.cmnReviewBooked"))}>
+              {t("swIntelOps.crBookBtn")}</button>
           </div>
-          <label className={s.field}><span>Reason, if you decline</span>
+          <label className={s.field}>
+            <span>{t("swIntelOps.cmnReason")}</span>
             <input className={s.input} value={reason}
               onChange={(e) => setReason(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             disabled={reason.trim() === ""} onClick={() => act.log({
               kind: "cr-decline", employeeId: r.employeeId,
-              reason: reason.trim() }, "Prompt declined.")}>Decline</button>
+              reason: reason.trim() }, t("swIntelOps.cmnPromptDeclined"))}>
+            {t("swIntelOps.cmnDecline")}</button>
         </div>)}
     </li>
   );

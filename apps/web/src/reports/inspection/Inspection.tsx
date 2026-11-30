@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
 import type { ViewProps } from "../../views";
@@ -13,35 +14,36 @@ import s from "./audit.module.css";
 /** X33: one page per month of evidence for an inspector, printable. */
 export function Inspection(p: ViewProps) {
   const d = useAuditData();
+  const { t } = useLocale();
   const key = d.months.find((m) => m.key === p.rest[1])?.key ??
     d.months.at(-1)!.key;
   const pack = d.packs[key]!;
   const live = useLivePack(pack, key);
   return (
     <div className={s.page}>
-      <PageHead title="Inspection pack"
-        lede="Evidence for one month: payroll register, sign-offs, salary
-          file, exceptions, the audit chain check and policy versions. It
-          is not an authority filing."
+      <PageHead title={t("swReports.ipTitle")}
+        lede={t("swReports.ipLede")}
         actions={(
           <>
-            <DownloadDoc doc={() => packPdf(live)} menu={false} />
-            <PrintPdf doc={() => packPdf(live)}
+            <DownloadDoc doc={() => packPdf(live, t)} menu={false} />
+            <PrintPdf doc={() => packPdf(live, t)}
               className={`${b.btn} ${b.secondary} ${s.tap}`} />
-            <DownloadData label="Download register"
+            <DownloadData label={t("swReports.ipDownload")}
               filename={`payroll-register-${key}`}
-              source={() => [{ name: "Payroll register",
-                title: `Payroll register, ${pack.title}`,
-                header: ["Employee no", "Person", "Gross (AED)",
-                  "Net (AED)"],
+              source={() => [{ name: t("swReports.pkRegister"),
+                title: t("swReports.pkRegisterAria",
+                  { title: pack.title }),
+                header: [t("swReports.pkColEmployeeNo"),
+                  t("swReports.shPerson"), t("swReports.ipGrossAed"),
+                  t("swReports.ipNetAed")],
                 rows: live.register.lines.map((l) => [l.number, l.name,
                   { fils: l.gross }, { fils: l.net }]) }]} />
             <a className={`${b.btn} ${b.quiet} ${s.tap}`}
               href={hrefOf("reports", "inspection", "room")}>
-              Auditor's view</a>
+              {t("swReports.ipAuditorView")}</a>
           </>
         )} />
-      <nav aria-label="Month">
+      <nav aria-label={t("swReports.shMonth")}>
         <ul className={s.months}>
           {d.months.map((m) => (
             <li key={m.key}>

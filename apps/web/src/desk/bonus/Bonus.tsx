@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { fils } from "@payroll/engine";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
@@ -10,15 +11,16 @@ import { Money } from "../../ui/Money";
 import { addDaysIso, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { BONUS_POOL } from "../data";
-import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Basis, Msg, Page, Pill, Strip, useDo } from "../ui";
 import s from "../desk.module.css";
 import { basicOfCompany } from "./basic";
 import { branchDoc } from "./doc";
 import { baselineOf, branchesOf, IDEA, maySign, RULE_WORD, signerOf,
   type Branch, type Rule } from "./model";
 
-const STATE_WORD = { draft: "A draft", sent: "Waiting for sign-off",
-  signed: "Signed off", declined: "Declined" } as const;
+const STATE_KEY = { draft: "swDesk.bonusStateDraft",
+  sent: "swDesk.bonusStateSent", signed: "swDesk.bonusStateSigned",
+  declined: "swDesk.bonusStateDeclined" } as const;
 
 /**
  * `#/desk/bonus`: try ways of sharing the bonus pool as drafts, hold
@@ -30,6 +32,7 @@ const STATE_WORD = { draft: "A draft", sent: "Waiting for sign-off",
  * follow Hide amounts.
  */
 export function Bonus(p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const { state } = useDemo();
   const base = baselineOf(c, basicOfCompany);
@@ -37,37 +40,33 @@ export function Bonus(p: { rest: string[] }) {
   const [id] = p.rest;
   const shown = id === undefined ? all : all.filter((x) => x.ref === id);
   return (
-    <Page id="bonus" title="Bonus pool drafts"
-      lede="Try ways of sharing the pool, compare them, and send one for
-        sign-off. A draft pays nothing."
-      {...(id === undefined ? {} : { back: { label: "Bonus pool drafts",
+    <Page id="bonus" title={t("swDesk.bonusTitle")}
+      lede={t("swDesk.bonusLede")}
+      {...(id === undefined ? {} : { back: { label: t("swDesk.bonusTitle"),
         href: hrefOf("desk", "bonus") } })}>
-      <Strip items={[["Pool entered by finance", <Money key="p" size="md"
+      <Strip items={[[t("swDesk.bonusStatPool"), <Money key="p" size="md"
         value={fils(BigInt(BONUS_POOL.amount))} />],
-      ["Drafts", all.length], ["Waiting for sign-off", all.filter((x) =>
-        x.state === "sent").length], ["Signed off", all.filter((x) =>
-        x.state === "signed").length]]} />
+      [t("swDesk.bonusStatDrafts"), all.length],
+      [t("swDesk.bonusStatWaiting"), all.filter((x) =>
+        x.state === "sent").length], [t("swDesk.bonusStatSigned"),
+        all.filter((x) => x.state === "signed").length]]} />
       {id === undefined && <Form />}
       {id === undefined && <Compare list={[base, ...all]} />}
-      {shown.length === 0 ? <p className={s.muted}>No drafts yet. Save one
-        above.</p> : (
-        <ul className={s.list} aria-label="Drafts">
+      {shown.length === 0 ? (
+        <p className={s.muted}>{t("swDesk.bonusEmpty")}</p>
+      ) : (
+        <ul className={s.list} aria-label={t("swDesk.bonusStatDrafts")}>
           {shown.map((x) => <Card key={x.ref} x={x} whole={id !== undefined}
             />)}
         </ul>)}
-      <Basis>Read from: the staff list, each person's monthly basic pay
-        and the pool the finance team entered ({BONUS_POOL.enteredBy},{" "}
-        {formatDate(BONUS_POOL.enteredOn, "en")}). The split is the rule
-        applied to the staff list; the odd fils go to the largest share.
-        People still to start are left out. A draft changes no pay; the
-        pay run is never touched here. This is separate from the
-        off-cycle bonus runs under Pay: the pool here is the annual one the
-        finance team entered, and nothing is posted to those runs.</Basis>
+      <Basis>{t("swDesk.bonusBasis", { by: BONUS_POOL.enteredBy,
+        on: formatDate(BONUS_POOL.enteredOn, "en") })}</Basis>
     </Page>
   );
 }
 
 function Form() {
+  const { t } = useLocale();
   const c = useDeskLite();
   const { state } = useDemo();
   const act = useDo();
@@ -76,8 +75,8 @@ function Form() {
   const [probation, setProbation] = useState(true);
   const [pool, setPool] = useState(String(BONUS_POOL.amount / 100));
   const aed = Number(pool);
-  const bad = name.trim() === "" ? "Give the draft a name."
-    : !(aed > 0 && aed <= 100_000_000) ? "Enter a pool above zero." : null;
+  const bad = name.trim() === "" ? t("swDesk.bonusErrName")
+    : !(aed > 0 && aed <= 100_000_000) ? t("swDesk.bonusErrPool") : null;
   return (
     <form className={s.form} onSubmit={(e) => {
       e.preventDefault();
@@ -85,43 +84,49 @@ function Form() {
       act.log({ idea: IDEA, kind: "bonus-draft",
         ref: `b${String(state.desk.next)}`, note: name.trim().slice(0, 40),
         data: { rule, probation, pool: Math.round(aed * 100) } },
-      "Draft saved.");
+      t("swDesk.bonusToastSaved"));
       setName("");
     }}>
       <div className={s.row}>
-        <label className={s.field}>Name of the draft
+        <label className={s.field}>{t("swDesk.bonusFieldName")}
           <input className={s.input} value={name} maxLength={40}
             onChange={(e) => setName(e.target.value)} /></label>
-        <label className={s.field}>How to share it
+        <label className={s.field}>{t("swDesk.bonusFieldRule")}
           <select className={s.input} value={rule}
             onChange={(e) => setRule(e.target.value as Rule)}>
             {(Object.keys(RULE_WORD) as Rule[]).map((r) => (
               <option key={r} value={r}>{RULE_WORD[r]}</option>))}
           </select></label>
-        <label className={s.field}>Pool to test, in dirhams
+        <label className={s.field}>{t("swDesk.bonusFieldPool")}
           <input className={s.input} type="number" min={1} value={pool}
             onChange={(e) => setPool(e.target.value)} /></label>
       </div>
       <label className={s.check}>
         <input type="checkbox" checked={probation}
           onChange={(e) => setProbation(e.target.checked)} />
-        People on probation are in the split</label>
+        {t("swDesk.bonusFieldProbation")}</label>
       {bad !== null && name !== "" && <p className={s.meta}>{bad}</p>}
       <div className={s.actions}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={bad !== null || c.viewer.readOnly}>Save the draft
-        </button>
+          disabled={bad !== null || c.viewer.readOnly}>
+          {t("swDesk.bonusSaveBtn")}</button>
       </div>
     </form>
   );
 }
 
 function Compare(p: { list: readonly Branch[] }) {
+  const { t } = useLocale();
   return (
     <div className={s.tableWrap}>
-      <table className={s.table} aria-label="Drafts side by side">
-        <thead><tr><th>Draft</th><th>How</th><th>Pool</th><th>People</th>
-          <th>Average</th><th>Largest</th><th>State</th></tr></thead>
+      <table className={s.table} aria-label={t("swDesk.bonusCompareLabel")}>
+        <thead><tr><th>{t("swDesk.bonusColDraft")}</th>
+          <th>{t("swDesk.bonusColHow")}</th>
+          <th>{t("swDesk.bonusColPool")}</th>
+          <th>{t("swDesk.bonusColPeople")}</th>
+          <th>{t("swDesk.bonusColAverage")}</th>
+          <th>{t("swDesk.bonusColLargest")}</th>
+          <th>{t("swDesk.bonusColState")}</th></tr></thead>
         <tbody>
           {p.list.map((x) => (
             <tr key={x.ref}>
@@ -130,8 +135,8 @@ function Compare(p: { list: readonly Branch[] }) {
               <td>{x.shares.length}</td>
               <td><Money value={x.average} size="sm" /></td>
               <td><Money value={x.largest} size="sm" /></td>
-              <td>{x.ref === "baseline" ? "Baseline"
-                : STATE_WORD[x.state]}</td>
+              <td>{x.ref === "baseline" ? t("swDesk.bonusBaseline")
+                : t(STATE_KEY[x.state])}</td>
             </tr>))}
         </tbody>
       </table>
@@ -141,6 +146,7 @@ function Compare(p: { list: readonly Branch[] }) {
 
 function Card(p: { x: Branch; whole: boolean }) {
   const { x } = p;
+  const { t } = useLocale();
   const c = useDeskLite();
   const act = useDo();
   const day = (iso: string): string => formatDate(iso, "en");
@@ -157,21 +163,25 @@ function Card(p: { x: Branch; whole: boolean }) {
         <h2 className={s.cardTitle}>
           <a href={itemHref("desk", deskItemId("bonus", x.ref))}>
             {x.name}</a></h2>
-        <Pill strong={x.state === "signed"}>{STATE_WORD[x.state]}</Pill>
+        <Pill strong={x.state === "signed"}>{t(STATE_KEY[x.state])}</Pill>
       </div>
-      <p className={s.meta}>{RULE_WORD[x.rule]}; {String(x.shares.length)}
-        {" "}people; saved {day(x.madeOn)} by {c.name(x.makerId)}.
-        {x.decidedOn !== null && x.deciderId !== null
-          ? ` ${STATE_WORD[x.state]} ${day(x.decidedOn)} by ` +
-            c.name(x.deciderId) + "." : ""}</p>
-      <p>Pool <Money value={x.pool} size="sm" />, average share{" "}
-        <Money value={x.average} size="sm" />, largest{" "}
-        <Money value={x.largest} size="sm" />.</p>
+      <p className={s.meta}>{[t("swDesk.bonusMeta", { rule: RULE_WORD[x.rule],
+        n: String(x.shares.length), day: day(x.madeOn),
+        name: c.name(x.makerId) }),
+      x.decidedOn !== null && x.deciderId !== null
+        ? t("swDesk.bonusMetaDecided", { state: t(STATE_KEY[x.state]),
+          day: day(x.decidedOn), name: c.name(x.deciderId) })
+        : ""].filter((z) => z !== "").join(" ")}</p>
+      <p><Msg k="swDesk.bonusLine" nodes={{
+        pool: <Money value={x.pool} size="sm" />,
+        average: <Money value={x.average} size="sm" />,
+        largest: <Money value={x.largest} size="sm" /> }} /></p>
       {p.whole && (
         <div className={s.tableWrap}>
-          <table className={s.table} aria-label="By department">
-            <thead><tr><th>Department</th><th>People</th><th>Total</th>
-              </tr></thead>
+          <table className={s.table} aria-label={t("swDesk.bonusByDept")}>
+            <thead><tr><th>{t("swDesk.bonusColDept")}</th>
+              <th>{t("swDesk.bonusColPeople")}</th>
+              <th>{t("swDesk.bonusColTotal")}</th></tr></thead>
             <tbody>
               {x.byDept.map((d) => (
                 <tr key={d.department}><td>{d.department}</td>
@@ -186,22 +196,27 @@ function Card(p: { x: Branch; whole: boolean }) {
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => act.book(task, { idea: IDEA,
                 kind: "bonus-send", ref: x.ref },
-              "Sent for sign-off, as a task.")}>Send for sign-off</button>
+              t("swDesk.bonusToastSent"))}>
+              {t("swDesk.bonusSendBtn")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => act.log({ idea: IDEA, kind: "bonus-discard",
-                ref: x.ref }, "Draft discarded.")}>Discard</button>
+                ref: x.ref }, t("swDesk.bonusToastDiscard"))}>
+              {t("swDesk.bonusDiscardBtn")}</button>
           </>)}
         {x.state === "sent" && maySign(c, x) && (
           <>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => act.log({ idea: IDEA, kind: "bonus-signoff",
-                ref: x.ref }, "Signed off.")}>Sign off</button>
+                ref: x.ref }, t("swDesk.bonusToastSign"))}>
+              {t("swDesk.bonusSignBtn")}</button>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => act.log({ idea: IDEA, kind: "bonus-decline",
-                ref: x.ref }, "Declined.")}>Decline</button>
+                ref: x.ref }, t("swDesk.bonusToastDecline"))}>
+              {t("swDesk.bonusDeclineBtn")}</button>
           </>)}
         {x.state === "sent" && !maySign(c, x) && (
-          <span className={s.meta}>Waiting for {c.name(signer)}.</span>)}
+          <span className={s.meta}>{t("swDesk.bonusWaitingFor",
+            { name: c.name(signer) })}</span>)}
         <DownloadDoc filename={`bonus-draft-${x.ref}`}
           doc={() => branchDoc(x, c.name, c.asOf)} />
       </div>

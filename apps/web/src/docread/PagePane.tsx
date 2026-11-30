@@ -26,12 +26,14 @@ export function PagePane(p: { pages: PageText[]; fields: ReadField[];
         {p.pages.length > 1 && (
           <span className={s.pager}>
             <button type="button" disabled={idx === 0}
-              aria-label={t("swRecon.panePrevLabel")} onClick={() => setPage(idx - 1)}>
+              aria-label={t("swRecon.panePrevLabel")}
+              onClick={() => setPage(idx - 1)}>
               {t("swRecon.paneBack")}</button>
             <span>{t("swRecon.panePage",
               { n: idx + 1, total: p.pages.length })}</span>
             <button type="button" disabled={idx >= p.pages.length - 1}
-              aria-label={t("swRecon.paneNextLabel")} onClick={() => setPage(idx + 1)}>
+              aria-label={t("swRecon.paneNextLabel")}
+              onClick={() => setPage(idx + 1)}>
               {t("swRecon.paneNext")}</button>
           </span>)}
       </figcaption>

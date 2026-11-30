@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { sheetOfCsv } from "../../lib/exportData";
 import b from "../../ui/button.module.css";
 import { DownloadData } from "../../ui/DownloadData";
@@ -41,24 +42,29 @@ function Block(p: { title: string; hint?: string; children: React.ReactNode }) {
 /** What the ERP would receive: staff records and the account mapping. */
 export function ErpPreview(p: { src: SetupErpSource }) {
   const { src } = p;
+  const { t } = useLocale();
   return (
     <>
-      <Block title="Staff records it would send"
-        hint="The first five of the sample staff. No pay, no ID numbers.">
-        <Table label="Employee sync preview"
-          head={["Number", "Name", "Department", "Cost centre", "Joined"]}
+      <Block title={t("swSetup.erpSyncTitle")}
+        hint={t("swSetup.erpSyncHint")}>
+        <Table label={t("swSetup.erpSyncLabel")}
+          head={[t("swSetup.erpColNumber"), t("swSetup.erpColName"),
+            t("swSetup.erpColDepartment"), t("swSetup.erpColCentre"),
+            t("swSetup.erpColJoined")]}
           rows={src.sync.map((r) => [r.number, r.name, r.department,
             r.costCentre, r.joined])} />
       </Block>
-      <Block title="Departments to cost centres"
-        hint="Sample cost centres, one for each department.">
-        <Table label="Cost centres" head={["Department", "Cost centre"]}
+      <Block title={t("swSetup.erpCentresTitle")}
+        hint={t("swSetup.erpCentresHint")}>
+        <Table label={t("swSetup.erpCentresLabel")}
+          head={[t("swSetup.erpColDepartment"), t("swSetup.erpColCentre")]}
           rows={src.centres.map((x) => [x.department, x.code])} />
       </Block>
-      <Block title="Pay elements to accounts"
-        hint="Sample accounts. Your accountant sets the real ones.">
-        <Table label="Account mapping"
-          head={["Pay line", "Kind", "Account", "Account name"]}
+      <Block title={t("swSetup.erpMapTitle")}
+        hint={t("swSetup.erpMapHint")}>
+        <Table label={t("swSetup.erpMapLabel")}
+          head={[t("swSetup.erpColPayLine"), t("swSetup.erpColKind"),
+            t("swSetup.erpColAccount"), t("swSetup.erpColAccountName")]}
           rows={src.mapping.map((m) => [m.source, m.kind, m.code,
             m.account])} />
       </Block>
@@ -69,27 +75,31 @@ export function ErpPreview(p: { src: SetupErpSource }) {
 /** The posting preview, its totals, and a download of the file. */
 export function PostingPreviewBlock(p: { src: SetupErpSource }) {
   const { posting } = p.src;
+  const { t } = useLocale();
   const hide = amountsHidden(useDemo().state);
   const num = (v: string): string => hide && v !== "" ? "••••••" : v;
   return (
-    <Block title={`Posting preview, ${posting.period}`}
+    <Block title={t("swSetup.erpPostTitle", { period: posting.period })}
       hint={posting.note}>
-      <Table label="Posting preview"
-        head={["Account", "Name", "Cost centre", "Debit", "Credit"]}
+      <Table label={t("swSetup.erpPostLabel")}
+        head={[t("swSetup.erpColAccount"), t("swSetup.erpColName"),
+          t("swSetup.erpColCentre"), t("swSetup.erpColDebit"),
+          t("swSetup.erpColCredit")]}
         ends={[3, 4]}
         rows={posting.lines.map((l) => [l.account, l.accountName,
           l.costCentre, num(l.cells[6] ?? ""),
           num(l.cells[7] ?? "")])}
-        foot={["Total", posting.display.lines, "",
+        foot={[t("swSetup.erpColTotal"), posting.display.lines, "",
           hide ? MONEY_MASK : posting.display.debits,
           hide ? MONEY_MASK : posting.display.credits]} />
       <div className={s.actions}>
-        <DownloadData label={`Download ${posting.fileName}`}
+        <DownloadData label={t("swSetup.erpDownload",
+          { file: posting.fileName })}
           filename={posting.fileName}
           source={() => [sheetOfCsv("Posting preview",
             hide ? p.src.csvMasked : p.src.csv)]} />
-        <span className={s.result}>{posting.balanced
-          ? "Debits and credits are equal." : "Debits and credits differ."}
+        <span className={s.result}>{posting.balanced ? t("swSetup.erpBalanced")
+          : t("swSetup.erpUnbalanced")}
         </span>
       </div>
     </Block>
@@ -98,11 +108,12 @@ export function PostingPreviewBlock(p: { src: SetupErpSource }) {
 
 /** The Teams card a waiting request would send. */
 export function TeamsPreview(p: { src: SetupErpSource }) {
+  const { t } = useLocale();
   const hide = amountsHidden(useDemo().state);
   const m = (v: string): string => hide ? maskMoney(v) : v;
   return (
-    <Block title="Cards it would send"
-      hint="One card for each request waiting. Shown here, not sent.">
+    <Block title={t("swSetup.erpCardsTitle")}
+      hint={t("swSetup.erpCardsHint")}>
       {p.src.cards.map((c) => (
         <article key={c.id} className={s.card} aria-label={c.title}
           data-static="">
@@ -119,11 +130,12 @@ export function TeamsPreview(p: { src: SetupErpSource }) {
 
 /** A test of the connection: the demo says it cannot. */
 export function TestConnection(p: { result: string }) {
+  const { t } = useLocale();
   const [shown, setShown] = useState(false);
   return (
     <div className={s.actions}>
       <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
-        onClick={() => setShown(true)}>Test connection</button>
+        onClick={() => setShown(true)}>{t("swSetup.erpTest")}</button>
       <span className={s.result} role="status">{shown ? p.result : ""}</span>
     </div>
   );

@@ -22,26 +22,24 @@ const MAX_NAME = 60;
  */
 export function RoleList() {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const ids = roleIds(state);
   const mayEdit = !state.readOnly;
   const groups: SettingsGroup[] = [
-    { title: "The list", items: [{ key: "list",
-      label: "Roles the company keeps records for",
-      value: `${ids.length} ${ids.length === 1 ? "role" : "roles"}`,
+    { title: t("swMisc.rrListTitle"), items: [{ key: "list",
+      label: t("swMisc.rrListLabel"),
+      value: t("swMisc.rrRoles", { count: ids.length }),
       list: ids.map((id) => hasRecord(id)
-        ? `${roleLabel(id)}, a record is on file` : roleLabel(id)),
-      help: "The register holds the fact of a record, never its " +
-        "contents." }] },
-    { title: "Change the list", items: [
-      { key: "add", label: "Add a role", value: "Type a name",
-        editable: mayEdit, help: "For example, Head of risk. The role " +
-          "shows in the register with no record until one is entered." },
-      { key: "remove", label: "Take a role off the list",
-        value: "Type a name", editable: mayEdit,
-        help: "Type the role's name as the list shows it. A role with " +
-          "a record on file cannot be taken off." },
+        ? t("swMisc.rrOnFile", { role: roleLabel(id) }) : roleLabel(id)),
+      help: t("swMisc.rrListHelp") }] },
+    { title: t("swMisc.rrChange"), items: [
+      { key: "add", label: t("swMisc.rrAdd"),
+        value: t("swMisc.rrTypeName"), editable: mayEdit,
+        help: t("swMisc.rrAddHelp") },
+      { key: "remove", label: t("swMisc.rrRemove"),
+        value: t("swMisc.rrTypeName"), editable: mayEdit,
+        help: t("swMisc.rrRemoveHelp") },
     ] },
   ];
   const log: ChangeLogEntry[] = state.regRoleEdits.map((e) => ({
@@ -51,18 +49,18 @@ export function RoleList() {
   const onSave = (key: string, text: string): string | null => {
     const id = roleIdOf(text);
     if (id === "" || text.trim().length > MAX_NAME) {
-      return `Type a role name of up to ${MAX_NAME} letters.`;
+      return t("swMisc.rrNameLength", { max: MAX_NAME });
     }
     const add = key === "add";
-    if (add && ids.includes(id)) return "That role is already on the list.";
+    if (add && ids.includes(id)) return t("swMisc.rrAlready");
     if (!add && !ids.includes(id)) {
-      return "No role on the list has that name.";
+      return t("swMisc.rrNoRole");
     }
     if (!add && hasRecord(id)) {
-      return "That role has a record on file, so it stays on the list.";
+      return t("swMisc.rrHasRecord");
     }
-    const what = `${roleLabel(id)} ${add ? "added to" : "taken off"} ` +
-      "the list";
+    const what = t(add ? "swMisc.rrAddedTo" : "swMisc.rrTakenOff",
+      { role: roleLabel(id) });
     const editId = state.nextRegRoleEdit;
     dispatch({ type: "regrole-list", edit: { kind: add ? "add" : "remove",
       roleId: id, what, by: personFor(data, state.role), role: state.role,
@@ -72,9 +70,8 @@ export function RoleList() {
     return null;
   };
   return (
-    <SettingsPage title="Regulated role list"
-      lede={"The roles the company keeps records for. HR and the " +
-        "General manager change the list."}
+    <SettingsPage title={t("swMisc.rrListPage")}
+      lede={t("swMisc.rrListLede")}
       groups={groups} log={log}
       {...(mayEdit ? { onSave } : {})} />
   );

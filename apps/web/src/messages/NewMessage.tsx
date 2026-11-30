@@ -2,9 +2,11 @@ import { useState } from "react";
 import { nextChatId } from "../demo/messages-state";
 import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
-import { directWith, meOf, PRESENCE_WORD } from "./model";
+import { directWith, meOf } from "./model";
+import { PRESENCE_KEY } from "./words";
 import m from "./messages.module.css";
 
 /**
@@ -14,6 +16,7 @@ import m from "./messages.module.css";
  * where there is no record.
  */
 export function NewMessage() {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const me = meOf(data, state);
   const [q, setQ] = useState("");
@@ -47,22 +50,22 @@ export function NewMessage() {
       <header className={m.threadHead}>
         <a className={m.back} href={hrefOf("messages")}>
           <Icon name="chevronEnd" size={18} />
-          <span>Messages</span>
+          <span>{t("swRecon.msgTitle")}</span>
         </a>
         <div className={m.who}>
-          <h2 className={m.threadTitle}>New message</h2>
-          <p className={m.muted}>Pick one person, or several for a group.</p>
+          <h2 className={m.threadTitle}>{t("swRecon.msgNew")}</h2>
+          <p className={m.muted}>{t("swRecon.msgNewLede")}</p>
         </div>
       </header>
       <label className={m.searchBox}>
         <Icon name="search" />
-        <span className="visually-hidden">Find people</span>
+        <span className="visually-hidden">{t("swRecon.msgFind")}</span>
         <input type="search" value={q} autoFocus
-          placeholder="Name, role, department or grade"
+          placeholder={t("swRecon.msgFindHint")}
           onChange={(e) => setQ(e.target.value)} />
       </label>
       <div className={m.scroller}>
-        <ul className={m.rows} aria-label="People">
+        <ul className={m.rows} aria-label={t("swRecon.msgPeople")}>
           {shown.map((x) => {
             const left = x.status === "left";
             const pres = data.messages.presence(x.id);
@@ -77,31 +80,34 @@ export function NewMessage() {
                   <span className={m.rowMain}>
                     <span className={m.rowTop}>
                       <span className={m.rowTitle}>{x.name.en}</span>
-                      <span className={m.grade}>Grade {x.grade}</span>
+                      <span className={m.grade}>
+                        {t("swRecon.msgGrade", { grade: x.grade })}</span>
                     </span>
                     <span className={m.preview}>
                       {`${x.role.en} · ${x.department.en}` +
-                        (has ? " · You have a chat" : "")}</span>
+                        (has ? ` · ${t("swRecon.msgHaveChat")}` : "")}</span>
                   </span>
                   <span className={m.presence} data-presence={pres ?? ""}>
-                    {left ? "Left" : pres === null ? ""
-                      : PRESENCE_WORD[pres]}</span>
+                    {left ? t("swRecon.msgLeft") : pres === null ? ""
+                      : t(PRESENCE_KEY[pres])}</span>
                 </label>
               </li>
             );
           })}
         </ul>
         {shown.length === 0 && (
-          <p className={m.muted} role="status">No one matches.</p>
+          <p className={m.muted} role="status">
+            {t("swRecon.msgNoOne")}</p>
         )}
       </div>
       <div className={m.pickFoot}>
         <span className={m.muted} role="status">{picked.length === 0
-          ? "No one picked yet" : picked.map((x) =>
+          ? t("swRecon.msgNonePicked") : picked.map((x) =>
             data.employee(x).name.en).join(", ")}</span>
         <button type="button" className={m.linkBtn}
           disabled={picked.length === 0} onClick={start}>
-          {picked.length > 1 ? "Start group" : "Open chat"}</button>
+          {picked.length > 1 ? t("swRecon.msgStartGroup")
+            : t("swRecon.msgOpenChat")}</button>
       </div>
     </div>
   );

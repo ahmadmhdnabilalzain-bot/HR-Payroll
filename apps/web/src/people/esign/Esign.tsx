@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useRef } from "react";
 import { useFlip } from "../../demo/motion";
 import { hrefOf } from "../../demo/route";
@@ -37,6 +38,7 @@ export const linkHref = (key: string): string =>
 
 function Profiles() {
   const { world } = useEsign();
+  const { t } = useLocale();
   const { data } = useDemo();
   return (
     <FilterList title={E.profiles} lede={E.profilesLede}
@@ -46,7 +48,7 @@ function Profiles() {
         ? hrefOf("people", r.key) : linkHref(r.key)}
       segments={[
         { id: "all", label: E.all, match: () => true },
-        { id: "new", label: "New people", match: (r) =>
+        { id: "new", label: t("swPeopleRest.esNewPeople"), match: (r) =>
           r.source !== "staff" },
       ]}
       columns={[
@@ -71,6 +73,7 @@ function Profiles() {
 interface LinkRow { key: string; name: string; text: string }
 
 function Links() {
+  const { t } = useLocale();
   const { world, rows } = useEsign();
   const packs: LinkRow[] = world.packs.map((p) => {
     const n = packCount(rows, p);
@@ -84,9 +87,8 @@ function Links() {
       text: `${r.doc.title}: ${r.progress.word}` }] : [];
   });
   return (
-    <FilterList title="Signing links" lede={"One link for each new " +
-      "person or candidate, passed on by HR. Whoever holds it reads and " +
-      "signs their papers on their own phone."}
+    <FilterList title={t("swPeopleRest.esLinksTitle")}
+      lede={t("swPeopleRest.esLinksLede")}
       rows={[...packs, ...candidates]} rowKey={(r) => r.key}
       searchText={(r) => r.name} rowHref={(r) => linkHref(r.key)}
       columns={[
@@ -98,10 +100,11 @@ function Links() {
 }
 
 function LinkHelp() {
+  const { t } = useLocale();
   return (
     <div className={`${t.page} ${s.page}`}>
-      <PageHead title="A signing link" lede={"Open the link HR passed on " +
-        "to you. It shows the papers waiting for your signature."} />
+      <PageHead title={t("swPeopleRest.esLinkTitle")}
+        lede={t("swPeopleRest.esLinkLede")} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { checkClash } from "./clash";
@@ -18,6 +19,7 @@ import s from "./ops.module.css";
  */
 export function OneOnOnePage(p: { id?: string }) {
   const c = useOps();
+  const { t } = useLocale();
   if (p.id !== undefined && p.id !== c.viewer.me) {
     return mayBrief(c, p.id) ? <Brief id={p.id} /> : <NotAvailable />;
   }
@@ -25,12 +27,11 @@ export function OneOnOnePage(p: { id?: string }) {
   const mine = managerOf(c, c.viewer.me);
   const office = c.viewer.role === "hr" || c.viewer.role === "gm";
   return (
-    <Page id="intel-oo" title="1-on-1"
-      lede="Prepare for a one-to-one from the records already in the app, and
-        keep one agenda both of you can see.">
+    <Page id="intel-oo" title={t("swIntelOps.ooTitle")}
+      lede={t("swIntelOps.ooLede")}>
       {reports.length > 0 && (
         <section className={s.section} aria-labelledby="oo-team">
-          <h2 className={s.h2} id="oo-team">Your team</h2>
+          <h2 className={s.h2} id="oo-team">{t("swIntelOps.ooTeam")}</h2>
           <ul className={s.list}>
             {reports.map((r) => {
               const v = sharedView(c, c.viewer.me, r.id);
@@ -39,42 +40,42 @@ export function OneOnOnePage(p: { id?: string }) {
                   <div className={s.cardHead}>
                     <h3 className={s.cardTitle}>{r.name.en}</h3>
                     <span className={s.meta}>{v.date === null
-                      ? "No date set" : `Next: ${v.date}${v.time === null
-                        ? "" : ` at ${v.time}`}`}</span>
+                      ? t("swIntelOps.ooNoDateShort") : v.time === null
+                        ? t("swIntelOps.ooNext", { date: v.date })
+                        : t("swIntelOps.ooNextAt",
+                          { date: v.date, time: v.time })}</span>
                   </div>
                   <a className={`${b.btn} ${b.secondary}`}
                     href={hrefOf("intel", "one-on-one", r.id)}>
-                    Prepare the brief</a>
+                    {t("swIntelOps.ooPrepare")}</a>
                 </li>);
             })}
           </ul>
         </section>)}
       {mine !== null && <Mine managerId={mine} />}
       {office && <Held />}
-      <Basis>Read from: goals and key results, tasks, leave, recognition
-        notes and last meeting's open questions in this app. The brief and
-        the manager's private notes are the manager's alone: the person
-        sees the shared agenda, the date and the actions agreed. Nothing
-        is read from Slack or Jira, and nothing is recorded.</Basis>
+      <Basis>{t("swIntelOps.ooBasis")}</Basis>
     </Page>
   );
 }
 
 function Held() {
   const c = useOps();
+  const { t } = useLocale();
   const rows = heldList(c);
   return (
     <section className={s.section} aria-labelledby="oo-held">
-      <h2 className={s.h2} id="oo-held">Meetings held</h2>
-      <p className={s.muted}>HR sees that a meeting took place, never what
-        was said.</p>
+      <h2 className={s.h2} id="oo-held">{t("swIntelOps.ooHeldTitle")}</h2>
+      <p className={s.muted}>{t("swIntelOps.ooHeldNote")}</p>
       <ul className={s.list}>
         {rows.map((m) => (
           <li key={m.id} className={s.cardHead}>
-            <span>{c.name(m.managerId)} with {c.name(m.employeeId)}</span>
+            <span>{t("swIntelOps.ooHeldRow", { manager: c.name(m.managerId),
+              employee: c.name(m.employeeId) })}</span>
             <span className={s.meta}>{m.on}</span>
           </li>))}
-        {rows.length === 0 && <li className={s.muted}>None yet.</li>}
+        {rows.length === 0 && (
+          <li className={s.muted}>{t("swIntelOps.cmnNoneYet")}</li>)}
       </ul>
     </section>
   );
@@ -82,13 +83,14 @@ function Held() {
 
 function Mine(p: { managerId: string }) {
   const c = useOps();
+  const { t } = useLocale();
   const v = sharedView(c, p.managerId, c.viewer.me);
   return (
     <section className={s.section} aria-labelledby="oo-mine">
-      <h2 className={s.h2} id="oo-mine">With your manager</h2>
+      <h2 className={s.h2} id="oo-mine">{t("swIntelOps.ooWithManager")}</h2>
       <Shared c={c} managerId={p.managerId} employeeId={c.viewer.me} />
-      {v.date === null && <p className={s.muted}>Your manager has not set a
-        date yet.</p>}
+      {v.date === null && (
+        <p className={s.muted}>{t("swIntelOps.ooManagerNoDate")}</p>)}
     </section>
   );
 }
@@ -96,44 +98,53 @@ function Mine(p: { managerId: string }) {
 /** The shared half: date, agenda (anyone adds), agreed actions. */
 function Shared(p: { c: Ctx; managerId: string; employeeId: string }) {
   const act = useAct();
+  const { t } = useLocale();
   const [text, setText] = useState("");
   const v = sharedView(p.c, p.managerId, p.employeeId);
   const can = mayAct(p.c.viewer);
   const add = (): void => {
     act.log({ kind: "oo-agenda", meetingId: v.id, text: text.trim() },
-      "Added to the agenda.");
+      t("swIntelOps.ooAgendaAdded"));
     setText("");
   };
   return (
     <div className={s.section}>
-      <p>{v.date === null ? "No date set." : `Next one-to-one: ${v.date}` +
-        `${v.time === null ? "" : ` at ${v.time}`}, ${p.c.name(
-          p.managerId)} and ${p.c.name(p.employeeId)}.`}</p>
-      <h3 className={s.groupTitle}>Agenda (shared)</h3>
-      <ul className={s.list} aria-label="Shared agenda">
+      <p>{v.date === null ? t("swIntelOps.ooNoDate")
+        : v.time === null ? t("swIntelOps.ooNextMeeting", { date: v.date,
+          manager: p.c.name(p.managerId), employee: p.c.name(p.employeeId) })
+          : t("swIntelOps.ooNextMeetingAt", { date: v.date, time: v.time,
+            manager: p.c.name(p.managerId),
+            employee: p.c.name(p.employeeId) })}</p>
+      <h3 className={s.groupTitle}>{t("swIntelOps.ooAgenda")}</h3>
+      <ul className={s.list} aria-label={t("swIntelOps.ooAgendaAria")}>
         {v.carried.map((q) => (
-          <li key={q}>{q} <Pill>Open from last time</Pill></li>))}
+          <li key={q}>{q} <Pill>{t("swIntelOps.ooOpenLast")}</Pill></li>))}
         {v.agenda.map((a) => (
           <li key={a.seq}>{a.text}{" "}
-            <span className={s.meta}>added by {p.c.name(a.by)}</span></li>))}
+            <span className={s.meta}>{t("swIntelOps.ooAddedBy",
+              { name: p.c.name(a.by) })}</span></li>))}
         {v.carried.length + v.agenda.length === 0 && (
-          <li className={s.muted}>Nothing on the agenda yet.</li>)}
+          <li className={s.muted}>{t("swIntelOps.ooAgendaEmpty")}</li>)}
       </ul>
       {can && (
         <div className={s.row}>
-          <label className={s.field}><span>Add a topic to the agenda</span>
+          <label className={s.field}>
+            <span>{t("swIntelOps.ooAddTopicLabel")}</span>
             <input className={s.input} value={text}
               onChange={(e) => setText(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            disabled={text.trim() === ""} onClick={add}>Add topic</button>
+            disabled={text.trim() === ""} onClick={add}>
+            {t("swIntelOps.ooAddTopicBtn")}</button>
         </div>)}
-      <h3 className={s.groupTitle}>Actions agreed</h3>
-      <ul className={s.list} aria-label="Actions agreed">
+      <h3 className={s.groupTitle}>{t("swIntelOps.ooActions")}</h3>
+      <ul className={s.list} aria-label={t("swIntelOps.ooActions")}>
         {v.actions.map((a) => (
           <li key={a.seq}>{a.text}{" "}
-            <span className={s.meta}>{`${p.c.name(a.ownerId)}, due ` +
-              `${a.due}${a.done ? ", done" : ""}`}</span></li>))}
-        {v.actions.length === 0 && <li className={s.muted}>None yet.</li>}
+            <span className={s.meta}>{t(a.done ? "swIntelOps.ooActionMetaDone"
+              : "swIntelOps.ooActionMeta", { owner: p.c.name(a.ownerId),
+              due: a.due })}</span></li>))}
+        {v.actions.length === 0 && (
+          <li className={s.muted}>{t("swIntelOps.cmnNoneYet")}</li>)}
       </ul>
     </div>
   );
@@ -142,6 +153,7 @@ function Shared(p: { c: Ctx; managerId: string; employeeId: string }) {
 function Brief(p: { id: string }) {
   const c = useOps();
   const act = useAct();
+  const { t } = useLocale();
   const brief = briefFor(c, p.id);
   const me = c.viewer.me;
   const v = sharedView(c, me, p.id);
@@ -157,128 +169,146 @@ function Brief(p: { id: string }) {
     end: time === "" ? undefined : addMinutes(time, 30), kind: "meeting",
     who: [me, p.id] }, clashRulesOf(c));
   return (
-    <Page id="intel-brief" title={`1-on-1 with ${c.name(p.id)}`}
-      lede="Your private brief from the app's own records. The person sees
-        the date, the shared agenda and the actions you agree: nothing else
-        on this page."
-      back={{ label: "1-on-1", href: hrefOf("intel", "one-on-one") }}>
+    <Page id="intel-brief"
+      title={t("swIntelOps.ooBriefTitle", { name: c.name(p.id) })}
+      lede={t("swIntelOps.ooBriefLede")}
+      back={{ label: t("swIntelOps.ooTitle"),
+        href: hrefOf("intel", "one-on-one") }}>
       <section className={s.section} aria-labelledby="br-when">
-        <h2 className={s.h2} id="br-when">Date</h2>
+        <h2 className={s.h2} id="br-when">{t("swIntelOps.cmnDate")}</h2>
         <div className={s.row}>
-          <label className={s.field}><span>Date</span>
+          <label className={s.field}><span>{t("swIntelOps.cmnDate")}</span>
             <input type="date" className={s.input} value={date}
               onChange={(e) => setDate(e.target.value)} /></label>
-          <label className={s.field}><span>Time</span>
+          <label className={s.field}><span>{t("swIntelOps.ooTime")}</span>
             <input type="time" className={s.input} value={time}
               onChange={(e) => setTime(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={date === ""} onClick={() => act.log({ kind: "oo-plan",
               meetingId: v.id, managerId: me, employeeId: p.id, date,
-              time }, "Date saved. The person can see it.")}>Save date
-          </button>
+              time }, t("swIntelOps.ooDateSaved"))}>
+            {t("swIntelOps.ooSaveDate")}</button>
         </div>
         <ClashNotes warnings={warn} name={c.name} />
       </section>
       <section className={s.section} aria-labelledby="br-brief">
-        <h2 className={s.h2} id="br-brief">Brief (private to you)</h2>
+        <h2 className={s.h2} id="br-brief">{t("swIntelOps.ooBriefHead")}</h2>
         <ul className={s.list}>
-          <li className={s.card}><h3 className={s.groupTitle}>Goals and
-            key results</h3>
+          <li className={s.card}><h3 className={s.groupTitle}>
+            {t("swIntelOps.ooGoals")}</h3>
           <ul>{brief.goals.map((g) => (
-            <li key={g.title}>{g.title}: {g.progressText}, {g.status}</li>))}
+            <li key={g.title}>{t("swIntelOps.ooGoalLine", { title: g.title,
+              progress: g.progressText, status: g.status })}</li>))}
           {brief.krs.map((k) => (
-            <li key={k.title}>{k.title}: {k.status}, last check-in
-              {` ${String(k.daysSince)} days ago`}</li>))}
+            <li key={k.title}>{t("swIntelOps.ooKrLine", { title: k.title,
+              status: k.status, days: String(k.daysSince) })}</li>))}
           {brief.goals.length + brief.krs.length === 0 && (
-            <li className={s.muted}>No goals set.</li>)}</ul></li>
-          <li className={s.card}><h3 className={s.groupTitle}>Tasks</h3>
-            <p className={s.meta}>{String(brief.tasks.open)} open.</p>
-            <ul>{brief.tasks.overdue.map((t) => (
-              <li key={t.title}>Slipped: {t.title}, was due {t.due}</li>))}
-            {brief.tasks.soon.map((t) => (
-              <li key={t.title}>Due soon: {t.title}, {t.due}</li>))}</ul>
+            <li className={s.muted}>{t("swIntelOps.ooNoGoals")}</li>)}</ul>
           </li>
-          <li className={s.card}><h3 className={s.groupTitle}>Leave and
-            requests</h3>
-          <p className={s.meta}>{brief.leave.availableDays === null
-            ? "No leave balance on file." : `${String(
-              brief.leave.availableDays)} days of annual leave available.`}
-          {brief.leave.nextBooked === null ? " No leave booked ahead."
-            : ` Next booked leave from ${brief.leave.nextBooked}.`}
-          {brief.leave.waiting > 0 ? ` ${String(brief.leave.waiting)} ` +
-            "leave request(s) waiting for an answer." : ""}</p></li>
-          <li className={s.card}><h3 className={s.groupTitle}>Recognition
-            notes</h3>
+          <li className={s.card}><h3 className={s.groupTitle}>
+            {t("swIntelOps.ooTasks")}</h3>
+            <p className={s.meta}>{t("swIntelOps.ooTasksOpen",
+              { n: String(brief.tasks.open) })}</p>
+            <ul>{brief.tasks.overdue.map((k) => (
+              <li key={k.title}>{t("swIntelOps.ooSlipped",
+                { title: k.title, due: k.due })}</li>))}
+            {brief.tasks.soon.map((k) => (
+              <li key={k.title}>{t("swIntelOps.ooDueSoon",
+                { title: k.title, due: k.due })}</li>))}</ul>
+          </li>
+          <li className={s.card}><h3 className={s.groupTitle}>
+            {t("swIntelOps.ooLeave")}</h3>
+          <p className={s.meta}>{[brief.leave.availableDays === null
+            ? t("swIntelOps.ooLeaveNoBalance")
+            : t("swIntelOps.ooLeaveAvailable",
+              { n: String(brief.leave.availableDays) }),
+          brief.leave.nextBooked === null ? t("swIntelOps.ooLeaveNone")
+            : t("swIntelOps.ooLeaveNext", { date: brief.leave.nextBooked }),
+          brief.leave.waiting > 0 ? t("swIntelOps.ooLeaveWaiting",
+            { n: String(brief.leave.waiting) }) : ""]
+            .filter((x) => x !== "").join(" ")}</p></li>
+          <li className={s.card}><h3 className={s.groupTitle}>
+            {t("swIntelOps.ooRecognition")}</h3>
           <ul>{brief.recognition.map((r) => (
-            <li key={r.text}>{r.text} <span className={s.meta}>{r.from},
-              {` ${r.on}`}</span></li>))}
+            <li key={r.text}>{r.text} <span className={s.meta}>
+              {t("swIntelOps.ooRecognitionFrom",
+                { from: r.from, on: r.on })}</span></li>))}
           {brief.recognition.length === 0 && (
-            <li className={s.muted}>None recorded.</li>)}</ul></li>
-          <li className={s.card}><h3 className={s.groupTitle}>From the last
-            meeting</h3>
-          {brief.lastMeeting === null ? <p className={s.muted}>No earlier
-            meeting recorded.</p> : (
+            <li className={s.muted}>{t("swIntelOps.ooNoneRecorded")}</li>)}
+          </ul></li>
+          <li className={s.card}><h3 className={s.groupTitle}>
+            {t("swIntelOps.ooLastMeeting")}</h3>
+          {brief.lastMeeting === null ? (
+            <p className={s.muted}>{t("swIntelOps.ooNoEarlier")}</p>) : (
             <>
-              <p className={s.meta}>Held {brief.lastMeeting.on}.</p>
+              <p className={s.meta}>{t("swIntelOps.ooHeldOn",
+                { date: brief.lastMeeting.on })}</p>
               <ul>{brief.lastMeeting.open.map((q) => (
-                <li key={q}>Still open: {q}</li>))}</ul>
+                <li key={q}>{t("swIntelOps.ooStillOpen",
+                  { question: q })}</li>))}</ul>
             </>)}</li>
         </ul>
-        <Basis>Read from: {brief.basis.join(", ")}.</Basis>
+        <Basis>{t("swIntelOps.ooReadFrom",
+          { list: brief.basis.join(", ") })}</Basis>
       </section>
       <section className={s.section} aria-labelledby="br-notes">
-        <h2 className={s.h2} id="br-notes">Your private notes</h2>
-        <p className={s.muted}>Only you can read these. They are not on the
-          shared agenda, not in an export and not in the audit trail.</p>
-        <ul className={s.list} aria-label="Private notes">
+        <h2 className={s.h2} id="br-notes">{t("swIntelOps.ooNotes")}</h2>
+        <p className={s.muted}>{t("swIntelOps.ooNotesNote")}</p>
+        <ul className={s.list} aria-label={t("swIntelOps.ooNotesAria")}>
           {notes.map((n) => <li key={`${String(n.seq)}${n.text}`}
             className={s.card}>{n.text}</li>)}
-          {notes.length === 0 && <li className={s.muted}>None yet.</li>}
+          {notes.length === 0 && (
+            <li className={s.muted}>{t("swIntelOps.cmnNoneYet")}</li>)}
         </ul>
         <div className={s.form}>
-          <label className={s.field}><span>Add a private note</span>
+          <label className={s.field}>
+            <span>{t("swIntelOps.ooAddNote")}</span>
             <textarea className={`${s.input} ${s.area}`} value={note}
               onChange={(e) => setNote(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={note.trim() === ""} onClick={() => {
               act.log({ kind: "oo-note", meetingId: v.id,
-                text: note.trim() }, "Private note saved.");
+                text: note.trim() }, t("swIntelOps.ooNoteSaved"));
               setNote("");
-            }}>Save private note</button>
+            }}>{t("swIntelOps.ooSaveNote")}</button>
         </div>
       </section>
       <section className={s.section} aria-labelledby="br-shared">
-        <h2 className={s.h2} id="br-shared">Shared with {c.name(p.id)}</h2>
+        <h2 className={s.h2} id="br-shared">
+          {t("swIntelOps.ooSharedWith", { name: c.name(p.id) })}</h2>
         <Shared c={c} managerId={me} employeeId={p.id} />
         <div className={s.form}>
-          <label className={s.field}><span>An action you agreed</span>
+          <label className={s.field}>
+            <span>{t("swIntelOps.ooActionLabel")}</span>
             <input className={s.input} value={todo}
               onChange={(e) => setTodo(e.target.value)} /></label>
           <div className={s.row}>
-            <label className={s.field}><span>For</span>
+            <label className={s.field}><span>{t("swIntelOps.ooFor")}</span>
               <select className={s.input} value={owner}
                 onChange={(e) => setOwner(e.target.value)}>
                 <option value={p.id}>{c.name(p.id)}</option>
-                <option value={me}>Me</option></select></label>
-            <label className={s.field}><span>Due</span>
+                <option value={me}>{t("swIntelOps.ooMe")}</option>
+              </select></label>
+            <label className={s.field}><span>{t("swIntelOps.ooDue")}</span>
               <input type="date" className={s.input} value={due}
                 onChange={(e) => setDue(e.target.value)} /></label>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={todo.trim() === "" || due === ""}
               onClick={() => {
                 act.book({ title: todo.trim(), assigneeId: owner,
-                  dueDate: due, note: `Agreed in a one-to-one with ` +
-                    `${c.name(p.id)}.` }, (taskId) => ({ kind: "oo-action",
-                  meetingId: v.id, text: todo.trim(), ownerId: owner, due,
-                  taskId }), "Action booked as a task.");
+                  dueDate: due, note: t("swIntelOps.ooTaskNote",
+                    { name: c.name(p.id) }) }, (taskId) => ({
+                  kind: "oo-action", meetingId: v.id, text: todo.trim(),
+                  ownerId: owner, due, taskId }),
+                t("swIntelOps.ooActionBooked"));
                 setTodo("");
-              }}>Book as a task</button>
+              }}>{t("swIntelOps.ooBookTask")}</button>
           </div>
         </div>
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={() => act.log({ kind: "oo-held", meetingId: v.id },
-            "Marked as held. The next one starts a fresh agenda.")}>
-          Mark this meeting as held</button>
+            t("swIntelOps.ooMarkedHeld"))}>
+          {t("swIntelOps.ooMarkHeld")}</button>
       </section>
     </Page>
   );

@@ -1,5 +1,6 @@
 import { commissionStatus } from "../demo/commission-state";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { personFor } from "../demo/time-off";
 import { enabled } from "../tenant/modules";
 import { useVariableSource } from "../pay/variable/load";
@@ -15,6 +16,7 @@ import s from "../pay/pay.module.css";
  */
 export function MyCommission() {
   const v = useVariableSource();
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const me = personFor(data, state.role);
   const st = v.commission.statements.find((x) => x.employeeId === me);
@@ -25,18 +27,19 @@ export function MyCommission() {
   return (
     <section className={`${s.page} ${s.section}`} aria-labelledby="mycomm">
       <h2 id="mycomm" className={s.sectionTitle}>
-        {`Commission statement, ${v.commission.monthText}`}</h2>
+        {t("swProMeDocs.meCommTitle", { month: v.commission.monthText })}</h2>
       {status === "signed" ? (
         <>
-          <StatementLines v={v} st={st} label="My commission statement" />
-          <p className={s.note}>It joins {v.commission.paidWith}.</p>
+          <StatementLines v={v} st={st} label={t("swProMeDocs.meCommAria")} />
+          <p className={s.note}>{t("swProMeDocs.meCommJoins",
+            { paidWith: v.commission.paidWith })}</p>
           <DownloadDoc menu={false} doc={() => statementPdf(v, st,
             `Commission statement, ${v.commission.monthText}: ${st.name}`,
             hold)} />
         </>
       ) : (
-        <p className={s.muted}>Your statement for {v.commission.monthText}
-          {" "}appears here once the General manager has signed it off.</p>
+        <p className={s.muted}>{t("swProMeDocs.meCommPending",
+          { month: v.commission.monthText })}</p>
       )}
     </section>
   );

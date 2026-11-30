@@ -7,6 +7,7 @@ import { askHref, askRows, chainFor, claimRouteText, stepsFor }
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { parseAmountInput } from "../../i18n/amount-input";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Status, type Tone } from "../../people/team/common";
 import s from "../../people/team/team.module.css";
 import { dayText } from "../../people/words";
@@ -44,6 +45,7 @@ interface Row {
 export function MyExpenses() {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const mask = useMaskText();
   const goes = useGoesIntoText();
   const [open, setOpen] = useState(false);
@@ -88,9 +90,11 @@ export function MyExpenses() {
     <>
       <DropBar target="expense" />
       {pending !== undefined && !open && (
-        <p className={s.note} role="status">A claim is ready from a
-          document. <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setOpen(true)}>Open the claim</button></p>)}
+        <p className={s.note} role="status">
+          {t("swMisc.homeClaimReady")} <button type="button"
+            className={`${b.btn} ${b.secondary}`}
+            onClick={() => setOpen(true)}>
+            {t("swMisc.homeOpenClaim")}</button></p>)}
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => r.title}
         segments={[
@@ -159,7 +163,7 @@ export function MyExpenses() {
               stepsFor(data, state, "expense"), amount);
             if (sent.steps.length === 0) return sent.warnings[0] ?? W.noRoute;
             dispatch({ type: "ask-new", draft: { templateId: "expense-claim",
-              name: "Expense claim", body: "", letterhead: "plain",
+              name: t("swMisc.homeExpenseClaim"), body: "", letterhead: "plain",
               showsPay: false, type: "expense", employeeId: me, choices: {},
               addressee: "", chain: sent.steps,
               workingDays: sent.workingDays, sentOn: data.signing.asOf,

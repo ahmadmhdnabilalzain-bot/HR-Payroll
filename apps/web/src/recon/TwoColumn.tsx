@@ -10,7 +10,7 @@ import { SalaryFile } from "../tenant/say";
 
 /** One row of the two-column view: the statement's line, the payroll's. */
 function Line(p: { row: ReconRow; period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data } = useDemo();
   const r = p.row;
   const link = useRowLink({ href: r.exceptionId === null ? undefined
@@ -22,13 +22,15 @@ function Line(p: { row: ReconRow; period: ReconPeriod }) {
     <tr {...(r.exceptionId === null ? {} : link)}
       className={r.exceptionId === null ? "" : link.className}>
       <td>{l === null ? "" : dayMonth(l.date, lang)}</td>
-      <td>{l === null ? <span className={s.note}>Not on the statement
-      </span> : <>{l.narrative}<br /><span className={s.note}>
+      <td>{l === null ? <span className={s.note}>
+        {t("swRecon.twoNotOnStatement")}</span>
+        : <>{l.narrative}<br /><span className={s.note}>
         {l.reference}</span></>}</td>
       <td className={s.end}>{l === null ? "" : (
         <Money value={l.amount} size="sm" />)}</td>
-      <td>{x === null ? <span className={s.note}>Not in the payroll
-      </span> : <>{x.name}<br /><span className={s.note}>{x.source}
+      <td>{x === null ? <span className={s.note}>
+        {t("swRecon.twoNotInPayroll")}</span>
+        : <>{x.name}<br /><span className={s.note}>{x.source}
       </span></>}</td>
       <td className={s.end}>{x === null ? "" : (
         <Money value={x.amount} size="sm" />)}</td>
@@ -43,21 +45,22 @@ function Line(p: { row: ReconRow; period: ReconPeriod }) {
  * the last column. A row with an exception opens its record.
  */
 export function TwoColumn(p: { period: ReconPeriod }) {
+  const { t } = useLocale();
   const r = useRecon(p.period);
   if (r.loaded === null) return null;
   return (
-    <section className={s.stack} aria-label="Statement against payroll">
-      <h2 className={s.h2}>Statement against payroll</h2>
+    <section className={s.stack} aria-label={t("swRecon.twoTitle")}>
+      <h2 className={s.h2}>{t("swRecon.twoTitle")}</h2>
       <div className={s.scroll}>
         <table className={s.two}>
           <thead>
             <tr>
-              <th scope="col">Date</th>
-              <th scope="col">Bank statement</th>
-              <th scope="col" className={s.end}>Amount</th>
-              <th scope="col">Payroll</th>
-              <th scope="col" className={s.end}>Expected</th>
-              <th scope="col">Result</th>
+              <th scope="col">{t("swRecon.fldDate")}</th>
+              <th scope="col">{t("swRecon.loadStatement")}</th>
+              <th scope="col" className={s.end}>{t("swRecon.fldAmount")}</th>
+              <th scope="col">{t("swRecon.excPayroll")}</th>
+              <th scope="col" className={s.end}>{t("swRecon.excExpected")}</th>
+              <th scope="col">{t("swRecon.twoResult")}</th>
             </tr>
           </thead>
           <tbody>

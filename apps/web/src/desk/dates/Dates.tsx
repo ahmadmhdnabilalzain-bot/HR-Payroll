@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDayMonth } from "../../i18n/format";
@@ -19,6 +20,7 @@ import { checkDates, MAX_DAYS, suggestStart, summaryOf, TEAM_MIN_IN_PCT,
  * employee sees counts; a manager or HR also sees who.
  */
 export function Dates(_p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const start = suggestStart(c);
   const [from, setFrom] = useState(start);
@@ -27,15 +29,14 @@ export function Dates(_p: { rest: string[] }) {
   const days = r.ok ? r.days : [];
   const day = (iso: string): string => formatDayMonth(iso, "en");
   return (
-    <Page id="dates" title="Check dates before you ask"
-      lede="Pick the days you want off. The page shows how much of your
-        team is in on each one, and anything in the company's calendar.">
+    <Page id="dates" title={t("swDesk.datesTitle")}
+      lede={t("swDesk.datesLede")}>
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>
         <div className={s.row}>
-          <label className={s.field}>First day
+          <label className={s.field}>{t("swDesk.datesFirst")}
             <input className={s.input} type="date" value={from}
               onChange={(e) => setFrom(e.target.value)} /></label>
-          <label className={s.field}>Last day
+          <label className={s.field}>{t("swDesk.datesLast")}
             <input className={s.input} type="date" value={to}
               onChange={(e) => setTo(e.target.value)} /></label>
         </div>
@@ -44,41 +45,43 @@ export function Dates(_p: { rest: string[] }) {
       {r.ok && (
         <>
           <p role="status" className={s.meta}>{summaryOf(days)}</p>
-          <Strip items={r.masked ? [["Days checked", days.length]]
-            : [["Days checked", days.length], ["Team size", r.team],
-              ["Days with thin cover", days.filter((x) => x.thin)
+          <Strip items={r.masked
+            ? [[t("swDesk.datesStatChecked"), days.length]]
+            : [[t("swDesk.datesStatChecked"), days.length],
+              [t("swDesk.datesStatTeam"), r.team],
+              [t("swDesk.datesStatThin"), days.filter((x) => x.thin)
                 .length]]} />
-          <ol className={s.days} aria-label="Cover by day">
+          <ol className={s.days} aria-label={t("swDesk.datesByDay")}>
             {days.map((x) => <Day key={x.date} x={x} day={day} />)}
           </ol>
           <div className={s.actions}>
             <a className={`${b.btn} ${b.primary}`}
-              href={hrefOf("me", "leave")}>Ask for these days</a>
+              href={hrefOf("me", "leave")}>{t("swDesk.datesAsk")}</a>
             <DownloadDoc filename={`team-cover-${from}`}
               doc={() => coverageDoc(days, c.name(c.viewer.me), c.asOf)} />
           </div>
         </>)}
-      <Basis>Read from: booked leave and leave waiting for a decision, who
-        reports to whom, and the dates the company entered in its
-        calendar. Cover is thin when fewer than {TEAM_MIN_IN_PCT} in 100
-        of the team are in; a company may set its own line. Checks span at
-        most {MAX_DAYS} days.</Basis>
+      <Basis>{t("swDesk.datesBasis", { pct: TEAM_MIN_IN_PCT,
+        max: MAX_DAYS })}</Basis>
     </Page>
   );
 }
 
 function Day(p: { x: DayCell; day(iso: string): string }) {
   const { x } = p;
+  const { t } = useLocale();
   return (
     <li className={`${s.day} ${x.thin ? s.dayStrong : ""}`}>
       <span>{p.day(x.date)}</span>
-      <span>{x.masked ? "Counts hidden: small team" : x.team === 0
-        ? "No team to compare"
-        : `${String(x.team - x.away)} of ${String(x.team)} in`}</span>
-      {x.thin && <Pill strong>Thin cover</Pill>}
-      {x.asked > 0 && <span className={s.meta}>{String(x.asked)} asked
-        </span>}
-      {x.own !== null && <span>Your leave ({x.own})</span>}
+      <span>{x.masked ? t("swDesk.datesHidden") : x.team === 0
+        ? t("swDesk.datesNoTeam")
+        : t("swDesk.datesIn", { in: String(x.team - x.away),
+          team: String(x.team) })}</span>
+      {x.thin && <Pill strong>{t("swDesk.datesThin")}</Pill>}
+      {x.asked > 0 && <span className={s.meta}>
+        {t("swDesk.datesAsked", { n: String(x.asked) })}</span>}
+      {x.own !== null && <span>{t("swDesk.datesOwn",
+        { own: x.own })}</span>}
       {x.warnings.map((w) => <span key={w.rule} className={s.meta}>
         {w.words}</span>)}
       {x.names.length > 0 && <span className={s.meta}>

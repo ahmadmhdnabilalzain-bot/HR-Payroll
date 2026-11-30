@@ -1,5 +1,6 @@
 import { Suspense, type ComponentType } from "react";
 import type { ViewProps } from "../../views";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { EmployerCostScreen } from "./Employer";
 import { GratuityProvisionScreen } from "./Gratuity";
 import { GratuityLiabilityScreen } from "./Liability";
@@ -8,8 +9,9 @@ import { Loading } from "../../ui/templates";
 /** Loads the cost chunk behind one quiet line, then the screen. */
 const wrap = (V: ComponentType): ComponentType<ViewProps> => {
   function Cost() {
+    const { t } = useLocale();
     return (
-      <Suspense fallback={<Loading label="Working it out…" />}>
+      <Suspense fallback={<Loading label={t("swReports.workingOut")} />}>
         <V />
       </Suspense>
     );

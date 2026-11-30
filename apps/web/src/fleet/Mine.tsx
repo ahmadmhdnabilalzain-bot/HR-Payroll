@@ -1,5 +1,6 @@
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead, StatusPill } from "../ui/templates";
@@ -17,6 +18,7 @@ import s from "../asks/asks.module.css";
  */
 export function Mine() {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const me = personFor(data, state.role);
   const car = data.fleet.carOf(w.assignments, me);
@@ -26,20 +28,22 @@ export function Mine() {
     c.driverId === me);
   return (
     <div className={`${s.page} ${s.frame}`}>
-      <PageHead title="My car and fines"
-        lede={car === null ? "You do not hold a company car now."
-          : "Your company car, its handover and the fines and charges " +
-            "that fell while you held it."} />
+      <PageHead title={tr("swFleetIt.mnTitle")}
+        lede={car === null ? tr("swFleetIt.mnNoCar")
+          : tr("swFleetIt.mnLede")} />
       {car !== null && (
         <section className={s.form} aria-labelledby="mine-car">
-          <h2 id="mine-car" className={s.sectionTitle}>My car</h2>
-          <p><a href={itemHref("vehicle", car.vehicleId)}>Open the car
-            record</a></p>
+          <h2 id="mine-car" className={s.sectionTitle}>
+            {tr("swFleetIt.mnCarH")}</h2>
+          <p><a href={itemHref("vehicle", car.vehicleId)}>{tr(
+            "swFleetIt.mnOpenCar")}</a></p>
           <VehicleActions id={car.vehicleId} />
         </section>)}
       <section className={s.form} aria-labelledby="mine-fines">
-        <h2 id="mine-fines" className={s.sectionTitle}>My fines</h2>
-        {fines.length === 0 ? <p className={s.muted}>No traffic fines.</p> : (
+        <h2 id="mine-fines" className={s.sectionTitle}>
+          {tr("swFleetIt.mnFinesH")}</h2>
+        {fines.length === 0 ? (
+          <p className={s.muted}>{tr("swFleetIt.mnNoFines")}</p>) : (
           <ul className={s.mine}>
             {fines.map((f) => (
               <li key={f.id} className={s.mineRow}>
@@ -53,12 +57,14 @@ export function Mine() {
       </section>
       <section className={s.form} aria-labelledby="mine-charges">
         <h2 id="mine-charges" className={s.sectionTitle}>
-          Tolls and parking</h2>
-        {charges.length === 0 ? <p className={s.muted}>None.</p> : (
+          {tr("swFleetIt.mnChargesH")}</h2>
+        {charges.length === 0 ? (
+          <p className={s.muted}>{tr("swFleetIt.mnNone")}</p>) : (
           <ul className={s.mine}>
             {charges.map((c) => (
               <li key={c.charge.id} className={s.mineRow}>
-                <span>{c.charge.kind === "toll" ? "Toll" : "Parking"},{" "}
+                <span>{tr(c.charge.kind === "toll" ? "swFleetIt.mnToll" :
+                  "swFleetIt.mnParking")},{" "}
                   {c.charge.operator}, {c.charge.place},{" "}
                   {momentWord(c.charge.at)}</span>
                 <Money value={c.charge.amount} size="sm" />

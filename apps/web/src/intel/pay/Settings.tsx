@@ -2,6 +2,8 @@ import { ACCRUAL_METHODS } from "./data";
 import { useState } from "react";
 import type { AccrualMethod, DayCount, WpsApplies }
   from "../../demo/intel-pay-state";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { PageHead } from "../../ui/templates";
 import { canAct } from "./access";
 import { Basis, Btn, Chip, Guard, ipHref, Section, useDay } from "./parts";
@@ -19,59 +21,59 @@ export function Settings() {
   return <Guard page="settings"><Body /></Guard>;
 }
 
-const WPS_WORD: Record<WpsApplies, string> = { yes: "Applies",
-  no: "Does not apply", unconfirmed: "Not confirmed" };
+const WPS_WORD: Record<WpsApplies, MessageKey> = {
+  yes: "swIntelPay.setWpsYes", no: "swIntelPay.setWpsNo",
+  unconfirmed: "swIntelPay.setWpsUnconfirmed" };
 
 function Body() {
   const ip = useIp();
+  const { t } = useLocale();
   const { settings: set, viewer, log } = ip;
   const day = useDay();
   const act = canAct(viewer);
   const changes = ofKind(log, "setting");
   return (
     <section className={s.page} aria-labelledby="ip-set">
-      <PageHead id="ip-set" title="Pay intelligence settings"
-        lede="The choices this module adds to the company's configuration.
-          The company decides its own legal settings and remains the
-          controller of its data."
-        back={{ label: "Pay intelligence", href: ipHref() }} />
-      <Section id="ip-set-acc" title="Accrual method (required)">
+      <PageHead id="ip-set" title={t("swIntelPay.pageSettings")}
+        lede={t("swIntelPay.setLede")}
+        back={{ label: t("swIntelPay.hubTitle"), href: ipHref() }} />
+      <Section id="ip-set-acc" title={t("swIntelPay.setAccrualTitle")}>
         <Method act={act} />
-        <p className={s.muted}>Current: {set.accrualMethod === null
-          ? "none chosen" : METHOD_WORD[set.accrualMethod]}.</p>
+        <p className={s.muted}>{t("swIntelPay.setCurrent", {
+          method: set.accrualMethod === null ? t("swIntelPay.setNoneChosen")
+            : METHOD_WORD[set.accrualMethod] })}</p>
       </Section>
-      <Section id="ip-set-ear" title="Earmark proposals">
+      <Section id="ip-set-ear" title={t("swIntelPay.setEarmarkTitle")}>
         <label className={s.row}>
           <input type="checkbox" checked={set.earmarkProposals}
             disabled={!act} onChange={(e) => ip.step({ kind: "setting",
               change: { key: "earmarkProposals", value: e.target.checked } },
             e.target.checked ? "Earmark proposals turned on"
               : "Earmark proposals turned off")} />
-          Allow earmark proposals on the liability ticker
+          {t("swIntelPay.setEarmarkAllow")}
         </label>
-        <Basis>Off by default. A proposal moves no money and needs sign-off
-          and a bank connector; an escrow run by this product would need a
-          licence, so it is not offered.</Basis>
+        <Basis>{t("swIntelPay.setEarmarkBasis")}</Basis>
       </Section>
-      <Section id="ip-set-wps" title="Does the wage protection system apply?">
+      <Section id="ip-set-wps" title={t("swIntelPay.setWpsTitle")}>
         <Wps act={act} />
       </Section>
-      <Section id="ip-set-hold" title="Commission hold-back">
+      <Section id="ip-set-hold" title={t("swIntelPay.pageHoldback")}>
         <Hold act={act} />
       </Section>
-      <Section id="ip-set-other" title="Other settings">
+      <Section id="ip-set-other" title={t("swIntelPay.setOtherTitle")}>
         <Other act={act} />
       </Section>
-      <Section id="ip-set-log" title="Changes"
-        lede="Newest last. Take one back and the earlier value returns.">
-        {changes.length === 0 ? <p className={s.muted}>No change yet: the
-          settings are the starting ones.</p> : (
+      <Section id="ip-set-log" title={t("swIntelPay.setChangesTitle")}
+        lede={t("swIntelPay.setChangesLede")}>
+        {changes.length === 0 ? <p className={s.muted}>
+          {t("swIntelPay.setChangesNone")}</p> : (
           <ul className={s.list}>
             {changes.map((e) => (
               <li key={e.seq} className={s.item}>
                 <span>{e.change.key} <Chip>{ip.name(e.by)}</Chip></span>
                 <span className={s.muted}>{day(e.on)}{" "}
-                  {act ? <Btn label="Undo" onClick={() => ip.undo(e.seq)} />
+                  {act ? <Btn label={t("swIntelPay.undo")}
+                    onClick={() => ip.undo(e.seq)} />
                     : null}</span></li>))}
           </ul>)}
       </Section>
@@ -81,16 +83,17 @@ function Body() {
 
 function Method(p: { act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   return (
     <div className={s.field}>
-      <label htmlFor="ip-s-method">Method</label>
+      <label htmlFor="ip-s-method">{t("swIntelPay.setMethod")}</label>
       <select id="ip-s-method" className={s.select} disabled={!p.act}
         value={ip.settings.accrualMethod ?? ""}
         onChange={(e) => ip.step({ kind: "setting", change: {
           key: "accrualMethod", value: e.target.value === "" ? null
             : e.target.value as AccrualMethod } },
         "Accrual method saved")}>
-        <option value="">None chosen</option>
+        <option value="">{t("swIntelPay.setNoneChosenCap")}</option>
         {ACCRUAL_METHODS.map((m) => (
           <option key={m.id} value={m.id}>{m.label}</option>))}
       </select>
@@ -100,29 +103,27 @@ function Method(p: { act: boolean }) {
 
 function Wps(p: { act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const [ev, setEv] = useState(ip.settings.wpsEvidence);
   const [val, setVal] = useState<WpsApplies>(ip.settings.wpsApplies);
   return (
     <>
-      <p className={s.muted}>Banks are excluded under Ministerial
-        Resolution 340 of 2026, Art 4(10) (read in the English and the
-        Arabic text). Whether an insurer is covered was not found, so an
-        insurer starts at "not confirmed" and is treated as in scope until
-        a person records the evidence.</p>
+      <p className={s.muted}>{t("swIntelPay.setWpsNote")}</p>
       <div className={s.form}>
-        <div className={s.field}><label htmlFor="ip-s-wps">Applies</label>
+        <div className={s.field}><label
+          htmlFor="ip-s-wps">{t("swIntelPay.setApplies")}</label>
           <select id="ip-s-wps" className={s.select} value={val}
             disabled={!p.act}
             onChange={(e) => setVal(e.target.value as WpsApplies)}>
             {(Object.keys(WPS_WORD) as WpsApplies[]).map((k) => (
-              <option key={k} value={k}>{WPS_WORD[k]}</option>))}
+              <option key={k} value={k}>{t(WPS_WORD[k])}</option>))}
           </select></div>
-        <div className={s.field}><label htmlFor="ip-s-ev">Evidence (who
-          confirmed it, and where)</label>
+        <div className={s.field}><label htmlFor="ip-s-ev">
+          {t("swIntelPay.setEvidence")}</label>
           <input id="ip-s-ev" className={s.input} value={ev}
             disabled={!p.act} onChange={(e) => setEv(e.target.value)} />
         </div>
-        <Btn kind="primary" label="Save" disabled={!p.act ||
+        <Btn kind="primary" label={t("swIntelPay.save")} disabled={!p.act ||
           ev.trim() === ""} onClick={() => ip.step({ kind: "setting",
           change: { key: "wpsApplies", value: val, evidence: ev.trim() } },
         "Saved")} />
@@ -133,6 +134,7 @@ function Wps(p: { act: boolean }) {
 
 function Hold(p: { act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const cur = ip.settings.holdBack;
   const [pct, setPct] = useState(cur === null ? "20"
     : String(cur.bps / 100));
@@ -143,32 +145,30 @@ function Hold(p: { act: boolean }) {
     clause.trim() !== "" && /^\d{4}-\d{2}-\d{2}$/.test(on);
   return (
     <>
-      <p className={s.muted}>A wage that is due cannot be held back. This is
-        only for a commission plan whose written terms say commission is
-        earned when the client pays. It cannot be turned on without the
-        clause and the date the people on the plan accepted it. Off by
-        default.</p>
+      <p className={s.muted}>{t("swIntelPay.setHoldNote")}</p>
       <div className={s.form}>
-        <div className={s.field}><label htmlFor="ip-s-pct">Share held (%)
-          </label>
+        <div className={s.field}><label htmlFor="ip-s-pct">
+          {t("swIntelPay.setShareHeld")}</label>
           <input id="ip-s-pct" className={s.input} inputMode="decimal"
             value={pct} disabled={!p.act}
             onChange={(e) => setPct(e.target.value)} /></div>
-        <div className={s.field}><label htmlFor="ip-s-clause">Plan clause
-          (reference and wording)</label>
+        <div className={s.field}><label htmlFor="ip-s-clause">
+          {t("swIntelPay.setPlanClause")}</label>
           <input id="ip-s-clause" className={s.input} value={clause}
             disabled={!p.act} onChange={(e) => setClause(e.target.value)} />
         </div>
-        <div className={s.field}><label htmlFor="ip-s-acc">Accepted on
-          </label>
+        <div className={s.field}><label htmlFor="ip-s-acc">
+          {t("swIntelPay.setAcceptedOn")}</label>
           <input id="ip-s-acc" className={s.input} type="date" value={on}
             disabled={!p.act} onChange={(e) => setOn(e.target.value)} /></div>
-        <Btn kind="primary" label={cur === null ? "Turn hold-back on"
-          : "Save hold-back"} disabled={!p.act || !ok}
+        <Btn kind="primary" label={cur === null
+          ? t("swIntelPay.setHoldOn") : t("swIntelPay.setHoldSave")}
+            disabled={!p.act || !ok}
         onClick={() => ip.step({ kind: "setting", change: { key: "holdBack",
           value: { bps: Math.round(n * 100), clause: clause.trim(),
             acceptedOn: on } } }, "Hold-back rule saved")} />
-        {cur === null ? null : <Btn label="Turn it off" disabled={!p.act}
+        {cur === null ? null : <Btn label={t("swIntelPay.setHoldOff")}
+          disabled={!p.act}
           onClick={() => ip.step({ kind: "setting", change: {
             key: "holdBack", value: null } }, "Hold-back turned off")} />}
       </div>
@@ -178,6 +178,7 @@ function Hold(p: { act: boolean }) {
 
 function Other(p: { act: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const set = ip.settings;
   const num = (key: "priceJumpBps" | "renewalLeadDays", v: string): void => {
     const n = Number(v);
@@ -189,24 +190,24 @@ function Other(p: { act: boolean }) {
   };
   return (
     <div className={s.form}>
-      <div className={s.field}><label htmlFor="ip-s-jump">Price jump flagged
-        above (percent)</label>
+      <div className={s.field}><label htmlFor="ip-s-jump">
+        {t("swIntelPay.setPriceJump")}</label>
         <input id="ip-s-jump" className={s.input} inputMode="decimal"
           defaultValue={set.priceJumpBps / 100} disabled={!p.act}
           onBlur={(e) => num("priceJumpBps", e.target.value)} /></div>
-      <div className={s.field}><label htmlFor="ip-s-lead">Dependants'
-        renewal starts this many days early</label>
+      <div className={s.field}><label htmlFor="ip-s-lead">
+        {t("swIntelPay.setRenewalLead")}</label>
         <input id="ip-s-lead" className={s.input} inputMode="numeric"
           defaultValue={set.renewalLeadDays} disabled={!p.act}
           onBlur={(e) => num("renewalLeadDays", e.target.value)} /></div>
-      <div className={s.field}><label htmlFor="ip-s-days">Per-diem days
-          count</label>
+      <div className={s.field}><label htmlFor="ip-s-days">
+          {t("swIntelPay.setPerDiemCount")}</label>
         <select id="ip-s-days" className={s.select} value={set.perDiemDayCount}
           disabled={!p.act} onChange={(e) => ip.step({ kind: "setting",
             change: { key: "perDiemDayCount",
               value: e.target.value as DayCount } }, "Saved")}>
-          <option value="inclusive">Each calendar day away</option>
-          <option value="nights">Nights away</option>
+          <option value="inclusive">{t("swIntelPay.setDayEach")}</option>
+          <option value="nights">{t("swIntelPay.setDayNights")}</option>
         </select></div>
     </div>
   );

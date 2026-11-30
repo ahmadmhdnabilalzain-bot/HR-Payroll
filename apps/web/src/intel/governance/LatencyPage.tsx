@@ -7,6 +7,7 @@ import {
 import type { LatencyCell, LatencyGrid }
   from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { gate, viewerOf } from "./access";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -25,6 +26,7 @@ const level = (m: number | null, max: number): number =>
  * give a hidden cell away is hidden with it. The chairman reads it too.
  */
 export function LatencyPage() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const [by, setBy] = useState<"dept" | "role">("dept");
@@ -37,67 +39,75 @@ export function LatencyPage() {
   const max = Math.max(0, ...grid.rows.flatMap((r) => r.cells)
     .map((c) => c.median ?? 0));
   return (
-    <GovPage id="lat-h" title="Approval speed"
-      lede="Where approvals wait, by department and by kind of request.
-        This is about the process, not about people."
-      back={{ label: "Governance", href: govHref() }}>
-      <Strip items={[["Requests counted", records.length],
-        ["From the audit trail", trail], ["Smallest group shown", min]]} />
+    <GovPage id="lat-h" title={t("swIntelGov.latTitle")}
+      lede={t("swIntelGov.latLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
+      <Strip items={[[t("swIntelGov.latCounted"), records.length],
+        [t("swIntelGov.latFromTrail"), trail],
+        [t("swIntelGov.latSmallest"), min]]} />
       <p className={s.note}>{LATENCY_NOTE}</p>
-      <div className={s.row} role="group" aria-label="Group by">
+      <div className={s.row} role="group"
+        aria-label={t("swIntelGov.latGroupBy")}>
         <button type="button" aria-pressed={by === "dept"}
           className={`${b.btn} ${by === "dept" ? b.primary : b.secondary}`}
-          onClick={() => setBy("dept")}>By department</button>
+          onClick={() => setBy("dept")}>
+          {t("swIntelGov.latByDept")}</button>
         <button type="button" aria-pressed={by === "role"}
           className={`${b.btn} ${by === "role" ? b.primary : b.secondary}`}
-          onClick={() => setBy("role")}>By approver role</button>
+          onClick={() => setBy("role")}>
+          {t("swIntelGov.latByRole")}</button>
       </div>
       <Block id="lat-grid" title={by === "dept"
-        ? "Hours to decide, by requester's department"
-        : "Hours to decide, by approver role"}>
+        ? t("swIntelGov.latHoursDept") : t("swIntelGov.latHoursRole")}>
         <Heat grid={grid} max={max} min={min}
-          corner={by === "dept" ? "Department" : "Approver role"} />
+          corner={by === "dept" ? t("swIntelGov.latCornerDept")
+            : t("swIntelGov.latCornerRole")} />
       </Block>
-      <p className={s.muted}>The records beyond the trail are a sample
-        history for this demo, marked as such. Change the smallest group
-        in the governance settings.</p>
+      <p className={s.muted}>{t("swIntelGov.latSample")}</p>
       <SceneNote />
     </GovPage>
   );
 }
 
 function Cell(p: { c: LatencyCell; max: number; min: number }) {
+  const { t } = useLocale();
   if (p.c.hidden) {
     return <td className={`${s.num} ${s.hiddenCell}`}
-      title={`Fewer than ${p.min} requests`}>Fewer than {p.min}</td>;
+      title={t("swIntelGov.latFewerTitle", { min: p.min })}>
+      {t("swIntelGov.latFewer", { min: p.min })}</td>;
   }
   return (
     <td className={`${s.num} ${s.heat}`}
       data-level={level(p.c.median, p.max)}>
-      {p.c.median} h <span className={s.muted}>({p.c.n})</span>
+      {t("swIntelGov.latHours", { n: p.c.median ?? "" })}{" "}
+      <span className={s.muted}>({p.c.n})</span>
     </td>
   );
 }
 
 function Total(p: { c: LatencyCell | null; min: number }) {
+  const { t } = useLocale();
   return p.c === null ? <td className={`${s.num} ${s.hiddenCell}`}
-    title="Hidden: it would give away a group smaller than the minimum">
-    Not shown</td> : <td className={s.num}><strong>{p.c.median} h</strong>
+    title={t("swIntelGov.latHiddenTitle")}>
+    {t("swIntelGov.latNotShown")}</td> : <td className={s.num}><strong>
+    {t("swIntelGov.latHours", { n: p.c.median ?? "" })}</strong>
     {" "}<span className={s.muted}>({p.c.n})</span></td>;
 }
 
 function Heat(p: { grid: LatencyGrid; max: number; min: number;
   corner: string }) {
+  const { t } = useLocale();
   return (
     <div className={s.scroll}>
       <table className={s.table}>
-        <caption className="visually-hidden">Median hours from request
-          to decision</caption>
+        <caption className="visually-hidden">
+          {t("swIntelGov.latCaption")}</caption>
         <thead>
           <tr><th scope="col">{p.corner}</th>
             {LATENCY_KINDS.map((k) => <th key={k} scope="col"
               className={s.num}>{LATENCY_KIND_WORD[k]}</th>)}
-            <th scope="col" className={s.num}>All kinds</th></tr>
+            <th scope="col" className={s.num}>
+              {t("swIntelGov.latAllKinds")}</th></tr>
         </thead>
         <tbody>
           {p.grid.rows.map((r) => (
@@ -107,7 +117,7 @@ function Heat(p: { grid: LatencyGrid; max: number; min: number;
               <Total c={r.total} min={p.min} /></tr>))}
         </tbody>
         <tfoot>
-          <tr><th scope="row">All</th>
+          <tr><th scope="row">{t("swIntelGov.latAll")}</th>
             {p.grid.columns.map((c) => <Total key={c.id} c={c.total}
               min={p.min} />)}
             <Total c={p.grid.grand.hidden ? null : p.grid.grand}

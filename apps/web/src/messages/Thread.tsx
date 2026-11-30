@@ -5,13 +5,15 @@ import type { ChatMessage, Conversation } from "../demo/data/messages-types";
 import { nextChatId } from "../demo/messages-state";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { useMaskText } from "../ui/mask";
 import { Announcement } from "./Announcement";
 import { Bubble } from "./Bubble";
 import { Composer, type Draft } from "./Composer";
-import { meOf, messagesIn, PRESENCE_WORD, titleOf } from "./model";
+import { meOf, messagesIn, titleOf } from "./model";
+import { PRESENCE_KEY } from "./words";
 import m from "./messages.module.css";
 
 /**
@@ -21,6 +23,7 @@ import m from "./messages.module.css";
  */
 export function Thread(p: { conv: Conversation | null;
   draftWith: string | null }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const mask = useMaskText();
   const me = meOf(data, state);
@@ -67,12 +70,12 @@ export function Thread(p: { conv: Conversation | null;
     : titleOf(data, state, conv);
   const presence = other === null ? null : data.messages.presence(other);
   const sub = person !== null ? [person.role.en, person.department.en,
-    presence === null ? null : PRESENCE_WORD[presence]]
+    presence === null ? null : t(PRESENCE_KEY[presence])]
     .filter((x) => x !== null).join(" · ")
-    : conv?.kind === "announcements" ? "From HR and the general manager"
-      : `${String(conv?.memberIds.length ?? 0)} people: ` +
-        (conv?.memberIds.filter((x) => x !== me).map((x) =>
-          data.employee(x).name.en.split(" ")[0]).join(", ") ?? "");
+    : conv?.kind === "announcements" ? t("swRecon.msgFromHr")
+      : t("swRecon.msgPeopleList", { count: conv?.memberIds.length ?? 0,
+        names: conv?.memberIds.filter((x) => x !== me).map((x) =>
+          data.employee(x).name.en.split(" ")[0]).join(", ") ?? "" });
   const canPost = conv === null || conv.posterIds.includes(me);
   const days = groupByDay(msgs, data.messages.dayText);
   const byId = new Map(msgs.map((x) => [x.id, x]));
@@ -81,7 +84,7 @@ export function Thread(p: { conv: Conversation | null;
       <header className={m.threadHead}>
         <a className={m.back} href={hrefOf("messages")}>
           <Icon name="chevronEnd" size={18} />
-          <span>Messages</span>
+          <span>{t("swRecon.msgTitle")}</span>
         </a>
         {other !== null ? (
           <Avatar id={other} name={person?.name.en ?? ""} size="md" />
@@ -97,7 +100,8 @@ export function Thread(p: { conv: Conversation | null;
               <a href={hrefOf("people", other)}>{title}</a>
             ) : title}
             {person !== null && (
-              <span className={m.grade}>Grade {person.grade}</span>
+              <span className={m.grade}>
+                {t("swRecon.msgGrade", { grade: person.grade })}</span>
             )}
           </h2>
           <p className={m.muted}>{sub}</p>
@@ -105,11 +109,10 @@ export function Thread(p: { conv: Conversation | null;
         {other !== null && <StartCall personId={other} />}
       </header>
       <div className={m.scroller} ref={scroller} role="log"
-        aria-label={`Messages with ${title}`} aria-live="polite">
+        aria-label={t("swRecon.msgWith", { title })} aria-live="polite">
         {msgs.length === 0 && (
-          <p className={m.start}>{person === null ? "No messages yet."
-            : `This is the start of your conversation with ` +
-              `${person.name.en}. Only the two of you can read it.`}</p>
+          <p className={m.start}>{person === null ? t("swRecon.msgNoneYet")
+            : t("swRecon.msgStart", { name: person.name.en })}</p>
         )}
         {days.map(([day, list]) => (
           <section key={day} aria-label={day} className={m.day}>
@@ -144,8 +147,7 @@ export function Thread(p: { conv: Conversation | null;
           to={title} replyTo={replyTo} mask={mask}
           onCancelReply={() => setReplyTo(null)} onSend={send} />
       ) : (
-        <p className={m.readOnly}>Only HR and the general manager post
-          announcements. Acknowledge one to say you have read it.</p>
+        <p className={m.readOnly}>{t("swRecon.msgReadOnly")}</p>
       )}
     </div>
   );

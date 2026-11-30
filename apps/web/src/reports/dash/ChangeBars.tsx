@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useDemo } from "../../demo/state";
 import { MINUS } from "../../i18n/format";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useChartMotion } from "../../ui/chartMotion";
 import { compact } from "../../ui/templates";
 import type { MonthRow } from "../types";
@@ -27,6 +28,7 @@ export function ChangeBars(p: { months: MonthRow[]; label: string;
   /** Each month opens its own page (its variance), by month key. */
   hrefOf?: (month: string, label: string) => string }) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const box = useRef<HTMLDivElement>(null);
   const w = useBoxWidth(box);
   const svg = useRef<SVGSVGElement>(null);
@@ -63,7 +65,7 @@ export function ChangeBars(p: { months: MonthRow[]; label: string;
           aria-label={p.label} className={s.svg}>
           <line x1={0} x2={w} y1={zero} y2={zero} className={s.axisZero} />
           <text x={0} y={12} className={s.tick}>
-            {`AED, change on the month before`}</text>
+            {t("swReports.cbAxis")}</text>
           {rows.map((r, i) => {
             const v = Number(r.change);
             const neg = r.change < 0n;

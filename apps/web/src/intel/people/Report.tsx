@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
@@ -18,19 +19,18 @@ import { DEMO_KEYS, whistlePort, type CaseView } from "./whistle";
  * security review before it is called anonymous.
  */
 export function ReportPage() {
+  const { t } = useLocale();
   const { data } = useDemo();
   const on = useStore(intelStore).settings.flags.whistle;
   const day = data.people.asOf;
   return (
     <OutsideFrame company={data.companyName.en}
-      sub="Raise a concern, or check one you raised">
+      sub={t("swIntelPeople.reportSub")}>
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
-      {!on ? <Notice strong title="Switched off">This channel is not on for
-        this company.</Notice> : (
+      {!on ? <Notice strong title={t("swIntelPeople.reportOffTitle")}>
+        {t("swIntelPeople.reportOffBody")}</Notice> : (
         <>
-          <p className={s.body}>You do not have to give your name. This page
-            does not ask who you are. The HR team and an independent
-            reviewer can answer you here.</p>
+          <p className={s.body}>{t("swIntelPeople.reportIntro")}</p>
           <New day={day} />
           <Check day={day} />
         </>)}
@@ -39,6 +39,7 @@ export function ReportPage() {
 }
 
 function New(p: { day: string }) {
+  const { t } = useLocale();
   const [cat, setCat] = useState("");
   const [text, setText] = useState("");
   const [key, setKey] = useState<string | null>(null);
@@ -46,23 +47,21 @@ function New(p: { day: string }) {
   if (key !== null) {
     return (
       <div className={s.card}>
-        <h2 className={s.cardTitle}>Your key</h2>
+        <h2 className={s.cardTitle}>{t("swIntelPeople.reportYourKey")}</h2>
         <p className={s.keyBox} data-testid="case-key">{key}</p>
-        <p className={s.body}>Write this key down or keep it somewhere
-          safe. It is shown once. It is the only way back to your case, and
-          nobody can recover it for you.</p>
+        <p className={s.body}>{t("swIntelPeople.reportKeyNote")}</p>
         <label className={s.check}>
           <input type="checkbox" checked={saved}
             onChange={(e) => setSaved(e.target.checked)} />
-          <span>I have saved my key.</span></label>
+          <span>{t("swIntelPeople.reportKeySaved")}</span></label>
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => { void navigator.clipboard?.writeText(key); }}>
-            Copy the key</button>
+            {t("swIntelPeople.reportCopyKey")}</button>
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!saved} onClick={() => {
               setKey(null); setSaved(false); setText(""); setCat("");
-            }}>Done</button>
+            }}>{t("swIntelPeople.reportDone")}</button>
         </div>
       </div>);
   }
@@ -73,23 +72,23 @@ function New(p: { day: string }) {
       void whistlePort.open(cat, text.trim(), p.day).then((r) =>
         setKey(r.key));
     }}>
-      <h2 className={s.cardTitle}>Raise a concern</h2>
+      <h2 className={s.cardTitle}>{t("swIntelPeople.reportRaise")}</h2>
       <div className={s.form}>
-        <label className={s.field}>What is it about
+        <label className={s.field}>{t("swIntelPeople.reportAbout")}
           <select className={s.input} value={cat}
             onChange={(e) => setCat(e.target.value)}>
-            <option value="">Choose one</option>
+            <option value="">{t("swIntelPeople.reportChooseOne")}</option>
             {WHISTLE_CATEGORIES.map((c) => <option key={c.id} value={c.id}>
               {c.label}</option>)}
           </select></label>
-        <label className={s.field}>What happened
+        <label className={s.field}>{t("swIntelPeople.reportWhat")}
           <textarea className={`${s.input} ${s.area}`} value={text}
             onChange={(e) => setText(e.target.value)} /></label>
-        <p className={s.muted}>Leave out anything that would name you if you
-          want to stay unknown.</p>
+        <p className={s.muted}>{t("swIntelPeople.reportLeaveOut")}</p>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
-            disabled={cat === "" || text.trim() === ""}>Send</button>
+            disabled={cat === "" || text.trim() === ""}>
+            {t("swIntelPeople.reportSend")}</button>
         </div>
       </div>
     </form>
@@ -97,6 +96,7 @@ function New(p: { day: string }) {
 }
 
 function Check(p: { day: string }) {
+  const { t } = useLocale();
   const [key, setKey] = useState("");
   const [view, setView] = useState<CaseView | null | undefined>(undefined);
   const [text, setText] = useState("");
@@ -105,35 +105,42 @@ function Check(p: { day: string }) {
   };
   return (
     <div className={s.card}>
-      <h2 className={s.cardTitle}>Check a case</h2>
+      <h2 className={s.cardTitle}>{t("swIntelPeople.reportCheck")}</h2>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         void load();
       }}>
-        <label className={s.field}>Your key
+        <label className={s.field}>{t("swIntelPeople.reportYourKey")}
           <input className={`${s.input} ${s.mono}`} value={key}
             autoComplete="off" onChange={(e) => setKey(e.target.value)} />
         </label>
-        <p className={s.muted}>Demo keys: {DEMO_KEYS.join(" or ")}.</p>
+        <p className={s.muted}>{t("swIntelPeople.reportDemoKeys",
+          { keys: DEMO_KEYS.join(t("swIntelPeople.reportOr")) })}</p>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.secondary}`}
-            disabled={key.trim() === ""}>Open my case</button>
+            disabled={key.trim() === ""}>
+            {t("swIntelPeople.reportOpenCase")}</button>
         </div>
       </form>
-      {view === null && <p role="alert">No case matches that key.</p>}
+      {view === null && <p role="alert">{t("swIntelPeople.reportNoMatch")}</p>}
       {view !== null && view !== undefined && (
         <div className={s.section}>
-          <p className={s.muted}>Case {view.id}, {view.category},
-            {" "}{view.status}</p>
+          <p className={s.muted}>{t("swIntelPeople.reportCaseLine", {
+            id: view.id, category: view.category,
+            status: view.status })}</p>
           <ul className={s.thread}>
             {view.thread.map((m, n) => (
               <li key={n} className={`${s.msg} ${m.from === "reporter"
                 ? s.msgYou : ""}`}>
-                <span className={s.who}>{m.from === "reporter" ? "You"
-                  : m.from === "hr" ? "HR" : m.from === "reviewer"
-                    ? "Independent reviewer" : m.from === "gm"
-                      ? "General manager" : "Chairman"}, {dayText(m.on)}
-                </span>
+                <span className={s.who}>{t("swIntelPeople.concernsWho", {
+                  who: m.from === "reporter"
+                    ? t("swIntelPeople.reportWhoYou")
+                    : m.from === "hr" ? t("swIntelPeople.concernsWordHr")
+                      : m.from === "reviewer"
+                        ? t("swIntelPeople.concernsWordReviewer")
+                        : m.from === "gm" ? t("swIntelPeople.concernsWordGm")
+                          : t("swIntelPeople.concernsWordChair"),
+                  date: dayText(m.on) })}</span>
                 <span>{m.text}</span>
               </li>))}
           </ul>
@@ -144,12 +151,13 @@ function Check(p: { day: string }) {
               void whistlePort.reply(key, text.trim(), p.day)
                 .then(() => { setText(""); return load(); });
             }}>
-              <label className={s.field}>Your reply
+              <label className={s.field}>{t("swIntelPeople.concernsYourReply")}
                 <textarea className={`${s.input} ${s.area}`} value={text}
                   onChange={(e) => setText(e.target.value)} /></label>
               <div className={s.row}>
                 <button type="submit" className={`${b.btn} ${b.primary}`}
-                  disabled={text.trim() === ""}>Send reply</button>
+                  disabled={text.trim() === ""}>
+                  {t("swIntelPeople.reportSendReply")}</button>
               </div>
             </form>)}
         </div>)}

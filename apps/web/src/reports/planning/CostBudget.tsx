@@ -3,15 +3,18 @@ import type { BudgetRow } from "./source";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { useMoney } from "../fmt";
 import type { ViewProps } from "../../views";
 import { usePlanningSource } from "./load";
 import s from "./planning.module.css";
 
 /** "AED 4.00 over", "AED 4.00 under" or "On budget". */
-export function overUnder(d: Fils, m: (f: Fils) => string): string {
-  return d === 0n ? "On budget" : d > 0n ? `${m(d)} over`
-    : `${m(-d as Fils)} under`;
+export function overUnder(d: Fils, m: (f: Fils) => string, t: T): string {
+  return d === 0n ? t("swReports.cbuOnBudget") : d > 0n
+    ? t("swReports.cbuOver", { amount: m(d) })
+    : t("swReports.cbuUnder", { amount: m(-d as Fils) });
 }
 
 /** X13: 2026 payroll against budget, by department and by month. */
@@ -19,14 +22,15 @@ export function CostBudgetScreen(p: ViewProps) {
   const src = usePlanningSource();
   const b = src.budget;
   const { m } = useMoney();
+  const { t } = useLocale();
   const pick = p.rest[1];
   const one: BudgetRow | undefined = b.rows.find((r) =>
     r.departmentId === pick);
   const nav = (
-    <nav className={s.links} aria-label="Departments">
+    <nav className={s.links} aria-label={t("swReports.cbuNav")}>
       <a href={hrefOf("reports", "cost-budget")}
         aria-current={one === undefined ? "page" : undefined}>
-        All departments</a>
+        {t("swReports.cbuAll")}</a>
       {b.rows.map((r) => (
         <a key={r.departmentId} aria-current={one?.departmentId ===
           r.departmentId ? "page" : undefined}
@@ -38,18 +42,21 @@ export function CostBudgetScreen(p: ViewProps) {
   const note = b.basis + " " + b.forecastNote;
   if (one !== undefined) {
     const rows = one.months.map((x) => [x.label,
-      x.kind === "actual" ? "Actual" : "Estimate", m(x.budget), m(x.amount),
-      overUnder(x.difference as Fils, m)]);
+      x.kind === "actual" ? t("swReports.cbuActual")
+        : t("swReports.cbuEstimate"), m(x.budget), m(x.amount),
+      overUnder(x.difference as Fils, m, t)]);
     return (
-        <ReportPage title={`Cost and budget: ${one.departmentText}`}
+        <ReportPage title={t("swReports.cbuTitleOne",
+          { dept: one.departmentText })}
           meta={nav}
-          period="January to December 2026, by month"
-          figure={{ label: "Year end, estimate",
+          period={t("swReports.cbuPeriodOne")}
+          figure={{ label: t("swReports.cbuYearEndEst"),
             value: <Money value={one.yearEnd} size="lg" tween={false} /> }}
-          columns={[{ label: "Month" }, { label: "State" },
-            { label: "Budget", end: true },
-            { label: "Actual or estimate", end: true },
-            { label: "Over or under", end: true }]}
+          columns={[{ label: t("swReports.shMonth") },
+            { label: t("swReports.shState") },
+            { label: t("swReports.cbuColBudget"), end: true },
+            { label: t("swReports.shActualOrEst"), end: true },
+            { label: t("swReports.shOverUnder"), end: true }]}
           rows={rows} note={note}
           csvName={`cost-budget-${one.departmentId}-2026.csv`} />
     );
@@ -58,22 +65,24 @@ export function CostBudgetScreen(p: ViewProps) {
     const toDate = (r.actualToDate - r.budgetToDate) as Fils;
     const end = (r.yearEnd - r.budgetYear) as Fils;
     return [r.departmentText, m(r.budgetYear), m(r.budgetToDate),
-      m(r.actualToDate), overUnder(toDate, m),
-      m(r.yearEnd) + " (estimate)", overUnder(end, m)];
+      m(r.actualToDate), overUnder(toDate, m, t),
+      t("swReports.cbuEstimateSuffix", { amount: m(r.yearEnd) }),
+      overUnder(end, m, t)];
   });
   return (
-      <ReportPage title="Cost and budget" period="2026, by department"
+      <ReportPage title={t("swReports.cbuTitle")}
+        period={t("swReports.cbuPeriod")}
         meta={nav}
-        figure={{ label: "Actual pay, January to October",
+        figure={{ label: t("swReports.cbuActualPay"),
           value: <Money value={b.total.actualToDate} size="lg"
             tween={false} /> }}
-        columns={[{ label: "Department" },
-          { label: "Budget, year", end: true },
-          { label: "Budget to October", end: true },
-          { label: "Actual to October", end: true },
-          { label: "Over or under", end: true },
-          { label: "Year end", end: true },
-          { label: "Year end against budget", end: true }]}
+        columns={[{ label: t("swReports.shDepartment") },
+          { label: t("swReports.cbuColBudgetYear"), end: true },
+          { label: t("swReports.cbuColBudgetTo"), end: true },
+          { label: t("swReports.cbuColActualTo"), end: true },
+          { label: t("swReports.shOverUnder"), end: true },
+          { label: t("swReports.cbuColYearEnd"), end: true },
+          { label: t("swReports.cbuColYearEndVs"), end: true }]}
         rows={rows} note={note} csvName="cost-budget-2026.csv" />
   );
 }

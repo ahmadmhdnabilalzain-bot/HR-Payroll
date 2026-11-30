@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { RETENTION_RULES_VERSION, retentionIndicators, type Indicator,
   type RetentionInput } from "./data";
 import b from "../../ui/button.module.css";
@@ -36,6 +37,7 @@ function rowsFor(i: Intel): Row[] {
  */
 export function RetentionPage() {
   const i = useIntel();
+  const { t } = useLocale();
   if (!i.is.settings.flags.retention || !canRetention(i.viewer)) {
     return <NotAvailable />;
   }
@@ -43,19 +45,18 @@ export function RetentionPage() {
   const hr = i.viewer.role === "hr";
   return (
     <section className={s.page} aria-labelledby="rt-h">
-      <PageHead id="rt-h" title={hr ? "Retention prompts"
-        : "Team conversations"}
-        lede={"Signs from HR records that may be worth a conversation. " +
-          "Each shows what it was worked out from. Nothing is decided " +
-          "by this page."}
-        back={{ label: "Home", href: "#/home" }} />
-      <Notice strong title="How to read this">These are prompts, not
-        predictions. There is no score. They are never used for pay,
-        promotion or ending anyone's employment, and they are not sent
-        to anyone. A person can ask HR what is held about them.</Notice>
-      <p className={s.muted}>Rules {RETENTION_RULES_VERSION}. {hr
-        ? "You see everyone." : "You see your direct reports only."}</p>
-      {rows.length === 0 ? <p className={s.muted}>Nothing to raise.</p> : (
+      <PageHead id="rt-h" title={hr ? t("swIntelPeople.retentionTitleHr")
+          : t("swIntelPeople.retentionTitleTeam")}
+        lede={t("swIntelPeople.retentionLede")}
+        back={{ label: t("swIntelPeople.pulseBackHome"), href: "#/home" }} />
+      <Notice strong title={t("swIntelPeople.retentionHowTitle")}>
+        {t("swIntelPeople.retentionHowBody")}</Notice>
+      <p className={s.muted}>{t("swIntelPeople.retentionRules",
+        { version: RETENTION_RULES_VERSION })} {hr
+        ? t("swIntelPeople.retentionSeeAll")
+        : t("swIntelPeople.retentionSeeDirect")}</p>
+      {rows.length === 0 ? <p className={s.muted}>
+        {t("swIntelPeople.retentionNone")}</p> : (
         <ul className={s.list}>
           {rows.map((r) => <Person key={r.input.employeeId} i={i} r={r}
             hr={hr} />)}
@@ -66,6 +67,7 @@ export function RetentionPage() {
 
 function Person(p: { i: Intel; r: Row; hr: boolean }) {
   const { i, r } = p;
+  const { t } = useLocale();
   const note = i.is.retentionNotes[r.input.employeeId];
   return (
     <li className={s.card}>
@@ -73,16 +75,17 @@ function Person(p: { i: Intel; r: Row; hr: boolean }) {
         <h2 className={s.cardTitle}>{r.name}</h2>
         <span className={s.muted}>{r.role}</span>
       </div>
-      <ul className={s.list} aria-label={`Why ${r.name} was raised`}>
+      <ul className={s.list} aria-label={t("swIntelPeople.retentionWhyAria",
+        { name: r.name })}>
         {r.indicators.map((x) => (
           <li key={x.id} className={s.item}>
             <span>{x.sentence}</span>
-            <span className={s.muted}>Worked out from {x.inputs.join(", ")}.
-              {" "}Rule: {x.rule}.</span>
+            <span className={s.muted}>{t("swIntelPeople.retentionWorkedOut",
+              { inputs: x.inputs.join(", "), rule: x.rule })}</span>
           </li>))}
       </ul>
-      {p.hr && r.input.sickDays > 0 && <p className={s.muted}>HR only: of
-        the unplanned leave, {r.input.sickDays} days were sick leave.</p>}
+      {p.hr && r.input.sickDays > 0 && <p className={s.muted}>
+        {t("swIntelPeople.retentionSick", { count: r.input.sickDays })}</p>}
       {note === undefined ? (
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -92,7 +95,7 @@ function Person(p: { i: Intel; r: Row; hr: boolean }) {
                   outcome: "talked" } });
               i.audit("people.retention-talked", "Retention prompt",
                 "A retention prompt was followed by a conversation.");
-            }}>We talked</button>
+            }}>{t("swIntelPeople.retentionTalked")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => {
               i.do({ type: "retention-note", employeeId: r.input.employeeId,
@@ -100,11 +103,13 @@ function Person(p: { i: Intel; r: Row; hr: boolean }) {
                   outcome: "no-action" } });
               i.audit("people.retention-no-action", "Retention prompt",
                 "A retention prompt was reviewed and no action was taken.");
-            }}>No action needed</button>
+            }}>{t("swIntelPeople.retentionNoAction")}</button>
         </div>
       ) : (
-        <Mark state="done">{note.outcome === "talked" ? "A conversation " +
-          "was held" : "Reviewed, no action"} on {dayText(note.on)}</Mark>)}
+        <Mark state="done">{note.outcome === "talked"
+          ? t("swIntelPeople.retentionHeld", { date: dayText(note.on) })
+          : t("swIntelPeople.retentionReviewed",
+            { date: dayText(note.on) })}</Mark>)}
     </li>
   );
 }

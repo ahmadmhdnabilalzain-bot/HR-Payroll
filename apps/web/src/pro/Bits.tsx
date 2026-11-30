@@ -12,9 +12,10 @@ import s from "./pro.module.css";
 /** The seven steps of a case; the reached ones are filled. */
 export function Steps(p: { c: CaseView }) {
   const { data } = useDemo();
+  const { t } = useLocale();
   const at = data.pro.steps.indexOf(p.c.status);
   return (
-    <ol className={s.steps} aria-label="Steps">
+    <ol className={s.steps} aria-label={t("swProMeDocs.proStepsAria")}>
       {data.pro.steps.map((x, i) => (
         <li key={x} data-done={i <= at}
           {...(i === at ? { "aria-current": "step" as const } : {})}>
@@ -27,19 +28,21 @@ export function Steps(p: { c: CaseView }) {
 
 /** What is on file (attached by itself) and what is still to come. */
 export function DocList(p: { docs: RequiredDoc[]; sent?: string[] }) {
+  const { t } = useLocale();
   return (
-    <ul className={s.list} aria-label="Required documents">
+    <ul className={s.list} aria-label={t("swProMeDocs.proDocsAria")}>
       {p.docs.map((x) => (
         <li key={x.id}>
           <span>{x.label}</span>
           <span className={s.chip}>
-            {x.file !== null ? `On file: ${x.file.name} (${x.file.size})`
-              : "Missing"}
+            {x.file !== null ? t("swProMeDocs.proOnFile",
+              { name: x.file.name, size: x.file.size })
+              : t("swProMeDocs.proMissing")}
           </span>
         </li>
       ))}
       {(p.sent ?? []).map((f) => (
-        <li key={f}><span>Sent by HR</span>
+        <li key={f}><span>{t("swProMeDocs.proSentByHr")}</span>
           <span className={s.chip}>{f}</span></li>
       ))}
     </ul>
@@ -48,14 +51,16 @@ export function DocList(p: { docs: RequiredDoc[]; sent?: string[] }) {
 
 /** The automatic follow-up: what will happen, so no one has to remember. */
 export function Reminders(p: { list: Reminder[] }) {
-  const word = { scheduled: "Scheduled", due: "Due now",
-    stopped: "Stopped: papers returned" } as const;
+  const { t } = useLocale();
+  const word = { scheduled: "swProMeDocs.proRemScheduled",
+    due: "swProMeDocs.proRemDue",
+    stopped: "swProMeDocs.proRemStopped" } as const;
   return (
-    <ul className={s.list} aria-label="Automatic reminders">
+    <ul className={s.list} aria-label={t("swProMeDocs.proRemindersAria")}>
       {p.list.map((r) => (
         <li key={r.on}>
           <span>{r.what}</span>
-          <span className={s.meta}>{dayText(r.on, "en")} · {word[r.state]}
+          <span className={s.meta}>{dayText(r.on, "en")} · {t(word[r.state])}
           </span>
         </li>
       ))}
@@ -69,7 +74,7 @@ export function Thread(p: { c: CaseView; as: "hr" | "pro"; who: string;
   readOnly?: boolean }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   const [text, setText] = useState("");
   const send = (): void => {
@@ -77,13 +82,14 @@ export function Thread(p: { c: CaseView; as: "hr" | "pro"; who: string;
     dispatch({ type: "pro-say", msg: { caseId: p.c.case.id, from: p.as,
       who: p.who, text, on: data.expiry.asOf } });
     setText("");
-    toast.show("Comment added.");
+    toast.show(t("swProMeDocs.proCommentAdded"));
   };
   return (
     <div className={s.block}>
       {p.c.messages.length === 0
-        ? <p className={s.meta}>No comments yet.</p> : (
-          <ul className={s.thread} aria-label="Comments">
+        ? <p className={s.meta}>{t("swProMeDocs.proNoComments")}</p> : (
+          <ul className={s.thread}
+            aria-label={t("swProMeDocs.proCommentsAria")}>
             {p.c.messages.map((m) => (
               <li key={m.id} data-from={m.from}>
                 <span className={s.meta}>{m.who} · {dayText(m.on, lang)}
@@ -95,13 +101,14 @@ export function Thread(p: { c: CaseView; as: "hr" | "pro"; who: string;
         )}
       {p.readOnly !== true && (
         <div className={s.field}>
-          <label htmlFor={`say-${p.as}`}>Add a comment</label>
+          <label htmlFor={`say-${p.as}`}>
+            {t("swProMeDocs.proAddCommentLabel")}</label>
           <textarea id={`say-${p.as}`} value={text}
             onChange={(e) => setText(e.target.value)} />
           <span className={s.row}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               disabled={text.trim() === ""} onClick={send}>
-              Add comment
+              {t("swProMeDocs.proAddCommentBtn")}
             </button>
           </span>
         </div>

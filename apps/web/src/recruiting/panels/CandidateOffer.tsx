@@ -8,7 +8,7 @@ import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import type { Rights } from "../access";
 import type { CandView } from "../log";
-import { bandCheck, offerSteps, offerViews, OFFER_WORD, suggestSteps }
+import { bandCheck, offerSteps, offerViews, OFFER_KEY, suggestSteps }
   from "../offers";
 import { reqByKey } from "../reqs";
 import { useRec } from "../useRec";
@@ -23,6 +23,7 @@ import s from "../recruiting.module.css";
  */
 export function CandidateOffer(p: { c: CandView; rights: Rights }) {
   const rec = useRec();
+  const { t } = useLocale();
   const { data, state } = rec;
   const mask = useMaskText();
   const { c } = p;
@@ -33,20 +34,21 @@ export function CandidateOffer(p: { c: CandView; rights: Rights }) {
   return (
     <div className={s.panel}>
       {offers.map((o) => (
-        <p key={o.id}><a href={itemHref("rec-offer", o.id)}>Offer {
-          o.number}</a>: {OFFER_WORD[o.state]}, <Money value={o.gross}
-          size="sm" /> a month</p>
+        <p key={o.id}><a href={itemHref("rec-offer", o.id)}>{t(
+          "swRecruiting.coOfferLink", { number: o.number })}</a>: {t(
+          OFFER_KEY[o.state])}, <Money value={o.gross} size="sm" /> {t(
+          "swRecruiting.coAMonth")}</p>
       ))}
-      {offers.length === 0 && <p className={s.quiet}>No offer yet.</p>}
+      {offers.length === 0 && <p className={s.quiet}>{t(
+        "swRecruiting.coNone")}</p>}
       {p.rights.edit && !live && c.stageNow === "interview" && (
         <Prepare c={c} />
       )}
       {p.rights.edit && !live && c.stageNow !== "interview" && (
-        <p className={s.quiet}>An offer is prepared once the candidate is
-          in the Interview stage.</p>
+        <p className={s.quiet}>{t("swRecruiting.coNeedInterview")}</p>
       )}
-      <p className={s.quiet}>{mask(`The General manager signs offers above ${
-        formatAed(data.recruiting.defaults.gmAboveGross)} a month.`)}</p>
+      <p className={s.quiet}>{mask(t("swRecruiting.coGmSigns", {
+        amount: formatAed(data.recruiting.defaults.gmAboveGross) }))}</p>
     </div>
   );
 }
@@ -54,7 +56,7 @@ export function CandidateOffer(p: { c: CandView; rights: Rights }) {
 function Prepare(p: { c: CandView }) {
   const rec = useRec();
   const { data, state } = rec;
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   const req = reqByKey(data, state, p.c.requisitionId);
   const grade = req?.grade ?? 1;
@@ -82,54 +84,55 @@ function Prepare(p: { c: CandView }) {
       reason: "Offer prepared", couple: { key, set: { value: "offer",
         from: p.c.stageNow, by: rec.me, role: rec.role, on: rec.on },
       before: state.moveSteps[key] ?? null } } }],
-    "Offer prepared. It goes to sign-off next.");
+    t("swRecruiting.coPrepared"));
   };
   return (
     <form className={s.group} onSubmit={(e) => { e.preventDefault();
       if (ok) prepare(); }} aria-labelledby="po-h">
-      <h3 id="po-h" className={s.h3}>Prepare an offer from the template
+      <h3 id="po-h" className={s.h3}>{t("swRecruiting.coPrepareTitle")}
       </h3>
-      <p className={s.quiet}>Prefilled from grade {grade} and what they
-        asked. Nothing is typed that the system knows.</p>
+      <p className={s.quiet}>{t("swRecruiting.coPrefilled", { grade })}</p>
       <div className={s.grid2}>
-        <label className={s.field}>Step in the grade band
+        <label className={s.field}>{t("swRecruiting.coStep")}
           <select value={steps} onChange={(e) => setSteps(Number(
             e.target.value))}>
             {Array.from({ length: data.hiring.maxSteps + 1 }, (_x, n) => (
               <option key={n} value={n}>{data.hiring.stepText(grade, n)}
               </option>))}
           </select></label>
-        <label className={s.field}>Start date
+        <label className={s.field}>{t("swRecruiting.coStart")}
           <input type="date" value={start} min={data.hiring.addDays(
             data.hiring.asOf, 1)} onChange={(e) => setStart(
             e.target.value)} /></label>
-        <label className={s.field}>Probation, months (up to 6)
+        <label className={s.field}>{t("swRecruiting.coProbMonths")}
           <input type="number" min={0} max={6} value={months}
             onChange={(e) => setMonths(Number(e.target.value))} /></label>
-        <label className={s.field}>Notice period, days
+        <label className={s.field}>{t("swRecruiting.coNoticeDays")}
           <input type="number" min={1} value={notice}
             onChange={(e) => setNotice(Number(e.target.value))} /></label>
       </div>
       <dl className={s.facts}>
-        <dt>Basic</dt><dd><Money value={cost.basic} size="sm" /> a month
-        </dd>
-        <dt>Total</dt><dd><Money value={cost.monthly} size="sm" /> a month
-        </dd>
-        <dt>They asked</dt><dd><Money value={p.c.expectation} size="sm" />
-          {" "}basic</dd>
-        <dt>Probation ends</dt><dd>{prob.endIso === null ? "No probation"
-          : formatDate(prob.endIso, lang)}</dd>
-        <dt>Who signs</dt><dd>{data.signing.chainText(chain)}</dd>
+        <dt>{t("swRecruiting.coBasic")}</dt><dd><Money value={cost.basic}
+          size="sm" /> {t("swRecruiting.coAMonth")}</dd>
+        <dt>{t("swRecruiting.coTotal")}</dt><dd><Money value={cost.monthly}
+          size="sm" /> {t("swRecruiting.coAMonth")}</dd>
+        <dt>{t("swRecruiting.coAsked")}</dt><dd><Money
+          value={p.c.expectation} size="sm" />
+          {" "}{t("swRecruiting.coBasicWord")}</dd>
+        <dt>{t("swRecruiting.coProbEnds")}</dt><dd>{prob.endIso === null
+          ? t("swRecruiting.coNoProb") : formatDate(prob.endIso, lang)}</dd>
+        <dt>{t("swRecruiting.coWhoSigns")}</dt><dd>{data.signing.chainText(
+          chain)}</dd>
       </dl>
       <p className={band.ok ? s.quiet : s.warn}>{mask(band.text)}</p>
       {nErr !== null && <p className={s.warn}>{nErr}</p>}
-      {months > 6 && <p className={s.warn}>Probation may not exceed six
-        months.</p>}
-      {tooSoon && <p className={s.warn}>The start date must be after
-        today.</p>}
+      {months > 6 && <p className={s.warn}>{t(
+        "swRecruiting.coProbMax")}</p>}
+      {tooSoon && <p className={s.warn}>{t(
+        "swRecruiting.coStartAfter")}</p>}
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!ok}>Prepare the offer</button>
+          disabled={!ok}>{t("swRecruiting.coPrepare")}</button>
       </div>
     </form>
   );

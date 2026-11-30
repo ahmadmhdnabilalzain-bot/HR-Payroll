@@ -5,7 +5,9 @@ import type {
   ChatMessage,
   ChatRef,
 } from "../demo/data/messages-types";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
+import type { T } from "../i18n/t";
 import { canSeePay } from "../demo/time-off";
 import { Icon } from "../ui/Icon";
 import { myTickets } from "./items";
@@ -20,11 +22,13 @@ export interface Draft {
 }
 
 /** Sample files to attach: names and sizes only, nothing uploads. */
-const SAMPLES: readonly ChatFile[] = [
-  { name: "Shift swap form.pdf", type: "PDF", sizeText: "PDF, 96 KB" },
-  { name: "Photo of the document.jpg", type: "Image",
+const samplesOf = (t: T): readonly ChatFile[] => [
+  { name: t("swRecon.msgSampleShift"), type: "PDF",
+    sizeText: "PDF, 96 KB" },
+  { name: t("swRecon.msgSamplePhoto"), type: "Image",
     sizeText: "Image, 1.2 MB" },
-  { name: "Timesheet week 43.xlsx", type: "Sheet", sizeText: "Sheet, 24 KB" },
+  { name: t("swRecon.msgSampleTimesheet"), type: "Sheet",
+    sizeText: "Sheet, 24 KB" },
 ];
 
 /**
@@ -36,7 +40,9 @@ const SAMPLES: readonly ChatFile[] = [
 export function Composer(p: { announce: boolean; to: string;
   replyTo: ChatMessage | null; mask(t: string): string;
   onCancelReply(): void; onSend(d: Draft): void }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
+  const SAMPLES = samplesOf(t);
   const [text, setText] = useState("");
   const [files, setFiles] = useState<ChatFile[]>([]);
   const [refs, setRefs] = useState<ChatRef[]>([]);
@@ -49,16 +55,17 @@ export function Composer(p: { announce: boolean; to: string;
   const links: ChatRef[] = [
     ...(canSeePay(data, state, me) && data.people.payslip(me) !== null
       ? [{ kind: "payslip-line" as const, id: me,
-        label: "My October payslip" }] : []),
-    { kind: "leave", id: "time-off", label: "Time off" },
-    ...myTickets(data, state).slice(0, 4).map((t): ChatRef => ({
-      kind: "request", id: t.id, label: t.subject })),
+        label: t("swRecon.msgLinkPayslip") }] : []),
+    { kind: "leave", id: "time-off", label: t("swRecon.msgLinkTimeOff") },
+    ...myTickets(data, state).slice(0, 4).map((k): ChatRef => ({
+      kind: "request", id: k.id, label: k.subject })),
   ];
   const ready = text.trim() !== "" || files.length > 0 || refs.length > 0;
   const send = (): void => {
     if (!ready) return;
     const dept = depts.find((d) => d.id === aud);
     const audience: ChatAudience | null = !p.announce ? null
+      // i18n-ok: stored label, shown through msgEveryone
       : dept === undefined ? { kind: "all", id: null, label: "Everyone" }
         : { kind: "department", id: dept.id, label: dept.name.en };
     p.onSend({ text: text.trim(), files, refs, audience });
@@ -81,19 +88,20 @@ export function Composer(p: { announce: boolean; to: string;
         <div className={m.replying}>
           <Icon name="reply" size={14} />
           <span className={m.quoteText}>
-            {`Replying to ${data.employee(p.replyTo.fromId).name.en}: ` +
-              p.mask(p.replyTo.text)}</span>
+            {t("swRecon.msgReplyingTo", { name: data.employee(
+              p.replyTo.fromId).name.en, text: p.mask(p.replyTo.text) })}
+          </span>
           <button type="button" className={m.iconBtn}
-            aria-label="Cancel the reply" onClick={p.onCancelReply}>
+            aria-label={t("swRecon.msgCancelReply")} onClick={p.onCancelReply}>
             <Icon name="x" size={16} />
           </button>
         </div>
       )}
       {p.announce && (
         <label className={m.audience}>
-          <span>To</span>
+          <span>{t("swRecon.msgToLabel")}</span>
           <select value={aud} onChange={(e) => setAud(e.target.value)}>
-            <option value="all">Everyone</option>
+            <option value="all">{t("swRecon.msgEveryone")}</option>
             {depts.map((d) => (
               <option key={d.id} value={d.id}>{d.name.en}</option>
             ))}
@@ -101,7 +109,7 @@ export function Composer(p: { announce: boolean; to: string;
         </label>
       )}
       {(files.length > 0 || refs.length > 0) && (
-        <ul className={m.pending} aria-label="To send with the message">
+        <ul className={m.pending} aria-label={t("swRecon.msgPending")}>
           {[...files.map((f) => ({ key: f.name, label: f.name,
             drop: () => setFiles(files.filter((x) => x !== f)) })),
           ...refs.map((r) => ({ key: r.id, label: r.label,
@@ -110,7 +118,8 @@ export function Composer(p: { announce: boolean; to: string;
               <li key={x.key} className={m.chip}>
                 {p.mask(x.label)}
                 <button type="button" className={m.chipX}
-                  aria-label={`Remove ${p.mask(x.label)}`} onClick={x.drop}>
+                  aria-label={t("swRecon.msgRemove",
+                    { name: p.mask(x.label) })} onClick={x.drop}>
                   <Icon name="x" size={12} />
                 </button>
               </li>
@@ -119,7 +128,8 @@ export function Composer(p: { announce: boolean; to: string;
       )}
       {menu !== null && (
         <ul className={m.menu} id={`${id}-menu`}
-          aria-label={menu === "attach" ? "Sample files" : "Your items"}>
+          aria-label={menu === "attach" ? t("swRecon.msgSampleFiles")
+            : t("swRecon.msgYourItems")}>
           {(menu === "attach" ? SAMPLES.map((f) => ({ key: f.name,
             label: f.name, pick: () => setFiles([...files.filter((x) =>
               x !== f), f]) })) : links.map((r) => ({ key: r.id,
@@ -136,24 +146,25 @@ export function Composer(p: { announce: boolean; to: string;
       )}
       <div className={m.composeRow}>
         <button type="button" className={m.iconBtn}
-          aria-label="Attach a sample file" aria-expanded={menu === "attach"}
+          aria-label={t("swRecon.msgAttach")} aria-expanded={menu === "attach"}
           aria-controls={`${id}-menu`}
           onClick={() => setMenu(menu === "attach" ? null : "attach")}>
           <Icon name="clip" size={20} />
         </button>
         <button type="button" className={m.iconBtn}
-          aria-label="Link a request, payslip or time off"
+          aria-label={t("swRecon.msgLink")}
           aria-expanded={menu === "link"} aria-controls={`${id}-menu`}
           onClick={() => setMenu(menu === "link" ? null : "link")}>
           <Icon name="arrowEnd" size={20} />
         </button>
         <label className={m.field}>
           <span className="visually-hidden">
-            {p.announce ? "Write an announcement" : `Message ${p.to}`}
+            {p.announce ? t("swRecon.msgWriteAnnouncement")
+              : t("swRecon.msgMessageTo", { to: p.to })}
           </span>
           <textarea ref={box} rows={1} value={text}
-            placeholder={p.announce ? "Write an announcement"
-              : `Message ${p.to}`}
+            placeholder={p.announce ? t("swRecon.msgWriteAnnouncement")
+              : t("swRecon.msgMessageTo", { to: p.to })}
             enterKeyHint="send"
             onChange={(e) => {
               setText(e.target.value);
@@ -168,7 +179,8 @@ export function Composer(p: { announce: boolean; to: string;
             }} />
         </label>
         <button type="submit" className={m.send} data-ready={ready}
-          aria-label={p.announce ? "Post" : "Send"} disabled={!ready}>
+          aria-label={p.announce ? t("swRecon.msgPost")
+            : t("swRecon.msgSend")} disabled={!ready}>
           <Icon name="send" size={20} />
         </button>
       </div>

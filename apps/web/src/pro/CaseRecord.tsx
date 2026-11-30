@@ -4,6 +4,8 @@ import { isHr } from "../people/expiry/model";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { T } from "../i18n/t";
 import { dayText } from "../people/words";
 import { NotFound } from "../people/papers/Outside";
 import { DownloadPdf } from "../pdf";
@@ -28,22 +30,22 @@ import {
 import s from "./pro.module.css";
 
 /** What happens next, in one sentence. */
-function nextOf(c: CaseView, hr: boolean): string {
-  if (!hr) return "HR is handling this case.";
+function nextOf(c: CaseView, hr: boolean, t: T): string {
+  if (!hr) return t("swProMeDocs.proNextHr");
   if (c.quotes.some((q) => q.decision === null)) {
-    return "Review the quotation and sign it off or decline it.";
+    return t("swProMeDocs.proNextQuote");
   }
   if (c.requests.some((r) => r.answer === null)) {
-    return "The PRO has asked for something. Answer the request.";
+    return t("swProMeDocs.proNextAsked");
   }
   switch (c.status) {
-    case "shared": return "Waiting for the PRO to open the link.";
-    case "seen": return "Waiting for the PRO's quotation.";
-    case "quoted": return "Waiting for the PRO's next move.";
-    case "signed-off": return "Ready to pay. The PRO starts the work.";
-    case "in-progress": return "The PRO is working on the papers.";
-    case "returned": return "Check the papers, then close the case.";
-    case "closed": return "Nothing more to do.";
+    case "shared": return t("swProMeDocs.proNextShared");
+    case "seen": return t("swProMeDocs.proNextSeen");
+    case "quoted": return t("swProMeDocs.proNextQuoted");
+    case "signed-off": return t("swProMeDocs.proNextSignedOff");
+    case "in-progress": return t("swProMeDocs.proNextInProgress");
+    case "returned": return t("swProMeDocs.proNextReturned");
+    case "closed": return t("swProMeDocs.proNextClosed");
   }
 }
 
@@ -54,6 +56,7 @@ const TONE: Record<string, StatusTone> = { closed: "done",
 function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const mask = useMaskText();
   const draft = draftReply(data, p.c, p.r);
   const [text, setText] = useState(draft.text);
@@ -63,12 +66,15 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
       by: personFor(data, state.role), role: state.role,
       on: data.expiry.asOf, note: text.trim() === "" ? me : text.trim(),
       fileName: outcome === "sent" ? draft.fileName : null } });
-    toast.show(outcome === "sent" ? "Reply sent to the PRO."
-      : "Request declined.", () => dispatch({ type: "pro-unanswer",
+    toast.show(outcome === "sent" ? t("swProMeDocs.proReplySent")
+      : t("swProMeDocs.proRequestDeclined"),
+        () => dispatch({ type: "pro-unanswer",
       requestId: p.r.id }));
   };
-  const word = p.r.kind === "authorisation-letter" ? "Send letter"
-    : p.r.kind === "missing-document" ? "Send document" : "Send reply";
+  const word = p.r.kind === "authorisation-letter"
+    ? t("swProMeDocs.proSendLetter")
+    : p.r.kind === "missing-document" ? t("swProMeDocs.proSendDocument")
+      : t("swProMeDocs.proSendReply");
   return (
     <li>
       <div className={s.block}>
@@ -78,14 +84,15 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
         </span>
         {p.r.answer !== null ? (
           <span className={s.meta}>{p.r.answer.outcome === "sent"
-            ? "Answered" : "Declined"}: {mask(p.r.answer.note)}
+            ? t("swProMeDocs.proAnswered")
+              : t("swProMeDocs.proDeclined")}: {mask(p.r.answer.note)}
             {p.r.answer.fileName !== null
               ? ` (${p.r.answer.fileName})` : ""}</span>
         ) : p.hr ? (
           <>
             <div className={s.field}>
-              <label htmlFor={`reply-${p.r.id}`}>Reply (drafted for you)
-              </label>
+              <label htmlFor={`reply-${p.r.id}`}>
+                {t("swProMeDocs.proReplyLabel")}</label>
               <textarea id={`reply-${p.r.id}`} value={text}
                 onChange={(e) => setText(e.target.value)} />
             </div>
@@ -95,7 +102,8 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
               <button type="button" className={`${b.btn} ${b.primary}`}
                 onClick={() => answer("sent")}>{word}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => answer("declined")}>Decline</button>
+                onClick={() => answer("declined")}>
+                {t("swProMeDocs.proDecline")}</button>
             </span>
           </>
         ) : null}
@@ -109,49 +117,56 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const mask = useMaskText();
+  const { t } = useLocale();
   const [reason, setReason] = useState("");
   const q = p.q;
   const decide = (outcome: "signed-off" | "declined"): void => {
     dispatch({ type: "pro-decide", decision: { quoteId: q.id, outcome,
       by: personFor(data, state.role), role: state.role,
       on: data.expiry.asOf, reason: reason.trim() } });
-    toast.show(outcome === "signed-off" ? "Quotation signed off."
-      : "Quotation declined.", () => dispatch({ type: "pro-undecide",
+    toast.show(outcome === "signed-off"
+      ? t("swProMeDocs.proQuoteSignedToast")
+      : t("swProMeDocs.proQuoteDeclinedToast"),
+        () => dispatch({ type: "pro-undecide",
       quoteId: q.id }));
   };
-  const kindWord = q.kind === "quotation" ? "Quotation" : "Invoice";
+  const kindWord = q.kind === "quotation"
+    ? t("swProMeDocs.proKindQuotation") : t("swProMeDocs.proKindInvoice");
   return (
     <li>
       <div className={s.block}>
         <strong>{kindWord}, <Money value={q.total} /></strong>
         <Facts items={data.pro.feeKinds.map((k): [string, React.ReactNode] =>
           [data.pro.feeWord[k], <Money key={k} value={q.fees[k]} />])
-          .concat([["What it covers", mask(q.description)],
-            ["Valid until", dayText(q.validUntil, "en")],
-            ["File", `${q.fileName} (${q.fileSize})`]])} />
+          .concat([[t("swProMeDocs.proWhatCovers"), mask(q.description)],
+            [t("swProMeDocs.proValidUntil"), dayText(q.validUntil, "en")],
+            [t("swProMeDocs.proFile"), `${q.fileName} (${q.fileSize})`]])} />
         {q.flags.map((f) => <p key={f} className={s.flag}>{f}</p>)}
         {q.decision === null && p.hr && (
           <>
             <div className={s.field}>
-              <label htmlFor={`why-${q.id}`}>Reason, if you decline (the
-                PRO sees it)</label>
+              <label htmlFor={`why-${q.id}`}>
+                {t("swProMeDocs.proDeclineReason")}</label>
               <input id={`why-${q.id}`} value={reason}
                 onChange={(e) => setReason(e.target.value)} />
             </div>
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => decide("signed-off")}>Sign off quotation
-              </button>
+                onClick={() => decide("signed-off")}>
+                {t("swProMeDocs.proSignOffQuote")}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => decide("declined")}>Decline</button>
+                onClick={() => decide("declined")}>
+                {t("swProMeDocs.proDecline")}</button>
             </span>
           </>
         )}
         {q.decision !== null && (
           <span className={s.meta}>
-            {q.decision.outcome === "signed-off" ? "Signed off" : "Declined"}
-            {" "}by {data.employee(q.decision.by).name.en} on{" "}
-            {dayText(q.decision.on, "en")}
+            {t(q.decision.outcome === "signed-off"
+              ? "swProMeDocs.proDecisionSigned"
+              : "swProMeDocs.proDecisionDeclined",
+            { name: data.employee(q.decision.by).name.en,
+              date: dayText(q.decision.on, "en") })}
           </span>
         )}
       </div>
@@ -163,10 +178,12 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
 export function CaseRecord(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const c = caseById(data, state, p.id);
   const hr = isHr(seatOf(state));
   if (c === undefined || c.row === undefined) {
-    return <NotFound what="case" back="PRO cases" href={caseHref()} />;
+    return <NotFound what="case" back={t("swProMeDocs.proListTitle")}
+      href={caseHref()} />;
   }
   const pkg = buildPackage(data, c.row, { ref: c.case.ref,
     note: c.case.note, deadline: c.case.deadline });
@@ -179,7 +196,8 @@ export function CaseRecord(p: { id: string }) {
     dispatch({ type: "pro-move", move: { caseId: c.case.id, step: "closed",
       by: "hr", who: data.employee(personFor(data, state.role)).name.en,
       on: data.expiry.asOf } });
-    toast.show("Case closed.", () => dispatch({ type: "pro-unmove",
+    toast.show(t("swProMeDocs.proCaseClosed"),
+      () => dispatch({ type: "pro-unmove",
       id: `pv-${state.nextPro}` }));
   };
   const waiting = c.quotes.filter((q) => q.decision === null).length +
@@ -187,71 +205,85 @@ export function CaseRecord(p: { id: string }) {
   return (
     <>
     <DropBar target="pro-quote" subject={c.case.id}
-      label="Attach the PRO quotation or invoice" />
+      label={t("swProMeDocs.proAttachAria")} />
     <RecordTabs title={`${pkg.requestType}`} lede={`${pkg.holder}, ` +
       `${c.case.ref}`}
-    back={{ label: "PRO cases", href: caseHref() }}
+    back={{ label: t("swProMeDocs.proListTitle"), href: caseHref() }}
     status={{ word: data.pro.stepWord[c.status],
       tone: waiting > 0 ? "warn" : TONE[c.status] ?? "neutral" }}
-    stats={[{ label: "PRO", value: c.case.pro.name },
-      { label: "Needed by", value: dayText(c.case.deadline, "en") },
-      { label: "The paper", value: pkg.paper.when }]}
-    next={nextOf(c, hr)}
+    stats={[{ label: t("swProMeDocs.proStatPro"), value: c.case.pro.name },
+      { label: t("swProMeDocs.proNeededBy"),
+        value: dayText(c.case.deadline, "en") },
+      { label: t("swProMeDocs.proThePaper"), value: pkg.paper.when }]}
+    next={nextOf(c, hr, t)}
     actions={<>
       {hr && <a className={`${b.btn} ${b.secondary}`}
-        href={portalHash(c.case.token)}>Open as the PRO (demo)</a>}
+        href={portalHash(c.case.token)}>
+        {t("swProMeDocs.proOpenAsPro")}</a>}
       {hr && c.status === "returned" && (
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={close}>Close case</button>
+          onClick={close}>
+          {t("swProMeDocs.proCloseCase")}</button>
       )}
     </>}
     history={c.history}
     tabs={[
-      { id: "case", label: "Case", render: () => (
+      { id: "case", label: t("swProMeDocs.proTabCase"), render: () => (
         <div className={s.stack}>
           <Steps c={c} />
           {c.readyToPay !== null && (
-            <p className={s.line}><strong>Ready to pay.</strong> The
-              quotation is signed off. Finance books the payment; nothing
-              is paid from this page.</p>
+            <p className={s.line}>
+              <strong>{t("swProMeDocs.proReadyStrong")}</strong>{" "}
+              {t("swProMeDocs.proReadyRest")}</p>
           )}
-          <Facts items={[["Request", pkg.requestType],
-            ["Paper", `${pkg.paper.kind}, ${pkg.paper.number}`],
-            ["Ends", dayText(pkg.paper.expiresOn, "en")],
-            ["Urgency", pkg.urgencyWord],
-            ["Shared by", data.employee(c.case.sharedBy).name.en],
-            ["Note from HR", c.case.note === "" ? "None" : c.case.note]]} />
+          <Facts items={[[t("swProMeDocs.proFactRequest"), pkg.requestType],
+            [t("swProMeDocs.proFactPaper"),
+              `${pkg.paper.kind}, ${pkg.paper.number}`],
+            [t("swProMeDocs.proFactEnds"),
+              dayText(pkg.paper.expiresOn, "en")],
+            [t("swProMeDocs.proFactUrgency"), pkg.urgencyWord],
+            [t("swProMeDocs.proFactSharedBy"),
+              data.employee(c.case.sharedBy).name.en],
+            [t("swProMeDocs.proFactNote"), c.case.note === ""
+              ? t("swProMeDocs.proFactNone") : c.case.note]]} />
           <div className={s.block}>
-            <h3>Reminders, automatic</h3>
+            <h3>{t("swProMeDocs.proRemindersTitle")}</h3>
             <Reminders list={c.reminders} />
           </div>
           <p className={s.note}>{data.pro.note}</p>
         </div>) },
-      { id: "docs", label: "Documents", render: () => (
+      { id: "docs", label: t("swProMeDocs.proTabDocs"), render: () => (
         <div className={s.stack}>
           <DocList docs={pkg.docs} sent={sentFiles} />
           <span className={s.row}>
             <DownloadPdf doc={() => caseDoc(pkg, c.case.pro.name)}
-              menu={false} label="Download the case summary (PDF)" />
+              menu={false} label={t("swProMeDocs.proDownloadSummary")} />
           </span>
         </div>) },
-      { id: "thread", label: `Comments ${c.messages.length}`,
+      { id: "thread", label: t("swProMeDocs.proTabComments",
+        { n: c.messages.length }),
         render: () => <Thread c={c} as="hr" readOnly={!hr || c.closed}
           who={data.employee(personFor(data, state.role)).name.en} /> },
-      { id: "requests", label: `Requests ${c.requests.length}`,
+      { id: "requests", label: t("swProMeDocs.proTabRequests",
+        { n: c.requests.length }),
         render: () => c.requests.length === 0
-          ? <p className={s.meta}>The PRO has made no request.</p>
+          ? <p className={s.meta}>{t("swProMeDocs.proNoRequest")}</p>
           : <ul className={s.list}>{c.requests.map((r) =>
             <RequestRow key={r.id} c={c} r={r} hr={hr} />)}</ul> },
-      { id: "quote", label: `Quotation ${c.quotes.length}`,
+      { id: "quote", label: t("swProMeDocs.proTabQuotation",
+        { n: c.quotes.length }),
         render: () => c.quotes.length === 0
-          ? <p className={s.meta}>No quotation or invoice yet.</p>
+          ? <p className={s.meta}>{t("swProMeDocs.proNoQuote")}</p>
           : <ul className={s.list}>{c.quotes.map((q) =>
             <QuoteRow key={q.id} q={q} hr={hr} />)}</ul> },
-      { id: "email", label: "Email sent", render: () => (
-        <section className={s.email} aria-label="Email as sent">
-          <span className={s.meta}>To: {email.to}</span>
-          <span className={s.meta}>Subject: {email.subject}</span>
+      { id: "email", label: t("swProMeDocs.proTabEmail"), render: () => (
+        <section className={s.email}
+          aria-label={t("swProMeDocs.proEmailAria")}>
+          <span className={s.meta}>
+            {t("swProMeDocs.proEmailTo", { to: email.to })}</span>
+          <span className={s.meta}>
+            {t("swProMeDocs.proEmailSubject", { subject: email.subject })}
+          </span>
           <pre>{email.body}</pre>
           <p className={s.note}>{data.pro.note}</p>
         </section>) },

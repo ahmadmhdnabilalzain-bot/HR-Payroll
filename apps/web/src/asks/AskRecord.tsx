@@ -2,6 +2,7 @@ import { adHocSubject } from "../docs/href";
 import { useGoesIntoText } from "../hrflags/GoesInto";
 import { OpenDocument } from "../docs/OpenDocument";
 import { useState } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import type { AskVerdict } from "../demo/asks-state";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -38,6 +39,7 @@ export function AskRecord(p: { id: string; back?: { label: string;
   href: string } }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t: tr } = useLocale();
   const goes = useGoesIntoText();
   const [sheet, setSheet] = useState<"returned" | "declined" | null>(null);
   const [comment, setComment] = useState("");
@@ -47,8 +49,9 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const claim = a?.claim;
   const back = p.back ?? (claim !== undefined && a?.employeeId ===
     personFor(data, state.role)
-    ? { label: "My expenses", href: hrefOf("me", "expenses") }
-    : { label: "Request something", href: hrefOf("me", "ask") });
+    ? { label: tr("swMisc.asksMyExpenses"), href: hrefOf("me", "expenses") }
+    : { label: tr("swMisc.asksRequestSomething"),
+      href: hrefOf("me", "ask") });
   if (a === null || !mayView(data, state, a)) {
     return <NotFound what="request" back={back.label} href={back.href} />;
   }
@@ -99,16 +102,19 @@ export function AskRecord(p: { id: string; back?: { label: string;
   const turn = myTurn ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
-        onClick={signOff}>Sign off</button>
+        onClick={signOff}>{tr("swMisc.asksSignOff")}</button>
       <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => setSheet("returned")}>Return with comment</button>
+        onClick={() => setSheet("returned")}>
+        {tr("swMisc.asksReturnWithComment")}</button>
       <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => setSheet("declined")}>Decline</button>
+        onClick={() => setSheet("declined")}>
+        {tr("swMisc.asksDecline")}</button>
     </>
   ) : pr.state === "ready" && letter && (isMine || state.role === "hr" ||
     state.role === "gm") ? (
     <>
-      <DownloadPdf menu={false} label="Download" doc={letterDoc}
+      <DownloadPdf menu={false} label={tr("swMisc.asksDownload")}
+        doc={letterDoc}
         onRun={printed} />
       <PrintPdf doc={letterDoc} onRun={printed}
         className={`${b.btn} ${b.secondary}`} />
@@ -116,16 +122,19 @@ export function AskRecord(p: { id: string; back?: { label: string;
   ) : pr.state === "returned" && isMine ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
       onClick={() => { mark("resent", 0, null);
-        undo(`Sent again to ${a.chain[0]!.name}.`); }}>Send again</button>
+        undo(tr("swMisc.asksSentAgainTo",
+          { name: a.chain[0]!.name })); }}>
+      {tr("swMisc.asksSendAgain")}</button>
   ) : pr.state === "waiting" && isMine ? (
     <button type="button" className={`${b.btn} ${b.quiet}`}
-      onClick={() => { mark("withdrawn", 0, null); undo("Withdrawn."); }}>
-      Withdraw</button>
+      onClick={() => { mark("withdrawn", 0, null);
+        undo(tr("swMisc.asksWithdrawn")); }}>
+      {tr("swMisc.asksWithdraw")}</button>
   ) : undefined;
   const actions = (
     <>
       {turn}
-      <DownloadPdf menu={false} label="Download record PDF"
+      <DownloadPdf menu={false} label={tr("swMisc.asksDownloadRecordPdf")}
         doc={() => askRecordPdf(data, state.role, a)} />
     </>
   );
@@ -156,38 +165,46 @@ export function AskRecord(p: { id: string; back?: { label: string;
           (data.people.person(a.employeeId)?.role.en ?? "")}
         status={{ word: a.stepText === "" ? a.statusText : a.stepText,
           tone: STATE_TONE[pr.state] }}
-        stats={[{ label: "Sent", value: longDate(a.sentOn) },
-          { label: "Waiting for", value: pr.current?.name ?? "Nobody" },
-          { label: "Expected", value: `about ${a.workingDays} working ` +
-            (a.workingDays === 1 ? "day" : "days") }]}
+        stats={[{ label: tr("swMisc.asksStatSent"), value: longDate(a.sentOn) },
+          { label: tr("swMisc.asksStatWaitingFor"),
+            value: pr.current?.name ?? tr("swMisc.asksNobody") },
+          { label: tr("swMisc.asksStatExpected"),
+            value: tr("swMisc.asksAboutDays", { count: a.workingDays }) }]}
         next={next} actions={actions} onTab={setTab}
         tab={tab === "" ? (claim !== undefined ? "claim" : !letter ? "steps"
           : "letter") : tab}
         tabs={[
-          ...(claim === undefined ? [] : [{ id: "claim", label: "Claim",
+          ...(claim === undefined ? [] : [{ id: "claim", label:
+            tr("swMisc.asksTabClaim"),
             render: () => (
               <>
               <dl className={s.facts}>
-                <div className={s.factRow}><dt>What it is for</dt>
+                <div className={s.factRow}><dt>{tr("swMisc.asksClaimFor")}</dt>
                   <dd>{claim.kind}</dd></div>
-                <div className={s.factRow}><dt>Date</dt>
+                <div className={s.factRow}>
+                  <dt>{tr("swMisc.asksClaimDate")}</dt>
                   <dd>{longDate(claim.date)}</dd></div>
-                <div className={s.factRow}><dt>Amount</dt><dd>
-                  {state.role === "it" ? "Not shown to you"
+                <div className={s.factRow}>
+                  <dt>{tr("swMisc.asksClaimAmount")}</dt><dd>
+                  {state.role === "it" ? tr("swMisc.asksNotShownToYou")
                     : <Money value={claim.amount} size="sm" />}</dd></div>
                 {claim.note !== "" && (
-                  <div className={s.factRow}><dt>Note</dt>
+                  <div className={s.factRow}>
+                    <dt>{tr("swMisc.asksClaimNote")}</dt>
                     <dd>{claim.note}</dd></div>)}
-                <div className={s.factRow}><dt>Receipt</dt>
-                  <dd>Kept by {data.people.person(a.employeeId)?.name.en}.
+                <div className={s.factRow}>
+                  <dt>{tr("swMisc.asksClaimReceipt")}</dt>
+                  <dd>{tr("swMisc.asksKeptBy",
+                    { name: data.people.person(a.employeeId)?.name.en ?? "" })}
                     {" "}<OpenDocument kind="receipt" subject={adHocSubject(
-                      a.employeeId, claim.kind)}>Open the receipt
+                      a.employeeId, claim.kind)}>{tr("swMisc.asksOpenReceipt")}
                     </OpenDocument></dd></div>
               </dl>
               <ClaimAccount claimId={a.id} label={claim.kind}
                 vat={claim.vat ?? null} signedOff={pr.state === "ready"} />
               </>) }]),
-          ...(letter ? [{ id: "letter", label: "Letter", render: () => (
+          ...(letter ? [{ id: "letter", label: tr("swMisc.asksLetter"), render:
+            () => (
             <LetterView fresh={fresh} doc={{ name: a.name, body: a.body,
               letterhead: a.letterhead, showsPay: a.showsPay,
               employeeId: a.employeeId, choices: a.choices,
@@ -195,11 +212,12 @@ export function AskRecord(p: { id: string; back?: { label: string;
                 ? a.reference : `${a.reference} · Code ${code}`,
               on: pr.readyOn ?? a.sentOn, chain: a.chain,
               signed: pr.signed, draft: false }} />) }] : []),
-          { id: "steps", label: "Who signs", render: () => steps },
-          { id: "history", label: "History", render: () => (
+          { id: "steps", label: tr("swMisc.asksWhoSigns"), render: () => steps
+            },
+          { id: "history", label: tr("swMisc.asksHistory"), render: () => (
             <ul className={s.mine}>
-              <li className={s.mineRow}><span>Sent by{" "}
-                {data.people.person(a.by)?.name.en ?? a.by}</span>
+              <li className={s.mineRow}><span>{tr("swMisc.asksSentBy", { name:
+                data.people.person(a.by)?.name.en ?? a.by })}</span>
               <span className={s.muted}>{longDate(a.sentOn)}</span></li>
               {pr.marks.map((m) => (
                 <li key={m.seq} className={s.mineRow}>
@@ -211,22 +229,25 @@ export function AskRecord(p: { id: string; back?: { label: string;
             </ul>) },
         ]} />
       <Sheet open={sheet !== null} onClose={() => setSheet(null)}
-        title={sheet === "returned" ? "Return with a comment" : "Decline"}>
+        title={sheet === "returned" ? tr("swMisc.asksReturnWithAComment")
+          : tr("swMisc.asksDecline")}>
         <div className={s.form}>
           <p className={s.muted}>{sheet === "returned"
-            ? `${data.people.person(a.employeeId)?.name.en ?? ""} sees ` +
-              "your comment and can send it again."
-            : "The request closes. Say why."}</p>
-          <label className={t.field}>Comment
+            ? tr("swMisc.asksReturnNote", { name:
+              data.people.person(a.employeeId)?.name.en ?? "" })
+            : tr("swMisc.asksDeclineNote")}</p>
+          <label className={t.field}>{tr("swMisc.asksComment")}
             <textarea value={comment} rows={3}
               onChange={(e) => setComment(e.target.value)} />
           </label>
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={comment.trim() === ""} onClick={stop}>
-              {sheet === "returned" ? "Return" : "Decline"}</button>
+              {sheet === "returned" ? tr("swMisc.asksReturn")
+                : tr("swMisc.asksDecline")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setSheet(null)}>Cancel</button>
+              onClick={() => setSheet(null)}>
+              {tr("swMisc.asksCancel")}</button>
           </div>
         </div>
       </Sheet>

@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { use, useState } from "react";
 import { loadTimeSource } from "../../demo/data/time-load";
 import { hrefOf } from "../../demo/route";
@@ -31,6 +32,7 @@ export function Week(p: { rest: string[] }) {
  * IT manager too, who cannot open desk item pages). Anyone else reads
  * "not available". */
 function Sent(p: { keyed: string }) {
+  const { t } = useLocale();
   const c = useDesk();
   const { state } = useDemo();
   const time = use(loadTimeSource()).data;
@@ -42,22 +44,24 @@ function Sent(p: { keyed: string }) {
   }
   const w = weekOf(c, time.days, k.employeeId, k.monday);
   return (
-    <Page id="week-sent" title={`${c.name(k.employeeId)}: week of ` +
-      formatDate(k.monday, "en")}
-    lede={`A week sent on ${formatDate(sent.on, "en")}, read now from the
-      records.`}
-    back={{ label: "My week", href: hrefOf("desk", "week") }}>
-      <Strip items={[["Clocked", hm(w.minutes)], ["Tasks due",
-        w.tasks.length], ["Done", w.done], ["Open", w.open]]} />
+    <Page id="week-sent" title={t("swDesk.weekSentTitle", {
+      name: c.name(k.employeeId),
+      date: formatDate(k.monday, "en") })}
+    lede={t("swDesk.weekSentLede", { date: formatDate(sent.on, "en") })}
+    back={{ label: t("swDesk.weekMine"), href: hrefOf("desk", "week") }}>
+      <Strip items={[[t("swDesk.weekStatClocked"), hm(w.minutes)],
+        [t("swDesk.weekStatDue"), w.tasks.length],
+        [t("swDesk.weekStatDone"), w.done],
+        [t("swDesk.weekStatOpen"), w.open]]} />
       <p role="status" className={s.meta}>{summaryWords(w)}</p>
       <DaysTable w={w} />
-      <Basis>The person chose to send this week to you. It is not used to
-        rank or score anyone.</Basis>
+      <Basis>{t("swDesk.weekSentBasis")}</Basis>
     </Page>
   );
 }
 
 function Mine() {
+  const { t } = useLocale();
   const c = useDesk();
   const { state } = useDemo();
   const act = useDo();
@@ -73,50 +77,57 @@ function Mine() {
   const incoming = sentTo(c, state);
   const day = (iso: string): string => formatDayMonth(iso, "en");
   return (
-    <Page id="week" title="My week"
-      lede="The time you clocked and the tasks due, day by day. Send it to
-        the person who decides your requests instead of writing it out."
+    <Page id="week" title={t("swDesk.weekMine")}
+      lede={t("swDesk.weekLede")}
       actions={<DownloadDoc filename={`my-week-${monday}`}
         doc={() => weekDoc(w, c.name(me), c.asOf)} />}>
       <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={back >= 8} onClick={() => setBack(back + 1)}>
-          Earlier week</button>
+          {t("swDesk.weekEarlier")}</button>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           disabled={back <= -1} onClick={() => setBack(back - 1)}>
-          Later week</button>
-        <Pill strong>{day(monday)} to {day(w.days[6]!.date)}</Pill>
+          {t("swDesk.weekLater")}</button>
+        <Pill strong>{t("swDesk.weekRange", { from: day(monday),
+          to: day(w.days[6]!.date) })}</Pill>
       </div>
-      <Strip items={[["Clocked", hm(w.minutes)], ["Tasks due",
-        w.tasks.length], ["Done", w.done], ["Open", w.open]]} />
+      <Strip items={[[t("swDesk.weekStatClocked"), hm(w.minutes)],
+        [t("swDesk.weekStatDue"), w.tasks.length],
+        [t("swDesk.weekStatDone"), w.done],
+        [t("swDesk.weekStatOpen"), w.open]]} />
       <p role="status" className={s.meta}>{summaryWords(w)}</p>
       <DaysTable w={w} />
       <div className={s.actions}>
         {sent === null && approver !== null && !c.viewer.readOnly && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => act.log({ idea: IDEA, kind: "week-send",
-              ref: key }, `Sent to ${c.name(approver)}.`)}>
-            Send this week to {c.name(approver)}</button>)}
+              ref: key }, t("swDesk.weekToastSent",
+              { name: c.name(approver) }))}>
+            {t("swDesk.weekSendBtn", { name: c.name(approver) })}</button>)}
         {sent !== null && (
           <>
-            <Pill strong>Sent {formatDate(sent.on, "en")}</Pill>
+            <Pill strong>{t("swDesk.weekSentPill",
+              { date: formatDate(sent.on, "en") })}</Pill>
             <a className={`${b.btn} ${b.quiet}`}
-              href={hrefOf("desk", "week", key)}>Open the sent week</a>
+              href={hrefOf("desk", "week", key)}>
+              {t("swDesk.weekOpenSent")}</a>
           </>)}
       </div>
       {team !== null && (
-        <section className={s.section} aria-label="Tasks across the team">
-          <h2 className={s.h2}>Tasks due across the team</h2>
+        <section className={s.section} aria-label={t("swDesk.weekTeamLabel")}>
+          <h2 className={s.h2}>{t("swDesk.weekTeamTitle")}</h2>
           {team.masked ? (
-            <p className={s.meta}>Fewer than five people in the team: the
-              count is not shown.</p>
+            <p className={s.meta}>{t("swDesk.weekMasked")}</p>
           ) : (
-            <Strip items={[["People", team.people], ["Due", team.due],
-              ["Done", team.done], ["Late", team.late]]} />)}
+            <Strip items={[[t("swDesk.weekTeamPeople"), team.people],
+              [t("swDesk.weekTeamDue"), team.due],
+              [t("swDesk.weekStatDone"), team.done],
+              [t("swDesk.weekTeamLate"), team.late]]} />)}
         </section>)}
       {incoming.length > 0 && (
-        <section className={s.section} aria-label="Weeks sent to you">
-          <h2 className={s.h2}>Weeks people sent</h2>
+        <section className={s.section}
+          aria-label={t("swDesk.weekIncomingLabel")}>
+          <h2 className={s.h2}>{t("swDesk.weekIncomingTitle")}</h2>
           <ul className={s.list}>
             {incoming.map((e) => {
               const k = parseKey(e.ref)!;
@@ -124,29 +135,30 @@ function Mine() {
                 <li key={e.seq}>
                   <RowLink className={s.card}
                     href={hrefOf("desk", "week", e.ref)}>
-                    <span className={s.cardTitle}>{c.name(k.employeeId)}:
-                      {" "}week of {formatDate(k.monday, "en")}</span>
-                    <span className={s.meta}>Sent {formatDate(e.on, "en")}
-                      </span>
+                    <span className={s.cardTitle}>{t("swDesk.weekSentTitle",
+                      { name: c.name(k.employeeId),
+                        date: formatDate(k.monday, "en") })}</span>
+                    <span className={s.meta}>{t("swDesk.weekSentPill",
+                      { date: formatDate(e.on, "en") })}</span>
                     <RowChevron />
                   </RowLink>
                 </li>);
             })}
           </ul>
         </section>)}
-      <Basis>Read from: the time you clocked and the tasks given to you.
-        You choose whether to send a week; only you, the person who
-        decides your requests, and HR or the General manager can open one
-        you sent. It is never used to rank or score anyone.</Basis>
+      <Basis>{t("swDesk.weekBasis")}</Basis>
     </Page>
   );
 }
 
 function DaysTable(p: { w: WeekT }) {
+  const { t } = useLocale();
   return (
     <div className={s.tableWrap}>
-      <table className={s.table} aria-label="Days">
-        <thead><tr><th>Day</th><th>Clocked</th><th>Tasks due</th></tr>
+      <table className={s.table} aria-label={t("swDesk.weekDays")}>
+        <thead><tr><th>{t("swDesk.weekColDay")}</th>
+          <th>{t("swDesk.weekStatClocked")}</th>
+          <th>{t("swDesk.weekStatDue")}</th></tr>
         </thead>
         <tbody>
           {p.w.days.map((x) => (
@@ -154,14 +166,17 @@ function DaysTable(p: { w: WeekT }) {
               <td>{x.name} {formatDayMonth(x.date, "en")}
                 {x.off !== "" && <span className={s.meta}> {x.off}</span>}
                 {x.state === "leave" && <span className={s.meta}>
-                  {" "}On leave</span>}
+                  {" "}{t("swDesk.weekOnLeave")}</span>}
               </td>
-              <td>{x.minutes > 0 ? `${x.in ?? ""} to ${x.out ?? ""}, ` +
-                hm(x.minutes) : "None"}</td>
-              <td>{x.due.length === 0 ? "None" : x.due.map((t) =>
-                `${t.title} (${t.phase === "done" ? "done"
-                  : t.phase === "overdue" ? "late" : "open"})`)
-                .join("; ")}</td>
+              <td>{x.minutes > 0 ? t("swDesk.weekClockSpan", { in: x.in ?? "",
+                out: x.out ?? "", hm: hm(x.minutes) })
+                : t("swDesk.weekNone")}</td>
+              <td>{x.due.length === 0 ? t("swDesk.weekNone")
+                : x.due.map((d) => t("swDesk.weekTaskLine", {
+                  title: d.title, phase: t(d.phase === "done"
+                    ? "swDesk.weekPhaseDone" : d.phase === "overdue"
+                      ? "swDesk.weekPhaseLate" : "swDesk.weekPhaseOpen") }))
+                  .join("; ")}</td>
             </tr>))}
         </tbody>
       </table>

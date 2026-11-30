@@ -30,7 +30,8 @@ export function AlumniPage() {
     <section className={s.page} aria-labelledby="al-h">
       <PageHead id="al-h" title={t("swIntelPeople.alumniTitle")}
         lede={t("swIntelPeople.alumniLede")}
-        back={{ label: t("swIntelPeople.alumniBackHiring"), href: "#/people/moves/vacancies" }} />
+        back={{ label: t("swIntelPeople.alumniBackHiring"),
+          href: "#/people/moves/vacancies" }} />
       <Strip items={[[t("swIntelPeople.alumniStatOnList"), listed.length],
         [t("swIntelPeople.alumniStatWithdrawn"),
           i.is.alumni.length - listed.length],

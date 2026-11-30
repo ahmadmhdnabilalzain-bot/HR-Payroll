@@ -20,7 +20,7 @@ const View = (p: { v: Side }) => "fils" in p.v
  */
 export function AuditChanges() {
   const { data, state, source } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const src = useReportsSource();
   const allowed = mayReadDiffs(state.role, state.readOnly);
   const rows = useMemo(() => {
@@ -33,24 +33,25 @@ export function AuditChanges() {
       whenAdded: (i) => trail[trail.length - n + i]?.when ?? null });
   }, [allowed, src, state, data, source]);
   if (!allowed) return null;
-  const name = (id: string | null): string => id === null ? "Not recorded"
+  const name = (id: string | null): string => id === null ?
+    t("swMisc.auditNotRecorded")
     : data.people.person(id)?.name[lang] ?? id;
   return (
     <section className={s.wrap} aria-labelledby="diff-title">
-      <h2 id="diff-title" className={s.title}>What changed</h2>
-      <p className={s.lede}>Old and new values for bank accounts and
-        salaries changed in this session, with who did it and when. Bank
-        accounts show their last four characters only.</p>
+      <h2 id="diff-title" className={s.title}>{t("swMisc.auditTitle")}</h2>
+      <p className={s.lede}>{t("swMisc.auditLede")}</p>
       {rows.length === 0 ? (
-        <p className={s.empty}>Nothing has changed yet. Save a bank
-          account or sign off an increase and it appears here.</p>
+        <p className={s.empty}>{t("swMisc.auditEmpty")}</p>
       ) : (
         <table className={s.table}>
           <thead>
             <tr>
-              <th scope="col">Person</th><th scope="col">Field</th>
-              <th scope="col">Old</th><th scope="col">New</th>
-              <th scope="col">Who</th><th scope="col">When</th>
+              <th scope="col">{t("swMisc.auditColPerson")}</th>
+              <th scope="col">{t("swMisc.auditColField")}</th>
+              <th scope="col">{t("swMisc.auditColOld")}</th>
+              <th scope="col">{t("swMisc.auditColNew")}</th>
+              <th scope="col">{t("swMisc.auditColWho")}</th>
+              <th scope="col">{t("swMisc.auditColWhen")}</th>
             </tr>
           </thead>
           <tbody>

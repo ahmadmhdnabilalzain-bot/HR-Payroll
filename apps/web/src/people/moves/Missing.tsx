@@ -1,14 +1,21 @@
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { PageHead } from "../../ui/templates";
 import s from "./moves.module.css";
 
+const TITLE: Record<"joiner" | "leaver" | "offer", MessageKey> = {
+  joiner: "swHiring.msJoiner", leaver: "swHiring.msLeaver",
+  offer: "swHiring.msOffer" };
+
 /** A record that does not exist: say so, and the way back. */
-export function Missing(p: { what: string }) {
+export function Missing(p: { what: "joiner" | "leaver" | "offer" }) {
+  const { t } = useLocale();
   return (
     <div className={s.frame}>
-      <PageHead title={`We cannot find that ${p.what}`}
-        lede="It may have been removed. Go back to the list."
-        back={{ label: "People", href: hrefOf("people") }} />
+      <PageHead title={t(TITLE[p.what])}
+        lede={t("swHiring.msLede")}
+        back={{ label: t("swHiring.gBackPeople"), href: hrefOf("people") }} />
     </div>
   );
 }

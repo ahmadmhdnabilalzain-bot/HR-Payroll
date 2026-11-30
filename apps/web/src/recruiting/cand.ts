@@ -1,3 +1,4 @@
+import type { MessageKey } from "../i18n/t";
 import type { CandidateStage } from "../demo/data/moves-types";
 import type { DemoData } from "../demo/data/types";
 import type { DemoState } from "../demo/state";
@@ -37,3 +38,12 @@ export const STAGE_LABEL: Record<CandidateStage, string> = {
   applied: "Applied", screening: "Screening", interview: "Interview",
   offer: "Offer", hired: "Hired", rejected: "Not taken forward",
   withdrawn: "Withdrew" };
+
+/** The same labels as catalogue keys, for the screens. */
+export const STAGE_KEY: Record<CandidateStage, MessageKey> = {
+  applied: "swRecruiting.stageApplied",
+  screening: "swRecruiting.stageScreening",
+  interview: "swRecruiting.stageInterview",
+  offer: "swRecruiting.stageOffer", hired: "swRecruiting.stageHired",
+  rejected: "swRecruiting.stageRejected",
+  withdrawn: "swRecruiting.stageWithdrawn" };

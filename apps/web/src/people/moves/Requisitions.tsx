@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { HiringRequisition } from "../../demo/data/moves-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -15,19 +16,23 @@ import s from "./moves.module.css";
 const TONE: Record<ReqNow, Tone> = { open: "ok", "on-hold": "warn",
   filled: "neutral" };
 
-const band = (r: HiringRequisition) => (
-  <>
-    <Money value={r.basicMin.value} size="sm" />
-    {" to "}
-    <Money value={r.basicMax.value} size="sm" />
-  </>
-);
+function Band(p: { r: HiringRequisition }) {
+  const { t } = useLocale();
+  return (
+    <>
+      <Money value={p.r.basicMin.value} size="sm" />
+      {" "}{t("swHiring.gTo")}{" "}
+      <Money value={p.r.basicMax.value} size="sm" />
+    </>
+  );
+}
 
 /** Hiring: requisitions (P10). Hold and reopen record who and when. */
 export function Requisitions() {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const rows = data.moves.requisitions();
   const set = (r: HiringRequisition, to: ReqNow): void => {
@@ -42,69 +47,81 @@ export function Requisitions() {
   const now = r === null ? "open" : reqNow(r, state);
   return (
     <>
-      <FilterList title="Open positions" rows={rows}
-        lede="Roles the company has asked to fill."
+      <FilterList title={t("swHiring.rlOpen")} rows={rows}
+        lede={t("swHiring.rqLede")}
         rowKey={(x) => x.id}
         searchText={(x) => `${x.title} ${x.departmentText} ${x.locationText}`}
-        segments={[{ id: "all", label: "All", match: () => true },
-          { id: "open", label: "Open", match: (x) => reqNow(x, state) ===
-            "open" },
-          { id: "hold", label: "On hold", match: (x) => reqNow(x, state) ===
-            "on-hold" },
-          { id: "filled", label: "Filled", match: (x) => reqNow(x, state) ===
-            "filled" }]}
+        segments={[{ id: "all", label: t("swHiring.gAll"),
+          match: () => true },
+          { id: "open", label: t("swHiring.gOpen"), match: (x) =>
+            reqNow(x, state) === "open" },
+          { id: "hold", label: t("swHiring.rqOnHold"), match: (x) =>
+            reqNow(x, state) === "on-hold" },
+          { id: "filled", label: t("swHiring.rqFilled"), match: (x) =>
+            reqNow(x, state) === "filled" }]}
         columns={[
-          { key: "t", label: "Role", render: (x) => (
+          { key: "t", label: t("swHiring.gRole"), render: (x) => (
             <button type="button" className={s.nameLink}
               onClick={() => setOpen(x.id)}>{x.title}</button>
           ) },
-          { key: "d", label: "Department", render: (x) => x.departmentText },
-          { key: "p", label: "Place", render: (x) => x.locationText },
-          { key: "o", label: "Openings", render: (x) =>
-            `${x.openingsLeft} of ${x.openings} open` },
-          { key: "s", label: "Status", end: true, render: (x) => (
+          { key: "d", label: t("swHiring.gDepartment"),
+            render: (x) => x.departmentText },
+          { key: "p", label: t("swHiring.gPlace"),
+            render: (x) => x.locationText },
+          { key: "o", label: t("swHiring.rqOpenings"), render: (x) =>
+            t("swHiring.rqOpeningsOf", { left: x.openingsLeft,
+              total: x.openings }) },
+          { key: "s", label: t("swHiring.gStatus"), end: true,
+            render: (x) => (
             <Dot tone={TONE[reqNow(x, state)]}>
               {REQ_WORD[reqNow(x, state)]}
             </Dot>
           ) }]}
-        empty="No open positions match." />
+        empty={t("swHiring.rqEmpty")} />
       <Sheet open={r !== null} title={r?.title ?? ""}
         onClose={() => setOpen(null)}>
         {r !== null && (
           <div className={s.sheetStack}>
             <KeyValues items={[
-              { label: "Department", value: r.departmentText },
-              { label: "Place", value: r.locationText },
-              { label: "Hiring manager", value: r.hiringManagerName },
-              { label: "Opened", value: r.openedOn.display },
-              { label: "Reason", value: r.reason === "backfill"
-                ? "Replaces someone who left" : "A new role" },
-              { label: "Basic pay band", value: band(r) },
-              { label: "Advertised", value: r.published ? "Yes" : "No" }]} />
+              { label: t("swHiring.gDepartment"), value: r.departmentText },
+              { label: t("swHiring.gPlace"), value: r.locationText },
+              { label: t("swHiring.gHiringManager"),
+                value: r.hiringManagerName },
+              { label: t("swHiring.rqOpened"), value: r.openedOn.display },
+              { label: t("swHiring.gReason"), value: r.reason === "backfill"
+                ? t("swHiring.gReplaces") : t("swHiring.gNewRole") },
+              { label: t("swHiring.gBasicBand"), value: <Band r={r} /> },
+              { label: t("swHiring.rqAdvertised"), value: r.published
+                ? t("swHiring.gYes") : t("swHiring.gNo") }]} />
             <p className={s.quiet}>{r.note}</p>
             {step !== undefined && (
               <p className={s.quiet}>
-                {REQ_WORD[now]} by {stepWho(data, step)}.
+                {t("swHiring.rqBy", { word: REQ_WORD[now],
+                  who: stepWho(data, step) })}
               </p>
             )}
             <div className={s.panelActions}>
               <a className={`${b.btn} ${b.secondary}`}
-                href={hrefOf("people", "moves", "board")}>See candidates</a>
+                href={hrefOf("people", "moves", "board")}>
+                {t("swHiring.rqSeeCands")}</a>
               {requestOfRequisition(data, state, r.id) !== null && (
                 <a className={`${b.btn} ${b.secondary}`}
                   href={requestHref(requestOfRequisition(data, state,
-                    r.id)!.id)}>Open the request</a>
+                    r.id)!.id)}>{t("swHiring.rqOpenRequest")}</a>
               )}
               {step !== undefined ? (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
                   onClick={() => dispatch({ type: "move-undo",
-                    key: `req:${r.id}` })}>Undo</button>
+                    key: `req:${r.id}` })}>
+                  {t("swHiring.gUndo")}</button>
               ) : now === "open" ? (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => set(r, "on-hold")}>Put on hold</button>
+                  onClick={() => set(r, "on-hold")}>
+                  {t("swHiring.rqPutHold")}</button>
               ) : now === "on-hold" ? (
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={() => set(r, "open")}>Reopen</button>
+                  onClick={() => set(r, "open")}>
+                  {t("swHiring.rqReopen")}</button>
               ) : null}
             </div>
           </div>
@@ -117,21 +134,26 @@ export function Requisitions() {
 /** Vacancies (P13): what is advertised, and who has applied. */
 export function Vacancies() {
   const { data } = useDemo();
+  const { t } = useLocale();
   const cands = data.moves.candidates();
   const rows = data.moves.vacancies();
   return (
-    <FilterList title="Advertised jobs" rows={rows}
-      lede="Roles that are open and advertised now."
+    <FilterList title={t("swHiring.rqVacTitle")} rows={rows}
+      lede={t("swHiring.rqVacLede")}
       rowKey={(x) => x.id}
       searchText={(x) => `${x.title} ${x.departmentText} ${x.locationText}`}
       rowHref={() => hrefOf("people", "moves", "board")}
       columns={[
-        { key: "t", label: "Role", render: (x) => x.title },
-        { key: "d", label: "Department", render: (x) => x.departmentText },
-        { key: "p", label: "Place", render: (x) => x.locationText },
-        { key: "b", label: "Basic pay band", render: band },
-        { key: "c", label: "Candidates", end: true, render: (x) =>
+        { key: "t", label: t("swHiring.gRole"), render: (x) => x.title },
+        { key: "d", label: t("swHiring.gDepartment"),
+          render: (x) => x.departmentText },
+        { key: "p", label: t("swHiring.gPlace"),
+          render: (x) => x.locationText },
+        { key: "b", label: t("swHiring.gBasicBand"),
+          render: (x) => <Band r={x} /> },
+        { key: "c", label: t("swHiring.gCandidates"), end: true,
+          render: (x) =>
           cands.filter((c) => c.requisitionId === x.id).length }]}
-      empty="Nothing is advertised. Request a hire to start hiring." />
+      empty={t("swHiring.rqVacEmpty")} />
   );
 }

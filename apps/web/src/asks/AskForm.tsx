@@ -39,7 +39,8 @@ export function AskForm(p: { templateId: string }) {
   const [choices, setChoices] = useState<Partial<Record<AskField,
     string>>>(() => tpl === null ? {} : firstChoices(data, tpl));
   if (tpl === null || !mayRequest(data, tpl, me)) {
-    return <NotFound what="request" back={tr("swMisc.asksRequestSomething")} href={LIST} />;
+    return <NotFound what="request" back={tr("swMisc.asksRequestSomething")}
+      href={LIST} />;
   }
   const r = data.signing.record(me);
   const chain = chainFor(data, state, tpl.signing, me);
@@ -77,21 +78,24 @@ export function AskForm(p: { templateId: string }) {
       <div className={s.split}>
         <div className={s.form}>
           <section className={s.form} aria-labelledby="ask-you">
-            <h2 id="ask-you" className={s.sectionTitle}>{tr("swMisc.asksAboutYou")}</h2>
+            <h2 id="ask-you"
+              className={s.sectionTitle}>{tr("swMisc.asksAboutYou")}</h2>
             <p className={s.muted}>{tr("swMisc.asksFromRecord")}</p>
             <dl className={s.facts}>
               {facts.map(([k, v]) => (
                 <div key={k} className={s.factRow}>
                   <dt>{k}</dt><dd>{v}</dd></div>))}
               {tpl.showsPay && (
-                <div className={s.factRow}><dt>{tr("swMisc.asksMonthlySalary")}</dt>
+                <div className={s.factRow}>
+                  <dt>{tr("swMisc.asksMonthlySalary")}</dt>
                   <dd>{pay ? tr("swMisc.asksShownOnLetter")
                     : tr("swMisc.asksNotShownToYou")}
                   </dd></div>)}
             </dl>
           </section>
           <section className={s.form} aria-labelledby="ask-choose">
-            <h2 id="ask-choose" className={s.sectionTitle}>{tr("swMisc.asksChoose")}</h2>
+            <h2 id="ask-choose"
+              className={s.sectionTitle}>{tr("swMisc.asksChoose")}</h2>
             {tpl.fields.map((f) => (
               <label key={f} className={t.field}>
                 {data.signing.fieldText[f]}
@@ -104,7 +108,8 @@ export function AskForm(p: { templateId: string }) {
             ))}
           </section>
           <section className={s.form} aria-labelledby="ask-route">
-            <h2 id="ask-route" className={s.sectionTitle}>{tr("swMisc.asksWhoSigns")}</h2>
+            <h2 id="ask-route"
+              className={s.sectionTitle}>{tr("swMisc.asksWhoSigns")}</h2>
             <p className={s.route}>{routeText(data, chain,
               tpl.turnaroundDays)}</p>
             <ChainSteps chain={chain.steps} current={1} />
@@ -116,14 +121,16 @@ export function AskForm(p: { templateId: string }) {
               disabled={chain.steps.length === 0} onClick={send}>
               {tr("swMisc.asksSendTo",
                 { name: chain.steps[0]?.name ?? "HR" })}</button>
-            <a className={`${b.btn} ${b.quiet}`} href={LIST}>{tr("swMisc.asksCancel")}</a>
+            <a className={`${b.btn} ${b.quiet}`}
+              href={LIST}>{tr("swMisc.asksCancel")}</a>
           </div>
         </div>
         {tpl.signing !== "access" ? (
           <section aria-label={tr("swMisc.asksPreview")}>
             <LetterView doc={preview} />
             <div className={s.actions}>
-              <DownloadPdf menu={false} label={tr("swMisc.asksDownloadPreviewPdf")}
+              <DownloadPdf menu={false}
+                label={tr("swMisc.asksDownloadPreviewPdf")}
                 doc={() => letterDocPdf(data, state.role, preview)} />
             </div>
           </section>

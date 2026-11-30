@@ -28,6 +28,7 @@ import s from "./gov.module.css";
  * or decline. Nothing is published and no stored policy changes.
  */
 export function LawPage() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const g = gate(v, "lawwatch");
@@ -35,19 +36,18 @@ export function LawPage() {
   const drafts = lawDrafts(state);
   const waiting = drafts.filter((d) => d.signoff === null).length;
   return (
-    <GovPage id="law-h" title="Law watch"
-      lede="Official sources for the handbook, and suggested changes to
-        the written policies when one of them moves. A person reads the
-        source, a person writes the words, a second person signs off."
-      back={{ label: "Governance", href: govHref() }}>
-      <Strip items={[["Sources", LAW_SOURCES.length], ["Drafts", drafts
-        .length], ["Waiting for sign-off", waiting]]} />
-      <p className={s.note}>{REDLINE_NOTE} The demo reads no website: a
-        browser page must not, and reading sources is a backend job.</p>
+    <GovPage id="law-h" title={t("swIntelGov.lawTitle")}
+      lede={t("swIntelGov.lawLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
+      <Strip items={[[t("swIntelGov.lawSources"), LAW_SOURCES.length],
+        [t("swIntelGov.lawDrafts"), drafts.length],
+        [t("swIntelGov.lawWaiting"), waiting]]} />
+      <p className={s.note}>{REDLINE_NOTE} {t("swIntelGov.lawNoWeb")}</p>
       <Sources may={canAct(v, "lawwatch")} />
       {canAct(v, "lawwatch") && <NewNote />}
-      <Block id="law-drafts" title="Suggested changes">
-        {drafts.length === 0 ? <p className={s.muted}>No drafts yet.</p> : (
+      <Block id="law-drafts" title={t("swIntelGov.lawSuggested")}>
+        {drafts.length === 0 ? <p className={s.muted}>
+          {t("swIntelGov.lawNoDrafts")}</p> : (
           <ul className={s.list}>
             {drafts.map((d) => <Draft key={d.seq} d={d} />)}
           </ul>)}
@@ -58,11 +58,12 @@ export function LawPage() {
 }
 
 function Sources(p: { may: boolean }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const { lang } = useLocale();
   const run = useGovDo();
   return (
-    <Block id="law-sources" title="Tracked sources">
+    <Block id="law-sources" title={t("swIntelGov.lawTracked")}>
       <ul className={s.list}>
         {LAW_SOURCES.map((x) => {
           const c = lastChecked(state, x.id);
@@ -76,13 +77,12 @@ function Sources(p: { may: boolean }) {
                 <a href={x.url} target="_blank" rel="noopener noreferrer">
                   {x.url.length > 70 ? `${x.url.slice(0, 67)}...` : x.url}
                 </a>
-                {x.partial ? " (only part of the address is known: " +
-                  "complete it before you rely on it)" : ""}
-                {" · research note "}{x.note}{", read "}
-                {formatDate(x.readOn, lang)}</p>
-              <p>{c === null ? "Not checked by hand in this session."
-                : `Checked by hand on ${formatDate(c.on, lang)}. ${
-                  CHECK_NOW_NOTE}`}</p>
+                {x.partial ? ` ${t("swIntelGov.lawPartial")}` : ""}
+                {` · ${t("swIntelGov.lawSrcMeta", { note: x.note,
+                  date: formatDate(x.readOn, lang) })}`}</p>
+              <p>{c === null ? t("swIntelGov.lawNotChecked")
+                : t("swIntelGov.lawChecked", { date: formatDate(c.on, lang),
+                  note: CHECK_NOW_NOTE })}</p>
               {p.may && <CheckButton src={x} run={run} />}
             </li>);
         })}
@@ -92,17 +92,19 @@ function Sources(p: { may: boolean }) {
 }
 
 function CheckButton(p: { src: LawSource; run: ReturnType<typeof useGovDo> }) {
+  const { t } = useLocale();
   return (
     <div className={s.row}>
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => p.run({ kind: "law-check", sourceId: p.src.id },
-          "Recorded as checked by hand. Nothing was fetched.")}>
-        Check now</button>
+          t("swIntelGov.lawCheckToast"))}>
+        {t("swIntelGov.lawCheckNow")}</button>
     </div>
   );
 }
 
 function NewNote() {
+  const { t } = useLocale();
   const run = useGovDo();
   const id = useId();
   const lib = useMemo(() => policyLibrary(), []);
@@ -125,43 +127,43 @@ function NewNote() {
   };
   const save = (): void => {
     const why = noteProblem({ title, link, published, policyId, quote })
-      ?? (section === undefined ? "Pick the section of the policy."
+      ?? (section === undefined ? t("swIntelGov.lawPickSection")
         : text.trim().length < 10 || text.trim() === section.text.trim()
-          ? "Write the new wording: it has to differ from the old." : null);
+          ? t("swIntelGov.lawWriteNew") : null);
     setErr(why);
     if (why !== null || section === undefined) return;
     run({ kind: "law-draft", note: { title: title.trim(), link: link.trim(),
       published, policyId, quote: quote.trim() }, sectionId,
-    newText: text.trim() }, "Draft saved for sign-off.");
+    newText: text.trim() }, t("swIntelGov.lawDraftToast"));
     setTitle(""); setLink(""); setPublished(""); setQuote("");
     setPolicyId(""); setSectionId(""); setText("");
   };
   return (
-    <Block id="law-new" title="Add a change note">
-      <form className={s.form} aria-label="Add a change note"
+    <Block id="law-new" title={t("swIntelGov.lawAddNote")}>
+      <form className={s.form} aria-label={t("swIntelGov.lawAddNote")}
         onSubmit={(e) => { e.preventDefault(); save(); }}>
-        <label className={s.field} htmlFor={`${id}-t`}><span>Title of the
-          change</span>
+        <label className={s.field} htmlFor={`${id}-t`}><span>
+          {t("swIntelGov.lawFieldTitle")}</span>
           <input id={`${id}-t`} className={s.input} value={title}
             onChange={(e) => setTitle(e.target.value)} /></label>
-        <label className={s.field} htmlFor={`${id}-l`}><span>Link to the
-          official page</span>
+        <label className={s.field} htmlFor={`${id}-l`}><span>
+          {t("swIntelGov.lawFieldLink")}</span>
           <input id={`${id}-l`} className={s.input} inputMode="url"
             value={link} onChange={(e) => setLink(e.target.value)} />
         </label>
-        <label className={s.field} htmlFor={`${id}-d`}><span>Date it was
-          published</span>
+        <label className={s.field} htmlFor={`${id}-d`}><span>
+          {t("swIntelGov.lawFieldDate")}</span>
           <input id={`${id}-d`} className={s.input} type="date"
             value={published} onChange={(e) => setPublished(e.target.value)}
           /></label>
-        <label className={s.field} htmlFor={`${id}-q`}><span>The source's
-          own words (paste them)</span>
+        <label className={s.field} htmlFor={`${id}-q`}><span>
+          {t("swIntelGov.lawFieldQuote")}</span>
           <textarea id={`${id}-q`} className={`${s.input} ${s.area}`}
             value={quote} onChange={(e) => setQuote(e.target.value)} />
         </label>
         {hits.length > 0 && (
           <div className={s.field}>
-            <span>Sections that share words with it</span>
+            <span>{t("swIntelGov.lawShares")}</span>
             <div className={s.row}>
               {hits.map((h) => (
                 <button key={h.sectionId} type="button"
@@ -170,33 +172,34 @@ function NewNote() {
                   {h.citation}</button>))}
             </div>
           </div>)}
-        <label className={s.field} htmlFor={`${id}-p`}><span>Policy</span>
+        <label className={s.field} htmlFor={`${id}-p`}>
+          <span>{t("swIntelGov.lawPolicy")}</span>
           <select id={`${id}-p`} className={s.input} value={policyId}
             onChange={(e) => { setPolicyId(e.target.value);
               setSectionId(""); setText(""); }}>
-            <option value="">Choose a policy</option>
+            <option value="">{t("swIntelGov.lawChoosePolicy")}</option>
             {lib.map((x) => <option key={x.id} value={x.id}>{x.title}
             </option>)}
           </select></label>
         {policy !== undefined && (
-          <label className={s.field} htmlFor={`${id}-s`}><span>Section
-          </span>
+          <label className={s.field} htmlFor={`${id}-s`}><span>
+            {t("swIntelGov.lawSection")}</span>
             <select id={`${id}-s`} className={s.input} value={sectionId}
               onChange={(e) => pick(policy.id, e.target.value)}>
-              <option value="">Choose a section</option>
+              <option value="">{t("swIntelGov.lawChooseSection")}</option>
               {policy.sections.map((x) => <option key={x.id} value={x.id}>
                 {x.number} {x.heading}</option>)}
             </select></label>)}
         {section !== undefined && (
-          <label className={s.field} htmlFor={`${id}-n`}><span>New
-            wording (you write it; the product writes no law text)</span>
+          <label className={s.field} htmlFor={`${id}-n`}><span>
+            {t("swIntelGov.lawNewWording")}</span>
             <textarea id={`${id}-n`} className={`${s.input} ${s.area}`}
               value={text} onChange={(e) => setText(e.target.value)} />
           </label>)}
         {err !== null && <p className={s.error} role="alert">{err}</p>}
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Draft the redline</button>
+            {t("swIntelGov.lawDraftBtn")}</button>
         </div>
       </form>
     </Block>
@@ -204,6 +207,7 @@ function NewNote() {
 }
 
 function Draft(p: { d: LawDraft }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
   const run = useGovDo();
@@ -221,43 +225,44 @@ function Draft(p: { d: LawDraft }) {
       <div className={s.cardHead}>
         <h3 className={s.cardTitle}>{e.note.title}</h3>
         <StatusPill tone={so === null ? "warn" : so.verdict === "approve"
-          ? "done" : "stop"}>{so === null ? "Waiting for sign-off"
-          : so.verdict === "approve" ? "Signed off: publish by hand"
-            : "Declined"}</StatusPill>
+          ? "done" : "stop"}>{so === null ? t("swIntelGov.lawStWaiting")
+          : so.verdict === "approve" ? t("swIntelGov.lawStSigned")
+            : t("swIntelGov.lawStDeclined")}</StatusPill>
       </div>
-      <p className={s.muted}>{policy?.title}, section {section?.number}
-        {" · drafted by "}{name(e.by)}{" on "}{formatDate(p.d.on, lang)}
-        {" · published "}{formatDate(e.note.published, lang)}{" · "}
+      <p className={s.muted}>{t("swIntelGov.lawDraftMeta", {
+        policy: policy?.title ?? "", section: section?.number ?? "",
+        who: name(e.by), on: formatDate(p.d.on, lang),
+        published: formatDate(e.note.published, lang) })}{" · "}
         <a href={e.note.link} target="_blank" rel="noopener noreferrer">
-          the source</a></p>
+          {t("swIntelGov.lawTheSource")}</a></p>
       <blockquote className={s.note}>{e.note.quote}</blockquote>
-      <p aria-label="Suggested redline" data-testid="redline">
+      <p aria-label={t("swIntelGov.lawRedline")} data-testid="redline">
         {parts.map((x, i) => x.type === "same" ? <span key={i}>{x.text}{" "}
         </span> : x.type === "del"
           ? <del key={i} className={s.del}>{x.text}{" "}</del>
           : <ins key={i} className={s.ins}>{x.text}{" "}</ins>)}
       </p>
-      <p className={s.muted}>A suggestion. The stored policy is unchanged,
-        and nothing is published.</p>
+      <p className={s.muted}>{t("swIntelGov.lawSuggestion")}</p>
       <div className={s.row}>
         {may && <>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => run({ kind: "law-signoff", draftSeq: p.d.seq,
-              verdict: "approve" }, "Signed off. Publish it by hand.")}>
-            Sign off</button>
+              verdict: "approve" }, t("swIntelGov.lawSignToast"))}>
+            {t("swIntelGov.signOff")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => run({ kind: "law-signoff", draftSeq: p.d.seq,
-              verdict: "decline" }, "Declined.")}>Decline</button></>}
+              verdict: "decline" }, t("swIntelGov.lawDeclineToast"))}>
+            {t("swIntelGov.decline")}</button></>}
         {so === null && v.me === e.by && canAct(v, "lawwatch") && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "gov-unlog", seq: p.d.seq })}>
-            Take the draft back</button>)}
+            {t("swIntelGov.lawTakeDraft")}</button>)}
         {so !== null && so.by === v.me && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "gov-unlog", seq: so.seq })}>
-            Take my decision back</button>)}
+            {t("swIntelGov.lawTakeDecision")}</button>)}
         {so === null && v.me === e.by && <span className={s.muted}>
-          Someone else signs it off: nobody signs their own draft.</span>}
+          {t("swIntelGov.lawSomeoneElse")}</span>}
       </div>
     </li>
   );

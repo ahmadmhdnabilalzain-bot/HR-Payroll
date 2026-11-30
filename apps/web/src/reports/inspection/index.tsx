@@ -1,5 +1,6 @@
 import { Suspense, type ComponentType } from "react";
 import type { ViewProps } from "../../views";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Inspection } from "./Inspection";
 import { RemediesScreen } from "./Remedies";
 import { Room } from "./Room";
@@ -8,8 +9,9 @@ import { Loading } from "../../ui/templates";
 /** Loads the chunk behind one quiet line, then the screen. */
 const wrap = (V: ComponentType<ViewProps>): ComponentType<ViewProps> => {
   function Wrapped(p: ViewProps) {
+    const { t } = useLocale();
     return (
-      <Suspense fallback={<Loading label="Working it out…" />}>
+      <Suspense fallback={<Loading label={t("swReports.workingOut")} />}>
         <V {...p} />
       </Suspense>
     );

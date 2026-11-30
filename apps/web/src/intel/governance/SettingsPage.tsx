@@ -8,6 +8,7 @@ import {
 import type { GovModuleId, GovSetting }
   from "../../demo/data/governance-types";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
@@ -24,47 +25,46 @@ import s from "./gov.module.css";
  * data; nothing here states that a use is lawful.
  */
 export function SettingsPage() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const g = gate(v, "settings");
   if (g !== "ok") return <NotOpen off={false} />;
-  const t = tenantNow();
+  const tn = tenantNow();
   const stored = storedSettings(state);
   return (
-    <GovPage id="gset-h" title="Governance settings"
-      lede="The modules this company has, what each one adds, and the
-        numbers behind them."
-      back={{ label: "Governance", href: govHref() }}>
-      <p className={s.note}>{t.kind === "demo" ? "Demo tenant" :
-        "Real tenant defaults"}, {t.sector} sector. The company decides its
-        own legal settings and remains the controller of its data. Nothing
-        on these pages says that a use is lawful. To see another tenant,
-        add ?sector=insurer, ?sector=sme or ?tenant=real to the address.</p>
-      <Block id="gset-modules" title="Modules">
+    <GovPage id="gset-h" title={t("swIntelGov.setTitle")}
+      lede={t("swIntelGov.setLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
+      <p className={s.note}>{t("swIntelGov.setNote", {
+        kind: tn.kind === "demo" ? t("swIntelGov.setDemoTenant")
+          : t("swIntelGov.setRealTenant"), sector: tn.sector })}</p>
+      <Block id="gset-modules" title={t("swIntelGov.setModules")}>
         <ul className={s.list}>
           {GOV_MODULES.map((m) => {
             const on = moduleOn(m.id);
-            const gateWhy = mayEnable(m.id, t.kind, stored);
+            const gateWhy = mayEnable(m.id, tn.kind, stored);
             return (
               <li key={m.id} className={s.card} data-module={m.id}>
                 <div className={s.cardHead}>
                   <h3 className={s.cardTitle}>{m.title}</h3>
                   <StatusPill tone={on ? "ok" : "neutral"}>
-                    {on ? "Switched on" : "Switched off"}</StatusPill>
+                    {on ? t("swIntelGov.setOn") : t("swIntelGov.setOff")}
+                  </StatusPill>
                 </div>
                 <p className={s.muted}>{m.job}</p>
-                <p><strong>Risk that remains:</strong> {m.residual}</p>
-                <p className={s.muted}>Register rows proposed:{" "}
-                  {m.proposedRows.join(", ")}.{gateWhy === null ? ""
-                    : ` ${gateWhy}`}</p>
+                <p><strong>{t("swIntelGov.setRisk")}</strong> {m.residual}</p>
+                <p className={s.muted}>{t("swIntelGov.setRows", {
+                  rows: m.proposedRows.join(", ") })}{gateWhy === null ? ""
+                  : ` ${gateWhy}`}</p>
               </li>);
           })}
         </ul>
       </Block>
-      <Block id="gset-values" title="Numbers">
+      <Block id="gset-values" title={t("swIntelGov.setNumbers")}>
         <ul className={s.list}>
           {GOV_SETTINGS.filter((x) => x.realOnly !== true ||
-            t.kind === "real").map((x) => <Setting key={x.key} x={x}
+            tn.kind === "real").map((x) => <Setting key={x.key} x={x}
             now={settingValue(x.key, stored)} may={canAct(v, "settings")}
             on={moduleOn(x.module as GovModuleId)} />)}
         </ul>
@@ -76,6 +76,7 @@ export function SettingsPage() {
 
 function Setting(p: { x: GovSetting; now: number; may: boolean;
   on: boolean }) {
+  const { t } = useLocale();
   const run = useGovDo();
   const id = useId();
   const [v, setV] = useState(String(p.now));
@@ -86,28 +87,31 @@ function Setting(p: { x: GovSetting; now: number; may: boolean;
   return (
     <li className={s.card}>
       <label className={s.field} htmlFor={id}>
-        <span>{p.x.label}{p.on ? "" : " (module off)"}</span>
+        <span>{p.x.label}{p.on ? "" : ` ${t("swIntelGov.setModuleOff")}`}</span>
         {toggle ? (
           <select id={id} className={s.input} value={v} disabled={!p.may}
             onChange={(e) => setV(e.target.value)}>
-            <option value="0">Off</option><option value="1">On</option>
+            <option value="0">{t("swIntelGov.setSelOff")}</option>
+            <option value="1">{t("swIntelGov.setSelOn")}</option>
           </select>
         ) : (
           <input id={id} className={s.input} inputMode="numeric" value={v}
             disabled={!p.may} aria-invalid={bad}
             onChange={(e) => setV(e.target.value)} />)}
       </label>
-      <p className={s.muted}>{p.x.note} {toggle ? "" : `Unit: ${p.x.unit}. `}
-        Allowed {p.x.min} to {p.x.max}. Now {p.now}; starts at{" "}
-        {p.x.default}.</p>
+      <p className={s.muted}>{p.x.note}{" "}
+        {toggle ? "" : `${t("swIntelGov.setUnit", { unit: p.x.unit })} `}
+        {t("swIntelGov.setRange", { min: p.x.min, max: p.x.max,
+          now: p.now, def: p.x.default })}</p>
       {p.may && (
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={bad || n === p.now}
             onClick={() => run({ kind: "setting", key: p.x.key, value: n },
-              "Setting saved.")}>Save</button>
-          {bad && <span className={s.error} role="alert">Use a number from{" "}
-            {p.x.min} to {p.x.max}.</span>}
+              t("swIntelGov.setToast"))}>{t("swIntelGov.setSave")}</button>
+          {bad && <span className={s.error} role="alert">
+            {t("swIntelGov.setUseNumber", { min: p.x.min, max: p.x.max })}
+          </span>}
         </div>)}
     </li>
   );

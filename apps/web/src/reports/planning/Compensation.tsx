@@ -32,7 +32,7 @@ const stepFils = (step: Fils, n: number): Fils => fils(step * BigInt(n));
 export function CompensationScreen() {
   const src = usePlanningSource();
   const m = src.merit;
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const mc = useMakerChecker();
@@ -54,32 +54,42 @@ export function CompensationScreen() {
   const canPropose = rows.filter((r) => r.noneReason === null &&
     r.signed === null);
   const who = (id: string): string => data.employee(id).name.en;
-  const statusOf = (r: Row): string => r.signed !== null ? "Signed off"
-    : r.proposal !== null ? "Proposed"
-      : r.noneReason !== null ? "No increase" : "Can propose";
+  const codeOf = (r: Row): "signed" | "proposed" | "none" | "can" =>
+    r.signed !== null ? "signed" : r.proposal !== null ? "proposed"
+      : r.noneReason !== null ? "none" : "can";
+  const statusOf = (r: Row): string => {
+    const c = codeOf(r);
+    return c === "signed" ? t("swReports.cpStSigned")
+      : c === "proposed" ? t("swReports.cpStProposed")
+        : c === "none" ? t("swReports.cpStNone")
+          : t("swReports.cpStCan");
+  };
 
   const submit = (v: FormValues): string | null => {
     const r = rows.find((x) => x.employeeId === v["person"]);
-    if (r === undefined) return "Choose the person.";
+    if (r === undefined) return t("swReports.cpChoosePerson");
     const n = Number(v["steps"] ?? "");
-    if (!Number.isInteger(n) || n < 0) return "Choose the number of steps.";
-    if (r.signed !== null) return `${r.name}'s increase is already signed off.`;
+    if (!Number.isInteger(n) || n < 0) return t("swReports.cpChooseSteps");
+    if (r.signed !== null) {
+      return t("swReports.cpAlready", { name: r.name });
+    }
     if (n > r.allowedSteps) {
-      return `The guideline allows ${r.name} up to ` +
-        `${r.allowedSteps} ${r.allowedSteps === 1 ? "step" : "steps"}.`;
+      return t("swReports.cpGuidelineAllows", { name: r.name,
+        count: r.allowedSteps });
     }
     const pool = m.pools.find((p) => p.departmentId === r.departmentId)!;
     const left = pool.poolSteps - usedIn(r.departmentId, r.employeeId);
     if (n > left) {
-      return `${r.departmentText} has ${left} ` +
-        `${left === 1 ? "step" : "steps"} left in its pool.`;
+      return t("swReports.cpPoolLeft", { dept: r.departmentText,
+        count: left });
     }
     const before = r.proposal;
     dispatch({ type: "plan-set", employeeId: r.employeeId,
       proposal: n === 0 ? null : { steps: n, by: mc.makerId,
         role: state.role, on: mc.today } });
-    toast.show(n === 0 ? `Cleared the proposal for ${r.name}`
-      : `Proposed for ${r.name}, to be signed off by ${mc.checker}`,
+    toast.show(n === 0 ? t("swReports.cpCleared", { name: r.name })
+      : t("swReports.cpProposedToast", { name: r.name,
+        checker: mc.checker }),
     () => dispatch({ type: "plan-set", employeeId: r.employeeId,
       proposal: before }));
     return null;
@@ -95,25 +105,24 @@ export function CompensationScreen() {
     const id = `plan-batch-${state.nextPlan}`;
     dispatch({ type: "plan-signoff", items, by: mc.makerId,
       role: state.role, on: mc.today });
-    toast.show(`Signed off ${items.length} ` +
-      `${items.length === 1 ? "increase" : "increases"}; they are in ` +
-      "Salary revisions", () => dispatch({ type: "plan-unsign", id }));
+    toast.show(t("swReports.cpSignedToast", { count: items.length }),
+      () => dispatch({ type: "plan-unsign", id }));
   };
 
   const primary = isHr ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
-      onClick={() => setOpen(true)}>Propose an increase</button>
+      onClick={() => setOpen(true)}>
+      {t("swReports.cpPropose")}</button>
   ) : state.role === "gm" ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
       disabled={live.length === 0} onClick={signOff}>
-      {live.length === 0 ? "Nothing to sign off yet"
-        : `Sign off ${live.length} ${live.length === 1 ? "increase"
-          : "increases"}`}</button>
+      {live.length === 0 ? t("swReports.cpNothing")
+        : t("swReports.cpSignOffN", { count: live.length })}</button>
   ) : null;
   const options = [0, 1, 2, 3].filter((n) => n === 0 ||
     canPropose.some((r) => r.allowedSteps >= n));
   if (sheet) {
-    return <CompSheet title="Compensation planning, as a spreadsheet"
+    return <CompSheet title={t("swReports.cpSheetTitle")}
       rows={rows.map((r) => ({ ...r, signedSteps: r.signed?.steps ?? null }))}
       poolSteps={Object.fromEntries(m.pools.map((x) =>
         [x.departmentId, x.poolSteps]))} stepFils={m.step}
@@ -121,74 +130,81 @@ export function CompensationScreen() {
   }
   return (
     <>
-      <FilterList title="Compensation planning"
-        lede={`${m.year} increases, from ${m.effectiveText}. HR proposes ` +
-          "inside the guideline and each department's pool; the General " +
-          "manager signs them off as one batch, and they become salary " +
-          "revisions."}
+      <FilterList title={t("swReports.cpTitle")}
+        lede={t("swReports.cpLede", { year: m.year,
+          effective: m.effectiveText })}
         rows={rows} rowKey={(r) => r.employeeId}
         searchText={(r) => `${r.name} ${r.departmentText}`}
         rowHref={(r) => hrefOf("people", r.employeeId)}
         segments={[
-          { id: "all", label: "All", match: () => true },
-          { id: "can", label: "Can propose", match: (r) =>
-            statusOf(r) === "Can propose" },
-          { id: "prop", label: "Proposed", match: (r) =>
-            statusOf(r) === "Proposed" },
-          { id: "done", label: "Signed off", match: (r) =>
-            statusOf(r) === "Signed off" },
-          { id: "none", label: "No increase", match: (r) =>
-            statusOf(r) === "No increase" },
+          { id: "all", label: t("swReports.shAll"), match: () => true },
+          { id: "can", label: t("swReports.cpStCan"), match: (r) =>
+            codeOf(r) === "can" },
+          { id: "prop", label: t("swReports.cpStProposed"), match: (r) =>
+            codeOf(r) === "proposed" },
+          { id: "done", label: t("swReports.cpStSigned"), match: (r) =>
+            codeOf(r) === "signed" },
+          { id: "none", label: t("swReports.cpStNone"), match: (r) =>
+            codeOf(r) === "none" },
         ]}
         columns={[
-          { key: "who", label: "Person", render: (r) => r.name },
-          { key: "rate", label: "Mid-year rating",
+          { key: "who", label: t("swReports.shPerson"), render: (r) => r.name },
+          { key: "rate", label: t("swReports.cpColRating"),
             render: (r) => r.ratingText },
-          { key: "basic", label: "Basic now", end: true,
+          { key: "basic", label: t("swReports.cpColBasic"), end: true,
             render: (r) => <Money value={r.basic} size="sm" /> },
-          { key: "guide", label: "Guideline", render: (r) =>
+          { key: "guide", label: t("swReports.cpColGuideline"), render: (r) =>
             r.display.guideline },
-          { key: "prop", label: "Proposed, a month", end: true,
+          { key: "prop", label: t("swReports.cpColProposed"), end: true,
             render: (r) => {
               const n = r.signed?.steps ?? r.proposal?.steps ?? 0;
-              return n === 0 ? <span className={s.muted}>None</span>
+              return n === 0 ? <span className={s.muted}>
+                {t("swReports.shNone")}</span>
                 : <Money value={stepFils(m.step, n)} size="sm" />;
             } },
-          { key: "st", label: "Status", render: (r) => (
+          { key: "st", label: t("swReports.shStatus"), render: (r) => (
             <span><span className={s.dot} aria-hidden="true" />
               {statusOf(r)}</span>) },
         ]}
-        empty="No one matches. Clear the search to see everyone."
+        empty={t("swReports.cpEmpty")}
         pdf={(shown): PdfDoc => ({ kind: "report", landscape: true,
-          title: "Compensation planning", subtitle: `${m.year} increases, ` +
-            `from ${m.effectiveText}.`,
-          sections: [{ table: { columns: ["Person", "Mid-year rating",
-            "Basic now", "Guideline", "Proposed, a month", "Status"],
+          title: t("swReports.cpTitle"),
+          subtitle: t("swReports.cpPdfSub", { year: m.year,
+            effective: m.effectiveText }),
+          sections: [{ table: { columns: [t("swReports.shPerson"),
+            t("swReports.cpColRating"), t("swReports.cpColBasic"),
+            t("swReports.cpColGuideline"), t("swReports.cpColProposed"),
+            t("swReports.shStatus")],
           rows: shown.map((r) => {
             const n = r.signed?.steps ?? r.proposal?.steps ?? 0;
             return [r.name, r.ratingText, { fils: r.basic },
-              r.display.guideline, n === 0 ? "None"
+              r.display.guideline, n === 0 ? t("swReports.shNone")
                 : { fils: stepFils(m.step, n) }, statusOf(r)];
           }), align: ["start", "start", "end", "start", "end", "start"] } },
-          { heading: "Pools by department", paragraphs: [maskText(m.basis)],
-            table: { columns: ["Department", "Rated people", "Pool"],
+          { heading: t("swReports.cpPools"), paragraphs: [maskText(m.basis)],
+            table: { columns: [t("swReports.shDepartment"),
+              t("swReports.cpColRated"), t("swReports.cpColPool")],
               rows: m.pools.map((x) => [x.departmentText, x.eligible,
                 { fils: x.pool }]) } }] })}
         actions={<>{primary}<SheetToggle on={false}
           onChange={setSheet} /></>} />
       <div className={s.wrap}>
         <div className={s.scroll} tabIndex={0} role="region"
-          aria-label="Pools by department">
+          aria-label={t("swReports.cpPools")}>
         <table className={s.pools}>
-          <caption className={s.basis}>Pools by department, in steps of{" "}
-            {money(m.step)} a month</caption>
+          <caption className={s.basis}>{t("swReports.cpPoolsCaption",
+            { step: money(m.step) })}</caption>
           <thead>
             <tr>
-              <th scope="col">Department</th>
-              <th scope="col" data-end="true">Rated people</th>
-              <th scope="col" data-end="true">Pool</th>
-              <th scope="col" data-end="true">Proposed</th>
-              <th scope="col" data-end="true">Left</th>
+              <th scope="col">{t("swReports.shDepartment")}</th>
+              <th scope="col" data-end="true">
+                {t("swReports.cpColRated")}</th>
+              <th scope="col" data-end="true">
+                {t("swReports.cpColPool")}</th>
+              <th scope="col" data-end="true">
+                {t("swReports.cpStProposed")}</th>
+              <th scope="col" data-end="true">
+                {t("swReports.cpColLeft")}</th>
             </tr>
           </thead>
           <tbody>
@@ -215,43 +231,44 @@ export function CompensationScreen() {
         <p className={s.basis}>{maskText(m.basis)}</p>
         {m.left.map((l) => (
           <p key={l.name} className={s.basis}>
-            {l.name} is not in the plan: {l.reason.toLowerCase()}.</p>
+            {t("swReports.cpNotInPlan", { name: l.name,
+              reason: l.reason.toLowerCase() })}</p>
         ))}
         {state.planBatches.map((x) => (
           <p key={x.id} className={s.basis}>
-            {`Signed off by ${who(x.by)} on ${formatDate(x.on, lang)}: ` +
-              `${x.items.length} ${x.items.length === 1 ? "increase"
-                : "increases"}, `}
+            {t("swReports.cpBatch", { who: who(x.by),
+              date: formatDate(x.on, lang), count: x.items.length })}
             <a href={hrefOf("pay-run", "revisions")}>
-              see them in Salary revisions</a>.
+              {t("swReports.cpSeeRevisions")}</a>.
           </p>
         ))}
         {isHr && live.length > 0 && (
           <p className={s.basis}>
-            {`${live.length} proposed, waiting for ${mc.checker} to ` +
-              "sign off. Total " + plusOf(live, m.step, plus) + " a month."}
+            {t("swReports.cpWaiting", { count: live.length,
+              checker: mc.checker,
+              total: plusOf(live, m.step, plus) })}
           </p>
         )}
       </div>
       {open && (
         <ApprovalForm key={Object.keys(state.planProposals).length} open
-          title="Propose an increase" maker={mc.maker}
-          checker={mc.checker} submitLabel="Send for a decision"
+          title={t("swReports.cpPropose")} maker={mc.maker}
+          checker={mc.checker} submitLabel={t("swReports.cpSend")}
           onClose={() => setOpen(false)} onSubmit={submit}
           fields={[
-            { key: "person", label: "Person", kind: "select",
+            { key: "person", label: t("swReports.shPerson"), kind: "select",
               required: true, initial: canPropose[0]?.employeeId ?? "",
               options: canPropose.map((r) => ({ value: r.employeeId,
-                label: `${r.name}, up to ${r.allowedSteps} ` +
-                  `${r.allowedSteps === 1 ? "step" : "steps"}` })) },
-            { key: "steps", label: "Steps of " +
-              money(m.step) + " a month", kind: "select",
+                label: t("swReports.cpOption", { name: r.name,
+                  count: r.allowedSteps }) })) },
+            { key: "steps", label: t("swReports.cpStepsLabel",
+              { step: money(m.step) }), kind: "select",
             required: true, initial: "1",
-            help: "0 clears a proposal. The guideline and the pool " +
-              "are checked when you send it.",
+            help: t("swReports.cpHelp"),
             options: options.map((n) => ({ value: String(n),
-              label: n === 0 ? "None" : `${n} ${n === 1 ? "step"
-                : "steps"}, ${money(stepFils(m.step, n))}` })) },
+              label: n === 0 ? t("swReports.shNone")
+                : t("swReports.cpStepOption", { count: n,
+                  amount: money(stepFils(m.step, n)) }) })) },
           ]} />
       )}
     </>

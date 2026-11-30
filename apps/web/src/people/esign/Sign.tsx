@@ -1,3 +1,6 @@
+import { createT } from "../../i18n/t";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import {
   useEffect,
   useMemo,
@@ -106,6 +109,7 @@ export function Stamp(p: { mark: EsignMark; fingerprint: string;
 /** Signers in order, each with their stamp or whose turn it is. */
 function Signers(p: { row: EsignRow; fingerprint: string;
   styleOf(by: string): string | undefined }) {
+  const { t } = useLocale();
   const next = p.row.progress.next;
   return (
     <ol className={s.signers} aria-label={E.signers}>
@@ -120,7 +124,8 @@ function Signers(p: { row: EsignRow; fingerprint: string;
                 style={p.styleOf(l.mark.by)} />
             ) : (
               <span className={s.muted}>{next?.order === l.signer.order
-                ? "Awaiting signature" : "Signs after the one before"}
+                ? t("swPeopleRest.esAwaiting")
+                : t("swPeopleRest.esSignsAfter")}
               </span>)}
           </span>
         </li>))}
@@ -135,6 +140,7 @@ function Signers(p: { row: EsignRow; fingerprint: string;
  */
 export function SignBlock(p: { docId: string; as?: Signer;
   heading?: boolean; level?: 2 | 3; compact?: boolean }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { world, rows } = useEsign();
   const me = useSigner();
@@ -207,8 +213,9 @@ export function SignBlock(p: { docId: string; as?: Signer;
             onClick={() => undo(row, mine, who)}>{E.undo}</button>)}
         {row.progress.signed > 0 && (
           <DownloadDoc doc={() => esignPdf(row, fp)} menu={false}
-            label={row.progress.word === "Signed" ? "Download signed PDF"
-              : "Download PDF"} />)}
+            label={row.progress.word === "Signed"
+              ? t("swPeopleRest.esDownloadSigned")
+              : t("swPeopleRest.esDownloadPdf")} />)}
         {row.progress.word === "Awaiting signature" &&
           row.progress.next?.personId !== who.by &&
           (state.role === "hr" || state.role === "gm") && (
@@ -287,6 +294,7 @@ const same = (a: string, b: string): boolean =>
  */
 export function SignSheet(p: { row: EsignRow; who: Signer;
   fingerprint: string; onClose(): void; open?: boolean }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const { world } = useEsign();
   const toast = useToast();
@@ -380,8 +388,9 @@ export function SignSheet(p: { row: EsignRow; who: Signer;
                 <span className={s.order}>{l.signer.order}</span>
                 <span>{l.signer.name}, {l.signer.role}
                   <span className={s.muted}> · {l.mark === null
-                    ? (next?.order === l.signer.order ? "Awaiting signature"
-                      : "Signs after the one before")
+                    ? (next?.order === l.signer.order
+                      ? t("swPeopleRest.esAwaiting")
+                      : t("swPeopleRest.esSignsAfter"))
                     : l.mark.verdict === "signed" ? `${E.signed} ${
                       l.mark.on.display}, ${l.mark.time}` : E.declined}
                   </span></span>
@@ -497,8 +506,10 @@ function SignTabBody(p: { docIds: string[] }) {
 }
 
 /** A joining pack's tab: its count, reminders, then each paper. */
-export function packTab(key: string | null | undefined): RecordTab {
-  return { id: "esign-pack", label: "Signing pack", render: () => (
+export function packTab(key: string | null | undefined,
+  t: T = createT("en")): RecordTab {
+  return { id: "esign-pack", label: t("swPeopleRest.esSigningPack"),
+    render: () => (
     <PackTabBody k={key ?? ""} />) };
 }
 

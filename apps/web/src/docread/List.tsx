@@ -89,7 +89,8 @@ export function List(p: { bundle?: string }) {
         </>)}
       {open.length > 0 && (
         <>
-          <h2 className={s.h2}>{t("swRecon.listToCheck", { n: open.length })}</h2>
+          <h2 className={s.h2}>
+            {t("swRecon.listToCheck", { n: open.length })}</h2>
           <ul className={s.rows}>
             {open.map((r) => <ReadingRow key={r.id} r={r}
               who={name(r.by)} />)}

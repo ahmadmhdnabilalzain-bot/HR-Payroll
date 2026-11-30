@@ -32,6 +32,7 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
   const { d } = p;
   const { state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const who = useStamp(d.asOfText);
   const g = state.auditorGrant;
   const [v, setV] = useState({ name: "", firm: "", email: "",
@@ -44,10 +45,9 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
   const submit = (e: FormEvent): void => {
     e.preventDefault();
     if (p.mode === "grant") {
-      if (v.name.trim() === "") return setError("Enter the auditor's name.");
+      if (v.name.trim() === "") return setError(t("swSetup.audErrName"));
       if (!/^\S+@\S+\.\S+$/.test(v.email.trim())) {
-        return setError("Enter the auditor's e-mail, for example " +
-          "name@firm.example.");
+        return setError(t("swSetup.audErrEmail"));
       }
     }
     const from = p.mode === "grant" ? v.from : g?.fromIso ?? v.from;
@@ -57,13 +57,14 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
       dispatch({ type: "auditor-grant", grant: { name: v.name.trim(),
         firm: v.firm.trim(), email: v.email.trim(), fromIso: v.from,
         toIso: v.to, stamp: who.make() } });
-      toast.show(`Read-only access given to ${v.name.trim()} until ${
-        d.dateText(v.to)}.`, () => dispatch({ type: "auditor-ungrant" }));
+      toast.show(t("swSetup.audGranted", { name: v.name.trim(),
+        date: d.dateText(v.to) }), () => dispatch({ type: "auditor-ungrant" }));
     } else if (g !== null) {
       const id = `aud-chg-${state.nextAuditor}`;
       dispatch({ type: "auditor-end-date", toIso: v.to,
         stamp: who.make() });
-      toast.show(`Access now ends ${d.dateText(v.to)}.`, () => dispatch(
+      toast.show(t("swSetup.audEndsNow", { date: d.dateText(v.to) }),
+        () => dispatch(
         { type: "auditor-end-date-undo", toIso: g.toIso, id }));
     }
     p.onClose();
@@ -79,35 +80,36 @@ function GrantSheet(p: { d: AuditData; open: boolean; onClose(): void;
         {p.mode === "grant" && (
           <>
             <button type="button" className={`${b.btn} ${b.secondary} ${
-              a.tap}`} onClick={fill}>Fill from letter
+              a.tap}`} onClick={fill}>{t("swSetup.audFill")}
             </button>
-            <label className={a.field}><span>Auditor's name</span>
+            <label className={a.field}><span>{t("swSetup.audName")}</span>
               <input value={v.name} autoComplete="off"
                 onChange={(e) => set("name", e.target.value)} /></label>
-            <label className={a.field}><span>Firm</span>
+            <label className={a.field}><span>{t("swSetup.audFirm")}</span>
               <input value={v.firm} autoComplete="off"
                 onChange={(e) => set("firm", e.target.value)} /></label>
-            <label className={a.field}><span>E-mail</span>
+            <label className={a.field}><span>{t("swSetup.audEmail")}</span>
               <input type="email" value={v.email} autoComplete="off"
                 onChange={(e) => set("email", e.target.value)} /></label>
-            <label className={a.field}><span>Access starts</span>
+            <label className={a.field}><span>{t("swSetup.audStarts")}</span>
               <input type="date" value={v.from}
                 onChange={(e) => set("from", e.target.value)} /></label>
           </>
         )}
-        <label className={a.field}><span>Access ends</span>
+        <label className={a.field}><span>{t("swSetup.audEnds")}</span>
           <input type="date" value={v.to}
             onChange={(e) => set("to", e.target.value)} />
-          <small>Required. {d.maxNote}</small></label>
-        <p className={a.sub}>Role: {d.sample.roleLabel}. The auditor can
-          read, never change.</p>
+          <small>{t("swSetup.audRequired", { note: d.maxNote })}</small></label>
+        <p className={a.sub}>{t("swSetup.audRoleNote",
+          { role: d.sample.roleLabel })}</p>
         {error !== null && <p className={a.error} role="alert">{error}</p>}
         <div className={a.formActions}>
           <button type="submit" className={`${b.btn} ${b.primary} ${a.tap}`}>
-            {p.mode === "grant" ? "Give access" : "Save the end date"}
+            {p.mode === "grant" ? t("swSetup.audGive")
+              : t("swSetup.audSaveEnd")}
           </button>
           <button type="button" className={`${b.btn} ${b.quiet} ${a.tap}`}
-            onClick={p.onClose}>Cancel</button>
+            onClick={p.onClose}>{t("swSetup.shCancel")}</button>
         </div>
       </form>
     </Sheet>
@@ -127,116 +129,120 @@ export function AuditorAccess() {
   const d = useAuditDataSoft();
   const { state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const [sheet, setSheet] = useState<"grant" | "end-date" | null>(null);
   const who = useStamp(d?.asOfText ?? "");
   if (d === null) return <Loading />;
   const g = state.auditorGrant;
   const status = g === null ? null : state.auditorEnded !== null ? "ended"
     : d.status(g.fromIso, g.toIso);
-  const word = status === null ? "No auditor" : status === "ended"
-    ? "Ended" : d.statusText[status];
+  const word = status === null ? t("swSetup.audNoAuditor") : status === "ended"
+    ? t("swSetup.audEnded") : d.statusText[status];
   const tone = status === "active" ? "ok" : status === null ? "none"
     : "warn";
   const actions = g === null ? (
     <button type="button" className={`${b.btn} ${b.primary} ${a.tap}`}
       disabled={!who.canGrant} onClick={() => setSheet("grant")}>
-      Give access</button>
+      {t("swSetup.audGive")}</button>
   ) : status === "active" ? (
     <>
       <a className={`${b.btn} ${b.primary} ${a.tap}`}
         href={hrefOf("reports", "inspection", "room")}>
-        Open the auditor's view</a>
+        {t("swSetup.audOpenView")}</a>
       <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
         disabled={!who.canGrant} onClick={() => setSheet("end-date")}>
-        Change end date</button>
+        {t("swSetup.audChangeEnd")}</button>
       <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
         disabled={!who.canGrant} onClick={() => {
           dispatch({ type: "auditor-end", stamp: who.make() });
-          toast.show("Access ended.",
+          toast.show(t("swSetup.audEndedToast"),
             () => dispatch({ type: "auditor-reinstate" }));
-        }}>End access now</button>
+        }}>{t("swSetup.audEndNow")}</button>
     </>
   ) : (
     <>
       <button type="button" className={`${b.btn} ${b.secondary} ${a.tap}`}
         disabled={!who.canGrant} onClick={() => setSheet("end-date")}>
-        Change end date</button>
+        {t("swSetup.audChangeEnd")}</button>
       {status === "ended" && (
         <button type="button" className={`${b.btn} ${b.quiet} ${a.tap}`}
           disabled={!who.canGrant}
           onClick={() => dispatch({ type: "auditor-reinstate" })}>
-          Undo ending</button>
+          {t("swSetup.audUndoEnd")}</button>
       )}
     </>
   );
   const views = state.auditorViews;
   return (
     <>
-      <RecordTabs title="Auditor access"
-        lede={`Give an outside auditor read-only access for a set time. ${
-          who.canGrant ? "" : "The General manager or the IT manager gives " +
-          "access; you can see it here."}`.trim()}
-        stats={[{ label: "Status", value: (
+      <RecordTabs title={t("swSetup.audTitle")}
+        lede={t("swSetup.audLede", { note: who.canGrant ? ""
+          : t("swSetup.audLedeNote") }).trim()}
+        stats={[{ label: t("swSetup.shStatus"), value: (
           <Status tone={tone}>{word}</Status>) },
-        { label: "Access ends", value: g === null ? "Not set"
-          : d.dateText(g.toIso) },
-        { label: "Pages viewed", value: views.length }]}
+        { label: t("swSetup.audEnds"), value: g === null
+          ? t("swSetup.audNotSet") : d.dateText(g.toIso) },
+        { label: t("swSetup.audPagesViewed"), value: views.length }]}
         actions={actions}
-        tabs={[{ id: "access", label: "Access", render: () => (
+        tabs={[{ id: "access", label: t("swSetup.audTabAccess"), render: () => (
           <div className={a.stack}>
             {g === null ? (
-              <p className={a.empty}>No auditor has access. Give access for
-                a named person and an end date; the person can only read.
-              </p>
+              <p className={a.empty}>{t("swSetup.audNoneGiven")}</p>
             ) : (
-              <KeyValues items={[{ label: "Person", value: g.name },
-                { label: "Firm", value: g.firm },
-                { label: "E-mail", value: g.email },
-                { label: "Role", value: d.sample.roleLabel },
-                { label: "Window", value: d.windowText(g.fromIso, g.toIso) },
-                { label: "Looks at", value: d.sample.scope },
-                { label: "Given by", value: stampText(g.stamp) }]} />
+              <KeyValues items={[{ label: t("swSetup.shPerson"),
+                value: g.name },
+                { label: t("swSetup.audFirm"), value: g.firm },
+                { label: t("swSetup.audEmail"), value: g.email },
+                { label: t("swSetup.shRole"),
+                  value: d.sample.roleLabel },
+                { label: t("swSetup.audWindow"),
+                  value: d.windowText(g.fromIso, g.toIso) },
+                { label: t("swSetup.audLooksAt"),
+                  value: d.sample.scope },
+                { label: t("swSetup.audGivenBy"),
+                  value: stampText(g.stamp) }]} />
             )}
             <div className={a.lists}>
             <section>
-              <h2 className={a.sectionTitle}>Can open</h2>
+              <h2 className={a.sectionTitle}>{t("swSetup.audCanOpen")}</h2>
               <List items={d.sample.can} />
             </section>
             <section>
-              <h2 className={a.sectionTitle}>Cannot</h2>
+              <h2 className={a.sectionTitle}>{t("swSetup.audCannot")}</h2>
               <List items={d.sample.cannot} />
             </section>
             {state.auditorChanges.length > 0 && (
               <section>
-                <h2 className={a.sectionTitle}>Changes</h2>
+                <h2 className={a.sectionTitle}>{t("swSetup.shChanges")}</h2>
                 <List items={state.auditorChanges.map((c) =>
                   `${c.what}: ${stampText(c.stamp)}`)} />
               </section>
             )}
             </div>
           </div>) },
-        { id: "log", label: "View log", render: () => (
+        { id: "log", label: t("swSetup.audTabLog"), render: () => (
           <section>
-            <p className={a.sub}>Every page the auditor opens is written
-              here with the auditor's name. The log only grows.</p>
+            <p className={a.sub}>{t("swSetup.audLogNote")}</p>
             {views.length === 0 ? (
-              <p className={a.empty}>No views yet. Open the auditor's view
-                and each page you open is logged here.</p>
+              <p className={a.empty}>{t("swSetup.audNoViews")}</p>
             ) : (
-              <ul className={a.panel} aria-label="View log">
+              <ul className={a.panel} aria-label={t("swSetup.audTabLog")}>
                 {[...views].reverse().map((x) => (
                   <li key={x.id} className={a.row}>
                     <span className={a.main}><span>{x.label}</span>
-                      <small className={a.sub}>Opened by {x.by}</small>
+                      <small className={a.sub}>{t("swSetup.audOpenedBy",
+                        { by: x.by })}</small>
                     </span>
-                    <span className={a.end}>View {x.n}, {x.on}</span>
+                    <span className={a.end}>{t("swSetup.audViewN",
+                      { n: x.n, on: x.on })}</span>
                   </li>
                 ))}
               </ul>)}
           </section>) }]} />
       {sheet !== null && (
-        <GrantSheet d={d} open title={sheet === "grant"
-          ? "Give auditor access" : "Change the end date"}
+        <GrantSheet d={d} open title={sheet === "grant" ?
+          t("swSetup.audGiveTitle")
+          : t("swSetup.audChangeEndTitle")}
         mode={sheet} onClose={() => setSheet(null)} />
       )}
     </>
