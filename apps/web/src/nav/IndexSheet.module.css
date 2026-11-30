@@ -150,7 +150,8 @@
 }
 
 .pill {
-  min-block-size: 40px;
+  min-block-size: 44px;
+  min-inline-size: 44px;
   padding-inline: var(--space-3);
   border: 0;
   border-radius: var(--radius-control);
