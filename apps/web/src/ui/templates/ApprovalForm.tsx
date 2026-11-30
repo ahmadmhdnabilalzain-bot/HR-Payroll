@@ -1,6 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
+import { useOptionalDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../Button";
+import { amountsHidden, MONEY_MASK } from "../mask";
 import b from "../button.module.css";
 import { Sheet } from "./Sheet";
 import s from "./templates.module.css";
@@ -16,6 +18,8 @@ export interface FormField {
   options?: { value: string; label: string }[];
   help?: string;
   initial?: string;
+  /** A money field: shows the mask, read-only, while amounts hide. */
+  money?: true;
 }
 
 export type FormValues = Record<string, string>;
@@ -41,6 +45,8 @@ export function ApprovalForm(p: {
   onClose(): void;
 }) {
   const { t } = useLocale();
+  const demo = useOptionalDemo();
+  const hidden = demo !== null && amountsHidden(demo.state);
   const id = useId();
   const [values, setValues] = useState<FormValues>(() =>
     Object.fromEntries(p.fields.map((f) => [f.key, f.initial ?? ""])));
@@ -88,7 +94,10 @@ export function ApprovalForm(p: {
               <textarea value={values[f.key]} rows={3}
                 onChange={(e) => set(f.key, e.target.value)} />
             ) : (
-              <input type={f.kind} value={values[f.key]}
+              <input type={f.money === true && hidden ? "text" : f.kind}
+                value={f.money === true && hidden ? MONEY_MASK
+                  : values[f.key]}
+                readOnly={f.money === true && hidden}
                 required={f.required}
                 onChange={(e) => set(f.key, e.target.value)} />
             )}

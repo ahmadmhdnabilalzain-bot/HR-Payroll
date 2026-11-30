@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { findMoney } from "../../src/ui/moneyScan";
+import { MONEY_MASK } from "../../src/ui/mask";
 import { showDesk as show } from "../helpers/show";
 
 describe("bonus pool drafts, rendered", () => {
@@ -51,6 +52,14 @@ describe("bonus pool drafts, rendered", () => {
     expect(table.textContent).toContain("•");
     expect(findMoney(document.body.textContent ?? "")).toEqual([]);
   });
+
+  it("shows the mask, not the pool, in the pool input when hidden",
+    async () => {
+      show(["bonus"], "hr", { hide: true });
+      const input = await screen.findByLabelText("Pool to test, in dirhams");
+      expect((input as HTMLInputElement).value).toBe(MONEY_MASK);
+      expect((input as HTMLInputElement).readOnly).toBe(true);
+    });
 
   it("is not available to the IT manager or a line manager", async () => {
     show(["bonus"], "it");

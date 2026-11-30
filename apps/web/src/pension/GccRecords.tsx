@@ -7,7 +7,9 @@ import { sitesOf } from "../emirati/model";
 import { useEmirati } from "../emirati/useEmirati";
 import s from "../intel/workforce/intel.module.css";
 import { dayText } from "../people/words";
+import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { gccExplain } from "./explain";
 import { runOfTenant } from "./source";
 import { HOME_COUNTRIES, isHomeCountry, type HomeCountry }
@@ -68,6 +70,7 @@ function Example(p: { on: boolean; say: Say; lang: Lang }) {
   const run = runOfTenant();
   const [country, setCountry] = useState("");
   const [wage, setWage] = useState("10000");
+  const hidden = amountsHidden(useDemo().state);
   const f = toFils(wage);
   const home = isHomeCountry(country) ? country : null;
   const out: GccOutcome | null = !p.on || f === null || home === null
@@ -87,8 +90,10 @@ function Example(p: { on: boolean; say: Say; lang: Lang }) {
           label={p.say("gcc.exCountry")} disabled={!p.on}
           onPick={(c) => setCountry(c ?? "")} /></label>{" "}
       <label>{p.say("gcc.exWageLabel")}{" "}
-        <input className={s.input} type="number" min="0" step="0.01"
-          inputMode="decimal" disabled={!p.on} value={wage}
+        <input className={s.input} min="0" step="0.01" dir="ltr"
+          type={hidden ? "text" : "number"}
+          inputMode="decimal" disabled={!p.on}
+          value={hidden ? MONEY_MASK : wage} readOnly={hidden}
           aria-label={p.say("gcc.exWage")}
           onChange={(ev) => setWage(ev.target.value)} /></label>
       {p.on && f === null && <p className={s.muted}>{p.say("gcc.exBad")}

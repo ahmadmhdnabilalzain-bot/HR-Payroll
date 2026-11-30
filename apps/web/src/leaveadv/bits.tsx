@@ -1,10 +1,9 @@
 import { PageHead } from "../ui/templates";
 import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
-import { useDemo } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
 import { isFils } from "../payrun/flow/model";
-import { amountsHidden, MONEY_MASK } from "../ui/mask";
+import { AmountInput as SharedAmountInput } from "../ui/AmountInput";
 import { Money } from "../ui/Money";
 import s from "../otherpay/otherpay.module.css";
 import type { AdvState } from "./model";
@@ -25,18 +24,10 @@ export function tryAmt(text: string): number | null {
   }
 }
 
-/** An amount field that shows the mask, and cannot be edited, while
- * amounts are hidden: no figure is on screen in an input either. */
+/** The shared amount field (ui/AmountInput), in this screen's look. */
 export function AmountInput(p: { label: string; value: string;
   onChange: (v: string) => void }) {
-  const { state } = useDemo();
-  const hidden = amountsHidden(state);
-  return (
-    <label className={s.field}>{p.label}
-      <input value={hidden ? MONEY_MASK : p.value} readOnly={hidden}
-        inputMode="decimal" dir="ltr"
-        onChange={(e) => p.onChange(e.target.value)} /></label>
-  );
+  return <SharedAmountInput {...p} className={s.field} />;
 }
 
 export function Page(p: { title: string; children: ReactNode }) {

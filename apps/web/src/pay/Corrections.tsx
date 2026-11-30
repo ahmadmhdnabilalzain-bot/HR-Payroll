@@ -117,7 +117,7 @@ export function Corrections() {
               initial: months.at(-1) ?? "", options: months.map((m) =>
                 ({ value: m, label: m })) },
             { key: "amount", label: t("swPay.corrOwedAed"),
-              kind: "text", required: true,
+              kind: "text", required: true, money: true,
               help: t("swPay.corrOwedHelp") },
             { key: "reason", label: t("swPay.corrWhatWrong"), kind: "textarea",
               required: true },

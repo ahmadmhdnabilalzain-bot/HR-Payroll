@@ -238,7 +238,7 @@ function HireSheet(p: { start: NewHireStart | null; made: number;
           initial: st?.location ?? "", options: [choose,
             ...o.places.map((x) => pick(x.id, x.text))] },
         { key: "basic", label: W.basic, kind: "text", required: true,
-          initial: st === null ? "" : String(st.basic / 100n),
+          money: true, initial: st === null ? "" : String(st.basic / 100n),
           help: W.basicHelp },
         { key: "start", label: W.startOn, kind: "date", required: true,
           initial: st?.startOn.iso ?? "" },

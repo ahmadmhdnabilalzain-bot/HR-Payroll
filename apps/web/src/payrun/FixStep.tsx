@@ -11,7 +11,7 @@ import { useRunDetail } from "../demo/useRunDetail";
 import { formatSignedMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
-import { useMaskText } from "../ui/mask";
+import { amountsHidden, useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
 import { fly } from "../ui/flight";
@@ -66,7 +66,7 @@ function useFixFlight(target: RefObject<HTMLElement | null>)
       return;
     }
     const chip = document.createElement("span");
-    chip.textContent = state.hideAmounts ? "+AED ••••••"
+    chip.textContent = amountsHidden(state) ? "+AED ••••••"
       : formatSignedMoney(fils(before - after), lang);
     fly({ from, to: target.current, content: chip,
       className: s.chip ?? "", align: "end", onLand: o.save });

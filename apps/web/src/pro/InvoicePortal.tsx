@@ -6,6 +6,7 @@ import { parseAmountInput } from "../i18n/amount-input";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import { portalHash, type CaseView } from "./model";
@@ -22,7 +23,8 @@ const zero = (): Record<ProFeeKind, string> => ({ government: "",
  * duplicate is flagged for HR and never blocks the PRO.
  */
 export function InvoicePortal(p: { c: CaseView; token: string }) {
-  const { data, dispatch } = useDemo();
+  const { data, state, dispatch } = useDemo();
+  const hidden = amountsHidden(state);
   const toast = useToast();
   const say = useProWords();
   const { lang } = useLocale();
@@ -144,7 +146,8 @@ export function InvoicePortal(p: { c: CaseView; token: string }) {
                     <label htmlFor={`ifee-${k}`}>{data.pro.feeWord[k]}
                       {" "}(AED)</label>
                     <input id={`ifee-${k}`} inputMode="decimal"
-                      value={fees[k]} onChange={(e) =>
+                      dir="ltr" readOnly={hidden}
+                      value={hidden ? MONEY_MASK : fees[k]} onChange={(e) =>
                         setFees({ ...fees, [k]: e.target.value })} />
                   </div>
                 ))}

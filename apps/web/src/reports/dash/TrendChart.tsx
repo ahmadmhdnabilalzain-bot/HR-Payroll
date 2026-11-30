@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useDemo } from "../../demo/state";
+import { amountsHidden } from "../../ui/mask";
 import { useChartMotion } from "../../ui/chartMotion";
 import { compact } from "../../ui/templates";
 import { CopySlide, HiddenChart, useCrosshair }
@@ -72,7 +73,7 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
   const box = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const w = useBoxWidth(box);
-  const hide = state.hideAmounts;
+  const hide = amountsHidden(state);
   const h = p.height ?? 300;
   const narrow = slotOf(w, p.bars.length) < 64;
   const top = 36;

@@ -10,6 +10,7 @@ import { formatMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { parseAmountInput } from "../i18n/amount-input";
 import b from "../ui/button.module.css";
+import { amountsHidden, MONEY_MASK, useMaskText } from "../ui/mask";
 import { useToast } from "../ui/Toast";
 import type { CaseView } from "./model";
 import s from "./pro.module.css";
@@ -78,7 +79,9 @@ const zero = (): Record<ProFeeKind, string> => ({ government: "",
 /** Attach the quotation: days, fees, validity and a file. The invoice
  * comes later on the second link (InvoicePortal). */
 export function QuoteForm(p: { c: CaseView }) {
-  const { data, dispatch } = useDemo();
+  const { data, state, dispatch } = useDemo();
+  const hidden = amountsHidden(state);
+  const mask = useMaskText();
   const toast = useToast();
   const say = useProWords();
   const { t } = useLocale();
@@ -136,14 +139,15 @@ export function QuoteForm(p: { c: CaseView }) {
         {data.pro.feeKinds.map((k) => (
           <div className={s.field} key={k}>
             <label htmlFor={`fee-${k}`}>{data.pro.feeWord[k]} (AED)</label>
-            <input id={`fee-${k}`} inputMode="decimal" value={fees[k]}
+            <input id={`fee-${k}`} inputMode="decimal" dir="ltr"
+              value={hidden ? MONEY_MASK : fees[k]} readOnly={hidden}
               onChange={(e) => setFees({ ...fees, [k]: e.target.value })} />
           </div>
         ))}
       </div>
       <p className={s.line}>{bad ? t("swProMeDocs.proFormTotalBad")
         : t("swProMeDocs.proFormTotal",
-          { amount: formatMoney(total, "en") })}</p>
+          { amount: mask(formatMoney(total, "en")) })}</p>
       <div className={s.field}>
         <label htmlFor="q-what">{say("pf.what")}</label>
         <textarea id="q-what" value={what}

@@ -90,11 +90,29 @@ describe("what each person sees of the quotation", () => {
     expect(screen.queryByText(/Open as the PRO/)).toBeNull();
   });
 
-  it("shows the PRO his own figure, even with amounts hidden",
+  it("shows the PRO his own figure, and masks it when hidden",
     async () => {
-      shell(<Seed role="hr" hide>{(t) => <ProPortal rest={[t]} />}</Seed>);
+      for (const hide of [false, true]) {
+        shell(<Seed role="hr" hide={hide}>
+          {(t) => <ProPortal rest={[t]} />}</Seed>);
+        await screen.findByText(/This link opens only this case/);
+        const text = document.body.textContent ?? "";
+        if (hide) expect(findMoney(text)).toEqual([]);
+        else expect(text).toContain("1,234.56");
+        cleanup();
+      }
+    });
+
+  it("masks the IT manager's view of the portal, inputs included",
+    async () => {
+      shell(<Seed role="it" hide={false}>
+        {(t) => <ProPortal rest={[t]} />}</Seed>);
       await screen.findByText(/This link opens only this case/);
-      expect(document.body.textContent).toContain("1,234.56");
+      expect(findMoney(document.body.textContent ?? "")).toEqual([]);
+      for (const i of document.querySelectorAll("input[id^=fee-]")) {
+        expect((i as HTMLInputElement).readOnly).toBe(true);
+        expect(findMoney((i as HTMLInputElement).value)).toEqual([]);
+      }
     });
 
   it("shows the PRO no pay, no bank account and no company menu",

@@ -323,7 +323,7 @@ function Statement(p: { x: SettlementView }) {
           }}
           fields={[
             { key: "amount", label: t("swPay.loanAmountAed"), kind: "text",
-              required: true, initial: dues === undefined ? ""
+              required: true, money: true, initial: dues === undefined ? ""
                 : `${dues.amount / 100n}.` +
                   String(dues.amount % 100n).padStart(2, "0"),
               help: t("swPay.setDuesHelp") },

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { formatMoney } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
+import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import type { ViewProps } from "../views";
 import { DocList, Facts, Steps, Thread } from "./Bits";
@@ -183,7 +183,7 @@ function Case(p: { c: CaseView; token: string }) {
             <li key={q.id}>
               <span>{q.kind === "quotation" ? say("pp.quotation")
                 : say("pp.invoice")},
-                {" "}{formatMoney(q.total, "en")} · {q.fileName}
+                {" "}<Money value={q.total} /> · {q.fileName}
                 {" "}({q.fileSize})</span>
               <span className={s.chip}>{q.decision === null
                 ? say("pp.waitEmp", { who: theEmployer() })

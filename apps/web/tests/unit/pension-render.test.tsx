@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { DemoProvider, useDemo, type Action, type Role }
   from "../../src/demo/state";
+import { GccRecords } from "../../src/pension/GccRecords";
+import { MONEY_MASK } from "../../src/ui/mask";
 import { PaySettings } from "../../src/hrflags/Settings";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { Payslip } from "../../src/people/Payslip";
@@ -93,5 +95,15 @@ describe("pension settings", () => {
     fireEvent.click(screen.getByText("Save pension settings"));
     await waitFor(() => expect(document.body.textContent)
       .toContain("Version 1, saved on"));
+  }, SLOW);
+});
+
+describe("the GCC worked example with Hide amounts on", () => {
+  it("keeps the wage input masked and read only", async () => {
+    show(<GccRecords />, [{ type: "toggle-amounts" }]);
+    const box = await screen.findByLabelText("Worked example: monthly wage"
+      + " (AED)");
+    expect((box as HTMLInputElement).value).toBe(MONEY_MASK);
+    expect((box as HTMLInputElement).readOnly).toBe(true);
   }, SLOW);
 });
