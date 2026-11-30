@@ -71,7 +71,7 @@ test("a clean paste shows a preview first, then saves",
     await page.getByLabel(/Paste the survey/).fill(HEAD +
       '5,All,"13,000","15,800","18,600",Our own survey,2026-09-30');
     await page.getByRole("button", { name: "Check the paste" }).click();
-    await expect(page.getByText("Preview before saving")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Preview before saving" })).toBeVisible();
     await page.getByRole("button", { name: "Save and replace" }).click();
     await go(page, "#/benchmarks");
     await expect(page.getByText("Our own survey").first()).toBeVisible();

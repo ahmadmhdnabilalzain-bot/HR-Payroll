@@ -4,6 +4,8 @@ const roleAs = async (page: Page, name: string): Promise<void> => {
   await page.locator("button[aria-haspopup=menu]").click();
   await page.getByRole("menuitemradio", { name }).click();
 };
+const item = (page: Page) =>
+  page.locator("label:has(> span:text-is(\"Item\")) select");
 const go = (page: Page, hash: string) =>
   page.evaluate((h) => { location.hash = h; }, hash);
 
@@ -27,13 +29,14 @@ test("give access, share, comment, extend and revoke", async ({
   await page.getByRole("button", { name: "Share an item" }).click();
   await page.getByRole("button", { name: "Share", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("Choose an item");
-  await page.getByLabel("Item").selectOption({ index: 1 });
+  await page.getByLabel("What to share").selectOption("report");
+  await item(page).selectOption({ index: 1 });
   await page.getByLabel("Note for the accountant (optional)")
     .fill("For the month-end check.");
   await page.getByRole("button", { name: "Share", exact: true }).click();
   await page.getByRole("button", { name: "Share an item" }).click();
-  await page.getByLabel("What to share").selectOption("journal");
-  await page.getByLabel("Item").selectOption({ index: 1 });
+  await page.getByLabel("What to share").selectOption("report");
+  await item(page).selectOption({ index: 2 });
   await page.getByRole("button", { name: "Share", exact: true }).click();
   const shared = page.getByRole("list", { name: "Shared items" });
   await expect(shared.getByRole("listitem")).toHaveCount(2);
