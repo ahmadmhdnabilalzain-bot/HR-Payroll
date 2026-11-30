@@ -6,6 +6,7 @@ import { mayView } from "../asks/model";
 import { ChainSteps, longDate } from "../asks/parts";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { MessageButton } from "../messages/MessageButton";
 import { NotFound } from "../people/papers/Outside";
 import b from "../ui/button.module.css";
@@ -30,9 +31,10 @@ type Sh = "note" | "returned" | "declined" | null;
 
 /** Where the request is, as steps the requester can follow. */
 function Progress(p: { r: ItRow }) {
+  const { t: tr } = useLocale();
   const at = STATUS_STEPS.indexOf(p.r.view as never);
   return (
-    <ol className={s.steps} aria-label="Status steps">
+    <ol className={s.steps} aria-label={tr("swFleetIt.irStepsAria")}>
       {STATUS_STEPS.map((x, i) => (
         <li key={x} className={s.step} data-state={p.r.view === "declined"
           ? "todo" : i < at ? "done" : i === at ? (x === "delivered"
@@ -41,8 +43,8 @@ function Progress(p: { r: ItRow }) {
           <span className={s.stepBody}>
             <span className={s.stepName}>{STATUS_TEXT[x]}</span>
             {x === "ordered" && p.r.expected !== null && (
-              <span className={s.muted}>Expected {longDate(
-                p.r.expected)}</span>)}
+              <span className={s.muted}>{tr("swFleetIt.irExpected", {
+                date: longDate(p.r.expected) })}</span>)}
           </span>
         </li>
       ))}
@@ -50,7 +52,7 @@ function Progress(p: { r: ItRow }) {
         <li className={s.step} data-state="stop">
           <span className={s.mark} aria-hidden="true">!</span>
           <span className={s.stepBody}>
-            <span className={s.stepName}>Declined</span>
+            <span className={s.stepName}>{tr("swFleetIt.irDeclined")}</span>
             <span className={s.muted}>{p.r.reason ?? ""}</span>
           </span>
         </li>)}
@@ -68,13 +70,15 @@ function Progress(p: { r: ItRow }) {
 export function ItRecord(p: { id: string; back?: { label: string;
   href: string } }) {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const act = useItActions();
   const [sheet, setSheet] = useState<Sh>(null);
   const [text, setText] = useState("");
   const r = itRowById(data, state, p.id);
   const back = p.back ?? (state.role === "it" || state.role === "hr" ||
-    state.role === "gm" ? { label: "IT requests", href: hrefOf("it") }
-    : { label: "Request something", href: hrefOf("me", "ask") });
+    state.role === "gm" ? { label: tr("swFleetIt.irBackIt"),
+      href: hrefOf("it") }
+    : { label: tr("swFleetIt.irBackAsk"), href: hrefOf("me", "ask") });
   if (r === null || !mayView(data, state, r)) {
     return <NotFound what="request" back={back.label} href={back.href} />;
   }
@@ -89,37 +93,45 @@ export function ItRecord(p: { id: string; back?: { label: string;
   const closed = r.view === "delivered" || r.view === "declined" ||
     r.view === "withdrawn";
   const due = reminderOn(r);
+  const waitVars = r.view === "waiting-signoff" ? { name:
+    pr.current!.name, role: pr.current!.roleText, date: due === null ? ""
+    : longDate(due) } : {};
   const next = r.view === "waiting-signoff"
-    ? `Waiting for ${pr.current!.name} (${pr.current!.roleText}) to ` +
-      `sign off.${due === null ? "" : ` They are reminded on ${
-        longDate(due)}.`} Nothing is ordered until then.`
-    : r.view === "ready-to-order" ? `${r.atIt ? "IT" : ""} reserves, ` +
-      "orders or gives it out. The stock is held for it already."
-      : r.view === "ordered" ? `Ordered, expected ${r.expected === null
-        ? "soon" : longDate(r.expected)}. IT sets it to ready to collect.`
-        : r.view === "ready-to-collect" ? "Ready to collect at " +
-          `${r.choices.site ?? "the site"}.`
-          : r.view === "delivered" ? "Delivered. It shows under My " +
-            "equipment on the profile."
-            : r.view === "declined" ? `Declined${r.reason === null ? ""
-              : `: ${r.reason}`}.`
-              : r.view === "returned" ? `Returned: ${pr.last?.comment ??
-                "see the comment"}.` : "Withdrawn.";
+    ? tr(due === null ? "swFleetIt.irWaiting" : "swFleetIt.irWaitingRem",
+      waitVars)
+    : r.view === "ready-to-order" ? tr(r.atIt ? "swFleetIt.irReadyIt"
+      : "swFleetIt.irReadyOther")
+      : r.view === "ordered" ? tr("swFleetIt.irOrdered", { when:
+        r.expected === null ? tr("swFleetIt.irSoon") : longDate(r.expected) })
+        : r.view === "ready-to-collect" ? tr("swFleetIt.irCollect", {
+          site: r.choices.site ?? tr("swFleetIt.irTheSite") })
+          : r.view === "delivered" ? tr("swFleetIt.irDelivered")
+            : r.view === "declined" ? (r.reason === null
+              ? tr("swFleetIt.irDeclinedPlain")
+              : tr("swFleetIt.irDeclinedNote", { reason: r.reason }))
+              : r.view === "returned" ? tr("swFleetIt.irReturned", {
+                comment: pr.last?.comment ?? tr("swFleetIt.irSeeComment") })
+                : tr("swFleetIt.irWithdrawn");
   const primary = signerTurn ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
-        onClick={() => act.sign(r, "signed", null)}>Sign off</button>
+        onClick={() => act.sign(r, "signed", null)}>
+        {tr("swFleetIt.irSignOff")}</button>
       <button type="button" className={`${b.btn} ${b.secondary}`}
-        onClick={() => setSheet("returned")}>Return with comment</button>
+        onClick={() => setSheet("returned")}>
+        {tr("swFleetIt.irReturnComment")}</button>
       <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => setSheet("declined")}>Decline</button>
+        onClick={() => setSheet("declined")}>
+        {tr("swFleetIt.irDecline")}</button>
     </>
   ) : pr.state === "returned" && r.employeeId === me ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
-      onClick={() => act.resend(r)}>Send again</button>
+      onClick={() => act.resend(r)}>
+      {tr("swFleetIt.irSendAgain")}</button>
   ) : pr.state === "waiting" && r.employeeId === me && !r.atIt ? (
     <button type="button" className={`${b.btn} ${b.quiet}`}
-      onClick={() => act.withdraw(r)}>Withdraw</button>
+      onClick={() => act.withdraw(r)}>
+      {tr("swFleetIt.irWithdraw")}</button>
   ) : undefined;
   const stop = (): void => {
     if (sheet === "returned" || sheet === "declined") {
@@ -128,86 +140,93 @@ export function ItRecord(p: { id: string; back?: { label: string;
     setSheet(null);
     setText("");
   };
-  const facts: [string, string][] = [["Request", r.name],
-    ["What", r.choices.model ?? r.choices.target ?? r.choices.topic ??
-      r.choices.kind ?? ""],
-    ["Why", r.choices.reason ?? r.choices.fault ?? r.choices.rights ??
-      ""],
-    ["How urgent", r.choices.urgency ?? ""],
-    ["Needed by", r.choices.needed === undefined ? ""
+  const facts: [string, string][] = [[tr("swFleetIt.irFactRequest"), r.name],
+    [tr("swFleetIt.irFactWhat"), r.choices.model ?? r.choices.target ??
+      r.choices.topic ?? r.choices.kind ?? ""],
+    [tr("swFleetIt.irFactWhy"), r.choices.reason ?? r.choices.fault ??
+      r.choices.rights ?? ""],
+    [tr("swFleetIt.irFactUrgent"), r.choices.urgency ?? ""],
+    [tr("swFleetIt.irFactNeeded"), r.choices.needed === undefined ? ""
       : longDate(r.choices.needed)],
-    ["Deliver to", r.choices.site ?? ""],
-    ["Note", r.choices.note ?? ""]];
+    [tr("swFleetIt.irFactDeliver"), r.choices.site ?? ""],
+    [tr("swFleetIt.irFactNote"), r.choices.note ?? ""]];
   return (
     <>
       <DropBar target="it-cost" subject={r.id}
-        label="Attach the supplier invoice" />
+        label={tr("swFleetIt.irAttach")} />
       <CostNote askId={r.id} />
       <RecordTabs title={r.name} back={back}
         lede={`${who?.name.en ?? ""}, ${who?.role.en ?? ""}${
           r.model === undefined ? "" : `. ${r.model.name}`}`}
         status={{ word: r.viewText, tone: TONE[r.view] }}
-        stats={[{ label: "Since", value: longDate(r.sentOn) },
-          { label: "Owner", value: owner.name },
-          { label: "Cost class", value: r.costClass === null ? "None"
-            : data.it.classText[r.costClass] }]}
+        stats={[{ label: tr("swFleetIt.irStatSince"),
+          value: longDate(r.sentOn) },
+          { label: tr("swFleetIt.irStatOwner"), value: owner.name },
+          { label: tr("swFleetIt.irStatClass"), value: r.costClass === null
+            ? tr("swFleetIt.irNone") : data.it.classText[r.costClass] }]}
         next={next} actions={primary}
         history={historyOf(data, state, r).map((h) => ({
           when: longDate(h.on), what: h.text }))}
         tabs={[
-          { id: "request", label: "Request", render: () => (
+          { id: "request", label: tr("swFleetIt.irTabRequest"),
+            render: () => (
             <div className={s.form}>
               <dl className={s.facts}>
                 {facts.filter(([, v]) => v !== "").map(([k, v]) => (
                   <div key={k} className={s.factRow}>
                     <dt>{k}</dt><dd>{v}</dd></div>))}
-                <div className={s.factRow}><dt>Employee</dt>
+                <div className={s.factRow}><dt>{tr("swFleetIt.irEmployee")}</dt>
                   <dd>{rec.name}, {rec.number}, {rec.jobTitle}</dd></div>
                 {office && r.cost > 0n && (
-                  <div className={s.factRow}><dt>Cost</dt>
+                  <div className={s.factRow}><dt>{tr("swFleetIt.irCost")}</dt>
                     <dd><Money value={fils(r.cost)} size="sm" /></dd>
                   </div>)}
               </dl>
-              <h2 className={s.sectionTitle}>Status</h2>
+              <h2 className={s.sectionTitle}>{tr("swFleetIt.irStatusH")}</h2>
               <Progress r={r} />
-              <h2 className={s.sectionTitle}>Next steps</h2>
+              <h2 className={s.sectionTitle}>{tr("swFleetIt.irNextH")}</h2>
               <div className={s.actions}>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   disabled={closed} onClick={() => act.remind(r)}>
-                  Remind {owner.name}</button>
+                  {tr("swFleetIt.irRemind", { name: owner.name })}</button>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   disabled={closed} onClick={() => act.escalate(r)}>
-                  Escalate</button>
+                  {tr("swFleetIt.irEscalate")}</button>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => setSheet("note")}>Add a note</button>
+                  onClick={() => setSheet("note")}>
+                  {tr("swFleetIt.irAddNote")}</button>
                 <MessageButton personId={r.employeeId === me
                   ? owner.id : r.employeeId} />
               </div>
             </div>) },
           ...(state.role === "it" || office ? [{ id: "fulfil",
-            label: "Fulfilment", render: () => <Fulfil r={r} /> }] : []),
-          { id: "steps", label: "Who signs", render: () => (
+            label: tr("swFleetIt.irTabFulfil"),
+            render: () => <Fulfil r={r} /> }] : []),
+          { id: "steps", label: tr("swFleetIt.irTabSigns"), render: () => (
             <ChainSteps chain={r.chain} signed={pr.signed}
               current={pr.current?.order ?? null}
               stopped={pr.state === "returned" || pr.state === "declined"
                 ? pr.last : null} />) },
         ]} />
       <Sheet open={sheet !== null} onClose={() => setSheet(null)}
-        title={sheet === "note" ? "Add a note" : sheet === "returned"
-          ? "Return with a comment" : "Decline"}>
+        title={tr(sheet === "note" ? "swFleetIt.irAddNote"
+          : sheet === "returned" ? "swFleetIt.irReturnTitle"
+            : "swFleetIt.irDecline")}>
         <div className={s.form}>
-          <label className={t.field}>{sheet === "note" ? "Note"
-            : "Comment"}
+          <label className={t.field}>{tr(sheet === "note"
+            ? "swFleetIt.irNoteLabel" : "swFleetIt.irCommentLabel")}
             <textarea value={text} rows={3} onChange={(e) =>
               setText(e.target.value)} />
           </label>
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={text.trim() === ""} onClick={stop}>
-              {sheet === "note" ? "Save the note" : sheet === "returned"
-                ? "Return" : "Decline"}</button>
+              {tr(sheet === "note" ? "swFleetIt.irSaveNote"
+                : sheet === "returned" ? "swFleetIt.irReturn"
+                  : "swFleetIt.irDecline")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setSheet(null)}>Cancel</button>
+              onClick={() => setSheet(null)}>
+              {tr("swFleetIt.irCancel")}</button>
           </div>
         </div>
       </Sheet>

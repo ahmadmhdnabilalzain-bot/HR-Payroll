@@ -15,11 +15,12 @@ import type {
 import { hrefOf, navigate } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { NotFound } from "../../people/papers/Outside";
 import b from "../../ui/button.module.css";
 import { FilterList, PageFoot, PageHead, StatusPill } from
   "../../ui/templates";
-import t from "../../ui/templates/templates.module.css";
+import tf from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
 
 const LIST = hrefOf("setup", "request-templates");
@@ -41,32 +42,36 @@ export function Templates(p: { rest: string[] }) {
 
 function TemplateList() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rows = templatesOf(data, state);
   return (
-    <FilterList title="Request templates"
-      lede={"The letters and requests staff can ask for, with the text " +
-        "and who signs. Staff fill nothing in: their record does."}
+    <FilterList title={t("swSetup.tplTitle")}
+      lede={t("swSetup.tplLede")}
       rows={rows} rowKey={(x) => x.id} searchText={(x) => x.name}
       rowHref={(x) => hrefOf("setup", "request-templates", x.id)}
-      segments={[{ id: "all", label: "All", match: () => true },
-        { id: "on", label: "Published", match: (x) => x.published },
-        { id: "off", label: "Not published", match: (x) => !x.published }]}
+      segments={[{ id: "all", label: t("swSetup.shAll"), match: () => true },
+        { id: "on", label: t("swSetup.shPublished"),
+          match: (x) => x.published },
+        { id: "off", label: t("swSetup.shNotPublished"),
+          match: (x) => !x.published }]}
       columns={[
-        { key: "n", label: "Template", render: (x) => x.name },
-        { key: "g", label: "Kind", render: (x) =>
+        { key: "n", label: t("swSetup.tplColTemplate"),
+          render: (x) => x.name },
+        { key: "g", label: t("swSetup.shKind"), render: (x) =>
           data.signing.groupText[x.group] },
-        { key: "c", label: "Signed by", render: (x) =>
+        { key: "c", label: t("swSetup.shSigned"), render: (x) =>
           stepsFor(data, state, x.signing).map((r) =>
-            data.signing.roleText[r.role]).join(", then ") },
-        { key: "s", label: "Status", render: (x) => (
+            data.signing.roleText[r.role]).join(t("swSetup.sgnThen")) },
+        { key: "s", label: t("swSetup.shStatus"), render: (x) => (
           <StatusPill tone={x.published ? "ok" : "neutral"}>
-            {x.published ? "Published" : "Not published"}</StatusPill>) },
+            {x.published ? t("swSetup.shPublished")
+              : t("swSetup.shNotPublished")}</StatusPill>) },
       ]}
       actions={(
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("setup", "request-templates", "new")}>
-          New template</a>)}
-      empty="No templates." />
+          {t("swSetup.tplNew")}</a>)}
+      empty={t("swSetup.tplEmpty")} />
   );
 }
 
@@ -82,6 +87,7 @@ const blank = (n: number): RequestTemplate => ({ id: `tpl-new-${n}`,
 function TemplateEdit(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const all = templatesOf(data, state);
   const found = p.id === "new" ? blank(state.nextAsk)
     : all.find((x) => x.id === p.id) ?? null;
@@ -91,7 +97,8 @@ function TemplateEdit(p: { id: string }) {
   const [who, setWho] = useState(data.people.personas().employeeId);
   const body = useRef<HTMLTextAreaElement>(null);
   if (d === null) {
-    return <NotFound what="template" back="Request templates" href={LIST} />;
+    return <NotFound what="template" back={t("swSetup.tplBack")}
+      href={LIST} />;
   }
   const me = personFor(data, state.role);
   const set = (patch: Partial<RequestTemplate>): void =>
@@ -102,10 +109,11 @@ function TemplateEdit(p: { id: string }) {
     setError(err);
     if (err !== null) return false;
     const fixed = { ...next, summary: next.summary === ""
-      ? `${next.name}, from your record.` : next.summary };
+      ? t("swSetup.tplSummary", { name: next.name }) : next.summary };
     dispatch({ type: "template-save", edit: { template: fixed, by: me,
       on: data.signing.asOf, what } });
-    toast.show(`${what[0]!.toUpperCase()}${what.slice(1)}.`, () =>
+    toast.show(t("swSetup.tplToast", { what: `${what[0]!.toUpperCase()}${
+      what.slice(1)}` }), () =>
       dispatch({ type: "template-undo", id: fixed.id }));
     return true;
   };
@@ -121,24 +129,25 @@ function TemplateEdit(p: { id: string }) {
     const first = data.signing.options(f, d.signing)[0];
     if (first !== undefined) choices[f] = first;
   }
-  const preview: LetterDoc = { name: d.name === "" ? "New template"
+  const preview: LetterDoc = { name: d.name === "" ? t("swSetup.tplNew")
     : d.name, body: d.body, letterhead: d.letterhead,
   showsPay: d.showsPay, employeeId: who, choices,
   addressee: data.signing.addressee(choices),
   on: data.signing.asOf, chain: chain.steps, signed: [], draft: true };
   return (
     <div className={s.page}>
-      <PageHead title={isNew ? "New template" : d.name}
-        back={{ label: "Request templates", href: LIST }}
+      <PageHead title={isNew ? t("swSetup.tplNew") : d.name}
+        back={{ label: t("swSetup.tplBack"), href: LIST }}
         badge={<StatusPill tone={d.published ? "ok" : "neutral"} pill>
-          {d.published ? "Published" : "Not published"}</StatusPill>} />
+          {d.published ? t("swSetup.shPublished")
+            : t("swSetup.shNotPublished")}</StatusPill>} />
       <div className={s.split}>
-        <section className={s.form} aria-label="Template">
-          <label className={t.field}>Name
+        <section className={s.form} aria-label={t("swSetup.tplColTemplate")}>
+          <label className={tf.field}>{t("swSetup.shName")}
             <input value={d.name} onChange={(e) =>
               set({ name: e.target.value })} />
           </label>
-          <label className={t.field}>Kind
+          <label className={tf.field}>{t("swSetup.shKind")}
             <select value={d.group} onChange={(e) =>
               set({ group: e.target.value as RequestGroup })}>
               {GROUPS.map((g) => (
@@ -146,18 +155,18 @@ function TemplateEdit(p: { id: string }) {
                 </option>))}
             </select>
           </label>
-          <label className={t.field}>Who signs (from Who signs what)
+          <label className={tf.field}>{t("swSetup.tplWho")}
             <select value={d.signing} onChange={(e) =>
               set({ signing: e.target.value as RequestTypeId })}>
               {data.signing.table.filter((r) => r.group === "letters" ||
                 r.group === "access").map((r) => (
                 <option key={r.type} value={r.type}>{r.label}: {stepsFor(
                   data, state, r.type).map((x) =>
-                  data.signing.roleText[x.role]).join(", then ")}
+                  data.signing.roleText[x.role]).join(t("swSetup.sgnThen"))}
                 </option>))}
             </select>
           </label>
-          <label className={t.field}>Letterhead
+          <label className={tf.field}>{t("swSetup.tplLetterhead")}
             <select value={d.letterhead} onChange={(e) =>
               set({ letterhead: e.target.value as Letterhead })}>
               {(["head-office", "plain"] as const).map((x) => (
@@ -165,7 +174,7 @@ function TemplateEdit(p: { id: string }) {
                 </option>))}
             </select>
           </label>
-          <label className={t.field}>Who may ask for it
+          <label className={tf.field}>{t("swSetup.tplAudience")}
             <select value={d.audience} onChange={(e) =>
               set({ audience: e.target.value as Audience })}>
               {(["everyone", "confirmed"] as const).map((x) => (
@@ -173,19 +182,20 @@ function TemplateEdit(p: { id: string }) {
                 </option>))}
             </select>
           </label>
-          <label className={t.field}>Ready in
+          <label className={tf.field}>{t("swSetup.tplReadyIn")}
             <select value={d.turnaroundDays === null ? ""
               : String(d.turnaroundDays)} onChange={(e) => set({
               turnaroundDays: e.target.value === "" ? null
                 : Number(e.target.value) })}>
-              <option value="">As the chain takes</option>
+              <option value="">{t("swSetup.tplAsChain")}</option>
               {[1, 2, 3, 5].map((n) => (
-                <option key={n} value={String(n)}>{n} working{" "}
-                  {n === 1 ? "day" : "days"}</option>))}
+                <option key={n} value={String(n)}>
+                  {t("swSetup.sgnWorkingDays", { count: n })}</option>))}
             </select>
           </label>
           <fieldset className={s.checks}>
-            <legend className={s.sectionTitle}>Staff choose</legend>
+            <legend className={s.sectionTitle}>
+              {t("swSetup.tplStaffChoose")}</legend>
             {FIELDS.map((f) => (
               <label key={f} className={s.check}>
                 <input type="checkbox" checked={d.fields.includes(f)}
@@ -196,15 +206,15 @@ function TemplateEdit(p: { id: string }) {
             <label className={s.check}>
               <input type="checkbox" checked={d.showsPay}
                 onChange={(e) => set({ showsPay: e.target.checked })} />
-              May show pay
+              {t("swSetup.tplShowPay")}
             </label>
           </fieldset>
-          <label className={t.field}>Text
+          <label className={tf.field}>{t("swSetup.tplText")}
             <textarea ref={body} className={s.body} value={d.body}
               onChange={(e) => set({ body: e.target.value })} />
-            <small>A blank line starts a new paragraph.</small>
+            <small>{t("swSetup.tplBlankLine")}</small>
           </label>
-          <div className={s.chips} aria-label="Insert a placeholder">
+          <div className={s.chips} aria-label={t("swSetup.tplInsert")}>
             {data.signing.placeholders.filter((k) => k !== "salary" ||
               d.showsPay).map((k) => (
               <button key={k} type="button" className={s.chip}
@@ -213,29 +223,33 @@ function TemplateEdit(p: { id: string }) {
           {error !== null && <p className={s.warn} role="alert">{error}</p>}
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={() => { if (save(d, isNew ? "created a template"
-                : "edited a template") && isNew) {
+              onClick={() => { if (save(d, isNew
+                ? t("swSetup.tplWhatCreated")
+                : t("swSetup.tplWhatEdited")) && isNew) {
                 navigate("setup", "request-templates", d.id);
-              } }}>Save</button>
+              } }}>{t("swSetup.shSave")}</button>
             {!isNew && (
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => { const next = { ...d,
                   published: !d.published };
-                if (save(next, next.published ? "published a template"
-                  : "unpublished a template")) setD(next); }}>
-                {d.published ? "Unpublish" : "Publish"}</button>)}
+                if (save(next, next.published
+                  ? t("swSetup.tplWhatPublished")
+                  : t("swSetup.tplWhatUnpublished"))) setD(next); }}>
+                {d.published ? t("swSetup.tplUnpublish")
+                  : t("swSetup.tplPublish")}</button>)}
             {!isNew && (
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => { const copy = { ...d,
                   id: `tpl-new-${state.nextAsk}`,
-                  name: `${d.name} (copy)`, published: false };
-                if (save(copy, "duplicated a template")) {
+                  name: t("swSetup.tplCopy", { name: d.name }),
+                  published: false };
+                if (save(copy, t("swSetup.tplWhatDuplicated"))) {
                   navigate("setup", "request-templates", copy.id);
-                } }}>Duplicate</button>)}
+                } }}>{t("swSetup.tplDuplicate")}</button>)}
           </div>
         </section>
-        <section className={s.form} aria-label="Preview">
-          <label className={t.field}>Preview for
+        <section className={s.form} aria-label={t("swSetup.shPreview")}>
+          <label className={tf.field}>{t("swSetup.tplPreviewFor")}
             <select value={who} onChange={(e) => setWho(e.target.value)}>
               {people.map((x) => (
                 <option key={x.id} value={x.id}>{x.name.en}</option>))}
@@ -245,7 +259,7 @@ function TemplateEdit(p: { id: string }) {
             <>
               <LetterView doc={preview} />
               <div className={s.actions}>
-                <DownloadPdf menu={false} label="Download preview PDF"
+                <DownloadPdf menu={false} label={t("swSetup.tplDownloadPdf")}
                   doc={() => letterDocPdf(data, state.role, preview)} />
                 <PrintPdf doc={() => letterDocPdf(data, state.role,
                   preview)} className={`${b.btn} ${b.quiet}`} />

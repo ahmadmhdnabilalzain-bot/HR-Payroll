@@ -3,6 +3,7 @@ import type { Fils } from "@payroll/engine";
 import { Explainable } from "../components/explain";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { Money } from "../ui/Money";
@@ -28,6 +29,7 @@ import s from "./shifts.module.css";
  * worked out, before it is published. Publishing tells each person.
  */
 export function Roster(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
@@ -72,48 +74,48 @@ export function Roster(p: { where: Where; scope: Scope }) {
       `${String(pending.length)} changes after publishing.`, branchId,
   monday), "The people whose shift changed have been told.");
   return (
-    <Frame where={p.where} scope={p.scope} title="Shifts"
-      lede={"Who works where, week by week. Patterns fill the weeks; " +
-        "people's own days off and leave are respected; each change says " +
-        "what it would do before you put it on."}
+    <Frame where={p.where} scope={p.scope} title={t("swShifts.roTitle")}
+      lede={t("swShifts.roLede")}
       actions={(
         <>
           <DownloadDoc doc={() => rosterDoc(d, v, branchId, monday,
             published)} filename={`roster-${branchId}-${monday}.pdf`} />
           {can && (
             <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => setAuto(true)}>Automatic schedule</button>
+              onClick={() => setAuto(true)}>{t("swShifts.roAuto")}
+            </button>
           )}
           {can && !published && (
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={publish}>Publish this week</button>
+              onClick={publish}>{t("swShifts.roPublish")}</button>
           )}
           {can && published && pending.length > 0 && (
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={republish}>Tell staff about {pending.length}
-              {" "}{pending.length === 1 ? "change" : "changes"}</button>
+              onClick={republish}>{t("swShifts.roTell", {
+                count: pending.length })}</button>
           )}
         </>
       )}>
       <dl className={s.strip}>
-        <div><dd>{gaps.length}</dd><dt>coverage gaps this week</dt></div>
-        <div><dd>{overHours}</dd><dt>hours over the most wanted</dt></div>
-        <div><dd>{warns.length}</dd><dt>checks to look at</dt></div>
+        <div><dd>{gaps.length}</dd><dt>{t("swShifts.roGaps")}</dt></div>
+        <div><dd>{overHours}</dd><dt>{t("swShifts.roOverHrs")}</dt></div>
+        <div><dd>{warns.length}</dd><dt>{t("swShifts.roChecks")}</dt></div>
         <div><dd><Explainable explanation={extraExplanation(
-          `shifts:extra:${branchId}:${monday}`, "Extra pay planned in " +
-          "this week's roster", `${d.shifts.branch(branchId).name}, ` +
+          `shifts:extra:${branchId}:${monday}`,
+          t("swShifts.roExtraTitle"), `${d.shifts.branch(branchId).name}, ` +
           weekText(d, monday), extras)}>
           <Money value={extraTotal} size="md" tween={false} />
-        </Explainable></dd><dt>extra pay if published as it is</dt></div>
+        </Explainable></dd><dt>{t("swShifts.roExtraDt")}</dt></div>
       </dl>
       {auto && <AutoPanel v={v} branchId={branchId} monday={monday}
         onClose={() => setAuto(false)} />}
       {edit !== null && <EditCell {...edit} branchId={branchId}
         monday={monday} onClose={() => setEdit(null)} />}
       <div className={s.scroll} role="region" tabIndex={0}
-        aria-label="The week's roster, scrolls sideways">
+        aria-label={t("swShifts.roAria")}>
         <table className={s.grid}>
-          <thead><tr><th scope="col">Person</th>{week.map((x) => (
+          <thead><tr><th scope="col">{t("swShifts.roColPerson")}</th>
+            {week.map((x) => (
             <th key={x} scope="col">{d.shifts.lib.dayWord(x).slice(0, 7)}
             </th>))}</tr></thead>
           <tbody>
@@ -134,8 +136,9 @@ export function Roster(p: { where: Where; scope: Scope }) {
                       {can ? (
                         <button type="button" className={s.cell} {...attrs}
                           onClick={() => setEdit({ id: x.id, date })}
-                          aria-label={`Change ${x.name}, ${d.shifts.lib
-                            .dayWord(date)}`}>{face}</button>
+                          aria-label={t("swShifts.roChange", { name: x.name,
+                            day: d.shifts.lib.dayWord(date) })}>{face}
+                        </button>
                       ) : <span className={s.cell} {...attrs}>{face}</span>}
                     </td>
                   );
@@ -145,13 +148,11 @@ export function Roster(p: { where: Where; scope: Scope }) {
           </tbody>
         </table>
       </div>
-      <p className={s.muted}>A thick border means a check below applies to
-        that day. A wavy underline is a change made after publishing.
-        "Cannot work" is the person's own entry.</p>
+      <p className={s.muted}>{t("swShifts.roLegend")}</p>
       <section className={s.section} aria-labelledby="warn-h">
-        <h2 className={s.h2} id="warn-h">Checks on this week</h2>
-        {warns.length === 0 ? <p className={s.muted}>The rule pack and the
-          company settings find nothing to say about this week.</p> : (
+        <h2 className={s.h2} id="warn-h">{t("swShifts.roChecksHead")}</h2>
+        {warns.length === 0 ? <p className={s.muted}>{t(
+          "swShifts.roChecksNone")}</p> : (
           <ul className={s.list}>
             {warns.map((w) => (
               <li key={w.id} className={s.item}>
@@ -168,20 +169,23 @@ export function Roster(p: { where: Where; scope: Scope }) {
       {state.shifts.log.some((c) => c.branchId === branchId &&
         week.includes(c.date)) && (
         <section className={s.section} aria-labelledby="chg-h">
-          <h2 className={s.h2} id="chg-h">Changes this week</h2>
+          <h2 className={s.h2} id="chg-h">{t("swShifts.roChgHead")}</h2>
           <ul className={s.list}>
             {state.shifts.log.filter((c) => c.branchId === branchId &&
               week.includes(c.date)).map((c) => (
               <li key={c.id} className={s.item}>
-                {d.shifts.people.find((x) => x.id === c.employeeId)?.name},
-                {" "}{d.shifts.lib.dayWord(c.date)}: {c.from === null ? "off"
-                  : d.shifts.shifts.find((x) => x.id === c.from)?.label}
-                {" to "}{c.to === null ? "off" : d.shifts.shifts.find((x) =>
-                  x.id === c.to)?.label}.{" "}
+                {t("swShifts.roChgLine", { name: d.shifts.people.find(
+                  (x) => x.id === c.employeeId)?.name ?? "",
+                day: d.shifts.lib.dayWord(c.date),
+                from: c.from === null ? t("swShifts.roOff")
+                  : d.shifts.shifts.find((x) => x.id === c.from)?.label
+                    ?? "",
+                to: c.to === null ? t("swShifts.roOff")
+                  : d.shifts.shifts.find((x) => x.id === c.to)?.label
+                    ?? "" })}{" "}
                 <span className={s.source}>{c.afterPublish ? (c.told
-                  ? "After publishing, staff told"
-                  : "After publishing, staff not told yet")
-                  : "Before publishing"}</span>
+                  ? t("swShifts.roAfterTold") : t("swShifts.roAfterNot"))
+                  : t("swShifts.roBefore")}</span>
               </li>
             ))}
           </ul>

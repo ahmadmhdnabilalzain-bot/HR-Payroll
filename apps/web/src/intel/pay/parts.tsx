@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { hrefOf } from "../../demo/route";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
 import { PageHead } from "../../ui/templates";
@@ -14,22 +15,23 @@ export const ipHref = (...rest: string[]): string =>
   hrefOf("intel-pay", ...rest);
 
 /** Page names for the hub and the back links. */
-export const PAGE_TITLE: Record<Exclude<IpPage, "finding">, string> = {
-  liability: "Liability ticker", wps: "File check before the bank",
-  holdback: "Commission hold-back", recurring: "Recurring charges",
-  slider: "Compensation slider", lattice: "Career lattice",
-  dependants: "Dependants and allowances", travel: "Business travel",
-  settings: "Pay intelligence settings" };
+export const PAGE_TITLE: Record<Exclude<IpPage, "finding">, MessageKey> = {
+  liability: "swIntelPay.pageLiability", wps: "swIntelPay.pageWps",
+  holdback: "swIntelPay.pageHoldback", recurring: "swIntelPay.pageRecurring",
+  slider: "swIntelPay.pageSlider", lattice: "swIntelPay.pageLattice",
+  dependants: "swIntelPay.pageDependants", travel: "swIntelPay.pageTravel",
+  settings: "swIntelPay.pageSettings" };
 
 /** A page that does not exist, or that this person may not open. */
 export function NotAvailable() {
+  const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby="ip-na">
-      <PageHead id="ip-na" title="Not available"
-        lede="It may have been removed, or it is not yours to open."
-        back={{ label: "Home", href: hrefOf("home") }} />
+      <PageHead id="ip-na" title={t("swIntelPay.naTitle")}
+        lede={t("swIntelPay.naLede")}
+        back={{ label: t("swIntelPay.naHome"), href: hrefOf("home") }} />
       <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a></p>
+        {t("swIntelPay.naGoHome")}</a></p>
     </section>
   );
 }

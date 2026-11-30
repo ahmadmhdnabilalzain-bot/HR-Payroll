@@ -21,7 +21,7 @@ interface Line { id: string; employeeId: string; dayIso: string;
 /** T11: attendance corrections, proposed by HR and signed off by the GM. */
 export function Corrections() {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const me = useActor();
   const names = useNames();
@@ -75,7 +75,8 @@ export function Corrections() {
             const [text, tone] = word(l);
             return <Status tone={tone}>{text}</Status>;
           } },
-          { key: "a", label: "Action", render: (l) => l.ask !== null
+          { key: "a", label: t("swShifts.tmAction"),
+            render: (l) => l.ask !== null
             ? (waitingFor([l.ask], state.role) > 0 ? (
               <span className={f.row}>
                 <button type="button" className={`${b.btn} ${b.primary}`}

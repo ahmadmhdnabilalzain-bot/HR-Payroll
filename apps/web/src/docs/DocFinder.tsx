@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { DropBar } from "../docread/DropDocument";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { useDemo } from "../demo/state";
 import { StatusPill, FilterList } from "../ui/templates";
 import { mayOpen, viewerOf } from "./access";
@@ -10,17 +12,19 @@ import { OpenDocument } from "./OpenDocument";
 import type { DocRecord } from "./types";
 import s from "./docs.module.css";
 
-type Group = { id: string; label: string;
+type Group = { id: string; label: MessageKey;
   has: (d: DocRecord) => boolean };
 
 const GROUPS: Group[] = [
-  { id: "id", label: "Identity papers", has: (d) => d.cls === "id" &&
+  { id: "id", label: "swProMeDocs.docFindIdentity",
+    has: (d) => d.cls === "id" &&
     d.sensitive },
-  { id: "pay", label: "Pay", has: (d) => d.cls === "pay" },
-  { id: "letters", label: "Letters and signed", has: (d) =>
+  { id: "pay", label: "swProMeDocs.docFindPay", has: (d) => d.cls === "pay" },
+  { id: "letters", label: "swProMeDocs.docFindLetters", has: (d) =>
     d.kind === "letter" || d.kind === "esign" || d.kind ===
     "gov-letter" },
-  { id: "company", label: "Company", has: (d) => d.cls === "company" ||
+  { id: "company", label: "swProMeDocs.docFindCompany",
+    has: (d) => d.cls === "company" ||
     d.cls === "policy" },
 ];
 
@@ -31,6 +35,7 @@ const GROUPS: Group[] = [
  */
 export function DocFinder() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const viewer = viewerOf(data, state);
   const all = useMemo(() => allDocs({ d: data, s: state }),
     [data, state]);
@@ -39,33 +44,39 @@ export function DocFinder() {
   return (
     <>
     <DropBar target="employee-doc" />
-    <FilterList title="Documents"
-      lede={`Every document you may open.${hidden === 0 ? ""
-        : ` ${hidden} more exist and are not shown to you.`}`}
+    <FilterList title={t("swProMeDocs.docDocuments")}
+      lede={hidden === 0 ? t("swProMeDocs.docFindLede")
+        : t("swProMeDocs.docFindLedeHidden", { hidden })}
       rows={rows} rowKey={(d) => d.id}
       rowHref={(d) => docHref(d.kind, d.subject)}
       searchText={(d) => `${d.title} ${d.holderName} ${d.kind}`}
-      searchPlaceholder="Search a name or a paper"
-      segments={[{ id: "all", label: "All", match: () => true },
-        ...GROUPS.map((g) => ({ id: g.id, label: g.label,
+      searchPlaceholder={t("swProMeDocs.docFindSearch")}
+      segments={[{ id: "all", label: t("swProMeDocs.docFindAll"),
+        match: () => true },
+        ...GROUPS.map((g) => ({ id: g.id, label: t(g.label),
           match: g.has }))]}
       columns={[
-        { key: "d", label: "Document", render: (d) => (
+        { key: "d", label: t("swProMeDocs.docDocument"), render: (d) => (
           <OpenDocument kind={d.kind} subject={d.subject}>
             {d.title}</OpenDocument>) },
-        { key: "h", label: "Holder", render: (d) => d.holderName },
-        { key: "n", label: "Number", render: (d) => d.numberMasked ?? "" },
-        { key: "e", label: "Ends", render: (d) => d.expiresOn === null
+        { key: "h", label: t("swProMeDocs.docFindHolder"),
+          render: (d) => d.holderName },
+        { key: "n", label: t("swProMeDocs.docFindNumber"),
+          render: (d) => d.numberMasked ?? "" },
+        { key: "e", label: t("swProMeDocs.docFindEnds"),
+          render: (d) => d.expiresOn === null
           ? "" : longDate(d.expiresOn) },
-        { key: "s", label: "Status", render: (d) => d.daysLeft === null
-          ? <span className={s.muted}>On file</span>
+        { key: "s", label: t("swProMeDocs.docFindStatus"),
+          render: (d) => d.daysLeft === null
+          ? <span className={s.muted}>{t("swProMeDocs.docFindOnFile")}</span>
           : <StatusPill tone={d.daysLeft < 0 ? "stop"
             : d.daysLeft <= 30 ? "warn" : "done"}>{d.daysLeft < 0
-            ? "Expired" : d.daysLeft <= 30 ? "Ends soon" : "Valid"}
+            ? t("swProMeDocs.docExpired") : d.daysLeft <= 30
+            ? t("swProMeDocs.docEndsSoon") : t("swProMeDocs.docValid")}
           </StatusPill> }]}
       rowActions={(d) => <OpenDocument kind={d.kind} subject={d.subject}
-        variant="button">Open</OpenDocument>}
-      empty="No documents to show." />
+        variant="button">{t("swProMeDocs.docOpen")}</OpenDocument>}
+      empty={t("swProMeDocs.docFindEmpty")} />
     </>
   );
 }

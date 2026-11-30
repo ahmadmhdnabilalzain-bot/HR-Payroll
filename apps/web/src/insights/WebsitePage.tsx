@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { formatDayMonth, formatNumber } from "../i18n/format";
 import { PageFoot, PageHead } from "../ui/templates";
 import { Bars } from "./Bars";
@@ -6,21 +6,28 @@ import { calcWebsite, type Slice } from "./calc";
 import { websiteDoc } from "./docs";
 import { explainWebsite, pct } from "./explain";
 import { Cell, Kpi, NoData, ReportButtons, SourceLine } from "./parts";
+import type { Params } from "./params";
+import { PeriodSelect, SaveViewBar } from "./SaveViewBar";
 import { useInsights } from "./useInsights";
+import { inPeriod, periodOf } from "./views";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
 import l from "../ledger/ledger.module.css";
 
 /** `#/insights/website`: visits, visitors, sources, pages, devices,
  * countries and the weekly trend, from the data in force. */
-export function WebsitePage() {
+export function WebsitePage(p: { params?: Params }) {
   const api = useInsights();
   const { say, lang, web } = api;
-  const c = useMemo(() => calcWebsite(web?.rows ?? []), [web]);
+  const fromRoute = periodOf(p.params?.["pd"]);
+  const [pd, setPd] = useState(fromRoute);
+  useEffect(() => { setPd(fromRoute); }, [fromRoute]);
+  const rows = useMemo(() => inPeriod(web?.rows ?? [], pd), [web, pd]);
+  const c = useMemo(() => calcWebsite(rows), [rows]);
   const sourceText = web === null ? "" : web.origin === "demo"
     ? say("r.src.demo") : say("r.src.csv", { label: web.label });
   const why = (id: string) => web === null ? undefined
-    : explainWebsite(id, web.rows, { source: sourceText, lang });
+    : explainWebsite(id, rows, { source: sourceText, lang });
   const num = (n: number): string => formatNumber(n, lang);
   const name = (kind: string, k: string): string => kind === "source"
     ? say(`s.${k}` as WordKey) : k;
@@ -52,7 +59,10 @@ export function WebsitePage() {
           data="website" doc={() => websiteDoc(c, { lang,
             source: sourceText, owner: web.owner,
             demo: web.origin === "demo" })} />} />
-      <SourceLine api={api} data={web} from={c.from} to={c.to} />
+      <PeriodSelect value={pd} say={say} onChange={setPd} />
+      <SaveViewBar page="website" params={pd === "all" ? {} : { pd }} />
+      <SourceLine api={api} data={web === null ? null : { ...web, rows }}
+        from={c.from} to={c.to} />
       {web === null ? <NoData api={api} /> : (
         <>
           <div className={s["kpis"]}>

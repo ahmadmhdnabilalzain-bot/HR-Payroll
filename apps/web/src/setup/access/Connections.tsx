@@ -2,6 +2,8 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import b from "../../ui/button.module.css";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey, T } from "../../i18n/t";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import type { AccessData } from "./data";
@@ -19,6 +21,7 @@ export function Keys(p: { d: AccessData }) {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const revoked = (id: string): boolean => state.keysRevoked[id] !== undefined;
   /** Revoke and restore both write to the audit trail (append only:
    * an undo adds a "restored" entry, it never removes one). */
@@ -35,75 +38,94 @@ export function Keys(p: { d: AccessData }) {
     log(k, false);
   };
   return (
-    <FilterList title="API keys"
-      lede="Keys let other software read data. Each one is read only and is
-        always shown masked."
+    <FilterList title={t("swSetup.keysTitle")}
+      lede={t("swSetup.keysLede")}
       rows={p.d.keys} rowKey={(k) => k.id}
       searchText={(k) => `${k.name} ${k.scopesText}`}
-      segments={[{ id: "all", label: "All", match: () => true },
-        { id: "active", label: "Active", match: (k) => !revoked(k.id) },
-        { id: "revoked", label: "Revoked", match: (k) => revoked(k.id) }]}
-      columns={[{ key: "n", label: "Name", render: (k) => k.name },
-        { key: "k", label: "Key", render: (k) => (
+      segments={[{ id: "all", label: t("swSetup.shAll"), match: () => true },
+        { id: "active", label: t("swSetup.keysSegActive"),
+          match: (k) => !revoked(k.id) },
+        { id: "revoked", label: t("swSetup.keysSegRevoked"),
+          match: (k) => revoked(k.id) }]}
+      columns={[{ key: "n", label: t("swSetup.shName"),
+          render: (k) => k.name },
+        { key: "k", label: t("swSetup.keysColKey"), render: (k) => (
           <span className={s.mono} dir="ltr">{k.masked}</span>) },
-        { key: "s", label: "Can", render: (k) => k.scopesText },
-        { key: "u", label: "Last used", render: (k) => k.lastUsedText },
-        { key: "c", label: "Calls, 30 days", end: true,
+        { key: "s", label: t("swSetup.keysColCan"),
+          render: (k) => k.scopesText },
+        { key: "u", label: t("swSetup.keysColLastUsed"),
+          render: (k) => k.lastUsedText },
+        { key: "c", label: t("swSetup.keysColCalls"), end: true,
           render: (k) => k.callsLast30Days },
-        { key: "a", label: "Status", end: true, render: (k) => {
+        { key: "a", label: t("swSetup.shStatus"), end: true,
+          render: (k) => {
           const r = state.keysRevoked[k.id];
           return r === undefined ? (
             <span className={s.itemEnd}>
-              <Status tone="ok">Active</Status>
+              <Status tone="ok">{t("swSetup.keysSegActive")}</Status>
               <button type="button" className={BTN2}
                 onClick={() => {
                   dispatch({ type: "key-revoke", id: k.id,
                     stamp: actor.stamp() });
                   log(k, true);
-                  toast.show(`${k.name} revoked. Written to the audit ` +
-                    "trail.", () => restore(k));
-                }}>Revoke</button>
+                  toast.show(t("swSetup.keysRevokedToast", { name: k.name }),
+                    () => restore(k));
+                }}>{t("swSetup.keysRevoke")}</button>
             </span>
           ) : (
             <span className={s.itemEnd}>
-              <Status tone="none">Revoked by {r.by}, {r.on}</Status>
+              <Status tone="none">{t("swSetup.keysRevokedBy",
+                { by: r.by, on: r.on })}</Status>
               <button type="button" className={BTNQ}
-                onClick={() => restore(k)}>Undo</button>
+                onClick={() => restore(k)}>{t("swSetup.shUndo")}</button>
             </span>
           );
         } }]}
-      empty="No keys here." />
+      empty={t("swSetup.keysEmpty")} />
   );
 }
 
 /** S31: where events are sent, and whether the last one got through. */
 export function Hooks(p: { d: AccessData }) {
+  const { t } = useLocale();
   return (
-    <FilterList title="Webhooks"
-      lede="Webhooks tell other systems when something happens here."
+    <FilterList title={t("swSetup.hooksTitle")}
+      lede={t("swSetup.hooksLede")}
       rows={p.d.hooks} rowKey={(h) => h.id}
       rowHref={(h) => hookHref(h.id)} searchText={(h) => h.name}
-      columns={[{ key: "n", label: "Name", render: (h) => h.name },
-        { key: "e", label: "Sends", render: (h) =>
-          h.events.map(eventText).join(", ") },
-        { key: "s", label: "Last delivery", render: (h) => (
+      columns={[{ key: "n", label: t("swSetup.shName"),
+        render: (h) => h.name },
+        { key: "e", label: t("swSetup.shSends"), render: (h) =>
+          h.events.map((e) => eventText(e, t)).join(", ") },
+        { key: "s", label: t("swSetup.hooksColLast"), render: (h) => (
           <Status tone={h.status === "failing" ? "danger" : "ok"}>
-            {h.status === "failing" ? "Failing" : "Working"}
+            {h.status === "failing" ? t("swSetup.hooksFailing")
+              : t("swSetup.hooksWorking")}
           </Status>) },
-        { key: "t", label: "Last at", end: true, render: (h) =>
-          h.deliveries.at(-1)?.atText ?? "No events yet" }]}
-      empty="No webhooks yet." />
+        { key: "t", label: t("swSetup.hooksColLastAt"), end: true,
+          render: (h) => h.deliveries.at(-1)?.atText
+            ?? t("swSetup.hooksNoEvents") }]}
+      empty={t("swSetup.hooksEmpty")} />
   );
 }
 
-const EVENT: Record<string, string> = {
-  "payrun.approved": "Pay run: signed off",
-  "employee.created": "New starter added",
+const EVENT: Record<string, MessageKey> = {
+  "payrun.approved": "swSetup.hookEvPayrun",
+  "employee.created": "swSetup.hookEvEmployee",
 };
-const eventText = (id: string): string => EVENT[id] ?? id;
+const eventText = (id: string, t: T): string => {
+  const k = EVENT[id];
+  return k === undefined ? id : t(k);
+};
 
-const OUTCOME: Record<string, string> = { delivered: "Delivered",
-  retried: "Delivered on retry", failed: "Not delivered" };
+const OUTCOME: Record<string, MessageKey> = {
+  delivered: "swSetup.hookOutDelivered",
+  retried: "swSetup.hookOutRetried", failed: "swSetup.hookOutFailed" };
+
+const outcomeText = (o: string, t: T): string => {
+  const k = OUTCOME[o];
+  return k === undefined ? o : t(k);
+};
 
 export function HookRecord(p: { d: AccessData; id: string; tab: string;
   onTab(t: string): void }) {
@@ -111,65 +133,73 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
   const { state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   if (h === undefined) {
     return <NotFound back={hrefOf("setup", "connections", "hooks")} />;
   }
   return (
     <RecordTabs title={h.name}
       lede={h.statusText}
-      back={{ label: "Webhooks", href: hrefOf("setup", "connections",
+      back={{ label: t("swSetup.hooksTitle"), href: hrefOf("setup",
+        "connections",
         "hooks") }}
-      stats={[{ label: "Status", value: h.status === "failing"
-        ? "Failing" : "Working" },
-      { label: "Deliveries", value: h.deliveries.length },
-      { label: "Sends", value: h.events.map(eventText).join(", ") }]}
+      stats={[{ label: t("swSetup.shStatus"), value: h.status === "failing"
+        ? t("swSetup.hooksFailing") : t("swSetup.hooksWorking") },
+      { label: t("swSetup.hookStatDeliveries"),
+        value: h.deliveries.length },
+      { label: t("swSetup.shSends"),
+        value: h.events.map((e) => eventText(e, t)).join(", ") }]}
       tab={p.tab === "settings" ? "settings" : "deliveries"}
       onTab={p.onTab}
-      tabs={[{ id: "deliveries", label: "Deliveries", render: () => (
+      tabs={[{ id: "deliveries", label: t("swSetup.hookStatDeliveries"),
+        render: () => (
         <ul className={s.panel}>
           {[...h.deliveries].reverse().map((x) => {
             const again = state.hooksResent[x.id];
             return (
               <li key={x.id} className={s.item}>
                 <span className={s.itemMain}>
-                  <span>{eventText(x.eventAction)}, {x.atText}</span>
+                  <span>{t("swSetup.hookEvAt", {
+                    event: eventText(x.eventAction, t),
+                    at: x.atText })}</span>
                   <small>
                     {x.note} {x.attempts > 1
-                      ? `${x.attempts} attempts.` : ""}
-                    {again !== undefined && ` Sent again by ${
-                      stampText(again)} (nothing is sent outside
-                      your browser).`}
+                      ? t("swSetup.hookAttempts", { count: x.attempts })
+                      : ""}
+                    {again !== undefined && t("swSetup.hookSentAgain",
+                      { stamp: stampText(again) })}
                   </small>
                 </span>
                 <span className={s.itemEnd}>
                   <Status tone={x.outcome === "failed" ? "danger"
-                    : "ok"}>{OUTCOME[x.outcome]}</Status>
+                    : "ok"}>{outcomeText(x.outcome, t)}</Status>
                   {x.outcome === "failed" && (again === undefined ? (
                     <button type="button" className={BTN2}
                       onClick={() => {
                         dispatch({ type: "hook-resend", id: x.id,
                           stamp: actor.stamp() });
-                        toast.show("Queued to send again. Nothing is sent " +
-                          "outside your browser.", () => dispatch(
+                        toast.show(t("swSetup.hookQueued"), () => dispatch(
                           { type: "hook-unresend", id: x.id }));
-                      }}>Send again</button>
+                      }}>{t("swSetup.hookSendAgain")}</button>
                   ) : (
                     <button type="button" className={BTNQ}
                       onClick={() => dispatch({ type: "hook-unresend",
-                        id: x.id })}>Undo</button>
+                        id: x.id })}>{t("swSetup.shUndo")}</button>
                   ))}
                 </span>
               </li>
             );
           })}
         </ul>) },
-      { id: "settings", label: "Settings", render: () => (
-        <KeyValues items={[{ label: "Address", value: (
+      { id: "settings", label: t("swSetup.hookTabSettings"), render: () => (
+        <KeyValues items={[{ label: t("swSetup.hookAddress"), value: (
           <span className={s.mono} dir="ltr">{h.url}</span>) },
-        { label: "Signing secret", value: (
+        { label: t("swSetup.hookSecret"), value: (
           <span className={s.mono} dir="ltr">{h.secretMasked}</span>) },
-        { label: "Sends", value: h.events.map(eventText).join(", ") },
-        { label: "Added", value: `${h.createdText} by ${
-          p.d.names[h.createdById] ?? ""}` }]} />) }]} />
+        { label: t("swSetup.shSends"),
+          value: h.events.map((e) => eventText(e, t)).join(", ") },
+        { label: t("swSetup.shAdded"), value: t("swSetup.hookAddedBy", {
+          at: h.createdText,
+          name: p.d.names[h.createdById] ?? "" }) }]} />) }]} />
   );
 }

@@ -1,0 +1,147 @@
+{
+ "hr": [
+  "#/people",
+  "#/people/papers/expiring",
+  "#/time-off",
+  "#/pay-run/review",
+  "#/pay-run/approve",
+  "#/pay-run/pay",
+  "#/reports/summary",
+  "#/reports/departments",
+  "#/reports/files",
+  "#/reports/nationality",
+  "#/reports/documents",
+  "#/pay-run/more/prior",
+  "#/pay-run/more/exit",
+  "#/reports/owner-brief",
+  "#/reports/loans",
+  "#/reports/it-dashboard",
+  "#/setup/more/whatsapp",
+  "#/setup/more/calendar",
+  "#/setup/more/email-in",
+  "#/people/more/new",
+  "#/people/more/cover",
+  "#/me/timecard"
+ ],
+ "gm": [
+  "#/people",
+  "#/people/papers/expiring",
+  "#/time-off",
+  "#/pay-run/review",
+  "#/pay-run/approve",
+  "#/pay-run/pay",
+  "#/reports/summary",
+  "#/reports/departments",
+  "#/reports/files",
+  "#/reports/nationality",
+  "#/reports/documents",
+  "#/pay-run/more/prior",
+  "#/pay-run/more/exit",
+  "#/reports/owner-brief",
+  "#/reports/board-pack",
+  "#/reports/loans",
+  "#/reports/it-dashboard",
+  "#/setup/more/whatsapp",
+  "#/setup/more/calendar",
+  "#/setup/more/email-in",
+  "#/people/more/new",
+  "#/people/more/cover",
+  "#/me/timecard"
+ ],
+ "manager": [
+  "#/time-off",
+  "#/people/emp-016/payslip",
+  "#/me/cover",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis",
+  "#/me/team-reviews"
+ ],
+ "employee": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "it": [
+  "#/people",
+  "#/time-off",
+  "#/reports/it-dashboard",
+  "#/setup/more/whatsapp",
+  "#/setup/more/calendar",
+  "#/setup/more/email-in"
+ ],
+ "finance_officer": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/reports/loans",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "accountant": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/reports/loans",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "pro_coordinator": [
+  "#/people/papers/expiring",
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "office_admin": [
+  "#/people/papers/expiring",
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "compliance_officer": [
+  "#/people/papers/expiring",
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/reports/nationality",
+  "#/reports/documents",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "fleet_manager": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "recruiter": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "branch_manager": [
+  "#/time-off",
+  "#/people/emp-016/payslip",
+  "#/me/cover",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis",
+  "#/me/team-reviews"
+ ],
+ "auditor_readonly": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ]
+}

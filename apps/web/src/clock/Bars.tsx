@@ -1,5 +1,6 @@
 import { indicatorBar } from "@payroll/time-client/clock";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { meOf, sessionOf } from "./model";
 import { useClockActions, WORDS } from "./useClock";
 import s from "./clock.module.css";
@@ -11,6 +12,7 @@ import s from "./clock.module.css";
  */
 export function IndicatorBar() {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const me = meOf(data, state);
   const bar = indicatorBar(sessionOf(data, state, me));
   if (!bar.visible || state.readOnly) return null;
@@ -20,7 +22,8 @@ export function IndicatorBar() {
       <button type="button" className={s.barBtn} onClick={() => dispatch(
         { type: bar.action === "pause" ? "clock-pause" : "clock-resume",
           employeeId: me })}>
-        {bar.action === "pause" ? "Pause" : "Resume"}</button>
+        {bar.action === "pause" ? t("swMisc.clockPause")
+          : t("swMisc.clockResume")}</button>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useGranted } from "../nav/useGranted";
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import s from "./Reports.module.css";
@@ -13,6 +14,7 @@ import s from "./Reports.module.css";
 export function Guard(p: { children: ReactNode; gmOnly?: boolean;
   itOk?: boolean }) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const granted = useGranted();
   const allowed = granted || state.role === "gm" ||
     (state.role === "hr" && p.gmOnly !== true) ||
@@ -20,11 +22,11 @@ export function Guard(p: { children: ReactNode; gmOnly?: boolean;
   if (allowed) return <>{p.children}</>;
   return (
     <div className={tp.page}>
-      <PageHead title="This report is outside your view" />
+      <PageHead title={t("swReports.guardTitle")} />
       <p className={s.sub}>
-        {p.gmOnly === true ? "It is for the General manager."
-          : "It is for the HR manager and the General manager."}
-        {" "}<a href={hrefOf("home")}>Back to Home</a>
+        {p.gmOnly === true ? t("swReports.guardGmOnly")
+          : t("swReports.guardHrGm")}
+        {" "}<a href={hrefOf("home")}>{t("swReports.guardBackHome")}</a>
       </p>
     </div>
   );

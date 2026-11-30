@@ -12,6 +12,7 @@ import { accountDays, type DayAccount } from "./days";
 import { applyDeductions, type DeductionResult } from "./deductions";
 import { fixedEarnings } from "./earnings";
 import { computeGpssa, refuseGccNational, type GpssaResult } from "./gpssa";
+import { gpssaSameMonthFlag, wpsFixedZeroFlag } from "./review-flags";
 import { notApplicableFor, notComputedFor } from "./not-computed";
 import {
   loadGpssaParams,
@@ -134,7 +135,12 @@ export function calculatePayslip(input: PayslipInput,
     atExit: input.employee.leavingDate !== null &&
       input.employee.leavingDate <= w.monthEnd }, p, t);
   const used = [...overriddenKeys(p), ...(gp?.used ?? [])];
-  e.flags.push(...ded.flags, ...overrideFlags(used, overrides));
+  const g = gp?.result;
+  e.flags.push(...ded.flags,
+    ...(g === undefined ? [] : gpssaSameMonthFlag(input, w, g.regime,
+      g.partialLastMonthExempt)),
+    ...wpsFixedZeroFlag(e.earnings, ded.total),
+    ...overrideFlags(used, overrides));
   return finish(input, e, ded, gp?.result ?? null, t);
 }
 

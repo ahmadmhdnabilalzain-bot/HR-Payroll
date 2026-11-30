@@ -3,24 +3,52 @@
   "#/stock/items",
   "#/stock/movements",
   "#/stock/low",
-  "#/stock/valuation"
+  "#/stock/valuation",
+  "#/stock/locations",
+  "#/stock/transfers",
+  "#/stock/reservations",
+  "#/stock/counts",
+  "#/stock/receipts",
+  "#/stock/by-place",
+  "#/stock/variances"
  ],
  "gm": [
   "#/stock/items",
   "#/stock/movements",
   "#/stock/low",
-  "#/stock/valuation"
+  "#/stock/valuation",
+  "#/stock/locations",
+  "#/stock/transfers",
+  "#/stock/reservations",
+  "#/stock/counts",
+  "#/stock/receipts",
+  "#/stock/by-place",
+  "#/stock/variances"
  ],
  "finance_officer": [
   "#/stock/items",
   "#/stock/movements",
   "#/stock/low",
-  "#/stock/valuation"
+  "#/stock/valuation",
+  "#/stock/locations",
+  "#/stock/transfers",
+  "#/stock/reservations",
+  "#/stock/counts",
+  "#/stock/receipts",
+  "#/stock/by-place",
+  "#/stock/variances"
  ],
  "accountant": [
   "#/stock/items",
   "#/stock/movements",
   "#/stock/low",
-  "#/stock/valuation"
+  "#/stock/valuation",
+  "#/stock/locations",
+  "#/stock/transfers",
+  "#/stock/reservations",
+  "#/stock/counts",
+  "#/stock/receipts",
+  "#/stock/by-place",
+  "#/stock/variances"
  ]
 }

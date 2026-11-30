@@ -41,5 +41,11 @@
  ],
  "auditor_readonly": [
   "#/billing/mine"
+ ],
+ "sales_manager": [
+  "#/billing/mine"
+ ],
+ "sales_rep": [
+  "#/billing/mine"
  ]
 }

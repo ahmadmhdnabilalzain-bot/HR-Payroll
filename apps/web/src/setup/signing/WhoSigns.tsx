@@ -11,13 +11,15 @@ import type {
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { NotFound } from "../../people/papers/Outside";
 import b from "../../ui/button.module.css";
 import { HireSettings } from "../../hirepol/Settings";
 import { AdvPolicyPanel } from "../../leaveadv/Policy";
 import { ChainSetting } from "../../payrun/flow/ChainSetting";
 import { FilterList, PageFoot, PageHead } from "../../ui/templates";
-import t from "../../ui/templates/templates.module.css";
+import tf from "../../ui/templates/templates.module.css";
 import { useMaskText } from "../../ui/mask";
 import { useToast } from "../../ui/Toast";
 
@@ -32,11 +34,11 @@ const routed = (r: { group: string }): boolean =>
 
 /** Holders behind a role, named (the line manager differs per person). */
 function holderText(d: ReturnType<typeof useDemo>["data"], role: SignRole,
-  sample: string): string {
-  if (role === "line-manager") return "the person's line manager";
+  sample: string, t: T): string {
+  if (role === "line-manager") return t("swSetup.wsLineManager");
   const step = d.signing.chain("noc", sample, [{ role, turnaroundDays: 1,
     onlyAbove: null }]).steps[0];
-  return step?.name ?? "nobody";
+  return step?.name ?? t("swSetup.wsNobodyLower");
 }
 
 /**
@@ -53,35 +55,37 @@ export function WhoSigns(p: { rest: string[] }) {
 
 function WhoSignsList() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const sample = data.people.personas().employeeId;
   const roleText = data.signing.roleText;
   const mask = useMaskText();
   return (
     <>
-    <FilterList title="Who signs what"
-      lede={"Each request goes to these roles, in order. The names come " +
-        "from the staff list; nobody chooses who signs. The General " +
-        "manager can change a chain."}
+    <FilterList title={t("swSetup.wsTitle")}
+      lede={t("swSetup.wsLede")}
       rows={data.signing.table.filter(routed)} rowKey={(r) => r.type}
       searchText={(r) => r.label}
       rowHref={(r) => hrefOf("setup", "who-signs", r.type)}
       columns={[
-        { key: "n", label: "Request", render: (r) => r.label },
-        { key: "s", label: "Signed by, in order", render: (r) =>
+        { key: "n", label: t("swSetup.shRequest"), render: (r) => r.label },
+        { key: "s", label: t("swSetup.wsColSignedOrder"), render: (r) =>
           stepsFor(data, state, r.type).map((x) => `${roleText[x.role]} (${
-            holderText(data, x.role, sample)})${x.onlyAbove === null ? ""
-            : r.type.startsWith("it-") ? `, only above class ${
-              x.onlyAbove >= data.it.limits.B ? "B" : "A"}`
-              : mask(`, only above ${formatAed(x.onlyAbove)}`)}`)
-          .join(", then ") },
-        { key: "o", label: "Owner", render: (r) => roleText[r.owner] },
-        { key: "i", label: "Kept informed", render: (r) =>
-          r.informed.length === 0 ? "Nobody"
+            holderText(data, x.role, sample, t)})${x.onlyAbove === null ? ""
+            : r.type.startsWith("it-") ? t("swSetup.wsOnlyClass", {
+              cls: x.onlyAbove >= data.it.limits.B ? "B" : "A" })
+              : mask(t("swSetup.wsOnlyAbove",
+                { amount: formatAed(x.onlyAbove) }))}`)
+          .join(t("swSetup.sgnThen")) },
+        { key: "o", label: t("swSetup.wsOwner"),
+          render: (r) => roleText[r.owner] },
+        { key: "i", label: t("swSetup.wsInformed"), render: (r) =>
+          r.informed.length === 0 ? t("swSetup.wsNobody")
             : r.informed.map((x) => roleText[x]).join(", ") },
-        { key: "d", label: "Ready in", end: true, render: (r) =>
-          `${r.slaDays} working ${r.slaDays === 1 ? "day" : "days"}` },
+        { key: "d", label: t("swSetup.tplReadyIn"), end: true,
+          render: (r) => t("swSetup.sgnWorkingDays",
+            { count: r.slaDays }) },
       ]}
-      empty="No request types." />
+      empty={t("swSetup.wsEmpty")} />
     <ChainSetting />
     <HireSettings />
     <AdvPolicyPanel />
@@ -92,13 +96,14 @@ function WhoSignsList() {
 function WhoSignsEdit(p: { type: RequestTypeId }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const row = data.signing.table.filter(routed).find((r) =>
     r.type === p.type);
   const current = row === undefined ? [] : stepsFor(data, state, p.type);
   const [steps, setSteps] = useState<SignStepRule[]>(() => [...current]);
   const [error, setError] = useState<string | null>(null);
   if (row === undefined) {
-    return <NotFound what="request type" back="Who signs what"
+    return <NotFound what="request type" back={t("swSetup.wsTitle")}
       href={LIST} />;
   }
   const gm = state.role === "gm";
@@ -119,51 +124,50 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
     setError(err);
     if (err !== null) return;
     const what = `${row.label}: ${steps.map((x) => roleText[x.role])
-      .join(", then ")}`;
+      .join(t("swSetup.sgnThen"))}`;
     dispatch({ type: "signing-edit", edit: { type: p.type, steps,
       by: me, on: data.signing.asOf, what } });
-    toast.show("Saved. New requests follow it; requests already sent " +
-      "keep their chain.", () => dispatch({ type: "signing-undo",
+    toast.show(t("swSetup.wsToastSaved"), () => dispatch({ type: "signing-undo",
       requestType: p.type }));
   };
   return (
     <div className={s.page}>
-      <PageHead title={row.label} back={{ label: "Who signs what",
-        href: LIST }} lede={`Owner: ${roleText[row.owner]}. ` +
-          (row.informed.length === 0 ? "" : `Kept informed: ${
-            row.informed.map((x) => roleText[x]).join(", ")}. `) +
-          (showsPay ? "This letter shows pay: no line manager or IT step."
-            : "")} />
+      <PageHead title={row.label} back={{ label: t("swSetup.wsTitle"),
+        href: LIST }} lede={t("swSetup.wsLedeOwner",
+          { owner: roleText[row.owner] }) +
+          (row.informed.length === 0 ? "" : t("swSetup.wsLedeInformed",
+            { list: row.informed.map((x) => roleText[x]).join(", ") })) +
+          (showsPay ? t("swSetup.wsLedeShowsPay") : "")} />
       <div className={s.split}>
         <section className={s.form} aria-labelledby="ws-steps">
-          <h2 id="ws-steps" className={s.sectionTitle}>Steps</h2>
-          {!gm && (<p className={s.muted}>Only the General manager can
-            change who signs.</p>)}
+          <h2 id="ws-steps"
+            className={s.sectionTitle}>{t("swSetup.wsSteps")}</h2>
+          {!gm && (<p className={s.muted}>{t("swSetup.wsOnlyGm")}</p>)}
           {steps.map((x, i) => (
             <div key={i} className={s.stepEdit}>
-              <label className={t.field}>Step {i + 1}
+              <label className={tf.field}>{t("swSetup.wsStepN", { n: i + 1 })}
                 <select value={x.role} disabled={!gm} onChange={(e) =>
                   set(i, { role: e.target.value as SignRole })}>
                   {data.signing.roles.map((r) => (
                     <option key={r} value={r}>{roleText[r]}</option>))}
                 </select>
-                <small>If away, goes to the{" "}
-                  {roleText[data.signing.delegateOf[x.role]]
-                    .toLowerCase()}</small>
+                <small>{t("swSetup.wsIfAway", {
+                  role: roleText[data.signing.delegateOf[x.role]]
+                    .toLowerCase() })}</small>
               </label>
               {p.type.startsWith("it-") && i < steps.length - 1 && (
-                <label className={t.field}>Signs when the cost is
+                <label className={tf.field}>{t("swSetup.wsSignsWhen")}
                   <select disabled={!gm} value={x.onlyAbove === null
                     ? "none" : x.onlyAbove >= data.it.limits.B ? "B"
                       : "A"} onChange={(e) => set(i, { onlyAbove:
                       e.target.value === "none" ? null
                         : data.it.limits[e.target.value as "A" | "B"] })}>
-                    <option value="none">Always</option>
-                    <option value="A">Above class A</option>
-                    <option value="B">Above class B</option>
+                    <option value="none">{t("swSetup.wsAlways")}</option>
+                    <option value="A">{t("swSetup.wsAboveA")}</option>
+                    <option value="B">{t("swSetup.wsAboveB")}</option>
                   </select>
                 </label>)}
-              <label className={t.field}>Days
+              <label className={tf.field}>{t("swSetup.wsDays")}
                 <select value={String(x.turnaroundDays)} disabled={!gm}
                   onChange={(e) => set(i, { turnaroundDays:
                     Number(e.target.value) })}>
@@ -173,9 +177,9 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
               </label>
               {gm && (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
-                  aria-label={`Remove step ${i + 1}`}
+                  aria-label={t("swSetup.wsRemoveStep", { n: i + 1 })}
                   onClick={() => setSteps((xs) => xs.filter((_, j) =>
-                    j !== i))}>Remove</button>)}
+                    j !== i))}>{t("swSetup.wsRemove")}</button>)}
             </div>
           ))}
           {gm && (
@@ -183,27 +187,30 @@ function WhoSignsEdit(p: { type: RequestTypeId }) {
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 disabled={steps.length >= 4} onClick={() => setSteps((xs) =>
                   [...xs, { role: "gm", turnaroundDays: 1,
-                    onlyAbove: null }])}>Add a step</button>
+                    onlyAbove: null }])}>
+                {t("swSetup.wsAddStep")}</button>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={save}>Save</button>
+                onClick={save}>{t("swSetup.shSave")}</button>
             </div>)}
           {error !== null && <p className={s.warn} role="alert">{error}</p>}
           {nobody > 0 && (
-            <p className={s.warn}>For {nobody} of {people.length} people a
-              step resolves to nobody. Change the steps before saving.</p>)}
+            <p className={s.warn}>{t("swSetup.wsNobodyWarn", { nobody,
+              total: people.length })}</p>)}
         </section>
         <section className={s.form} aria-labelledby="ws-example">
-          <h2 id="ws-example" className={s.sectionTitle}>For{" "}
-            {data.people.person(sample)?.name.en}, it goes to</h2>
+          <h2 id="ws-example" className={s.sectionTitle}>
+            {t("swSetup.wsForGoesTo",
+              { name: data.people.person(sample)?.name.en ?? "" })}</h2>
           <p className={s.route}>{mask(data.signing.chainText(chain))}</p>
           <ChainSteps chain={chain.steps} current={1} />
-          <h2 className={s.sectionTitle}>Changes</h2>
-          {log.length === 0 ? <p className={s.muted}>No changes yet.</p> : (
+          <h2 className={s.sectionTitle}>{t("swSetup.shChanges")}</h2>
+          {log.length === 0 ? <p className={s.muted}>
+            {t("swSetup.wsNoChanges")}</p> : (
             <ul className={s.mine}>
               {log.map((e) => (
                 <li key={e.seq} className={s.mineRow}>
-                  <span>{e.what}, by{" "}
-                    {data.people.person(e.by)?.name.en ?? e.by}</span>
+                  <span>{t("swSetup.wsLogBy", { what: e.what,
+                    name: data.people.person(e.by)?.name.en ?? e.by })}</span>
                   <span className={s.muted}>{longDate(e.on)}</span>
                 </li>))}
             </ul>)}

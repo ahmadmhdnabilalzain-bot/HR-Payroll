@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useClockOverlay } from "../clock/overlay";
 import { waitingList } from "../demo/approvals";
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
 import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
@@ -28,6 +29,7 @@ import s from "./ops.module.css";
 
 /** A department picker: the teams the viewer may see. */
 export function useDepts(ids: string[]) {
+  const { t: tr } = useLocale();
   const { data } = useDemo();
   const who = useWho();
   const [dept, setDept] = useState("all");
@@ -36,10 +38,11 @@ export function useDepts(ids: string[]) {
     ids.some((id) => of(id) === d.id));
   const picker = list.length < 2 ? null : (
     <label className={s.filters}>
-      <span className="visually-hidden">Department</span>
-      <select value={dept} aria-label="Department"
+      <span className="visually-hidden">
+        {tr("swOkrOps.opsDepartment")}</span>
+      <select value={dept} aria-label={tr("swOkrOps.opsDepartment")}
         onChange={(e) => setDept(e.target.value)}>
-        <option value="all">All departments</option>
+        <option value="all">{tr("swOkrOps.opsTeamAllDepts")}</option>
         {list.map((d) => <option key={d.id} value={d.id}>
           {d.name[who.lang]}</option>)}
       </select>
@@ -57,6 +60,7 @@ export function useDepts(ids: string[]) {
  * department; a manager sees their team.
  */
 export function TeamToday(p: { rest: string[] }) {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { data, state } = useDemo();
@@ -86,7 +90,8 @@ export function TeamToday(p: { rest: string[] }) {
   const out = rows.filter((r) => r.presence === "leave");
   const waiting = waitingList(data, state).length;
   const big = state.role === "hr" || state.role === "gm";
-  const names = (xs: PersonToday[]) => xs.length === 0 ? "No one"
+  const names = (xs: PersonToday[]) => xs.length === 0
+    ? tr("swOkrOps.opsNoOne")
     : xs.map((x) => who.name(x.id)).join(", ");
   const roll = data.people.departments().map((dep) => {
     const mine = all.filter((r) => data.people.person(r.id)
@@ -99,42 +104,45 @@ export function TeamToday(p: { rest: string[] }) {
   }).filter((x) => x.people > 0);
   return (
     <>
-      <FilterList title="Team today"
-        lede={`${dayText(t.asOf, who.lang)}. What everyone is doing ` +
-          "today, and by when."}
+      <FilterList title={tr("swOkrOps.opsTeamTitle")}
+        lede={tr("swOkrOps.opsTeamLede", { day: dayText(t.asOf, who.lang) })}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary} ` +
-            s.btn} onClick={() => setAssign({})}>Give a task</button>
+            s.btn} onClick={() => setAssign({})}>
+            {tr("swOkrOps.opsGiveTask")}</button>
         )}
         meta={(
           <div className={s.section}>
-            <Strip label="At a glance" items={[
-              { label: "Headcount", value: rows.length },
-              { label: "Attendance", value: rows.length === 0 ? "0%"
+            <Strip label={tr("swOkrOps.opsTeamGlance")} items={[
+              { label: tr("swOkrOps.opsTeamHeadcount"), value: rows.length },
+              { label: tr("swOkrOps.opsTeamAttendance"),
+                value: rows.length === 0 ? "0%"
                 : `${Math.round(inNow * 100 / rows.length)}%` },
-              ...(big ? [{ label: "Open positions",
+              ...(big ? [{ label: tr("swOkrOps.opsTeamOpenPos"),
                 value: data.team.overview().openVacancies }] : []),
-              { label: "Overdue tasks", value: rows.reduce((n, r) =>
+              { label: tr("swOkrOps.opsTeamOverdueTasks"),
+                value: rows.reduce((n, r) =>
                 n + r.overdue, 0), tone: "stop" as const },
-              { label: "Due this week", value: week.length },
+              { label: tr("swOkrOps.opsTeamDueWeek"), value: week.length },
             ]} />
             <div className={s.four}>
               <div className={s.team}>
-                <div className={s.teamHead}><span>Now</span></div>
-                <p>{inNow} in, {late.length} late, {absent.length} absent
-                </p>
-                <p className={s.muted}>Late: {names(late)}. Absent:{" "}
-                  {names(absent)}.</p>
+                <div className={s.teamHead}>
+                  <span>{tr("swOkrOps.opsTeamNow")}</span></div>
+                <p>{tr("swOkrOps.opsTeamNowCounts", { in: inNow,
+                  late: late.length, absent: absent.length })}</p>
+                <p className={s.muted}>{tr("swOkrOps.opsTeamLateAbsent",
+                  { late: names(late), absent: names(absent) })}</p>
               </div>
               <div className={s.team}>
                 <div className={s.teamHead}>
-                  <span>Out today and tomorrow</span></div>
-                <p className={s.muted}>Today: {names(out)}. Tomorrow:{" "}
-                  {names(tomorrow)}.</p>
+                  <span>{tr("swOkrOps.opsTeamOut")}</span></div>
+                <p className={s.muted}>{tr("swOkrOps.opsTeamOutLine",
+                  { today: names(out), tomorrow: names(tomorrow) })}</p>
               </div>
               <div className={s.team}>
                 <div className={s.teamHead}>
-                  <span>Deadlines this week</span>
+                  <span>{tr("swOkrOps.opsTeamDeadlines")}</span>
                   <span className={s.muted}>{week.length}</span></div>
                 <ul className={s.people}>
                   {week.slice(0, 4).map((x) => (
@@ -149,17 +157,18 @@ export function TeamToday(p: { rest: string[] }) {
               </div>
               <div className={s.team}>
                 <div className={s.teamHead}>
-                  <span>Waiting on me</span>
+                  <span>{tr("swOkrOps.opsTeamWaitingMe")}</span>
                   <span className={s.muted}>{waiting}</span></div>
                 <p className={s.muted}>
-                  {waiting === 0 ? "No decisions waiting." : (
+                  {waiting === 0 ? tr("swOkrOps.opsTeamNoDecisions") : (
                     <a className={s.link} href={hrefOf("home")}>
-                      Decide on Home</a>)}
+                      {tr("swOkrOps.opsTeamDecideHome")}</a>)}
                 </p>
               </div>
             </div>
             {roll.length > 1 && (
-              <div className={s.teams} aria-label="By department">
+              <div className={s.teams}
+                aria-label={tr("swOkrOps.opsTeamByDept")}>
                 {roll.map((x) => (
                   <button key={x.id} type="button"
                     className={`${s.team} ${s.deptBtn}`}
@@ -167,10 +176,12 @@ export function TeamToday(p: { rest: string[] }) {
                     onClick={() => d.setDept(d.dept === x.id ? "all"
                       : x.id)}>
                     <span className={s.teamHead}><span>{x.name}</span>
-                      <span className={s.muted}>{x.inNow} of {x.people} in
-                      </span></span>
-                    <span className={s.muted}>{x.overdue} overdue,{" "}
-                      {x.dueToday} due today</span>
+                      <span className={s.muted}>
+                        {tr("swOkrOps.opsTeamInOf",
+                          { in: x.inNow, total: x.people })}</span></span>
+                    <span className={s.muted}>
+                      {tr("swOkrOps.opsTeamOverdueDue",
+                        { overdue: x.overdue, today: x.dueToday })}</span>
                   </button>
                 ))}
               </div>
@@ -183,24 +194,30 @@ export function TeamToday(p: { rest: string[] }) {
           r.tasks.map((x) => x.title).join(" ")}
         avatar={(r) => ({ id: r.id, name: who.name(r.id) })}
         segments={[
-          { id: "all", label: "Everyone", match: () => true },
-          { id: "overdue", label: "Overdue", match: (r) => r.overdue > 0 },
-          { id: "today", label: "Due today", match: (r) => r.dueToday > 0 },
-          { id: "out", label: "Not in", match: (r) => r.presence ===
+          { id: "all", label: tr("swOkrOps.opsTeamEveryone"),
+            match: () => true },
+          { id: "overdue", label: tr("swOkrOps.opsOverdue"),
+            match: (r) => r.overdue > 0 },
+          { id: "today", label: tr("swOkrOps.opsDueToday"),
+            match: (r) => r.dueToday > 0 },
+          { id: "out", label: tr("swOkrOps.opsTeamNotIn"),
+            match: (r) => r.presence ===
             "absent" || r.presence === "leave" },
         ]}
         columns={[
-          { key: "n", label: "Person", render: (r) => (
+          { key: "n", label: tr("swOkrOps.opsTeamPerson"), render: (r) => (
             <a className={s.link} href={hrefOf("time-off", "team-today",
               r.id)}>{who.name(r.id)}</a>) },
-          { key: "s", label: "Status", render: (r) => (
+          { key: "s", label: tr("swOkrOps.opsStatus"), render: (r) => (
             <PresenceStatus presence={r.presence} />) },
-          { key: "h", label: "Shift", render: (r) => r.shift === null ? "–"
-            : shiftWords(r.shift) },
-          { key: "t", label: "Open tasks", end: true, render: (r) =>
+          { key: "h", label: tr("swOkrOps.opsTeamShift"), render: (r) =>
+            r.shift === null ? "–" : shiftWords(r.shift, tr) },
+          { key: "t", label: tr("swOkrOps.opsTeamOpenTasks"), end: true,
+            render: (r) =>
             String(r.tasks.filter((x) => x.phase !== "done").length) },
-          { key: "x", label: "Next deadline", render: (r) => r.next === null
-            ? "Nothing open" : (
+          { key: "x", label: tr("swOkrOps.opsTeamNextDeadline"),
+            render: (r) => r.next === null
+            ? tr("swOkrOps.opsTaskNothingOpen") : (
               <span className={s.itemMain}>
                 <ItemLink type="task" id={r.next.id}
                   href={taskHref(state.role, r.next.id)}>{r.next.title}
@@ -212,7 +229,7 @@ export function TeamToday(p: { rest: string[] }) {
                 </span>
               </span>) },
         ]}
-        empty="No one to show. Pick another filter or clear the search." />
+        empty={tr("swOkrOps.opsTeamEmpty")} />
       <PersonSheet row={open} back={back}
         onAssign={(id) => setAssign({ to: id })} />
       <AssignSheet open={assign !== null} onClose={() => setAssign(null)}
@@ -226,6 +243,7 @@ export function TeamToday(p: { rest: string[] }) {
  * first, with the deadline; Give a task; a row opens the task.
  */
 export function Tasks(p: { rest: string[] }) {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { state } = useDemo();
@@ -235,35 +253,38 @@ export function Tasks(p: { rest: string[] }) {
   const rows = rows0.filter((x) => d.keep(x.assigneeId));
   return (
     <>
-      <FilterList title="Tasks"
-        lede={"Everyone's tasks, overdue first. A task given here lands " +
-          "in the person's To do on Home."}
+      <FilterList title={tr("swOkrOps.opsTasks")}
+        lede={tr("swOkrOps.opsTasksLede")}
         actions={(
           <button type="button" className={`${b.btn} ${b.primary} ` +
-            s.btn} onClick={() => setAssign(true)}>Give a task</button>
+            s.btn} onClick={() => setAssign(true)}>
+            {tr("swOkrOps.opsGiveTask")}</button>
         )}
         filters={d.picker}
         rows={rows} rowKey={(x) => x.id}
         searchText={(x) => `${x.title} ${who.name(x.assigneeId)}`}
         segments={[
-          { id: "open", label: "Open", match: (x) => x.phase !== "done" },
-          { id: "overdue", label: "Overdue", match: (x) =>
+          { id: "open", label: tr("swOkrOps.opsOpen"),
+            match: (x) => x.phase !== "done" },
+          { id: "overdue", label: tr("swOkrOps.opsOverdue"), match: (x) =>
             x.phase === "overdue" },
-          { id: "today", label: "Due today", match: (x) =>
+          { id: "today", label: tr("swOkrOps.opsDueToday"), match: (x) =>
             x.phase === "due-today" },
-          { id: "done", label: "Done", match: (x) => x.phase === "done" },
+          { id: "done", label: tr("swOkrOps.opsDone"),
+            match: (x) => x.phase === "done" },
         ]}
         columns={[
-          { key: "t", label: "Task", render: (x) => (
+          { key: "t", label: tr("swOkrOps.opsTask"), render: (x) => (
             <ItemLink type="task" id={x.id}
               href={taskHref(state.role, x.id)}>{x.title}</ItemLink>) },
-          { key: "p", label: "For", render: (x) => who.name(x.assigneeId) },
-          { key: "s", label: "Status", render: (x) => (
+          { key: "p", label: tr("swOkrOps.opsFor"),
+            render: (x) => who.name(x.assigneeId) },
+          { key: "s", label: tr("swOkrOps.opsStatus"), render: (x) => (
             <PhaseStatus phase={x.phase} />) },
-          { key: "d", label: "Deadline", render: (x) =>
-            deadlineText(x, t.asOf, who.lang) },
+          { key: "d", label: tr("swOkrOps.opsDeadline"), render: (x) =>
+            deadlineText(x, t.asOf, who.lang, tr) },
         ]}
-        empty="No tasks here. Pick another filter or clear the search." />
+        empty={tr("swOkrOps.opsTasksEmpty")} />
       <TaskSheet id={p.rest[1]} back={hrefOf("time-off", "tasks")}
         allowed={who.visible} />
       <AssignSheet open={assign} onClose={() => setAssign(false)}

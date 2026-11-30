@@ -66,7 +66,7 @@ describe("GRATUITY_PACKS", () => {
     expect(pack.params["leavePayDivisor"]).toEqual({ value: 30,
       status: "convention", source: sourceOf("ENGINE_CONVENTION") });
     expect(pack.params["nationalsExcluded"]).toEqual({ value: true,
-      status: "official", source: sourceOf("LAW_33_2021") });
+      status: "official", source: sourceOf("UAE_GOV_EOSB") });
     expect(Object.keys(pack.params)).toHaveLength(19);
   });
 });
@@ -281,5 +281,23 @@ describe("calculateGratuity: overrides and determinism", () => {
   it("the same input twice gives deep-equal results", () => {
     expect(run(five)).toEqual(run(five));
     expect(run(five).value.reason).not.toBe("");
+  });
+});
+
+describe("gratuity edge notes", () => {
+  it("not-eligible line carries the end-date and leap-day rules", () => {
+    const short = run(input("2023-03-01", "2024-02-28"));
+    const l = line(short, "gratuity.total")!;
+    expect(l.inputs).toMatchObject({ endDateRule: "last-day-counted",
+      leapDayRule: "clamp-to-last-day-of-month" });
+    expect(l.rules.map((r) => r.key)).toEqual(["minServiceYears",
+      "endDateInclusive", "leapDayAnniversary"]);
+  });
+  it("a date before the first pack says leavers are not modelled", () => {
+    const early = input("2019-01-01", "2022-02-01");
+    expect(() => run(early)).toThrowError(expect.objectContaining({
+      code: "NO_PACK_FOR_DATE", message: expect.stringContaining(
+        "leavers before 2022-02-02 are not modelled") }));
+    expect(() => run(input("2019-01-01", "2022-02-02"))).not.toThrow();
   });
 });

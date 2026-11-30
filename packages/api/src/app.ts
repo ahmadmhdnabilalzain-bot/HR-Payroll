@@ -23,6 +23,8 @@ import { registerAuditRoutes } from "./routes/audit";
 import { registerUserRoutes } from "./routes/users";
 import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
+import { registerMessagingRoutes } from "./messaging-channel/register";
+import { registerPrivacyRoutes } from "./privacy-removal/register";
 import { registerMonitorRoutes } from "./routes/monitor";
 import { registerWarningRoutes } from "./routes/warnings";
 import { registerProRoutes } from "./routes/pro";
@@ -34,6 +36,7 @@ import {
 import { handlerMap } from "./approvals/subjects";
 import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
+import { registerCrmRoutes } from "./routes/crm";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -102,6 +105,9 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerDocumentApp(app, deps);
   registerBiRoutes(app, deps);
   registerWarningRoutes(app, deps);
+  registerMessagingRoutes(app, deps);
+  registerPrivacyRoutes(app, deps);
+  registerCrmRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   return app;

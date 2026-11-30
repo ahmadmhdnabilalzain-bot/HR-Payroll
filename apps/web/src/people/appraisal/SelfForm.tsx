@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import {
   apprMay,
@@ -19,6 +20,7 @@ export const COURSES = ["Excel for reporting", "Customer conversations",
 
 /** The self review as sent, read only. */
 export function SelfSummary(p: { r: ReviewView }) {
+  const { t } = useLocale();
   const f = p.r.selfForm;
   return (
     <div className={s.block}>
@@ -32,16 +34,18 @@ export function SelfSummary(p: { r: ReviewView }) {
         </div>
       ))}
       <div className={s.field}>
-        <span className="label">Achievements</span>
-        <p style={{ whiteSpace: "pre-line" }}>{f.achievements || "None."}</p>
+        <span className="label">{t("swPeopleRest.selfAchievements")}</span>
+        <p style={{ whiteSpace: "pre-line" }}>{f.achievements
+          || t("swPeopleRest.selfNone")}</p>
       </div>
       <div className={s.field}>
-        <span className="label">What I would like to develop</span>
-        <p>{f.wishes || "None."}</p>
+        <span className="label">{t("swPeopleRest.selfWishes")}</span>
+        <p>{f.wishes || t("swPeopleRest.selfNone")}</p>
       </div>
       <div className={s.field}>
-        <span className="label">Training requests</span>
-        <p>{f.training.length === 0 ? "None." : f.training.join(", ")}</p>
+        <span className="label">{t("swPeopleRest.selfTrainingRequests")}</span>
+        <p>{f.training.length === 0 ? t("swPeopleRest.selfNone")
+          : f.training.join(", ")}</p>
       </div>
     </div>
   );
@@ -55,6 +59,7 @@ export function SelfSummary(p: { r: ReviewView }) {
  * sent theirs.
  */
 export function SelfForm(p: { r: ReviewView }) {
+  const { t } = useLocale();
   const { data, dispatch } = useDemo();
   const toast = useToast();
   const { r } = p;
@@ -76,8 +81,8 @@ export function SelfForm(p: { r: ReviewView }) {
                 dispatch({ type: "appr-self-reopen", reviewId: r.id,
                   form: r.selfForm });
                 setForm(r.selfForm);
-                toast.show("Your self review is back with you to change.");
-              }}>Take back to change</button>
+                toast.show(t("swPeopleRest.selfBackWithYou"));
+              }}>{t("swPeopleRest.mgrTakeBack")}</button>
           </div>)}
         {!may.ok && <p className={s.muted}>{may.why}</p>}
       </div>
@@ -93,11 +98,10 @@ export function SelfForm(p: { r: ReviewView }) {
       e.preventDefault();
       if (!all) return;
       dispatch({ type: "appr-self-send", reviewId: r.id, form, on: day });
-      toast.show("Self review sent to your manager.", () => dispatch({
+      toast.show(t("swPeopleRest.selfSentToManager"), () => dispatch({
         type: "appr-self-reopen", reviewId: r.id, form }));
     }}>
-      <p className={s.muted}>Your goals and KPI results are already in
-        the achievements below. Edit them if you want to.</p>
+      <p className={s.muted}>{t("swPeopleRest.selfPrefilled")}</p>
       {r.template.competencies.map((c) => (
         <div key={c.id} className={s.compRow}>
           <div className={s.compHead}>
@@ -108,7 +112,8 @@ export function SelfForm(p: { r: ReviewView }) {
           </div>
           <span className={s.compAsks}>{c.asks}</span>
           <div className={s.field}>
-            <label htmlFor={`c-${c.id}`}>Comment (optional)</label>
+            <label htmlFor={`c-${c.id}`}>{t(
+              "swPeopleRest.selfCommentOptional")}</label>
             <input id={`c-${c.id}`} value={form.comments[c.id] ?? ""}
               onChange={(e) => set({ comments: { ...form.comments,
                 [c.id]: e.target.value } })} />
@@ -116,17 +121,17 @@ export function SelfForm(p: { r: ReviewView }) {
         </div>
       ))}
       <div className={s.field}>
-        <label htmlFor="ach">Achievements this year</label>
+        <label htmlFor="ach">{t("swPeopleRest.selfAchievementsYear")}</label>
         <textarea id="ach" value={form.achievements}
           onChange={(e) => set({ achievements: e.target.value })} />
       </div>
       <div className={s.field}>
-        <label htmlFor="wish">What I would like to develop</label>
+        <label htmlFor="wish">{t("swPeopleRest.selfWishes")}</label>
         <textarea id="wish" value={form.wishes}
           onChange={(e) => set({ wishes: e.target.value })} />
       </div>
       <fieldset className={s.field}>
-        <legend className="label">Training I would like to ask for</legend>
+        <legend className="label">{t("swPeopleRest.selfTrainingAsk")}</legend>
         {COURSES.map((c) => (
           <label key={c} className={s.compAsks}>
             <input type="checkbox" checked={form.training.includes(c)}
@@ -141,12 +146,12 @@ export function SelfForm(p: { r: ReviewView }) {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => {
             dispatch({ type: "appr-self-save", reviewId: r.id, form });
-            toast.show("Draft saved.");
-          }}>Save draft</button>
+            toast.show(t("swPeopleRest.mgrDraftSaved"));
+          }}>{t("swPeopleRest.mgrSaveDraft")}</button>
         <button type="submit" className={`${b.btn} ${b.primary}`}
-          disabled={!all}>Send for review</button>
+          disabled={!all}>{t("swPeopleRest.selfSendReview")}</button>
       </div>
-      {!all && <p className={s.muted}>Rate every competency to send.</p>}
+      {!all && <p className={s.muted}>{t("swPeopleRest.selfRateAll")}</p>}
     </form>
   );
 }

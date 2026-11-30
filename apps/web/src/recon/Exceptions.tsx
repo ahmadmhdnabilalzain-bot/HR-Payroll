@@ -24,7 +24,7 @@ type Seg = "open" | "settled" | "all";
 
 /** One exception: what it is, since when, its difference, one tap. */
 function Row(p: { e: ReconException; period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const who = useWho();
   const { data, state, dispatch } = useDemo();
@@ -38,9 +38,10 @@ function Row(p: { e: ReconException; period: ReconPeriod }) {
       data-exception={e.id}>
       <span className={s.itemMain}>
         <span className={s.itemTitle}>{e.title}</span>
-        <span className={s.itemSub}>{word}, since {dayMonth(e.since, lang)}
-          {done !== null && done.auto !== undefined
-            ? ", settled by a rule" : ""}</span>
+        <span className={s.itemSub}>{done !== null && done.auto !== undefined
+          ? t("swRecon.excRowRule", { word, date: dayMonth(e.since, lang) })
+          : t("swRecon.excRowSince",
+            { word, date: dayMonth(e.since, lang) })}</span>
       </span>
       <Money value={e.difference} size="sm" signed />
       <span className={s.acts}>
@@ -51,7 +52,8 @@ function Row(p: { e: ReconException; period: ReconPeriod }) {
             onClick={() => {
               dispatch({ type: "recon-resolve", period: p.period,
                 entries: [acceptProposal(e, who)] });
-              toast.show(`${e.proposal.label}: done`, () => dispatch(
+              toast.show(t("swRecon.excDone", { label: e.proposal.label }),
+                () => dispatch(
                 { type: "recon-unresolve", period: p.period,
                   ids: [e.id] }));
             }}>{e.proposal.label}</button>
@@ -71,7 +73,7 @@ function Row(p: { e: ReconException; period: ReconPeriod }) {
  * be undone from the toast or the record.
  */
 export function Exceptions(p: { period: ReconPeriod }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const who = useWho();
   const { state, dispatch } = useDemo();
@@ -85,35 +87,38 @@ export function Exceptions(p: { period: ReconPeriod }) {
   const may = mayPrepare(state) && !r.locked;
   if (r.loaded === null) return null;
   return (
-    <section className={s.stack} aria-label="Exceptions">
+    <section className={s.stack} aria-label={t("swRecon.excTitle")}>
       <div className={s.cardHead}>
-        <h2 className={s.h2}>Exceptions</h2>
+        <h2 className={s.h2}>{t("swRecon.excTitle")}</h2>
         {may && bulk.length > 0 && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => {
               dispatch({ type: "recon-resolve", period: p.period,
                 entries: bulk.map((e) => acceptProposal(e, who)) });
-              toast.show(`${formatNumber(bulk.length, lang)} proposed ` +
-                "fixes accepted", () => dispatch({ type: "recon-unresolve",
+              toast.show(t("swRecon.excAccepted", { count: bulk.length }),
+                () => dispatch({ type: "recon-unresolve",
                 period: p.period, ids: bulk.map((e) => e.id) }));
-            }}>Accept all {formatNumber(bulk.length, lang)} proposals
+            }}>{t("swRecon.excAcceptAll", { count: bulk.length })}
           </button>
         )}
       </div>
-      <div className={s.periods} role="group" aria-label="Filter">
+      <div className={s.periods} role="group"
+        aria-label={t("swRecon.excFilter")}>
         {(["open", "settled", "all"] as const).map((x) => (
           <button key={x} type="button" className={s.chip}
             aria-pressed={seg === x} onClick={() => setSeg(x)}>
-            {x === "open" ? `Open (${formatNumber(openN, lang)})`
-              : x === "settled" ? `Settled (${formatNumber(
-                all.length - openN, lang)})`
-                : `All (${formatNumber(all.length, lang)})`}
+            {x === "open" ? t("swRecon.excSegOpen",
+              { n: formatNumber(openN, lang) })
+              : x === "settled" ? t("swRecon.excSegSettled",
+                { n: formatNumber(all.length - openN, lang) })
+                : t("swRecon.excSegAll",
+                  { n: formatNumber(all.length, lang) })}
           </button>
         ))}
       </div>
       {shown.length === 0 ? (
         <p className={s.note}>{seg === "open"
-          ? "Every exception is settled." : "Nothing here."}</p>
+          ? t("swRecon.excAllSettled") : t("swRecon.excNothing")}</p>
       ) : (
         <ul className={s.list}>
           {shown.map((e) => <Row key={e.id} e={e} period={p.period} />)}

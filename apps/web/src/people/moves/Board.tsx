@@ -5,6 +5,7 @@ import type {
 } from "../../demo/data/moves-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, Sheet } from "../../ui/templates";
@@ -33,6 +34,7 @@ export function Board() {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const rows = data.moves.candidates();
   const at = (c: HiringCandidate): CandidateStage => stageNow(c, state);
@@ -55,41 +57,48 @@ export function Board() {
     ({ id, label, match: (c: HiringCandidate) => f(at(c)) });
   return (
     <>
-      <FilterList title="Candidates" rows={rows}
+      <FilterList title={t("swHiring.gCandidates")} rows={rows}
         lede={data.moves.summary().text}
         rowKey={(c) => c.id}
         searchText={(c) => `${c.name} ${c.requisitionTitle} ${c.source}`}
-        segments={[seg("process", "Open", isOpen),
-          seg("interview", "Interview", (x) => x === "interview"),
-          seg("offer", "Offer", (x) => x === "offer"),
-          seg("finished", "Finished", (x) => !isOpen(x))]}
+        segments={[seg("process", t("swHiring.gOpen"), isOpen),
+          seg("interview", t("swHiring.bdSegInterview"),
+            (x) => x === "interview"),
+          seg("offer", t("swHiring.bdSegOffer"), (x) => x === "offer"),
+          seg("finished", t("swHiring.bdSegFinished"),
+            (x) => !isOpen(x))]}
         columns={[
-          { key: "n", label: "Candidate", render: (c) => (
+          { key: "n", label: t("swHiring.gCandidate"), render: (c) => (
             <button type="button" className={s.nameLink}
               onClick={() => setOpen(c.id)}>{c.name}</button>
           ) },
-          { key: "r", label: "Role", render: (c) => c.requisitionTitle },
-          { key: "s", label: "Stage", render: (c) => (
+          { key: "r", label: t("swHiring.gRole"),
+            render: (c) => c.requisitionTitle },
+          { key: "s", label: t("swHiring.bdColStage"), render: (c) => (
             <Dot tone={TONE[at(c)]}>{STAGE_WORD[at(c)]}</Dot>
           ) },
-          { key: "x", label: "Next step", render: (c) =>
+          { key: "x", label: t("swHiring.gNextStep"), render: (c) =>
             state.moveSteps[`stage:${c.id}`] !== undefined
-              ? `Moved ${dayText(actor.on, "en")}` : c.nextStep },
-          { key: "a", label: "Action", end: true, render: (c) => {
+              ? t("swHiring.bdMoved", { day: dayText(actor.on, "en") })
+              : c.nextStep },
+          { key: "a", label: t("swHiring.bdColAction"), end: true,
+            render: (c) => {
             const st = at(c);
             const nx = nextStage(st);
             if (state.moveSteps[`stage:${c.id}`] !== undefined) {
               return (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
-                  onClick={() => undo(c)}>Undo</button>
+                  onClick={() => undo(c)}>
+                  {t("swHiring.gUndo")}</button>
               );
             }
             if (nx !== null) {
               return (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => move(c, nx)}>
-                  Move to {STAGE_WORD[nx]}
-                  <span className="visually-hidden"> for {c.name}</span>
+                  {t("swHiring.bdMoveTo", { stage: STAGE_WORD[nx] })}
+                  <span className="visually-hidden">{" "}
+                    {t("swHiring.bdForName", { name: c.name })}</span>
                 </button>
               );
             }
@@ -98,53 +107,57 @@ export function Board() {
                 <a className={s.tapLink}
                   href={hrefOf("people", "moves", "offers",
                   ...(c.offerId === null ? [] : [c.offerId]))}>
-                  {c.offerId === null ? "Offers" : "Open offer"}
+                  {c.offerId === null ? t("swHiring.bdOffers")
+                    : t("swHiring.bdOpenOffer")}
                 </a>
               );
             }
             return null;
           } }]}
-        empty="Nobody here. Move a candidate on, or choose another stage." />
+        empty={t("swHiring.bdEmpty")} />
       <Sheet open={chosen !== null} title={chosen?.name ?? ""}
         onClose={() => setOpen(null)}>
         {chosen !== null && (
           <div className={s.sheetStack}>
             <p className={s.quiet}>
-              {chosen.requisitionTitle}. Applied {chosen.appliedOn.display}
-              , through {chosen.source.toLowerCase()}.
+              {t("swHiring.bdApplied", { title: chosen.requisitionTitle,
+                date: chosen.appliedOn.display,
+                source: chosen.source.toLowerCase() })}
             </p>
             <p>{chosen.note}</p>
             {position !== null && (
               <p className={s.quiet}>
-                Position: <a className={s.tapLink}
-                  href={requestHref(position.id)}>{`${position.title}, ` +
-                  `${position.number}: job description, criteria and ` +
-                  "timeline"}</a>
+                {t("swHiring.bdPosition")}{" "}<a className={s.tapLink}
+                  href={requestHref(position.id)}>{t(
+                    "swHiring.bdPositionLink", { title: position.title,
+                      number: position.number })}</a>
               </p>
             )}
             <Interviews list={chosen.interviews} />
             {step !== undefined && (
               <p className={s.quiet}>
-                Moved to {STAGE_WORD[at(chosen)]} by {stepWho(data, step)}.
+                {t("swHiring.bdMovedBy", { stage: STAGE_WORD[at(chosen)],
+                  who: stepWho(data, step) })}
               </p>
             )}
             <div className={s.panelActions}>
               {step !== undefined ? (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={() => undo(chosen)}>Undo the move</button>
+                  onClick={() => undo(chosen)}>
+                  {t("swHiring.bdUndoMove")}</button>
               ) : (
                 <>
                   {after !== null && (
                     <button type="button" className={`${b.btn} ${b.primary}`}
                       onClick={() => move(chosen, after)}>
-                      Move to {STAGE_WORD[after]}
+                      {t("swHiring.bdMoveTo", { stage: STAGE_WORD[after] })}
                     </button>
                   )}
                   {isOpen(at(chosen)) && (
                     <button type="button"
                       className={`${b.btn} ${b.secondary}`}
                       onClick={() => move(chosen, "rejected")}>
-                      Not taken forward
+                      {t("swHiring.bdNotForward")}
                     </button>
                   )}
                 </>

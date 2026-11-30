@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
@@ -22,6 +23,7 @@ import { SalaryFile, salaryFile } from "../tenant/say";
  * their branch; HR consolidates; the salary file stays one file.
  */
 export function BranchPay(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const act = useShiftsAct();
@@ -36,55 +38,59 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
   const who = (id: string): string => d.shifts.people.find((x) =>
     x.id === id)?.name ?? id;
   const signedWords = Object.fromEntries(f.rows.map((r) => [r.id,
-    sh.paySigned[r.id] === undefined ? "Waiting" : `Signed off by ${who(
-      sh.paySigned[r.id]!.by)}`]));
+    sh.paySigned[r.id] === undefined ? t("swShifts.bpWaiting")
+      : t("swShifts.bpSignedBy", { name: who(sh.paySigned[r.id]!.by) })]));
   const rows = state.role === "manager" ? f.rows.filter((r) =>
     p.scope.branchIds.includes(r.id)) : f.rows;
   return (
-    <Frame where={p.where} scope={p.scope} pick="none" title="Branch pay"
-      lede={"October's pay run seen branch by branch. It is the same run: " +
-        "nothing is recomputed, and the rows add up to the company " +
-        `figures. The ${salaryFile()} stays one file.`}
+    <Frame where={p.where} scope={p.scope} pick="none"
+      title={t("swShifts.bpTitle")}
+      lede={t("swShifts.bpLede", { file: salaryFile() })}
       actions={state.role === "manager" ? undefined : (
         <DownloadDoc doc={() => payDoc(d, v, signedWords)}
           filename="pay-run-by-branch-2026-10.pdf" />)}>
       <section className={s.section} aria-labelledby="cal-h">
-        <h2 className={s.h2} id="cal-h">Pay calendar</h2>
+        <h2 className={s.h2} id="cal-h">{t("swShifts.bpCalHead")}</h2>
         <div className={s.scroll}><table className={s.grid}>
-          <caption className="visually-hidden">Planned pay dates and each
-            branch's sign off</caption>
-          <thead><tr><th scope="col">Step</th><th scope="col">Planned date
-          </th>{d.shifts.branches.map((x) => <th key={x.id} scope="col">
+          <caption className="visually-hidden">{t(
+            "swShifts.bpCalCaption")}</caption>
+          <thead><tr><th scope="col">{t("swShifts.bpColStep")}</th>
+            <th scope="col">{t("swShifts.bpColPlanned")}</th>
+          {d.shifts.branches.map((x) => <th key={x.id} scope="col">
             {x.name}</th>)}</tr></thead>
           <tbody>
-            {[["cut", "Cut-off for changes", cal.cutOff],
-              ["branch", "Branch managers sign off", cal.asOf],
-              ["hr", "HR consolidates", cal.asOf],
-              ["gm", "General manager signs off", cal.approveBy],
-              ["file", `${SalaryFile()} sent`, cal.sifDue],
-              ["pay", "Payday", cal.payday]].map(([k, label, iso]) => (
+            {[["cut", t("swShifts.bpStepCut"), cal.cutOff],
+              ["branch", t("swShifts.bpStepBranch"), cal.asOf],
+              ["hr", t("swShifts.bpStepHr"), cal.asOf],
+              ["gm", t("swShifts.bpStepGm"), cal.approveBy],
+              ["file", t("swShifts.bpStepFile", { file: SalaryFile() }),
+                cal.sifDue],
+              ["pay", t("swShifts.bpStepPay"), cal.payday]]
+              .map(([k, label, iso]) => (
               <tr key={k}><th scope="row">{label}</th>
                 <td>{d.shifts.lib.dayWord(iso!)}</td>
                 {d.shifts.branches.map((br) => <td key={br.id}>
                   {k === "branch" ? signedWords[br.id] : k === "hr" &&
-                    sh.consolidated !== null ? "Consolidated" : ""}</td>)}
+                    sh.consolidated !== null ? t("swShifts.bpConsolidated")
+                    : ""}</td>)}
               </tr>
             ))}
           </tbody>
         </table></div>
-        <p className={s.muted}>Planned dates are samples, not legal
-          deadlines. Branch managers sign off before the General manager.</p>
+        <p className={s.muted}>{t("swShifts.bpCalNote")}</p>
       </section>
       <section className={s.section} aria-labelledby="sum-h">
-        <h2 className={s.h2} id="sum-h">Pay run by branch</h2>
+        <h2 className={s.h2} id="sum-h">{t("swShifts.bpRunHead")}</h2>
         <div className={s.scroll} role="region" tabIndex={0}
-          aria-label="Pay run by branch, scrolls sideways"><table
+          aria-label={t("swShifts.bpRunAria")}><table
           className={s.grid}>
-          <thead><tr><th scope="col">Branch</th><th scope="col"
-            className={s.num}>People</th><th scope="col" className={s.num}>
-            Gross</th><th scope="col" className={s.num}>Overtime and
-            premiums</th><th scope="col" className={s.num}>Net</th>
-          <th scope="col">Sign off</th></tr></thead>
+          <thead><tr><th scope="col">{t("swShifts.bpColBranch")}</th>
+            <th scope="col" className={s.num}>{t("swShifts.bpColPeople")}
+            </th><th scope="col" className={s.num}>{t(
+              "swShifts.bpColGross")}</th><th scope="col"
+            className={s.num}>{t("swShifts.bpColOt")}</th><th scope="col"
+            className={s.num}>{t("swShifts.bpColNet")}</th>
+          <th scope="col">{t("swShifts.bpColSign")}</th></tr></thead>
           <tbody>
             {rows.map((r) => {
               const sg = sh.paySigned[r.id];
@@ -104,8 +110,8 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
                   <td>
                     {sg !== undefined ? (
                       <>
-                        <StatusPill tone="ok">Signed off by {who(sg.by)}
-                        </StatusPill>
+                        <StatusPill tone="ok">{t("swShifts.bpSignedBy", {
+                          name: who(sg.by) })}</StatusPill>
                         {sg.by === me && (
                           <button type="button" className={`${b.btn} ` +
                             b.quiet} onClick={() => act([{ k: "del",
@@ -113,13 +119,15 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
                             "pay.branch-sign-off-undone", "{who} took " +
                               `back the sign off of ${r.name}.`,
                             "branch-pay", r.id, `${r.name} pay`),
-                          "Sign off taken back.")}>Take back</button>
+                          "Sign off taken back.")}>{t(
+                            "swShifts.bpTakeBack")}</button>
                         )}
                       </>
                     ) : (
                       <>
-                        <StatusPill tone="warn">Waiting for {who(
-                          d.shifts.branch(r.id).managerId)}</StatusPill>
+                        <StatusPill tone="warn">{t("swShifts.bpWaitingFor", {
+                          name: who(d.shifts.branch(r.id).managerId) })}
+                        </StatusPill>
                         {mine && (
                           <button type="button" className={`${b.btn} ` +
                             b.primary} onClick={() => act([{ k: "put",
@@ -128,8 +136,8 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
                             "pay.branch-signed-off", "{who} signed off " +
                               `the October pay of ${r.name}.`,
                             "branch-pay", r.id, `${r.name} pay`),
-                          `${r.name} signed off.`)}>Sign off {r.name}
-                          </button>
+                          `${r.name} signed off.`)}>{t("swShifts.bpSignBranch",
+                            { name: r.name })}</button>
                         )}
                       </>
                     )}
@@ -139,7 +147,8 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
             })}
           </tbody>
           {state.role !== "manager" && (
-            <tfoot><tr><th scope="row">Company</th><td className={s.num}>
+            <tfoot><tr><th scope="row">{t("swShifts.bpCompany")}</th>
+            <td className={s.num}>
               {f.rows.reduce((n, r) => n + r.pay.headcount, 0)}</td>
             <td className={s.num}><Money value={f.totals.gross} size="sm"
               tween={false} /></td><td className={s.num}><Money
@@ -151,17 +160,17 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
       </section>
       {state.role !== "manager" && (
         <section className={s.section} aria-labelledby="tie-h">
-          <h2 className={s.h2} id="tie-h">Adds up to the company figures
+          <h2 className={s.h2} id="tie-h">{t("swShifts.bpTieHead")}
           </h2>
           <dl className={s.tie}>
-            {f.tie.map((t) => (
-              <div key={t.id} style={{ display: "contents" }}>
-                <dt>{t.label}</dt>
-                <dd>{t.id === "people" ? String(t.branches)
-                  : <Money value={t.branches} size="sm" tween={false} />}
+            {f.tie.map((x) => (
+              <div key={x.id} style={{ display: "contents" }}>
+                <dt>{x.label}</dt>
+                <dd>{x.id === "people" ? String(x.branches)
+                  : <Money value={x.branches} size="sm" tween={false} />}
                 </dd>
-                <dd>{t.ok ? "adds up to the company figure"
-                  : "does not add up"}</dd>
+                <dd>{x.ok ? t("swShifts.bpTieOk")
+                  : t("swShifts.bpTieNo")}</dd>
               </div>
             ))}
           </dl>
@@ -169,30 +178,27 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
       )}
       {mayCons && (
         <section className={s.panel} aria-labelledby="con-h">
-          <h2 className={s.h2} id="con-h">Consolidate the branches</h2>
+          <h2 className={s.h2} id="con-h">{t("swShifts.bpConHead")}</h2>
           {sh.consolidated !== null ? (
             <>
-              <p>Consolidated by {who(sh.consolidated.by)} on
-                {" "}{sh.consolidated.on}.{Object.keys(
-                  sh.consolidated.reasons).length > 0
-                  ? " It went ahead with a branch not signed off; the " +
-                    "reason is in the audit trail." : ""}</p>
+              <p>{t(Object.keys(sh.consolidated.reasons).length > 0
+                ? "swShifts.bpConDoneWhy" : "swShifts.bpConDone", {
+                  name: who(sh.consolidated.by),
+                  date: sh.consolidated.on })}</p>
               <div className={s.row}><button type="button"
                 className={`${b.btn} ${b.quiet}`} onClick={() => act([{
                   k: "set", f: "consolidated", v: null }], audit(
                   "pay.branches-unconsolidated", "{who} took back the " +
                     "consolidation of branch pay.", "branch-pay", "all",
-                  "Branch pay"), "Consolidation taken back.")}>Take back
-              </button></div>
+                  "Branch pay"), "Consolidation taken back.")}>{t(
+                  "swShifts.bpTakeBack")}</button></div>
             </>
           ) : (
             <>
-              <p className={s.muted}>HR consolidates when every branch has
-                signed off. If a branch has not, say why it goes ahead; the
-                reason is kept in the audit trail.</p>
+              <p className={s.muted}>{t("swShifts.bpConHelp")}</p>
               {unsigned.map((r) => (
                 <label key={r.id} className={s.field}>
-                  <span>{r.name} has not signed off. Why go ahead?</span>
+                  <span>{t("swShifts.bpConWhy", { name: r.name })}</span>
                   <input value={why[r.id] ?? ""} onChange={(e) => setWhy({
                     ...why, [r.id]: e.target.value })} />
                 </label>
@@ -206,7 +212,7 @@ export function BranchPay(p: { where: Where; scope: Scope }) {
                 audit("pay.branches-consolidated", "{who} consolidated the " +
                   "branch pay into the company run.", "branch-pay", "all",
                 "Branch pay"), "Branch pay consolidated.")}>
-                Consolidate</button></div>
+                {t("swShifts.bpConBtn")}</button></div>
             </>
           )}
         </section>

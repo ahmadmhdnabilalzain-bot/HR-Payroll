@@ -9,7 +9,7 @@ import type {
  * the journals in the column layout of a target's import file, and it
  * reads a supplier or customer file in that layout. It calls nobody. The
  * layouts are modelled on each product's published import format; they
- * are not certified or endorsed by the vendor.
+ * are no endorsement is implied by the vendor.
  */
 export const CONNECTOR_IDS = ["xero", "quickbooks", "zoho", "tally", "sap",
   "oracle", "odoo", "dynamics"] as const;

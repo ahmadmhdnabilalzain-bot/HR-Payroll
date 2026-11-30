@@ -65,5 +65,15 @@
   "#/assist/ask",
   "#/assist/rules",
   "#/assist/scan"
+ ],
+ "sales_manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "sales_rep": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
  ]
 }

@@ -1,0 +1,21 @@
+{
+ "hr": [
+  "#/setup/auditor",
+  "#/reports/inspection",
+  "#/reports/error-remedies"
+ ],
+ "gm": [
+  "#/setup/auditor",
+  "#/reports/inspection",
+  "#/reports/error-remedies"
+ ],
+ "it": [
+  "#/setup/auditor"
+ ],
+ "compliance_officer": [
+  "#/reports/inspection"
+ ],
+ "auditor_readonly": [
+  "#/reports/inspection"
+ ]
+}

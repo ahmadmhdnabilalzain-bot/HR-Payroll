@@ -82,3 +82,42 @@ describe("the loaders refuse a bad environment", () => {
     expect(m).toContain("PORT must be a whole number");
   });
 });
+
+describe("production refuses unsafe database and path settings", () => {
+  const without = (k: string) => {
+    const rest: Record<string, string> = { ...PROD };
+    delete rest[k];
+    return rest;
+  };
+  it("a superuser-style runtime login is refused", () => {
+    for (const user of ["postgres", "root", "admin", "rdsadmin"]) {
+      expect(refusal(loadStartConfig, { ...PROD,
+        DATABASE_URL: `postgres://${user}:p@h/db` }))
+        .toContain("DATABASE_URL uses a superuser-style account name");
+    }
+    const dev = without("NODE_ENV");
+    expect(loadStartConfig({ ...dev,
+      DATABASE_URL: "postgres://postgres:p@h/db" }).databaseUrl)
+      .toContain("postgres");
+  });
+
+  it("the runtime and the migration login must differ", () => {
+    const same = { ...PROD, DATABASE_URL: "postgres://app:p@h/db",
+      MIGRATE_DATABASE_URL: "postgres://app:q@h/db" };
+    expect(refusal(loadStartConfig, same)).toContain("the same user");
+    expect(loadStartConfig({ ...same,
+      MIGRATE_DATABASE_URL: "postgres://owner:q@h/db" }).migrateUrl)
+      .toContain("owner");
+  });
+
+  it("a relative receipts directory is refused", () => {
+    expect(refusal(loadStartConfig, { ...PROD, RECEIPTS_DIR: "r" }))
+      .toContain("RECEIPTS_DIR must be an absolute path");
+  });
+
+  it("the refusal never prints a password", () => {
+    const m = refusal(loadStartConfig, { ...PROD,
+      DATABASE_URL: "postgres://postgres:hunter2hunter2@h/db" });
+    expect(m).not.toContain("hunter2");
+  });
+});

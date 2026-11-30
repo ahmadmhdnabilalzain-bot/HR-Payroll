@@ -2,6 +2,7 @@ import type { MoveChecklistItem } from "../../demo/data/moves-types";
 import { useDemo } from "../../demo/state";
 import { lockedBy } from "../../exitdocs/model";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { Dot } from "./Dot";
@@ -9,8 +10,8 @@ import { checkKey, itemsNow, stepWho, useActor, type ItemState,
   type Tone } from "./view";
 import s from "./moves.module.css";
 
-const WORD: Record<ItemState, string> = { done: "Done", open: "To do",
-  overdue: "Overdue" };
+const WORD: Record<ItemState, MessageKey> = { done: "swHiring.gDone",
+  open: "swHiring.clWordOpen", overdue: "swHiring.gOverdue" };
 const TONE: Record<ItemState, Tone> = { done: "ok", open: "neutral",
   overdue: "warn" };
 
@@ -40,7 +41,8 @@ export function Checklist(p: { listId: string; items: MoveChecklistItem[];
   const rows = itemsNow(p.listId, p.items, state);
   const key = (k: string): string => checkKey(p.listId, k);
   return (
-    <ul className={s.group} aria-label={`Checklist for ${p.subject}`}>
+    <ul className={s.group}
+      aria-label={t("swHiring.clAria", { subject: p.subject })}>
       {rows.map(({ item, state: st, step }) => (
         <li key={item.key}>
           <div className={s.item}>
@@ -50,7 +52,8 @@ export function Checklist(p: { listId: string; items: MoveChecklistItem[];
                 <span>{item.ownerText}</span>
                 <span>
                   {step !== null
-                    ? `Done by ${stepWho(data, step)}` : item.dueText}
+                    ? t("swHiring.clDoneBy", { who: stepWho(data, step) })
+                    : item.dueText}
                 </span>
                 {item.note !== null && <span>{item.note}</span>}
                 {st !== "done" && lockOf(item.key) != null && (
@@ -58,7 +61,7 @@ export function Checklist(p: { listId: string; items: MoveChecklistItem[];
               </span>
             </div>
             <div className={s.itemAct}>
-              <Dot tone={TONE[st]}>{WORD[st]}</Dot>
+              <Dot tone={TONE[st]}>{t(WORD[st])}</Dot>
               {st !== "done" ? (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   disabled={lockOf(item.key) != null}
@@ -66,17 +69,18 @@ export function Checklist(p: { listId: string; items: MoveChecklistItem[];
                     dispatch({ type: "move-step", key: key(item.key),
                       step: { value: "done", from: st, by: actor.id,
                         role: actor.role, on: actor.on } });
-                    toast.show(`${item.label}: marked done`, () =>
+                    toast.show(t("swHiring.clToastDone",
+                      { label: item.label }), () =>
                       dispatch({ type: "move-undo", key: key(item.key) }));
                   }}>
-                  Mark done
+                  {t("swHiring.clMarkDone")}
                   <span className="visually-hidden">: {item.label}</span>
                 </button>
               ) : step !== null && (
                 <button type="button" className={`${b.btn} ${b.quiet}`}
                   onClick={() => dispatch({ type: "move-undo",
                     key: key(item.key) })}>
-                  Undo
+                  {t("swHiring.gUndo")}
                   <span className="visually-hidden">: {item.label}</span>
                 </button>
               )}

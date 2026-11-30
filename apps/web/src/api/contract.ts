@@ -17,6 +17,23 @@ import {
 } from "@payroll/contract";
 import { parseAed, type Fils } from "@payroll/engine";
 
+/** CRM and sales (LEDGER 24dk): the shapes and the four templates as
+ * data, shared by the demo store, the engine and the API. */
+export {
+  CRM_MAX_FILS,
+  CRM_TEMPLATES,
+  CrmTemplate,
+  CrmTemplateEdits,
+} from "@payroll/contract";
+export type {
+  CrmActivity, CrmActivityKind, CrmAttachment, CrmCompany, CrmContact,
+  CrmLead,
+  CrmEvent, CrmField, CrmNudgeRule, CrmOpportunity, CrmQuote,
+  CrmQuoteLine, CrmQuoteRule, CrmQuoteState, CrmQuoteVersion,
+  CrmRecordKind, CrmRenewal, CrmRenewalRule, CrmSettings, CrmStage,
+  CrmValues, CrmVocabulary,
+} from "@payroll/contract";
+
 /** The document reader's result as a draft bill (Payables). */
 export { billReadingFrom } from "@payroll/contract";
 export type {

@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import type { PrivacyCategory } from "./source";
 import { FilterList, type ListColumn } from "../../ui/templates";
 import { Status, monthsText, usePrivacyView } from "./common";
@@ -11,20 +12,23 @@ import s from "./privacy.module.css";
 export function Register() {
   const v = usePrivacyView();
   const say = useSay();
+  const { t } = useLocale();
   const rows = v.src.categories;
   const columns: ListColumn<PrivacyCategory>[] = [
-    { key: "n", label: "Kind of data", render: (c) => (
+    { key: "n", label: t("swSetup.regColKind"), render: (c) => (
       <>{c.name}{c.sensitive && (
         <small className={s.small}>
-          <Status tone="warn">Sensitive: health</Status></small>)}
+          <Status tone="warn">{t("swSetup.regSensitive")}</Status></small>)}
         <small className={s.small}>{c.holds}</small>
-        <small className={s.small}>Why: {c.why}</small>
+        <small className={s.small}>{t("swSetup.regWhy",
+          { why: c.why })}</small>
         <small className={s.small}>{c.basis}</small>
-        <small className={s.small}>Seen by {c.seenBy.join(", ")}
+        <small className={s.small}>{t("swSetup.regSeenBy",
+          { names: c.seenBy.join(", ") })}
         </small></>) },
-    { key: "k", label: "Kept", end: true, render: (c) => (
-      <>{monthsText(v.months[c.id]!)}
-        <small className={s.small}>Sample, to confirm with counsel
+    { key: "k", label: t("swSetup.shKept"), end: true, render: (c) => (
+      <>{monthsText(v.months[c.id]!, t)}
+        <small className={s.small}>{t("swSetup.regSample")}
         </small></>) },
   ];
   if (v.removalOn) {
@@ -32,12 +36,11 @@ export function Register() {
       render: (c) => say(`h.${handlingOf(c.id)}`) });
   }
   return (
-    <FilterList title="Personal data kept"
-      lede={`${v.src.notice} The ground for each is how we read Article 4 ` +
-        "of the UAE personal data law, to confirm with counsel."}
+    <FilterList title={t("swSetup.regTitle")}
+      lede={t("swSetup.regLede", { notice: v.src.notice })}
       rows={rows} rowKey={(c) => c.id}
       searchText={(c) => `${c.name} ${c.holds} ${c.why}`}
       columns={columns}
-      empty="Nothing is listed." />
+      empty={t("swSetup.regEmpty")} />
   );
 }

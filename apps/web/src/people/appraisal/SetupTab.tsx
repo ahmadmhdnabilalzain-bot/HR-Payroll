@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import {
   APPR_KINDS,
@@ -29,6 +30,7 @@ const DATE_FIELDS: [keyof ApprStageDates, string][] = [
  * the role profile and the person's own goals.
  */
 export function SetupTab(p: { c: CycleView }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const { c } = p;
@@ -56,7 +58,7 @@ export function SetupTab(p: { c: CycleView }) {
   return (
     <div className={s.stack}>
       <p className={s.muted}>{W.setupLede}</p>
-      <section className={s.block} aria-label="Cycle">
+      <section className={s.block} aria-label={t("swPeopleRest.setupCycle")}>
         <h2 className={s.blockTitle}>{c.spec.published ? W.published
           : W.draft}</h2>
         {editable ? (
@@ -134,8 +136,9 @@ export function SetupTab(p: { c: CycleView }) {
               <div className={s.pair}>
                 {(["gradeMin", "gradeMax"] as const).map((k) => (
                   <div key={k} className={s.field}>
-                    <label htmlFor={k}>{k === "gradeMin" ? "From grade"
-                      : "To grade"}</label>
+                    <label htmlFor={k}>{t(k === "gradeMin"
+                      ? "swPeopleRest.setupFromGrade"
+                      : "swPeopleRest.setupToGrade")}</label>
                     <input id={k} type="number" min={1} max={10}
                       value={spec.scope.mode === "grades"
                         ? spec.scope[k] : 1}

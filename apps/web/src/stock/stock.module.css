@@ -297,3 +297,80 @@
   display: grid;
   gap: var(--space-3);
 }
+
+/* ---- reservations (slice C): reuses .rows, .row, .seg, .status ------ */
+.status[data-state="held"] {
+  border-style: solid;
+}
+.status[data-state="expired"],
+.status[data-state="released"] {
+  border-style: dashed;
+  color: var(--color-text-muted);
+}
+
+/* ---- Reorder rules and receipts (reo.*, rcv.*) ---- */
+.reoFigs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.reoFigs div {
+  display: grid;
+  gap: var(--space-1);
+}
+.reoFigs dt {
+  color: var(--color-text-muted);
+}
+.reoFigs dd {
+  margin: 0;
+  font-weight: 600;
+}
+.reoReq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+.rcvTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.rcvTable th,
+.rcvTable td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+}
+
+/* ---- counts slice (Counts.tsx) ---- */
+.cntFigs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+@media (max-width: 600px) {
+  .cntFigs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Reports slice (valuation per place, by location, variances). The
+ * report tables reuse .bridge and .metaBox above; nothing new is
+ * needed yet. */
+
+/* Locations and transfers (slice A). Appended; nothing above changed. */
+.locRow[data-depth="1"] {
+  margin-inline-start: var(--space-5);
+}
+.locRow[data-depth="2"] {
+  margin-inline-start: calc(var(--space-5) * 2);
+}
+.locRow[data-depth="3"] {
+  margin-inline-start: calc(var(--space-5) * 3);
+}

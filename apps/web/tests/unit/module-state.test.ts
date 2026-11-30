@@ -14,11 +14,15 @@ const REVIEWED: Record<string, string> = {
   "src/absence/load.ts": "loader cache",
   "src/demo/live-explain-load.ts": "loader cache",
   "src/pay/load.ts": "loader cache",
+  "src/payrun/serverResult.ts": "memo of a pure computation on fixed " +
+    "sample records",
   "src/pay/more/load.ts": "loader cache",
   "src/pay/elements/load.ts": "loader cache",
   "src/pay/sandbox/load.ts": "loader cache",
   "src/pay/variable/load.ts": "loader cache",
   "src/payfx/load.ts": "loader cache",
+  "src/purchase/ports.ts": "the stock port the stock module hands over " +
+    "at load; a wiring seam, never the story's data",
   "src/people/referrals/load.ts": "loader cache",
   "src/reports/cost/load.ts": "loader cache",
   "src/reports/inspection/load.ts": "loader cache",
@@ -75,8 +79,12 @@ const REVIEWED: Record<string, string> = {
   "src/pdf/engine/arabic/fonts.ts": "font cache, loaded once",
   "src/pdf/engine/arabic/registry.ts": "font cache, set once",
   "src/pdf/engine/layout.ts": "typesetter for one synchronous build",
+  // The purchase port wiring: set once when purchase loads (or never),
+  // never read from the story; the fallback stands in while unset.
+  "src/stock/ports.ts": "port wiring, set once at module load",
   // A memo keyed by the data and the log it read.
   "src/okr/store.ts": "memo keyed by what it reads",
+  "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
 };
 
 describe("module-level state", () => {

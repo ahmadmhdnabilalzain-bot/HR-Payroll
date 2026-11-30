@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import {
   isPulseDay,
   PULSE_GROUP_OF_DEPT,
@@ -10,7 +11,7 @@ import {
 } from "./data";
 import { addDays } from "@payroll/engine";
 import b from "../../ui/button.module.css";
-import { Empty, PageHead } from "../../ui/templates";
+import { PageHead } from "../../ui/templates";
 import { canReadGroups, mayAnswerPulse } from "./access";
 import { Bar, css as s, dayText, NotAvailable, Notice } from "./parts";
 import { useIntel, type Intel } from "./useIntel";
@@ -38,6 +39,7 @@ const rememberHere = (week: string): void => {
  */
 export function PulsePage() {
   const i = useIntel();
+  const { t } = useLocale();
   if (!i.is.settings.flags.pulse || i.viewer.role === "it") {
     return <NotAvailable />;
   }
@@ -46,12 +48,11 @@ export function PulsePage() {
   const n = i.is.pulse.filter((x) => x.week === latest).length;
   return (
     <section className={s.page} aria-labelledby="pu-h">
-      <PageHead id="pu-h" title="Weekly pulse"
-        state={{ word: n === 0 ? "No answers yet"
-          : `${String(n)} ${n === 1 ? "answer" : "answers"}` }}
-        lede={"One tap on Fridays. Answers are anonymous and shown only " +
-          "for groups of five or more. There is no view of one person."}
-        back={{ label: "Home", href: "#/home" }} />
+      <PageHead id="pu-h" title={t("swIntelPeople.pulseTitle")}
+        state={{ word: n === 0 ? t("swW2A.pulseStateNone")
+          : t("swW2A.pulseStateAnswers", { count: n }) }}
+        lede={t("swIntelPeople.pulseLede")}
+        back={{ label: t("swIntelPeople.pulseBackHome"), href: "#/home" }} />
       {mayAnswerPulse(i.viewer) && <Ask i={i} week={week} />}
       {canReadGroups(i.viewer) && <Results i={i} />}
     </section>
@@ -60,28 +61,31 @@ export function PulsePage() {
 
 function Ask(p: { i: Intel; week: string }) {
   const { i, week } = p;
+  const { t } = useLocale();
   const [done, setDone] = useState(answeredHere(week));
   const [v, setV] = useState(0);
   const dept = i.d.people.person(i.viewer.me)?.departmentId ?? "";
+  // i18n-ok: group key of the data
   const group = PULSE_GROUP_OF_DEPT[dept] ?? "Head office";
   const friday = isPulseDay(i.today, weekday, i.is.settings.pulseWeekday);
   const nextFriday = addDays(week, 4);
   return (
     <div className={s.card}>
       <h2 className={s.cardTitle}>{PULSE_QUESTION}</h2>
-      {done ? <p role="status">Thank you. Your answer is counted with the
-        others and is not kept with your name.</p> : !friday ? (
+      {done ? <p role="status">{t("swIntelPeople.pulseThanks")}</p>
+        : !friday ? (
         <>
-          <p className={s.muted}>The pulse opens on Friday
-            ({dayText(nextFriday)}). It is optional.</p>
+          <p className={s.muted}>{t("swIntelPeople.pulseOpensFriday",
+            { date: dayText(nextFriday) })}</p>
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => i.do({ type: "demo-day", day: nextFriday })}>
-              Demo: ask as if today were Friday</button>
+              {t("swIntelPeople.pulseDemoAsk")}</button>
           </div>
         </>) : (
         <>
-          <div className={s.row} role="group" aria-label="Your week">
+          <div className={s.row} role="group"
+            aria-label={t("swIntelPeople.pulseYourWeek")}>
             {PULSE_SCALE.map((x) => (
               <button key={x.value} type="button"
                 aria-pressed={v === x.value}
@@ -94,21 +98,22 @@ function Ask(p: { i: Intel; week: string }) {
                 i.do({ type: "pulse", week, group, value: v });
                 rememberHere(week);
                 setDone(true);
-              }}>Send</button>
-            <span className={s.muted}>Optional. Counted with your group
-              only.</span>
+              }}>{t("swIntelPeople.pulseSend")}</button>
+            <span className={s.muted}>{t("swIntelPeople.pulseOptional")}
+            </span>
           </div>
         </>)}
       {i.is.demoDay !== null && <button type="button"
         className={`${b.btn} ${b.secondary}`}
         onClick={() => i.do({ type: "demo-day", day: null })}>
-        Demo: back to the real day</button>}
+        {t("swIntelPeople.demoBack")}</button>}
     </div>
   );
 }
 
 function Results(p: { i: Intel }) {
   const { i } = p;
+  const { t } = useLocale();
   const min = i.is.settings.minGroup;
   const weeks = [...new Set(i.is.pulse.map((x) => x.week))].sort().reverse();
   const [pick, setPick] = useState(weeks[0] ?? "");
@@ -122,37 +127,36 @@ function Results(p: { i: Intel }) {
   return (
     <div className={s.section}>
       <div className={s.cardHead}>
-        <h2 className={s.h2}>Results by group</h2>
-        <label className={s.field}>Week of
+        <h2 className={s.h2}>{t("swIntelPeople.pulseResultsHead")}</h2>
+        <label className={s.field}>{t("swIntelPeople.pulseWeekOf")}
           <select className={s.input} value={week}
             onChange={(e) => setPick(e.target.value)}>
             {weeks.map((w) => <option key={w} value={w}>{dayText(w)}
             </option>)}
           </select></label>
       </div>
-      {rows.length === 0 && <p className={s.muted}>No answers for this week
-        in your group.</p>}
+      {rows.length === 0 && <p className={s.muted}>
+        {t("swIntelPeople.pulseNoAnswers")}</p>}
       {/* Information only, by design (data-static): a group's answers
         * never lead to who gave them, so the card opens nothing. */}
       {rows.map((g) => (
         <div key={g.group} className={s.card} data-static="">
           <h3 className={s.cardTitle}>{g.group}</h3>
           {g.hidden || g.counts === null || g.n === null ? (
-            <p className={s.muted}>{g.why === "small" ? `Fewer than ${min}` +
-              " answers: not shown." : "Held back so a small group cannot " +
-              "be worked out from the total."}</p>) : (
+            <p className={s.muted}>{g.why === "small"
+              ? t("swIntelPeople.pulseFewer", { min })
+              : t("swIntelPeople.pulseHeldBack")}</p>) : (
             <>
               {PULSE_SCALE.map((x) => (
                 <Bar key={x.value} label={x.label}
                   value={g.counts?.[String(x.value)] ?? 0} of={g.n ?? 0}
                   text={`${g.counts?.[String(x.value)] ?? 0}`} />))}
-              <p className={s.muted}>{g.n} answers.</p>
+              <p className={s.muted}>
+                {t("swIntelPeople.pulseAnswers", { count: g.n })}</p>
             </>)}
         </div>))}
-      <Notice title="Why some groups are hidden">A group needs at least
-        {" "}{min} answers to be shown. No company total is shown beside
-        the groups, so a hidden group cannot be worked out from it.
-      </Notice>
+      <Notice title={t("swIntelPeople.pulseWhyTitle")}>
+        {t("swIntelPeople.pulseWhyBody", { min })}</Notice>
     </div>
   );
 }

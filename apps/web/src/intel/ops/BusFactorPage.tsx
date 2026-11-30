@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { bookedDone, risksOf, visibleRisks, type CapKind, type Risk }
@@ -6,13 +8,17 @@ import { bookedDone, risksOf, visibleRisks, type CapKind, type Risk }
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
 
-const KINDS: readonly { id: CapKind | "all"; label: string }[] = [
-  { id: "all", label: "All" }, { id: "approval", label: "Approvals" },
-  { id: "access", label: "System rights" }, { id: "skill", label: "Skills" },
-  { id: "project", label: "Projects" }, { id: "role", label: "Roles" }];
+const KINDS: readonly { id: CapKind | "all"; label: MessageKey }[] = [
+  { id: "all", label: "swIntelOps.bfKindAll" },
+  { id: "approval", label: "swIntelOps.bfKindApproval" },
+  { id: "access", label: "swIntelOps.bfKindAccess" },
+  { id: "skill", label: "swIntelOps.bfKindSkill" },
+  { id: "project", label: "swIntelOps.bfKindProject" },
+  { id: "role", label: "swIntelOps.bfKindRole" }];
 
-const LEVEL = { uncovered: "No one covering", single: "One person",
-  thin: "Two people" } as const;
+const LEVEL: Record<Risk["level"], MessageKey> = {
+  uncovered: "swIntelOps.bfLevelNone", single: "swIntelOps.bfLevelSingle",
+  thin: "swIntelOps.bfLevelThin" };
 
 /**
  * `#/intel/bus-factor`: who alone holds a skill, an approval or a
@@ -22,6 +28,7 @@ const LEVEL = { uncovered: "No one covering", single: "One person",
 export function BusFactorPage() {
   const c = useOps();
   const act = useAct();
+  const { t } = useLocale();
   const [kind, setKind] = useState<CapKind | "all">("all");
   // Single-holder roles are many; they have their own tab, not "All".
   const every = visibleRisks(c, risksOf(c));
@@ -31,23 +38,23 @@ export function BusFactorPage() {
   const open = all.filter((r) => r.state === "open");
   const can = mayAct(c.viewer);
   return (
-    <Page id="intel-bus" title="Bus-factor"
-      lede="Who alone holds a skill, an approval or a system right, so you can
-        train a second person before it matters. The list is about the
-        capability, not about anyone's worth.">
-      <Strip items={[["One person or none", all.filter((r) =>
-        r.level !== "thin").length], ["Two people", all.filter((r) =>
-        r.level === "thin").length], ["Plans booked", all.filter((r) =>
-        r.state === "booked").length], ["Waiting for a plan",
-        open.length]]} />
-      <div className={s.actions} role="group" aria-label="Show">
+    <Page id="intel-bus" title={t("swIntelOps.bfTitle")}
+      lede={t("swIntelOps.bfLede")}>
+      <Strip items={[[t("swIntelOps.bfStripOneOrNone"), all.filter((r) =>
+        r.level !== "thin").length], [t("swIntelOps.bfLevelThin"),
+      all.filter((r) => r.level === "thin").length],
+      [t("swIntelOps.bfStripBooked"), all.filter((r) =>
+        r.state === "booked").length], [t("swIntelOps.bfStripWaiting"),
+      open.length]]} />
+      <div className={s.actions} role="group"
+        aria-label={t("swIntelOps.bfShow")}>
         {KINDS.map((k) => (
           <button key={k.id} type="button" aria-pressed={kind === k.id}
             className={`${b.btn} ${kind === k.id ? b.primary
               : b.secondary}`} onClick={() => setKind(k.id)}>
-            {k.label}</button>))}
+            {t(k.label)}</button>))}
       </div>
-      <ul className={s.list} aria-label="Single points of failure">
+      <ul className={s.list} aria-label={t("swIntelOps.bfListLabel")}>
         {rows.map((r) => (
           <Row key={r.id} r={r} can={can} done={bookedDone(c, r)}
             name={c.name}
@@ -56,16 +63,13 @@ export function BusFactorPage() {
               dueDate: r.proposal.dueDate, note: r.proposal.note },
             (taskId) => ({ kind: "bf-book", capId: r.id,
               successorId: r.proposal!.successorId, taskId }),
-            "Cross-training booked as a task.")}
+            t("swIntelOps.bfBookedToast"))}
             onDecline={() => act.log({ kind: "bf-decline", capId: r.id },
-              "Plan declined.")} />))}
+              t("swIntelOps.bfDeclined"))} />))}
         {rows.length === 0 && (
-          <li className={s.muted}>Nothing to show for this view.</li>)}
+          <li className={s.muted}>{t("swIntelOps.bfEmpty")}</li>)}
       </ul>
-      <Basis>Read from: role profiles, the who-signs table and its
-        delegates, the access list, the skill matrix and open tasks. Anyone
-        on booked leave today does not count as covering. No message or
-        document content is read, and no person is scored.</Basis>
+      <Basis>{t("swIntelOps.bfBasis")}</Basis>
     </Page>
   );
 }
@@ -73,33 +77,37 @@ export function BusFactorPage() {
 function Row(p: { r: Risk; can: boolean; done: boolean;
   name: (id: string) => string; onBook(): void; onDecline(): void }) {
   const r = p.r;
+  const { t } = useLocale();
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{r.label}</h2>
-        <Pill strong={r.level !== "thin"}>{LEVEL[r.level]}</Pill>
+        <Pill strong={r.level !== "thin"}>{t(LEVEL[r.level])}</Pill>
       </div>
       <p className={s.meta}>
-        {r.holders.length === 0 ? "Nobody holds it now." : `Held by ` +
-          `${r.holders.map(p.name).join(", ")}.`} {r.basis}</p>
+        {r.holders.length === 0 ? t("swIntelOps.bfNobody")
+          : t("swIntelOps.bfHeldBy", { names: r.holders.map(p.name)
+            .join(", ") })} {r.basis}</p>
       {r.state === "booked" && (
-        <p role="status">Plan booked as a task{p.done ? " (done)" : ""}.</p>)}
-      {r.state === "declined" && <p className={s.meta}>Plan declined.</p>}
+        <p role="status">{p.done ? t("swIntelOps.bfPlanBookedDone")
+          : t("swIntelOps.bfPlanBooked")}</p>)}
+      {r.state === "declined" && (
+        <p className={s.meta}>{t("swIntelOps.bfDeclined")}</p>)}
       {r.state === "open" && r.proposal !== null && (
         <>
-          <p>{`Proposed: ${r.proposal.title}, for ${p.name(
-            r.proposal.successorId)}, due ${r.proposal.dueDate}.`}</p>
+          <p>{t("swIntelOps.bfProposed", { title: r.proposal.title,
+            name: p.name(r.proposal.successorId),
+            due: r.proposal.dueDate })}</p>
           {p.can && (
             <div className={s.actions}>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={p.onBook}>Book the plan</button>
+                onClick={p.onBook}>{t("swIntelOps.bfBookBtn")}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={p.onDecline}>Decline</button>
+                onClick={p.onDecline}>{t("swIntelOps.cmnDecline")}</button>
             </div>)}
         </>)}
       {r.state === "open" && r.proposal === null && (
-        <p className={s.meta}>No plan can be drafted: no one is free to
-          train.</p>)}
+        <p className={s.meta}>{t("swIntelOps.bfNoPlan")}</p>)}
     </li>
   );
 }

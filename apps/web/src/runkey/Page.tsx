@@ -1,0 +1,67 @@
+import { useState } from "react";
+import { useDemo } from "../demo/state";
+import { personFor } from "../demo/time-off";
+import { formatMonth } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
+import { nextKey } from "../payrun/runkey/key";
+import { RunKeyMessage } from "../payrun/runkey/RunKeyMessage";
+import { useCreateRun } from "../payrun/runkey/useCreateRun";
+import b from "../ui/button.module.css";
+import { PageHead } from "../ui/templates";
+import type { ViewProps } from "../views";
+import s from "./runkey.module.css";
+
+const MONTHS = ["2026-10", "2026-11"] as const;
+
+/** `#/runkey`: start a pay run for a month, once, however often asked. */
+export function StartRun(_p: ViewProps) {
+  const { t, lang } = useLocale();
+  const { data, state, dispatch } = useDemo();
+  const [period, setPeriod] = useState<string>(MONTHS[1]);
+  const run = useCreateRun();
+  if (state.role !== "hr" && state.role !== "gm") {
+    return <p className={s.muted}>{t("runkey.outside")}</p>;
+  }
+  const may = state.role === "hr" && !state.readOnly;
+  const month = (p: string) => formatMonth(p, lang);
+  const r = state.runKey;
+  return (
+    <div className={s.frame}>
+      <PageHead title={t("runkey.title")} lede={t("runkey.lede")} />
+      {!may && <p className={s.muted}>{t("runkey.readOnly")}</p>}
+      <label className={s.field}>
+        <strong>{t("runkey.month")}</strong>
+        <select value={period} onChange={(e) => setPeriod(e.target.value)}>
+          {MONTHS.map((m) => <option key={m} value={m}>{month(m)}</option>)}
+        </select>
+      </label>
+      <p className={s.muted}>{t("runkey.keyLabel")}:{" "}
+        <code data-testid="runkey-key">{nextKey(r, period)}</code>{" "}
+        {t("runkey.keyHelp")}</p>
+      {may && (
+        <button type="button" className={`${b.btn} ${b.primary}`}
+          data-testid="runkey-start" disabled={run.pending}
+          aria-busy={run.pending}
+          onClick={() => { run.start(period); }}>
+          {run.pending ? t("runkey.starting")
+            : t("runkey.start", { month: month(period) })}
+        </button>)}
+      <RunKeyMessage outcome={r.last} />
+      <p className={s.muted} data-testid="runkey-absorbed">
+        {t("runkey.absorbed", { n: r.absorbed })}</p>
+      <h2 className={s.title}>{t("runkey.listHead")}</h2>
+      {r.runs.length === 0 ? <p className={s.muted}>{t("runkey.none")}</p> : (
+        <ul className={s.list} data-testid="runkey-list">
+          {r.runs.map((x) => (
+            <li key={x.id} className={s.row}>
+              <span>{x.id} ({month(x.period)}, {x.status})</span>
+              {may && x.status === "draft" && (
+                <button type="button" className={b.btn}
+                  onClick={() => dispatch({ type: "runkey-void", id: x.id,
+                    by: personFor(data, state.role), on: data.people.asOf })}>
+                  {t("runkey.void")}</button>)}
+            </li>))}
+        </ul>)}
+    </div>
+  );
+}

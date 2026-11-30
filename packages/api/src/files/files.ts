@@ -18,6 +18,7 @@ import {
 import { sniffContentType } from "../receipts/sniff";
 import { looksLikeXml } from "./xml-sniff";
 import { nameForType, safeFileName } from "./names";
+import { runScan, type UploadScanner } from "./scan";
 import { checkFileQuota } from "./quota";
 import { stripMetadata } from "./strip-metadata";
 
@@ -72,6 +73,33 @@ export function decodeUpload(text: string): Uint8Array {
   return bytes;
 }
 
+/** The configured scanner, or undefined when none scans. */
+export const activeScanner = (d: FileCtx["deps"]):
+  UploadScanner | undefined =>
+  d.uploadScanner?.configured === true ? d.uploadScanner : undefined;
+
+/**
+ * Scans before anything is stored. Infected: 422, with no signature in
+ * the answer. Scanner error or timeout: 503 (fails closed). Only an
+ * outcome class and the size are logged, never the name or bytes.
+ */
+async function scanBeforeStore(ctx: FileCtx, name: string, mime: string,
+  bytes: Uint8Array): Promise<void> {
+  const scanner = activeScanner(ctx.deps);
+  if (scanner === undefined) return;
+  const r = await runScan(scanner, bytes, { mime, name });
+  if (r.verdict === "clean") return;
+  const rejected = r.verdict === "infected";
+  ctx.deps.log({ event: "file.scan", outcome: rejected ? "rejected"
+    : "unavailable", scanner: scanner.label, size: bytes.length,
+    ...(rejected && r.signature !== undefined
+      ? { signature: r.signature } : {}) });
+  const err = new ApiError(rejected ? "FILE_REJECTED_SCAN"
+    : "FILE_SCAN_UNAVAILABLE");
+  if (!rejected) err.retryAfterSeconds = 30;
+  throw err;
+}
+
 /**
  * Sniffs the bytes (415 unless PDF, PNG or JPEG), inserts the row,
  * then stores the encrypted bytes under `<companyId>/files/<fileId>`.
@@ -81,6 +109,7 @@ export async function storeFile(ctx: FileCtx, name: string,
   const mime = sniffContentType(upload) ??
     (allowXml && looksLikeXml(upload) ? "application/xml" : null);
   if (mime === null) throw new ApiError("FILE_TYPE_NOT_ALLOWED");
+  await scanBeforeStore(ctx, name, mime, upload);
   // Photo metadata (GPS, device, time) is not stored; the size and
   // hash below describe the bytes that are.
   const bytes = stripMetadata(upload);
@@ -111,7 +140,9 @@ export async function uploadFile(ctx: ReqCtx<FileUpload>)
   await appendAudit(ctx.tx, { companyId: ctx.tenant!.companyId,
     at: ref.uploadedAt, actorUserId: ctx.user!.id,
     action: "file.uploaded", entityType: "file", entityId: ref.id,
-    data: { fileId: ref.id, mime: ref.mime, size: ref.size } });
+    data: { fileId: ref.id, mime: ref.mime, size: ref.size,
+      ...(activeScanner(ctx.deps) === undefined ? {}
+        : { scanner: activeScanner(ctx.deps)!.label }) } });
   return ref;
 }
 

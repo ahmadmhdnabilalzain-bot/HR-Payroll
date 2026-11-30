@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
@@ -11,14 +12,15 @@ export { s as css };
 /** A page that does not exist, or that this person may not open. It
  * says the same for both, and shows nothing personal. */
 export function NotAvailable(p: { why?: string }) {
+  const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby="ip-na">
-      <PageHead id="ip-na" title="Not available"
-        lede={p.why ?? "It may be switched off, or it is not yours to " +
-          "open."}
-        back={{ label: "Home", href: hrefOf("home") }} />
+      <PageHead id="ip-na" title={t("swIntelPeople.naTitle")}
+        lede={p.why ?? t("swIntelPeople.naLede")}
+        back={{ label: t("swIntelPeople.naBackHome"),
+          href: hrefOf("home") }} />
       <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a></p>
+        {t("swIntelPeople.naGoHome")}</a></p>
     </section>
   );
 }

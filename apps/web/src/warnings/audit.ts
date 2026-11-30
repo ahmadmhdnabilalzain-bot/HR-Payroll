@@ -13,7 +13,8 @@ type Handled = WarnAction["type"];
 const TYPES: Record<Handled, true> = { "warn-book": true,
   "warn-decline": true, "warn-statement": true, "warn-letter": true,
   "warn-issue": true, "warn-grieve": true, "warn-answer": true,
-  "warn-revoke": true, "warn-settings": true };
+  "warn-revoke": true, "warn-settings": true, "warn-sick-open": true,
+  "warn-sick-evidence": true, "warn-sick-decide": true };
 
 export const warnAudit = (): AuditDef => audit<WarnAction>(TYPES,
   (a, c) => {
@@ -26,6 +27,13 @@ export const warnAudit = (): AuditDef => audit<WarnAction>(TYPES,
     const subject = (id: string, ref: string, personId: string) =>
       ({ kind: "warning", id, type: "warning" as const, label: ref,
         personId });
+    if (a.type === "warn-sick-open") {
+      const ref = `WRN-${a.draft.bookedOn.slice(0, 4)}-${String(
+        c.s.warnSeq).padStart(4, "0")}`;
+      return c.make("people.warning-sick-opened", "people",
+        subject(`warn-${c.s.warnSeq}`, ref, a.draft.employeeId),
+        `${c.who} opened ER case ${ref} on a sick absence.`);
+    }
     if (a.type === "warn-book" || a.type === "warn-decline") {
       const ref = `WRN-${a.draft.bookedOn.slice(0, 4)}-${String(
         c.s.warnSeq).padStart(4, "0")}`;
@@ -51,6 +59,12 @@ export const warnAudit = (): AuditDef => audit<WarnAction>(TYPES,
       case "warn-answer": return c.make("people.warning-answered",
         "people", sub, `${c.who} answered the grievance on ` +
         `${k.reference}.`);
+      case "warn-sick-evidence": return c.make(
+        "people.warning-sick-evidence", "people", sub,
+        `${c.who} saved the evidence checklist of ${k.reference}.`);
+      case "warn-sick-decide": return c.make(
+        "people.warning-sick-finding", "people", sub,
+        `${c.who} recorded a finding on ${k.reference}.`);
       case "warn-revoke": return c.make("people.warning-revoked",
         "people", sub, `${c.who} took back ${k.reference}. It stays in ` +
         "the history.");

@@ -43,6 +43,8 @@ const MESSAGES: Partial<Record<ErrorCode, string>> = {
     "here",
   PASSWORD_REJECTED: "Choose a different password",
   RESET_TOKEN_INVALID: "This reset link is not valid or has expired",
+  FILE_REJECTED_SCAN: "This file was refused and was not stored",
+  FILE_SCAN_UNAVAILABLE: "The file could not be checked; try again later",
   NOT_FOUND: "Not found",
   INTERNAL: "Something went wrong",
   ENGINE_REFUSED: "The payroll engine refused this input",

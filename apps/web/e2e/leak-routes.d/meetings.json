@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/meetings"
+ ],
+ "sales_manager": [
+  "#/meetings"
+ ],
+ "sales_rep": [
+  "#/meetings"
  ]
 }

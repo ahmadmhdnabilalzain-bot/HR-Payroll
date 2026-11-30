@@ -1,0 +1,43 @@
+{
+ "hr": [
+  "#/time-off/more/comp-off",
+  "#/time-off/more/grants"
+ ],
+ "gm": [
+  "#/time-off/more/comp-off",
+  "#/time-off/more/grants"
+ ],
+ "manager": [
+  "#/me/report-incident"
+ ],
+ "employee": [
+  "#/me/report-incident"
+ ],
+ "finance_officer": [
+  "#/me/report-incident"
+ ],
+ "accountant": [
+  "#/me/report-incident"
+ ],
+ "pro_coordinator": [
+  "#/me/report-incident"
+ ],
+ "office_admin": [
+  "#/me/report-incident"
+ ],
+ "compliance_officer": [
+  "#/me/report-incident"
+ ],
+ "fleet_manager": [
+  "#/me/report-incident"
+ ],
+ "recruiter": [
+  "#/me/report-incident"
+ ],
+ "branch_manager": [
+  "#/me/report-incident"
+ ],
+ "auditor_readonly": [
+  "#/me/report-incident"
+ ]
+}

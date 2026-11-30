@@ -243,6 +243,9 @@ export const errors = {
   TEMPLATE_NOT_PUBLISHED: "This template has no published version yet.",
   FILE_TOO_LARGE: "The file is larger than 10 MB.",
   FILE_TYPE_NOT_ALLOWED: "Only PDF, PNG and JPEG files can be uploaded.",
+  FILE_REJECTED_SCAN: "This file was refused and was not stored.",
+  FILE_SCAN_UNAVAILABLE: "The file could not be checked. Try again " +
+    "later.",
   MALFORMED_PLACEHOLDER: "A placeholder in the template is not written " +
     "correctly.",
   UNKNOWN_MERGE_FIELD: "The template uses a field that does not exist.",
@@ -264,6 +267,24 @@ export const errors = {
   SUPPLIER_NOT_FOUND: "That supplier was not found.",
   BILL_NOT_FOUND: "That bill was not found.",
   SUPPLIER_TRN_TAKEN: "Another supplier already uses that tax number.",
+  MODULE_OFF: "That part of the product is not switched on here.",
+  CRM_NO_SEAT: "Your seat does not open sales.",
+  CRM_READ_ONLY: "Your seat can read sales records but not change them.",
+  CRM_NOT_OWNER: "Only the owner of this record can change it.",
+  CRM_MANAGER_ONLY: "Only a sales manager can do that.",
+  CRM_SIGN_OWN: "You made this one, so another person signs it off.",
+  CRM_SIGN_ROLE: "This quotation needs a different sign-off role.",
+  CRM_NOT_FOUND: "That sales record was not found.",
+  CRM_LEAD_CLOSED: "This lead is already closed.",
+  CRM_OPP_CLOSED: "This opportunity is already won or lost.",
+  CRM_QUOTE_STATE: "The quotation is not in a state that allows this.",
+  CRM_STAGE_GATE: "Something the stage needs is missing.",
+  CRM_STAGE_UNKNOWN: "That stage is not in the template.",
+  CRM_LOST_REASON_REQUIRED: "Choose a lost reason.",
+  CRM_UNKNOWN_CODE: "That choice is not in the template.",
+  CRM_BAD_TEMPLATE: "The template does not pass its checks.",
+  CRM_QUOTE_NEEDS_FILES: "Attach the required documents before sending.",
+  CRM_TOTAL_TOO_LARGE: "The total is larger than the system allows.",
   BILL_NOT_DRAFT: "This bill is no longer a draft, so it cannot be " +
     "changed.",
   BANK_CHANGE_OPEN: "A payment detail change for this supplier is already " +
@@ -373,4 +394,13 @@ export const errors = {
     "each rule.",
   JUSTIFICATION_EXISTS: "This day already has a reason on record.",
   JUSTIFICATION_DECIDED: "This reason has been decided already.",
+  MESSAGING_PHONE_INVALID: "That phone number is not valid.",
+  MESSAGING_NO_EMPLOYEE: "You have no employee record to opt in with.",
+  MESSAGING_NOT_OPTED_IN: "This person has not opted in on their phone.",
+  MESSAGING_KIND_OFF: "The company has switched that notice off.",
+  MESSAGING_PARAMS: "This notice needs a month or dates to be sent.",
+  MESSAGING_SETTINGS_CHANGED: "The settings changed since you opened " +
+    "them. Reload and try again.",
+  PRIVACY_REMOVAL_OFF: "Removal on request is off in the company policy.",
+  PRIVACY_REMOVAL_DECIDED: "This request already has a decision.",
 } satisfies EnNamespace;

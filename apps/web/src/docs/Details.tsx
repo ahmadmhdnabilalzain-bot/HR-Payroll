@@ -1,6 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { CHAIRMAN } from "../demo/sign-in";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useMaskText } from "../ui/mask";
 import b from "../ui/button.module.css";
 import { mayAudit, mayReveal } from "./access";
@@ -12,6 +13,7 @@ import s from "./docs.module.css";
 
 /** What the file says against what is on record: the flags. */
 export function Flags(p: { doc: DocRecord }) {
+  const { t } = useLocale();
   const d = p.doc;
   const expiry = d.linked.find((x) => x.label === "Expiry item");
   const out: { tone: "stop" | "warn"; text: string }[] = [];
@@ -25,16 +27,18 @@ export function Flags(p: { doc: DocRecord }) {
     "file differs from the number on the record. Check which is right." });
   if (out.length === 0) return null;
   return (
-    <div className={s.flags} role="region" aria-label="Checks">
+    <div className={s.flags} role="region"
+      aria-label={t("swProMeDocs.docDetChecks")}>
       {out.map((f) => (
         <p key={f.text} className={s.flag} data-tone={f.tone}>
           <span>{f.text}</span>
           {expiry !== undefined && f.tone === "stop" && (
             <a className={`${b.btn} ${b.secondary}`} href={expiry.href}>
-              Start the renewal</a>)}
+              {t("swProMeDocs.docDetStartRenewal")}</a>)}
           {d.mismatch && f.tone === "warn" && d.holderId !== null && (
             <a className={`${b.btn} ${b.secondary}`}
-              href={hrefOf("people", d.holderId)}>Open the record</a>)}
+              href={hrefOf("people", d.holderId)}>
+              {t("swProMeDocs.docDetOpenRecord")}</a>)}
         </p>
       ))}
     </div>
@@ -61,6 +65,7 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
   shown: boolean }) {
   const { data, state, dispatch } = useDemo();
   const mask = useMaskText();
+  const { t } = useLocale();
   const d = p.doc;
   const name = (id: string): string => data.employee(id).name.en;
   const reveal = mayReveal(p.viewer, d);
@@ -73,60 +78,67 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
       on: data.expiry.asOf } });
   return (
     <>
-      <section className={s.card} aria-label="Read from the file">
-        <h2>Read from the file</h2>
+      <section className={s.card} aria-label={t("swProMeDocs.docDetReadTitle")}>
+        <h2>{t("swProMeDocs.docDetReadTitle")}</h2>
         <p className={s.summary}>{mask(d.summary)}</p>
-        <p className={s.muted}>Read from the drawn sample page; check it
-          against the record.</p>
+        <p className={s.muted}>{t("swProMeDocs.docDetReadNote")}</p>
       </section>
       <Flags doc={d} />
-      <section className={s.card} aria-label="Details">
-        <h2>Details</h2>
+      <section className={s.card} aria-label={t("swProMeDocs.docDetDetails")}>
+        <h2>{t("swProMeDocs.docDetDetails")}</h2>
         <dl className={s.kv}>
-          <div><dt>Type</dt><dd>{d.title}</dd></div>
-          <div><dt>Holder</dt><dd>{d.holderId === null ? d.holderName
+          <div><dt>{t("swProMeDocs.docDetType")}</dt><dd>{d.title}</dd></div>
+          <div><dt>{t("swProMeDocs.docDetHolder")}</dt><dd>{d.holderId === null
+            ? d.holderName
             : <a href={hrefOf("people", d.holderId)}>{d.holderName}</a>}
           </dd></div>
           {d.numberMasked !== null && (
-            <div><dt>Number</dt><dd>
+            <div><dt>{t("swProMeDocs.docDetNumber")}</dt><dd>
               <span data-doc-number="">{num}</span>
               {reveal && (
                 <>{" "}<button type="button" className={`${b.btn} ${
                   b.quiet}`} onClick={toggle}>
-                  {p.shown ? "Hide number" : "Show number"}</button></>
+                  {p.shown ? t("swProMeDocs.docDetHideNumber")
+                    : t("swProMeDocs.docDetShowNumber")}</button></>
               )}
               {d.sensitive && !p.shown && (
-                <span className={s.muted}>{reveal
-                  ? " Showing it is logged." : " Partly hidden."}</span>
+                <span className={s.muted}>{" "}{reveal
+                  ? t("swProMeDocs.docDetLogged")
+                  : t("swProMeDocs.docDetPartlyHidden")}</span>
               )}
             </dd></div>
           )}
-          {d.issuedOn !== null && <div><dt>Issued</dt>
+          {d.issuedOn !== null && <div><dt>{t("swProMeDocs.docDetIssued")}</dt>
             <dd>{longDate(d.issuedOn)}</dd></div>}
-          {d.expiresOn !== null && <div><dt>Ends</dt>
+          {d.expiresOn !== null && <div><dt>{t("swProMeDocs.docDetEnds")}</dt>
             <dd>{longDate(d.expiresOn)}</dd></div>}
-          <div><dt>Source</dt><dd>{d.source}</dd></div>
-          <div><dt>Added by</dt><dd>{d.uploadedBy === null
-            ? "Not recorded"
+          <div><dt>{t("swProMeDocs.docDetSource")}</dt><dd>{d.source}</dd></div>
+          <div><dt>{t("swProMeDocs.docDetAddedBy")}</dt>
+            <dd>{d.uploadedBy === null
+            ? t("swProMeDocs.docDetNotRecorded")
             : `${name(d.uploadedBy)}${d.uploadedOn === null ? ""
               : `, ${longDate(d.uploadedOn)}`}`}</dd></div>
-          <div><dt>File</dt><dd>{d.fileName}, {d.pages} {d.pages === 1
-            ? "page" : "pages"}</dd></div>
+          <div><dt>{t("swProMeDocs.docDetFile")}</dt>
+            <dd>{t("swProMeDocs.docDetFileLine",
+              { name: d.fileName, count: d.pages })}</dd></div>
           {opened !== null && (
-            <div><dt>Opened by</dt><dd>{opened.length === 0
-              ? "No one yet in this demo" : (
+            <div><dt>{t("swProMeDocs.docDetOpenedBy")}</dt>
+              <dd>{opened.length === 0
+              ? t("swProMeDocs.docDetNoOneYet") : (
                 <ul className={s.list}>{opened.map((o) =>
                   <li key={o}>{o}</li>)}</ul>)}</dd></div>
           )}
         </dl>
       </section>
-      <section className={s.card} aria-label="Versions">
-        <h2>Versions</h2>
+      <section className={s.card} aria-label={t("swProMeDocs.docDetVersions")}>
+        <h2>{t("swProMeDocs.docDetVersions")}</h2>
         <ol className={s.list}>
           {[...d.versions].reverse().map((v) => (
             <li key={v.version}>
-              <span>Version {v.version}{v.version === d.versions.length
-                ? " (current)" : ""}: {v.fileName}</span>
+              <span>{t(v.version === d.versions.length
+                ? "swProMeDocs.docDetVersionCurrent"
+                : "swProMeDocs.docDetVersion",
+                { n: v.version, file: v.fileName })}</span>
               <span className={s.muted}>{v.by === null
                 ? v.note : `${v.note}, ${name(v.by)}${v.on === null ? ""
                   : `, ${longDate(v.on)}`}`}</span>
@@ -135,8 +147,9 @@ export function Details(p: { doc: DocRecord; viewer: Viewer;
         </ol>
       </section>
       {d.linked.length > 0 && (
-        <section className={s.card} aria-label="Linked items">
-          <h2>Linked</h2>
+        <section className={s.card}
+          aria-label={t("swProMeDocs.docDetLinkedAria")}>
+          <h2>{t("swProMeDocs.docDetLinked")}</h2>
           <ul className={s.list}>
             {d.linked.map((l) => (
               <li key={l.href}><a href={l.href}>{l.label}</a></li>))}

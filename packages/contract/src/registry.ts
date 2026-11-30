@@ -7,9 +7,11 @@ import * as employee from "./employee";
 import { ApiErrorBody } from "./errors";
 import { BI_SCHEMAS } from "./registry-bi";
 import { CHANNEL_SCHEMAS } from "./registry-channels";
+import { CRM_SCHEMAS } from "./registry-crm";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
+import { MESSAGING_PRIVACY_SCHEMAS } from "./registry-messaging";
 import { MONITOR_SCHEMAS } from "./registry-monitor";
 import { WARNING_SCHEMAS } from "./registry-warnings";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
@@ -17,6 +19,7 @@ import { PAYABLES_SCHEMAS } from "./registry-payables";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
 import { EXIT_POLICY_SCHEMAS } from "./registry-exit-policy";
 import { PRO_SCHEMAS } from "./registry-pro";
+import { PURCHASE_SCHEMAS } from "./registry-purchase";
 import { TENANT_SCHEMAS } from "./registry-tenant";
 import { DEVICE_SCHEMAS } from "./registry-time-devices";
 import * as leave from "./leave";
@@ -87,6 +90,9 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...BI_SCHEMAS,
   ...EXIT_POLICY_SCHEMAS,
   ...PRO_SCHEMAS,
+  ...MESSAGING_PRIVACY_SCHEMAS,
+  ...CRM_SCHEMAS,
+  ...PURCHASE_SCHEMAS,
 };
 
 function pick(

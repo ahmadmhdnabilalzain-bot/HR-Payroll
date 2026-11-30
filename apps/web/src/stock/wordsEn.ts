@@ -1,4 +1,4 @@
-export const EN = {
+export const BASE_EN = {
   cancel: "Cancel", loading: "Loading stock",
   "who.team": "Finance team",
   "na.title": "Not available",
@@ -76,6 +76,13 @@ export const EN = {
   "mv.takeBackNote": "Nothing is deleted. A counter-movement is added and " +
     "its own journal reverses the first.",
   "mv.takeBackGo": "Take back the movement", "mv.done": "Movement taken back",
+  "tab.locations": "Locations", "tab.transfers": "Transfers",
+  "tab.reservations": "Reservations", "tab.counts": "Counts",
+  "tab.receipts": "Receipts", "tab.byplace": "By location",
+  "tab.variances": "Count variances",
+  "mv.k.xout": "Transfer out", "mv.k.xin": "Transfer in",
+  "mv.r.purchase": "purchase order", "x.k.xout": "Transfer out",
+  "x.k.xin": "Transfer in",
   "mv.k.in": "Stock in", "mv.k.out": "Stock out",
   "mv.k.adjust": "Adjustment", "mv.k.void": "Counter-movement",
   "mv.r.supplier": "supplier", "mv.r.opening": "opening count",
@@ -189,3 +196,13 @@ export const EN = {
   "why.bad-level": "Enter the reorder level as a whole number, 0 or more.",
   "why.unit-locked": "The unit cannot change once an item has movements.",
 } as const;
+
+import { EN_LOC } from "./wordsLoc";
+import { EN_RES } from "./wordsRes";
+import { EN_CNT } from "./wordsCount";
+import { EN_REO } from "./wordsReorder";
+import { EN_REP } from "./wordsRep";
+
+/** The base words and each slice's own, as one table. */
+export const EN = { ...BASE_EN, ...EN_LOC, ...EN_RES, ...EN_CNT,
+  ...EN_REO, ...EN_REP } as const;

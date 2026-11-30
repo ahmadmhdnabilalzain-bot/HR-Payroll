@@ -47,8 +47,17 @@ export function LocaleProvider(p: { children: ReactNode }) {
   );
 }
 
+/**
+ * English, for a tree drawn without a provider (a unit test that
+ * renders one screen). The app always mounts the provider at its root.
+ */
+const FALLBACK: Locale = {
+  lang: "en",
+  dir: "ltr",
+  t: createT("en"),
+  setLang: () => undefined,
+};
+
 export function useLocale(): Locale {
-  const v = useContext(LocaleContext);
-  if (v === null) throw new Error("useLocale outside LocaleProvider");
-  return v;
+  return useContext(LocaleContext) ?? FALLBACK;
 }
