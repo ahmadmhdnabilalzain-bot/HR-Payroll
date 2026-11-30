@@ -130,6 +130,14 @@ const DESK_BATCH_2 = [
   "desk.bonus",
 ];
 
+/** The intelligence ideas (task 35, 30 Nov): append-only. */
+const DESK_BATCH_3 = [
+  "desk.midday", "desk.residence", "desk.my-residence",
+  "desk.cashflow", "desk.remit", "desk.focus", "desk.space",
+  "desk.quota", "desk.hiroi", "desk.dup-work", "desk.building",
+  "desk.ct-flags", "desk.policy-gap", "desk.ip-leak",
+];
+
 /**
  * What modules added after the registry landed (the insurer's two).
  * Append-only: the checks below strip exactly these and compare what is
@@ -145,7 +153,7 @@ const ADDED = {
     "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
-    "commissions.settings", "regroles.list", ...DESK_BATCH_2,
+    "commissions.settings", "regroles.list", ...DESK_BATCH_2, ...DESK_BATCH_3,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
