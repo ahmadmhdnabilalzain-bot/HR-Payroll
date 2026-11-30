@@ -1,13 +1,13 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import { meOf } from "../payrun/flow/view";
 import type { Area, NavCtx } from "../nav/types";
-import { waitingCount } from "./work";
+import { centreHeads, waitingCount } from "./work";
 
 const ROLES = ["hr", "gm", "manager"] as const;
 const at = (...rest: string[]) => ({ section: "purchase" as const, rest });
 const count = (c: NavCtx): number | null => {
   const n = waitingCount(c.state, meOf(c.data, c.state),
-    c.data.payCalendar().asOf);
+    c.data.payCalendar().asOf, centreHeads(c.data));
   return n === 0 ? null : n;
 };
 

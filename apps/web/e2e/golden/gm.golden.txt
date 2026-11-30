@@ -1575,6 +1575,7 @@ The auditor sees nothing until access is active.
 ⌘K
 ## #/people/growth/appraisals/cyc-2026-q4/overview
 , General manager
+/
 0
 10 Nov 2026
 13 Nov 2026
@@ -1654,6 +1655,7 @@ Who is late
 [aria-label] Hide amounts
 [aria-label] Late
 [aria-label] Loading
+[aria-label] Location
 [aria-label] Manager reviews in: 16 of 16
 [aria-label] Messages
 [aria-label] MubinFlow
@@ -1692,6 +1694,7 @@ today, 27 Oct 2026
 ⌘K
 ## #/people/growth/appraisals/cyc-2026-q4/outcomes
 , General manager
+/
 0
 14
 16 of 16
@@ -1811,6 +1814,7 @@ The guideline gives 3 steps at 5, up to the top of the grade's band.
 [aria-label] Grade progression
 [aria-label] Hide amounts
 [aria-label] Loading
+[aria-label] Location
 [aria-label] Make a task for sign-off: Aisha Al Marri, Grade progression
 [aria-label] Make a task for sign-off: Aisha Al Marri, Pay review
 [aria-label] Make a task for sign-off: Arjun Menon, Grade progression
@@ -1868,6 +1872,7 @@ The guideline gives 3 steps at 5, up to the top of the grade's band.
 ⌘K
 ## #/people/growth/appraisals/cyc-2026-q4/reports
 , General manager
+/
 0
 1 Needs improvement 1 6% 5%
 14
@@ -1955,6 +1960,7 @@ Step Done Of Share
 [aria-label] Excel: Rating distribution, Branches and operations review, Q4 2026
 [aria-label] Hide amounts
 [aria-label] Loading
+[aria-label] Location
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Next
@@ -2585,6 +2591,7 @@ My learning
 My notifications
 My surveys
 No air ticket entitlement is set for this person.
+Nothing here
 Open
 Operations
 Paste a request
@@ -3529,6 +3536,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 Net book value
+Open
 Operations
 Pay
 Payroll forecast
@@ -3667,6 +3675,8 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No change yet.
+Nothing here
+Open
 Operations
 Pay
 Payroll forecast
@@ -3801,8 +3811,10 @@ Month-end close
 MubinFlow demo: fictional data
 No run yet.
 Not run
+Nothing here
 October 2026
 One journal a month: debit 6130 Depreciation, credit each category's accumulated depreciation. Months run in order, each once. A second person signs the run off before it posts.
+Open
 Operations
 Pay
 Payroll forecast
@@ -3990,6 +4002,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No asset has been disposed of.
+Nothing here
 Operations
 Pay
 Payroll forecast
@@ -4496,6 +4509,7 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Off-cycle
+Open
 Open the Pay step
 Operations
 Other payments
@@ -5369,6 +5383,7 @@ Month-end close
 MubinFlow demo: fictional data
 New recurring journal
 No recurring journal yet.
+Nothing here
 Nothing is due.
 Open
 Operations
@@ -5495,6 +5510,7 @@ Khalid Al Nuaimi
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Or paste the file text
 Pay
@@ -5602,6 +5618,7 @@ XML only, at most 1 MB, one invoice per file. A file with a type declaration or 
 6250 Parking
 6260 Mileage allowance
 6310 Account charges
+6320 Cash over and short
 6410 Government and PRO fees
 6420 Professional and agent fees
 6510 Entertainment (non-staff)
@@ -5682,6 +5699,7 @@ Net in USD
 New foreign-currency bill
 No foreign-currency bill has been entered.
 No payment has been recorded on a foreign bill.
+Nothing here
 Open
 Operations
 PHP
@@ -5848,6 +5866,7 @@ No journal without lines
 No number used twice
 No run recorded yet.
 Not run yet in this session.
+Nothing here
 Nothing to report: the books agree with themselves.
 Numbers run without a gap
 Off
@@ -5995,6 +6014,7 @@ Khalid Al Nuaimi
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -6359,6 +6379,8 @@ Month-end close
 MubinFlow demo: fictional data
 No budget waits for your sign-off.
 No reason waits for your sign-off.
+Nothing here
+Open
 Operations
 Overview
 Pay
@@ -6974,6 +6996,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for your sign-off.
 Open
 Operations
@@ -7065,6 +7088,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -7263,6 +7287,629 @@ Zoho Books
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/contracts
+, General manager
+1
+14
+2
+3
+31
+4
+7
+A contract posts nothing to the books: a value on the record is a figure to read, not a booking.
+Active
+Add the contract from a template, or from scratch.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Awaiting sign-off
+CON-0001 Corporate account servicing
+CON-0002 Office cleaning services
+CON-0003 Branch lease, Al Reem Island
+CON-0004 Network maintenance
+CON-0007 Confidentiality undertaking, secondment
+Contract obligations
+Contract register
+Contracts overview
+Contracts sent for review and not yet fully signed off.
+Contracts that are live or signed off, by the month they end.
+December 2026
+Ending in 30 days
+Ending in 60 days
+Ending in 90 days
+Ends 15 January 2027. Owner: Khalid Al Nuaimi.
+Ends 18 November 2026. Owner: Fatima Al Ketbi.
+Ends 20 December 2026. Owner: Arjun Menon.
+Ends 30 June 2027. Owner: Fatima Al Ketbi.
+Ends 31 January 2027. Owner: Arjun Menon.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expired
+Expiring
+Fold the rail
+Hide amounts
+Home
+How a contract moves
+How this is worked out: Awaiting sign-off
+How this is worked out: Contracts overview
+How this is worked out: Ending in 30 days
+How this is worked out: Ending in 60 days
+How this is worked out: Ending in 90 days
+How this is worked out: Expired
+How this is worked out: Overdue obligations
+Inbox
+January 2027
+June 2027
+KN
+Khalid Al Nuaimi
+Live contracts whose end falls in the next 30 days.
+Live contracts whose end falls in the next 60 days (this includes the 30).
+Live contracts whose end falls in the next 90 days (this includes the 60).
+MubinFlow demo: fictional data
+November 2026
+Obligations
+Obligations not done and past their due day.
+Operations
+Overdue obligations
+Overview
+Pay
+People
+Register
+Renew it as a new version, or end it with a reason.
+Renewal calendar
+Reports
+Rules used
+Search people and actions
+Send it for review: reviewers sign off in order, then the named signatory gives the final sign-off.
+Setup
+Signed in as
+Signed-off contracts whose end date has passed and that were not renewed or ended.
+Skip to the page
+Templates and clauses
+This is an internal sign-off record, not an electronic signature. It shows who agreed each step and when; it does not sign the contract itself.
+Track obligations and watch the reminders before the end and before the notice date.
+What ends soon, what has run out, what waits for sign-off and what is overdue. Each figure opens the list it counts, and its working shows how it was counted.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Contracts pages
+[aria-label] December 2026
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] January 2027
+[aria-label] June 2027
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] November 2026
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/contracts/register
+, General manager
+10 contracts shown.
+14
+15,000.00
+180,000.00
+2
+24,000.00
+31
+360,000.00
+4
+48,000.00
+7
+72,000.00
+9,000.00
+A seconded colleague (named in the HR file)
+AED
+AED 15,000.00
+AED 180,000.00
+AED 24,000.00
+AED 360,000.00
+AED 48,000.00
+AED 72,000.00
+AED 9,000.00
+Active
+All
+All pages
+Any
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Awaiting sign-off
+Blue Falcon Systems FZ-LLC
+Bright Gulf Facilities LLC
+CON-0001 Corporate account servicing
+CON-0002 Office cleaning services
+CON-0003 Branch lease, Al Reem Island
+CON-0004 Network maintenance
+CON-0005 Courier services
+CON-0006 Merchant services framework
+CON-0007 Confidentiality undertaking, secondment
+CON-0008 Rack space hosting
+CON-0009 Printing supplies
+CON-0010 Temporary storage
+Contract obligations
+Contract register
+Contracts overview
+Customer
+Customer. Ends 14 November 2027. Owner: Fatima Al Ketbi.
+Customer. Ends 18 November 2026. Owner: Fatima Al Ketbi.
+Declined
+Desert Link Hosting FZ-LLC
+Draft
+Employee-related
+Employee-related. Ends 30 June 2027. Owner: Fatima Al Ketbi.
+Ended
+Ending in 30 days
+Ending in 60 days
+Ending in 90 days
+Every contract you may read. Narrow it by kind, status, owner or a word in its title or counterparty.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expired
+Expiring
+Fatima Al Ketbi
+Fold the rail
+Gulf Print House LLC
+Harbour Storage LLC
+Hide amounts
+Home
+How this is worked out: Contract register
+In review
+Inbox
+Juma Al Zaabi
+KN
+Khalid Al Nuaimi
+Kind
+Lease
+Lease. Ends 15 January 2027. Owner: Khalid Al Nuaimi.
+Lease. Ends 28 February 2027. Owner: Juma Al Zaabi.
+Marsa Fresh Foods LLC
+MubinFlow demo: fictional data
+New contract
+Obligations
+Operations
+Overview
+Owner
+Pay
+People
+Reem Tower Holdings LLC
+Register
+Renewed
+Reports
+Rules used
+Saffron Bay Restaurants LLC
+Search
+Search people and actions
+Service
+Service. Ends 20 December 2026. Owner: Arjun Menon.
+Service. Ends 30 November 2027. Owner: Fatima Al Ketbi.
+Setup
+Signed in as
+Signed off
+Skip to the page
+Status
+Supplier
+Supplier. Ends 30 September 2026. Owner: Juma Al Zaabi.
+Supplier. Ends 31 August 2027. Owner: Juma Al Zaabi.
+Supplier. Ends 31 January 2027. Owner: Arjun Menon.
+Swift Desert Couriers LLC
+Templates and clauses
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Contracts pages
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Lists
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/contracts/obligations
+, General manager
+14
+2
+31
+4
+7
+7 obligations shown.
+Agree the fit-out schedule with the landlord
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CON-0001 Corporate account servicing
+CON-0002 Office cleaning services
+CON-0003 Branch lease, Al Reem Island
+CON-0004 Network maintenance
+CON-0007 Confidentiality undertaking, secondment
+Collect a copy of the supplier's insurance certificate
+Collect the signed undertaking for the HR file
+Confirm the notice position with the General manager
+Contract obligations
+Contract register
+Contracts overview
+Done
+Every obligation and milestone on the contracts you may read. Overdue is worked out from today's date.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Hold the quarterly service review
+Home
+How this is worked out: Contract obligations
+Inbox
+KN
+Khalid Al Nuaimi
+Mark done
+MubinFlow demo: fictional data
+Obligations
+Open
+Operations
+Overdue
+Overview
+Owner: Arjun Menon. Due 1 December 2026.
+Owner: Arjun Menon. Due 30 November 2026.
+Owner: Arjun Menon. Due 5 October 2026.
+Owner: Fatima Al Ketbi. Due 10 November 2026.
+Owner: Fatima Al Ketbi. Due 20 October 2026.
+Owner: Khalid Al Nuaimi. Due 10 October 2026.
+Owner: Khalid Al Nuaimi. Due 4 November 2026.
+Pay
+People
+Receive the spare parts list
+Register
+Reopen
+Reports
+Rules used
+Search people and actions
+Send the renewal proposal to the customer
+Setup
+Signed in as
+Skip to the page
+Templates and clauses
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Contracts pages
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Obligation lists
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/contracts/library
+, General manager
+14
+2
+31
+4
+7
+A change to this agreement takes effect only if it is in writing and both parties have signed it, in the way each party's own rules require.
+A lease of premises, a vehicle or equipment, as tenant or landlord.
+A notice under this agreement is in writing and is sent to the contact the other party names on the record. It counts as received on the day it is delivered or, if sent by e-mail, on the day it is sent.
+All pages
+Amounts due under this agreement are set out in a separate schedule agreed by the parties. Each invoice is paid within the period stated in that schedule. This record states no price.
+An agreement for ongoing services, such as maintenance or support.
+An agreement tied to a person who works for the company, such as a confidentiality or secondment letter. It holds no pay figure.
+An agreement to buy goods or services from a supplier.
+An agreement to supply a service or goods to a customer.
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assignment
+Clause wording is a drafting starting point for the company's own lawyer. It is general, neutral text; it is not legal advice and has not been checked for any particular deal.
+Clauses
+Confidentiality
+Contract obligations
+Contract register
+Contracts overview
+Customer agreement
+Customer. 10 clauses. Starts with 60 days notice and 12 months.
+Data protection
+Each party handles personal data it receives under this agreement only for the agreed purpose, keeps it secure, and returns or deletes it when the agreement ends unless the law requires it to be kept.
+Each party is responsible for loss that its own breach of this agreement causes the other. The parties agree a limit on that responsibility in the schedule, and nothing here limits a responsibility that the law does not allow to be limited.
+Each party keeps the other's non-public information confidential, uses it only for this agreement and shares it only with people who need it and are bound to the same care. This lasts after the agreement ends.
+Either party may end the agreement by giving the other written notice of the number of days stated on the record. A party may also end it if the other party fails to put a serious breach right within a reasonable time after being asked.
+Employee-related agreement
+Employee-related. 6 clauses. Starts with 30 days notice and 12 months.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Force majeure
+Governing law and courts
+Hide amounts
+Home
+How this is worked out: Templates and clauses
+Inbox
+KN
+Khalid Al Nuaimi
+Lease
+Lease. 10 clauses. Starts with 90 days notice and 12 months.
+Liability
+MubinFlow demo: fictional data
+Neither party is in breach for a delay or failure caused by an event outside its reasonable control, if it tells the other party promptly and does what it reasonably can to carry on. If the event lasts a long time, either party may end the agreement.
+Neither party may pass its rights or duties under this agreement to anyone else without the other party's written agreement, which is not to be withheld without good reason.
+Notices
+Obligations
+Operations
+Overview
+Pay
+Payment terms
+People
+Register
+Renewal
+Reports
+Rules used
+Search people and actions
+Service agreement
+Service. 11 clauses. Starts with 30 days notice and 12 months.
+Setup
+Signed in as
+Skip to the page
+Start a contract
+Supplier agreement
+Supplier. 11 clauses. Starts with 60 days notice and 12 months.
+Templates
+Templates and clauses
+Term
+Term, Confidentiality, Data protection, Governing law and courts, Notices, Variation
+Term, Renewal, Termination, Confidentiality, Payment terms, Liability, Governing law and courts, Data protection, Force majeure, Notices, Variation
+Term, Renewal, Termination, Confidentiality, Payment terms, Liability, Governing law and courts, Data protection, Notices, Variation
+Term, Renewal, Termination, Confidentiality, Payment terms, Liability, Governing law and courts, Force majeure, Notices, Assignment, Variation
+Term, Renewal, Termination, Payment terms, Liability, Governing law and courts, Force majeure, Notices, Assignment, Variation
+Termination
+The agreement may be renewed for a further term if both parties agree in writing before the notice date. If it renews automatically, the renewal term is the same length as the first unless the parties agree another.
+This agreement is governed by the laws in force in the United Arab Emirates, and the competent courts of the Emirate named on the record may hear any dispute that the parties cannot settle between themselves.
+This agreement starts on the start date and continues until the end date shown on the record, unless it is ended earlier or renewed in line with its terms.
+Used in 2 templates.
+Used in 3 templates.
+Used in 4 templates.
+Used in 5 templates.
+Variation
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Contracts pages
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/contracts/setup
+, General manager
+14
+2
+31
+4
+7
+All pages
+Also the point where a live contract shows as expiring.
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+CRM templates
+Chat cards
+Company
+Compare old payroll
+Configuration versions
+Contract reminders
+Culture modules
+Data location
+Data requests
+Data residency
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+General manager
+HR manager
+Help
+Hide amounts
+Home
+How early a contract reminds its owner, and who owns a new contract unless someone else is chosen.
+How this is worked out: Contract reminders
+Import
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Obligations
+Operations
+Overview
+Owner of a new contract
+Pay
+People
+People import
+Personal data kept
+Photo privacy
+Privacy and retention
+Purchase settings
+Register
+Remind this many days before the end
+Remind this many days before the notice date
+Reminders reach the owner's To do and bell for contracts made in this company's own record. The sample register shows its dates on its pages only.
+Reports
+Retention run
+Rules used
+Save
+Search people and actions
+Security review
+Setup
+Signed in as
+Skip to the page
+Templates and clauses
+The notice date is the end less the notice period.
+The person who sends a contract for review cannot sign it off
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Contracts pages
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/crm
 , General manager
 1
@@ -7308,6 +7955,7 @@ Leads, the pipeline, quotations and renewals for your desk. Template in force: B
 Move the opportunity along the stages. A stage can ask for the client's own checklist files before it opens.
 MubinFlow demo: fictional data
 Never your own: another person signs those.
+Open
 Open pipeline
 Operations
 Overview
@@ -7431,6 +8079,7 @@ New 1
 New Lead
 Noor Dental Clinic LLC
 Omar Farouk
+Open
 Operations
 Overview
 Owner
@@ -7558,6 +8207,7 @@ Noor Dental Clinic LLC
 Office manager · Falcon Crest Contracting LLC
 Omar Farouk
 Omar Haddad
+Open
 Operations
 Operations manager · Dune Logistics FZ-LLC
 Overview
@@ -7737,6 +8387,7 @@ MubinFlow demo: fictional data
 New
 Noor Dental: practice card
 Noor Dental: savings deposit
+Open
 Open value
 Operations
 Overview
@@ -7987,6 +8638,7 @@ Noor Dental Clinic LLC · Valid until 25 November 2026
 Noor Dental Clinic LLC · Valid until 30 November 2025
 Noor Dental: practice card
 Noor Dental: savings deposit
+Open
 Operations
 Overview
 Pay
@@ -8216,8 +8868,10 @@ Marsa Fresh Foods LLC
 MubinFlow demo: fictional data
 Next nudge
 No message has been logged yet.
+Nothing here
 Nudge due
 Nudges so far
+Open
 Operations
 Pay
 People
@@ -8307,6 +8961,7 @@ Khalid Al Nuaimi
 Leads
 MubinFlow demo: fictional data
 Of what we closed, how much did we win?
+Open
 Operations
 Pay
 People
@@ -8421,6 +9076,7 @@ Compare old payroll
 Configuration versions
 Contacted
 Contacted, 25%
+Contract reminders
 Culture modules
 Custom fields
 Data location
@@ -8499,6 +9155,7 @@ New
 New, 10%
 No record is waiting for a stage.
 No stage
+Nothing here
 Nudge quotes that have no answer
 Number
 Offer types: Account, Card, Loan, Savings
@@ -8693,6 +9350,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data import
 Data location
@@ -13112,6 +13770,7 @@ MubinFlow demo: fictional data
 My tasks
 My week
 No minutes saved yet
+Nothing here
 Open
 Operations
 Pay
@@ -16507,6 +17166,7 @@ Show sample figures (not your records)
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 The hiring budget holds the first-year pay of each department's positions. Cost of hire is the one-off cost of finding the person. They are shown side by side, not subtracted.
 Workforce ESG report
 [aria-label] 14 waiting
@@ -23663,6 +24323,7 @@ Skip to the page
 Source of the factor
 Status
 Statutory reference
+Succession report
 UAE nationals
 UAE nationals 14 (46.7%)
 Women 16
@@ -23767,6 +24428,7 @@ Compare old payroll
 Compliance officer
 Configuration versions
 Consent is recorded at exit. HR sees groups of five or more only.
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -24589,6 +25251,7 @@ My surveys
 News
 News addressed to you, newest and pinned first.
 No news is addressed to you now.
+Nothing here
 Open
 Operations
 Pages
@@ -24689,6 +25352,7 @@ My notifications
 My surveys
 News
 No page is addressed to you yet.
+Nothing here
 Open
 Operations
 Pages
@@ -26238,6 +26902,7 @@ Short of 85% by
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 This company's salary route is set as outside the Wage Protection System in Setup. The test below is for reference only.
 Transferred (the {salaryFile}), AED
 Type a monthly basic salary to see the amount in the notice.
@@ -26965,6 +27630,7 @@ My learning
 My notifications
 My surveys
 New joiner path
+Nothing here
 Nothing is waiting for your manager or HR.
 Open
 Operations
@@ -27197,6 +27863,7 @@ Signed in as
 Skip to the page
 Spreadsheet skills 5 0 0 0 0 0%
 Statutory reference
+Succession report
 To confirm
 Vikram Rao
 Workforce ESG report
@@ -27516,6 +28183,7 @@ What posts next
 1235 Furniture and fittings, accumulated depreciation Asset Cr Normal – Depreciation to date.
 1310 Trade receivables Asset Dr Normal – Sales invoices not yet paid by the customer.
 1320 Inventory Asset Dr Normal – Stock held, at cost.
+1330 Card takings, demo terminal clearing Asset Dr Normal – Card takings at the till, held until they are settled.
 14
 1415 Input VAT, held pending Asset Dr Tax – VAT on a document, held until a person decides.
 2
@@ -27562,6 +28230,7 @@ What posts next
 6250 Parking Expense Dr Normal – Parking on business trips.
 6260 Mileage allowance Expense Dr Normal – Mileage in a person's own vehicle, at the company rate.
 6310 Account charges Expense Dr Normal – Charges taken from the account.
+6320 Cash over and short Expense Dr Normal – The difference between the cash counted and the cash expected.
 6410 Government and PRO fees Expense Dr Normal – Fees at cost.
 6420 Professional and agent fees Expense Dr Normal – Agents and advisers.
 6510 Entertainment (non-staff) Expense Dr Normal – Guests and clients.
@@ -27579,7 +28248,7 @@ What posts next
 6690 Other claims, for review Expense Dr Normal – A claim with no account chosen: held for review.
 6990 Exchange differences Expense Dr Normal – Currency gains and losses.
 7
-71 accounts
+73 accounts
 Account Type Normal side Class Payroll account Holds
 Accountant workspace
 Aged receivables
@@ -28764,6 +29433,7 @@ My tasks
 My week
 One-to-one
 One-to-one: Arjun and Jose
+Open
 Operations
 Organised by Arjun Menon
 Organised by Fatima Al Ketbi
@@ -31016,6 +31686,7 @@ Signed in as
 Skip to the page
 Sri Lanka
 Statutory reference
+Succession report
 Total
 United Arab Emirates
 United Kingdom
@@ -31230,6 +31901,7 @@ Shamma Al Zaabi Passport 28 October 2027 366 Later
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Tracked here: residence visas, labour cards, Emirates IDs, passports, medical cover and the company's licences with an end date on file. Contracts are not tracked yet. Days left are counted from the report date. ID numbers stay masked in this list and in the CSV.
 Vikram Rao Emirates ID 29 August 2028 672 Later
 Vikram Rao Labour card 20 May 2028 571 Later
@@ -31521,6 +32193,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Time off: Leave requests waiting Asked for and not yet decided. Decide them in Time, Leave requests. 2
 Week of 27 Oct 2026
 What changed
@@ -31680,6 +32353,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 What changed
 Workforce ESG report
 [aria-label] 14 waiting
@@ -32081,6 +32755,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Worked out from the access data on these pages. Nothing here says a security standard is met.
 Workforce ESG report
 [aria-label] 14 waiting
@@ -32865,6 +33540,7 @@ Chat tool
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -33251,6 +33927,7 @@ My learning
 My notifications
 My surveys
 No mail has arrived.
+Nothing here
 Open
 Operations
 Paste a request
@@ -34615,6 +35292,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Workforce ESG report
 Year 2026
 [aria-label] 14 waiting
@@ -37359,6 +38037,7 @@ No pay request waits for a decision.
 Notes sent to the General manager
 Open
 Pay before joining
+Pay proposals
 Pay requests and pay lines that wait for the General manager: requests to sign off, bonus runs, and notes sent from the pay desk.
 Pay-structure sandbox
 Revisions
@@ -39267,6 +39946,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Copy link
 Culture modules
 Data location
@@ -45920,6 +46600,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 With high severity 0
 With open incidents 1
 Workforce ESG report
@@ -49298,6 +49979,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Workforce ESG report
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -49361,6 +50043,7 @@ Choose a picture
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -49377,6 +50060,7 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No picture tried yet.
+Nothing here
 Open
 Operations
 Pay
@@ -49421,6 +50105,873 @@ This protection is always on. It is not a setting.
 [aria-label] Suggested next steps
 [aria-label] Undo history
 [aria-label] Why these sizes
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/pos/till
+, General manager
+0.00
+0.25
+0.50
+1,000.00
+1.00
+10.00
+100.00
+14
+2
+20.00
+200.00
+31
+4
+5.00
+50.00
+500.00
+7
+A sale needs an open shift. Count the cash float in the drawer, then open the shift.
+AED
+AED 0.00
+AED 0.25
+AED 0.50
+AED 1,000.00
+AED 1.00
+AED 10.00
+AED 100.00
+AED 20.00
+AED 200.00
+AED 5.00
+AED 50.00
+AED 500.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Count of note or coin kind 1
+Count of note or coin kind 10
+Count of note or coin kind 11
+Count of note or coin kind 2
+Count of note or coin kind 3
+Count of note or coin kind 4
+Count of note or coin kind 5
+Count of note or coin kind 6
+Count of note or coin kind 7
+Count of note or coin kind 8
+Count of note or coin kind 9
+Count the cash float
+Counted
+Demo only: nothing is sent anywhere and no sync is claimed.
+Enter how many notes and coins of each kind are in the drawer at the start.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Open a shift to start selling
+Open the shift
+Operations
+Overview
+Pay
+People
+Products
+Reports
+Returns
+Sales
+Search people and actions
+Setup
+Shifts
+Signed in as
+Skip to the page
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+Working offline
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] Working offline
+[aria-label] العربية - Switch to Arabic (right to left)
+[placeholder] 0
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/pos
+, General manager
+0
+0 receipts today
+0.00
+14
+2
+31
+4
+7
+A manager or the General manager signs off.
+AED
+AED 0.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Demo only. The card terminal is a Demo terminal and nothing is sent to a bank or to anyone else.
+Discount sign-offs
+Discounts waiting
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+How this is worked out: Today's sales
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No one has asked for a discount above their limit.
+No shift open
+Nothing is waiting to sync.
+Open a shift at the till to start selling.
+Operations
+Overview
+Pay
+People
+Point of sale overview
+Products
+Reports
+Returns
+Sales
+Saved on this till
+Search people and actions
+Setup
+Shift
+Shifts
+Signed in as
+Skip to the page
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+Today at the till: takings, the shift, the queue and discounts waiting for a manager.
+Today's sales
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/pos/sales
+, General manager
+104.25
+14
+2
+28 September 2026
+280.09
+31
+4
+660.45
+67.73
+7
+99.98
+AED
+AED 104.25
+AED 280.09
+AED 660.45
+AED 67.73
+AED 99.98
+All
+All pages
+Any way
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Card
+Cash
+Completed
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every receipt, newest first. Open one to see it, void it while its shift is open, or take a return.
+Fold the rail
+Hide amounts
+Home
+Inbox
+Juma Al Zaabi
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Operations
+Overview
+Pay
+People
+Products
+Receipt number
+Reports
+Returns
+Sales
+Search people and actions
+Setup
+Shifts
+Signed in as
+Skip to the page
+T1-0001
+T1-0002
+T1-0003
+T1-0004
+T1-0005
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+Voided
+Waiting to sync
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Filter by state
+[aria-label] Filter by way of paying
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/pos/shifts
+, General manager
+0.00
+0.25
+0.50
+1,000.00
+1.00
+10.00
+100.00
+14
+2
+20.00
+200.00
+31
+4
+5.00
+50.00
+500.00
+7
+A shift starts with a counted float and ends with a counted drawer. Closing locks it and posts one journal.
+AED
+AED 0.00
+AED 0.25
+AED 0.50
+AED 1,000.00
+AED 1.00
+AED 10.00
+AED 100.00
+AED 20.00
+AED 200.00
+AED 5.00
+AED 50.00
+AED 500.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Closed
+Count of note or coin kind 1
+Count of note or coin kind 10
+Count of note or coin kind 11
+Count of note or coin kind 2
+Count of note or coin kind 3
+Count of note or coin kind 4
+Count of note or coin kind 5
+Count of note or coin kind 6
+Count of note or coin kind 7
+Count of note or coin kind 8
+Count of note or coin kind 9
+Count the cash float
+Counted
+Enter how many notes and coins of each kind are in the drawer at the start.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Home
+Inbox
+Juma Al Zaabi
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Open a shift to start selling
+Open the shift
+Opened 28 September 2026
+Operations
+Overview
+Pay
+People
+Products
+Reports
+Returns
+SH-T1-0001
+Sales
+Search people and actions
+Setup
+Shifts
+Signed in as
+Skip to the page
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[placeholder] 0
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+−
+−AED 5.00
+⌘K
+## #/pos/returns
+, General manager
+14
+2
+28 September 2026
+31
+4
+441.00
+7
+A return needs an open shift. Go to the till
+AED
+AED 441.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Find the receipt
+Find the receipt by its number or scan its barcode, choose the lines and units, and refund to the way it was paid.
+Fold the rail
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Operations
+Overview
+Pay
+People
+Products
+RF-T1-0001
+Receipt number or barcode
+Reports
+Returns
+Returns made
+Sales
+Search people and actions
+Setup
+Shifts
+Signed in as
+Skip to the page
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+of T1-0002
+العربية
+⌘K
+## #/pos/products
+, General manager
+11.00
+110.00
+12.00
+12.50
+13.50
+14
+14.00
+16.00
+18.00
+19.50
+2
+22.00
+24.50
+25.00
+28.00
+31
+32.00
+39.00
+4
+420.00
+45.00
+48.00
+5.00
+55.00
+6.00
+65.00
+7
+7.50
+79.00
+9.00
+9.50
+A4 copy paper, box of five reams
+AED
+AED 11.00
+AED 110.00
+AED 12.00
+AED 12.50
+AED 13.50
+AED 14.00
+AED 16.00
+AED 18.00
+AED 19.50
+AED 22.00
+AED 24.50
+AED 25.00
+AED 28.00
+AED 32.00
+AED 39.00
+AED 420.00
+AED 45.00
+AED 48.00
+AED 5.00
+AED 55.00
+AED 6.00
+AED 65.00
+AED 7.50
+AED 79.00
+AED 9.00
+AED 9.50
+AID-S1 · 6290 0010 0023 3 · Safety
+Add a product
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Ballpoint pens, black, ten
+Ballpoint pens, blue, ten
+Bin bags, large, fifty
+Bottled water, 12 x 500 ml
+CBL-C6 · 6290 0010 0015 8 · Office tech
+CFE-GR · 6290 0010 0026 4 · Pantry
+CLN-BG · 6290 0010 0013 4 · Cleaning
+CLN-FL · 6290 0010 0009 7 · Cleaning
+CLN-GL · 6290 0010 0010 3 · Cleaning
+CLN-HS · 6290 0010 0011 0 · Cleaning
+CLN-TW · 6290 0010 0012 7 · Cleaning
+CRD-DM · 6290 0010 0028 8 · Gifts
+Clear tape, three rolls
+DTE-BX · 6290 0010 0027 1 · Gifts
+Dates, gift box
+Document folders, ten
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FLD-10 · 6290 0010 0008 0 · Stationery
+First aid kit, small
+Floor cleaner, per litre
+Fold the rail
+GLV-WK · 6290 0010 0021 9 · Safety
+Glass cleaner, spray bottle
+Greeting card, blank
+Ground coffee, 250 g
+HLM-WH · 6290 0010 0022 6 · Safety
+Hand soap, 500 ml
+Hide amounts
+Home
+Inbox
+KBD-SL · 6290 0010 0018 9 · Office tech
+KN
+Khalid Al Nuaimi
+MSE-WL · 6290 0010 0017 2 · Office tech
+MubinFlow demo: fictional data
+NBK-A4 · 6290 0010 0004 2 · Stationery
+NBK-A5 · 6290 0010 0003 5 · Stationery
+Network cable, Cat6, per metre
+Notebook, A4, ruled
+Notebook, A5, ruled
+OOS
+On the till
+Operations
+Overview
+PAP-A4 · 6290 0010 0005 9 · Stationery
+PEN-B10 · 6290 0010 0001 1 · Stationery
+PEN-K10 · 6290 0010 0002 8 · Stationery
+PWR-4W · 6290 0010 0019 6 · Office tech
+Paper towels, six rolls
+Pay
+People
+Power strip, four way
+Printer toner, black
+Products
+Reports
+Returns
+SR
+STP-26 · 6290 0010 0006 6 · Stationery
+Safety helmet, white
+Safety vest, high visibility
+Sales
+Search by name, SKU or barcode
+Search people and actions
+Setup
+Shifts
+Signed in as
+Skip to the page
+Slim keyboard
+Stapler with staples
+TAP-CL · 6290 0010 0007 3 · Stationery
+TEA-50 · 6290 0010 0025 7 · Pantry
+TON-K1 · 6290 0010 0014 1 · Office tech
+Takes from stock item CBL-C6
+Takes from stock item CLN-FL
+Takes from stock item PAP-A4
+Takes from stock item TON-K1
+Takes from stock item VST-HV
+Tea bags, fifty
+The till's own price list. Prices exclude VAT. Stock items carry cost, never a selling price.
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+USB memory stick, 32 GB
+USB-32 · 6290 0010 0016 5 · Office tech
+VST-HV · 6290 0010 0020 2 · Safety
+WTR-12 · 6290 0010 0024 0 · Pantry
+Wireless mouse
+Work gloves, pair
+ZR
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/pos/setup
+, General manager
+14
+2
+31
+4
+5%
+7
+A discount above a seat's limit is refused until a manager or the General manager signs it off.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Card (Demo terminal)
+Cash
+Discount limits by role
+Discount limits by role, the ways of paying and the receipt footer. Only the General manager changes them.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FTA VAT Returns User Guide V4.0, August 2021; possibly outdated. Rule pack ae-vat 2026-11-26.
+Fold the rail
+Footer in Arabic
+Footer in English
+General manager
+HR manager
+Hide amounts
+Home
+How this is worked out: The VAT rate
+Inbox
+KN
+Khalid Al Nuaimi
+Manager
+MubinFlow demo: fictional data
+Operations
+Overview
+Pay
+People
+Products
+Read only. The till takes the rate from the same rule pack that sales invoicing uses; it is never typed here.
+Receipt footer
+Reports
+Returns
+Role Most on one line, % Most on a whole sale, %
+Sales
+Save the setup
+Search people and actions
+Setup
+Shifts
+Signed in as
+Skip to the page
+Till
+Till overview
+Till products
+Till returns
+Till sales
+Till setup
+Till shifts
+VAT rule source
+Ways of paying
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Line discount limit, General manager
+[aria-label] Line discount limit, HR manager
+[aria-label] Line discount limit, Manager
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Point of sale pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] Whole-sale discount limit, General manager
+[aria-label] Whole-sale discount limit, HR manager
+[aria-label] Whole-sale discount limit, Manager
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
 [title] All pages in Operations
@@ -49888,7 +51439,9 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No requisition yet. Raise one to start a purchase.
+Nothing here
 Off-cycle
+Open
 Operations
 Ordered
 Orders
@@ -50007,6 +51560,7 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No request for quotes yet.
+Nothing here
 Off-cycle
 Open
 Operations
@@ -50118,7 +51672,9 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 New order
 No purchase orders yet. Start one here, or from a signed-off requisition or an awarded quote.
+Nothing here
 Off-cycle
+Open
 Operations
 Orders
 Orders to suppliers: signed off by amount and cost centre, given to the supplier as a PDF on the letterhead, then received and matched to the supplier's bill.
@@ -50229,7 +51785,9 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No goods have been received yet. Receipts appear here once they are recorded against an order.
 No signed-off or sent order is waiting for goods.
+Nothing here
 Off-cycle
+Open
 Operations
 Order
 Orders
@@ -50347,7 +51905,9 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No order has goods waiting for a bill.
 No supplier's bill has been entered yet.
+Nothing here
 Off-cycle
+Open
 Operations
 Orders
 Orders with goods received and not billed
@@ -50476,6 +52036,7 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No order is signed off or sent yet, so nothing is committed. Orders appear here once they are signed off. Figures with a dotted line open how they are worked out.
 No totals to show for these filters.
+Nothing here
 Off-cycle
 Open commitment
 Operations
@@ -50603,7 +52164,9 @@ Khalid Al Nuaimi
 MubinFlow demo: fictional data
 Name
 No supplier has an order yet. Suppliers appear here once an order is raised for them.
+Nothing here
 Off-cycle
+Open
 Operations
 Orders
 Other payments
@@ -50720,6 +52283,7 @@ Commitments
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Cost centre
 Culture modules
 Data location
@@ -50742,6 +52306,7 @@ KN
 Khalid Al Nuaimi
 MubinFlow demo: fictional data
 No limit
+Open
 Operations
 Orders
 Over-receipt limit (%)
@@ -51754,6 +53319,7 @@ How long do IT requests take, and is the stock enough?
 How many people are in each employee category today.
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
+How much do the proposals add to the monthly basics, and how does that sit against the pool?
 How much gratuity is the company carrying, by department?
 How the invoice data stands, and the e-invoicing dates with their sources.
 IT dashboard
@@ -51899,6 +53465,7 @@ Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
 Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+Which critical roles have no ready successor, and how strong is the bench for each?
 Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 Which department costs the most?
 Which documented rules does the Assistant follow?
@@ -51990,6 +53557,7 @@ Workforce ESG report
 [title] How many people are in each employee category today.
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
+[title] How much do the proposals add to the monthly basics, and how does that sit against the pool?
 [title] How much gratuity is the company carrying, by department?
 [title] How the invoice data stands, and the e-invoicing dates with their sources.
 [title] Is access, the connections and the audit chain in order?
@@ -52056,6 +53624,7 @@ Workforce ESG report
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
 [title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+[title] Which critical roles have no ready successor, and how strong is the bench for each?
 [title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 [title] Which department costs the most?
 [title] Which documented rules does the Assistant follow?
@@ -52477,6 +54046,7 @@ Leave balances and liability register
 Monthly salary payments by bank
 MubinFlow demo: fictional data
 One row per person: number, name, nationality, department, grade, joining date.
+Open
 Operations
 Pay
 Pay equity
@@ -54879,6 +56449,7 @@ How long do IT requests take, and is the stock enough?
 How many people are in each employee category today.
 How many people of each nationality work here?
 How many safety incidents were logged each month, and how serious were they?
+How much do the proposals add to the monthly basics, and how does that sit against the pool?
 How much gratuity is the company carrying, by department?
 How the invoice data stands, and the e-invoicing dates with their sources.
 IT dashboard
@@ -55023,6 +56594,7 @@ Where do approvals wait, by department and kind?
 Where does pay differ for people of the same grade, tenure and rating?
 Which approval steps are stalled, and who stands in?
 Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+Which critical roles have no ready successor, and how strong is the bench for each?
 Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 Which department costs the most?
 Which documented rules does the Assistant follow?
@@ -55114,6 +56686,7 @@ Workforce ESG report
 [title] How many people are in each employee category today.
 [title] How many people of each nationality work here?
 [title] How many safety incidents were logged each month, and how serious were they?
+[title] How much do the proposals add to the monthly basics, and how does that sit against the pool?
 [title] How much gratuity is the company carrying, by department?
 [title] How the invoice data stands, and the e-invoicing dates with their sources.
 [title] Is access, the connections and the audit chain in order?
@@ -55180,6 +56753,7 @@ Workforce ESG report
 [title] Where does pay differ for people of the same grade, tenure and rating?
 [title] Which approval steps are stalled, and who stands in?
 [title] Which bank feeds are on, what each last read, and what it added to bank reconciliation.
+[title] Which critical roles have no ready successor, and how strong is the bench for each?
 [title] Which data a BI tool or spreadsheet can read, and how to connect, with a demo feed.
 [title] Which department costs the most?
 [title] Which documented rules does the Assistant follow?
@@ -55779,6 +57353,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Turnover this year
 Workforce ESG report
 [aria-label] 14 waiting
@@ -55887,6 +57462,7 @@ Setup
 Signed in as
 Skip to the page
 Statutory reference
+Succession report
 Workforce ESG report
 Youssef Adel Compliance 22½ – 2 – –
 [aria-label] 14 waiting
@@ -56717,6 +58293,7 @@ Choose a different setting or note first.
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Current setting
 Data location
@@ -57169,6 +58746,7 @@ No placements yet.
 Noora Al Shamsi
 Not placed
 Not placed: 16
+Nothing here
 Omar Farouk
 Operations
 Outcomes
@@ -57714,6 +59292,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 No TRN given
+Open
 Operations
 Overview
 Pay
@@ -57851,6 +59430,7 @@ Khalid Al Nuaimi
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -57998,6 +59578,7 @@ Khalid Al Nuaimi
 Low stock
 Month-end close
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Paid
@@ -58135,6 +59716,7 @@ Month-end close
 MubinFlow demo: fictional data
 Not yet on the statement
 On the statement
+Open
 Operations
 Overview
 Pay
@@ -58709,6 +60291,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -59957,6 +61540,7 @@ Check: The basic salary in the file is AED 1,000.00 lower than in the October pa
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data import
 Data location
@@ -60108,6 +61692,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data location and export
@@ -60647,6 +62232,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Contracts, visa and permit papers, letters. Sample, to confirm with counsel. Type a number of months.
 Counted from the day the request is logged. Sample, to confirm with counsel. Type a number of days.
 Culture modules
@@ -60765,6 +62351,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Contracts, visa and permit papers, letters.
 Culture modules
 Data location
@@ -60883,6 +62470,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Correction
 Culture modules
 Data location
@@ -60995,6 +62583,7 @@ Chat cards
 Company
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -62414,6 +64003,7 @@ Company
 Company details
 Compare old payroll
 Configuration versions
+Contract reminders
 Culture modules
 Data location
 Data requests
@@ -63678,6 +65268,7 @@ Pay elements
 Pay exclusions
 Pay groups
 Pay intelligence settings
+Pay proposal table
 Pay settings
 Payroll policy defaults
 People
@@ -64655,6 +66246,7 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 Network cable, Cat6
+Open
 Operations
 Overview
 PAP-A4
@@ -64818,6 +66410,7 @@ Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Open
 Opening count
 Operations
 Out
@@ -64959,7 +66552,9 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 No reorder requests.
+Nothing here
 Nothing is low.
+Open
 Operations
 Overview
 Pay
@@ -65289,6 +66884,7 @@ Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -65433,6 +67029,8 @@ Movements
 Moving stock between places posts nothing to the books. Only units that never arrive are written off, once, when the receipt is booked.
 MubinFlow demo: fictional data
 No transfers to show.
+Nothing here
+Open
 Operations
 Overview
 Pay
@@ -65572,7 +67170,9 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 No reservations to show here.
+Nothing here
 Nothing is held at the moment.
+Open
 Operations
 Overview
 Pay
@@ -65707,6 +67307,8 @@ Month-end close
 Movements
 MubinFlow demo: fictional data
 No counts yet.
+Nothing here
+Open
 Operations
 Overview
 Pay
@@ -65835,6 +67437,7 @@ Low stock
 Month-end close
 Movements
 MubinFlow demo: fictional data
+Open
 Open purchase order lines. Receive goods against a line, and the units still to come drop. Nothing is stored for that: it is worked out from the receipts.
 Operations
 Overview
@@ -66400,6 +68003,1592 @@ What happens to pay during a suspension is the client's own policy. Until the cl
 [title] Shortcut: Alt+Shift+P
 العربية
 ⌘K
+## #/talent-assess/interviews
+, General manager
+14
+2
+2 November 2026 at 10:30
+3 November 2026 at 14:00
+31
+4
+7
+Advertised jobs
+Agency placements
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Average 3.9 of 5
+Background checks
+Candidates
+Each slot carries the meeting link of the tool your company already uses. Nothing is recorded or hosted here.
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+How is this worked out?
+Inbox
+Interview slots
+Interviews
+Job postings
+KN
+Khalid Al Nuaimi
+Layla Barakat
+MubinFlow demo: fictional data
+No meeting link yet
+No scorecard yet.
+Offers
+Open
+Open positions
+Opens in your meeting tool (meet.example.com)
+Operations
+Panel: Rashid Al Falasi, Grace Wanjiru
+Panel: Rashid Al Falasi, Grace Wanjiru, Arjun Menon
+Part-time workers
+Pay
+People
+Pipeline board
+Pool and alumni
+Probation check
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi
+Referrals and agencies
+Reports
+Scorecard
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Spread 0.8
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How the average and spread are worked out
+[aria-label] In this group
+[aria-label] Interview slots
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-assess/sets
+, General manager
+14
+2
+3 of 6 points, 50 percent
+3 questions, 6 points
+31
+4
+7
+Advertised jobs
+Agency placements
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Background checks
+Below the pass mark of 60 percent
+Build a multiple choice set, give it to a candidate and enter the answers they gave. The score is worked out for you. There is no candidate portal.
+Candidates
+Customer data handling check
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+How is this worked out?
+Inbox
+Interview slots
+Interviews
+Job postings
+KN
+Khalid Al Nuaimi
+Layla Barakat
+MubinFlow demo: fictional data
+Offers
+Open
+Open positions
+Operations
+Part-time workers
+Pay
+People
+Pipeline board
+Pool and alumni
+Probation check
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Referrals and agencies
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How the score is worked out
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Question sets
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-assess/results
+, General manager
+14
+2
+31
+4
+7
+Advertised jobs
+Agency placements
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Background checks
+Candidate Interviews Scorecard average Assessment
+Candidates
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+Inbox
+Interview scorecards and skill assessment scores for each candidate you may see.
+Interview slots
+Interviews
+Job postings
+KN
+Khalid Al Nuaimi
+Layla Barakat 1 3.9 50% Open results
+MubinFlow demo: fictional data
+Offers
+Open
+Open positions
+Operations
+Part-time workers
+Pay
+People
+Pipeline board
+Pool and alumni
+Probation check
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi 1 Not yet Not yet Open results
+Referrals and agencies
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-payprop/proposals
++
++AED 1,067.50
++AED 1,090.00
++AED 1,100.00
++AED 1,160.00
++AED 1,190.00
++AED 1,450.00
++AED 1,480.00
++AED 115.00
++AED 160.00
++AED 2,030.00
++AED 2,520.00
++AED 2,650.00
++AED 200.00
++AED 210.00
++AED 245.00
++AED 260.00
++AED 330.00
++AED 340.00
++AED 400.00
++AED 510.00
++AED 542.50
++AED 560.00
++AED 565.00
++AED 570.00
++AED 670.00
++AED 682.50
++AED 755.00
++AED 820.00
+, General manager
+/
+0.00
+0.00%
+1,067.50
+1,090.00
+1,100.00
+1,160.00
+1,190.00
+1,450.00
+1,480.00
+10,000.00
+10,200.00
+10,400.00
+10,432.50
+115.00
+12,250.00
+12,495.00
+12,750.00
+13,260.00
+14
+15,250.00
+15,750.00
+16,317.50
+16,750.00
+160.00
+17,000.00
+17,340.00
+17,420.00
+18,190.00
+2
+2,030.00
+2,520.00
+2,650.00
+2.00%
+20,500.00
+200.00
+21,320.00
+210.00
+22,330.00
+245.00
+260.00
+27,250.00
+27,500.00
+28,250.00
+28,340.00
+28,500.00
+28,600.00
+28,815.00
+29,000.00
+29,070.00
+30,160.00
+31
+31,030.00
+330.00
+340.00
+36,000.00
+36,250.00
+37,000.00
+37,700.00
+37,750.00
+38,480.00
+38,505.00
+38,520.00
+4
+4.00%
+400.00
+48,750.00
+5,250.00
+5,460.00
+5,750.00
+5,865.00
+510.00
+542.50
+560.00
+565.00
+570.00
+6,500.00
+6,760.00
+66,250.00
+670.00
+68,900.00
+682.50
+7
+7,750.00
+7.00%
+755.00
+8,000.00
+8,160.00
+8,250.00
+8,292.50
+8,560.00
+8,580.00
+820.00
+9,750.00
+A proposed revision for each person, worked out from the rating that stands after calibration and the company's own table. HR prepares, the General manager signs off or declines, HR books it. Booking hands a proposal to HR for the revision screens. It never changes a salary.
+A starting figure, not yet entered by the General manager.
+AED
+AED 0.00
+AED 10,000.00
+AED 10,200.00
+AED 10,400.00
+AED 10,432.50
+AED 12,250.00
+AED 12,495.00
+AED 12,750.00
+AED 13,260.00
+AED 15,250.00
+AED 15,750.00
+AED 16,317.50
+AED 16,750.00
+AED 17,000.00
+AED 17,340.00
+AED 17,420.00
+AED 18,190.00
+AED 20,500.00
+AED 21,320.00
+AED 22,330.00
+AED 27,250.00
+AED 27,500.00
+AED 28,250.00
+AED 28,340.00
+AED 28,500.00
+AED 28,600.00
+AED 28,815.00
+AED 29,000.00
+AED 29,070.00
+AED 30,160.00
+AED 31,030.00
+AED 36,000.00
+AED 36,250.00
+AED 37,000.00
+AED 37,700.00
+AED 37,750.00
+AED 38,480.00
+AED 38,505.00
+AED 38,520.00
+AED 48,750.00
+AED 5,250.00
+AED 5,460.00
+AED 5,750.00
+AED 5,865.00
+AED 6,500.00
+AED 6,760.00
+AED 66,250.00
+AED 68,900.00
+AED 7,750.00
+AED 8,000.00
+AED 8,160.00
+AED 8,250.00
+AED 8,292.50
+AED 8,560.00
+AED 8,580.00
+AED 9,750.00
+Aisha Al Marri
+All pages
+Annual review 2025
+Appraisal cycle
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Bonus pool drafts
+Budget
+Business travel
+CSV
+Commission hold-back
+Compensation slider
+Corrections
+Current basic
+Deductions
+Difference
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expenses
+Fatima Al Ketbi
+Fines
+Fold the rail
+General manager list
+Grace Wanjiru
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+How it is worked out
+How the pool is used
+Inbox
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave advances
+Lina Khoury
+Loan requests
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Mid-year review 2026
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+Noora Al Shamsi
+Not prepared
+Omar Farouk
+Open
+Operations
+Pay
+Pay before joining
+Pay proposals
+Pay-structure sandbox
+People
+Priya Nair
+Proposed basic
+Proposed percent
+Rafiq Hossain
+Rashid Al Falasi
+Rating 2
+Rating 3
+Rating 4
+Rating 5
+Reports
+Revisions
+Saeed Al Mazrouei
+Salary hold
+Sales commission
+Sara Haddad
+Search people and actions
+Selective payments
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Vikram Rao
+Youssef Adel
+[aria-label] 0% of 100% used
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How it is worked out: Aisha Al Marri
+[aria-label] How it is worked out: Arjun Menon
+[aria-label] How it is worked out: Ayesha Siddiqui
+[aria-label] How it is worked out: Emily Carter
+[aria-label] How it is worked out: Fatima Al Ketbi
+[aria-label] How it is worked out: Grace Wanjiru
+[aria-label] How it is worked out: Hamdan Al Dhaheri
+[aria-label] How it is worked out: Hessa Al Mheiri
+[aria-label] How it is worked out: James Whitfield
+[aria-label] How it is worked out: Jose Reyes
+[aria-label] How it is worked out: Juma Al Zaabi
+[aria-label] How it is worked out: Karim Saade
+[aria-label] How it is worked out: Khalid Al Nuaimi
+[aria-label] How it is worked out: Latifa Al Hammadi
+[aria-label] How it is worked out: Lina Khoury
+[aria-label] How it is worked out: Majid Al Ketbi
+[aria-label] How it is worked out: Maria Santos
+[aria-label] How it is worked out: Mariam Al Suwaidi
+[aria-label] How it is worked out: Moza Al Kaabi
+[aria-label] How it is worked out: Nimal Perera
+[aria-label] How it is worked out: Noora Al Shamsi
+[aria-label] How it is worked out: Omar Farouk
+[aria-label] How it is worked out: Priya Nair
+[aria-label] How it is worked out: Rafiq Hossain
+[aria-label] How it is worked out: Rashid Al Falasi
+[aria-label] How it is worked out: Saeed Al Mazrouei
+[aria-label] How it is worked out: Sara Haddad
+[aria-label] How it is worked out: Shamma Al Zaabi
+[aria-label] How it is worked out: Vikram Rao
+[aria-label] How it is worked out: Youssef Adel
+[aria-label] How the pool is used
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Pay proposals
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-payprop/table
+, General manager
+14
+2
+22,330.00
+31
+4
+7
+A starting figure, not yet entered by the General manager.
+AED
+AED 22,330.00
+Air ticket entitlements
+All pages
+Annual review 2025
+Appraisal cycle
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance in pay
+Budget pool
+Calendar sync
+Changes
+Deduction basis
+Deductions
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+Expense policy
+Fold the rail
+From (%)
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Mid-month salary change
+Mid-year review 2026
+MubinFlow demo: fictional data
+Open
+Operations
+Part-day leave settings
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay proposal table
+Pay settings
+Payroll policy defaults
+People
+Pool in AED a month
+Rating 1
+Rating 2
+Rating 3
+Rating 4
+Rating 5
+Rating-to-percent table
+Reports
+Rule change preview
+Salary file settings
+Save the table
+Search people and actions
+Set the pool
+Setup
+Signed in as
+Skip to the page
+Starting (%)
+The company's own table: each rating gets a range of percent and a starting figure. The figures shown first are placeholders for the company to edit. They are not a market rate and not a legal rule.
+The most the increases of a cycle may add to the monthly basics, in AED. Only the General manager sets it.
+To (%)
+WPS route
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Rating 1: From (%)
+[aria-label] Rating 1: Starting (%)
+[aria-label] Rating 1: To (%)
+[aria-label] Rating 2: From (%)
+[aria-label] Rating 2: Starting (%)
+[aria-label] Rating 2: To (%)
+[aria-label] Rating 3: From (%)
+[aria-label] Rating 3: Starting (%)
+[aria-label] Rating 3: To (%)
+[aria-label] Rating 4: From (%)
+[aria-label] Rating 4: Starting (%)
+[aria-label] Rating 4: To (%)
+[aria-label] Rating 5: From (%)
+[aria-label] Rating 5: Starting (%)
+[aria-label] Rating 5: To (%)
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-payprop/report
+, General manager
+0.00
+12,130.00
+122,750.00
+14
+147,500.00
+2
+2,950.00
+22,330.00
+23,672.50
+303,250.00
+31
+4
+638,000.00
+64,500.00
+7
+8,592.50
+AED
+AED 0.00
+AED 12,130.00
+AED 122,750.00
+AED 147,500.00
+AED 2,950.00
+AED 22,330.00
+AED 23,672.50
+AED 303,250.00
+AED 638,000.00
+AED 64,500.00
+AED 8,592.50
+All pages
+Annual review 2025
+Appraisal cycle
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation statement
+Branch reports
+Copy link
+Cost by department
+DEWS statement
+Download
+Download PDF
+Employer cost
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+File register
+Fold the rail
+Gratuity by date
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Loans report
+Mid-year review 2026
+MubinFlow demo: fictional data
+Operations
+Overtime cost
+Pay
+Pay elements report
+Pay proposal report
+Payroll summary
+Payroll trend
+Pension contributions
+People
+Pool
+Print
+Rating 1 0
+Rating 2 2
+Rating 3 8
+Rating 4 13
+Rating 5 7
+Rating People Current basic Difference
+Ready
+Reports
+Sample ratings and basics from the demo company. The table is the company's own entry.
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Total 30
+Variance
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Pay proposal report
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-succession/map
+, General manager
+14
+2
+31
+360 feedback
+4
+7
+AML analyst
+Accountant
+Aisha Al Marri
+All pages
+Appraisals
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Archive clerk
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Branch manager
+Calibration and sign-off
+Career lattice
+Choose a person
+Compensation planning
+Compliance officer
+Corporate banking, Risk of vacancy: High
+Course catalogue
+Credit analyst
+Credit and risk manager
+Critical roles
+Customer service officer
+Departments
+Emily Carter
+Engagement surveys
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive assistant
+Expiring trainings
+Fatima Al Ketbi
+Finance manager
+Finance, Risk of vacancy: High
+Fold the rail
+General manager
+Goals
+Grace Wanjiru
+HR manager
+HR officer
+Hamdan Al Dhaheri
+Head of corporate banking
+Hessa Al Mheiri
+Hide amounts
+High
+Home
+How is this worked out?
+IT manager
+Inbox
+Jose Reyes
+Juma Al Zaabi
+KN
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Learning
+Learning paths
+Lina Khoury
+Look up a person
+Low
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Mark a role as critical
+Mark as critical
+Mark the roles that would hurt most to lose, name who could step in and how soon, and see where the bench is thin. Only HR and the General manager see this; a successor never does.
+Medium
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+Nine-box
+No step has been taken yet.
+Noora Al Shamsi
+Omar Farouk
+Open
+Operations
+Operations manager
+Operations officer
+Pay
+Payments officer
+People
+Person
+Priya Nair
+Rafiq Hossain
+Rashid Al Falasi
+Recent steps
+Relationship manager
+Relationship officer
+Reports
+Retail and branches, Risk of vacancy: Medium
+Risk of vacancy
+Role
+Saeed Al Mazrouei
+Sara Haddad
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skills
+Skip to the page
+Strong
+Succession
+Succession planning
+Successors: 1
+Successors: 2
+Successors: 3
+Systems engineer
+Talent pools
+Teller
+Thin
+Training and learning
+Vikram Rao
+Why it is critical
+Workforce planning
+Youssef Adel
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How bench strength is worked out
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-succession/pools
+, General manager
+1 members
+14
+2
+2 members
+31
+360 feedback
+4
+7
+Accountants who could lead a finance team.
+All pages
+Appraisals
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calibration and sign-off
+Career lattice
+Compensation planning
+Course catalogue
+Create a pool
+Create pool
+Departments
+Engagement surveys
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expiring trainings
+Finance leaders
+Fold the rail
+Future branch managers
+Goals
+Hide amounts
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+Learning
+Learning paths
+MubinFlow demo: fictional data
+Named groups of people to grow for future roles. Add and remove members with a reason; every step can be undone.
+Nine-box
+No step has been taken yet.
+Open
+Operations
+Pay
+People
+People who could run a branch within three years.
+Pool name
+Recent steps
+Reports
+Search people and actions
+Setup
+Signed in as
+Skills
+Skip to the page
+Succession
+Talent pools
+Training and learning
+What it is for
+Workforce planning
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Talent pools
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-succession/report
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As of 27 October 2026
+Ask, search or run a command
+Board report
+Branch manager Retail and branches Medium 0 0 1 1 Thin 3
+Copy link
+Cost per hire
+Documents
+Download
+Download PDF
+Employees by category
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive
+Fictional demo data. Rules as we read them.
+Finance manager Finance High 0 1 0 0 Thin 4
+Fold the rail
+Gaps come first, then thin benches, then by risk. Select a role to open it. The bench rule is explained from the button above. No pay is shown.
+HR dashboard
+Head of corporate banking Corporate banking High 1 1 1 0 Strong 12
+Headcount
+Hide amounts
+Home
+How bench strength is worked out
+IT dashboard
+Inbox
+KN
+Khalid Al Nuaimi
+Learning report
+Leave
+MubinFlow demo: fictional data
+Nationality
+OKR report
+Operations
+Owner brief
+Pay
+People
+Print
+Ready
+Reports
+Role Department Risk of vacancy Ready now Ready in 1 to 2 years Ready in 3+ years Emergency cover only Bench strength Score
+Safety incidents report
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Statutory reference
+Succession report
+Total – – 1 2 2 1 – 19
+Workforce ESG report
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] How bench strength is worked out
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Succession report
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-extras
+, General manager
+14
+2
+31
+4
+7
+A case record per candidate with a document checklist and a labelled demo provider.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check settings
+Background checks
+Candidate data retention
+Changes
+Checklist templates
+Critical roles, successors with readiness, bench strength and reports. HR and the General manager only.
+Custom fields
+Document types
+Employee categories
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+Four optional features. Each is off until HR or the General manager switches it on. Switching one off hides its pages and keeps everything entered.
+Grades and levels
+Hide amounts
+Hiring setup
+Home
+Inbox
+Interviews and assessments
+Jobs and grades
+KN
+KPI library
+Khalid Al Nuaimi
+Letter templates
+Meeting links per interview slot, scorecards and skill question sets with an automatic score, shown on the candidate.
+MubinFlow demo: fictional data
+No changes yet.
+On
+Open
+Operations
+PRO
+Pay
+People
+Performance pay proposals
+Proposed revisions from appraisal ratings, a budget pool and a sign-off chain. Never changes pay by itself.
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Succession and talent pools
+Suspension pay policy
+Switch off
+Talent extras
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Talent extras
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-verify
+, General manager
+14
+2
+2 checks, Demo provider
+3 checks, Demo provider
+31
+4
+7
+Advertised jobs
+Agency placements
+All 5
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Assessment results
+Background check cases
+Background checks
+Candidates
+Cleared
+Cleared 1
+Closed 0
+Daniel Okafor
+Emiratisation plan
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Faisal Chaudhry
+Flagged
+Flagged 1
+Fold the rail
+Hide amounts
+Hiring budget
+Hiring costs
+Hiring requests
+Home
+How these counts are made
+Inbox
+Interview slots
+Interviews
+Job postings
+KN
+Khalid Al Nuaimi
+Layla Barakat
+MubinFlow demo: fictional data
+Offers
+One case per candidate, from the client's own checklist. Results shown are Demo results.
+Open
+Open 1
+Open positions
+Operations
+Part-time workers
+Pay
+People
+Peter Lindqvist
+Pipeline board
+Pool and alumni
+Probation check
+Provider: Demo provider
+Question sets
+Recruiting
+Recruiting offers
+Recruiting reports
+Reem Al Blooshi
+Referrals and agencies
+Reports
+Results in 0
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Waiting for documents
+Waiting for documents 1
+With provider
+With provider 1
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Background check cases
+[aria-label] Cases by status
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How these counts are made
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
+## #/talent-verify/settings
+, General manager
+14
+2
+31
+4
+7
+A closed case is kept for 24 months.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Background check settings
+Candidate data retention
+Changes
+Check types
+Checklist templates
+Criminal-record clearance (the client's own checklist item)
+Custom fields
+Demo provider
+Document types
+Education certificate
+Employee categories
+Employment history
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fold the rail
+For now the only provider is the Demo provider. No live call is made and nothing it returns is a real finding.
+Grades and levels
+HR changes these settings. You can read them.
+Hide amounts
+Hiring setup
+Home
+Identity document check
+Inbox
+Jobs and grades
+KN
+KPI library
+Keeping closed cases
+Khalid Al Nuaimi
+Letter templates
+MubinFlow demo: fictional data
+No changes yet.
+On
+Open
+Operations
+PRO
+Pay
+People
+Provider
+Reference check
+Reports
+Request templates
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Suspension pay policy
+Talent extras
+The checks this client offers, how long a closed case is kept and the provider.
+The client's own checklist items. A case offers only the types that are on.
+The date is shown on the closed case. Nothing is deleted by this product.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Suggested next steps
+[aria-label] Undo history
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+[title] Shortcut: Alt+Shift+P
+العربية
+⌘K
 ## #/taxreturns/vat
 , General manager
 0.00
@@ -66447,6 +69636,7 @@ Ask, search or run a command
 Asset categories
 Asset register report
 Bank feeds
+Being prepared
 Being prepared Not complete yet
 Books integrity
 Box 1, standard-rated supplies, Abu Dhabi

@@ -17,7 +17,8 @@ const GROUPS: [string, string[], MessageKey][] = [
   ["People", ["People", "Time off"], "swReports.auGrpPeople"],
   ["Setup", ["Access", "Setup"], "swReports.auGrpSetup"]];
 
-function statusText(c: AuditCheck | null, tampered: boolean, t: T): string {
+export function statusText(c: AuditCheck | null, tampered: boolean,
+  t: T): string {
   if (c === null) {
     return tampered ? t("swReports.auEdited", { n: TAMPER_AT })
       : t("swReports.auNotChecked");

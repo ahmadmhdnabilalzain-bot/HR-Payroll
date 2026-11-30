@@ -242,7 +242,7 @@ export function ImportPage() {
             </div>
           </div>))}
       </section>
-      <section className={l["card"]} aria-label={say("i.logH")}>
+      <section className={l["card"]} aria-label={say("i.logH")} data-static="">
         <h2 className={l["h2"]}>{say("i.logH")}</h2>
         {api.log.length === 0 ? <p className={l["note"]}>
           {say("i.logNone")}</p> : (

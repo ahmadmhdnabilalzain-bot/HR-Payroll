@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { INITIAL, reduce, type Action, type DemoState } from
   "../../src/demo/state";
 import { booksPostings } from "../../src/ledger/books";
+import { PURCHASE_EMPTY } from "../../src/purchase/model";
 import { provideStock, stockPort } from "../../src/purchase/ports";
 import { postingsBalance, purchasePostings } from
   "../../src/purchase/postings";
@@ -19,7 +20,7 @@ const run = (s: DemoState, ...as: unknown[]): DemoState =>
   as.reduce<DemoState>((x, a) => reduce(x, a as Action), s);
 
 const base = (): DemoState => ({ ...INITIAL, role: "hr", seatGrants: [],
-  readOnly: false, purchase: { ...INITIAL.purchase, orders: [order({
+  readOnly: false, purchase: { ...PURCHASE_EMPTY, orders: [order({
     lines: [line("ol-1", { description: "A4 paper", qtyMilli: 10_000,
       unitFils: 9_000, itemId: "item-s1", account: "6110" }),
     line("ol-2", { description: "Chairs", qtyMilli: 2_000,

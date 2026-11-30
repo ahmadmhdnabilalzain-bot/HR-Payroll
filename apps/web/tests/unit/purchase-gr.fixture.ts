@@ -1,7 +1,9 @@
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import type { GrantId } from "../../src/nav/seats";
 import type { Bill } from "../../src/payables/model";
-import type { Order, OrderLine } from "../../src/purchase/model";
+import {
+  PURCHASE_EMPTY, type Order, type OrderLine,
+} from "../../src/purchase/model";
 import type { GrAction } from "../../src/purchase/reduce-gr";
 import { reducePurchase } from "../../src/purchase/state";
 
@@ -31,7 +33,7 @@ export const order = (over: Partial<Order> = {}): Order => ({
 export function start(orders: Order[] = [order()], role: Role = "hr",
   grants: GrantId[] = []): DemoState {
   return { ...INITIAL, role, seatGrants: grants, readOnly: false,
-    purchase: { ...INITIAL.purchase, orders } };
+    purchase: { ...PURCHASE_EMPTY, orders } };
 }
 
 export const as = (s: DemoState, role: Role, grants: GrantId[] = [])

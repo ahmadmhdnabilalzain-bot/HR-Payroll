@@ -75,7 +75,7 @@ export const SEED_BILLS: readonly Bill[] = [
     "Laptop docking stations", "6110", 320_000, 16_000, "booked"),
   bill(2, "sup-s2", "AN-77102", "2026-09-22", "2026-10-22",
     "Fuel card top-up", "6210", 180_000, 9_000, "booked"),
-  bill(3, "sup-s5", "TT-2026-221", "2026-10-05", "2026-11-05",
+  bill(3, "sup-s5", "TT-2026-221", "2026-10-05", "2026-10-15",
     "Staff safety training course", "5430", 450_000, 22_500, "booked"),
   bill(4, "sup-s4", "CL-88107", "2026-10-12", "2026-11-12",
     "Annual software licences", "6120", 1_200_000, 60_000, "booked"),

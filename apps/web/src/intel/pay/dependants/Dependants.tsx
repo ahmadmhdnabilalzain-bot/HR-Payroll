@@ -197,7 +197,8 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
       lede={t("swIntelPay.depAllowancesLede")}>
       <ul className={s.cards}>
         {b.school.map((x) => (
-          <li key={x.depId} className={s.card}>
+          // Information only: the balance left; claims are below.
+          <li key={x.depId} className={s.card} data-static="">
             <div className={s.cardHead}>
               <h3 className={s.cardTitle}>
                 {t("swIntelPay.depSchoolNamed", { name: x.name })}</h3>
@@ -207,7 +208,7 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
                 size="sm" /></Chip></span>
             </div>
           </li>))}
-        <li className={s.card}>
+        <li className={s.card} data-static="">
           <div className={s.cardHead}>
             <h3 className={s.cardTitle}>{t("swIntelPay.depAirTickets")}</h3>
             <span className={s.row}><Chip>{t("swIntelPay.depOfLeftTail", {
