@@ -13,12 +13,11 @@ export type FunnelKey = (typeof FUNNEL_KEYS)[number];
 const m = (n: number): ExplainValue => money(fils(BigInt(n)));
 
 /** Why cost per lead is not computed, in words; "" when it is. */
-export function cplReason(say: Mkt["say"], f: Funnel): WordKey | "" {
+export function cplReason(f: Funnel): WordKey | "" {
   if (f.cpl !== null) return "";
   const noLead = f.captured <= 0;
-  const noSpend = f.spend <= 0;
-  return noLead && noSpend ? "led.cpl.neither"
-    : noLead ? "led.cpl.nolead" : say === say ? "led.cpl.nospend" : "";
+  return noLead && f.spend <= 0 ? "led.cpl.neither"
+    : noLead ? "led.cpl.nolead" : "led.cpl.nospend";
 }
 
 /** The working for one funnel tile: the contributing campaigns, a sum
@@ -41,7 +40,7 @@ export function leadExplain(mkt: Mkt, key: FunnelKey): Explanation {
     citation: say("led.ex.cite") }],
   };
   if (key === "cpl") {
-    const why = cplReason(say, f);
+    const why = cplReason(f);
     return { ...base, rules: [{ text: say("led.ex.rule.cpl"),
       status: "convention", statusLabel: null,
       citation: say("led.ex.cite") }],
@@ -55,10 +54,10 @@ export function leadExplain(mkt: Mkt, key: FunnelKey): Explanation {
     steps: [{ text: say("led.ex.spendIn"), value: m(f.spend) },
       { text: say("led.ex.leadsIn"), value: count(f.captured,
         say("led.ex.n", { n: f.captured })) },
-      why === "" || f.cpl !== null
-        ? { text: say("led.ex.divide"), value: m(f.cpl ?? 0) }
-        : { text: say(why) }],
-    notComputed: [why === "" ? say("led.ex.left.spend") : say(why),
+      f.cpl !== null
+        ? { text: say("led.ex.divide"), value: m(f.cpl) }
+        : { text: why === "" ? "" : say(why) }],
+    notComputed: [...(why === "" ? [] : [say(why)]),
       say("led.ex.left.spend")] };
   }
   const left = key === "spend" ? "led.ex.left.spend"
@@ -75,7 +74,7 @@ export function leadExplain(mkt: Mkt, key: FunnelKey): Explanation {
       { text: say("led.ex.regs"), value: val(b), op: "add" },
       { text: say("led.ex.total"), value: val(f.inCrm), op: "total" }];
   } else {
-    steps = lines(mkt, key, stats.map((x) => ({ name: mkt.name(x.c),
+    steps = lines(mkt, stats.map((x) => ({ name: mkt.name(x.c),
       n: pick(mkt, key, x.s, x.c.id) })), pickTotal(f, key), val);
   }
   const value = pickTotal(f, key);
@@ -110,7 +109,7 @@ function pick(mkt: Mkt, key: FunnelKey, s: CampaignStats, id: string):
 
 /** Campaign lines, a remainder line when something is not tied to a
  * campaign, and a total that equals the figure on the tile. */
-function lines(mkt: Mkt, key: FunnelKey,
+function lines(mkt: Mkt,
   rows: { name: string; n: number }[], total: number,
   val: (n: number) => ExplainValue): ExplainStep[] {
   const { say } = mkt;
@@ -124,7 +123,6 @@ function lines(mkt: Mkt, key: FunnelKey,
     out.push({ text: say("led.ex.other"), value: val(total - sum),
       op: "add" });
   }
-  void key;
   out.push({ text: say("led.ex.total"), value: val(total), op: "total" });
   return out;
 }

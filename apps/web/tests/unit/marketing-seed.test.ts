@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { INITIAL } from "../../src/demo/state";
+import { INITIAL, reduce } from "../../src/demo/state";
+import { buildRegistry, registry } from "../../src/kernel/registry";
 import { isDay, isTime } from "../../src/marketing/util";
 import * as seed from "../../src/marketing/seed";
 
@@ -53,7 +54,7 @@ describe("marketing seed", () => {
     expect(emails.length).toBeGreaterThan(10);
     for (const e of emails) expect(e, e).toMatch(/\.example$/);
     for (const u of text.match(/https?:\/\/[^"\s]+/g) ?? []) {
-      expect(u.replace(/[/?].*$/, "").replace(/^https?:\/\//, ""), u)
+      expect(u.replace(/^https?:\/\//, "").replace(/[/?].*$/, ""), u)
         .toMatch(/\.example$/);
     }
   });
@@ -87,20 +88,34 @@ describe("marketing seed", () => {
     const text = JSON.stringify(lists).toLowerCase();
     for (const w of ["approved", "approve", "compliance", "compliant",
       "certified", "guarantee"]) expect(text, w).not.toContain(w);
-    expect(text).not.toMatch(/\baed\s?\d|\d\s?aed\b|\bfrom \d+ ?(dirham|\$)|[$€£]\s?\d/);
+    expect(text).not.toMatch(
+      /\baed\s?\d|\d\s?aed\b|\bfrom \d+ ?(dirham|\$)|[$€£]\s?\d/);
   });
 });
 
 describe("the seed moves no headline figure", () => {
-  it("every other slice of the demo state is unchanged by marketing", () => {
-    const withIt = { ...INITIAL };
-    const { marketing: _m, ...rest } = withIt as unknown as
-      Record<string, unknown>;
-    const again = { ...INITIAL } as unknown as Record<string, unknown>;
-    delete again.marketing;
-    for (const k of Object.keys(rest)) expect(again[k], k).toBe(rest[k]);
-    expect(Object.keys(rest)).not.toContain("marketing");
-    expect((withIt as unknown as { marketing: { campaigns: unknown[] } })
-      .marketing.campaigns).toEqual([]);
+  it("every non-marketing slice equals the build without marketing", () => {
+    const all = registry().modules;
+    const full = registry().slices().initial as Record<string, unknown>;
+    const lean = buildRegistry(all.filter((m) => m.id !== "marketing"))
+      .slices().initial as Record<string, unknown>;
+    expect(Object.keys(full)).toContain("marketing");
+    expect(Object.keys(lean)).not.toContain("marketing");
+    expect(Object.keys(full).filter((k) => k !== "marketing").sort())
+      .toEqual(Object.keys(lean).sort());
+    for (const k of Object.keys(lean)) expect(full[k], k).toEqual(lean[k]);
+  });
+
+  it("a marketing action leaves every other slice the same object", () => {
+    const s = { ...INITIAL, role: "hr" as const };
+    const r = reduce(s, { type: "mkt-spend-add", campaignId: "camp-s1",
+      amount: 5000, spentOn: "2026-10-27", note: "", by: "emp-011",
+      on: "2026-10-27" });
+    expect(r).not.toBe(s);
+    for (const k of Object.keys(s)) {
+      if (k !== "marketing") {
+        expect((r as never)[k], k).toBe((s as never)[k]);
+      }
+    }
   });
 });

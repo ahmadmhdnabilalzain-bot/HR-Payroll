@@ -126,7 +126,7 @@ describe("events", () => {
 });
 
 describe("content and connections", () => {
-  it("content lines are written, and changed by their owner or a manager", () => {
+  it("content is written, then changed by its owner", () => {
     let s = go(host(EXEC), { type: "mkt-content-save", ...base,
       content: { id: "", title: "Post", titleAr: "", channel: "social",
         platform: "x", date: "2026-11-01", campaignId: "", note: "" } });

@@ -133,6 +133,7 @@ export const EN_FORM = {
   "frm.cex.total": "Captures",
   "frm.cex.from": "The form's capture list",
   "frm.cex.left": "Sends and opens are not part of this count.",
+  "frm.cex.rule": "Each submission is counted once.",
 } as const;
 
 export const AR_FORM: Record<keyof typeof EN_FORM, string> = {
@@ -266,4 +267,5 @@ export const AR_FORM: Record<keyof typeof EN_FORM, string> = {
   "frm.cex.total": "العمليات",
   "frm.cex.from": "قائمة عمليات النموذج",
   "frm.cex.left": "الإرسال والفتح ليسا جزءاً من هذا العدد.",
+  "frm.cex.rule": "تُحتسب كل عملية مرة واحدة.",
 };

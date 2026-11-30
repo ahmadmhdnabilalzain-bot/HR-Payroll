@@ -8,6 +8,7 @@ import type { MktRegistration, MktSubmission } from "../marketing/model";
 import { setCrmPort, type AudiencePerson, type CrmPort, type LeadSnap }
   from "../marketing/ports";
 import { emailKey } from "../marketing/util";
+import { world as mktWorld } from "../marketing/world";
 import type { Adapter } from "./adapter";
 
 /**
@@ -77,6 +78,8 @@ export const marketingCrmEffect: EffectDef = {
   types: ["mkt-form-submit", "mkt-register"],
   run(_prev, next) {
     const m = next.marketing;
+    // Seeded forms and events are not in the state's own rows.
+    const mw = mktWorld(m);
     const subs = m.submissions.filter((x) => x.crm === "pending");
     const regs = m.registrations.filter((x) => x.crm === "pending");
     if (subs.length === 0 && regs.length === 0) return next;
@@ -87,7 +90,7 @@ export const marketingCrmEffect: EffectDef = {
       `Captured by Marketing: ${what}${camp === "" ? "" :
         `, campaign ${camp}`}.`;
     for (const x of subs) {
-      const form = m.forms.find((f) => f.id === x.formId);
+      const form = mw.forms.find((f) => f.id === x.formId);
       const made = makeLead(s, { name: x.name, email: x.email,
         phone: x.phone, company: x.company,
         note: note(form?.name ?? "a form", x.campaignId) }, x.by, x.on,
@@ -96,7 +99,7 @@ export const marketingCrmEffect: EffectDef = {
       sub = link(sub, x.id, made?.id ?? "") as MktSubmission[];
     }
     for (const x of regs) {
-      const ev = m.events.find((e) => e.id === x.eventId);
+      const ev = mw.events.find((e) => e.id === x.eventId);
       const made = makeLead(s, { name: x.name, email: x.email,
         phone: x.phone, company: x.company,
         note: note(ev?.title ?? "an event", ev?.campaignId ?? "") },

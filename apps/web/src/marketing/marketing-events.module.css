@@ -1,0 +1,215 @@
+/* Marketing: leads, events and the content calendar. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+}
+.filters label {
+  min-inline-size: 200px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.sub {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.btnRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.cellNum {
+  text-align: end;
+  white-space: nowrap;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+}
+.check input {
+  inline-size: 24px;
+  block-size: 24px;
+  min-block-size: 24px;
+  flex: none;
+}
+.status {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.facts dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.facts dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+.timeline li {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: var(--space-3);
+  border-inline-start: 2px solid var(--color-divider-strong);
+}
+
+/* ---- calendar ---- */
+.calBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+.calTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  flex: 1 1 auto;
+  text-align: center;
+}
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--text-sm);
+}
+.navLink[aria-current="page"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.gridWrap {
+  display: block;
+}
+.grid {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.grid th {
+  padding: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: start;
+  color: var(--color-text-muted);
+}
+.cell {
+  vertical-align: top;
+  min-inline-size: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-divider);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.cell:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: -2px;
+}
+.cell[data-today="true"] {
+  background: var(--color-surface-secondary);
+  border-color: var(--color-text);
+}
+.pad {
+  background: transparent;
+  border-color: transparent;
+}
+.day {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block-start: var(--space-1);
+}
+.entry {
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.entry[data-kind="event"] {
+  border-style: dashed;
+}
+.entry[data-kind="content"] {
+  border-inline-start-width: 4px;
+}
+.kind {
+  font-weight: 600;
+}
+.monthList {
+  display: none;
+}
+@media (max-width: 700px) {
+  .gridWrap {
+    display: none;
+  }
+  .monthList {
+    display: grid;
+  }
+}
+.entryRow {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-block-end: 1px solid var(--color-divider);
+  font-size: var(--text-sm);
+}
+.monthHead {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.stateBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.stateBtns button[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.plain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

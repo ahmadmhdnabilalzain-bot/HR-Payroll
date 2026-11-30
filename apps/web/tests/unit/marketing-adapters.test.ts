@@ -87,7 +87,8 @@ describe("no credential is ever asked for", () => {
   it("no input is named or typed as a credential", () => {
     for (const f of files) {
       const src = readFileSync(join(DIR, f), "utf8");
-      const named = /\b(name|id|autoComplete|type|htmlFor)=["'{`]+\s*([^"'`}]*)/g;
+      const named = new RegExp("\\b(name|id|autoComplete|type|htmlFor)=" +
+        "[\"'{`]+\\s*([^\"'`}]*)", "g");
       for (const m of src.matchAll(named)) {
         expect(WORDS.test(m[2]!), `${f}: ${m[0]}`).toBe(false);
       }
