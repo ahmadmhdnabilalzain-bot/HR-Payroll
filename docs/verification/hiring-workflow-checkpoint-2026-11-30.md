@@ -27,7 +27,7 @@ Branch: claude/build-hiring-workflow (six agent branches merged).
    section, advisor critique, final report.
 7. Arabic native review for all new strings.
 
-## Next step
+
 Run the full unit suite, then the new e2e specs one at a time.
 
 ## Commands
@@ -36,3 +36,9 @@ Run the full unit suite, then the new e2e specs one at a time.
 - `pnpm e2e:shard people` (and requests, intel)
 
 Per-task notes: docs/verification/*-checkpoint-2026-11-30.md.
+
+## UPDATE 30 Nov (resume): DONE
+Unit suite 3113 pass; new e2e specs pass alone (desktop and phone);
+golden regenerated (headline figures unchanged); leak shards pass;
+verify shows only the two known pre-existing misses. Remaining: native
+Arabic review; advisor critique not available in this session.
