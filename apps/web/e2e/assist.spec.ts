@@ -123,8 +123,9 @@ test("the Assistant answers in Arabic, with Arabic words",
 test("the scanner reads a sample, marks each field and saves a draft",
   async ({ page }) => {
     await openAs(page, "employee", "#/assist/scan");
-    await expect(page.getByText(/Reads text only; a photo is not read in " +
-      "this demo/).first()).toBeVisible();
+    await expect(page.getByText(
+      /Reads text only; a photo is not read in this demo/).first())
+      .toBeVisible();
     await page.getByRole("button", { name: "Restaurant bill with VAT" })
       .click();
     await expect(page.getByTestId("mark-merchant")).toHaveText("Found");

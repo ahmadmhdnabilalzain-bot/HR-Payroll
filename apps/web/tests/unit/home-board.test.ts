@@ -29,7 +29,7 @@ describe("home priority board", () => {
   it("covers-every-daily-job-of-hr", () => {
     expect(hr.map((t) => t.id).sort()).toEqual(["compliance", "documents",
       "government", "hiring", "insurance", "kpis", "leave", "letters",
-      "moments", "requests", "reviews", "today"]);
+      "moments", "recognition", "requests", "reviews", "today"]);
     expect(hr.every((t) => t.href !== null)).toBe(true);
   });
 
@@ -102,7 +102,7 @@ describe("home priority board", () => {
   it("manager-sees-their-team-their-requests-and-reviews", () => {
     const m = managerBoard(d, as("manager"));
     expect(m.map((t) => t.id).sort()).toEqual(["my-requests", "my-reviews",
-      "my-team"]);
+      "my-team", "recognition"]);
   });
 
   it("chips-are-the-needs-action-tiles", () => {

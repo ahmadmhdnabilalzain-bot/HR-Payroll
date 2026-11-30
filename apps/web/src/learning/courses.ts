@@ -1,7 +1,7 @@
 // NEEDS NATIVE REVIEW: the Arabic course words are authored by Claude.
 import type { Course, Path } from "./types";
 
-const ACADEMY = "Zarqan Demo Academy";
+const ACADEMY = "Demo Academy";
 
 const c = (id: string, en: string, ar: string, cat: [string, string],
   minutes: number, mandatory: boolean, validityMonths: number | null,

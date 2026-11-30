@@ -206,7 +206,7 @@ describe("the nine-box grid", () => {
 
 describe("audit: every action leaves a line without any content", () => {
   const lines = (s: DemoState, e: R360Draft) => auditFor(
-    { type: "r360-log", event: e }, s, d, "emp-016");
+    { type: "r360-log", event: e }, { ...s, meId: "emp-016" }, d);
   it("names the step, never a score, comment or reason", () => {
     const a = lines(start(), { kind: "answer", cycleId: C,
       subjectId: "emp-017", raterId: "emp-016", by: "emp-016", on,
@@ -240,7 +240,8 @@ describe("audit: every action leaves a line without any content", () => {
       expect(lines(start(), e)?.action).toMatch(/^people\./);
     }
     const s = log(start(), kinds[5]!);
-    const u = auditFor({ type: "r360-unlog", seq: 1 }, s, d, "emp-028");
+    const u = auditFor({ type: "r360-unlog", seq: 1 },
+      { ...s, meId: "emp-028" }, d);
     expect(u?.action).toBe("people.360-closed-undone");
   });
 });

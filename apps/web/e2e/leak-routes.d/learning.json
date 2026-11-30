@@ -1,0 +1,61 @@
+{
+ "hr": [
+  "#/learning",
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/expiring",
+  "#/learning/mine",
+  "#/learning/reports"
+ ],
+ "gm": [
+  "#/learning",
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/expiring",
+  "#/learning/mine",
+  "#/learning/reports"
+ ],
+ "manager": [
+  "#/learning",
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/expiring",
+  "#/learning/mine",
+  "#/learning/reports"
+ ],
+ "employee": [
+  "#/learning/mine"
+ ],
+ "finance_officer": [
+  "#/learning/mine"
+ ],
+ "accountant": [
+  "#/learning/mine"
+ ],
+ "pro_coordinator": [
+  "#/learning/mine"
+ ],
+ "office_admin": [
+  "#/learning/mine"
+ ],
+ "compliance_officer": [
+  "#/learning/mine"
+ ],
+ "fleet_manager": [
+  "#/learning/mine"
+ ],
+ "recruiter": [
+  "#/learning/mine"
+ ],
+ "branch_manager": [
+  "#/learning",
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/expiring",
+  "#/learning/mine",
+  "#/learning/reports"
+ ],
+ "auditor_readonly": [
+  "#/learning/mine"
+ ]
+}
