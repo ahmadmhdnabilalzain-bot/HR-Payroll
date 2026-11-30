@@ -44,12 +44,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/hirepol/check": {
-   "checks": [
-    "empty"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
   "#/intel-pay/recurring": {
    "checks": [
     "empty"
@@ -128,12 +122,6 @@
    "why": "not yet migrated (audit before the area batch)"
   },
   "#/intel/routing": {
-   "checks": [
-    "empty"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/leaveadv": {
    "checks": [
     "empty"
    ],
@@ -390,12 +378,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/resume": {
-   "checks": [
-    "empty"
-   ],
-   "why": "A data line that starts No/None, not an empty state."
-  },
   "#/setup/access/rules": {
    "checks": [
     "numerals"
@@ -508,12 +490,6 @@
    "why": "not yet migrated (audit before the area batch)"
   },
   "#/time-off/today": {
-   "checks": [
-    "empty"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/warnings": {
    "checks": [
     "empty"
    ],

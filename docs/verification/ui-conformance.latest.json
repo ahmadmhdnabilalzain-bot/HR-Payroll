@@ -120,7 +120,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -212,7 +212,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -235,12 +235,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"Nothing has gone out or come in yet, so \""
+   ]
+  },
   "threw": null
  },
  {
@@ -879,7 +883,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -931,6 +935,87 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk/articles",
+  "hash": "#/helpdesk/articles",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk/my",
+  "hash": "#/helpdesk/my",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"You have not asked for anything yet.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -1275,7 +1360,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1321,7 +1406,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1413,16 +1498,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No leave salary advance has been asked f\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2078,7 +2159,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -2239,7 +2320,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -2512,12 +2593,51 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/pro/:id",
+  "hash": "#/pro/c1-92d3ku",
+  "seat": "sales_manager",
+  "rank": -1,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
   "threw": null
  },
  {
@@ -2585,7 +2705,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -2664,7 +2784,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -2740,8 +2860,7 @@
   },
   "detail": {
    "empty": [
-    "\"Nobody is unexplained today. The check r\"",
-    "\"No proof is awaited.\""
+    "\"Nobody is unexplained today. The check r\""
    ]
   },
   "threw": null
@@ -2811,7 +2930,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -2834,7 +2953,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -3092,7 +3211,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4073,7 +4192,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4418,7 +4537,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4588,6 +4707,45 @@
   "threw": null
  },
  {
+  "key": "#/helpdesk/setup",
+  "hash": "#/helpdesk/setup",
+  "seat": "hr",
+  "rank": 0,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/hirecost",
   "hash": "#/hirecost",
   "seat": "hr",
@@ -4717,16 +4875,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No hiring request waits for a check.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4790,7 +4944,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4813,7 +4967,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4836,7 +4990,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4859,7 +5013,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4882,7 +5036,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4905,7 +5059,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4928,7 +5082,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4951,7 +5105,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -4974,7 +5128,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -5439,7 +5593,7 @@
   },
   "detail": {
    "empty": [
-    "\"No approved leave covers the gap.\"",
+    "\"No booked leave covers the gap.\"",
     "\"No residence, labour card or ID papers a\""
    ]
   },
@@ -5467,7 +5621,7 @@
   },
   "detail": {
    "empty": [
-    "\"No attendance, sign-in or approved leave\""
+    "\"No attendance, sign-in or booked leave f\""
    ]
   },
   "threw": null
@@ -5589,6 +5743,33 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/intel/pension",
+  "hash": "#/intel/pension",
+  "seat": "hr",
+  "rank": 0,
+  "module": "core",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No GCC national on the payroll.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -5824,7 +6005,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -6261,7 +6442,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -6307,7 +6488,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -6543,7 +6724,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -6589,7 +6770,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -7011,7 +7192,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -8414,7 +8595,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -9524,7 +9705,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -10550,17 +10731,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No version saved yet.\"",
-    "\"No one is on long leave or back from it.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12090,7 +12266,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -12205,12 +12381,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No open purchase order lines.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -12228,7 +12408,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -12251,7 +12431,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -12320,7 +12500,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -13361,16 +13541,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No case yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -13388,7 +13564,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -13511,7 +13687,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -13534,12 +13710,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": true,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No one holds this badge.\""
+   ]
+  },
   "threw": null
  },
  {
@@ -13609,6 +13789,204 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk",
+  "hash": "#/helpdesk",
+  "seat": "service_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk/intake",
+  "hash": "#/helpdesk/intake",
+  "seat": "service_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk/reports",
+  "hash": "#/helpdesk/reports",
+  "seat": "service_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk/tickets",
+  "hash": "#/helpdesk/tickets",
+  "seat": "service_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/helpdesk/visits",
+  "hash": "#/helpdesk/visits",
+  "seat": "service_manager",
+  "rank": -1,
+  "module": "helpdesk",
+  "area": "Other",
+  "checks": {
+   "head": false,
+   "crumbs": false,
+   "state": false,
+   "primary": false,
+   "title": false,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "head": [
+    "no shared head"
+   ],
+   "crumbs": [
+    "no shared head"
+   ],
+   "state": [
+    "no shared head"
+   ],
+   "primary": [
+    "no shared head"
+   ],
+   "title": [
+    "no shared head"
+   ],
+   "empty": [
+    "\"Nobody booked yet\""
+   ]
+  },
   "threw": null
  },
  {
