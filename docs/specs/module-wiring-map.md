@@ -7,6 +7,15 @@ page says what is actually wired today. `apps/web/tests/unit/module-wiring-
 doc.test.ts` fails when a registered module id, or a commercial id, is
 missing from it, so add a row when you add a module.
 
+Ruling (owner, 30 Nov 2026): the repository is the MASTER, with every
+module built and ON. There are no module switches and no per-company
+module setting. A client copy is a duplicate of the master from which
+whole groups are deleted with `scripts/remove-module.mjs`; the groups
+are data in `scripts/removal/<group>.json` (finance, payroll, sales,
+inventory, procurement) and the steps are in
+`docs/ops/new-client-fork.md`. Where this page says "off" it means
+"deleted from that copy".
+
 How to read it: a "module" is a folder with a `module.ts` under
 `apps/web/src` (found by one glob in `kernel/registry.ts`). The grouping
 below is editorial; only the ids are checked. Columns: Requires is the
@@ -160,7 +169,7 @@ owns a state slice.
 | `meetings` | meetings | - | all | same | - | yes |
 | `postings` | postings | - | all | careers | - | yes |
 
-### Optional ideas (sector gated, or switched in Setup)
+### Optional ideas (some name a sector; none has a switch)
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
 |---|---|---|---|---|---|---|
 | `commissions` | commissions | - | insurer | commissions | 1 | yes |
@@ -259,8 +268,13 @@ only in a `ports.ts`. What the code really does, in prose:
   read `okr`; `item/resolve-work.ts` and `nav/areas/okr.ts` hold okr
   code; `nav/areas/fleet.ts` holds fleet code; `shell/CompanyStatus.tsx`
   reads `okr`. The list can only shrink.
-- Commercial ids. No file imports `crm`, `sales`, `purchase` or `stock`
-  because those folders do not exist yet.
+- Commercial ids. Core imports a commercial folder in two places only:
+  `ledger/books.ts` imports `sales/postings`, `stock/postings` and
+  `assets/postings` (the posting hook, allowed by the boundary test),
+  and `shell/records.ts` imports `sales/records` for the palette. Of the
+  six, `purchase` reads `payables` (its hard need) and every one reads
+  the ledger or `payrun` for shared helpers. `crm`, `purchase` and
+  `stock` meet other modules only through their `ports.ts`.
 
 ### 2.2 Item resolvers
 A module that adds item kinds also adds a resolver for each (the registry
@@ -283,17 +297,21 @@ but no audit handler writes no audit line for its actions.
 
 ### 2.4 Shared masters
 - Supplier master: `payables` (`payables/model.ts`, `Supplier`, with its
-  seed). Purchase will read it; it never copies it.
-- Customer master: belongs to `sales` per contract rule 2. It is not built
-  yet, so there is no customer master in the code today.
+  seed). `purchase` reads it through `payables/*` imports and the
+  Payables port in `purchase/ports.ts`; it never copies it.
+- Customer master: `sales` (`sales/model.ts`, customers, with
+  `sales/seed.ts`). `crm` creates a customer only through its sales
+  port; when sales is deleted it keeps a small fallback record in its
+  own state.
+- Item master: `stock` (items and places). `purchase` knows an item only
+  through the stock port.
 - Employee master: `people`, through the demo data (`DemoData.employees()`
   and the people folder). Pay, time, leave and the rest read it.
 
 ### 2.5 Posting sources: what the ledger derives journals from
-There is no `ledger/books.ts` in this tree. Journals come from
-`ledger/derive.ts` (`buildLedger(Sources)`), fed by `ledger/sources.ts`
-(`sourcesOf`). The sources, all derived from the owner module's own
-state, so taking a step back removes its journal:
+Journals come from `ledger/derive.ts` (`buildLedger(Sources)`), fed by
+`ledger/sources.ts` (`sourcesOf`). The sources are all derived from the
+owner module's own state, so taking a step back removes its journal:
 
 | Source key | What it posts | Read from |
 |---|---|---|
@@ -304,28 +322,41 @@ state, so taking a step back removes its journal:
 | `expense-claim` | claims signed off | `ledger/claims.ts` |
 | `expense-paid` | claims repaid with the file | claims, file paid |
 | `other-payment` | Other payments, series OP | `otherpay/events.ts` |
+| `other-payment` | bulk exit settlements | `bulkexit/events.ts` |
 | `supplier` | bills booked, batches paid, matched | `payables` events |
+| `supplier` | the module hooks (below) | `addPostingHook` |
+| `books` | sales, stock and asset journals | `ledger/books.ts` |
+| gratuity | gratuity accrual | `gratacc/ledger.ts` |
 | `manual`, `reversal` | people's own journals and reversals | ledger log |
 
-### 2.6 The posting hook and where a future `postings.ts` plugs in
-The hook shape is `OtherPosting` in `ledger/derive.ts`: `id`, `date`,
-`by`, `detail` and `lines` (account, debit, credit, in bigint fils), with
-`SupplierPosting` as an alias. It has NO `ruleId` today: the contract asks
-for one, but the type does not carry it, and `derive.ts` stamps the rule
-itself (`other-payment`, `supplier-payables`). `Sources` has two arrays
-for it, `others` and `supplier`; each is one `for` loop in `buildLedger`
-that places the journal in an open month, checks it balances and gives it
-a series and number.
+### 2.6 The posting hooks
+Two routes exist, both plain data and both stable by id.
 
-A future `<module>/postings.ts` exports `<module>Postings(state, mode)`
-returning `OtherPosting[]`. Today it would be added in `sourcesOf`
-(`ledger/sources.ts`), as `otherPostings` and `supplierPostings` are, plus
-a new `Sources` array and loop (or a shared one) in `derive.ts`. Contract
-rule 4 says the controller wires this at merge; no commercial module has
-a `postings.ts` yet. The ports are in the table below.
+1. `ledger/books.ts` (`booksPostings(state, mode)`) is the one place the
+   ledger reads the commercial modules. It imports only
+   `sales/postings` (invoice `sales-invoice`, credit note
+   `sales-credit-note`, receipt `sales-receipt`), `stock/postings`
+   (one journal per movement) and `assets/postings` (acquisition, runs,
+   disposal). Each returns `BooksPosting[]`: an `OtherPosting` (`id`,
+   `date`, `by`, `detail`, `lines` in bigint fils) plus `source`
+   (`sales`, `stock` or `assets`) and its own `ruleId`, which
+   `derive.ts` copies onto the journal. They land in `Sources.books`.
+   The boundary test allows only `<module>/postings` imports there.
+2. `addPostingHook(fn)` in `ledger/sources.ts`: a module calls it at
+   load with a function that reads its own state; results join
+   `Sources.supplier`. `books` uses it for `books/payx/postings`.
+   Nothing registers `purchasePostings` yet: `purchase/postings.ts`
+   (goods received not billed, Dr the line account, Cr 2020) is used by
+   the purchase pages for display, and its journals do not reach the
+   ledger until a hook line is added. The procurement removal group
+   already strips that line if it is added.
+
+`crm` and `budgets` post nothing. `budgets` only reads the ledger
+(`budgets/actuals.ts`, `useReport.ts`) for actual against plan.
 
 ### 2.7 Ports
-Declared by the contract (section 1.3):
+Declared by the contract (section 1.3); the `sales` pairs are not
+built, as sales has no `ports.ts`:
 
 | Module | Other | When the other is off |
 |---|---|---|
@@ -335,17 +366,34 @@ Declared by the contract (section 1.3):
 | `purchase` | `stock` | a goods receipt makes no stock movement |
 | `stock` | `purchase` | stock comes in by manual movement |
 
-Existing `ports.ts` files: `clock/ports.ts` only (camera, place and file
-service for a clock event, so tests pass fakes). There is no commercial
-`ports.ts` yet.
+Built from the code (each file is the only place its module meets the
+others, with a fallback when the other side is absent):
+
+| Module | Port | Fallback when the other side is deleted |
+|---|---|---|
+| `crm` | `SalesPort` (`setSalesPort`) | keeps its own customer and draft |
+| `crm` | `StockPort` (`setStockPort`) | quote lines are not checked |
+| `purchase` | `payablesPort()` | order closes at receipt, no bill |
+| `purchase` | `stockPort()` (`provideStock`) | no movement, expense account |
+| `stock` | `PurchasePort` (`setPurchasePort`) | `NO_PURCHASE`: no incoming |
+
+Existing `ports.ts` files: `clock/ports.ts` (camera, place and file
+service for a clock event, so tests pass fakes), `crm/ports.ts`,
+`purchase/ports.ts` and `stock/ports.ts`. `sales`, `assets` and
+`budgets` have none. No `set...Port` or `provideStock` call exists
+outside the ports files yet, so today every port runs on its fallback
+except the purchase to payables one, which follows `enabled()`.
 
 ### 2.8 Notes, tasks and tiles on Home
-Providers take the "module is on" test, so an off module adds nothing.
-Notes (inbox rows): `absence`, `asks`, `fleet`, `gexport`, `hrflags`,
+Providers take the "module is on" test.
+Notes (inbox rows): `absence`, `assets`, `budgets`, `crm`, `purchase`,
+`sales`, `stock`, `asks`, `fleet`, `gexport`, `hrflags`,
 `it`, `leaveadv`, `ledger`, `messages`, `okr`, `otherpay`, `payables`,
 `payrun`, `people-appraisal`, `people-expiry`, `people-hiring`,
 `people-more`, `people-requests`, `recruiting`, `resign`, `shifts`,
-`tasks`, `timeoff`, `warnings`. Tasks: `absence`, `asks`, `emirati`,
+`tasks`, `timeoff`, `warnings`. Tasks: `absence`, `assets`, `budgets`,
+`crm`, `purchase`, `sales`,
+`stock`, `asks`, `emirati`,
 `exitdocs`, `gexport`, `hirepol`, `hrflags`, `leaveadv`, `ledger`,
 `otherpay`, `pay`, `payables`, `payrun`, `people-expiry`, `people-hiring`,
 `people-more`, `recruiting`, `resign`, `warnings`. Tiles (board cards):
@@ -359,33 +407,36 @@ by owner: `ledger` (ledger), `payables` (payables), `recon` (recon),
 audit-room, planning), `intel*` (intel, intel-ops, intel-pay,
 intel-workforce, intel-people), `people*` (people-team, people-moves,
 people-talent and the rest), `pay` (pay, payroll-extras), `pay-variable`,
-`sales-commission` (pay-commission), `setup*`, `desk-*` (one group each),
+`crm`, `sales`, `purchase`, `stock`, `assets`, `budgets` (one group
+each, named for the module), `sales-commission` (pay-commission),
+`setup*`, `desk-*` (one group each),
 `nav` (core, sweep-pay, sweep-people), `ops` (operations), `me` (home-me).
 `home`, `item`, `session`, `shell`, `intel` (parent), `people` (parent),
 `setup` (parent), `desk` (parent) own routes but no area group.
 
-## 3. What happens when module X is off (the six commercial ids)
-Rule: a module that is off adds no nav entry, command, Home row or tile,
-and its routes show the standard wall. Everything else keeps working.
-What this means today: none of the six has code yet, so "off" is the
-only state; the right-hand column is the designed behaviour.
+## 3. What happens when a commercial module is deleted
+Rule: a deleted module adds no nav entry, command, Home row or tile, and
+nothing else imports it. The ports in 2.7 are the designed fallbacks.
 
-- `crm` off: sales loses only "customer from a won deal"; customers are
-  made by hand. Quotes, invoices and receipts are untouched.
-- `sales` off: no customer master, invoices or receipts. CRM cannot turn
-  a won deal into a customer; the quote stays in the pipeline. Ledger,
-  payables and reports are unaffected.
-- `purchase` off: no purchase orders or receipts. The supplier master and
-  bills stay in `payables`; bills are entered there directly.
-- `stock` off: no stock movements or checks. Sales lines go unchecked and
-  purchase receipts post no movement. The ledger is unaffected.
-- `assets` off: no fixed-asset register or depreciation journals. The
-  ledger is unaffected.
-- `budgets` off: no budget lines or actual-versus-budget views. Reports
-  are unaffected.
+- `crm` deleted: sales loses only "customer from a won deal"; customers
+  are made by hand. Quotes, invoices and receipts are untouched.
+- `sales` deleted: no customer master, invoices or receipts, and
+  `ledger/books.ts` loses its sales line (one line, stripped by the
+  kit). CRM keeps its own customer record; a won deal makes no draft.
+- `purchase` deleted: no purchase orders or receipts. The supplier master
+  and bills stay in `payables`. Stock sees `NO_PURCHASE`.
+- `stock` deleted: no movements or checks; `ledger/books.ts` loses its
+  stock line. Sales lines and purchase receipts go unchecked.
+- `assets` deleted: no register or depreciation journals; its books
+  line goes. The ledger is unaffected otherwise.
+- `budgets` deleted: no budget lines or actual-versus-budget views.
+  Reports are unaffected.
 
-Turning on a module whose `requires` is off is refused by the manifest
-check (`validateManifests`, `dependencyProblems`).
+Removal is run on the client copy with `scripts/remove-module.mjs`; the
+dependency check is `needs` in each group file (a group that another
+needs takes its dependents with it). Inside one copy the manifest check
+(`validateManifests`, `dependencyProblems`) still refuses a module whose
+`requires` is missing.
 
 ## 4. How to add a module
 A module is one folder under `apps/web/src/<name>/` with a `module.ts`
@@ -394,8 +445,8 @@ item kinds, slices, areas, resolvers, audit, notes, tasks, tiles), a
 `module.ui.tsx` and its own screens. It reaches another optional module
 only through a typed port in its own `ports.ts` with a working fallback,
 and it states what happened in money as plain `OtherPosting` data from a
-`postings.ts`. It ships switched off, and a commercial one is listed in
-`COMMERCIAL_IDS`.
+`postings.ts`. It ships ON in the master, and a commercial one is listed in
+`COMMERCIAL_IDS` and given a removal group.
 
 Checklist:
 1. `module.ts` with the id, `requires` (hard needs only) and a `title`.
@@ -407,25 +458,26 @@ Checklist:
 5. Ports with a fallback in `ports.ts`, each tested with the other module
    on and off; add the pair to `COMMERCIAL_PORTS` if commercial.
 6. `postings.ts` exporting `<module>Postings(state, mode)` if it moves
-   money; do not edit `ledger/derive.ts` yourself (section 2.6).
-7. Default off: `sectors: []` unless a sector switches it on.
+   money; the ledger reads it from `ledger/books.ts` or `addPostingHook`
+   (section 2.6).
+7. No switch: leave `sectors` out; add the folder to a group in
+   `scripts/removal/` so a client copy can delete it.
 8. Add its id to `COMMERCIAL_IDS` only if it is commercial.
 9. Add a row to section 1 of this page.
 
 ## 5. Honest gaps
-- No commercial module exists as code: `crm`, `sales`, `purchase`,
-  `stock`, `assets` and `budgets` are manifest stubs only. Section 3 is
-  the design, not tested behaviour.
-- No customer master, and no commercial `ports.ts` or `postings.ts`.
-- `OtherPosting` has no `ruleId`, and `ledger/books.ts` does not exist;
-  the contract's wording is ahead of the code.
-- Adding a posting source still means a small edit in `ledger/sources.ts`
-  and `ledger/derive.ts`: there is no registry of posting sources yet.
+- `assets` and `budgets` are in no `scripts/removal/` group yet, so a
+  client copy cannot delete them with the kit until one is added.
+- `purchase` journals are not hooked into the ledger (2.6); the ports
+  `set...Port` and `provideStock` are not called anywhere, so crm and
+  stock run on their fallbacks until the controller wires them.
+- `sales` has no `ports.ts`: crm reaches it through its own port, and
+  `shell/records.ts` imports `sales/records` directly.
+- Adding a posting source still means a line in `ledger/books.ts` or a
+  hook call; there is no registry of posting sources.
 - Core to optional imports remain for `okr` and `fleet` (the exceptions
   in 2.1); each needs a port or a move into the module's own folder.
 - The shell reads many areas directly (2.1), so removing a core-adjacent
   folder such as `okr` or `payables` still needs shell edits.
-- There are no module switches: a client copy removes modules with
-  `scripts/remove-module.mjs` (owner ruling, 30 Nov 2026).
 - Audit and Home provider lists in 2.3 and 2.8 were read from the code on
   the date above and can drift; the module table is the checked part.
