@@ -29,6 +29,7 @@ function supplierName(s: DemoState, id: string): string {
 
 function incoming(host: unknown): readonly IncomingLine[] {
   const s = host as DemoState;
+  if (s.purchase === undefined) return [];
   const w = world(s.stock);
   const out: IncomingLine[] = [];
   for (const o of s.purchase.orders) {
@@ -51,6 +52,7 @@ function incoming(host: unknown): readonly IncomingLine[] {
 function requisition(host: unknown, lines: readonly ReqLine[], by: string,
   on: string): unknown {
   const s = host as DemoState;
+  if (s.purchase === undefined) return null;
   const fresh = lines.filter((l) => !openFor(s, l.code));
   const first = fresh[0];
   if (first === undefined) return null;

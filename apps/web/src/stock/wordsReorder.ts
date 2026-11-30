@@ -17,6 +17,8 @@ export const EN_REO = {
   "reo.raised": "Requested",
   "reo.raisedNote": "{n} {unit} are already in an open request.",
   "reo.toast.purchase": "Purchase requisition raised",
+  "reo.toast.already": "A purchase requisition for this item is " +
+    "already open.",
   "reo.toast.stock": "Reorder request kept in Stock",
   "reo.noPurchase": "Purchase is not switched on in this copy, so a " +
     "reorder request is kept in Stock. Goods are received with Stock in " +
@@ -105,6 +107,7 @@ export const AR_REO: Record<keyof typeof EN_REO, string> = {
   "reo.raised": "مطلوب",
   "reo.raisedNote": "{n} {unit} موجودة أصلاً في طلب مفتوح.",
   "reo.toast.purchase": "رُفع طلب الشراء",
+  "reo.toast.already": "يوجد طلب شراء مفتوح لهذا الصنف بالفعل.",
   "reo.toast.stock": "حُفظ طلب إعادة الطلب في المخزون",
   "reo.noPurchase": "المشتريات غير مفعّلة في هذه النسخة، لذلك يُحفظ " +
     "طلب إعادة الطلب في المخزون. تُستلم البضاعة بإدخال المخزون في " +

@@ -61,6 +61,10 @@ export function LowPage(p: { st: Stock }) {
     const asked = port.present ? port.requisition(st.state, [{
       itemId: r.row.item.id, code: r.row.item.code, name: r.row.item.name,
       qty: r.suggest }], st.me, st.today) : null;
+    if (port.present && asked === null) {
+      toast.show(say("reo.toast.already"));
+      return;
+    }
     st.act({ ...a, via: asked === null ? "stock" : "purchase" });
     if (asked !== null) st.dispatch(asked as Action);
     toast.show(say(asked === null ? "reo.toast.stock"

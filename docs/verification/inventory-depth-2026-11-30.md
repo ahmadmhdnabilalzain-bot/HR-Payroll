@@ -46,3 +46,58 @@ Ports tested with purchase present (fake port) and absent.
   the e2e walk; count UI not walked end to end in e2e (unit-tested).
 - Items with no movements have no valuation row.
 - Arabic authored by Claude: NEEDS NATIVE REVIEW.
+
+## Demo fill (owner order: no screen empty; Deal Kit gap G9)
+The default demo now opens with a believable stock room. All of it is
+history or plain state that posts nothing (a finished or in-transit
+transfer, a hold and an open count post nothing; seeds are code).
+- **31 items in four groups** (Office supplies, IT and electronics,
+  Cleaning and facilities, Safety and site), each with unit, reorder
+  level and max; item groups are a new `cat` field with filter chips.
+- **Three warehouses** (WH-MAIN, WH-SITE, WH-DEPOT) with a shelf and
+  three bins; stock on hand at seven places.
+- **A month of history** (opening counts, supplier deliveries, issues,
+  one damaged item): 52 seeded movements, values worked out once by the
+  app's own weighted-average rules (seed.ts), never typed.
+- **Two transfers**: XFER-1 received, XFER-2 (6 packs of gloves) in
+  transit. **One hold** (8 notebooks, training room, until 15 Nov). **One
+  open count** (site store, half counted, one unit short found).
+- **Three low items** with order suggestions: toner, hand soap, and
+  notebooks (low only because of the hold: free stock, not on hand).
+- **Total stock value AED 12,120.00, unchanged**, in transit included
+  (AED 11,928.00 at places plus AED 192.00 in transit); the valuation
+  bridge to account 1320 still agrees; stock-seed.test.ts proves it.
+- **Stale copy fixed**: the Overview page described only items and
+  movements; the Low and Receipts pages said purchase was absent while
+  Purchase exists. The stock side of the purchase port is now installed
+  by the wiring layer (wiring/purchase-stock-port.ts): open order lines
+  count as incoming, requisitions go to Purchase, and receiving is done
+  in Purchase (its goods receipt already moves stock, so stock offers no
+  second receipt form). The words follow whether Purchase is present.
+- **Sales issue from the right place** (`bestPlace`): an invoice issues
+  stock from the place with the most free units, not only WH-MAIN.
+- Low items seeded at the start show on the Low page and in the
+  navigation count but raise no To-do or bell row until the item moves,
+  so Home's counts (HR 4 waiting, 13 and 9 open) are as before.
+
+### Figure proof for the golden text
+Regenerating the golden walk on this branch (then restoring the files)
+shows no removed line holding a headline figure, and the same number of
+lines for each: 933,730.94 (27 hr / 31 gm), 938,680.94 (32 / 36),
+908,430.94 (27), 191,702.27 (11), 1,395,284.67 (2). The only stock lines
+that changed are the stock pages themselves (the old five-item rows,
+"Nothing is low", "No transfers", "No counts yet", the old purchase
+sentences) and the new rows. The regenerated golden also carried other
+modules' pages (suspension pay, sales quota, succession report, nav
+badges) that were already out of date before this change, so the golden
+files were NOT regenerated here: the controller regenerates them once at
+the end of the integration, with this note as the stock figure proof.
+The golden-text e2e is therefore red on this branch for hr and gm until
+then (it was red before this change for the same reason).
+
+### Known test state
+Unit: the full run has only these failures, none from stock: the three
+ui-conformance ratchet tests (permitted), `i18n ar-files-flagged`
+(src/i18n/ar/index.ts) and `crm-removal` (packages/engine purity test),
+both about files this change does not touch (not confirmed to fail on the
+branch without this change; check at integration).

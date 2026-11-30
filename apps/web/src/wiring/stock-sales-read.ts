@@ -51,8 +51,9 @@ export function liveOuts(s: Host, number: string): Movement[] {
 }
 
 /**
- * Units on hand less the units on invoices waiting for sign-off (they
- * will leave when signed). Never below zero. Reads state only.
+ * Units one place can give (on hand less holds) less the units on
+ * invoices waiting for sign-off (they will leave when signed). Never
+ * below zero. Reads state only.
  */
 export function freeStock(s: Host, itemId: string): number {
   const w = stockWorld(s.stock);
@@ -60,7 +61,13 @@ export function freeStock(s: Host, itemId: string): number {
   const held = salesWorld(s.sales).invoices
     .filter((i) => i.state === "waiting" && i.void === null)
     .reduce((n, i) => n + (needsOf(w.items, i.lines).get(itemId) ?? 0), 0);
-  return Math.max(0, positionOf(w, itemId).qty - held);
+  // A sale is issued from ONE place (stock-sales.adapter.ts), so what
+  // can be promised is the most any one place can give, less its holds.
+  const most = w.places.reduce((m, pl) => Math.max(m,
+    positionOf(w, itemId, "9999-12-31", pl.id).qty - w.res.filter((r) =>
+      r.itemId === itemId && r.locId === pl.id && r.status === "held")
+      .reduce((n, r) => n + r.qty, 0)), 0);
+  return Math.max(0, most - held);
 }
 
 export interface LineStock {

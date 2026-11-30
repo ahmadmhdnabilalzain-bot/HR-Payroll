@@ -21,7 +21,7 @@ export function ReceiptsPage(p: { st: Stock; rest: string[] }) {
   const lines = incomingLines(st.state, w);
   const [po, ln] = p.rest;
   const line = lines.find((l) => l.poId === po && l.lineId === ln);
-  if (po !== undefined && ln !== undefined) {
+  if (via === undefined && po !== undefined && ln !== undefined) {
     return line === undefined
       ? <Page title={say("rcv.formTitle")}><Tabs at="receipts" say={say} />
         {crumb(st, "rcv.back", ["receipts"])}

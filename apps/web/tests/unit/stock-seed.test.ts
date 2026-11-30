@@ -8,6 +8,7 @@ import { lowRows, inTransit, positionOf, totalValue, transitValue,
   valuation, valuationByPlace, world, reservedQty }
   from "../../src/stock/world";
 import { openCountFor } from "../../src/stock/counts";
+import { freeStock } from "../../src/wiring/stock-sales-read";
 
 const DAY = "2026-10-27";
 const w = world(STOCK_INITIAL);
@@ -85,5 +86,11 @@ describe("the demo's stock room is full, and posts nothing", () => {
       expect(m.date >= (last.get(k) ?? ""), m.id).toBe(true);
       last.set(k, m.date);
     }
+  });
+
+  it("promises a sale only what one place can give, holds taken off", () => {
+    // PAP-A4: 16 at the depot and 6 at A-01; NTB-A5: 20 on the shelf, 8 held.
+    expect(freeStock(INITIAL, "item-s1")).toBe(16);
+    expect(freeStock(INITIAL, "item-s8")).toBe(12);
   });
 });
