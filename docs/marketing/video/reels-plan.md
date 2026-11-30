@@ -8,27 +8,58 @@ Shape of every reel (58 to 60 s): hook (3 s, footage) · the pain (one sentence,
 product-proof moments (the real screen as a card in depth, 6 to 8 s each) · one closing line · end card with
 the group name (8 s). Built with the main film's components (`kit/src/main`), which already lay out for 9:16.
 
-## What can be shown truthfully today
+## What can be shown from the real app (checked 30 Nov on `origin/claude/integration-wave8`)
 
-"Recorded from the real app screens" holds for some groups and not for others. Checked against the app code
-(`apps/web/src`) and the feature inventory.
+The film branch is older than the product. On the integration branch the CRM, sales, purchase and stock modules
+are built; I built that branch, ran it and captured the screens (15 captures, `w8-*.png`). My first version of
+this plan said reels 2 and 3 had no real screens: that was true of the film branch only and is withdrawn.
 
-| Reel | Real screens in the app | Film-only screens already made | Missing |
+| Reel | Real screens found | State of the demo data | Consequence |
 |---|---|---|---|
-| 1 HR and Payroll | People, pay run, fix, sign-off, payslip, why this number, time off, attendance | Salary file sent, entities | nothing |
-| 2 CRM and Sales | **None.** There is no CRM in the app and none in the feature inventory. Sales commissions exist (statements, clawbacks). | A sales invoice with e-invoicing checks | Leads, pipeline, customers, quotes |
-| 3 Purchase and Inventory | Supplier bills and payables exist. Purchase-order matching exists in the engine only, with no screen. | One inventory tile | Purchase orders, stock, receiving |
-| 4 Finance and Bookkeeping | Journals, trial balance, payables, bank reconciliation, supplier statements | Bank feed matching, VAT pack, expense scan, finance tiles | nothing essential |
-| 5 Hiring and Talent | Hiring requests, candidate pipeline, interviews, offers, appraisals, calibration, objectives | Learning, engagement, 360 and nine-box | nothing essential |
-| 6 Insights and Reports | Reports, audit trail, ask for reports, analysis builder, the ideas desk | Scheduled reports, website and social insights | nothing essential |
+| 1 HR and Payroll | People, pay run, fix, sign-off, why this number, phone | Full | Ready (built as `Reels60`) |
+| 2 CRM and Sales | CRM overview, leads, pipeline board, quotations, sales reports | Full: five opportunities by stage, open pipeline AED 579,000.00, weighted forecast AED 380,550.00, one quotation waiting for sign-off | Can be recorded as asked |
+| 3 Purchase and Inventory | Purchase overview, requisitions, supplier quotes, orders, bills to match; stock locations, transfers, low stock, valuation | **Purchase is empty** ("No requisition yet", "No purchase orders yet"). Stock has places and a valuation (AED 12,120.00) but nothing low and no transfers | The purchase journey must first be walked in the app (requisition, order, receipt, bill, match) so there is something to record; the product's own end-to-end test does this walk and can drive the capture. Nothing is drawn for the film |
+| 4 Finance and Bookkeeping | Journals, trial balance, payables, bank reconciliation; the branch also has bank feed, budgets, assets, e-invoicing and tax returns to re-capture from the real app | To be captured | Recorded from real screens, replacing the film-only finance screens where the real one exists |
+| 5 Hiring and Talent | Hiring requests, pipeline, interviews, offers, appraisals, objectives; the branch also has learning, engagement and 360 | To be captured | As asked |
+| 6 Insights and Reports | Reports, audit trail, ask for reports, the ideas desk; the branch also has insights | To be captured | As asked |
 
-**Reels 2 and 3 need an owner decision before they are made.** A reel titled "CRM and Sales" would advertise a
-module that does not exist and is not on the committed list; the same holds for purchase orders and stock.
-Three honest ways forward: (a) the owner confirms these modules are committed, and the screens are drawn for
-the film as the other film-only screens were (about a day of screen work each, then the build must follow before
-public release); (b) the two reels are retitled to what exists: "MubinFlow - Sales commissions and invoicing"
-and "MubinFlow - Suppliers and bills"; (c) they are dropped and four reels are made. My recommendation is (b):
-it can be made now and says nothing untrue. Reels 1, 4, 5 and 6 can be made as asked.
+Rule kept for every reel: if a screen named in a script turns out to be missing or empty, the moment is dropped
+from the script; nothing is drawn for the film.
+
+A consequence for the main film: several of its nine product-proof moments use film-only screens made before
+these modules existed (bank matching, the salary file sent, entities, learning). Where the integration branch
+now has the real screen, the proof moment should be re-captured from it before the final render.
+
+## Reel 2. MubinFlow - CRM and Sales
+
+| Time | Picture | Voice |
+|---|---|---|
+| 0 to 3 | Footage: the team at a table (F10a, cropped) | A sale starts as a conversation. Then it has to be remembered. |
+| 3 to 9 | Type: Who is following this up? | Who is following it up? What is it worth? When will it close? |
+| 9 to 12 | Wordmark | This is MubinFlow. |
+| 12 to 20 | Proof: the pipeline board, opportunities stage by stage, each with its value and its chance | Every opportunity sits at its stage, with its value and its chance beside it. |
+| 20 to 27 | Proof: open pipeline AED 579,000.00 and the weighted forecast AED 380,550.00 | So the forecast is a figure you can explain, not a guess. |
+| 27 to 35 | Proof: a quotation waiting for sign-off | A quotation above the limit waits for a second person to sign off. |
+| 35 to 41 | Proof: sales reports (pipeline, forecast, win rate, renewals due) | And the questions you ask every week are already answered. |
+| 41 to 46 | Footage: two people talk at a table (F27, cropped; vertical retake V27) | From the first conversation to the invoice. |
+| 46 to 58 | Wordmark, end card "CRM and Sales" | MubinFlow. Everything in its place. Everything in flow. |
+
+Figures are the demo's own and are labelled Sample data. "Chance" is the product's stage percentage; the voice
+does not promise a forecast will come true.
+
+## Reel 3. MubinFlow - Purchase and Inventory (script; recording waits for the walked journey)
+
+| Time | Picture | Voice |
+|---|---|---|
+| 0 to 3 | Footage: papers squared up on a desk (F14b) | The invoice arrives. Is it the one you agreed? |
+| 3 to 9 | Type: Did we order this? Did it arrive? | Did we order this? Did it arrive? Is the price right? |
+| 9 to 12 | Wordmark | This is MubinFlow. |
+| 12 to 19 | Proof: a requisition and its sign-off route by amount | A request to buy goes to the right people, by amount. |
+| 19 to 27 | Proof: supplier quotes compared line by line, one awarded with a reason | Quotes are compared line by line, and the choice is recorded with its reason. |
+| 27 to 35 | Proof: order, receipt and bill matched three ways | The order, the goods received and the supplier's bill are matched before anything is paid. |
+| 35 to 41 | Proof: stock by place and its value | And what arrived is in stock, by place, with its value. |
+| 41 to 46 | Footage: a colleague looks up from work (F17; vertical retake V17) | Nothing paid twice. Nothing paid unseen. |
+| 46 to 58 | Wordmark, end card "Purchase and Inventory" | MubinFlow. Everything in its place. Everything in flow. |
 
 ## Reel 1. MubinFlow - HR and Payroll
 
@@ -96,21 +127,11 @@ Captures to add from the real app: pipeline, interview scorecard, offer, objecti
 "Ask your data" is shown as the product has it today: a request for a report, answered and recorded. It is not
 shown as a chatbot that answers anything. Captures to add: a report's sources line, the ask form and record.
 
-## Reels 2 and 3, as they could be made truthfully now (option b)
-
-**2. MubinFlow - Sales commissions and invoicing.** Hook: "The sale is done. Now, who is owed what?" Proof:
-a commission statement entered and signed off; a clawback recorded; a sales invoice with its e-invoicing
-checks ("Checks to run before you send"). Close: "What was sold, what is owed, and who signed."
-
-**3. MubinFlow - Suppliers and bills.** Hook: "The invoice arrives. Is it the one you agreed?" Proof: a
-supplier bill and what it is waiting on; the payable matched to a bank line; the supplier's statement. Close:
-"Nothing paid twice. Nothing paid unseen."
-
 ## Production notes
 
 - Voice: am_fenrir working voice, one stem per reel. Music: the film's stem, cut so the three-note mark lands
   on each end card. Each reel about 90 words.
 - Sixteen-by-nine variants of the reels are cheap, because every component lays out for both; they are
   rendered only if wanted.
-- Order once rendering is allowed: the main film in 16:9, the main film in 9:16, then reels 1, 4, 5, 6, then
-  2 and 3 after the owner's decision. Each gets an independent review before it is sent.
+- Order once rendering is allowed: the main film in 16:9, the main film in 9:16, then reels 1 to 6 in order.
+  Reel 3 follows the walked purchase journey. Each gets an independent review before it is sent.
