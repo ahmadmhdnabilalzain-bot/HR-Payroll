@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C } from "../main/parts";
 import { Wordmark } from "../main/beats";
-import { Shot, Slam, Words, Insert, Chips, Counter, Fly, PlaneShot, WhipDefs, VoCtx, DirCtx, F30 } from "./Fast";
+import { Shot, Words, Insert, Chips, Counter, Fly, PlaneShot, WhipDefs, Preload, VoCtx, DirCtx, F30 } from "./Fast";
 import vo from "../look2/vo.json";
 import trk from "./data/trk_F05a2i.json";
 
@@ -60,6 +60,7 @@ export const Look2: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
     <DirCtx.Provider value="f30i">
       <AbsoluteFill style={{ backgroundColor: C.deep }}>
         <WhipDefs />
+        <Preload caps={["home", "x-people", "L10-journal-pr", "x-audit", "x-home-ar", "person-aisha", "x-exec", "w8-recruit-board", "x-hiring-budget"]} />
         {SHOTS.map(([a, fx, el], i) => { const b = (i + 1 < SHOTS.length ? SHOTS[i + 1][0] + N : LOOK2_FRAMES); return <Sequence key={i} from={a} durationInFrames={b - a}><FX type={fx}>{el(b - a)}</FX></Sequence>; })}
         {audio ? (<><Audio src={staticFile("main/vo_look2.wav")} /><Audio src={staticFile("main/music.wav")} volume={(f) => 0.7 * Math.min(1, f / 10) * Math.min(1, (LOOK2_FRAMES - f) / 30)} /></>) : null}
       </AbsoluteFill>

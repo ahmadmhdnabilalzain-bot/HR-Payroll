@@ -14,10 +14,15 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", v, "-vf", f"scale={w}:{h},f
 F = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(np.int16); n = len(F)
 d1 = np.abs(F[1:] - F[:-1]).mean((1, 2))                    # i -> i+1
 d2 = np.abs(F[2:] - F[:-2]).mean((1, 2))                    # i -> i+2
-flags = []
-for i in range(1, n - 1):
-    a, b, skip = d1[i - 1], d1[i], d2[i - 1]                # into i, out of i, across i
-    if a > 6 and b > 6 and skip < 0.45 * min(a, b): flags.append((i, round(float(a), 1), round(float(b), 1), round(float(skip), 1)))
+flags = []; seen = set()
+for m in (1, 2, 3, 4):                                      # an excursion of m frames that returns to where it was
+    for i in range(1, n - m):
+        if any(j in seen for j in range(i, i + m)): continue
+        a = d1[i - 1]; b = d1[i + m - 1]; across = np.abs(F[i + m] - F[i - 1]).mean()
+        if a > 6 and b > 6 and across < 0.45 * min(a, b):
+            flags.append((i, round(float(a), 1), round(float(b), 1), round(float(across), 1))); seen.update(range(i, i + m))
+            for j in range(i + 1, i + m): flags.append((j, 0.0, 0.0, 0.0))
+flags.sort()
 print(f"{os.path.basename(v)}: {pr} | unique {kept}/{n} = {100*kept/n:.1f}% (repeated {100-100*kept/n:.1f}%) | pops flagged: {len(flags)}")
 for i, a, b, s_ in flags: print(f"  frame {i} ({i/30:.2f}s): in {a} out {b} across {s_}")
 rows = []

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, OffthreadVideo, Sequence, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT, NUMS, Grain, cropStyle } from "../main/parts";
 import { Wordmark } from "../main/beats";
 import vo from "./vo.json";
@@ -40,6 +40,8 @@ export const Shot: React.FC<{ file: string; from?: number; len: number; z0?: num
       </AbsoluteFill>
     );
   };
+/** Every capture used is loaded before the first frame that shows it: a CSS background alone is not waited for. */
+export const Preload: React.FC<{ caps: string[] }> = ({ caps }) => <div style={{ position: "absolute", left: 0, top: 0, width: 4, height: 4, overflow: "hidden", opacity: 0.01 }}>{caps.map((c) => <Img key={c} src={staticFile(`cap/${c}.png`)} style={{ width: 4, height: 4 }} />)}</div>;
 export const WhipDefs: React.FC = () => (
   <svg width="0" height="0" style={{ position: "absolute" }}>
     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map((n) => <filter key={n} id={`whip${n}`} x="-20%" width="140%"><feGaussianBlur stdDeviation={`${n * 6} 0`} /></filter>)}
