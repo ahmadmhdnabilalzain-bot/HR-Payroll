@@ -83,3 +83,20 @@ Payroll's later lines find nothing (a note, not an error).
   that tree: new modules that read people, leave or hiring are not in
   this file yet.
 - Backend: packages/api HR routes, contract and engine stay.
+
+## Status at edd6964d (waves 7+8): NOT finished
+
+- hr.json applies with notes only (no hard errors), but it was written
+  for the pre-wave-7 module set. A Finance-only copy still has about
+  285 type errors from the new HR-style modules.
+- Not yet covered (still need deletes plus caller edits): postings,
+  hirecost, review360, talentx, pension, staffing, partleave, resume,
+  dayrules, labourrules, peopleterms, airticket, meetings, ux/people,
+  engage, learning, suspension, tempstaff, entities, mailmerge,
+  parttime, compoff, calsync, schedule, residency, exppolicy,
+  taxreturns, wfhagent, workflow, intranet, desk idea modules.
+- Small helpers must stay (used by finance): pro/money, pro/words,
+  okr/dates, okr/fmt. Callers needing edits: demo/state.tsx,
+  nav/registry.ts, home/board/tiles.ts, people/Profile.tsx,
+  shell/records.ts, reports/screens/Headcount.tsx, desk/week.
+- Not run: typecheck, unit, lines:test, shard verify on the result.
