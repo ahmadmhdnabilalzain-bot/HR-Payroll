@@ -28,7 +28,7 @@
    "flat": [
     "shadow on span \"\"",
     "shadow on span \"\"",
-    "shadow on a \"18 Expiring documents\""
+    "shadow on article \"Expiring documentsNeeds action18in the n\""
    ],
    "empty": [
     "\"Nobody is off\""
@@ -2199,9 +2199,9 @@
   },
   "detail": {
    "flat": [
-    "shadow on ul \"Mon 2 NovemberDay08:00 to 17:00Tue 3 Nov\"",
     "shadow on li \"Mon 2 NovemberDay08:00 to 17:00\"",
-    "shadow on li \"Tue 3 NovemberDay08:00 to 17:00\""
+    "shadow on li \"Tue 3 NovemberDay08:00 to 17:00\"",
+    "shadow on li \"Wed 4 NovemberDay08:00 to 17:00\""
    ],
    "empty": [
     "\"None right now.\""
@@ -2268,7 +2268,7 @@
   "area": "Operations",
   "checks": {
    "head": true,
-   "crumbs": false,
+   "crumbs": true,
    "state": true,
    "primary": true,
    "title": true,
@@ -2279,11 +2279,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "crumbs": [
-    "no breadcrumb links"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2617,13 +2613,9 @@
    "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "sidetab": [
-    "p \"To add an amount the company covers, mak\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2847,14 +2839,11 @@
    "empty": null,
    "buttons": true,
    "numerals": false,
-   "sidetab": false
+   "sidetab": true
   },
   "detail": {
    "numerals": [
     "\"AED 8,000.00\""
-   ],
-   "sidetab": [
-    "p \"To add an amount the company covers, mak\""
    ]
   },
   "threw": null
@@ -3288,14 +3277,11 @@
    "empty": false,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
   "detail": {
    "empty": [
     "\"No version saved yet. The defaults apply\""
-   ],
-   "sidetab": [
-    "p \"A worked-out pay figure is never typed o\""
    ]
   },
   "threw": null
@@ -3403,15 +3389,9 @@
    "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "sidetab": [
-    "li \"Branches and operations review, Q4 2026 \"",
-    "li \"Self review sent.10 Oct 2026\"",
-    "li \"Manager review sent to calibration.22 Oc\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4745,9 +4725,9 @@
   },
   "detail": {
    "flat": [
-    "shadow on label \"Find a person\"",
     "shadow on th \"Khalid Al NuaimiGeneral manager\"",
-    "shadow on th \"Sara HaddadExecutive assistant\""
+    "shadow on th \"Sara HaddadExecutive assistant\"",
+    "shadow on th \"Mariam Al SuwaidiBranch manager\""
    ]
   },
   "threw": null
@@ -4835,17 +4815,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on p \"Your grade8ASenior manager\"",
-    "shadow on li \"G8Grade 8, Senior managerHeads a departm\""
-   ],
    "buttons": [
     "raw button \"Archive clerk\" +21"
    ]
@@ -6189,18 +6165,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on li \"James Whitfield, line 5Check: James Whit\"",
-    "shadow on li \"Rafiq Hossain, line 6Fix: Employee numbe\"",
-    "shadow on li \"Shamma Al Zaabi, line 7Fix: Employee num\""
-   ],
    "empty": [
     "\"Nothing is imported. Every name, number \""
    ]
@@ -6579,16 +6550,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": true,
    "numerals": false,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on div \"Dear Vikram, We are planning a change to\""
-   ],
    "numerals": [
     "\"AED 54,816.41\"",
     "\"AED 54,854.17\"",
@@ -6611,19 +6579,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "flat": [
-    "shadow on li \"28Sign off by, 28 OctPay run date\"",
-    "shadow on li \"29Salary file sent, 29 OctPay run date\"",
-    "shadow on li \"30Payday, 30 OctPay run date\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6931,17 +6893,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on p \"Your grade8ASenior manager\"",
-    "shadow on li \"G8Grade 8, Senior managerHeads a departm\""
-   ],
    "buttons": [
     "raw button \"Archive clerk\" +21"
    ]
@@ -7594,9 +7552,9 @@
   },
   "detail": {
    "flat": [
-    "shadow on span \"H\"",
-    "shadow on span \"B\"",
-    "shadow on span \"I\""
+    "gradient on span",
+    "gradient on span",
+    "gradient on td"
    ]
   },
   "threw": null
@@ -7638,18 +7596,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on a \"Roster\"",
-    "shadow on a \"Head office\"",
-    "shadow on div \"The week's roster, scrolls sideways\""
-   ],
    "buttons": [
     "raw button \"Change Khalid Al Nuaimi, Mon 2 November\" +153"
    ]
@@ -7670,18 +7623,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": false,
    "numerals": true,
    "sidetab": true
   },
   "detail": {
-   "flat": [
-    "shadow on a \"Branch pay\"",
-    "shadow on div \"Planned pay dates and each branch's sign\"",
-    "shadow on div \"Pay run by branch, scrolls sideways\""
-   ],
    "buttons": [
     "one-word primary \"Consolidate\""
    ]
@@ -7702,19 +7650,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "flat": [
-    "shadow on a \"Reports\"",
-    "shadow on div \"Labour cost against budget, scrolls side\"",
-    "shadow on div \"Overtime and premiums by branch, scrolls\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7921,14 +7863,9 @@
    "empty": null,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
-  "detail": {
-   "sidetab": [
-    "li \"Annual review 2026 opened.1 Oct 2026\"",
-    "li \"Self review sent.7 Oct 2026\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {

@@ -125,12 +125,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/messages": {
-   "checks": [
-    "crumbs"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
   "#/okr/report": {
    "checks": [
     "numerals"
@@ -146,12 +140,6 @@
   "#/pay-run/bonus": {
    "checks": [
     "empty"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/pay-run/corrections": {
-   "checks": [
-    "sidetab"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
@@ -181,8 +169,7 @@
   },
   "#/pay-run/gate/what-if": {
    "checks": [
-    "numerals",
-    "sidetab"
+    "numerals"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
@@ -213,8 +200,7 @@
   },
   "#/paypolicy": {
    "checks": [
-    "empty",
-    "sidetab"
+    "empty"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
@@ -225,12 +211,6 @@
     "title",
     "flat",
     "buttons"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/people/appraisal/apr-cyc-2026-q4-emp-007": {
-   "checks": [
-    "sidetab"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
@@ -315,7 +295,6 @@
   },
   "#/people/team/grades": {
    "checks": [
-    "flat",
     "buttons"
    ],
    "why": "not yet migrated (audit before the area batch)"
@@ -444,7 +423,6 @@
   },
   "#/setup/data/import": {
    "checks": [
-    "flat",
     "empty"
    ],
    "why": "not yet migrated (audit before the area batch)"
@@ -488,7 +466,6 @@
   },
   "#/setup/structure/grades": {
    "checks": [
-    "flat",
     "buttons"
    ],
    "why": "not yet migrated (audit before the area batch)"
@@ -527,21 +504,13 @@
   },
   "#/time-off/shifts": {
    "checks": [
-    "flat",
     "buttons"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
   "#/time-off/shifts/pay": {
    "checks": [
-    "flat",
     "buttons"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/time-off/shifts/reports": {
-   "checks": [
-    "flat"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
@@ -564,12 +533,6 @@
     "state",
     "primary",
     "title"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/me/appraisal": {
-   "checks": [
-    "sidetab"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },

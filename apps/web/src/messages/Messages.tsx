@@ -48,6 +48,7 @@ export function Messages(p: ViewProps) {
   return (
     <div className={tpl.page}>
       <PageHead title="Messages"
+        back={{ label: "Home", href: "#/" }}
         state={unread > 0 ? { word: `${String(unread)} unread`,
           tone: "warning" } : { word: "All read", tone: "success" }}
         actions={(
