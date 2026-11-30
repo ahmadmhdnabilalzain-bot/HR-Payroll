@@ -57,7 +57,7 @@ export const tpl = {
   chartHidden: "Hidden",
   chartHiddenNote: "Amounts are hidden. Show amounts to see this chart.",
   unpaid: "Not paid yet",
-  chartSource: "Source: MubinFlow, fictional demo data",
+  chartSource: "Source: {product}, fictional demo data",
   paperDesk: "Preview of the document",
   paperHiddenNote: "Amounts are hidden in this preview.",
   paperSignedOff: "Signed off",

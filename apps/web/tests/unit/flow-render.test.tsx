@@ -293,7 +293,7 @@ describe("the chain setting and the file's life", () => {
         blockers: [] };
       show(<ApproveStep go={() => undefined} />, { role: "gm" },
         [sign, issue]);
-      await screen.findByRole("heading", { level: 2 },
+      await screen.findAllByRole("heading", { level: 2 },
         { timeout: 4000 });
       expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
     });

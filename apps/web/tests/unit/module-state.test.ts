@@ -49,6 +49,8 @@ const REVIEWED: Record<string, string> = {
   "src/ui/routeMotion.ts": "motion counter",
   "src/ui/templates/listMotion.ts": "motion hand-over between pages",
   "src/home/Approvals.tsx": "a flash timer",
+  "src/nav/indexStore.ts": "which index sheet is open, one at a time",
+  "src/shell/tabs/dirty.ts": "the unsaved-entry flag and its listeners",
   "src/shell/groupTabs.ts": "the group last opened from a panel",
   "src/shell/actions/host.ts": "the open action panel, one at a time",
   "src/shell/actions/usePaletteActions.ts": "a ready flag",

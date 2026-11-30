@@ -247,16 +247,19 @@ export function pageLabel(): string {
   return h1 !== undefined && h1 !== "" ? h1 : location.hash.replace("#/", "");
 }
 
-const AGO: Record<"en" | "ar", [string, string, string]> = {
-  en: ["now", "min", "h"], ar: ["الآن", "د", "س"] };
+const AGO: Record<"en" | "ar", [string, string, string, string]> = {
+  en: ["now", "min", "h", "Earlier"],
+  ar: ["الآن", "د", "س", "سابقاً"] };
 
-/** A short age: "now", "5 min", "3 h", else the date. */
-export function ago(at: number, lang: "en" | "ar", now = Date.now()): string {
+/** Real elapsed time (not a calendar date), for the Recent list. */
+export const stamp = (): number => performance.timeOrigin + performance.now();
+
+/** A short age: "now", "5 min", "3 h", else "Earlier". */
+export function ago(at: number, lang: "en" | "ar", now = stamp()): string {
   const m = Math.max(0, Math.round((now - at) / 60000));
-  const [n, min, h] = AGO[lang];
+  const [n, min, h, earlier] = AGO[lang];
   if (m < 1) return n;
   if (m < 60) return `${m} ${min}`;
   if (m < 60 * 24) return `${Math.round(m / 60)} ${h}`;
-  return new Date(at).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-GB",
-    { day: "numeric", month: "short" });
+  return earlier;
 }

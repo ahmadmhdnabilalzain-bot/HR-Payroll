@@ -1,5 +1,6 @@
 import { useCallback, useState, type PointerEvent, type RefObject }
   from "react";
+import { PRODUCT_NAME } from "../../brand";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { copyChart } from "../chartExport";
 import { useOptionalToast } from "../Toast";
@@ -36,7 +37,7 @@ export function HiddenChart(p: { height: number }) {
  */
 export function CopySlide(p: { host: RefObject<HTMLElement | null>;
   title: string; name: string }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const toast = useOptionalToast();
   const [busy, setBusy] = useState(false);
   const run = useCallback(async () => {
@@ -45,7 +46,7 @@ export function CopySlide(p: { host: RefObject<HTMLElement | null>;
     setBusy(true);
     try {
       const how = await copyChart(svg as SVGSVGElement, p.title,
-        t("tpl.chartSource"), p.name);
+        t("tpl.chartSource", { product: PRODUCT_NAME[lang] }), p.name);
       toast?.show(how === "copied" ? t("tpl.slideCopied")
         : t("tpl.slideSaved"));
     } finally {

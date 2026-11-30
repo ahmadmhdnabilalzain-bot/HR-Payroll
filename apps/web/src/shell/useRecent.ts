@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Route } from "../demo/route";
-import { pageLabel } from "../nav/IndexSheet";
+import { pageLabel, stamp } from "../nav/IndexSheet";
 import { useNavPrefs } from "../nav/navPrefs";
 
 /**
@@ -20,7 +20,7 @@ export function useRecent(route: Route, on: boolean): void {
     const id = setTimeout(() => {
       const label = pageLabel();
       if (label !== "") {
-        remember.current({ href: location.hash, label, at: Date.now() });
+        remember.current({ href: location.hash, label, at: stamp() });
       }
     }, 800);
     return () => clearTimeout(id);
