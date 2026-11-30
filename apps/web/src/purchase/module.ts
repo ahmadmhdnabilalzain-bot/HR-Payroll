@@ -19,16 +19,15 @@ const TYPES = Object.fromEntries(PURCHASE_TYPES.map((t) => [t, true])) as
 /**
  * Purchase (commercial modules, task 17): requisitions, quotes, orders,
  * goods receipt, three-way match and the hand-over of a matched bill to
- * Payables. A module a client can take or leave: OFF for the sample
- * company (`sectors: []`), on when a tenant pack switches it on. It
+ * Payables. A module a client can take or leave. It
  * needs Payables (the supplier master, bills and payments are its);
  * Payables and finance never import it. Stock is an optional port.
+ * ON in the master (LEDGER 24dm); a client copy deletes the folder.
  */
 export default defineModule({
   id: "purchase",
   title: "Purchase",
   requires: ["payables"],
-  sectors: [],
   sections: ["purchase"],
   slices: () => [
     slice<PurchaseAction>({ id: "purchase",
