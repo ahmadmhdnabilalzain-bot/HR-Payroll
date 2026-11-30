@@ -15,7 +15,7 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { ReconStep } from "../recon/ReconStep";
 import { LedgerPaid } from "../ledger/PaidCard";
 import { LifeCard } from "./flow/LifeCard";
-import { fileBank, fileBankCap, fileFormat, paySub, readyText }
+import { fileBank, fileBankCap, fileFormat, readyText }
   from "../tenant/salary";
 import s from "./PayRun.module.css";
 
@@ -50,9 +50,9 @@ export function PayStep() {
   const got = useDownloaded();
   const issues = f.findings.filter((x) => x.kind === "issue");
   return (
-    <section aria-labelledby="step-title" className={s.step}>
-      <h2 id="step-title" className={s.stepTitle}>{t("payrun.payTitle")}</h2>
-      <p className={s.stepSub}>{paySub(t)}</p>
+    <section className={s.step}>
+      {/* The page title and its sentence are in the run's head
+        * (RunHead): one h1, no second heading. */}
 
       {/* The file as an object: what it is, the amount at display
           size, where it goes, and its state. Download is the row's
@@ -86,10 +86,9 @@ export function PayStep() {
       {ready && amountsHidden(state) && (
         <p id="file-why" className={s.fileMeta}>{t("tpl.hiddenCsv")}</p>)}
 
-      {ready && <LifeCard />}
-      <LedgerPaid />
-      <ReconStep />
-
+      {/* The proof first: the file in brief and what the check found
+        * side by side; the file's life and the lines follow. */}
+      <div className={s.pair}>
       <section aria-labelledby="summary-title" className={s.block}>
         <h3 id="summary-title" className={s.blockTitle}>
           {t("payrun.summaryTitle")}
@@ -153,7 +152,6 @@ export function PayStep() {
           </div>
         </dl>
       </section>
-
       <section aria-labelledby="findings-title" className={s.block}>
         <h3 id="findings-title" className={s.blockTitle}>
           {t("payrun.findingsTitle")}
@@ -182,6 +180,12 @@ export function PayStep() {
           </ul>
         )}
       </section>
+      </div>
+
+      {ready && <LifeCard />}
+      <LedgerPaid />
+      <ReconStep />
+
 
       <section aria-labelledby="records-title" className={s.block}>
         <h3 id="records-title" className={s.blockTitle}>

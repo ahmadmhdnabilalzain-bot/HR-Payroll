@@ -77,12 +77,14 @@ export function PayRunHero(p: { mode: HomeMode }) {
                   <RollDigits value={h.netTotalFils} size="hero" />
                 </Explainable>
               </p>
-              {phase === "file" && <HeroStamp />}
+              {/* The next step keeps the button's slot; the stamp
+                * follows it (HRP-17). */}
               {editing === null && (
                 <div className={s.act}>
                   <StatusAction onIban={edit} />
                 </div>
               )}
+              {phase === "file" && <HeroStamp />}
             </div>
             <p className={s.line}>
               {/* Who is paid and when: the pay run's Pay step. */}

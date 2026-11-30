@@ -32,7 +32,11 @@ interface Toasts {
 }
 
 const ToastContext = createContext<Toasts | null>(null);
-const LIFETIME_MS = 5000;
+/** A message with an Undo stays longer: the presenter needs time. */
+export const LIFETIME_MS = 5000;
+export const LIFETIME_UNDO_MS = 8000;
+export const lifetimeOf = (undo: unknown): number =>
+  undo === undefined ? LIFETIME_MS : LIFETIME_UNDO_MS;
 
 /** One confirmation at a time, bottom centre, with an optional undo. */
 export function ToastProvider(p: { children: ReactNode }) {
@@ -58,7 +62,7 @@ export function ToastProvider(p: { children: ReactNode }) {
   }, []);
   useEffect(() => {
     if (item === null) return undefined;
-    const h = setTimeout(() => setItem(null), LIFETIME_MS);
+    const h = setTimeout(() => setItem(null), lifetimeOf(item.undo));
     return () => clearTimeout(h);
   }, [item]);
   // The last message stays for its slide out, inert (ui/presence.ts).

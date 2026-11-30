@@ -93,6 +93,21 @@
   margin-block-start: var(--space-6);
 }
 
+/* Two blocks side by side from tablet up (the salary file's brief and
+ * its check); one column on phones. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
 .blockTitle,
 .groupTitle {
   display: flex;
