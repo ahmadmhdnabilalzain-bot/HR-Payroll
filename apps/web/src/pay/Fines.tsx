@@ -15,6 +15,7 @@ import {
 import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
 import { NotFound, Status } from "./parts";
+import { SendNotice } from "./notice/SendNotice";
 import type { FineChoice, FineDecision } from "./pay-state";
 import s from "./pay.module.css";
 import type { FineView } from "./types";
@@ -109,17 +110,24 @@ function FinePage(p: { f: FineView }) {
     <RecordTabs title={f.name} lede={`${f.offence}, ${f.date}` +
         (d?.choice === "recover" ? `. ${goes}` : "")}
       back={{ label: "Traffic fines", href: LIST }}
-      actions={d === undefined ? (
+      actions={(
         <>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => decide("recover")}>{CHOICE.recover}</button>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("bank")}>{CHOICE.bank}</button>
+          <SendNotice kind="fine" subject={`${f.name}: ${f.offence}`}
+            href={hrefOf("pay-run", "fines", f.id)} />
+          {d === undefined ? (
+            <>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => decide("recover")}>{CHOICE.recover}
+              </button>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={() => decide("bank")}>{CHOICE.bank}</button>
+            </>
+          ) : (
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => dispatch({ type: "fine-undo", id: f.id })}>
+              Take back decision</button>
+          )}
         </>
-      ) : (
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => dispatch({ type: "fine-undo", id: f.id })}>
-          Take back decision</button>
       )}
       stats={[
         { label: "Amount", value: <Money value={f.amount} size="lg" /> },

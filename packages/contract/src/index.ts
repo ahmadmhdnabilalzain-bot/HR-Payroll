@@ -16,6 +16,7 @@ export * from "./payroll-chain-groups";
 export * from "./payroll-corrections";
 export * from "./payroll-pay-corrections";
 export * from "./payroll-records";
+export * from "./pay-leaver";
 export * from "./payroll-policy";
 export * from "./sif";
 export * from "./payment";

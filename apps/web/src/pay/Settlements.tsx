@@ -39,6 +39,7 @@ import { salaryFile } from "../tenant/say";
 import { SettleDocPanel } from "../exitdocs/Panel";
 import { GratuityRows } from "../settle-difc/Lines";
 import { useDifc } from "../settle-difc/use";
+import { SettlementFx, SettlementHeld } from "./SettlementFx";
 
 type Kv = [string, PdfCell];
 
@@ -58,8 +59,13 @@ function SentDecision(p: { x: SettlementView }) {
 
 function SentStatus(p: { x: SettlementView }) {
   const sent = useSent(p.x.employeeId);
-  return sent === undefined ? <Status tone="check">To send</Status>
-    : <RequestStatus r={sent} />;
+  return (
+    <>
+      {sent === undefined ? <Status tone="check">To send</Status>
+        : <RequestStatus r={sent} />}
+      <SettlementHeld employeeId={p.x.employeeId} />
+    </>
+  );
 }
 
 /** What the total holds so far, in plain words. */
@@ -254,6 +260,7 @@ function Statement(p: { x: SettlementView }) {
                     <Money value={total} size="md" /></span>
                 </li>
               </ul>
+              <SettlementFx employeeId={x.employeeId} total={total} />
               <p className={s.note}>Pay by{" "}
                 <Explainable explanation={x.dueExplanation}>{x.due}
                 </Explainable>. Paid on its own, outside the salary

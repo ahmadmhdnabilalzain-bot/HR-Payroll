@@ -119,7 +119,7 @@ const DESK_BATCH_2 = [
  * last" below: frozen legacy order first, everything else after it by id.
  */
 const ADDED = {
-  areas: ["time.absences", "time.leave-balances", "me.absence",
+  areas: ["pay.gm", "time.absences", "time.leave-balances", "me.absence",
     "setup.pay-policy", "reports.pension-contributions",
     "reports.dews-statement",
     "commissions.statements", "commissions.clawbacks",
@@ -316,11 +316,13 @@ const ADDED = {
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export",
     // The salary file route.
-    "wps-route-set"],
+    "wps-route-set",
+    // Pay lines sent to a named person with a note (24aq).
+    "pay-notice-send", "pay-notice-undo", "pay-notice-read"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
-    "fine-undo"],
-  stateKeys: ["agentMonths", "regRoleSignoffs", "agentSettings",
+    "fine-undo", "pay-notice-send", "pay-notice-undo", "pay-notice-read"],
+  stateKeys: ["payNotices", "agentMonths", "regRoleSignoffs", "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",

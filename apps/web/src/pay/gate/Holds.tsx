@@ -13,6 +13,8 @@ import { Status } from "../parts";
 import type { SalaryHold } from "./hold-state";
 import s from "./gate.module.css";
 import { salaryFile } from "../../tenant/say";
+import { hrefOf } from "../../demo/route";
+import { SendNotice } from "../notice/SendNotice";
 
 const REASONS = ["Not at work and not in touch", "Waiting for documents " +
   "to be returned", "Final settlement under review", "Asked by the " +
@@ -87,6 +89,8 @@ export function Holds() {
                       {hr ? ` ${h.reason}.` : ""} Held by{" "}
                       {whoIs(data, h.by)}, {dayMonth(h.on, lang)}.</span>
                   </span>
+                  <SendNotice kind="held-salary" subject={name}
+                    href={hrefOf("pay-run", "gate", "holds")} />
                   {!issued && (
                     <button type="button"
                       className={`${b.btn} ${b.secondary}`}

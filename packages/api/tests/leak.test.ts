@@ -98,6 +98,8 @@ const ID_KIND: Record<string, Kind> = {
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
   getPayRunChain: null, listPayGroupChains: null, getPayGroupChain: null,
   listPayCorrections: "payRun", getPayCorrection: "payCorrection",
+  getPayLeaverSettings: null, listPayLoanBalances: null,
+  getPayRunLeaverSettlements: "payRun",
   getPaymentChannel: null, getPayment: "payRun",
   // Other payments: a run id is no payment id, so the read is a 404.
   getOtherPaymentChain: null, listOtherPayments: null,

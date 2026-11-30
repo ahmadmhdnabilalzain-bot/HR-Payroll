@@ -16,6 +16,7 @@ import { PAYABLES_SCHEMAS } from "./registry-payables";
 import { OTHER_PAY_SCHEMAS } from "./registry-other-payments";
 import { PAY_CORRECTION_SCHEMAS } from "./registry-pay-corrections";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
+import { PAY_LEAVER_SCHEMAS } from "./registry-pay-leaver";
 import { TENANT_SCHEMAS } from "./registry-tenant";
 import { DEVICE_SCHEMAS } from "./registry-time-devices";
 import * as leave from "./leave";
@@ -83,6 +84,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...PAYMENT_SCHEMAS,
   ...OTHER_PAY_SCHEMAS,
   ...MONTH_END_SCHEMAS,
+  ...PAY_LEAVER_SCHEMAS,
   ...TENANT_SCHEMAS,
   ...DEVICE_SCHEMAS,
   ...MONITOR_SCHEMAS,

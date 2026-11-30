@@ -11,6 +11,7 @@ import { PAY_CHAIN_ROUTES } from "./routes-pay-chain";
 import { PAY_FIX_ROUTES } from "./routes-pay-fix";
 import { PAY_CORRECTION_ROUTES } from "./routes-pay-corrections";
 import { PAYMENT_ROUTES } from "./routes-payment";
+import { PAY_LEAVER_ROUTES } from "./routes-pay-leaver";
 import { PAY_RECORD_ROUTES } from "./routes-pay-records";
 import { LEDGER_ROUTES } from "./routes-ledger";
 import { MONITOR_ROUTES } from "./routes-monitor";
@@ -29,7 +30,7 @@ export { OTHER_PAY_ROUTES };
 export { PAY_CORRECTION_ROUTES };
 export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES, MONTH_END_ROUTES,
   PAYABLES_ROUTES, PAYMENT_ROUTES, PAY_CHAIN_ROUTES, PAY_FIX_ROUTES,
-  PAY_RECORD_ROUTES, TENANT_ROUTES };
+  PAY_LEAVER_ROUTES, PAY_RECORD_ROUTES, TENANT_ROUTES };
 export { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 export { TIME_DEVICE_ROUTES } from "./routes-time-devices";
 
@@ -58,6 +59,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   PAY_FIX_ROUTES,
   PAY_CORRECTION_ROUTES,
   PAY_RECORD_ROUTES,
+  PAY_LEAVER_ROUTES,
   PAY_CHAIN_ROUTES,
   OTHER_PAY_ROUTES,
   PAYMENT_ROUTES,
