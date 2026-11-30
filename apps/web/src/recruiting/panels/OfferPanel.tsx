@@ -9,6 +9,7 @@ import { DownloadDoc } from "../../ui/DownloadDoc";
 import b from "../../ui/button.module.css";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
+import { Paper, PaperLine } from "../../ui/templates";
 import { candViews, nameOf } from "../log";
 import { offerCouple, offerOf, mayMark, OFFER_KEY, letterLines,
   type OfferView } from "../offers";
@@ -203,8 +204,7 @@ export function OfferPanel(p: { id: string }) {
       <Handoff o={o} hand={hand} hr={hr} />
       <div className={s.group}>
         <h3 className={s.h3}>{t("swRecruiting.opLetter")}</h3>
-        <div className={s.draft}>{mask(letterLines(data, o).join("\n"))}
-        </div>
+        <OfferLetter o={o} />
         <div className={s.row}>
           <DownloadDoc doc={() => offerPdf(data, o)} filename={
             `offer-${o.number}`} />
@@ -214,6 +214,34 @@ export function OfferPanel(p: { id: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The letter as a paper sheet (ui/templates/Paper): the company's
+ * letterhead, the pay as leader lines through <Money> (so Hide
+ * amounts hides them), the same words as the downloaded letter.
+ */
+function OfferLetter(p: { o: OfferView }) {
+  const { data } = useRec();
+  const { t } = useLocale();
+  const lines = letterLines(data, p.o);
+  const n = p.o.parts.length;
+  const para = (l: string, i: number) => l === "" ? null
+    : <p key={`${i}:${l}`}>{l}</p>;
+  return (
+    <Paper label={t("swRecruiting.opLetter")} company={lines[0] ?? ""}
+      title={lines[1] ?? ""} reference={p.o.number}>
+      {lines.slice(3, 6).map(para)}
+      {p.o.parts.map((x) => (
+        <PaperLine key={x.label} label={x.label} value={<><Money
+          value={x.monthly} size="md" tween={false} /> {t(
+          "swRecruiting.coAMonth")}</>} />))}
+      <PaperLine label={t("swRecruiting.opTotal")} total value={<><Money
+        value={p.o.gross} size="md" tween={false} /> {t(
+        "swRecruiting.coAMonth")}</>} />
+      {lines.slice(7 + n).map(para)}
+    </Paper>
   );
 }
 

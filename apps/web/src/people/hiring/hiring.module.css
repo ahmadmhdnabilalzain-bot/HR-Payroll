@@ -48,6 +48,56 @@
   margin: 0;
 }
 
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.kpis > div {
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 1px solid var(--color-divider);
+}
+
+.kpis > div:first-child,
+.kpis > div:nth-child(odd) {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+.kpis dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.kpis dd {
+  margin: 0;
+}
+
+/* The figure opens its working; at rest it is a figure, not a link. */
+.kpis .kpiBtn[data-worked="true"] {
+  border-block-end-color: transparent;
+}
+
+@media (min-width: 761px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kpis > div:nth-child(odd) {
+    border-inline-start: 1px solid var(--color-divider);
+    padding-inline-start: var(--space-4);
+  }
+
+  .kpis > div:first-child {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;

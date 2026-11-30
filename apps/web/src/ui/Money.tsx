@@ -10,7 +10,7 @@ import { RollFace } from "./Rolling";
 import s from "./Money.module.css";
 import { safeAnimate } from "./safeAnimate";
 
-type Size = "hero" | "lg" | "md" | "sm";
+type Size = "hero" | "xl" | "lg" | "md" | "sm";
 
 const MASK = "•".repeat(6);
 
