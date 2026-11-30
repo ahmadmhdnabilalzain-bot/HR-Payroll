@@ -30,7 +30,7 @@ const quick = [
     "leave-advance")),
   shard("people", "quick", 25, spec("people-moves", "team", "papers",
     "expiry-papers", "exit-files", "esign-d5", "hiring", "recruiting",
-    "talent", "hiring-req", "appraisals", "org-grades-bb3", "okr",
+    "talent", "hiring-req", "appraisals", "org-grades-bb3", "okr", "learning",
     "policies-h15", "home-people-d",
     "open-document", "docread")),
   shard("requests", "quick", 20, spec("ask-words", "asks-bb1",
