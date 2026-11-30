@@ -99,7 +99,9 @@ export function PhoneTabs(p: { route: Route }) {
       <button type="button" className={s.tab} aria-haspopup="dialog"
         aria-current={here === "more" ? "page" : undefined}
         onClick={() => openIndex(word !== null && word !== "home" ? word
-          : (barFor(seat).find((w) => w !== "home") ?? "people"))}>
+          : (entries.find((e) => !slots.includes(e) && e.id !== "home" &&
+            e.id !== "inbox")?.section ??
+            barFor(seat).find((w) => w !== "home") ?? "people"))}>
         <Icon name="more" size={22} />
         <span>{t("shell.navMore")}</span>
       </button>

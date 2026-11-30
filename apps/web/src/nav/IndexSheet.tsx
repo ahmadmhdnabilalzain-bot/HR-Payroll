@@ -35,7 +35,7 @@ export function IndexSheet() {
   useEffect(() => {
     if (open === null) return;
     const bar = document.querySelector('[data-vt="bar"]');
-    const edge = bar?.getBoundingClientRect().bottom ?? 57;
+    const edge = Math.max(0, bar?.getBoundingClientRect().bottom ?? 57);
     ref.current?.style.setProperty("--ix-top", `${Math.round(edge)}px`);
   }, [open]);
   return (
@@ -53,6 +53,10 @@ function Sheet(p: { section: SectionId }) {
   const seat = seatOf(state);
   const c = { data, state };
   const [query, setQuery] = useState("");
+  // On a touch screen the filter must not grab focus: the keyboard
+  // would rise over the list the person came to read.
+  const [typing] = useState(() => typeof matchMedia !== "function" ||
+    matchMedia("(pointer: fine)").matches);
   const body = useRef<HTMLDivElement>(null);
   const groups = useMemo(() => indexGroups(seat, p.section, c, lang,
     t("shell.groupMore"), query), [seat, p.section, data, state, lang, t,
@@ -117,12 +121,13 @@ function Sheet(p: { section: SectionId }) {
             <span className="visually-hidden">
               {t("nav.indexFilter", { section: label })}
             </span>
-            <input type="search" autoFocus value={query}
+            <input type="search" autoFocus={typing} value={query}
               placeholder={t("nav.indexFilter", { section: label })}
               data-no-dirty=""
               onChange={(e) => setQuery(e.target.value)} />
           </label>
-          <button type="button" className={s.close} onClick={closeIndex}>
+          <button type="button" className={s.close} autoFocus={!typing}
+            onClick={closeIndex}>
             {t("nav.indexClose")}
           </button>
         </header>

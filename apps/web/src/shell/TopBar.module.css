@@ -477,3 +477,11 @@
     min-inline-size: 44px;
   }
 }
+
+/* A phone on its side has about 340 px of height: the top bar scrolls
+ * away with the page so the docked bars do not take half the screen. */
+@media (pointer: coarse) and (max-height: 500px) {
+  .bar {
+    position: static;
+  }
+}
