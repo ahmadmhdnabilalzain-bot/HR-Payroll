@@ -6241,3 +6241,12 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+## 24dq. Built: inventory depth (task 26, 30 Nov 2026)
+Branch claude/build-inventory-depth. Locations and bins, transfers through
+in-transit (only a shortage posts), reorder rules with a purchase port and
+a stock-side fallback, enforced reservations (one outflow function),
+receipts from purchase orders through a port, counts that reconcile
+against movements since the freeze, valuation per item and place tied to
+1320, reports with PDFs, Arabic, audit lines. Headline figures unchanged.
+Details: docs/verification/inventory-depth-2026-11-30.md.
