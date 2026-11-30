@@ -6241,3 +6241,24 @@ docs/verification/reports-builder-2026-11-30.md.
   scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
+
+### 24dq. Built: labour rules from primary sources (task 36, 30 Nov 2026)
+Branch claude/build-labour-rules. Source check:
+docs/research/2026-11-30-labour-rules-sources.md (official text only,
+retrieved 30 Nov). Only CONFIRMED items carry numbers; the rest stay
+"Not computed" with the reason. Built: hire reminders (60/60/90-day
+rules, the client's own reminders, not filings), notice during leave
+(Art 35), probation-once (Art 9), part-time leave and gratuity previews
+(Art 7, ER 18 and 30), ILOE amounts (as of the 2023 MOHRE notice), the
+WPS 85% test (Resolution 340/2026 Art 2), cost of hire, candidate
+retention as a client setting with no built-in number, Emiratisation
+plan on the requisition, email-in resignation review, ER sick-
+misconduct case, plan 5 review items M1, M5, M10, M11. Pack values carry
+source, status and note; worked examples in packages/engine/tests/
+labour-rules.test.ts. Headline figures unchanged. Still unconfirmed:
+permit, medical, Emirates ID and WPS set-up day counts; "cancel within
+N days"; ILOE employer duty; any GCC gratuity formula; 31 Dec check
+date; 2026 amount for 20 to 49 staff; whether an e-mail counts as
+written notice. Open: the sick-misconduct decision is not fed into the
+pay run yet (hook: absence/impact.ts sessionAbsences). Details:
+docs/verification/labour-rules-2026-11-30.md.

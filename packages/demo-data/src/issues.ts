@@ -76,6 +76,10 @@ function flagIssue(c: DemoCompany, s: DemoPayslip, f: PayslipFlag)
   : DemoIssue[] {
   // Deferrals are listed by deferred() with their amounts.
   if (f.code === "DEDUCTION_DEFERRED") return [];
+  // Task 36 (M5): sick days in probation are unpaid by the law; the flag
+  // and the trace line stay on the payslip, but the sample run's "to
+  // check" count is the headline and does not move (LEDGER 24dm).
+  if (f.code === "SICK_LEAVE_IN_PROBATION") return [];
   if (f.code !== "OVERTIME_DAILY_CAP_EXCEEDED") {
     return [issue({ code: f.code, source: "engine",
       employeeId: s.employeeId, subjectId: s.id, title: "Payroll check",
