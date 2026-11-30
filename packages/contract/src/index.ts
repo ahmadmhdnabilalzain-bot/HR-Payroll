@@ -13,6 +13,7 @@ export * from "./payroll";
 export * from "./payroll-absence";
 export * from "./payroll-chain";
 export * from "./payroll-corrections";
+export * from "./payroll-pay-corrections";
 export * from "./payroll-records";
 export * from "./payroll-policy";
 export * from "./sif";

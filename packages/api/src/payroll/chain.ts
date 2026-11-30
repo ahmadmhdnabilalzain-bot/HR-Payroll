@@ -83,7 +83,8 @@ export async function putPayRunChain(ctx: ReqCtx<PayRunChainInput>)
 }
 
 /** Whether this caller may sign the step, by the step's own rule. */
-async function mayCarry(ctx: ReqCtx, who: ChainStep["who"]): Promise<boolean> {
+export async function mayCarry(ctx: ReqCtx, who: ChainStep["who"])
+  : Promise<boolean> {
   const role = ctx.tenant!.role;
   if (who === "owner") return role === "owner";
   if (role !== "owner" && role !== "hr") return false;
