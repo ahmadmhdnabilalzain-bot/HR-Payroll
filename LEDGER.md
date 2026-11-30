@@ -5617,8 +5617,16 @@ Standing rule (applies to every session and agent):
   to this ledger in the section "Competitor gaps: pending build" below
   without asking. One row each: capability, who documents it, source
   number and date, MubinFlow today, status PENDING BUILD.
-- PENDING BUILD is a backlog status only: no dates, no promise to a
-  customer, and sales material labels such items "Planned", never built.
+- OWNER CLARIFICATION (30 Nov, later): PENDING BUILD items are a PROMISE to
+  the customer: they will be available in the full product at handover.
+  Sales material labels them "Included at handover (not in today's
+  demonstration)", never "built" and never in the present tense. No dates
+  are given unless the owner supplies them. Scope of each item is fixed
+  with the customer in the contract; items whose rule source or scope is
+  unclear (insurance brokerage, UAE-national pension computation, DIFC
+  DEWS) are confirmed with the owner before the promise is worded.
+  Standing limits stay: no compliance, certification or regulator-
+  acceptance claims in any promise.
 - When an item is built, change its status and move it to the built list.
 - Also keep a list of "no one has this" differentiators (features the
   competitors do not document); sales material may call them ours only
