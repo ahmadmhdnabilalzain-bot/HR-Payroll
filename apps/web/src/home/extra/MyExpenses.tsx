@@ -121,7 +121,9 @@ export function MyExpenses() {
           submitLabel={W.submit} onClose={() => setOpen(false)}
           fields={[
             { key: "kind", label: W.kind, kind: "select", required: true,
-              initial: "", options: [{ value: "", label: W.chooseKind },
+              initial: data.more.expenseKinds.includes(pv.docType ?? "")
+                ? pv.docType ?? "" : "",
+              options: [{ value: "", label: W.chooseKind },
                 ...data.more.expenseKinds.map((k) => ({ value: k,
                   label: k }))] },
             { key: "date", label: W.date, kind: "date", required: true,
@@ -129,7 +131,8 @@ export function MyExpenses() {
             { key: "amount", label: W.amount, kind: "text", required: true,
               initial: (pv.total ?? "").replace(/,/g, ""),
               help: W.limitHelp },
-            { key: "vat", label: W.vat, kind: "text", initial: "",
+            { key: "vat", label: W.vat, kind: "text",
+              initial: (pv.vat ?? "").replace(/,/g, ""),
               help: W.vatHelp },
             { key: "note", label: W.note, kind: "textarea",
               initial: pending === undefined ? "" : [pv.supplier, pv.number]
