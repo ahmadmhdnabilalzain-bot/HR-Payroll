@@ -15,7 +15,7 @@ const D = __dirname;
     return { id: p.id, scroll: p.scrollHeight, client: p.clientHeight, contentBottom: Math.round(lastContent), footBottom: Math.round(last), pageBottom: Math.round(p.getBoundingClientRect().bottom) };
   }));
   const small = await pg.evaluate(() => { const bad = new Set(); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    while (w.nextNode()) { const n = w.currentNode; if (!n.textContent.trim()) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize) * 0.75; if (fs < 7.49) bad.add(n.parentElement.tagName + '.' + n.parentElement.className + ' ' + fs.toFixed(2)); } return [...bad]; });
+    while (w.nextNode()) { const n = w.currentNode; if (!n.textContent.trim()) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize) * 0.75; if (fs < 7.99) bad.add(n.parentElement.tagName + '.' + n.parentElement.className + ' ' + fs.toFixed(2)); } return [...bad]; });
   console.log('SMALL', JSON.stringify(small));
   console.log(JSON.stringify(over));
   const bad = over.filter((o) => o.scroll > o.client || o.footBottom > o.pageBottom - 30);
