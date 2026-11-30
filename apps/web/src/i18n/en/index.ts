@@ -7,6 +7,7 @@ import { flags } from "./flags";
 import { home } from "./home";
 import { inbox } from "./inbox";
 import { kit } from "./kit";
+import { mailmerge } from "./mailmerge";
 import { me } from "./me";
 import { nav } from "./nav";
 import { payfx } from "./payfx";
@@ -23,6 +24,6 @@ import { welcome } from "./welcome";
 /** The English catalog; the Arabic one is typed from it. */
 export const en = { absence, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav };
+  resign, flags, exitdoc, warnings, kit, nav, mailmerge };
 
 export type EnCatalog = typeof en;
