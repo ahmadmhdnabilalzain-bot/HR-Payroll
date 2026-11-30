@@ -2,6 +2,13 @@
 
 ## START HERE (updated 29 Nov 2026, account switch)
 
+**Update 30 Nov (owner ruling): work continues on
+`claude/affectionate-carson-0qoxdu` and pushes go there. The old dev branch
+`claude/quirky-wozniak-b7xkvr` is the live demo (wave 1d) until the next
+deploy. Pending, in order: UI upgrade (24cq, 24cr), e2e shards green, client
+walkthrough and full gate, deploy (24cs), then the training video recorded
+on the final app. Marketing PDFs and launch film v3 run alongside.**
+
 **Update 29 Nov (later):** most of the Monday list is merged on branch
 `claude/affectionate-carson-0qoxdu` (LEDGER sections 24 to 24c); item pages
 and the dead-click leftovers were still being built; no merged commit has
@@ -37,7 +44,7 @@ Known gaps (Monday list)
 - Real Safari testing and Arabic native review. Video is paused.
 
 Rules (the owner's, non-negotiable)
-- Push only to claude/quirky-wozniak-b7xkvr (wip branches excepted). Never
+- Push only to claude/affectionate-carson-0qoxdu (owner ruling, 30 Nov). Never
   open a pull request unless the owner says "open the pull request".
 - Laptop first, phone second. Use parallel agents. Text-only short updates.
 - Render: touch only hr-payroll-* resources, never manar-erp. Deploys are
