@@ -55,10 +55,32 @@ describe("unused leave at exit (one rule, exact share of a day)", () => {
       .toThrow(code("INVALID_LEAVE_DAYS"));
   });
 
-  it("service under a full year is refused (a different rule)", () => {
-    expect(() => unusedLeaveAtExit({ joiningDate: "2026-03-10",
+  it("service of six months or less is refused (not covered)", () => {
+    expect(() => unusedLeaveAtExit({ joiningDate: "2026-04-15",
       lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 0 }))
       .toThrow(code("LEAVE_ACCRUAL_NOT_COVERED"));
+    expect(() => unusedLeaveAtExit({ joiningDate: "2026-10-20",
+      lastWorkingDate: "2026-12-15", annualDays: 30, takenHalves: 0 }))
+      .toThrow(code("LEAVE_ACCRUAL_NOT_COVERED"));
+  });
+
+  it("six to twelve months: two days a month (Art 29(1)(b))", () => {
+    const f = unusedLeaveAtExit({ joiningDate: "2026-01-10",
+      lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 2 });
+    expect(f.firstYear).toBe(true);
+    expect(f.annualDays).toBe(24);
+    expect(f.fullMonths).toBe(8);
+    expect(f.num).toBe(24n * (8n * 31n + 15n) - 2n * 6n * 31n);
+    expect(f.den).toBe(12n * 31n);
+    const across = unusedLeaveAtExit({ joiningDate: "2025-06-10",
+      lastWorkingDate: "2026-03-20", annualDays: 30, takenHalves: 0 });
+    expect(across.fullMonths).toBe(8);
+    expect(unusedLeaveAtExit({ joiningDate: "2025-10-15",
+      lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 0 })
+      .firstYear).toBe(false);
+  });
+
+  it("a full year of service still uses the annual days", () => {
     const ok = unusedLeaveAtExit({ joiningDate: "2025-10-15",
       lastWorkingDate: "2026-10-15", annualDays: 30, takenHalves: 0 });
     expect(ok.fullMonths).toBe(9);

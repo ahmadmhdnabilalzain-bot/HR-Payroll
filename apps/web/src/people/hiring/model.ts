@@ -132,7 +132,8 @@ export function requestsNow(d: DemoData, s: S): RequestNow[] {
     }
     for (const st of steps) {
       if (st.to === "on-hold") heldFrom = st.from;
-      if (st.to === "open" && st.from === "with-gm") signed = st.on;
+      if (st.to === "open" && (st.from === "with-gm" ||
+        st.from === "with-hr")) signed = st.on;
       status = st.to;
     }
     const req = reqs.find((x) => x.id === r.requisitionId);
@@ -218,8 +219,11 @@ export function actsFor(r: RequestNow, role: Role, me: string,
   switch (r.status) {
     case "with-hr":
       if (hr) {
-        out.push(ACT("send", "Send for sign-off", "with-gm", "optional",
-          true), ACT("changes", "Ask for changes", "changes", "required"),
+        // The one-step chain: HR alone signs it off (24cf, owner Q5).
+        out.push(chainOfExtras(r.extras) === "hr-only"
+          ? ACT("signoff", "Sign off", "open", "optional", true)
+          : ACT("send", "Send for sign-off", "with-gm", "optional",
+            true), ACT("changes", "Ask for changes", "changes", "required"),
         ACT("hold", "Put on hold", "on-hold", "optional"));
       }
       break;

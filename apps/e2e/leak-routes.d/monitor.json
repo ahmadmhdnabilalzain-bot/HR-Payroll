@@ -1,0 +1,7 @@
+{
+ "it": [
+  "#/monitor",
+  "#/monitor/uptime",
+  "#/monitor/rules"
+ ]
+}

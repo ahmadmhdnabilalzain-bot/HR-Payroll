@@ -1,0 +1,50 @@
+{
+ "hr": [
+  "#/desk/concierge"
+ ],
+ "gm": [
+  "#/desk/concierge"
+ ],
+ "manager": [
+  "#/desk/concierge"
+ ],
+ "employee": [
+  "#/desk/concierge"
+ ],
+ "it": [
+  "#/desk/concierge"
+ ],
+ "finance_officer": [
+  "#/desk/concierge"
+ ],
+ "accountant": [
+  "#/desk/concierge"
+ ],
+ "pro_coordinator": [
+  "#/desk/concierge"
+ ],
+ "office_admin": [
+  "#/desk/concierge"
+ ],
+ "compliance_officer": [
+  "#/desk/concierge"
+ ],
+ "fleet_manager": [
+  "#/desk/concierge"
+ ],
+ "recruiter": [
+  "#/desk/concierge"
+ ],
+ "branch_manager": [
+  "#/desk/concierge"
+ ],
+ "auditor_readonly": [
+  "#/desk/concierge"
+ ],
+ "sales_manager": [
+  "#/desk/concierge"
+ ],
+ "sales_rep": [
+  "#/desk/concierge"
+ ]
+}

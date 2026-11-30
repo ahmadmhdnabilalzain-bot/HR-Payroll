@@ -72,6 +72,7 @@ function Detail() {
       done(false);
     }
   };
+  // i18n-ok: the spreadsheet tab name, a file label
   const source = () => [{ name: "Mapping", title: w("listTitle"),
     subtitle: DISCLAIMER[lang],
     header: [w("area"), w("does"), w("evidence"), w("status")],

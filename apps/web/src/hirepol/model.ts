@@ -1,8 +1,9 @@
 import {
   CHAINS,
+  CHAIN_IDS,
   DEFAULT_CHAIN,
-  isChainId,
   type ChainId,
+  type Seat,
   type Signed,
 } from "../payrun/flow/chain";
 import { isFils } from "../payrun/flow/model";
@@ -19,11 +20,21 @@ import type { DemoData } from "../demo/data/types";
  * checked on the way in with `isFils`. Pure: nothing here reads a
  * screen.
  */
-export type HireChainId = ChainId;
+/**
+ * The pay run's two chains and the one-step preset (HR alone), which
+ * is for hiring only, so it is not added to the shared chain list.
+ * The API names the same three (`hr-only`, `hr-gm`, `hr-finance-gm`).
+ */
+export type HireChainId = ChainId | "hr-only";
 export const HIRE_DEFAULT_CHAIN: HireChainId = DEFAULT_CHAIN;
 /** The seeded story is HR then the General Manager, as before. */
 export const HIRE_START_CHAIN: HireChainId = "hr-gm";
-export { isChainId };
+export const HIRE_CHAIN_IDS: readonly HireChainId[] = [...CHAIN_IDS,
+  "hr-only"];
+const HIRE_CHAINS: Readonly<Record<HireChainId, readonly Seat[]>> = {
+  ...CHAINS, "hr-only": ["hr"] };
+export const isChainId = (x: unknown): x is HireChainId =>
+  typeof x === "string" && (HIRE_CHAIN_IDS as readonly string[]).includes(x);
 
 export const ALLOWANCES = ["basic", "housing", "transport", "other"] as
   const;
@@ -251,10 +262,10 @@ export const HIREPOL_INITIAL: HirePolSlice = { hirePol: {
   chain: HIRE_START_CHAIN, showNationality: false, edits: {}, custom: [],
   checks: {}, log: [], seq: 1 } };
 
-/** The seats a request passes, in order (HR, [Finance], GM). */
-export const seatsOf = (chain: HireChainId) => CHAINS[chain];
+/** The seats a request passes, in order (HR, [Finance], [GM]). */
+export const seatsOf = (chain: HireChainId) => HIRE_CHAINS[chain];
 export const needsFinance = (chain: HireChainId): boolean =>
-  CHAINS[chain].includes("finance");
+  HIRE_CHAINS[chain].includes("finance");
 
 /** The chain a request follows: the one it was raised under. */
 export const chainOfExtras = (x: HireExtras | null): HireChainId =>

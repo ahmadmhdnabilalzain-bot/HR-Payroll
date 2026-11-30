@@ -12,6 +12,9 @@ import { expenseReports, expensesFlow } from "./conformance-expenses";
 import { hrFlow } from "./conformance-hr";
 import { messagingFlow } from "./conformance-messaging";
 import { monitorFlow } from "./conformance-monitor";
+import { biFlow } from "./conformance-bi";
+import { proFlow } from "./conformance-pro";
+import { warningsFlow } from "./conformance-warnings";
 import { recoveryFlow } from "./conformance-recovery";
 import { tenantFlow } from "./conformance-tenant";
 import { purchaseFlow } from "./conformance-purchase";
@@ -113,10 +116,14 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,
     empId: emp, company: c });
   await timeFlow({ hit, owner, emp: e.body.token, c, empId: emp });
+  await warningsFlow(ctx, hit, { owner, emp: e.body.token, c,
+    empId: emp });
   await hrFlow(hit, { owner, ownerId: su.body.user.id, owner2,
     emp: e.body.token, empUserId: e.body.user.id, employeeId: emp, c });
   await recoveryFlow(ctx, hit, owner, c);
   await monitorFlow(ctx, hit, { owner, c });
+  await proFlow(hit, { owner, c });
+  await biFlow(hit, { owner, c });
   await setCrmModule(ctx, c, su.body.user.id, true);
   await crmFlow(hit, owner, owner2, o2.body.user.id, c);
   await messagingFlow(ctx, hit, { owner, c });

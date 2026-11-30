@@ -74,6 +74,11 @@ export function sickMisconductCheck(input: SickMisconductInput):
     notes.push("Executive Regulation Art 20 asks for a report of the " +
       "competent authority for alcohol or drugs: none is on file");
   }
+  if (input.reason === "safety-instructions") {
+    notes.push("Executive Regulation Art 20 asks that the worker was " +
+      "aware of the safety instruction: the worker's confirmed " +
+      "awareness of it must be on file");
+  }
   if (unpaidDates.length > 0) {
     notes.push("the finding of misconduct is the caller's; the engine " +
       "does not decide it");

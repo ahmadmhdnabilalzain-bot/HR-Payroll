@@ -1,3 +1,4 @@
+import { LEDGER_EXPENSE_EXAMPLES } from "./examples-ledger-expense";
 import { LEDGER_REPORT_EXAMPLES } from "./examples-ledger-reports";
 
 const ID = "7b1e0f84-0000-4000-8000-000000000a01";
@@ -20,6 +21,7 @@ const journal = {
 /** One valid example per slice A1b response schema (and slice D's). */
 export const LEDGER_EXAMPLES: Record<string, unknown> = {
   ...LEDGER_REPORT_EXAMPLES,
+  ...LEDGER_EXPENSE_EXAMPLES,
   JournalRead: journal,
   JournalReadList: { items: [journal], truncated: false, next: null },
   JournalDraftView: { id: ID, entityId: ENT, status: "prepared",

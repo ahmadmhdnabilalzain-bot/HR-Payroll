@@ -103,15 +103,23 @@ recs: readonly ProbRec[], asOf: string): Period[] {
 
 export type ProbFlag = "second" | "over";
 
-export interface Check { flags: ProbFlag[]; countsToward: number }
+export interface Check { flags: ProbFlag[]; countsToward: number;
+  /** True when a period starts before the first rule pack (2022-02-02):
+   * the engine does not compute it, so that period is not checked. */
+  notChecked: boolean }
 
 /** The engine's check over a person's periods, each against those
  * before it. */
 export function checkPeriods(ps: readonly Period[], asOf: string): Check {
   const flags = new Set<ProbFlag>();
+  let notChecked = false;
   ps.forEach((p, i) => {
     const r = checkProbationOnce({ priorProbations: ps.slice(0, i),
       proposedStartDate: p.startDate, proposedMonths: p.months }).value;
+    if (!r.computed) {
+      notChecked = true;
+      return;
+    }
     if (r.flags.includes("second-probation-same-employer")) {
       flags.add("second");
     }
@@ -120,7 +128,7 @@ export function checkPeriods(ps: readonly Period[], asOf: string): Check {
   const all = ps.length === 0 ? 0 : checkProbationOnce({
     priorProbations: ps, proposedStartDate: asOf, proposedMonths: 1 })
     .value.priorCountsTowardService;
-  return { flags: [...flags], countsToward: all };
+  return { flags: [...flags], countsToward: all, notChecked };
 }
 
 export type ProbWhy = "bad-person" | "bad-date" | "bad-months" |
@@ -143,6 +151,9 @@ prior: readonly Period[]): ProbWhy | null {
   const r = checkProbationOnce({
     priorProbations: p.otherEntity ? [] : prior,
     proposedStartDate: p.start, proposedMonths: p.months }).value;
+  // A start before the first rule pack cannot be checked: it is
+  // recorded and shown as not checked, never refused or a crash.
+  if (!r.computed) return null;
   if (r.flags.includes("over-maximum-months")) return "over";
   if (r.flags.includes("second-probation-same-employer")) return "second";
   return null;

@@ -22,6 +22,8 @@ export const HR_ID_KIND: Record<string, string | null> = {
   getEmploymentTerms: "employee",
   listExits: null,
   getExit: "exit",
+  getExitPolicy: null,
+  getExitSettlementSignature: "exit",
   listGoals: null,
   getGoal: "goal",
 };

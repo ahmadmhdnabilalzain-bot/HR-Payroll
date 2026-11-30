@@ -1,0 +1,62 @@
+{
+ "hr": [
+  "#/time-off/clock-log"
+ ],
+ "gm": [
+  "#/time-off/clock-log"
+ ],
+ "manager": [
+  "#/me/clock",
+  "#/me/attendance",
+  "#/time-off/clock-log"
+ ],
+ "employee": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "finance_officer": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "accountant": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "pro_coordinator": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "office_admin": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "compliance_officer": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "fleet_manager": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "recruiter": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "branch_manager": [
+  "#/me/clock",
+  "#/me/attendance",
+  "#/time-off/clock-log"
+ ],
+ "auditor_readonly": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "sales_manager": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "sales_rep": [
+  "#/me/clock",
+  "#/me/attendance"
+ ]
+}

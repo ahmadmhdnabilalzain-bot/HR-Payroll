@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import {
   ACCRUAL_METHOD_LIST,
+  BLOCKED_REASON_CODES,
   FINANCE_DEFAULTS,
   MONTH_END_ROUTES,
   RULE_EVENTS,
@@ -96,7 +97,7 @@ describe("month-end routes", () => {
     expect([...ACCRUAL_METHOD_LIST]).toEqual([...ACCRUAL_METHODS]);
     expect([...RULE_TERMS].sort()).toEqual([...POSTING_TERMS].sort());
     expect([...RULE_EVENTS].sort()).toEqual(POSTING_EVENTS.filter((e) =>
-      e !== "pay-run-correction").sort());
+      e !== "pay-run-correction" && e !== "expense-claim-void").sort());
     expect([...SCHEDULE_CLASS_LIST]).toEqual([...SCHEDULE_CLASSES]);
     expect([...SCHEDULE_KIND_LIST]).toEqual([...SCHEDULE_KINDS]);
     for (const r of MONTH_END_ROUTES) {
@@ -135,6 +136,12 @@ describe("month-end routes", () => {
         "&period=2026-02"));
       expect(dry.status, dry.text).toBe(200);
       expect(dry.body.blocked.length).toBeGreaterThan(0);
+      // Stable codes, never prose: a code, the item and a detail.
+      expect(dry.body.blocked).toContainEqual({
+        code: "ACCRUAL_METHOD_NOT_SET", item: "provision", detail: null });
+      for (const b of dry.body.blocked) {
+        expect(BLOCKED_REASON_CODES).toContain(b.code);
+      }
       const p = await prepare();
       expect(p.status).toBe(422);
       expect(p.body.error.code).toBe("MONTH_END_BLOCKED");

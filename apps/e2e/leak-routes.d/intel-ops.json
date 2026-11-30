@@ -1,0 +1,116 @@
+{
+ "hr": [
+  "#/intel/bus-factor",
+  "#/intel/skills",
+  "#/intel/ramp",
+  "#/intel/one-on-one",
+  "#/intel/role-creep",
+  "#/intel/contractors",
+  "#/intel/clash",
+  "#/intel/housing",
+  "#/intel/ppe",
+  "#/intel/roll-call",
+  "#/intel/ops-settings"
+ ],
+ "gm": [
+  "#/intel/bus-factor",
+  "#/intel/skills",
+  "#/intel/ramp",
+  "#/intel/one-on-one",
+  "#/intel/role-creep",
+  "#/intel/contractors",
+  "#/intel/clash",
+  "#/intel/housing",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "manager": [
+  "#/intel/bus-factor",
+  "#/intel/skills",
+  "#/intel/ramp",
+  "#/intel/one-on-one",
+  "#/intel/role-creep",
+  "#/intel/clash",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "employee": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "it": [
+  "#/intel/roll-call"
+ ],
+ "finance_officer": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "accountant": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "pro_coordinator": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "office_admin": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "compliance_officer": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "fleet_manager": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "recruiter": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "branch_manager": [
+  "#/intel/bus-factor",
+  "#/intel/skills",
+  "#/intel/ramp",
+  "#/intel/one-on-one",
+  "#/intel/role-creep",
+  "#/intel/clash",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "auditor_readonly": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "sales_manager": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "sales_rep": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ]
+}

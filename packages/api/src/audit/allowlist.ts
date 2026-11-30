@@ -7,6 +7,9 @@ import { EXPENSE_AUDIT_CHECKS } from "./allowlist-expenses";
 import { LEDGER_AUDIT_CHECKS } from "./allowlist-ledger";
 import { PAY_AUDIT_CHECKS } from "./allowlist-pay";
 import { PAYMENT_AUDIT_CHECKS } from "./allowlist-payment";
+import { WARNING_AUDIT_CHECKS } from "./allowlist-warnings";
+import { EXIT_POLICY_AUDIT_CHECKS } from "./allowlist-exit-policy";
+import { PRO_AUDIT_CHECKS } from "./allowlist-pro";
 import { PRIVACY_AUDIT_CHECKS } from "./allowlist-privacy";
 
 /**
@@ -83,6 +86,9 @@ const CHECKS: Record<string, Check> = {
   ...LEDGER_AUDIT_CHECKS,
   ...PAY_AUDIT_CHECKS,
   ...PAYMENT_AUDIT_CHECKS,
+  ...WARNING_AUDIT_CHECKS,
+  ...EXIT_POLICY_AUDIT_CHECKS,
+  ...PRO_AUDIT_CHECKS,
   ...PRIVACY_AUDIT_CHECKS,
 };
 

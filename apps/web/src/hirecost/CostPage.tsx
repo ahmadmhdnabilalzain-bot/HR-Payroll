@@ -4,6 +4,7 @@ import { hrefOf } from "../demo/route";
 import { parseAmountInput } from "../i18n/amount-input";
 import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
+import { amountsHidden } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
@@ -16,6 +17,8 @@ import s from "./hirecost.module.css";
 function Hourly() {
   const o = useHc();
   const { say, hc } = o;
+  // Hide amounts and the IT seat: no typed rate is shown or taken.
+  const hidden = amountsHidden(o.state);
   const [text, setText] = useState("");
   const [bad, setBad] = useState(false);
   const save = (): void => {
@@ -38,13 +41,16 @@ function Hourly() {
           : say("hourlyNow", { amount: o.money(hc.hourlyFils) })}</p>
       <label className={h.field}>
         <span>{say("hourlyLabel")}</span>
-        <input inputMode="decimal" value={text} disabled={!o.may}
+        <input inputMode="decimal" value={hidden ? "" : text}
+          disabled={hidden || !o.may}
           onChange={(e) => setText(e.target.value)} />
-        {bad && <small role="alert">{say("hourlyBad")}</small>}
+        {hidden && <small>{say("hourlyHidden")}</small>}
+        {bad && !hidden && <small role="alert">{say("hourlyBad")}</small>}
       </label>
       <div className={s.actions}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          disabled={!o.may} onClick={save}>{say("hourlySave")}</button>
+          disabled={hidden || !o.may} onClick={save}>
+          {say("hourlySave")}</button>
         <button type="button" className={`${b.btn} ${b.quiet}`}
           disabled={!o.may || hc.hourlyFils === null}
           onClick={() => o.run({ op: "hourly", fils: null },

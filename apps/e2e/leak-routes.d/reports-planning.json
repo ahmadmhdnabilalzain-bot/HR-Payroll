@@ -1,0 +1,18 @@
+{
+ "hr": [
+  "#/reports/comp-plan",
+  "#/reports/workforce-plan",
+  "#/reports/cost-budget",
+  "#/reports/forecast"
+ ],
+ "gm": [
+  "#/reports/comp-plan",
+  "#/reports/workforce-plan",
+  "#/reports/cost-budget",
+  "#/reports/forecast"
+ ],
+ "finance_officer": [
+  "#/reports/cost-budget",
+  "#/reports/forecast"
+ ]
+}

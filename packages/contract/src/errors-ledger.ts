@@ -35,4 +35,7 @@ export const LEDGER_ERROR_STATUS = {
   // Slice D, reports.
   ACCOUNT_NOT_FOUND: 404,
   REPORT_RANGE: 422,
+  // Expense claims in the ledger (24bn).
+  EXPENSE_GROUP_ACCOUNT: 422,
+  CLAIM_LINE_AMOUNT: 422,
 } as const;

@@ -25,6 +25,8 @@ export interface UnusedLeaveInput {
   annualDays: number;
   /** Approved annual leave taken in the year of leaving, in halves. */
   takenHalves: number;
+  /** Days a month for service of six to twelve months (Art 29(1)(b)). */
+  firstYearDaysPerMonth?: number;
 }
 
 export interface UnusedLeave extends LeaveShare {
@@ -32,6 +34,10 @@ export interface UnusedLeave extends LeaveShare {
   daysInLastMonth: number;
   workedInLastMonth: number;
   takenDays: number;
+  /** Days a year the accrual used (24 for the first-year rule). */
+  annualDays: number;
+  /** True when service is six to twelve months (Art 29(1)(b)). */
+  firstYear: boolean;
 }
 
 /**
@@ -39,20 +45,18 @@ export interface UnusedLeave extends LeaveShare {
  * month of the year credited, and the month of leaving credited by the
  * days worked in it (15 of 31); annual leave taken that year is
  * subtracted; never below nothing. Covers service of a full year or
- * more only: Article 29(1)(b) (two days a month for six to twelve
- * months) is a different rule and is refused here
- * (`LEAVE_ACCRUAL_NOT_COVERED`), as are carried days and adjustments,
- * which the caller must know are absent (see the API loader).
+ * more, and (below) service of six to twelve months by Article 29(1)(b);
+ * six months or less is refused (`LEAVE_ACCRUAL_NOT_COVERED`), as are
+ * carried days and adjustments, which the caller must know are absent
+ * (see the API loader).
  */
 export function unusedLeaveAtExit(i: UnusedLeaveInput): UnusedLeave {
   const last = parseIsoDate(i.lastWorkingDate, "lastWorkingDate");
   const joined = parseIsoDate(i.joiningDate, "joiningDate");
-  const anniversary = (joined.y + 1) * 10000 + joined.m * 100 + joined.d;
-  if (last.y * 10000 + last.m * 100 + last.d < anniversary) {
-    throw new EngineError("LEAVE_ACCRUAL_NOT_COVERED",
-      "unused leave at exit is derived only for service of a full year " +
-      "or more (Article 29(1)(a)); enter the days", {
-        joiningDate: i.joiningDate, lastWorkingDate: i.lastWorkingDate });
+  const key = (d: { y: number; m: number; d: number }) =>
+    d.y * 10000 + d.m * 100 + d.d;
+  if (key(last) < key({ y: joined.y + 1, m: joined.m, d: joined.d })) {
+    return firstYear(i, joined, last);
   }
   const fromMonth = joined.y < last.y ? 1 : joined.m + 1;
   const fullMonths = Math.max(0, last.m - fromMonth);
@@ -62,7 +66,43 @@ export function unusedLeaveAtExit(i: UnusedLeaveInput): UnusedLeave {
   const num = accrued - BigInt(i.takenHalves) * BigInt(6 * dim);
   return { num: num < 0n ? 0n : num, den, fullMonths,
     daysInLastMonth: dim, workedInLastMonth: last.d,
-    takenDays: i.takenHalves / 2 };
+    takenDays: i.takenHalves / 2, annualDays: i.annualDays,
+    firstYear: false };
+}
+
+type Ymd = { y: number; m: number; d: number };
+
+/**
+ * Service of more than six months and less than a year: Article 29(1)(b),
+ * "Two days for each month". The months run from the month after joining
+ * to the month before leaving, the month of leaving by days worked (the
+ * same reading as above); leave taken since joining is subtracted. Six
+ * months or less is not covered here (the text starts after six months).
+ */
+function firstYear(i: UnusedLeaveInput, joined: Ymd, last: Ymd)
+  : UnusedLeave {
+  const six = joined.m + 6;
+  const sixY = joined.y + (six > 12 ? 1 : 0);
+  const sixM = ((six - 1) % 12) + 1;
+  const sixD = Math.min(joined.d, daysInMonth(sixY, sixM));
+  const over = last.y * 10000 + last.m * 100 + last.d >
+    sixY * 10000 + sixM * 100 + sixD;
+  if (!over) {
+    throw new EngineError("LEAVE_ACCRUAL_NOT_COVERED",
+      "unused leave at exit is derived for service of more than six " +
+      "months (Article 29(1)(b)); enter the days", {
+        joiningDate: i.joiningDate, lastWorkingDate: i.lastWorkingDate });
+  }
+  const perMonth = i.firstYearDaysPerMonth ?? 2;
+  const fullMonths = Math.max(0,
+    (last.y - joined.y) * 12 + last.m - joined.m - 1);
+  const dim = daysInMonth(last.y, last.m);
+  const annualDays = perMonth * 12;
+  const accrued = BigInt(annualDays) * BigInt(fullMonths * dim + last.d);
+  const num = accrued - BigInt(i.takenHalves) * BigInt(6 * dim);
+  return { num: num < 0n ? 0n : num, den: BigInt(12 * dim), fullMonths,
+    daysInLastMonth: dim, workedInLastMonth: last.d,
+    takenDays: i.takenHalves / 2, annualDays, firstYear: true };
 }
 
 /** Days for display only, two decimals, half up. Never used to pay. */

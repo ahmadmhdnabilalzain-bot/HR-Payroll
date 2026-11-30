@@ -6229,6 +6229,40 @@ masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
 headline figures unchanged. Details and the list of registrations to remove:
 docs/verification/reports-builder-2026-11-30.md.
 
+### 24dp. Owner rule: no deployment until the owner says so (30 Nov 2026)
+- The controller does NOT deploy, update the Blueprint or touch Render until
+  the owner says so in plain words. More will be added first; there will be
+  ONE deployment to Render at the end. The live site stays on wave 1d
+  (commit 7744898) until then. Supersedes the 22:30 cut-line, the 23:15 gate
+  and the 23:30 deploy window of the controller prompt (the cut-line only
+  ever applied to that planned deploy).
+- Quality rules stay: nothing red is merged into the integration branch;
+  every session keeps a green checkpoint pushed; the full release gate (leak
+  scans, no-dead and blank walks, fail-open walks, the Render-like CSP check,
+  golden text with figure proof, headline figures) runs once on the final tree
+  before the deploy is even proposed to the owner.
+
+### 24dq. Built: labour rules from primary sources (task 36, 30 Nov 2026)
+Branch claude/build-labour-rules. Source check:
+docs/research/2026-11-30-labour-rules-sources.md (official text only,
+retrieved 30 Nov). Only CONFIRMED items carry numbers; the rest stay
+"Not computed" with the reason. Built: hire reminders (60/60/90-day
+rules, the client's own reminders, not filings), notice during leave
+(Art 35), probation-once (Art 9), part-time leave and gratuity previews
+(Art 7, ER 18 and 30), ILOE amounts (as of the 2023 MOHRE notice), the
+WPS 85% test (Resolution 340/2026 Art 2), cost of hire, candidate
+retention as a client setting with no built-in number, Emiratisation
+plan on the requisition, email-in resignation review, ER sick-
+misconduct case, plan 5 review items M1, M5, M10, M11. Pack values carry
+source, status and note; worked examples in packages/engine/tests/
+labour-rules.test.ts. Headline figures unchanged. Still unconfirmed:
+permit, medical, Emirates ID and WPS set-up day counts; "cancel within
+N days"; ILOE employer duty; any GCC gratuity formula; 31 Dec check
+date; 2026 amount for 20 to 49 staff; whether an e-mail counts as
+written notice. Open: the sick-misconduct decision is not fed into the
+pay run yet (hook: absence/impact.ts sessionAbsences). Details:
+docs/verification/labour-rules-2026-11-30.md.
+
 ### 24dp. Built: CRM and sales (task 16, 30 Nov 2026)
 - Module `crm` is built on branch claude/build-crm-sales: contract
   schemas and four templates as data (generic, trading, bank-products,
@@ -6640,6 +6674,21 @@ docs/verification/reports-builder-2026-11-30.md.
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
 
+## 24dq. Built: intelligence ideas 24g to 24k (task 35, 30 Nov 2026)
+Branch claude/build-intel-ideas. Thirteen desk modules, each with an explain
+drawer, English and Arabic words, audit lines, seat rules and Hide amounts
+masking: midday-break evidence, residence tracker (declared travel),
+payroll cash-flow forecast, remittance split (port, demo adapter, moves no
+money), calendar focus and meeting cost (grade-band rates), office-space
+optimiser (declared attendance), sales quota balancer, hiring ROI and revenue
+per head, duplicate-work radar and building-systems ports (labelled demo
+adapters), corporate-tax disallowed-expense flags (rules read from the
+official Decree-Law text, unverified ones not built), policy against
+practice, IP-leak offboarding checklist. Skipped: market salary radar (the
+Pay benchmarks module already covers it from the client's own survey) and
+card auto-freeze (no card feature exists). Everything else excluded by the
+24j to 24l rulings stays excluded. No deployment (24dp). Details:
+docs/verification/intel-ideas-2026-11-30.md.
 ## 24dq. Built: provider interface, Demo model, read-only MCP (task 30)
 PLT-011 beyond the rule-based finders, with NO real model call and no
 claim of one. `packages/ai`: provider contract and guard pipeline (per-
@@ -6723,3 +6772,15 @@ docs/verification/ux-residuals-2026-11-30.md.
   with plain readings and explain drawers, a page per platform; the CSV import
   is the small 'Add data by file' alternative. The future Marketing module is
   not part of this.
+
+### 24dx. Built: API for people and books (task 33, 30 Nov 2026)
+Branch claude/build-api-people-ledger. Exit settlement on the exact leave
+share with 6 to 12 months derived and a server visa-cancellation lock;
+exit policy settings; warnings API with the day-justification store;
+expense claims posting to the API ledger with per-group accounts and chart
+top-up; hiring requisition extras and a one-step chain; payables ageing,
+IBAN check, threshold test, field reviews; month-end reason codes and race
+tests; e-invoicing readiness storage; server PRO share portal; API notice
+wording. Deduction cap stays asked for (conflicting texts); no figure
+moved. Details, decisions and open items:
+docs/verification/api-people-ledger-2026-11-30.md.

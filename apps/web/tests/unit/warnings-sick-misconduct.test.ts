@@ -8,6 +8,7 @@ import { ersick as en } from "../../src/i18n/en/ersick";
 import { warnNotes, warnTasks } from "../../src/warnings/feeds";
 import { warningItem } from "../../src/warnings/item";
 import { profileCount, visibleCases } from "../../src/warnings/model";
+import { sessionAbsences } from "../../src/absence/impact";
 import { caseOnSource, checklistOf, sickSources, unpaidSickByMisconduct }
   from "../../src/warnings/sick";
 import { sickT } from "../../src/warnings/sickWords";
@@ -81,6 +82,26 @@ describe("opening the case", () => {
   });
 });
 
+describe("the awareness row (ER Art 20)", () => {
+  it("is needed for safety instructions, not for alcohol or drugs", () => {
+    const row = (g: "alcohol-drugs" | "safety-breach") => checklistOf(
+      open(INITIAL, { ground: g }).warnCases[0]!)
+      .find((r) => r.id === "awareness")!;
+    expect(row("alcohol-drugs")).toMatchObject({ held: false,
+      required: false });
+    expect(row("safety-breach")).toMatchObject({ held: false,
+      required: true });
+  });
+  it("can be recorded later with the evidence", () => {
+    let s = open(INITIAL, { ground: "safety-breach" });
+    s = send(s, { type: "warn-sick-evidence", id: s.warnCases[0]!.id,
+      authorityReport: false, medicalReport: false, awareness: true,
+      on: TODAY, by: HR });
+    expect(checklistOf(s.warnCases[0]!).find((r) => r.id === "awareness")
+      ?.held).toBe(true);
+  });
+});
+
 describe("the steps reuse the warnings flow", () => {
   it("the checklist can change until HR records the finding", () => {
     let s = open(INITIAL, { authorityReport: false });
@@ -88,7 +109,7 @@ describe("the steps reuse the warnings flow", () => {
     s = send(s, { type: "warn-sick-evidence", id, authorityReport: true,
       medicalReport: true, on: TODAY, by: HR });
     expect(checklistOf(s.warnCases[0]!).map((r) => r.held))
-      .toEqual([true, false, true]);
+      .toEqual([true, false, false, true]);
     s = decide(statement(s), false);
     const after = send(s, { type: "warn-sick-evidence", id,
       authorityReport: false, medicalReport: false, on: TODAY, by: HR });
@@ -109,7 +130,10 @@ describe("the steps reuse the warnings flow", () => {
       .toBe(false);
     const safety = statement(open(INITIAL, { ground: "safety-breach",
       authorityReport: false }));
-    expect(decide(safety, true).warnCases[0]?.sick?.finding?.unpaid)
+    expect(decide(safety, true).warnCases[0]?.sick?.finding).toBeNull();
+    const aware = statement(open(INITIAL, { ground: "safety-breach",
+      authorityReport: false, awareness: true }));
+    expect(decide(aware, true).warnCases[0]?.sick?.finding?.unpaid)
       .toBe(true);
   });
   it("an unpaid finding needs days that belong to the case", () => {
@@ -238,5 +262,68 @@ describe("wording", () => {
   });
   it("every line fits 80 characters in the catalogue source", () => {
     expect(Object.keys(en).length).toBeGreaterThan(40);
+  });
+});
+
+const sickRecord = (s: DemoState, startDate = DAYS[0]!,
+  endDate = DAYS[2]!): DemoState => reduce(s, { type: "absence-record",
+  draft: { employeeId: EMP, kind: "sick", startDate, endDate, days: 3,
+    reason: "ill", origin: "hr", noShowKey: null, proofNeeded: false,
+    recordedBy: HR, role: "hr", recordedOn: TODAY } } as unknown as Action);
+
+describe("the pay run reads a signed-off unpaid finding", () => {
+  it("turns those sick days into unpaid days, and only those", () => {
+    const st0 = sickRecord(INITIAL);
+    const base = sessionAbsences(d, st0, EMP, 2026, 10);
+    expect(base.absences.filter((a) => a.kind === "unpaid")).toEqual([]);
+    const st = sign(decide(statement(open(st0)), true));
+    const out = sessionAbsences(d, st, EMP, 2026, 10).absences;
+    for (const day of DAYS.slice(0, 2)) {
+      expect(out.filter((a) => a.date === day)).toEqual([
+        { date: day, kind: "unpaid" }]);
+    }
+    expect(out.filter((a) => a.date === DAYS[2]
+      && a.kind === "unpaid")).toEqual([]);
+  });
+  it("a decision of 'paid' or an unsigned case changes nothing", () => {
+    const st0 = sickRecord(INITIAL);
+    const paid = sign(decide(statement(open(st0)), false));
+    expect(sessionAbsences(d, paid, EMP, 2026, 10).absences)
+      .toEqual(sessionAbsences(d, st0, EMP, 2026, 10).absences);
+    const unsigned = decide(statement(open(st0)), true);
+    expect(sessionAbsences(d, unsigned, EMP, 2026, 10).absences)
+      .toEqual(sessionAbsences(d, st0, EMP, 2026, 10).absences);
+  });
+  it("never invents an unpaid day for a voided or edited record", () => {
+    const st0 = sickRecord(INITIAL);
+    const signed = sign(decide(statement(open(st0)), true));
+    const voided = reduce(signed, { type: "absence-void",
+      id: st0.absences[0]!.id } as unknown as Action);
+    expect(sessionAbsences(d, voided, EMP, 2026, 10).absences).toEqual([]);
+    // The record now covers one day only: the others stay absent.
+    const edited = sickRecord(sign(decide(statement(open(INITIAL)),
+      true)), DAYS[0], DAYS[0]);
+    const out = sessionAbsences(d, edited, EMP, 2026, 10).absences;
+    expect(out.map((a) => a.date)).toEqual([DAYS[0]]);
+  });
+  it("a sick day in the run's own payslip also turns unpaid", () => {
+    const signed = sign(decide(statement(open()), true));
+    const none = sessionAbsences(d, signed, EMP, 2026, 10).absences;
+    expect(none).toEqual([]);
+    const seeded = sessionAbsences(d, signed, EMP, 2026, 10,
+      new Set([DAYS[0]!])).absences;
+    expect(seeded).toEqual([{ date: DAYS[0], kind: "unpaid" }]);
+  });
+  it("fx.withAbsences turns a booked sick day unpaid", async () => {
+    const { buildAbsenceFx } = await import("../../src/absence/engine");
+    const fx = buildAbsenceFx();
+    const [id, base] = [...fx.people.entries()][0]!;
+    const day = `${fx.year}-${String(fx.month).padStart(2, "0")}-05`;
+    (base.input.absences as { date: string; kind: string }[])
+      .push({ date: day, kind: "sick" });
+    const out = fx.withAbsences(id, [{ date: day, kind: "unpaid" }], 0, 0)!;
+    const mine = out.input.absences.filter((a) => a.date === day);
+    expect(mine).toEqual([{ date: day, kind: "unpaid" }]);
+    base.input.absences.pop();
   });
 });

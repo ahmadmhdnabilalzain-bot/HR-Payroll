@@ -55,6 +55,18 @@ const requisition = {
   headcount: 1, hiredCount: 0, status: "open", reason: null,
   requestedBy: IDS.user, decidedBy: IDS.user, decidedAt: AT,
   decisionNote: null, createdAt: AT,
+  reasonKind: "new", replacesName: null, startDate: "2026-04-01",
+  urgency: "normal", timeToFillDays: 45, grade: 6,
+  jobDescription: "Keep the books and prepare month-end.",
+  mustHave: ["Bachelor degree in accounting"],
+  niceToHave: ["ERP experience"], templateId: "role:accountant",
+  package: { basic: "6000.00", housing: "2500.00", transport: "500.00",
+    other: "0.00" },
+  yearsMin: 3, nationality: "any", reasonNote: null,
+  chain: "hr-gm",
+  signs: [{ seat: "hr", by: IDS.user, at: AT },
+    { seat: "gm", by: IDS.user, at: AT }],
+  waitingFor: null,
 };
 
 const candidate = {

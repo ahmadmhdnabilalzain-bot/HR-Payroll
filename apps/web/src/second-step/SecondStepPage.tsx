@@ -20,10 +20,10 @@ import { useLocale } from "../i18n/LocaleProvider";
 import s from "./second-step.module.css";
 
 type NumKey = "windowMin" | "maxAttempts" | "lockMin";
-const NUMS: readonly { key: NumKey; label: WordKey; why: WordKey }[] = [
-  { key: "windowMin", label: "windowLabel", why: "exWindow" },
-  { key: "maxAttempts", label: "attemptsLabel", why: "exAttempts" },
-  { key: "lockMin", label: "lockLabel", why: "exLock" },
+const NUMS: readonly { key: NumKey; word: WordKey; why: WordKey }[] = [
+  { key: "windowMin", word: "windowLabel", why: "exWindow" },
+  { key: "maxAttempts", word: "attemptsLabel", why: "exAttempts" },
+  { key: "lockMin", word: "lockLabel", why: "exLock" },
 ];
 
 /** `#/second-step`: the second step setting, its clock and its log. */
@@ -97,14 +97,14 @@ export function SecondStepPage(_p: ViewProps) {
         <h2 id="ss-nums" className={s.blockTitle}>
           {say("numsTitle")}</h2>
         {NUMS.map((n) => (
-          <NumberField key={n.key} k={n.key} label={say(n.label)}
+          <NumberField key={n.key} k={n.key} label={say(n.word)}
             value={cfg[n.key]} canEdit={canEdit}
             onExplain={() => setWhy(n.why)}
             onSave={(v) => save({ ...cfg, [n.key]: v },
               { en: sayIn("en", "cfgNumber", { n: v,
-                label: sayIn("en", n.label) }),
+                label: sayIn("en", n.word) }),
               ar: sayIn("ar", "cfgNumber", { n: v,
-                label: sayIn("ar", n.label) }) })} />
+                label: sayIn("ar", n.word) }) })} />
         ))}
       </section>
       <section className={s.block} aria-labelledby="ss-clock">

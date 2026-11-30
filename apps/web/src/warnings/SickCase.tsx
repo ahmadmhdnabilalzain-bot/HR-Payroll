@@ -30,24 +30,28 @@ function Checklist(p: { c: WarnCase; edit: boolean }) {
   const x = p.c.sick;
   const [auth, setAuth] = useState(x?.authorityReport === true);
   const [med, setMed] = useState(x?.medicalReport === true);
+  const [aware, setAware] = useState(x?.awareness === true);
   if (x === undefined) return null;
   const rows = checklistOf(p.c);
   const tick = (id: string): boolean | undefined =>
-    id === "authority" ? auth : id === "medical" ? med : undefined;
+    id === "authority" ? auth : id === "medical" ? med
+      : id === "awareness" ? aware : undefined;
   return (
     <div className={s.block}>
       <h2 className={s.h2}>{say("evidenceTitle")}</h2>
       <ul className={s.list} data-testid="sick-checklist">
         {rows.map((r) => {
           const label = say(r.id === "authority" ? "chk_authority"
-            : r.id === "statement" ? "chk_statement" : "chk_medical");
+            : r.id === "awareness" ? "chk_awareness"
+              : r.id === "statement" ? "chk_statement" : "chk_medical");
           const t = tick(r.id);
           return (
             <li key={r.id} className={s.line}>
               {p.edit && t !== undefined ? (
                 <label className={k.opt}>
                   <input type="checkbox" checked={t} onChange={(e) =>
-                    (r.id === "authority" ? setAuth : setMed)(
+                    (r.id === "authority" ? setAuth
+                      : r.id === "awareness" ? setAware : setMed)(
                       e.target.checked)} />
                   {label}</label>
               ) : <span>{label}</span>}
@@ -63,7 +67,8 @@ function Checklist(p: { c: WarnCase; edit: boolean }) {
             onClick={() => {
               dispatch({ type: "warn-sick-evidence", id: p.c.id,
                 authorityReport: auth, medicalReport: med,
-                on: data.people.asOf, by: personFor(data, state.role) });
+                awareness: aware, on: data.people.asOf,
+                by: personFor(data, state.role) });
               toast.show(say("toastEvidence"));
             }}>{say("evidenceSave")}</button>
         </div>)}
@@ -110,7 +115,8 @@ function FindingForm(p: { c: WarnCase }) {
           onChange={(e) => setNote(e.target.value)} />
       </div>
       {noStatement && <p className={s.muted}>{say("needStatement")}</p>}
-      {noReport && <p className={s.muted}>{say("needAuthority")}</p>}
+      {noReport && <p className={s.muted}>{say(p.c.sick?.ground ===
+        "safety-breach" ? "needAwareness" : "needAuthority")}</p>}
       <div className={s.row}>
         <button type="button" disabled={!ok}
           className={`${b.btn} ${b.primary}`} onClick={() => {

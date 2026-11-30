@@ -38,19 +38,19 @@ function dayFlags(d: FlagDay, t: FlagThresholds, mk: Make)
   : AttendanceFlag[] {
   const out: AttendanceFlag[] = [];
   const g = String(t.graceMinutes);
-  if (isLate(d, t)) out.push(mk("LATE_ARRIVAL", [d.date], "Clocked in " +
-    "after the shift start plus grace.", { lateMinutes:
+  if (isLate(d, t)) out.push(mk("LATE_ARRIVAL", [d.date], "Arrival " +
+    "logged after the shift start plus grace.", { lateMinutes:
     String(d.lateMinutes), graceMinutes: g }, "record"));
   if (d.earlyLeaveMinutes > t.graceMinutes) out.push(mk("EARLY_LEAVE",
-    [d.date], "Clocked out before the shift end, beyond grace.",
+    [d.date], "Departure logged before the shift end, beyond grace.",
     { earlyLeaveMinutes: String(d.earlyLeaveMinutes), graceMinutes: g },
     "record"));
   if (d.openRecord) out.push(mk("MISSED_CLOCK_OUT", [d.date], "A record " +
-    "has no clock-out.", {}, "record"));
+    "has no departure logged.", {}, "record"));
   if (unrecorded(d)) out.push(mk("UNRECORDED_ABSENCE", [d.date], "A " +
     "published shift with no record and no leave.", {}, "record"));
   if (d.geofenceException) out.push(mk("GEOFENCE_EXCEPTION", [d.date],
-    "Clock-in outside the work site or without a location.", {},
+    "Arrival logged outside the work site or without a location.", {},
     "record"));
   return out;
 }
