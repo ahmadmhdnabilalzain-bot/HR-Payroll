@@ -58,6 +58,13 @@ function Sheet(p: { section: SectionId }) {
   const [typing] = useState(() => typeof matchMedia !== "function" ||
     matchMedia("(pointer: fine)").matches);
   const body = useRef<HTMLDivElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  // The dialog picks its first field once it opens, after this mounts.
+  useEffect(() => {
+    if (typing) return undefined;
+    const id = requestAnimationFrame(() => closeBtn.current?.focus());
+    return () => cancelAnimationFrame(id);
+  }, [typing]);
   const groups = useMemo(() => indexGroups(seat, p.section, c, lang,
     t("shell.groupMore"), query), [seat, p.section, data, state, lang, t,
     query]);
@@ -126,7 +133,7 @@ function Sheet(p: { section: SectionId }) {
               data-no-dirty=""
               onChange={(e) => setQuery(e.target.value)} />
           </label>
-          <button type="button" className={s.close} autoFocus={!typing}
+          <button type="button" className={s.close} ref={closeBtn}
             onClick={closeIndex}>
             {t("nav.indexClose")}
           </button>
