@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode,
+  type RefObject } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
 import { FaceWithGrade } from "../GradeChip";
@@ -57,6 +58,33 @@ function useBarHeight(): void {
   }, []);
 }
 
+/** J and K move focus down and up the rows (not while typing). */
+function useRowKeys(host: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const el = host.current;
+    if (el === null) return undefined;
+    const on = (e: KeyboardEvent): void => {
+      const k = e.key.toLowerCase();
+      if ((k !== "j" && k !== "k") || e.metaKey || e.ctrlKey ||
+        e.altKey) return;
+      const a = document.activeElement;
+      if (a instanceof HTMLElement && (a.isContentEditable ||
+        /^(input|textarea|select)$/i.test(a.tagName))) return;
+      const rows = [...el.querySelectorAll<HTMLElement>("a[data-row]")];
+      if (rows.length === 0) return;
+      const at = a === null ? -1 : rows.findIndex((r) => r === a ||
+        r.contains(a));
+      const next = k === "j" ? Math.min(rows.length - 1, at + 1)
+        : Math.max(0, at < 0 ? 0 : at - 1);
+      rows[next]?.focus();
+      rows[next]?.scrollIntoView({ block: "nearest" });
+      e.preventDefault();
+    };
+    document.addEventListener("keydown", on);
+    return () => document.removeEventListener("keydown", on);
+  }, [host]);
+}
+
 /** At this many rows or fewer, a summary band sits above the table. */
 export const SHORT_LIST = 5;
 
@@ -110,6 +138,8 @@ export function FilterList<T>(p: {
   empty: string;
   /** One action under the empty sentence. */
   emptyAction?: ReactNode;
+  /** Where a sheet import lives, when this list has one (U24). */
+  importHref?: string;
   actions?: ReactNode;
   /** A line under the lede (a figure, a status, page controls). */
   meta?: ReactNode;
@@ -157,6 +187,7 @@ export function FilterList<T>(p: {
   const host = useRef<HTMLDivElement>(null);
   useEntrance(host, ":scope > ul > li[data-key]", { scope: "rows" });
   useListFlip(host, shown.map(p.rowKey));
+  useRowKeys(host);
   return (
     <div className={s.page}>
       <PageHead title={p.title} lede={p.lede} actions={p.pdf === undefined
@@ -208,11 +239,13 @@ export function FilterList<T>(p: {
       )}
       <div className={m.host} ref={host}>
         {shown.length === 0 ? (
-          <div className={s.emptyState}>
+          <div className={s.emptyState} role="status">
             {p.rows.length > 0 && (words.length > 0 ||
               (active !== undefined && active !== p.segments?.[0])) ? (
               <>
-                <p>{t("tpl.noMatch")}</p>
+                <span className={s.emptyKicker}>{t("tpl.noResults")}</span>
+                <h2 className={s.emptyTitle}>{t("tpl.noMatchTitle")}</h2>
+                <p>{t("tpl.noMatch", { n: p.rows.length })}</p>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => {
                     setQRaw("");
@@ -222,8 +255,18 @@ export function FilterList<T>(p: {
               </>
             ) : (
               <>
+                <span className={s.emptyKicker}>{p.rows.length === 0
+                  ? t("tpl.firstUse") : t("tpl.noResults")}</span>
+                <h2 className={s.emptyTitle}>{p.rows.length === 0
+                  ? t("tpl.emptyTitle") : t("tpl.nothingHere")}</h2>
                 <p>{p.empty}</p>
-                {p.emptyAction}
+                <span className={s.emptyActs}>
+                  {p.emptyAction}
+                  {p.importHref !== undefined && (
+                    <a className={s.emptyLink} href={p.importHref}>
+                      {t("tpl.importSheet")}</a>
+                  )}
+                </span>
               </>
             )}
           </div>

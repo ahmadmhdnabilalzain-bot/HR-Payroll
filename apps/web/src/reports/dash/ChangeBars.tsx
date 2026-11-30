@@ -5,6 +5,7 @@ import { useChartMotion } from "../../ui/chartMotion";
 import { compact } from "../../ui/templates";
 import type { MonthRow } from "../types";
 import { useBoxWidth } from "./TrendChart";
+import { CopySlide, HiddenChart } from "../../ui/templates/ChartKit";
 import s from "./dash.module.css";
 
 const HIDDEN = "••";
@@ -50,6 +51,11 @@ export function ChangeBars(p: { months: MonthRow[]; label: string;
   // 600 ms timeline, and tweens when the months change.
   useChartMotion(svg, rows.map((r) => `${r.key}${r.change}`).join(),
     w > 0, { duration: 600 });
+  if (hide) {
+    return (
+      <div className={s.trendBox} ref={box}><HiddenChart height={H} /></div>
+    );
+  }
   return (
     <div className={s.trendBox} ref={box}>
       {w > 0 && (
@@ -100,6 +106,7 @@ export function ChangeBars(p: { months: MonthRow[]; label: string;
           ))}
         </ul>
       )}
+      <CopySlide host={box} title={p.label} name="change-by-month" />
     </div>
   );
 }

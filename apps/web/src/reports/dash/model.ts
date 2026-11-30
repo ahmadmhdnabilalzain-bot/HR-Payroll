@@ -178,6 +178,8 @@ export interface MonthBar {
   value: bigint;
   mark?: string;
   focus?: boolean;
+  /** Not paid yet: drawn with a dashed outline. */
+  projected?: boolean;
 }
 
 /**
@@ -189,7 +191,8 @@ export function trendBars(src: ReportsSource, runWord: string)
   const n = src.months.length;
   return src.months.map((m, i) => ({ key: m.month, label: short(m),
     value: m.gross,
-    ...(i === n - 1 ? { mark: runWord, focus: true }
+    ...(i === n - 1 ? { mark: runWord, focus: true,
+      projected: !m.paid }
       : i === n - 2 ? { mark: m.paid ? "Paid" : "Not paid" } : {}) }));
 }
 

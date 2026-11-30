@@ -334,6 +334,14 @@
   color: var(--color-text-muted);
 }
 
+/* The data menu sits in the row of quiet links, not a grey block. */
+.actions [data-download] button {
+  background: transparent;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .searchBox input {
   flex: 1;
   align-self: stretch;
@@ -461,14 +469,39 @@
   text-decoration: none;
 }
 
-li + li > .row {
-  box-shadow: inset 0 1px 0 var(--color-divider);
+/* The hairline between rows sits inset and widens to full bleed on
+ * hover (D); the tone arrives with it. */
+li + li > .row::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--space-4);
+  block-size: var(--hw, 1px);
+  background: var(--color-divider);
+  transition: inset-inline var(--d-hover, 120ms) var(--ease, ease-out),
+    background-color var(--d-hover, 120ms) var(--ease, ease-out);
+}
+
+.row,
+.actRow {
+  transition: background-color var(--d-hover, 120ms) var(--ease, ease-out);
 }
 
 @media (hover: hover) {
   a.row:hover {
     background: var(--color-surface-secondary);
   }
+
+  a.row:hover::before,
+  li:hover > a.row::before,
+  li:hover + li > a.row::before {
+    inset-inline: 0;
+    background: var(--color-border);
+  }
+}
+
+a.row:focus-visible::before {
+  inset-inline: 0;
 }
 
 a.row:active {
@@ -523,14 +556,6 @@ a.row:focus-visible {
   align-items: center;
 }
 
-li + li.actRow {
-  box-shadow: inset 0 1px 0 var(--color-divider);
-}
-
-li + li.actRow > .row {
-  box-shadow: none;
-}
-
 @media (hover: hover) {
   .actRow:has(> a.row:hover) {
     background: var(--color-surface-secondary);
@@ -576,7 +601,9 @@ li + li.actRow > .row {
 [data-end="true"] {
   text-align: end;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--nums, "tnum" 1);
 }
+
 
 .cellLabel {
   display: none;
@@ -630,19 +657,49 @@ li + li.actRow > .row {
   color: var(--color-text-muted);
 }
 
+/* The same footprint as the filled list: five rows and a header. */
 .emptyState {
   display: grid;
+  align-content: start;
   justify-items: start;
   gap: var(--space-3);
+  min-block-size: calc(var(--row-h, 56px) * 5 + 36px);
   padding: var(--space-6) var(--space-5);
+  border-block-start: var(--rule-w, 2px) solid var(--color-text);
   border-radius: var(--radius-panel);
   background: var(--color-surface);
 }
 
+.emptyKicker {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 28px;
+}
+
 .emptyState p {
+  max-inline-size: 56ch;
   color: var(--color-text-muted);
   font-size: 15px;
-  line-height: 20px;
+  line-height: 22px;
+}
+
+.emptyActs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.emptyLink {
+  color: var(--color-text);
+  border-block-end: var(--hw, 1px) solid var(--color-text);
+  text-decoration: none;
 }
 
 /* RT: an 8 + 4 column record: content (tabs) and a side panel with
@@ -743,6 +800,9 @@ li + li.actRow > .row {
 
 .asideActions > * {
   min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .timeline {
@@ -1305,6 +1365,33 @@ li + li.actRow > .row {
   position: relative;
 }
 
+/* On a phone the table scrolls sideways inside its own box and the
+ * first column stays put, so a row never loses its name. */
+.tableScroll {
+  max-inline-size: 100%;
+  border-radius: var(--radius-panel);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 560px) {
+  .table {
+    min-inline-size: 560px;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--color-surface);
+  }
+
+  .table th:first-child {
+    background: var(--color-surface-secondary);
+  }
+}
+
 .totalRow td {
   border-block-start: 2px solid var(--color-text);
   border-block-end: 0;
@@ -1406,7 +1493,13 @@ li + li.actRow > .row {
   padding: 56px;
   border: 1px solid var(--color-hairline);
   border-radius: 4px;
-  background: var(--color-surface);
+  /* A sheet of paper in every theme: its own ink and grey. */
+  --color-text: var(--color-cine-ink);
+  --color-text-muted: var(--color-cine-grey-700);
+  --color-text-faint: var(--color-cine-grey-700);
+  --color-hairline: var(--color-cine-grey-200);
+  --color-divider-strong: var(--color-cine-grey-300);
+  background: var(--color-cine-card);
   box-shadow: 0 1px 2px color-mix(in srgb, var(--color-shadow) 6%,
       transparent),
     0 12px 32px color-mix(in srgb, var(--color-shadow) 8%, transparent);
@@ -1907,4 +2000,14 @@ li + li.actRow > .row {
   stroke: var(--color-surface);
   stroke-width: 3;
   fill: none;
+}
+
+/* Touch screens zoom on focus under 16 px: inputs are 16 there. */
+@media (hover: none), (max-width: 932px) {
+  .searchBox input,
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
 }

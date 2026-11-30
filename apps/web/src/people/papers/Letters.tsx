@@ -7,6 +7,7 @@ import {
   FilterList,
   KeyValues,
   Paper,
+  PaperDesk,
   RecordTabs,
   RowDecision,
 } from "../../ui/templates";
@@ -22,7 +23,7 @@ import { signTab } from "../esign/Sign";
 import { AskRecord } from "../../asks/AskRecord";
 import { askById } from "../../asks/model";
 import { personFor } from "../../demo/time-off";
-import { DownloadDoc } from "../../ui/DownloadDoc";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { letterPdf } from "./letter-pdf";
 
 const LIST = hrefOf("people", "papers", "letters");
@@ -112,12 +113,16 @@ function historyOf(p: Papers, l: LetterRow): HistoryItem[] {
 /** The letter as it would be handed over, drawn as a page. */
 function LetterPage(props: { p: Papers; l: LetterRow }) {
   const { p, l } = props;
+  const { t } = useLocale();
   const e = p.data.people.person(l.employeeId);
   const joined = e === null ? "" : p.when(e.joinedOn);
   const company = p.data.companyName[p.lang];
   return (
+    <PaperDesk pdf={() => letterPdf(p, l)}
+      {...(l.status === "issued" ? {} : { label: "Download draft PDF" })}>
     <Paper label="Letter" company={company} title={LETTER_KIND[l.kind]}
       reference={l.reference} date={p.when(l.step?.on ?? l.requestedOn)}
+      {...(l.status === "issued" ? { stamp: t("tpl.paperSignedOff") } : {})}
       sign={l.status === "issued" && l.step !== null
         ? p.byLine("Signed", l.step)
         : l.status === "issued" ? "Signed and issued"
@@ -140,6 +145,7 @@ function LetterPage(props: { p: Papers; l: LetterRow }) {
           Purpose: {l.purpose}.</p>
       )}
     </Paper>
+    </PaperDesk>
   );
 }
 
@@ -179,15 +185,11 @@ export function LetterRecord(props: { id: string }) {
         onClick={() => act("withdrawn", "Letter withdrawn.")}>
         Withdraw</button>
     </>
-  )) : l.status === "issued" ? (
-    <>
-      <DownloadDoc doc={() => letterPdf(p, l)} />
-    </>
-  ) : l.step !== null ? (
+  )) : l.status === "issued" ? null : l.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
       onClick={() => p.dispatch({ type: "paper-undo", id: l.id })}>
       Reopen</button>
-  ) : <DownloadDoc doc={() => letterPdf(p, l)} label="Download draft PDF" />;
+  ) : null;
   return (
     <RecordTabs title={LETTER_KIND[l.kind]} back={{ label: "Letters",
       href: LIST }} lede={`${p.nameOf(l.employeeId)}, ` +

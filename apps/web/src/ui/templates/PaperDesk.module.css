@@ -1,0 +1,82 @@
+/* A sheet on a grey desk, Download PDF beside it. */
+.desk {
+  container-type: inline-size;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--color-grey-200);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.sheet {
+  display: grid;
+  justify-items: center;
+  min-inline-size: 0;
+}
+
+.side {
+  position: sticky;
+  inset-block-start: calc(var(--bar-h, 57px) + var(--space-4));
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 220px;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.tagline {
+  display: block;
+  margin-block-start: var(--space-1);
+  font-size: var(--text-2xs);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+/* The sign-off stamp: a word in a ruled box, level, no colour. */
+.stamp {
+  justify-self: start;
+  margin-block-start: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-w, 2px) solid var(--color-text);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+    grid-row: 1;
+    max-inline-size: none;
+  }
+}
+
+@media print {
+  .desk {
+    padding: 0;
+    background: none;
+  }
+
+  .side {
+    display: none;
+  }
+}

@@ -87,7 +87,8 @@
 .flag {
   margin: 0;
   padding: var(--space-3);
-  border-inline-start: 3px solid var(--color-warning);
+  border: var(--hw, 1px) solid var(--color-warning);
+  border-radius: var(--radius-control);
   background: var(--color-warning-bg);
   font-size: var(--text-sm);
 }

@@ -5,6 +5,7 @@ import type {
 import type { DemoData } from "../../demo/data/types";
 import type { DemoState } from "../../demo/state";
 import type { Who } from "../../demo/verify-state";
+import { hrefOf } from "../../demo/route";
 import { dayText } from "../words";
 import { letterRows } from "../papers/model";
 import type { Lang } from "../../i18n/types";
@@ -103,6 +104,11 @@ export function expiryRows(d: DemoData, s: DemoState, lang: Lang)
       x.expiresIso ?? ""), via: "Taken in" }));
   return [...given, ...taken].sort((a, b) => a.daysLeft - b.daysLeft);
 }
+
+/** Where a scan of a letter's code lands: the check page, code filled. */
+export const checkUrl = (code: string): string =>
+  `${location.origin}${location.pathname}${hrefOf("people", "verify",
+    "check", code)}`;
 
 export const whenOf = (iso: string, lang: Lang): string =>
   dayText(iso, lang);

@@ -1,0 +1,106 @@
+/* The where-am-I head: crumbs, title (28), state word, actions. */
+.head {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-5);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 18px;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+  border-block-end: var(--hw) solid transparent;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--d-hover) var(--ease),
+    border-color var(--d-hover) var(--ease);
+}
+
+@media (hover: hover) {
+  .crumbs a:hover {
+    border-color: var(--color-text);
+    color: var(--color-text);
+  }
+}
+
+@media (pointer: coarse) {
+  .crumbs a {
+    min-block-size: 44px;
+  }
+}
+
+.sep {
+  padding-inline: var(--space-2);
+  color: var(--color-text-faint);
+}
+
+[dir="rtl"] .sep {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 500;
+  letter-spacing: -0.28px;
+  line-height: var(--text-title-lh);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.state[data-tone="warning"] {
+  color: var(--color-warning);
+}
+
+.state[data-tone="danger"] {
+  color: var(--color-danger);
+}
+
+.state[data-tone="success"] {
+  color: var(--color-success);
+}
+
+.mark {
+  inline-size: 10px;
+  block-size: 10px;
+  flex: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}

@@ -2,6 +2,10 @@ import { useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useDemo } from "../../demo/state";
 import { useChartMotion } from "../../ui/chartMotion";
 import { compact } from "../../ui/templates";
+import { CopySlide, HiddenChart, useCrosshair }
+  from "../../ui/templates/ChartKit";
+import k from "../../ui/templates/ChartKit.module.css";
+import { useLocale } from "../../i18n/LocaleProvider";
 import s from "./dash.module.css";
 
 const HIDDEN = "••";
@@ -49,6 +53,8 @@ export interface TrendBar {
   mark?: string;
   /** The month in focus (ink); a marked month that is not is dark grey. */
   focus?: boolean;
+  /** Not final (a forecast, a run not yet paid): a dashed outline. */
+  projected?: boolean;
 }
 
 /**
@@ -81,7 +87,20 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
   const bar = Math.max(10, Math.min(48, slot * 0.58));
   useChartMotion(svg, p.bars.map((b) => `${b.key}${b.value}`).join(),
     w > 0, { duration: 600 });
+  const { t } = useLocale();
+  const cross = useCrosshair((x) => {
+    const i = Math.floor((x - gutter) / slot);
+    return i >= 0 && i < p.bars.length ? i : -1;
+  });
+  const hot = cross.at < 0 ? undefined : p.bars[cross.at];
   const marked = p.bars.filter((b) => b.mark !== undefined).reverse();
+  // Hide amounts: no chart at all, since a bar's height is a figure.
+  if (hide) {
+    return (
+      <div className={s.trendBox} ref={box}><HiddenChart height={h} /></div>
+    );
+  }
+  const projected = p.bars.some((b) => b.projected === true);
   return (
     <div className={s.trendBox} ref={box}>
       {marked.length > 0 && (
@@ -96,7 +115,7 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
       )}
       {w > 0 && (
         <svg ref={svg} width={w} height={h} role="img" direction="ltr"
-          aria-label={p.label} className={s.svg}>
+          aria-label={p.label} className={s.svg} {...cross.handlers}>
           {ticks.map((t) => (
             <g key={t}>
               <line x1={gutter} x2={w} y1={y(t)} y2={y(t)}
@@ -116,8 +135,11 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
             return (
               <g key={b.key}>
                 <rect data-mark="" data-key={b.key} x={x} y={y(0) - bh}
-                  width={bar}
-                  height={bh} rx={4} className={cls}>
+                  width={bar} height={bh} rx={4}
+                  className={b.projected === true ? k["dashed"] : cls}
+                  {...(b.projected === true ? { style: { color: b.focus
+                    === true ? "var(--color-text)"
+                    : "var(--color-grey-700)" } } : {})}>
                   <title>{`${b.label}${b.mark === undefined ? ""
                     : `, ${b.mark.toLowerCase()}`}: ${hide ? HIDDEN
                     : `AED ${compact(b.value)}`}`}</title>
@@ -138,8 +160,32 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
               </g>
             );
           })}
+          {hot !== undefined && (
+            <line className={k["cross"]} y1={top} y2={y(0)}
+              x1={gutter + cross.at * slot + slot / 2}
+              x2={gutter + cross.at * slot + slot / 2} />
+          )}
         </svg>
       )}
+      {hot !== undefined && (
+        <span className={k["tip"]} role="status"
+          style={{ insetInlineStart: gutter + cross.at * slot + slot / 2,
+            insetBlockStart: Math.max(0, y(Number(hot.value)) - 40) }}>
+          {`${hot.label}${hot.mark === undefined ? ""
+            : `, ${hot.mark.toLowerCase()}`}: AED ${compact(hot.value)}`}
+        </span>
+      )}
+      {projected && (
+        <p className={s.legend}>
+          <svg className={k["dashKey"]} viewBox="0 0 12 12"
+            aria-hidden="true"><rect x="1" y="1" width="10" height="10"
+              rx="2" className={k["dashed"]} style={{ color:
+              "var(--color-text)" }} /></svg>
+          {t("tpl.unpaid")}
+        </p>
+      )}
+      <CopySlide host={box} title={p.label.split(";")[0] ?? p.label}
+        name="chart" />
     </div>
   );
 }

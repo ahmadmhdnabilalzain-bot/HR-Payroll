@@ -4,13 +4,14 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { QrCode } from "../../ui/QrCode";
 import { History, type HistoryItem } from "../papers/History";
 import { NotFound } from "../papers/Outside";
 import { Stack, Status } from "../papers/Status";
 import { personFor } from "../../demo/time-off";
 import { type PdfDoc } from "../../pdf";
 import { DownloadDoc } from "../../ui/DownloadDoc";
-import { codeRows, whenOf, type CodeRow } from "./model";
+import { checkUrl, codeRows, whenOf, type CodeRow } from "./model";
 import v from "./verify.module.css";
 import { STATUS_TONE, V } from "./words";
 
@@ -62,7 +63,7 @@ export function Codes() {
 /** One code: what a bank sees, the details, and withdrawing it. */
 export function CodeRecord(props: { id: string }) {
   const { data, state, dispatch } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const toast = useToast();
   const l = codeRows(data, state).find((x) => x.id === props.id);
   if (l === undefined) {
@@ -120,6 +121,7 @@ export function CodeRecord(props: { id: string }) {
                 : V.withdrawnTitle}</h2>
               <p>{l.statement}</p>
             </div>
+            <QrCode value={checkUrl(l.code)} caption={t("tpl.verifyQr")} />
             <p className={v.note}>{V.previewHelp}</p>
           </div>) },
         { id: "details", label: V.details, render: () => (

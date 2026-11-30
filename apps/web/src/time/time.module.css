@@ -295,7 +295,7 @@
 }
 
 .grid td[data-today="true"] {
-  box-shadow: inset 2px 0 0 var(--color-text), inset -2px 0 0 var(--color-text);
+  background: var(--color-surface-secondary);
 }
 
 .nameCol {

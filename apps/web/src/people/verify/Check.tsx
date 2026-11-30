@@ -2,7 +2,9 @@ import { useState, type FormEvent } from "react";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
-import { codeRows } from "./model";
+import { QrCode } from "../../ui/QrCode";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { checkUrl, codeRows } from "./model";
 import v from "./verify.module.css";
 import { V } from "./words";
 
@@ -11,10 +13,12 @@ import { V } from "./words";
  * letter and read who issued it, when and for whom. The answer is worked
  * out from the letters issued in this demo and shows no pay figure.
  */
-export function Check() {
+export function Check(p: { code?: string }) {
   const { data, state } = useDemo();
-  const [text, setText] = useState("");
-  const [asked, setAsked] = useState<string | null>(null);
+  const { t } = useLocale();
+  const [text, setText] = useState(p.code ?? "");
+  const [asked, setAsked] = useState<string | null>(
+    p.code ?? null);
   const rows = codeRows(data, state);
   const result = asked === null ? null : data.verify.lookup(rows, asked);
   const found = result !== null && result.found ? result.letter : null;
@@ -49,6 +53,8 @@ export function Check() {
               <h2>{found.status === "valid" ? V.validTitle
                 : V.withdrawnTitle}</h2>
               <p>{found.statement}</p>
+              <QrCode value={checkUrl(found.code)}
+                caption={t("tpl.verifyQr")} />
             </div>)}
         </div>
         <p className={v.note}>{data.verify.note}</p>

@@ -1,0 +1,26 @@
+/* A QR code: dark modules on a light tile in every theme. */
+.qr {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.qr svg {
+  display: block;
+  border: var(--hw, 1px) solid var(--color-hairline);
+  border-radius: var(--radius-control);
+}
+
+.tile {
+  fill: var(--color-cine-paper);
+}
+
+.mod {
+  fill: var(--color-cine-ink);
+}
+
+.qr figcaption {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
