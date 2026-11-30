@@ -205,8 +205,8 @@ describe("the privacy summary", () => {
     expect(p.lines[0]?.active).toBeNull();
     expect(p.lines[1]?.active?.origin).toBe("demo");
     expect(p.lines[1]?.active?.rows).toBeGreaterThan(0);
-    expect(p.lines[1]?.active?.from <= (p.lines[1]?.active?.to ?? ""))
-      .toBe(true);
+    expect((p.lines[1]?.active?.from ?? "") <=
+      (p.lines[1]?.active?.to ?? "")).toBe(true);
   });
   it("is empty on an empty state, with logs missing", () => {
     const p = privacySummary({ insLog: INS_INITIAL.insLog });

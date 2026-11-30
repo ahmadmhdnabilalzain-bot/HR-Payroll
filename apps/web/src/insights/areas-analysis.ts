@@ -12,7 +12,7 @@ const at = (tab: string) => ({ section: "insights" as const,
  */
 export const AREAS_ANALYSIS: readonly Area[] = [
   { id: "insights.acquisition", section: "reports", group: "insights",
-    label: { en: "Where visitors come from", ar: "من أين يأتي الزوار" },
+    label: { en: "Visitor sources", ar: "من أين يأتي الزوار" },
     status: "live", archetype: "custom", roles: OFFICE, noIt: true,
     route: at("acquisition"),
     blurb: "Visits and applications by traffic source, with the " +
