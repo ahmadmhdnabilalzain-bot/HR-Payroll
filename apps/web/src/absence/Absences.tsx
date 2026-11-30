@@ -90,8 +90,11 @@ function Overview() {
 export function Absences(p: ViewProps) {
   const { t } = useLocale();
   const { data, state } = useDemo();
-  if (state.role === "it") return <p className={s.quiet}>
-    {t("absence.outside")}</p>;
+  if (state.role === "it") return (
+    <div className={s.page}>
+      <PageHead title={t("absence.title")}
+        lede={t("absence.outside")} />
+    </div>);
   const [screen, id] = p.rest;
   const me = personFor(data, state.role);
   if (screen === "person") return <PersonAbsence employeeId={id ?? me} />;

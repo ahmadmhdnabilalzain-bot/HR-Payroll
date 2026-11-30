@@ -5928,9 +5928,33 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
-### 24dj. Built: pension and DEWS from primary sources (30 Nov 2026)
+### 24dk. Built: pension and DEWS from primary sources (30 Nov 2026)
 Branch claude/build-pension-dews. GPSSA pension for UAE nationals and DIFC
 DEWS for expatriates, both behind company settings that are OFF by
 default; payslip lines, reports, settlement interplay. Every value is
 quoted in docs/research/2026-11-30-pension-dews-sources.md; unconfirmed
 items stay Not computed. See docs/verification/pension-dews-2026-11-30.md.
+### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
+- Owner lifted the pair rule for the new account (no usage limit): all
+  14 build sessions and the film session were started together at about
+  18:03 Dubai (14:03 UTC). Cut-line 22:30 Dubai: no merge after it;
+  release gate by 23:15; deploy 23:30 to 24:00; if the gate is not green
+  by 23:30 nothing new deploys (the live site stays on wave 1d, 7744898).
+- build-mobile-app (complete) merged into claude/affectionate-carson-0qoxdu.
+  Render's build command installs only `@payroll/web...`; a frozen install
+  with that filter and a full frozen install both pass, so the mobile
+  workspace does not affect the deploy.
+- Gate findings fixed on the release candidate (product, not tests):
+  (1) walls on the absence pages ("You cannot open this page.") were a bare
+  paragraph with no heading, so a screen reader or a blank-page walk saw an
+  empty page for the bank seats that may not open #/absence/person/<id>:
+  they now show the page title and the sentence; (2) employee Home listed
+  air-ticket requests as rows with no link: they now open "My HR requests";
+  (3) the Decisions heading on Home could not take focus when its group
+  was collapsed (a closed details element): it is opened first, and focus
+  retries for a few frames. The session-reminder spec passes on the idle
+  default of 10 minutes (6 of 6 on desktop).
+- Gate sessions A, B, C1 to C3 started early on the release candidate to
+  find real bugs hours before the cut-line; they run and report, and push
+  only stale-test fixes to claude/gate-run2-*. A full re-run is done after
+  the last merge.
