@@ -5807,3 +5807,28 @@ already handles, or that make this a full ERP, are marked for the owner.
   excluded (the client's own tool carries the call).
 - Sales material is organised by these jobs ("Can my staff...?") and by the
   management reports compared with the others.
+
+### 24de. Owner direction: the PRO workflow is a headline differentiator (30 Nov 2026)
+Owner's description (the flow, not a filing with an authority): when a
+labour card, insurance, visa, Emirates ID or any paper is about to expire,
+HR presses "Send to PRO". The PRO's email is already in the system, so the
+PRO gets a link to that employee's case (the profile package, with no
+salary, bank account or full ID number). The PRO shares a quotation and
+comments in the link, and can attach the quotation as a PDF. HR is
+notified that the PRO replied; if HR accepts, the quotation is signed off
+and goes to the finance module for payment; after payment terms are met
+the PRO shares the invoice once the task is done. The owner believes no
+competitor has this; competitor pages read so far document PRO tracking
+or PRO as a service, not this round trip ("not documented in the pages we
+read").
+Code check 30 Nov: BUILT in the demo (apps/web/src/pro: case list and
+record, share with PRO, PRO portal by link token, quotations and invoices
+attached, flags on a duplicate or odd quote, HR decision, a case timeline,
+automatic reminders, bell lines, case PDF). To confirm when the demo is
+walked: the "ready to pay" hand-off into Finance payables, and the invoice
+step after payment. Both are COMMITTED for handover if not wired.
+Sales wording: "From an expiring visa to a paid PRO invoice, without one
+phone call." No claim that MubinFlow files with MOHRE or any authority.
+Also: WEBSITE INSIGHTS: COMMITTED for handover (owner, 30 Nov).
+MOHRE/PRO filing and salary cards: not built and not promised; the client's
+PRO and bank do these.
