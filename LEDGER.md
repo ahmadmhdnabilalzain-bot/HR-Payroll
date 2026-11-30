@@ -6326,3 +6326,15 @@ docs/verification/reports-builder-2026-11-30.md.
 - OPEN with the owner: whether the master repo's English screens say 'the
   company' instead of 'the bank' wherever the client is not a bank (the
   audit found 'central bank' hard-coded in ReqPanel for every client).
+
+## 24dm. Built: the books of a small company, task 21 (30 Nov 2026)
+Built on claude/build-finance-core: statements (trial balance, income
+statement, balance sheet, cash flow, comparatives, account and supplier
+statements, PDF/CSV/Excel), integrity check with a scheduled-run notice,
+month-end close with owners and the ledger's second-person lock, recurring
+journals, e-invoice file import to a bill draft, and payables extras
+(foreign currency with working, credit notes, bank-layout port with a
+Demo layout). One module `books`, own folders, ON in the master per owner
+ruling 24dm; it posts nothing in the default story. Goldens gained lines
+only. Details, tests and 'Registrations to remove':
+docs/verification/finance-core-2026-11-30.md.

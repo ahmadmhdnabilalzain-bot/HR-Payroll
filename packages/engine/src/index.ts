@@ -81,6 +81,7 @@ export * from "./bankfeed";
 export * from "./sources-emiratisation";
 export * from "./rules/emiratisation-rules";
 export * from "./emiratisation/rules-calc";
+export * from "./books";
 export * from "./bulk";
 export * from "./messaging";
 export * from "./privacy/anonymise";

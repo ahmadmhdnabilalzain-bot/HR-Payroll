@@ -73,6 +73,10 @@ const ENTITY_AREAS = ["entities.overview", "entities.profile",
   "entities.rates", "entities.pay", "entities.ledger", "entities.moves",
   "entities.recharges", "setup.group-view"];
 
+/** The books of a small company (24dm). */
+const BOOKS_AREAS = ["books.statements", "books.close", "books.recurring",
+  "books.import", "books.payables", "books.integrity"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -129,7 +133,7 @@ const ADDED = {
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
     "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
+    ...FLOW_AREAS, ...GEX_AREAS, ...BOOKS_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
@@ -198,7 +202,7 @@ const ADDED = {
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
     "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay",
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-cards", "notify-email", "security-review", "crm"],
+    "notify-cards", "notify-email", "security-review", "crm", "books"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -207,7 +211,8 @@ const ADDED = {
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog", "ledger-log", "resign-new", "resign-mark",
+    "labour-log", "labour-unlog", "ledger-log", "books-log", "resign-new",
+    "resign-mark",
     "resign-unmark",
     // The absence module (24bb).
     "absence-record", "absence-void", "absence-proof", "absence-keep-open",
@@ -359,7 +364,8 @@ const ADDED = {
     "otherPay", "sales",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "connLog", "nextConn",
-    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
+    "booksLog", "nextBooks", "settleDocs", "nextSettleDoc", "hirePol",
+    "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "secondStepConfig", "secondStepLog", "secondStepChanges",
     "secondStepClock", "nextSecondStep", "photoLog", "residency",
@@ -387,7 +393,7 @@ const ADDED = {
     "nextR360",
     "rbuilder",
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm"],
-  slices: 64,
+  slices: 65,
 };
 
 /**
