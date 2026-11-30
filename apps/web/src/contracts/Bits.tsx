@@ -93,5 +93,6 @@ export function SignNote(p: { say: Say }) {
 export function crumb(c: Contracts, key: WordKey, rest: string[]):
   ReactNode {
   return <p className={s.muted}>
-    <a href={hrefOf("contracts", ...rest)}>{c.say(key)}</a></p>;
+    <a href={hrefOf("contracts", ...rest)} className={s.tap}>
+      {c.say(key)}</a></p>;
 }

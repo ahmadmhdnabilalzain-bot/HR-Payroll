@@ -403,3 +403,9 @@
   align-items: center;
   justify-content: space-between;
 }
+
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

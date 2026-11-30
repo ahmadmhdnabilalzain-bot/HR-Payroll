@@ -5,7 +5,7 @@ import type { DemoState } from "../demo/state";
 import { sessionNote, sessionTask } from "../home/inbox/session-rows";
 import type { NoteRow, TaskRow } from "../kernel/define";
 import { meOf } from "../payrun/flow/view";
-import { mayRead, mayView, seatOfState } from "./access";
+import { mayRead, mayView, mayWork, seatOfState } from "./access";
 import type { Contract } from "./model";
 import { nextStep, remindersDue, type Reminder } from "./world";
 
@@ -40,7 +40,7 @@ export function waitingFor(d: DemoData, s: DemoState, me: string):
   return {
     reminders: own.filter((c) => c.ownerId === me).flatMap((c) =>
       remindersDue(c, today, s.contracts.settings)),
-    signoffs: own.filter((c) => {
+    signoffs: !mayWork(seatOfState(s)) ? [] : own.filter((c) => {
       const i = nextStep(c);
       return i >= 0 && c.steps[i]!.personId === me;
     }),

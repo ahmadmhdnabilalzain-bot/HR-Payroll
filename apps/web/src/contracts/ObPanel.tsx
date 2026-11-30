@@ -23,7 +23,7 @@ export function ObRow(p: { c: Contracts; o: Obligation;
   return (
     <LinkItem href={href} className={s.row}>
       <div className={s.rowMain}>
-        <a href={href}><strong>{o.title}</strong></a>
+        <a href={href} className={s.tap}><strong>{o.title}</strong></a>
         {p.withContract && k !== undefined && <span>{k.ref} {c.title(k)}
         </span>}
         <span className={s.muted}>{say("ob.line", { who: c.who(o.ownerId),

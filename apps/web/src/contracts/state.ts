@@ -126,6 +126,9 @@ function send(p: ContractsState, a: Extract<ContractsAction,
   const people = [...a.reviewers, a.signatory];
   if (a.reviewers.length > 4 || people.some((x) => x.trim() === "") ||
     new Set(a.reviewers).size !== a.reviewers.length) return null;
+  // With separate signers on, the sender could never sign off a step of
+  // their own: refuse the send rather than leave it stuck in review.
+  if (p.settings.separateSigner && people.includes(a.by)) return null;
   const steps: Step[] = [...a.reviewers.map((id): Step => ({
     role: "reviewer", personId: id, state: "waiting", on: "", note: "" })),
   { role: "signatory", personId: a.signatory, state: "waiting", on: "",
