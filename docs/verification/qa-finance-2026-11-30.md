@@ -1,5 +1,6 @@
 # QA B: finance and procurement (30 Nov 2026)
 
+Head commit before this note: a879261c.
 Branch `claude/qa-finance`, from `claude/integration-wave8` (f9c6e97c).
 Six sub-areas walked by six agents, each in its own worktree, then merged.
 Seats: HR, GM, finance officer, manager, IT. Desktop 1440x900, phone
