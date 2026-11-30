@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { fils } from "@payroll/engine";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { itemHref } from "../../item/href";
 import b from "../../ui/button.module.css";
 import { EDU_LEVELS, type CvRead, type EduLevel } from "../cv/types";
@@ -30,6 +31,7 @@ export function CvSave(p: { read: CvRead; req: ReqView;
   skills: readonly string[] }) {
   const rec = useRec();
   const say = useSay();
+  const { t } = useLocale();
   const [f, setF] = useState<SaveForm>(() => formOf(p.read));
   const [made, setMade] = useState<string | null>(null);
   const office = rec.role === "hr" || rec.role === "gm";
@@ -79,14 +81,14 @@ export function CvSave(p: { read: CvRead; req: ReqView;
           <select value={f.nationality} onChange={(e) =>
             set("nationality", e.target.value)}>
             {NATIONALITIES.map(([c, n]) => <option key={c} value={c}>
-              {n}</option>)}
+              {t(n)}</option>)}
           </select></label>
       </div>
-      <fieldset className={s.field}>
+      <fieldset className={s.skills}>
         <legend>{say("save.skills")}</legend>
         <div className={s.row}>
           {p.skills.map((k) => (
-            <label key={k}><input type="checkbox"
+            <label key={k} className={s.tick}><input type="checkbox"
               checked={f.skills.includes(k)} onChange={() => toggle(k)} />
               {" "}{k}</label>
           ))}

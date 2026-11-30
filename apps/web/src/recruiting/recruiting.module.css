@@ -116,6 +116,36 @@
   resize: vertical;
 }
 
+/* The CV form's skills: no browser groove, 20 px ticks in 44 px rows. */
+.skills {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+}
+
+.skills legend {
+  padding: 0;
+  margin-block-end: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  font-size: var(--text-md);
+}
+
+.tick input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
 .grid2 {
   display: grid;
   gap: var(--space-3);

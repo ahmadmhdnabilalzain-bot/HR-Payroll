@@ -81,30 +81,30 @@ export function BudgetList() {
         summary={[]}
         meta={(
           <div className={h.stack}>
-          <dl className={h.figures} aria-label={t("swHiring.budFiguresLabel")}>
+          <dl className={h.kpis} aria-label={t("swHiring.budFiguresLabel")}>
             <div><dt>{t("swHiring.budFirstYearBudget")}</dt><dd>
-              <Explainable explanation={ex.total(
+              <Explainable className={h.kpiBtn} explanation={ex.total(
                 t("swHiring.budFirstYearBudget"),
                 line((r) => r.cost.firstYear))}>
-                <Money value={tot.firstYear} size="md" tween={false} />
+                <Money value={tot.firstYear} size="lg" tween={false} />
               </Explainable></dd></div>
             <div><dt>{t("swHiring.budCommitted")}</dt><dd>
-              <Explainable explanation={ex.total(
+              <Explainable className={h.kpiBtn} explanation={ex.total(
                 t("swHiring.budCommitted"),
                 line((r) => r.committed?.amount ?? 0n))}>
-                <Money value={tot.committed} size="md" tween={false} />
+                <Money value={tot.committed} size="lg" tween={false} />
               </Explainable></dd></div>
             <div><dt>{t("swHiring.budOffered")}</dt><dd>
-              <Explainable explanation={ex.total(
+              <Explainable className={h.kpiBtn} explanation={ex.total(
                 t("swHiring.budOffered"),
                 line((r) => r.offered?.amount ?? 0n))}>
-                <Money value={tot.offered} size="md" tween={false} />
+                <Money value={tot.offered} size="lg" tween={false} />
               </Explainable></dd></div>
             <div><dt>{t("swHiring.budLeft")}</dt><dd>
-              <Explainable explanation={ex.total(
+              <Explainable className={h.kpiBtn} explanation={ex.total(
                 t("swHiring.budLeft"),
                 line((r) => r.left))}>
-                <Money value={tot.left} size="md" tween={false} />
+                <Money value={tot.left} size="xl" tween={false} />
               </Explainable></dd></div>
           </dl>
           <div className={h.meterBlock}>
