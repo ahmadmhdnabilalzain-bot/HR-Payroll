@@ -1,0 +1,32 @@
+// Chapter: Final settlement and exits. The settlement document is signed in the app by the leaver.
+export default {
+  id: "exits", title: "Final settlement and exits", role: "hr", start: "/#/pay-run/more/exit/emp-014", target: 58,
+  doc: {
+    goal: "Take a leaver from the exit steps to a signed settlement document.",
+    who: "HR issues; the leaver signs in as themselves and signs; HR then closes the remaining steps.",
+    expect: ["The leaver page has four tabs: Steps, To check, Settlement, Settlement document.", "Notice days served come from the attendance record: nothing to type.",
+      "Only the leaver can open their own document; another employee or IT finds nothing.", "After the signature, the next step opens for HR."],
+    avoid: ["Signing is done in the app with a typed name; this guide makes no claim about its legal standing.", "The amounts are fictional."],
+  },
+  steps: [
+    { id: "intro", say: "When someone leaves, HR works from People leaving. Open the leaver to see the steps, the checks and the settlement.",
+      callout: "People leaving", acts: [] },
+    { id: "tabs", say: "There are four tabs: Steps, To check, Settlement, and Settlement document.",
+      callout: "Four tabs", zoom: ["tab:Steps", "tab:Settlement document"], acts: [["target", "tab:Steps"]] },
+    { id: "doc", say: "Open Settlement document. Notice days served come from the attendance record, so there is nothing to type.",
+      callout: "Settlement document", zoom: "testid:notice-served",
+      acts: [["click", "tab:Settlement document"], ["target", "testid:notice-served"]] },
+    { id: "issue", say: "Click Issue the settlement document. It now waits for the leaver's signature.",
+      callout: "Issue the document", zoom: "click", acts: [["click", "button:Issue the settlement document"], ["expect", "text:Waiting for the signature"]] },
+    { id: "leaver", say: "The leaver signs in as themselves and finds their own document. Other employees cannot open it.",
+      callout: "The leaver signs in", zoom: "heading:Your settlement document",
+      acts: [["signin", "emp-014"], ["go", "#/exitdoc"], ["target", "heading:Your settlement document"]] },
+    { id: "sign", say: "Type your name exactly, tick that you have read the document, and click Sign. The signature is recorded in the app.",
+      callout: "Type name, tick, Sign", zoom: "label:Your name",
+      acts: [["fill", "label:Your name", "James Whitfield"], ["click", "label:I have read this document."], ["hold", 0.75], ["click", "button:=Sign"], ["expect", "text:Signed by James Whitfield"]] },
+    { id: "close", say: "Back as HR, the next step has opened: Residence visa cancelled can now be marked done.",
+      callout: "The next step opens", zoom: "css:main li:has-text('Residence visa cancelled') button",
+      acts: [["signin", "hr"], ["go", "#/pay-run/more/exit/emp-014"], ["click", "tab:Steps"], ["enabled", "css:main li:has-text('Residence visa cancelled') button"], ["target", "css:main li:has-text('Residence visa cancelled') button"]] },
+    { id: "outro", say: "Next: Expenses and payables.", callout: "Next: Expenses", acts: [] },
+  ],
+};

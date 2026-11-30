@@ -1,0 +1,30 @@
+// Chapter: Time and attendance. Employee logs arrival, manager and HR read it.
+export default {
+  id: "time", title: "Time and attendance", role: "employee", start: "/#/me/clock", target: 55,
+  doc: {
+    goal: "Log attendance, and read absences and short days as HR.",
+    who: "Employee (log), team manager (team today), HR (absences, corrections, short days).",
+    expect: ["Log arrival opens a notice, then records the arrival; a bar shows that time tracking is on.", "HR sees unexplained absences, proof awaited and cut-off calls.",
+      "A day below the standard hours is flagged for HR, who mark it justified or not."],
+    avoid: ["The notice wording on the clock is provisional; do not read it as legal text.", "What an unjustified day costs is company policy; with no policy set it costs nothing."],
+  },
+  steps: [
+    { id: "intro", say: "Attendance starts with the person. An employee opens Log attendance and clicks Log arrival.",
+      callout: "Log attendance", acts: [] },
+    { id: "log", say: "A notice explains what is recorded. Read it, then continue. The photo is optional.",
+      callout: "Read the notice", zoom: "dialog:",
+      acts: [["click", "button:=Log arrival"], ["wait", 600], ["hold"], ["click", "button:Continue without the photo"]] },
+    { id: "working", say: "The page now says you are working, and a bar shows that time tracking is on. You can pause it from there.",
+      callout: "Time tracking is on", zoom: "text:You are working", acts: [["wait", 1200], ["target", "text:You are working"]] },
+    { id: "manager", say: "The team manager sees Team today: who is in today.",
+      callout: "Manager: Team today", acts: [["role", "Team manager"], ["go", "#/time-off/team-today"]] },
+    { id: "hr", say: "HR sees Absences: unexplained absence today, proof awaited, and the cut-off and calls.",
+      callout: "HR: Absences", zoom: "heading:Absences",
+      acts: [["role", "HR manager"], ["go", "#/absence"], ["target", "heading:Absences"]] },
+    { id: "below", say: "When a day is worked below the standard hours, it is flagged for HR on Attendance today, not turned into a deduction by a guess. HR marks it justified or not justified. With no company policy set, it costs nothing. This demo has no such day, so nothing is flagged here.",
+      callout: "Below standard: HR decides", zoom: "heading:Exceptions", acts: [["go", "#/time-off/today"], ["target", "heading:Exceptions"]] },
+    { id: "fix", say: "A wrong clock-in is corrected by request: click Correct a day.", callout: "Correct a day",
+      zoom: "button:Correct a day", acts: [["go", "#/time-off/more/corrections"], ["hover", "button:Correct a day"]] },
+    { id: "outro", say: "Next: Leave and requests.", callout: "Next: Leave", acts: [] },
+  ],
+};

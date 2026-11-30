@@ -1,0 +1,31 @@
+// Chapter: Sign in and roles. Starts on the sign-in page (nobody signed in).
+export default {
+  id: "welcome", title: "Sign in and roles", role: null, start: "/", target: 45,
+  doc: {
+    goal: "Know who you sign in as, and what each job sees.",
+    who: "Everyone. HR, General manager, IT manager, team manager, employee; Finance and PRO are seats on an employee.",
+    expect: ["The demo has no password: pick a person.", "The bar differs by role; IT has no Pay section and sees masked amounts.",
+      "A seat (for example Finance officer) is added to an existing employee, who signs in as themselves."],
+    avoid: ["Do not look for a Finance role or a PRO role: they are seats, not roles.", "The company is fictional: Zarqan Demo Bank."],
+  },
+  steps: [
+    { id: "intro", say: "MubinFlow brings people, time, pay and the books into one place. This guide shows each job in turn. The company here, Zarqan Demo Bank, is fictional.",
+      callout: "Fictional demo company", acts: [] },
+    { id: "pick", say: "You sign in as a person. There is no password in the demo, and each person sees only what their job allows. Pick Fatima Al Ketbi, the HR manager.",
+      callout: "Pick a person", zoom: "button:Sign in as Fatima",
+      acts: [["hold", 0.6], ["click", "button:Sign in as Fatima"]] },
+    { id: "bar", say: "HR sees Home, People, Operations, Pay, Reports and Setup. The General manager sees the same bar, and signs off the pay run.",
+      callout: "HR and General manager", zoom: "css:header nav", acts: [["target", "css:header nav"]] },
+    { id: "switch", say: "The menu beside your name switches person, so you can see each job's view.",
+      callout: "Switch person here", zoom: "css:[role=menu]",
+      acts: [["click", "button:Signed in as"], ["hold"], ["key", "Escape"]] },
+    { id: "it", say: "The IT manager has no Pay section, and amounts are masked.",
+      callout: "IT: no Pay, amounts masked", zoom: "css:header nav", acts: [["role", "IT manager"]] },
+    { id: "staff", say: "A team manager or an employee sees a shorter bar: their own pay, leave and attendance, and for a manager, what waits for them.",
+      callout: "Manager and employee", zoom: "css:header nav", acts: [["role", "Employee"]] },
+    { id: "seats", say: "Finance and PRO are not separate roles. They are seats given to an existing employee, who signs in as themselves with the seat on top. This is the Finance officer.",
+      callout: "Seats sit on a person", zoom: "text:Finance officer",
+      acts: [["signin", "emp-026"], ["go", "#/home"], ["target", "text:Finance officer"]] },
+    { id: "outro", say: "Next: Home, and how to find anything.", callout: "Next: Home", acts: [] },
+  ],
+};

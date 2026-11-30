@@ -1,0 +1,25 @@
+{
+  "title": "MubinFlow training guide",
+  "note": "Fictional demo company: Zarqan Demo Bank. Targets are the predicted seconds of finished video per chapter (measured voiceover plus 0.45 s per step; screen actions that outlast the voice add to it) (sum 769 s = 12:49; window 10:00 to 15:00). tools/budget.mjs compares them with the measured voiceover.",
+  "voice": { "engine": "kokoro-onnx v1.0 (local)", "voice": "bm_george", "speed": 0.95, "loudness": "-16 LUFS integrated" },
+  "video": { "size": "1920x1080", "fps": 30 },
+  "chapters": [
+    { "id": "welcome",    "n": 1,  "title": "Sign in and roles",                       "target": 69 },
+    { "id": "home",       "n": 2,  "title": "Home and the command surface",            "target": 85 },
+    { "id": "people",     "n": 3,  "title": "People and profile",                      "target": 44 },
+    { "id": "time",       "n": 4,  "title": "Time and attendance",                     "target": 61 },
+    { "id": "leave",      "n": 5,  "title": "Leave and requests",                      "target": 46 },
+    { "id": "payroll",    "n": 6,  "title": "Payroll month end",                       "target": 105 },
+    { "id": "exits",      "n": 7,  "title": "Final settlement and exits",              "target": 54 },
+    { "id": "expenses",   "n": 8,  "title": "Expenses and payables",                   "target": 41 },
+    { "id": "ledger",     "n": 9,  "title": "Ledger and bookkeeping",                  "target": 37 },
+    { "id": "reports",    "n": 10, "title": "Reports and Why this number",             "target": 27 },
+    { "id": "hiring",     "n": 11, "title": "Hiring requisitions",                     "target": 25 },
+    { "id": "documents",  "n": 12, "title": "Documents and letters",                   "target": 26 },
+    { "id": "warnings",   "n": 13, "title": "Warnings",                                "target": 44 },
+    { "id": "governance", "n": 14, "title": "Governance: who signs what, audit trail", "target": 37 },
+    { "id": "comfort",    "n": 15, "title": "Hide amounts and Arabic",                 "target": 33 },
+    { "id": "phone",      "n": 16, "title": "On a phone",                              "target": 17 },
+    { "id": "outro",      "n": 17, "title": "Where to go next",                        "target": 18 }
+  ]
+}

@@ -1,0 +1,31 @@
+// Chapter: Leave and requests (employee, manager, HR). Salary in advance = "Leave salary in advance".
+export default {
+  id: "leave", title: "Leave and requests", role: "employee", start: "/#/time-off", target: 48,
+  doc: {
+    goal: "Ask for leave, decide as a manager, and see leave salary in advance.",
+    who: "Employee asks; line manager decides; HR sees every request and sets the limits.",
+    expect: ["The balance shows annual, sick and unpaid leave.", "Request time off opens a short form: type, dates, a note.", "A manager sees waiting requests with Book and Decline.",
+      "Leave salary in advance lists every request for HR; the limits are under Who signs what."],
+    avoid: ["Do not send a request you do not mean: the demo keeps it for the session."],
+  },
+  steps: [
+    { id: "intro", say: "Leave starts on the Time off page. The balance shows annual, sick and unpaid leave.", callout: "Your balance",
+      zoom: "heading:Your balance", acts: [["target", "heading:Your balance"]] },
+    { id: "ask", say: "Click Request time off. Choose the type and the dates, add a note if you want, and send.",
+      callout: "Request time off", zoom: "button:Send request",
+      acts: [["click", "button:Request time off"], ["wait", 600], ["hold", 0.7], ["click", "button:Cancel"]] },
+    { id: "manager", say: "A line manager sees requests waiting. Book approves one, and Decline refuses it.",
+      callout: "Book or Decline", zoom: "button:Book",
+      acts: [["role", "Team manager"], ["go", "#/time-off"], ["target", "button:Book"]] },
+    { id: "decide", say: "Decisions waiting for the General manager also appear in Search. Type decide, and each one is listed as Decide, with the item's name.",
+      callout: "Search: type decide", zoom: "dialog:",
+      acts: [["signin", "gm"], ["go", "#/home"], ["key", "Control+k"], ["wait", 500], ["type", "css:dialog[open] input", "decide"],
+        ["expect", "text:Decide:"], ["hold"], ["key", "Escape"]] },
+    { id: "advance", say: "Leave salary in advance lets staff ask for leave pay before they go. HR sees every request here.",
+      callout: "Leave salary in advance", zoom: "heading:Leave salary in advance",
+      acts: [["role", "HR manager"], ["go", "#/leaveadv"], ["target", "heading:Leave salary in advance"]] },
+    { id: "limits", say: "The company's limits for it are set under Who signs what.", callout: "Limits: Who signs what",
+      zoom: "heading:Leave salary advance", acts: [["go", "#/setup/who-signs"], ["target", "heading:Leave salary advance"]] },
+    { id: "outro", say: "Next: Payroll at month end.", callout: "Next: Payroll", acts: [] },
+  ],
+};
