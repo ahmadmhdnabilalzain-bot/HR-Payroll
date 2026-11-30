@@ -9,12 +9,17 @@ import { useToast } from "../ui/Toast";
 import type { ViewProps } from "../views";
 import { DocList, Facts, Steps, Thread } from "./Bits";
 import { caseDoc } from "./casePdf";
+import { useLocale } from "../i18n/LocaleProvider";
+import { InvoicePortal } from "./InvoicePortal";
 import {
   buildPackage,
   caseByToken,
   caseHref,
   type CaseView,
+  invoiceToken,
+  portalHash,
 } from "./model";
+import { useProWords } from "./words";
 import { QuoteForm, RequestForm } from "./PortalForms";
 import s from "./pro.module.css";
 import { TheEmployer, theEmployer } from "../tenant/say";
@@ -28,15 +33,18 @@ import { TheEmployer, theEmployer } from "../tenant/say";
 export function ProPortal(p: ViewProps) {
   const { data, state, dispatch } = useDemo();
   const token = p.rest[0] ?? "";
-  const c = caseByToken(data, state, token);
+  const { lang } = useLocale();
+  const isInv = token.endsWith("-inv");
+  const c = caseByToken(data, state, isInv ? token.slice(0, -4) : token,
+    lang);
   const seen = useRef(false);
   const id = c?.case.id;
   const isSeen = c?.seenOn !== null;
   useEffect(() => {
-    if (id === undefined || isSeen || seen.current) return;
+    if (isInv || id === undefined || isSeen || seen.current) return;
     seen.current = true;
     dispatch({ type: "pro-seen", caseId: id, on: data.expiry.asOf });
-  }, [id, isSeen, dispatch, data.expiry.asOf]);
+  }, [isInv, id, isSeen, dispatch, data.expiry.asOf]);
   const back = c !== undefined && (state.role === "hr" ||
     state.role === "gm") ? caseHref(c.case.id) : hrefOf("home");
   return (
@@ -50,7 +58,9 @@ export function ProPortal(p: ViewProps) {
           Back to {theEmployer()} (demo)</a>
       </header>
       <main className={s.portalBody}>
-        {c === undefined ? <NotOpen /> : <Case c={c} />}
+        {c === undefined ? <NotOpen />
+          : isInv ? <InvoicePortal c={c} token={token.slice(0, -4)} />
+            : <Case c={c} token={token} />}
       </main>
     </div>
   );
@@ -70,10 +80,13 @@ function NotOpen() {
   );
 }
 
-function Case(p: { c: CaseView }) {
+function Case(p: { c: CaseView; token: string }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
+  const say = useProWords();
+  const lang = useLocale().lang;
   const c = p.c;
+  const m = c.money;
   if (c.row === undefined) return <NotOpen />;
   const pkg = buildPackage(data, c.row, { ref: c.case.ref,
     note: c.case.note, deadline: c.case.deadline });
@@ -175,8 +188,21 @@ function Case(p: { c: CaseView }) {
                 {" "}({q.fileSize})</span>
               <span className={s.chip}>{q.decision === null
                 ? `Waiting for ${theEmployer()}`
-                : q.decision.outcome === "signed-off" ? "Signed off"
-                  : "Declined"}</span>
+                : q.decision.outcome === "declined" ? "Declined"
+                  : q.id !== m.accepted?.id ? "Signed off"
+                    : m.finance === null ? say("p.signed")
+                      : say("p.accepted")}</span>
+              {q.id === m.accepted?.id && m.finance === null &&
+                m.hr !== null && <span className={s.meta}>
+                {say("p.waitFin")}</span>}
+              {q.id === m.accepted?.id && m.promisedBy !== null && (
+                <span className={s.meta}>{say("p.promisedBy",
+                  { day: dayText(m.promisedBy, lang) })}</span>
+              )}
+              {q.kind === "quotation" && q.days !== null && (
+                <span className={s.meta}>{say("p.promised",
+                  { n: q.days })}</span>
+              )}
               {q.decision?.outcome === "declined" &&
                 q.decision.reason !== "" && (
                 <span className={s.meta}>{q.decision.reason}</span>
@@ -184,7 +210,19 @@ function Case(p: { c: CaseView }) {
             </li>
           ))}
         </ul>
-        {open && !asking && <QuoteForm c={c} />}
+        {m.payment !== null && (
+          <p className={s.line}>{say("p.paid", {
+            day: dayText(m.payment.on, lang),
+            how: m.payment.method === "cheque"
+              ? say("pay.byCheque", { no: m.payment.chequeNo })
+              : say("pay.byTransfer") })}</p>
+        )}
+        {m.accepted !== null && (m.invoiceReady
+          ? <a className={`${b.btn} ${b.secondary}`}
+            href={portalHash(invoiceToken(p.token))}>
+            {say("p.invoiceLink")}</a>
+          : <p className={s.meta}>{say("p.inv.locked")}</p>)}
+        {open && !asking && m.accepted === null && <QuoteForm c={c} />}
         {open && asking && <p className={s.meta}>{TheEmployer()} is looking at
           your last document. You can attach another once it answers.
         </p>}

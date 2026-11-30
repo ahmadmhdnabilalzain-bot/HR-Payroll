@@ -13,6 +13,7 @@ import { useToast } from "../ui/Toast";
 import type { CaseView } from "./model";
 import s from "./pro.module.css";
 import { theEmployer } from "../tenant/say";
+import { useProWords } from "./words";
 
 const ASKS: ProAskKind[] = ["missing-document", "authorisation-letter",
   "payment-advance"];
@@ -72,11 +73,13 @@ export function RequestForm(p: { c: CaseView; docs: RequiredDoc[] }) {
 const zero = (): Record<ProFeeKind, string> => ({ government: "",
   service: "", typing: "" });
 
-/** Attach a quotation or an invoice: kind, fees, validity and a file. */
+/** Attach the quotation: days, fees, validity and a file. The invoice
+ * comes later on the second link (InvoicePortal). */
 export function QuoteForm(p: { c: CaseView }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
-  const [kind, setKind] = useState<"quotation" | "invoice">("quotation");
+  const say = useProWords();
+  const [days, setDays] = useState("");
   const [fees, setFees] = useState(zero());
   const [what, setWhat] = useState("");
   const [until, setUntil] = useState(addDays(data.expiry.asOf, 30));
@@ -93,18 +96,21 @@ export function QuoteForm(p: { c: CaseView }) {
   const bad = parsed.some((x) => x === null);
   const total = fils(bad ? 0n : parsed.reduce<bigint>((n, x) =>
     n + (x ?? 0n), 0n));
-  const sample = `${kind}-${p.c.case.ref}.pdf`;
+  const sample = `quotation-${p.c.case.ref}.pdf`;
+  const dayN = /^\d+$/.test(days.trim()) ? Number(days.trim()) : 0;
   const send = (): void => {
     if (bad) return setError("Enter each fee in AED, for example 450.00.");
     if (total <= 0n) return setError("Add at least one fee.");
     if (what.trim() === "") return setError("Describe the fees.");
+    if (dayN < 1 || dayN > 365) return setError(say("p.daysErr"));
     if (file === null) return setError("Attach a file or use the sample.");
     setError("");
     const part = (k: ProFeeKind): Fils => {
       const i = data.pro.feeKinds.indexOf(k);
       return parsed[i] ?? fils(0n);
     };
-    dispatch({ type: "pro-quote", quote: { caseId: p.c.case.id, kind,
+    dispatch({ type: "pro-quote", quote: { caseId: p.c.case.id,
+      kind: "quotation", days: dayN,
       fees: { government: part("government"), service: part("service"),
         typing: part("typing") }, total, description: what.trim(),
       validUntil: until, fileName: file.name, fileSize: file.size,
@@ -112,18 +118,16 @@ export function QuoteForm(p: { c: CaseView }) {
     setFees(zero());
     setWhat("");
     setFile(null);
-    toast.show(`${kind === "quotation" ? "Quotation" : "Invoice"} sent ` +
-      `to ${theEmployer()}.`);
+    setDays("");
+    toast.show(`Quotation sent to ${theEmployer()}.`);
   };
   return (
     <div className={s.stack}>
       <div className={s.field}>
-        <label htmlFor="q-kind">Document</label>
-        <select id="q-kind" value={kind}
-          onChange={(e) => setKind(e.target.value as typeof kind)}>
-          <option value="quotation">Quotation</option>
-          <option value="invoice">Invoice</option>
-        </select>
+        <label htmlFor="q-days">{say("p.days")}</label>
+        <input id="q-days" inputMode="numeric" value={days}
+          onChange={(e) => setDays(e.target.value)} />
+        <span className={s.meta}>{say("p.daysHelp")}</span>
       </div>
       <div className={s.fees}>
         {data.pro.feeKinds.map((k) => (

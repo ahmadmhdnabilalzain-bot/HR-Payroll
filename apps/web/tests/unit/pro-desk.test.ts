@@ -128,6 +128,7 @@ describe("the case state machine", () => {
     s = run(s, { type: "pro-seen", caseId: id, on: asOf });
     expect(stepOf(s, s.proCases[0]!)).toBe("seen");
     s = run(s, { type: "pro-quote", quote: { caseId: id, kind: "quotation",
+      days: 5,
       fees: { government: fils(10000n), service: fils(5000n),
         typing: fils(0n) }, total: fils(15000n), description: "Fees",
       validUntil: "2026-11-26", fileName: "q.pdf", fileSize: "1 kB",
@@ -143,12 +144,20 @@ describe("the case state machine", () => {
       move: { caseId: id, step, by, who: "x", on: asOf } });
     s = run(s, move("in-progress"));
     s = run(s, move("returned"));
-    s = run(s, move("closed", "hr"));
+    const closing = (): Action => { const m = move("closed", "hr");
+      return m.type === "pro-move" ? { ...m, move: { ...m.move,
+        expiresOn: "2028-03-01" } } : m; };
+    // An accepted quotation keeps the case open until Finance, payment
+    // and invoice are done (LEDGER 24df); see pro-transaction.test.ts.
+    expect(run(s, closing())).toBe(s);
+    s = run(s, { type: "pro-undecide", quoteId: qid });
+    s = run(s, closing());
     expect(stepOf(s, s.proCases[0]!)).toBe("closed");
     expect(s.auditAdded.map((x) => x.action)).toEqual([
       "people.pro-shared", "people.pro-seen", "people.pro-quote",
       "people.pro-quote-signed-off", "people.pro-step-in-progress",
-      "people.pro-step-returned", "people.pro-step-closed"]);
+      "people.pro-step-returned", "people.pro-decision-undone",
+      "people.pro-step-closed"]);
   });
 
   it("refuses illegal and repeated moves without an audit line", () => {
@@ -207,6 +216,7 @@ describe("the case state machine", () => {
     s = run(s, { type: "pro-say", msg: { caseId: id, from: "pro",
       who: "x", text: "secret words 1,234.00", on: asOf } });
     s = run(s, { type: "pro-quote", quote: { caseId: id, kind: "quotation",
+      days: 5,
       fees: { government: fils(123400n), service: fils(0n),
         typing: fils(0n) }, total: fils(123400n), description: "x",
       validUntil: asOf, fileName: "q.pdf", fileSize: "1 kB", who: "PRO",
@@ -222,6 +232,7 @@ describe("it adds nothing to the decisions and the headline", () => {
     let s = shared();
     const id = caseId(s);
     s = run(s, { type: "pro-quote", quote: { caseId: id, kind: "quotation",
+      days: 5,
       fees: { government: fils(123400n), service: fils(0n),
         typing: fils(0n) }, total: fils(123400n), description: "x",
       validUntil: asOf, fileName: "q.pdf", fileSize: "1 kB", who: "PRO",
