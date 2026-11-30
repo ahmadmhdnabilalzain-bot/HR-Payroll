@@ -85,8 +85,8 @@ TABLE = [
         "A pay run moves through a sign-off chain in which nobody signs twice; the rule is enforced on the server, not only on screen.",
         (ND, "Has a payroll approval flow.", [11]), (P, "Has maker-checker validation (India page).", [20]),
         ["apps/web/src/payrun"], ["packages/api/src/payroll/chain.ts"], dict(bz="5.1, 16.12", kk="Section 6c", gap="PR-15")),
-    row("correction", 0, "Owner-signed correction", "Correction after sign-off, signed by the owner", "A closed month is corrected only with the owner's signature and a second check.",
-        "A correction after the run is signed off needs the owner's signature and a second check.",
+    row("correction", 0, "Account correction", "Account correction after sign-off", "One person asks, a different owner signs off; the approved run stays untouched.",
+        "An account detail correction on an approved pay run: one person asks, a different owner signs off, and the approved run is never touched (inventory 7.04, 24.03).",
         (ND, "Has a manual-adjustments report.", [11]), (ND, "Has corrections without re-running the cycle (India page).", [20]),
         ["apps/web/src/pay"], ["packages/api/src/payroll/account-corrections.ts"], dict(bz="16.13, 16.37", kk="Section 6c", gap="PR-11")),
     row("entryfix", 0, "Proposed fixes", "Proposed fix beside an IBAN, name or date", "The fix applies only when someone accepts it.",
@@ -97,6 +97,18 @@ TABLE = [
         "Net pay change breakdown: the reasons one person's net pay moved from last month, line by line, masked where amounts are hidden.",
         (ND, "Has AI payroll reports (trends, anomalies).", [1]), (ND, "Has variance reports on the payroll page.", [15, 24]),
         ["apps/web/src/netchange/SeeChanged.tsx"], [], dict(bz="5.12", kk="6a", gap="none")),
+    row("hold", 0, "Salary hold", "Salary hold and release for one person", "Holds one person's pay and releases it later.",
+        "Salary hold and release: one person's pay is held out of the file and released later.",
+        (ND, "Has payroll close and manual adjustments.", [11]), (ND, "Has off-cycle runs.", [20]),
+        ["apps/web/src/pay/gate/Holds.tsx"], [], dict(bz="16.13", kk="Section 6c", gap="none")),
+    row("prior", 4, "Prior pay", "Pay from a previous employer for a new joiner", "HR enters it from the papers; a second person signs.",
+        "Prior-employment pay for people who joined in the last twelve months, entered by HR from the papers and signed by a second person.",
+        (ND, "Has bulk employee upload.", [11]), (ND, "Has past leave-balance import.", [26]),
+        ["apps/web/src/pay/more/Prior.tsx"], [], dict(bz="16.10", kk="23.9", gap="none")),
+    row("vendors", 6, "Vendor hours check", "Outsourced vendor hours against the agreement", "A shortfall is priced at the agreed rate as a proposal to finance.",
+        "For each outsourced vendor, the hours its agreement says against the people counted at the door; a shortfall is priced at the agreed rate as a proposal sent to finance.",
+        (ND, "Has accounts payable for suppliers.", [4]), (ND, "No vendor management documented.", [17]),
+        ["apps/web/src/desk/vendors/Vendors.tsx"], [], dict(bz="7.6", kk="Section 7", gap="none")),
     row("basis", 0, "Deduction basis", "Basis recorded on each deduction", "Each deduction carries the basis it was applied under.",
         "Recording the basis for each deduction when it is applied (build list).",
         (ND, "Has payroll deductions.", [1]), (ND, "Has deductions in pay structures.", [15]),
@@ -107,7 +119,7 @@ TABLE = [
         ["apps/web/src/recon"], [], dict(bz="7.7", kk="Section 7, 6a", gap="BP-05")),
     row("close", 2, "Period lock", "Month-end close with period lock", "A close checklist with sign-off; closed periods are locked in the ledger.",
         "Month-end close checklist with a period-close sign-off, and a ledger rule that locks closed periods.",
-        (ND, "Closes payroll only.", [11]), (ND, "Has a payroll close (\"Disburse and close the cycle\").", [15, 24]),
+        (P, "Closes payroll; its tax-calculator app blocks closed cycles.", [11, 9]), (ND, "Has a payroll close (\"Disburse and close the cycle\").", [15, 24]),
         ["apps/web/src/ledger"], ["packages/api/src/ledger/period-close.ts", "packages/api/src/ledger/close-gate.ts"], dict(bz="16.13", kk="Section 6", gap="IA-04")),
     row("supp", 2, "Bank-change check", "Supplier bank-change check", "Supplier bills with bank-change verification and a statement check.",
         "Supplier bills with bank-change verification and a statement check.",
@@ -125,8 +137,8 @@ TABLE = [
         "Emirates ID numbers stay masked on records until someone chooses to show them.",
         (ND, "Stores IDs in the document repository.", [2]), (ND, "Tracks Emirates ID expiry.", [14]),
         ["apps/web/src/people/EmiratesId.tsx"], [], dict(bz="1.2, 1.5", kk="1.7", gap="none")),
-    row("seats", 3, "Seats that cannot combine", "Seats that cannot be held together", "Finance officer, PRO coordinator, auditor and more; none opens one person's pay.",
-        "Ten seats (finance officer, PRO coordinator, auditor, read-only chairman board and more): a seat never opens one person's pay, and some pairs cannot be held together.",
+    row("seats", 3, "Duties-apart check", "Duties kept apart", "Pairs of actions one person should not hold, checked on every user.",
+        "A Duties kept apart page lists pairs of actions that no one should hold together and checks every user against them (seats such as finance officer, PRO coordinator and auditor never open one person's pay).",
         (ND, "Has custom roles and employee groups.", [11]), (ND, "Has role-based access and custom roles.", [19, 20]),
         ["apps/web/src/setup/access"], ["packages/api/src/approvals"], dict(bz="16.1, 16.2", kk="Section 2", gap="SC-01")),
     row("remedy", 3, "Remedy log", "Error remedy log and inspection pack", "How a mistake was fixed, and a bundle an inspector can read.",
@@ -184,7 +196,7 @@ TABLE = [
     row("sandbox", 6, "Structure sandbox", "Structure sandbox", "Try a merge or reshape on a copy and share the draft.",
         "Structure sandbox: try a merge or reshape of teams on a copy and share the draft with the General manager; nothing changes in the real records.",
         (ND, "Has an org chart.", [2]), (ND, "Has scenario planning on payroll cost.", [15]),
-        ["apps/web/src/desk/trees"], [], dict(bz="1.13", kk="S13", gap="CH-15")),
+        ["apps/web/src/intel/workforce/OrgMerge.tsx", "apps/web/src/intel/workforce/DraftBoard.tsx"], [], dict(bz="1.13", kk="S13", gap="CH-15")),
     row("bus", 6, "Bus-factor view", "Bus-factor and role-creep view", "Flags work only one person knows, and roles that outgrew their scope.",
         "Bus-factor view flags work where only one person holds the knowledge, and role-review prompts flag a role that has outgrown its scope.",
         (ND, "Has AI reporting.", [8]), (ND, "Has HR analytics.", [17]),
@@ -217,10 +229,6 @@ TABLE = [
         "Labour-law what-if on a copy, and a law watch that tracks changes against the company's own policy text.",
         (ND, "States alignment with UAE and KSA labour law.", [3, 10]), (ND, "States statutory rules updated automatically.", [15]),
         ["apps/web/src/intel/governance/LawPage.tsx", "apps/web/src/intel/workforce/WhatIf.tsx"], [], dict(bz="3.4, 19.9", kk="6a", gap="UC-08")),
-    row("regulated", 7, "Licence register", "Licence register for regulated roles", "A basic register of licences held for regulated jobs (a sector option).",
-        "Regulated-roles register: the licences of regulated jobs (a sector option for banks and insurers).",
-        (ND, "Has document expiry reminders and company licence records.", [2]), (ND, "Has a compliance course library with renewals.", [19]),
-        ["apps/web/src/regulated-roles"], [], dict(bz="1.6, 1.9", kk="Section 11", gap="LD-02")),
     row("arpdf", 7, "Arabic reports", "Arabic reports and figure explanations", "Reports and the working behind each figure as right-to-left PDFs. Arabic wording awaits native review.",
         "Reports and the explanation of each figure can be drawn as right-to-left Arabic PDFs (our Arabic wording awaits native review).",
         (P, "Documents Arabic payslips and an Arabic leave-salary PDF.", [1, 9]), (ND, "Arabic output is not documented on its UAE or mobile pages. G2 lists Arabic as supported; the Android app lists none.", [14, 22, 28]),
@@ -301,9 +309,12 @@ DROPPED = [
     ("Owner brief and board report; requisition templates", "Both document AI reporting and requisitions with approvals."),
     ("Prior-payroll import with opening balances (build list, no screen)", "Keka documents migration tools, guided onboarding and parallel payroll runs (inventory 1.16, section 18) and a past leave-balance import; matches in kind, and the row has no screen, so it is held (held-until-built.md)."),
     ("Document-reading duplicate detection; supplier check list", "Searched 'duplicate' in all four vendor files: Bayzat only 'duplicate previous week' (shifts); but the gap table EX-02 lists Bayzat for duplicate checks on expenses, and both read receipts by OCR. Left out as in-kind and not clearly different."),
-    ("Payee account changes verified by a second person", "Tagged A in the manifest, but searching apps/web found no screen (only the API route and its test, packages/api/tests/payee-account.test.ts); the employee-side change is covered by the owner-signed correction row. Searched 'bank detail' in the vendor files: Bayzat lets employees edit bank details (on/off setting), 16.11."),
-    ("Undo of every action; team minimum cover; pay before joining; emergency roll-call", "No vendor hit for undo, minimum cover, previous employer pay or roll-call, but no matching screen was found in apps/web either (undo and minimum cover by search; roll-call is tagged P, partial), so they are not claimed."),
-    ("Core features both document in kind", "Employee profiles, leave, attendance, payroll run, gratuity calculation, WPS SIF, expenses, hiring, performance, helpdesk, approvals inbox, documents and letters with signing, org chart and Emiratisation ratios are in the manifest and are not rows."),
+    ("Regulated-role licence register", "Inventory 19.09 calls it a licences and training register (module off by default), and Keka documents compliance training with renewals; matches in kind, so it is dropped."),
+    ("Payee account changes verified by a second person (8.13)", "Covered by the supplier bank-change check row (payables/BankCheck.tsx, inventory 8.13 and 20.03). The employee-side change is the account correction row."),
+    ("Team minimum cover (5.10)", "Inventory 5.10 lists time.cover and desk.cover, but no minimum-cover text was found in apps/web (Cover.tsx is decision cover while away, 5.12); not claimed."),
+    ("Exit access review (4.08); kit and uniform (10.06); cover while away (5.12); site crews and trades (17.07)", "Bayzat documents IT licence deactivation at exit and company assets; Keka documents a request approval that can skip a level; site crews are behind a module flag that is off by default. In kind or off by default, so not rows."),
+    ("Undo of every action (24.07); roll-call (6.14); long-session reminder (21.14); themes, tabs, density (everyday)", "Undo is a demonstration mechanism; roll-call is partly built (no delivery connected); the rest are interface conveniences. Not assessed against the vendors, not claimed."),
+    ("Manifest entries that are not rows", "Classed by reading the vendor inventories, not by keyword search, except where a keyword is listed in vendor-keywords.txt. Features both vendors document in kind (employee profiles, leave, attendance, payroll run, gratuity calculation, WPS SIF file, expenses, hiring, performance, helpdesk, approvals inbox, letters with signing, org chart, Emiratisation ratios) are not rows. Interface entries (record tabs, All pages index, themes, density, help cards, welcome film, command box, spreadsheet-style grids, chart tools) and server-only entries (tag S) were not assessed against the vendors and are not claimed."),
 ]
 
 # gap-table rows that list a vendor while our cell says Not documented: why the cell stands
@@ -323,7 +334,6 @@ GAP_ALLOW = {
     ("pro", "Bayzat"): "UC-07 is Bayzat's PRO services offering, which the cell names; the row is case tracking and a letter register inside the product.",
     ("sandbox", "Keka"): "CH-15 lists Keka, but its three references are not Keka: FB 5.14 is item 14 of the research list, \"Org scenario planning in a sandbox with cost impact and approvals (Darwinbox)\"; SB 4.10 is item 10 of the screenshot list (Z-33 Zoho, H-03 HONO, D-08 Darwinbox); F2:271 is HONO manpower budgets. The Keka inventory documents scenario planning on payroll cost only (named in the cell).",
     ("law", "Bayzat"): "UC-08 is notice-period enforcement and labour-law updates, which Bayzat states and the cell names; the row is the what-if on a copy and the policy-text watch.",
-    ("regulated", "Keka"): "LD-02 is compliance training tracking, which Keka documents (course library with renewals, named in the cell); the row is a register of licences held for regulated jobs, a sector option.",
 }
 
 
@@ -356,3 +366,63 @@ SOURCES = [
  (27, "Keka API reference, 98 requests"),
  (28, "G2 listing for Keka, review sites"),
 ]
+
+
+# ---------------------------------------------------------------- shorter lines to fit the page (applied after the rows)
+WHY = {
+    "nosigner": "Steps are set per company; the server enforces it.", "entryfix": "Applied only when someone accepts it.",
+    "bankmatch": "Preparer and signer must differ.", "close": "Closed periods are locked in the ledger.",
+    "supp": "Bank-change verification and a statement check.", "vat": "Rejects VAT above the amount or with no tax number.",
+    "stepcheck": "A step-up check also guards other sensitive actions.", "eid": "", "remedy": "", "declog": "",
+    "settle": "Typed-name signature; cancellation stays locked until then.", "routes": "Each route has its own lines.",
+    "served": "", "warn": "HR decides; every rule starts switched off.", "wfh": "Consent, an on-screen indicator, a pause, a retention limit.",
+    "alumni": "Leavers who agreed to hear about openings.", "lcode": "A check page confirms the letter was issued.",
+    "pro": "Cases, quotes, and a register of government letters.", "sandbox": "Try a merge or reshape on a copy; share the draft.",
+    "bus": "Work only one person knows; roles that outgrew their scope.", "house": "", "cars": "", "fines": "The choice feeds payroll.",
+    "law": "Rule changes tried on a copy; changes in law set against company policy text.", "correction": "A different owner signs off; the approved run stays untouched.",
+    "seats": "Pairs of actions one person should not hold.", "netchange": "Line by line, against last month.",
+    "hold": "", "prior": "HR enters it; a second person signs.", "vendors": "A shortfall is priced as a proposal to finance.",
+    "basis": "", "suspend": "", "sectors": "Next to the bank, insurer and construction setups.", "asof": "", "safety": "", "contr": "",
+}
+for _r in LEAD + TABLE:
+    if _r["key"] in WHY:
+        _r["why"] = WHY[_r["key"]]
+
+# manifest ids (first field of docs/marketing/features-src/manifest.txt) behind each row; the build fails on a server-only tag unless the row is a handover row
+MID = {
+    "why": ["24.01"], "audit": ["21.05+24.08"], "ledger": ["20.01"], "wps": ["8.04+19.07"], "notcomp": ["24.02"], "emi": ["19.02", "N15"],
+    "hide": ["21.13+24.06"], "auditor": ["21.08"], "cfg": ["24.05+NEW-24"], "privacy": ["3.13+21.10+19.14"],
+    "nosigner": ["7.01+16.06"], "correction": ["7.04"], "entryfix": ["NEW-1"], "netchange": ["NEW-14"], "hold": ["7.17"],
+    "bankmatch": ["8.10+20.07"], "close": ["20.01", "18.12"], "supp": ["20.03"], "vat": ["9.01"], "stepcheck": ["1.05", "21.04"],
+    "eid": ["1.09"], "seats": ["21.02+24.04"], "remedy": ["18.09"], "declog": ["18.16"], "settle": ["N1+N2"], "routes": ["N3"],
+    "served": ["N4"], "warn": ["N9"], "wfh": ["6.12+24.15"], "alumni": ["NEW-10"], "prior": ["4.11"], "lcode": ["3.05"],
+    "courier": ["3.07"], "pro": ["19.04"], "asof": ["1.19"], "sandbox": ["2.04"], "bus": ["2.07+2.08" if False else "2.07"], "house": ["10.05"],
+    "cars": ["17.04+6.16"], "fines": ["7.10"], "safety": ["19.10"], "contr": ["19.15"], "vendors": ["17.06"], "law": ["19.11"], "arpdf": ["N18"],
+    "basis": [], "suspend": [], "sectors": [],
+}
+
+# the mechanism, found in the named code: (path glob, regex). The build records file:line for each and fails if one is missing.
+PROOF = {
+    "audit": [("packages/api/src/audit/audit.ts", r"prev_hash"), ("packages/api/src/audit/audit.ts", r"AuditVerifyResult")],
+    "nosigner": [("packages/api/src/payroll/chain.ts", r"signed no")],
+    "correction": [("packages/api/src/payroll/account-corrections.ts", r"different owner signs off")],
+    "stepcheck": [("packages/api/src/auth/guard.ts", r"PENDING_SECOND_STEP_ROUTES")],
+    "eid": [("apps/web/src/people/EmiratesId.tsx", r"masked")],
+    "hide": [("apps/web/src/ui/mask.ts", r"MONEY_MASK"), ("apps/web/src/docread/mask.ts", r"MONEY_MASK")],
+    "auditor": [("apps/web/src/setup/auditor/AuditorAccess.tsx", r"Read-only access given")],
+    "seats": [("apps/web/src/setup/access/Rules.tsx", r"no one should hold together")],
+    "bankmatch": [("apps/web/src/recon/Summary.tsx", r"maySign"), ("apps/web/src/recon/Exceptions.tsx", r"mayPrepare")],
+    "close": [("apps/web/src/ledger/PeriodsPage.tsx", r"closed: \[\]"), ("packages/api/src/ledger/close-gate.ts", r"close checklist")],
+    "wfh": [("apps/web/src/clock/Bars.tsx", r"indicatorBar"), ("packages/api/src/wfh/consent.ts", r"WfhConsent")],
+    "routes": [("packages/engine/src/termination.ts", r"\"closure\", \"insolvency\"")],
+    "served": [("apps/web/src/exitdocs/served.ts", r"noticeServed")],
+    "hold": [("apps/web/src/pay/gate/Holds.tsx", r"SalaryHold")],
+    "prior": [("apps/web/src/pay/more/Prior.tsx", r"prior-employment pay")],
+    "alumni": [("apps/web/src/intel/people/Alumni.tsx", r"agreed")],
+    "vendors": [("apps/web/src/desk/vendors/Vendors.tsx", r"outsourced vendor")],
+    "remedy": [("apps/web/src/reports/inspection/Inspection.tsx", r"packPdf")],
+    "netchange": [("apps/web/src/netchange/SeeChanged.tsx", r"SignedMoney")],
+    "sandbox": [("apps/web/src/intel/workforce/OrgMerge.tsx", r"merge")],
+    "lcode": [("apps/web/src/people/verify/Codes.tsx", r"QrCode")],
+    "bus": [("apps/web/src/intel/ops/BusFactorPage.tsx", r"busfactor")],
+}

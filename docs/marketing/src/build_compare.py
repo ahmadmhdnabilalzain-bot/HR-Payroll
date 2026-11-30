@@ -17,8 +17,8 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.getcwd()
 H = html.escape
 RETRIEVED = "30 November 2026"
-PAGE2_ROWS = int(os.environ.get("SPLIT", "14"))
-PAGE3_END = int(os.environ.get("SPLIT2", "29"))  # table rows up to here end on page 3; any left over start page 4   # table rows on page 2; the rest go on page 3
+PAGE2_ROWS = int(os.environ.get("SPLIT", "15"))
+PAGE3_END = int(os.environ.get("SPLIT2", "30"))  # table rows up to here end on page 3; any left over start page 4   # table rows on page 2; the rest go on page 3
 BEHIND_ON_P4 = int(os.environ.get("BSPLIT", "7"))  # they-have rows that start on page 4; the rest go on page 5
 PAGES = 5
 
@@ -46,6 +46,26 @@ TESTS = {
 }
 
 
+def manifest_tags():
+    tags = {}
+    for line in open(os.path.join(ROOT, "docs/marketing/features-src/manifest.txt"), encoding="utf-8"):
+        if line.startswith("#") or "|" not in line:
+            continue
+        f = [x.strip() for x in line.split("|")]
+        if len(f) >= 4 and f[3] in ("A", "P", "O", "S"):
+            tags[f[0]] = f[3]
+    return tags
+
+
+def find_line(g, rx):
+    import glob
+    for path in sorted(glob.glob(os.path.join(ROOT, g))):
+        for i, ln in enumerate(open(path, encoding="utf-8", errors="ignore"), 1):
+            if re.search(rx, ln):
+                return f"{os.path.relpath(path, ROOT)}:{i}"
+    return None
+
+
 def all_rows():
     return list(R.LEAD) + sorted(R.TABLE, key=lambda r: r["sec"])
 
@@ -64,6 +84,28 @@ def check(rows):
             bad.append((r["key"], "has a screen path but is flagged handover"))
         if "thing" not in r:
             bad.append((r["key"], "no thing label"))
+    tags = manifest_tags()
+    for r in rows:
+        mids = R.MID.get(r["key"])
+        if mids is None:
+            bad.append((r["key"], "no manifest id"))
+            continue
+        r["mid"] = mids
+        r["tags"] = []
+        for m in mids:
+            if m not in tags:
+                bad.append((r["key"], "manifest id not found: " + m))
+            else:
+                r["tags"].append(tags[m])
+                if tags[m] == "S" and not r["handover"]:
+                    bad.append((r["key"], "manifest tag S (server only) on a non-handover row: " + m))
+        r["proof"] = []
+        for g, rx in R.PROOF.get(r["key"], []):
+            hit = find_line(g, rx)
+            if hit is None:
+                bad.append((r["key"], f"mechanism not found in {g}: {rx}"))
+            else:
+                r["proof"].append(hit)
     for r in R.LEAD:
         if r["handover"]:
             bad.append((r["key"], "handover row in the lead ten"))
@@ -163,16 +205,18 @@ def evidence_map(rows, counts, found):
              "Both inventories are partial reads (tool extraction of public pages; help-centre article bodies and the logged-in products not read).",
              "No competitor price appears on the sheet (public figures conflict).",
              "Manifest review: all 262 entries of `docs/marketing/features-src/manifest.txt` were read. Where the specific mechanism is undocumented by a vendor it is a row; the rest are features both vendors document in kind (last line of the dropped list).",
-             "Words searched in all four vendor files (Bayzat inventory, Keka inventory, Keka help-centre raw file, Keka API and reviews note) for the restored and added rows: hash, tamper, maker-checker, re-auth, auditor, read-only, mask, sandbox, scenario, statement, reconcil, licence, regulated, alumni, minimum, duplicate, roll-call, undo, beneficiar, suggest, accommodation, previous employer, segregation. Hits are named in the cells; no hit means Not documented.", "",
+             "Words searched in the vendor evidence files for every row: " + ", ".join(k.strip() for k in open(os.path.join(SRC, "vendor-keywords.txt"), encoding="utf-8") if k.strip()) + ". Counts and snippets are in `vendor-search-results.md` (regenerate with `python3 -B docs/marketing/src/search_vendors.py`). Hits are named in the cells; no hit means Not documented.", "",
              f"Counts: {counts['total']} rows where MubinFlow differs in our favour = {counts['demo']} shown in the product demonstration + {counts['handover']} available at handover; {counts['behind']} rows where they are ahead. Their rows are whole modules or single features; ours are single mechanisms, so the counts are not a score.", "",
-             "| # | Row | Our status | Bayzat | Keka | Inventory refs | Gap row | Screen paths | Server or engine paths | Tests found |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| # | Row | Our status | Bayzat | Keka | Inventory refs | Gap row | Manifest id (tag) | Screen paths | Server or engine paths | Tests found | Mechanism found at |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
-        lines.append("| {} | {} | {} | {} {} | {} {} | bz {}; kk {} | {} | {} | {} | {} |".format(
+        lines.append("| {} | {} | {} | {} {} | {} {} | bz {}; kk {} | {} | {} | {} | {} | {} | {} |".format(
             i, r["feature"][:80].replace("|", "/"), "Available at handover (" + r.get("hsrc", "") + ")" if r["handover"] else "Shown in demonstration",
             r["b"][0], r["b"][1].replace("|", "/"), r["k"][0], r["k"][1].replace("|", "/"),
-            r["ev"]["bz"], r["ev"]["kk"], r["ev"]["gap"], ", ".join(r["code"]) or "none (no screen)", ", ".join(r["api"]) or "none",
-            ", ".join(r["tested"]) or "none"))
+            r["ev"]["bz"], r["ev"]["kk"], r["ev"]["gap"],
+            ", ".join(f"{m} ({t})" for m, t in zip(r["mid"], r["tags"])) or "build list or ledger",
+            ", ".join(r["code"]) or "none (no screen)", ", ".join(r["api"]) or "none",
+            ", ".join(r["tested"]) or "none", ", ".join(r["proof"]) or "not searched"))
     lines += ["", "## Gap-table conflicts (vendor listed there while our cell says Not documented) and why each cell stands", ""]
     for key, gid, vendor in found:
         lines.append(f"- {key} / {gid} / {vendor}: {R.GAP_ALLOW[(key, vendor)]}")
