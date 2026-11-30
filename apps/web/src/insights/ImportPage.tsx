@@ -6,7 +6,7 @@ import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { LAYOUTS, parseSocial, parseWebsite, rejectionCsv, SAMPLE,
   type Parsed, type Problem } from "./csv";
-import { DEMO_OWNER, activeOf, type AccountType, type DataKind,
+import { DEMO_OWNER, hasData, type AccountType, type DataKind,
   type InsEvent } from "./model";
 import { useInsights } from "./useInsights";
 import { wordOf, type WordKey } from "./words";
@@ -124,7 +124,7 @@ export function ImportPage() {
             <button key={k} type="button" className={`${b.btn} ${b.secondary}`}
               disabled={!canAct} onClick={() => demo(k)}>
               {say("i.useDemo", { kind: kindWord(k) })}</button>))}
-          {KINDS.map((k) => activeOf(api.log, k) !== null && (
+          {KINDS.map((k) => hasData(api.log, k) && (
             <button key={`c-${k}`} type="button"
               className={`${b.btn} ${b.quiet}`} disabled={!canAct}
               onClick={() => clear(k)}>

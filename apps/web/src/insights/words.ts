@@ -3,6 +3,10 @@
 import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import { WORDS_ANALYSIS } from "./words-analysis";
+import { WORDS_CONNECT } from "./words-connect";
+import { WORDS_HUB } from "./words-hub";
+import { WORDS_SITE } from "./words-site";
+import { WORDS_SOCIAL } from "./words-social";
 import { WORDS_RULES } from "./words-rules";
 import { WORDS_SCHED } from "./words-sched";
 import { WORDS_SEATS } from "./words-seats";
@@ -94,6 +98,8 @@ const BASE = {
   "f.why": ["Why this number", "لماذا هذا الرقم"],
   "p.linkedin": ["LinkedIn", "LinkedIn"],
   "p.instagram": ["Instagram", "Instagram"],
+  "p.facebook": ["Facebook", "Facebook"],
+  "p.youtube": ["YouTube", "YouTube"],
   "p.tiktok": ["TikTok", "TikTok"],
   "p.snapchat": ["Snapchat", "Snapchat"],
   "p.x": ["X", "X"],
@@ -294,12 +300,19 @@ const BASE = {
     "هناك أكثر من 5000 سطر."],
   "why.INS_NOTHING_TO_CLEAR": ["There is nothing to clear.",
     "لا شيء لمسحه."],
+  "why.INS_ALREADY_CONNECTED": ["This account is already connected.",
+    "هذا الحساب متصل بالفعل."],
+  "why.INS_NOT_CONNECTED": ["This account is not connected.",
+    "هذا الحساب غير متصل."],
+  "why.INS_BAD_CONNECT": ["That connection cannot be made.",
+    "تعذّر إنشاء هذا الاتصال."],
   "why.INS_NO_DATA": ["There is no data for this report.",
     "لا بيانات لهذا التقرير."],
 } as const satisfies Record<string, Pair>;
 
 export const WORDS = { ...BASE, ...WORDS_ANALYSIS, ...WORDS_SCHED,
-  ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS } as const;
+  ...WORDS_VIEWS, ...WORDS_RULES, ...WORDS_SEATS, ...WORDS_HUB,
+  ...WORDS_SOCIAL, ...WORDS_SITE, ...WORDS_CONNECT } as const;
 
 export type WordKey = keyof typeof WORDS;
 export type Vars = Record<string, string | number>;

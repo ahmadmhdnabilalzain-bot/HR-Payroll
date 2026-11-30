@@ -1,6 +1,6 @@
-import { demoSocial, demoWebsite } from "./demoData";
-import { activeOf, type DataKind, type InsEvent, type SocRow,
-  type WebRow } from "./model";
+import { demoPlatform, demoSocial, demoWebsite } from "./demoData";
+import { activeOf, connectedOf, DEMO_OWNER, type DataKind, type InsEvent,
+  type Platform, type SocRow, type WebRow } from "./model";
 
 /**
  * The data in force for a dashboard: the latest import not cleared.
@@ -19,22 +19,47 @@ const upTo = <R extends { date: string }>(rows: R[], through?: string)
   : R[] => through === undefined ? rows
   : rows.filter((r) => r.date <= through);
 
+/** The last connect or import event of a kind: the figure the data
+ * is "as of" in the log. */
+const lastSeq = (log: readonly InsEvent[], data: DataKind): number =>
+  log.reduce((n, e) => e.data === data && e.kind !== "report"
+    ? e.seq : n, 0);
+
+export const CONNECTION_LABEL = "Demo connection";
+
 export function loadWebsite(log: readonly InsEvent[])
   : Loaded<WebRow> | null {
   const e = activeOf(log, "website");
-  if (e === null || e.data !== "website") return null;
-  return { origin: e.origin, owner: e.owner, label: e.label, seq: e.seq,
-    rows: e.origin === "demo" ? upTo(demoWebsite(), e.through)
-      : e.rows };
+  if (e !== null && e.data === "website") {
+    return { origin: e.origin, owner: e.owner, label: e.label, seq: e.seq,
+      rows: e.origin === "demo" ? upTo(demoWebsite(), e.through)
+        : e.rows };
+  }
+  if (!connectedOf(log, "website").includes("website")) return null;
+  return { origin: "demo", owner: DEMO_OWNER, label: CONNECTION_LABEL,
+    seq: lastSeq(log, "website"), rows: demoWebsite() };
 }
 
+/** Social rows: the import in force plus the sample data of each
+ * connected platform that the import holds no line for. */
 export function loadSocial(log: readonly InsEvent[])
   : Loaded<SocRow> | null {
   const e = activeOf(log, "social");
-  if (e === null || e.data !== "social") return null;
-  return { origin: e.origin, owner: e.owner, label: e.label, seq: e.seq,
-    rows: e.origin === "demo" ? upTo(demoSocial(), e.through)
-      : e.rows };
+  const base = e !== null && e.data === "social" ? e : null;
+  const baseRows: SocRow[] = base === null ? []
+    : base.origin === "demo" ? upTo(demoSocial(), base.through) : base.rows;
+  const have = new Set<string>(baseRows.map((r) => r.platform));
+  const extra: SocRow[] = [];
+  for (const p of connectedOf(log, "social")) {
+    if (!have.has(p)) extra.push(...demoPlatform(p as Platform));
+  }
+  if (base === null && extra.length === 0) return null;
+  const rows = [...baseRows, ...extra];
+  return base === null
+    ? { origin: "demo", owner: DEMO_OWNER, label: CONNECTION_LABEL,
+      seq: lastSeq(log, "social"), rows }
+    : { origin: base.origin, owner: base.owner, label: base.label,
+      seq: lastSeq(log, "social"), rows };
 }
 
 /** Who may open Insights, and who may import and take reports. */

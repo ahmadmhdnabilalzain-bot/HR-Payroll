@@ -13,7 +13,8 @@ export const TRAFFIC_SOURCES =
 export type TrafficSource = (typeof TRAFFIC_SOURCES)[number];
 
 export const PLATFORMS =
-  ["linkedin", "instagram", "tiktok", "snapchat", "x", "other"] as const;
+  ["linkedin", "instagram", "facebook", "tiktok", "snapchat", "x",
+    "youtube", "other"] as const;
 export type Platform = (typeof PLATFORMS)[number];
 
 /** One line of a website file: a day, a source, a page. Totals only. */
@@ -46,6 +47,14 @@ export interface SocRow {
   spendFils: number | null;
   /** The campaign a post or day belongs to ("" when none). */
   campaign?: string;
+  /** The engagements split by kind (whole; absent when not given). */
+  likes?: number;
+  comments?: number;
+  shares?: number;
+  saves?: number;
+  clicks?: number;
+  /** The hour of day (0 to 23) a post went out, when it is a post. */
+  hour?: number;
 }
 
 export type AccountType = "company" | "personal";
@@ -68,6 +77,9 @@ export type InsDraft =
     rows: WebRow[] })
   | (Base & { kind: "import"; data: "social"; origin: "csv" | "demo";
     rows: SocRow[] })
+  | { kind: "connect"; data: DataKind; platform: Platform | "website";
+    account: string }
+  | { kind: "disconnect"; data: DataKind; platform: Platform | "website" }
   | { kind: "clear"; data: DataKind }
   | { kind: "report"; data: DataKind; format: "pdf" | "csv" };
 
@@ -78,6 +90,25 @@ export interface InsSlice { insLog: InsEvent[]; insNext: number }
 export const INS_INITIAL: InsSlice = { insLog: [], insNext: 1 };
 
 /** The demo source's owner: fictional, said on every screen it feeds. */
+/** The accounts connected for a kind (a Demo connection each), in the
+ * order they were connected; a clear drops them all. */
+export function connectedOf(log: readonly InsEvent[], data: DataKind)
+  : string[] {
+  let on: string[] = [];
+  for (const e of log) {
+    if (e.data !== data) continue;
+    if (e.kind === "connect") on = [...on.filter((p) => p !== e.platform),
+      e.platform];
+    else if (e.kind === "disconnect") on = on.filter((p) => p !== e.platform);
+    else if (e.kind === "clear") on = [];
+  }
+  return on;
+}
+
+/** Is there anything for a kind: an import or a connection. */
+export const hasData = (log: readonly InsEvent[], data: DataKind): boolean =>
+  activeOf(log, data) !== null || connectedOf(log, data).length > 0;
+
 export const DEMO_OWNER = "demo-company-account";
 export const MAX_ROWS = 5000;
 export const MAX_OWNER = 60;
@@ -86,7 +117,8 @@ export const MAX_OWNER = 60;
 export type Why =
   | "INS_OWNER_MISSING" | "INS_OWNER_LONG" | "INS_PERSONAL_ACCOUNT"
   | "INS_NO_ROWS" | "INS_TOO_MANY_ROWS" | "INS_NOTHING_TO_CLEAR"
-  | "INS_NO_DATA";
+  | "INS_NO_DATA" | "INS_ALREADY_CONNECTED" | "INS_NOT_CONNECTED"
+  | "INS_BAD_CONNECT";
 
 /** The import that is in force for a kind: the latest not cleared. */
 export function activeOf(log: readonly InsEvent[], data: DataKind)
@@ -110,9 +142,22 @@ export function whyNot(log: readonly InsEvent[], e: InsDraft): Why | null {
       if (e.rows.length > MAX_ROWS) return "INS_TOO_MANY_ROWS";
       return null;
     }
+    case "connect": {
+      const ok = e.data === "website" ? e.platform === "website"
+        : e.platform !== "website" && (PLATFORMS as readonly string[])
+          .includes(e.platform);
+      if (!ok || e.account.trim() === "" || e.account.length > MAX_OWNER) {
+        return "INS_BAD_CONNECT";
+      }
+      return connectedOf(log, e.data).includes(e.platform)
+        ? "INS_ALREADY_CONNECTED" : null;
+    }
+    case "disconnect":
+      return connectedOf(log, e.data).includes(e.platform) ? null
+        : "INS_NOT_CONNECTED";
     case "clear":
-      return activeOf(log, e.data) === null ? "INS_NOTHING_TO_CLEAR" : null;
+      return hasData(log, e.data) ? null : "INS_NOTHING_TO_CLEAR";
     case "report":
-      return activeOf(log, e.data) === null ? "INS_NO_DATA" : null;
+      return hasData(log, e.data) ? null : "INS_NO_DATA";
   }
 }

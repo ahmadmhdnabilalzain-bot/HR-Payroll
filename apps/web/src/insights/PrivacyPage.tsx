@@ -5,7 +5,7 @@ import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { PERSON_COLUMNS } from "./csv";
 import { loadSocial, loadWebsite, KINDS } from "./data";
-import { activeOf, type DataKind, type InsEvent } from "./model";
+import { activeOf, hasData, type DataKind, type InsEvent } from "./model";
 import { CAPS, matrixFor } from "./seats";
 import { useInsights } from "./useInsights";
 import type { WordKey } from "./words";
@@ -152,7 +152,7 @@ export function PrivacyPage() {
         <div className={l["acts"]}>
           {KINDS.map((k) => (
             <button key={k} type="button" className={`${b.btn} ${b.secondary}`}
-              disabled={!canAct || activeOf(state.insLog, k) === null}
+              disabled={!canAct || !hasData(state.insLog, k)}
               onClick={() => clear(k)}>{word(`pv.clear.${k}`)}</button>))}
         </div>
         {sum.lines.every((r) => r.active === null) && (
