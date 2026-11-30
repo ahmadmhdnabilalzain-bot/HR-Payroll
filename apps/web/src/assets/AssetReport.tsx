@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { hrefOf } from "../demo/route";
-import { CellView, ReportPage, type Cell } from "../ui/templates";
+import { CellView, ReportPage, type Cell, Empty } from "../ui/templates";
 import { Amt, Method, Tabs } from "./Bits";
 import { pdfSections, reportOf } from "./report";
 import type { Assets } from "./useAssets";
@@ -70,8 +70,8 @@ export function AssetReport(p: { a: Assets }) {
           href={(r) => hrefOf("assets", ids[r]!)} />
         <Grid title={say("rep.disposals")} columns={m.disposals.columns}
           rows={m.disposals.rows} from={3} />
-        {m.disposals.rows.length === 0 && <p className={s.muted}>
-          {say("rep.noDisposals")}</p>}
+        {m.disposals.rows.length === 0 && (
+          <Empty compact title={say("rep.noDisposals")} />)}
         <Grid title={say("rep.agree")} columns={m.agree.columns}
           rows={m.agree.rows} total={m.agree.total} from={1} />
         <p className={s.muted}>{say("rep.agreeNote")}</p>

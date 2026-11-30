@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Explainable } from "../components/explain/Explain";
+import { Empty } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
@@ -32,8 +33,8 @@ export function NewsList() {
   return (
     <Frame id="net-h" title={say("title")} lede={say("lede")} tab="news">
       {items.length === 0 ? (
-        <p className={s.muted} data-testid="net-news-none">
-          {say("newsNone")}</p>
+        <div data-testid="net-news-none">
+          <Empty compact title={say("newsNone")} /></div>
       ) : (
         <ul className={s.list} data-testid="net-news">
           {items.map((n) => (

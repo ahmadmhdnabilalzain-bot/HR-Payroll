@@ -29,10 +29,14 @@ export function AmountInput(p: { label: string; value: string;
   );
 }
 
-export function Page(p: { title: string; children?: ReactNode }) {
+/** The shared D head (title at 28, breadcrumb, one state word) over
+ * the page; `actions` holds at most one filled button. */
+export function Page(p: { title: string; children?: ReactNode;
+  lede?: string; actions?: ReactNode; crumbs?: Crumb[] }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} lede={p.lede} actions={p.actions}
+        crumbs={p.crumbs} />
       {p.children}
     </div>
   );
@@ -73,3 +77,4 @@ export const crumb = (pur: Pur, key: WordKey, rest: string[]): ReactNode => (
 
 /** Whole fils as the plain text an amount input starts with. */
 export { plainAmt, tryAmt } from "../payables/util";
+import { PageHead, type Crumb } from "../ui/templates";

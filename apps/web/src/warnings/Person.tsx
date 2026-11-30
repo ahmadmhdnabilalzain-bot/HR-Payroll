@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
-import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { TONE } from "./CasePage";
 import { rungWord, ruleWord } from "./letter";
 import { groundKey } from "./SickRaise";
@@ -43,8 +43,8 @@ export function PersonWarnings(p: { employeeId: string }) {
       <PageHead id="wp-h" title={title} lede={t("warnings.personLede")}
         back={back} />
       {rows.length === 0 ? (
-        <p className={s.muted} data-testid="warn-person-none">
-          {t("warnings.personNone")}</p>
+        <div data-testid="warn-person-none">
+          <Empty compact title={t("warnings.personNone")} /></div>
       ) : (
         <ul className={s.list} data-testid="warn-person-list">
           {rows.map((k) => (
