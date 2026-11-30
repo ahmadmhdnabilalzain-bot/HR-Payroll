@@ -111,7 +111,7 @@ export function whyNotMove(s: EntitiesState, personId: string, to: string,
     return "Choose a cost centre of the entity they move to.";
   }
   if (g === undefined && to !== MAIN_ENTITY && pay === null) {
-    return "A person of the bank needs their new pay set in the move.";
+    return "A person of the home company needs their new pay set in the move.";
   }
   if (pay !== null && (pay.basic <= 0n || pay.housing < 0n ||
     pay.transport < 0n || !isCcy(pay.ccy))) return "Check the pay lines.";
@@ -122,7 +122,7 @@ export function whyNotMove(s: EntitiesState, personId: string, to: string,
 export function whyNotPost(s: EntitiesState, entityId: string,
   month: string): string | null {
   if (entityId === MAIN_ENTITY || entityOf(entityId) === undefined) {
-    return "The bank's pay is posted by its own pay run.";
+    return "The home company's pay is posted by its own pay run.";
   }
   if (s.posts.some((p) => p.entityId === entityId && p.month === month)) {
     return "That month is already posted for this entity.";

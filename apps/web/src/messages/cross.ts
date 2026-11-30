@@ -51,7 +51,7 @@ export function crossConvs(d: DemoData, s: S): Conversation[] {
   if (!s.entities.groupView) return [];
   const members = [personFor(d, "hr"), personFor(d, "gm"), "grp-001"];
   return [{ id: CROSS_CONV, kind: "group",
-    title: "Handover with Zarqan Digital", memberIds: members,
+    title: "Handover with the sister company", memberIds: members,
     posterIds: members, pinned: false }];
 }
 

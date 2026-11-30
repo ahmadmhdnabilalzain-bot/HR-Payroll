@@ -25,7 +25,7 @@ async function groupOn(page: Page): Promise<void> {
 test("group view off: Messages has no group people", async ({ page }) => {
   await page.goto("/");
   await page.goto("/#/messages");
-  await expect(page.getByText("Handover with Zarqan Digital"))
+  await expect(page.getByText("Handover with the sister company"))
     .toHaveCount(0);
   await page.goto("/#/messages/new");
   await expect(page.getByRole("group", { name: "Show only" }))
@@ -46,9 +46,9 @@ test("HR chats across entities; IT cannot start one", async ({ page }) => {
 
   // The seeded inbound chat, with its entity beside the sender.
   const list = page.getByRole("list", { name: "Conversations" });
-  await expect(list.getByText("Handover with Zarqan Digital"))
+  await expect(list.getByText("Handover with the sister company"))
     .toBeVisible();
-  await list.getByText("Handover with Zarqan Digital").click();
+  await list.getByText("Handover with the sister company").click();
   const log = page.getByRole("log");
   await expect(log.getByText(/engineering handover plan/)).toBeVisible();
   await expect(log.getByText(DIGITAL)).toBeVisible();
@@ -92,6 +92,6 @@ test("HR chats across entities; IT cannot start one", async ({ page }) => {
   await expect(page.getByText("This conversation is not here"))
     .toBeVisible();
   await page.goto("/#/messages");
-  await expect(page.getByText("Handover with Zarqan Digital"))
+  await expect(page.getByText("Handover with the sister company"))
     .toHaveCount(0);
 });

@@ -22,6 +22,8 @@ type Line = string | ((c: NavCtx) => AreaSummary | string);
 /** What each area holds, by area id (every Setup area has one). */
 export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.custom-fields": "Extra fields on a person's record",
+  "entities.profile": "Each entity's profile, letterhead and pay calendar",
+  "setup.group-view": "Whether the group of entities is shown",
   "setup.jobs": "Job titles and grades",
   "intel.settings": "Which workforce intelligence modules are on, and " +
     "their targets",

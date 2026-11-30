@@ -93,7 +93,7 @@ describe("messages across entities", () => {
     () => {
       for (const r of ["hr", "gm"] as const) {
         const row = seeded(as(r, true));
-        expect(row?.title).toBe("Handover with Zarqan Digital");
+        expect(row?.title).toBe("Handover with the sister company");
         expect(row?.unread).toBe(1);
       }
       for (const r of ["it", "manager", "employee"] as const) {

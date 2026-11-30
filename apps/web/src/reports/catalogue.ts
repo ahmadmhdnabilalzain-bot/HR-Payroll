@@ -21,6 +21,10 @@ export const BLURB: Readonly<Record<string, string>> = {
   ...ASK_BLURBS,
   ...RECON_BLURBS,
   ...SHIFTS_BLURBS,
+  "entities.overview": "How do the group's entities compare, in one " +
+    "currency?",
+  "entities.ledger": "What does each entity's ledger show, in its own " +
+    "currency?",
   "reports.summary": "What is this month's pay, and how does it compare " +
     "with last month?",
   "reports.departments": "Which department costs the most?",

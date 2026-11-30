@@ -3,7 +3,7 @@ export const EN_PAY: Record<string, string> = {
   "b.pay.title": "Group pay",
   "b.pay.lede": "Pay for {month}, in each person's paid currency and in " +
     "the entity's own.",
-  "b.pay.bank": "The bank's own pay is on the normal pay screens.",
+  "b.pay.bank": "The home company's own pay is on the normal pay screens.",
   "b.pay.bankLink": "Open the pay run",
   "b.pay.table": "Pay of the month, one row a person",
   "b.pay.person": "Person", "b.pay.centre": "Cost centre",

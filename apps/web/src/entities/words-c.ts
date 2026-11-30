@@ -18,7 +18,7 @@ export const EN_C: Record<string, string> = {
   "c.f.person": "Person",
   "c.f.pick": "Choose a person",
   "c.f.group": "People of the group",
-  "c.f.bankPeople": "People of the bank",
+  "c.f.bankPeople": "People of the home company",
   "c.f.now": "{name}, now in {entity}",
   "c.f.to": "Move to",
   "c.f.pickEntity": "Choose an entity",
@@ -26,7 +26,7 @@ export const EN_C: Record<string, string> = {
   "c.f.cc": "Cost centre of the destination",
   "c.f.reason": "Reason",
   "c.f.setPay": "Set a new monthly pay with this move",
-  "c.f.payNeeded": "A person of the bank needs their new pay set in " +
+  "c.f.payNeeded": "A person of the home company needs their new pay set in " +
     "the move.",
   "c.f.ccy": "Pay currency",
   "c.f.basic": "Basic, monthly",
@@ -45,11 +45,12 @@ export const EN_C: Record<string, string> = {
   "c.w.drawer": "Who is in {entity}",
   "c.w.lede": "On {date}, from the starting roster and the moves in " +
     "effect on that date.",
-  "c.w.bankLine": "{n} people of the bank, less {m} moved out",
-  "c.w.movedOut": "Moved out of the bank",
+  "c.w.bankLine": "{n} people of the home company, less {m} moved out",
+  "c.w.movedOut": "Moved out of the home company",
   "c.w.none": "No one",
-  "c.w.note": "The bank's October run is closed and keeps its figures. " +
-    "Moves change the head count here and in All entities, not that run.",
+  "c.w.note": "The home company's October run is closed and keeps " +
+    "its figures. Moves change the head count here and in All " +
+    "entities, not that run.",
   "c.r.title": "Intercompany recharges",
   "c.r.lede": "A recharge is posted as a pair of journals, one in each " +
     "entity's books and base currency, with the agreed amount kept " +

@@ -2,7 +2,8 @@
 export const EN_LED: Record<string, string> = {
   "b.led.title": "Entity ledger",
   "b.led.base": "Books kept in {ccy}, the entity's own currency.",
-  "b.led.bank": "The bank's own books are on the normal finance screens.",
+  "b.led.bank": "The home company's own books are on the normal " +
+    "finance screens.",
   "b.led.chart": "Chart of accounts",
   "b.led.code": "Code", "b.led.name": "Account", "b.led.type": "Type",
   "b.led.t.asset": "Asset", "b.led.t.liability": "Liability",
