@@ -65,6 +65,8 @@ export const WORDS = {
   "source.stock": ["Stock movement", "حركة مخزون"],
   "source.assets": ["Fixed asset, depreciation or disposal",
     "أصل ثابت أو إهلاك أو استبعاد"],
+  "source.manufacturing": ["Production: work in progress, finished goods, "
+    + "variance", "الإنتاج: تحت التشغيل والبضاعة التامة والفروقات"],
   "source.purchase": ["Goods received, not yet billed",
     "بضاعة مستلمة لم تُفوتر بعد"],
   // What posts next.

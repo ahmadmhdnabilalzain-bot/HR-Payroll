@@ -361,6 +361,44 @@
       "wrongSide": "show"
     },
     {
+      "code": "1330",
+      "name": "Work in progress",
+      "nameAr": "الإنتاج تحت التشغيل",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1340",
+      "name": "Finished goods",
+      "nameAr": "البضاعة التامة الصنع",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
       "code": "1410",
       "name": "Input VAT, decided",
       "nameAr": "ضريبة المدخلات، تم تحديدها",
@@ -1081,6 +1119,44 @@
       "nameArReviewed": false,
       "type": "expense",
       "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5530",
+      "name": "Production variances",
+      "nameAr": "فروقات الإنتاج",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5540",
+      "name": "Production costs absorbed",
+      "nameAr": "تكاليف الإنتاج المحمّلة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "credit",
       "contra": false,
       "class": "normal",
       "modes": [
