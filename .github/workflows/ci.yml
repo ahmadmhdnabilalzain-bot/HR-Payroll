@@ -57,6 +57,9 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: ./.github/actions/setup
+      # Web tests read Arabic-font PDFs back through pdftotext (poppler).
+      - if: matrix.package == 'web'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: pnpm --filter "@payroll/${{ matrix.package }}" test
 
   # The real-PostgreSQL suite. DATABASE_URL is a superuser by design:
