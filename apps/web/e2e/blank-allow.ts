@@ -125,6 +125,25 @@ export const ALLOW: readonly Allow[] = [
   { key: "#/payables/bills [Waiting]", seats: ["hr", "gm"],
     why: "Supplier bills waiting for sign-off: every seeded bill is " +
       "settled, so none waits until someone sends one on screen." },
+  { key: "#/assets/register [Fully depreciated]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "No seeded asset is fully depreciated yet, so the filter is " +
+      "clear until the end of an asset's life." },
+  { key: "#/assets/register [Disposed]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "No asset is disposed of until someone records a disposal." },
+  { key: "#/stock/low", seats: ["hr", "gm", "finance_officer",
+    "accountant"],
+    why: "Low stock: every seeded item is above its reorder level, so " +
+      "the list is clear until a stock out takes one down." },
+  { key: "#/sales/invoices [Draft]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "Sales invoices in draft: every seeded invoice is issued or " +
+      "voided, so none is a draft until someone writes one on screen." },
+  { key: "#/sales/invoices [Waiting]", seats: ["hr", "gm",
+    "finance_officer", "accountant"],
+    why: "Sales invoices waiting for sign-off: none waits until someone " +
+      "sends one on screen." },
 ];
 
 /** BLANK_NOALLOW=1 ignores the list: the ratchet must then fail (the

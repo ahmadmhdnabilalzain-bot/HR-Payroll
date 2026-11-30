@@ -15,6 +15,7 @@ import { rejectedFils, seatOfSession } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
 import { claimsOf } from "./claims";
+import { booksPostings } from "./books";
 import { supplierPostings } from "./supplier";
 import { gratuityPostingsOf } from "../gratacc/ledger";
 import { chequeRefs } from "../pro/money";
@@ -81,6 +82,7 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     others: [...otherPostings(s.otherPay),
       ...bulkExitPostings(s.bulkExit)],
     supplier: supplierPostings(s.payables, modeOf(), chequeRefs(s)),
+    books: booksPostings(s, modeOf()),
     ...gratuityPostingsOf(d, s, run !== null &&
       s.decided[run] === "approve") };
 }

@@ -5985,6 +5985,16 @@ Branch claude/build-meetings. Owner rulings 24dd and 24dc. BUILT (demo):
   calendar; palette action; absence "Schedule a meeting" entry point.
 - Audit line for every action (`time.meeting-*`). Seeded meetings send no
   bell and no To-do, so the headline counts do not move.
+### 24dk. Built: finance A, sales, stock, fixed assets and budgets (30 Nov 2026)
+- Sales invoicing, inventory, fixed assets and budgeting are built as four
+  modules under Finance, each posting only through ledger/books.ts (series
+  SI, IM, FA; budgets post nothing). An invoice is numbered only when a
+  second person signs it off; VAT is worked out by the engine with its
+  rule source shown; seeds are opening history and post nothing, so the
+  headline figures and HR's four waiting decisions do not move. Reports
+  (aged receivables, stock valuation, asset register, budget against
+  actual) have PDFs on the letterhead. Details and tests:
+  docs/verification/build-finance-a-2026-11-30.md.
 
 ### 24dj. Controller decisions, 30 Nov 2026 evening (new controller session)
 - Owner lifted the pair rule for the new account (no usage limit): all

@@ -276,6 +276,53 @@
       "wrongSide": "show"
     },
     {
+      "code": "1230",
+      "name": "Furniture and fittings, cost",
+      "nameAr": "الأثاث والتجهيزات، التكلفة",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1235",
+      "name": "Furniture and fittings, accumulated depreciation",
+      "nameAr": "الأثاث والتجهيزات، مجمع الإهلاك",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "credit",
+      "contra": true,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {
+        "sub-ledger": {
+          "kind": "net-against",
+          "code": "1230"
+        },
+        "books": {
+          "kind": "net-against",
+          "code": "1230"
+        }
+      },
+      "wrongSide": "show"
+    },
+    {
       "code": "1310",
       "name": "Trade receivables",
       "nameAr": "ذمم العملاء المدينة",
@@ -285,6 +332,26 @@
       "contra": false,
       "class": "normal",
       "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "1320",
+      "name": "Inventory",
+      "nameAr": "المخزون",
+      "nameArReviewed": false,
+      "type": "asset",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
         "books"
       ],
       "profile": null,
@@ -548,6 +615,7 @@
       "contra": false,
       "class": "tax",
       "modes": [
+        "sub-ledger",
         "books"
       ],
       "profile": null,
@@ -675,6 +743,7 @@
       "contra": false,
       "class": "normal",
       "modes": [
+        "sub-ledger",
         "books"
       ],
       "profile": null,
@@ -982,6 +1051,44 @@
       ],
       "profile": null,
       "ctTag": "deductible",
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5510",
+      "name": "Cost of goods sold",
+      "nameAr": "تكلفة البضاعة المباعة",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
+      "code": "5520",
+      "name": "Stock written off",
+      "nameAr": "مخزون مشطوب",
+      "nameArReviewed": false,
+      "type": "expense",
+      "normalSide": "debit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
       "defaultTaxCode": null,
       "presentation": {},
       "wrongSide": "show"
