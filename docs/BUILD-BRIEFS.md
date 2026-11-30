@@ -603,3 +603,26 @@ per person on the run and in the salary file, audit entries). Headline
 figures must not change (net 933,730.94 etc.); new behaviour lives behind
 the company policy that selects it, with the default story untouched.
 Existing pay-shard e2e must keep passing: run `pay` and `golden` shards.
+
+### 26. build-inventory-depth (branch claude/build-inventory-depth)
+Started after build-finance-a was merged (LEDGER 24dk, 24dm). Deepen the stock
+module (apps/web/src/stock, packages/engine and api ledger): LOCATIONS and
+BINS (warehouse, location, bin; stock per location; transfers between
+locations through an in-transit state that posts only on a shortage);
+REORDER rules (min and max on free stock plus incoming; a low-stock list that
+can raise a purchase requisition through a PORT with a fallback when the
+purchase module is absent); RESERVATIONS (enforced inside the single
+stock-movement function, not advisory; a reservation reduces free stock;
+released on cancel; expiry); RECEIPTS from purchase orders through a PORT
+(stock works when purchase is absent; purchase works when stock is absent);
+COUNTS (a count freezes a snapshot of movements; the adjustment reconciles
+against movements since the freeze, so there are no false losses); valuation
+weighted average per item and location with the exact value stored,
+negative stock refused; reports with PDFs; Arabic parity; audit entries; no
+change to headline figures. Read docs/reference/erp-digest-purchase-
+inventory.md as reference only (the contract wins): it records that
+reservations were advisory at first, counts were frozen snapshots that caused
+false losses, and valuation drifted until reports summed stored values.
+Postings only through stock/postings.ts and the hook; one-way dependency
+holds (ledger never imports stock). Master repo: everything ON (24dm); seeds
+post nothing to the default story.
