@@ -9,6 +9,7 @@ import { CHANNEL_SCHEMAS } from "./registry-channels";
 import { DOCUMENT_SCHEMAS } from "./registry-documents";
 import { EXPENSE_SCHEMAS } from "./registry-expenses";
 import { LEDGER_SCHEMAS } from "./registry-ledger";
+import { MONITOR_SCHEMAS } from "./registry-monitor";
 import { MONTH_END_SCHEMAS } from "./registry-month-end";
 import { PAYABLES_SCHEMAS } from "./registry-payables";
 import { PAYMENT_SCHEMAS } from "./registry-payment";
@@ -75,6 +76,7 @@ export const SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...PAYMENT_SCHEMAS,
   ...MONTH_END_SCHEMAS,
   ...TENANT_SCHEMAS,
+  ...MONITOR_SCHEMAS,
 };
 
 function pick(
