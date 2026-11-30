@@ -6,7 +6,7 @@ Source: the three owner-supplied reference films (study only, nothing reused). E
 
 **How durations are written.** Frames at the film's own fps (Oracle 30, SAP 23.976, Odoo 25) and milliseconds. Kit components take frames at the composition fps (30), so convert with `frames = ms * 30 / 1000`.
 
-**Easing method.** For each tracked move I normalised the series to 0..1, trimmed the settled ends, and compared against a small family (linear, ease-in, ease-out, in-out, exponential decay). Cubic-bezier numbers are given only as "best match inside the family"; the optimiser sits at its bounds for several series, so none of them is a measurement of the animator's curve. Spring parameters are NOT reported: no series showed overshoot (settling from above), so a spring is not supported by the data.
+**Easing method.** For each tracked move I normalised the series to 0..1, trimmed the settled ends, and compared against a small family (linear, ease-in, ease-out, in-out, exponential decay). Cubic-bezier numbers are given only as "best match inside the family"; the optimiser sits at its bounds for several series, so none of them is a measurement of the animator's curve. Spring parameters are NOT reported: no series showed overshoot (settling from above), so a spring is not supported by the data. The fit tool is `tools/ease_eval.py` (RMSE of normalised progress against 12 candidate curves, with the start frame and length free); its numbers are quoted in the entries and collected in section E.
 
 ## Summary of counts (boundaries only; in-shot effects are in section B)
 
@@ -37,19 +37,19 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 ### A3. Curved-edge mask wipe  `[H]`
 - **Where:** Oracle 13.33 s, `oracle_03` (B09): a white panel with a convex leading edge sweeps left to right carrying new text; particles of the old scene remain visible on the far side of the edge.
 - **Frames:** 11 (366 ms). Tracked edge x (fraction of width) for frames 396..: 0, 0, 0.01, 0.20, 0.38, 0.53, 0.64, 0.73, 0.80, 0.86, 0.91, 0.95, 0.99. First visible step is 0.19 W, then steps of 0.18, 0.15, 0.11, 0.09, 0.07, 0.06, 0.05, 0.04, 0.04 : each step is about **0.78 x the previous**.
-- **Easing:** exponential decay (critically damped, no overshoot, starts at its highest speed). Family `ease-out` strong. Closest named curve: `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out). `[M]` on the exact curve, `[H]` on the family.
+- **Easing:** ease-out without overshoot. Best fit among the 12 candidates is `cubic-bezier(0.33, 1, 0.68, 1)` (outCubic), **RMSE 0.009**; `(0,0,0.2,1)` 0.020, outQuad 0.019, linear 0.052, expo-out `(0.16,1,0.3,1)` 0.097. So it is a cubic ease-out, not an expo-out. `[H]` on the family, `[M]` on the exact curve (15 samples).
 - **Shape:** the edge is a circular arc whose mid point leads its ends by about 12 to 14 % of frame width (read off strip). A trailing accent sliver stays on the far left of the new panel (brand colour).
-- **Kit:** `MaskWipe` (`dur` 11, `ease` out, `bulgePct` 12, `direction`, `rimColor`, `rimPx`).
+- **Kit:** `MaskWipe` (`dur` 11, `ease` outCubic, `bulgePct` 12, `direction` right / left / down / up, `rimColor`, `rimPx`). The vertical directions are the "wave rises from below" hand-over of A13; rendered and checked in the `MaskUpTest` composition.
 
 ### A4. Scale-through (lens or tile grows until it is the next scene)  `[H look, M numbers]`
 - **Where:** Oracle 29.43 s (magnifier lens, strip `oracle_06` B19); Odoo 45.32 (list to full-screen invoice), 103.0 (product tile to product page), 126.4 (dashboard cell to full chart).
-- **Oracle lens frames:** lens width as a fraction of frame width, per frame from f878: 0.05, 0.05, 0.05, 0.12, 0.19, 0.29, 0.41, 0.54, 0.66, 0.76, then full. Growth per frame 0.07, 0.075, 0.10, 0.12, 0.125, 0.125, 0.10 : **close to linear after a 3-frame slow start**, 9 to 10 frames (300 to 333 ms). The next scene (a dark code editor) is already running inside the lens; it is not a still.
-- **Easing family:** in-out (soft start, linear middle, hard stop when it covers the frame). `[M]`
-- **Kit:** `ScaleThrough` (`origin` %, `r0` px, `dur` 10, `ease` inOut, rim ring in accent that fades out; A scales 1 to 1.1 while B scales 0.88 to 1 for depth). For rectangular tiles use `ShareElementMorph`.
+- **Oracle lens frames:** lens width as a fraction of frame width, per frame from f878: 0.05, 0.05, 0.05, 0.12, 0.19, 0.29, 0.41, 0.54, 0.66, 0.76, then full. Growth per frame 0.07, 0.075, 0.10, 0.12, 0.125, 0.125, 0.10 : **close to linear**, 9 to 10 frames (300 to 333 ms); best fit linear, RMSE 0.051 (soft in-out 0.056, expo-out 0.176). The next scene (a dark code editor) is already running inside the lens; it is not a still.
+- **Easing family:** linear (the lens width grows at a constant rate until it covers the frame). `[M]` (11 samples)
+- **Kit:** `ScaleThrough` (`origin` %, `r0` px, `dur` 10, `ease` linear, rim ring in accent that fades out; A scales 1 to 1.1 while B scales 0.88 to 1 for depth). For rectangular tiles use `ShareElementMorph`.
 
 ### A5. Shared-element morph (tile to screen)  `[M]`
-- **Where:** Odoo 45.32, 103.0, 126.4, plus the logo ring becoming a ring of app icons (0.80 s) and the icon ring contracting into the logo ring (141.84 to 142.88 s).
-- **Frames:** 4 to 8 at 25 fps (160 to 320 ms) for UI tiles; 10 to 12 f (400 to 480 ms) for the logo/icon ring.
+- **Where:** Odoo 0.80 s (logo ring becomes a ring of app icons), 139.16 s (document to module circle with orbiting icons), 141.84 s (icon ring contracts into the logo ring). The UI-tile expansions (45.32, 103.0, 126.4) are catalogued under A4.
+- **Frames:** 8 to 12 f at 25 fps (320 to 480 ms) for the logo and icon-ring morphs. The kit's `ShareElementMorph` also serves the UI-tile expansions in A4.
 - **Build:** B is clipped by an `inset(... round r)` that animates from the tile rectangle to the full frame while r goes to 0; A scales up 5 % and dims 30 %; B content scales 0.9 to 1 around the tile centre.
 - **Kit:** `ShareElementMorph` (`rect` {x,y,w,h} in %, `radiusPx`, `dur` 14, `ease` out).
 
@@ -67,37 +67,37 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 
 ### A8. Dip to a held card  `[H]`
 - **Where:** Oracle 50.23 s, strip `oracle_12` (B36): footage darkens to the end card; logo arrives on the held card and holds 4.8 s.
-- **Frames:** mean luma 114 to 32 over 17 frames (567 ms). Steps per frame: -2, -1, -3, -2, -4, -3, -5, -3, -4, -4, -5, -5, -6, -5, -8, -9, -13 : **accelerating ramp** (ease-in), then a flat 32 for the hold. A logo glyph forms over the last footage frames (49.9 s) before the full wordmark.
-- **Kit:** `Dip` (`dur` 18, `ease` in, `color`, `hold`, `outFraction`).
+- **Frames:** mean luma 114 to 32 over 17 frames (567 ms). Steps per frame: -2, -1, -3, -2, -4, -3, -5, -3, -4, -4, -5, -5, -6, -5, -8, -9, -13, then a flat 32 for the hold. **Best fit is linear (RMSE 0.039; ease-in 0.083)**: a steady ramp whose last three steps are larger. A logo glyph forms over the last footage frames (49.9 s) before the full wordmark.
+- **Kit:** `Dip` (`dur` 18, `ease` linear, `color`, `hold`, `outFraction`; pass `ease="in"` for the stylised accelerating version).
 - Also seen: SAP end card fade to black over 10 f (68.6 s) and Odoo's fade to white-grey (62.04 s, 7 f).
 
 ### A9. Dissolve through a bright frame  `[M]`
 - **Where:** Odoo 6.92 (after a click ripple, icons fade to white then the kanban appears, about 7 f at 25 fps), 12.60 (8 f), 48.00 (10 f, with zoom blur), 62.04 (7 f).
-- **Kit:** `Dissolve` (`dur` 8, `blurPx` 4 bridging blur, `ease` inOut). Emil's note applies: a crossfade with a little blur looks like one object transforming, not two objects overlapping.
+- **Kit:** `Dissolve` (`dur` 8, `ease` inOut, `blurPx` default 0). Emil's note applies (a crossfade with 2 to 4 px of blur reads as one object transforming), but in this environment a full-frame blur over layers carrying large shadows crashed Chrome's GPU raster during the reel render, so the blur is opt-in. The reel shows the plain dissolve inside scene 3.
 
 ### A10. Whip pan with motion blur  `[H look, M timing]`
 - **Where:** Odoo 14.20 (11 f, 440 ms), 40.64 (6 f), 117.08 (6 f), 134.12 (zoom-streak, 4 f). Strips `odoo_02`, `odoo_13`, `odoo_14`.
 - **Motion:** pure horizontal translation of the whole picture, both scenes in frame at once (A leaves as B arrives), strong streak blur on the peak frames, the incoming picture is sharp 2 to 3 frames before it stops.
-- **Easing family:** fast start, long tail (the opposite of a symmetric whip). Series B07 (11 f) and B40 (8 f) both leave about 60 % of the travel in the first 3 frames. `[M]`; the bezier optimiser returned different corner points for each series, so there is no single curve to quote.
+- **Easing family:** for B40 (8 f) the outgoing picture ramps up over about 2 frames and then moves at near-constant speed: best fit linear, RMSE 0.036, soft in-out 0.045, ease-out 0.19. **An earlier version of this file said "fast start, long tail"; the series does not support that.** B07's series is unusable (phase correlation across a changing picture; the optimiser returned corner points at its bounds). `[M]` for one whip, `[L]` for the others.
 - **Blur:** shutter about 0.7 to 1 frame; at peak the travel is 0.2 to 0.35 W per frame, i.e. streaks of 250 to 600 px.
-- **Kit:** `WhipPan` (`dur` 8, `ease` whip, `shutter` 0.8, `samples` 16, `direction`, `parallax` 1, `zoom` 0.02) built on `PushSlide` and `ShutterBlur`. The kit adds a per-sample blur (`smoothPx`) sized from the on-screen speed so 16 copies read as smear instead of stair-step ghosts.
+- **Kit:** `WhipPan` (`dur` 8, `ease` soft, `shutter` 0.8, `samples` 16, `direction`, `parallax` 1, `zoom` 0.02) built on `PushSlide` and `ShutterBlur`. The kit adds a per-sample blur (`smoothPx`) sized from the on-screen speed so 16 copies read as smear instead of stair-step ghosts.
 
 ### A11. Push-slide (B pushes A)  `[H]`
 - **Where:** Odoo 18.92 (document slides up from below), 72.16 (phone swipes left with blur), 137.24 (form builder slides in from the right).
 - **Frames and easing:**
-  - Document slide-up: 22 to 26 f at 25 fps (0.9 to 1.0 s); near-linear with soft ends (fit RMSE 0.002 against a mild in-out). `[H]`
-  - Form-builder slide-in: 10 to 15 f (400 to 600 ms); strong ease-out (first step is 25 % of the travel). `[M]`
+  - Document slide-up: 22 to 26 f at 25 fps (0.9 to 1.0 s); **linear**, RMSE 0.022 (soft in-out 0.085, ease-out 0.21). `[H]`
+  - Form-builder slide-in: seen in the strip as a slide from the right over about 10 f; the numeric series is unreliable (phase correlation jumps 21 px in one frame because the two pictures differ), so no easing is claimed. `[L]`
   - Phone swipe: 5 f with motion blur. `[M]`
 - **Kit:** `PushSlide` (`direction`, `parallax` 0.35, `dur` 12, `ease` out, `shutter` 0.35, `zoom`).
 
-### A12. Camera zoom into the UI  `[M]`
+### A12. Camera zoom into the UI  `[M]` (look), **not built as a separate component**
 - **Where:** Odoo 5.92 (grid, about x2.2 to x2.4 in 9 to 12 f), 8.20 (board, about x2), 10.80 (about x2.3 into the lead form), 126.40.
 - **Frames and law:** log-scale fit over the 9-frame zoom at 5.92 s has residual 0.003 against an ease-in-out with a late peak (`cubic-bezier(0.8, 0.4, 0.85, 1.05)` is the best match in the family, `[L]` on the numbers). The speed is constant in log space (a dolly), not in linear scale.
-- **Kit:** `CameraPush` for slow pushes (log space by construction); for the fast zoom use `ScaleThrough` or `ShareElementMorph`.
+- **Kit:** there is no `ZoomTo` component. The fast zoom into a card is approximated by `ShareElementMorph` or `ScaleThrough`; slow pushes are `CameraPush`. A dedicated zoom-to-target (scale plus counter-translate so a chosen rectangle fills the frame, in log space) is the missing piece if the film needs the Odoo move exactly.
 
 ### A13. Illustration hand-over  `[M]`
 - **Where:** Odoo 17.64 (envelope line-art; grey wave rises from the bottom as the next scene), 65.64 (chat bubble slides up and out; box and phone line-art appear).
-- **Build:** flat line-art on a white or pale-grey field; the next scene arrives as a curved band from one edge. Use `MaskWipe` with a large `bulgePct` and `direction` rotated, or `PushSlide` with parallax.
+- **Build:** flat line-art on a white or pale-grey field; the next scene arrives as a curved band from one edge. `MaskWipe direction="up"` with a large `bulgePct` (checked in `MaskUpTest`), or `PushSlide` with parallax.
 
 ### A14. Slice reveal / letters from behind the mark  `[H]`
 - **Where:** SAP 63.52 s (diagonal slab sweeps from the lower right, cropping the wordmark to its tail, 7 f); SAP 0.50 to 1.17 s (parallelogram plus wordmark entering cropped from the right, sparkle glints); Odoo 142.88 s (the letters "doo" slide out from behind the ring "o", 8 f).
@@ -110,7 +110,7 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 | effect | where | frames | parameters | kit |
 |---|---|---|---|---|
 | Click ripple: 8 thin black spokes burst from the click point | Odoo 6.92, 10.8, 13.7 (f-8..-3 before the change), 27.7, 103.0, 104.4, 124.5 | spokes live 4 f (160 ms), start 4 to 8 f before the screen change | length 2 to 3 cursor sizes, stroke about 2 px at 1080p, no ring | `ClickRipple` (spokes 8, frames 9, accent ring added) |
-| Cursor path | Odoo 5.9 to 6.9 | about 20 f (0.8 s) for a screen-width move | curved, not straight (arc about 8 to 15 % of the path length) | `DeviceFrame cursor`, `arc` |
+| Cursor path | Odoo 5.9 to 6.9 | about 20 f (0.8 s) for a screen-width move `[L]` (read off a 21-frame strip, not tracked) | curved, not straight `[M]`; arc size 8 to 15 % of the path is a kit estimate `[L]` | `DeviceFrame cursor`, `arc` |
 | Hold-dim + key callout | Odoo 120.24 | **1 frame** drop to 24 % brightness (mean luma 206 to 50), key chips appear | instant, not a fade | `DimCallout` (`to` 0.24) |
 | Command palette pop | Odoo 120.88 | 1 to 2 f | appears over the dim | child of `DimCallout` |
 | Word swap in a fixed slot | Odoo 139.88, 141.84 ("Sales", "Supply chain", "Accounting", "Websites", "Human resources"); Oracle 4.5 to 6 s | hard swap, 1 f | icons keep moving around the slot | `TypeSwap` |
@@ -127,16 +127,17 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 |---|---|---|---|
 | A1 hard cut | `Sequence` pair | none | 1 f |
 | A2 occluder wipe | `OccluderWipe` | `dur`, `ease`, `direction`, `occluder`, `widthX`, `blurPx` | 12 f, inOut, 1.5 W, 12 px (Oracle 4.53 s) |
-| A3 curved-edge mask wipe | `MaskWipe` | `dur`, `ease`, `direction`, `bulgePct`, `rimColor` | 11 f, out, 12 % (Oracle 13.33 s) |
-| A4 scale-through | `ScaleThrough` | `origin`, `r0`, `dur`, `ease`, `rimColor` | 10 f, inOut (Oracle 29.43 s) |
+| A3 curved-edge mask wipe (and A13 vertical) | `MaskWipe` | `dur`, `ease`, `direction` (4 ways), `bulgePct`, `rimColor` | 11 f, outCubic, 12 % (Oracle 13.33 s) |
+| A4 scale-through | `ScaleThrough` | `origin`, `r0`, `dur`, `ease`, `rimColor` | 10 f, linear (Oracle 29.43 s) |
 | A5 shared-element morph | `ShareElementMorph` | `rect`, `radiusPx`, `dur`, `ease` | 14 f, out (Odoo 103.0 s) |
 | A6 shape wipe | `ShapeWipe` | `origin`, `skewDeg`, `aspect`, `dur`, `ease` | 10 f, inOut, 45 degrees (SAP 2.25 s, slowed to read at 30 fps) |
 | A7 flash on arrival | `DropFlash` | `curve`, `stepMs`, `swapIdx`, `color` | 0.51 0.20 0.86 0.71 0.74 0, 41.7 ms steps (SAP) |
-| A8 dip | `Dip` | `dur`, `ease`, `color`, `hold`, `outFraction` | 18 f, in (Oracle 50.23 s) |
-| A9 dissolve | `Dissolve` | `dur`, `ease`, `blurPx` | 8 f, inOut, 4 px |
-| A10 whip | `WhipPan` | `dur`, `ease`, `direction`, `shutter`, `samples`, `zoom` | 8 f, whip, 0.8, 16 (Odoo 14.2, 40.6, 117.1 s) |
-| A11 push-slide | `PushSlide` | `dur`, `ease`, `direction`, `parallax`, `shutter`, `zoom` | 12 f, out, 0.35 (Odoo 137.24 s) |
-| A12 slow camera | `CameraPush` | `ratePctPerSec`, `driftPctPerSec`, `origin`, `startFrame`, `easeInFrames` | 4 %/s, log space (see `CAMERA-AND-UI.md`) |
+| A8 dip | `Dip` | `dur`, `ease`, `color`, `hold`, `outFraction` | 18 f, linear (Oracle 50.23 s) |
+| A9 dissolve | `Dissolve` | `dur`, `ease`, `blurPx` | 8 f, inOut, 0 px (opt-in) |
+| A10 whip | `WhipPan` | `dur`, `ease`, `direction`, `shutter`, `samples`, `zoom` | 8 f, soft, 0.8, 16 (Odoo B40 measured; 14.2, 117.1 s by eye) |
+| A11 push-slide | `PushSlide` | `dur`, `ease`, `direction`, `parallax`, `shutter`, `zoom` | 12 f, out, 0.35 (kit choices; the measured document slide-up is linear, 22 to 26 f: pass `ease="linear" dur={22}`) |
+| A12 fast zoom into a target | not built | use `ShareElementMorph` / `ScaleThrough` | |
+| slow camera | `CameraPush` | `ratePctPerSec`, `driftPctPerSec`, `origin`, `startFrame`, `easeInFrames` | 4 %/s, log space (see `CAMERA-AND-UI.md`) |
 | A14 slice / slide-out | `SliceReveal`, `WordmarkSlideOut` | `angleDeg`, `stopAtPct`, `cropShiftPx`; `staggerMs`, `durMs` | 28 degrees, 62 %; 40 ms, 460 ms |
 | B ripple, cursor, device | `DeviceFrame`, `ClickRipple` | `cursor[]`, `clicks[]`, `arc`, `scroll`, `elevation` | 8 spokes, 9 f |
 | B dim + keys | `DimCallout` | `at`, `keys`, `to` | 1 f, 0.24 |
@@ -147,8 +148,22 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 
 ## D. Rules the references follow, which the kit enforces
 
-1. **Cut at peak velocity, and match direction and speed on both sides** (Oracle curved wipe, Odoo whips; also the hyperframes `cut-catalog` principle). The kit transitions put both scenes in motion in the same direction.
+1. **Cut at peak velocity, and match direction and speed on both sides** (the hyperframes `cut-catalog` principle; the Oracle wipe and Odoo whip are consistent with it but I did not measure speed across the swap frame). The kit transitions put both scenes in motion in the same direction.
 2. **The first frame after a cut is the new picture** (no blank, no flash frame). `DropFlash` swaps on frame 0 and flashes later.
 3. **Zoom in log space** so a dolly reads as constant rate (`logLerp`, `CameraPush`).
 4. **Blur only the beats that snap** (whips, slams), and size the blur to the subject: heavy blur on full-frame surfaces, light on text (hyperframes motion-blur and cut-catalog rules). The reel uses blur on one whip and the slide only.
 5. **One designed transition per idea, hard cuts between related shots** (Oracle: 4 designed transitions among 28 boundaries; SAP: 1 among 58 plus 5 flashes; Odoo: 24 among 41).
+
+## E. Easing fits (`tools/ease_eval.py`, RMSE of normalised progress; lower is better; start frame and length free)
+
+| series | samples | best | linear | out expo (.16,1,.3,1) | in-out (.65,0,.35,1) | in (.55,0,.9,.45) |
+|---|---|---|---|---|---|---|
+| Oracle curved-wipe edge | 15 | **outCubic (.33,1,.68,1) 0.009** | 0.052 | 0.097 | 0.106 | 0.138 |
+| Oracle lens width | 11 | **linear 0.051** (soft in-out 0.056) | 0.051 | 0.176 | 0.089 | 0.124 |
+| Oracle end dip (inverted luma) | 20 | **linear 0.039** | 0.039 | 0.072 | 0.063 | 0.083 |
+| Odoo document slide-up | 27 | **linear 0.022** | 0.022 | 0.210 | 0.124 | 0.115 |
+| Odoo whip B40, outgoing half | 9 | **linear 0.036** (soft in-out 0.045) | 0.036 | 0.191 | 0.082 | 0.077 |
+| Oracle underline head | 11 | **linear 0.028** | 0.028 | 0.173 | 0.109 | 0.143 |
+| Odoo B52 slide-in | 17 | (unreliable: 21 px jump in frame 2) | 0.150 | 0.119 | 0.151 | 0.180 |
+
+Reading: six of seven series are best described by **linear** or by a cubic ease-out; none by expo-out or ease-in. Premium feel here comes from short durations, hard ends and blur, not from exotic curves. The kit's `out` (expo-out) and `inOut` presets are kept as design choices for new entrances and are labelled as such.

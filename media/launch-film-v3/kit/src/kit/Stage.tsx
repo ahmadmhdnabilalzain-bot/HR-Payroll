@@ -19,12 +19,19 @@ export const Stage: React.FC<{ light?: number; tone?: "stage" | "paper"; childre
             : `radial-gradient(1300px 760px at 50% 30%, rgba(255,246,230,${0.1 * light + 0.02}) 0%, rgba(255,246,230,0) 70%)`,
         }}
       />
-      {/* static dither: breaks 8-bit banding in the dark radial gradient (same pixels every frame, so it never shimmers) */}
-      <AbsoluteFill style={{ backgroundImage: NOISE, backgroundSize: "512px 512px", opacity: paper ? 0.02 : 0.05, mixBlendMode: "screen" }} />
       {children}
     </AbsoluteFill>
   );
 };
+
+/**
+ * Static dither overlay: breaks 8-bit banding in the dark radial gradient. Mount ONCE at the top of the composition,
+ * above every scene and transition (the same pixels every frame, so it never shimmers). Putting it inside each Stage
+ * lost it (or changed it) inside transformed/blurred transition layers and caused a 5-6 level pop at every join.
+ */
+export const Dither: React.FC<{ opacity?: number }> = ({ opacity = 0.035 }) => (
+  <AbsoluteFill style={{ backgroundImage: NOISE, backgroundSize: "512px 512px", opacity, pointerEvents: "none" }} />
+);
 
 const NOISE = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -0.45'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
 

@@ -31,7 +31,7 @@ export type TypeLineProps = {
   sizePct?: number;
   weight?: number;
   boldWeight?: number;
-  /** letter-spacing in em, [at reveal start, settled]. A small tightening while text lands feels intentional. */
+  /** letter-spacing in em, [at reveal start, settled]. Default [0, 0]: animating tracking re-flows the line so later words move as each word lands, which breaks the measured 'left edge never moves' modes. Only use with mode 'rise' or 'scale'. */
   tracking?: readonly [number, number];
   color?: string;
   accent?: string;
@@ -40,7 +40,7 @@ export type TypeLineProps = {
   maxWidthPct?: number;
   lineHeight?: number;
   /** underline draw-on for words marked with _x_ */
-  underline?: { drawMs?: number; delayMs?: number; travel?: boolean; color?: string; thicknessEm?: number };
+  underline?: { drawMs?: number; delayMs?: number; travel?: boolean; color?: string; thicknessEm?: number } ;
   /** leave: kit frame, mode and duration */
   exit?: { at: number; mode?: "cut" | "fade" | "rise"; durMs?: number };
   style?: React.CSSProperties;
@@ -84,7 +84,7 @@ export const TypeLine: React.FC<TypeLineProps> = ({
   sizePct = 10,
   weight = 400,
   boldWeight = 600,
-  tracking = [0.02, 0],
+  tracking = [0, 0],
   color = C.onStage,
   accent = C.accent,
   align = "center",
@@ -194,9 +194,9 @@ export const TypeLine: React.FC<TypeLineProps> = ({
             const ui = underIdx.indexOf(k);
             const travel = underline?.travel ?? false;
             const headStart = lastWordEnd + uDelay + (travel ? ui * uDraw : 0);
-            const head = prog(f, headStart, uDraw, "out");
-            const tail = travel && ui < underIdx.length - 1 ? prog(f, headStart + uDraw, uDraw, "out") : 0;
-            const th = underline?.thicknessEm ?? 0.07;
+            const head = prog(f, headStart, uDraw, "linear"); // measured: Oracle underline draws at constant speed (linear RMSE 0.028)
+            const tail = travel && ui < underIdx.length - 1 ? prog(f, headStart + uDraw, uDraw, "linear") : 0;
+            const th = underline?.thicknessEm ?? 0.09;
             bar = (
               <span
                 style={{

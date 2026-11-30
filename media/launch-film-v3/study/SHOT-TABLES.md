@@ -41,7 +41,7 @@ Counting rule: every change of picture is one row (boundary). A flash, light lea
 | 25 | 46.47 | 1394 | hard-cut | 1 | 47.50 | 1.03 | montage |
 | 26 | 47.50 | 1425 | hard-cut | 1 | 48.53 | 1.03 | montage |
 | 27 | 48.53 | 1456 | hard-cut | 1 | 50.23 | 1.70 | montage |
-| 28 | 50.50 | 1515 | dip | 8 | 55.00 | 4.50 | footage darkens (luma 114->32 over ~17f, linear) into charcoal end card; logo fades in; holds ~4.8 s |
+| 28 | 50.80 | 1524 | dip | 17 | 55.00 | 4.20 | footage darkens (mean luma 114->32 over 17 f; best fit linear, last 3 steps larger) into charcoal end card; logo glyph forms over the last footage frames; card holds ~4.8 s |
 
 **In-shot events (not boundaries):**
 

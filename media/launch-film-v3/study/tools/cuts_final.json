@@ -247,9 +247,9 @@
    "t": 50.23,
    "frame": 1507,
    "type": "dip",
-   "active_frames": 8,
+   "active_frames": 17,
    "scene_boundary": true,
-   "note": "footage darkens (luma 114->32 over ~17f, linear) into charcoal end card; logo fades in; holds ~4.8 s",
+   "note": "footage darkens (mean luma 114->32 over 17 f; best fit linear, last 3 steps larger) into charcoal end card; logo glyph forms over the last footage frames; card holds ~4.8 s",
    "conf": "high"
   }
  ],

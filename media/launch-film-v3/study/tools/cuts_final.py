@@ -29,7 +29,7 @@ B['oracle']=[
  (41.80,'hard-cut',1,True,'montage','high'),(42.30,'hard-cut',1,True,'montage','high'),(42.80,'hard-cut',1,True,'montage','high'),
  (43.33,'hard-cut',1,True,'montage','high'),(44.37,'hard-cut',1,True,'montage','high'),(45.40,'hard-cut',1,True,'montage','high'),
  (46.47,'hard-cut',1,True,'montage','high'),(47.50,'hard-cut',1,True,'montage','high'),(48.53,'hard-cut',1,True,'montage','high'),
- (50.23,'dip',8,True,'footage darkens (luma 114->32 over ~17f, linear) into charcoal end card; logo fades in; holds ~4.8 s','high'),
+ (50.23,'dip',17,True,'footage darkens (mean luma 114->32 over 17 f; best fit linear, last 3 steps larger) into charcoal end card; logo glyph forms over the last footage frames; card holds ~4.8 s','high'),
 ]
 B['oracle_inshot']=[
  (2.30,'focus-pull',8,False,'rack focus blur->sharp inside one shot'),

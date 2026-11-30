@@ -24,16 +24,16 @@ I decoded each film in 4 s windows (2 s hop) with a local Whisper small.en (sher
 
 Method: reviewed hard-cut times (frame index / fps; picture start_time 0.033 to 0.042 s, audio start 0), librosa onsets (hop 11.6 ms), percussive-only onsets (HPSS), and beat-tracker beats. For each cut, the signed offset to the nearest event (event minus cut; positive = the sound arrives after the picture). The null is 400 random cut sets of the same size on the same audio. Resolution limits: the detector hop is 11.6 ms; one video frame is 33 ms (Oracle), 42 ms (SAP), 40 ms (Odoo), so offsets under about 1 frame are not resolvable.
 
-| film | hard cuts | within 80 ms of a beat | null (random cuts) | p | median signed offset to nearest beat | spread (MAD) |
+| film | hard cuts | within 80 ms of a beat | null (random cuts) | p | median signed offset to nearest beat (sign unreliable) | spread (MAD) |
 |---|---|---|---|---|---|---|
 | **Oracle** | 24 | **67 %** | 28 % | **< 0.001** | **+60 ms** (about +27 ms after removing the 33 ms video start offset) | **18 ms** |
 | SAP | 57 | 35 % | 33 % | 0.42 | -12 ms | 110 ms |
 | Odoo | 17 | 47 % | 29 % | 0.12 | -9 ms | 148 ms |
 
-- **Oracle's cuts are on the beat grid**: the cut leads the beat by roughly one frame, very tightly (MAD 18 ms). That is the only film whose picture is demonstrably cut to the music; the beat is 0.51 s, so cuts sit on every 1, 2 or 4 beats (the ten-cut montage at 41.27 to 48.53 s has cut intervals 0.53, 0.50, 0.50, 0.53, 1.03, 1.03, 1.07, 1.03, 1.03 s = 1, 1, 1, 1, 2, 2, 2, 2, 2 beats).
+- **Oracle's cuts are locked to the beat grid within about one frame**: 67 % of cuts fall within 80 ms of a tracked beat against 28 % for random cuts, with a spread (MAD) of 18 ms around a median offset of +60 ms. The sign of that offset is NOT reliable: onset and beat detectors lag the true attack by tens of milliseconds and the video start offset is 33 ms, so I do not claim that cuts lead or lag the beat. That is the only film whose picture is demonstrably cut to the music; the beat is 0.51 s, so cuts sit on every 1, 2 or 4 beats (the ten-cut montage at 41.27 to 48.53 s has cut intervals 0.53, 0.50, 0.50, 0.53, 1.03, 1.03, 1.07, 1.03, 1.03 s = 1, 1, 1, 1, 2, 2, 2, 2, 2 beats).
 - **SAP and Odoo show no alignment I can distinguish from chance** (p 0.42 and 0.12). SAP's voice carries the edit; its cuts follow the speech and the energy, not a grid. Odoo cuts follow UI actions (click, then reaction), not beats. This does not prove that no cut was ever placed on a hit.
 - Percussive-only onset alignment is the same story (Oracle 54 % within 80 ms against 38 % null, p 0.06).
-- **Rule for MubinFlow:** if the film is music-led, cut 1 to 2 frames ahead of the beat (Oracle); if it is voice or UI-led, cut on the action and let the music fall where it falls.
+- **Rule for MubinFlow:** if the film is music-led, put cuts on the beat grid (within one frame) and check the offset by rendering and listening; if it is voice or UI-led, cut on the action and let the music fall where it falls.
 
 ## 4. Where the music drops out, and silence
 

@@ -4,10 +4,12 @@ import {
   C,
   CameraPush,
   CountUp,
+  Dither,
   DepthShadow,
   DeviceFrame,
   DimCallout,
   Dip,
+  Dissolve,
   DropFlash,
   FONT,
   FrameShift,
@@ -49,7 +51,7 @@ export const REEL_FRAMES = 600;
 
 const S0: React.FC = () => (
   <Stage light={0.6}>
-    <TypeLine text={"Every number shows its\n*_source_*."} start={8} mode="rise" sizePct={9.5} staggerMs={90} underline={{ travel: false, delayMs: 100 }} />
+    <TypeLine text={"Every _number_ shows its\n*_source_*."} start={8} mode="rise" sizePct={9.5} staggerMs={90} underline={{ travel: true, delayMs: 100 }} />
   </Stage>
 );
 
@@ -79,12 +81,24 @@ const S2: React.FC = () => (
   </Stage>
 );
 
-const S3: React.FC = () => (
-  <Stage light={0.4}>
-    <PaperScreen variant="run" width={1100} x={960} y={520} countStart={5} />
-    <LowerThird name="Priya Nair" title="Payroll lead" start={22} x={300} y={870} width={620} />
-  </Stage>
-);
+const S3: React.FC = () => {
+  const f = useKitFrame();
+  const T0 = 44; // dissolve from the run screen to the ledger screen (UI state change inside one scene)
+  const A = <PaperScreen variant="run" width={1100} x={960} y={520} countStart={5} />;
+  const B = <PaperScreen variant="ledger" width={1100} x={960} y={520} countStart={0} />;
+  return (
+    <Stage light={0.4}>
+      {f < T0 ? A : f < T0 + 8 ? (
+        <FrameShift by={-T0}>
+          <Dissolve dur={8} blurPx={0} a={<FrameShift by={T0}>{A}</FrameShift>} b={B} />
+        </FrameShift>
+      ) : (
+        <FrameShift by={-T0}>{B}</FrameShift>
+      )}
+      <LowerThird name="Priya Nair" title="Payroll lead" start={22} x={300} y={870} width={620} />
+    </Stage>
+  );
+};
 
 const S4: React.FC = () => (
   <Stage light={0.5}>
@@ -96,6 +110,7 @@ export const TILE = { x: 30, y: 50, w: 24, h: 18 };
 const S5: React.FC = () => (
   <Stage light={0.45}>
     <PaperScreen variant="people" width={1100} x={960} y={520} countStart={0} />
+    <TypeLine text="Everyone, in one place." mode="type" start={4} sizePct={4.2} align="left" style={{ left: 410, width: 1100, top: 840 }} color={C.onStage2} />
     <div style={{ position: "absolute", left: `${TILE.x}%`, top: `${TILE.y}%`, width: `${TILE.w}%`, height: `${TILE.h}%` }}>
       <DepthShadow elevation={0.8} radius={14} ground={false} style={{ width: "100%", height: "100%" }}>
         <div style={{ width: "100%", height: "100%", background: C.paper, border: `2px solid ${C.accent}`, borderRadius: 14, boxSizing: "border-box", padding: 20, fontFamily: FONT, color: C.ink }}>
@@ -149,7 +164,7 @@ const SCENES: React.FC[] = [S0, S1, S2, S3, S4, S5, S6, S7, S8, S9];
 const JOINS: Join[] = [
   { at: 56, dur: 10, render: (a, b) => <ShapeWipe a={a} b={b} dur={10} origin={[30, 70]} /> },
   { at: 140, dur: 8, render: (a, b) => <WhipPan a={a} b={b} dur={8} direction="left" /> },
-  { at: 215, dur: 9, render: (a, b) => <DropFlash a={a} b={b} dur={9} /> },
+  { at: 215, dur: 12, render: (a, b) => <DropFlash a={a} b={b} dur={12} /> },
   { at: 290, dur: 11, render: (a, b) => <MaskWipe a={a} b={b} dur={11} direction="right" /> },
   { at: 350, dur: 12, render: (a, b) => <OccluderWipe a={a} b={b} dur={12} /> },
   { at: 410, dur: 14, render: (a, b) => <ShareElementMorph a={a} b={b} dur={14} rect={TILE} /> },
@@ -193,5 +208,10 @@ export const KitReel: React.FC = () => {
       </Sequence>,
     );
   });
-  return <AbsoluteFill style={{ backgroundColor: C.stage }}>{out}</AbsoluteFill>;
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.stage }}>
+      {out}
+      <Dither />
+    </AbsoluteFill>
+  );
 };

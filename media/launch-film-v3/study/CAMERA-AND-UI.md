@@ -26,8 +26,8 @@ Findings:
 
 | thing | measured | conf |
 |---|---|---|
-| cursor path | curved (bow of about 8 to 15 % of path length), about 20 frames (0.8 s) for a screen-width move at 25 fps; ease in-out; arrow cursor with a small drop shadow | M |
-| click | cursor scales to about 0.88 on press (about 5 f), then the ripple | M |
+| cursor path | curved rather than straight `[M]`; about 20 frames (0.8 s) for a screen-width move at 25 fps `[L]` (read off a strip, not tracked); bow size and easing are kit estimates | M / L |
+| click | a press squash of the cursor (the 0.88 scale over 5 f in the kit is a kit choice, not measured), then the ripple | L |
 | ripple | **8 thin dark spokes** radiating from the click point, live 4 frames (160 ms), **start 4 to 8 frames before the screen reacts** (so the click reads as the cause) | H |
 | screen reaction | a dissolve (6 to 8 f) or a zoom (6 to 10 f), never a hard cut right on the click | H |
 | hover | cursor rests on the target for 4 to 8 frames before the click | M |
@@ -43,7 +43,7 @@ Kit: `DeviceFrame cursor={[{f,x,y},...]} clicks={[frame]} arc={0.1}`, `ClickRipp
 
 ## 4. Depth: shadows, blur, ground
 
-- Shadows seen: Odoo phone and window have a **large, soft, low-opacity** shadow (offset 0.5 to 1 % of height, blur 3 to 5 % of height) plus a tight contact edge; Oracle's floating window sits on a darker ground with a light edge and almost no shadow (contrast does the work).
+- Shadows seen (eyeballed, sizes not measured `[L]`): Odoo phone and window have a **large, soft, low-opacity** shadow plus a tight contact edge; Oracle's floating window sits on a darker ground with a light edge and almost no shadow (contrast does the work).
 - Depth of field is used on footage (Oracle 2.3 s rack focus, 8 frames; SAP B-roll with soft foreground).
 - Kit: `DepthShadow` (three stacked box-shadows plus an optional ground ellipse; `elevation` 0..1 raises it).
 

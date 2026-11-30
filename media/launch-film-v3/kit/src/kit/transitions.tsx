@@ -35,12 +35,14 @@ export type PushSlideProps = TransitionBase & {
   samples?: number;
   /** slight scale pop of the pair at peak velocity (zoom-blur feel) */
   zoom?: number;
+  /** per-sample blur that hides stair-step ghosting (on by default; off = pure sub-frame stacking) */
+  smooth?: boolean;
 };
 
 const PushInner: React.FC<Required<Pick<PushSlideProps, "direction" | "parallax" | "zoom" | "dur">> & { ease: EaseSpec; a: React.ReactNode; b: React.ReactNode }> = ({ a, b, direction, parallax, zoom, dur, ease }) => {
   const f = useKitFrame();
   const { width, height } = useKitSize();
-  const p = prog(f, 0, dur, ease);
+  const p = prog(f, 0, dur - 1, ease);
   const vec = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[direction];
   const size = vec[0] !== 0 ? width : height;
   const bell = Math.sin(Math.PI * p); // 0 at both ends
@@ -54,46 +56,54 @@ const PushInner: React.FC<Required<Pick<PushSlideProps, "direction" | "parallax"
 };
 
 /** Both scenes on screen, B pushes A. Measured: Odoo B52 slide-in, 10 f at 25 fps, strong ease-out. */
-export const PushSlide: React.FC<PushSlideProps> = ({ a, b, dur = 12, ease = "out", direction = "left", parallax = 0.35, shutter = 0.35, samples = 8, zoom = 0 }) => {
+export const PushSlide: React.FC<PushSlideProps> = ({ a, b, dur = 12, ease = "out", direction = "left", parallax = 0.35, shutter = 0.35, samples = 8, zoom = 0, smooth = true }) => {
   const f = useKitFrame();
   const { width, height } = useKitSize();
   const size = direction === "left" || direction === "right" ? width : height;
   // px travelled per frame at this frame (finite difference of the eased progress) -> spacing between sub-frame copies
-  const speed = Math.abs(prog(f + 0.5, 0, dur, ease) - prog(f - 0.5, 0, dur, ease)) * size;
+  const speed = Math.abs(prog(f + 0.5, 0, dur - 1, ease) - prog(f - 0.5, 0, dur - 1, ease)) * size;
   const spacing = (speed * shutter) / Math.max(1, samples - 1);
+  // below about 1 px of smear the sub-frame copies add nothing but 8-bit rounding (they darken a dark ground by a few levels), so render plain
+  const smear = speed * shutter;
   return (
-    <ShutterBlur enabled={shutter > 0} shutter={shutter} samples={samples} smoothPx={Math.min(48, spacing * 0.55)}>
+    <ShutterBlur enabled={shutter > 0 && smear > 1} shutter={shutter} samples={samples} smoothPx={smooth ? Math.min(48, spacing * 0.55) : 0}>
       <PushInner a={a} b={b} dur={dur} ease={ease} direction={direction} parallax={parallax} zoom={zoom} />
     </ShutterBlur>
   );
 };
 
 /** Whip pan: a push with rigid parallax, a fast-start ease and a long shutter. Measured: Odoo B07 / B40 / B117 s, 6-11 f. */
-export const WhipPan: React.FC<PushSlideProps> = ({ dur = 8, ease = "whip", shutter = 0.8, samples = 16, parallax = 1, zoom = 0.02, ...rest }) => (
+export const WhipPan: React.FC<PushSlideProps> = ({ dur = 8, ease = "soft", shutter = 0.8, samples = 16, parallax = 1, zoom = 0.02, ...rest }) => (
   <PushSlide dur={dur} ease={ease} shutter={shutter} samples={samples} parallax={parallax} zoom={zoom} {...rest} />
 );
 
 /* ------------------------------------------------------------------ curved mask wipe */
 
 export type MaskWipeProps = TransitionBase & {
-  direction?: "right" | "left";
-  /** how far the convex leading edge bulges, in % of width (Oracle 13.3 s: about 10-14 %) */
+  /** direction the edge travels; B is revealed behind it */
+  direction?: "right" | "left" | "down" | "up";
+  /** how far the convex leading edge bulges, in % of the travel axis (Oracle 13.3 s: about 10-14 % of width) */
   bulgePct?: number;
   rimColor?: string;
   rimPx?: number;
 };
 
-/** Oracle curved-edge wipe: B appears behind a convex moving edge. Measured: 10 f at 30 fps, edge steps shrink x0.78 per frame (exponential decay). */
-export const MaskWipe: React.FC<MaskWipeProps> = ({ a, b, dur = 11, ease = "out", direction = "right", bulgePct = 12, rimColor = C.accent, rimPx = 6 }) => {
+/** Oracle curved-edge wipe: B appears behind a convex moving edge. Measured: 10-11 f at 30 fps; edge position fits outCubic (RMSE 0.009). Vertical directions give the Odoo "wave rises from below" hand-over. */
+export const MaskWipe: React.FC<MaskWipeProps> = ({ a, b, dur = 11, ease = "outCubic", direction = "right", bulgePct = 12, rimColor = C.accent, rimPx = 6 }) => {
   const f = useKitFrame();
   const { width: W, height: H } = useKitSize();
-  const p = prog(f, 0, dur, ease);
-  const bulge = (bulgePct / 100) * W;
-  const xe = p * (W + bulge);
-  const mirror = direction === "left";
-  const x = (v: number) => (mirror ? W - v : v);
-  const d = `M${x(0)},0 H${x(xe - bulge)} C${x(xe)},0 ${x(xe)},${H} ${x(xe - bulge)},${H} H${x(0)} Z`;
-  const rim = `M${x(xe - bulge)},0 C${x(xe)},0 ${x(xe)},${H} ${x(xe - bulge)},${H}`;
+  const p = prog(f, 0, dur - 1, ease);
+  const horizontal = direction === "right" || direction === "left";
+  const L = horizontal ? W : H; // length of the travel axis
+  const M = horizontal ? H : W; // length of the cross axis
+  const bulge = (bulgePct / 100) * L;
+  const ue = p * (L + bulge);
+  // map (u along travel, v across) to screen coordinates
+  const map = (u: number, v: number): [number, number] =>
+    direction === "right" ? [u, v] : direction === "left" ? [W - u, v] : direction === "down" ? [v, u] : [v, H - u];
+  const P = (u: number, v: number) => map(u, v).join(",");
+  const d = `M${P(0, 0)} L${P(ue - bulge, 0)} C${P(ue, 0)} ${P(ue, M)} ${P(ue - bulge, M)} L${P(0, M)} Z`;
+  const rim = `M${P(ue - bulge, 0)} C${P(ue, 0)} ${P(ue, M)} ${P(ue - bulge, M)}`;
   return (
     <Fill>
       <Fill>{a}</Fill>
@@ -123,7 +133,7 @@ export type ShapeWipeProps = TransitionBase & {
 export const ShapeWipe: React.FC<ShapeWipeProps> = ({ a, b, dur = 10, ease = "inOut", origin = [50, 50], skewDeg = 45, aspect = 1.4, rimColor = C.accent }) => {
   const f = useKitFrame();
   const { width: W, height: H } = useKitSize();
-  const p = prog(f, 0, dur, ease);
+  const p = prog(f, 0, dur - 1, ease);
   const cx = (origin[0] / 100) * W;
   const cy = (origin[1] / 100) * H;
   const h = logLerp(0.05 * H, 3.2 * H, p); // log space: constant-rate growth, no 'pop'
@@ -164,7 +174,7 @@ export type OccluderWipeProps = TransitionBase & {
 export const OccluderWipe: React.FC<OccluderWipeProps> = ({ a, b, dur = 12, ease = "inOut", direction = "right", occluder, widthX = 1.5, blurPx = 12 }) => {
   const f = useKitFrame();
   const { width: W } = useKitSize();
-  const p = prog(f, 0, dur, ease);
+  const p = prog(f, 0, dur - 1, ease);
   const sw = widthX * W;
   const left = -sw + p * (W + sw);
   const mirror = direction === "left";
@@ -201,10 +211,10 @@ export type ScaleThroughProps = TransitionBase & {
 };
 
 /** Oracle 29.4 s: a lens (magnifier) grows until it fills the frame and the next scene lives inside it. Lens width 17 -> 319 px of 320 in 9 f, close to linear. */
-export const ScaleThrough: React.FC<ScaleThroughProps> = ({ a, b, dur = 10, ease = "inOut", origin = [58, 42], r0 = 40, rimColor = C.accent }) => {
+export const ScaleThrough: React.FC<ScaleThroughProps> = ({ a, b, dur = 10, ease = "linear", origin = [58, 42], r0 = 40, rimColor = C.accent }) => {
   const f = useKitFrame();
   const { width: W, height: H } = useKitSize();
-  const p = prog(f, 0, dur, ease);
+  const p = prog(f, 0, dur - 1, ease);
   const ox = (origin[0] / 100) * W;
   const oy = (origin[1] / 100) * H;
   const rMax = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 8;
@@ -236,7 +246,7 @@ export type ShareElementMorphProps = TransitionBase & {
 export const ShareElementMorph: React.FC<ShareElementMorphProps> = ({ a, b, rect, dur = 14, ease = "out", radiusPx = 18 }) => {
   const f = useKitFrame();
   const { width: W, height: H } = useKitSize();
-  const p = prog(f, 0, dur, ease);
+  const p = prog(f, 0, dur - 1, ease);
   const l = lerp((rect.x / 100) * W, 0, p);
   const t = lerp((rect.y / 100) * H, 0, p);
   const r = lerp(W - ((rect.x + rect.w) / 100) * W, 0, p);
@@ -267,7 +277,7 @@ export type DropFlashProps = TransitionBase & {
 };
 
 /** SAP warm flash: hard cut, then 1-2 frames later a light-leak onset and a double-peak overexposure, 5-6 frames (200-250 ms), on the NEW shot. */
-export const DropFlash: React.FC<DropFlashProps> = ({ a, b, curve = [0, 0, 0.51, 0.2, 0.86, 0.71, 0.74, 0.05, 0], stepMs = 41.7, swapIdx = 0, color = "#FFE9C8" }) => {
+export const DropFlash: React.FC<DropFlashProps> = ({ a, b, curve = [0, 0, 0.51, 0.2, 0.86, 0.71, 0.74, 0, 0], stepMs = 41.7, swapIdx = 0, color = "#FFE9C8" }) => {
   const f = useKitFrame();
   const { fps } = useKitSize();
   const i = Math.floor(((f / fps) * 1000) / stepMs);
@@ -293,11 +303,12 @@ export type DipProps = TransitionBase & {
   outFraction?: number;
 };
 
-/** Oracle 50.2 s: footage darkens with an ACCELERATING ramp (luma steps -2 ... -13 over 17 f) into a solid card; the card holds. Use 'in' ease. */
-export const Dip: React.FC<DipProps> = ({ a, b, dur = 18, ease = "in", color = C.stage, hold = 2, outFraction = 0.6 }) => {
+/** Oracle 50.2 s: footage darkens over 17 f into a solid card; the card holds. Best fit is linear (RMSE 0.039 against 0.083 for ease-in); the last three steps are larger (-8, -9, -13), so 'in' is a stylised alternative. */
+export const Dip: React.FC<DipProps> = ({ a, b, dur = 18, ease = "linear", color = C.stage, hold = 2, outFraction = 0.6 }) => {
   const f = useKitFrame();
-  const out = Math.max(1, dur * outFraction);
-  const into = Math.max(1, dur - out - hold);
+  const last = dur - 1; // the last rendered frame of a transition window is dur - 1, so every ramp must reach 1 there
+  const out = Math.max(1, last * outFraction);
+  const into = Math.max(1, last - out - hold);
   const p1 = prog(f, 0, out, ease);
   const p2 = prog(f, out + hold, into, "out");
   return (
@@ -310,9 +321,9 @@ export const Dip: React.FC<DipProps> = ({ a, b, dur = 18, ease = "in", color = C
 };
 
 /** Plain cross-dissolve with optional blur bridge (Emil: blur masks the two-object look of a crossfade). */
-export const Dissolve: React.FC<TransitionBase & { blurPx?: number }> = ({ a, b, dur = 8, ease = "inOut", blurPx = 4 }) => {
+export const Dissolve: React.FC<TransitionBase & { blurPx?: number }> = ({ a, b, dur = 8, ease = "inOut", blurPx = 0 }) => {
   const f = useKitFrame();
-  const p = prog(f, 0, dur, ease);
+  const p = prog(f, 0, dur - 1, ease);
   const bell = Math.sin(Math.PI * p);
   return (
     <Fill>

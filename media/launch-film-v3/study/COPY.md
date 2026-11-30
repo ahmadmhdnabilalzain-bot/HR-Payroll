@@ -126,7 +126,7 @@ Roughly 140 words per minute of speech over a bed, structured as: a problem sent
 
 Rules that apply to every line, from the loaded writing skills (anti-ai-writing, humanizer, copywriting, copy-edit, brevity-briefing):
 - No "not X but Y" and no "it's not X, it's Y" (they sound staged). Contrast with two nouns instead ("what you were told" and "what you can check").
-- No more than one list of three in the whole film. No em dashes. No "seamless", "unlock", "empower", "streamline", "robust", "game-changing".
+- No more than one list of three in the whole film. No em dashes. No "seamless", "unlock", "empower", "streamline", "robust", "game-changing", "deliver value", "explore", "showcase", "ultimately" (from the loaded banned lists; note that the Oracle film itself says "deliver more value", which is one more reason not to borrow its wording).
 - Facts only from the product: figures from the demonstration company (for example 933,730.94, 148 people, step 3 of 5), the words "sign off" (not "approve"), no compliance or legal claims, no vendor names.
 - Active voice, the viewer as "you", the product as the subject of claims. Never "we".
 - Each card: one idea, 1 to 6 words (up to 12 when the hold is 4 s), one bold word, sentence case.
@@ -135,24 +135,31 @@ Rules that apply to every line, from the loaded writing skills (anti-ai-writing,
 
 | window | job | words on screen | pattern |
 |---|---|---|---|
-| 0 to 5 s | **hook** | 12 to 20 | echo what the viewer has heard, then ask the question they have now |
-| 5 to 12 s | **claim** | 15 to 20 | one condition that has to be true for the benefit to happen |
+| 0 to 5 s | **hook** | 12 to 20 | a shared belief, then the question it leaves open (pattern 1 or 2) |
+| 5 to 12 s | **claim** | 15 to 20 | one condition that has to be true for the benefit to exist (pattern 3) |
 | 12 to 16 s | **name** | 3 to 5 | the product name as the answer, with the lock-up |
 | 16 to 45 s | **proof** | about 4 words per card, 60 % of this window has no text | show the real screen working; say one short line per module |
 | 45 to 55 s | **payoff** | 12 to 20 | the two audiences and what each gets; then the bold close in 1-second cards |
 | 55 to 60 s | **end** | 0 to 3 | wordmark, silence or fade, no button |
 
-## 2. Sentence templates (fill with MubinFlow facts)
+## 2. Sentence patterns (descriptions in original phrasing; the examples were written for MubinFlow, not taken from any film)
 
-- **Hook (echo plus question):** "You've heard [the promise everyone makes about payroll]. What about [the thing you have to do on the 28th]?" Cap at 20 words; bold the thing and the day.
-- **Hook (stake in the viewer's words):** "[Their unit of pain] by [their deadline]. Who is checking it?" (two short sentences, the second a question).
-- **Claim (condition):** "To [reach the outcome], [the data] has to [be where it is used]." Name a MubinFlow condition: "to trust a payroll number, the number has to show where it came from."
-- **Name (answer):** the lock-up alone, or "[Product] does that." with the verb "does" and nothing after it.
-- **Suspense card:** "It's more than [category word]..." then the next card names what it is. Use once.
-- **Module card (proof):** "[Module]. [One outcome in 4 words]." with the screen already moving.
-- **Two audiences:** "[Role A] can [verb]. [Role B] can [verb]." Same verb length, different verbs.
-- **Close in cards:** split one sentence over 4 to 5 one-second cards, bold one word on each, finish on the noun the viewer should remember.
-- **Number lines (only real figures):** "[figure]. [what it covers]. [where it came from]." The film's recurring figure should always be shown with its source on screen.
+Each pattern says what the line must do. Fill it from a MubinFlow fact; if there is no fact, drop the line.
+
+1. **Hook: a shared belief, then the question it leaves open.** First sentence states something the viewer already believes about their month-end, in the words they would use. Second sentence is a real question about the thing that belief skips (a day, a figure, a person). Under 20 words in total; bold the day or the figure.
+   Illustration: "Everyone agrees payroll is fine until the 28th. Who can show where the total came from?"
+2. **Hook, short form: a deadline and a missing answer.** One fragment naming the viewer's deadline, one question about who is checking.
+   Illustration: "Twenty-eight days of attendance, one number on payday. Who checked it?"
+3. **Condition line.** One plain sentence that says what has to be true before the benefit exists. Use "when" or "once", a concrete subject, and the product's own advantage as the condition. No contrast formula.
+   Illustration: "A payroll number earns trust once you can open it and read its sources."
+4. **Reveal.** The product name alone on its own card. If a sentence is needed, it states one fact the next screen proves; leave out the verb phrases that only announce arrival.
+5. **Suspense card (optional, once per film).** A card that stops mid-thought on an ellipsis and is completed by the next card with a concrete noun phrase, not an adjective.
+6. **Module card.** The module name, then one outcome as a concrete noun phrase tied to what the screen shows at that moment (4 words). The screen is already moving when the words land.
+   Illustration: "Leave. Balances that update the day a request is signed off."
+7. **Two audiences.** Two short sentences, one per role, each with a different, specific verb of work (what the role does on screen). Avoid abstract verbs such as deliver, empower, enable.
+   Illustration: "Finance closes the month from one ledger. Managers answer a leave request in one tap."
+8. **Close.** One sentence split over four or five one-second cards, one bold word per card; the last card is the noun the viewer should remember.
+9. **Number line (real figures only).** The figure, what it covers, where it came from; the source is visible on screen while the line is up.
 
 ## 3. Rhythm rules
 

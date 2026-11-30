@@ -30,4 +30,5 @@ Frames were decoded at native fps (Oracle 30, SAP 23.976, Odoo 25). Candidates c
 - **Text timing across the whole of Oracle.** Word-by-word timing was measured on five sentences (crop strips), not all 28 cards; the cadence differs between sentences, so the 2.3 frame stagger is a sample, not a rule.
 - **Exact fonts and brand colours** (not studied; not needed).
 - **Cap height at full resolution for SAP and Odoo type.** Measured on Oracle only (7.9 % of frame height tallest glyph).
+- **Kit gaps:** no zoom-to-target component (A12); `rise`, `mask`, `scale` text modes and the `tracking` prop are kit choices the references do not use.
 - Odoo's UI shots longer than 6 s hide in-shot changes that were not catalogued one by one (the 17.9 s website-builder shot has about eight UI state changes; they are summarised, not tabulated).

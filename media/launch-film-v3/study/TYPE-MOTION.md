@@ -23,12 +23,12 @@ Kit defaults follow: `TypeLine sizePct 10`, `lineHeight 1.28` (a little tighter 
 |---|---|---|---|
 | **In-place word fade (sentence building)** | Oracle throughout (e.g. 35.5 s "with Oracle AI Database,", 37.1 s "developers can be more productive") | each word ramps from 0 to full over **2 to 4 frames at 30 fps (70 to 130 ms)**, brightness ramps grey to white; word starts follow each other **2.3 frames apart on average in that line** (f1069, f1072, f1073, f1076 = 3, 1, 3 frames) but 5 to 11 frames apart in the next lines ("It's" / "an" / "AI-optimized" at +0, +9, +14 f; "that" / "simplifies" / "app development" at 0, +11, +18 f). Cadence is NOT constant: it follows the sentence's phrasing | H on the ramp, M on cadence | `TypeLine mode="append"` / `TypeAppend` (`staggerMs` 100, `durMs` 120, `ease` linear) |
 | **Hard replace** | Oracle: a card is removed in one frame and the next card starts at once (no exit animation) | exit = 0 frames | `TypeLine exit={{at, mode:"cut"}}` |
-| **Hard word swap in a slot** | Odoo 139.88 to 141.84 s ("Sales", "Supply chain", "Accounting", "Websites", "Human resources") | swap on one frame, held about 1.0 to 1.3 s each (5 swaps in about 3 s) | `TypeSwap` (`everyFrames` 18, punch 1.06 over 4 f) |
-| **Per-character typing in a chat bubble** | Odoo all chat scenes (bubbles type in, caret visible), Oracle 10.8 s ("To unlock the potential" types in word by word, finishing in 10 to 20 f) | about 30 to 40 ms per character for bubbles; Oracle word cadence about 3 to 5 f | `TypeLine mode="type"` (34 ms per char, caret blinks) |
-| **Mask / rise reveal** | Not found in these three films: none of them slides words out of a clipped line box; their type is flat and fast | n/a | `TypeLine mode="rise"` is a kit choice (premium editorial feel), parameters from Emil: 420 ms, `out` ease, 80 ms stagger. Flagged **kit-derived, not measured** |
+| **Hard word swap in a slot** | Odoo 139.2 to 141.84 s ("Sales", "Supply chain", "Accounting", "Websites", "Human resources") | the label changes on one frame; five labels over about 2.6 s, so about 0.5 s each on average `[M]` (individual swap times read off 2 to 4 frame strips, not tabulated) | `TypeSwap` (`everyFrames` 18 = 0.6 s, punch 1.06 over 4 f; the punch is a kit addition) |
+| **Per-character typing in a chat bubble** | Odoo chat scenes (bubbles type in); Oracle 10.8 s ("To unlock the potential" types in word by word, finishing in 10 to 20 f) | **not measured** for Odoo: one strip shows only "Th" seven frames after the bubble appears, so the speed is unknown `[L]`; Oracle word cadence about 3 to 5 f `[M]` | `TypeLine mode="type"` (34 ms per char is a kit choice) |
+| **Mask / rise reveal** | Not found in these three films: none of them slides words out of a clipped line box; their type is flat and fast | n/a | `TypeLine mode="rise"` is a kit choice (premium editorial feel), parameters from Emil: 420 ms, `out` ease, 80 ms stagger. Flagged **kit-derived, not measured** (rendered and checked in the `TypeModes` composition) |
 | **Scale / blur-in** | not found | n/a | `TypeLine mode="scale"`, kit-derived |
 | **Per-word wipe** | not found | n/a | `TypeLine mode="mask"`, kit-derived |
-| **Tracking change** | not found: references do not animate letter-spacing | n/a | `tracking={[0.02, 0]}` gives a slight tightening as words land; kit-derived |
+| **Tracking change** | not found: references do not animate letter-spacing | n/a | `tracking` defaults to `[0, 0]`. A non-zero start re-flows the line while words land (later words move), which contradicts the "left edge never moves" modes, so use it only with `rise` or `scale`. Kit-derived |
 
 **Honest summary of the finding:** the premium feel of these films' type comes from *restraint and cadence*, not from per-word motion tricks. Words appear in place, fast, in the order they are read; one word is bolder; one mark (the underline) moves.
 
@@ -36,11 +36,11 @@ Kit defaults follow: `TypeLine sizePct 10`, `lineHeight 1.28` (a little tighter 
 
 - **Bold word:** one word (rarely two) per card is heavier: "promises", "real solutions", "already", "more", "transforms", "data", "endless", "possibilities.". The bold word is the *payoff or hinge* of the card, never a filler.
 - **Underline** (amber, about 0.09 em thick, about 0.15 em below baseline; `[M]` on the numbers). Reading `evidence/oracle_crop_underline.jpg` (f184 to f203):
-  1. the bar **draws left to right under the first word** ("right") over about 9 frames (f190 to f199, 300 ms; head advances 4 to 5 px per frame after a 2-frame start);
+  1. the bar **draws left to right under the first word** ("right") over about 9 frames (f190 to f199, 300 ms) **at constant speed** (linear fit RMSE 0.028; ease-out 0.173);
   2. then the bar **travels**: its tail retracts from the left while its head extends to the right, until only a short bar remains under the payoff word ("now"), f200 to f203 (4 frames);
   3. it then holds under the payoff word until the cut (about 11 frames more).
   So the underline is a small *moving* mark that carries the eye from the phrase to the payoff. Same device on "more" (19.8 s) and on "to practical use" (24.4 s).
-- **Kit:** `TypeLine underline={{ drawMs: 330, delayMs: 120, travel: true, thicknessEm: 0.09 }}` with `_word_` markup; `travel` hands the bar from one marked word to the next (head leads, tail follows). Default draw 330 ms (matches the 9-frame measurement).
+- **Kit:** `TypeLine underline={{ drawMs: 330, delayMs: 120, travel: true, thicknessEm: 0.09 }}` with `_word_` markup; `travel` hands the bar from one marked word to the next (head leads, tail follows), both at constant speed. Default draw 330 ms (matches the 9-frame measurement). The reel's first scene shows the travelling underline on two marked words.
 
 ## 4. Reading speed and hold time (Oracle, 108 words in 55 s)
 

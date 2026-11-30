@@ -24,18 +24,20 @@ export const useKitSize = () => {
 };
 
 /**
- * Easing specs. Every preset names the measurement it comes from (see study/TRANSITIONS.md).
- *  out     expo-like decay: Oracle curved wipe edge (steps shrink x0.78 per frame), Odoo slide-in B52
- *  outSoft slightly longer tail for camera and type
- *  in      accelerating: Oracle end dip (luma steps -2 .. -13)
- *  inOut   symmetric: lens scale-through (width grows near-linearly 17 -> 319 px in 9 f)
- *  linear  doc scroll (Odoo B09, near-linear with soft ends) and slow camera pushes
- *  whip    fast start, long tail: Odoo whips B07/B40 (best-fit family, not a single curve)
+ * Easing specs. Fitted against the measured series with study/tools/ease_eval.py (RMSE of progress, 0..1):
+ *  outCubic  Oracle curved-wipe edge: 0.009 (out 0.097, linear 0.052)      -> MaskWipe default
+ *  linear    Oracle lens width 0.051 (best), Oracle end dip 0.039 (best), Odoo document slide-up 0.022 (best),
+ *            Oracle underline draw 0.028 (best)                              -> ScaleThrough, Dip, underline defaults
+ *  soft      Odoo whip B40 outgoing half: linear 0.036, soft 0.045 (a whip ramps up over 2 frames, then runs near constant) -> WhipPan default
+ *  out       kit choice for entrances (Emil: strong ease-out); not the best fit for any measured series
+ *  in / inOut / outSoft: kit choices, unmeasured
  */
 export type EaseSpec =
   | "linear"
   | "out"
+  | "outCubic"
   | "outSoft"
+  | "soft"
   | "in"
   | "inOut"
   | "whip"
@@ -45,7 +47,9 @@ export type EaseSpec =
 const PRESETS: Record<string, (t: number) => number> = {
   linear: (t) => t,
   out: Easing.bezier(0.16, 1, 0.3, 1),
+  outCubic: Easing.bezier(0.33, 1, 0.68, 1),
   outSoft: Easing.bezier(0.22, 1, 0.36, 1),
+  soft: Easing.bezier(0.45, 0, 0.55, 1),
   in: Easing.bezier(0.55, 0, 0.9, 0.45),
   inOut: Easing.bezier(0.65, 0, 0.35, 1),
   whip: Easing.bezier(0.3, 0.7, 0.1, 1),
