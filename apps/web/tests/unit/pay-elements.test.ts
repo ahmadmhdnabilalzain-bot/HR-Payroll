@@ -194,6 +194,14 @@ describe("contribution lines by days worked", () => {
       r.citation !== null)).toBe(true);
   });
 
+  it("with Compute pension ON the confirmed values compute", () => {
+    const rows = contribRows(people.nationals(), "gpssa-dl57", 2026, 10,
+      true);
+    const l = rows[0]!.lines.find((x) => x.computed);
+    expect(l).toBeDefined();
+    expect(l!.amount).not.toBeNull();
+  });
+
   it("a part month: the days are counted, the line stays honest", () => {
     const p = people.nationals()[0]!;
     const r = tryRow(p, "gpssa-dl57", "2026-11-19", "joining")!;
