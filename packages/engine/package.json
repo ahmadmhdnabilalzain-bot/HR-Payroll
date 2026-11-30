@@ -6,7 +6,24 @@
   "exports": {
     ".": "./src/index.ts",
     "./shell": "./src/shell.ts",
-    "./crm": "./src/crm/index.ts"
+    "./crm": "./src/crm/index.ts",
+    "./importer": "./src/importer/index.ts",
+    "./approvalflow": "./src/approvalflow/index.ts",
+    "./arabicwords": "./src/arabicwords/index.ts",
+    "./analysis": "./src/analysis/index.ts",
+    "./payformula": "./src/payformula/index.ts",
+    "./identity": "./src/identity/index.ts",
+    "./controls": "./src/controls/index.ts",
+    "./staffloans": "./src/staffloans/index.ts",
+    "./finededuct": "./src/finededuct/index.ts",
+    "./jet": "./src/jet/index.ts",
+    "./sealing": "./src/sealing/index.ts",
+    "./joblease": "./src/joblease/index.ts",
+    "./chatrules": "./src/chatrules/index.ts",
+    "./leavetiers": "./src/leavetiers/index.ts",
+    "./vacancies": "./src/vacancies/index.ts",
+    "./phoneclock": "./src/phoneclock/index.ts",
+    "./devicewire": "./src/devicewire/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
