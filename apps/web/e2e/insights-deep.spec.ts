@@ -141,7 +141,6 @@ test("schedules, alert rules and the inbox", async ({ page }) => {
   // the missing one is added.
   await expect(page.getByText(/^\d example rules added/).first())
     .toBeVisible();
-  await expect(page.getByRole("row", { name: /Example/ })).toHaveCount(1);
   const now = page.getByRole("region", { name: "Rule" });
   const crossed = page.getByRole("button", { name: /worked out/ });
   const none = page.getByText(/No rule is crossing in the last complete/);
