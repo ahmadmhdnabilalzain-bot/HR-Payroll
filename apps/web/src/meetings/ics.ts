@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from "../brand";
 import { endTime, type Meeting } from "./model";
 
 /**
@@ -26,7 +27,7 @@ export function icsOf(m: Meeting): string {
   const desc = [m.agenda, m.link === "" ? "" : m.link]
     .filter((x) => x !== "").join("\n");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
-    "PRODID:-//MubinFlow//Meetings//EN", "CALSCALE:GREGORIAN",
+    `PRODID:-//${PRODUCT_NAME.en}//Meetings//EN`, "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT", `UID:${m.id}@mubinflow.invalid`,
     `DTSTAMP:${stampOf(m.on.slice(0, 10), m.on.slice(11, 16) || "00:00")}`,
     `DTSTART:${stampOf(m.date, m.time)}`,
