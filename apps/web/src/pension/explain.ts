@@ -1,6 +1,5 @@
 import { fils, type Fils } from "@payroll/engine";
-import type { DewsOutcome, PensionOutcome }
-  from "@payroll/demo-data/pension-lines";
+import type { DewsOutcome, PensionOutcome } from "./model";
 import {
   money,
   text,

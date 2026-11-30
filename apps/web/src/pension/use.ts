@@ -1,5 +1,4 @@
 import type { GpssaRegime } from "@payroll/engine";
-import type { PensionSettings } from "@payroll/demo-data/pension-lines";
 import { useMemo } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
@@ -11,6 +10,7 @@ import {
   rowOf,
   type PensionInputs,
   type PensionRow,
+  type PensionSettings,
   type PensionView,
 } from "./model";
 import { runOfTenant } from "./source";

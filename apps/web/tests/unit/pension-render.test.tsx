@@ -1,7 +1,7 @@
 import { cleanup, configure, fireEvent, render, screen, waitFor }
   from "@testing-library/react";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { DemoProvider, useDemo, type Action, type Role }
   from "../../src/demo/state";
@@ -17,6 +17,9 @@ import { ToastProvider } from "../../src/ui/Toast";
  */
 configure({ asyncUtilTimeout: 8000 });
 afterEach(cleanup);
+beforeEach(() => {
+  try { sessionStorage.clear(); } catch { /* storage may be blocked */ }
+});
 const SLOW = 30000;
 const source = buildDemoSource();
 const ON = source.at({}).people.asOf;

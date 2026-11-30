@@ -8,6 +8,8 @@ import {
   type PensionSettings,
 } from "@payroll/demo-data/pension-lines";
 
+export type { DewsOutcome, PensionOutcome, PensionSettings };
+
 /**
  * Pension (GPSSA) and DEWS (DIFC) for the run in the store, worked out
  * on demand on top of the static demo run, the way absence/impact.ts

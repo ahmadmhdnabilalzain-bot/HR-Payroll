@@ -1,6 +1,7 @@
-import type { DemoCompany } from "@payroll/demo-data";
 import { tenantCompany } from "../tenant/company";
 import type { RunPerson } from "./model";
+
+type DemoCompany = ReturnType<typeof tenantCompany>;
 
 /**
  * The run's people as the pension model reads them: each payslip's
