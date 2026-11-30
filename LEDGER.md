@@ -6069,3 +6069,14 @@ days, with several accounts).
   erp-digest-purchase-inventory.md, erp-digest-finance-wiring.md. Build
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
+
+### 24dp. Built: leave policy, expense policy, air tickets (task 20, 30 Nov 2026)
+- Built and live in the master (24dm), each in its own folder with engine
+  rules and tests: dayrules (LEA-014, LEA-019), staffing (LEA-015, with
+  server route GET /v1/time/staffing), partleave (LEA-020), calsync
+  (LEA-021, Demo calendar only), exppolicy (EXP-011), airticket (EXP-017).
+- Policy values start neutral, so headline figures and goldens do not
+  move. Ports for later wiring: dayrulesPolicyIfOn, staffingBreachFor,
+  partleaveDaysTaken, exppolicyBreachesFor, airticketAllowanceFor.
+- Evidence and the list of registrations to remove:
+  docs/verification/leave-policy-2026-11-30.md.
