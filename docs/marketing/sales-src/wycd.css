@@ -45,3 +45,4 @@ td.c .mk{display:block;width:max-content;margin:2px auto 0}
 .hov{margin-top:12px;border:1.5px solid var(--ink);padding:8px 14px}
 .hov ul{margin:4px 0 4px;padding:0 0 0 16px;columns:2;column-gap:20px;font-size:var(--t12);color:var(--ink-2)}
 .hov li{margin-bottom:2px;break-inside:avoid}
+.rgp li{line-height:1.28;padding:0}.rgs{row-gap:2px}.rgp{padding-top:4px}

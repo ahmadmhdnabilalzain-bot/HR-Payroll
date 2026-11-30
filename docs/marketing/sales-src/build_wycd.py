@@ -73,10 +73,10 @@ letters, visas, reviews, expenses and reports. Your staff ask for things in thei
 one list. Your GM sees what matters and signs knowing what is in it. Nothing is typed twice.</p>
 <h2 class="dh">A day with MubinFlow</h2>
 <div class="days">{day("The general manager", D.GM_DAY)}{day("The HR manager", D.HR_DAY)}</div>
-<div class="pro"><p class="hd">Headline</p>
+<div class="pro"><p class="hd">Our headline</p>
 <h2>From an expiring visa to a paid PRO invoice, without one phone call.</h2>
-<p>HR presses Send to PRO. The PRO gets a link to that one case, adds a quotation and comments, and HR decides.
-The case, the timeline and the reminders stay in one place.</p></div>
+<p>HR presses Send to PRO. The PRO gets a link to that one case, adds a quotation and comments, and HR decides, with a timeline and reminders.</p>
+<p>A PRO request is traced from the day HR raises it to the day the PRO is paid and invoices, on one reference. <span class="mk h">at handover</span></p></div>
 <div class="inside"><div><b>{len(D.STAFF)}</b><span>everyday jobs your staff can do, asked as plain questions</span></div>
 <div><b>{len(D.MANAGER) + len(D.HR)}</b><span>jobs for managers and HR</span></div>
 <div><b>{sum(len(r) for g, r in D.REPORTS)}</b><span>reports and dashboards, compared with the others</span></div></div>
@@ -95,8 +95,8 @@ pages.append(pg(4, "Can my manager...?", f'''
 <p class="kick">Managers and HR</p><h1 class="m">Can my manager...? Can HR...?</h1>
 <p class="lead">Sign-offs, cover, hiring and the PRO, without the chasing.</p>
 {cards(D.HR + D.MANAGER)}
-<div class="pro"><p class="hd">Headline</p><h2>From an expiring visa to a paid PRO invoice, without one phone call.</h2>
-<p>The PRO sees only that employee's case: no salary, no bank account, no full ID number. MubinFlow does not file anything with any authority; the PRO does that work.</p></div>'''))
+<div class="pro"><p class="hd">Our headline</p><h2>From an expiring visa to a paid PRO invoice, without one phone call.</h2>
+<p>The PRO sees only that employee's case: no salary, no bank account, no full ID number. The quotation, HR's decision, the timeline and the case PDF are built today. Payment to the PRO and the invoice on the same reference are included at handover. <span class="mk h">at handover</span> MubinFlow does not file anything with any authority; the PRO does that work.</p></div>'''))
 
 # 5 reports list
 rg = "".join(
@@ -104,7 +104,7 @@ rg = "".join(
     for g, r in D.REPORTS)
 pages.append(pg(5, "Reports", f'''
 <p class="kick">What a manager sees</p><h1 class="m">What reports does a manager get?</h1>
-<p class="lead">{sum(len(r) for g, r in D.REPORTS)} reports and dashboards in the app, in plain names. The GM sees a few more than HR.</p>
+<p class="lead">{sum(len(r) for g, r in D.REPORTS)} reports and dashboards, listed in plain names. The GM sees a few more than HR.</p>
 <div class="rgs">{rg}</div>'''))
 
 # 6 report grid
@@ -115,7 +115,7 @@ pages.append(pg(6, "Reports compared", f'''
 <p class="kick">Reports compared with the others</p><h1 class="m">Report by report, side by side.</h1>
 <table class="cmp"><tr><th>What the report tells you</th><th class="c">Bayzat</th><th class="c">Keka</th><th class="c">Zoho</th><th class="c us">MubinFlow</th></tr>{rows}</table>
 <p class="cap">A tick means the vendor documents it in the pages we read. A dash means we did not find it in the pages we read (30 Nov 2026).</p>
-<div class="only"><p class="hd">Reports only MubinFlow shows, as far as the pages we read go</p><ul>{only}</ul></div>''',
+<div class="only"><p class="hd">Reports we did not find in the pages we read</p><ul>{only}</ul></div>''',
                 "A dash means we did not find it in the pages we read (30 Nov 2026). "))
 
 # 7 everyday grid
@@ -128,7 +128,7 @@ pages.append(pg(7, "Everything in one place", f'''
 Phone: it works in the phone's browser today; the store apps are coming later.</p>'''))
 
 feel = "".join(f'<div><h3>{H(a)}</h3><p>{H(b)}</p></div>' for a, b in D.FEEL)
-why = "".join(f'<div class="rs"><div class="rn">{i}</div><div><h3>{H(a)}</h3><p>{H(b)}</p></div></div>'
+why = "".join(f'<div class="rs"><div class="rn">{i}</div><div><h3>{H(a)}</h3><p>{H(b)}{mk("H") if a.startswith("Set up") else ""}</p></div></div>'
               for i, (a, b) in enumerate(D.WHY, 1))
 ho = "".join(f'<li>{H(x)}</li>' for x in D.HANDOVER)
 pages.append(pg(8, "Why MubinFlow", f'''
