@@ -189,7 +189,9 @@ export async function findInSource(text, file = "x.tsx") {
       const direct = literalText(v);
       if (direct !== null) add(v, "attr", direct);
       else if (v.type === "JSXExpressionContainer") {
-        for (const l of shownLiterals(v.expression)) add(l.node, "attr", l.text);
+        for (const l of shownLiterals(v.expression)) {
+          add(l.node, "attr", l.text);
+        }
       }
     }
     if (node.type === "JSXExpressionContainer" && parent !== null
