@@ -69,10 +69,18 @@ cannot message them. You start NEW sessions from the branches (section 5).
   px (unit test enforces); no Date.now()/new Date() outside main.tsx; product
   name only via src/brand.ts; fail-open motion (ui/safeAnimate.ts; view
   transitions stay OFF); 44 px tap targets; hover only in @media (hover:hover).
-- Sessions: use many agents in parallel. The previous controller ran at most
-  TWO build sessions at once because the owner's account had a 5-hour usage
-  limit. If YOUR account has no such limit you may run up to FOUR at once:
-  merge in the order of section 6 and gate between waves.
+- Sessions: the owner's account for you has NO usage limit, so open ALL the
+  build sessions (15) and the film session AT THE SAME TIME, right at the
+  start. Do not run them in pairs (that rule was only for the previous
+  account). Own the integration work yourself: merge each branch the moment
+  its session reports done (section 6), keep running, report short updates.
+- TIME TARGET (owner): the full product live, tested and reviewed by about
+  MIDNIGHT Dubai time (the owner estimates 4 to 5 hours from the start of
+  your session; Dubai is UTC+4). HARD CUT-LINE: at 22:30 Dubai stop adding
+  and merging; anything not merged and gated by then is LEFT OUT and listed
+  for a later deploy. Release gate by 23:15, deploy 23:30 to 24:00. If the
+  gate is not green by 23:30, deploy nothing new, keep the live site as it is
+  (wave 1d) and tell the owner clearly.
 - Decide technical questions yourself (UAE rules and standards first, then the
   advisor tool if you have it, only then the owner). Ask the owner only about
   business matters. Never rush the owner, never leave decisions undocumented.
@@ -109,13 +117,15 @@ cannot message them. You start NEW sessions from the branches (section 5).
   build-pension-dews. Percent done and gaps are in docs/BUILD-BRIEFS.md.
 - Not started (later): website insights deeper phases; real generative AI
   assistants (the committed assistants are rule-based); native store release.
-- Film: ON HOLD (owner). Branch claude/wip-film-final has 25 video-only
+- Film: the owner now wants it carried on in parallel with everything else
+  (previously on hold). Branch claude/wip-film-final has 25 video-only
   screens, voice timings and 40 of 48 stills; two local commits of the old
-  session were never pushed. When the owner says "film go": start a Fable
-  session from claude/wip-film-final with docs/marketing/video/ strategy v2,
+  session were never pushed. Start it NOW as a Fable session (model fable) from claude/wip-film-final with docs/marketing/video/ strategy v2,
   media/setup-render-machine.sh (installs Blender 5.2.5 bpy, Kokoro voice
   models, Remotion deps, 3D plugins), gated process: stills first (owner
-  approves), then animatic, then final render. Blender is used only for short
+  approves), then animatic, then final render. Gate 1 stills and the contact sheet MUST be shown to the owner (send him the
+  image) and he must approve them before any video render: stop at that gate
+  and wait; the film is NOT on the deploy path. Blender is used only for short
   3D segments (no GPU); After Effects cannot run on Linux (use Remotion +
   Blender compositor + ffmpeg; prepare an optional AE handoff package).
 - Sales set in docs/marketing (client sheets describe the FINAL product; the
@@ -146,22 +156,30 @@ checkpoint note, wait for "resume"). If a session's classifier refuses a
 push or plugin install, do not work around it: tell the owner what he must type
 in that session's own chat.
 
-## 6. Waves, merging and gating
-Pairs (or waves of up to four if your account has no usage limit), in merge
-order: (1) build-ui-home + build-ui-longtail (largest file footprint: first);
-(2) build-arabic-sweep + build-payroll-depth, then merge the finished
-build-mobile-app; (3) build-time-extras + build-pro-transaction (fix its four
-known gaps); (4) build-finance-a + build-finance-b; (5) build-entities +
-build-meetings; (6) build-people-extras + build-hiring-workflow; (7)
-build-platform + build-pension-dews. After each wave: merge the branches into
-claude/affectionate-carson-0qoxdu, fix conflicts in shared files (nav
-registry, i18n catalogues, module registries, e2e shard lists), run `pnpm
-lines`, `pnpm -r typecheck`, `cd apps/web && npx vitest run tests/unit`, the
-e2e shards the wave touched, regenerate golden text only with figure proof
-(the headline numbers above must appear unchanged; record in docs/
-verification/golden-regeneration-<date>.md), push, then start the next wave.
-A branch that breaks the gate and cannot be fixed quickly is left out and
-reported to the owner.
+## 6. Continuous integration (all sessions at once)
+Give every build session this extra instruction: "Every hour, and before you
+report done, merge origin/claude/affectionate-carson-0qoxdu into your branch
+(`git fetch origin claude/affectionate-carson-0qoxdu && git merge --no-edit
+FETCH_HEAD`), fix conflicts in your branch, re-run your checks, push to your
+own branch." This keeps conflicts small. When a session reports done:
+1. merge its branch into claude/affectionate-carson-0qoxdu (conflicts in
+   shared files: nav registry, i18n catalogues, module registries, e2e shard
+   lists, tests/unit/module-state.test.ts, kernel-registry ADDED lists);
+2. run `pnpm lines`, `pnpm -r typecheck`, `cd apps/web && npx vitest run
+   tests/unit`, and the e2e shards the branch touched; regenerate the golden
+   text files only with figure proof (the headline numbers above must appear
+   unchanged; record in docs/verification/golden-regeneration-<date>.md);
+3. push; then merge the next finished branch.
+Merge priority when several finish together (largest file footprint first):
+build-ui-home, build-ui-longtail, build-arabic-sweep, build-mobile-app (check
+that Render's build command, which installs only @payroll/web, is unaffected),
+build-payroll-depth, build-time-extras, build-pro-transaction, build-finance-a,
+build-finance-b, build-entities, build-meetings, build-people-extras,
+build-hiring-workflow, build-platform, build-pension-dews. A branch that
+breaks the gate and cannot be fixed fast is left out and reported to the
+owner (never merge red work to hit the clock). Expect the two UI sessions to
+finish last (they were about 35% done): if they are not done by 21:30 Dubai,
+tell them to checkpoint what is gated and merge only that.
 
 ## 7. Release gate, then ONE deploy
 When everything is merged: (a) full e2e `cd apps/web && node scripts/
@@ -185,10 +203,18 @@ report to the owner. Fallback: the previous live build stays available via a
 redeploy of commit 7744898.
 
 ## 8. First actions for you now
-1. Read the files in section 1; check your access (section 0).
-2. Run `git fetch` and list the branches claude/build-* and their checkpoint
-   notes; confirm the integration branch builds (`pnpm install
+1. Read the files in section 1; check your access (section 0); note the
+   Dubai clock (UTC+4) and compute your cut-line times.
+2. `git fetch`; confirm the integration branch builds (`pnpm install
    --frozen-lockfile`, `pnpm lines`, `pnpm -r typecheck`, unit tests).
-3. Start wave 1 (section 6) and keep going wave by wave; send the owner one
-   short message after each wave.
-4. Before every claim of "done", verify it with the commands above.
+3. Immediately create ALL 15 build sessions and the film session (section 5,
+   docs/BUILD-BRIEFS.md), each with the continuous-integration instruction of
+   section 6 and its resume pointer. build-mobile-app is already complete:
+   do not restart it, just merge it. So create 14 build sessions plus the
+   film.
+4. Meanwhile start the release gate yourself on the integration branch as it
+   evolves (section 7) so that findings are fixed early: the known failures
+   are listed in section 3.
+5. Send the owner one short message after the sessions are up, then after
+   each merge wave, at the cut-line, and at the deploy. Before every claim
+   of "done", verify it with the commands above.
