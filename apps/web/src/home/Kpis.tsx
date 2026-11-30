@@ -12,6 +12,7 @@ import { usePay } from "../pay/load";
 import { queueRows, requestIsOpen } from "../people/papers/model";
 import { Sparkline } from "../reports/dash/Sparkline";
 import { Money } from "../ui/Money";
+import { Skeleton } from "../ui/Skeleton";
 import {
   gmBoard,
   hrBoard,
@@ -123,7 +124,8 @@ function Strip(p: { whys: Whys }) {
       { id: "staff", href: hrefOf("people"), label: t("home.kpiStaff"),
         value: n(h.headcount), why: run.explain["run:people"],
         sub: t("home.kpiStaffSub", { n: n(today.present) }),
-        line: <Suspense fallback={null}><Headcount /></Suspense> },
+        line: <Suspense fallback={<Skeleton type={12} width="6ch" />}>
+          <Headcount /></Suspense> },
       { id: "held", href: hrefOf("pay-run", "fix"), label: t("home.kpiHeld"),
         value: <Money value={h.heldNetFils} size="lg" />,
         why: run.explain["run:held"],
