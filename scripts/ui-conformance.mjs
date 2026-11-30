@@ -20,16 +20,16 @@
  * unit test can run the same rules on a rendered fragment.
  */
 import { spawn } from "node:child_process";
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync }
-  from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CHECKS, probe } from "./ui-conformance-probe.mjs";
+import { screens, skeletonFindings } from
+  "./ui-conformance-static.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WEB = resolve(HERE, "..", "apps", "web");
-const ROUTES = join(WEB, "e2e", "leak-routes.d");
 const need = createRequire(join(WEB, "package.json"));
 const { chromium } = need("@playwright/test");
 
@@ -46,12 +46,6 @@ const JSON_OUT = flag("--json");
 const PORT = Number(process.env.UI_PORT ?? "4421");
 const BASE = process.env.UI_BASE_URL ?? `http://localhost:${PORT}`;
 
-/** Seats tried in this order; a screen is audited as the first seat that
- * may open it. */
-const SEATS = ["hr", "gm", "finance_officer", "accountant",
-  "pro_coordinator", "office_admin", "compliance_officer",
-  "fleet_manager", "recruiter", "branch_manager", "manager", "it",
-  "employee", "auditor_readonly"];
 const SEAT_NAME = {
   hr: /^HR manager/, gm: /^General manager/, manager: /^Team manager/,
   employee: /^Employee/, it: /^IT manager/,
@@ -61,28 +55,6 @@ const SEAT_NAME = {
   recruiter: /^Recruiter/, branch_manager: /^Branch manager/,
   auditor_readonly: /^Auditor/,
 };
-
-/** One screen per route shape: record ids are folded to ":id". */
-const shape = (r) => r.replace(/\/[A-Za-z]*[-_]?\d[\w.-]*/g, "/:id");
-
-function screens() {
-  const byShape = new Map();
-  for (const f of readdirSync(ROUTES).filter((x) => x.endsWith(".json"))) {
-    const d = JSON.parse(readFileSync(join(ROUTES, f), "utf8"));
-    for (const [seat, list] of Object.entries(d)) {
-      for (const hash of list) {
-        const key = shape(hash);
-        const have = byShape.get(key);
-        const rank = SEATS.indexOf(seat);
-        if (have === undefined || rank < have.rank) {
-          byShape.set(key, { key, hash, seat, rank,
-            module: have?.module ?? f.replace(/\.json$/, "") });
-        }
-      }
-    }
-  }
-  return [...byShape.values()].sort((a, b) => a.key.localeCompare(b.key));
-}
 
 /**
  * The area a screen belongs to (the program's twelve): the route-list
@@ -115,37 +87,6 @@ const BY_PATH = [
 const areaOf = (hash, mod) =>
   (BY_MODULE.find(([, re]) => re.test(mod ?? "")) ??
    BY_PATH.find(([, re]) => re.test(hash)) ?? ["Other"])[0];
-
-/**
- * The Skeleton rule, read from the source (a loading state is not on
- * screen long enough to probe): a Suspense fallback must be the shared
- * Loading or a Skeleton, never null or a bare line of text. Fallbacks
- * that stand for "nothing to show yet" in the shell are listed here.
- */
-const FALLBACK_OK =
-  /(^|\/)(App|shell\/CompanyStatus|shell\/actions\/ActionHost)\.tsx$/;
-export function skeletonFindings() {
-  const out = [];
-  const walk = (dir) => {
-    for (const n of readdirSync(dir)) {
-      const f = join(dir, n);
-      if (statSync(f).isDirectory()) walk(f);
-      else if (f.endsWith(".tsx")) {
-        const rel = f.slice(join(WEB, "src").length + 1);
-        if (FALLBACK_OK.test(rel)) continue;
-        const text = readFileSync(f, "utf8");
-        const re = /<Suspense fallback=\{\s*([^\s}][^]{0,60})/g;
-        for (let m = re.exec(text); m !== null; m = re.exec(text)) {
-          if (/^(<Loading|<Skeleton|<SkeletonGroup)/.test(m[1])) continue;
-          const line = text.slice(0, m.index).split("\n").length;
-          out.push(`${rel}:${line}`);
-        }
-      }
-    }
-  };
-  walk(join(WEB, "src"));
-  return out.sort();
-}
 
 async function waitFor(url, ms = 90000) {
   const end = Date.now() + ms;

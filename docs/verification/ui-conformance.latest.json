@@ -574,7 +574,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -584,11 +584,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -673,7 +669,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -684,9 +680,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No driver on record\""
    ]
@@ -703,7 +696,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -713,11 +706,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -757,7 +746,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -767,11 +756,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -841,7 +826,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -851,11 +836,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2148,7 +2129,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2158,11 +2139,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2202,7 +2179,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2212,11 +2189,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2229,7 +2202,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2239,11 +2212,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2298,7 +2267,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2308,11 +2277,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2386,7 +2351,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": false,
    "title": true,
    "rows": true,
@@ -2397,9 +2362,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "primary": [
     "2 primary"
    ],
@@ -2476,7 +2438,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2487,9 +2449,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nothing is posted yet, so there is nothi\""
    ]
@@ -2657,7 +2616,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2667,11 +2626,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2684,7 +2639,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2695,9 +2650,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No corrections asked.\""
    ]
@@ -3120,7 +3072,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3130,11 +3082,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3147,7 +3095,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3158,9 +3106,6 @@
    "sidetab": false
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "sidetab": [
     "p \"To add an amount the company covers, mak\""
    ]
@@ -3177,7 +3122,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3187,11 +3132,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3204,7 +3145,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3215,9 +3156,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -3234,7 +3172,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3244,11 +3182,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3261,7 +3195,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3271,11 +3205,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3315,7 +3245,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3326,9 +3256,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"None waiting. 2 signed off earlier are p\"",
     "\"No salary is held.\""
@@ -3346,7 +3273,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3357,9 +3284,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 97,250.00\"",
     "\"AED 14,650.00\"",
@@ -3378,7 +3302,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3389,9 +3313,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No IBAN yet\""
    ]
@@ -3441,7 +3362,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3452,9 +3373,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -3471,7 +3389,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3481,11 +3399,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3498,7 +3412,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3508,11 +3422,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3525,7 +3435,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3535,11 +3445,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3582,7 +3488,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3592,11 +3498,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3694,7 +3596,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3704,11 +3606,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3721,7 +3619,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3731,11 +3629,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3748,7 +3642,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3758,11 +3652,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4160,7 +4050,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4170,11 +4060,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4187,7 +4073,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4197,11 +4083,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4214,7 +4096,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4224,11 +4106,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4241,7 +4119,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4251,11 +4129,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4268,7 +4142,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4278,11 +4152,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4439,7 +4309,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4449,11 +4319,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4466,7 +4332,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4476,11 +4342,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4493,7 +4355,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4504,9 +4366,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No evaluation yet\""
    ]
@@ -4523,7 +4382,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4533,11 +4392,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4550,7 +4405,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4560,11 +4415,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4577,7 +4428,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4588,9 +4439,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No cover set\"",
     "\"No cover set\"",
@@ -4609,7 +4457,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4619,11 +4467,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4636,7 +4480,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4647,9 +4491,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"Tess Alvarez\" +7"
    ]
@@ -4666,7 +4507,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4676,11 +4517,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4693,7 +4530,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4703,11 +4540,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4720,7 +4553,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4730,11 +4563,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4747,7 +4576,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4757,11 +4586,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4813,7 +4638,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4824,9 +4649,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"Teller\" +3"
    ]
@@ -4843,7 +4665,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4854,9 +4676,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"Noora Al Shamsi\" +3"
    ]
@@ -4873,7 +4692,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4883,11 +4702,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4900,7 +4715,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4911,9 +4726,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"Previous\" +1"
    ]
@@ -4930,7 +4742,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4940,11 +4752,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4957,7 +4765,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4967,11 +4775,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4984,7 +4788,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4994,11 +4798,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5011,7 +4811,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5021,11 +4821,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5038,7 +4834,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5048,11 +4844,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5065,7 +4857,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5075,11 +4867,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5092,7 +4880,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5102,11 +4890,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5119,7 +4903,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5129,11 +4913,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5146,7 +4926,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5156,11 +4936,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5173,7 +4949,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5183,11 +4959,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5200,7 +4972,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5210,11 +4982,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5281,7 +5049,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5291,11 +5059,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5308,7 +5072,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5318,11 +5082,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5389,7 +5149,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5399,11 +5159,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5416,7 +5172,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5426,11 +5182,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5443,7 +5195,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5453,11 +5205,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5470,7 +5218,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5480,11 +5228,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5497,7 +5241,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5507,11 +5251,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5524,7 +5264,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5534,11 +5274,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5551,7 +5287,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5561,11 +5297,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5578,7 +5310,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5588,11 +5320,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5605,7 +5333,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5615,11 +5343,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5664,7 +5388,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5674,11 +5398,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5691,7 +5411,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5701,11 +5421,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5718,7 +5434,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5728,11 +5444,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5811,7 +5523,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5821,11 +5533,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5838,7 +5546,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5848,11 +5556,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5865,7 +5569,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5875,11 +5579,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5922,7 +5622,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5932,11 +5632,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5949,7 +5645,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5959,11 +5655,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5976,7 +5668,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": false,
    "title": true,
    "rows": true,
@@ -5987,9 +5679,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "primary": [
     "2 primary"
    ]
@@ -6036,7 +5725,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6047,9 +5736,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on button \"Payroll history\""
    ],
@@ -6071,7 +5757,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6081,11 +5767,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6128,7 +5810,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": false,
    "title": true,
    "rows": true,
@@ -6139,9 +5821,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "primary": [
     "2 primary"
    ],
@@ -6161,7 +5840,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": false,
    "title": true,
    "rows": true,
@@ -6172,9 +5851,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "primary": [
     "2 primary"
    ],
@@ -6196,7 +5872,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6207,9 +5883,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 1,342,800.00\"",
     "\"AED 1,119,000.00\"",
@@ -6228,7 +5901,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6238,11 +5911,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6255,7 +5924,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6265,11 +5934,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6282,7 +5947,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6292,11 +5957,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6309,7 +5970,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6320,9 +5981,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 626,290.32\"",
     "\"AED 637,000.00\"",
@@ -6341,7 +5999,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6352,9 +6010,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 97,250.00\"",
     "\"AED 14,650.00\"",
@@ -6373,7 +6028,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6384,9 +6039,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nothing held back\"",
     "\"Nothing held back\"",
@@ -6405,7 +6057,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6416,9 +6068,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on button \"All 1\""
    ]
@@ -6435,7 +6084,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6446,9 +6095,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 951,900.00\"",
     "\"AED 951,900.00\"",
@@ -6467,7 +6113,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6478,9 +6124,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 108,305.14\"",
     "\"AED 63,725.35\"",
@@ -6499,7 +6142,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6509,11 +6152,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6526,7 +6165,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6536,11 +6175,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6619,7 +6254,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": false,
    "title": true,
    "rows": true,
@@ -6630,9 +6265,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "primary": [
     "2 primary"
    ]
@@ -6649,7 +6281,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6660,9 +6292,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 76,000.00\"",
     "\"AED 96,250.00\"",
@@ -6681,7 +6310,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6691,11 +6320,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6708,7 +6333,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6719,9 +6344,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 24,000.00\"",
     "\"AED 6,000.00\"",
@@ -6740,7 +6362,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6750,11 +6372,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6767,7 +6385,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6777,11 +6395,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6794,7 +6408,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6805,9 +6419,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No valid bank account yet\""
    ],
@@ -6829,7 +6440,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6840,9 +6451,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on button \"All months 4\""
    ]
@@ -6859,7 +6467,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6870,9 +6478,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"Rashid Al Falasi, AED 1,180.00\"",
     "\"Aisha Al Marri, AED 425.00\""
@@ -6890,7 +6495,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6900,11 +6505,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -6947,7 +6548,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6958,9 +6559,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"−AED 14,719.06 (−1.5%)\"",
     "\"−AED 707.14 (−0.1%)\"",
@@ -6979,7 +6577,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -6989,11 +6587,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7006,7 +6600,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7017,9 +6611,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 1,342,800.00 (estimate)\"",
     "\"AED 1,771,800.00 (estimate)\"",
@@ -7038,7 +6629,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7049,9 +6640,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "one-word primary \"Resign\""
    ]
@@ -7068,7 +6656,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7078,11 +6666,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7095,7 +6679,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7105,11 +6689,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7122,7 +6702,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7133,9 +6713,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ],
@@ -7156,7 +6733,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7167,9 +6744,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No one both prepares and signs off a pay\"",
     "\"No one sees salaries and signs off the r\"",
@@ -7188,7 +6762,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7199,9 +6773,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -7218,7 +6789,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7228,11 +6799,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7245,7 +6812,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7255,11 +6822,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7304,7 +6867,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7314,11 +6877,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7331,7 +6890,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7341,11 +6900,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7358,7 +6913,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7369,9 +6924,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on li \"James Whitfield, line 5Check: James Whit\"",
     "shadow on li \"Rafiq Hossain, line 6Fix: Employee numbe\"",
@@ -7393,7 +6945,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7403,11 +6955,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7499,7 +7047,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7510,9 +7058,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nothing is connected. No message is sent\"",
     "\"No changes yet.\""
@@ -7533,7 +7078,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7544,9 +7089,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -7563,7 +7105,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7574,9 +7116,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on button \"First export, before clean-up\""
    ],
@@ -7637,7 +7176,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7648,9 +7187,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -7667,7 +7203,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7678,9 +7214,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nothing is connected yet. No message is \"",
     "\"No changes yet.\""
@@ -7698,7 +7231,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7708,11 +7241,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7725,7 +7254,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7735,11 +7264,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7752,7 +7277,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7763,9 +7288,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No leaver record is past its period toda\""
    ]
@@ -7782,7 +7304,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7793,9 +7315,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -7842,7 +7361,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7852,11 +7371,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7947,7 +7462,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7958,9 +7473,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -7977,7 +7489,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7987,11 +7499,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8004,7 +7512,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8014,11 +7522,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8031,7 +7535,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8041,11 +7545,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8058,7 +7558,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8068,11 +7568,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8085,7 +7581,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8095,11 +7591,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8112,7 +7604,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8123,9 +7615,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No more than five hours in a row without\"",
     "\"No one may be asked to work more than tw\"",
@@ -8144,7 +7633,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8155,9 +7644,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No changes yet.\""
    ]
@@ -8174,7 +7660,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8184,11 +7670,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8201,7 +7683,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8211,11 +7693,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8228,7 +7706,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8239,9 +7717,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No end date to track\"",
     "\"No end date to track\"",
@@ -8260,7 +7735,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8271,9 +7746,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No IBAN on file: this salary cannot go i\""
    ]
@@ -8324,7 +7796,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8335,9 +7807,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"Previous\" +1"
    ]
@@ -8354,7 +7823,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8364,11 +7833,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8381,7 +7846,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8391,11 +7856,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8408,7 +7869,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8418,11 +7879,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8435,7 +7892,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8446,9 +7903,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No amount limit\"",
     "\"No amount limit\"",
@@ -8467,7 +7921,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8477,11 +7931,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8531,7 +7981,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8541,11 +7991,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8558,7 +8004,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8568,11 +8014,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8585,7 +8027,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8595,11 +8037,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8642,7 +8080,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8653,9 +8091,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"None to take\"",
     "\"None to take\"",
@@ -8674,7 +8109,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8684,11 +8119,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8701,7 +8132,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8712,9 +8143,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "one-word primary \"Check\""
    ]
@@ -8731,7 +8159,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8741,11 +8169,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8758,7 +8182,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8768,11 +8192,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8785,7 +8205,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8795,11 +8215,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8812,7 +8228,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8822,11 +8238,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8839,7 +8251,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8850,9 +8262,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 2,208.33\"",
     "\"AED 49,687.50\"",
@@ -8871,7 +8280,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8881,11 +8290,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8898,7 +8303,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8908,11 +8313,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8925,7 +8326,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8935,11 +8336,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8952,7 +8349,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8962,11 +8359,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -8979,7 +8372,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8989,11 +8382,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9006,7 +8395,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9016,11 +8405,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9033,7 +8418,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9043,11 +8428,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9223,7 +8604,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9233,11 +8614,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9250,7 +8627,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9261,9 +8638,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on div \"Now28 in, 2 late, 1 absentLate: Omar Far\"",
     "shadow on div \"Out today and tomorrowToday: No one. Tom\"",
@@ -9417,7 +8791,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9427,11 +8801,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9502,7 +8872,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9513,9 +8883,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"Previous\" +1"
    ]
@@ -9532,7 +8899,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9542,11 +8909,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9589,7 +8952,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9599,11 +8962,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9616,7 +8975,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9626,11 +8985,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9643,7 +8998,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9653,11 +9008,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9670,7 +9021,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9680,11 +9031,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9727,7 +9074,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9737,11 +9084,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9754,7 +9097,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9764,11 +9107,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9781,7 +9120,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9791,11 +9130,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -9963,7 +9298,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -9974,9 +9309,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 9,509,429.79\"",
     "\"AED 8,570,748.85\"",
@@ -9995,7 +9327,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -10005,11 +9337,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -10022,7 +9350,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -10033,9 +9361,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No cover set\""
    ]
@@ -10052,7 +9377,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -10063,9 +9388,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No one in your team is on probation.\""
    ]
