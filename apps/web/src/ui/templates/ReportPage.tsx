@@ -220,6 +220,8 @@ export function ReportPage(p: {
         </div>
       )}
       {p.chart}
+      <div className={s.tableScroll} role="region" tabIndex={0}
+        aria-label={p.title}>
       <table className={s.table}>
         <thead>
           <tr>{p.columns.map((c) => (
@@ -267,6 +269,7 @@ export function ReportPage(p: {
           </tfoot>
         )}
       </table>
+      </div>
       {note !== "" && (
         <p className={s.note}>{masked ? maskMoney(note) : note}</p>)}
       <PageFoot extra={p.foot} />

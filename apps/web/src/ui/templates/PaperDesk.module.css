@@ -1,12 +1,16 @@
 /* A sheet on a grey desk, Download PDF beside it. */
 .desk {
+  container-type: inline-size;
+  padding: var(--space-6) var(--space-5);
+  border-radius: var(--radius-panel);
+  background: var(--color-grey-200);
+}
+
+.grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
   gap: var(--space-5);
-  padding: var(--space-6) var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-grey-200);
 }
 
 .sheet {
@@ -54,10 +58,9 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 860px) {
-  .desk {
+@container (max-width: 760px) {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-4) var(--space-3);
   }
 
   .side {

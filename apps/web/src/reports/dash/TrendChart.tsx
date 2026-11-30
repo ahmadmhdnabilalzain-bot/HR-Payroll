@@ -176,7 +176,13 @@ export function TrendChart(p: { bars: TrendBar[]; label: string;
         </span>
       )}
       {projected && (
-        <p className={s.legend}>{t("tpl.unpaid")}: {t("tpl.forecast")}</p>
+        <p className={s.legend}>
+          <svg className={k["dashKey"]} viewBox="0 0 12 12"
+            aria-hidden="true"><rect x="1" y="1" width="10" height="10"
+              rx="2" className={k["dashed"]} style={{ color:
+              "var(--color-text)" }} /></svg>
+          {t("tpl.unpaid")}
+        </p>
       )}
       <CopySlide host={box} title={p.label.split(";")[0] ?? p.label}
         name="chart" />

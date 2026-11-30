@@ -57,6 +57,13 @@
   transform: translateX(-50%);
 }
 
+.dashKey {
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-end: var(--space-2);
+  vertical-align: -1px;
+}
+
 /* A forecast or unpaid month: the outline is dashed, the fill a tint. */
 .dashed {
   fill: color-mix(in srgb, currentColor 10%, transparent);

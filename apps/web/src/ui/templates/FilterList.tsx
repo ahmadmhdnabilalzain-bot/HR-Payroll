@@ -255,8 +255,10 @@ export function FilterList<T>(p: {
               </>
             ) : (
               <>
-                <span className={s.emptyKicker}>{t("tpl.firstUse")}</span>
-                <h2 className={s.emptyTitle}>{t("tpl.emptyTitle")}</h2>
+                <span className={s.emptyKicker}>{p.rows.length === 0
+                  ? t("tpl.firstUse") : t("tpl.noResults")}</span>
+                <h2 className={s.emptyTitle}>{p.rows.length === 0
+                  ? t("tpl.emptyTitle") : t("tpl.nothingHere")}</h2>
                 <p>{p.empty}</p>
                 <span className={s.emptyActs}>
                   {p.emptyAction}

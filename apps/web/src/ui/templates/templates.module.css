@@ -334,6 +334,14 @@
   color: var(--color-text-muted);
 }
 
+/* The data menu sits in the row of quiet links, not a grey block. */
+.actions [data-download] button {
+  background: transparent;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .searchBox input {
   flex: 1;
   align-self: stretch;
@@ -485,7 +493,8 @@ li + li > .row::before {
   }
 
   a.row:hover::before,
-  li:hover > a.row::before {
+  li:hover > a.row::before,
+  li:hover + li > a.row::before {
     inset-inline: 0;
     background: var(--color-border);
   }
@@ -546,7 +555,6 @@ a.row:focus-visible {
   grid-template-columns: minmax(0, 1fr) 216px;
   align-items: center;
 }
-
 
 @media (hover: hover) {
   .actRow:has(> a.row:hover) {
@@ -792,6 +800,9 @@ a.row:focus-visible {
 
 .asideActions > * {
   min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .timeline {
@@ -1352,6 +1363,33 @@ a.row:focus-visible {
 
 .table td:first-child {
   position: relative;
+}
+
+/* On a phone the table scrolls sideways inside its own box and the
+ * first column stays put, so a row never loses its name. */
+.tableScroll {
+  max-inline-size: 100%;
+  border-radius: var(--radius-panel);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 560px) {
+  .table {
+    min-inline-size: 560px;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: var(--color-surface);
+  }
+
+  .table th:first-child {
+    background: var(--color-surface-secondary);
+  }
 }
 
 .totalRow td {
@@ -1962,4 +2000,14 @@ a.row:focus-visible {
   stroke: var(--color-surface);
   stroke-width: 3;
   fill: none;
+}
+
+/* Touch screens zoom on focus under 16 px: inputs are 16 there. */
+@media (hover: none), (max-width: 932px) {
+  .searchBox input,
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
 }

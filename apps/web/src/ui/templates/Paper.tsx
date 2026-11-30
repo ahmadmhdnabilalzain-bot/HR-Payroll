@@ -57,6 +57,7 @@ export function PaperDesk(p: { pdf: PdfDoc | (() => PdfDoc);
   const { t } = useLocale();
   return (
     <section className={d["desk"]} aria-label={t("tpl.paperDesk")}>
+      <div className={d["grid"]}>
       <div className={d["sheet"]}>{p.children}</div>
       <aside className={d["side"]}>
         <DownloadPdf doc={p.pdf} {...(p.filename === undefined ? {}
@@ -64,6 +65,7 @@ export function PaperDesk(p: { pdf: PdfDoc | (() => PdfDoc);
           : { label: p.label })} />
         {p.note !== undefined && <p className={d["note"]}>{p.note}</p>}
       </aside>
+      </div>
     </section>
   );
 }

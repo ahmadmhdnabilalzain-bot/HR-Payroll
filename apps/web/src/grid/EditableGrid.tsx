@@ -423,7 +423,7 @@ export function EditableGrid<R>(p: {
                       setSel(e.shiftKey ? { anchor: sel.anchor,
                         focus: cell } : single(cell));
                     }}
-                    onMouseEnter={() => {
+                    onPointerEnter={() => {
                       if (dragging) setSel({ anchor: sel.anchor,
                         focus: { row: i, col: j } });
                     }}
