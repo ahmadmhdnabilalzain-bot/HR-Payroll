@@ -5927,3 +5927,18 @@ days, with several accounts).
   shader-skills, 3dviz-pro-max, open-3d-skills (plugins); marketplace
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
+
+### 24dh2. Built: the PRO transaction from A to Z (branch claude/build-pro-transaction, 30 Nov 2026)
+Built as 24df specifies. Case reference is the existing PRO-2026-0001
+form. Quotation carries the PRO's promised days (1 to 365, from Finance's
+acceptance; drives the reminders). HR signs off, then a different person
+accepts for Finance. "Send to supplier payables" makes the firm a supplier
+and the quotation a bill on the reference (payables flow unchanged: second
+person signs the account and the bill, batch, paid). Finance records bank
+transfer (matched on Statement check by batch reference) or cheque (number
+and copy; matched by number). Second link `#/pro/<token>-inv` takes the
+invoice after both acceptances and "Documents returned"; different total
+or duplicate is flagged. Closing needs the money side done and writes the
+paper's new end date back (expiry feed overlay). Dated history, bell lines
+for HR and Finance, audit line per action. See
+docs/verification/pro-transaction-2026-11-30.md.

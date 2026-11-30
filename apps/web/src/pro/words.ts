@@ -169,6 +169,10 @@ export const EN = {
   "p.inv.err": "Add at least one fee and say what the invoice covers.",
   "p.inv.total": "Total",
   "p.signed": "Signed off by HR",
+  // The case page, once HR has signed off.
+  "ready.head": "Ready to pay.",
+  "ready.note": "The quotation is signed off. Finance accepts it next; " +
+    "nothing is paid from this page.",
 } as const;
 
 export type WordKey = keyof typeof EN;
@@ -318,6 +322,9 @@ export const AR: Record<WordKey, string> = {
   "p.inv.err": "أضف رسمًا واحدًا على الأقل واذكر ما تشمله الفاتورة.",
   "p.inv.total": "الإجمالي",
   "p.signed": "وقّعت الموارد البشرية",
+  "ready.head": "جاهز للدفع.",
+  "ready.note": "تم التوقيع على عرض السعر. تقبله المالية بعد ذلك؛ " +
+    "لا يُدفع شيء من هذه الصفحة.",
 };
 
 function fill(text: string, v: Vars): string {

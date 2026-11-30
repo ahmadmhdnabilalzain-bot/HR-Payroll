@@ -5,6 +5,8 @@ import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Pay } from "./usePay";
+import { proRefOfBatch } from "../pro/money";
+import { sayIn as sayPro } from "../pro/words";
 import { tryAmt } from "./util";
 import { batchOf, batchTotal } from "./world";
 import s from "./payables.module.css";
@@ -14,6 +16,12 @@ export function BankCheck(p: { pay: Pay }) {
   const { pay } = p;
   const { say, w, rec } = pay;
   const toast = useToast();
+  const proSay = sayPro(pay.lang);
+  const proTag = (batchId: string) => {
+    const ref = proRefOfBatch(pay.state, batchId);
+    return ref === null ? null : <span className={s.muted}>
+      {proSay("stm.pro", { ref })}</span>;
+  };
   const [date, setDate] = useState(pay.today);
   const [text, setText] = useState("");
   const [amt, setAmt] = useState("");
@@ -69,6 +77,7 @@ export function BankCheck(p: { pay: Pay }) {
                   <strong>{bt.ref}</strong></a>
                 <span className={s.muted}>{say("stm.paidOn", {
                   day: pay.day(bt.paidOn) })}</span>
+                {proTag(bt.id)}
               </div>
               <div className={s.rowSide}><Status state="waiting"
                 word={say("stm.notYet")} /><Amt n={batchTotal(w, bt)} />

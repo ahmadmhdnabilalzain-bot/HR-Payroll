@@ -247,7 +247,7 @@ describe("it adds nothing to the decisions and the headline", () => {
 
 describe("what the system does for HR", () => {
   const q = (total: bigint, caseId: string, id = "pq-9") => ({ id, caseId,
-    kind: "quotation" as const, fees: { government: fils(total),
+    kind: "quotation" as const, days: 5, fees: { government: fils(total),
       service: fils(0n), typing: fils(0n) }, total: fils(total),
     description: "Same", validUntil: asOf, fileName: "a.pdf",
     fileSize: "1 kB", who: "PRO", on: asOf });

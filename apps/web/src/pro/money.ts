@@ -102,6 +102,17 @@ export function chequeRefs(s: DemoState): Record<string, string> {
   return out;
 }
 
+/** The reference of the PRO case whose bill is in this batch, if any. */
+export function proRefOfBatch(s: DemoState, batchId: string)
+  : string | null {
+  const batch = world(s.payables).batches.find((b) => b.id === batchId);
+  if (batch === undefined) return null;
+  const hit = Object.values(s.proHandoffs).find((h) =>
+    batch.billIds.includes(h.billId));
+  return hit === undefined ? null
+    : s.proCases.find((c) => c.id === hit.caseId)?.ref ?? null;
+}
+
 /** The firm as a supplier already in payables, matched by name. */
 export const supplierFor = (s: DemoState, firm: string): string | null =>
   world(s.payables).suppliers.find((x) =>

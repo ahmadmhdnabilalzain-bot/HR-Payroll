@@ -147,8 +147,8 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides", "proFinance", "proHandoffs",
-    "proPayments", "proRenewed"],
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "proFinance", "proHandoffs", "proPayments", "proRenewed"],
   slices: 16,
 };
 

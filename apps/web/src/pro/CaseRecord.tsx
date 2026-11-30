@@ -3,6 +3,8 @@ import { DropBar } from "../docread/DropDocument";
 import { isHr } from "../people/expiry/model";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import { mayView, seatOfState } from "../payables/access";
 import { personFor } from "../demo/time-off";
 import { dayText } from "../people/words";
 import { NotFound } from "../people/papers/Outside";
@@ -12,6 +14,9 @@ import { useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { RecordTabs, type StatusTone } from "../ui/templates";
 import { useToast } from "../ui/Toast";
+import { CloseCase } from "./CloseCase";
+import { FinancePanel, InvoicePanel, MoneyTrack, PayablePanel }
+  from "./MoneyPanel";
 import { DocList, Facts, Reminders, Steps, Thread } from "./Bits";
 import { caseDoc } from "./casePdf";
 import {
@@ -26,16 +31,29 @@ import {
   type RequestView,
 } from "./model";
 import s from "./pro.module.css";
+import { sayIn, type Say } from "./words";
 
 /** What happens next, in one sentence. */
-function nextOf(c: CaseView, hr: boolean): string {
-  if (!hr) return "HR is handling this case.";
+function nextOf(c: CaseView, hr: boolean, fin: boolean, say: Say)
+  : string {
+  const st = c.money.stage;
+  const byStage: Partial<Record<typeof st, Parameters<Say>[0]>> = {
+    finance: "next.finance", handoff: "next.handoff",
+    payable: "next.payable", record: "next.record", work: "next.work",
+    invoice: "next.invoice", "check-invoice": "next.checkInvoice",
+    close: "next.close" };
+  const word = byStage[st];
+  if (!hr) {
+    return fin && word !== undefined && st !== "work" && st !== "invoice"
+      ? say(word) : "HR is handling this case.";
+  }
   if (c.quotes.some((q) => q.decision === null)) {
     return "Review the quotation and sign it off or decline it.";
   }
   if (c.requests.some((r) => r.answer === null)) {
     return "The PRO has asked for something. Answer the request.";
   }
+  if (word !== undefined) return say(word);
   switch (c.status) {
     case "shared": return "Waiting for the PRO to open the link.";
     case "seen": return "Waiting for the PRO's quotation.";
@@ -107,6 +125,7 @@ function RequestRow(p: { c: CaseView; r: RequestView; hr: boolean }) {
 /** One quotation: its figures, what looks wrong, sign off or decline. */
 function QuoteRow(p: { q: QuoteView; hr: boolean }) {
   const { data, state, dispatch } = useDemo();
+  const say = sayIn(useLocale().lang);
   const toast = useToast();
   const mask = useMaskText();
   const [reason, setReason] = useState("");
@@ -115,7 +134,9 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
     dispatch({ type: "pro-decide", decision: { quoteId: q.id, outcome,
       by: personFor(data, state.role), role: state.role,
       on: data.expiry.asOf, reason: reason.trim() } });
-    toast.show(outcome === "signed-off" ? "Quotation signed off."
+    const inv = q.kind === "invoice";
+    toast.show(outcome === "signed-off"
+      ? (inv ? say("inv.toast") : "Quotation signed off.")
       : "Quotation declined.", () => dispatch({ type: "pro-undecide",
       quoteId: q.id }));
   };
@@ -140,8 +161,9 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
             </div>
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => decide("signed-off")}>Sign off quotation
-              </button>
+                onClick={() => decide("signed-off")}>
+                {q.kind === "invoice" ? say("inv.signOff")
+                  : "Sign off quotation"}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => decide("declined")}>Decline</button>
             </span>
@@ -163,8 +185,11 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
 export function CaseRecord(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
-  const c = caseById(data, state, p.id);
+  const { lang } = useLocale();
+  const say = sayIn(lang);
+  const c = caseById(data, state, p.id, lang);
   const hr = isHr(seatOf(state));
+  const fin = mayView(seatOfState(state));
   if (c === undefined || c.row === undefined) {
     return <NotFound what="case" back="PRO cases" href={caseHref()} />;
   }
@@ -175,13 +200,6 @@ export function CaseRecord(p: { id: string }) {
     c.case.token)}`, { name: data.employee(c.case.sharedBy).name.en,
     role: "HR" }, data.companyName.en);
   const sentFiles = c.requests.flatMap((r) => r.answer?.fileName ?? []);
-  const close = (): void => {
-    dispatch({ type: "pro-move", move: { caseId: c.case.id, step: "closed",
-      by: "hr", who: data.employee(personFor(data, state.role)).name.en,
-      on: data.expiry.asOf } });
-    toast.show("Case closed.", () => dispatch({ type: "pro-unmove",
-      id: `pv-${state.nextPro}` }));
-  };
   const waiting = c.quotes.filter((q) => q.decision === null).length +
     c.requests.filter((r) => r.answer === null).length;
   return (
@@ -196,25 +214,22 @@ export function CaseRecord(p: { id: string }) {
     stats={[{ label: "PRO", value: c.case.pro.name },
       { label: "Needed by", value: dayText(c.case.deadline, "en") },
       { label: "The paper", value: pkg.paper.when }]}
-    next={nextOf(c, hr)}
+    next={nextOf(c, hr, fin, say)}
     actions={<>
       {hr && <a className={`${b.btn} ${b.secondary}`}
         href={portalHash(c.case.token)}>Open as the PRO (demo)</a>}
-      {hr && c.status === "returned" && (
-        <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={close}>Close case</button>
-      )}
     </>}
     history={c.history}
     tabs={[
       { id: "case", label: "Case", render: () => (
         <div className={s.stack}>
           <Steps c={c} />
-          {c.readyToPay !== null && (
-            <p className={s.line}><strong>Ready to pay.</strong> The
-              quotation is signed off. Finance books the payment; nothing
-              is paid from this page.</p>
+          {c.readyToPay !== null && c.money.handoff === null && (
+            <p className={s.line}><strong>{say("ready.head")}</strong>{" "}
+              {say("ready.note")}</p>
           )}
+          <MoneyTrack c={c} />
+          <CloseCase c={c} hr={hr} />
           <Facts items={[["Request", pkg.requestType],
             ["Paper", `${pkg.paper.kind}, ${pkg.paper.number}`],
             ["Ends", dayText(pkg.paper.expiresOn, "en")],
@@ -246,8 +261,18 @@ export function CaseRecord(p: { id: string }) {
       { id: "quote", label: `Quotation ${c.quotes.length}`,
         render: () => c.quotes.length === 0
           ? <p className={s.meta}>No quotation or invoice yet.</p>
-          : <ul className={s.list}>{c.quotes.map((q) =>
+          : <ul className={s.list}>{c.quotes.filter((q) =>
+            q.kind === "quotation").map((q) =>
             <QuoteRow key={q.id} q={q} hr={hr} />)}</ul> },
+      { id: "finance", label: say("fin.title"), render: () => (
+        <div className={s.stack}>
+          <FinancePanel c={c} />
+          <PayablePanel c={c} />
+          <InvoicePanel c={c} hr={hr} />
+          <ul className={s.list}>{c.quotes.filter((q) =>
+            q.kind === "invoice").map((q) =>
+            <QuoteRow key={q.id} q={q} hr={hr} />)}</ul>
+        </div>) },
       { id: "email", label: "Email sent", render: () => (
         <section className={s.email} aria-label="Email as sent">
           <span className={s.meta}>To: {email.to}</span>
