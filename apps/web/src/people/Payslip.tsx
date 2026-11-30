@@ -130,6 +130,13 @@ function pensionPdf(row: ReturnType<typeof usePensionRow>,
     kvs.push([say("slip.dews"), { fils: d.result.amount }],
       [say("slip.due", { date: dayText(d.result.dueBy, lang) }), ""]);
   }
+  const g = row.gcc;
+  if (g.status === "computed") {
+    kvs.push([say("slip.gccEmployee"), { fils: g.result.employee }],
+      [say("slip.gccEmployer"), { fils: g.result.employer }]);
+  } else if (g.status === "not-computed") {
+    kvs.push([say("slip.gccEmployee"), g.reason[lang]]);
+  }
   return kvs.length === 0 ? undefined
     : { heading: say("slip.title"), kvs };
 }
