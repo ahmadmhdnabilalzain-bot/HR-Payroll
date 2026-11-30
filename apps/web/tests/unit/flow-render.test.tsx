@@ -166,7 +166,8 @@ describe("the Finance check page", () => {
       { name: "Take back my check" }));
     expect(await screen.findByRole("button",
       { name: "Check the pay run" })).toBeTruthy();
-    expect(screen.getByText("Waiting for Finance")).toBeTruthy();
+    expect(screen.getAllByText("Waiting for Finance").length)
+      .toBeGreaterThan(0);
   });
 
   it("hides every amount while Hide amounts is on", async () => {

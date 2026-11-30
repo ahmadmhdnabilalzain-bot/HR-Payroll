@@ -62,7 +62,7 @@ export function skeletonFindings() {
         const text = readFileSync(f, "utf8");
         const re = /<Suspense fallback=\{\s*([^\s}][^]{0,60})/g;
         for (let m = re.exec(text); m !== null; m = re.exec(text)) {
-          if (/^(<Loading|<Skeleton|<SkeletonGroup)/.test(m[1])) continue;
+          if (/^(<Loading|<SetupLoading|<Skeleton)/.test(m[1])) continue;
           const line = text.slice(0, m.index).split("\n").length;
           out.push(`${rel}:${line}`);
         }

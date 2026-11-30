@@ -46,7 +46,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -57,9 +57,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nobody is unexplained today. The check r\"",
     "\"No proof is awaited.\"",
@@ -78,7 +75,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -89,9 +86,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No company values yet: the law's apply.\""
    ]
@@ -108,7 +102,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -118,11 +112,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -324,12 +314,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No driver on record for the car that day\""
+   ]
+  },
   "threw": null
  },
  {
@@ -664,7 +658,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -674,11 +668,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -691,7 +681,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -702,9 +692,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No hiring request waits for a check.\""
    ]
@@ -1013,7 +1000,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1024,9 +1011,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "one-word primary \"All\""
    ]
@@ -1043,7 +1027,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1053,11 +1037,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1093,7 +1073,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1104,9 +1084,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No signals found.\""
    ]
@@ -1169,7 +1146,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1179,11 +1156,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1196,7 +1169,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1207,9 +1180,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No group under 5 people is shown: both s\""
    ]
@@ -1327,7 +1297,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1337,11 +1307,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1423,7 +1389,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1434,9 +1400,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No drafts yet.\""
    ]
@@ -1503,7 +1466,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -1513,11 +1476,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -1946,11 +1905,11 @@
   "module": "leaveadv",
   "area": "Time and attendance",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": false,
@@ -1959,21 +1918,6 @@
    "sidetab": true
   },
   "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
    "empty": [
     "\"No leave salary advance has been asked f\""
    ]
@@ -2174,7 +2118,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2184,11 +2128,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2201,7 +2141,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2211,11 +2151,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2251,7 +2187,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2262,9 +2198,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on ul \"Mon 2 NovemberDay08:00 to 17:00Tue 3 Nov\"",
     "shadow on li \"Mon 2 NovemberDay08:00 to 17:00\"",
@@ -2363,7 +2296,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2373,11 +2306,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2390,7 +2319,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2400,11 +2329,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2417,7 +2342,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2427,11 +2352,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2444,7 +2365,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2454,11 +2375,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2471,7 +2388,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2481,11 +2398,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2498,7 +2411,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2509,9 +2422,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 215,000,000\"",
     "\"AED 250,000,000\"",
@@ -2530,7 +2440,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2540,11 +2450,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2557,7 +2463,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2567,11 +2473,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2634,7 +2536,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2645,9 +2547,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No bonus run yet. Prepare the Q3 perform\""
    ]
@@ -2940,7 +2839,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -2951,9 +2850,6 @@
    "sidetab": false
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "numerals": [
     "\"AED 8,000.00\""
    ],
@@ -3065,7 +2961,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3076,9 +2972,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"None saved yet. Try a change, then choos\""
    ]
@@ -3268,7 +3161,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3279,9 +3172,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No such settlement\""
    ]
@@ -3390,7 +3280,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -3401,9 +3291,6 @@
    "sidetab": false
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No version saved yet. The defaults apply\""
    ],
@@ -4501,7 +4388,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4511,11 +4398,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4528,7 +4411,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4538,11 +4421,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4601,7 +4480,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4611,11 +4490,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4628,7 +4503,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4638,11 +4513,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -4862,7 +4733,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4873,9 +4744,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on label \"Find a person\"",
     "shadow on th \"Khalid Al NuaimiGeneral manager\"",
@@ -4963,7 +4831,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -4974,9 +4842,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on p \"Your grade8ASenior manager\"",
     "shadow on li \"G8Grade 8, Senior managerHeads a departm\""
@@ -4997,7 +4862,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5008,9 +4873,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
     "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
@@ -5098,7 +4960,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5109,9 +4971,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "one-word primary \"Check\""
    ]
@@ -5201,7 +5060,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5212,9 +5071,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"variance for september\" +3"
    ]
@@ -5286,7 +5142,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5297,9 +5153,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"variance for september\" +3"
    ]
@@ -5964,7 +5817,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -5975,9 +5828,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No saved views yet. Pick a template and \""
    ]
@@ -7077,7 +6927,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7088,9 +6938,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on p \"Your grade8ASenior manager\"",
     "shadow on li \"G8Grade 8, Senior managerHeads a departm\""
@@ -7255,7 +7102,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7266,9 +7113,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on ul \"Noora Al Shamsi Grade 3C, OfficerReports\""
    ],
@@ -7360,7 +7204,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7371,9 +7215,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No clock events yet today.\""
    ]
@@ -7741,7 +7582,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7752,9 +7593,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on span \"H\"",
     "shadow on span \"B\"",
@@ -7796,7 +7634,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7807,9 +7645,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on a \"Roster\"",
     "shadow on a \"Head office\"",
@@ -7831,7 +7666,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7842,9 +7677,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on a \"Branch pay\"",
     "shadow on div \"Planned pay dates and each branch's sign\"",
@@ -7866,7 +7698,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7877,9 +7709,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on a \"Reports\"",
     "shadow on div \"Labour cost against budget, scrolls side\"",
@@ -7944,7 +7773,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7955,9 +7784,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nobody is unexplained today. The check r\"",
     "\"No attendance logged and no leave booked\""
@@ -7975,7 +7801,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -7986,9 +7812,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No case yet.\""
    ]
@@ -8118,7 +7941,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8129,9 +7952,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "buttons": [
     "raw button \"1 October: Present\" +30"
    ]
@@ -8194,7 +8014,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8205,9 +8025,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"You have not logged attendance today.\""
    ]
@@ -8316,7 +8133,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8327,9 +8144,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"No requests yet. Leave you ask for shows\""
    ]
@@ -8415,7 +8229,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8426,9 +8240,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "flat": [
     "shadow on li \"Annual leave22 Sep – 26 Sep · 5 working \""
    ]
@@ -8468,7 +8279,7 @@
   "checks": {
    "head": true,
    "crumbs": false,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8481,9 +8292,6 @@
   "detail": {
    "crumbs": [
     "no breadcrumb links"
-   ],
-   "state": [
-    "no state word"
    ],
    "flat": [
     "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
@@ -8503,7 +8311,7 @@
   "checks": {
    "head": true,
    "crumbs": false,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8516,9 +8324,6 @@
   "detail": {
    "crumbs": [
     "no breadcrumb links"
-   ],
-   "state": [
-    "no state word"
    ]
   },
   "threw": null
@@ -8533,7 +8338,7 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
@@ -8544,9 +8349,6 @@
    "sidetab": true
   },
   "detail": {
-   "state": [
-    "no state word"
-   ],
    "empty": [
     "\"Nothing has been shared with you.\""
    ]
