@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode,
+  type RefObject } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
 import { FaceWithGrade } from "../GradeChip";
@@ -55,6 +56,33 @@ function useBarHeight(): void {
     watch.observe(bar);
     return () => watch.disconnect();
   }, []);
+}
+
+/** J and K move focus down and up the rows (not while typing). */
+function useRowKeys(host: RefObject<HTMLElement | null>): void {
+  useEffect(() => {
+    const el = host.current;
+    if (el === null) return undefined;
+    const on = (e: KeyboardEvent): void => {
+      const k = e.key.toLowerCase();
+      if ((k !== "j" && k !== "k") || e.metaKey || e.ctrlKey ||
+        e.altKey) return;
+      const a = document.activeElement;
+      if (a instanceof HTMLElement && (a.isContentEditable ||
+        /^(input|textarea|select)$/i.test(a.tagName))) return;
+      const rows = [...el.querySelectorAll<HTMLElement>("a[data-row]")];
+      if (rows.length === 0) return;
+      const at = a === null ? -1 : rows.findIndex((r) => r === a ||
+        r.contains(a));
+      const next = k === "j" ? Math.min(rows.length - 1, at + 1)
+        : Math.max(0, at < 0 ? 0 : at - 1);
+      rows[next]?.focus();
+      rows[next]?.scrollIntoView({ block: "nearest" });
+      e.preventDefault();
+    };
+    document.addEventListener("keydown", on);
+    return () => document.removeEventListener("keydown", on);
+  }, [host]);
 }
 
 /** At this many rows or fewer, a summary band sits above the table. */
@@ -157,6 +185,7 @@ export function FilterList<T>(p: {
   const host = useRef<HTMLDivElement>(null);
   useEntrance(host, ":scope > ul > li[data-key]", { scope: "rows" });
   useListFlip(host, shown.map(p.rowKey));
+  useRowKeys(host);
   return (
     <div className={s.page}>
       <PageHead title={p.title} lede={p.lede} actions={p.pdf === undefined
