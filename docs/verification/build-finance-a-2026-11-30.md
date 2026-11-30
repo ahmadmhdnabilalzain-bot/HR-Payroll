@@ -57,3 +57,15 @@ ledger chunk inside act, a seed cheque reference that read as a figure
 - Arabic wording is machine-authored, not native reviewed (marked).
 - No e-invoicing claim (out of scope by the brief).
 - Golden text unchanged; not regenerated.
+
+## Registrations to remove (outside the four module folders)
+- apps/web/src/ledger/books.ts: the asset, sales and stock postings
+  imports (the only link from the ledger; budgets post nothing).
+- apps/web/src/shell/records.ts: the salesRecords import (palette rows).
+- apps/web/src/nav/seats.ts: the stock, assets, budgets and sales area
+  ids in the finance seat grants.
+- apps/web/src/ledger/accounts.ts and packages/api accounts.json: the
+  chart accounts 1230, 1235, 1310, 1320, 4010, 5510, 5520.
+- Tests: kernel-registry and module-state lists, drift test, and the
+  e2e shard entry (payables shard), leak-routes.d/*.json.
+No other file outside the four folders imports them (checked by grep).
