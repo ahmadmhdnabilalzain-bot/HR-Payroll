@@ -89,10 +89,12 @@ const ADDED = {
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
     // Pay benchmarks: the client's own survey bands.
-    "benchmarks.bands"],
+    "benchmarks.bands",
+    // Job postings and the pool match (postings module).
+    "people.rec-postings", "people.rec-pool-match"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "benchmarks"],
+    "warnings", "exitdoc", "benchmarks", "careers"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -139,7 +141,9 @@ const ADDED = {
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // Pay benchmarks: import (replace or append) and clear.
-    "bm-import", "bm-clear"],
+    "bm-import", "bm-clear",
+    // Job postings, the career page and the pool match.
+    "postings"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -151,7 +155,8 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "benchmarks"],
+    "benchmarks",
+    "postLog", "nextPost"],
   slices: 17,
 };
 
