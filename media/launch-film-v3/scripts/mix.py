@@ -7,7 +7,8 @@ cuts.json: {"total": s, "cuts": [s, ...], "hits": [s, ...], "ticks": [s, ...]}  
 import sys, json, os, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import resample_poly, butter, sosfilt
 name, vo_path, out_path, cuts_path = sys.argv[1:5]; moff = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
-SR = 48000; C = json.load(open(cuts_path)); N = int(C["total"] * SR); rng = np.random.default_rng(11)
+LEAD = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0     # seconds of designed entrance before the picture's first frame of action; voice and events move later by this
+SR = 48000; C = json.load(open(cuts_path)); C["total"] += LEAD; C["cuts"] = [x + LEAD for x in C.get("cuts", [])]; C["hits"] = [x + LEAD for x in C.get("hits", [])]; N = int(C["total"] * SR); rng = np.random.default_rng(11)
 meter = pyln.Meter(SR)
 def st_max(x):                      # maximum short-term loudness (3 s windows, 1 s hop)
     w = 3 * SR; v = [meter.integrated_loudness(x[i:i + w]) for i in range(0, max(1, len(x) - w), SR) if np.abs(x[i:i + w]).max() > 1e-4]
@@ -22,17 +23,27 @@ def st(x): return x if x.ndim == 2 else np.stack([x, x], 1)
 def fit(x): x = x[:N]; return np.pad(x, ((0, N - len(x)), (0, 0)))
 gain = lambda db: 10 ** (db / 20)
 # voice
-v, sr = sf.read(vo_path); v = st(resample_poly(v, SR, sr) if sr != SR else v); v = fit(v)
+v, sr = sf.read(vo_path); v = st(resample_poly(v, SR, sr) if sr != SR else v); v = fit(np.concatenate([np.zeros((int(LEAD * SR), 2)), v]))
 hi = sosfilt(butter(2, 4500, btype='high', fs=SR, output='sos'), v, axis=0)                                      # de-esser: the band above 4.5 kHz
 w_ = int(0.004 * SR); env = np.sqrt(np.convolve(hi[:, 0] ** 2, np.ones(w_) / w_, "same")); thr_ = np.percentile(env[env > 1e-5], 70) if (env > 1e-5).any() else 1
 gr = np.minimum(1.0, (thr_ / np.maximum(env, 1e-9)) ** 0.75); gr = np.maximum(gr, gain(-12)); k_ = np.hanning(int(0.012 * SR)); gr = np.convolve(gr, k_ / k_.sum(), "same")
 v = v - hi * (1 - gr)[:, None] - 0.2 * hi * gr[:, None]                                                          # hard consonants are held back, the rest loses about 2 dB of top
+rn = int(0.28 * SR); ir = rng.standard_normal(rn) * np.exp(-np.arange(rn) / (0.07 * SR)); ir[: int(0.012 * SR)] = 0; ir = sosfilt(butter(2, [300, 5000], btype="band", fs=SR, output="sos"), ir); ir /= np.sqrt((ir ** 2).sum())
+from scipy.signal import fftconvolve
+wet = fftconvolve(v[:, 0], ir)[:N]; v = v + gain(-13) * np.stack([wet, np.roll(wet, 97)], 1)                    # a short, quiet room: pauses do not fall to digital silence
+tv = np.arange(N) / SR; v *= (gain(-1.8) + (1 - gain(-1.8)) * np.clip((tv - 3.0) / 1.5, 0, 1))[:, None]                       # the voice enters 1.8 dB under its level and reaches it by 4.5 s
 sf.write(os.path.splitext(out_path)[0] + "_voice.wav", v, SR, subtype="PCM_24")
 v *= gain(-18.0 - st_max(v))
 vo_gate = np.convolve((np.abs(v[:, 0]) > 0.01).astype(float), np.ones(int(0.03 * SR)), "same") > 0          # where a word is sounding
 # music
 m, sr = sf.read("/tmp/claude-0/media/main210/audio/music.wav"); m = st(m)[int(moff * SR):]; m = fit(m)
 m *= gain((meter.integrated_loudness(v) - 9.0) - meter.integrated_loudness(m))
+fi_ = int(1.6 * SR); m[:fi_] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fi_) / fi_))[:, None]
+bn = int(5.0 * SR); tb = np.arange(bn) / SR; benv = np.where(tb < 0.7, 10 ** (-26 * (1 - tb / 0.7) / 20), 1.0) * np.minimum(1, tb / 0.03) * (0.5 + 0.5 * np.cos(np.pi * np.clip((tb - 3.2) / 1.8, 0, 1)))   # rises evenly in decibels, holds through the first lines, then leaves
+air = sosfilt(butter(2, [250, 2200], btype='band', fs=SR, output='sos'), rng.standard_normal(bn)); tone = sum(np.sin(2 * np.pi * f_ * tb) * a_ for f_, a_ in [(73.4, 1.0), (110.0, 0.6), (146.8, 0.35)])
+bed = (0.3 * air / np.abs(air).max() + 0.7 * tone / np.abs(tone).max()) * benv; bed = np.stack([bed, np.roll(bed, 211)], 1)
+vlev = 20 * np.log10(np.sqrt((v[np.abs(v[:, 0]) > 0.01] ** 2).mean()) + 1e-9); bed *= gain(vlev - 2.3) / (np.sqrt((bed[int(0.8 * SR): int(1.6 * SR)] ** 2).mean()) + 1e-9)
+m[:bn] += bed[: min(bn, N)]                                         # the entrance belongs to the music stem
 # effects: whoosh on cuts, low hit on hits, tick on ticks; moved off words by up to 0.2 s
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], btype="band", fs=SR, output="sos"), x)
 def whoosh():
@@ -65,7 +76,7 @@ for kind, t0, ok in events:
 m *= duck[:, None]
 mix = v + m + fx
 g1 = gain(-14.0 - meter.integrated_loudness(mix)); v *= g1; m *= g1; fx *= g1; mix = v + m + fx     # one gain for all stems, so the report shows them as delivered
-def limit(x, ceil_db=-1.2, look=0.004, rel=0.08):               # look-ahead peak limiter on the 4x oversampled envelope
+def limit(x, ceil_db=-2.0, look=0.004, rel=0.08):               # look-ahead peak limiter on the 4x oversampled envelope
     up = np.abs(resample_poly(x, 4, 1, axis=0)).max(1); env = up[: len(x) * 4].reshape(-1, 4).max(1); c = gain(ceil_db)
     g = np.minimum(1.0, c / np.maximum(env, 1e-9)); L = int(look * SR)
     g = np.array([g[max(0, i - L): i + L + 1].min() for i in range(len(g))]) if (g < 1).any() else g           # hold the reduction around each peak
