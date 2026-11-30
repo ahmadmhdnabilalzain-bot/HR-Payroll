@@ -1,3 +1,4 @@
+import { SendNotice } from "./notice/SendNotice";
 import { personOf } from "../demo/derive";
 import { useGoesIntoText } from "../hrflags/GoesInto";
 import { hrefOf } from "../demo/route";
@@ -115,19 +116,25 @@ function FinePage(p: { f: FineView }) {
       lede={t(d?.choice === "recover" ? "swPay.finLedeGoes"
         : "swPay.finLedeOne", { offence: f.offence, date: f.date, goes })}
       back={{ label: t("swPay.finTitle"), href: LIST }}
-      actions={d === undefined ? (
+      actions={(
         <>
-          <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => decide("recover")}>
-            {t(CHOICE.recover)}</button>
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("bank")}>
-            {t(CHOICE.bank)}</button>
+          <SendNotice kind="fine" subject={`${f.name}: ${f.offence}`}
+            href={hrefOf("pay-run", "fines", f.id)} />
+          {d === undefined ? (
+            <>
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => decide("recover")}>
+                {t(CHOICE.recover)}</button>
+              <button type="button" className={`${b.btn} ${b.primary}`}
+                onClick={() => decide("bank")}>
+                {t(CHOICE.bank)}</button>
+            </>
+          ) : (
+            <button type="button" className={`${b.btn} ${b.quiet}`}
+              onClick={() => dispatch({ type: "fine-undo", id: f.id })}>
+              {t("swPay.partsTakeBackDecision")}</button>
+          )}
         </>
-      ) : (
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => dispatch({ type: "fine-undo", id: f.id })}>
-          {t("swPay.partsTakeBackDecision")}</button>
       )}
       stats={[
         { label: t("swPay.shAmount"),

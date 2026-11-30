@@ -31,7 +31,7 @@ import { appendFileSync, createWriteStream, existsSync, mkdirSync,
   from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GROUPS, SHARDS } from "./e2e-shards.mjs";
+import { checkShards, GROUPS, SHARDS } from "./e2e-shards.mjs";
 
 const WEB = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(WEB, "e2e-progress");
@@ -346,6 +346,12 @@ function listed(args, env = {}) {
 
 /** Every test in the suite is in a shard; says which are in several. */
 function verify() {
+  const problems = checkShards();
+  for (const p of problems) console.log(`SHARD LISTS: ${p}`);
+  if (problems.length > 0) {
+    process.exitCode = 1;
+    return;
+  }
   const whole = listed([]);
   const seen = new Map();
   for (const [name, s] of Object.entries(SHARDS)) {

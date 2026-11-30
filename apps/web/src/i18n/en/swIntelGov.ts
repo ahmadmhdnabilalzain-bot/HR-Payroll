@@ -557,3 +557,7 @@ export const swIntelGov = {
   wiColStatus: "Rule status",
   wiChecklist: "Rules checklist",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swIntelGov: typeof swIntelGov }
+}

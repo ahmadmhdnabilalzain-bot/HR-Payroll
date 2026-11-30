@@ -473,3 +473,7 @@ export const swFleetIt = {
   isReceive: "Receive 5",
   isEmpty: "No stock items.",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swFleetIt: typeof swFleetIt }
+}

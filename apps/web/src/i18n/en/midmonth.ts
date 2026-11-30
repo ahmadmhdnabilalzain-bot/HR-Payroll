@@ -53,3 +53,7 @@ export const midmonth = {
   readOnly: "The General manager signs off; HR enters changes and sets " +
     "the policy.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { midmonth: typeof midmonth }
+}

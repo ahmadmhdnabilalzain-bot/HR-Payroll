@@ -103,3 +103,7 @@ export const mailmerge = {
   catOnboarding: "Onboarding",
   catGeneral: "General",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { mailmerge: typeof mailmerge }
+}

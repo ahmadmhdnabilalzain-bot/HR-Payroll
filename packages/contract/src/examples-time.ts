@@ -68,6 +68,12 @@ const wfhDay = { date: "2026-03-01", attendanceIds: [id(13)], totals,
   hours: [{ hour: "13", activeMinutes: 10, categories: { documents: 10 } }],
   locations: [point] };
 
+const staffingFlag = { code: "BELOW_MINIMUM", date: "2026-03-02",
+  departmentId: id(14), scope: "department", minimum: 2, available: 1,
+  shortBy: 1, headcount: 3,
+  onLeave: [{ id: TIME_IDS.employee, name: "Sample Employee" }],
+  rostered: [] };
+
 const ROSTER_EXAMPLES = {
   CalendarDayList: { items: [{ date: "2026-03-20",
     holiday: { name: "Company Day A", nameAr: null }, specialPeriod: null,
@@ -83,6 +89,8 @@ const ROSTER_EXAMPLES = {
     explanation: "Arrival logged after the shift start plus grace.",
     inputs: { lateMinutes: "6", graceMinutes: "5" }, basis: "record",
     rule: null, consequence: "none" }] },
+  StaffingFlagView: staffingFlag,
+  StaffingFlagList: { items: [staffingFlag] },
   WfhActivityResult: { accepted: 10, duplicates: 0 },
   WfhLocationPoint: point,
   WfhLocationList: { items: [point] },

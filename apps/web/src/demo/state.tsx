@@ -1,3 +1,4 @@
+import { mirrorTalent } from "../talentx/switch/mirror";
 import {
   createContext,
   useContext,
@@ -214,6 +215,7 @@ export function DemoProvider(p: { source: DemoSource;
     (s0) => signedInAtLoad(loadStory(seedHistory({ ...s0 },
       p.source.at({}), reduce)), p.source));
   usePersistStory(state);
+  mirrorTalent(state.talentOn);
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(

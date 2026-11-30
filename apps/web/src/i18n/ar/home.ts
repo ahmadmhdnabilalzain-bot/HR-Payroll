@@ -320,3 +320,7 @@ export const home: ArOf<typeof en> = {
   one: "صافي الراتب لا يشمل المعاش التقاعدي لمواطن إماراتي واحد؛ يُضبط " +
     "بعد تأكيد الصندوق" },
 };
+
+declare module "../types" {
+  interface ArCatalogParts { home: typeof home }
+}

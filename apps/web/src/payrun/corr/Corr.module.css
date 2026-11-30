@@ -1,0 +1,63 @@
+/* The corrections' own few rules; the rest is PayRun.module.css. */
+.choices {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-sm);
+}
+.choices legend {
+  padding: 0;
+  margin-block-end: var(--space-1);
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  font-size: var(--text-md);
+}
+.choice input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  flex: none;
+}
+.lines {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.effect {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-divider);
+}
+.effectHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.effectText {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.codeRow {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: 280px;
+}

@@ -165,3 +165,7 @@ export const billing = {
   exResultDraft: "Total",
   exMinutesText: "{h} h",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { billing: typeof billing }
+}

@@ -287,3 +287,7 @@ export const labourrules = {
   whyGccGratuityAmount: "no formula: the date a person entered the " +
     "extension system and the earlier-service rules are not given",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { labourrules: typeof labourrules }
+}

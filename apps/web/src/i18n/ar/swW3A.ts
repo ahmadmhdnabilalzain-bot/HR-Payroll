@@ -10,3 +10,7 @@ export const swW3A: ArOf<typeof en> = {
   msgScopeOther: "الكيانات الأخرى",
   msgShowOnly: "عرض فقط",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW3A: typeof swW3A }
+}

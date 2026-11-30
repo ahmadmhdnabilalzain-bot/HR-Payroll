@@ -17,3 +17,7 @@ export const swW2G: ArOf<typeof en> = {
   rsFirstAtt: "أول حضور بعدها",
   rsWeekend: "تُتخطى أيام العطلة الأسبوعية",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swW2G: typeof swW2G }
+}

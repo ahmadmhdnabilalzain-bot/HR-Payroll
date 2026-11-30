@@ -108,3 +108,7 @@ export const timeoff = {
   acceptedRequest: "Request accepted.",
   declinedRequest: "Request declined.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { timeoff: typeof timeoff }
+}

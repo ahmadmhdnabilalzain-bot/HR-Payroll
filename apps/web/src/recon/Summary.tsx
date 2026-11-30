@@ -4,7 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Money } from "../ui/Money";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Status } from "../pay/parts";
+import { Status } from "../ui/Status";
 import {
   mayPrepare,
   maySign,

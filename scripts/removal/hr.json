@@ -1,0 +1,6580 @@
+{
+ "group": "hr",
+ "needs": [],
+ "delete": [
+  "apps/web/e2e/appraisals.spec.ts",
+  "apps/web/e2e/clock.spec.ts",
+  "apps/web/e2e/emirati.spec.ts",
+  "apps/web/e2e/esign-d5.spec.ts",
+  "apps/web/e2e/exit-files.spec.ts",
+  "apps/web/e2e/expiry-papers.spec.ts",
+  "apps/web/e2e/fleet.spec.ts",
+  "apps/web/e2e/hiring-req.spec.ts",
+  "apps/web/e2e/hiring.spec.ts",
+  "apps/web/e2e/it-requests.spec.ts",
+  "apps/web/e2e/leak-routes.d/absence.json",
+  "apps/web/e2e/leak-routes.d/clock.json",
+  "apps/web/e2e/leak-routes.d/desk-access.json",
+  "apps/web/e2e/leak-routes.d/desk-agency.json",
+  "apps/web/e2e/leak-routes.d/desk-cover.json",
+  "apps/web/e2e/leak-routes.d/desk-dates.json",
+  "apps/web/e2e/leak-routes.d/desk-fuel.json",
+  "apps/web/e2e/leak-routes.d/desk-paste.json",
+  "apps/web/e2e/leak-routes.d/exitdocs.json",
+  "apps/web/e2e/leak-routes.d/fleet.json",
+  "apps/web/e2e/leak-routes.d/hirepol.json",
+  "apps/web/e2e/leak-routes.d/hrflags.json",
+  "apps/web/e2e/leak-routes.d/intel-pay.json",
+  "apps/web/e2e/leak-routes.d/it.json",
+  "apps/web/e2e/leak-routes.d/leaveadv.json",
+  "apps/web/e2e/leak-routes.d/okr.json",
+  "apps/web/e2e/leak-routes.d/otherpay.json",
+  "apps/web/e2e/leak-routes.d/pay-sandbox.json",
+  "apps/web/e2e/leak-routes.d/pay-variable.json",
+  "apps/web/e2e/leak-routes.d/pay.json",
+  "apps/web/e2e/leak-routes.d/payrun.json",
+  "apps/web/e2e/leak-routes.d/people-appraisal.json",
+  "apps/web/e2e/leak-routes.d/people-esign.json",
+  "apps/web/e2e/leak-routes.d/people-exit.json",
+  "apps/web/e2e/leak-routes.d/people-expiry.json",
+  "apps/web/e2e/leak-routes.d/people-hiring.json",
+  "apps/web/e2e/leak-routes.d/people-moves.json",
+  "apps/web/e2e/leak-routes.d/people-papers.json",
+  "apps/web/e2e/leak-routes.d/people-requests.json",
+  "apps/web/e2e/leak-routes.d/people-safety.json",
+  "apps/web/e2e/leak-routes.d/people-talent.json",
+  "apps/web/e2e/leak-routes.d/people-verify.json",
+  "apps/web/e2e/leak-routes.d/pro.json",
+  "apps/web/e2e/leak-routes.d/recon.json",
+  "apps/web/e2e/leak-routes.d/recruiting.json",
+  "apps/web/e2e/leak-routes.d/resign.json",
+  "apps/web/e2e/leak-routes.d/sales-commission.json",
+  "apps/web/e2e/leak-routes.d/setup-rule-change.json",
+  "apps/web/e2e/leak-routes.d/shifts.json",
+  "apps/web/e2e/leak-routes.d/time-finish.json",
+  "apps/web/e2e/leak-routes.d/time.json",
+  "apps/web/e2e/leak-routes.d/warnings.json",
+  "apps/web/e2e/okr.spec.ts",
+  "apps/web/e2e/papers.spec.ts",
+  "apps/web/e2e/people-moves.spec.ts",
+  "apps/web/e2e/pro-share.spec.ts",
+  "apps/web/e2e/recruiting.spec.ts",
+  "apps/web/e2e/red-flags.spec.ts",
+  "apps/web/e2e/requests-wp14.spec.ts",
+  "apps/web/e2e/resign.spec.ts",
+  "apps/web/e2e/safety.spec.ts",
+  "apps/web/e2e/shifts.spec.ts",
+  "apps/web/e2e/talent.spec.ts",
+  "apps/web/e2e/time-finish.spec.ts",
+  "apps/web/e2e/time.spec.ts",
+  "apps/web/e2e/verify-wp27.spec.ts",
+  "apps/web/e2e/warnings.spec.ts",
+  "apps/web/src/absence",
+  "apps/web/src/clock",
+  "apps/web/src/demo/access-chain.ts",
+  "apps/web/src/demo/appraisal-audit.ts",
+  "apps/web/src/demo/appraisal-state.ts",
+  "apps/web/src/demo/clock-audit.ts",
+  "apps/web/src/demo/clock-state.ts",
+  "apps/web/src/demo/eid-state.ts",
+  "apps/web/src/demo/esign-state.ts",
+  "apps/web/src/demo/expiry-audit.ts",
+  "apps/web/src/demo/expiry-state.ts",
+  "apps/web/src/demo/finish-state.ts",
+  "apps/web/src/demo/fleet-state.ts",
+  "apps/web/src/demo/hiring-state.ts",
+  "apps/web/src/demo/it-state.ts",
+  "apps/web/src/demo/leave-state.ts",
+  "apps/web/src/demo/more-state.ts",
+  "apps/web/src/demo/moves-state.ts",
+  "apps/web/src/demo/okr-state.ts",
+  "apps/web/src/demo/papers-state.ts",
+  "apps/web/src/demo/people-overlay.ts",
+  "apps/web/src/demo/pro-audit.ts",
+  "apps/web/src/demo/pro-state.ts",
+  "apps/web/src/demo/recruiting-state.ts",
+  "apps/web/src/demo/referral-state.ts",
+  "apps/web/src/demo/requests-state.ts",
+  "apps/web/src/demo/safety-state.ts",
+  "apps/web/src/demo/shifts-state.ts",
+  "apps/web/src/demo/time-state.ts",
+  "apps/web/src/demo/verify-state.ts",
+  "apps/web/src/desk/access",
+  "apps/web/src/desk/agency",
+  "apps/web/src/desk/cover",
+  "apps/web/src/desk/dates",
+  "apps/web/src/desk/fuel",
+  "apps/web/src/desk/paste",
+  "apps/web/src/emirati",
+  "apps/web/src/fleet",
+  "apps/web/src/hirepol",
+  "apps/web/src/home/LeaveForm.tsx",
+  "apps/web/src/home/OtherRequests.tsx",
+  "apps/web/src/home/RequestList.tsx",
+  "apps/web/src/home/extra/Cover.tsx",
+  "apps/web/src/home/extra/MyKpis.tsx",
+  "apps/web/src/home/extra/TeamReviews.tsx",
+  "apps/web/src/home/inbox/TeamToday.tsx",
+  "apps/web/src/home/inbox/team-today.ts",
+  "apps/web/src/hrflags",
+  "apps/web/src/intel/workforce/Emiratisation.tsx",
+  "apps/web/src/it",
+  "apps/web/src/item/resolve-recruiting.ts",
+  "apps/web/src/labour",
+  "apps/web/src/me/MyAccess.tsx",
+  "apps/web/src/me/MyAsks.tsx",
+  "apps/web/src/me/MyCalendar.tsx",
+  "apps/web/src/me/MyChange.tsx",
+  "apps/web/src/me/MyLeave.tsx",
+  "apps/web/src/me/ask/AskLine.tsx",
+  "apps/web/src/me/policies/ask.ts",
+  "apps/web/src/me/requests-model.ts",
+  "apps/web/src/nav/areas/appraisals.ts",
+  "apps/web/src/nav/areas/clock.ts",
+  "apps/web/src/nav/areas/esign.ts",
+  "apps/web/src/nav/areas/exit-files.ts",
+  "apps/web/src/nav/areas/expiry.ts",
+  "apps/web/src/nav/areas/fleet.ts",
+  "apps/web/src/nav/areas/hiring.ts",
+  "apps/web/src/nav/areas/it.ts",
+  "apps/web/src/nav/areas/okr.ts",
+  "apps/web/src/nav/areas/people-moves.ts",
+  "apps/web/src/nav/areas/people-papers.ts",
+  "apps/web/src/nav/areas/people-safety.ts",
+  "apps/web/src/nav/areas/people-talent.ts",
+  "apps/web/src/nav/areas/pro.ts",
+  "apps/web/src/nav/areas/recruiting.ts",
+  "apps/web/src/nav/areas/requests.ts",
+  "apps/web/src/nav/areas/shifts.ts",
+  "apps/web/src/nav/areas/time-finish.ts",
+  "apps/web/src/nav/areas/time.ts",
+  "apps/web/src/nav/areas/verify.ts",
+  "apps/web/src/okr",
+  "apps/web/src/ops/AttendanceToday.tsx",
+  "apps/web/src/ops/Schedules.tsx",
+  "apps/web/src/people/appraisal",
+  "apps/web/src/people/esign",
+  "apps/web/src/people/exit",
+  "apps/web/src/people/expiry",
+  "apps/web/src/people/files/Signatures.tsx",
+  "apps/web/src/people/files/signing.ts",
+  "apps/web/src/people/growth",
+  "apps/web/src/people/hiring",
+  "apps/web/src/people/more",
+  "apps/web/src/people/moves",
+  "apps/web/src/people/papers",
+  "apps/web/src/people/referrals",
+  "apps/web/src/people/requests/Access.tsx",
+  "apps/web/src/people/requests/Changes.tsx",
+  "apps/web/src/people/requests/HelpDesk.tsx",
+  "apps/web/src/people/requests/Requests.tsx",
+  "apps/web/src/people/requests/Splits.tsx",
+  "apps/web/src/people/requests/Thread.tsx",
+  "apps/web/src/people/requests/ToSign.tsx",
+  "apps/web/src/people/requests/Travel.tsx",
+  "apps/web/src/people/requests/chain.tsx",
+  "apps/web/src/people/requests/model.ts",
+  "apps/web/src/people/requests/module.ts",
+  "apps/web/src/people/requests/session.ts",
+  "apps/web/src/people/requests/useRequests.ts",
+  "apps/web/src/people/requests/words.ts",
+  "apps/web/src/people/safety",
+  "apps/web/src/people/talent",
+  "apps/web/src/people/verify",
+  "apps/web/src/pro",
+  "apps/web/src/recruiting",
+  "apps/web/src/resign",
+  "apps/web/src/shifts",
+  "apps/web/src/time/Against.tsx",
+  "apps/web/src/time/Balances.tsx",
+  "apps/web/src/time/Overtime.tsx",
+  "apps/web/src/time/Punches.tsx",
+  "apps/web/src/time/Register.tsx",
+  "apps/web/src/time/Roster.tsx",
+  "apps/web/src/time/Today.tsx",
+  "apps/web/src/time/counts.ts",
+  "apps/web/src/time/decisions.ts",
+  "apps/web/src/time/extra",
+  "apps/web/src/time/finish",
+  "apps/web/src/time/more",
+  "apps/web/src/time/time.module.css",
+  "apps/web/src/timeoff",
+  "apps/web/src/warnings",
+  "apps/web/tests/unit/appraisal-outputs.test.ts",
+  "apps/web/tests/unit/appraisal.test.ts",
+  "apps/web/tests/unit/ask-line.test.ts",
+  "apps/web/tests/unit/asks.test.ts",
+  "apps/web/tests/unit/clock.test.ts",
+  "apps/web/tests/unit/desk-access.test.ts",
+  "apps/web/tests/unit/desk-agency.test.ts",
+  "apps/web/tests/unit/desk-cover.test.ts",
+  "apps/web/tests/unit/desk-dates.test.ts",
+  "apps/web/tests/unit/desk-fuel.test.ts",
+  "apps/web/tests/unit/desk-paste.test.ts",
+  "apps/web/tests/unit/desk-render-access.test.tsx",
+  "apps/web/tests/unit/desk-render-fuel.test.tsx",
+  "apps/web/tests/unit/desk-render-more.test.tsx",
+  "apps/web/tests/unit/emirati-render.test.tsx",
+  "apps/web/tests/unit/emirati-state.test.ts",
+  "apps/web/tests/unit/emirati-words.test.ts",
+  "apps/web/tests/unit/esign-d5.test.ts",
+  "apps/web/tests/unit/expense-chain.test.ts",
+  "apps/web/tests/unit/expiry-feed.test.ts",
+  "apps/web/tests/unit/fix4.test.ts",
+  "apps/web/tests/unit/fleet.test.ts",
+  "apps/web/tests/unit/hiring.test.ts",
+  "apps/web/tests/unit/history-seed.test.ts",
+  "apps/web/tests/unit/home-board.test.ts",
+  "apps/web/tests/unit/it-requests.test.ts",
+  "apps/web/tests/unit/item-page.test.ts",
+  "apps/web/tests/unit/labour-render.test.tsx",
+  "apps/web/tests/unit/labour.test.ts",
+  "apps/web/tests/unit/leave-eligibility.test.ts",
+  "apps/web/tests/unit/okr-access.test.ts",
+  "apps/web/tests/unit/okr-math.test.ts",
+  "apps/web/tests/unit/okr-model.test.ts",
+  "apps/web/tests/unit/overlap.test.ts",
+  "apps/web/tests/unit/palette-actions.test.ts",
+  "apps/web/tests/unit/papers.test.ts",
+  "apps/web/tests/unit/people-timeoff.test.ts",
+  "apps/web/tests/unit/phone-round.test.ts",
+  "apps/web/tests/unit/policies-h15.test.ts",
+  "apps/web/tests/unit/pro-desk.test.ts",
+  "apps/web/tests/unit/recruiting.test.ts",
+  "apps/web/tests/unit/reflect-where.test.ts",
+  "apps/web/tests/unit/requests-wp14.test.ts",
+  "apps/web/tests/unit/resign-render.test.tsx",
+  "apps/web/tests/unit/shifts.test.ts",
+  "apps/web/tests/unit/sign-in-access.test.ts",
+  "apps/web/tests/unit/talent.test.ts",
+  "apps/web/tests/unit/team.test.ts",
+  "apps/web/tests/unit/time-data.test.ts",
+  "apps/web/tests/unit/time-finish.test.ts",
+  "apps/web/tests/unit/verify-wp27.test.ts",
+  "apps/web/tests/unit/warnings-render.test.tsx",
+  "apps/web/tests/unit/warnings.test.ts",
+  "apps/web/e2e/shards.d/hr.json"
+ ],
+ "edits": [
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "regex": true,
+   "find": "const NO_[^]*?r\"\\];\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "regex": true,
+   "find": "  \\{ ke[^]*?ive\\.\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "regex": true,
+   "find": " {6}[^]*?uiter\"\\],\n",
+   "replace": "      \"employee\", \"finance_officer\", \"recruiter\"],\n"
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "regex": true,
+   "find": "  \\{ .{16}/mor[^]*?ared \" \\+\n {6}\".{16}t\\.\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "regex": true,
+   "find": "  \\{ key: \"#/people/es[^]*?\\.\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "regex": true,
+   "find": "  \\{ key: \"#/people/emp-014/equ[^]*?adds none\\.\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/asks.json",
+   "regex": true,
+   "find": " \"pro_[^]*?in\": \\[\n  \"#/me/ask\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/asks.json",
+   "find": "  \"#/me/ask\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-concierge.json",
+   "regex": true,
+   "find": " \"pro_coordinator\": \\[\n  [^]*? \"#/desk/concierge\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-concierge.json",
+   "find": "  \"#/desk/concierge\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-landing.json",
+   "regex": true,
+   "find": " \"pro_[^]*?in\": \\[\n  \"#/desk/landing\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-landing.json",
+   "find": "  \"#/desk/landing\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-safety.json",
+   "regex": true,
+   "find": " \"pro_[^]*?min\": \\[\n  \"#/desk/safety\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-safety.json",
+   "find": "  \"#/desk/safety\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-trees.json",
+   "regex": true,
+   "find": " \"pro_[^]*?n\": \\[\n  \"#/desk/trees\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-trees.json",
+   "find": "  \"#/desk/trees\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-week.json",
+   "regex": true,
+   "find": " \"pro_[^]*?in\": \\[\n  \"#/desk/week\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/desk-week.json",
+   "find": "  \"#/desk/week\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/docread.json",
+   "regex": true,
+   "find": " \"pro_[^]*?n\": \\[\n  \"#/docread\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/docread.json",
+   "find": "  \"#/docread\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/docs.json",
+   "regex": true,
+   "find": " \"pro_[^]*?in\": \\[\n  \"#/doc\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/docs.json",
+   "find": "  \"#/doc\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/intel-ops.json",
+   "regex": true,
+   "find": " \"pro_[^]*?\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/intel-ops.json",
+   "regex": true,
+   "find": " \"offi[^]*?\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/intel-ops.json",
+   "regex": true,
+   "find": "iance_[^]*?ager\": \\[\n",
+   "replace": "iance_officer\": [\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/intel-people.json",
+   "regex": true,
+   "find": " \"pro_[^]*?\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/intel-people.json",
+   "regex": true,
+   "find": " \"offi[^]*?\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/intel-people.json",
+   "regex": true,
+   "find": "s\",\n.{16}\",\n  \"#/intel/kn[^]*?r\": \\[\n",
+   "replace": "s\",\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/l[^]*?,\n \"em",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n \"em"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],\n \"e",
+   "replace": "\n  \"#/me/requests\"\n ],\n \"e"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/requests\"\n ],\n \"em",
+   "replace": " ],\n \"em"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/l[^]*?,\n \"fi",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n \"fi"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],\n \"fin",
+   "replace": "\n  \"#/me/requests\"\n ],\n \"fin"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/requests\"\n ],\n \"fi",
+   "replace": " ],\n \"fi"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/l[^]*?,\n \"ac",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n \"ac"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],\n \"acc",
+   "replace": "\n  \"#/me/requests\"\n ],\n \"acc"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/requests\"\n ],\n \"ac",
+   "replace": " ],\n \"ac"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/l[^]*?,\n \"pr",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n \"pr"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],\n \"p",
+   "replace": "\n  \"#/me/requests\"\n ],\n \"p"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/requests\"\n \\],\n \"pro[^]*?ests\"\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": " \\],\n \"off[^]*?ests\"\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/l[^]*?,\n \"fl",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n \"fl"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],\n \"f",
+   "replace": "\n  \"#/me/requests\"\n ],\n \"f"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/requests\"\n \\],\n \"fle[^]*?ests\"\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "regex": true,
+   "find": "  \"#/me/l[^]*?,\n \"br",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n \"br"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],\n \"b",
+   "replace": "\n  \"#/me/requests\"\n ],\n \"b"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/requests\"\n ],\n \"br",
+   "replace": " ],\n \"br"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/leave\",\n  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n",
+   "replace": "  \"#/me/profile\",\n  \"#/me/requests\"\n ],\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": ",\n  \"#/me/requests\"\n ],",
+   "replace": "\n  \"#/me/requests\"\n ],"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/requests\"\n ],\n",
+   "replace": " ],\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/me.json",
+   "find": "  \"#/me/leave\",\n  \"#/me/profile\",\n  \"#/me/requests\"\n",
+   "replace": "  \"#/me/profile\"\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/messages.json",
+   "regex": true,
+   "find": " \"pro_[^]*?min\": \\[\n  \"#/messages\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/messages.json",
+   "find": "  \"#/messages\"\n ],\n \"fleet_manager\": [\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "\"hr\": [\n  \"#/time-off/today\",\n",
+   "replace": "\"hr\": [\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"g",
+   "replace": "\n  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"g"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"gm",
+   "replace": " ],\n \"gm"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "m\": [\n  \"#/time-off/today\",\n",
+   "replace": "m\": [\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"m",
+   "replace": "\n  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"m"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"ma",
+   "replace": " ],\n \"ma"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": " \"manager\": [\n  \"#/time-off/today\",\n",
+   "replace": " \"manager\": [\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"e",
+   "replace": "\n  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"e"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/time-off/schedules\",\n  \"#/me/schedule\"\n ],\n \"em",
+   "replace": " ],\n \"em"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/me/schedule\"\n ],\n \"i",
+   "replace": "\n  \"#/me/schedule\"\n ],\n \"i"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/me/schedule\"\n ],\n \"it",
+   "replace": " ],\n \"it"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/time-off/today\",\n  \"#/m",
+   "replace": "  \"#/m"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/me/schedule\"\n ],\n \"fin",
+   "replace": "\n  \"#/me/schedule\"\n ],\n \"fin"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/me/schedule\"\n ],\n \"fi",
+   "replace": " ],\n \"fi"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/me/schedule\"\n ],\n \"acc",
+   "replace": "\n  \"#/me/schedule\"\n ],\n \"acc"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/me/schedule\"\n ],\n \"ac",
+   "replace": " ],\n \"ac"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/me/schedule\"\n ],\n \"p",
+   "replace": "\n  \"#/me/schedule\"\n ],\n \"p"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "regex": true,
+   "find": "  \"#/me/schedule\"\n \\],\n \"pro[^]*?dule\"\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "regex": true,
+   "find": " \\],\n \"off[^]*?dule\"\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/me/schedule\"\n ],\n \"f",
+   "replace": "\n  \"#/me/schedule\"\n ],\n \"f"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "regex": true,
+   "find": "  \"#/me/schedule\"\n \\],\n \"fle[^]*?dule\"\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": ",\n  \"#/me/schedule\"\n ],\n \"b",
+   "replace": "\n  \"#/me/schedule\"\n ],\n \"b"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/me/schedule\"\n ],\n \"br",
+   "replace": " ],\n \"br"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/time-off/today\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "regex": true,
+   "find": "  \"#/home/notices\",\n  \"#/ti[^]*?dule\"\n",
+   "replace": "  \"#/home/notices\"\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/ops.json",
+   "find": "  \"#/home/notices\",\n  \"#/me/schedule\"\n",
+   "replace": "  \"#/home/notices\"\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/people-team.json",
+   "regex": true,
+   "find": " \"pro_[^]*?\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/people-team.json",
+   "regex": true,
+   "find": " \"offi[^]*?\"\n \\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/people-team.json",
+   "regex": true,
+   "find": "cer\": \\[\n  \"#/people/team/or[^]*?r\": \\[\n",
+   "replace": "cer\": [\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/reports.json",
+   "regex": true,
+   "find": "hr\": \\[[^]*?ime\",\n",
+   "replace": "hr\": [\n  \"#/reports\",\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/reports.json",
+   "find": "  \"#/reports/dashboard-hr\",\n  \"#/reports/a",
+   "replace": "  \"#/reports/a"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/reports.json",
+   "regex": true,
+   "find": "  \"#/reports/tr[^]*?ime\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.d/reports.json",
+   "find": "  \"#/reports/dashboard-hr\",\n  \"#/reports/dashboard-exec\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "import { IndicatorBar, PhoneClock } from \"./clock/Bars\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "import clockCss from \"./clock/clock.module.css\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "regex": true,
+   "find": "  /\\* The one-ta[^]*?ee\"\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "regex": true,
+   "find": "  if \\(route\\.section === \"pr[^]*?;\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "        <IndicatorBar />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "regex": true,
+   "find": " {12}<ma[^]*?\\{-1\\}>\n",
+   "replace": "@@H16@@"
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "@@H16@@",
+   "replace": "            <main className={s.main} ref={main} tabIn@@Z1@@"
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "@@Z1@@",
+   "replace": "dex={-1}>@@H17@@"
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "@@H17@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "        {phoneClock && <PhoneClock />}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/AskForm.tsx",
+   "find": "import { NotFound } from \"../people/papers/Outside\";\n",
+   "replace": "import { NotFound } from \"../shell/Outside\";\n"
+  },
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "find": "import { useGoesIntoText } from \"../hrflags/GoesInto\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "find": "import { NotFound } from \"../people/papers/Outside\";\n",
+   "replace": "import { NotFound } from \"../shell/Outside\";\n"
+  },
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "find": "import { codeRows } from \"../people/verify/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "find": "  const goes = useGoesIntoText();\n",
+   "replace": "  const goes = \"\";\n"
+  },
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "regex": true,
+   "find": "  const code[^]*?null;\n",
+   "replace": "  const code: string | null = null;\n"
+  },
+  {
+   "file": "apps/web/src/asks/Asks.tsx",
+   "regex": true,
+   "find": "import[^]*?/it/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Asks.tsx",
+   "find": "import { askById, templateById } from \"./model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Asks.tsx",
+   "regex": true,
+   "find": " \\* `#/[^]*?e\\. \\*/\n",
+   "replace": " * `#/me/ask/<request>`. */\n"
+  },
+  {
+   "file": "apps/web/src/asks/Asks.tsx",
+   "regex": true,
+   "find": "  cons[^]*?rest;\n",
+   "replace": "  const [head, id] = p.rest;\n"
+  },
+  {
+   "file": "apps/web/src/asks/Asks.tsx",
+   "regex": true,
+   "find": " {4}co[^]*? {4}\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Asks.tsx",
+   "regex": true,
+   "find": "  const a[^]*?\\} />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "import { ResignCard } from \"../resign/Status\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "import { itRows, TONE } from \"../it/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "  const it = new Map(itRows(data, state).map((r) => [r.id, r]));\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "regex": true,
+   "find": " {6}\\{\\(w[^]*?d />\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "regex": true,
+   "find": " {18}<St[^]*?Pill>\n",
+   "replace": "@@H18@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@H18@@",
+   "replace": "                  <StatusPill tone={STATE_TONE[a.prog@@Z2@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@Z2@@",
+   "replace": "ress.stat@@H19@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@H19@@",
+   "replace": "e]}>\n                    {a.stepText === \"\" ? a.st@@Z3@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@Z3@@",
+   "replace": "atusText@@H20@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@H20@@",
+   "replace": "\n                      : `${a.stepText}: ${a.statusT@@Z4@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@Z4@@",
+   "replace": "ext}`}</S@@H21@@"
+  },
+  {
+   "file": "apps/web/src/asks/Catalogue.tsx",
+   "find": "@@H21@@",
+   "replace": "tatusPill>\n"
+  },
+  {
+   "file": "apps/web/src/asks/model.ts",
+   "regex": true,
+   "find": "  // IT r[^]*?sk\", a\\.id\\);\n",
+   "replace": "@@H22@@"
+  },
+  {
+   "file": "apps/web/src/asks/model.ts",
+   "find": "@@H22@@",
+   "replace": "  void d;\n  void s;\n  return hrefOf(\"me\", \"ask\"@@Z5@@"
+  },
+  {
+   "file": "apps/web/src/asks/model.ts",
+   "find": "@@Z5@@",
+   "replace": ", a.id);@@H23@@"
+  },
+  {
+   "file": "apps/web/src/asks/model.ts",
+   "find": "@@H23@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/demo/audit-gaps.ts",
+   "regex": true,
+   "find": "const MOV[^]*?\" \\};\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-gaps.ts",
+   "regex": true,
+   "find": "  \"mor[^]*?m\\.`\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-gaps.ts",
+   "regex": true,
+   "find": "  \"ver[^]*?d the check code of a letter\\.`\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-gaps.ts",
+   "regex": true,
+   "find": "  \"pun[^]*?dent\\(a\\.id, \"restored\", c\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-gaps.ts",
+   "regex": true,
+   "find": "function hir[^]*?rId\\)\\}`\\}\\.`\\);\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-gaps.ts",
+   "regex": true,
+   "find": "function gra[^]*?t\\.`\\);\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/history-seed.ts",
+   "find": "import { nextDevice } from \"../it/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/history-seed.ts",
+   "regex": true,
+   "find": " {4}if \\(![^]*?inue;\n",
+   "replace": "    if (!enabled(\"asks\")) continue;\n"
+  },
+  {
+   "file": "apps/web/src/demo/history-seed.ts",
+   "regex": true,
+   "find": " {4}if \\(x\\.atIt !== undefined\\) [^]*?se \\} \\}\\);\n {4}\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/live-explain.ts",
+   "find": "import type { RequestRow } from \"./time-off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/live-explain.ts",
+   "regex": true,
+   "find": "/\\*\\* Who i[^]*?\\);\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "regex": true,
+   "find": "import[^]*?-types\";\n",
+   "replace": "import type { Approval, DemoData } from \"./data/types\";\n"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "regex": true,
+   "find": "/\\*\\* A [^]*?n: string \\| null;\n",
+   "replace": "@@H24@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@H24@@",
+   "replace": "/** The package's inbox (no session leave: Time off i@@Z6@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@Z6@@",
+   "replace": "s not in @@H25@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@H25@@",
+   "replace": "this\n * copy). */\nexport function allApprovals(d: D@@Z7@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@Z7@@",
+   "replace": "emoData, @@H26@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@H26@@",
+   "replace": "_s: DemoState): Approval[] {\n  return [...d.approval@@Z8@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@Z8@@",
+   "replace": "sInbox()]@@H27@@"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "find": "@@H27@@",
+   "replace": ";\n"
+  },
+  {
+   "file": "apps/web/src/demo/time-off.ts",
+   "regex": true,
+   "find": "\nfunct[^]*?e\\);\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/desk/ctx.ts",
+   "find": "import { personFor, requestRows } from \"../demo/time-off\";\n",
+   "replace": "import { personFor } from \"../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/desk/ctx.ts",
+   "find": "function leaveOf(d: DemoData, s: DemoState)\n",
+   "replace": "function leaveOf(_d: DemoData, _s: DemoState)\n"
+  },
+  {
+   "file": "apps/web/src/desk/ctx.ts",
+   "regex": true,
+   "find": "  const r[^]*?\"\\) \\};\n",
+   "replace": "@@H28@@"
+  },
+  {
+   "file": "apps/web/src/desk/ctx.ts",
+   "find": "@@H28@@",
+   "replace": "  // Leave is not in this copy.\n  return { leave: []@@Z9@@"
+  },
+  {
+   "file": "apps/web/src/desk/ctx.ts",
+   "find": "@@Z9@@",
+   "replace": ", waiting@@H29@@"
+  },
+  {
+   "file": "apps/web/src/desk/ctx.ts",
+   "find": "@@H29@@",
+   "replace": ": [] };\n"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "regex": true,
+   "find": " {4}if \\(v[^]*?\\);\n {4}\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "regex": true,
+   "find": " {6}\\(\\) [^]*?  \\}\\);\n",
+   "replace": "@@H30@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@H30@@",
+   "replace": "      () => dispatch({ type: \"docread-undecide\", dr@@Z10@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@Z10@@",
+   "replace": "aftId: d.@@H31@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@H31@@",
+   "replace": "id }));\n"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "regex": true,
+   "find": " {20}onClick=\\{\\(\\) => \\{[^]*?on>\\)\\}\n",
+   "replace": "@@H32@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@H32@@",
+   "replace": "                    onClick={() => dispatch({ type: @@Z11@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@Z11@@",
+   "replace": "\"docread-@@H33@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@H33@@",
+   "replace": "undecide\",\n                      draftId: d.id })}>@@Z12@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@Z12@@",
+   "replace": "Take back@@H34@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@H34@@",
+   "replace": " decision</button>)}\n"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "find": "import { addDays, fils } from \"@payroll/engine\";\n",
+   "replace": "import { fils } from \"@payroll/engine\";\n"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "regex": true,
+   "find": "import \\{ Not[^]*?del\";\n",
+   "replace": "import { NotFound } from \"../shell/Outside\";\n"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "regex": true,
+   "find": "  const c[^]*? \\}\\)\\);\n",
+   "replace": "  const cases: { id: string; label: string }[] = [];\n"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "regex": true,
+   "find": " {4}\\}\n {4}if \\(r\\.target === \"pr[^]*?turn;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/docread/access.ts",
+   "regex": true,
+   "find": "  \\(\\[\"e[^]*? t\\)\\);\n",
+   "replace": "@@H35@@"
+  },
+  {
+   "file": "apps/web/src/docread/access.ts",
+   "find": "@@H35@@",
+   "replace": "  ([\"expense\", \"payable\"] as Target[]).filter((t)@@Z13@@"
+  },
+  {
+   "file": "apps/web/src/docread/access.ts",
+   "find": "@@Z13@@",
+   "replace": " => canAt@@H36@@"
+  },
+  {
+   "file": "apps/web/src/docread/access.ts",
+   "find": "@@H36@@",
+   "replace": "tach(s, t));\n"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": "import \\{ sug[^]*?ame\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "const DEPT_KEY = \"dept\";\nconst ON_KEY = \"on\";\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": " \\* and[^]*?only\\.\n",
+   "replace": "@@H37@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H37@@",
+   "replace": " * and the same audit line as the Home form). Everyth@@Z14@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@Z14@@",
+   "replace": "ing else @@H38@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H38@@",
+   "replace": "is read\n * only.\n"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": "  const d[^]*?asOf;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": " {4}\\{ key: D[^]*?ll \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": "  const chec[^]*?  \\};\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": " {4}const gm[^]*? \\} \\};\n",
+   "replace": "@@H39@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H39@@",
+   "replace": "    const n = ibans.length;\n    return { ok: true, m@@Z15@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@Z15@@",
+   "replace": "essage: `@@H40@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H40@@",
+   "replace": "${n} bank ` +\n      `${n === 1 ? \"account\" : \"acc@@Z16@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@Z16@@",
+   "replace": "ounts\"} @@H41@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H41@@",
+   "replace": "saved.`,\n      undo: () => undoIbans(dispatch, ibans) };\n"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": " {6}led[^]*?nly\\.\"\n",
+   "replace": "@@H42@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H42@@",
+   "replace": "      lede=\"Edit in place, then save once. Bank acco@@Z17@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@Z17@@",
+   "replace": "unts are @@H43@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H43@@",
+   "replace": "the field\n        an action can change today; every @@Z18@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@Z18@@",
+   "replace": "other cel@@H44@@"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "find": "@@H44@@",
+   "replace": "l is read only.\"\n"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": " {8}read[^]*?Save\\}\n",
+   "replace": "        readOnly={state.readOnly} onSave={onSave}\n"
+  },
+  {
+   "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+   "regex": true,
+   "find": "\nconst[^]*? f \\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": "import[^]*?rds\";\n",
+   "replace": "import type { ReactNode } from \"react\";\n"
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": "import \\{ ann[^]*?off\";\n",
+   "replace": "import { personFor } from \"../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": "import \\{ Clo[^]*?ort\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": "import \\{ Req[^]*?ist\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": "  const \\{ da[^]*?lse\\);\n",
+   "replace": "  const { data } = useDemo();\n"
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": "  const b[^]*?=== me\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "find": "      <HoursBelow />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": " {8}.{28}aria-labelledby=\"self-le[^]*?tion>\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "find": "      <ClockCard />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "regex": true,
+   "find": " {6}<Re[^]*?ts />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/Home.tsx",
+   "find": "import { AccessToSign } from \"../people/requests/ToSign\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/Home.tsx",
+   "find": "  if (page === \"sign\") return <AccessToSign />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "import { RedFlag } from \"../hrflags/RedFlag\";\n",
+   "replace": "import { StatusPill } from \"../ui/templates\";\n"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "regex": true,
+   "find": "  if \\([^]*?me\"\\);\n",
+   "replace": "@@H45@@"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "@@H45@@",
+   "replace": "  if (i.code.startsWith(\"OVERTIME\")) return hrefOf(@@Z19@@"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "@@Z19@@",
+   "replace": "\"home\")@@H46@@"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "@@H46@@",
+   "replace": ";\n"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "regex": true,
+   "find": " {10}\\{i[^]*?lag>\\}\n",
+   "replace": "@@H47@@"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "@@H47@@",
+   "replace": "          {isBlocking(i) && (\n            <StatusPil@@Z20@@"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "@@Z20@@",
+   "replace": "l tone=\"@@H48@@"
+  },
+  {
+   "file": "apps/web/src/home/IssueRow.tsx",
+   "find": "@@H48@@",
+   "replace": "stop\">{t(\"flags.wStop\")}</StatusPill>)}\n"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": "import \\{ per[^]*?off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": "import \\{ Tea[^]*?css\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": " \\* The[^]*?ures\\.\n",
+   "replace": "@@H49@@"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "find": "@@H49@@",
+   "replace": " * The team manager's Home: their priority board and @@Z21@@"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "find": "@@Z21@@",
+   "replace": "their tea@@H50@@"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "find": "@@H50@@",
+   "replace": "m\n * today. No company pay figures.\n"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": "  const \\{ da[^]*?er\"\\);\n",
+   "replace": "  const { data } = useDemo();\n"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": "  const t[^]*?ngth;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": " {8}<h1 [^]*?</h1>\n",
+   "replace": "@@H51@@"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "find": "@@H51@@",
+   "replace": "        <h1 className={s.sentence}>{t(\"home.teamNone@@Z22@@"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "find": "@@Z22@@",
+   "replace": "\")}</h1>@@H52@@"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "find": "@@H52@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/home/ManagerHome.tsx",
+   "regex": true,
+   "find": " {6}<di[^]*?er\"\\)\\} />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/PeopleStrip.tsx",
+   "find": "import { offOn, requestRows } from \"../demo/time-off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/PeopleStrip.tsx",
+   "regex": true,
+   "find": "/\\*\\* Da[^]*? = 4;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/PeopleStrip.tsx",
+   "regex": true,
+   "find": "\nfunct[^]*?0\\);\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/PeopleStrip.tsx",
+   "find": "      <LeaveWeek />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/PeopleStrip.tsx",
+   "regex": true,
+   "find": " {4}</Card>\n  \\);\n\\}\n\nfunction L[^]*? {3}\\)\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "import { addDays } from \"@payroll/engine\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "import \\{ per[^]*?ess\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "import { renewalsStarted } from \"../../people/expiry/session\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "import { teamTodayRows } from \"../inbox/team-today\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "/\\*\\* Days a s[^]*?= 7;\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "  areaHref({ data: c.d, state: c.s }, id);\n",
+   "replace": "  areaHref({ data: c.d, state: c.s }, id);\nconst day@@Z23@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z23@@",
+   "replace": "sBetweenIso = (from: string, to: string): number => {@@H54@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H54@@",
+   "replace": "\n  const t = (iso: string): number => {\n    const [@@Z24@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z24@@",
+   "replace": "y, m, d] @@H55@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H55@@",
+   "replace": "= iso.split(\"-\").map(Number);\n    return Date.UTC(@@Z25@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z25@@",
+   "replace": "y ?? 0, (@@H56@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H56@@",
+   "replace": "m ?? 1) - 1, d ?? 1);\n  };\n  return Math.round((t(t@@Z26@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z26@@",
+   "replace": "o) - t(fr@@H57@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H57@@",
+   "replace": "om)) / 86_400_000);\n};\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// Tod[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function to[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// Exp[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "interface Do[^]*?ber \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "/\\*\\*\n \\* Ev[^]*?t\\);\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "/\\*\\*\n \\* Ex[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function do[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// Ins[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function in[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// Gov[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function go[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// Sta[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function re[^]*?Line,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": " {6}[^]*?r\"\\)\\.length,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": " {6}gm:[^]*? null\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": " {4}: daysBetweenIso\\(asO[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// Com[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function co[^]*?-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "/\\*\\*\n \\* Seam: wh[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "export function bu[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "// T.{28}----[^]*?--------.{28}-----\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "/\\*\\* HR[^]*?y\\. \\*/\n",
+   "replace": "@@H58@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H58@@",
+   "replace": "/** HR manager: the daily jobs this copy has, by prio@@Z27@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z27@@",
+   "replace": "rity. */@@H59@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H59@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  return byP[^]*?\"hr\"\\)\\]\\);\n",
+   "replace": "@@H60@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H60@@",
+   "replace": "  return byPriority([momentsTile(c), ...moduleTiles(c@@Z28@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z28@@",
+   "replace": ", \"hr\")@@H61@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H61@@",
+   "replace": "]);\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  const d[^]*?entTile\\(c\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  const coun[^]*?\"\\) \\};\n",
+   "replace": "@@H62@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H62@@",
+   "replace": "  return { count: found, text: fill(B.hrHandling, { n@@Z29@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z29@@",
+   "replace": ": found, @@H63@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H63@@",
+   "replace": "docs: 0,\n    gov: 0, found }), href: link(c, \"peopl@@Z30@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Z30@@",
+   "replace": "e.complia@@H64@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H64@@",
+   "replace": "nce\") };\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  return byPriority\\(\\[tea[^]*?c\\)\\]\\);\n",
+   "replace": "  return byPriority([payrunTile(c)]);\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  return byPriority\\(\\[myT[^]*?\"\\)\\]\\);\n",
+   "replace": "  return byPriority([...moduleTiles(c, \"manager\")]);\n"
+  },
+  {
+   "file": "apps/web/src/home/extra/MyExpenses.tsx",
+   "find": "import { useGoesIntoText } from \"../../hrflags/GoesInto\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/extra/MyExpenses.tsx",
+   "find": "  const goes = useGoesIntoText();\n",
+   "replace": "  const goes = \"\";\n"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "regex": true,
+   "find": "export \\{ [^]*?rds\";\n",
+   "replace": "@@H65@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@H65@@",
+   "replace": "/** Fill {name} placeholders. */\nexport function fil@@Z31@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@Z31@@",
+   "replace": "l(text: s@@H66@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@H66@@",
+   "replace": "tring, v: Record<string, string | number>)\n  : strin@@Z32@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@Z32@@",
+   "replace": "g {\n  re@@H67@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@H67@@",
+   "replace": "turn text.replace(/\\{(\\w+)\\}/g, (_m, k: string) =>@@Z33@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@Z33@@",
+   "replace": " String(v@@H68@@"
+  },
+  {
+   "file": "apps/web/src/home/extra/words.ts",
+   "find": "@@H68@@",
+   "replace": "[k] ?? \"\"));\n}\n"
+  },
+  {
+   "file": "apps/web/src/home/inbox/Notifications.tsx",
+   "find": "import { Sheet } from \"../../ui/templates\";\n",
+   "replace": "import { Sheet, StatusPill } from \"../../ui/templates\";\n"
+  },
+  {
+   "file": "apps/web/src/home/inbox/Notifications.tsx",
+   "find": "import { RedFlag } from \"../../hrflags/RedFlag\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/inbox/Notifications.tsx",
+   "regex": true,
+   "find": " {20}<[^]*?ag>\\)\\}\n",
+   "replace": "@@H69@@"
+  },
+  {
+   "file": "apps/web/src/home/inbox/Notifications.tsx",
+   "find": "@@H69@@",
+   "replace": "                    <StatusPill tone=\"stop\">{t(\"fl@@Z34@@"
+  },
+  {
+   "file": "apps/web/src/home/inbox/Notifications.tsx",
+   "find": "@@Z34@@",
+   "replace": "ags.wStop@@H70@@"
+  },
+  {
+   "file": "apps/web/src/home/inbox/Notifications.tsx",
+   "find": "@@H70@@",
+   "replace": "\")}</StatusPill>)}\n"
+  },
+  {
+   "file": "apps/web/src/home/inbox/TaskList.tsx",
+   "find": "import { useToSign } from \"../../people/esign/ToSignCard\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/inbox/TaskList.tsx",
+   "find": "  const sign = useToSign();\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/inbox/TaskList.tsx",
+   "find": "      {shown.length === 0 && sign.n === 0\n",
+   "replace": "      {shown.length === 0\n"
+  },
+  {
+   "file": "apps/web/src/home/inbox/TaskList.tsx",
+   "regex": true,
+   "find": " {12}\\{si[^]*? {3}\\)\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/inbox/model.ts",
+   "find": " time: \"time-off\",",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "find": "import { caseViews } from \"../../pro/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "find": "import { expiryFeed, inTab } from \"../../people/expiry/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "find": "import { daysBetweenIso } from \"../../people/papers/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "regex": true,
+   "find": "import \\{\n[^]*?les\";\n",
+   "replace": "import { payrunTile, type Tile } from \"../board/tiles\";\n"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "regex": true,
+   "find": "// Pap[^]*?e\",\n {4}due: null \\};\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "regex": true,
+   "find": " {4}case \"pr[^]*?chTile\\(c\\)\\];\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/waiting.ts",
+   "find": "import { hiringTasks } from \"../people/hiring/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/waiting.ts",
+   "regex": true,
+   "find": "  if \\([^]*?id\\)\\);\n",
+   "replace": "  void d;\n  void s;\n  return [];\n"
+  },
+  {
+   "file": "apps/web/src/intel/governance/RoutingPage.tsx",
+   "find": "import { awayToday } from \"../../okr/store\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/governance/RoutingPage.tsx",
+   "find": "  const away = awayToday(data, state);\n",
+   "replace": "  const away = new Set<string>();\n"
+  },
+  {
+   "file": "apps/web/src/intel/governance/model.ts",
+   "find": "import { awayToday } from \"../../okr/store\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/governance/model.ts",
+   "regex": true,
+   "find": "  const a[^]*?AY\\]\\);\n",
+   "replace": "@@H71@@"
+  },
+  {
+   "file": "apps/web/src/intel/governance/model.ts",
+   "find": "@@H71@@",
+   "replace": "  const away = new Set([...new Set<string>(), ...ROUT@@Z35@@"
+  },
+  {
+   "file": "apps/web/src/intel/governance/model.ts",
+   "find": "@@Z35@@",
+   "replace": "E_SCENARI@@H72@@"
+  },
+  {
+   "file": "apps/web/src/intel/governance/model.ts",
+   "find": "@@H72@@",
+   "replace": "O_AWAY]);\n"
+  },
+  {
+   "file": "apps/web/src/intel/ops/Settings.tsx",
+   "regex": true,
+   "find": "import \\{ aud[^]*?act\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/ops/Settings.tsx",
+   "find": "      <Ramadan />\n",
+   "replace": "      \n"
+  },
+  {
+   "file": "apps/web/src/intel/ops/Settings.tsx",
+   "regex": true,
+   "find": "function Ram[^]*?\\);\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "regex": true,
+   "find": "import \\{ [^]*?tRow.{28}f\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "regex": true,
+   "find": "  const r[^]*?c\\.s\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "regex": true,
+   "find": " {4}kr[^]*? \\}\\)\\),\n",
+   "replace": "    krs: [],\n"
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "regex": true,
+   "find": " {4}le[^]*?th \\},\n",
+   "replace": "@@H73@@"
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "find": "@@H73@@",
+   "replace": "    leave: { availableDays: null, nextBooked: null, w@@Z36@@"
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "find": "@@Z36@@",
+   "replace": "aiting: 0@@H74@@"
+  },
+  {
+   "file": "apps/web/src/intel/ops/oneone.ts",
+   "find": "@@H74@@",
+   "replace": " },\n"
+  },
+  {
+   "file": "apps/web/src/intel/ops/source.ts",
+   "find": "import { personFor, requestRows } from \"../../demo/time-off\";\n",
+   "replace": "import { personFor } from \"../../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/intel/ops/source.ts",
+   "regex": true,
+   "find": "  const l[^]*? \\}\\)\\);\n",
+   "replace": "  const leave: Ctx[\"leave\"] = [];\n"
+  },
+  {
+   "file": "apps/web/src/intel/ops/source.ts",
+   "regex": true,
+   "find": "  return \\{ h[^]*?sOf\\),\n",
+   "replace": "@@H75@@"
+  },
+  {
+   "file": "apps/web/src/intel/ops/source.ts",
+   "find": "@@H75@@",
+   "replace": "  return { holidays, ramadan: null,\n    ramadanCut: @@Z37@@"
+  },
+  {
+   "file": "apps/web/src/intel/ops/source.ts",
+   "find": "@@Z37@@",
+   "replace": "c.d.intel@@H76@@"
+  },
+  {
+   "file": "apps/web/src/intel/ops/source.ts",
+   "find": "@@H76@@",
+   "replace": "Ops.ramadanCut(c.asOf),\n"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "regex": true,
+   "find": "import \\{ ass[^]*?iew\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "regex": true,
+   "find": "  const rows[^]*?i\\.s\\);\n",
+   "replace": "@@H77@@"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "find": "@@H77@@",
+   "replace": "  // The leaver's checklist and equipment are not in @@Z38@@"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "find": "@@Z38@@",
+   "replace": "this copy@@H78@@"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "find": "@@H78@@",
+   "replace": ".\n  const rows: { state: string; item: { key: string@@Z39@@"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "find": "@@Z39@@",
+   "replace": "; label: @@H79@@"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "find": "@@H79@@",
+   "replace": "string } }[] =\n    [];\n"
+  },
+  {
+   "file": "apps/web/src/intel/people/exitView.ts",
+   "regex": true,
+   "find": " {4}eq[^]*?ngth,\n",
+   "replace": "    equipmentHeld: 0,\n"
+  },
+  {
+   "file": "apps/web/src/intel/workforce/IntelView.tsx",
+   "regex": true,
+   "find": "import \\{ [^]*?rds\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/workforce/IntelView.tsx",
+   "find": "import { Emiratisation } from \"./Emiratisation\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/workforce/IntelView.tsx",
+   "regex": true,
+   "find": " \\* {3}#/intel/em[^]*?nsion\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/workforce/IntelView.tsx",
+   "regex": true,
+   "find": " {4}case \"em[^]*?ionPage />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/workforce/Nav.tsx",
+   "find": "import { useWords } from \"../../emirati/words\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/workforce/Nav.tsx",
+   "find": "  const say = useWords();\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/workforce/Nav.tsx",
+   "regex": true,
+   "find": " {6}\\{ id: \"em[^]*?id: \"m",
+   "replace": "      { id: \"m"
+  },
+  {
+   "file": "apps/web/src/item/Fix.tsx",
+   "find": "import type { GovStatus } from \"../demo/data/expiry-types\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/Fix.tsx",
+   "find": "import { RowAction } from \"../people/expiry/Expiring\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/Fix.tsx",
+   "regex": true,
+   "find": " {4}case \"re[^]*?\\} />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/Fix.tsx",
+   "regex": true,
+   "find": "const NEX[^]*?\\);\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/ItemPage.tsx",
+   "find": "import { hrHandling } from \"../people/expiry/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/ItemPage.tsx",
+   "regex": true,
+   "find": "  const h[^]*?null;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/ItemPage.tsx",
+   "find": "      {handling !== null && ` HR is handling: ${handling}.`}</p>\n",
+   "replace": "</p>\n"
+  },
+  {
+   "file": "apps/web/src/item/access.ts",
+   "find": "  \"decision\", \"okr\"];\n",
+   "replace": "  \"decision\"];\n"
+  },
+  {
+   "file": "apps/web/src/item/access.ts",
+   "regex": true,
+   "find": "  // A ke[^]*?true;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-pay.ts",
+   "find": "import { requestRows as leaveRows } from \"../demo/time-off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-pay.ts",
+   "find": "  return kind === \"leave\" ? leaveRequest(c, id) : null;\n",
+   "replace": "  return null;\n"
+  },
+  {
+   "file": "apps/web/src/item/resolve-pay.ts",
+   "regex": true,
+   "find": "\n/\\*\\* A le[^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-work.ts",
+   "find": "import { okrItem } from \"../okr/item\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-work.ts",
+   "find": "    case \"okr\": return okrItem(c, id);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/types.ts",
+   "regex": true,
+   "find": "import type \\{ E[^]*?del\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/types.ts",
+   "regex": true,
+   "find": "  rene[^]*?vView \\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "find": "import { MySchedule, MyTasks } from \"../ops/Mine\";\n",
+   "replace": "import { MyTasks } from \"../ops/Mine\";\n"
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "find": "import { Cover } from \"../home/extra/Cover\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "regex": true,
+   "find": "import \\{ MyK[^]*?ent\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "regex": true,
+   "find": "import \\{ MyS[^]*?ave\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "find": "import { MyShifts } from \"../shifts/MyShifts\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "regex": true,
+   "find": " {4}case \"si[^]*?s />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "find": "    case \"cover\": return <Cover />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "regex": true,
+   "find": " {4}case \"ti[^]*?ance />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/Me.tsx",
+   "regex": true,
+   "find": " {4}case \"kp[^]*?se>\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "regex": true,
+   "find": "import \\{ [^]*?nge\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "regex": true,
+   "find": "/\\*\\* Th[^]*?lp\"\\];\n",
+   "replace": "@@H85@@"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "find": "@@H85@@",
+   "replace": "/** The extra pages of Me: help (map row H12). */\nex@@Z40@@"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "find": "@@Z40@@",
+   "replace": "port cons@@H86@@"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "find": "@@H86@@",
+   "replace": "t MORE_PAGES = [\"help\"];\n"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "regex": true,
+   "find": "export fu[^]*?;\n  \\}\n",
+   "replace": "@@H87@@"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "find": "@@H87@@",
+   "replace": "export function MeMore(_p: ViewProps) {\n  return <My@@Z41@@"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "find": "@@Z41@@",
+   "replace": "Help />;@@H88@@"
+  },
+  {
+   "file": "apps/web/src/me/MeMore.tsx",
+   "find": "@@H88@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/me/MyProfile.tsx",
+   "find": "import { dayCountVars } from \"../people/words\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MyProfile.tsx",
+   "regex": true,
+   "find": "import \\{ ann[^]*?off\";\n",
+   "replace": "import { canSee, personFor } from \"../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/me/MyProfile.tsx",
+   "regex": true,
+   "find": "import \\{ Equ[^]*?ign\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MyProfile.tsx",
+   "find": "  const balance = annualNow(data, state, me);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MyProfile.tsx",
+   "regex": true,
+   "find": " {8}\\.[^]*? \\}\\]\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MyProfile.tsx",
+   "regex": true,
+   "find": " {8}\\{ id: \"equ[^]*?\\]\\} />\n",
+   "replace": "      ]} />\n"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "import b from \"../../ui/button.module.css\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "import { useAskHr, REQUESTS_HREF } from \"./ask\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "  const ask = useAskHr();\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "regex": true,
+   "find": " {12}[^]*?er\\.\"\\}\n",
+   "replace": "@@H96@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "@@H96@@",
+   "replace": "            {\"We could not find this in our written @@Z42@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "@@Z42@@",
+   "replace": "policies.@@H97@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "@@H97@@",
+   "replace": " Ask the \" +\n              \"person who owns the po@@Z43@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "@@Z43@@",
+   "replace": "licy.\"}@@H98@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "find": "@@H98@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/me/policies/Answer.tsx",
+   "regex": true,
+   "find": " {6}<div c[^]*?/div>\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "regex": true,
+   "find": "import \\{ Not[^]*?rds\";\n",
+   "replace": "import { NotFound } from \"../../shell/Outside\";\n"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "import p from \"./policies.module.css\";\n",
+   "replace": "import p from \"./policies.module.css\";\n\nconst ROL@@Z44@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@Z44@@",
+   "replace": "E_WORD: Record<string, string> = { hr: \"HR manager@@H100@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@H100@@",
+   "replace": "\",\n  gm: \"General manager\", it: \"IT manager\", m@@Z45@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@Z45@@",
+   "replace": "anager: @@H101@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@H101@@",
+   "replace": "\"Team manager\",\n  employee: \"Employee\" };\n"
+  },
+  {
+   "file": "apps/web/src/messages/Thread.tsx",
+   "find": "import { StartCall } from \"../absence/StartCall\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/messages/Thread.tsx",
+   "find": "        {other !== null && <StartCall personId={other} />}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "import { hrefOf, parseHash } from \"../demo/route\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "regex": true,
+   "find": "import \\{ [^]*?ats\";\n",
+   "replace": "@@H102@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H102@@",
+   "replace": "\n/** A help desk thread in the chat list (none: HR i@@Z46@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z46@@",
+   "replace": "s not in @@H103@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H103@@",
+   "replace": "this copy). */\nexport interface TicketRow {\n  id: s@@Z47@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z47@@",
+   "replace": "tring;\n @@H104@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H104@@",
+   "replace": " subject: string;\n  employeeId: string;\n  status: s@@Z48@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z48@@",
+   "replace": "tring;\n @@H105@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H105@@",
+   "replace": " thread: { text: string }[];\n}\n"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "regex": true,
+   "find": " \\* Req[^]*?ised\\.\n",
+   "replace": "@@H106@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H106@@",
+   "replace": " * Request threads in the chat list. The help desk li@@Z49@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z49@@",
+   "replace": "ved with @@H107@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H107@@",
+   "replace": "HR, so\n * this copy has none; the list stays so the @@Z50@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z50@@",
+   "replace": "chat scre@@H108@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H108@@",
+   "replace": "ens read it.\n"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "regex": true,
+   "find": "export fu[^]*? me\\);\n",
+   "replace": "@@H109@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H109@@",
+   "replace": "export function myTickets(_d: DemoData, _s: DemoState@@Z51@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z51@@",
+   "replace": "): Ticket@@H110@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H110@@",
+   "replace": "Row[] {\n  return [];\n"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "regex": true,
+   "find": "export function ti[^]*?null;\n",
+   "replace": "@@H111@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H111@@",
+   "replace": "export function ticketHref(_s: DemoState, _id: string@@Z52@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@Z52@@",
+   "replace": "): string@@H112@@"
+  },
+  {
+   "file": "apps/web/src/messages/items.ts",
+   "find": "@@H112@@",
+   "replace": " | null {\n  return null;\n"
+  },
+  {
+   "file": "apps/web/src/nav/areas/core.ts",
+   "regex": true,
+   "find": "import \\{ per[^]*?del\";\n",
+   "replace": "import { personFor } from \"../../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/nav/areas/core.ts",
+   "regex": true,
+   "find": "\n/\\*\\* L[^]*?th;\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/core.ts",
+   "regex": true,
+   "find": "  \\{ id: \"people\\.ex[^]*? off\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/home-me.ts",
+   "find": "import { personFor, requestRows } from \"../../demo/time-off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/home-me.ts",
+   "regex": true,
+   "find": "\n/\\*\\* L[^]*?h;\n\\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/home-me.ts",
+   "regex": true,
+   "find": "  mine\\(\"me\\.l[^]*?st\"\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/home-me.ts",
+   "regex": true,
+   "find": "  \\{ id[^]*?w\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/operations.ts",
+   "find": "import { TEAM, WATCH } from \"../../time/routes\";\n",
+   "replace": "import { TEAM } from \"../../time/routes\";\n"
+  },
+  {
+   "file": "apps/web/src/nav/areas/operations.ts",
+   "regex": true,
+   "find": "  \\{ id[^]*?s\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/operations.ts",
+   "regex": true,
+   "find": "  \\{ id: \"ops\\.sc[^]*?p\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": "import \\{ fix[^]*?ess\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "find": "const HR_GM = [\"hr\", \"gm\"] as const;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": "const mor[^]*?\\] \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": "\n/\\*\\* N[^]*?ned\\)\\.length;\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": "/\\*\\* Ti[^]*?h;\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": " \\* WP1[^]*? E13\\.\n",
+   "replace": " * WP18, the sweeper: the Me page E08 (my expenses).\n"
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": "  \\{ id: \"peo[^]*?er\"\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": " {4}count: c[^]*?ive\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": " {4}ar[^]*?ides\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-people.ts",
+   "regex": true,
+   "find": "  \\{ id: \"tim[^]*?g\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ops/Mine.tsx",
+   "find": "  weekPublished,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ops/Mine.tsx",
+   "find": "import { swapLine } from \"./Schedules\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ops/Mine.tsx",
+   "regex": true,
+   "find": "\n/\\*\\* A[^]*?div>\n  \\);\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ops/TeamToday.tsx",
+   "find": "import { useClockOverlay } from \"../clock/overlay\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ops/TeamToday.tsx",
+   "regex": true,
+   "find": "  const c[^]*?ive\\);\n",
+   "replace": "  const all = teamToday(t, state, who.visible);\n"
+  },
+  {
+   "file": "apps/web/src/ops/model.ts",
+   "regex": true,
+   "find": "/\\*\\* A [^]*?ned;\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ops/model.ts",
+   "regex": true,
+   "find": "\\}\n\nexp[^]*? out;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "import { useEffect } from \"react\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "regex": true,
+   "find": "import \\{ [^]*?css\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "regex": true,
+   "find": " \\* The[^]*?sked\\.\n",
+   "replace": "@@H113@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@H113@@",
+   "replace": " * The Emirates ID on a profile: always masked. Showi@@Z53@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@Z53@@",
+   "replace": "ng the fu@@H114@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@H114@@",
+   "replace": "ll number\n * needs the document log, which is not in@@Z54@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@Z54@@",
+   "replace": " this cop@@H115@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@H115@@",
+   "replace": "y.\n"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "regex": true,
+   "find": "  cons[^]*? raw;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "regex": true,
+   "find": " {8}\\{[^]*?span>\n {6}\\)\\}\n",
+   "replace": "@@H116@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@H116@@",
+   "replace": "        {q.person.emiratesIdMasked.replace(/\\*/g, \"@@Z55@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@Z55@@",
+   "replace": "•\")}</sp@@H117@@"
+  },
+  {
+   "file": "apps/web/src/people/EmiratesId.tsx",
+   "find": "@@H117@@",
+   "replace": "an>\n"
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "find": "import { Exit } from \"./exit/Exit\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "regex": true,
+   "find": "import \\{ Pap[^]*?ore\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "regex": true,
+   "find": "import \\{ Saf[^]*?ent\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "regex": true,
+   "find": "import \\{ Ver[^]*?ign\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "regex": true,
+   "find": "  const \\[[^]*?\\} />;\n",
+   "replace": "  const [id, sub] = p.rest;\n"
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "regex": true,
+   "find": "  if.{28}!== [^]*?n <E.{28}/>;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/People.tsx",
+   "regex": true,
+   "find": "  if.{28}ves [^]*?rn <.{28}/>;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleList.tsx",
+   "find": "import { useResignWord } from \"../resign/Status\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleList.tsx",
+   "find": "import { FlagsFor, useFlags } from \"../hrflags/RedFlag\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleList.tsx",
+   "find": "  const flags = useFlags();\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleList.tsx",
+   "regex": true,
+   "find": "  const resi[^]*?\" \\? \\(\n",
+   "replace": "  const status = (x: Person) => x.status !== \"active\" ? (\n"
+  },
+  {
+   "file": "apps/web/src/people/PeopleList.tsx",
+   "regex": true,
+   "find": " {8}\\{state\\.[^]*?/a>\\)\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleList.tsx",
+   "regex": true,
+   "find": " {10}<span className=\\{s\\.who\\}>\\{s[^]*?>\\) \\},\n",
+   "replace": "          <span className={s.who}>{status(x)}</span>) },\n"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "regex": true,
+   "find": "import \\{\n[^]*?off\";\n",
+   "replace": "@@H118@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "find": "@@H118@@",
+   "replace": "import { canSeePay, personFor, visibleIds } from \"..@@Z56@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "find": "@@Z56@@",
+   "replace": "/demo/tim@@H119@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "find": "@@H119@@",
+   "replace": "e-off\";\n"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "regex": true,
+   "find": "type T[^]*?ts\"\\];\n",
+   "replace": "@@H120@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "find": "@@H120@@",
+   "replace": "type Tab = \"overview\" | \"pay\" | \"documents\";\nc@@Z57@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "find": "@@Z57@@",
+   "replace": "onst TABS@@H121@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "find": "@@H121@@",
+   "replace": ": Tab[] = [\"overview\", \"pay\", \"documents\"];\n"
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "regex": true,
+   "find": "  const b[^]*?= x\\.id\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "regex": true,
+   "find": " {8}<div><dt>\\{t\\(\"people\\.wsLea[^]*?/div>\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleWorkspace.tsx",
+   "regex": true,
+   "find": " {8}\\{p\\.tab === \"t[^]*? {3}\\)\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "import[^]*?art\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "import \\{\n[^]*?off\";\n",
+   "replace": "@@H122@@"
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "@@H122@@",
+   "replace": "import { canSee, canSeePay, personFor } from \"../dem@@Z58@@"
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "@@Z58@@",
+   "replace": "o/time-of@@H123@@"
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "@@H123@@",
+   "replace": "f\";\n"
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "import { useRoll } from \"./useRoll\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "import { Kpis, PersonRequests, Reporting } from \"./Reporting\";\n",
+   "replace": "import { Reporting } from \"./Reporting\";\n"
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "  \\{ id: \"equ[^]*?KPIs\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": " {14}<Res[^]*?eeId=\\{x\\.id\\} />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "          {on(\"leave\") && <Leave person={x} />}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": " {10}\\{on\\(\"kpi[^]*?\\.id\\} />\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "          {on(\"job\") && <EmiratiProfile personId={x.id} />}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": " {10}\\{on\\(\"equ[^]*?\\} />\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "  const bal = annualNow(data, state, x.id);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "  const w[^]*?: 0\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": " {8}</div>\n {6}\\)\\}\n[^]*? {9}</dd>\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": " {8}\\{det[^]*?t>\\)\\)\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "ul>\n {6}\\)\\}[^]*? </p>\n",
+   "replace": "ul>\n"
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "  const type[^]*?n\" \\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": "  \\}\n  con[^]*?f \\}\\) \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Reporting.tsx",
+   "regex": true,
+   "find": "import \\{ can[^]*?ist\";\n",
+   "replace": "import { canSee, personFor } from \"../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/people/Reporting.tsx",
+   "regex": true,
+   "find": "\n/\\*\\* T[^]*? \\);\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "find": "import { Signatures } from \"./Signatures\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "regex": true,
+   "find": " \\* `#/[^]*?ard\\)\\.\n",
+   "replace": "@@H124@@"
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "find": "@@H124@@",
+   "replace": " * `#/people/files/<screen>`: documents with versions@@Z59@@"
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "find": "@@Z59@@",
+   "replace": " (P41). W@@H125@@"
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "find": "@@H125@@",
+   "replace": "ho may\n * open each is the registry's `roles` (the s@@Z60@@"
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "find": "@@Z60@@",
+   "replace": "hell's ro@@H126@@"
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "find": "@@H126@@",
+   "replace": "ute guard).\n"
+  },
+  {
+   "file": "apps/web/src/people/files/Files.tsx",
+   "regex": true,
+   "find": "  if \\(screen === \"sig[^]*?\\} />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/files/docs.ts",
+   "regex": true,
+   "find": "import \\{ PRI[^]*?les\";\n",
+   "replace": "@@H127@@"
+  },
+  {
+   "file": "apps/web/src/people/files/docs.ts",
+   "find": "@@H127@@",
+   "replace": "\n/** Leave proof is not in this copy: no paper type @@Z61@@"
+  },
+  {
+   "file": "apps/web/src/people/files/docs.ts",
+   "find": "@@Z61@@",
+   "replace": "is privat@@H128@@"
+  },
+  {
+   "file": "apps/web/src/people/files/docs.ts",
+   "find": "@@H128@@",
+   "replace": "e. */\nconst PRIVATE_DOC_TYPES: ReadonlySet<string> =@@Z62@@"
+  },
+  {
+   "file": "apps/web/src/people/files/docs.ts",
+   "find": "@@Z62@@",
+   "replace": " new Set<@@H129@@"
+  },
+  {
+   "file": "apps/web/src/people/files/docs.ts",
+   "find": "@@H129@@",
+   "replace": "string>();\n"
+  },
+  {
+   "file": "apps/web/src/reports/Reports.tsx",
+   "find": "import { SAFETY_SCREENS } from \"../people/safety/Report\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/Reports.tsx",
+   "find": "  ...SAFETY_SCREENS,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "find": "import { SAFETY_BLURBS } from \"../people/safety/Report\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "find": "import { SHIFTS_BLURBS } from \"../nav/areas/shifts\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "find": "  ...SAFETY_BLURBS,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "find": "  ...SHIFTS_BLURBS,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/screens/Audit.tsx",
+   "regex": true,
+   "find": "  /\\* E[^]*?se\\(\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/screens/Audit.tsx",
+   "regex": true,
+   "find": "  const r[^]*?\\.\\.\\.r,\n",
+   "replace": "@@H130@@"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Audit.tsx",
+   "find": "@@H130@@",
+   "replace": "  const rows: AuditView[] = [...trail.rows.map((r) =>@@Z63@@"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Audit.tsx",
+   "find": "@@Z63@@",
+   "replace": " ({ ...r,@@H131@@"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Audit.tsx",
+   "find": "@@H131@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "regex": true,
+   "find": "import[^]*?lay\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "find": "import { formatDate } from \"../../i18n/format\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "regex": true,
+   "find": "  const \\{[^]*?ame\\);\n",
+   "replace": "  const { data } = useDemo();\n  const total = src.heads;\n"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "find": "  const rows = heads.rows.map(line);\n",
+   "replace": "  const rows = src.departments.map(line);\n"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "regex": true,
+   "find": " {6}not[^]*?\\. ` \\+\n",
+   "replace": "      note={`Joined: $${list(src.joiners)}. ` +\n"
+  },
+  {
+   "file": "apps/web/src/setup/Setup.tsx",
+   "find": "import { SetupPro } from \"../pro/SetupPro\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/setup/Setup.tsx",
+   "find": "  if (p.rest[0] === \"pro\") return <SetupPro />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/setup/signing/Templates.tsx",
+   "find": "import { NotFound } from \"../../people/papers/Outside\";\n",
+   "replace": "import { NotFound } from \"../../shell/Outside\";\n"
+  },
+  {
+   "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+   "find": "import { NotFound } from \"../../people/papers/Outside\";\n",
+   "replace": "import { NotFound } from \"../../shell/Outside\";\n"
+  },
+  {
+   "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+   "find": "import { HireSettings } from \"../../hirepol/Settings\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+   "find": "    <HireSettings />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "import { Suspense, use, type ReactNode } from \"react\";\n",
+   "replace": "import { Suspense, type ReactNode } from \"react\";\n"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": "import \\{ loa[^]*?oad\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": "import \\{ bus[^]*?ers/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "import { todayRows } from \"../time/Today\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "  use(loadTimeSource());\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "  const time = peekTime();\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": "  const t[^]*?ta\\)\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": "  const pape[^]*?ngth;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": " {4}\\{ name: \"Ti[^]*?-up\\.\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": " {6}<Tile i=\\{2\\} [^]*?\\} />\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": " {6}<Tile i=\\{8\\} [^]*?=\\{gm\\}\n",
+   "replace": "@@H132@@"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "@@H132@@",
+   "replace": "      <Tile i={2} label=\"Waiting on the General mana@@Z64@@"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "@@Z64@@",
+   "replace": "ger\" val@@H133@@"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "@@H133@@",
+   "replace": "ue={gm}\n"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": " {6}<Tile i=\\{9\\} [^]*?ngth\\}\n",
+   "replace": "@@H134@@"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "@@H134@@",
+   "replace": "      <Tile i={3} label=\"Audit trail\" value={trail.@@Z65@@"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "@@Z65@@",
+   "replace": "rows.leng@@H135@@"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "@@H135@@",
+   "replace": "th}\n"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "  );\n}\n",
+   "replace": "  );\n}\n\n/** A deep link to a record that is not th@@Z66@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@Z66@@",
+   "replace": "ere. */\nexport fu@@H137@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@H137@@",
+   "replace": "nction NotFound(p: { what: string; back: string; href@@Z67@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@Z67@@",
+   "replace": ": string @@H138@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@H138@@",
+   "replace": "}) {\n  return (\n    <div className={t.page}>\n     @@Z68@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@Z68@@",
+   "replace": " <PageHea@@H139@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@H139@@",
+   "replace": "d title={`No such ${p.what}`}\n        lede=\"It may @@Z69@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@Z69@@",
+   "replace": "have been@@H140@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@H140@@",
+   "replace": " withdrawn, or the link is old.\"\n        back={{ la@@Z70@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@Z70@@",
+   "replace": "bel: p.ba@@H141@@"
+  },
+  {
+   "file": "apps/web/src/shell/Outside.tsx",
+   "find": "@@H141@@",
+   "replace": "ck, href: p.href }} />\n    </div>\n  );\n}\n"
+  },
+  {
+   "file": "apps/web/src/shell/RoleMenu.tsx",
+   "find": "import { accessChains } from \"../demo/access-chain\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/RoleMenu.tsx",
+   "regex": true,
+   "find": "  const t[^]*?ngth;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/RoleMenu.tsx",
+   "regex": true,
+   "find": " {12}\\{\\(t[^]*? {3}\\)\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "find": "import { useClockActions } from \"../../clock/useClock\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "find": "import { useDemo } from \"../../demo/state\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "find": "import { ShareWithPro } from \"../../pro/ShareWithPro\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "find": "import { expiryFeed } from \"../../people/expiry/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "regex": true,
+   "find": " \\* the[^]*?ation\n",
+   "replace": " * and the confirmation\n"
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "regex": true,
+   "find": " {4}case \"cl[^]*?\\} />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/ActionHost.tsx",
+   "regex": true,
+   "find": "\\}\n\n/\\*\\* The c[^]*?\\} />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "import[^]*?pro/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "import \\{ doc[^]*?pes\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "import \\{ day[^]*?iry/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "find": "import { checksInInApp } from \"../../hrflags/workmode\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "\n/\\*\\* A[^]*?rds\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "/\\*\\* Wh[^]*?l;\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "find": "  q.rest(...own, ...FILLER, ...paperWords, ...MORE);\n",
+   "replace": "  q.rest(...own, ...FILLER, ...MORE);\n"
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "/\\*\\* A [^]*?,\n\\};\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "\nexport const shar[^]*?\\},\n\\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "export const cl[^]*?,\n\\};\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "  \\},\n\\};\n\n// -- ope[^]*? \\}\\)\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "  rene[^]*?ent\\];\n",
+   "replace": "  requestLetter, explainNet];\n"
+  },
+  {
+   "file": "apps/web/src/shell/actions/host.ts",
+   "regex": true,
+   "find": "  \\| \\{ kind: \"ex[^]*?ng \\};\n",
+   "replace": "  | { kind: \"explain-net\"; personId: string };\n"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "regex": true,
+   "find": "import \\{ ses[^]*?sts\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "regex": true,
+   "find": " {6}`re[^]*? r\\.id\\)\\);\n",
+   "replace": "@@H142@@"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "find": "@@H142@@",
+   "replace": "      `request letter claim ${a.type}`, hrefOf(\"me\"@@Z71@@"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "find": "@@Z71@@",
+   "replace": ", \"ask\"@@H143@@"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "find": "@@H143@@",
+   "replace": ", a.id));\n"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "regex": true,
+   "find": "  for \\(const r [^]*?ard\"\\)\\);\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "import { TimeOff } from \"../timeoff/TimeOff\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": "import \\{ Aga[^]*?ces\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": "import \\{ Mor[^]*?Roster\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": "import \\{ Tod[^]*?les\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "import { Shifts } from \"../shifts/Shifts\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "import { ClockLog } from \"../clock/ClockLog\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "  const [slug, a, b] = p.rest;\n",
+   "replace": "  const [slug] = p.rest;\n"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": " {4}ca[^]*?ceToday />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": " {4}case \"sc[^]*?g />;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": " \\* `#/[^]*?ces\\)\\.\n",
+   "replace": "@@H144@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@H144@@",
+   "replace": " * `#/time-off/<page>`: Operations, the pages around @@Z72@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@Z72@@",
+   "replace": "the share@@H145@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@H145@@",
+   "replace": "d task\n * list. Leave, attendance and overtime are n@@Z73@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@Z73@@",
+   "replace": "ot in thi@@H146@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@H146@@",
+   "replace": "s copy.\n"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "regex": true,
+   "find": "  if \\([^]*?lug\\];\n",
+   "replace": "@@H147@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@H147@@",
+   "replace": "  const roles = slug === undefined ? undefined : SLUG@@Z74@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@Z74@@",
+   "replace": "_ROLES[sl@@H148@@"
+  },
+  {
+   "file": "apps/web/src/time/TimeRouter.tsx",
+   "find": "@@H148@@",
+   "replace": "ug];\n"
+  },
+  {
+   "file": "apps/web/src/time/module.ts",
+   "regex": true,
+   "find": "import[^]*?ime\";\n",
+   "replace": "import { defineModule } from \"../kernel/define\";\n"
+  },
+  {
+   "file": "apps/web/src/time/module.ts",
+   "regex": true,
+   "find": "  inte[^]*?ion \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/module.ts",
+   "find": "}\n\n",
+   "replace": "}\n\n/** The `#/time-off` section is Operations here:@@Z75@@"
+  },
+  {
+   "file": "apps/web/src/time/module.ts",
+   "find": "@@Z75@@",
+   "replace": " tasks and tea@@H150@@"
+  },
+  {
+   "file": "apps/web/src/time/module.ts",
+   "find": "@@H150@@",
+   "replace": "m today. */\n"
+  },
+  {
+   "file": "apps/web/src/time/module.ts",
+   "regex": true,
+   "find": "  slic[^]*?S \\}\\],\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/routes.ts",
+   "regex": true,
+   "find": "  atte[^]*?TEAM,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/time/routes.ts",
+   "regex": true,
+   "find": "  toda[^]*?\": TEAM,\n",
+   "replace": "  \"team-today\": TEAM, tasks: TEAM,\n"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "regex": true,
+   "find": "export function re[^]*?adWeb\\(",
+   "replace": "@@H151@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H151@@",
+   "replace": "/** Ids that only the HR group owns. */\nexport const@@Z76@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z76@@",
+   "replace": " HR_GONE:@@H152@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H152@@",
+   "replace": " ReadonlySet<string> =\n  new Set([\n  \"absence abse@@Z77@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z77@@",
+   "replace": "nce-call @@H153@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H153@@",
+   "replace": "absence-justify absence-keep-open absence-policy \",@@Z78@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z78@@",
+   "replace": "\n  \"abse@@H154@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H154@@",
+   "replace": "nce-proof absence-record absence-settings absence-voi@@Z79@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z79@@",
+   "replace": "d absence@@H155@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H155@@",
+   "replace": "Calls \",\n  \"absenceMarks absencePolicy absenceSeq @@Z80@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z80@@",
+   "replace": "absenceSe@@H156@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H156@@",
+   "replace": "ttings absences appr-ack \",\n  \"appr-ack-undo appr-@@Z81@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z81@@",
+   "replace": "auto appr@@H157@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H157@@",
+   "replace": "-cycle-remove appr-cycle-save appr-lock \",\n  \"appr@@Z82@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z82@@",
+   "replace": "-mgr-reop@@H158@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H158@@",
+   "replace": "en appr-mgr-save appr-mgr-send appr-move appr-move-un@@Z83@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z83@@",
+   "replace": "do \",\n @@H159@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H159@@",
+   "replace": " \"appr-note appr-note-undo appr-proposal appr-propos@@Z84@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z84@@",
+   "replace": "al-undo a@@H160@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H160@@",
+   "replace": "ppr-remind \",\n  \"appr-remind-undo appr-reset appr-@@Z85@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z85@@",
+   "replace": "reset-und@@H161@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H161@@",
+   "replace": "o appr-self-reopen \",\n  \"appr-self-save appr-self-@@Z86@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z86@@",
+   "replace": "send appr@@H162@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H162@@",
+   "replace": "-signoff appr-signoff-undo appr-split \",\n  \"appr-s@@Z87@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z87@@",
+   "replace": "plit-undo@@H163@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H163@@",
+   "replace": " appr-stage appr-stage-undo appr-unlock appr-weight @@Z88@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z88@@",
+   "replace": "\",\n  \"a@@H164@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H164@@",
+   "replace": "pprAcks apprAuto apprCycles apprLocked apprMgr apprMo@@Z89@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z89@@",
+   "replace": "ves apprN@@H165@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H165@@",
+   "replace": "otes \",\n  \"apprProposals apprReminders apprResets @@Z90@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z90@@",
+   "replace": "apprSelf @@H166@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H166@@",
+   "replace": "apprSigned apprSplits \",\n  \"apprStage apprWeights @@Z91@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z91@@",
+   "replace": "budget-as@@H167@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H167@@",
+   "replace": "k budget-ask-undo budget-decide \",\n  \"budget-undec@@Z92@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z92@@",
+   "replace": "ide budge@@H168@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H168@@",
+   "replace": "tAsks budgetDecisions clock-alert clock-consent \",\n@@Z93@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z93@@",
+   "replace": "  \"clock@@H169@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H169@@",
+   "replace": "-consent-withdraw clock-event clock-now clock-online @@Z94@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z94@@",
+   "replace": "clock-pau@@H170@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H170@@",
+   "replace": "se \",\n  \"clock-photo-view clock-resume clock-setti@@Z95@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z95@@",
+   "replace": "ng clock-@@H171@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H171@@",
+   "replace": "undo clockConsent \",\n  \"clockEvents clockNow clock@@Z96@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z96@@",
+   "replace": "Online cl@@H172@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H172@@",
+   "replace": "ockPaused clockSeq clockSetting \",\n  \"clockViews c@@Z97@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z97@@",
+   "replace": "odesWithd@@H173@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H173@@",
+   "replace": "rawn covers desk.access desk.agency desk.cover \",\n @@Z98@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z98@@",
+   "replace": " \"desk.d@@H174@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H174@@",
+   "replace": "ates desk.fuel desk.paste eid-hide eid-show eidLog ei@@Z99@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z99@@",
+   "replace": "dShown \"@@H175@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H175@@",
+   "replace": ",\n  \"emirati ending-new ending-undo esign esignLog @@Z100@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z100@@",
+   "replace": "expiry-re@@H176@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H176@@",
+   "replace": "new \",\n  \"expiry-unrenew expiry-unupload expiry-up@@Z101@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z101@@",
+   "replace": "load expi@@H177@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H177@@",
+   "replace": "ryUploads fine \",\n  \"finish-grant finish-grant-res@@Z102@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z102@@",
+   "replace": "tore fini@@H178@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H178@@",
+   "replace": "sh-grant-withdraw finish-incident \",\n  \"finish-inc@@Z103@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z103@@",
+   "replace": "ident-res@@H179@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H179@@",
+   "replace": "tore finish-incident-withdraw fleet fleet-log \",\n  @@Z104@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z104@@",
+   "replace": "\"fleet-r@@H180@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H180@@",
+   "replace": "eminder fleet-unlog fleet.fines fleet.mine fleet.remi@@Z105@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z105@@",
+   "replace": "nders \",@@H181@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H181@@",
+   "replace": "\n  \"fleet.report fleet.vehicles fleetLog gov-assign@@Z106@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z106@@",
+   "replace": " gov-comm@@H182@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H182@@",
+   "replace": "ent gov-reply \",\n  \"gov-status gov-uncomment gov-u@@Z107@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z107@@",
+   "replace": "nreply go@@H183@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H183@@",
+   "replace": "vComments govOwner govReplies \",\n  \"govStatus gran@@Z108@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z108@@",
+   "replace": "ts hirePo@@H184@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H184@@",
+   "replace": "l hirepol hirepol.check hiring-draft-clear \",\n  \"h@@Z109@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z109@@",
+   "replace": "iring-dra@@H185@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H185@@",
+   "replace": "ft-save hiring-edit hiring-edit-undo hiring-message @@Z110@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z110@@",
+   "replace": "\",\n  \"h@@H186@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H186@@",
+   "replace": "iring-message-undo hiring-raise hiring-raise-undo hir@@Z111@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z111@@",
+   "replace": "ing-step @@H187@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H187@@",
+   "replace": "\",\n  \"hiring-step-undo hiringDrafts hiringEdits hi@@Z112@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z112@@",
+   "replace": "ringMessa@@H188@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H188@@",
+   "replace": "ges hiringNew \",\n  \"hiringSteps hp-chain hp-check @@Z113@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z113@@",
+   "replace": "hp-check-@@H189@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H189@@",
+   "replace": "undo hp-nationality hp-tpl-add \",\n  \"hp-tpl-remove@@Z114@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z114@@",
+   "replace": " hp-tpl-r@@H190@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H190@@",
+   "replace": "eset hp-tpl-save hrf-paypolicy hrf-short-decide \",\n@@Z115@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z115@@",
+   "replace": "  \"hrf-s@@H191@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H191@@",
+   "replace": "hort-reason incidentReports intakes it it-log it-unlo@@Z116@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z116@@",
+   "replace": "g it.asse@@H192@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H192@@",
+   "replace": "ts \",\n  \"it.report it.requests it.stock itLog labo@@Z117@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z117@@",
+   "replace": "ur labour@@H193@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H193@@",
+   "replace": "-log labour-unlog \",\n  \"labour.crews labour.papers@@Z118@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z118@@",
+   "replace": " labour.r@@H194@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H194@@",
+   "replace": "eport labour.trades me.absence \",\n  \"me.appraisal @@Z119@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z119@@",
+   "replace": "me.attend@@H195@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H195@@",
+   "replace": "ance me.calendar me.change-details me.clock \",\n  \"@@Z120@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z120@@",
+   "replace": "me.help m@@H196@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H196@@",
+   "replace": "e.kpis me.leave me.okr me.papers-expiring me.report-i@@Z121@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z121@@",
+   "replace": "ncident @@H197@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H197@@",
+   "replace": "\",\n  \"me.resign me.sign me.team-reviews me.warning@@Z122@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z122@@",
+   "replace": "s more-co@@H198@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H198@@",
+   "replace": "ver \",\n  \"more-cover-restore more-cover-withdraw m@@Z123@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z123@@",
+   "replace": "ore-fix m@@H199@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H199@@",
+   "replace": "ore-fix-restore \",\n  \"more-fix-withdraw more-hire @@Z124@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z124@@",
+   "replace": "more-hire@@H200@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H200@@",
+   "replace": "-restore more-hire-withdraw \",\n  \"move-step move-u@@Z125@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z125@@",
+   "replace": "ndo moveS@@H201@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H201@@",
+   "replace": "teps newEndings newHires newMoves newRequests \",\n  @@Z126@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z126@@",
+   "replace": "\"nextEsi@@H202@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H202@@",
+   "replace": "gn nextExpiry nextFinish nextFleet nextHiring nextInt@@Z127@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z127@@",
+   "replace": "ake nextI@@H203@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H203@@",
+   "replace": "t \",\n  \"nextMore nextMove nextOkr nextPaper nextPr@@Z128@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z128@@",
+   "replace": "o nextRec@@H204@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H204@@",
+   "replace": " nextReq nextRequest \",\n  \"nextResign okr okr-log @@Z129@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z129@@",
+   "replace": "okr-unlog@@H205@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H205@@",
+   "replace": " okr.checkins okr.company okr.dashboard \",\n  \"okr.@@Z130@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z130@@",
+   "replace": "departmen@@H206@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H206@@",
+   "replace": "ts okr.me okr.review okr.tree okrLog ops.attendance @@Z131@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z131@@",
+   "replace": "\",\n  \"o@@H207@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H207@@",
+   "replace": "ps.my-schedule ops.my-shifts ops.schedules ops.shifts@@Z132@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z132@@",
+   "replace": " paper-st@@H208@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H208@@",
+   "replace": "ep \",\n  \"paper-undo pay.branches payPolicy paypoli@@Z133@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z133@@",
+   "replace": "cy people@@H209@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H209@@",
+   "replace": ".board people.calendar \",\n  \"people.calibration pe@@Z134@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z134@@",
+   "replace": "ople.comp@@H210@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H210@@",
+   "replace": "liance people.doc-expiry people.doc-intake \",\n  \"p@@Z135@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z135@@",
+   "replace": "eople.doc@@H211@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H211@@",
+   "replace": "uments people.emiratisation people.end people.exit \"@@Z136@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z136@@",
+   "replace": ",\n  \"pe@@H212@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H212@@",
+   "replace": "ople.expiring people.gov-letters people.helpdesk peop@@Z137@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z137@@",
+   "replace": "le.hiring@@H213@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H213@@",
+   "replace": "-budget \",\n  \"people.hiring-requests people.iloe p@@Z138@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z138@@",
+   "replace": "eople.inc@@H214@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H214@@",
+   "replace": "idents people.insurance \",\n  \"people.joiners peopl@@Z139@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z139@@",
+   "replace": "e.leavers@@H215@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H215@@",
+   "replace": " people.letter-check people.letter-codes \",\n  \"peo@@Z140@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z140@@",
+   "replace": "ple.lette@@H216@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H216@@",
+   "replace": "rs people.new-employee people.offers people.pension @@Z141@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z141@@",
+   "replace": "\",\n  \"p@@H217@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H217@@",
+   "replace": "eople.policies people.pro-cases people.profile-change@@Z142@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z142@@",
+   "replace": "s people.@@H218@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H218@@",
+   "replace": "rec-board \",\n  \"people.rec-interviews people.rec-o@@Z143@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z143@@",
+   "replace": "ffers peo@@H219@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H219@@",
+   "replace": "ple.rec-reports \",\n  \"people.recruiting people.ref@@Z144@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z144@@",
+   "replace": "errals pe@@H220@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H220@@",
+   "replace": "ople.requisitions people.signatures \",\n  \"people.s@@Z145@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z145@@",
+   "replace": "igning-li@@H221@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H221@@",
+   "replace": "nk people.signing-links people.signing-profiles \",\n@@Z146@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z146@@",
+   "replace": "  \"peopl@@H222@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H222@@",
+   "replace": "e.skills people.staff-requests people.surveys people.@@Z147@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z147@@",
+   "replace": "training @@H223@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H223@@",
+   "replace": "\",\n  \"people.transfers people.travel people.vacanc@@Z148@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z148@@",
+   "replace": "ies peopl@@H224@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H224@@",
+   "replace": "e.visas \",\n  \"people.waiting-hr people.warnings pr@@Z149@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z149@@",
+   "replace": "o pro-ans@@H225@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H225@@",
+   "replace": "wer pro-ask pro-decide \",\n  \"pro-move pro-quote pr@@Z150@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z150@@",
+   "replace": "o-say pro@@H226@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H226@@",
+   "replace": "-seen pro-set pro-share pro-unanswer \",\n  \"pro-und@@Z151@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z151@@",
+   "replace": "ecide pro@@H227@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H227@@",
+   "replace": "-unmove pro-unshare proAnswers proAssigned proCases @@Z152@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z152@@",
+   "replace": "\",\n  \"p@@H228@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H228@@",
+   "replace": "roDecisions proMessages proMoves proQuotes proRequest@@Z153@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z153@@",
+   "replace": "s proSeen@@H229@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H229@@",
+   "replace": " \",\n  \"punch-match punch-unmatch punchMatched rec @@Z154@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z154@@",
+   "replace": "rec-candi@@H230@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H230@@",
+   "replace": "date rec-interview \",\n  \"rec-offer rec-reminder re@@Z155@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z155@@",
+   "replace": "c-requisi@@H231@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H231@@",
+   "replace": "tion recLog ref-mark ref-unmark \",\n  \"referralMark@@Z156@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z156@@",
+   "replace": "s renew r@@H232@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H232@@",
+   "replace": "enewals reports.branches reports.okr \",\n  \"reports@@Z157@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z157@@",
+   "replace": ".safety-i@@H233@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H233@@",
+   "replace": "ncidents req-chain-step req-chain-undo req-new \",\n @@Z158@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z158@@",
+   "replace": " \"req-ne@@H234@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H234@@",
+   "replace": "w-undo req-reply req-reply-undo req-step req-undo req@@Z159@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z159@@",
+   "replace": "Chain req@@H235@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H235@@",
+   "replace": "Made \",\n  \"reqReplies reqSteps request-leave reque@@Z160@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z160@@",
+   "replace": "st-new re@@H236@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H236@@",
+   "replace": "quests requests.access \",\n  \"requests.asks request@@Z161@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z161@@",
+   "replace": "s.cover r@@H237@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H237@@",
+   "replace": "equests.hire requests.mine requests.refer \",\n  \"re@@Z162@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z162@@",
+   "replace": "quests.wa@@H238@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H238@@",
+   "replace": "iting resign resign-mark resign-new resign-unmark res@@Z163@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z163@@",
+   "replace": "ignMarks @@H239@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H239@@",
+   "replace": "\",\n  \"resignations restore-leave safety-mark safet@@Z164@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z164@@",
+   "replace": "y-unmark @@H240@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H240@@",
+   "replace": "safetyMarks \",\n  \"setup.access-requests setup.cove@@Z165@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z165@@",
+   "replace": "r setup.h@@H241@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H241@@",
+   "replace": "elp setup.hire-rules \",\n  \"setup.pay-policy setup.@@Z166@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z166@@",
+   "replace": "pro setup@@H242@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H242@@",
+   "replace": ".splits sh-do shift shift-claim \",\n  \"shift-gap sh@@Z167@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z167@@",
+   "replace": "ift-swap @@H243@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H243@@",
+   "replace": "shift-warning shifts shortNotes shortfall \",\n  \"st@@Z168@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z168@@",
+   "replace": "aff-move-@@H244@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H244@@",
+   "replace": "new staff-move-undo time-decide time-undo time.absenc@@Z169@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z169@@",
+   "replace": "es \",\n @@H245@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H245@@",
+   "replace": " \"time.against time.balances time.clock-log time.com@@Z170@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z170@@",
+   "replace": "p-off tim@@H246@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H246@@",
+   "replace": "e.corrections \",\n  \"time.cover time.crew time.enca@@Z171@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z171@@",
+   "replace": "sh time.g@@H247@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H247@@",
+   "replace": "rants time.kiosk \",\n  \"time.leave-balances time.le@@Z172@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z172@@",
+   "replace": "ave-for t@@H248@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H248@@",
+   "replace": "ime.liability time.my-card \",\n  \"time.overtime tim@@Z173@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z173@@",
+   "replace": "e.phone t@@H249@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H249@@",
+   "replace": "ime.plan time.punches time.register \",\n  \"time.req@@Z174@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z174@@",
+   "replace": "uests tim@@H250@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H250@@",
+   "replace": "e.roster time.today time.warnings time.wfh timeDecide@@Z175@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z175@@",
+   "replace": "d \",\n  @@H251@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H251@@",
+   "replace": "\"timeFixes vehicle verify-intake verify-restore veri@@Z176@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z176@@",
+   "replace": "fy-uninta@@H252@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H252@@",
+   "replace": "ke \",\n  \"verify-withdraw warn-answer warn-book war@@Z177@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z177@@",
+   "replace": "n-decline@@H253@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H253@@",
+   "replace": " warn-grieve \",\n  \"warn-issue warn-letter warn-rev@@Z178@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z178@@",
+   "replace": "oke warn-@@H254@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H254@@",
+   "replace": "settings warn-statement \",\n  \"warnCases warnSeq wa@@Z179@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z179@@",
+   "replace": "rnSetting@@H255@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H255@@",
+   "replace": "s warning warnings withdraw-leave \",\n].join(\"\").t@@Z180@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@Z180@@",
+   "replace": "rim().spl@@H256@@"
+  },
+  {
+   "file": "apps/web/tests/helpers/files.ts",
+   "find": "@@H256@@",
+   "replace": "it(\" \"));\n\nexport function readWeb("
+  },
+  {
+   "file": "apps/web/tests/unit/approvals.test.ts",
+   "regex": true,
+   "find": "\n  it\\(\"de[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/absence/engine.ts\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/labour/data.ts\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/checks-wp.test.ts",
+   "regex": true,
+   "find": "  const i[^]*?es\"\\];\n",
+   "replace": "@@H257@@"
+  },
+  {
+   "file": "apps/web/tests/unit/checks-wp.test.ts",
+   "find": "@@H257@@",
+   "replace": "  const ids = [\"reports.anomalies\", \"reports.templ@@Z181@@"
+  },
+  {
+   "file": "apps/web/tests/unit/checks-wp.test.ts",
+   "find": "@@Z181@@",
+   "replace": "ates\"];@@H258@@"
+  },
+  {
+   "file": "apps/web/tests/unit/checks-wp.test.ts",
+   "find": "@@H258@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/tests/unit/checks-wp.test.ts",
+   "find": "    expect(rows).toHaveLength(3);\n",
+   "replace": "    expect(rows).toHaveLength(2);\n"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "regex": true,
+   "find": " {4}.{28}-018[^]*?arli.{16}\"\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "find": "    expect(open(\"gm\", \"agency.ref-emp-007\")).toBe(\"ok\");\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "regex": true,
+   "find": " {4}expect\\(open\\(\"manager\", \"cover[^]*?ok\"\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "regex": true,
+   "find": " {4}expect\\(open\\(\"manager\", \"ag[^]*?ok\"\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "find": "      \"cover.emp-018_2026-11-16\", \"agency.pl-earlier-1\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "regex": true,
+   "find": " {4}.{28}mp-009\", \"cov[^]*?\"\\]\\) \\{\n",
+   "replace": "@@H259@@"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "find": "@@H259@@",
+   "replace": "    for (const id of [\"landing.emp-009\", \"courier.@@Z182@@"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "find": "@@Z182@@",
+   "replace": "paper-3\"@@H260@@"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-items.test.ts",
+   "find": "@@H260@@",
+   "replace": "]) {\n"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-nav.test.ts",
+   "find": "import { describe, expect, it } from \"vitest\";\n",
+   "replace": "import { describe, expect, it } from \"vitest\";\nimp@@Z183@@"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-nav.test.ts",
+   "find": "@@Z183@@",
+   "replace": "ort { ALL_AREAS } from \"../../src/nav/areas\";\n"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-nav.test.ts",
+   "find": "import { ALL_AREAS } from \"../../src/nav/areas\";\nimport { a",
+   "replace": "import { a"
+  },
+  {
+   "file": "apps/web/tests/unit/desk-render.test.tsx",
+   "find": "import { requestRows } from \"../../src/demo/time-off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-render.test.tsx",
+   "regex": true,
+   "find": "describe\\(\"co[^]*?\" \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-render.test.tsx",
+   "regex": true,
+   "find": " {4}.{28}t\\(\"R[^]*?\n\\}\\);\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/desk-render.test.tsx",
+   "regex": true,
+   "find": "describe\\(\"ch[^]*?\n\\}\\);\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/intel-oneone.test.ts",
+   "regex": true,
+   "find": "  it\\(\"rea[^]*? => \\{\n",
+   "replace": "@@H261@@"
+  },
+  {
+   "file": "apps/web/tests/unit/intel-oneone.test.ts",
+   "find": "@@H261@@",
+   "replace": "  it(\"reads goals, tasks, recognition and the last m@@Z184@@"
+  },
+  {
+   "file": "apps/web/tests/unit/intel-oneone.test.ts",
+   "find": "@@Z184@@",
+   "replace": "eeting\",@@H262@@"
+  },
+  {
+   "file": "apps/web/tests/unit/intel-oneone.test.ts",
+   "find": "@@H262@@",
+   "replace": " () => {\n"
+  },
+  {
+   "file": "apps/web/tests/unit/intel-oneone.test.ts",
+   "find": "    expect(b.leave.availableDays).not.toBeNull();\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/item-render.test.tsx",
+   "regex": true,
+   "find": "  it\\(\"[^]*?000\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/ops-bb4.test.ts",
+   "find": "  exceptionsToday,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/ops-bb4.test.ts",
+   "regex": true,
+   "find": "  \\}\\);\n[^]*? \\.toBe\\(false\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/panel-labels.test.ts",
+   "regex": true,
+   "find": " {4}for \\(const id [^]*?\"\\]\\) \\{\n",
+   "replace": "@@H265@@"
+  },
+  {
+   "file": "apps/web/tests/unit/panel-labels.test.ts",
+   "find": "@@H265@@",
+   "replace": "    for (const id of [\"people.everyone\", \"people.p@@Z185@@"
+  },
+  {
+   "file": "apps/web/tests/unit/panel-labels.test.ts",
+   "find": "@@Z185@@",
+   "replace": "ositions@@H266@@"
+  },
+  {
+   "file": "apps/web/tests/unit/panel-labels.test.ts",
+   "find": "@@H266@@",
+   "replace": "\"]) {\n"
+  },
+  {
+   "file": "apps/web/tests/unit/route-guard.test.ts",
+   "regex": true,
+   "find": "  it\\(\"rec[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/setup-home.test.ts",
+   "regex": true,
+   "find": "  it\\(\"put[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/shell-nav.test.ts",
+   "regex": true,
+   "find": " {4}expect\\(phoneSlots\\(railFor\\(\"em[^]*?e\\(4\\);\n",
+   "replace": "@@H267@@"
+  },
+  {
+   "file": "apps/web/tests/unit/shell-nav.test.ts",
+   "find": "@@H267@@",
+   "replace": "    expect(phoneSlots(railFor(\"employee\")).length).@@Z186@@"
+  },
+  {
+   "file": "apps/web/tests/unit/shell-nav.test.ts",
+   "find": "@@Z186@@",
+   "replace": "toBe(3);@@H268@@"
+  },
+  {
+   "file": "apps/web/tests/unit/shell-nav.test.ts",
+   "find": "@@H268@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/tests/unit/story-isolation.test.ts",
+   "find": "      expect(mounting.length).toBeGreaterThan(10);\n",
+   "replace": "      expect(mounting.length).toBeGreaterThan(5);\n"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "regex": true,
+   "find": "\n  it\\(\"a [^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "regex": true,
+   "find": "  it\\(\"the si[^]*? => \\{\n",
+   "replace": "@@H269@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@H269@@",
+   "replace": "  it(\"the row is live, with the roles the screen gua@@Z187@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@Z187@@",
+   "replace": "rds\", ()@@H270@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@H270@@",
+   "replace": " => {\n"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "regex": true,
+   "find": " {4}expect\\(by\\(\"[^]*?lse\\);\n",
+   "replace": "@@H271@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@H271@@",
+   "replace": "    expect([by(\"me.expenses\").status, by(\"me.expen@@Z188@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@Z188@@",
+   "replace": "ses\").ro@@H272@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@H272@@",
+   "replace": "les])\n      .toEqual([\"live\", [\"manager\", \"empl@@Z189@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@Z189@@",
+   "replace": "oyee\"]])@@H273@@"
+  },
+  {
+   "file": "apps/web/tests/unit/sweep-people.test.ts",
+   "find": "@@H273@@",
+   "replace": ";\n"
+  },
+  {
+   "file": "apps/web/tests/unit/tasks-bb4.test.ts",
+   "regex": true,
+   "find": " {4}ex[^]*?e\\(9\\);\n",
+   "replace": "@@H274@@"
+  },
+  {
+   "file": "apps/web/tests/unit/tasks-bb4.test.ts",
+   "find": "@@H274@@",
+   "replace": "    expect(openTasks(as(\"hr\"))).toBe(12);\n    expe@@Z190@@"
+  },
+  {
+   "file": "apps/web/tests/unit/tasks-bb4.test.ts",
+   "find": "@@Z190@@",
+   "replace": "ct(openTa@@H275@@"
+  },
+  {
+   "file": "apps/web/tests/unit/tasks-bb4.test.ts",
+   "find": "@@H275@@",
+   "replace": "sks(as(\"gm\"))).toBe(7);\n"
+  },
+  {
+   "file": "apps/web/tests/unit/tenant-inline.test.ts",
+   "find": "    expect(Object.keys(now).length).toBeGreaterThan(20);\n",
+   "replace": "    expect(Object.keys(now).length).toBeGreaterThan(10);\n"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "import { accessApprovals } from \"./access-chain\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "regex": true,
+   "find": "import \\{\n[^]*?ons\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "regex": true,
+   "find": "  retu[^]*? s\\)\\];\n",
+   "replace": "  return [...allApprovals(d, s), ...d.crewApprovals()];\n"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "regex": true,
+   "find": "  // A[^]*?;\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "regex": true,
+   "find": "  if \\([^]*?ct \\};\n",
+   "replace": "  return { type: \"decide\", id: a.id, verdict };\n"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "regex": true,
+   "find": "  if \\([^]*?ide\", id: a\\.id \\};\n",
+   "replace": "  return { type: \"undecide\", id: a.id };\n"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "  if (isPayApproval(a.id)) return payApprovalHref(a.subjectId);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "regex": true,
+   "find": " {4}ca[^]*?gn\"\\);\n",
+   "replace": "@@H15@@"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "@@H15@@",
+   "replace": "    case \"pay-run\": return hrefOf(\"home\");\n    c@@Z203@@"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "@@Z203@@",
+   "replace": "ase \"lea@@H16@@"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "@@H16@@",
+   "replace": "ve\":\n    case \"overtime\":\n    case \"access\":\n@@Z204@@"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "@@Z204@@",
+   "replace": "    case @@H17@@"
+  },
+  {
+   "file": "apps/web/src/demo/approvals.ts",
+   "find": "@@H17@@",
+   "replace": "\"expense\": return hrefOf(\"home\");\n"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "import { accessChains, STAGE_WORD } from \"./access-chain\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "import \\{ bon[^]*?box-state\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "import { isPayApproval } from \"../payfx/decisions\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": " {4}case \"ti[^]*?n: \\$\\{line\\}\\.`\\);\n {4}\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": " {4}case \"sa[^]*?f\\(a\\.employeeId\\)\\}\\.`\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": " {4}case \"bo[^]*?a, make, who\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": " {4}case \"sa[^]*?null;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "const SAN[^]*? \\}\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "\n/\\*\\* B[^]*?\\}'s`;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "const PAY[^]*?\\};\n\\}\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "  const h[^]*?;\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "  if \\(ite[^]*?HER\\);\n",
+   "replace": "@@H18@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "@@H18@@",
+   "replace": "  const [code, yes, what, area] = item === undefined@@Z205@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "@@Z205@@",
+   "replace": "\n    ? OT@@H19@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "@@H19@@",
+   "replace": "HER : CODES[item.kind] ?? OTHER;\n"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "    label: mine?.label ?? item?.title.en ?? \"Decision\" };\n",
+   "replace": "    label: item?.title.en ?? \"Decision\" };\n"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "  const f[^]*?ull\\);\n",
+   "replace": "@@H20@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "@@H20@@",
+   "replace": "  const forId = item?.employeeId;\n  const forName = @@Z206@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "@@Z206@@",
+   "replace": "forId ? d@@H21@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "find": "@@H21@@",
+   "replace": ".employee(forId).name.en : null;\n"
+  },
+  {
+   "file": "apps/web/src/demo/audit-actions.ts",
+   "regex": true,
+   "find": "\\}\n\nfun[^]*?\\}\\.`\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "regex": true,
+   "find": "  \"tim[^]*?ndo\": true,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "regex": true,
+   "find": "  \"sal[^]*?get-undecide\": true,\n",
+   "replace": "@@H22@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "find": "@@H22@@",
+   "replace": "  \"plan-signoff\": true,\n  \n  \n  \n  \"check-mark@@Z207@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "find": "@@Z207@@",
+   "replace": "\": true,@@H23@@"
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "find": "@@H23@@",
+   "replace": "\n  \"check-unmark\": true, \n"
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "regex": true,
+   "find": "  \"clo[^]*?ne\\.\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "regex": true,
+   "find": "  \"hir[^]*?'s own until it is sent\\.\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/audit-coverage.ts",
+   "regex": true,
+   "find": "  \"eid[^]*?ne\\.\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "import { withSessionPeople } from \"./people-overlay\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "import { withHolds } from \"../payfx/hold\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": "const EDI[^]*?e\"\\]\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": "  const f[^]*?= id;\n",
+   "replace": "  return false;\n"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": "  if \\(EDI[^]*?rn s;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "        readOnly: false, eidShown: null };\n",
+   "replace": "        readOnly: false };\n"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "      signedIn: true, eidShown: null };\n",
+   "replace": "      signedIn: true };\n"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": " {6}return \\{ \\.\\.\\.s, sig[^]*?ll \\};\n",
+   "replace": "      return { ...s, signedIn: false, readOnly: false };\n"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": " {6}if \\(a\\.[^]*?rn s;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": "  const \\{ ne[^]*?ds\\]\\);\n",
+   "replace": "@@H24@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@H24@@",
+   "replace": "  const data = useMemo(() => withMe(p.source.at(state@@Z208@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Z208@@",
+   "replace": ".ibans),@@H25@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@H25@@",
+   "replace": "\n    state.meId, state.role === \"manager\"),\n  [p.@@Z209@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Z209@@",
+   "replace": "source, s@@H26@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@H26@@",
+   "replace": "tate.ibans, state.meId, state.role]);\n"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "regex": true,
+   "find": "import \\{ req[^]*?ers\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "import { theEmployer } from \"../tenant/say\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "regex": true,
+   "find": "const [^]*?d\" \\};\n",
+   "replace": "@@H27@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@H27@@",
+   "replace": "/** Papers, government letters, letters and hiring ar@@Z210@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@Z210@@",
+   "replace": "e not in @@H28@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@H28@@",
+   "replace": "this\n * copy: their kinds resolve to nothing. */\nex@@Z211@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@Z211@@",
+   "replace": "port cons@@H29@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@H29@@",
+   "replace": "t expiry: Resolver = () => null;\nexport const govLet@@Z212@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@Z212@@",
+   "replace": "ter: Reso@@H30@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@H30@@",
+   "replace": "lver = () => null;\nexport const letter: Resolver = (@@Z213@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@Z213@@",
+   "replace": ") => null@@H31@@"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "find": "@@H31@@",
+   "replace": ";\nexport const hiringRequest: Resolver = () => null;\n"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "regex": true,
+   "find": "const PAP[^]*?r\\. \\*/\n",
+   "replace": "/** A request sent through the request catalogue. */\n"
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "regex": true,
+   "find": "  const r[^]*?;\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/resolve-people.ts",
+   "regex": true,
+   "find": "\n/\\*\\* A le[^]*?so \\}\\] \\};\n\\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "regex": true,
+   "find": "  \\{ id[^]*?lits\" \\},\n",
+   "replace": "@@H32@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H32@@",
+   "replace": "  { id: \"documents\", title: \"Find my documents\",@@Z214@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@Z214@@",
+   "replace": "\n    step@@H33@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H33@@",
+   "replace": "s: [\"Open My documents.\",\n      \"Press a document@@Z215@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@Z215@@",
+   "replace": " to read @@H34@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H34@@",
+   "replace": "it.\"],\n    href: hrefOf(\"me\", \"documents\"), go:@@Z216@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@Z216@@",
+   "replace": " \"Open M@@H35@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H35@@",
+   "replace": "y documents\" },\n  { id: \"policies\", title: \"Read@@Z217@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@Z217@@",
+   "replace": " and ackn@@H36@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H36@@",
+   "replace": "owledge a policy\",\n    steps: [\"Open Policies and @@Z218@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@Z218@@",
+   "replace": "choose a @@H37@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H37@@",
+   "replace": "policy.\",\n      \"Read it, then press Acknowledge.@@Z219@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@Z219@@",
+   "replace": "\"],\n    @@H38@@"
+  },
+  {
+   "file": "apps/web/src/me/MyHelp.tsx",
+   "find": "@@H38@@",
+   "replace": "href: hrefOf(\"me\", \"policies\"), go: \"Open Policies\" },\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}ar[^]*?oom\",\n",
+   "replace": "@@H39@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H39@@",
+   "replace": "    areas: [\n      \"pay.gratuity-provision\", \"rep@@Z220@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z220@@",
+   "replace": "orts.grat@@H40@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H40@@",
+   "replace": "uity-liability\",\n      \"reports.cost-budget\", \"r@@Z221@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z221@@",
+   "replace": "eports.fo@@H41@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H41@@",
+   "replace": "recast\",\n      \"people.centres\", \"setup.gl\", \"@@Z222@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z222@@",
+   "replace": "setup.erp@@H42@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H42@@",
+   "replace": "\",\n      \"reports.audit\", \"intel.fraud\", \"inte@@Z223@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z223@@",
+   "replace": "l.room\",@@H43@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H43@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {6}\"pay\\.c[^]*?ist\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}areas: \\[\"pa[^]*?urnals\",\n",
+   "replace": "    areas: [\n      \"ledger.journals\",\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}areas: \\[\"pe[^]*?es\"\\],\n",
+   "replace": "    areas: [],\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}areas: \\[\"pe[^]*?odes\", \"it\\.assets\"\\],\n",
+   "replace": "    areas: [],\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}areas: \\[\"people\\.e[^]*?ns\"\\],\n",
+   "replace": "@@H44@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H44@@",
+   "replace": "    areas: [\"reports.audit\", \"reports.inspection\"@@Z224@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z224@@",
+   "replace": ", \"repor@@H45@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H45@@",
+   "replace": "ts.headcount\",\n      \"reports.documents\", \"intel@@Z225@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z225@@",
+   "replace": ".exit\", @@H46@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H46@@",
+   "replace": "\"intel.concerns\"],\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "    areas: [\"pay.fines\", \"it.assets\"],\n",
+   "replace": "    areas: [],\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}areas: \\[\"pe[^]*?ni\"\\],\n",
+   "replace": "    areas: [\"intel.alumni\"],\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {4}areas: \\[\"ti[^]*?ls\"\\],\n",
+   "replace": "    areas: [\"people.goals\"],\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": " {6}\"reports\\.das[^]*?red\",\n",
+   "replace": "      \"reports.audit\", \"intel.org-merge-shared\",\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": "  \"pay\\.ru[^]*?lip\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": "  \"people\\.of[^]*?tes\",\n",
+   "replace": "@@H47@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H47@@",
+   "replace": "  \"reports.departments\", \n  \"reports.employer-cos@@Z226@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@Z226@@",
+   "replace": "t\",\n  @@H48@@"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "@@H48@@",
+   "replace": "\"reports.ask\", \"reports.templates\",\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "regex": true,
+   "find": "  \"tim[^]*?ver\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "find": "    const b = text.indexOf(\"const SANDBOX\");\n",
+   "replace": "    const b = text.indexOf(\"type Make\");\n"
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"a n[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"a time[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"a p[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"a t[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"a q[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"the no[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"pau[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/audit-coverage.test.ts",
+   "regex": true,
+   "find": "  it\\(\"an [^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "regex": true,
+   "find": "  \"led[^]*?yfx\",\n",
+   "replace": "  \"ledger\", \"payables\", \"reports\",\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "regex": true,
+   "find": "  \"pay[^]*?ime\",\n",
+   "replace": "  \"people\", \"time\",\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "regex": true,
+   "find": "  \"com[^]*?\\.ts\",\n",
+   "replace": "@@H73@@"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "@@H73@@",
+   "replace": "  \"components\", \"theme\", \"prefs\", \"pdf\", \"co@@Z247@@"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "@@Z247@@",
+   "replace": "nfig.ts\"@@H74@@"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "@@H74@@",
+   "replace": ",\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "regex": true,
+   "find": "const EXI[^]*?kr\"\\];\n",
+   "replace": "const EXISTING_OPTIONAL: string[] = [];\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "regex": true,
+   "find": "  \\{ from: \"a[^]*?lth; needs an okr port\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/registry-agree.test.ts",
+   "regex": true,
+   "find": "  it\\(\"[^]*?  \\}\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/absence|#/desk/access)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/agency)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/cover)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/dates)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/fuel)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/paste|#/exitdoc)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/fleet|#/hirepol)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/intel-pay|#/it)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/leaveadv|#/me/help)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/me/schedule)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/me/shifts)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/me/timecard|#/okr)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/otherpay|#/pay-run)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/paypolicy)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/esign)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/exit)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/files)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/hiring)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/more)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/moves)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/papers)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/recruiting)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/requests)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/safety)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/talent)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/verify)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/analysis)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/dashboard-hr)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/elements)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/files)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/journal)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/loans)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/nationality)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/overtime)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/safety-incidents)\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/sign-offs)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/summary)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/trend)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/variance)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/resign)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/setup/migration)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/setup/pro)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/setup/rule-change)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/against)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/attendance)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/balances)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/clock-log)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/more)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/overtime)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/plan)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/punches)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/register)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/roster)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/schedules)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/shifts)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/today)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/warnings)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off)\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/absence|#/desk/access)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/agency)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/cover)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/dates)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/fuel)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/desk/paste|#/exitdoc)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/fleet|#/hirepol)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/intel-pay|#/it)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/leaveadv|#/me/help)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/me/schedule)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/me/shifts)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/me/timecard|#/okr)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/otherpay|#/pay-run)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/paypolicy)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/esign)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/exit)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/files)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/hiring)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/more)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/moves)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/papers)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/recruiting)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/requests)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/safety)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/talent)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/people/verify)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/analysis)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/dashboard-exec)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/dashboard-hr)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/elements)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/files)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/journal)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/loans)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/nationality)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/overtime)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/safety-incidents)\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/sign-offs)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/summary)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/trend)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/reports/variance)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/resign)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/setup/migration)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/setup/pro)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/setup/rule-change)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/against)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/attendance)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/balances)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/clock-log)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/more)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/overtime)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/plan)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/punches)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/register)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/roster)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/schedules)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/shifts)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off/today)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/warnings)(/[^\\n]*)?\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "regex": true,
+   "find": "^## (#/time-off)\\n[^]*?(?=^## |(?![^]))",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "import { filesUnder, readWeb } from \"../helpers/files\";",
+   "replace": "@@K1@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "\"tests/unit/fixtures/today-set.json\"));\n",
+   "replace": "@@K3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "regex": true,
+   "find": "expect\\(panels\\)[.]toEqual\\(\\[[^]*?\\]\\);",
+   "replace": "expect(panels).toEqual([\"intel\"]);"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "toHaveLength(51 + ADDED.slices)",
+   "replace": "toHaveLength(23)"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "regex": true,
+   "find": "\"hiring\", \"asks\", \"it\"[^]*?\"warnings\"\\]\\);",
+   "replace": "@@K24@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": ".toEqual([\"pro\"]);",
+   "replace": ".toEqual([]);"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "regex": true,
+   "find": "\"hiring\", \"asks\", \"recruiting\"[^]*?\"warnings\"\\]\\);",
+   "replace": "@@K29@@"
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Role } from "../../demo/state";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
-import { useMakerChecker } from "../../pay/parts";
+import { useMakerChecker } from "../../demo/makerChecker";
 import b from "../../ui/button.module.css";
 import { Empty } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";

@@ -223,3 +223,7 @@ export const absence: ArOf<typeof en> = {
   bfOpen: "فتح صفحة الموظف",
   bfClose: "إغلاق",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { absence: typeof absence }
+}

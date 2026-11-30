@@ -1,0 +1,9 @@
+{
+  "pay": [
+    "payrun", "pay", "payroll-extras", "money-roll", "variable-pay",
+    "expense-chain", "rule-change", "pay-chain", "leave-advance"
+  ],
+  "intel": ["intel-pay"],
+  "reports": ["dashboards-d3"],
+  "resign": ["exit-settlement", "exit-sign"]
+}

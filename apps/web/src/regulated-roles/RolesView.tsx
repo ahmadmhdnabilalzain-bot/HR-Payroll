@@ -3,7 +3,7 @@ import { navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
-import { Outside } from "../pay/parts";
+import { Outside } from "../shell/Outside";
 import { FilterList, ReportPage, StatusPill } from "../ui/templates";
 import type { StatusTone } from "../ui/templates";
 import type { ViewProps } from "../views";

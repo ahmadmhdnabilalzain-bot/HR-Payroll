@@ -515,3 +515,7 @@ export const swIntelPay: ArOf<typeof en> = {
   wpsDocMonth: "ملف هذا الشهر",
   wpsLeftAfter: "المتبقي بعد الإصلاحات المطبّقة على النسخة",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swIntelPay: typeof swIntelPay }
+}

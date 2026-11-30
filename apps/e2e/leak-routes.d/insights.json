@@ -1,0 +1,62 @@
+{
+ "hr": [
+  "#/insights/website",
+  "#/insights/social",
+  "#/insights/import",
+  "#/insights/analysis/acquisition",
+  "#/insights/analysis/campaigns",
+  "#/insights/analysis/funnel",
+  "#/insights/analysis/content",
+  "#/insights/analysis/compare",
+  "#/insights/saved",
+  "#/insights/schedules",
+  "#/insights/alerts",
+  "#/insights/access",
+  "#/insights/privacy"
+ ],
+ "gm": [
+  "#/insights/website",
+  "#/insights/social",
+  "#/insights/import",
+  "#/insights/analysis/acquisition",
+  "#/insights/analysis/campaigns",
+  "#/insights/analysis/funnel",
+  "#/insights/analysis/content",
+  "#/insights/analysis/compare",
+  "#/insights/saved",
+  "#/insights/schedules",
+  "#/insights/alerts",
+  "#/insights/access",
+  "#/insights/privacy"
+ ],
+ "manager": [
+  "#/insights/website",
+  "#/insights/social",
+  "#/insights/import",
+  "#/insights/analysis/acquisition",
+  "#/insights/analysis/campaigns",
+  "#/insights/analysis/funnel",
+  "#/insights/analysis/content",
+  "#/insights/analysis/compare",
+  "#/insights/saved",
+  "#/insights/schedules",
+  "#/insights/alerts",
+  "#/insights/access",
+  "#/insights/privacy"
+ ],
+ "branch_manager": [
+  "#/insights/website",
+  "#/insights/social",
+  "#/insights/import",
+  "#/insights/analysis/acquisition",
+  "#/insights/analysis/campaigns",
+  "#/insights/analysis/funnel",
+  "#/insights/analysis/content",
+  "#/insights/analysis/compare",
+  "#/insights/saved",
+  "#/insights/schedules",
+  "#/insights/alerts",
+  "#/insights/access",
+  "#/insights/privacy"
+ ]
+}

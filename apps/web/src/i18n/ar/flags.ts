@@ -107,3 +107,7 @@ export const flags: ArOf<typeof en> = {
     "الخاص بالعميل، ويُربط لكل عميل. تعرض القائمة ما وصل. تسجيل " +
     "الحضور والانصراف في التطبيق لمن يعملون من المنزل.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { flags: typeof flags }
+}

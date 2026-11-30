@@ -6,12 +6,35 @@
  * (leak-scan, failopen, no-blank-page). The unit test
  * `scripts/e2e-shards.test.mjs` (root) keeps every spec in a shard.
  *
+ * The "quick" shards are defined here WITHOUT specs. Their members come
+ * from `e2e/shards.d/<module>.json`, one file per module, each
+ * {"<shard name>": ["spec-name", ...]}, found by a directory read. A
+ * client copy that removes a module deletes its spec files and its
+ * shards.d file: nothing else to edit. A quick shard left with no spec
+ * drops out. `checkShards()` (run by `verify` and the unit test) names
+ * a spec in no shard and a shards.d entry for a missing spec or shard.
+ * The walks and failopen shards are platform: their specs are listed
+ * here.
+ *
  * Fields: files (spec paths), grep (a title filter), project, env,
  * timeoutMin (the whole shard is stopped after this), group
  * (quick, walks or failopen: what `all` runs, in that order).
  */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const WEB = fileURLToPath(new URL("../", import.meta.url));
+const DIR = fileURLToPath(new URL("../e2e/shards.d/", import.meta.url));
 
 const spec = (...names) => names.map((n) => `e2e/${n}.spec.ts`);
+
+/** shards.d/*.json, in file-name order: [{ file, shards }]. */
+const readMembers = () => existsSync(DIR)
+  ? readdirSync(DIR).filter((f) => f.endsWith(".json")).sort()
+    .map((file) => ({ file,
+      shards: JSON.parse(readFileSync(DIR + file, "utf8")) }))
+  : [];
+const members = readMembers();
 
 const ROLES = ["hr", "gm", "manager", "employee", "it"];
 const SIZES = { phone: "428x926", desktop: "1366x768" };
@@ -19,88 +42,25 @@ const SIZES = { phone: "428x926", desktop: "1366x768" };
 const shard = (name, group, timeoutMin, files, more = {}) =>
   [name, { group, timeoutMin, files, ...more }];
 
+/** A quick shard: its specs come from shards.d (see the header). */
+const q = (name, timeoutMin, more = {}) =>
+  shard(name, "quick", timeoutMin, [], more);
+
 const quick = [
-  shard("core", "quick", 20, spec("smoke", "opening", "sign-in-access",
-    "seats", "home-me", "w1c-misc", "messages", "safety", "privacy",
-    "messaging-channel", "monitoring", "privacy-removal",
-    "fix1-consistency", "fix4",
-    "action-first", "session-reminder", "arabic-rtl", "entities-chat",
-    "waiting-count")),
-  shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
-    "report-builder", "exppolicy", "airticket",
-    "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
-    "pdf", "sandbox-ledger", "rule-change", "checks-wp", "pay-chain",
-    "ux-pay-items",
-    "leave-advance", "pay-elements", "payroll-depth-b",
-    "entities-fx",
-    // Payroll depth 2 (task 25).
-    "mid-month-change", "deduction-basis", "repeat-safe-run",
-    "server-parity", "selective-payments")),
-  shard("people", "quick", 25, spec("people-moves", "team", "papers",
-    "expiry-papers", "exit-files", "esign-d5", "hiring", "recruiting",
-    "talent", "hiring-req",
-    "hire-cost", "part-time",
-    "labour-rules", "appraisals", "org-grades-bb3", "okr", "learning",
-    "policies-h15", "home-people-d", "job-postings", "mail-merge",
-    "open-document", "docread", "entities-group", "entities-moves",
-    "ats-depth", "engage", "review360", "ux-people-lifecycle",
-    "ux-people-ideas")),
-  shard("requests", "quick", 25, spec("ask-words", "asks-bb1",
-    "requests-wp14", "it-requests", "waiting-count", "pro-share",
-    "pro-transaction", "ops-bb4", "audit-room", "accountant-workspace",
-    "audit-grows", "workflow-builder", "assist", "assist-ai", "ux-flow",
-    "ux-shell-modes", "waiting-count")),
-  shard("time", "quick", 20, spec("time", "time-finish", "shifts", "clock",
-    "shift-rotation",
-    "planning-wp25", "fleet", "compoff-bradford",
-    "wfh-agent", "punch-devices", "devices", "billing", "dayrules",
-    "staffing", "partleave", "calsync",
-    // Attendance in pay and back from long leave (payroll depth D).
-    "attendance-pay", "meetings")),
-  shard("intel", "quick", 25, spec("intel-governance-seats",
-    "intel-governance", "intel-ops", "intel-pay", "intel-people",
-    "intel-workforce", "emirati", "insights", "insights-deep",
-    "pension-dews", "pension-gcc",
-    "pay-benchmarks",
-    // The intelligence ideas of task 35 (30 Nov): desk modules.
-    "desk-midday", "desk-residence", "desk-cashflow", "desk-remit",
-    "desk-focus", "desk-space", "desk-quota", "desk-hiroi",
-    "desk-dupwork", "desk-building", "desk-ctflags", "desk-policygap",
-    "desk-ipleak")),
-  shard("reports", "quick", 20, spec("reports-wp7", "dashboards-d3",
-    "data-display",
-    "explain-figures", "verify-wp27", "sweep-wp19-reports",
-    "scheduled-reports")),
-  shard("ui-conformance", "quick", 20, spec("ui-conformance")),
-  shard("setup", "quick", 15, spec("setup-access", "setup-erp",
-    "setup-rules", "setup-structure", "connectors")),
-  shard("sweeps", "quick", 20, spec("sweep-people", "sweep-wp19-more")),
-  shard("blank-ratchet", "quick", 30, spec("blank-pages")),
-  shard("session", "quick", 10, spec("session-reminder")),
-  shard("resign", "quick", 15, spec("resign", "exit-settlement",
-    "exit-sign")),
-  shard("bulk", "quick", 15, spec("bulk-settle")),
-  shard("ledger", "quick", 20, spec("ledger", "ledger-export", "bank-feed",
-    "tax-returns", "books")),
-  shard("payables", "quick", 20, spec("payables", "red-flags", "stock",
-    "stock-depth", "assets", "budgets", "sales", "bank-channel",
-    // Purchase hands its matched bill to Payables (task 17).
-    "purchase")),
-  shard("einvoice", "quick", 15, spec("einvoice-readiness")),
-  shard("crm", "quick", 15, spec("crm")),
-  shard("warnings", "quick", 15, spec("warnings", "er-sick-misconduct")),
-  shard("security-platform", "quick", 25, spec("second-step",
-    "photo-privacy", "residency", "config-versions", "notify-email",
-    "notify-cards", "security-review")),
-  shard("people-core", "quick", 25, spec("peopleterms", "dataimport",
-    "suspension", "tempstaff", "docgaps", "intranet")),
-  shard("golden", "quick", 25, spec("golden-text"),
+  q("core", 20), q("pay", 20), q("people", 25), q("requests", 25),
+  q("time", 20), q("intel", 25), q("reports", 20),
+  q("ui-conformance", 20), q("setup", 15), q("sweeps", 20),
+  // Runs with the walks' settings (the later definition won before).
+  shard("blank-ratchet", "walks", 40, spec("blank-pages"),
     { project: "desktop" }),
+  q("session", 10), q("resign", 15), q("bulk", 15), q("ledger", 20),
+  q("payables", 20), q("einvoice", 15), q("crm", 15), q("warnings", 15),
+  q("security-platform", 25), q("people-core", 25),
+  q("golden", 25, { project: "desktop" }),
   // The phone matrix's known-answer checks and a smoke walk; the whole
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
-  shard("devices", "quick", 10, spec("devices"), { project: "desktop" }),
-  shard("scenarios", "quick", 20, spec("scenario-month", "scenario-flows",
-    "scenario-journeys")),
+  q("devices", 10, { project: "desktop" }),
+  q("scenarios", 20),
 ];
 
 const walks = [
@@ -117,9 +77,7 @@ const walks = [
   ...["najma", "mirsal", "elnilein"].map((t) => shard(`leak-${t}`, "walks",
     45, spec("leak-scan"), { grep: `while hidden: ${t},`,
       project: "desktop" })),
-  // The LEDGER 24v ratchet: every route of every seat shows something.
-  shard("blank-ratchet", "walks", 40, spec("blank-pages"),
-    { project: "desktop" }),
+  // (The LEDGER 24v ratchet, blank-ratchet, sits in the list above.)
   shard("blank-bank", "walks", 40, spec("no-blank-page"),
     { grep: "bank, ", project: "desktop" }),
   ...["najma", "mirsal", "elnilein"].map((t) => shard(`blank-${t}`,
@@ -140,5 +98,46 @@ const failopen = [
     }))),
 ];
 
-export const SHARDS = Object.fromEntries([...quick, ...walks, ...failopen]);
+const all = Object.fromEntries([...quick, ...walks, ...failopen]);
+const fixed = new Set(Object.values(all).flatMap((s) => s.files));
+for (const { shards } of members) {
+  for (const [name, names] of Object.entries(shards)) {
+    if (all[name] !== undefined) all[name].files.push(...spec(...names));
+  }
+}
+for (const s of Object.values(all)) s.files = [...new Set(s.files)];
+
+/** Quick shards with no spec left (their module was removed) drop out. */
+export const SHARDS = Object.fromEntries(Object.entries(all)
+  .filter(([, s]) => s.group !== "quick" || s.files.length > 0));
 export const GROUPS = ["quick", "walks", "failopen"];
+
+/** Problems with shard membership, as messages ([] when sound). */
+export const checkShards = (dir = WEB) => {
+  const out = [];
+  const listed = new Set(members.flatMap((m) => Object.values(m.shards)
+    .flatMap((names) => spec(...names))));
+  for (const f of fixed) listed.add(f);
+  const onDisk = readdirSync(dir + "e2e").filter((f) =>
+    f.endsWith(".spec.ts")).map((f) => `e2e/${f}`);
+  for (const f of onDisk) {
+    if (!listed.has(f)) {
+      out.push(`${f} is in no shard: add it to a file in ` +
+        `e2e/shards.d/ (one per module)`);
+    }
+  }
+  for (const { file, shards: byName } of members) {
+    for (const [name, names] of Object.entries(byName)) {
+      if (all[name] === undefined || all[name].group !== "quick") {
+        out.push(`e2e/shards.d/${file}: "${name}" is not a quick shard`);
+      }
+      for (const f of spec(...names)) {
+        if (!existsSync(dir + f)) {
+          out.push(`e2e/shards.d/${file}: ${name}: ${f} does not exist ` +
+            `(if the module was removed, delete ${file})`);
+        }
+      }
+    }
+  }
+  return out;
+};

@@ -468,3 +468,7 @@ export const swFleetIt: ArOf<typeof en> = {
   isReceive: "استلام 5",
   isEmpty: "لا توجد أصناف في المخزون.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swFleetIt: typeof swFleetIt }
+}

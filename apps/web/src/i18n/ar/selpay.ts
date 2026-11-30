@@ -79,3 +79,7 @@ export const selpay: ArOf<typeof en> = {
   runOpen: "فتح الدفع الجزئي",
   fileNote: "يدفع الملف الجزء المستحق الآن فقط لمن لديهم تجزئة.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { selpay: typeof selpay }
+}

@@ -1,6 +1,6 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import type { Area } from "../nav/types";
-import { meOf } from "../payrun/flow/view";
+import { meOf } from "../signoff/helpers";
 import { personFor } from "../demo/time-off";
 import { waitingMapAsks } from "./mapLog";
 import { waitingAsks } from "./periods";

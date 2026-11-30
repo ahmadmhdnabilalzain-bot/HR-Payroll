@@ -652,3 +652,7 @@ export const swPay = {
   stmPdfAtt: "Attainment (sales booked against the target)",
   stmPdfBand: "{label} ({rate} on the sales in this band)",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swPay: typeof swPay }
+}

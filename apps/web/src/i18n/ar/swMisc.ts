@@ -658,3 +658,7 @@ export const swMisc: ArOf<typeof en> = {
   uiWaitingFor: "بانتظار {name}",
   uiUndo: "تراجع",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { swMisc: typeof swMisc }
+}

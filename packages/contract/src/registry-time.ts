@@ -9,6 +9,7 @@ import * as lp from "./time-leave-policy";
 import * as wfh from "./time-wfh";
 import * as wd from "./time-wfh-data";
 import * as cal from "./time-calendar";
+import * as staffing from "./routes-staffing";
 
 function named(mod: Record<string, unknown>, names: readonly string[]) {
   const out: Record<string, z.ZodType> = {};
@@ -55,4 +56,5 @@ export const TIME_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   ...named(cal, ["CalendarEntry", "CalendarDay", "CalendarDayList",
     "AvailabilityDay", "AvailabilityDayList", "StaffingPut",
     "DepartmentStaffing", "AttendanceFlag", "AttendanceFlagList"]),
+  ...named(staffing, ["StaffingFlagView", "StaffingFlagList"]),
 };

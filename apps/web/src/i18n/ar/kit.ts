@@ -18,3 +18,7 @@ export const kit: ArOf<typeof en> = {
   saved: "تم الحفظ",
   more: "إجراءات أخرى",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { kit: typeof kit }
+}

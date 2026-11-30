@@ -524,3 +524,7 @@ export const swIntelPay = {
   wpsDocMonth: "This month's file",
   wpsLeftAfter: "Left after the fixes applied to the copy",
 } as const;
+
+declare module "../types" {
+  interface EnCatalogParts { swIntelPay: typeof swIntelPay }
+}

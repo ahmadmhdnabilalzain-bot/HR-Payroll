@@ -152,3 +152,7 @@ export const devices: ArOf<typeof en> = {
   noteTitle: "بصمات أجهزة للمطابقة",
   noteText: "بصمات من أجهزة الحضور بالانتظار: {n}.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { devices: typeof devices }
+}

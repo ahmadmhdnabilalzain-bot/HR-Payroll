@@ -47,3 +47,7 @@ export const attpay = {
   outside: "Only HR and the General manager read this page.",
   readOnly: "The General manager reads this page; HR changes the policy.",
 } satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { attpay: typeof attpay }
+}

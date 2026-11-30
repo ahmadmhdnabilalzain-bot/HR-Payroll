@@ -19,3 +19,7 @@ export const explain: ArOf<typeof en> = {
   scope: "{scope}. بيانات وهمية.",
   how: "طريقة الحساب",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { explain: typeof explain }
+}

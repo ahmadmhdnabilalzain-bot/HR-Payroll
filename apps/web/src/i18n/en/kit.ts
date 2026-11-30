@@ -16,3 +16,7 @@ export const kit = {
   saved: "Saved",
   more: "More actions",
 } as const satisfies EnNamespace;
+
+declare module "../types" {
+  interface EnCatalogParts { kit: typeof kit }
+}
