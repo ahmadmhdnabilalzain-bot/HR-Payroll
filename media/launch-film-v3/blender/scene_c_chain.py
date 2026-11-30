@@ -41,9 +41,9 @@ LINK_Z = PD / 2 + 0.006 + LINK_T / 2    # bar offset from the plate mid-plane
 LINK_H = 2 * PIN_R + 0.016              # bar height (stadium)
 
 # arc layout: plates tangent to a circle of radius RC (centre behind the chain)
-RC = 8.0
-SPACING = 1.06
-PHI_END = 8.0                           # degrees, node 7 (index 6)
+RC = 4.2
+SPACING = 0.98
+PHI_END = 6.0                           # degrees, node 7 (index 6)
 
 
 def node_phi(i):
@@ -54,9 +54,9 @@ def node_matrix(i):
     phi = node_phi(i) * D2R
     pos = Vector((RC * math.sin(phi), RC - RC * math.cos(phi), 0.0))
     # base: plate face (+Z local) toward -Y, local +Y up; then yaw so the face looks along the
-    # outward normal (sin phi, -cos phi): that is a rotation of -phi about Z.
+    # outward normal (sin phi, -cos phi): a rotation of +phi about Z.
     base = Euler((90 * D2R, 0, 0)).to_matrix().to_4x4()
-    return Matrix.Translation(pos) @ Matrix.Rotation(-phi, 4, "Z") @ base
+    return Matrix.Translation(pos) @ Matrix.Rotation(phi, 4, "Z") @ base
 
 
 def lit_amount(i, f):
@@ -186,18 +186,22 @@ def node_pos(i):
     return node_matrix(i).translation.copy()
 
 
+CAM = dict(az0=-38.0, az1=2.0, d0=10.5, d1=7.6, el0=14.0, el1=9.0,
+           t1_off=(0.95, 0.0, -0.02))
+
+
 def camera_at(f):
+    """Orbit (~40 deg) about the arc centre O, easing in and out; the look target eases from
+    the middle of the chain to just right of node 7."""
     e = C.ease_in_out_sine(f / 71.0)
-    pivot = node_pos(3).lerp(node_pos(6), 0.35)
-    az = C.lerp(-24.0, 16.0, e) * D2R           # 40 degree orbit about the vertical axis
-    dist = C.lerp(7.2, 5.5, e)
-    el = C.lerp(13.0, 8.0, e) * D2R
-    cam = pivot + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el),
-                          math.sin(el))) * dist
-    # look target eases from the chain centre to just right of node 7, so node 7 sits
-    # right of centre with room for the label on its right
-    t0 = node_pos(3) + Vector((0.2, 0, -0.05))
-    t1 = node_pos(6) + Vector((0.95, 0.0, -0.02))
+    O = Vector((0.0, RC, 0.0))
+    az = C.lerp(CAM["az0"], CAM["az1"], e) * D2R
+    dist = C.lerp(CAM["d0"], CAM["d1"], e)
+    el = C.lerp(CAM["el0"], CAM["el1"], e) * D2R
+    cam = O + Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el),
+                      math.sin(el))) * dist
+    t0 = node_pos(3).lerp(node_pos(4), 0.5) + Vector((0, 0, -0.10))
+    t1 = node_pos(6) + Vector(CAM["t1_off"])
     tgt = t0.lerp(t1, C.ease_in_out_cubic(f / 71.0))
     return cam, tgt
 
@@ -228,6 +232,21 @@ def main():
     cam = C.make_camera("cam", lens=50.0)
     C.set_dof(cam, fstop=5.6, dist=6.0)
 
+    if os.environ.get("BC_DRY"):
+        for f in a.frame_list:
+            cpos, tgt = camera_at(f)
+            cam.location = cpos
+            C.look_at(cam, tgt)
+            bpy.context.view_layer.update()
+            row = []
+            for i, nd in enumerate(nodes):
+                M = nd["plate"].matrix_world
+                box = [M @ Vector((sx * PW / 2, sy * PH / 2, 0)) for sx in (-1, 1) for sy in (-1, 1)]
+                pp = C.project_points(scn, cam, box)
+                row.append("%d:[%.2f-%.2f,%.2f-%.2f]" % (i, min(p[0] for p in pp), max(p[0] for p in pp),
+                                                        min(p[1] for p in pp), max(p[1] for p in pp)))
+            print("DRY", f, " ".join(row))
+        return
     out = {}
     t = C.Timer()
     times = []
