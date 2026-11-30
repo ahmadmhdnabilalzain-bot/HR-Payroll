@@ -1,6 +1,7 @@
 import type { EnNamespace } from "../types";
 import { timeErrors } from "./errors-time";
 import { payCorrectionErrors } from "./errors-pay-correction";
+import { otherPayErrors } from "./errors-other-pay";
 
 /** One message per API error code, plus client-only codes. */
 export const errors = {
@@ -164,6 +165,7 @@ export const errors = {
     "be left out of a run.",
   ...timeErrors,
   ...payCorrectionErrors,
+  ...otherPayErrors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "This task cannot move to that status.",
   REQUISITION_NOT_OPEN: "This position is not open.",
