@@ -42,6 +42,7 @@ const quick = [
     "intel-governance", "intel-ops", "intel-pay", "intel-people",
     "intel-workforce", "emirati")),
   shard("reports", "quick", 20, spec("reports-wp7", "dashboards-d3",
+    "data-display",
     "explain-figures", "verify-wp27", "sweep-wp19-reports")),
   shard("setup", "quick", 15, spec("setup-access", "setup-erp",
     "setup-rules", "setup-structure")),
