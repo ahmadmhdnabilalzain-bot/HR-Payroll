@@ -6308,3 +6308,24 @@ docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
   page. Company-owned accounts only, no live platform call, no partnership
   claim. Master repo: everything on; headline figures untouched. Details:
   docs/verification/insights-deep-2026-11-30.md.
+
+### 24ea. Owner direction: insights entry, and the future MARKETING module (30 Nov 2026)
+- Social media insights and website insights stay SIMPLE: a module the client
+  presses; inside, a list of platforms (Instagram, Facebook, X, TikTok,
+  Snapchat, YouTube, LinkedIn), each with ONE 'Connect your account' button
+  (the client connects his own account; in the demo a labelled 'Demo
+  connection' behind a provider interface), plus a MAIN DASHBOARD that totals
+  all connected platforms (most active platform, engagement, growth, best post
+  and time) in plain words with explain drawers. Website insights the same
+  way with 'Connect your website'. Company-owned accounts only; no scraping.
+  Sent to build-insights-deep (task 31).
+- LATER, NOT BUILT NOW (not on the owner's priority list): a MARKETING module
+  family, called 'Social media and digital marketing', ONE group with three
+  categories: (1) digital social media; (2) digital marketing, including SEO
+  and the like; (3) the equivalent of SEO for AI agents and AI search (how
+  AI assistants and agents find, read and cite a company: often called
+  generative or answer engine optimisation). To be specified and built after
+  the current wave; sold as one group in client copies (24dm).
+- Process change (controller): remaining build sessions merge the newest
+  integration wave into their own branch and fix their own conflicts BEFORE
+  reporting done, so the controller's merges are clean and fast.
