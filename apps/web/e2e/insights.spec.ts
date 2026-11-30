@@ -5,7 +5,8 @@ import { expect, test, type Page } from "@playwright/test";
  * and phone. HR uses the demo source, opens the explain drawer, checks a
  * CSV with a problem (dry run), is refused a personal account, imports a
  * clean file and reads the log; the IT manager is turned away. Company
- * accounts only; nothing leaves the browser.
+ * accounts only; nothing leaves the browser. A fresh session opens
+ * filled (the Demo setup): connections, schedules, views, alert rules.
  */
 async function asRole(page: Page, name: string | RegExp): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
@@ -18,18 +19,81 @@ async function go(page: Page, hash: string): Promise<void> {
 
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
-test("demo source, dry run, personal account refused, import, IT out",
+/** Every date in a page's "Source:" line is on or before the demo day. */
+async function sourceDatesOk(page: Page): Promise<void> {
+  const line = page.locator("main").getByText(/^Source: /).first();
+  if (await line.count() === 0) return;
+  const dates = (await line.innerText()).match(/\d{4}-\d{2}-\d{2}/g) ?? [];
+  for (const d of dates) expect(d <= "2026-10-27").toBe(true);
+}
+
+test("opens filled, dry run, personal account refused, import, IT out",
   async ({ page }) => {
-    test.setTimeout(45_000);
-    await page.goto("/");
+    test.setTimeout(90_000);
+    await page.goto("/#/insights/social");
+    await expect(h1(page)).toHaveText("Social media insights");
+    await expect(page.getByText("Most active platform").first())
+      .toBeVisible();
+    await expect(page.getByRole("link", { name: /^Open dashboard/ }))
+      .toHaveCount(4);
+    await expect(page.getByRole("link", { name: /^Connect your account/ }))
+      .toHaveCount(3);
 
     await go(page, "#/insights/website");
     await expect(h1(page)).toHaveText("Website insights");
-    await expect(page.getByRole("link",
-      { name: "Connect your website" })).toBeVisible();
+    await expect(page.getByText(/Connected \(Demo connection/).first())
+      .toBeVisible();
+    await expect(page.getByRole("link", { name: "Connect your website" }))
+      .toHaveCount(0);
+    await expect(page.getByText(/Demo data: fictional figures/).first())
+      .toBeVisible();
+    await expect(page.getByText("No data yet")).toHaveCount(0);
 
+    for (const tab of ["funnel", "campaigns", "content", "compare"]) {
+      await go(page, `#/insights/analysis/${tab}`);
+      await expect(page.getByText("No data yet")).toHaveCount(0);
+      await expect(page.locator("main")).toContainText(/\d,\d{3}/);
+    }
+    await go(page, "#/insights/analysis/funnel");
+    await expect(page.getByRole("row", { name: /^Reach \d/ }))
+      .toBeVisible();
+
+    await go(page, "#/insights/saved");
+    for (const n of ["Website, last four weeks", "Where visitors come from",
+      "Social, last four weeks against the four before"]) {
+      await expect(page.getByRole("row", { name: new RegExp(n) }))
+        .toBeVisible();
+    }
+    await go(page, "#/insights/alerts");
+    await expect(page.getByRole("row",
+      { name: /Website visits fall by 20 percent/ })).toBeVisible();
+    await expect(page.getByRole("row",
+      { name: /Social engagement rate below 1 percent/ })).toBeVisible();
+    await go(page, "#/insights/schedules");
+    await expect(page.getByRole("combobox")).toHaveCount(2);
+    for (const sel of await page.getByRole("combobox").all()) {
+      await expect(sel).toHaveValue("weekly");
+    }
+    await expect(page.getByRole("button", { name: /^Run now/ }))
+      .toHaveCount(2);
+    await go(page, "#/insights/privacy");
+    await expect(page.getByText(/^Instagram: Demo connection/))
+      .toBeVisible();
     await go(page, "#/insights/import");
     await expect(h1(page)).toHaveText("Add data by file");
+    await expect(page.getByRole("row", { name: /Demo setup/ }).first())
+      .toBeVisible();
+
+    // No page shows a date after the demo day in its source line.
+    for (const h of ["social", "website", "social/instagram",
+      "analysis/acquisition", "analysis/campaigns", "analysis/funnel",
+      "analysis/content", "analysis/compare"]) {
+      await go(page, `#/insights/${h}`);
+      await expect(h1(page)).toBeVisible();
+      await sourceDatesOk(page);
+    }
+
+    await go(page, "#/insights/import");
     await page.getByRole("button", { name: "Use demo data for Website" })
       .click();
     await go(page, "#/insights/website");

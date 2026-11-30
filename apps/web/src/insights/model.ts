@@ -155,8 +155,8 @@ export function whyNot(log: readonly InsEvent[], e: InsDraft): Why | null {
     }
     case "connect": {
       const ok = e.data === "website" ? e.platform === "website"
-        : e.platform !== "website" && (PLATFORMS as readonly string[])
-          .includes(e.platform);
+        : e.platform !== "website" && e.platform !== "other" &&
+          (PLATFORMS as readonly string[]).includes(e.platform);
       if (!ok || e.account.trim() === "" || e.account.length > MAX_OWNER) {
         return "INS_BAD_CONNECT";
       }

@@ -1,5 +1,6 @@
 import { SEED_BY, SEED_ON } from "./seed-const";
-import { activeOf, type DataKind, type InsEvent } from "./model";
+import { activeOf, connectedOf, type DataKind, type InsEvent }
+  from "./model";
 
 /**
  * Scheduled imports from the Demo source. A schedule is only a rule that
@@ -102,7 +103,9 @@ export function plannedRun(ins: readonly InsEvent[], data: DataKind)
   if (a !== null && a.origin === "csv") {
     return { from: null, through: DEMO_FIRST, why: "SC_CSV_IN_FORCE" };
   }
-  const from = a === null ? null : (a.through ?? DEMO_END);
+  const connected = connectedOf(ins, data).length > 0;
+  const from = a === null ? (connected ? DEMO_END : null)
+    : (a.through ?? DEMO_END);
   const through = nextThrough(from);
   return { from, through,
     why: from !== null && from >= DEMO_END ? "SC_UP_TO_DATE" : null };
