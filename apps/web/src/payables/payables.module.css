@@ -128,26 +128,6 @@
   gap: var(--space-3);
   align-items: center;
 }
-.status {
-  align-self: start;
-  padding: 2px var(--space-3);
-  border: 1px solid var(--color-divider-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  white-space: nowrap;
-}
-.status[data-state="booked"],
-.status[data-state="signed-off"],
-.status[data-state="paid"] {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-.status[data-state="declined"] {
-  border-style: dashed;
-}
-.status[data-state="waiting"] {
-  border-color: var(--color-text);
-}
 .form {
   display: grid;
   gap: var(--space-3);
@@ -230,8 +210,10 @@
 .table th {
   font-weight: 600;
 }
+.table .num,
 .num {
   text-align: end;
+  font-variant-numeric: tabular-nums;
 }
 .scroll {
   overflow-x: auto;
@@ -263,4 +245,13 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: baseline;
+}
+.owed {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
 }

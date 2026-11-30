@@ -323,6 +323,21 @@ export const WORDS = {
     "journal. A balance on the wrong side of its account is shown, " +
     "never hidden.", "مبني بميزان المراجعة في المحرك على كل القيود " +
     "المرحَّلة. الرصيد على الجانب المعاكس يُعرض ولا يُخفى."],
+  "t.ex.debit": ["Debit total", "إجمالي المدين"],
+  "t.ex.credit": ["Credit total", "إجمالي الدائن"],
+  "t.ex.total": ["Each account's figure in this column, added up from " +
+    "the journals posted so far.", "رقم كل حساب في هذا العمود، " +
+    "مجموعًا من القيود المرحَّلة حتى الآن."],
+  "t.ex.row": ["The journal lines posted to {account}, added up.",
+    "سطور القيود المرحَّلة إلى {account}، مجموعة."],
+  "t.ex.rule": ["Every posted journal balances before it counts, so the " +
+    "debit column and the credit column add up to the same figure.",
+  "كل قيد مرحَّل يتوازن قبل أن يُحتسب، فيجتمع عمودا المدين والدائن " +
+    "على الرقم نفسه."],
+  "t.ex.notComputed": ["Journals waiting for sign-off are not in this " +
+    "figure.", "القيود التي تنتظر التوقيع ليست في هذا الرقم."],
+  "t.ex.scope": ["Every posted journal, to the demo's today.",
+    "كل قيد مرحَّل حتى اليوم في العرض."],
   // Periods.
   "p.title": ["Periods and close", "الفترات والإقفال"],
   "p.lede": ["A month is open, soft-closed or closed. Moving one needs a " +

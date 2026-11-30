@@ -66,6 +66,18 @@ describe("the ledger pages", () => {
     expect(screen.getAllByText(/5010 Salaries/).length).toBeGreaterThan(0);
   });
 
+  it("gives the trial balance figures a dotted working to open",
+    async () => {
+      await show(["trial"], { approve: run });
+      await screen.findByText("Debits equal credits, exactly", {}, LONG);
+      const triggers = document.querySelectorAll("[data-explain-src^=" +
+        "\"ledger-trial:\"]");
+      // The hero, the two totals and each account's debit or credit.
+      expect(triggers.length).toBeGreaterThan(3);
+      expect(document.querySelector("[data-explain-src=" +
+        "\"ledger-trial:debit\"]")).not.toBeNull();
+    });
+
   it("opens a journal and an account from their routes", async () => {
     await show(["journals", "auto:pay-run:2026-10"],
       { approve: run });

@@ -21,11 +21,39 @@ const NEXT: readonly { key: WordKey; event: string }[] = [
   { key: "ev.expense-claim", event: "expense-claim" },
   { key: "ev.expense-paid", event: "expense-paid" }];
 
-/** What waits for sign-off, and where each posting event stands. */
-function Panels(p: { api: LedgerApi; say: Say }) {
+/** What waits for sign-off: an action, so it stays above the table. */
+function Waiting(p: { api: LedgerApi; say: Say }) {
   const { lang } = useLocale();
   const { api, say } = p;
   const waiting = waitingJournals(api.s.ledgerLog);
+  if (waiting.length === 0) return null;
+  return (
+    <section className={s.card} aria-label={say("draft.title")}>
+      <h2 className={s.h2}>{say("draft.title")}</h2>
+      <ul className={s.list}>
+        {waiting.map((j) => (
+          <li key={j.seq} className={s.item}>
+            <span className={s.itemMain}>
+              <a className={s.link}
+                href={hrefOf("ledger", "journals", `man:${j.seq}`)}>
+                {j.memo}</a>
+              <span className={s.note}>{say("draft.by", {
+                name: api.d.employee(j.by).name.en,
+                date: formatDate(j.on, lang) })}</span>
+            </span>
+            <DraftActions seq={j.seq} ledger={api} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Where each posting event stands: under the journals, not over them,
+ * so the posted journal is the first thing on the page. */
+function Panels(p: { api: LedgerApi; say: Say }) {
+  const { lang } = useLocale();
+  const { api, say } = p;
   const stand = (event: string): { text: string; done: boolean } => {
     const x = api.ledger.standing.find((r) => r.event === event);
     return x === undefined ? { text: "", done: false }
@@ -35,26 +63,6 @@ function Panels(p: { api: LedgerApi; say: Say }) {
   };
   return (
     <>
-      {waiting.length > 0 && (
-        <section className={s.card} aria-label={say("draft.title")}>
-          <h2 className={s.h2}>{say("draft.title")}</h2>
-          <ul className={s.list}>
-            {waiting.map((j) => (
-              <li key={j.seq} className={s.item}>
-                <span className={s.itemMain}>
-                  <a className={s.link}
-                    href={hrefOf("ledger", "journals", `man:${j.seq}`)}>
-                    {j.memo}</a>
-                  <span className={s.note}>{say("draft.by", {
-                    name: api.d.employee(j.by).name.en,
-                    date: formatDate(j.on, lang) })}</span>
-                </span>
-                <DraftActions seq={j.seq} ledger={api} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
       <section className={s.card} aria-label={say("next.title")}>
         <h2 className={s.h2}>{say("next.title")}</h2>
         <p className={s.note}>{say("next.sub")}</p>
@@ -106,7 +114,8 @@ export function JournalsPage() {
       figure={{ label: say("journals.figure"),
         value: <span className="tabular">{formatNumber(rows.length,
           lang)}</span> }}
-      chart={<Panels api={api} say={say} />}
+      chart={<Waiting api={api} say={say} />}
+      after={<Panels api={api} say={say} />}
       columns={[{ label: say("col.number") }, { label: say("col.date") },
         { label: say("col.source") }, { label: say("col.memo") },
         { label: say("col.amount"), end: true, money: true },

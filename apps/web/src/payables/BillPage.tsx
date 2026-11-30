@@ -2,7 +2,8 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { Amt, crumb, Page, Status, Tabs } from "./Bits";
+import { Amt, crumb, headerToneOf, Page, Tabs } from "./Bits";
+import { DataTable } from "../ui/DataTable";
 import { whereOf } from "./where";
 import { BillForm } from "./BillForm";
 import { maySign, mayWork } from "./access";
@@ -72,15 +73,14 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
     bill.by === pay.me;
   return (
     <Page title={say("bill.heading", { n: bill.number === ""
-      ? say("bill.noNumber") : bill.number })}>
+      ? say("bill.noNumber") : bill.number })}
+      state={{ word: say(`bs.${bill.state}`),
+        tone: headerToneOf(bill.state) }}>
       <Tabs at="bills" say={say} />
       {crumb(pay, "form.back", ["bills"])}
-      <div className={s.actions}>
-        <Status state={bill.state} word={say(`bs.${bill.state}`)} />
-        {bill.state === "paid" && <span className={s.muted}>
-          {billConfirmed(w, pay.rec, bill.id) ? say("bill.confirmed")
-            : say("bill.notOnStatement")}</span>}
-      </div>
+      {bill.state === "paid" && <p className={s.muted}>
+        {billConfirmed(w, pay.rec, bill.id) ? say("bill.confirmed")
+          : say("bill.notOnStatement")}</p>}
       <ul className={s.where}>
         <li><strong>{say("form.supplier")}</strong>
           {sup === undefined ? "-" : <a href={hrefOf("payables", "suppliers",
@@ -98,30 +98,24 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
         {bill.dupReason !== "" && <li><strong>{say("bill.dupReason")}
         </strong>{bill.dupReason}</li>}
       </ul>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr><th>{say("bill.line")}</th><th>{say("form.account")}</th>
-            <th>{say("form.tax")}</th><th className={s.num}>
-              {say("bill.net")}</th><th className={s.num}>{say("bill.vat")}
-            </th></tr></thead>
-          <tbody>
-            {bill.lines.map((l) => (
-              <tr key={l.id}><td>{l.description}</td>
-                <td>{l.account === "" ? "-"
-                  : accountLabel(l.account, pay.lang)}</td>
-                <td>{l.taxCode} {TAX_CODE_NAMES[l.taxCode][pay.lang]}</td>
-                <td className={s.num}><Amt n={l.net} /></td>
-                <td className={s.num}>{l.vat === null ? "-"
-                  : <Amt n={l.vat} />}</td></tr>))}
-          </tbody>
-          <tfoot><tr><th colSpan={3}>{say("bill.total")}</th>
-            <td className={s.num}><Amt n={billNet(bill)} /></td>
-            <td className={s.num}><Amt n={billVat(bill)} /></td></tr>
-          <tr><th colSpan={3}>{say("bill.owed")}</th>
-            <td className={s.num} colSpan={2}><Amt n={billTotal(bill)} />
-            </td></tr></tfoot>
-        </table>
-      </div>
+      <DataTable caption={say("bill.line")} rows={bill.lines}
+        rowKey={(l) => l.id}
+        columns={[
+          { key: "line", head: say("bill.line"), cell: (l) =>
+            l.description },
+          { key: "account", head: say("form.account"), cell: (l) =>
+            l.account === "" ? "" : accountLabel(l.account, pay.lang) },
+          { key: "tax", head: say("form.tax"), cell: (l) =>
+            `${l.taxCode} ${TAX_CODE_NAMES[l.taxCode][pay.lang]}` },
+          { key: "net", head: say("bill.net"), end: true, cell: (l) =>
+            <Amt n={l.net} /> },
+          { key: "vat", head: say("bill.vat"), end: true, cell: (l) =>
+            l.vat === null ? "" : <Amt n={l.vat} /> },
+        ]}
+        totals={{ line: say("bill.total"), net: <Amt n={billNet(bill)} />,
+          vat: <Amt n={billVat(bill)} /> }} />
+      <p className={s.owed}><span>{say("bill.owed")}</span>
+        <strong><Amt n={billTotal(bill)} /></strong></p>
       {dups.length > 0 && bill.state !== "paid" && (
         <p className={s.note}>{say("bill.dupNote", { n: dups.map((d) =>
           billOf(w, d.of)?.number ?? "").join(", ") })}</p>)}
@@ -209,22 +203,17 @@ export function BillPage(p: { pay: Pay; id: string; edit: boolean }) {
         <>
           <h2 className={s.h2}>{say("where.journal")}</h2>
           <p className={s.muted}>{say("where.journalNote")}</p>
-          <div className={s.scroll}>
-            <table className={s.table}>
-              <thead><tr><th>{say("form.account")}</th>
-                <th className={s.num}>{say("jr.debit")}</th>
-                <th className={s.num}>{say("jr.credit")}</th></tr></thead>
-              <tbody>
-                {events.lines.map((l, i) => (
-                  <tr key={`${l.account}${i}`}><td>{accountLabel(
-                    l.account, pay.lang)}</td>
-                  <td className={s.num}>{l.debit > 0n
-                    ? <Amt n={Number(l.debit)} /> : ""}</td>
-                  <td className={s.num}>{l.credit > 0n
-                    ? <Amt n={Number(l.credit)} /> : ""}</td></tr>))}
-              </tbody>
-            </table>
-          </div>
+          <DataTable caption={say("where.journal")} rows={events.lines}
+            rowKey={(l) => `${l.account}-${l.debit}-${l.credit}`}
+            columns={[
+              { key: "account", head: say("form.account"), cell: (l) =>
+                accountLabel(l.account, pay.lang) },
+              { key: "debit", head: say("jr.debit"), end: true, cell: (l) =>
+                l.debit > 0n ? <Amt n={Number(l.debit)} /> : "" },
+              { key: "credit", head: say("jr.credit"), end: true,
+                cell: (l) => l.credit > 0n
+                  ? <Amt n={Number(l.credit)} /> : "" },
+            ]} />
         </>)}
     </Page>
   );
