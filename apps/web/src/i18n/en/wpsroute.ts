@@ -8,11 +8,11 @@ export const wpsroute = {
     "with the company records.",
   current: "Current route",
   required: "{SalaryFile} required",
-  excluded: "No {salaryFile}",
+  excluded: "{SalaryFile} not made",
   unconfirmed: "Not confirmed yet",
   requiredHelp: "A {salaryFile} is made for each pay run, with its due " +
     "date and late alert shown.",
-  excludedHelp: "No {salaryFile} is made and its dates are not shown. " +
+  excludedHelp: "The {salaryFile} is not made and its dates are not shown. " +
     "Choose this only with written evidence kept with the company " +
     "records.",
   unconfirmedHelp: "The {salaryFile} is still made, with a note that the " +

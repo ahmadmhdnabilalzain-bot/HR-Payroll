@@ -6896,17 +6896,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No pay request waits for a decision.\"",
-    "\"No note has been sent.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -7170,16 +7165,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No correction has been prepared for this\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -11726,26 +11717,17 @@
   "checks": {
    "head": true,
    "crumbs": true,
-   "state": false,
+   "state": true,
    "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "state": [
-    "no state word"
-   ],
-   "empty": [
-    "\"No salary file\"",
-    "\"No salary file\"",
-    "\"No change yet. The route is the company'\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12108,17 +12090,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No meeting link yet\"",
-    "\"No scorecard yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12182,16 +12159,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No changes yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12278,16 +12251,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No step has been taken yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12305,16 +12274,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No step has been taken yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -12378,16 +12343,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No changes yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
