@@ -28,6 +28,8 @@ export function Cover(p: { rest: string[] }) {
   const day = (iso: string): string => formatDate(iso, "en");
   return (
     <Page id="cover" title="Cover while away"
+      state={{ word: all.length === 0 ? "No one away"
+        : `${String(all.length)} away` }}
       lede="Who is away now or in the next month, what they leave open,
         and who could hold each task. You book it; nothing moves by
         itself."

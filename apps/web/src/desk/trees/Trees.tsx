@@ -25,6 +25,7 @@ export function Trees(p: { rest: string[] }) {
 function List() {
   return (
     <Page id="trees" title="Which one do I need?"
+      state={{ word: `${String(TREES.length)} questions` }}
       lede="Answer a few plain questions. The page names the leave or
         letter that fits and shows the company's own rule for it.">
       <ul className={s.list} aria-label="Questions">
@@ -53,6 +54,7 @@ function Run(p: { id: string }) {
   const done = trail(tree, picks);
   return (
     <Page id="trees-run" title={tree.title} lede={tree.lede}
+      state={{ word: step.kind === "ask" ? "Asking" : "Answered" }}
       back={{ label: "Which one do I need?",
         href: hrefOf("desk", "trees") }}>
       {done.length > 0 && (

@@ -51,6 +51,8 @@ export function Concierge(_p: { rest: string[] }) {
   const hits = ask(text, places);
   return (
     <Page id="concierge" title="Where do I go?"
+      state={{ word: text.trim() === "" ? "Ready" : hits.length === 0
+        ? "No match" : `${String(hits.length)} found` }}
       lede="Say what you want to do, in a few words. The page points to
         the screens that fit.">
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>

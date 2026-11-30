@@ -40,6 +40,10 @@ export function Landing(p: { rest: string[] }) {
   if (one !== undefined) return <PlanPage plan={one} />;
   return (
     <Page id="landing" title="First weeks"
+      state={plans.some((x) => x.overdue > 0)
+        ? { word: `${String(plans.reduce((n, x) => n + x.overdue, 0))} late`,
+          tone: "warning" }
+        : { word: plans.length === 0 ? "No new starters" : "On track" }}
       lede="Each new starter's first weeks as one plain list: who does
         what, and by when. Dates count from the start date.">
       <Strip items={[["New starters", plans.length],
@@ -95,6 +99,8 @@ function PlanPage(p: { plan: Plan }) {
   return (
     <Page id="landing-plan" title={mine ? "Your first weeks"
       : `First weeks: ${h.name}`}
+    state={p.plan.overdue > 0 ? { word: `${String(p.plan.overdue)} late`,
+      tone: "warning" } : { word: "On track" }}
     lede={`${h.role}, starting ${day(h.startOn)}. ${progressWord(p.plan)}.`}
     back={{ label: "First weeks", href: hrefOf("desk", "landing") }}
     actions={<DownloadDoc filename={`first-weeks-${h.key}`}

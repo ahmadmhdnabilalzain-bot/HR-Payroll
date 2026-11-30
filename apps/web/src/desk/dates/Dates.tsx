@@ -28,6 +28,9 @@ export function Dates(_p: { rest: string[] }) {
   const day = (iso: string): string => formatDayMonth(iso, "en");
   return (
     <Page id="dates" title="Check dates before you ask"
+      state={!r.ok ? { word: "Check the dates", tone: "warning" }
+        : days.some((x) => x.thin) ? { word: "Thin cover",
+          tone: "warning" } : { word: "Cover is fine" }}
       lede="Pick the days you want off. The page shows how much of your
         team is in on each one, and anything in the company's calendar.">
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>

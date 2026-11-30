@@ -11,6 +11,7 @@ import { addDaysIso, useDeskLite } from "../ctx";
 import { deskItemId } from "../define";
 import { BONUS_POOL } from "../data";
 import { Basis, Page, Pill, Strip, useDo } from "../ui";
+import { Empty } from "../../ui/templates";
 import s from "../desk.module.css";
 import { basicOfCompany } from "./basic";
 import { branchDoc } from "./doc";
@@ -36,8 +37,12 @@ export function Bonus(p: { rest: string[] }) {
   const all = branchesOf(c, state, basicOfCompany);
   const [id] = p.rest;
   const shown = id === undefined ? all : all.filter((x) => x.ref === id);
+  const waiting = all.filter((x) => x.state === "sent").length;
   return (
     <Page id="bonus" title="Bonus pool drafts"
+      state={waiting > 0 ? { word: `${String(waiting)} waiting`,
+        tone: "warning" } : { word: all.length === 0 ? "No drafts"
+        : "Nothing waiting" }}
       lede="Try ways of sharing the pool, compare them, and send one for
         sign-off. A draft pays nothing."
       {...(id === undefined ? {} : { back: { label: "Bonus pool drafts",
@@ -49,8 +54,8 @@ export function Bonus(p: { rest: string[] }) {
         x.state === "signed").length]]} />
       {id === undefined && <Form />}
       {id === undefined && <Compare list={[base, ...all]} />}
-      {shown.length === 0 ? <p className={s.muted}>No drafts yet. Save one
-        above.</p> : (
+      {shown.length === 0 ? <Empty compact title="No drafts yet"
+        why="Save one above." /> : (
         <ul className={s.list} aria-label="Drafts">
           {shown.map((x) => <Card key={x.ref} x={x} whole={id !== undefined}
             />)}

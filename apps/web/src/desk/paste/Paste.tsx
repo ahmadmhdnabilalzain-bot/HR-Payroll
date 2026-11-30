@@ -60,6 +60,9 @@ export function Paste(_p: { rest: string[] }) {
   };
   return (
     <Page id="paste" title="Write a leave request"
+      state={parsed === null || v === null ? { word: "Waiting for words" }
+        : v.why !== null || approver === null ? { word: "Not ready",
+          tone: "warning" } : { word: "Ready to send" }}
       lede="Type or paste what you want, such as a message you were about
         to send. The page shows what it understood. Nothing is sent until
         you press Send.">

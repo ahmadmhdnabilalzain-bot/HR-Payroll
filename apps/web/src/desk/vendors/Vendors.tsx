@@ -32,6 +32,9 @@ export function Vendors(p: { rest: string[] }) {
     : all.filter((x) => x.vendor.id === id);
   return (
     <Page id="vendors" title="Outsourced vendors"
+      state={all.some(owing) ? { word: `${String(all.filter(owing).length)} `
+        + "below share", tone: "warning" } : { word: "At agreed share",
+        tone: "success" }}
       lede="The hours each vendor's agreement says against the people
         counted at the door this month, and what is short."
       {...(id === undefined ? {} : { back: { label: "Outsourced vendors",

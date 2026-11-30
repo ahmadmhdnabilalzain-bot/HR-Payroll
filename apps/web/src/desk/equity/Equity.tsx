@@ -35,6 +35,8 @@ export function Equity(p: { rest: string[] }) {
   const shown = id === undefined ? all : all.filter((x) => x.plan.id === id);
   return (
     <Page id="equity" title="Share plans"
+      state={{ word: all.length === 0 ? "No plans"
+        : `${String(all.length)} ${all.length === 1 ? "plan" : "plans"}` }}
       lede="Who holds how many units, how many have vested, and the value
         at the price finance entered."
       {...(id === undefined ? {} : { back: { label: "Share plans",

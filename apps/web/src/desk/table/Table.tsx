@@ -21,6 +21,10 @@ export function Table(_p: { rest: string[] }) {
   const rows = rowsOf(built, c.asOf);
   return (
     <Page id="table" title="Build a staff table"
+      state={built.understood ? { word: `${String(rows.length)} ${rows.length
+        === 1 ? "person" : "people"}` } : text.trim() === ""
+        ? { word: "Ready" } : { word: "No filter found",
+          tone: "warning" }}
       lede="Say which people you want, in a sentence. The page builds the
         table and shows the filters it used.">
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>

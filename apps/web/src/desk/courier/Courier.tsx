@@ -42,8 +42,12 @@ export function Courier(p: { rest: string[] }) {
     { idea: IDEA, kind: "run-book", ref: "run" },
     "Courier run booked as a task.");
   };
+  const late = jobs.filter((j) => j.state === "late").length;
   return (
     <Page id="courier" title="Paper letters"
+      state={late > 0 ? { word: `${String(late)} late`, tone: "danger" }
+        : ready.length > 0 ? { word: `${String(ready.length)} ready` }
+          : { word: "Up to date", tone: "success" }}
       lede="Letters that go out as signed originals: from ready to
         delivered, one step at a time, with a run sheet for whoever
         carries them."

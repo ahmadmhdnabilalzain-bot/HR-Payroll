@@ -31,6 +31,8 @@ export function AsOf(_p: { rest: string[] }) {
   const day = (iso: string): string => formatDate(iso, "en");
   return (
     <Page id="asof" title="The company on a date"
+      state={{ word: x.direction === "today" ? "Today"
+        : x.direction === "past" ? "Past date" : "Future date" }}
       lede="Move the date to see who was employed then, or will be, and
         the figures the engine gives for it."
       actions={<DownloadDoc filename={`company-on-${x.date}`}
