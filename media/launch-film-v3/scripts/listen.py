@@ -13,7 +13,7 @@ try:
     import torch, soundfile as sf
     from transformers import AutoFeatureExtractor, ASTForAudioClassification
     name = "MIT/ast-finetuned-audioset-10-10-0.4593"; fe = AutoFeatureExtractor.from_pretrained(name); model = ASTForAudioClassification.from_pretrained(name).eval()
-    x, sr = sf.read(wav); watch = ["Click", "Pop", "Thump, thud", "Clicking", "Burst, pop", "Whoosh, swoosh, swish", "Static", "Noise", "Glitch", "Bang", "Crackle"]
+    x, sr = sf.read(wav); watch = ["Click", "Pop", "Thump, thud", "Clicking", "Burst, pop", "Whoosh, swoosh, swish", "Static", "Noise", "Glitch", "Bang", "Crackle", "Echo", "Reverberation", "Inside, small room", "Inside, large room or hall"]
     def tags(seg, k=4):
         with torch.no_grad(): p = torch.sigmoid(model(**fe(seg, sampling_rate=16000, return_tensors="pt")).logits)[0]
         top = torch.topk(p, k); w = {model.config.id2label[i]: float(p[i]) for i in range(len(p)) if model.config.id2label[i] in watch and p[i] > 0.1}
@@ -31,6 +31,22 @@ try:
     print(); print("Unwanted-sound tags over the whole file (highest score, at second):", ", ".join(f"{a} {b:.2f} at {s} s" for a, (b, s) in sorted(worst.items(), key=lambda z: -z[1][0])) or "none above 0.10"); print()
 except Exception as e:
     print("Sound tagging not available here:", str(e)[:160]); print()
+try:                                  # stereo image and repeated energy: is there an echo, a widener or a second copy of the voice?
+    import soundfile as sf2
+    from scipy.signal import correlate
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "2", "-ar", "48000", "-f", "f32le", "-"], capture_output=True).stdout
+    y = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64); L, R = y[:, 0], y[:, 1]
+    print(f"Left/right correlation: {np.corrcoef(L, R)[0, 1]:.3f} (a centred voice with mild stereo music reads above 0.9)")
+    mono = y.mean(1); seg = mono[48000 * 2: 48000 * 12]; ac = correlate(seg, seg, mode="full", method="fft")[len(seg) - 1:]; ac /= ac[0]
+    lo, hi = int(0.02 * 48000), int(0.06 * 48000); k = lo + int(np.argmax(np.abs(ac[lo:hi]))); print(f"Autocorrelation of the mono mix at 20 to 60 ms lags (2 to 12 s): peak {abs(ac[k]):.2f} at {k/48:.1f} ms")
+    vs = os.environ.get("VOICE_STEM")
+    if vs:
+        v, sr = sf2.read(vs); v = v.mean(1) if v.ndim == 2 else v; n = min(len(v), len(mono), 48000 * 20); c = correlate(mono[:n], v[:n], mode="full", method="fft"); c = np.abs(c) / np.abs(c).max(); z = n - 1
+        side = np.concatenate([c[z + int(0.005 * 48000): z + int(0.5 * 48000)], c[z - int(0.5 * 48000): z - int(0.005 * 48000)]])
+        print(f"Voice stem against the mix: main peak at lag {(int(np.argmax(c)) - z)/48:.1f} ms; largest other peak between 5 and 500 ms: {side.max():.2f}")
+    print()
+except Exception as e:
+    print("Stereo and echo measurements not available:", str(e)[:160]); print()
 try:
     from faster_whisper import WhisperModel
     import soundfile as _sf; _x, _ = _sf.read(wav, dtype="float32"); segs, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(_x); heard = " ".join(s.text.strip() for s in segs)

@@ -106,3 +106,30 @@ Transcript: Every month, your organization makes a promise to its people. Every 
 Words in the script: 89; heard: 91; match 93 %. Script words not heard: ['contracts', 'mubinflow', 'organisation', 'signedoff', 'signoffs']
 
 Reading of the spectrogram (first 5 s): a steady low band from the first frame that brightens gradually; speech formants begin near 1.0 s; no vertical broadband line at the start; one faint narrow line near 3.2 s, at a consonant. Transcript note: the recogniser heard "Finance documents" where the script says "Contracts, documents"; the other differences are spelling (organisation, sign-offs, the product name). The word "Contracts" is to be checked by a person's ear.
+
+## The echo on look 3, and look 4 with a dry voice (30 Nov, 22:45 UTC)
+
+The owner heard look 3 as "off, as if there is an echo". That was real and it was mine: to pass the entrance
+rule I had added a short room (a 0.28 s reverb at -13 dB) to the voice, with the two channels of that room
+offset by 2 ms, and the lead-in bed's two channels offset by 4 ms. Both are removed. The voice is now dry, mono
+and identical in both channels; the bed is mono; the music keeps its own mild stereo. The entrance rule still
+passes without the room, because the voice enters 1.8 dB under its level over the bed.
+
+| Measure | Look 3 (with the room) | Look 4 (dry voice) |
+|---|---|---|
+| Left/right correlation | 0.744 | 0.965 |
+| Voice stem against the mix: main peak | lag 0.0 ms | lag 0.0 ms |
+| Largest other peak between 5 and 500 ms | 0.13 | 0.11 |
+| Sound tags Echo, Reverberation, Inside small room (any 2 s window above 0.10) | none | none |
+| Unwanted-sound tags (click, pop, thump, burst) | none | none |
+| Integrated loudness, true peak | -14.0 LUFS, -1.8 dBTP | -14.0 LUFS, -1.7 dBTP |
+| Sample steps | 0 | 1, at 9.4 s (a consonant in the voice; samples inspected) |
+| Entrance rule | pass | pass |
+
+What the numbers do not settle: the tagger did not flag the room in look 3 either, so it is not a sensitive
+judge of a short reverb; the left/right correlation is the measure that moved. The voice is a synthetic voice
+(Kokoro, am_fenrir); if look 4 still sounds roomy to the owner, the remaining cause is the voice itself, and
+the remedy is a different voice or a recorded one, not more processing. The de-esser is still in; it can be
+bypassed for comparison if he asks.
+
+Delivered: `out/MubinFlow_Main_look4_0-40s_30fps_dry-voice.mp4` (look 3 removed).

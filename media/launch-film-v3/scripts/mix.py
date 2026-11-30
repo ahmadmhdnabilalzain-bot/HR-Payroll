@@ -28,9 +28,7 @@ hi = sosfilt(butter(2, 4500, btype='high', fs=SR, output='sos'), v, axis=0)     
 w_ = int(0.004 * SR); env = np.sqrt(np.convolve(hi[:, 0] ** 2, np.ones(w_) / w_, "same")); thr_ = np.percentile(env[env > 1e-5], 70) if (env > 1e-5).any() else 1
 gr = np.minimum(1.0, (thr_ / np.maximum(env, 1e-9)) ** 0.75); gr = np.maximum(gr, gain(-12)); k_ = np.hanning(int(0.012 * SR)); gr = np.convolve(gr, k_ / k_.sum(), "same")
 v = v - hi * (1 - gr)[:, None] - 0.2 * hi * gr[:, None]                                                          # hard consonants are held back, the rest loses about 2 dB of top
-rn = int(0.28 * SR); ir = rng.standard_normal(rn) * np.exp(-np.arange(rn) / (0.07 * SR)); ir[: int(0.012 * SR)] = 0; ir = sosfilt(butter(2, [300, 5000], btype="band", fs=SR, output="sos"), ir); ir /= np.sqrt((ir ** 2).sum())
-from scipy.signal import fftconvolve
-wet = fftconvolve(v[:, 0], ir)[:N]; v = v + gain(-13) * np.stack([wet, np.roll(wet, 97)], 1)                    # a short, quiet room: pauses do not fall to digital silence
+# the voice is dry, mono and centred: no room, no widening (an earlier build added a short room; the owner heard it as an echo)
 tv = np.arange(N) / SR; v *= (gain(-1.8) + (1 - gain(-1.8)) * np.clip((tv - 3.0) / 1.5, 0, 1))[:, None]                       # the voice enters 1.8 dB under its level and reaches it by 4.5 s
 sf.write(os.path.splitext(out_path)[0] + "_voice.wav", v, SR, subtype="PCM_24")
 v *= gain(-18.0 - st_max(v))
@@ -41,7 +39,7 @@ m *= gain((meter.integrated_loudness(v) - 9.0) - meter.integrated_loudness(m))
 fi_ = int(1.6 * SR); m[:fi_] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fi_) / fi_))[:, None]
 bn = int(5.0 * SR); tb = np.arange(bn) / SR; benv = np.where(tb < 0.7, 10 ** (-26 * (1 - tb / 0.7) / 20), 1.0) * np.minimum(1, tb / 0.03) * (0.5 + 0.5 * np.cos(np.pi * np.clip((tb - 3.2) / 1.8, 0, 1)))   # rises evenly in decibels, holds through the first lines, then leaves
 air = sosfilt(butter(2, [250, 2200], btype='band', fs=SR, output='sos'), rng.standard_normal(bn)); tone = sum(np.sin(2 * np.pi * f_ * tb) * a_ for f_, a_ in [(73.4, 1.0), (110.0, 0.6), (146.8, 0.35)])
-bed = (0.3 * air / np.abs(air).max() + 0.7 * tone / np.abs(tone).max()) * benv; bed = np.stack([bed, np.roll(bed, 211)], 1)
+bed = (0.3 * air / np.abs(air).max() + 0.7 * tone / np.abs(tone).max()) * benv; bed = np.stack([bed, bed], 1)                                      # the bed is mono too: no offset between channels
 vlev = 20 * np.log10(np.sqrt((v[np.abs(v[:, 0]) > 0.01] ** 2).mean()) + 1e-9); bed *= gain(vlev - 2.3) / (np.sqrt((bed[int(0.8 * SR): int(1.6 * SR)] ** 2).mean()) + 1e-9)
 m[:bn] += bed[: min(bn, N)]                                         # the entrance belongs to the music stem
 # effects: whoosh on cuts, low hit on hits, tick on ticks; moved off words by up to 0.2 s
