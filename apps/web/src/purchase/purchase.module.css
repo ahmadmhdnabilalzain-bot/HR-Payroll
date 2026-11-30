@@ -1,0 +1,10 @@
+/* The page tabs may shrink inside their header: nine tabs wrap onto a
+ * second line on a phone instead of widening the page. */
+.nav {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.tabs {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}

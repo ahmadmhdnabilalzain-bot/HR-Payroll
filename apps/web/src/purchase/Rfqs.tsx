@@ -41,7 +41,8 @@ export function RfqList(p: { pur: Pur }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("purchase", "rfq", "new")}>{say("rfq.add")}</a>
       </div>}
-      <div className={b.seg} role="group" aria-label={say("rfq.filter")}>
+      <div className={`${b.seg} ${b.segWrap}`} role="group"
+        aria-label={say("rfq.filter")}>
         {FILTERS.map((x) => (
           <button key={x} type="button" aria-pressed={f.filter === x}
             className={b.segItem}

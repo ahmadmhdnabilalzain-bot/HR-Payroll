@@ -17,6 +17,10 @@ import { findMoney } from "../src/ui/moneyScan";
  * then the department head and the General manager. A finance officer
  * step is added in Purchase settings once a finance seat holds the
  * purchase areas.
+ *
+ * The demo starts with seeded purchasing (src/purchase/seed.ts), so the
+ * walk's rows are numbered after it; the numbers are read off the
+ * pages, not assumed. A second test checks the seeded story itself.
  */
 async function asRole(page: Page, name: RegExp): Promise<void> {
   await page.getByRole("button", { name: /^Signed in as/ }).click();
@@ -62,29 +66,67 @@ async function notBlank(page: Page, hash: string): Promise<void> {
   expect(n, hash).toBeGreaterThan(60);
 }
 
-/** No sideways scroll at this size. */
+/** No sideways scroll at this size (names the widest offenders). */
 async function fits(page: Page, hash: string): Promise<void> {
-  const wide = await page.evaluate(() => ({
-    doc: document.documentElement.scrollWidth, win: window.innerWidth }));
-  expect(wide.doc, hash).toBeLessThanOrEqual(wide.win + 1);
+  const wide = await page.evaluate(() => {
+    const win = window.innerWidth;
+    const clipped = (e: Element): boolean => {
+      for (let n = e.parentElement; n !== null; n = n.parentElement) {
+        if (getComputedStyle(n).overflowX !== "visible") return true;
+      }
+      return false;
+    };
+    const over = [...document.querySelectorAll("body *")].filter((e) =>
+      e.getBoundingClientRect().right > win + 1 && !clipped(e) &&
+      e.children.length === 0).slice(0, 6).map((e) =>
+      `${e.tagName}.${String(e.getAttribute("class") ?? "").slice(0, 30)}:${
+        (e.textContent ?? "").slice(0, 24)}`);
+    return { doc: document.documentElement.scrollWidth, win, over };
+  });
+  expect(wide.doc, `${hash} ${wide.over.join(" ")}`)
+    .toBeLessThanOrEqual(wide.win + 1);
 }
 
 const DEAD = /not found|does not exist|is not here|this page is for/i;
 
-/** The pages the walk made, with their records. */
-const PAGES = ["#/purchase", "#/purchase/requisitions",
-  "#/purchase/requisitions/req-3", "#/purchase/requisitions/new",
-  "#/purchase/rfq", "#/purchase/rfq/rfq-1", "#/purchase/orders",
-  "#/purchase/orders/po-1", "#/purchase/receipts",
-  "#/purchase/receipts/grn-1", "#/purchase/receipts/grn-2",
-  "#/purchase/bills", "#/purchase/bills/pi-1", "#/purchase/bills/pi-2",
-  "#/purchase/commitments", "#/purchase/performance",
-  "#/purchase/settings"];
+/** A record's number in a heading ("Requisition REQ-0004": REQ-0004). */
+async function numberIn(page: Page, name: RegExp): Promise<string> {
+  const h = heading(page, name);
+  await expect(h).toBeVisible();
+  const n = /[A-Z]+-\d{4}/.exec(await h.innerText())?.[0];
+  expect(n, String(name)).toBeDefined();
+  return n!;
+}
+/** The record id a number belongs to: REQ-0004 is req-4. */
+const idOf = (prefix: string, n: string): string =>
+  `${prefix}-${Number(n.slice(n.indexOf("-") + 1))}`;
+/** The number after this one: REQ-0004 after REQ-0003. */
+const after = (n: string): string => {
+  const at = n.indexOf("-");
+  return `${n.slice(0, at)}-${String(Number(n.slice(at + 1)) + 1)
+    .padStart(4, "0")}`;
+};
+
+/** The walk's records, read off the pages as they are made. */
+interface Made { req: string; rfq: string; po: string; grn: string[];
+  pi: string[] }
+/** The pages the walk made, with their records, and seeded ones. */
+const pagesOf = (m: Made): string[] => ["#/purchase",
+  "#/purchase/requisitions", `#/purchase/requisitions/${m.req}`,
+  "#/purchase/requisitions/new", "#/purchase/rfq",
+  `#/purchase/rfq/${m.rfq}`, "#/purchase/orders",
+  `#/purchase/orders/${m.po}`, "#/purchase/receipts",
+  ...m.grn.map((x) => `#/purchase/receipts/${x}`), "#/purchase/bills",
+  ...m.pi.map((x) => `#/purchase/bills/${x}`), "#/purchase/commitments",
+  "#/purchase/performance", "#/purchase/settings",
+  "#/purchase/requisitions/req-s2", "#/purchase/orders/po-s2",
+  "#/purchase/bills/pi-s3"];
 /** The main pages, checked again on a phone and in Arabic. */
-const MAIN = ["#/purchase", "#/purchase/requisitions",
-  "#/purchase/requisitions/req-3", "#/purchase/rfq/rfq-1",
-  "#/purchase/orders/po-1", "#/purchase/receipts/grn-1",
-  "#/purchase/bills/pi-1", "#/purchase/bills/pi-2",
+const mainOf = (m: Made): string[] => ["#/purchase",
+  "#/purchase/requisitions", `#/purchase/requisitions/${m.req}`,
+  `#/purchase/rfq/${m.rfq}`, `#/purchase/orders/${m.po}`,
+  `#/purchase/receipts/${m.grn[0]!}`,
+  ...m.pi.map((x) => `#/purchase/bills/${x}`),
   "#/purchase/commitments", "#/purchase/performance"];
 
 test("a purchase: requisition, quotes, order, receipts, matched bill",
@@ -100,7 +142,7 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     await expect(page.locator("main h1").first()).toBeVisible();
 
     const raise = async (title: string, desc: string, qty: string,
-      unit: string, estimate: string): Promise<void> => {
+      unit: string, estimate: string): Promise<string> => {
       await go(page, "#/purchase/requisitions/new");
       await expect(heading(page, "Raise a requisition")).toBeVisible();
       await page.getByLabel("What it is for").fill(title);
@@ -112,17 +154,20 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
       await page.getByLabel("Expense account").selectOption("6110");
       await expect(page.locator("main")).toContainText(estimate);
       await page.getByRole("button", { name: "Save the draft" }).click();
-      await expect(heading(page, /^Requisition REQ-/)).toBeVisible();
+      const n = await numberIn(page, /^Requisition REQ-/);
       await page.getByRole("button", { name: "Send for sign-off" }).click();
       await expect(page.getByText("Waiting for the Department head to " +
         "sign off.")).toBeVisible();
+      return n;
     };
 
-    // The department head raises one; they may not sign their own.
+    // The department head raises one; they may not sign their own. The
+    // seed holds REQ-0001 and REQ-0002, so this one follows them.
     await asRole(page, /Team manager/);
-    await raise("Printer paper", "A4 paper boxes", "10", "120",
-      "AED 1,200.00");
-    await expect(heading(page, "Requisition REQ-0001")).toBeVisible();
+    const first = await raise("Printer paper", "A4 paper boxes", "10",
+      "120", "AED 1,200.00");
+    expect(first).not.toMatch(/^REQ-000[12]$/);
+    await expect(heading(page, `Requisition ${first}`)).toBeVisible();
     await expect(page.getByText("Step 1: Department head")).toBeVisible();
     await expect(page.getByText("Step 2:")).toHaveCount(0);
     await expect(page.getByText("You raised this, so another person " +
@@ -142,23 +187,25 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
 
     // HR raises a small one (the department head alone) and a large one.
     await asRole(page, /^HR manager/);
-    await raise("Whiteboard markers", "Marker packs", "20", "15",
-      "AED 300.00");
-    await expect(heading(page, "Requisition REQ-0002")).toBeVisible();
-    await raise("Office chairs", "Desk chair", "10", "650", "AED 6,500.00");
-    await expect(heading(page, "Requisition REQ-0003")).toBeVisible();
+    const small = await raise("Whiteboard markers", "Marker packs", "20",
+      "15", "AED 300.00");
+    expect(small).toBe(after(first));
+    const large = await raise("Office chairs", "Desk chair", "10", "650",
+      "AED 6,500.00");
+    expect(large).toBe(after(small));
+    const req = idOf("req", large);
     await expect(page.getByText("Step 2: General manager")).toBeVisible();
     await go(page, "#/purchase/requisitions");
-    await expect(page.locator("main li", { hasText: "REQ-0003" }).first())
+    await expect(page.locator("main li", { hasText: large }).first())
       .toContainText("Waiting for sign-off");
 
     // The department head signs both; the small one is done.
     await asRole(page, /Team manager/);
-    await go(page, "#/purchase/requisitions/req-2");
+    await go(page, `#/purchase/requisitions/${idOf("req", small)}`);
     await signOff(page).click();
     await expect(page.getByText(/^Signed off\. Ask suppliers/))
       .toBeVisible();
-    await go(page, "#/purchase/requisitions/req-3");
+    await go(page, `#/purchase/requisitions/${req}`);
     await signOff(page).click();
     await expect(page.getByText("Waiting for the General manager to " +
       "sign off.")).toBeVisible();
@@ -166,7 +213,7 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
 
     // The General manager signs the last step.
     await asRole(page, /General manager/);
-    await go(page, "#/purchase/requisitions/req-3");
+    await go(page, `#/purchase/requisitions/${req}`);
     await signOff(page).click();
     await expect(page.getByText(/^Signed off\. Ask suppliers/))
       .toBeVisible();
@@ -176,7 +223,7 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
 
     // HR asks two suppliers (Payables' master) for quotes.
     await asRole(page, /^HR manager/);
-    await go(page, "#/purchase/requisitions/req-3");
+    await go(page, `#/purchase/requisitions/${req}`);
     await page.getByRole("link", { name: "Ask suppliers for quotes" })
       .click();
     await expect(heading(page, "Ask suppliers for quotes")).toBeVisible();
@@ -187,7 +234,7 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     await page.getByRole("checkbox", { name: "Gulf Peak Technology " +
       "Trading LLC" }).check();
     await page.getByRole("button", { name: "Save the request" }).click();
-    await expect(heading(page, "Quotes RFQ-0001")).toBeVisible();
+    const rfq = idOf("rfq", await numberIn(page, /^Quotes RFQ-/));
     await expect(page.getByText("No quote recorded yet.")).toBeVisible();
 
     const quote = async (sup: string, lead: string, price: string) => {
@@ -228,7 +275,10 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     await expect(page.getByLabel("Unit price")).toHaveValue("600.00");
     await page.getByLabel("Deliver to").fill("Head office, Abu Dhabi");
     await page.getByRole("button", { name: "Save draft" }).click();
-    await expect(heading(page, "PO-0001 v1")).toBeVisible();
+    // The seed holds PO-0001 to PO-0003.
+    const poNo = await numberIn(page, /^PO-\d{4} v1$/);
+    expect(poNo).not.toMatch(/^PO-000[123]$/);
+    const po = idOf("po", poNo);
     await expect(page.getByText("Sent now, it would be signed off by: " +
       "Department head, General manager.")).toBeVisible();
     await expect(page.getByText("AED 6,300.00").first()).toBeVisible();
@@ -238,21 +288,21 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
 
     // Signed off: the department head, then the General manager.
     await asRole(page, /Team manager/);
-    await go(page, "#/purchase/orders/po-1");
+    await go(page, `#/purchase/orders/${po}`);
     await expect(page.getByText("Department head: next to sign"))
       .toBeVisible();
     await signOff(page).click();
     await expect(page.getByText(/^Department head: signed off by Arjun/))
       .toBeVisible();
     await asRole(page, /General manager/);
-    await go(page, "#/purchase/orders/po-1");
+    await go(page, `#/purchase/orders/${po}`);
     await signOff(page).click();
     await expect(page.getByText(/^General manager: signed off by Khalid/))
       .toBeVisible();
 
     // HR sends it; the order PDF is there.
     await asRole(page, /^HR manager/);
-    await go(page, "#/purchase/orders/po-1");
+    await go(page, `#/purchase/orders/${po}`);
     const pdf = page.getByRole("button", { name: "Download PDF" });
     await expect(pdf).toBeEnabled();
     const download = page.waitForEvent("download");
@@ -263,38 +313,43 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
       .toBeVisible();
 
     // The goods arrive in two parts.
-    const receive = async (note: string, qty: string, n: string) => {
-      await go(page, "#/purchase/receipts/new/po-1");
-      await expect(heading(page, "Goods received on PO-0001")).toBeVisible();
+    const receive = async (note: string, qty: string): Promise<string> => {
+      await go(page, `#/purchase/receipts/new/${po}`);
+      await expect(heading(page, `Goods received on ${poNo}`)).toBeVisible();
       await page.getByLabel("Supplier's delivery note").fill(note);
       await page.getByLabel("Received now: Desk chair").fill(qty);
       await page.getByRole("button", { name: "Record receipt" }).click();
-      await expect(heading(page, `Goods received ${n}`)).toBeVisible();
+      return numberIn(page, /^Goods received GRN-/);
     };
-    await receive("DN-501", "6", "GRN-0001");
+    // The seed holds GRN-0001 and GRN-0002.
+    const grn1 = await receive("DN-501", "6");
+    expect(grn1).not.toMatch(/^GRN-000[12]$/);
     await expect(page.getByRole("button", { name: /^AED 3,600\.00 How this/ }))
       .toBeVisible();
     await expect(page.getByText(/goods received not billed, debit 6110/))
       .toBeVisible();
-    await receive("DN-502", "4", "GRN-0002");
+    const grn2 = await receive("DN-502", "4");
+    expect(grn2).toBe(after(grn1));
     await go(page, "#/purchase/receipts");
-    await expect(page.locator("main li", { hasText: "GRN-0002" }).first())
+    await expect(page.locator("main li", { hasText: grn2 }).first())
       .toBeVisible();
 
     // A bill with a price outside the tolerance does not match.
-    const bill = async (ref: string, qty: string, price: string | null) => {
-      await go(page, "#/purchase/bills/new/po-1");
-      await expect(heading(page, "Bill for PO-0001")).toBeVisible();
+    const bill = async (ref: string, qty: string, price: string | null)
+      : Promise<string> => {
+      await go(page, `#/purchase/bills/new/${po}`);
+      await expect(heading(page, `Bill for ${poNo}`)).toBeVisible();
       await page.getByLabel("Supplier's bill number").fill(ref);
       await page.getByLabel("Billed now: Desk chair").fill(qty);
       if (price !== null) {
         await page.getByLabel("Price per unit: Desk chair").fill(price);
       }
       await page.getByRole("button", { name: "Save the bill" }).click();
-      await expect(heading(page, /^Supplier's bill PI-/)).toBeVisible();
+      return numberIn(page, /^Supplier's bill PI-/);
     };
-    await bill("GP-9001", "4", "650");
-    await expect(heading(page, "Supplier's bill PI-0001")).toBeVisible();
+    // The seed holds PI-0001 to PI-0003.
+    const pi1 = await bill("GP-9001", "4", "650");
+    expect(pi1).not.toMatch(/^PI-000[123]$/);
     await expect(page.getByText("This bill: Does not match.", {
       exact: false })).toBeVisible();
     await expect(page.getByText("Price above the order")).toBeVisible();
@@ -302,8 +357,8 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
       .toHaveCount(0);
 
     // A bill that matches is handed to Payables, where it is a draft.
-    await bill("GP-9002", "6", null);
-    await expect(heading(page, "Supplier's bill PI-0002")).toBeVisible();
+    const pi2 = await bill("GP-9002", "6", null);
+    expect(pi2).toBe(after(pi1));
     await expect(page.getByText("This bill: Matched.", { exact: false }))
       .toBeVisible();
     await page.getByRole("button", { name: "Hand over to Payables" })
@@ -312,9 +367,9 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
       .toBeVisible();
     await expect(page.getByText("With Payables: draft.")).toBeVisible();
     await go(page, "#/purchase/bills");
-    await expect(page.locator("main li", { hasText: "PI-0001" }).first())
+    await expect(page.locator("main li", { hasText: pi1 }).first())
       .toContainText("Does not match");
-    await expect(page.locator("main li", { hasText: "PI-0002" }).first())
+    await expect(page.locator("main li", { hasText: pi2 }).first())
       .toContainText("Handed over");
     await go(page, "#/payables/bills");
     await expect(heading(page, "Supplier bills")).toBeVisible();
@@ -325,20 +380,38 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
     // The reports load with figures.
     await go(page, "#/purchase/commitments");
     await expect(heading(page, "Commitments and open orders")).toBeVisible();
-    const po = page.getByRole("row", { name: /^PO-0001 .*Gulf Peak/ });
-    await expect(po).toContainText("AED 6,000.00");
-    await expect(po).toContainText("AED 3,600.00");
-    await expect(po).toContainText("AED 2,400.00");
-    await expect(page.getByRole("row", { name: /^Total .*1 order / }))
-      .toBeVisible();
+    const row = page.getByRole("row", { name: new RegExp(
+      `^${poNo} .*Gulf Peak`) });
+    await expect(row).toContainText("AED 6,000.00");
+    await expect(row).toContainText("AED 3,600.00");
+    await expect(row).toContainText("AED 2,400.00");
+    // The seeded orders in force are listed too: count what is shown.
+    const n = await page.getByRole("row", { name: /^PO-\d{4} / }).count();
+    expect(n).toBeGreaterThan(1);
+    const total = page.getByRole("row", { name: new RegExp(
+      `^Total .*${n} orders `) });
+    await expect(total).toBeVisible();
+    // The open column (order, supplier, centre, ordered, received,
+    // billed, open): the Overview shows the same open total.
+    const open = /AED [\d,]+\.\d\d/.exec(await total.locator("th, td")
+      .nth(6).innerText())?.[0];
+    expect(open).toBeDefined();
     await go(page, "#/purchase/performance");
     await expect(heading(page, "Supplier performance")).toBeVisible();
-    await expect(page.getByRole("row", { name: /^Gulf Peak Technology/ }))
-      .toContainText("1 of 1");
+    const gulf = page.getByRole("row", { name: /^Gulf Peak Technology/ });
+    await expect(gulf).toContainText(/\d+ of \d+/);
+    await gulf.getByRole("button").first().click();
+    await expect(page.locator("main").getByRole("link", { name: poNo })
+      .first()).toBeVisible();
     await go(page, "#/purchase");
     await expect(page.getByRole("link", { name: "Open commitment" }))
       .toBeVisible();
-    await expect(page.locator("main")).toContainText("AED 2,400.00");
+    await expect(page.locator("main")).toContainText(open!);
+    const made: Made = { req, rfq, po,
+      grn: [idOf("grn", grn1), idOf("grn", grn2)],
+      pi: [idOf("pi", pi1), idOf("pi", pi2)] };
+    const PAGES = pagesOf(made);
+    const MAIN = mainOf(made);
 
     // Every page shows something, and every link on it opens a page.
     const links = new Set<string>();
@@ -408,3 +481,42 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
 
     expect(errors).toEqual([]);
   });
+
+test("the seeded purchasing story on a fresh load", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/");
+  await expect(page.locator("main h1").first()).toBeVisible();
+  const li = (text: string) =>
+    page.locator("main li", { hasText: text }).first();
+  for (const seat of [/^HR manager/, /General manager/]) {
+    await asRole(page, seat);
+    await go(page, "#/purchase/requisitions");
+    // Signed off and already turned into PO-0002: the list says Ordered.
+    await expect(li("REQ-0001")).toContainText("Ordered");
+    await expect(li("REQ-0002")).toContainText("Waiting for sign-off");
+    await go(page, "#/purchase/orders");
+    await expect(li("PO-0001")).toContainText("All received");
+    await expect(li("PO-0002")).toContainText("Partly received");
+    await expect(li("PO-0003")).toContainText("Waiting for sign-off");
+    await go(page, "#/purchase/receipts");
+    await expect(li("GRN-0001")).toBeVisible();
+    await expect(li("GRN-0002")).toBeVisible();
+    await expect(page.locator("main li", { hasText: "Some goods received" })
+      .filter({ hasText: "PO-0002" })).toHaveCount(1);
+    await go(page, "#/purchase/bills");
+    await expect(li("PI-0001")).toContainText("Handed over");
+    await expect(li("PI-0002")).toContainText("Matched");
+    await expect(li("PI-0003")).toContainText("Does not match");
+    await go(page, "#/purchase/performance");
+    const age = page.getByRole("region",
+      { name: "Supplier ageing: what is owed" });
+    await expect(age.getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(age).toContainText("12 days");
+  }
+  // A department head works Purchase but not Payables: no ageing at all.
+  await asRole(page, /Team manager/);
+  await go(page, "#/purchase/performance");
+  await expect(heading(page, "Supplier performance")).toBeVisible();
+  await expect(page.getByText(/Supplier ageing/)).toHaveCount(0);
+  await expect(page.locator("main a[href^='#/payables/']")).toHaveCount(0);
+});

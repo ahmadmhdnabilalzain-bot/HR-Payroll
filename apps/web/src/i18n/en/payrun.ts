@@ -134,6 +134,7 @@ export const payrun = {
   stepNav: "Previous and next step",
   ibanTypo: "In the file: IBAN typo",
   goFix: "Go to Fix",
+  seePrepared: "See what was prepared",
   onlyGm: "Only {name}, the General manager, can sign off this run.",
   openChecks: { one: "{count} check is not marked reviewed yet.",
     other: "{count} checks are not marked reviewed yet." },

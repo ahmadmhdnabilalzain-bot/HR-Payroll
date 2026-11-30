@@ -65,7 +65,8 @@ export function ResultView(p: { c: CycleView360; v: SubjectView }) {
         </div>)}
       <div className={s.cards}>
         {(a.manager !== null || a.managerWaiting) && (
-          <div className={s.card}>
+          // Information only: the manager's answers, named by design.
+          <div className={s.card} data-static="">
             <h3 className={s.h2}>{w.mgrHead}</h3>
             {a.manager === null ? <p className={s.muted}>{w.mgrWaiting}</p>
               : (
@@ -78,7 +79,10 @@ export function ResultView(p: { c: CycleView360; v: SubjectView }) {
           </div>)}
         {a.groups.filter((g) => g.chosen > 0 || g.answered > 0)
           .map((g) => (
-            <div key={g.group} className={s.card}>
+            // A group held back (fewer than the minimum) has nothing to
+            // open; a shown one holds its own explain link.
+            <div key={g.group} className={s.card}
+              {...(g.shown && g.means !== null ? {} : { "data-static": "" })}>
               <h3 className={s.h2}>{groupWord(w, g.group)}</h3>
               {g.shown && g.means !== null ? (
                 <>

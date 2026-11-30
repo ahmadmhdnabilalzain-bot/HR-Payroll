@@ -23,7 +23,8 @@ export function Retention(p: { edit: boolean }) {
   const preview = ok ? purgeCount(w, asOf, days) : null;
   const may = p.edit && !state.readOnly;
   return (
-    <section className={s.card} aria-labelledby="wfh-ret">
+    // Information (and one field to set the limit): no page behind it.
+    <section className={s.card} aria-labelledby="wfh-ret" data-static="">
       <h2 id="wfh-ret" className={s.title}>{t("wfh.retentionTitle")}</h2>
       <p className={s.text}>{t("wfh.retentionText", {
         days: w.retentionDays, default: RETENTION_DEFAULT_DAYS })}</p>

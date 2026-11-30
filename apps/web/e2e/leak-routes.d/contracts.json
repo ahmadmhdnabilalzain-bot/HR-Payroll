@@ -1,0 +1,26 @@
+{
+ "hr": [
+  "#/contracts",
+  "#/contracts/register",
+  "#/contracts/obligations",
+  "#/contracts/library",
+  "#/contracts/setup"
+ ],
+ "gm": [
+  "#/contracts",
+  "#/contracts/register",
+  "#/contracts/obligations",
+  "#/contracts/library",
+  "#/contracts/setup"
+ ],
+ "manager": [
+  "#/contracts",
+  "#/contracts/register",
+  "#/contracts/obligations"
+ ],
+ "branch_manager": [
+  "#/contracts",
+  "#/contracts/register",
+  "#/contracts/obligations"
+ ]
+}

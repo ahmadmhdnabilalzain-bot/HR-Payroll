@@ -13,8 +13,11 @@ import { source } from "../helpers/show";
 /**
  * The order pages and the settings page, rendered in English and
  * Arabic: an order sent in its second version, a draft, and a signed-
- * off requisition to start from. Each page has a heading and something
- * to read; with Hide amounts on no figure reads as an amount.
+ * off requisition to start from. The demo's seed (purchase/seed.ts)
+ * holds PO-0001..3 and REQ-0001..2, so the rows made here are PO-0004,
+ * PO-0005 and REQ-0003 (order lines from pol-8). Each page has a
+ * heading and something to read; with Hide amounts on no figure reads
+ * as an amount.
  */
 const DAY = "2026-11-30";
 const ME = "emp-028";
@@ -27,17 +30,17 @@ const order = (over: Partial<OrderInput> = {}): OrderInput => ({ id: "",
   terms: { payDays: 30, deliveryDate: "2026-12-20", deliverTo: "HQ",
     notes: "" }, ...over });
 const send: [Role, PurchaseAction][] = [
-  ["hr", { type: "pur-po-submit", id: "po-1", by: ME, on: DAY }],
-  ["manager", { type: "pur-po-decide", id: "po-1", verdict: "sign-off",
+  ["hr", { type: "pur-po-submit", id: "po-4", by: ME, on: DAY }],
+  ["manager", { type: "pur-po-decide", id: "po-4", verdict: "sign-off",
     reason: "", by: "emp-001", on: DAY }],
-  ["hr", { type: "pur-po-send", id: "po-1", by: ME, on: DAY }]];
+  ["hr", { type: "pur-po-send", id: "po-4", by: ME, on: DAY }]];
 const SEED: [Role, PurchaseAction][] = [
   ["hr", { type: "pur-po-save", order: order(), by: ME, on: DAY }],
   ...send,
-  ["hr", { type: "pur-po-revise", id: "po-1", reason: "Price change",
+  ["hr", { type: "pur-po-revise", id: "po-4", reason: "Price change",
     by: ME, on: DAY }],
-  ["hr", { type: "pur-po-save", order: order({ id: "po-1", lines: [
-    { id: "pol-1", description: "Laptop", qtyMilli: 3000,
+  ["hr", { type: "pur-po-save", order: order({ id: "po-4", lines: [
+    { id: "pol-8", description: "Laptop", qtyMilli: 3000,
       unitFils: 145_000, taxCode: "SR", account: "6110", itemId: null }] }),
   by: ME, on: DAY }],
   ...send,
@@ -47,8 +50,8 @@ const SEED: [Role, PurchaseAction][] = [
     costCentre: "CC-110", neededBy: "2026-12-22", note: "",
     lines: [{ description: "Chair", qtyMilli: 4000, estUnitFils: 45_000,
       account: "6110", itemId: null }] }, by: ME, on: DAY }],
-  ["hr", { type: "pur-req-submit", id: "req-1", by: ME, on: DAY }],
-  ["manager", { type: "pur-req-decide", id: "req-1", verdict: "sign-off",
+  ["hr", { type: "pur-req-submit", id: "req-3", by: ME, on: DAY }],
+  ["manager", { type: "pur-req-decide", id: "req-3", verdict: "sign-off",
     reason: "", by: "emp-001", on: DAY }],
 ];
 
@@ -79,8 +82,8 @@ function show(rest: string[], role: Role = "hr", hide = false) {
 }
 
 const PAGES: string[][] = [["orders"], ["orders", "new"],
-  ["orders", "new", "from", "req:req-1"], ["orders", "po-1"],
-  ["orders", "po-2"], ["orders", "po-2", "edit"], ["orders", "nope"],
+  ["orders", "new", "from", "req:req-3"], ["orders", "po-4"],
+  ["orders", "po-5"], ["orders", "po-5", "edit"], ["orders", "nope"],
   ["settings"]];
 
 afterEach(() => {
@@ -104,8 +107,8 @@ describe("order and settings pages", () => {
   }
 
   it("shows the order, its route, versions and steps", async () => {
-    const r = show(["orders", "po-1"]);
-    await screen.findByRole("heading", { level: 1, name: "PO-0001 v2" });
+    const r = show(["orders", "po-4"]);
+    await screen.findByRole("heading", { level: 1, name: "PO-0004 v2" });
     const text = r.container.textContent ?? "";
     expect(text).toContain("Gulf Peak Technology Trading LLC");
     expect(text).toContain("Department head: signed off by");
@@ -123,18 +126,18 @@ describe("order and settings pages", () => {
   it("lists orders with a search", async () => {
     const r = show(["orders"]);
     await screen.findByRole("heading", { level: 1, name: "Purchase orders" });
-    expect(r.container.textContent).toContain("2 of 2 orders shown");
+    expect(r.container.textContent).toContain("5 of 5 orders shown");
     fireEvent.change(screen.getByLabelText("Search"),
       { target: { value: "stationery" } });
-    expect(r.container.textContent).toContain("1 of 2 orders shown");
-    expect(r.container.textContent).toContain("PO-0002 v1");
+    expect(r.container.textContent).toContain("2 of 5 orders shown");
+    expect(r.container.textContent).toContain("PO-0005 v1");
   });
 
   it("starts an order from a requisition without a supplier", async () => {
-    const r = show(["orders", "new", "from", "req:req-1"]);
+    const r = show(["orders", "new", "from", "req:req-3"]);
     await screen.findByRole("heading", { level: 1,
       name: "New purchase order" });
-    expect(r.container.textContent).toContain("requisition REQ-0001");
+    expect(r.container.textContent).toContain("requisition REQ-0003");
     expect((screen.getByDisplayValue("Chair") as HTMLInputElement).value)
       .toBe("Chair");
   });
