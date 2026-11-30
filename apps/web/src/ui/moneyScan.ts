@@ -35,7 +35,7 @@ const RULES: readonly [string, RegExp][] = [
     `(?![\\w.,:/-]|%|[ \\t][\\da-f]{4}\\b|[ \\t][A-Z][a-z]|` +
     `[ \\t](?:h|hrs?|hours?|minutes?|mins?|days?|units?|basis|rows?|` +
     `characters?)\\b|` +
-    `[ \\t]to[ \\t]${D}{3,4}[ \\t]*[:.])`, "g")],
+    `[ \\t]to[ \\t](?:[01]\\d|2[0-3])\\d{2}[ \\t]*:)`, "g")],
 ];
 
 /** A bare four-digit number that is plainly a year. */

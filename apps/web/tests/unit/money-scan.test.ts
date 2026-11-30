@@ -7,6 +7,11 @@ describe("moneyScan", () => {
     expect(findMoney("AED 1,200.00").length).toBeGreaterThan(0);
   });
 
+  it("still finds a raise written as 'from 4000 to 5000.'", () => {
+    expect(findMoney("Salary raised from 4000 to 5000.").length)
+      .toBeGreaterThan(0);
+  });
+
   it("does not read a count of hours, minutes or days as money", () => {
     expect(findMoney("Rule hours 1026 h")).toEqual([]);
     expect(findMoney("Planned 1026 hours")).toEqual([]);

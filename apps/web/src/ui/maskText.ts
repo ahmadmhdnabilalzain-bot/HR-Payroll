@@ -128,8 +128,9 @@ function plainIsPay(digits: string, before: string, after: string)
   // review 2026"). Not after "to", "by" or "from": a raise reads that way.
   if (isYear(digits) && (MONTH_BEFORE.test(before) ||
     MONTH_AFTER.test(after) ||
-    /\b(?:in|during|since|until|year|review|cycle|FY)\s+$/i
-      .test(before))) return false;
+    /\b(?:in|during|since|until|year|FY)\s+$/i.test(before) ||
+    (/\b(?:review|cycle)\s+$/i.test(before) &&
+      /^20(?:2[4-9]|30)$/.test(digits)))) return false;
   // "2110 Salaries payable": a code and its label, at the line start.
   return !(digits.length === 4 && /(?:^|\n)$/.test(before) &&
     /^ [A-Z][a-z]/.test(after));
