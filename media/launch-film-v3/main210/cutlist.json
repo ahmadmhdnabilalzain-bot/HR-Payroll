@@ -1,10 +1,10 @@
 {
  "fps": 24,
- "total": 214,
+ "total": 187,
  "shares": {
-  "F": 66,
-  "DM": 111,
-  "PP": 37
+  "F": 62,
+  "DM": 91,
+  "PP": 34
  },
  "beats": [
   {
@@ -12,7 +12,7 @@
    "start": 0,
    "len": 7,
    "tag": "F",
-   "picture": "City at first light",
+   "picture": "A UAE city at first light",
    "clips": [
     {
      "shot": "F01",
@@ -62,18 +62,18 @@
   {
    "n": 3,
    "start": 13,
-   "len": 7,
+   "len": 5,
    "tag": "DM",
-   "picture": "The line draws over the last footage frame; picture falls to ink",
+   "picture": "The line draws across the last footage frame and the picture falls to ink",
    "clips": [],
    "voice": []
   },
   {
    "n": 4,
-   "start": 20,
-   "len": 9,
+   "start": 18,
+   "len": 8,
    "tag": "DM",
-   "picture": "Threads and words: Hours. Leave. Visas. Bank details. Salaries.",
+   "picture": "The line splits into threads; words ride them: Hours. Leave. Visas. Bank details. Salaries.",
    "clips": [],
    "voice": [
     "a3",
@@ -82,10 +82,10 @@
   },
   {
    "n": 5,
-   "start": 29,
+   "start": 26,
    "len": 9,
    "tag": "F",
-   "picture": "Late in the month, at the desk",
+   "picture": "Late in the month: the manager at the desk",
    "clips": [
     {
      "shot": "F05a",
@@ -116,10 +116,10 @@
   },
   {
    "n": 6,
-   "start": 38,
-   "len": 8,
+   "start": 35,
+   "len": 6,
    "tag": "DM",
-   "picture": "Why is it this number? Hold. Black.",
+   "picture": "Why is it this number? Hold. Cut to black on the beat.",
    "clips": [],
    "voice": [
     "a7"
@@ -127,19 +127,19 @@
   },
   {
    "n": 7,
-   "start": 46,
-   "len": 12,
-   "tag": "DM3D",
-   "picture": "Threads converge; fly through the structure (3D-A)",
+   "start": 41,
+   "len": 8,
+   "tag": "DM (3D)",
+   "picture": "The threads pull into one line; the camera travels through the structure",
    "clips": [],
    "voice": []
   },
   {
    "n": 8,
-   "start": 58,
+   "start": 49,
    "len": 6,
    "tag": "DM",
-   "picture": "Wordmark",
+   "picture": "The wordmark, on the audio signature",
    "clips": [],
    "voice": [
     "b1",
@@ -148,10 +148,10 @@
   },
   {
    "n": 9,
-   "start": 64,
+   "start": 55,
    "len": 5,
    "tag": "F",
-   "picture": "Morning, the same desk, calmer",
+   "picture": "Morning. The same desk, the same manager, unhurried",
    "clips": [
     {
      "shot": "F09",
@@ -167,10 +167,10 @@
   },
   {
    "n": 10,
-   "start": 69,
+   "start": 60,
    "len": 6,
    "tag": "F",
-   "picture": "A welcome; the team at a table",
+   "picture": "People: someone new is welcomed; a team at a table",
    "clips": [
     {
      "shot": "F10b",
@@ -194,61 +194,33 @@
   },
   {
    "n": 11,
-   "start": 75,
-   "len": 8,
+   "start": 66,
+   "len": 6,
    "tag": "DM",
-   "picture": "A person card opens into a record",
+   "picture": "A person card leaves the structure, turns, gains depth and opens into that person's record",
    "clips": [],
    "voice": []
   },
   {
    "n": 12,
-   "start": 83,
-   "len": 6,
-   "tag": "PP",
-   "picture": "Notes become three tasks with names",
-   "clips": [],
-   "voice": [
-    "c3"
-   ]
-  },
-  {
-   "n": 13,
-   "start": 89,
-   "len": 6,
+   "start": 72,
+   "len": 5,
    "tag": "F",
-   "picture": "Leaving the meeting with purpose",
-   "clips": [
-    {
-     "shot": "F13",
-     "take": 2,
-     "file": "F13_take2.mp4",
-     "tin": 0.0,
-     "tout": 6.0
-    }
-   ],
-   "voice": []
-  },
-  {
-   "n": 14,
-   "start": 95,
-   "len": 6,
-   "tag": "F",
-   "picture": "A passport and papers on a desk",
+   "picture": "A passport and papers on a desk, hands",
    "clips": [
     {
      "shot": "F14a",
      "take": 2,
      "file": "F14a_take2.mp4",
      "tin": 1.5,
-     "tout": 4.5
+     "tout": 4.0
     },
     {
      "shot": "F14b",
      "take": 1,
      "file": "F14b_take1.mp4",
      "tin": 0.5,
-     "tout": 3.5
+     "tout": 3.0
     }
    ],
    "voice": [
@@ -256,34 +228,33 @@
    ]
   },
   {
-   "n": 15,
-   "start": 101,
-   "len": 12,
+   "n": 13,
+   "start": 77,
+   "len": 8,
    "tag": "DM",
-   "picture": "One line, five stations",
+   "picture": "One travelling move through five lit moments: Expires soon. Sent. Agreed. Paid. Invoice. Two small seals land at \"Agreed\"",
    "clips": [],
    "voice": [
-    "d2",
+    "d2"
+   ]
+  },
+  {
+   "n": 14,
+   "start": 85,
+   "len": 4,
+   "tag": "PP",
+   "picture": "The closed case: the amount, two names with their days, the word Closed",
+   "clips": [],
+   "voice": [
     "d3"
    ]
   },
   {
-   "n": 16,
-   "start": 113,
-   "len": 5,
-   "tag": "PP",
-   "picture": "The closed case: amount, two names, Closed",
-   "clips": [],
-   "voice": [
-    "d4"
-   ]
-  },
-  {
-   "n": 17,
-   "start": 118,
+   "n": 15,
+   "start": 89,
    "len": 5,
    "tag": "F",
-   "picture": "Calendar and clock; a colleague looks up",
+   "picture": "A calendar and a clock; a colleague looks up",
    "clips": [
     {
      "shot": "F17",
@@ -298,20 +269,20 @@
    ]
   },
   {
-   "n": 18,
-   "start": 123,
-   "len": 6,
+   "n": 16,
+   "start": 94,
+   "len": 5,
    "tag": "DM",
-   "picture": "The figure rolls into place: AED 933,730.94",
+   "picture": "The figure fills the frame; its digits roll into place: AED 933,730.94",
    "clips": [],
    "voice": []
   },
   {
-   "n": 19,
-   "start": 129,
-   "len": 6,
+   "n": 17,
+   "start": 99,
+   "len": 7,
    "tag": "PP",
-   "picture": "Two things are missing; one is corrected",
+   "picture": "Two things are missing: a bank account not on file, a number typed wrong. One is corrected",
    "clips": [],
    "voice": [
     "e2",
@@ -319,79 +290,109 @@
    ]
   },
   {
-   "n": 20,
-   "start": 135,
-   "len": 4,
+   "n": 18,
+   "start": 106,
+   "len": 3,
    "tag": "DM",
-   "picture": "The gap in the line closes",
+   "picture": "A gap in the line closes; the line runs clean to the payday mark",
    "clips": [],
    "voice": [
     "e4"
    ]
   },
   {
-   "n": 21,
-   "start": 139,
-   "len": 6,
-   "tag": "PP",
-   "picture": "The signature draws; the seal; a second name",
-   "clips": [],
+   "n": 19,
+   "start": 109,
+   "len": 4,
+   "tag": "F",
+   "picture": "The manager again, at the desk, looking at one page",
+   "clips": [
+    {
+     "shot": "F09",
+     "take": 2,
+     "file": "F09_take2.mp4",
+     "tin": 1.0,
+     "tout": 5.0
+    }
+   ],
    "voice": [
     "e5"
    ]
   },
   {
-   "n": 22,
-   "start": 145,
+   "n": 20,
+   "start": 113,
    "len": 7,
-   "tag": "DM",
-   "picture": "The pay file travels the line",
+   "tag": "PP",
+   "picture": "The answer, on the figure itself: lower than September by AED 19,669.06, and three names with the reason beside each: left, joined, loan",
    "clips": [],
    "voice": [
     "e6"
    ]
   },
   {
+   "n": 21,
+   "start": 120,
+   "len": 6,
+   "tag": "PP",
+   "picture": "The manager signs: the signature draws, the seal settles; a second name appears beside it",
+   "clips": [],
+   "voice": [
+    "e7"
+   ]
+  },
+  {
+   "n": 22,
+   "start": 126,
+   "len": 6,
+   "tag": "DM",
+   "picture": "The salary file travels along the line and out of frame; on screen: Where your bank's channel is connected",
+   "clips": [],
+   "voice": [
+    "e8"
+   ]
+  },
+  {
    "n": 23,
-   "start": 152,
+   "start": 132,
    "len": 3,
    "tag": "PP",
-   "picture": "Sent over the bank's channel",
+   "picture": "Sent over the bank's channel, with its condition at the same size beside it",
    "clips": [],
    "voice": []
   },
   {
    "n": 24,
-   "start": 155,
-   "len": 7,
+   "start": 135,
+   "len": 6,
    "tag": "F",
-   "picture": "A phone lights up; a small smile",
+   "picture": "A phone lights up in someone's hand, away from the office; a small private smile",
    "clips": [
     {
      "shot": "F24b",
      "take": 1,
      "file": "F24b_take1.mp4",
      "tin": 1.0,
-     "tout": 4.0
+     "tout": 3.5
     },
     {
      "shot": "F24a",
      "take": 1,
      "file": "F24a_take1.mp4",
-     "tin": 1.0,
+     "tin": 1.5,
      "tout": 5.0
     }
    ],
    "voice": [
-    "e7"
+    "e9"
    ]
   },
   {
    "n": 25,
-   "start": 162,
-   "len": 9,
+   "start": 141,
+   "len": 8,
    "tag": "DM",
-   "picture": "A gratuity figure comes apart and reassembles",
+   "picture": "One figure, a gratuity, comes apart in space into its parts and reassembles",
    "clips": [],
    "voice": [
     "f1"
@@ -399,21 +400,19 @@
   },
   {
    "n": 26,
-   "start": 171,
-   "len": 5,
+   "start": 149,
+   "len": 4,
    "tag": "PP",
-   "picture": "The rule, As we read it, the source",
+   "picture": "The rule in one sentence, the words As we read it, and where the rule comes from",
    "clips": [],
-   "voice": [
-    "f2"
-   ]
+   "voice": []
   },
   {
    "n": 27,
-   "start": 176,
+   "start": 153,
    "len": 4,
    "tag": "F",
-   "picture": "Two people talk at a table",
+   "picture": "The manager answers a colleague across a table",
    "clips": [
     {
      "shot": "F27",
@@ -423,46 +422,38 @@
      "tout": 5.0
     }
    ],
-   "voice": []
+   "voice": [
+    "f2"
+   ]
   },
   {
    "n": 28,
-   "start": 180,
-   "len": 6,
+   "start": 157,
+   "len": 5,
    "tag": "DM",
-   "picture": "Pay drops into the books; lines match",
+   "picture": "The pay card drops into the books; lines meet their matches; one is left for a person to decide",
    "clips": [],
    "voice": [
-    "g1",
-    "g2"
+    "g1"
    ]
   },
   {
    "n": 29,
-   "start": 186,
-   "len": 3,
-   "tag": "PP",
-   "picture": "Four matched, one for a person to decide",
-   "clips": [],
-   "voice": []
-  },
-  {
-   "n": 30,
-   "start": 189,
+   "start": 162,
    "len": 5,
-   "tag": "DM3D",
-   "picture": "The chain; Chain checked (3D-C)",
+   "tag": "DM (3D)",
+   "picture": "The chain: each change a link; Chain checked",
    "clips": [],
    "voice": [
-    "g3"
+    "g2"
    ]
   },
   {
-   "n": 31,
-   "start": 194,
+   "n": 30,
+   "start": 167,
    "len": 5,
    "tag": "F",
-   "picture": "Evening; the manager leaves; the city at dusk",
+   "picture": "Evening. The manager picks up a jacket and leaves; the city at dusk",
    "clips": [
     {
      "shot": "F31a",
@@ -480,35 +471,33 @@
     }
    ],
    "voice": [
-    "h1"
+    "i1"
    ]
   },
   {
-   "n": 32,
-   "start": 199,
+   "n": 31,
+   "start": 172,
    "len": 3,
    "tag": "PP",
-   "picture": "The figure on a phone, in a hand (3D-B)",
+   "picture": "The same figure on a phone, in a hand",
+   "clips": [],
+   "voice": []
+  },
+  {
+   "n": 32,
+   "start": 175,
+   "len": 4,
+   "tag": "DM (3D)",
+   "picture": "The lines converge and form the wordmark",
    "clips": [],
    "voice": []
   },
   {
    "n": 33,
-   "start": 202,
-   "len": 4,
-   "tag": "DM3D",
-   "picture": "Lines converge into the wordmark (3D-D)",
-   "clips": [],
-   "voice": [
-    "i1"
-   ]
-  },
-  {
-   "n": 34,
-   "start": 206,
+   "start": 179,
    "len": 8,
    "tag": "DM",
-   "picture": "End card, held for the music to close",
+   "picture": "End card: MubinFlow. Everything in its place. Everything in flow. The descriptor. A place for the call to action",
    "clips": [],
    "voice": [
     "i2"

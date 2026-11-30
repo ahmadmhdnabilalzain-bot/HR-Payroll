@@ -55,16 +55,17 @@ and every executive watching has felt it.
 
 Then the threads pull together. One line, one place: MubinFlow.
 
-The rest of the film is the same month, lived again, calmly. People first: one record for each person, and a
-meeting that ends with names and days attached to what was agreed. Then the paper that used to be chased by
-phone: a visa about to expire goes to the company's PRO with one press, and the price, the yes, the payment
-and the invoice stay together. Then the centre of the film, **payday**: the system finds what is missing
-before anyone signs; one person signs off and a different person releases; the salaries go out. We see what
-it was all for: a phone lights up in an employee's hand, on the day that was promised.
+The rest of the film is the same month, lived again, calmly. People first: one record for each person.
+Then the paper that used to be chased by phone: a visa about to expire goes to the company's PRO in one
+step, and the price, the sign-off, the payment and the invoice stay together. Then the centre of the film,
+**payday**. The system checks for what is missing before anyone signs. And then the film goes back to the
+manager and to the question from the beginning, about the same figure: why is it this number? This time
+the answer is on the page. It is lower than last month because one person left, one joined, one loan was
+repaid. So the one who asked can sign. Another person releases, and the salary file goes out. We see
+what it was all for: a phone lights up in an employee's hand.
 
-And the question from the beginning gets its answer. Every figure shows its working. The manager who asked
-"why is it this number?" can now be asked it by anyone, an employee, an auditor, the board, and answer in
-a moment. The books follow by themselves, and every change leaves a trail.
+The same holds for every other figure: each shows its working, so when a colleague asks the manager, the
+manager can answer. The books follow by themselves, and every change leaves a trail.
 
 We end where we began, with the same manager, in the evening. The laptop closes. The month still had
 thirty days and the promise was the same. Keeping it was calmer. The lines converge into the wordmark:
@@ -72,100 +73,106 @@ thirty days and the promise was the same. Keeping it was calmer. The lines conve
 
 The arc in one line: *a promise, a doubt, a calm way to keep it, and the proof.*
 
-## (b) Beat sheet, 3:34
+## (b) Beat sheet, 3:07
 
-Tags: **F** footage (a clip drops in; a labelled slate stands in until it is licensed). **DM** designed
-motion (line system, type, numbers, 3D). **PP** product proof (one large, close, art-directed moment of the
-real interface, in the spatial style of section 4.2; never a full page).
+Tags: **F** footage (the owner's clips; take and in and out points in the cut list). **DM** designed motion
+(line system, type, numbers, 3D). **PP** product proof (one large, close, art-directed moment of the real
+interface, in the spatial style of section 4.2; never a full page).
 
-| # | Time | Len | Tag | Picture | Notes for the clip or the motion |
+| # | Time | Len | Tag | Picture | Notes |
 |---|---|---|---|---|---|
-| 01 | 0:00 | 7 s | F | A UAE city at first light | Slow aerial or long-lens skyline, no landmark close-ups, cool pre-dawn turning warm. One clip. |
-| 02 | 0:07 | 6 s | F | An office wakes up | Three 2 s cuts: lights coming on across a floor; a lobby door; hands putting down a coffee and opening a laptop. No faces to camera. |
-| 03 | 0:13 | 7 s | DM | The line draws across the last footage frame and the picture falls to ink | Anchor: still 01. The line is born inside the footage (it follows a window edge), so film and graphics are one world. |
-| 04 | 0:20 | 9 s | DM | The line splits into threads; words ride them: Hours. Leave. Visas. Bank details. Salaries. | Anchor: still 02, with five threads that drift apart; month ruler along the bottom, payday marked. |
-| 05 | 0:29 | 9 s | F | Late in the month: one person at a desk, papers, a phone call, a second screen | Three cuts, seen from behind or in profile, warm desk light, shallow focus, screens unreadable. Look frame 1. |
-| 06 | 0:38 | 8 s | DM | *Why is it this number?* Hold. Cut to black on the beat. | Anchor: still 03. Two seconds of silence after the line. |
-| 07 | 0:46 | 12 s | DM (3D) | The threads pull into one line; the camera travels through the structure; cards ride the line | Anchors: stills 04 to 06 (Blender 3D-A, extended from 6 s to 10 s). |
-| 08 | 0:58 | 6 s | DM | The wordmark, on the audio signature | Anchor: still 08. |
-| 09 | 1:04 | 5 s | F | Morning. The same desk, tidy; the same person, unhurried | One clip, brighter grade: the film's light changes here and stays changed. |
-| 10 | 1:09 | 6 s | F | People: a small team around a table, someone new being welcomed | Two cuts. Natural, not posed; UAE workplace; mixed team. |
-| 11 | 1:15 | 8 s | DM | A person card leaves the structure, turns, gains depth and opens into that person's record | Section 4.2: the card becomes the screen. Only the name, role and three figures are legible. |
-| 12 | 1:23 | 6 s | PP | Three lines lift out of a meeting's notes and land as three tasks, each with a face and a day | Macro: three rows fill the frame. Nothing else of the page is shown. |
-| 13 | 1:29 | 6 s | F | One of the team leaves the meeting with purpose; a nod across the floor | One clip, moving camera. |
-| 14 | 1:35 | 6 s | F | Papers: a passport and documents on a desk, hands passing them | Close, tactile; no readable personal data (blur in the grade if needed). |
-| 15 | 1:41 | 12 s | DM | One line, five stations lighting in turn: Expires soon. Sent. Price agreed. Paid. Invoice. Two small stamps land at "agreed" | The whole PRO journey as one designed move, not five screens. Large type, one word per station. |
-| 16 | 1:53 | 5 s | PP | The closed case: the amount, two names with dates, the word Closed | Macro in depth; the stamps are the same seal as beat 21, smaller (section 4.4). |
-| 17 | 1:58 | 5 s | F | A wall calendar or a desk clock; a finance colleague looks up | One clip; the music gathers here. |
-| 18 | 2:03 | 6 s | DM | The figure fills the frame; its digits roll into place: AED 933,730.94 | Look frame 2. Section 4.3: digit by digit, decimals aligned, no spinning. |
-| 19 | 2:09 | 6 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected | Macro: two lines and one field. |
-| 20 | 2:15 | 4 s | DM | A gap in the line closes; the line runs clean to the payday mark | The low impact of section 5 lands here. |
-| 21 | 2:19 | 6 s | PP | The signature draws; the seal settles. A second name appears beside it | Look frame 3. Section 4.4, the brand moment of the film. |
-| 22 | 2:25 | 7 s | DM | The pay file travels along the line and out of frame; on-screen line: *Where your bank's channel is connected* | The line carries 31 small lights, one per person. |
-| 23 | 2:32 | 3 s | PP | *Sent over the bank's channel* | Macro: the status line and the figure only. |
-| 24 | 2:35 | 7 s | F | A phone lights up in someone's hand, away from the office; a small private smile | Two cuts. The screen is not readable. This is the emotional top of the film. |
-| 25 | 2:42 | 9 s | DM | One figure, a gratuity, comes apart in space into its parts and reassembles | Section 4.5. Type in depth: years of service, daily wage, the two steps, the result. |
-| 26 | 2:51 | 5 s | PP | The rule in one sentence, the words *As we read it*, and where the rule comes from | Macro: the rule box only. |
-| 27 | 2:56 | 4 s | F | Two people at a table, an easy conversation | The question being answered, human to human. |
-| 28 | 3:00 | 6 s | DM | The pay card drops into the books; bank lines meet their matches, one tick each | Designed, not captured: two columns of short bars joining. |
-| 29 | 3:06 | 3 s | PP | Four matched, one left for a person to decide | Macro of the matches. The honest fifth line stays in. |
-| 30 | 3:09 | 5 s | DM (3D) | The chain: each change a link; *Chain checked* | Anchor: the audit chain (Blender 3D-C). |
-| 31 | 3:14 | 5 s | F | Evening. The laptop closes; the manager walks out into the city | One or two clips; the dawn skyline of beat 01, now at dusk, if the same location exists. |
-| 32 | 3:19 | 3 s | PP | The same figure on a phone, in a hand | Phone in depth (Blender 3D-B). English, then the Arabic layout for one second. |
-| 33 | 3:22 | 4 s | DM (3D) | The lines converge and form the wordmark | Anchor: stills 48 and 49 (Blender 3D-D). |
-| 34 | 3:26 | 8 s | DM | End card: MubinFlow. Everything in its place. Everything in flow. Then the descriptor and "Talk to us" | Anchor: still 50, with the brand line. Look frame 4. |
+| 01 | 0:00 | 7 s | F | A UAE city at first light | Slow aerial, cool turning warm. |
+| 02 | 0:07 | 6 s | F | An office wakes up | Lights come on down a floor; someone arrives, seen from behind; a coffee is set down and a laptop opened. |
+| 03 | 0:13 | 5 s | DM | The line draws across the last footage frame and the picture falls to ink | Anchor: still 01. The line is born inside the footage, along a window edge. |
+| 04 | 0:18 | 8 s | DM | The line splits into threads; words ride them: Hours. Leave. Visas. Bank details. Salaries. | Anchor: still 02. Threads in real depth, drifting apart; the month ruler below, payday marked. |
+| 05 | 0:26 | 9 s | F | Late in the month: the manager at the desk | Three cuts, from behind and in profile, warm desk light. Look frame 1b. |
+| 06 | 0:35 | 6 s | DM | Why is it this number? Hold. Cut to black on the beat. | Anchor: still 03. |
+| 07 | 0:41 | 8 s | DM (3D) | The threads pull into one line; the camera travels through the structure | Anchors: stills 04 to 06 (Blender 3D-A). Music only. |
+| 08 | 0:49 | 6 s | DM | The wordmark, on the audio signature | Anchor: still 08. |
+| 09 | 0:55 | 5 s | F | Morning. The same desk, the same manager, unhurried | Brighter grade: the light changes here and stays changed. |
+| 10 | 1:00 | 6 s | F | People: someone new is welcomed; a team at a table | Two cuts. |
+| 11 | 1:06 | 6 s | DM | A person card leaves the structure, turns, gains depth and opens into that person's record | Section 4.2: the card becomes the screen. Only a name, a role and three figures are legible. |
+| 12 | 1:12 | 5 s | F | A passport and papers on a desk, hands | Close and tactile. |
+| 13 | 1:17 | 8 s | DM | One travelling move through five lit moments: Expires soon. Sent. Agreed. Paid. Invoice. Two small seals land at "Agreed" | Built in 3D with depth and light, one word at a time; not a diagram of boxes. |
+| 14 | 1:25 | 4 s | PP | The closed case: the amount, two names with their days, the word Closed | Macro in depth. |
+| 15 | 1:29 | 5 s | F | A calendar and a clock; a colleague looks up | The music gathers. |
+| 16 | 1:34 | 5 s | DM | The figure fills the frame; its digits roll into place: AED 933,730.94 | Look frame 2. Section 4.3. |
+| 17 | 1:39 | 7 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected | Macro: two lines and one field. |
+| 18 | 1:46 | 3 s | DM | A gap in the line closes; the line runs clean to the payday mark | The low impact of section 5. |
+| 19 | 1:49 | 4 s | F | The manager again, at the desk, looking at one page | The film returns to the person who asked. |
+| 20 | 1:53 | 7 s | PP | The answer, on the figure itself: lower than September by AED 19,669.06, and three names with the reason beside each: left, joined, loan | The real "why this number" of the product, as three large lines. The opening question is answered here. |
+| 21 | 2:00 | 6 s | PP | The manager signs: the signature draws, the seal settles; a second name appears beside it | Look frame 3. Section 4.4: the brand moment. |
+| 22 | 2:06 | 6 s | DM | The salary file travels along the line and out of frame; on screen: Where your bank's channel is connected | 31 small lights, one for each person. |
+| 23 | 2:12 | 3 s | PP | Sent over the bank's channel, with its condition at the same size beside it | Macro: the status line, the condition and the figure. |
+| 24 | 2:15 | 6 s | F | A phone lights up in someone's hand, away from the office; a small private smile | The emotional top. The screen is not readable. |
+| 25 | 2:21 | 8 s | DM | One figure, a gratuity, comes apart in space into its parts and reassembles | Section 4.5, type in depth. |
+| 26 | 2:29 | 4 s | PP | The rule in one sentence, the words As we read it, and where the rule comes from | Macro: the rule box only. |
+| 27 | 2:33 | 4 s | F | The manager answers a colleague across a table | Human to human. |
+| 28 | 2:37 | 5 s | DM | The pay card drops into the books; lines meet their matches; one is left for a person to decide | Designed in depth. |
+| 29 | 2:42 | 5 s | DM (3D) | The chain: each change a link; Chain checked | Anchor: the audit chain (Blender 3D-C). |
+| 30 | 2:47 | 5 s | F | Evening. The manager picks up a jacket and leaves; the city at dusk |  |
+| 31 | 2:52 | 3 s | PP | The same figure on a phone, in a hand | Phone in depth (Blender 3D-B). No voice. |
+| 32 | 2:55 | 4 s | DM (3D) | The lines converge and form the wordmark | Anchor: stills 48 and 49 (Blender 3D-D). |
+| 33 | 2:59 | 8 s | DM | End card: MubinFlow. Everything in its place. Everything in flow. The descriptor. A place for the call to action | Anchor: still 50. Held for the music to close. |
 
-**Shares of the running time** (214 s). Footage 66 s (31 %). Designed motion 111 s (52 %). Product proof
-37 s (17 %, against the owner's limit of about a quarter), in nine moments, none longer than 6 s and none a
+**Shares of the running time** (187 s). Footage 62 s (33 %). Designed motion 91 s (49 %). Product proof
+34 s (18 %, against the owner's limit of about a quarter), in eight moments, none longer than 7 s and none a
 full page.
 
-**Timed to the voice (30 Nov).** The working voice has been generated and every line placed: beat 18 gave two
-seconds to beat 19 (the "what is missing" lines need them) and the end card holds eight seconds so the music
-can close. The cut list with each source clip, its take and its in and out points, and the start time of every
-voice line, is `media/launch-film-v3/main210/CUTLIST.md`; the voice stem is
+**Timed to the voice (30 Nov).** The working voice has been generated and every line placed in its beat with
+no two lines closer than 0.2 s. The cut list, with each source clip, its take, its in and out points and the
+start of every voice line, is `media/launch-film-v3/main210/CUTLIST.md`; the voice stem is
 `media/launch-film-v3/main210/vo_am_fenrir_working.m4a`.
+
+**A warning about designed motion.** Half the film is designed motion. Described in a table, beats 04, 13, 18,
+22 and 28 can sound like diagrams (lines, stations, bars), which the owner has ruled out. They are only worth
+making if they are built in real depth, with light, focus and weight, at the level of look frames 2 and 3.
+That is exactly what the motion proof of Gate 0.5 is for; I would not approve this film on the table alone.
 
 ## (c) Voiceover
 
-Plain words, calm, about 2.2 words a second with room to breathe. Voice am_fenrir as a working voice, kept
+Plain words, calm, with room to breathe. Voice am_fenrir as a working voice, kept
 as a separate stem so a recorded human voice can replace it (recommended for the final: see section f).
 
 | Beat | Line |
 |---|---|
-| 01 to 03 | Every month, a company makes a promise to its people. |
-| 03 | You will be paid. In full. On time. |
-| 04 | Keeping that promise takes a thousand small things. Hours. Leave. Visas. Bank details. |
-| 05 | Each one lives somewhere different. And at the end, it all comes down to one figure. |
-| 06 | And someone has to ask: why is it this number? |
-| 07 | (music only) |
+| 01 | Every month, a company makes a promise to its people. |
+| 02 | You will be paid. In full. On time. |
+| 04 | Keeping that promise takes a great many small things. |
+| 04 | Hours. Leave. Visas. Bank details. |
+| 05 | Each one lives somewhere different. |
+| 05 | And at the end, it all comes down to one figure. |
+| 06 | And the person who signs it asks: why is it this number? |
 | 08 | This is MubinFlow. |
-| 09 | Your people, their time, their pay and your books, in one place. Designed for UAE businesses. |
-| 10, 11 | It starts with people. One record for each person, and everyone looking at the same picture. |
-| 12, 13 | Hold a meeting, and what was agreed becomes work, with a name and a day on it. |
-| 14 | A visa is about to expire. |
-| 15 | One press sends it to your PRO. The price, your yes, the payment and the invoice stay together. |
-| 16 | Nothing to chase. Nothing lost in a phone. |
-| 17, 18 | Then comes payday. |
-| 19, 20 | Before anyone signs, MubinFlow finds what is missing. A bank account not on file. A number typed wrong. Fixed in a minute, not after payday. |
-| 21 | One person signs off. A different person releases. No one pays alone. |
-| 22, 23 | And where your bank's channel is connected, the salaries go out over it. |
-| 24 | On the day you promised. |
-| 25 | And when someone asks why, an employee, an auditor, the board, the answer is already there. |
-| 26, 27 | Every figure shows its working: the rule, what went in, and where the rule comes from. |
-| 28, 29 | Payroll flows into your books. Bank lines are matched for you. Tax packs are prepared. |
-| 30 | And every change leaves a trail, so you always know who did what, and when. |
-| 31, 32 | In English and Arabic. At your desk, and in your hand. |
-| 33 | The promise has not changed. Keeping it has. |
-| 34 | MubinFlow. Everything in its place. Everything in flow. |
+| 08 | Your people, their time, their pay and your books, in one place. |
+| 09 | Designed for UAE businesses. |
+| 10 | It starts with people. |
+| 10 | One record for each person, and everyone looking at the same picture. |
+| 12 | A visa is about to expire. |
+| 13 | One step sends it to your PRO, and the price, your sign-off, the payment and the invoice stay together. |
+| 14 | Nothing to chase. |
+| 15 | Then comes payday. |
+| 17 | Before anyone signs, MubinFlow checks for what is missing. |
+| 17 | A bank account not on file. A number typed wrong. |
+| 18 | Fixed before payday, not after. |
+| 19 | And the question from the start? |
+| 20 | Now the answer is on the page. One person left. One joined. One loan repaid. |
+| 21 | So the one who asked can sign. One signs off, another releases. |
+| 22 | And where your bank's channel is connected, the salary file is sent over it. |
+| 24 | Ready for the day you promised. |
+| 25 | Every figure shows its working: the rule, what went in, and where the rule comes from. |
+| 27 | So anyone who asks gets an answer. |
+| 28 | Your books follow. |
+| 29 | Every change leaves a trail, so you can see who did what, and when. |
+| 30 | The promise has not changed. Keeping it has. |
+| 33 | MubinFlow. Everything in its place. Everything in flow. |
 
-Word count: 288 words. Every line was checked against strategy section 8: the product *finds, prepares,
-matches, sends*; nothing is said to be approved, accepted or compliant; the bank sentence keeps its
-condition; no price, no date, no named customer or vendor. Words avoided on purpose: reference, ledger,
-posting, module, workflow, integration, dashboard, API.
-
-Two wording points for the owner. "Tax packs are prepared" is the strategy's own phrase; say if "for your
-accountant" should follow it. "In English and Arabic" is true of the product; the film will not say the
-Arabic is complete, and the Arabic on screen is labelled not natively reviewed in the delivery notes.
+Word count: 259 words in 30 lines, with music-only stretches at 0:39 to 0:49 and around the payday figure.
+Every line was checked against strategy section 8: the product *checks, prepares, sends*; nothing is said to be
+approved, accepted or compliant; the bank sentence keeps its condition and says the *file is sent*, not that
+anyone is paid; nothing is promised as always or guaranteed; no price, no date, no named customer or vendor.
+Words avoided on purpose: reference, ledger, posting, module, workflow, integration, dashboard, API. Arabic is
+not mentioned in the voice until the Arabic has been reviewed by a native speaker.
 
 ## (d) Look frames
 
@@ -200,22 +207,22 @@ the choices below still need one viewing in motion for hands and faces before th
 | F05a late at the desk | 05 | 1 | Take 2 rejected: charts readable on the monitors. |
 | F05b phone call | 05 | 2 | Dark suit, matching F05a and F05c. |
 | F05c reading a page | 05 | 1 | Usable only reframed to the left: a blue map glows on a screen. |
-| F09 morning, calmer | 09 | 1 | Brighter: the change of light the beat needs. |
+| F09 morning, calmer | 09, 19 | 1 and 2 | Take 1 (brighter) for the morning; take 2 (dark suit, coffee) for the return to the manager in beat 19. |
 | F10a team at a table | 10 | 1 | Natural; take 2 is an equal alternate. |
 | F10b a welcome | 10 | 2 | Bright floor and a gesture of welcome; take 1 is two silhouettes. |
-| F13 leaving the meeting | 13 | 2 | Take 1 rejected: he stares into the lens. |
-| F14a passport handed over | 14 | 2 | The less bad of two: both show a crest on the cover. |
-| F14b papers squared up | 14 | 1 | Clean. |
-| F17 calendar, colleague | 17 | 2 | Take 1 rejected: a readable "12" and a look into the lens. |
+| F13 leaving the meeting | not used | 2 | The meeting beat was cut; kept as a spare. Take 1 rejected: he stares into the lens. |
+| F14a passport handed over | 12 | 2 | The less bad of two: both show a crest on the cover. |
+| F14b papers squared up | 12 | 1 | Clean. |
+| F17 calendar, colleague | 15 | 2 | Take 1 rejected: a readable "12" and a look into the lens. |
 | F24a phone lights up | 24 | 1 | Ends on the smile. Take 2 (a woman) is an equal alternate. |
 | F24b phone in a hand | 24 | 1 | The screen glows and cannot be read. |
 | F27 two people talk | 27 | 2 | UAE national dress and a suit, calm. |
-| F31a the manager leaves | 31 | 2 | Picks up the jacket and goes. |
-| F31b the city at dusk | 31 | 1 | The same cluster of towers as F01, so the film closes where it opened. |
+| F31a the manager leaves | 30 | 2 | Picks up the jacket and goes. |
+| F31b the city at dusk | 30 | 1 | A wide cluster of towers at dusk; closer to F01 than take 2 (one building), though not the same view. |
 
-**Three problems to fix by regenerating, in order of weight.**
+**Five things to fix by regenerating, in order of weight.**
 
-1. **The manager is a different man in every shot** (F02b, F05a, F05b, F05c, F09, F31a). From behind it
+1. **The manager is a different man in every shot** (F02b, F05a, F05b, F05c, F09, F27, F31a). From behind it
    passes; in the two profile shots it does not, and the story depends on one person carrying the promise.
    Fix: make one reference picture of the manager and generate these six shots from it (image-to-video or
    character reference), with the same wardrobe in every prompt: "the same man as the reference image, late
@@ -230,6 +237,16 @@ the choices below still need one viewing in motion for hands and faces before th
    lit, no monitors; warm desk lamp, city lights out of focus through the window; slow push-in; 6 seconds;
    no text readable on the page."
 
+4. **Beat 24, the payday phone.** Both takes show a suited professional on a business street; the story
+   wants an ordinary employee, and somewhere that reads as the UAE. Regenerate: "A warehouse or retail
+   employee in a plain polo shirt, early thirties, standing outside at dusk in a UAE residential street with
+   low-rise buildings and palm trees, takes a phone from a pocket, the screen lights the face softly, a
+   small relieved smile; the phone screen is never visible; handheld, shallow depth of field; 6 seconds; no
+   text or signs readable."
+5. **The closing skyline (F31b) is not the opening one (F01).** For the film to close where it opened,
+   regenerate F31b from the last frame of F01 as the starting image: "the same skyline, same camera
+   position, now at dusk, city lights coming on; slow pull-back; 7 seconds."
+
 **Resolution (owner's decision, 30 Nov): the 720p clips are the final source; no regeneration at a higher
 size is planned.** The footage layers are enlarged inside the 4K timeline (Lanczos), lightly sharpened, and
 given the film's grain and grade so they sit with the 4K graphics. I tested this on three shots (F01, F05a,
@@ -243,6 +260,30 @@ One business point: the people in these clips are computer-generated. YouTube as
 label realistic generated footage, and a buyer who notices an unreal face in a sales film may trust the
 film less. That is the reason for keeping faces small, brief or turned away, and it is an argument for
 licensing real footage for the three or four shots where a face is clearly seen (F10a, F24a, F27).
+
+## Independent review of this treatment (30 Nov) and what changed
+
+A separate reviewer was asked for a hard critique of the story, voice, pacing and look frames. Changed as a
+result:
+
+- **The film now answers its own question.** The first version asked "why is it this number?" about the
+  pay figure and answered with a different figure (a gratuity). Beat 20 now answers it on the pay figure
+  itself, using the product's real explanation (lower than September by AED 19,669.06: one person left, one
+  joined, one loan), and the manager is on screen before it and signs after it.
+- **The manager stays in the film**: beats 05, 09, 19, 21, 27 and 30.
+- **The feature list in the middle is cut**: the meeting-and-tasks beat, the tax line and the Arabic line are
+  gone; the visa section is 17 s, not 23. The film is 3:07, not 3:34, and the product is named at 0:49.
+- **Risky or absolute lines rewritten**: "the salaries go out" is now "the salary file is sent"; "On the day
+  you promised" is "Ready for the day you promised"; "No one pays alone", "finds what is missing", "Fixed in
+  a minute" and "you always know" are softened to what the product does; "your yes" is "your sign-off".
+- **Look frames**: captions that repeated the voice like slides are gone (a subtitle is shown for reference
+  only); the seal lettering is corrected; the figure frame is cleaner; the sign-off card is no longer cropped
+  through another line.
+
+Not changed, and why. The reviewer advised licensed real footage for faces: that is the owner's decision
+and is listed below. The signature on the sign-off card looks like an italic typeface because that is how
+the product draws it today; the film will draw it as a stroke. The date with a year on that card is the
+product's record of a sign-off, not a promised date.
 
 ## (e) Sound and music
 
@@ -263,8 +304,8 @@ and effects as separate stems.
 
 1. **Approval of this treatment**, or changes to the story, the beat sheet or any voice line.
 2. **Footage.** Received: 38 generated clips; all eleven footage beats are covered (section above). Still
-   needed: the three regenerations listed there (one manager throughout, the passport, the reading shot),
-   at the same 720p. Decide whether the shots with clear faces are licensed real
+   needed: the five regenerations listed there (one manager throughout, the passport, the reading shot, an
+   ordinary employee for payday, the closing skyline), at the same 720p. Decide whether the shots with clear faces are licensed real
    footage instead. From this machine one request to a stock site was refused (HTTP 403), so I cannot fetch
    stock clips here.
 3. **Generated footage with people** is now in use by the owner's choice (the first plan allowed it only
@@ -274,8 +315,8 @@ and effects as separate stems.
 5. **The call to action** on the end card: "Talk to us" with a web address, a QR code, or both.
 6. **Music.** Whether the original music is composed in the pipeline (as now) or a licensed track is bought.
 7. **Figures.** A subject-matter check of the gratuity working shown in beats 25 and 26.
-8. **Permission for Gate 0.5**, a 15 to 20 second motion proof (proposed: beats 18 to 21, the figure, the
-   closing gap and the signature), before any full production.
+8. **Permission for Gate 0.5**, a 15 to 20 second motion proof (proposed: beats 16 to 21 in short form: the
+   figure, the closing gap, the answer and the signature), before any full production.
 9. **Tools** (see below).
 
 ## Tools on this machine, as asked
@@ -313,4 +354,4 @@ connector (OpenArt) is connected and could make the faceless atmosphere test of 
 
 The 50 stills, the 25 video-only screens and the captures stay on the branch. The screens are the source of
 the nine product-proof moments; the flat-window shot engine is not reused. A 90-second version is cut from
-this film after it is approved (beats 01, 04 to 08, 18 to 24, 25, 26, 33, 34), not built separately.
+this film after it is approved (beats 01, 04 to 08, 15 to 24, 32, 33), not built separately.

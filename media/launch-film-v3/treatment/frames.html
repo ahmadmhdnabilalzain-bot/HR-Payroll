@@ -29,9 +29,10 @@ h1{font-weight:500;font-size:84px;line-height:1.08;letter-spacing:-2.2px}
 .foot .grade{position:absolute;inset:0;background:#10151c;mix-blend-mode:lighten;opacity:1}
 .foot .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,15,20,.25) 0%,rgba(11,15,20,0) 30%,rgba(11,15,20,.1) 55%,rgba(11,15,20,.82) 100%),linear-gradient(90deg,rgba(11,15,20,.55) 0%,rgba(11,15,20,0) 55%)}
 .foot .bar{position:absolute;left:0;right:0;height:96px;background:#06080b}
+.foot .subt{position:absolute;left:0;right:0;bottom:128px;text-align:center;font-size:38px;font-weight:400;color:#f4f6f8;text-shadow:0 2px 18px rgba(6,8,11,.85)}
 .foot .vo{position:absolute;left:110px;bottom:190px;width:1300px;text-shadow:0 2px 30px rgba(6,8,11,.6)}
 /* B designed motion */
-#B .bg3d{position:absolute;inset:-60px;background:url(../kit/public/3d/a/a_0061.png) center/cover;filter:blur(7px) brightness(.62);opacity:.9;transform:scale(1.12)}
+#B .bg3d{position:absolute;inset:-60px;background:url(../kit/public/3d/a/a_0061.png) center/cover;filter:blur(16px) brightness(.5);opacity:.75;transform:scale(1.12)}
 #B .num{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:400;font-size:292px;letter-spacing:-11px;line-height:1;font-feature-settings:"tnum" 1,"lnum" 1}
 #B .num small{font-size:120px;color:var(--g5);letter-spacing:-3px;margin-left:8px}
 #B .cur{font-size:64px;letter-spacing:2px;color:var(--g5);vertical-align:top;position:relative;top:34px;margin-right:26px;font-weight:500}
@@ -46,12 +47,12 @@ h1{font-weight:500;font-size:84px;line-height:1.08;letter-spacing:-2.2px}
 #C .txt{position:absolute;left:110px;top:300px;width:720px}
 #C .scene{position:absolute;left:820px;top:90px;width:1100px;height:900px;perspective:2200px;perspective-origin:38% 46%}
 .card{position:absolute;border-radius:22px;background-color:var(--paper);background-repeat:no-repeat;overflow:hidden}
-#C .back{left:300px;top:60px;width:760px;height:358px;background-image:url(../kit/public/cap/v-payrun-sent-s2.png);background-size:1855px auto;background-position:-457px -394px;transform:translateZ(-520px) rotateY(-26deg) rotateX(5deg);filter:blur(5px) brightness(.72);box-shadow:0 60px 140px rgba(0,0,0,.6)}
-#C .front{left:120px;top:330px;width:700px;height:420px;background-image:url(../kit/public/cap/L8-signed.png);background-size:2653px auto;background-position:-1731px -534px;transform:rotateY(-17deg) rotateX(5deg) rotateZ(.6deg);box-shadow:0 2px 4px rgba(0,0,0,.4),0 40px 80px rgba(0,0,0,.55),0 110px 200px rgba(0,0,0,.5)}
+#C .back{left:300px;top:60px;width:760px;height:358px;background-image:url(../kit/public/cap/v-payrun-sent-s2.png);background-size:1855px auto;background-position:-457px -394px;transform:translateZ(-520px) rotateY(-26deg) rotateX(5deg);filter:blur(11px) brightness(.6);box-shadow:0 60px 140px rgba(0,0,0,.6)}
+#C .front{left:120px;top:380px;width:700px;height:320px;background-image:url(../kit/public/cap/L8-signed.png);background-size:2653px auto;background-position:-1731px -690px;transform:rotateY(-17deg) rotateX(5deg) rotateZ(.6deg);box-shadow:0 2px 4px rgba(0,0,0,.4),0 40px 80px rgba(0,0,0,.55),0 110px 200px rgba(0,0,0,.5)}
 #C .front:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.34) 46%,rgba(255,255,255,0) 58%);mix-blend-mode:screen}
-#C .edge{position:absolute;left:120px;top:330px;width:700px;height:420px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);transform:rotateY(-17deg) rotateX(5deg) rotateZ(.6deg)}
-#C .floor{position:absolute;left:60px;top:770px;width:820px;height:150px;background:radial-gradient(ellipse 50% 50% at 50% 0%,rgba(0,0,0,.6),rgba(0,0,0,0) 75%);transform:rotateY(-17deg);filter:blur(12px)}
-#C .seal{position:absolute;left:640px;top:575px;width:210px;height:210px;transform:translateZ(120px) rotateY(-17deg) rotateX(5deg) rotate(-9deg)}
+#C .edge{position:absolute;left:120px;top:380px;width:700px;height:320px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);transform:rotateY(-17deg) rotateX(5deg) rotateZ(.6deg)}
+#C .floor{position:absolute;left:60px;top:720px;width:820px;height:150px;background:radial-gradient(ellipse 50% 50% at 50% 0%,rgba(0,0,0,.6),rgba(0,0,0,0) 75%);transform:rotateY(-17deg);filter:blur(12px)}
+#C .seal{position:absolute;left:650px;top:560px;width:210px;height:210px;transform:translateZ(120px) rotateY(-17deg) rotateX(5deg) rotate(-9deg)}
 #C .lbl{position:absolute;font-size:22px;color:var(--g5);letter-spacing:.3px}
 /* D wordmark */
 #D img{position:absolute;left:560px;top:372px;width:800px}
@@ -60,23 +61,23 @@ h1{font-weight:500;font-size:84px;line-height:1.08;letter-spacing:-2.2px}
 </style>
 <div class="f foot" id="A"><div class="pl" style="background-image:url(plates/F05a.png);background-position:50% 40%"></div><div class="grade"></div><div class="shade"></div><div class="grain"></div>
  <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 610 L 520 610 C 760 610, 820 520, 1040 520 L 1960 520" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".9"/><circle cx="520" cy="610" r="7" fill="#F0B65A"/></svg>
- <div class="vo"><div class="kick" style="margin-bottom:22px">Beat 05 · late in the month</div><h1 style="font-size:72px">And at the end, it all comes down<br>to one figure.</h1></div>
+ <div class="subt">And at the end, it all comes down to one figure.</div>
  <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div><div class="vig"></div>
- <div class="tag" style="bottom:34px">Look frame 1b of 4 · footage-led · footage: the owner's generated clip, 720p, enlarged for this frame</div></div>
+ <div class="tag" style="bottom:34px">Subtitle shown for reference · Look frame 1b of 4 · footage-led · footage: the owner's generated clip, 720p, enlarged for this frame</div></div>
 <div class="f foot" id="E"><div class="pl" style="background-image:url(plates/F01.png);background-position:50% 50%"></div><div class="grade"></div><div class="shade"></div><div class="grain"></div>
  <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 598 L 1960 598" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".9"/><circle cx="1180" cy="598" r="7" fill="#F0B65A"/></svg>
- <div class="vo"><div class="kick" style="margin-bottom:22px">Beat 01 · first light</div><h1 style="font-size:72px">Every month, a company makes<br>a promise to its people.</h1></div>
+ <div class="subt">Every month, a company makes a promise to its people.</div>
  <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div><div class="vig"></div>
- <div class="tag" style="bottom:34px">Look frame 1a of 4 · footage-led · footage: the owner's generated clip, 720p, enlarged for this frame</div></div>
+ <div class="tag" style="bottom:34px">Subtitle shown for reference · Look frame 1a of 4 · footage-led · footage: the owner's generated clip, 720p, enlarged for this frame</div></div>
 <div class="f foot" id="G"><div class="pl" style="background-image:url(plates/F24a.png);background-position:60% 30%"></div><div class="grade"></div><div class="shade"></div><div class="grain"></div>
  <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 700 L 600 700 C 900 700, 980 760, 1280 760 L 1960 760" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".9"/><circle cx="600" cy="700" r="7" fill="#F0B65A"/></svg>
- <div class="vo"><div class="kick" style="margin-bottom:22px">Beat 24 · payday</div><h1 style="font-size:72px">On the day you promised.</h1></div>
+ <div class="subt">Ready for the day you promised.</div>
  <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div><div class="vig"></div>
- <div class="tag" style="bottom:34px">Look frame 1c of 4 · footage-led · footage: the owner's generated clip, 720p, enlarged for this frame</div></div>
+ <div class="tag" style="bottom:34px">Subtitle shown for reference · Look frame 1c of 4 · footage-led · footage: the owner's generated clip, 720p, enlarged for this frame</div></div>
 <div class="f" id="B"><div class="stage"></div><div class="bg3d"></div><div class="vig"></div>
  <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 812 C 500 812, 620 812, 960 812 L 1960 812" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".8"/><circle cx="1484" cy="812" r="8" fill="#F0B65A"/></svg>
  <div class="kick" style="position:absolute;left:0;right:0;top:232px;text-align:center">October · payday in three days</div>
- <div class="num"><span class="cur">AED</span>933,7<span class="roll">3<i class="u">2</i><i class="d">4</i></span><span class="roll">0<i class="u">9</i><i class="d">1</i></span><small>.94</small></div>
+ <div class="num"><span class="cur">AED</span>933,730<small>.94</small></div>
  <div class="cap">What thirty-one people are owed this month.</div>
  <div class="ruler" id="ruler"></div><div class="pay" id="pay">PAYDAY</div>
  <div class="grain"></div><div class="tag">Sample data · Zarqan Demo Bank · Look frame 2 of 4 · designed motion</div></div>
@@ -86,13 +87,13 @@ h1{font-weight:500;font-size:84px;line-height:1.08;letter-spacing:-2.2px}
  <div class="scene"><div class="card back"></div><div class="floor"></div><div class="card front"></div><div class="edge"></div>
   <svg class="seal" viewBox="0 0 210 210"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset=".5" stop-color="#9aa0a9"/><stop offset="1" stop-color="#dfe2e6"/></linearGradient><path id="arc" d="M 105 105 m -74 0 a 74 74 0 1 1 148 0 a 74 74 0 1 1 -148 0"/></defs>
    <circle cx="105" cy="105" r="100" fill="rgba(16,21,28,.82)" stroke="url(#m)" stroke-width="5"/><circle cx="105" cy="105" r="60" fill="none" stroke="url(#m)" stroke-width="1.5"/>
-   <text font-family="Plex" font-size="15" font-weight="600" letter-spacing="5.3" fill="#dfe2e6"><textPath href="#arc">SIGNED OFF · ONE SIGNS · ANOTHER RELEASES · </textPath></text>
+   <text font-family="Plex" font-size="15" font-weight="600" fill="#dfe2e6"><textPath href="#arc" textLength="452" lengthAdjust="spacing">SIGNED OFF  ·  TWO PEOPLE  ·</textPath></text>
    <path d="M 80 106 L 98 124 L 132 88" fill="none" stroke="#F0B65A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
- <div class="txt"><div class="kick" style="margin-bottom:26px">Payday</div><h1>One person signs.<br>Another releases.</h1><p class="sub" style="margin-top:30px">No one pays alone.</p></div>
+ <div class="txt"><div class="kick" style="margin-bottom:26px">Payday</div><h1>One signs off.<br>Another releases.</h1><p class="sub" style="margin-top:30px">Two people, every time.</p></div>
  <div class="vig"></div><div class="grain"></div><div class="tag">Sample data · Zarqan Demo Bank · Look frame 3 of 4 · product proof</div></div>
 
 <div class="f" id="D"><div class="stage"></div>
- <svg width="1920" height="1080" style="position:absolute;inset:0"><g fill="none" stroke="#f4f6f8" stroke-width="2" opacity=".7"><path d="M -40 470 C 250 500, 380 536, 560 536 L 1360 536 C 1540 536, 1670 500, 1960 470"/><path d="M -40 610 C 250 580, 380 536, 560 536"/><path d="M 1960 610 C 1670 580, 1540 536, 1360 536"/></g><path d="M 1010 536 L 1180 536" stroke="#F0B65A" stroke-width="3"/></svg>
+ <svg width="1920" height="1080" style="position:absolute;inset:0"><g fill="none" stroke="#f4f6f8" stroke-width="2" opacity=".7"><path d="M -40 470 C 250 500, 380 536, 560 536 L 1360 536 C 1540 536, 1670 500, 1960 470"/><path d="M -40 610 C 250 580, 380 536, 560 536"/><path d="M 1960 610 C 1670 580, 1540 536, 1360 536"/></g><path d="M 880 536 L 1040 536" stroke="#F0B65A" stroke-width="3"/></svg>
  <img src="../kit/public/brand/mubinflow-wordmark-paper.svg"><div class="line">Everything in its place. Everything in flow.</div><div class="desc">HR, payroll and finance, designed for UAE businesses.</div>
  <div class="vig"></div><div class="grain"></div><div class="tag">Look frame 4 of 4 · wordmark</div></div>
 <script>
