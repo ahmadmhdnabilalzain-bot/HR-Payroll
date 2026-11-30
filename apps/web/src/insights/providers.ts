@@ -8,7 +8,7 @@ import type { WordKey } from "./words";
  * THE PLAIN TRUTH (said on the connect screen too): no live platform
  * call exists in this product today. The connect step is a labelled
  * Demo connection that attaches sample data (see demoData.ts). Nothing
- * is sent to or fetched from any platform, and no partnership with any
+ * is sent to or pulled from any platform, and no partnership with any
  * platform is claimed. A connection only ever asks for page insights:
  * followers, posts and their reach and engagement counts, post times
  * (website: visit totals, sources, pages, sign-up counts).

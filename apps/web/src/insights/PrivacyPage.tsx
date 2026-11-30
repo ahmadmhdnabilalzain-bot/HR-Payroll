@@ -5,8 +5,8 @@ import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { PERSON_COLUMNS } from "./csv";
-import { loadSocial, loadWebsite, KINDS } from "./data";
-import { activeOf, connectedOf, hasData, type DataKind,
+import { CONNECTION_LABEL, loadSocial, loadWebsite, KINDS } from "./data";
+import { connectedOf, hasData, type DataKind,
   type InsEvent } from "./model";
 import { CAPS, matrixFor } from "./seats";
 import { providerFor } from "./providers";
@@ -52,10 +52,9 @@ const countOf = (log: readonly InsEvent[], kind: InsEvent["kind"])
 /** Pure: the numbers on the privacy page, equal to the logs. */
 export function privacySummary(s: PrivacyState): PrivacySummary {
   const lines = KINDS.map((data): StoredLine => {
-    const e = activeOf(s.insLog, data);
     const got = data === "website" ? loadWebsite(s.insLog)
       : loadSocial(s.insLog);
-    if (e === null || got === null) return { data, active: null };
+    if (got === null) return { data, active: null };
     const dates = got.rows.map((r) => r.date).sort();
     return { data, active: { origin: got.origin, owner: got.owner,
       label: got.label, rows: got.rows.length, from: dates[0] ?? "",
@@ -118,7 +117,8 @@ export function PrivacyPage() {
                 <th scope="row">{word(`pv.kind.${r.data}`)}</th>
                 {r.active === null ? (
                   <td colSpan={4}>{say("pv.nothing")}</td>) : (<>
-                  <td>{r.active.origin === "demo" ? say("pv.src.demo")
+                  <td>{r.active.label === CONNECTION_LABEL ? say("cn.demo.h")
+                    : r.active.origin === "demo" ? say("pv.src.demo")
                     : say("pv.src.csv", { label: r.active.label })}</td>
                   <td>{r.active.owner}</td>
                   <td>{num(r.active.rows)}</td>

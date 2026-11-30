@@ -62,7 +62,8 @@ export function socialHubDoc(hub: Hub, f: Facts, platform?: Platform)
     pct(x.f.rate, lang), ...(spend ? [money(x.f.spendFils)] : [])];
   const best = one !== null ? one.bestPost : hub.total.bestPost;
   const readings = one !== null
-    ? [platformReading(one, hub, lang)] : readingsOf(hub, lang);
+    ? [platformReading(one, hub, lang) ?? ""].filter((x) => x !== "")
+    : readingsOf(hub, lang);
   const sections: PdfSection[] = [
     { heading: t(lang, "sh.keyFigures"), table: { columns: head,
       rows: lines.map(row),

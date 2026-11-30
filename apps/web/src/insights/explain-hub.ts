@@ -305,7 +305,8 @@ function figure(kind: string, key: string, rows: readonly SocRow[],
     if (hub.total.breakdown === null) return undefined;
     return sumOf(c, `h.k.${k}`, "h.x.rule.kind", (rs) =>
       rs.reduce((n, r) => n + (r[k] ?? 0), 0), false,
-    (rs) => rs.some((r) => r[k] !== undefined), ["h.x.not.nosplit"]);
+    (rs) => rs.some((r) => BREAKDOWN_KINDS.some((x) =>
+        r[x] !== undefined)), ["h.x.not.nosplit"]);
   }
   switch (kind) {
     case "followers": return followers(c);

@@ -67,7 +67,7 @@ export function PlatformPage(p: { platform: Platform }) {
   const why = (id: string) => explainHub(`${id}:${platform}`, rows,
     { source: factsOf(api).source, lang });
   const posts = topPostsOf(mine, platform);
-  const reading = platformReading(ph, hub, lang);
+  const reading = platformReading(ph, hub, lang) ?? "";
   const postsCard = (
     <section className={l["card"]} aria-label={say("sh.posts")}>
       <h2 className={l["h2"]}>{say("sh.posts")}</h2>
@@ -105,7 +105,7 @@ export function PlatformPage(p: { platform: Platform }) {
       <SourceLine api={api} data={{ ...soc, rows: mine }} from={own.from}
         to={own.to} />
       <Dashboard api={api} hub={own} figs={ph} platform={platform}
-        readings={[reading]} extra={postsCard} />
+        readings={reading === "" ? [] : [reading]} extra={postsCard} />
       <p className={c["quiet"]}>
         {back}
         {connected && <DisconnectButton api={api} platform={platform}
