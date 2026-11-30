@@ -5,6 +5,7 @@ import {
 } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
 import {
+  AS_OF,
   buildDemoCompany,
   employeesWithCase,
   finalSettlements,
@@ -20,6 +21,7 @@ import {
   serializeDemo,
   trafficFines,
 } from "../src/index";
+import { earlierCorrections } from "../src/pay-earlier";
 
 const c = buildDemoCompany();
 const ISO = /\d{4}-\d{2}-\d{2}/;
@@ -157,5 +159,78 @@ describe("WP6 reference data", () => {
     const d = buildDemoCompany();
     expect(serializeDemo([pastRuns(d), loans(d), payCorrections(d)]))
       .toBe(serializeDemo([pastRuns(c), loans(c), payCorrections(c)]));
+  });
+});
+
+describe("loans and corrections, filled for the films", () => {
+  const l = loans(c);
+
+  it("five records in different states, the old three first", () => {
+    expect(l.map((x) => x.ref)).toEqual(["LN-2041", "LN-1880", "ADV-1007",
+      "LN-1795", "ADV-0962"]);
+    expect(l.map((x) => x.status)).toEqual(["active", "closed", "approved",
+      "closed", "closed"]);
+    expect(l.filter((x) => x.kind === "advance").map((x) => x.status))
+      .toEqual(["approved", "closed"]);
+  });
+
+  it("every schedule adds up to the principal, in date order", () => {
+    for (const x of l) {
+      expect(x.schedule.reduce((n, r) => n + r.amount, 0n))
+        .toBe(x.principal);
+      const dates = x.schedule.map((r) => r.on);
+      expect([...dates].sort()).toEqual(dates);
+      for (const r of x.schedule) expect(r.on).toMatch(ISO);
+    }
+    const capped = l.find((x) => x.ref === "LN-2041")!;
+    expect(capped.schedule.map((r) => r.state)).toEqual(["this-run",
+      "later", "later", "later", "later"]);
+    expect(capped.schedule[0]!.amount).toBeLessThan(capped.instalment);
+  });
+
+  it("the new records end before June and name real, current staff", () => {
+    for (const x of l.slice(3)) {
+      expect(x.balance).toBe(0n);
+      expect(Math.max(...x.ledger.map((r) => r.month))).toBeLessThan(6);
+      expect(x.ledger.at(-1)!.balance).toBe(0n);
+      expect(x.schedule.every((r) => r.state === "taken")).toBe(true);
+      const e = c.employees.find((y) => y.id === x.employeeId)!;
+      expect(e.leavingDate).toBeNull();
+      expect(e.joiningDate < x.schedule[0]!.on).toBe(true);
+    }
+  });
+
+  it("no payslip from June to October carries a loan line beyond " +
+    "today's", () => {
+    const lines = pastRuns(c).flatMap((r) => r.payslips.flatMap((p) =>
+      p.payslip.loanBalances.map((b) => `${r.month}:${b.ref}`)));
+    expect(lines).toEqual(["6:LN-1880", "7:LN-1880", "8:LN-1880"]);
+    expect(c.payRun.payslips.flatMap((p) => p.payslip.loanBalances
+      .map((b) => b.ref))).toEqual(["LN-2041"]);
+  });
+
+  it("headline figures stay as they were", () => {
+    expect(c.payRun.totals.net).toBe(93373094n);
+    expect(c.payRun.totals.gross).toBe(93868094n);
+    expect(l.find((x) => x.ref === "ADV-1007")!.balance).toBe(300000n);
+  });
+
+  it("earlier corrections: paid and declined, dated before the demo " +
+    "day, apart from the two pending", () => {
+    const e = earlierCorrections(c);
+    expect(e.map((x) => x.status)).toEqual(["paid", "paid", "paid",
+      "declined", "declined"]);
+    const ids = [...payCorrections(c), ...e].map((x) => x.id);
+    expect(new Set(ids).size).toBe(7);
+    for (const x of e) {
+      expect(x.amount).toBe(x.correctNet - x.paidNet);
+      expect(x.amount > 0n).toBe(true);
+      expect(x.decidedOn <= AS_OF).toBe(true);
+      expect(x.reason).not.toMatch(ISO);
+      expect(x.decision).not.toMatch(ISO);
+      expect(x.payIn === null).toBe(x.status === "declined");
+    }
+    expect(payCorrections(c).map((x) => x.amount))
+      .toEqual([55807n, 12891n]);
   });
 });

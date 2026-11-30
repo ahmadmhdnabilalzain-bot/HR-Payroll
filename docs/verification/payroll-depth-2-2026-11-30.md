@@ -25,3 +25,20 @@ masks); IT is turned away from the pay pages.
 - Only one non-statutory deduction (a loan) exists in October.
 - Fines and loans decided later are not read by the basis page.
 - `not-computed.ts` keeps its mid-month line (a test pins it).
+
+## Demo-data fill (controller task, after wave 8)
+- Loans and advances: 5 records (active, 2 closed, 1 advance repaid,
+  1 advance approved for November), each with a dated Schedule tab;
+  closed ones are informational ledger rows before June, so no
+  June to October payslip changes.
+- Pay corrections: 7 (2 pending, 3 paid earlier, 2 declined). Other
+  payments: 7 read-only earlier payments. None is in any run total.
+- Payslips: the October run page lists all 31 people, every row opens
+  that person's payslip; past months show full lines and explain panels.
+- Headline figures unchanged. Golden text NOT regenerated (final pass
+  by the controller); temp diffs show no headline line changed. Counts
+  that move: loans repaid 1 to 3, e-sign documents 334 to 336.
+- Known red, not from this work: `ui-conformance` ratchet (its latest.json
+  predates the new screens, and CRM, POS, talent, contracts fail),
+  `crm-removal`, `contracts-ports`, `i18n ar-files-flagged`
+  (ar/index.ts header from wave 8).

@@ -79,8 +79,8 @@ export const people: ArOf<typeof en> = {
   payPrivate: "يظهر الراتب للموظف والموارد البشرية والمدير العام.",
   noPayslip: "لا توجد قسيمة راتب لشهر {month}.",
   pastSlipTitle: "قسيمة راتب {month}",
-  pastSlipLede: "ما دُفع عن الشهر. تظهر كل بنود الراتب في قسيمة الشهر "
-    + "الحالي.",
+  pastSlipLede: "كما دُفع عن الشهر: كل بند استحقاق واستقطاع، وكيف "
+    + "حُسب كل منهما.",
   pastSlipPaid: "مدفوع",
   held: "محجوز خارج {salaryFile}",
   pensionNote: "المعاش",

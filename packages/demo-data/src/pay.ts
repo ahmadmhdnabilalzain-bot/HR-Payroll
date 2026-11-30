@@ -51,6 +51,24 @@ const REVISIONS = [
 const OLD_LOAN = { ref: "LN-1880", employeeId: "emp-016",
   principal: fils(450000n), instalment: fils(150000n), months: [6, 7, 8] };
 
+/**
+ * Two more staff loans, both repaid before June (the first past run).
+ * Their ledger rows are written here as information: no payslip, past run
+ * or October figure reads them. February's cap moved 200.00 to March.
+ */
+const EARLY_LOANS = [
+  { ref: "LN-1795", employeeId: "emp-010", kind: "loan" as const,
+    principal: fils(600000n), instalment: fils(120000n), first: 1,
+    taken: [120000n, 100000n, 140000n, 120000n, 120000n],
+    agreed: "2025-12-18", firstWord: "January", note: "February's " +
+      "instalment was reduced by the deduction limit and the 200.00 " +
+      "moved to March. Repaid in full in May." },
+  { ref: "ADV-0962", employeeId: "emp-017", kind: "advance" as const,
+    principal: fils(300000n), instalment: fils(150000n), first: 3,
+    taken: [150000n, 150000n], agreed: "2026-02-24", firstWord: "March",
+    note: "Salary advance recovered in two instalments, March and April." },
+];
+
 /** What July's payslip wrongly had (corrected in COR-001). */
 const WRONG_UNPAID = { employeeId: "emp-020",
   dates: ["2026-07-15", "2026-07-16"] };
@@ -266,9 +284,16 @@ export function salaryRevisions(c: DemoCompany): SalaryRevision[] {
 }
 
 export interface LedgerRow { month: number; taken: Fils; balance: Fils }
+/** One dated instalment of a loan: taken, in this run, or still to come. */
+export interface LoanScheduleRow { on: string; amount: Fils;
+  state: "taken" | "this-run" | "later" }
 export interface LoanRecord { ref: string; employeeId: string;
   kind: "loan" | "advance"; status: "active" | "closed" | "approved";
   principal: Fils; instalment: Fils; balance: Fils; ledger: LedgerRow[];
+  /** Every instalment with its date; the amounts add up to principal. */
+  schedule: LoanScheduleRow[];
+  /** When the agreement was signed, when it is not the usual date. */
+  agreed: string | null;
   display: { name: string; principal: string; instalment: string;
     balance: string; firstDeduction: string; note: string } }
 
@@ -281,9 +306,42 @@ const loanLedger = (ps: { month: number; s?: PastPayslip | undefined;
     taken: d?.amount ?? fils(0n), balance: b.after }];
 });
 
-function loanRow(c: DemoCompany, o: Omit<LoanRecord, "display">,
-  first: string, note: string): LoanRecord {
-  return { ...o, display: { name: nameOf(c, o.employeeId),
+/** Pay day of a month (the day before its end, as the past runs). */
+function payDayOf(index: number): string {
+  const y = Math.floor(index / 12);
+  const m = (index % 12) + 1;
+  return addDays(formatIsoDate({ y, m, d: daysInMonth(y, m) }), -1);
+}
+
+/**
+ * The instalments: what was taken, then the instalment each month until
+ * the balance is gone (the last one is the remainder).
+ */
+function scheduleOf(o: Omit<LoanRecord, "display" | "schedule" | "agreed">,
+  first: string): LoanScheduleRow[] {
+  const index = (m: number) => 2026 * 12 + m - 1;
+  const state = (i: number): LoanScheduleRow["state"] =>
+    i < index(10) ? "taken" : i === index(10) ? "this-run" : "later";
+  const rows = o.ledger.filter((r) => r.taken > 0n).map((r) =>
+    ({ on: payDayOf(index(r.month)), amount: r.taken,
+      state: state(index(r.month)) }));
+  let left = o.principal - rows.reduce((n, r) => n + r.amount, 0n);
+  let i = o.ledger.length === 0 ? index(MONTHS.indexOf(first) + 1)
+    : index(o.ledger.at(-1)!.month) + 1;
+  while (left > 0n) {
+    const amount = left < o.instalment ? left : o.instalment;
+    rows.push({ on: payDayOf(i), amount: fils(amount), state: state(i) });
+    left -= amount;
+    i += 1;
+  }
+  return rows;
+}
+
+function loanRow(c: DemoCompany, o: Omit<LoanRecord, "display" | "schedule"
+  | "agreed">, first: string, note: string, agreed: string | null = null)
+  : LoanRecord {
+  return { ...o, schedule: scheduleOf(o, first), agreed,
+    display: { name: nameOf(c, o.employeeId),
     principal: formatAed(o.principal), instalment: formatAed(o.instalment),
     balance: formatAed(o.balance), firstDeduction: first, note } };
 }
@@ -312,6 +370,17 @@ export function loans(c: DemoCompany): LoanRecord[] {
       instalment: fils(100000n), balance: fils(300000n), ledger: [] },
     "November", "Salary advance signed off on 26 October; recovered in " +
       "three instalments, each checked against the limits on the day."),
+    ...EARLY_LOANS.map((e) => {
+      let left: bigint = e.principal;
+      const ledger = e.taken.map((t, i): LedgerRow => {
+        left -= t;
+        return { month: e.first + i, taken: fils(t), balance: fils(left) };
+      });
+      return loanRow(c, { ref: e.ref, employeeId: e.employeeId,
+        kind: e.kind, status: "closed", principal: e.principal,
+        instalment: e.instalment, balance: fils(left), ledger },
+      e.firstWord, e.note, e.agreed);
+    }),
   ];
 }
 

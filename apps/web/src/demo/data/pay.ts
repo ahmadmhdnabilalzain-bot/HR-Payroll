@@ -18,11 +18,13 @@ import {
   trafficFines,
   type DemoCompany,
 } from "@payroll/demo-data";
+import { earlierCorrections } from "@payroll/demo-data/pay-earlier";
 import { fils, type Fils } from "@payroll/engine";
 import { money, text, type Explanation } from "../../components/explain";
 import { people, sumExplain } from "../../components/explain/sum";
 import type {
   CorrectionView,
+  EarlierCorrectionView,
   PastRunView,
   PayView,
   RunSlip,
@@ -59,13 +61,20 @@ const nameOf = (c: DemoCompany, id: string): string =>
 
 function correctionExplain(c: DemoCompany, x: ReturnType<
   typeof payCorrections>[number]): Explanation {
+  return correctionExplainFor(c, x, `to pay in ${x.payIn}`, "Owed",
+    `the difference is owed and paid in ${x.payIn}.`);
+}
+
+function correctionExplainFor(c: DemoCompany, x: { id: string;
+  month: number; reason: string; paidNet: Fils; correctNet: Fils;
+  amount: Fils; display: { name: string } }, last: string, label: string,
+tail: string): Explanation {
   const month = `${monthName(x.month)} 2026`;
   return { id: `correction:${x.id}`, title: "Pay correction",
     subject: x.display.name,
     summary: `${month} is worked out again by the payroll with the ` +
-      "record put right; the difference is owed and paid in " +
-      `${x.payIn}.`,
-    result: { label: "Owed", value: money(x.amount) },
+      `record put right; ${tail}`,
+    result: { label, value: money(x.amount) },
     inputs: [
       { label: "Month", value: text(month), from: `${month} payroll` },
       { label: "What was wrong", value: text(reword(x.reason)),
@@ -76,7 +85,7 @@ function correctionExplain(c: DemoCompany, x: ReturnType<
       { text: `Net pay as paid in ${month}`, value: money(x.paidNet) },
       { text: "Net pay worked out again, record put right",
         value: money(x.correctNet) },
-      { text: `Difference, to pay in ${x.payIn}`, value: money(x.amount) },
+      { text: `Difference, ${last}`, value: money(x.amount) },
     ],
     notComputed: [], scope: c.rulesScope };
 }
@@ -201,6 +210,17 @@ export function payViewOf(c: DemoCompany): PayView {
     month: `${monthName(x.month)} 2026`, reason: reword(x.reason),
     paidNet: x.paidNet, correctNet: x.correctNet, amount: x.amount,
     payIn: x.payIn, explanation: correctionExplain(c, x) }));
+  const earlier: EarlierCorrectionView[] = earlierCorrections(c).map((x) =>
+    ({ id: x.id, employeeId: x.employeeId, name: x.display.name,
+      month: `${monthName(x.month)} 2026`, reason: reword(x.reason),
+      status: x.status, payIn: x.payIn, decidedOn: x.decidedOn,
+      decision: x.decision, paidNet: x.paidNet, correctNet: x.correctNet,
+      amount: x.amount, explanation: correctionExplainFor(c, x,
+        x.status === "paid" ? `paid in the ${x.payIn} run`
+          : "asked for and declined", x.status === "paid" ? "Paid"
+          : "Asked for", x.status === "paid"
+          ? `the difference was paid in the ${x.payIn} run.`
+          : "the difference was asked for and declined.") }));
   return {
     expenses: c.expenses.map((x) => ({ id: x.id, employeeId: x.employeeId,
       // Provenance stays out of the body copy (the sources line).
@@ -217,6 +237,8 @@ export function payViewOf(c: DemoCompany): PayView {
       note: reword(l.display.note),
       ledger: l.ledger.map((r) => ({ month: `${monthName(r.month)} 2026`,
         taken: r.taken, balance: r.balance })),
+      schedule: l.schedule.map((r) => ({ on: r.on, amount: r.amount,
+        state: r.state })),
       explainId: l.employeeId === loanCut?.id ? `loan:${l.employeeId}`
         : null })),
     revisions: salaryRevisions(c).map((r) => ({ id: r.id,
@@ -226,6 +248,7 @@ export function payViewOf(c: DemoCompany): PayView {
       arrears: r.arrears, note: r.display.note,
       explainId: `person:${r.employeeId}` })),
     corrections,
+    earlierCorrections: earlier,
     fines: trafficFines(c).map((f) => ({ id: f.id,
       employeeId: f.employeeId, name: f.display.name, date: f.display.date,
       amount: f.amount, offence: f.offence, number: f.number.masked,

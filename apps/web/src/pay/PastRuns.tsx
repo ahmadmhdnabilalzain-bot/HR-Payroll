@@ -1,9 +1,11 @@
 import { fils } from "@payroll/engine";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey, T } from "../i18n/t";
 import { Money } from "../ui/Money";
+import { LinkItem } from "../ui/RowLink";
 import { FilterList, RecordTabs } from "../ui/templates";
 import { usePay } from "./load";
 import { NotFound, Status } from "./parts";
@@ -54,8 +56,7 @@ export function PastRuns() {
   return (
     <FilterList title={t("swPay.runTitle")} lede={t("swPay.runLede")}
       rows={rows} rowKey={(x) => x.r.id}
-      rowHref={(x) => x.r.paid
-        ? hrefOf("pay-run", "runs", x.r.key) : hrefOf("pay-run", "review")}
+      rowHref={(x) => hrefOf("pay-run", "runs", x.r.key)}
       columns={[
         { key: "m", label: t("swPay.shMonth"), render: (x) => x.r.label },
         { key: "n", label: t("swPay.runPeople"), end: true, render: (x) =>
@@ -80,7 +81,7 @@ export function PastRuns() {
 export function RunRecord(p: { id: string }) {
   const pay = usePay();
   const { t } = useLocale();
-  const run = pay.runs.find((r) => r.key === p.id && r.paid);
+  const run = pay.runs.find((r) => r.key === p.id);
   if (run === undefined) {
     return <NotFound what={t("swPay.runNoun")}
       back={{ label: t("swPay.runTitle"), href: LIST }} />;
@@ -88,13 +89,57 @@ export function RunRecord(p: { id: string }) {
   return <RunPage r={run} />;
 }
 
+/** The state words a payslip row carries: held, left, joined. */
+function SlipState(p: { id: string; month: string; held: boolean }) {
+  const { t } = useLocale();
+  const { data } = useDemo();
+  const who = data.people.person(p.id);
+  const month = p.month;
+  return (
+    <>
+      {p.held && <Status tone="check">{t("swPay.runSlipHeld")}</Status>}
+      {who?.leftOn?.startsWith(month) === true && (
+        <Status tone="neutral">{t("swPay.runSlipLeft")}</Status>)}
+      {who?.joinedOn.startsWith(month) && (
+        <Status tone="neutral">{t("swPay.runSlipJoined")}</Status>)}
+    </>
+  );
+}
+
+/** One person's payslip for the month: the row opens it, line by line. */
+function SlipRow(p: { r: PastRunView; x: PastRunView["slips"][number] }) {
+  const { t } = useLocale();
+  const { data } = useDemo();
+  const current = !p.r.paid;
+  const held = current &&
+    (data.people.payslip(p.x.employeeId)?.held ?? null) !== null;
+  return (
+    <LinkItem className={s.row} href={current
+      ? hrefOf("people", p.x.employeeId, "payslip")
+      : hrefOf("people", p.x.employeeId, "payslip", p.r.key)}>
+      <span className={s.rowText}>{p.x.name}
+        <small>{t("swPay.shGross")}{" "}
+          <Money value={p.x.gross} size="sm" /></small>
+      </span>
+      <SlipState id={p.x.employeeId} month={p.r.key} held={held} />
+      <span className={s.rowEnd}>
+        <Money value={p.x.net} size="sm" /></span>
+    </LinkItem>
+  );
+}
+
 function RunPage(p: { r: PastRunView }) {
   const r = p.r;
   const { t } = useLocale();
   return (
     <RecordTabs title={r.label}
-      lede={t("swPay.runLedePaid", { date: r.paidOn, count: r.headcount })}
+      lede={r.paid
+        ? t("swPay.runLedePaid", { date: r.paidOn, count: r.headcount })
+        : t("swPay.runLedePrepared", { date: r.paidOn,
+          count: r.headcount })}
       back={{ label: t("swPay.runTitle"), href: LIST }}
+      {...(r.paid ? {} : { actions: (
+        <a href={hrefOf("pay-run", "review")}>{t("swPay.runReview")}</a>) })}
       stats={[
         { label: t("swPay.shNetPay"), value: (
           <Explainable explanation={r.explanation}>
@@ -131,14 +176,7 @@ function RunPage(p: { r: PastRunView }) {
           render: () => (
             <ul className={s.list} aria-label={t("swPay.runPayslips")}>
               {r.slips.map((x) => (
-                <li key={x.employeeId} className={s.row}>
-                  <span className={s.rowText}>{x.name}
-                    <small>{t("swPay.shGross")}{" "}
-                      <Money value={x.gross} size="sm" /></small>
-                  </span>
-                  <span className={s.rowEnd}>
-                    <Money value={x.net} size="sm" /></span>
-                </li>
+                <SlipRow key={x.employeeId} r={r} x={x} />
               ))}
             </ul>
           ) },

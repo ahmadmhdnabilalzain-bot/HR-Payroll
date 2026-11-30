@@ -14,7 +14,6 @@ import { isPostingsScreen, PostingsView } from "../postings/PostingsView";
 import { Moves } from "./moves/Moves";
 import { Requests } from "./requests/Requests";
 import { More } from "./more/More";
-import { PastPayslip } from "./PastPayslip";
 import { Payslip } from "./Payslip";
 import { PeopleList } from "./PeopleList";
 import { PeopleWorkspace } from "./PeopleWorkspace";
@@ -65,10 +64,7 @@ export function People(p: ViewProps) {
     return <Outside text="notFound" />;
   }
   if (!canSee(data, state, who)) return <Outside text="notVisible" />;
-  if (sub === "payslip" && month !== undefined) {
-    return <PastPayslip id={who} month={month} />;
-  }
-  return sub === "payslip" ? <Payslip id={who} />
+  return sub === "payslip" ? <Payslip id={who} month={month} />
     : <Profile id={who} view={sub} />;
 }
 

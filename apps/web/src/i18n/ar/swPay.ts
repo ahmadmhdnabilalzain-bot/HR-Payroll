@@ -79,6 +79,14 @@ export const swPay: ArOf<typeof en> = {
     "يُحتسب صافي راتب الشهر من جديد بالحساب نفسه، ولا يُدخل شيء " +
     "يدويًا.",
   corrLedeSent: "تصحيح لشهر {month}، أُرسل {date}",
+  corrSegEarlier: "قرارات سابقة",
+  corrPaidIn: "دُفع في {month}",
+  corrStatPaid: "المدفوع",
+  corrStatAsked: "المطلوب",
+  corrDecidedOn: "تاريخ القرار",
+  corrEarlierNote:
+    "للاطلاع فقط. صدر القرار قبل دورة هذا الشهر، والمبلغ ليس في أي " +
+    "إجمالي دورة في هذه الصفحة.",
   // ---- Expenses.tsx ----
   expTitle: "مطالبات المصروفات",
   expNoun: "المطالبة",
@@ -214,6 +222,14 @@ export const swPay: ArOf<typeof en> = {
     "لا خصومات بعد. أول خصم في {month} 2026، ضمن دورة رواتب ذلك " +
     "الشهر.",
   loanBalanceAfter: "الرصيد بعد الخصم:",
+  loanSchedule: "الجدول",
+  loanSchedNone: "لا أقساط.",
+  loanSchedTaken: "خُصم",
+  loanSchedThisRun: "في هذه الدورة",
+  loanSchedLater: "قادم",
+  loanSchedNote:
+    "كل تاريخ هو يوم صرف الرواتب. يُفحص القسط القادم بحدود الخصم في " +
+    "دورته، فقد يكون أصغر.",
   loanTerms: "الشروط",
   loanReference: "المرجع",
   loanReqSent: "طلب {what}، أُرسل {date}",
@@ -266,6 +282,18 @@ export const swPay: ArOf<typeof en> = {
     many: "قسائم الراتب ({count})",
     other: "قسائم الراتب ({count})",
   },
+  runLedePrepared: {
+    zero: "جاهزة لـ {date}، لا موظفين",
+    one: "جاهزة لـ {date}، موظف واحد",
+    two: "جاهزة لـ {date}، موظفان",
+    few: "جاهزة لـ {date}، {count} موظفين",
+    many: "جاهزة لـ {date}، {count} موظفًا",
+    other: "جاهزة لـ {date}، {count} موظف",
+  },
+  runReview: "راجع هذه الدورة ووقّع عليها",
+  runSlipHeld: "محجوزة",
+  runSlipLeft: "غادر",
+  runSlipJoined: "انضمّ",
   runPayslips: "قسائم الراتب",
   // ---- Revisions.tsx ----
   revEnterBasic: "أدخل الأجر الأساسي الشهري الجديد بالدرهم، مثل 9500.",
