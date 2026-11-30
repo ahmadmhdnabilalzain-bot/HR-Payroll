@@ -10,14 +10,16 @@ import type { AlertRule, AlertRulesPut, ErrorReportCreate }
   from "@payroll/contract";
 import {
   evaluateAlerts,
+  fingerprintOf,
   groupReports,
   reportProblems,
   rulesProblem,
   uptimeSummary,
 } from "@payroll/monitor";
 import { auditFor, hrAudit } from "../audit/hr-audit";
-import type { ReqCtx } from "../http/context";
+import type { Gate, ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import { rateLimit, type Limit } from "../http/rate-limit";
 import { sqlMonitorStore, type MonitorStore } from "./store";
 
 /** Before the IT seat signs a rule set: tell IT of every new error. */
@@ -28,13 +30,27 @@ export const DEFAULT_RULES: readonly AlertRule[] = [
 
 const RECENT = 50;
 
+/** Per minute; product defaults. A report is cheap, a flood is not. */
+const REPORT_LIMIT: Limit = { name: "monitor-report", perUser: 30,
+  perCompany: 300 };
+
+/** The route gate of `reportError` (see routes/monitor.ts). */
+export const limitReports: Gate = (tx, deps, who) =>
+  rateLimit(tx, deps, who.companyId, who.userId, REPORT_LIMIT);
+
 function storeOf(ctx: ReqCtx): MonitorStore {
   return (ctx.deps.monitorStores ?? sqlMonitorStore)(ctx.tx,
     ctx.tenant!.companyId);
 }
 
 export async function reportError(ctx: ReqCtx<ErrorReportCreate>) {
-  const r = ctx.body;
+  const now = ctx.deps.now().toISOString();
+  // What the client says about itself is not trusted: the group key is
+  // computed here from the message and route, the seat is the caller's
+  // own role, and the time is when this server received the report.
+  const sent = ctx.body;
+  const r = { ...sent, fingerprint: fingerprintOf("report", sent.message,
+    sent.route), seat: ctx.tenant!.role, at: now };
   const problems = reportProblems(r);
   if (problems.length > 0) {
     throw new ApiError("MONITOR_REPORT_HAS_DATA", undefined,
@@ -42,7 +58,6 @@ export async function reportError(ctx: ReqCtx<ErrorReportCreate>) {
   }
   const store = storeOf(ctx);
   const id = ctx.deps.newId();
-  const now = ctx.deps.now().toISOString();
   const history = await store.reports(r.fingerprint);
   const set = await store.ruleSet();
   const fired = evaluateAlerts(set?.rules ?? DEFAULT_RULES, history, r);

@@ -35,11 +35,11 @@ export async function monitorFlow(ctx: Ctx, hit: Hitter,
   const r = cleanReport();
   // The flow's employee has left by now (the exit flow): the owner
   // reports, as any signed-in member may.
-  await hit("reportError", o.owner, o.c, {}, r);
+  const sent = await hit("reportError", o.owner, o.c, {}, r);
   await hit("reportError", o.owner, o.c, {}, { ...r,
     message: "Cannot pay fatima@bank.example" });
   await hit("listErrorGroups", it, o.c);
-  await hit("getErrorGroup", it, o.c, { fingerprint: r.fingerprint });
+  await hit("getErrorGroup", it, o.c, { fingerprint: sent.body.fingerprint });
   await hit("getAlertRules", it, o.c);
   await hit("putAlertRules", it, o.c, {}, { expectedVersion: 0,
     rules: [{ id: "burst", name: "Three in ten minutes",

@@ -79,12 +79,15 @@ describe("error reports (PostgreSQL store, row-level security)", () => {
     expect(again.body.alerts).toEqual([]);
     const list = await w.hit("listErrorGroups", w.it, w.c);
     expect(list.body.items).toHaveLength(1);
-    expect(list.body.items[0]).toMatchObject({ fingerprint: a.fingerprint,
-      count: 3, reports: 2, seats: ["employee", "owner"],
-      firstSeen: "2026-03-01T08:00:00.000Z",
-      lastSeen: "2026-03-01T09:00:00.000Z" });
+    // The group key is the server's, whatever the client sent; the seat
+    // is the caller's own role, the time is when the server got it.
+    const fp: string = first.body.fingerprint;
+    expect(fp).not.toBe(a.fingerprint);
+    expect(again.body.fingerprint).toBe(fp);
+    expect(list.body.items[0]).toMatchObject({ fingerprint: fp,
+      count: 3, reports: 2, seats: ["employee", "owner"] });
     const one = await w.hit("getErrorGroup", w.it, w.c,
-      { fingerprint: a.fingerprint });
+      { fingerprint: fp });
     expect(one.body.recent).toHaveLength(2);
     const none = await w.hit("getErrorGroup", w.it, w.c,
       { fingerprint: "0".repeat(16) });
@@ -165,12 +168,13 @@ describe("the memory store and the uptime record", () => {
     let t = Date.parse("2026-03-01T08:00:00.000Z");
     const served = withHealth(w.ctx.app, { db: w.ctx.deps.db,
       build: "unknown", now: () => (t += 60_000), log });
+    // /healthz checks nothing and is never written down.
     await served.fetch(new Request("http://x/healthz"));
     await served.fetch(new Request("http://x/readyz"));
     const u = await w.hit("getUptime", w.it, w.c);
-    expect(u.body).toMatchObject({ status: "up", checks: 2,
+    expect(u.body).toMatchObject({ status: "up", checks: 1,
       upPercent: "100.0" });
     expect(u.body.history.map((c: { target: string }) => c.target))
-      .toEqual(["readyz", "healthz"]);
+      .toEqual(["readyz"]);
   });
 });

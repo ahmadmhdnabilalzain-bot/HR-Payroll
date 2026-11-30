@@ -48,10 +48,13 @@ export function healthApp(h: HealthOpts): Hono {
   let cached: { at: number; ok: boolean } | null = null;
   let pending: Promise<boolean> | null = null;
   app.use("*", securityHeaders());
-  const note = (target: "healthz" | "readyz", ok: boolean) =>
-    h.log?.record({ at: new Date(h.now()).toISOString(), target, ok });
+  // Only a real database check is written down, once per check (at
+  // most one per READY_CACHE_MS): a caller cannot add entries, and
+  // /healthz (which checks nothing) never counts as "up".
+  const note = (ok: boolean) =>
+    h.log?.record({ at: new Date(h.now()).toISOString(), target: "readyz",
+      ok });
   app.get("/healthz", (c) => {
-    note("healthz", true);
     return c.json({ status: "ok", build: h.build });
   });
   app.get("/readyz", async (c) => {
@@ -67,12 +70,12 @@ export function healthApp(h: HealthOpts): Hono {
       // become a burst of queries.
       pending ??= pingDb(h.db, READY_TIMEOUT_MS).then((r) => {
         cached = { at: t, ok: r };
+        note(r);
         pending = null;
         return r;
       });
       ok = await pending;
     }
-    note("readyz", ok);
     return c.json({ status: ok ? "ok" : "fail", build: h.build },
       ok ? 200 : 503);
   });
