@@ -2667,6 +2667,651 @@ What a short day and extra hours do to pay. Both are flags only until this compa
 [title] Search people and actions
 العربية
 ⌘K
+## #/books/statements
+, HR manager
+0.00
+29
+3
+7
+AED
+AED 0.00
+Account Debit Credit Balance Side
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Books integrity
+Chart of accounts
+Copy link
+Cost and budget
+Data room
+Debit
+Download
+Download PDF
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Trial balance
+Inbox
+Invoice file import
+Journal export
+Journals
+Month-end close
+MubinFlow demo: fictional data
+Nothing is posted yet, so there is nothing to prepare. The statements appear once the first journal posts. Figures with a dotted line open how they are worked out.
+October 2026, prepared from the ledger
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Recurring journals
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Statements
+Supplier extras
+Trial balance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Trial balance
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/books/close
+, HR manager
+0 of 8 steps done
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+August 2026
+Books integrity
+Chart of accounts
+Close a month in order: each step is ticked by the person who owns it, one person asks to close and a second signs it off on the Periods page. Prepared from the ledger.
+Closed
+Closed before these books began: nothing to tick.
+Cost and budget
+Data room
+December 2026
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoice file import
+Journal export
+Journals
+Month-end close
+Months
+MubinFlow demo: fictional data
+November 2026
+October 2026
+Open
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Recurring journals
+Reports
+Search people and actions
+September 2026
+Setup
+Signed in as
+Skip to the page
+Statements
+Supplier extras
+Trial balance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] Months
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/books/recurring
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Books integrity
+Chart of accounts
+Cost and budget
+Data room
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoice file import
+Journal export
+Journals
+Journals that repeat each month, quarter or year. Each run prepares a manual journal that waits for a second person to sign it off, so nothing posts on its own.
+Month-end close
+MubinFlow demo: fictional data
+New recurring journal
+No recurring journal yet.
+Nothing is due.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Recurring journals
+Reports
+Run due journals
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Statements
+Supplier extras
+Trial balance
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Recurring journals
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/books/import
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Books integrity
+Chart of accounts
+Choose an XML file
+Cost and budget
+Data room
+Demo file
+Demo file: new supplier
+Demo file: supplier on file
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional examples to try the page with. They are not real documents.
+File name
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoice file import
+Journal export
+Journals
+Month-end close
+MubinFlow demo: fictional data
+Operations
+Or paste the file text
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Read from a structured invoice file into a draft. Nothing is booked until a person checks and signs it off.
+Read the file
+Recurring journals
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Statements
+Supplier extras
+Trial balance
+XML only, at most 1 MB, one invoice per file. A file with a type declaration or entities is refused.
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/books/payables
+, HR manager
+29
+3
+5010 Salaries
+5020 Housing and transport
+5030 Other allowances
+5040 Overtime
+5090 Other pay
+5110 Employer social security
+5210 Gratuity
+5220 Leave
+5230 Air tickets
+5310 Medical insurance
+5330 Medical, paid by staff
+5410 Visa and ID costs
+5420 Recruitment
+5430 Training
+6110 Computer equipment expensed
+6120 Software
+6130 Depreciation
+6140 Loss on disposal of assets
+6210 Fuel
+6220 Salik and tolls
+6230 Traffic fines (non-deductible)
+6240 Vehicle insurance
+6250 Parking
+6260 Mileage allowance
+6310 Account charges
+6410 Government and PRO fees
+6420 Professional and agent fees
+6510 Entertainment (non-staff)
+6520 Gifts to non-staff
+6530 Staff welfare and events
+6540 Memberships and licences
+6550 Postage and courier
+6610 Business travel, flights
+6620 Business travel, hotels
+6630 Local transport and taxis
+6640 Meals and subsistence
+6650 Per diem allowances
+6660 Telephone and internet
+6670 Office supplies
+6690 Other claims, for review
+6990 Exchange differences
+7
+Add a line
+Al Noor Auto Garage LLC
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bill number
+Books integrity
+Chart of accounts
+Choose
+Cloudline Software FZ-LLC
+Cost and budget
+Credit notes
+Currency
+Data room
+Date of the rate
+Desert Rose Stationery Trading
+Due date
+EUR
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Exchange differences
+Expense account
+FK
+Fatima Al Ketbi
+Fold the rail
+Foreign-currency bills
+Foreign-currency supplier bills with the working shown, credit notes against bills, and payment files for a signed-off batch. Each step waits for a second person to sign it off.
+GBP
+Gratuity liability
+Gulf Peak Technology Trading LLC
+Hide amounts
+Home
+INR
+Inbox
+Invoice file import
+Issue date
+Journal export
+Journals
+Lines
+Month-end close
+MubinFlow demo: fictional data
+Net in USD
+New foreign-currency bill
+No foreign-currency bill has been entered.
+No payment has been recorded on a foreign bill.
+Operations
+PHP
+PKR
+Pay
+Payment files
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Rate: AED for one USD
+Realised on payment: AED paid less the AED the books held for that part. A loss is a debit and a gain a credit to the Exchange differences account.
+Recurring journals
+Remove line 1
+Reports
+SAR
+Search people and actions
+Send for sign-off
+Setup
+Signed in as
+Skip to the page
+Statements
+Supplier
+Supplier extras
+Tamkeen Training Institute
+The rate is typed by a person: it is the company's own, with its source and date. It is not an official rate. VAT is entered in AED as the document shows it.
+Trial balance
+USD
+VAT in AED, as the document shows
+What it is
+Where the rate comes from (text)
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Exchange differences
+[aria-label] Foreign-currency bills
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Supplier extras
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/books/integrity
+, HR manager
+0 journals checked
+29
+3
+7
+8 of 8
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As of 27 October 2026
+Ask, search or run a command
+Books integrity
+Chart of accounts
+Check Result Findings Difference
+Check the books
+Checks passed
+Checks the books against themselves: every journal balances, numbers run without a gap, accounts exist, reversals pair up and closed months stayed closed. It does not prove anything to an authority.
+Closed months stayed closed
+Copy link
+Cost and budget
+Daily
+Data room
+Download
+Download PDF
+Every line has an account on the chart
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Figures with a dotted line open how they are worked out.
+Findings
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Checks passed
+How this is worked out: Closed months stayed closed
+How this is worked out: Every line has an account on the chart
+How this is worked out: Journals balance
+How this is worked out: No journal without lines
+How this is worked out: No number used twice
+How this is worked out: Numbers run without a gap
+How this is worked out: Reversals pair up
+How this is worked out: Trial balance balances
+Inbox
+Invoice file import
+Journal export
+Journals
+Journals balance
+Month-end close
+Monthly
+MubinFlow demo: fictional data
+No journal without lines
+No number used twice
+No run recorded yet.
+Not run yet in this session.
+Nothing to report: the books agree with themselves.
+Numbers run without a gap
+Off
+Operations
+Passed 0 –
+Past runs
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Recurring journals
+Reports
+Reversals pair up
+Run the check now
+Schedule
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Statements
+Supplier extras
+This is a demo in the browser: there is no background worker. The schedule shows a notice when a check is due and you run it with one click.
+Trial balance
+Trial balance balances
+Weekly
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Books integrity
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Findings
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Past runs
+[aria-label] Run the check now
+[aria-label] Schedule
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/bulkexit
 , HR manager
 29
@@ -5904,6 +6549,7 @@ Traffic fines report
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Books integrity
 Byte order mark, so Excel reads the file as UTF-8
 Chart of accounts
 Checksum row above the header: record count and the total debits and credits
@@ -5923,10 +6569,12 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal export
 Journal summary
 Journals
 Layout
+Month-end close
 MubinFlow demo: fictional data
 No journal is posted in these dates.
 Nothing has been exported yet.
@@ -5939,11 +6587,14 @@ Payroll journal
 People
 Periods and close
 Posting matrix
+Recurring journals
 Reports
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 Take a period's posted journals as a file for the client's own records and auditors. Exporting reads the books and changes nothing.
 To
 Trial balance
@@ -10914,6 +11565,7 @@ Anti-bribery policy
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it.
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Code of conduct
 Contracts
@@ -10948,6 +11600,7 @@ Headcount and payroll evidence, October
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal export
 Journals
 Lasts
@@ -10957,6 +11610,7 @@ Long-term incentive: grant and vesting record
 Make a link
 Make the link
 Master services agreement, payments platform
+Month-end close
 MubinFlow demo: fictional data
 No links yet.
 Nothing opened yet.
@@ -10972,12 +11626,15 @@ People and pay
 Periods and close
 Policies
 Posting matrix
+Recurring journals
 Reports
 Search people and actions
 Section
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 The company's usual lifetime (72 hours)
 Title
 Trial balance
@@ -12797,6 +13454,7 @@ Your settlement document
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Copy link
 Cost and budget
@@ -12815,11 +13473,13 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal Date Source What it is Amount State
 Journal export
 Journals
 Journals posted
 Leaver settlement signed off
+Month-end close
 MubinFlow demo: fictional data
 New manual journal
 Nothing is posted yet. The pay run posts the moment the General manager signs it off.
@@ -12833,6 +13493,7 @@ Periods and close
 Posted so far
 Posting matrix
 Print
+Recurring journals
 Reports
 Salary file marked as paid
 Search people and actions
@@ -12840,6 +13501,8 @@ Setup
 Signed in as
 Skip to the page
 Statement line matched
+Statements
+Supplier extras
 Trial balance
 Waits for HR to mark the salary file as paid
 Waits for a leaver's settlement to be signed off
@@ -12960,6 +13623,7 @@ Account Type Normal side Class Payroll account Holds
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Copy link
 Cost and budget
@@ -12975,8 +13639,10 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal export
 Journals
+Month-end close
 MubinFlow demo: fictional data
 Open in this ledger
 Operations
@@ -12987,11 +13653,14 @@ People
 Periods and close
 Posting matrix
 Print
+Recurring journals
 Reports
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 The accounts the books use. Payroll accounts are marked; each opens its lines, and each line opens its journal.
 Trial balance
 [aria-label] 29 waiting
@@ -13045,6 +13714,7 @@ Account Debit Credit Balance Side
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Copy link
 Cost and budget
@@ -13062,8 +13732,10 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal export
 Journals
+Month-end close
 MubinFlow demo: fictional data
 Nothing is posted yet, so there is nothing to add up. Sign off the pay run and the accounts fill in.
 Operations
@@ -13074,11 +13746,14 @@ People
 Periods and close
 Posting matrix
 Print
+Recurring journals
 Reports
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 Trial balance
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -13130,6 +13805,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Automatic, when the statement matches
 BM statement-match v1
+Books integrity
 Cash is the settlement control account: the client's own ledger holds the cash.
 Chart of accounts
 Cost and budget
@@ -13173,10 +13849,12 @@ HR marks it
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal export
 Journals
 Leaver settlement signed off
 Manual journals and reversals are posted by hand and are not in this table: see Journals.
+Month-end close
 MubinFlow demo: fictional data
 Operations
 PF salary-file-release v1
@@ -13189,6 +13867,7 @@ Payroll journal
 People
 Periods and close
 Posting matrix
+Recurring journals
 Reports
 Salary file marked as paid
 Search people and actions
@@ -13196,6 +13875,8 @@ Setup
 Signed in as
 Skip to the page
 Statement line matched
+Statements
+Supplier extras
 The General manager signs off
 Trial balance
 Waits for HR to mark the salary file as paid
@@ -13253,6 +13934,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask to soft-close
 Ask, search or run a command
 August 2026
+Books integrity
 Chart of accounts
 Closed
 Closed for good
@@ -13268,9 +13950,11 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice file import
 Journal export
 Journals
 Month locks
+Month-end close
 MubinFlow demo: fictional data
 Nothing has been asked yet. September and earlier are closed; October is open until someone asks to close it.
 November 2026
@@ -13283,12 +13967,15 @@ Payroll journal
 People
 Periods and close
 Posting matrix
+Recurring journals
 Reports
 Search people and actions
 September 2026
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 Trial balance
 What was decided
 [aria-label] 29 waiting
@@ -21072,6 +21759,7 @@ AED 938,680.94
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Copy link
 Cost and budget
@@ -21090,9 +21778,11 @@ Home
 How this is worked out: Credits
 How this is worked out: Debits
 Inbox
+Invoice file import
 Journal export
 Journals
 Line Department Debit Credit
+Month-end close
 MubinFlow demo: fictional data
 Net pay held out of the salary file Whole company – AED 25,300.00
 Net pay to the salary file Whole company – AED 908,430.94
@@ -21105,6 +21795,7 @@ People
 Periods and close
 Posting matrix
 Print
+Recurring journals
 Reports
 Salary cost: Back pay on basic salary Corporate banking AED 1,000.00 –
 Salary cost: Basic salary Compliance AED 35,750.00 –
@@ -21148,6 +21839,8 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 Taken from pay: Loan instalment Whole company – AED 4,950.00
 Total – AED 938,680.94
 Trial balance
@@ -31195,8 +31888,10 @@ Ask for reports
 Ask, search or run a command
 Audit trail
 Bank reconciliation statement
+Books integrity
 Branch reports
 Chart of accounts
+Checks the books against themselves: balance, numbering, accounts, reversals and closed months.
 Cost and budget
 Cost by department
 Data room
@@ -31213,6 +31908,7 @@ Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
 Fold the rail
+Foreign-currency supplier bills, credit notes against bills and payment files for a signed-off batch.
 Governance settings
 Gratuity by date
 Gratuity liability
@@ -31234,12 +31930,15 @@ IT dashboard
 IT requests report
 Inbox
 Inspection pack
+Invoice file import
 Is access, the connections and the audit chain in order?
 Journal export
 Journals
+Journals that repeat each month, quarter or year, and when the next one is due.
 Law watch
 Leave and absence
 Loans report
+Month-end close
 MubinFlow demo: fictional data
 Nationalities
 OKR report
@@ -31260,7 +31959,9 @@ People and dashboards
 Periods and close
 Posting matrix
 Process and rules
+Read a structured supplier invoice file into a draft bill.
 Ready reports to open, with the view you saved.
+Recurring journals
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
@@ -31273,8 +31974,12 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 The accounts the books use, payroll accounts marked.
+The checklist to close a month, who ticked each step, and the balances that carry to the next month.
 Trial balance
+Trial balance, income statement, balance sheet and cash flow, prepared from the ledger.
 Variance
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
@@ -31339,11 +32044,13 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Checks the books against themselves: balance, numbering, accounts, reversals and closed months.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
+[title] Foreign-currency supplier bills, credit notes against bills and payment files for a signed-off batch.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
 [title] Hide amounts
@@ -31356,13 +32063,17 @@ Workforce ESG report
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
 [title] Is access, the connections and the audit chain in order?
+[title] Journals that repeat each month, quarter or year, and when the next one is due.
 [title] Messages
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Open, soft-closed and closed months, and who signs a close.
+[title] Read a structured supplier invoice file into a draft bill.
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] The checklist to close a month, who ticked each step, and the balances that carry to the next month.
+[title] Trial balance, income statement, balance sheet and cash flow, prepared from the ledger.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -31892,6 +32603,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it. James Whitfield has left; the gratuity is in the final settlement and not in this total. Figures with a dotted line open how they are worked out.
 As of 27 Oct 2026
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Company's accrued liability estimate
 Compliance
@@ -31918,8 +32630,10 @@ How this is worked out: Gratuity liability
 Human resources
 Inbox
 Information technology
+Invoice file import
 Journal export
 Journals
+Month-end close
 MubinFlow demo: fictional data
 Operations
 Pay
@@ -31929,12 +32643,15 @@ People
 Periods and close
 Posting matrix
 Print
+Recurring journals
 Reports
 Retail and branches
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 Total
 Trial balance
 [aria-label] 29 waiting
@@ -32948,6 +33665,7 @@ All departments
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Books integrity
 Chart of accounts
 Compliance
 Compliance AED 624,600.00 AED 520,500.00 AED 526,500.00 AED 6,000.00 over AED 633,600.00 (estimate) AED 9,000.00 over
@@ -32978,8 +33696,10 @@ Human resources AED 867,000.00 AED 722,500.00 AED 722,500.00 On budget AED 867,0
 Inbox
 Information technology
 Information technology AED 933,600.00 AED 778,000.00 AED 778,792.97 AED 792.97 over AED 934,392.97 (estimate) AED 792.97 over
+Invoice file import
 Journal export
 Journals
+Month-end close
 MubinFlow demo: fictional data
 Operations
 Operations AED 1,104,000.00 AED 920,000.00 AED 919,879.43 AED 120.57 under AED 1,103,879.43 (estimate) AED 120.57 under
@@ -32990,6 +33710,7 @@ People
 Periods and close
 Posting matrix
 Print
+Recurring journals
 Reports
 Retail and branches
 Retail and branches AED 1,689,000.00 AED 1,407,500.00 AED 1,411,399.32 AED 3,899.32 over AED 1,706,699.32 (estimate) AED 17,699.32 over
@@ -32997,6 +33718,8 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 The 2026 budget is the January payroll, kept for twelve months: what the year's starting staff cost in the payroll. Growth seats opened during the year are not in it, so they show as over budget. January to October are the payroll's own runs, worked out again from today's pay and joining dates. November and December are estimates. They work the payroll out again for everyone employed in the month: the leaver is out, the October hire has a full month, accepted offers start on their joining dates, and October's back pay, overtime and unpaid leave do not repeat. No overtime or unpaid leave is assumed, and the 2027 increases start on 1 Jan 2027, after both months.
 Trial balance
 Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 under AED 11,379,979.79 (estimate) AED 42,820.21 under
@@ -33053,6 +33776,7 @@ Apr 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Aug 2026 Actual, paid AED 951,900.00 AED 953,441.67 AED 1,541.67 over –
+Books integrity
 Chart of accounts
 Copy link
 Cost and budget
@@ -33070,6 +33794,7 @@ Gratuity liability
 Hide amounts
 Home
 Inbox
+Invoice file import
 Jan 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Journal export
 Journals
@@ -33078,6 +33803,7 @@ Jun 2026 Actual, paid AED 951,900.00 AED 951,983.33 AED 83.33 over –
 Mar 2026 Actual, paid AED 951,900.00 AED 951,962.50 AED 62.50 over –
 May 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Month State Plan Actual or estimate Over or under Known changes
+Month-end close
 MubinFlow demo: fictional data
 Nov 2026 Estimate AED 951,900.00 AED 929,650.00 AED 22,250.00 under Leavers drop out −AED 20,758.07 (James Whitfield); New hires, full month +AED 1,112.90 (Kavya Iyer); Accepted offers start +AED 11,250.00 (Faisal Chaudhry from 16 Nov 2026); One-offs that do not repeat: back pay, overtime, unpaid leave −AED 635.77 (Maria Santos, Omar Farouk, Jose Reyes, Vikram Rao)
 November and December are estimates. They work the payroll out again for everyone employed in the month: the leaver is out, the October hire has a full month, accepted offers start on their joining dates, and October's back pay, overtime and unpaid leave do not repeat. No overtime or unpaid leave is assumed, and the 2027 increases start on 1 Jan 2027, after both months. The 2026 budget is the January payroll, kept for twelve months: what the year's starting staff cost in the payroll. Growth seats opened during the year are not in it, so they show as over budget. January to October are the payroll's own runs, worked out again from today's pay and joining dates.
@@ -33091,12 +33817,15 @@ Periods and close
 Plan against actual, 2026
 Posting matrix
 Print
+Recurring journals
 Reports
 Search people and actions
 Sep 2026 Actual, paid AED 951,900.00 AED 953,400.00 AED 1,500.00 over –
 Setup
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 Trial balance
 Year end, estimate (AED 42,820.21 under against the plan)
 [aria-label] 29 waiting
@@ -33157,8 +33886,10 @@ Ask for reports
 Ask, search or run a command
 Audit trail
 Bank reconciliation statement
+Books integrity
 Branch reports
 Chart of accounts
+Checks the books against themselves: balance, numbering, accounts, reversals and closed months.
 Cost and budget
 Cost by department
 Data room
@@ -33176,6 +33907,7 @@ Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
 Fold the rail
+Foreign-currency supplier bills, credit notes against bills and payment files for a signed-off batch.
 Governance settings
 Gratuity by date
 Gratuity liability
@@ -33197,12 +33929,15 @@ IT dashboard
 IT requests report
 Inbox
 Inspection pack
+Invoice file import
 Is access, the connections and the audit chain in order?
 Journal export
 Journals
+Journals that repeat each month, quarter or year, and when the next one is due.
 Law watch
 Leave and absence
 Loans report
+Month-end close
 MubinFlow demo: fictional data
 Nationalities
 OKR report
@@ -33223,7 +33958,9 @@ People and dashboards
 Periods and close
 Posting matrix
 Process and rules
+Read a structured supplier invoice file into a draft bill.
 Ready reports to open, with the view you saved.
+Recurring journals
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
@@ -33235,8 +33972,12 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Statements
+Supplier extras
 The accounts the books use, payroll accounts marked.
+The checklist to close a month, who ticked each step, and the balances that carry to the next month.
 Trial balance
+Trial balance, income statement, balance sheet and cash flow, prepared from the ledger.
 Variance
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
@@ -33301,11 +34042,13 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Checks the books against themselves: balance, numbering, accounts, reversals and closed months.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
+[title] Foreign-currency supplier bills, credit notes against bills and payment files for a signed-off batch.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
 [title] Hide amounts
@@ -33318,13 +34061,17 @@ Workforce ESG report
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
 [title] Is access, the connections and the audit chain in order?
+[title] Journals that repeat each month, quarter or year, and when the next one is due.
 [title] Messages
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Open, soft-closed and closed months, and who signs a close.
+[title] Read a structured supplier invoice file into a draft bill.
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] The checklist to close a month, who ticked each step, and the balances that carry to the next month.
+[title] Trial balance, income statement, balance sheet and cash flow, prepared from the ledger.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
