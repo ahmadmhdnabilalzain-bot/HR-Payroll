@@ -88,18 +88,27 @@ const ADDED = {
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc",
-    // The talent extras' switches (24dm); the four features add theirs.
-    "talentsw.setup",
-    // The four talent extras (24dm).
-    "assess.interviews", "assess.sets", "assess.results",
+    // Recurring and unit pay, contributions by days worked (24da).
+    "payelements.list", "payelements.contributions",
+    // Gratuity liability and its accrual posting (24da rows 24, 25).
+    "gratacc.report",
+    // Loans asked for from the portal (24da row 30).
+    "me.loan-ask", "loanask.list",
+    // Bulk settlements, resettlement, salary history, SWIFT (24da).
+    "pay.bulk-settle", "pay.resettle", "pay.salary-history",
+    "pay.bank-records",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "setup.attendance-pay", "time.duty-resumption",
+    // The talent extras (24dm).
+    "talentsw.setup", "assess.interviews", "assess.sets", "assess.results",
     "payprop.proposals", "payprop.table", "payprop.report",
     "succession.map", "succession.pools", "succession.report",
     "verify.cases", "verify.settings"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "talent-extras",
-    "talent-assess", "talent-payprop", "talent-succession",
-    "talent-verify"],
+    "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
+    "payhist", "attpay", "resume", "talent-extras", "talent-assess",
+    "talent-payprop", "talent-succession", "talent-verify"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -145,7 +154,21 @@ const ADDED = {
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
-    // The talent extras' switches (24dm).
+    // Recurring and unit pay elements and their switches (24da).
+    "pel-create", "pel-change", "pel-end", "pel-setting",
+    // Gratuity accrual posting setting (24da row 24).
+    "ga-setting",
+    // Loans asked for from the portal (24da row 30).
+    "lr-send", "lr-sign", "lr-decline", "lr-undo", "lr-withdraw",
+    "lr-paid", "lr-policy",
+    // Bulk settlements and resettlement runs, salary history and SWIFT
+    // codes (24da rows 26, 27 and 37).
+    "bx-book", "bx-unbook", "bx-pay", "bx-pay-undo", "bx-run",
+    "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
+    "ph-store", "ph-unstore", "ph-swift",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy",
+    // The talent extras (24dm).
     "talent-switch", "talent-switch-undo",
     "assess-do", "assess-undo", "payprop-book", "payprop-comment",
     "payprop-decide", "payprop-pool-set", "payprop-pool-undo",
@@ -167,10 +190,14 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
+    // Payroll depth D.
+    "attPay", "resumes", "resumePolicy",
+    // The talent extras (24dm).
     "talentOn", "talentLog", "nextTalentEdit", "assessLog", "nextAssess",
     "nextPp", "nextSucc", "ppPools", "ppProposals", "ppTable", "succEvents",
     "verifyLog", "verifyNext"],
-  slices: 21,
+  slices: 28,
 };
 
 /**
@@ -316,8 +343,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables",
+        "absence", "gexport", "hrflags", "leaveadv", "ledger", "loanask",
+        "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -326,7 +353,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "warnings"]);
   });
 
