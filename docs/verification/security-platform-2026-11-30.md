@@ -63,5 +63,28 @@ The web app has no real sign-in, the server has no idle timeout, the audit
 chain has no external anchor, and `docs/ops/security-checklist.md` is behind
 the code (all in the review doc with fixes).
 
-## Gate status
-See the final lines of this file, filled in at the last push.
+## Golden text and headline figures
+Before the integration merge, the golden compare (HR and GM) failed only
+because my new pages were read: `"removed": []` for both seats, so no existing
+line changed. HR regenerated: 983 lines added, 0 removed. The headline figures
+(933,730.94; 938,680.94; 908,430.94; 25,300.00; 19,669.06; 191,702.27;
+1,395,284.67; 340,659.67; 759,600.00; 295,025.00) are present in the
+regenerated text. On the merged tree the goldens also differ because of other
+sessions' UI changes (about 20,000 lines each way), so I did NOT commit
+regenerated goldens: the controller regenerates them once at the end of the
+wave (`GOLDEN_WRITE=1`, shard `golden`), and they will then include my pages.
+
+## Gate status (30 Nov 2026, 16:55 UTC), branch head after this commit
+- `pnpm lines`: passes. `pnpm -r typecheck`: passes.
+- Web unit suite on the merged tree: 4,701 passed, 4 failed. Three are the
+  known `ui-conformance` ratchet failures (handled in the controller's final
+  pass). The fourth, `crm-removal`, lists files of other sessions
+  (`recruiting-cv`, `swIntelOps`, `CreepPage`, `ats-*`), none of mine.
+- API: rls-coverage, tenant-isolation-proof, company-keys, hardening,
+  config-production, backup-restore, second-step-routes all pass.
+- `pnpm ops:test` 22 of 22. Tenant `versions` 8 of 8.
+- e2e shard `security-platform`: 18 passed, 2 skipped (desktop only checks).
+- `pnpm e2e:shard verify`: fails on `waiting-count` (in no shard) and
+  `session-reminder` (in two shards); both were already so, not mine.
+- Not run: real-PostgreSQL integration suites, the Docker image and compose
+  stack, native Arabic review.
