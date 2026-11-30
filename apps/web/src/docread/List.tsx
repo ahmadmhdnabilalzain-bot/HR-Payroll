@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey, T } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { MONEY_MASK } from "../ui/mask";
 import { useToast } from "../ui/Toast";
@@ -12,9 +14,10 @@ import { type Target } from "./types";
 import { useDocread } from "./useDocread";
 import s from "./docread.module.css";
 
-const STATE_WORD: Record<Draft["state"], string> = { draft: "Draft",
-  "handed-over": "Sent to its flow", "signed-off": "Signed off",
-  declined: "Declined" };
+const STATE_KEY: Record<Draft["state"], MessageKey> = {
+  draft: "swRecon.stateDraft", "handed-over": "swRecon.stateHandedOver",
+  "signed-off": "swRecon.stateSignedOff",
+  declined: "swRecon.stateDeclined" };
 
 const dayText = (iso: string): string => iso;
 
@@ -35,6 +38,7 @@ function summary(d: Draft, canSee: boolean): string {
 
 /** `#/docread`: the readings and the drafts waiting for a person. */
 export function List(p: { bundle?: string }) {
+  const { t } = useLocale();
   const dr = useDocread();
   const { state, data, me, seat, canSee, dispatch } = dr;
   const toast = useToast();
@@ -59,7 +63,8 @@ export function List(p: { bundle?: string }) {
           ?.fileName ?? "document.pdf", by: me, role: state.role,
         on: dr.on } });
     }
-    toast.show(v === "sign-off" ? "Draft signed off" : "Draft declined",
+    toast.show(v === "sign-off" ? t("swRecon.listToastSigned")
+      : t("swRecon.listToastDeclined"),
       () => {
         if (v === "sign-off" && d.target === "employee-doc" &&
           d.ref !== null) dispatch({ type: "expiry-unupload", rowId: d.ref });
@@ -68,33 +73,32 @@ export function List(p: { bundle?: string }) {
   };
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>Documents read</h1>
-      <p className={s.muted}>Attach a document and I read it into a draft.
-        A person other than the one who attached it signs the draft off.
-        Nothing here changes pay.</p>
+      <h1 className={s.h1}>{t("swRecon.listTitle")}</h1>
+      <p className={s.muted}>{t("swRecon.listLede")}</p>
       {allowed.length > 0 && (
         <>
           <div className={s.fieldRow}>
-            <label htmlFor="drop-target">Document is for</label>
+            <label htmlFor="drop-target">{t("swRecon.listDocFor")}</label>
             <select id="drop-target" value={target}
               onChange={(e) => setTarget(e.target.value as Target)}>
-              {allowed.map((t) => <option key={t} value={t}>
-                {TARGET_WORD[t]}</option>)}
+              {allowed.map((x) => <option key={x} value={x}>
+                {TARGET_WORD[x]}</option>)}
             </select>
           </div>
           <DropDocument key={target} target={target} />
         </>)}
       {open.length > 0 && (
         <>
-          <h2 className={s.h2}>To check ({open.length})</h2>
+          <h2 className={s.h2}>{t("swRecon.listToCheck", { n: open.length })}</h2>
           <ul className={s.rows}>
             {open.map((r) => <ReadingRow key={r.id} r={r}
               who={name(r.by)} />)}
           </ul>
         </>)}
-      <h2 className={s.h2}>Drafts ({drafts.length})</h2>
-      {drafts.length === 0 && <p className={s.muted}>No drafts yet. A
-        draft appears here once you prepare one from a reading.</p>}
+      <h2 className={s.h2}>{t("swRecon.listDrafts",
+        { n: drafts.length })}</h2>
+      {drafts.length === 0 && <p className={s.muted}>
+        {t("swRecon.listNoDrafts")}</p>}
       <ul className={s.rows}>
         {drafts.map((d) => {
           const mine = d.by === me;
@@ -106,42 +110,46 @@ export function List(p: { bundle?: string }) {
               <div className={s.rowMain}>
                 <strong>{TARGET_WORD[d.target]}</strong>
                 <span>{summary(d, canSee)}</span>
-                <span className={s.muted}>Attached by {name(d.by)} on{" "}
-                  {dayText(d.on)}. <a href={`#/docread/r/${d.readingId}`}>
-                    Open the reading</a></span>
+                <span className={s.muted}>{t("swRecon.listAttachedBy",
+                  { who: name(d.by), on: dayText(d.on) })}{" "}
+                  <a href={`#/docread/r/${d.readingId}`}>
+                    {t("swRecon.listOpenReading")}</a></span>
                 {d.target === "fine" && d.state === "draft" && (
                   <span className={s.muted}>{fineNote(d,
-                    data.fleet.fines, canSee)}</span>)}
+                    data.fleet.fines, canSee, t)}</span>)}
                 {d.target === "employee-doc" && d.state === "draft" && (
                   <span className={s.muted}>{d.ref !== null
-                    ? `Proposes a new end date: ${d.values.idExpires ?? ""}.`
-                    : "No paper on file matches this name."}</span>)}
+                    ? t("swRecon.listProposesDate",
+                      { date: d.values.idExpires ?? "" })
+                    : t("swRecon.listNoPaper")}</span>)}
                 {d.target === "payable" && d.state === "signed-off" && (
-                  <span className={s.muted}>Ready for booking. Booking comes
-                    with the finance ledger, a later step.</span>)}
+                  <span className={s.muted}>
+                    {t("swRecon.listReadyBooking")}</span>)}
                 {d.reason !== "" && <span>{d.reason}</span>}
               </div>
               <span className={s.status} data-state={d.state}>
-                {STATE_WORD[d.state]}</span>
+                {t(STATE_KEY[d.state])}</span>
               <div className={s.rowActions}>
                 {d.state === "draft" && may && (
                   <>
                     {matched && <button type="button"
                       className={`${b.btn} ${b.primary}`}
-                      onClick={() => decide(d, "sign-off")}>Sign off
-                    </button>}
+                      onClick={() => decide(d, "sign-off")}>
+                      {t("swRecon.listSignOff")}</button>}
                     <button type="button" className={`${b.btn} ${b.quiet}`}
-                      onClick={() => decide(d, "decline")}>Decline</button>
+                      onClick={() => decide(d, "decline")}>
+                      {t("swRecon.listDecline")}</button>
                   </>)}
                 {d.state === "draft" && !may && (
                   <span className={s.muted}>{mine
-                    ? d.target === "expense" ? "Send it from My expenses."
-                      : "Waiting for someone else to sign off."
-                    : "You do not sign this one off."}</span>)}
+                    ? d.target === "expense" ? t("swRecon.listSendExpenses")
+                      : t("swRecon.listWaitingOther")
+                    : t("swRecon.listNotYours")}</span>)}
                 {d.state === "draft" && mine && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => dispatch({ type: "docread-unprepare",
-                      draftId: d.id })}>Take back</button>)}
+                      draftId: d.id })}>
+                      {t("swRecon.listTakeBack")}</button>)}
                 {(d.state === "signed-off" || d.state === "declined") &&
                   d.decidedBy === me && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
@@ -152,9 +160,10 @@ export function List(p: { bundle?: string }) {
                       }
                       dispatch({ type: "docread-undecide",
                         draftId: d.id });
-                    }}>Take back decision</button>)}
+                    }}>{t("swRecon.listTakeBackDecision")}</button>)}
                 {d.state === "handed-over" && d.target === "expense" && (
-                  <a href="#/me/expenses">Open My expenses</a>)}
+                  <a href="#/me/expenses">
+                    {t("swRecon.listOpenExpenses")}</a>)}
               </div>
             </li>
           );
@@ -165,31 +174,32 @@ export function List(p: { bundle?: string }) {
 }
 
 function fineNote(d: Draft, fines: readonly { id: string;
-  amount: bigint }[], canSee: boolean): string {
+  amount: bigint }[], canSee: boolean, t: T): string {
   const f = fines.find((x) => x.id === d.ref);
-  if (f === undefined) return "No fine on file has this notice number.";
-  if (!canSee) return "Matches a fine on file (Fleet, Traffic fines).";
+  if (f === undefined) return t("swRecon.fineNone");
+  if (!canSee) return t("swRecon.fineMasked");
   const on = parseFils(d.values.amount ?? "");
-  return `Matches a fine on file. On the notice ${d.values.amount ?? ""}, ` +
-    `on file ${showFils(f.amount)}: ${on === f.amount ? "they agree"
-      : "they differ, check before signing off"}. Signing off records ` +
-    "the notice as seen; it changes no fine.";
+  return t("swRecon.fineMatch", { notice: d.values.amount ?? "",
+    filed: showFils(f.amount), verdict: on === f.amount
+      ? t("swRecon.fineAgree") : t("swRecon.fineDiffer") });
 }
 
 function ReadingRow(p: { r: Reading; who: string }) {
+  const { t } = useLocale();
   const r = p.r;
   return (
     <li className={s.row}>
       <div className={s.rowMain}>
         <a href={`#/docread/r/${r.id}`}><strong>{r.fileName}</strong></a>
-        <span className={s.muted}>{r.result.ok
-          ? `Read as ${CLASS_WORD[r.result.docClass]}`
-          : r.result.message}
-          {" "}for {TARGET_WORD[r.target]}, by {p.who}</span>
+        <span className={s.muted}>{t("swRecon.readingFor", {
+          what: r.result.ok ? t("swRecon.readingAs",
+            { cls: CLASS_WORD[r.result.docClass] }) : r.result.message,
+          target: TARGET_WORD[r.target], who: p.who })}</span>
       </div>
-      <span className={s.status} data-state="review">Check</span>
+      <span className={s.status} data-state="review">
+        {t("swRecon.readingCheck")}</span>
       <div className={s.rowActions}>
-        <a href={`#/docread/r/${r.id}`}>Review</a>
+        <a href={`#/docread/r/${r.id}`}>{t("swRecon.readingReview")}</a>
       </div>
     </li>
   );

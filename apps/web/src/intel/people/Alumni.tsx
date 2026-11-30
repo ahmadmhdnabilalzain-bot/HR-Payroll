@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { boomerangs, isListed, type OpenRole } from "./data";
 import b from "../../ui/button.module.css";
 import { PageHead } from "../../ui/templates";
@@ -14,6 +15,7 @@ import { useIntel } from "./useIntel";
  */
 export function AlumniPage() {
   const i = useIntel();
+  const { t } = useLocale();
   if (!i.is.settings.flags.alumni || !canAlumni(i.viewer)) {
     return <NotAvailable />;
   }
@@ -26,17 +28,17 @@ export function AlumniPage() {
     ?.name ?? id;
   return (
     <section className={s.page} aria-labelledby="al-h">
-      <PageHead id="al-h" title="Alumni"
-        lede={"People who left and agreed to hear about openings. Nobody " +
-          "is listed without consent given at exit."}
-        back={{ label: "Hiring", href: "#/people/moves/vacancies" }} />
-      <Strip items={[["On the list", listed.length],
-        ["Withdrawn or never asked", i.is.alumni.length - listed.length],
-        ["Matches with open roles", hits.length]]} />
+      <PageHead id="al-h" title={t("swIntelPeople.alumniTitle")}
+        lede={t("swIntelPeople.alumniLede")}
+        back={{ label: t("swIntelPeople.alumniBackHiring"), href: "#/people/moves/vacancies" }} />
+      <Strip items={[[t("swIntelPeople.alumniStatOnList"), listed.length],
+        [t("swIntelPeople.alumniStatWithdrawn"),
+          i.is.alumni.length - listed.length],
+        [t("swIntelPeople.alumniStatMatches"), hits.length]]} />
       <div className={s.section}>
-        <h2 className={s.h2}>Open roles that match</h2>
-        {hits.length === 0 ? <p className={s.muted}>No open role matches
-          anyone on the list.</p> : (
+        <h2 className={s.h2}>{t("swIntelPeople.alumniMatchesHead")}</h2>
+        {hits.length === 0 ? <p className={s.muted}>
+          {t("swIntelPeople.alumniMatchesNone")}</p> : (
           <ul className={s.list}>
             {hits.map((h) => (
               <li key={`${h.alumnusId}-${h.roleId}`} className={s.item}>
@@ -47,39 +49,45 @@ export function AlumniPage() {
           </ul>)}
       </div>
       <div className={s.section}>
-        <h2 className={s.h2}>The list</h2>
+        <h2 className={s.h2}>{t("swIntelPeople.alumniListHead")}</h2>
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <caption className="visually-hidden">Alumni</caption>
-            <thead><tr><th scope="col">Name</th><th scope="col">Last role
-            </th><th scope="col">Left</th><th scope="col">Consent</th>
-            <th scope="col"><span className="visually-hidden">Action
-            </span></th></tr></thead>
+            <caption className="visually-hidden">
+              {t("swIntelPeople.alumniCaption")}</caption>
+            <thead><tr>
+              <th scope="col">{t("swIntelPeople.alumniColName")}</th>
+              <th scope="col">{t("swIntelPeople.alumniColLastRole")}</th>
+              <th scope="col">{t("swIntelPeople.alumniColLeft")}</th>
+              <th scope="col">{t("swIntelPeople.alumniColConsent")}</th>
+              <th scope="col"><span className="visually-hidden">
+                {t("swIntelPeople.alumniColAction")}</span></th>
+            </tr></thead>
             <tbody>
               {listed.map((a) => (
                 <tr key={a.id}>
                   <td>{a.name}</td><td>{a.lastJobText}</td>
                   <td>{dayText(a.leftOn)}</td>
-                  <td>Given {a.consent === null ? "" : dayText(
-                    a.consent.on)}</td>
+                  <td>{t("swIntelPeople.alumniGiven", { date:
+                    a.consent === null ? "" : dayText(a.consent.on) })}</td>
                   <td>
                     <button type="button" className={`${b.btn} ${b.secondary}`}
-                      aria-label={`Record that ${a.name} withdrew consent`}
+                      aria-label={t("swIntelPeople.alumniWithdrawAria",
+                        { name: a.name })}
                       onClick={() => {
                         i.do({ type: "alumni-withdraw", id: a.id,
                           on: i.today });
                         i.audit("people.alumni-withdrawn", "Alumni list",
                           "An alumnus withdrew consent and was removed " +
                           "from the list.");
-                      }}>Withdrawn</button>
+                      }}>{t("swIntelPeople.alumniWithdrawn")}</button>
                   </td>
                 </tr>))}
             </tbody>
           </table>
         </div>
       </div>
-      <Notice title="No scraping">Only people who agreed at exit are here.
-        The company does not look anyone up on other sites.</Notice>
+      <Notice title={t("swIntelPeople.alumniNoScrapeTitle")}>
+        {t("swIntelPeople.alumniNoScrapeBody")}</Notice>
     </section>
   );
 }

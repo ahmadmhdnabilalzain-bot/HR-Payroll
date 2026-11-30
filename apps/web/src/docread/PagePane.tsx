@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import s from "./docread.module.css";
 import { maskAmounts } from "./mask";
 import type { FieldKey, PageText, ReadField } from "./types";
@@ -13,6 +14,7 @@ import type { FieldKey, PageText, ReadField } from "./types";
 export function PagePane(p: { pages: PageText[]; fields: ReadField[];
   focus: FieldKey | null; canSee: boolean;
   onPick: (k: FieldKey) => void }) {
+  const { t } = useLocale();
   const [page, setPage] = useState(0);
   const pg = p.pages[Math.min(page, p.pages.length - 1)];
   if (pg === undefined) return null;
@@ -20,20 +22,21 @@ export function PagePane(p: { pages: PageText[]; fields: ReadField[];
   return (
     <figure className={s.pane}>
       <figcaption className={s.paneCap}>
-        The text the reader found, drawn where it sits on the page
+        {t("swRecon.paneCaption")}
         {p.pages.length > 1 && (
           <span className={s.pager}>
             <button type="button" disabled={idx === 0}
-              aria-label="Previous page" onClick={() => setPage(idx - 1)}>
-              Back</button>
-            <span>Page {idx + 1} of {p.pages.length}</span>
+              aria-label={t("swRecon.panePrevLabel")} onClick={() => setPage(idx - 1)}>
+              {t("swRecon.paneBack")}</button>
+            <span>{t("swRecon.panePage",
+              { n: idx + 1, total: p.pages.length })}</span>
             <button type="button" disabled={idx >= p.pages.length - 1}
-              aria-label="Next page" onClick={() => setPage(idx + 1)}>
-              Next</button>
+              aria-label={t("swRecon.paneNextLabel")} onClick={() => setPage(idx + 1)}>
+              {t("swRecon.paneNext")}</button>
           </span>)}
       </figcaption>
       <svg viewBox={`0 0 ${pg.width} ${pg.height}`} role="img"
-        aria-label="The page as the reader found its text"
+        aria-label={t("swRecon.paneSvgLabel")}
         className={s.svg}>
         <rect x="0" y="0" width={pg.width} height={pg.height}
           className={s.sheet} />
