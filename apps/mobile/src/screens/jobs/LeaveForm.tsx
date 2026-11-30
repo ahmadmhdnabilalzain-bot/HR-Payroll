@@ -23,7 +23,7 @@ function DateField(p: { label: string; value: string;
     <View style={{ gap: space.s1 }}>
       <Text variant="meta" tone="muted">{p.label}</Text>
       <TextInput value={p.value} onChangeText={p.onChange}
-        accessibilityLabel={p.label} placeholder={t("leave.datePlaceholder")}
+        accessibilityLabel={p.label} placeholder="YYYY-MM-DD"
         placeholderTextColor={colors.textFaint}
         autoCapitalize="none" autoCorrect={false}
         keyboardType="numbers-and-punctuation"

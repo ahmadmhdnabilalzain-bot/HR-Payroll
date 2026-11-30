@@ -16,7 +16,7 @@ function viewOf(ctx: MockCtx, a: ApprovalItem): ApprovalView {
   return { id: a.id, kind: a.kind, title: labelBi(a.titleKey),
     who: nameBi(ctx.c, subject), requestedOn: a.requestedOn,
     amountFils: a.amount === null ? null : String(a.amount),
-    webPath: `approvals/${a.id}` };
+    webPath: "home/decisions" };
 }
 
 /** Items waiting for this person to decide; decided ones are gone. */

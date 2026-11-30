@@ -29,10 +29,13 @@ export function PayslipDetailScreen() {
       {d === null || rows === null || state.status !== "ready" ? null : (
         <View style={{ gap: space.s4 }}>
           <OfflineBanner visible={state.offline} />
-          <Text variant="headline">{`${d.employer[locale]} · ${rows.month}`}</Text>
+          <Text variant="headline">
+            {`${d.employer[locale]} · ${rows.month}`}
+          </Text>
           <Card padded={false}>
             <ToggleRow label={t("payslips.hide")}
-              hint={settings.hideAmounts ? t("payslips.hideNow") : undefined}
+              {...(settings.hideAmounts
+                ? { hint: t("payslips.hideNow") } : {})}
               value={hide} disabled={settings.hideAmounts}
               onChange={setHideNow} />
           </Card>
@@ -66,8 +69,11 @@ export function PayslipDetailScreen() {
               {d.explain.map((e) => (
                 <Card key={e.lineId}>
                   <Text variant="headline">{e.title[locale]}</Text>
-                  <Text variant="body">{e.text[locale]}</Text>
-                  {e.source === null ? null : (
+                  <Text variant="body">
+                    {hide ? t("payslips.explainHidden")
+                      : e.text[locale]}
+                  </Text>
+                  {hide || e.source === null ? null : (
                     <Text variant="meta" tone="muted">
                       {t("payslips.source", { source: e.source })}
                     </Text>
