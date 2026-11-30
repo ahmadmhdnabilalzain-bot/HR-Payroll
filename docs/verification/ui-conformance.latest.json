@@ -110,15 +110,12 @@
    "empty": false,
    "buttons": true,
    "numerals": true,
-   "sidetab": false
+   "sidetab": true
   },
   "detail": {
    "empty": [
     "\"No version saved yet: both are flags onl\"",
     "\"No day below or above the standard in th\""
-   ],
-   "sidetab": [
-    "p \"This run counts attendance from 1 Oct to\""
    ]
   },
   "threw": null
@@ -131,11 +128,11 @@
   "module": "bulkexit",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": false,
@@ -144,21 +141,6 @@
    "sidetab": true
   },
   "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
    "empty": [
     "\"No batch has been booked yet.\""
    ]
@@ -173,11 +155,11 @@
   "module": "bulkexit",
   "area": "Other",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": false,
@@ -186,21 +168,6 @@
    "sidetab": true
   },
   "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
    "empty": [
     "\"Nobody has a balance due. A leaver appea\"",
     "\"No resettlement run has been made.\"",
@@ -3435,11 +3402,11 @@
   "module": "pay-elements",
   "area": "Pay",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -3447,23 +3414,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3474,11 +3425,11 @@
   "module": "pay-elements",
   "area": "Pay",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -3486,23 +3437,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -3513,11 +3448,11 @@
   "module": "payhist",
   "area": "Pay",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": false,
@@ -3526,21 +3461,6 @@
    "sidetab": true
   },
   "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ],
    "empty": [
     "\"No salary history has been imported yet.\""
    ]
@@ -3555,11 +3475,11 @@
   "module": "payhist",
   "area": "Pay",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -3567,23 +3487,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {

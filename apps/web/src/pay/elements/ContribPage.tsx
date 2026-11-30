@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonGroup } from "../../ui/Skeleton";
 import { Suspense, useState } from "react";
 import {
   fils,
@@ -185,7 +186,7 @@ export function ContribPage(p: { o: El }) {
     <Page title={o.say("c.title")}>
       <p><a href={hrefOf("payelements")}>{o.say("act.back")}</a></p>
       <p className={s.honest}>{o.say("c.lede")}</p>
-      <Suspense fallback={<p className={s.muted}>…</p>}>
+      <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
         <Body o={o} />
       </Suspense>
     </Page>

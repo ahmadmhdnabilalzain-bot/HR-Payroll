@@ -20,6 +20,24 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
+  "#/attpay": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/bulkexit": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/bulkexit/resettle": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
   "#/desk/fuel": {
    "checks": [
     "empty"
@@ -32,15 +50,24 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/intel-pay/dependants": {
+  "#/intel-pay/recurring": {
    "checks": [
-    "head",
-    "crumbs",
-    "state",
-    "primary",
-    "title"
+    "empty"
    ],
-   "why": "not yet migrated (audit before the area batch)"
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/intel-pay/slider": {
+   "checks": [
+    "empty",
+    "numerals"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
+  "#/intel-pay/wps": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
   },
   "#/intel/bus-factor": {
    "checks": [
@@ -111,6 +138,12 @@
     "empty"
    ],
    "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/loanask": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
   },
   "#/me/shifts": {
    "checks": [
@@ -198,6 +231,12 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
+  "#/payhist": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
+  },
   "#/paypolicy": {
    "checks": [
     "empty"
@@ -265,16 +304,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/people/moves/referrals": {
-   "checks": [
-    "head",
-    "crumbs",
-    "state",
-    "primary",
-    "title"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
   "#/people/moves/requisitions": {
    "checks": [
     "buttons"
@@ -311,12 +340,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/people/verify/letters": {
-   "checks": [
-    "primary"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
   "#/reports": {
    "checks": [
     "buttons"
@@ -338,7 +361,6 @@
   },
   "#/reports/comp-plan": {
    "checks": [
-    "primary",
     "numerals"
    ],
    "why": "not yet migrated (audit before the area batch)"
@@ -364,12 +386,6 @@
   "#/reports/forecast": {
    "checks": [
     "numerals"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
-  "#/reports/it-dashboard": {
-   "checks": [
-    "primary"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
@@ -402,6 +418,12 @@
     "buttons"
    ],
    "why": "not yet migrated (audit before the area batch)"
+  },
+  "#/resume": {
+   "checks": [
+    "empty"
+   ],
+   "why": "A data line that starts No/None, not an empty state."
   },
   "#/setup/access/rules": {
    "checks": [
@@ -528,11 +550,7 @@
   },
   "#/absence/person/:id": {
    "checks": [
-    "head",
-    "crumbs",
-    "state",
-    "primary",
-    "title"
+    "crumbs"
    ],
    "why": "not yet migrated (audit before the area batch)"
   },

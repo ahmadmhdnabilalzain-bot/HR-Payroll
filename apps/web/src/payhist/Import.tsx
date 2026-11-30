@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import {
   fils,
   importRevisions,
@@ -173,7 +174,7 @@ export function ImportPage(p: { o: Hist }) {
   const set = (t: string): void => { setText(t); setRes(null); };
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{o.say("imp.title")}</h1>
+      <PageHead title={o.say("imp.title")} />
       <p className={s.honest}>{o.say("imp.honest")}</p>
       <p className={s.muted}>{o.say("imp.cols")}</p>
       {o.hidden ? <p className={s.note}>{o.say("imp.hidden")}</p> : (
