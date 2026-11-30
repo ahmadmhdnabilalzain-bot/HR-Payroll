@@ -27,6 +27,11 @@
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+.muted a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
 .note {
   margin: 0;
   padding: var(--space-3);
@@ -98,6 +103,7 @@
   margin: 0;
   padding: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 .row {

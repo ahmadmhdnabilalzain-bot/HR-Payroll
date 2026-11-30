@@ -302,7 +302,10 @@ export function OppPage(p: { crm: Crm; id: string }) {
             ? opp.offerType : crm.label(offer.label)}</Fact>
           <Fact label={say("opp.ownerIs")}>{crm.who(opp.owner)}</Fact>
           <Fact label={say("opp.valueIs")}><Amt n={opp.value} /></Fact>
-          <Fact label={say("opp.closeBy")}>{crm.day(opp.closeBy)}</Fact>
+          {open ? <Fact label={say("opp.closeBy")}>
+            {crm.day(opp.closeBy)}</Fact>
+            : <Fact label={say("opp.closedOnIs")}>
+              {crm.day(opp.closedOn ?? opp.closeBy)}</Fact>}
           <Fact label={say("opp.termIs")}>{opp.termMonths === null
             ? say("opp.noTerm") : say("opp.termMonths",
               { n: opp.termMonths })}</Fact>

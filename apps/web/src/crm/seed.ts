@@ -142,6 +142,10 @@ export const SEED_OPPS: readonly CrmOpportunity[] = [
   opp(9, "Falcon Crest: staff savings plan", "comp-s4", "cont-s4", null,
     "savings", "won", D(60_000), "2025-12-12", "emp-014", "2025-11-03",
     { values: BAND, closedOn: "2025-12-12", termMonths: 12 }),
+  opp(10, "Marsa Fresh Foods: payroll account", "comp-s1", "cont-s1",
+    null, "account", "won", D(22_000), "2026-10-15", "emp-014",
+    "2026-09-14", { values: BAND, closedOn: "2026-10-08",
+      termMonths: 12 }),
 ];
 
 const line = (id: string, description: string, offerType: string,
@@ -169,7 +173,7 @@ export const SEED_QUOTES: readonly CrmQuote[] = [
       "loan", D(65_000))], "2026-10-31", "emp-014", "2026-10-01")],
     { state: "sent", submittedBy: "emp-014", needs: "sales_manager",
       decidedBy: "emp-011", decidedOn: "2026-10-13",
-      sentOn: "2026-10-14" }),
+      sentOn: "2026-10-14", nudges: ["2026-10-17"] }),
   quote(2, "opp-s2", "comp-s2", "cont-s2",
     version(1, [line("ql-s2", "Deposit set-up and advisory",
       "savings", D(75_000))], "2026-11-25", "emp-012", "2026-10-26"),
@@ -179,7 +183,9 @@ export const SEED_QUOTES: readonly CrmQuote[] = [
     version(1, [line("ql-s3", "Practice card, annual",
       "card", D(4_500))], "2025-11-30", "emp-012", "2025-10-28"),
     [], { state: "accepted", submittedBy: "emp-012",
-      sentOn: "2025-11-03", answeredOn: "2025-11-07" }),
+      needs: "sales_manager", decidedBy: "emp-011",
+      decidedOn: "2025-10-29", sentOn: "2025-11-03",
+      answeredOn: "2025-11-07" }),
 ];
 
 export const SEED_RENEWALS: readonly CrmRenewal[] = [
@@ -214,6 +220,9 @@ export const SEED_ACTIVITIES: readonly CrmActivity[] = [
     { origin: "renewal" }),
   act(6, "note", "note", "Client prefers morning calls", "opportunity",
     "opp-s6", "emp-015", null, "2026-10-08"),
+  act(7, "task", "task", "Follow up quotation Q-S01", "quote",
+    "quote-s1", "emp-014", "2026-10-17", "2026-10-17",
+    { origin: "nudge", doneOn: "2026-10-17", doneBy: "emp-014" }),
 ];
 
 const att = (n: number, kind: string, name: string,
@@ -238,6 +247,8 @@ export const SEED_ATTACHMENTS: readonly CrmAttachment[] = [
     "renewal", "ren-s1", "emp-012", "2026-10-11"),
   att(8, "signed-offer", "Signed offer, Falcon Crest savings plan.pdf",
     "opportunity", "opp-s9", "emp-014", "2025-12-12"),
+  att(9, "signed-offer", "Signed offer, Marsa Fresh Foods payroll.pdf",
+    "opportunity", "opp-s10", "emp-014", "2026-10-08"),
 ];
 
 const ev = (n: number, recordKind: CrmRecordKind, recordId: string,
@@ -275,4 +286,21 @@ export const SEED_EVENTS: readonly CrmEvent[] = [
     "disqualified"),
   ev(15, "opportunity", "opp-s4", "2026-10-20", "emp-015", "done",
     "Call about the company cards"),
+  ev(17, "quote", "quote-s1", "2026-10-17", "emp-014", "nudged",
+    "2026-10-17"),
+  ev(18, "quote", "quote-s3", "2025-10-28", "emp-012", "created",
+    "Q-S03"),
+  ev(19, "quote", "quote-s3", "2025-10-28", "emp-012", "submitted",
+    "Q-S03"),
+  ev(20, "quote", "quote-s3", "2025-10-29", "emp-011", "signed-off",
+    "Q-S03"),
+  ev(21, "quote", "quote-s3", "2025-11-03", "emp-012", "sent", "Q-S03"),
+  ev(22, "quote", "quote-s3", "2025-11-07", "emp-012", "accepted",
+    "Q-S03"),
+  ev(23, "opportunity", "opp-s9", "2025-12-12", "emp-014", "won",
+    "won"),
+  ev(24, "opportunity", "opp-s10", "2026-09-14", "emp-014", "created",
+    "new"),
+  ev(25, "opportunity", "opp-s10", "2026-10-08", "emp-014", "won",
+    "won"),
 ];

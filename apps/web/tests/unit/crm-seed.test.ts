@@ -34,9 +34,9 @@ describe("crm seed", () => {
   it("has the shape the demo story needs", () => {
     expect(SEED_LEADS).toHaveLength(8);
     expect(SEED_COMPANIES).toHaveLength(5);
-    expect(SEED_OPPS).toHaveLength(9);
+    expect(SEED_OPPS).toHaveLength(10);
     expect(SEED_QUOTES).toHaveLength(3);
-    expect(SEED_ACTIVITIES).toHaveLength(6);
+    expect(SEED_ACTIVITIES).toHaveLength(7);
     const stages = new Set(SEED_OPPS.map((o) => o.stage));
     for (const st of tpl.stages) expect(stages.has(st.id)).toBe(true);
   });

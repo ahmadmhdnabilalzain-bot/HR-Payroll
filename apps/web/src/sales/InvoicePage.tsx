@@ -7,6 +7,7 @@ import { invoicePdf } from "./invoicePdf";
 import { SEEDED_IDS } from "./seed";
 import type { Sales } from "./useSales";
 import { customerOf, invoiceOf, quoteOf } from "./world";
+import { custName } from "./util";
 import s from "./sales.module.css";
 
 /** `#/sales/invoices/<id>`: one invoice, where it stands, what is next. */
@@ -34,7 +35,8 @@ export function InvoicePage(p: { sal: Sales; id: string }) {
       </div>
       <ul className={s.where}>
         <li><strong>{say("doc.customer")}</strong>{c === undefined ? "-"
-          : <a href={hrefOf("sales", "customers", c.id)}>{c.name}</a>}</li>
+          : <a href={hrefOf("sales", "customers", c.id)}>
+            {custName(sal.lang, c)}</a>}</li>
         <li><strong>{say("doc.date")}</strong>{sal.day(inv.date)}</li>
         <li><strong>{say("inv.due")}</strong>{say("inv.dueTerms", {
           day: sal.day(inv.dueDate), n: inv.terms })}</li>

@@ -205,8 +205,10 @@ function Board(p: { crm: Crm; opps: CrmOpportunity[]; mover:
                 <Amt n={o.value} />
                 <span>{say("pipe.owner", { name: crm.who(o.owner) })}
                 </span>
-                <span>{say("pipe.closeBy", { date: crm.day(o.closeBy) })}
-                </span>
+                <span>{st.kind === "open"
+                  ? say("pipe.closeBy", { date: crm.day(o.closeBy) })
+                  : say("pipe.closedOn", { date: crm.day(
+                    o.closedOn ?? o.closeBy) })}</span>
                 <span>{say("pipe.chance", { n: st.probability })}</span>
                 {crm.canWork && <MoveTo crm={crm} opp={o}
                   onMove={mover.request} />}
@@ -361,7 +363,7 @@ export function PipelineView(p: { crm: Crm; mode?: "board" | "list";
       <div className={s.stack}>
         <Tabs at="pipeline" />
         <p className={s.muted}>{say("pipe.intro",
-          { things: crm.word("opportunities") })}</p>
+          { things: crm.word("opportunities").toLowerCase() })}</p>
         {!crm.canWork && <p className={s.muted}>{say("pipe.readOnly")}</p>}
         <nav aria-label={say("pipe.viewLabel")}>
           <ul className={s.views}>

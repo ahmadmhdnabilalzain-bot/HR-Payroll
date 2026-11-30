@@ -510,7 +510,7 @@ describe("nudges", () => {
       s = go(s, { type: "crm-nudge-send", quoteId: "quote-s1",
         by: "emp-014", on: TODAY });
       const q = world(s.crm).quotes.find((x) => x.id === "quote-s1")!;
-      expect(q.nudges).toEqual([TODAY]);
+      expect(q.nudges).toEqual(["2026-10-17", TODAY]);
       expect(s.crm.activities[0]!).toMatchObject({ origin: "nudge",
         kind: "task", due: TODAY, owner: "emp-014",
         recordId: "quote-s1" });
@@ -519,7 +519,7 @@ describe("nudges", () => {
         by: "emp-014", on: TODAY })).toBe(s);
       expect(go(s, { type: "crm-nudge-send", quoteId: "quote-s1",
         by: "emp-014", on: "2026-10-30" }).crm.quotes[0]!.nudges)
-        .toEqual([TODAY, "2026-10-30"]);
+        .toEqual(["2026-10-17", TODAY, "2026-10-30"]);
     });
   it("does nothing when the rule is off or the quote is not sent", () => {
     const off = go(host(HR), { type: "crm-template-edit", ...base,

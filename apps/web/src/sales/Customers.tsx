@@ -7,7 +7,7 @@ import { mayWork } from "./access";
 import type { CustomerFields } from "./model";
 import { whyNotCustomer } from "./rules";
 import type { Sales } from "./useSales";
-import { fmtTrn, tryInt } from "./util";
+import { fmtTrn, tryInt, custName } from "./util";
 import type { WordKey } from "./words";
 import { customerOf, openOf } from "./world";
 import s from "./sales.module.css";
@@ -31,7 +31,7 @@ export function CustomerList(p: { sal: Sales }) {
             <li key={c.id} className={s.row}>
               <div className={s.rowMain}>
                 <a href={hrefOf("sales", "customers", c.id)}>
-                  <strong>{c.name}</strong></a>
+                  <strong>{custName(sal.lang, c)}</strong></a>
                 <span className={s.muted}>{say("cus.terms", { n: c.terms })}
                 </span>
                 <dl className={s.fact}>

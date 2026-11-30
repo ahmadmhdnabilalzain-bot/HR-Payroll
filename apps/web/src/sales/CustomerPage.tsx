@@ -3,7 +3,7 @@ import b from "../ui/button.module.css";
 import { Amt, Back, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Sales } from "./useSales";
-import { fmtTrn } from "./util";
+import { fmtTrn, custName } from "./util";
 import { customerOf, openOf, receiptTotal } from "./world";
 import s from "./sales.module.css";
 
@@ -24,7 +24,7 @@ export function CustomerPage(p: { sal: Sales; id: string }) {
     ids.has(x.invoiceId)));
   const work = mayWork(sal.seat);
   return (
-    <Page title={c.name}>
+    <Page title={custName(sal.lang, c)}>
       <Tabs at="customers" say={say} />
       <Back say={say} k="form.back" rest={["customers"]} />
       <ul className={s.where}>

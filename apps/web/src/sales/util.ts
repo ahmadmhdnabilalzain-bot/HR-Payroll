@@ -1,5 +1,5 @@
 import { parseAmountInput } from "../i18n/amount-input";
-import type { Fils } from "./model";
+import type { Customer, Fils } from "./model";
 import { isFils } from "./model";
 
 /** An amount a person typed, in whole fils; null when it is not one. */
@@ -26,3 +26,14 @@ export function tryInt(text: string): number | null {
 /** A TRN in groups of four, so it never reads as an amount. */
 export const fmtTrn = (trn: string): string =>
   trn.replace(/(\d{4})(?=\d)/g, "$1 ");
+
+/** A customer's name in the page's language (Arabic when it has one). */
+export const custName = (lang: string, c: Pick<Customer, "name" |
+  "nameAr">): string => lang === "ar" && c.nameAr !== "" ? c.nameAr : c.name;
+
+/** The name of the customer with this id, in the page's language. */
+export function nameOf(sal: { lang: string; w: { customers:
+  readonly Customer[] } }, id: string): string {
+  const c = sal.w.customers.find((x) => x.id === id);
+  return c === undefined ? "" : custName(sal.lang, c);
+}

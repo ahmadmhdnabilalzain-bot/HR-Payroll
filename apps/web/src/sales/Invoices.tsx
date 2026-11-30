@@ -5,7 +5,7 @@ import { Amt, Page, Status, Tabs } from "./Bits";
 import { mayWork } from "./access";
 import type { Shown } from "./model";
 import type { Sales } from "./useSales";
-import { customerOf } from "./world";
+import { nameOf } from "./util";
 import { Empty } from "../ui/templates";
 import s from "./sales.module.css";
 
@@ -27,7 +27,8 @@ export function InvoiceList(p: { sal: Sales }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("sales", "invoices", "new")}>{say("inv.add")}</a>
       </div>}
-      <div className={b.seg} role="group" aria-label={say("inv.filter")}>
+      <div className={`${b.seg} ${b.segWrap}`} role="group"
+        aria-label={say("inv.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
             className={b.segItem}
@@ -41,7 +42,7 @@ export function InvoiceList(p: { sal: Sales }) {
               <a href={hrefOf("sales", "invoices", x.id)}>
                 <strong>{x.number === "" ? say("inv.noNumber") : x.number}
                 </strong></a>
-              <span>{customerOf(w, x.customerId)?.name ?? ""}</span>
+              <span>{nameOf(sal, x.customerId)}</span>
               <span className={s.muted}>{say("inv.dates", {
                 day: sal.day(x.date), due: sal.day(x.dueDate) })}</span>
             </div>

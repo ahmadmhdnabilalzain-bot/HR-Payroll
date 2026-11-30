@@ -8,10 +8,9 @@ import { confirmed } from "./match";
 import { METHODS, type Alloc, type Method } from "./model";
 import { whyNotAllocs } from "./rules";
 import type { Sales } from "./useSales";
-import { tryAmt } from "./util";
+import { custName, nameOf, tryAmt } from "./util";
 import type { WordKey } from "./words";
 import {
-  customerOf,
   invoiceOf,
   openOf,
   receiptOf,
@@ -109,7 +108,8 @@ export function ReceiptForm(p: { sal: Sales; pre: string | undefined }) {
             setAmts({}); }}>
             <option value="">{say("doc.pick")}</option>
             {w.customers.filter((c) => openOf(w, c.id).length > 0)
-              .map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              .map((c) => <option key={c.id} value={c.id}>
+                {custName(sal.lang, c)}</option>)}
           </select></label>
         {cust !== "" && open.length === 0 && <p className={s.muted}>
           {say("cus.noneOpen")}</p>}
@@ -182,7 +182,7 @@ export function ReceiptPage(p: { sal: Sales; id: string }) {
               <div className={s.rowMain}>
                 <a href={hrefOf("sales", "invoices", a.invoiceId)}>
                   <strong>{i?.number ?? a.invoiceId}</strong></a>
-                <span>{customerOf(w, i?.customerId ?? "")?.name ?? ""}</span>
+                <span>{nameOf(sal, i?.customerId ?? "")}</span>
               </div>
               <div className={s.rowSide}><Amt n={a.amount} /></div>
             </li>);

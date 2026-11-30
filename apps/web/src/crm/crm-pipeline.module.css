@@ -213,6 +213,11 @@
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+.facts dd a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
 .progress {
   inline-size: 100%;
   max-inline-size: 360px;

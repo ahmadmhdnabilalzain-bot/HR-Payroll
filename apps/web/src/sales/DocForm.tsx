@@ -7,7 +7,7 @@ import { TAX_CODES, type DocLine, type TaxCode } from "./model";
 import { whyNotDoc, type LineInput } from "./rules";
 import type { DocInput } from "./state";
 import type { Sales } from "./useSales";
-import { plainAmt, tryAmt, tryInt } from "./util";
+import { plainAmt, tryAmt, tryInt, custName } from "./util";
 import type { WordKey } from "./words";
 import s from "./sales.module.css";
 
@@ -77,7 +77,7 @@ export function DocForm(p: { sal: Sales; kind: "quote" | "invoice";
             <select value={cust} onChange={(e) => setCust(e.target.value)}>
               <option value="">{say("doc.pick")}</option>
               {w.customers.map((c) => <option key={c.id} value={c.id}>
-                {c.name}</option>)}
+                {custName(sal.lang, c)}</option>)}
             </select></label>
           <label className={s.field}>{say("doc.date")}
             <input type="date" value={date}

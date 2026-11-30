@@ -17,9 +17,13 @@
   color: var(--color-text);
   text-decoration: none;
 }
-.card:hover,
 .card:focus-visible {
   border-color: var(--color-text);
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-text);
+  }
 }
 .name {
   font-size: 17px;
@@ -31,6 +35,7 @@
 }
 .extra {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   max-inline-size: var(--container);
   margin-inline: auto;

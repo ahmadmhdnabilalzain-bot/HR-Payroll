@@ -9,6 +9,7 @@ import { reasonOk } from "./rules";
 import type { Sales } from "./useSales";
 import { totalsOf } from "./vat";
 import { customerOf, invoiceOf, quoteOf } from "./world";
+import { custName, nameOf } from "./util";
 import s from "./sales.module.css";
 
 /** `#/sales/quotes`: every quote and where it stands. */
@@ -28,7 +29,7 @@ export function QuoteList(p: { sal: Sales }) {
             <div className={s.rowMain}>
               <a href={hrefOf("sales", "quotes", q.id)}>
                 <strong>{q.number}</strong></a>
-              <span>{customerOf(w, q.customerId)?.name ?? ""}</span>
+              <span>{nameOf(sal, q.customerId)}</span>
               <span className={s.muted}>{sal.day(q.date)}</span>
             </div>
             <div className={s.rowSide}>
@@ -79,7 +80,8 @@ export function QuotePage(p: { sal: Sales; id: string }) {
         <Status state={q.state} word={say(`qs.${q.state}`)} /></div>
       <ul className={s.where}>
         <li><strong>{say("doc.customer")}</strong>{c === undefined ? "-"
-          : <a href={hrefOf("sales", "customers", c.id)}>{c.name}</a>}</li>
+          : <a href={hrefOf("sales", "customers", c.id)}>
+            {custName(sal.lang, c)}</a>}</li>
         <li><strong>{say("doc.date")}</strong>{sal.day(q.date)}</li>
         <li><strong>{say("doc.by")}</strong>{sal.who(q.by)}</li>
         {q.decidedBy !== null && <li><strong>{say("qt.answer")}</strong>

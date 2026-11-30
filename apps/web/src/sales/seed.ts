@@ -45,15 +45,15 @@ const line = (doc: string, n: number, description: string, qty: number,
 export const SEED_QUOTES: readonly Quote[] = [
   { id: "quote-s1", number: "QT-0001", customerId: "cust-s1",
     date: "2026-08-04", lines: [
-      line("quote-s1", 1, "Payroll outsourcing service, August", 1,
+      line("quote-s1", 1, "Salary-transfer service, August", 1,
         1_200_000),
-      line("quote-s1", 2, "Payslip printing", 50, 1_000)],
+      line("quote-s1", 2, "Statement printing", 50, 1_000)],
     state: "accepted", by: MAKER, on: "2026-08-04", sentBy: MAKER,
     sentOn: "2026-08-04", decidedBy: MAKER, decidedOn: "2026-08-07",
     note: "The customer wrote back to accept.", invoiceId: "inv-s1" },
   { id: "quote-s2", number: "QT-0002", customerId: "cust-s4",
     date: "2026-09-02", lines: [
-      line("quote-s2", 1, "Shift rota set-up", 1, 800_000)],
+      line("quote-s2", 1, "Cash-management set-up", 1, 800_000)],
     state: "declined", by: MAKER, on: "2026-09-02", sentBy: MAKER,
     sentOn: "2026-09-02", decidedBy: MAKER, decidedOn: "2026-09-09",
     note: "The customer chose to wait until next year.", invoiceId: null },
@@ -68,16 +68,16 @@ const inv = (n: number, customerId: string, date: string, terms: number,
 
 export const SEED_INVOICES: readonly Invoice[] = [
   inv(1, "cust-s1", "2026-08-10", 30, [
-    line("inv-s1", 1, "Payroll outsourcing service, August", 1, 1_200_000),
-    line("inv-s1", 2, "Payslip printing", 50, 1_000)], "quote-s1"),
+    line("inv-s1", 1, "Salary-transfer service, August", 1, 1_200_000),
+    line("inv-s1", 2, "Statement printing", 50, 1_000)], "quote-s1"),
   inv(2, "cust-s2", "2026-08-25", 30, [
-    line("inv-s2", 1, "Training workshop", 3, 450_000)]),
+    line("inv-s2", 1, "Staff finance workshop", 3, 450_000)]),
   inv(3, "cust-s3", "2026-09-15", 14, [
-    line("inv-s3", 1, "Software subscription, annual", 1, 2_400_000),
+    line("inv-s3", 1, "Corporate banking portal, annual", 1, 2_400_000),
     line("inv-s3", 2, "Advisory work for a client abroad", 1, 300_000,
       "ZR")]),
   inv(4, "cust-s1", "2026-09-20", 30, [
-    line("inv-s4", 1, "Consulting day", 2, 350_000)]),
+    line("inv-s4", 1, "Advisory day", 2, 350_000)]),
 ];
 
 /** The seeded void: INV-0004 was credited in full (CN-0001). */
