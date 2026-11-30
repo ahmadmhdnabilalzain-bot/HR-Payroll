@@ -28,6 +28,23 @@ Branch `claude/fix-ui-tests`, from `claude/integration-wave8`.
   setting).
 - Baseline JSON was only lowered through `UI_CONFORMANCE_WRITE=1`.
 
+## Later additions
+
+- Merged origin/claude/integration-wave8 (b1f678a4); Feed.tsx conflict kept
+  both sides (wave 8 makerChecker import, shared Empty/PageHead); goldens
+  regenerated on the merged tree, figure proof: every headline count equal.
+- Home: the net-trend drivers now end with a reconciling "Other changes"
+  row (derived: change less the named people; +1,635.77 on the demo run);
+  `tests/unit/home-trend-drivers.test.ts` proves rows always sum to the
+  headline. Employee home no longer states a pay date ("Pay run for
+  October: in preparation", en and ar).
+- Wave-8 follow-ups: ar/index.ts header; crm-removal lists the engine
+  purity test; 8 new wave-8 screens fixed (pay GM, corrections, WPS
+  route, talent).
+- Results: web unit 6,485 passed, 0 failed, 1 skipped (baseline 6,272
+  passed, 6 failed); golden-text hr and gm pass; 44 targeted e2e specs
+  pass; lines and tsc clean.
+
 ## Reviewer notes left open (follow-ups, not blocking)
 
 - `PageHead` default "Open" state word shows on denied pages (GroupGate,
