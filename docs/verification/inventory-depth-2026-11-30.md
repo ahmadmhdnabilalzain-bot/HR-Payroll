@@ -81,23 +81,24 @@ transfer, a hold and an open count post nothing; seeds are code).
   so Home's counts (HR 4 waiting, 13 and 9 open) are as before.
 
 ### Figure proof for the golden text
-Regenerating the golden walk on this branch (then restoring the files)
-shows no removed line holding a headline figure, and the same number of
-lines for each: 933,730.94 (27 hr / 31 gm), 938,680.94 (32 / 36),
-908,430.94 (27), 191,702.27 (11), 1,395,284.67 (2). The only stock lines
-that changed are the stock pages themselves (the old five-item rows,
-"Nothing is low", "No transfers", "No counts yet", the old purchase
-sentences) and the new rows. The regenerated golden also carried other
-modules' pages (suspension pay, sales quota, succession report, nav
-badges) that were already out of date before this change, so the golden
-files were NOT regenerated here: the controller regenerates them once at
-the end of the integration, with this note as the stock figure proof.
-The golden-text e2e is therefore red on this branch for hr and gm until
-then (it was red before this change for the same reason).
+The golden files were regenerated on this branch after merging wave8
+(`GOLDEN_WRITE=1`, desktop, hr and gm). Proof that no headline figure
+moved: no removed line holds 933,730.94, 938,680.94, 908,430.94,
+25,300.00, 191,702.27, 1,395,284.67, 340,659.67, 759,600.00 or
+295,025.00, and each appears the same number of times before and after
+(933,730.94: 27 hr / 31 gm; 938,680.94: 32 / 36; 908,430.94: 27 / 27;
+191,702.27: 11 / 11; 1,395,284.67: 2 / 2). 12,120.00 is on the
+valuation page, now laid out per place (7 lines became 5). The changed
+lines are the Stock pages (the old five-item rows, "Nothing is low",
+"No transfers", "No counts yet", the old purchase sentences, and the new
+rows and pages) plus a few lines of other modules that the app had moved
+past the committed golden (for example "My project hours", empty-state
+sentences of Purchase); they are the current text of those pages.
 
 ### Known test state
 Unit: the full run has only these failures, none from stock: the three
-ui-conformance ratchet tests (permitted), `i18n ar-files-flagged`
-(src/i18n/ar/index.ts) and `crm-removal` (packages/engine purity test),
-both about files this change does not touch (not confirmed to fail on the
-branch without this change; check at integration).
+ui-conformance ratchet tests (permitted), and `crm-removal` and
+`contracts-ports` ("finds orders by number"), which also fail on
+origin/claude/integration-wave8 itself (checked in a clean worktree).
+The POS stock tests were rewritten for the new seed; the till issues
+from the main store only (DEFAULT_LOC), by design.
