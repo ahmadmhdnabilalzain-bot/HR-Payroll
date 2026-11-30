@@ -27,14 +27,14 @@ v, sr = sf.read(vo_path); v = st(resample_poly(v, SR, sr) if sr != SR else v); v
 hi = sosfilt(butter(2, 4500, btype='high', fs=SR, output='sos'), v, axis=0)                                      # de-esser: the band above 4.5 kHz
 w_ = int(0.004 * SR); env = np.sqrt(np.convolve(hi[:, 0] ** 2, np.ones(w_) / w_, "same")); thr_ = np.percentile(env[env > 1e-5], 70) if (env > 1e-5).any() else 1
 gr = np.minimum(1.0, (thr_ / np.maximum(env, 1e-9)) ** 0.75); gr = np.maximum(gr, gain(-12)); k_ = np.hanning(int(0.012 * SR)); gr = np.convolve(gr, k_ / k_.sum(), "same")
-v = v - hi * (1 - gr)[:, None] - 0.2 * hi * gr[:, None]                                                          # hard consonants are held back, the rest loses about 2 dB of top
+v = v if os.environ.get("NO_DEESS") else v - hi * (1 - gr)[:, None] - 0.2 * hi * gr[:, None]                                                          # hard consonants are held back, the rest loses about 2 dB of top
 # the voice is dry, mono and centred: no room, no widening (an earlier build added a short room; the owner heard it as an echo)
 tv = np.arange(N) / SR; v *= (gain(-1.8) + (1 - gain(-1.8)) * np.clip((tv - 3.0) / 1.5, 0, 1))[:, None]                       # the voice enters 1.8 dB under its level and reaches it by 4.5 s
 sf.write(os.path.splitext(out_path)[0] + "_voice.wav", v, SR, subtype="PCM_24")
 v *= gain(-18.0 - st_max(v))
 vo_gate = np.convolve((np.abs(v[:, 0]) > 0.01).astype(float), np.ones(int(0.03 * SR)), "same") > 0          # where a word is sounding
 # music
-m, sr = sf.read("/tmp/claude-0/media/main210/audio/music.wav"); m = st(m)[int(moff * SR):]; m = fit(m)
+m, sr = sf.read(os.environ.get("MUSIC", "/tmp/claude-0/media/main210/audio/music.wav")); m = st(m)[int(moff * SR):]; m = fit(m)
 m *= gain((meter.integrated_loudness(v) - 9.0) - meter.integrated_loudness(m))
 fi_ = int(1.6 * SR); m[:fi_] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fi_) / fi_))[:, None]
 bn = int(5.0 * SR); tb = np.arange(bn) / SR; benv = np.where(tb < 0.7, 10 ** (-26 * (1 - tb / 0.7) / 20), 1.0) * np.minimum(1, tb / 0.03) * (0.5 + 0.5 * np.cos(np.pi * np.clip((tb - 3.2) / 1.8, 0, 1)))   # rises evenly in decibels, holds through the first lines, then leaves
@@ -45,11 +45,11 @@ m[:bn] += bed[: min(bn, N)]                                         # the entran
 # effects: whoosh on cuts, low hit on hits, tick on ticks; moved off words by up to 0.2 s
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], btype="band", fs=SR, output="sos"), x)
 def whoosh():
-    n = int(0.42 * SR); t = np.arange(n) / n; x = rng.standard_normal(n); env = np.sin(np.pi * t) ** 2.2
+    n = int(0.36 * SR); t = np.arange(n) / n; x = rng.standard_normal(n); env = np.sin(np.pi * t) ** 2.2
     return bp(bp(x, 400, 1800) * (1 - t) + bp(x, 900, 4200) * t, 300, 9000) * env
 def hit():
-    n = int(0.9 * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * (46 + 34 * np.exp(-t / 0.045)) * t) * np.exp(-t / 0.22)
-    a_ = int(0.018 * SR); x[:a_] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(a_) / a_); x[-4800:] *= np.linspace(1, 0, 4800); return x
+    n = int(0.4 * SR); t = np.arange(n) / SR; x = np.sin(2 * np.pi * (46 + 34 * np.exp(-t / 0.045)) * t) * np.exp(-t / 0.11)
+    a_ = int(0.018 * SR); x[:a_] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(a_) / a_); x[-2400:] *= np.linspace(1, 0, 2400); return x
 def tick():
     n = int(0.05 * SR); t = np.arange(n) / SR; return np.sin(2 * np.pi * 2300 * t) * np.exp(-t / 0.009)
 fx = np.zeros((N, 2)); events = []

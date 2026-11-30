@@ -20,7 +20,8 @@ DUR = 187.0
 N = int(DUR * SR)
 BEAT = 0.6
 BAR = 4 * BEAT
-OUT = "/tmp/claude-0/media/main210/audio"
+OUT = os.environ.get("MUSIC_OUT", "/tmp/claude-0/media/main210/audio")
+WET = float(os.environ.get("MUSIC_WET", "0.8"))      # share of the reverb in the music; 0.15 for the dry bed used under a voice
 rng = np.random.default_rng(210)
 TAU = 2 * np.pi
 
@@ -352,7 +353,7 @@ def build_music():
     for ch in range(2):
         y = np.fft.irfft(np.fft.rfft(b.send[:, ch], nfft) * np.fft.rfft(ir[:, ch], nfft), nfft)
         wet[pre:, ch] = y[: N - pre]
-    mix = b.dry + 0.8 * wet
+    mix = b.dry + WET * wet
 
     # master automation (after reverb, so stops are real stops)
     tt = np.arange(N) / SR
