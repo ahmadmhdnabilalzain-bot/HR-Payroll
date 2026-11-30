@@ -27,6 +27,8 @@ export const BLURB: Readonly<Record<string, string>> = {
     "currency?",
   "entities.ledger": "What does each entity's ledger show, in its own " +
     "currency?",
+  "assist.reports": "What can I ask the Assistant about my own records?",
+  "assist.rules": "Which documented rules does the Assistant follow?",
   "reports.summary": "What is this month's pay, and how does it compare " +
     "with last month?",
   "reports.departments": "Which department costs the most?",

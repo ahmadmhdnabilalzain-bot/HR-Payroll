@@ -16,6 +16,7 @@ import { useMakerChecker } from "../../pay/parts";
 import { useReportCrumbs } from "../fmt";
 import s from "./checks.module.css";
 import { seatOf } from "../../nav/seats";
+import { ScheduleViewLink } from "../../schedule/ScheduleLink";
 
 /** X12: ready report templates; each opens a report that exists. */
 export function TemplatesScreen() {
@@ -142,6 +143,7 @@ export function TemplatesScreen() {
                 <a href={href}>{v.name}</a>
                 <span className={s.muted}>{`Saved ` +
                   formatDate(v.on, lang)}</span>
+                <ScheduleViewLink viewId={v.id} />
                 <button type="button" className={`${b.btn} ${b.quiet}`}
                   aria-label={`Remove ${v.name}`}
                   onClick={() => remove(v.id)}>Remove</button>

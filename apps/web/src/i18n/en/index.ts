@@ -10,6 +10,7 @@ import { home } from "./home";
 import { inbox } from "./inbox";
 import { kit } from "./kit";
 import { mailmerge } from "./mailmerge";
+import { learning } from "./learning";
 import { me } from "./me";
 import { nav } from "./nav";
 import { payfx } from "./payfx";
@@ -32,6 +33,6 @@ import { devices } from "./devices";
 export const en = { absence, billing, common, errors, shell, home, people,
   timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
   resign, flags, exitdoc, warnings, kit, nav, rot,
-  wfh, devices, attpay, resume, postings, mailmerge };
+  wfh, devices, attpay, resume, postings, mailmerge, learning };
 
 export type EnCatalog = typeof en;

@@ -159,7 +159,21 @@ const ADDED = {
     // Pay benchmarks, postings, workflow, accountant, mail merge (hiring).
     "benchmarks.bands", "people.rec-postings", "people.rec-pool-match",
     "setup.workflows", "accountant.workspace", "people.letter-library",
-    "people.letter-batches"],
+    "people.letter-batches",
+    // Learning (courses, paths, certificates).
+    "learning.home", "learning.catalogue", "learning.paths",
+    "learning.expiring", "me.learning", "reports.learning",
+    // Engagement: surveys and the recognition wall.
+    "engage.surveys", "engage.builder", "engage.wall",
+    "me.engage-surveys", "me.engage-give",
+    // Scheduled reports.
+    "schedule.list", "schedule.log",
+    // The Assistant, its rules and the receipt scanner.
+    "assist.me", "assist.reports", "assist.rules-me", "assist.rules",
+    "assist.scan", "assist.scan-requests",
+    // 360 feedback and the nine-box.
+    "people.review360", "people.ninebox", "me.feedback-requests",
+    "me.360-result"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -168,11 +182,12 @@ const ADDED = {
     "billing", "meetings", "assets", "stock", "budgets", "sales",
     "bankchan", "taxreturns", "einvoice",
     "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
-    "workflow", "accountant", "mailmerge"],
+    "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
+    "assist", "review360"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
-    "absence", "shortfall", "warning"],
+    "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
-    "warning"],
+    "warning", "learning"],
   reducers: ["agentcom-prepare", "agentcom-unprepare", "agentcom-decide",
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
@@ -287,7 +302,12 @@ const ADDED = {
     "acct-revoke", "acct-reinstate", "acct-share", "acct-unshare",
     "acct-withdraw", "acct-rewind", "acct-comment", "acct-uncomment",
     "acct-resolve", "acct-reopen", "acct-view", "mm-template-save",
-    "mm-batch"],
+    "mm-batch",
+    // Learning, engagement, scheduled reports, assistant, 360 (people-extras).
+    "learn-log", "learn-unlog", "engage-survey", "engage-answer",
+    "engage-kudo", "engage-hide", "engage-unhide", "sched-add",
+    "sched-pause", "sched-resume", "sched-delete", "sched-run",
+    "assist-log", "r360-log", "r360-unlog"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -319,8 +339,11 @@ const ADDED = {
     "benchmarks", "postLog", "nextPost", "wfChains", "wfLog", "nextWf",
     "acctGrant", "acctRevoked", "acctChanges", "acctShares",
     "acctComments", "acctResolved", "acctViews", "nextAcct",
-    "mmTemplates", "mmBatches", "mmSeq"],
-  slices: 48,
+    "mmTemplates", "mmBatches", "mmSeq",
+    "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
+    "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
+    "nextR360"],
+  slices: 53,
 };
 
 /**
@@ -407,7 +430,8 @@ describe("the registry equals today's lists", () => {
       ...ADDED.fixKinds].sort());
     const panels = Object.keys(ui().fixes()).sort();
     expect(panels).toEqual(["absence", "commissions", "fleet", "intel",
-      "okr", "rec", "regrole", "resign", "shift", "shortfall", "warning"]);
+      "learning", "okr", "rec", "regrole", "resign", "shift", "shortfall",
+      "warning"]);
   });
 
   it("reducers: every action type has the same reducer grouping", () => {
@@ -472,7 +496,7 @@ describe("the registry equals today's lists", () => {
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "sales", "stock",
         "timeoff",
-        "warnings", "workflow"]);
+        "warnings", "workflow", "learning", "schedule"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);

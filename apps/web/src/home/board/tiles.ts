@@ -48,7 +48,7 @@ export type TileId = "today" | "documents" | "insurance" | "government" |
   "moments" | "compliance" | "decisions" | "team" | "payrun" | "budget" |
   "my-team" | "my-requests" | "my-reviews" | "recon" | "claims" |
   "close" | "pro-cases" | "regulated" | "branch" | "commissions" |
-  "resignations";
+  "resignations" | "recognition";
 
 export interface Tile {
   id: TileId;
