@@ -79,7 +79,7 @@ const homeHR = (ar = false) => {
     steps: ['Check', 'Review', 'Sign off', 'File', 'Paid'], decide: 'Waiting for a decision', fixH: 'Fix', next: 'Coming up', all: 'All 12 priorities', dec: 'Decide',
     rows: [['Leave, 12 days from 8 December', 'Rashid Khan, Operations', 'Leave'], ['Salary change, from 1 January', 'Hanan Al Qasimi, Finance', 'Pay'], ['Offer letter, grade 7', 'Daniel Okafor, Engineering', 'Offer'], ['Final settlement, 1 leaver', 'Noura Al Ketbi, Compliance', 'Leaver']],
     fixRows: [['Omar Haddad', 'Payment account missing'], ['Sara Al Hashimi', 'Account failed the check']], fixNote: 'This pay stays held until both accounts are fixed.',
-    tl: [['Today', 'Wed 28 Oct', '6 people are out, 2 on approved leave'], ['Thu 29 Oct', '', 'The file is due with Finance'], ['Mon 2', 'November', 'Maria Santos and Priya Menon join'], ['Thu 5', 'November', '3 documents expire, first on Thursday']],
+    tl: [['Today', 'Wed 28 Oct', '6 people are out, 2 on leave'], ['Thu 29 Oct', '', 'The file is due with Finance'], ['Mon 2', 'November', 'Maria Santos and Priya Menon join'], ['Thu 5', 'November', '3 documents expire, first on Thursday']],
     facts: [['People on payroll', '148', '2 joining in November'], ['Held pay', '25,300.00', '2 people, payment account'], ['Documents expiring, 30 days', '7', '3 this week'], ['Requests open', '11', 'Oldest 5 days']]
   };
   const sp = [[20, 21, 22, 22.5, 23, 24, 25, 26], [0, 0, 0, 0, 0, 0, 0.2, 1], [4, 9, 5, 7, 8, 6, 9, 7], [6, 9, 7, 11, 8, 12, 9, 11]];
@@ -146,7 +146,7 @@ const payRun = `${head([['Pay', '#'], ['Pay run', '#'], ['October 2026']], 'Sign
     <ul class="checks">
     <li><div><div>Everyone has a salary</div><div class="label">148 of 148 people</div></div><span class="mark ok">Passed</span></li>
     <li><div><div>Time is closed</div><div class="label">Closed by Fatima Al Mansoori on 27 Oct</div></div><span class="mark ok">Passed</span></li>
-    <li><div><div>Changes are explained</div><div class="label">All 6 have a reason and an approver</div></div><span class="mark ok">Passed</span></li>
+    <li><div><div>Changes are explained</div><div class="label">All 6 have a reason and a named owner</div></div><span class="mark ok">Passed</span></li>
     <li><div><div>Payment accounts</div><div class="label">Omar Haddad and Sara Al Hashimi are held out</div></div><span class="mark held">2 held</span></li>
     <li><div><div>Totals tie to last month</div><div class="label">The difference is explained by the 6 changes</div></div><span class="mark ok">Passed</span></li></ul></section>
   <section style="margin-top:40px" aria-labelledby="pr3"><div class="sec"><h2 id="pr3">What changed since September</h2><span class="grow"></span>${drawerBtn('why', 'Why this number')}</div>
@@ -246,7 +246,7 @@ var back = document.createElement('button');
 /* ============ BUTTONS AND MOTION SHEET ============ */
 const states = (cls, label, extra = '') => ['', 'is-hover', 'is-active', 'is-focus'].map((s) => `<div><div class="cap">${s ? s.replace('is-', '').replace('active', 'pressed') : 'rest'}</div><button class="btn ${cls} ${s}" tabindex="-1">${label}${extra}</button></div>`).join('') +
   `<div><div class="cap">working</div><button class="btn ${cls}" data-state="loading" tabindex="-1"><span class="lab">Signing off…</span></button></div><div><div class="cap">done</div><button class="btn ${cls}" data-state="done" tabindex="-1"><span class="lab">${tick}<span>Signed off</span></span></button></div><div><div class="cap">disabled</div><button class="btn ${cls}" disabled>${label}</button></div>`;
-const buttonsSheet = `${head([['Design system', '#'], ['Buttons and motion']], 'Buttons and motion', '<span class="mark ok">Live, every state</span>', `<span class="switch" role="switch" aria-checked="false" id="rm"><span class="trk"></span>Reduce motion</span>`)}
+const buttonsSheet = `${head([['Design system', '#'], ['Buttons and motion']], 'Buttons and motion', '<span class="mark ok">Live, every state</span>', `<span class="switch" role="switch" tabindex="0" aria-checked="false" id="rm"><span class="trk"></span>Reduce motion</span>`)}
 <p class="ink2" style="max-width:68ch;margin-bottom:24px">Hover a button: it lifts one pixel and its ink shifts (120 ms). Press: it settles down (80 ms). Click the live ones: the label changes to its working word, a thin line runs along the foot, then a short settle confirms. Nothing bounces, nothing glows. With Reduce motion on, the same states show without movement.</p>
 <section><div class="sec"><h2>Live, try them</h2></div>
 <div class="hstack" style="padding-block:20px;gap:24px">
@@ -265,7 +265,7 @@ const buttonsSheet = `${head([['Design system', '#'], ['Buttons and motion']], '
 <div><div class="cap">52, 44, 32 (phone 48, 40)</div><div class="hstack"><button class="btn btn-primary lg"><span class="lab">Large</span></button><button class="btn btn-primary"><span class="lab">Medium</span></button><button class="btn btn-primary sm"><span class="lab">Small</span></button></div></div>
 <div><div class="cap">Icon, always named</div><div class="hstack" style="gap:4px"><button class="iconbtn" aria-label="History" title="History">${I('hist')}</button><button class="iconbtn is-hover" aria-label="Search">${I('search')}</button><button class="iconbtn" aria-label="More">${I('more')}</button></div></div>
 <div><div class="cap">Segmented</div><span class="segmented" role="group"><button aria-pressed="true">Paper</button><button aria-pressed="false">Ink</button><button aria-pressed="false">Sunlit</button><button aria-pressed="false">OLED</button></span></div>
-<div><div class="cap">Switch</div><span class="switch" role="switch" aria-checked="true" id="sw1"><span class="trk"></span>Hide amounts</span></div>
+<div><div class="cap">Switch</div><span class="switch" role="switch" tabindex="0" aria-checked="true" id="sw1"><span class="trk"></span>Hide amounts</span></div>
 <div><div class="cap">Key chips</div><span class="kbd">⌘K</span> <span class="kbd">G</span> <span class="kbd">P</span> <span class="kbd">D</span></div></div></section>
 <section style="margin-top:16px"><div class="sec"><h2>Rows: hairline emphasis, action reveal</h2></div>
 <ul class="rows" style="max-width:720px"><li tabindex="0"><div class="main"><div class="ttl">Leave, 12 days from 8 December</div><div class="sub">Rashid Khan, Operations</div></div><div class="row-act"><span class="kind">Leave</span><button class="btn btn-secondary sm reveal"><span class="lab">Decide</span><span class="kbd">D</span></button></div></li>
@@ -289,6 +289,7 @@ const buttonsSheet = `${head([['Design system', '#'], ['Buttons and motion']], '
 <tr><td>Route change</td><td>Cross-fade, thin top line</td><td>90 out, 160 in</td><td>Instant</td></tr>
 <tr><td>Skeleton</td><td>Soft pulse, layout-true</td><td>1.2 s loop</td><td>Static tone</td></tr></tbody></table></section>`;
 const buttonsScript = `
+document.querySelectorAll('.switch[role=switch]').forEach(function (s) { s.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); s.click(); } }); });
 document.getElementById('rm').addEventListener('click', function () { var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', on); Motion.setMotion(on); });
 var dn = document.getElementById('dng'); dn.addEventListener('click', function () { if (!dn.classList.contains('armed')) { dn.classList.add('armed'); dn.firstChild.textContent = 'Click again to cancel the run'; setTimeout(function () { dn.classList.remove('armed'); dn.firstChild.textContent = 'Cancel this pay run'; }, 3000); } });
 document.getElementById('r1').addEventListener('click', function () { Motion.roll(document.getElementById('demo-fig'), '908,430.94'); });

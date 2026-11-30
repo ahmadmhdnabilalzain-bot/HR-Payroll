@@ -11,7 +11,7 @@
 <body data-role="hr" data-section="setup" data-tab=""  >
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs></defs></svg>
 <main id="main" class="">
-<div class="pagehead"><nav class="crumbs" aria-label="You are here"><a href="#">Design system</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Buttons and motion</span></nav><div class="titlerow"><h1>Buttons and motion</h1><span class="mark ok">Live, every state</span><span class="grow"></span><span class="switch" role="switch" aria-checked="false" id="rm"><span class="trk"></span>Reduce motion</span></div></div>
+<div class="pagehead"><nav class="crumbs" aria-label="You are here"><a href="#">Design system</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Buttons and motion</span></nav><div class="titlerow"><h1>Buttons and motion</h1><span class="mark ok">Live, every state</span><span class="grow"></span><span class="switch" role="switch" tabindex="0" aria-checked="false" id="rm"><span class="trk"></span>Reduce motion</span></div></div>
 <p class="ink2" style="max-width:68ch;margin-bottom:24px">Hover a button: it lifts one pixel and its ink shifts (120 ms). Press: it settles down (80 ms). Click the live ones: the label changes to its working word, a thin line runs along the foot, then a short settle confirms. Nothing bounces, nothing glows. With Reduce motion on, the same states show without movement.</p>
 <section><div class="sec"><h2>Live, try them</h2></div>
 <div class="hstack" style="padding-block:20px;gap:24px">
@@ -30,7 +30,7 @@
 <div><div class="cap">52, 44, 32 (phone 48, 40)</div><div class="hstack"><button class="btn btn-primary lg"><span class="lab">Large</span></button><button class="btn btn-primary"><span class="lab">Medium</span></button><button class="btn btn-primary sm"><span class="lab">Small</span></button></div></div>
 <div><div class="cap">Icon, always named</div><div class="hstack" style="gap:4px"><button class="iconbtn" aria-label="History" title="History"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4M12 8v4l3 2"/></svg></button><button class="iconbtn is-hover" aria-label="Search"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4"/></svg></button><button class="iconbtn" aria-label="More"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button></div></div>
 <div><div class="cap">Segmented</div><span class="segmented" role="group"><button aria-pressed="true">Paper</button><button aria-pressed="false">Ink</button><button aria-pressed="false">Sunlit</button><button aria-pressed="false">OLED</button></span></div>
-<div><div class="cap">Switch</div><span class="switch" role="switch" aria-checked="true" id="sw1"><span class="trk"></span>Hide amounts</span></div>
+<div><div class="cap">Switch</div><span class="switch" role="switch" tabindex="0" aria-checked="true" id="sw1"><span class="trk"></span>Hide amounts</span></div>
 <div><div class="cap">Key chips</div><span class="kbd">⌘K</span> <span class="kbd">G</span> <span class="kbd">P</span> <span class="kbd">D</span></div></div></section>
 <section style="margin-top:16px"><div class="sec"><h2>Rows: hairline emphasis, action reveal</h2></div>
 <ul class="rows" style="max-width:720px"><li tabindex="0"><div class="main"><div class="ttl">Leave, 12 days from 8 December</div><div class="sub">Rashid Khan, Operations</div></div><div class="row-act"><span class="kind">Leave</span><button class="btn btn-secondary sm reveal"><span class="lab">Decide</span><span class="kbd">D</span></button></div></li>
@@ -58,6 +58,7 @@
 <script>
 document.querySelectorAll('.chart .ln').forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.setProperty('--len', L); p.classList.add('draw'); });
 
+document.querySelectorAll('.switch[role=switch]').forEach(function (s) { s.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); s.click(); } }); });
 document.getElementById('rm').addEventListener('click', function () { var on = this.getAttribute('aria-checked') !== 'true'; this.setAttribute('aria-checked', on); Motion.setMotion(on); });
 var dn = document.getElementById('dng'); dn.addEventListener('click', function () { if (!dn.classList.contains('armed')) { dn.classList.add('armed'); dn.firstChild.textContent = 'Click again to cancel the run'; setTimeout(function () { dn.classList.remove('armed'); dn.firstChild.textContent = 'Cancel this pay run'; }, 3000); } });
 document.getElementById('r1').addEventListener('click', function () { Motion.roll(document.getElementById('demo-fig'), '908,430.94'); });
