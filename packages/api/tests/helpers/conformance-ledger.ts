@@ -9,6 +9,7 @@ import { withTenant } from "../../src/db/tenant";
 import type { Db } from "../../src/db/db";
 import { applyFinanceSettings } from "../../src/ledger/module";
 import { monthEndFlow } from "./conformance-month-end";
+import { expenseLedgerFlow } from "./conformance-ledger-expense";
 import { reportsFlow } from "./conformance-ledger-reports";
 import type { Res } from "./test-app";
 
@@ -55,7 +56,7 @@ export async function ledgerSetup(db: Db, c: string, ownerId: string,
       "SELECT id FROM ledger_entities WHERE company_id = $1", [c]));
   const entity = e!.id;
   for (const g of ["prepare", "post", "close-period", "manage-rules",
-    "audit-read", "view-pay-cost"] as FinanceGrant[]) {
+    "audit-read", "view-pay-cost", "manage-coa"] as FinanceGrant[]) {
     await grant(db, c, entity, ownerId, ownerId, g);
   }
   for (const g of ["approve", "close-period", "manage-rules"] as
@@ -102,6 +103,7 @@ export async function ledgerFlow(hit: Hitter, w: LedgerWorld, c: string,
   await hit("getLedgerIntegrity", owner, c, {}, undefined, { query: q });
   await payablesFlow(hit, w, c, owner, owner2);
   await reportsFlow(hit, w.entity, c, owner);
+  await expenseLedgerFlow(hit, w.entity, c, owner);
   await monthEndFlow(hit, w.entity, c, owner, owner2);
 }
 

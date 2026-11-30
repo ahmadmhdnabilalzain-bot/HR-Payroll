@@ -4,6 +4,7 @@ import {
   LEDGER_ROUTES,
   MONTH_END_ROUTES,
   PAYABLES_ROUTES,
+  PRO_ROUTES,
   ROUTES,
   TENANT_ROUTES,
   type RouteDef,
@@ -145,10 +146,12 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
 
 /**
  * Plan 7's routes have their own suite (leak-documents.test.ts), and the
- * ledger routes theirs (ledger-routes.test.ts: grants, not roles).
+ * ledger routes theirs (ledger-routes.test.ts: grants, not roles), the
+ * PRO share portal its own (pro-portal.test.ts).
  */
 const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES,
-  ...PAYABLES_ROUTES, ...MONTH_END_ROUTES, ...TENANT_ROUTES]
+  ...PAYABLES_ROUTES, ...MONTH_END_ROUTES, ...TENANT_ROUTES,
+  ...PRO_ROUTES]
   .map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&
   r.auth === "tenant" && !DOC_IDS.has(r.id));

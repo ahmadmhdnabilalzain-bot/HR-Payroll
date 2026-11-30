@@ -34,3 +34,8 @@ export const PUBLIC_CHANNEL_IDS: readonly string[] = [
   "getCalendarFeed", "ssoStart", "ssoCallback", "getOpenApi",
   "getDeveloperGuide",
 ];
+
+/** The PRO share portal's token-gated public routes (24ae item 7). */
+export const PUBLIC_PRO_IDS: readonly string[] = [
+  "getProPortal", "submitProQuotation", "submitProInvoice",
+];

@@ -23,6 +23,7 @@ import {
   type RecordStat,
   type StatusTone,
 } from "../../ui/templates";
+import { chainOfExtras } from "../../hirepol/model";
 import { Dot } from "../moves/Dot";
 import { reqNow, STAGE_WORD, useActor, type Tone } from "../moves/view";
 import {
@@ -59,6 +60,11 @@ const NEXT: Record<RequestStatus, string> = {
   withdrawn: "Withdrawn. Nothing more happens on this request.",
   filled: "Filled. The new person is on the staff list or joining.",
 };
+
+/** The one-step chain has no General manager step (24cf). */
+const nextOf = (r: RequestNow): string => r.status === "with-hr" &&
+  chainOfExtras(r.extras) === "hr-only"
+  ? "HR reviews the request and signs it off." : NEXT[r.status];
 
 const MILE_TONE: Record<MilestoneState, Tone> = { done: "neutral",
   due: "neutral", overdue: "neutral", waiting: "neutral" };
@@ -176,8 +182,8 @@ export function RequestRecord(p: { id: string }) {
         stats={stats}
         next={held ? "Finance checks the cost first, then the General " +
           `manager signs off. ${headWords(data, state, r)}`
-          : deciding ? `${NEXT[r.status]} ${headWords(data, state, r)}`
-            : NEXT[r.status]}
+          : deciding ? `${nextOf(r)} ${headWords(data, state, r)}`
+            : nextOf(r)}
         actions={actions}
         tabs={[
           { id: "summary", label: "Summary", render: () => (

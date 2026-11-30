@@ -1,4 +1,5 @@
 import { BI_EXAMPLES } from "./examples-bi";
+import { WARNING_EXAMPLES } from "./examples-warnings";
 import { CHANNEL_EXAMPLES } from "./examples-channels";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
@@ -10,6 +11,8 @@ import { PAYABLES_EXAMPLES } from "./examples-payables";
 import { PAYMENT_EXAMPLES } from "./examples-payment";
 import { PAY_EXAMPLES } from "./examples-pay";
 import { PEOPLE_EXAMPLES } from "./examples-people";
+import { EXIT_POLICY_EXAMPLES } from "./examples-exit-policy";
+import { PRO_EXAMPLES } from "./examples-pro";
 import { TENANT_EXAMPLES } from "./examples-tenant";
 import { DEVICE_EXAMPLES } from "./examples-time-devices";
 import { TIME_EXAMPLES } from "./examples-time";
@@ -37,4 +40,7 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...DEVICE_EXAMPLES,
   ...MONITOR_EXAMPLES,
   ...BI_EXAMPLES,
+  ...WARNING_EXAMPLES,
+  ...EXIT_POLICY_EXAMPLES,
+  ...PRO_EXAMPLES,
 };

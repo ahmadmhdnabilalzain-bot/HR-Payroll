@@ -2,6 +2,10 @@
 export * from "./primitives";
 export * from "./roles";
 export * from "./errors";
+export {
+  BLOCKED_REASON_CODES,
+  type BlockedReasonCode,
+} from "./errors-month-end";
 export * from "./company";
 export * from "./user";
 export * from "./department";
@@ -27,10 +31,12 @@ export * from "./ledger-dimensions";
 export * from "./ledger-journal";
 export * from "./ledger-posting";
 export * from "./ledger-payables";
+export * from "./ledger-payables-gaps";
 export * from "./ledger-month-end";
 export * from "./tenant-config";
 export * from "./docread-map";
 export * from "./ledger-reports";
+export * from "./ledger-expense";
 export * from "./modules/finance";
 export * from "./approvals";
 export * from "./receipts";
@@ -72,11 +78,15 @@ export { HolidayList, SpecialPeriodList, WorkSiteList }
   from "./routes-time-settings";
 export * from "./tasks";
 export * from "./hiring";
+export * from "./requisition-extras";
 export * from "./offers";
 export * from "./onboarding";
 export * from "./exits";
 export * from "./goals";
+export * from "./warnings";
 export * from "./monitor";
+export * from "./pro";
+export * from "./exit-policy";
 export * from "./bi-feed";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, IT, OWNER, PAYROLL } from "./route-def";

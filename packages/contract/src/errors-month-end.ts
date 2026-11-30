@@ -16,3 +16,24 @@ export const MONTH_END_ERROR_STATUS = {
   PROVISION_NEGATIVE: 422,
   SCHEDULE_SHAPE: 422,
 } as const;
+
+/**
+ * Why a month end cannot go on, as stable codes (never prose). The
+ * dry run lists them in `blocked` with the item they belong to and a
+ * detail (an event, an account code or an engine code, never an amount
+ * or a name). The words for each live in the web catalogue, English and
+ * Arabic, under `BLOCKED_<code>`.
+ */
+export const BLOCKED_REASON_CODES = [
+  "MONTH_END_OUT_OF_ORDER",
+  "ACCRUAL_METHOD_NOT_SET",
+  "ACTUARIAL_FIGURE_MISSING",
+  "NO_RULE",
+  "RULE_REFUSED",
+  "ACCOUNT_NOT_OPEN",
+  "PERIOD_CLOSED",
+  "PERIOD_SOFT_CLOSED",
+  "NO_OPEN_PERIOD",
+  "POSTING_REFUSED",
+] as const;
+export type BlockedReasonCode = (typeof BLOCKED_REASON_CODES)[number];

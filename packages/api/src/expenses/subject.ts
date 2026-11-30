@@ -7,6 +7,7 @@ import {
 import type { Db } from "../db/db";
 import { toMoney } from "../db/money";
 import { ApiError } from "../http/errors";
+import { queueExpenseClaimPosting } from "../ledger/expense-claim-posting";
 import { CLAIM_SELECT, visibleClaim, type ClaimRow } from "./claim-view";
 import { claimAudit } from "./claims";
 
@@ -57,5 +58,12 @@ export const expenseClaimSubject: SubjectHandler = {
        RETURNING id`, [ctx.tenant!.companyId, id, STATUS[outcome], decided]);
     if (done.length !== 1) throw new ApiError("APPROVAL_NOT_PENDING");
     await claimAudit(ctx, outcome, id, {});
+    // A claim signed off reaches the ledger's outbox in this same
+    // transaction (24bn); the worker posts it. No ledger: nothing.
+    if (outcome === "approved") {
+      await queueExpenseClaimPosting(ctx.tx, ctx.deps,
+        ctx.tenant!.companyId, id, ctx.user!.id,
+        ctx.deps.now().toISOString());
+    }
   },
 };

@@ -24,6 +24,8 @@ import { registerUserRoutes } from "./routes/users";
 import { registerTimeRoutes } from "./routes/time-index";
 import { registerHrRoutes } from "./routes/hr";
 import { registerMonitorRoutes } from "./routes/monitor";
+import { registerWarningRoutes } from "./routes/warnings";
+import { registerProRoutes } from "./routes/pro";
 import {
   DEFAULT_SUBJECTS,
   registerExpenseApp,
@@ -95,9 +97,11 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerTimeRoutes(app, deps);
   registerHrRoutes(app, deps);
   registerMonitorRoutes(app, deps);
+  registerProRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
   registerBiRoutes(app, deps);
+  registerWarningRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   return app;

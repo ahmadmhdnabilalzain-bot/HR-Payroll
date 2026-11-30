@@ -6,6 +6,7 @@ import { dubaiDate } from "../time/dubai";
 import { loadEmployee } from "../people/employees";
 import { storedAccess } from "./exit-hooks-view";
 import { leaverLogins, stillActive } from "./leaver-logins";
+import { guardClose } from "./signature";
 import { assertNotSubject } from "./subject";
 import type { ExitRow } from "./exit-rows";
 import { exitView, visibleExit } from "./exits";
@@ -26,6 +27,7 @@ async function assertClosable(ctx: IdCtx, x: ExitRow): Promise<void> {
     throw new ApiError("CLEARANCE_OPEN", undefined, { taskIds: open });
   }
   await assertSettlementCurrent(ctx, x);
+  await guardClose(ctx, x);
   await assertAccessClosed(ctx, x);
 }
 

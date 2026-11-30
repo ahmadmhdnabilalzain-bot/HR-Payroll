@@ -195,7 +195,10 @@ describe("approval, settlement and withdrawal", () => {
     const cents = (m: string) => Math.round(Number(m) * 100);
     expect(cents(st.settlement.total)).toBe(cents(st.settlement.gratuity) +
       cents(st.settlement.leavePay));
-    expect(st.inputs).toEqual({ ...inputs, salaryVersion: 1 });
+    expect(st.inputs).toEqual({ ...inputs, salaryVersion: 1,
+      unusedLeaveSource: "entered", serviceUnpaidSource: "entered" });
+    expect(st.policy).toEqual({ noticeDays: 40, noticeFromOverride: false,
+      dailyDivisor: 30, deductOwed: true });
     expect(st.dueDate).toBe(x.settlementDueDate);
     expect(st.dueTrace.id).toBe("employment.settlement.due");
     const again = await must(by(s.hr, "POST",

@@ -73,4 +73,27 @@ export function pgHrConcurrencyCases(open: () => Promise<DbPair>): void {
        AND revoked_at IS NULL`, [s.companyId]);
     expect(owners.length).toBe(1);
   });
+
+  // Two people record the leaver's signature at once: one live record
+  // (the unique index and the exit row lock), the other is refused, and
+  // the visa step stays locked until a record exists.
+  it("settlement signature recorded twice at once: one live row",
+    async () => {
+      const pair = await open();
+      const ctx = await makeApp({ db: pair.db });
+      const s = await seedCompany(ctx, "sigrace");
+      const fx = exitFixtures(ctx, s);
+      const x = await fx.approvedExit(await fx.staff(), "2026-01-15");
+      await fx.must(fx.by(s.hr, "POST", `/v1/exits/${x.id}/settlement`,
+        { unusedLeaveDays: 1, serviceUnpaidLeaveDays: 0 }));
+      const body = { outcome: "signed", method: "paper" };
+      const rs = await Promise.all([s.hr, s.owner].map((u) => call(ctx.app,
+        u.token, s.companyId, "POST",
+        `/v1/exits/${x.id}/settlement-signature`, body)));
+      expect(statuses(rs)).toEqual([200, 400]);
+      const rows = await pair.admin.query(
+        `SELECT 1 FROM exit_settlement_signatures WHERE company_id = $1
+         AND exit_id = $2 AND withdrawn_at IS NULL`, [s.companyId, x.id]);
+      expect(rows.length).toBe(1);
+    });
 }

@@ -83,7 +83,9 @@ export interface SnapshotInputs {
    */
   unusedLeave?: { num: number; den: number; annualDays: number;
     fullMonths: number; workedInLastMonth: number;
-    daysInLastMonth: number; takenDays: number } | null;
+    daysInLastMonth: number; takenDays: number;
+    /** Art 29(1)(b): service of six to twelve months. */
+    firstYear?: boolean } | null;
   /** Scheduled work days with no record and no leave: never deducted,
    * said on the payslip. */
   unrecordedDays: number;

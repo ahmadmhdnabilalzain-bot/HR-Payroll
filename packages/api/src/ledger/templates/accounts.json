@@ -1069,7 +1069,7 @@
         "books"
       ],
       "profile": null,
-      "ctTag": null,
+      "ctTag": "not-applicable",
       "defaultTaxCode": null,
       "presentation": {},
       "wrongSide": "show"
@@ -1088,7 +1088,7 @@
         "books"
       ],
       "profile": null,
-      "ctTag": null,
+      "ctTag": "not-applicable",
       "defaultTaxCode": null,
       "presentation": {},
       "wrongSide": "show"

@@ -5,7 +5,7 @@ import {
   FILE_BODY_LIMIT,
   ROUTES,
 } from "../src/index";
-import { PUBLIC_CHANNEL_IDS } from "./route-ids";
+import { PUBLIC_CHANNEL_IDS, PUBLIC_PRO_IDS } from "./route-ids";
 
 function paramNames(path: string): string[] {
   return [...path.matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1] ?? "");
@@ -50,9 +50,10 @@ describe("ROUTES", () => {
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);
     expect(ids.sort()).toEqual(["acceptInvite", "confirmPasswordReset",
       "health", "login", "requestPasswordReset", "signup",
-      ...PUBLIC_CHANNEL_IDS].sort());
+      ...PUBLIC_CHANNEL_IDS, ...PUBLIC_PRO_IDS].sort());
     const pub = ROUTES.filter((r) => r.auth === "public" &&
-      !PUBLIC_CHANNEL_IDS.includes(r.id))
+      !PUBLIC_CHANNEL_IDS.includes(r.id) &&
+      !PUBLIC_PRO_IDS.includes(r.id))
       .map((r) => `${r.method} ${r.path}`).sort();
     expect(pub).toEqual([
       "GET /v1/health",

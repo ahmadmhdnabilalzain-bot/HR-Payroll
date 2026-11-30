@@ -24,9 +24,9 @@ describe("posting event lists after migrations 1809, 1850 and 1851", () => {
     });
   }
 
-  it("a rule may be proposed for every event but the pay correction",
-    () => {
+  it("a rule may be proposed for every event but the pay correction " +
+    "and the claim void", () => {
       expect([...RULE_EVENTS].sort()).toEqual(POSTING_EVENTS.filter((e) =>
-        e !== "pay-run-correction").sort());
+        e !== "pay-run-correction" && e !== "expense-claim-void").sort());
     });
 });

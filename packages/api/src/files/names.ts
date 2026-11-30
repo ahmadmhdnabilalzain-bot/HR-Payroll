@@ -24,7 +24,7 @@ export function safeFileName(name: string): string {
 }
 
 const EXT: Record<string, string> = { "application/pdf": "pdf",
-  "image/png": "png", "image/jpeg": "jpg" };
+  "image/png": "png", "image/jpeg": "jpg", "application/xml": "xml" };
 
 /**
  * The name with its extension replaced by (or given) the one for the
