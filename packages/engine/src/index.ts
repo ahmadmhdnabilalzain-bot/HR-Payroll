@@ -36,6 +36,7 @@ export * from "./payroll/not-computed";
 export * from "./payroll/payslip";
 export * from "./payroll/run-payslip";
 export * from "./payroll/preview";
+export * from "./payroll/attendance-pay";
 export * from "./employment/calendar";
 export * from "./employment/types";
 export * from "./employment/probation";
