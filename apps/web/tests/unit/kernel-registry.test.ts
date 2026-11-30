@@ -45,6 +45,10 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
 
+/** E-invoicing readiness: checks, dates, report, structured export. */
+const EINV_AREAS = ["einvoice.readiness", "einvoice.checks",
+  "einvoice.export"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -83,14 +87,15 @@ const ADDED = {
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
+    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...EINV_AREAS,
+    "me.resign",
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "einvoice"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -104,6 +109,8 @@ const ADDED = {
     // The absence module (24bb).
     "absence-record", "absence-void", "absence-proof", "absence-keep-open",
     "absence-policy", "absence-settings", "absence-call",
+    // The e-invoicing readiness module (finance B).
+    "einv-log",
     // The payables module (24ax).
     "pay-supplier-add", "pay-supplier-edit", "pay-acct-request",
     "pay-acct-decide", "pay-acct-undo", "pay-bill-save",
@@ -146,8 +153,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "einvoice"],
+  slices: 17,
 };
 
 /**
