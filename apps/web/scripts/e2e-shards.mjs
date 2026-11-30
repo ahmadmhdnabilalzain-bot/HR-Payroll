@@ -88,10 +88,11 @@ const quick = [
   shard("payables", "quick", 20, spec("payables", "red-flags", "stock",
     "stock-depth", "assets", "budgets", "sales", "bank-channel",
     // Purchase hands its matched bill to Payables (task 17).
-    "purchase")),
+    "purchase", "demo-claims")),
   shard("einvoice", "quick", 15, spec("einvoice-readiness")),
   shard("crm", "quick", 15, spec("crm")),
-  shard("warnings", "quick", 15, spec("warnings", "er-sick-misconduct")),
+  shard("warnings", "quick", 15, spec("warnings", "er-sick-misconduct",
+    "demo-warnings", "demo-settlement", "demo-entities")),
   shard("security-platform", "quick", 25, spec("second-step",
     "photo-privacy", "residency", "config-versions", "notify-email",
     "notify-cards", "security-review")),
