@@ -1,5 +1,6 @@
 import type { HelpdeskSeat } from "@payroll/contract";
 import { CodedError } from "../coded-error";
+import { ApiError } from "../http/errors";
 import type { Db } from "../db/db";
 import { readServed } from "../tenant/read";
 
@@ -50,7 +51,8 @@ export async function loadWho(tx: Db, companyId: string, userId: string)
   const [m] = await tx.query<{ role: string }>(
     `SELECT role FROM memberships WHERE company_id = $1 AND user_id = $2
        AND revoked_at IS NULL`, [companyId, userId]);
-  const role = m?.role ?? "";
+  if (m === undefined) throw new ApiError("FORBIDDEN");
+  const role = m.role;
   const [g] = await tx.query<{ grants: string[] }>(
     `SELECT grants FROM tenant_role_grants WHERE company_id = $1
        AND role_id = $2`, [companyId, role]);

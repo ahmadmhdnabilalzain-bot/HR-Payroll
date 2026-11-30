@@ -24,7 +24,7 @@ export async function listQueues(c: Cx) {
 
 export async function listPolicies(c: Cx) {
   assertViewer(c.who);
-  return loadPolicies(c.tx, c.companyId);
+  return loadPolicies(c.tx, c.companyId, c.who.seat === "it");
 }
 
 const words = (w: { en: string; ar: string }, max: number) =>

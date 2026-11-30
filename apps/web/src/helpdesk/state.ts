@@ -212,7 +212,7 @@ function move(c: Cx, t: Ticket, to: Status, a: { by: string; at: number }):
   if (to === "resolved") {
     n = { ...n, resolvedAt: t.status === "resolved" ? t.resolvedAt : a.at,
       firstResponseAt: n.firstResponseAt ?? a.at };
-  } else if (t.resolvedAt !== null) {
+  } else if (to !== "closed" && t.resolvedAt !== null) {
     n = { ...n, resolvedAt: null };
   }
   if (to === "closed") {

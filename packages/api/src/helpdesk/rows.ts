@@ -36,24 +36,39 @@ export const notFound = () => new CodedError("HELPDESK_NOT_FOUND",
 /** A ticket this seat may see, or the same refusal as a missing one:
  * a seat never learns that a ticket it may not see exists. */
 export async function loadTicket(tx: Db, companyId: string, who: Who,
-  id: string): Promise<HelpdeskTicket> {
+  id: string, lock = false): Promise<HelpdeskTicket> {
   const [t] = await tx.query<HelpdeskTicket>(
     `SELECT ${TICKET_COLS} FROM helpdesk_tickets t
-     WHERE t.company_id = $1 AND t.id = $2 AND ${visibleSql(who, "$3")}`,
+     WHERE t.company_id = $1 AND t.id = $2 AND ${visibleSql(who, "$3")}
+     ${lock ? "FOR UPDATE OF t" : ""}`,
     [companyId, id, who.userId]);
   if (t === undefined) throw notFound();
-  return t;
+  return forSeat(who, t);
 }
 
-/** The thread, oldest first. A requester never gets an internal note. */
+/** A requester never gets the internal fields of a ticket: they come
+ * back blank, in the contract's shape. */
+export function forSeat(who: Who, t: HelpdeskTicket): HelpdeskTicket {
+  if (who.seat !== "requester") return t;
+  return { ...t, assignee: null, escalatedTo: null, escalationReason: "",
+    routedBy: "", autoLevel: 0, pauses: [] };
+}
+
+/** The system lines a requester may read. */
+const REQUESTER_KEYS = ["status-open", "status-resolved", "status-closed",
+  "reopened-by-reply", "survey"];
+
+/** The thread, oldest first. A requester gets the customer and reply
+ * lines and a few system lines, never a note or an internal line. */
 export function loadMessages(tx: Db, companyId: string, who: Who,
   ticketId: string): Promise<HelpdeskMessage[]> {
   return tx.query<HelpdeskMessage>(
     `SELECT ${MESSAGE_COLS} FROM helpdesk_messages
      WHERE company_id = $1 AND ticket_id = $2
-       AND ($3::boolean OR kind <> 'note')
+       AND ($3::boolean OR kind IN ('customer', 'reply') OR
+         (kind = 'system' AND msg_key = ANY($4::text[])))
      ORDER BY created_at, seq`,
-    [companyId, ticketId, who.seat !== "requester"]);
+    [companyId, ticketId, who.seat !== "requester", REQUESTER_KEYS]);
 }
 
 export async function loadQueue(tx: Db, companyId: string, id: string)
@@ -82,11 +97,14 @@ export async function loadPolicy(tx: Db, companyId: string, id: string)
   return p;
 }
 
-export function loadPolicies(tx: Db, companyId: string)
-  : Promise<HelpdeskPolicy[]> {
+export function loadPolicies(tx: Db, companyId: string,
+  staffOnly = false): Promise<HelpdeskPolicy[]> {
   return tx.query<HelpdeskPolicy>(
-    `SELECT ${POLICY_COLS} FROM helpdesk_policies
-     WHERE company_id = $1 ORDER BY created_at, id`, [companyId]);
+    `SELECT ${POLICY_COLS} FROM helpdesk_policies p
+     WHERE company_id = $1 AND ($2::boolean = false OR EXISTS (
+       SELECT 1 FROM helpdesk_queues q WHERE q.company_id = p.company_id
+         AND q.policy_id = p.id AND q.kind = 'staff'))
+     ORDER BY created_at, id`, [companyId, staffOnly]);
 }
 
 /** Are all of these people active members of the company? */

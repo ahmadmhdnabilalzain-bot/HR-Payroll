@@ -483,4 +483,13 @@ describe("the reducer", () => {
     expect(run(adv, { type: "hd-clock-reset", by: "emp-011",
       at: NOW })).toBe(adv);
   });
+  it("closing a resolved ticket keeps its resolved time", () => {
+    const s = create(hr, { queueId: "q-s1", priority: "normal" });
+    const id = last(s).id;
+    const r = run(s, { type: "hd-ticket-status", id, status: "resolved",
+      by: "emp-011", at: NOW + 10 }, { type: "hd-ticket-status", id,
+      status: "closed", by: "emp-011", at: NOW + 9000 });
+    expect(last(r).status).toBe("closed");
+    expect(last(r).resolvedAt).toBe(NOW + 10);
+  });
 });

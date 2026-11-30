@@ -366,3 +366,145 @@ describe("audit rows and the tables behind them", () => {
     expect(other.status).toBe(404);
   });
 });
+
+describe("review fixes", () => {
+  const sql = <R>(q: string, a: unknown[]) => withTenant(w.ctx.deps.db,
+    { companyId: w.s.companyId, userId: w.s.owner.userId },
+    (tx) => tx.query<R & Record<string, unknown>>(q, a));
+
+  it("a requester never gets internal fields or lines", async () => {
+    const made = await w.by(w.req, "POST", T, staff);
+    const id = made.body.ticket.id;
+    const internal = (t: Record<string, unknown>) => {
+      expect(t["assignee"]).toBeNull();
+      expect(t["escalatedTo"]).toBeNull();
+      expect(t["escalationReason"]).toBe("");
+      expect(t["routedBy"]).toBe("");
+      expect(t["autoLevel"]).toBe(0);
+      expect(t["pauses"]).toEqual([]);
+    };
+    internal(made.body.ticket);
+    await w.by(w.agent, "POST", `${T}/${id}/escalate`,
+      { to: w.s.hr.userId, reason: "Needs a decision" });
+    await w.by(w.agent, "POST", `${T}/${id}/reply`,
+      { text: "Restart it", then: "pending" });
+    const mine = await w.by(w.req, "GET", `${T}/${id}`);
+    internal(mine.body.ticket);
+    const keys = mine.body.messages.map((m: { kind: string;
+      key: string }) => m.kind === "system" ? m.key : m.kind);
+    for (const k of keys) {
+      expect(["customer", "reply", "status-open", "status-resolved",
+        "status-closed", "reopened-by-reply", "survey"]).toContain(k);
+    }
+    expect(keys).toContain("reply");
+    const list = await w.by(w.req, "GET", T);
+    expect(list.body.items.length).toBeGreaterThan(0);
+    for (const t of list.body.items) internal(t);
+    const staffView = await w.by(w.agent, "GET", `${T}/${id}`);
+    expect(staffView.body.ticket.escalatedTo).toBe(w.s.hr.userId);
+    const sla = await w.by(w.req, "GET", `${T}/${id}/sla`);
+    expect(code(sla)).toBe("HELPDESK_AGENT_ONLY");
+  });
+
+  it("closing a resolved ticket keeps resolved_at", async () => {
+    const id = (await w.by(w.req, "POST", T, staff)).body.ticket.id;
+    const res = await w.by(w.agent, "POST", `${T}/${id}/status`,
+      { status: "resolved" });
+    const at = res.body.ticket.resolvedAt;
+    expect(at).not.toBeNull();
+    w.ctx.clock.advance(60_000);
+    const cl = await w.by(w.agent, "POST", `${T}/${id}/status`,
+      { status: "closed" });
+    expect(cl.body.ticket.resolvedAt).toBe(at);
+    const bad = await sql(
+      `UPDATE helpdesk_tickets SET resolved_at = NULL
+       WHERE company_id = $1 AND id = $2 AND status = 'closed'`,
+      [w.s.companyId, id]).then(() => "ok", () => "refused");
+    expect(bad).toBe("ok");
+    const chk = await sql(
+      `UPDATE helpdesk_tickets SET status = 'resolved', resolved_at = NULL
+       WHERE company_id = $1 AND id = $2`, [w.s.companyId, id])
+      .then(() => "ok", () => "refused");
+    expect(chk).toBe("refused");
+  });
+
+  it("a stale move or a second survey answer is a conflict",
+    async () => {
+      const id = (await w.by(w.req, "POST", T, staff)).body.ticket.id;
+      const a = w.by(w.agent, "POST", `${T}/${id}/status`,
+        { status: "resolved" });
+      const b = w.by(w.s.hr, "POST", `${T}/${id}/status`,
+        { status: "resolved" });
+      const rs = await Promise.all([a, b]);
+      expect(rs.map((r) => r.status).sort()).toEqual([200, 409]);
+      await w.by(w.agent, "POST", `${T}/${id}/status`,
+        { status: "closed" });
+      const s = await Promise.all([1, 5].map((score) =>
+        w.by(w.req, "POST", `${T}/${id}/survey`, { score })));
+      expect(s.map((r) => r.status).sort()).toEqual([200, 409]);
+    });
+
+  it("a requester's own ticket takes the staff channel and own name",
+    async () => {
+      const r = await w.by(w.req, "POST", T, { ...staff, channel: "email",
+        requesterEmail: "x@y.com", customerRef: "C-1",
+        requesterName: "Someone Else" });
+      expect(r.status, r.text).toBe(201);
+      const t = r.body.ticket;
+      expect(t.channel).toBe("staff");
+      expect(t.requesterEmail).toBe("");
+      expect(t.customerRef).toBe("");
+      const [u] = await sql<{ n: string }>(
+        "SELECT display_name AS n FROM users WHERE id = $1",
+        [w.req.userId]);
+      expect(t.requesterName).toBe(u!["n"]);
+    });
+
+  it("automatic assignment skips a revoked member", async () => {
+    const q = await w.by(w.s.owner, "POST", "/v1/helpdesk/queues", {
+      name: { en: "Rota", ar: "" }, kind: "staff",
+      members: [w.it.userId, w.agent.userId], lead: w.agent.userId,
+      auto: "round-robin", policyId: w.policy, keywords: ["zzrota"] });
+    await sql(`UPDATE memberships SET revoked_at = now()
+      WHERE company_id = $1 AND user_id = $2`,
+    [w.s.companyId, w.it.userId]);
+    try {
+      for (let n = 0; n < 3; n++) {
+        const t = (await w.by(w.agent, "POST", T, { ...staff,
+          queueId: q.body.id })).body.ticket;
+        expect(t.assignee).not.toBe(w.it.userId);
+        expect(t.assignee).toBe(w.agent.userId);
+      }
+    } finally {
+      await sql(`UPDATE memberships SET revoked_at = NULL
+        WHERE company_id = $1 AND user_id = $2`,
+      [w.s.companyId, w.it.userId]);
+    }
+  });
+
+  it("the IT seat lists only the policies of staff queues", async () => {
+    const pol = await w.by(w.s.owner, "POST", "/v1/helpdesk/policies",
+      { name: { en: "Customers only", ar: "" }, targets: targets(60, 120) });
+    await w.by(w.s.owner, "POST", "/v1/helpdesk/queues", { name:
+      { en: "Cust2", ar: "" }, kind: "customer", members: [w.agent.userId],
+    lead: w.agent.userId, auto: "manual", policyId: pol.body.id,
+    keywords: [] });
+    const it = await w.by(w.it, "GET", "/v1/helpdesk/policies");
+    const ids = it.body.items.map((p: { id: string }) => p.id);
+    expect(ids).toContain(w.policy);
+    expect(ids).not.toContain(pol.body.id);
+    const all = await w.by(w.s.owner, "GET", "/v1/helpdesk/policies");
+    expect(all.body.items.map((p: { id: string }) => p.id))
+      .toContain(pol.body.id);
+  });
+
+  it("a user with no membership row is forbidden", async () => {
+    const r = await w.by(w.s.owner, "GET", "/v1/helpdesk/seat");
+    expect(r.status).toBe(200);
+    await sql(`UPDATE memberships SET revoked_at = now()
+      WHERE company_id = $1 AND user_id = $2`,
+    [w.s.companyId, w.req2.userId]);
+    const gone = await w.by(w.req2, "GET", "/v1/helpdesk/seat");
+    expect([401, 403]).toContain(gone.status);
+  });
+});

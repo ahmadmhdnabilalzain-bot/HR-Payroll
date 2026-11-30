@@ -9,14 +9,20 @@ import {
 import { pickAssignee, routePriority, routeQueue, type RoutedQueue }
   from "@payroll/engine/helpdesk";
 import { CodedError } from "../coded-error";
-import { assertWorker, assertWriter, visibleSql, type Who }
-  from "./access";
+import {
+  assertViewer,
+  assertWorker,
+  assertWriter,
+  visibleSql,
+  type Who,
+} from "./access";
 import { audit, type Cx } from "./cx";
 import {
   allMembers,
   loadMessages,
   loadQueue,
   loadQueues,
+  forSeat,
   loadTicket,
   notFound,
   TICKET_COLS,
@@ -37,7 +43,7 @@ export async function view(c: Cx, id: string) {
 export async function listTickets(c: Cx, q: { status?: string | undefined;
   kind?: string | undefined; queueId?: string | undefined;
   assignee?: string | undefined }): Promise<HelpdeskTicket[]> {
-  return c.tx.query<HelpdeskTicket>(
+  const rows = await c.tx.query<HelpdeskTicket>(
     `SELECT ${TICKET_COLS} FROM helpdesk_tickets t
      WHERE t.company_id = $2 AND ${visibleSql(c.who, "$1")}
        AND ($3::text IS NULL OR t.status = $3)
@@ -47,6 +53,7 @@ export async function listTickets(c: Cx, q: { status?: string | undefined;
      ORDER BY t.created_at DESC, t.id LIMIT 500`,
     [c.userId, c.companyId, q.status ?? null, q.kind ?? null,
       q.queueId ?? null, q.assignee ?? null]);
+  return rows.map((t) => forSeat(c.who, t));
 }
 
 /* ------------------------------ create ----------------------------- */
@@ -110,9 +117,22 @@ export async function createTicket(c: Cx, i: HelpdeskTicketCreate) {
     throw new CodedError("HELPDESK_NOT_MEMBER", "Not a member of this " +
       "company");
   }
+  const active = await c.tx.query<{ id: string }>(
+    `SELECT user_id AS id FROM memberships WHERE company_id = $1
+       AND user_id = ANY($2::uuid[]) AND revoked_at IS NULL`,
+    [c.companyId, q.members]);
+  const members = q.members.filter((m) => active.some((a) => a.id === m));
   const loads = new Map<string, number>();
-  for (const m of q.members) loads.set(m, await openLoad(c, m));
-  const to = pickAssignee(asRouted(q), (m) => loads.get(m) ?? 0);
+  for (const m of members) loads.set(m, await openLoad(c, m));
+  const to = pickAssignee({ ...asRouted(q), members },
+    (m) => loads.get(m) ?? 0);
+  const mine = seat === "requester";
+  let requesterName = clean(i.requesterName, 120);
+  if (mine) {
+    const [u] = await c.tx.query<{ name: string }>(
+      `SELECT display_name AS name FROM users WHERE id = $1`, [c.userId]);
+    requesterName = clean(u?.name ?? "", 120);
+  }
   const id = c.newId();
   await c.tx.query(
     `INSERT INTO helpdesk_tickets (id, company_id, ref, subject, body,
@@ -121,10 +141,12 @@ export async function createTicket(c: Cx, i: HelpdeskTicketCreate) {
        assignee, created_by, created_at, routed_by, updated_at)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
        $14, $15, $16, $17, $18, $19, $18)`,
-    [id, c.companyId, await nextRef(c), subject, body, i.channel, i.kind,
-      q.id, pr.priority, to === null ? "new" : "open",
-      clean(i.category, 60), clean(i.requesterName, 120),
-      clean(i.requesterEmail, 120), clean(i.customerRef, 60), employeeId,
+    [id, c.companyId, await nextRef(c), subject, body,
+      mine ? "staff" : i.channel, i.kind, q.id, pr.priority,
+      to === null ? "new" : "open",
+      clean(i.category, 60), requesterName,
+      mine ? "" : clean(i.requesterEmail, 120),
+      mine ? "" : clean(i.customerRef, 60), employeeId,
       to, c.userId, c.at, `${route.why}|${pr.why}`]);
   await say(c, id, "customer", body);
   if (to !== null) {
@@ -144,7 +166,7 @@ export async function createTicket(c: Cx, i: HelpdeskTicketCreate) {
 /** A ticket the caller may work: seat, visibility, not closed. */
 async function workable(c: Cx, id: string): Promise<HelpdeskTicket> {
   assertWorker(c.who);
-  const t = await loadTicket(c.tx, c.companyId, c.who, id);
+  const t = await loadTicket(c.tx, c.companyId, c.who, id, true);
   if (t.status === "closed") {
     throw new CodedError("HELPDESK_TICKET_CLOSED", "The ticket is closed");
   }
@@ -173,23 +195,26 @@ async function move(c: Cx, t: HelpdeskTicket, from: HelpdeskStatus,
   if (to !== "pending" && paused) {
     pauses = pauses.map((p) => p.to === null ? { ...p, to: c.at } : p);
   }
-  let resolvedAt = t.resolvedAt;
   let first = t.firstResponseAt;
-  if (to === "resolved") {
-    resolvedAt = from === "resolved" ? t.resolvedAt : c.at;
-    first = first ?? c.at;
-  } else resolvedAt = null;
+  if (to === "resolved") first = first ?? c.at;
+  const resolvedAt = to === "resolved"
+    ? (from === "resolved" ? t.resolvedAt : c.at)
+    : to === "closed" ? t.resolvedAt : null;
   const closedAt = to === "closed" ? c.at : t.closedAt;
   const survey = to === "closed" ? { askedAt: c.at, score: null,
     comment: "", answeredAt: null, by: null } : t.survey;
-  await c.tx.query(
+  const done = await c.tx.query(
     `UPDATE helpdesk_tickets SET status = $3, pauses = $4::jsonb,
        resolved_at = $5, first_response_at = $6, closed_at = $7,
        survey = $8::jsonb, assignee = $9, updated_at = $10
-     WHERE company_id = $1 AND id = $2`,
+     WHERE company_id = $1 AND id = $2 AND status = $11 RETURNING id`,
     [c.companyId, t.id, to, JSON.stringify(pauses), resolvedAt, first,
       closedAt, survey === null ? null : JSON.stringify(survey),
-      t.assignee, c.at]);
+      t.assignee, c.at, t.status]);
+  if (done.length === 0) {
+    throw new CodedError("HELPDESK_BAD_TRANSITION",
+      "The ticket changed meanwhile; look again");
+  }
   if (to !== from) await say(c, t.id, "system", "", `status-${to}`);
 }
 
@@ -285,7 +310,7 @@ const mayAnswer = (w: Who, t: HelpdeskTicket): boolean =>
 export async function answerSurvey(c: Cx, id: string, score: number,
   comment: string) {
   assertWriter(c.who);
-  const t = await loadTicket(c.tx, c.companyId, c.who, id);
+  const t = await loadTicket(c.tx, c.companyId, c.who, id, true);
   if (t.survey === null || t.survey.score !== null) {
     throw new CodedError("HELPDESK_SURVEY_STATE",
       "There is no open survey on this ticket");
@@ -293,16 +318,24 @@ export async function answerSurvey(c: Cx, id: string, score: number,
   if (!mayAnswer(c.who, t)) throw notFound();
   const survey = { ...t.survey, score, comment: clean(comment, 400),
     answeredAt: c.at, by: c.userId };
-  await c.tx.query(
+  const done = await c.tx.query(
     `UPDATE helpdesk_tickets SET survey = $3::jsonb, updated_at = $4
-     WHERE company_id = $1 AND id = $2`,
+     WHERE company_id = $1 AND id = $2 AND survey->>'score' IS NULL
+     RETURNING id`,
     [c.companyId, id, JSON.stringify(survey), c.at]);
+  if (done.length === 0) {
+    throw new CodedError("HELPDESK_SURVEY_STATE",
+      "There is no open survey on this ticket");
+  }
   await say(c, id, "system", "", "survey");
   await audit(c, "survey-answered", id);
   return view(c, id);
 }
 
+/** Service level clocks are internal: a requester seat is refused with
+ * HELPDESK_AGENT_ONLY ("not for this seat"). */
 export async function slaView(c: Cx, id: string) {
+  assertViewer(c.who);
   const t = await loadTicket(c.tx, c.companyId, c.who, id);
   const r = await clocksNow(c, t);
   const clock = (k: typeof r.clocks.first) => ({ ...k,

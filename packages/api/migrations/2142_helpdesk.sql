@@ -105,6 +105,7 @@ CREATE TABLE helpdesk_tickets (
   UNIQUE (company_id, id),
   UNIQUE (company_id, ref),
   CHECK (status <> 'closed' OR closed_at IS NOT NULL),
+  CHECK (status <> 'resolved' OR resolved_at IS NOT NULL),
   FOREIGN KEY (company_id, queue_id)
     REFERENCES helpdesk_queues (company_id, id)
 );
