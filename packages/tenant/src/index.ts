@@ -5,6 +5,7 @@ export * from "./resolve";
 export * from "./pack";
 export * from "./diff";
 export * from "./registry";
+export * from "./commercial";
 export * from "./dry-run";
 export * from "./tenants";
 export * from "./serve";
