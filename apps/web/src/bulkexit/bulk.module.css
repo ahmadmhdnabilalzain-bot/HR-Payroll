@@ -217,6 +217,12 @@
   gap: var(--space-3);
   align-items: center;
 }
+.actions a,
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
 .table {
   inline-size: 100%;
   border-collapse: collapse;

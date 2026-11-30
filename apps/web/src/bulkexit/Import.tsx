@@ -195,7 +195,8 @@ export function ImportPage(p: { o: Bulk }) {
       </div>
       {res !== null && <Result o={o} r={res} onBook={book} />}
       <Batches o={o} />
-      <p><a href="#/bulkexit/resettle">{o.say("imp.toResettle")}</a></p>
+      <p><a className={s.link} href="#/bulkexit/resettle">
+        {o.say("imp.toResettle")}</a></p>
     </Page>
   );
 }

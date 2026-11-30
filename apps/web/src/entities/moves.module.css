@@ -107,6 +107,9 @@
   align-items: center;
   font-size: var(--text-sm);
 }
+@media (max-width: 900px) {
+  .where { grid-template-columns: minmax(0, 1fr) auto; }
+}
 @media (max-width: 600px) {
   .where { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
 }
