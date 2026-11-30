@@ -14,6 +14,18 @@ async function pickRole(page: Page, name: RegExp): Promise<void> {
   await page.getByRole("menuitemradio", { name }).click();
 }
 
+/** Hide amounts: in the bar, or in the phone's account menu. */
+async function toggleAmounts(page: Page, phone: boolean): Promise<void> {
+  if (!phone) {
+    await page.getByRole("button", { name: /Hide amounts|Show amounts/ })
+      .first().click();
+    return;
+  }
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemcheckbox", { name: "Hide amounts" }).click();
+  await page.keyboard.press("Escape");
+}
+
 test("sign off, mark the file paid, see the journals and the match",
   async ({ page }) => {
     // Before anyone acts: nothing is posted, and the page says what waits.
@@ -83,7 +95,7 @@ test("sign off, mark the file paid, see the journals and the match",
   });
 
 test("a manual journal needs a second person; Hide amounts masks it",
-  async ({ page }) => {
+  async ({ page }, info) => {
     await page.goto("/#/ledger/journals/new");
     await page.getByLabel("What it is").fill("Software licence accrual");
     await page.getByLabel("Why it is booked by hand")
@@ -106,13 +118,12 @@ test("a manual journal needs a second person; Hide amounts masks it",
     await page.goto("/#/ledger/journals");
     await page.getByRole("button", { name: "Sign off" }).first().click();
     await expect(page.getByText("MJ-0001").first()).toBeVisible();
-    await page.getByRole("button", { name: /Hide amounts/ }).first()
-      .click();
+    await toggleAmounts(page, info.project.name === "phone");
     expect(findMoney((await page.locator("main").innerText()))).toEqual([]);
   });
 
 test("the expense map: a change needs a second person, then it moves",
-  async ({ page }) => {
+  async ({ page }, info) => {
     await page.goto("/#/ledger/expense-map");
     await expect(page.getByRole("heading", { level: 1,
       name: "Expense accounts" })).toBeVisible();
@@ -131,8 +142,7 @@ test("the expense map: a change needs a second person, then it moves",
     await page.getByRole("button", { name: "Sign off" }).first().click();
     await expect(page.getByText("6620 Business travel, hotels").first())
       .toBeVisible();
-    await page.getByRole("button", { name: /Hide amounts/ }).first()
-      .click();
+    await toggleAmounts(page, info.project.name === "phone");
     expect(findMoney((await page.locator("main").innerText()))).toEqual([]);
   });
 

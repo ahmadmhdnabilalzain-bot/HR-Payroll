@@ -101,11 +101,41 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
     await page.getByRole("button", { name: /Accept all 5 proposals/ })
       .click();
     await page.getByRole("link", { name: /credit returned/ }).click();
-    await page.getByRole("button", { name: "Re-issue to a corrected account" })
+    // The file is issued and cannot be recalled (24az): the returned
+    // credit is not re-issued in a file, it is paid by a rectification.
+    await expect(page.getByText(/The file is issued: use a rectification/))
+      .toBeVisible();
+    await expect(page.getByRole("button", {
+      name: "Re-issue to a corrected account" })).toHaveCount(0);
+    await page.getByRole("link", { name: "Open Other payments" }).click();
+    await page.getByLabel("Type").selectOption("rectification");
+    await page.getByLabel("What is being corrected")
+      .selectOption({ label: "An error found in the paid run" });
+    await page.getByLabel("Person paid").selectOption({
+      label: "Shamma Al Zaabi" });
+    await page.getByRole("textbox", { name: "Amount" }).fill("15000.00");
+    await page.getByLabel("Why it is paid")
+      .fill("Credit returned: account closed");
+    await page.getByRole("button", { name: "Save the draft" }).click();
+    await page.getByRole("link", { name: /OP-0001: Rectification/ }).click();
+    await page.getByRole("button", { name: "Send for sign-off" }).click();
+    await pickRole(page, /Finance officer/);
+    await page.goto("/#/otherpay/OP-0001");
+    await page.getByRole("button", { name: "Check", exact: true }).click();
+    await pickRole(page, /^General manager/);
+    await page.goto("/#/otherpay/OP-0001");
+    await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
-    await page.getByRole("button", { name: "Fill from bank letter" }).click();
-    await page.getByRole("button", { name: "Save and check" }).click();
-    await page.getByRole("button", { name: "Re-issue in the next file" })
+    await pickRole(page, /^HR/);
+    await page.goto("/#/otherpay/OP-0001");
+    await page.getByLabel("Reference you were given").fill("TRF-2209");
+    await page.getByRole("button", { name: "Record as paid" }).click();
+    await expect(page.getByText("Paid", { exact: true }).first())
+      .toBeVisible();
+    // With the rectification paid, the exception is settled by it.
+    await page.goto("/#/pay-run/recon");
+    await page.getByRole("link", { name: /credit returned/ }).click();
+    await page.getByRole("button", { name: /Settled by rectification/ })
       .click();
     await page.getByRole("link", { name: /Bank reconciliation, October/ })
       .first().click();
@@ -135,24 +165,24 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
     await page.getByRole("textbox", { name: "Amount" }).fill("15000.00");
     await page.getByLabel("Why it is paid").fill("Q3 delivery bonus");
     await page.getByRole("button", { name: "Save the draft" }).click();
-    await page.getByRole("link", { name: /OP-0001: Bonus/ }).click();
+    await page.getByRole("link", { name: /OP-0002: Bonus/ }).click();
     await page.getByRole("button", { name: "Send for sign-off" }).click();
     await expect(page.getByText("Waiting for Finance")).toBeVisible();
 
     await pickRole(page, /Finance officer/);
     await page.goto("/#/home");
-    await expect(page.getByText(/OP-0001, not a payroll/).first())
+    await expect(page.getByText(/OP-0002, not a payroll/).first())
       .toBeVisible();
-    await page.goto("/#/otherpay/OP-0001");
+    await page.goto("/#/otherpay/OP-0002");
     await expect(page.getByText(/name not shown to your seat/).first())
       .toBeVisible();
     await page.getByRole("button", { name: "Check", exact: true }).click();
     await pickRole(page, /^General manager/);
-    await page.goto("/#/otherpay/OP-0001");
+    await page.goto("/#/otherpay/OP-0002");
     await page.getByRole("button", { name: "Sign off", exact: true })
       .click();
     await pickRole(page, /^HR/);
-    await page.goto("/#/otherpay/OP-0001");
+    await page.goto("/#/otherpay/OP-0002");
     await page.getByLabel("Reference you were given").fill("TRF-2210");
     await page.getByRole("button", { name: "Record as paid" }).click();
     await expect(page.getByText("Paid", { exact: true }).first())
@@ -160,7 +190,7 @@ test("prepare, check, sign off, issue, submit, result, close, then a bonus",
 
     // Its journals are their own, in the books, not in the payroll's.
     await page.goto("/#/ledger/journals");
-    await expect(page.getByText("OP-0001").first()).toBeVisible();
+    await expect(page.getByText("OP-0002").first()).toBeVisible();
     await expect(page.getByText("PR-0001").first()).toBeVisible();
 
     // Hide amounts masks the whole Other payments page.

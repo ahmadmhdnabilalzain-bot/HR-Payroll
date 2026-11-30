@@ -1,4 +1,5 @@
 import { decisionsFor } from "../demo/approvals";
+import { signOffTasks } from "../home/waiting";
 import type { MessageKey } from "../i18n/t";
 import type { IconName } from "../ui/Icon";
 import { areasFor, barFor, countOf, firstRoute, WORD, WORD_ICON }
@@ -64,7 +65,8 @@ export function railCount(e: RailEntry, who: Viewer, c: NavCtx)
   : number | null {
   if (e.id === "home") return null;
   if (e.id === "inbox") {
-    const n = decisionsFor(c.data, c.state).length;
+    const n = decisionsFor(c.data, c.state).length +
+      signOffTasks(c.data, c.state).length;
     return n > 0 ? n : null;
   }
   let n = 0;

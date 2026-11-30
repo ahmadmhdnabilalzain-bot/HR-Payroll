@@ -1,4 +1,4 @@
-import { mayDecide, waitingList } from "../demo/approvals";
+import { mayDecide } from "../demo/approvals";
 import { isBlocking, openIssues } from "../demo/derive";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -6,6 +6,8 @@ import { formatDayMonth, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { gmBoard, hrBoard } from "./board/tiles";
+import { titleIn } from "./inbox/lang";
+import { waitingRows } from "./waiting";
 import { areaHref } from "./inbox/model";
 import s from "./Columns.module.css";
 
@@ -20,7 +22,9 @@ const TOP = 6;
 export function Decisions(p: { onAll(): void }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
-  const all = waitingList(data, state);
+  const rows = waitingRows(data, state);
+  const all = rows.approvals;
+  const total = rows.total;
   const tiles = state.role === "gm" ? gmBoard(data, state)
     : hrBoard(data, state);
   return (
@@ -28,14 +32,14 @@ export function Decisions(p: { onAll(): void }) {
       <header className={s.head}>
         <h2 id="dec-title" className={s.title}>
           {t("home.decTitle")}
-          <span className={s.count}>{formatNumber(all.length, lang)}</span>
+          <span className={s.count}>{formatNumber(total, lang)}</span>
         </h2>
         <a className={s.all} href="#all-priorities" onClick={(e) => {
           e.preventDefault();
           p.onAll();
         }}>{t("home.decAll", { count: tiles.length })}</a>
       </header>
-      {all.length === 0 ? <p className={s.empty}>{t("home.decNone")}</p> : (
+      {total === 0 ? <p className={s.empty}>{t("home.decNone")}</p> : (
         <ul className={s.rows}>
           {all.slice(0, TOP).map((a) => {
             const who = a.employeeId ?? a.makerId;
@@ -57,10 +61,21 @@ export function Decisions(p: { onAll(): void }) {
               </li>
             );
           })}
-          {all.length > TOP && (
+          {rows.tasks.slice(0, Math.max(0, TOP - all.length)).map((x) => (
+            <li key={x.id} className={s.row}>
+              <a className={s.rowLink} href={x.href}>
+                <span className={s.main}>
+                  <span className={s.what}>{titleIn(x, lang)}</span>
+                  <span className={s.who}>{x.detail}</span>
+                </span>
+                <span className={s.act}>{t("home.decDecide")}</span>
+              </a>
+            </li>
+          ))}
+          {total > TOP && (
             <li className={s.row}>
               <a className={s.all} href={hrefOf("home", "decisions")}>
-                {t("home.decMore", { count: all.length - TOP })}</a>
+                {t("home.decMore", { count: total - TOP })}</a>
             </li>
           )}
         </ul>
