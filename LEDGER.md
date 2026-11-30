@@ -5952,3 +5952,32 @@ days, with several accounts).
   find real bugs hours before the cut-line; they run and report, and push
   only stale-test fixes to claude/gate-run2-*. A full re-run is done after
   the last merge.
+
+### 24dk. Owner direction: commercial modules, CRM, purchase, inventory (30 Nov 2026)
+- Owner: add CRM and sales, purchase and inventory, built like Zoho and Odoo:
+  modules a client can take or leave, a strong connected backend, finance
+  wired to every module so that removing CRM or inventory never breaks it,
+  and industry meaning set by configuration (a bank's sales is accounts and
+  cards; a trader's is goods; an insurer's is quotes, cold calls, renewals
+  with documents attached and a reminder a month before expiry).
+- Advisor plan, adopted: write ONE shared contract first
+  (docs/specs/2026-11-30-commercial-modules-contract.md), then three
+  sessions: build-crm-sales (task 16), build-purchase (17), build-modularity
+  (18). Inventory is already in build-finance-a (items, stock, valuation);
+  no second inventory build is started; inventory depth follows after
+  Finance A is merged.
+- Core rules: one-way dependency (finance never imports an optional
+  module); masters on the finance side; ports with a fallback; postings only
+  through the posting hook; industry as DATA (templates) with a test that a
+  fifth template needs no code; default OFF for Zarqan Demo Bank so goldens
+  and headline numbers do not move; module-off matrix test.
+- Scope note against 24cw: an insurance renewal pipeline is a CLIENT'S OWN
+  sales template (their quotes and renewals), not the excluded insurance
+  brokerage product (cover and cards for staff). No insurance-regulation or
+  KYC claim; contact attempts use the labelled Demo channel only.
+- Timing: these three do not bind tonight's cut-line. They keep a green
+  checkpoint pushed and merge tonight only if fully gated by 21:30 Dubai;
+  otherwise they ship in the next deploy.
+- Recommendation recorded for the owner: one codebase with a pack per
+  client (packages/tenant) instead of a repository copy per client, because
+  every later fix would otherwise be ported to each copy. Owner decides.
