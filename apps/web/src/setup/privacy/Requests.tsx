@@ -3,7 +3,21 @@ import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { Status, usePrivacyView, type PrivacyView } from "./common";
+import type { SubjectRequest } from "./source";
 import type { RequestOutcome } from "./state";
+import {
+  chainState,
+  pseudonyms,
+  stepsOf,
+  type ChainState,
+} from "./removal";
+import { shownPseudonym } from "./removal-view";
+import { useSay, type WordKey } from "./removal-words";
+import { RemovalTab } from "./RemovalTab";
+
+const REMOVAL_STATUS: Record<ChainState, WordKey> = {
+  hr: "q.statusHr", gm: "q.statusGm", declined: "q.statusDeclined",
+  signed: "q.statusGm", anonymised: "q.status" };
 import s from "./privacy.module.css";
 
 const OUTCOME: Record<RequestOutcome, string> = { answered: "Answered",
@@ -14,28 +28,43 @@ const base = (...r: string[]): string => hrefOf("setup", "privacy",
 /** S26: requests from staff to see, correct or erase their data. */
 export function Requests() {
   const v = usePrivacyView();
+  const say = useSay();
   const rows = v.src.requests(v.days);
+  const log = v.state.removalLog;
+  const pseudo = pseudonyms(log);
+  /** The removal chain's word, only once the chain has a step. */
+  const removal = (id: string): WordKey | null =>
+    stepsOf(log, id).length === 0 ? null
+      : REMOVAL_STATUS[chainState(log, id)];
   const done = (id: string): boolean => v.state.requestDecisions[id] !==
-    undefined;
+    undefined || removal(id) === "q.status" ||
+    removal(id) === "q.statusDeclined";
+  const nameOf = (r: SubjectRequest): string => {
+    const p = pseudo.get(r.employeeId);
+    return p === undefined ? r.name : shownPseudonym(v.lang, p);
+  };
   return (
     <FilterList title="Data requests"
       lede={`Each request is due ${v.days} days after it is logged, as set ` +
         "on the Privacy and retention page (a sample, to confirm with " +
         "counsel). HR and the General manager record the answer."}
       rows={rows} rowKey={(r) => r.id}
-      searchText={(r) => `${r.name} ${r.kindLabel} ${r.summary}`}
+      searchText={(r) => `${nameOf(r)} ${r.kindLabel} ${r.summary}`}
       rowHref={(r) => base(r.id)}
       segments={[{ id: "open", label: "Open", match: (r) => !done(r.id) },
         { id: "done", label: "Answered", match: (r) => done(r.id) }]}
       columns={[
-        { key: "n", label: "Person", render: (r) => r.name },
+        { key: "n", label: "Person", render: (r) => nameOf(r) },
         { key: "k", label: "Request", render: (r) => r.kindLabel },
         { key: "d", label: "Due", render: (r) => r.dueOn.display },
         { key: "s", label: "Status", end: true, render: (r) => {
           const d = v.state.requestDecisions[r.id];
+          const w = removal(r.id);
           return d !== undefined ? <Status tone="ok">{OUTCOME[d.outcome]}
-            </Status> : <Status tone={r.overdue ? "danger" : "warn"}>
-            {r.dueText}</Status>;
+            </Status> : w !== null ? <Status tone={w === "q.status" ? "ok"
+              : "warn"}>{say(w, { pseudonym: nameOf(r) })}</Status>
+            : <Status tone={r.overdue ? "danger" : "warn"}>
+              {r.dueText}</Status>;
         } },
       ]}
       empty="No requests here." />
@@ -77,24 +106,35 @@ function Decide(p: { v: PrivacyView; id: string; who: string }) {
   );
 }
 
-export function RequestRecord(p: { id: string }) {
+export function RequestRecord(props: { id: string }) {
   const v = usePrivacyView();
-  const r = v.src.requests(v.days).find((x) => x.id === p.id);
+  const say = useSay();
+  const r = v.src.requests(v.days).find((x) => x.id === props.id);
   if (r === undefined) {
     return <p className={s.loading}>That request is not in the log.</p>;
   }
   const d = v.state.requestDecisions[r.id];
   const kind = v.src.kinds[r.kind];
+  const p = pseudonyms(v.state.removalLog).get(r.employeeId);
+  const name = p === undefined ? r.name : shownPseudonym(v.lang, p);
+  // Removal on request (24dc): an erasure request gets its own tab;
+  // while the policy is on, the chain there replaces the answer buttons.
+  const erasure = r.kind === "erasure";
+  const chain = erasure && (v.removalOn || p !== undefined);
+  const removalTab = { id: "removal", label: say("q.tab"),
+    render: () => <RemovalTab v={v} r={r} /> };
   return (
-    <RecordTabs title={`${r.kindLabel} request: ${r.name}`}
+    <RecordTabs title={`${r.kindLabel} request: ${name}`}
       lede={kind.help} back={{ label: "Data requests", href: base() }}
       stats={[{ label: "Logged", value: r.receivedOn.display },
         { label: "Due", value: r.dueOn.display },
         { label: "Status", value: d !== undefined ? OUTCOME[d.outcome]
           : r.dueText }]}
-      actions={<Decide v={v} id={r.id} who={r.name} />}
-      tabs={[{ id: "request", label: "Request", render: () => (
-        <KeyValues items={[{ label: "Person", value: r.name },
+      actions={chain && d === undefined ? undefined
+        : <Decide v={v} id={r.id} who={name} />}
+      tabs={[...(chain ? [removalTab] : []),
+        { id: "request", label: "Request", render: () => (
+        <KeyValues items={[{ label: "Person", value: name },
           { label: "Kind", value: `${r.kindLabel} (${r.article} of the ` +
             "UAE personal data law)" },
           { label: "What they ask", value: r.summary },
@@ -103,6 +143,7 @@ export function RequestRecord(p: { id: string }) {
       { id: "log", label: "Decision log", render: () => (
         d === undefined ? <p>No decision yet.</p> : (
           <KeyValues items={[{ label: "Decision", value: OUTCOME[d.outcome] },
-            { label: "By", value: v.stampText(d) }]} />)) }]} />
+            { label: "By", value: v.stampText(d) }]} />)) },
+      ...(erasure && !chain ? [removalTab] : [])]} />
   );
 }
