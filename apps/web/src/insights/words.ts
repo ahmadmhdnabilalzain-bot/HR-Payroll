@@ -195,6 +195,7 @@ const BASE = {
   "i.row": ["Row {row}", "الصف {row}"],
   "i.imported": ["Imported {n} rows from {owner}.",
     "تم استيراد {n} صفًا من {owner}."],
+  "i.seedBy": ["Demo setup", "إعداد تجريبي"],
   "i.demoUsed": ["Demo data is on for {kind}.",
     "البيانات التجريبية مفعّلة لـ {kind}."],
   "i.cleared": ["Cleared the {kind} figures.", "تم مسح أرقام {kind}."],

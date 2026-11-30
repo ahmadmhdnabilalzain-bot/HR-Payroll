@@ -1,3 +1,4 @@
+import { SEED_BY, SEED_ON } from "./seed-const";
 import { activeOf, type DataKind, type InsEvent } from "./model";
 
 /**
@@ -13,8 +14,8 @@ export const CADENCES = ["off", "daily", "weekly"] as const;
 export type Cadence = (typeof CADENCES)[number];
 
 /** The demo source's first delivery (a Sunday) and its last day. */
-export const DEMO_FIRST = "2026-10-18";
-export const DEMO_END = "2026-11-22";
+export const DEMO_FIRST = "2026-09-20";
+export const DEMO_END = "2026-10-25";
 
 export type SchedDraft =
   | { kind: "set-cadence"; data: DataKind; cadence: Cadence }
@@ -24,8 +25,11 @@ export type SchedEvent = SchedDraft & { seq: number; by: string;
   on: string };
 
 export interface SchedSlice { insSched: SchedEvent[]; insSchedNext: number }
-export const SCHED_INITIAL: SchedSlice = { insSched: [],
-  insSchedNext: 1 };
+export const SCHED_INITIAL: SchedSlice = {
+  insSched: (["website", "social"] as const).map((data, i): SchedEvent =>
+    ({ kind: "set-cadence", data, cadence: "weekly", seq: i + 1,
+      by: SEED_BY, on: SEED_ON })),
+  insSchedNext: 3 };
 
 export type SchedAction = { type: "insights-sched";
   event: SchedDraft & { by: string; on: string } };
@@ -44,7 +48,7 @@ export const daysBetween = (a: string, b: string): number =>
   Math.round((ms(b) - ms(a)) / DAY);
 
 /** The day the demo source delivers up to on the next run: the first
- * run through 2026-10-18, then one more week each, capped at the end. */
+ * run through 2026-09-20, then one more week each, capped at the end. */
 export function nextThrough(prev: string | null): string {
   if (prev === null || prev < DEMO_FIRST) return DEMO_FIRST;
   if (prev >= DEMO_END) return DEMO_END;

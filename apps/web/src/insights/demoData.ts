@@ -4,9 +4,10 @@ import type { SocRow, TrafficSource, WebRow } from "./model";
  * The Demo source: fictional figures for a fictional company, made the
  * same every time (a small fixed generator, no clock, no network). It is
  * labelled as demo data wherever it feeds a screen or a file. Eight
- * whole weeks, Monday 28 September to Sunday 22 November 2026.
+ * whole weeks, Monday 31 August to Sunday 25 October 2026, two days before the
+ * demo day (27 October).
  */
-const START = Date.UTC(2026, 8, 28);
+const START = Date.UTC(2026, 7, 31);
 const DAYS = 56;
 
 function seeded(seed: number): () => number {
