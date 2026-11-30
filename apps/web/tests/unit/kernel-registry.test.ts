@@ -90,10 +90,13 @@ const ADDED = {
     "me.settlement-doc",
     // Learning (courses, paths, certificates).
     "learning.home", "learning.catalogue", "learning.paths",
-    "learning.expiring", "me.learning", "reports.learning"],
+    "learning.expiring", "me.learning", "reports.learning",
+    // Engagement: surveys and the recognition wall.
+    "engage.surveys", "engage.builder", "engage.wall",
+    "me.engage-surveys", "me.engage-give"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "learning"],
+    "warnings", "exitdoc", "learning", "engage"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -140,7 +143,10 @@ const ADDED = {
     // The settlement settings and a person's contract notice (24cl).
     "exit-policy-set", "exit-notice-set",
     // Learning's log (its own slice).
-    "learn-log", "learn-unlog"],
+    "learn-log", "learn-unlog",
+    // Engagement: surveys and recognition.
+    "engage-survey", "engage-answer", "engage-kudo", "engage-hide",
+    "engage-unhide"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -152,7 +158,7 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "learnLog", "nextLearn"],
+    "learnLog", "nextLearn", "engage"],
   slices: 17,
 };
 

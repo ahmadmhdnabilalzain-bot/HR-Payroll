@@ -17,6 +17,7 @@ export const GROUPS: readonly Group[] = [
   g("people", "papers", "Documents and visas", "المستندات والتأشيرات"),
   g("people", "compliance", "Papers and safety", "الوثائق والسلامة"),
   g("people", "growth", "Growth", "التطوير"),
+  g("people", "engage", "Engagement", "المشاركة والتقدير"),
   g("people", "checks", "Checks and cases", "الفحوصات والقضايا"),
   g("people", "insight", "People insight", "رؤى الأفراد"),
   g("time", "today", "Today", "اليوم"),
