@@ -32,9 +32,8 @@ test("check-page-shows-a-qr-for-the-code", async ({ page }) => {
 });
 
 test("filtered-empty-list-offers-clear-all-filters", async ({ page }) => {
-  await page.goto("/#/people/verify/letters");
+  await page.goto("/#/people");
   const box = page.getByRole("searchbox").first();
-  if (await box.count() === 0) test.skip(true, "short list has no search");
   await box.fill("zzzzqq");
   await expect(page.getByText("Nothing matches")).toBeVisible();
   await page.getByRole("button", { name: "Clear all filters" }).click();
