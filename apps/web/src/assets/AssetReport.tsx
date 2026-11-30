@@ -49,34 +49,32 @@ export function AssetReport(p: { a: Assets }) {
     [w, say, a.lang, a.today]);
   const ids = w.assets.map((x) => x.id);
   return (
-    <>
-      <ReportPage title={say("rep.title")}
-        period={say("rep.period", { day: a.day(a.today) })}
-        columns={[{ label: m.main.columns[0]! },
-          ...m.main.columns.slice(1).map((label) => ({ label, end: true,
-            money: true }))]}
-        rows={m.main.rows} total={m.main.total} explain={m.explain}
-        note={say("rep.note")} csvName={`asset-register-${a.today}.csv`}
-        pdf={{ sections: pdfSections(m, say), landscape: true }}
-        meta={<Tabs at="report" say={say} />} />
-      <div className={s.wrap}>
-        <Method say={say} />
-        {m.unrun.months > 0 && <p className={s.note}>
-          {say("rep.unrun", { n: m.unrun.months })}{" "}
-          <Amt n={m.unrun.amount} />{" "}
-          <a href={hrefOf("assets", "run")}>{say("tab.run")}</a></p>}
-        <Grid title={say("rep.byAsset")} columns={m.assets.columns}
-          rows={m.assets.rows} total={m.assets.total} from={3} to={6}
-          href={(r) => hrefOf("assets", ids[r]!)} />
-        <Grid title={say("rep.disposals")} columns={m.disposals.columns}
-          rows={m.disposals.rows} from={3} />
-        {m.disposals.rows.length === 0 && (
-          <Empty compact title={say("rep.noDisposals")} />)}
-        <Grid title={say("rep.agree")} columns={m.agree.columns}
-          rows={m.agree.rows} total={m.agree.total} from={1} />
-        <p className={s.muted}>{say("rep.agreeNote")}</p>
-      </div>
-    </>
+    <ReportPage title={say("rep.title")}
+      period={say("rep.period", { day: a.day(a.today) })}
+      columns={[{ label: m.main.columns[0]! },
+        ...m.main.columns.slice(1).map((label) => ({ label, end: true,
+          money: true }))]}
+      rows={m.main.rows} total={m.main.total} explain={m.explain}
+      note={say("rep.note")} csvName={`asset-register-${a.today}.csv`}
+      pdf={{ sections: pdfSections(m, say), landscape: true }}
+      meta={<Tabs at="report" say={say} />}
+      after={(
+        <div className={s.after}>
+          <Method say={say} />
+          {m.unrun.months > 0 && <p className={s.note}>
+            {say("rep.unrun", { n: m.unrun.months })}{" "}
+            <Amt n={m.unrun.amount} />{" "}
+            <a href={hrefOf("assets", "run")}>{say("tab.run")}</a></p>}
+          <Grid title={say("rep.byAsset")} columns={m.assets.columns}
+            rows={m.assets.rows} total={m.assets.total} from={3} to={6}
+            href={(r) => hrefOf("assets", ids[r]!)} />
+          <Grid title={say("rep.disposals")} columns={m.disposals.columns}
+            rows={m.disposals.rows} from={3} />
+          {m.disposals.rows.length === 0 && (
+            <Empty compact title={say("rep.noDisposals")} />)}
+          <Grid title={say("rep.agree")} columns={m.agree.columns}
+            rows={m.agree.rows} total={m.agree.total} from={1} />
+          <p className={s.muted}>{say("rep.agreeNote")}</p>
+        </div>)} />
   );
 }
-

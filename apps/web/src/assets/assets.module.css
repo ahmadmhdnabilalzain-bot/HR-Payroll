@@ -269,3 +269,7 @@
   max-inline-size: 100%;
   overflow-x: auto;
 }
+.after {
+  display: grid;
+  gap: var(--space-4);
+}

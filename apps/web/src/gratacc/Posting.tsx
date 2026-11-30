@@ -50,10 +50,10 @@ export function PostingPanel() {
           by: meOf(data, state), on: stampNow(data) });
         toast.show(say("post.saved"));
       }}>
-        <label className={s.field}>
-          <span><input type="checkbox" checked={on} disabled={!gm}
-            onChange={(e) => setOn(e.target.checked)} />{" "}
-          {say("post.toggle")}</span></label>
+        <label className={s.check}>
+          <input type="checkbox" checked={on} disabled={!gm}
+            onChange={(e) => setOn(e.target.checked)} />
+          <span>{say("post.toggle")}</span></label>
         <label className={s.field}>{say("post.method")}
           <select value={method} disabled={!gm}
             onChange={(e) => setMethod(e.target.value as GaMethod)}>

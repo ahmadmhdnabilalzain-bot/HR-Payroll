@@ -26,8 +26,9 @@ export function PageHead(p: { title: string; lede?: string | undefined;
   crumbs?: Crumb[] | undefined;
   /** Beside the title: a status pill. */
   badge?: ReactNode;
-  /** Beside the title: one state word with its mark (24cq). */
-  state?: HeaderState | undefined;
+  /** Beside the title: one state word with its mark (24cq). Left
+   * out, "Open"; `null` shows no state word at all. */
+  state?: HeaderState | null | undefined;
   /** Before the title: the person's face (a record about someone). */
   face?: ReactNode;
   meta?: ReactNode;
@@ -63,7 +64,8 @@ export function PageHead(p: { title: string; lede?: string | undefined;
           <h1 className={s.title} id={p.id}>{p.title}</h1>
           {p.badge !== undefined && p.badge !== null && p.badge !== false
             ? <span data-d="state">{p.badge}</span>
-            : <StateWord state={p.state ?? { word: t("tpl.stateOpen") }} />}
+            : p.state === null ? null
+              : <StateWord state={p.state ?? { word: t("tpl.stateOpen") }} />}
         </div>
         {p.actions !== undefined && p.actions !== null &&
           p.actions !== false && (
