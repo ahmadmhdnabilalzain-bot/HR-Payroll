@@ -213,7 +213,7 @@ test("a contract: add, send, sign off in order, obligation, renew",
         .getByText("Picked from the record.")).toBeVisible();
     }
     await page.getByRole("region", { name: "Purchase orders" })
-      .getByLabel("Find an order").fill("PO");
+      .getByLabel("Find an order").fill("zzzz-no-such-order");
     await expect(page.getByRole("region", { name: "Purchase orders" })
       .getByText("No match.")).toBeVisible();
     await sec(page, "History").click();
