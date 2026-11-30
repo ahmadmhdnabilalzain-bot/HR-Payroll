@@ -58,6 +58,9 @@ const GEX_AREAS = ["ledger.export"];
 /** The named connectors page (24cv). */
 const CONN_AREAS = ["setup.connectors"];
 /** The messaging channel's pages (24cw): setup, delivery log, mine. */
+/** Error monitoring (24al, 24cy): errors, uptime, alert rules. */
+const MON_AREAS = ["monitor.errors", "monitor.uptime",
+  "setup.monitor-rules"];
 const MSG_AREAS = ["setup.messaging", "setup.messaging-log",
   "me.messaging"];
 
@@ -95,13 +98,13 @@ const ADDED = {
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
     ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
-    ...REQ_AREAS, ...MSG_AREAS, "time.warnings",
+    ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "insights", "messaging"],
+    "warnings", "exitdoc", "insights", "messaging", "monitor"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -153,6 +156,8 @@ const ADDED = {
     "exit-policy-set", "exit-notice-set",
     // The messaging channel's log (24cw).
     "msg-log",
+    // The monitoring log (24al, 24cy).
+    "mon-log",
     // Removal on request, a client policy setting (24dc).
     "removal"],
   /** Audit lines written for actions that had none (24ap). */
@@ -168,8 +173,8 @@ const ADDED = {
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
-    "nextRemoval"],
-  slices: 20,
+    "nextRemoval", "monLog", "nextMon"],
+  slices: 21,
 };
 
 /**
@@ -315,8 +320,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables",
+        "absence", "gexport", "hrflags", "leaveadv", "ledger", "monitor",
+        "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))

@@ -82,6 +82,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   },
   "setup.whatsapp": "Decide requests from a WhatsApp message",
   "setup.connectors": "Accounting and ERP layouts: map, demo run, check",
+  "setup.monitor-rules": "When an error should tell the IT manager",
   "setup.messaging": "Notices and locked payslip links to a phone, demo",
   "setup.messaging-log": "Who was sent what, and where each message stands",
   "setup.calendar-feeds": "Leave and holidays in a calendar app",
