@@ -79,8 +79,8 @@ export const exitdoc = {
   setDivisorBad: "The wage month must be 28 to 31 days.",
   setDeduct: "Take an allowance the person owes from the settlement",
   setDeductHelp: "The deduction is its own line on the document. HR may " +
-    "remove it for one case, with a reason. No claim is made that it is " +
-    "lawful.",
+    "remove it for one case, with a reason. No view is given on whether " +
+    "the law allows it.",
   setSave: "Save the settings",
   setSaved: "Settings saved",
   contractTitle: "This person's contract notice",
@@ -99,8 +99,8 @@ export const exitdoc = {
     "debts, damage) and does not name a warning allowance. Labour Law " +
     "Art 51(7) and the opening of Art 29(1) speak of amounts due by law " +
     "or by a judgment. Whether the allowance owed under Art 43(3) is " +
-    "within those words is for the company's adviser. This document does " +
-    "not say the deduction is lawful.",
+    "within those words is for the company's adviser. This document gives " +
+    "no view on whether the law allows the deduction.",
   hrNoteClosure: "Art 42(7), 42(8) and Executive Regulation Art 25 do " +
     "not say whether the Art 43 notice allowance applies on closure or " +
     "insolvency. No figure is given. A line added by hand is HR's own " +
