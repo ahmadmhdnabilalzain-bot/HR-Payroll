@@ -7,6 +7,7 @@ import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
+import { PURCHASE_TYPES } from "../../src/purchase/state";
 import { ITEM_TYPES } from "../../src/item/href";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { VIEWS } from "../../src/views";
@@ -73,6 +74,11 @@ const ENTITY_AREAS = ["entities.overview", "entities.profile",
   "entities.rates", "entities.pay", "entities.ledger", "entities.moves",
   "entities.recharges", "setup.group-view"];
 
+/** Purchase (task 17, LEDGER 24dl): off for the sample company. */
+const PURCHASE_AREAS = ["purchase.requisitions", "purchase.rfq",
+  "purchase.orders", "purchase.receipts", "purchase.bills",
+  "purchase.commitments", "purchase.performance", "purchase.settings"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -128,7 +134,7 @@ const ADDED = {
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
-    "me.resign",
+    "me.resign", ...PURCHASE_AREAS,
     ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...INSIGHTS_AREAS,
     ...REQ_AREAS, ...MSG_AREAS, ...MON_AREAS, "time.warnings",
     "me.warnings",
@@ -189,7 +195,7 @@ const ADDED = {
     "bankchan", "taxreturns", "einvoice",
     "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
-    "assist", "review360", "crm"],
+    "assist", "review360", "crm", "purchase"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -326,6 +332,8 @@ const ADDED = {
     "crm-quote-send", "crm-quote-answer", "crm-quote-revise",
     "crm-quote-convert", "crm-nudge-send", "crm-renewal-start",
     "crm-renewal-close"],
+    // The purchase module (task 17).
+    ...PURCHASE_TYPES],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -361,8 +369,8 @@ const ADDED = {
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
-    "rbuilder", "crm"],
-  slices: 55,
+    "rbuilder", "crm", "purchase"],
+  slices: 56,
 };
 
 /**
@@ -512,7 +520,7 @@ describe("the registry equals today's lists", () => {
         "absence", "assets", "budgets", "crm", "devices", "gexport", "hrflags",
         "learning", "leaveadv", "ledger", "loanask", "meetings", "monitor",
         "otherpay", "pay", "payables", "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "sales", "schedule",
+        "people-more", "people-requests", "purchase", "resign", "sales", "schedule",
         "stock", "timeoff", "warnings", "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
@@ -522,7 +530,7 @@ describe("the registry equals today's lists", () => {
         "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
         "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
-        "people-expiry", "people-more", "resign", "sales", "stock",
+        "people-expiry", "people-more", "purchase", "resign", "sales", "stock",
         "warnings"]);
   });
 

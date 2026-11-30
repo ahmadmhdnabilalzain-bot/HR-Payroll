@@ -13,6 +13,7 @@ import { hrFlow } from "./conformance-hr";
 import { monitorFlow } from "./conformance-monitor";
 import { recoveryFlow } from "./conformance-recovery";
 import { tenantFlow } from "./conformance-tenant";
+import { purchaseFlow } from "./conformance-purchase";
 import { ledgerFlow, ledgerSetup } from "./conformance-ledger";
 import { seedAttendance } from "./seed-attendance";
 import { salaryOf } from "./seed";
@@ -105,6 +106,7 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await chainFlow(hit, owner, owner2, c);
 
   await tenantFlow(hit, owner, e.body.token, c);
+  await purchaseFlow(hit, e.body.token, c);
   await expenseReports(hit, owner, c, runId);
   await ledgerFlow(hit, led, c, owner, owner2, runId);
   await channelFlow(ctx, hit, { owner, owner2, emp: e.body.token,

@@ -1,0 +1,30 @@
+.qty {
+  inline-size: 8rem;
+  min-block-size: 44px;
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--text-md);
+  text-align: end;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+  margin-block: var(--space-3);
+}
+.filters select,
+.filters input {
+  min-block-size: 44px;
+  font: inherit;
+}
+.flags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+.problem {
+  margin: var(--space-2) 0;
+  font-weight: 600;
+}

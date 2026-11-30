@@ -6378,14 +6378,17 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 File check
 Finance check
 Finance checks the cost of a request before the General manager signs it off.
 Fold the rail
+Goods received
 Hide amounts
 Hiring checks
 Hiring requests to check
@@ -6403,6 +6406,8 @@ Past runs
 Pay
 Pay run
 People
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -6414,6 +6419,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 What-if
@@ -8773,11 +8780,13 @@ Ask, search or run a command
 Bank file check
 Bank reconciliation
 Bank rule notes
+Bills to match
 Bonus runs
 Branch pay
 Check again
 Check this text
 Checks before pay
+Commitments
 Download
 Download PDF
 Dubai Islamic Bank
@@ -8788,6 +8797,7 @@ Fix list
 Fixed in this copy
 Fold the rail
 Format notes a person entered from the bank's own guide. A note with no check is a reminder and is never claimed as checked. A note without a source cannot be saved.
+Goods received
 Hide amounts
 Hiring checks
 Home
@@ -8814,6 +8824,8 @@ Pay run
 People
 Problems found
 Problems in the bank file before it goes to the bank, each with a proposed fix you pick, then a check again.
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -8826,6 +8838,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 The IBAN does not add up: one digit is probably wrong.
@@ -8916,9 +8930,11 @@ Billed for someone who left
 Billed in 2026-10 with no holder.
 Billed twice
 Billed twice in 2026-10.
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Data analysis licence: price up 20%
 Design tool licence: two seats for Vikram Rao
 Dismissed
@@ -8932,6 +8948,7 @@ Findings are prompts, not decisions: nothing is cancelled and no supplier is con
 Fold the rail
 Fuel card
 Fuel card FC-****-0856: billed on 2026-10-28, after the car came back on 2026-10-19
+Goods received
 Hide amounts
 Hiring checks
 Home
@@ -8956,6 +8973,8 @@ Pay
 Pay run
 People
 Price went up
+Purchase orders
+Purchase requisitions
 Recurring charges
 Remote meeting licence: nobody holds the seat
 Reports
@@ -8969,6 +8988,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 The seat was billed on 2026-10-20, after the last working day.
@@ -10916,6 +10937,7 @@ People who agreed at exit to hear about openings, matched to open roles.
 Personal data kept
 Privacy and retention
 Prompts for a conversation, from HR-owned data, with the basis shown. No score.
+Purchase settings
 Questions the leaver answers in writing or by voice, kept in a searchable company wiki.
 Regulated roles in the exit flow
 Reports
@@ -19068,15 +19090,18 @@ Anything paid outside the month's payroll is an Other payment: a bonus, a commis
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Bank reconciliation
+Bills to match
 Bonus
 Bonus runs
 Branch pay
 Checks before pay
 Commission
+Commitments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 File check
 Finance check
 Fold the rail
+Goods received
 Handled in their own screens
 Hide amounts
 Hiring checks
@@ -19096,6 +19121,8 @@ Past runs
 Pay
 Pay run
 People
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -19107,6 +19134,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 These keep their own screens and figures. They are listed here by type, read only.
@@ -19552,13 +19581,16 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Back to Home
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 File check
 Finance check
+Goods received
 Hide amounts
 Hiring checks
 How the bonus is worked out
@@ -19570,6 +19602,8 @@ Off-cycle
 Other payments
 Past runs
 Pay run
+Purchase orders
+Purchase requisitions
 Recurring charges
 Salary file
 Salary file list
@@ -19579,6 +19613,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 What-if
@@ -19640,15 +19676,18 @@ Ask, search or run a command
 August 2026
 Back to Home
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Each month as paid, worked out the same way. Open a month to see who changed and why, and every payslip.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 File check
 Finance check
 First month shown
+Goods received
 Gross
 Hide amounts
 Hiring checks
@@ -19671,6 +19710,8 @@ Past runs
 Pay run
 Pay runs
 People
+Purchase orders
+Purchase requisitions
 Recurring charges
 Salary file
 Salary file list
@@ -19682,6 +19723,8 @@ Skip to the page
 Status
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 This month
@@ -19730,9 +19773,11 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Back to Home
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Correction to July 2026
 Correction to September 2026
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -19740,6 +19785,7 @@ Fictional demo data. Rules as we read them.
 File check
 Final settlement
 Finance check
+Goods received
 Hide amounts
 Hiring checks
 In the November 2026 run
@@ -19758,6 +19804,8 @@ Past runs
 Pay by 29 October
 Pay run
 Person
+Purchase orders
+Purchase requisitions
 Rafiq Hossain
 Recovered from November
 Recurring charges
@@ -19770,6 +19818,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 What
@@ -20522,15 +20572,18 @@ Ask, search or run a command
 Back to Home
 Bank details for everyone paid
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Changes over the usual limit
 Check
 Checks before pay
+Commitments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 File check
 Finance check
+Goods received
 Hide amounts
 Hiring checks
 KN
@@ -20549,6 +20602,8 @@ Pay run
 People not paid in full
 Priya Nair and Juma Al Zaabi: IBAN missing or mistyped.
 Priya Nair, Juma Al Zaabi. The person is held out of the salary file until the payment account is fixed. Nothing is paid to them in it.
+Purchase orders
+Purchase requisitions
 Recurring charges
 Result
 Salary file
@@ -20562,6 +20617,8 @@ Stop
 Stop: 2 without a usable payment account.
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 What it found
@@ -20612,10 +20669,12 @@ Back to Home
 Back to the run
 Bank reconciliation
 Basic salary, AED a month
+Bills to match
 Bonus runs
 Branch pay
 Change one person's October basic salary or add overtime, and the run is worked out again. Nothing is saved, and the pay run is not changed.
 Checks before pay
+Commitments
 Deductions
 Emily Carter, Information technology
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -20623,6 +20682,7 @@ Fatima Al Ketbi, Human resources
 Fictional demo data. Rules as we read them.
 File check
 Finance check
+Goods received
 Grace Wanjiru, Human resources
 Gross pay
 Hamdan Al Dhaheri, Retail and branches
@@ -20661,6 +20721,8 @@ Past runs
 Pay run
 Person
 Priya Nair, Credit and risk
+Purchase orders
+Purchase requisitions
 Rafiq Hossain, Operations
 Rashid Al Falasi, Corporate banking
 Recurring charges
@@ -20675,6 +20737,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 To add an amount the company covers, make an entry with a category and a reason. A worked-out figure is never edited. Add a payment for next month
@@ -20721,9 +20785,11 @@ Ask, search or run a command
 Ayesha Siddiqui AE22 9990 0000 0000 0000 007 AED 4,950.00 27 October 2026 Pay
 Back to Home
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Copy link
 Download
 Download PDF
@@ -20734,6 +20800,7 @@ Fatima Al Ketbi AE37 9990 0000 0000 0000 028 AED 53,900.00 27 October 2026 Pay
 Fictional demo data. Rules as we read them.
 File check
 Finance check
+Goods received
 Grace Wanjiru AE10 9990 0000 0000 0000 029 AED 18,350.00 27 October 2026 Pay
 Hamdan Al Dhaheri AE06 9990 0000 0000 0000 004 AED 41,500.00 27 October 2026 Pay
 Hessa Al Mheiri AE48 9990 0000 0000 0000 024 AED 30,700.00 27 October 2026 Pay
@@ -20764,6 +20831,8 @@ Past runs
 Pay run
 Person Account (IBAN) Amount Value date Advice
 Print
+Purchase orders
+Purchase requisitions
 Rafiq Hossain AE16 9990 0000 0000 0000 018 AED 12,550.00 27 October 2026 Pay
 Rashid Al Falasi AE11 9990 0000 0000 0000 011 AED 72,250.00 27 October 2026 Pay
 Recurring charges
@@ -20778,6 +20847,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 Vikram Rao AE80 9990 0000 0000 0000 030 AED 54,816.41 27 October 2026 Pay
@@ -21495,6 +21566,7 @@ Personal data kept
 Print
 Privacy and retention
 Priya Nair AED 25,300.00 AED 25,300.00 – Matches –
+Purchase settings
 Reports
 Retention run
 Sara Haddad AED 14,650.00 AED 14,650.00 – Matches –
@@ -21671,15 +21743,18 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Bank reconciliation
 Bills
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
 Cloudline Software FZ-LLC
+Commitments
 Desert Rose Stationery Trading
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 File check
 Finance check
 Fold the rail
+Goods received
 Gulf Peak Technology Trading LLC
 Hide amounts
 Hiring checks
@@ -21697,6 +21772,8 @@ Pay
 Pay run
 Payments
 People
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -21714,6 +21791,8 @@ Skip to the page
 Statement check
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 Tamkeen Training Institute
@@ -21794,12 +21873,14 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Bank reconciliation
 Bills
+Bills to match
 Bonus runs
 Booked
 Branch pay
 CL-88107
 Checks before pay
 Cloudline Software FZ-LLC
+Commitments
 DR-5421
 Declined
 Desert Rose Stationery Trading
@@ -21813,6 +21894,7 @@ Fold the rail
 From documents that were read
 GP-2026-0388
 GP-2026-0415
+Goods received
 Gulf Peak Technology Trading LLC
 Hide amounts
 Hiring checks
@@ -21838,6 +21920,8 @@ Pay
 Pay run
 Payments
 People
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -21851,6 +21935,8 @@ Skip to the page
 Statement check
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 TT-2026-221
@@ -21921,15 +22007,18 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Bank reconciliation
 Bills
+Bills to match
 Bonus runs
 Booked bills ready to pay
 Branch pay
 CL-88107 Cloudline Software FZ-LLC
 Checks before pay
+Commitments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 File check
 Finance check
 Fold the rail
+Goods received
 Hide amounts
 Hiring checks
 Home
@@ -21951,6 +22040,8 @@ Payment batches
 Payments
 People
 Propose a payment batch
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -21964,6 +22055,8 @@ Skip to the page
 Statement check
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 What-if
@@ -22028,9 +22121,11 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Bank reconciliation
 Bills
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Confirmed
 Confirmed by the statement
 Date
@@ -22040,6 +22135,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 File check
 Finance check
 Fold the rail
+Goods received
 Hide amounts
 Hiring checks
 Home
@@ -22062,6 +22158,8 @@ Pay
 Pay run
 Payments
 People
+Purchase orders
+Purchase requisitions
 Recurring charges
 Reports
 Salary file
@@ -22075,6 +22173,8 @@ Statement check
 Statement lines not explained
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 Text on the line
@@ -22316,10 +22416,12 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Back to Home
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checked by Finance
 Checks before pay
+Commitments
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fatima Al Ketbi
 File check
@@ -22327,6 +22429,7 @@ Finance check
 Finance check of the pay run
 Finance manager
 General manager
+Goods received
 HR manager
 HR prepared the October 2026 run. Finance checks the totals, then the General Manager gives the final sign-off.
 Hide amounts
@@ -22344,6 +22447,8 @@ Other payments
 Past runs
 Pay run
 Prepared by HR
+Purchase orders
+Purchase requisitions
 Recurring charges
 Salary file
 Salary file list
@@ -22353,6 +22458,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 The run is already checked.
@@ -30456,6 +30563,915 @@ The outside firm that handles visas, cards, licences and cover with the authorit
 cases@gulfgate-docs.example
 العربية
 ⌘K
+## #/purchase/requisitions
+, General manager
+0 shown
+14
+2
+31
+4
+7
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask to buy something for a cost centre. Save it as a draft, then send it: the estimate and the cost centre decide who signs it off, in order.
+Ask, search or run a command
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Checks before pay
+Commitments
+Declined
+Draft
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+File check
+Finance check
+Fold the rail
+Goods received
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No requisition yet. Raise one to start a purchase.
+Off-cycle
+Operations
+Ordered
+Orders
+Other payments
+Overview
+Past runs
+Pay
+Pay run
+People
+Purchase orders
+Purchase requisitions
+Quotes
+Raise a requisition
+Receipts
+Recurring charges
+Reports
+Requisitions
+Salary file
+Salary file list
+Search by number or title
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Signed off
+Skip to the page
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+Waiting
+What-if
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] Show requisitions
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/purchase/rfq
+, General manager
+0 shown
+14
+2
+31
+4
+7
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for quotes
+Ask suppliers for prices, record each answer, compare them line by line and award one. The order is made from the award.
+Ask, search or run a command
+Awarded
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Cancelled
+Checks before pay
+Commitments
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+File check
+Finance check
+Fold the rail
+Goods received
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No request for quotes yet.
+Off-cycle
+Open
+Operations
+Orders
+Other payments
+Overview
+Past runs
+Pay
+Pay run
+People
+Purchase orders
+Purchase requisitions
+Quotes
+Receipts
+Recurring charges
+Reports
+Requisitions
+Salary file
+Salary file list
+Search by number or title
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+What-if
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] Show requests
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/purchase/orders
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Checks before pay
+Commitments
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+File check
+Finance check
+Fold the rail
+Goods received
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+New order
+No purchase orders yet. Start one here, or from a signed-off requisition or an awarded quote.
+Off-cycle
+Operations
+Orders
+Orders to suppliers: signed off by amount and cost centre, given to the supplier as a PDF on the letterhead, then received and matched to the supplier's bill.
+Other payments
+Overview
+Past runs
+Pay
+Pay run
+People
+Purchase orders
+Purchase requisitions
+Quotes
+Receipts
+Recurring charges
+Reports
+Requisitions
+Salary file
+Salary file list
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+What-if
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/purchase/receipts
+, General manager
+14
+2
+31
+4
+7
+All pages
+Any
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Checks before pay
+Commitments
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every receipt
+File check
+Finance check
+Fold the rail
+Goods received
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No goods have been received yet. Receipts appear here once they are recorded against an order.
+No signed-off or sent order is waiting for goods.
+Off-cycle
+Operations
+Order
+Orders
+Orders waiting for goods
+Other payments
+Overview
+Past runs
+Pay
+Pay run
+People
+Purchase orders
+Purchase requisitions
+Quotes
+Receipts
+Record what arrived against a signed-off or sent order. Each receipt adds to what is received; a bill is matched against it later.
+Recurring charges
+Reports
+Requisitions
+Salary file
+Salary file list
+Search
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Supplier
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+What-if
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/purchase/bills
+, General manager
+14
+2
+31
+4
+7
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Checks before pay
+Commitments
+Enter the supplier's bill against its order. It is matched three ways: order, goods received and bill. A bill that matches is handed to Payables to be signed off and paid.
+Entered
+Every bill entered here
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+File check
+Finance check
+Fold the rail
+Goods received
+Handed over
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No order has goods waiting for a bill.
+No supplier's bill has been entered yet.
+Off-cycle
+Operations
+Orders
+Orders with goods received and not billed
+Other payments
+Overview
+Past runs
+Pay
+Pay run
+People
+Purchase orders
+Purchase requisitions
+Quotes
+Receipts
+Recurring charges
+Reports
+Requisitions
+Salary file
+Salary file list
+Search
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+What-if
+With an exception
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] Show
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/purchase/commitments
+, General manager
+0.00
+14
+2
+31
+4
+7
+AED
+AED 0.00
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As of 27 October 2026
+Ask, search or run a command
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Checks before pay
+Commitments
+Commitments and open orders
+Copy link
+Cost centre
+Download
+Download PDF
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every signed-off requisition has an order.
+Fictional demo data. Rules as we read them.
+File check
+Finance check
+Fold the rail
+Goods received
+Hide amounts
+Hiring checks
+Home
+How this is worked out: Billed, net
+How this is worked out: Open commitment
+How this is worked out: Ordered, net
+How this is worked out: Received, net
+How this is worked out: Received, not billed
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No order is signed off or sent yet, so nothing is committed. Orders appear here once they are signed off. Figures with a dotted line open how they are worked out.
+No totals to show for these filters.
+Off-cycle
+Open commitment
+Operations
+Order Supplier Cost centre Ordered Received Billed Open Received, not billed Promised Delivery
+Orders
+Other payments
+Overdue only
+Overview
+Past runs
+Pay
+Pay run
+People
+Print
+Purchase orders
+Purchase requisitions
+Quotes
+Receipts
+Recurring charges
+Reports
+Requisitions
+Requisitions signed off that no order (or quote) has been raised from. The estimate is net, as typed.
+Salary file
+Salary file list
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Signed off, no order yet
+Skip to the page
+Supplier
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+Total 0 orders –
+Totals by
+Totals by supplier
+What-if
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Commitments and open orders
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+– 0 overdue
+⌘K
+## #/purchase/performance
+, General manager
+14
+2
+31
+4
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As of 27 October 2026
+Ask, search or run a command
+Bank reconciliation
+Bills to match
+Bonus runs
+Branch pay
+Checks before pay
+Commitments
+Counts of dates and differences of prices from the orders, receipts and bills here. Not a rating of the goods or of the supplier.
+Delivered by the promised date
+Download
+Download PDF
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+File check
+Finance check
+Fold the rail
+Goods received
+Hide amounts
+Hiring checks
+Home
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+Name
+No supplier has an order yet. Suppliers appear here once an order is raised for them.
+Off-cycle
+Operations
+Orders
+Other payments
+Overview
+Past runs
+Pay
+Pay run
+People
+Price difference
+Purchase orders
+Purchase requisitions
+Quotes
+Receipts
+Recurring charges
+Reports
+Requisitions
+Salary file
+Salary file list
+Search people and actions
+Settings
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Sort by
+Supplier bills
+Supplier payments
+Supplier performance
+Supplier quotes
+Supplier statement check
+Suppliers
+What-if
+Worked out from the records in this demo only. A date the supplier did not control still counts as a date here.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Print or share
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Print or share
+[title] Search people and actions
+العربية
+⌘K
+## #/purchase/settings
+, General manager
+14
+2
+31
+4
+7
+A bill line within these limits matches; a larger difference stops it until a finance seat hands it over with a reason. Percentages take two decimals, from 0 to 50.
+A line difference up to this always matches
+A net amount to try
+Add a rule for a cost centre
+Add a smaller tier
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Back to the starting rules
+Bill matching tolerances
+Bills to match
+CC-100: Executive office
+CC-110: Retail and branches
+CC-120: Corporate banking
+CC-130: Operations
+CC-140: Credit and risk
+CC-150: Compliance
+CC-160: Finance
+CC-170: Human resources
+CC-180: Information technology
+Choose
+Commitments
+Company
+Compare old payroll
+Cost centre
+Culture modules
+Data location
+Data requests
+Department head
+Each rule is a ladder of tiers, smallest amount first: an order's net total picks the first tier that covers it. The last tier has no limit. The rule for every other cost centre must stay.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Finance officer
+Fold the rail
+General manager
+Help
+Hide amounts
+Home
+How an order would be routed
+How closely a supplier's bill must match the order and the goods received, and who signs off an order of each size.
+Import
+Inbox
+KN
+Khalid Al Nuaimi
+MubinFlow demo: fictional data
+No limit
+Operations
+Orders
+Over-receipt limit (%)
+Overview
+Pay
+People
+Personal data kept
+Price tolerance (%)
+Privacy and retention
+Purchase settings
+Quantity tolerance (%)
+Quotes
+Receipts
+Remove tier
+Reports
+Requisitions
+Retention run
+Rule for every other cost centre
+Save routes
+Save tolerances
+Search people and actions
+Settings
+Setup
+Sign-off routes
+Signed in as
+Skip to the page
+Suppliers
+Tier 1
+Tier 2
+Tier 3
+Type an amount to see who would sign it off.
+Up to (net)
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Purchase
+[aria-label] Sections
+[aria-label] Who signs off, in order
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+every other cost centre
+العربية
+⌘K
 ## #/pay-run/recon
 , General manager
 16 KB, 31 lines found
@@ -30464,14 +31480,17 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Back to Home
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch pay
 Checks before pay
+Commitments
 Debits that say ACCOUNT MAINTENANCE FEE are bank charges
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
 File check
 Finance check
+Goods received
 HR loads the statement.
 Hide amounts
 Hiring checks
@@ -30488,6 +31507,8 @@ Other payments
 Past runs
 Pay run
 Pick the statement file the bank sent. This demo has no live bank feed: the files below are demo files, and nothing is uploaded.
+Purchase orders
+Purchase requisitions
 Recurring charges
 Rules it has learned
 Salary file
@@ -30499,6 +31520,8 @@ Signed in as
 Skip to the page
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 The bank statement for October 2026 has not been loaded. Pick the statement file below; the matching is done for you.
@@ -36697,6 +37720,7 @@ Personal data kept
 Privacy and retention
 Priya Nair
 Priya Nair, line 9
+Purchase settings
 Rafiq Hossain
 Rafiq Hossain, line 6
 Ready
@@ -36802,6 +37826,7 @@ People
 People with access
 Personal data kept
 Privacy and retention
+Purchase settings
 Reports
 Retention run
 Role limits
@@ -37245,6 +38270,7 @@ Pay and bank
 People
 Personal data kept
 Privacy and retention
+Purchase settings
 Reports
 Requests from staff
 Retention run
@@ -37347,6 +38373,7 @@ Pay and bank
 People
 Personal data kept
 Privacy and retention
+Purchase settings
 Reports
 Retention run
 Salary, payslips, bank account for the salary file.
@@ -37456,6 +38483,7 @@ People
 Person
 Personal data kept
 Privacy and retention
+Purchase settings
 Reports
 Request
 Retention run
@@ -37555,6 +38583,7 @@ Pay and bank
 People
 Personal data kept
 Privacy and retention
+Purchase settings
 Reports
 Result
 Retention run
@@ -38873,6 +39902,7 @@ People
 People on file
 Personal data kept
 Privacy and retention
+Purchase settings
 Reports
 Retention run
 Rule scope
@@ -40302,12 +41332,14 @@ BR-100 23
 BR-210 4
 BR-220 4
 Bank reconciliation
+Bills to match
 Bonus runs
 Branch Own people Lent out Lent in Labour cost
 Branch People Gross Overtime and premiums Net Sign off
 Branch managers sign off Tue 27 October Waiting Signed off by Mariam Al Suwaidi Waiting
 Branch pay
 Checks before pay
+Commitments
 Company 31
 Coverage
 Cut-off for changes Thu 22 October
@@ -40319,6 +41351,7 @@ File check
 Finance check
 Fold the rail
 General manager signs off Wed 28 October
+Goods received
 Gross pay
 HR consolidates Tue 27 October
 Head office
@@ -40353,6 +41386,8 @@ Payslips
 People
 Planned dates are samples, not legal deadlines. Branch managers sign off before the General manager.
 Planned pay dates and each branch's sign off
+Purchase orders
+Purchase requisitions
 Rafiq Hossain: Head office to Al Ain branch, 2026-10-12 to 2026-10-16, 5 working days in October. Covered the counter while a teller was on a course.
 Recurring charges
 Reports
@@ -40370,6 +41405,8 @@ Skip to the page
 Step Planned date Head office Khalidiya branch Al Ain branch
 Supplier bills
 Supplier payments
+Supplier performance
+Supplier quotes
 Supplier statement check
 Suppliers
 The salary file, by branch

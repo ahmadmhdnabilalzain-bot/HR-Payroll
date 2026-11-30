@@ -19,6 +19,8 @@ const REVIEWED: Record<string, string> = {
   "src/pay/sandbox/load.ts": "loader cache",
   "src/pay/variable/load.ts": "loader cache",
   "src/payfx/load.ts": "loader cache",
+  "src/purchase/ports.ts": "the stock port the stock module hands over " +
+    "at load; a wiring seam, never the story's data",
   "src/people/referrals/load.ts": "loader cache",
   "src/reports/cost/load.ts": "loader cache",
   "src/reports/inspection/load.ts": "loader cache",

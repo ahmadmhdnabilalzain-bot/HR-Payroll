@@ -1,0 +1,64 @@
+/* Purchase reports and overview: ink, paper and greys; tokens only. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+}
+.bar label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+.bar select {
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+/* One column that may shrink: a wide table scrolls in its own box
+ * instead of widening the page on a phone. */
+.below {
+  grid-template-columns: minmax(0, 1fr);
+}
+.check {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+}
+.check input {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.open {
+  min-block-size: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.drill td {
+  background: var(--color-surface);
+}
+.drill ul {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+}
+.late {
+  font-weight: 600;
+}
+.tileNum {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}

@@ -72,6 +72,7 @@ export * from "./tax/vat201";
 export * from "./tax/corporate-tax";
 export * from "./tax/einvoicing";
 export * from "./ledger";
+export * from "./purchase";
 export * from "./vat";
 export * from "./payments";
 export * from "./bankfeed";
