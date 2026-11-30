@@ -1,0 +1,13 @@
+{
+  "group": "marketing",
+  "needs": [],
+  "delete": [
+    "apps/web/src/marketing",
+    "apps/web/src/wiring/marketing*",
+    "apps/web/e2e/marketing*",
+    "apps/web/tests/unit/marketing*",
+    "apps/web/e2e/shards.d/marketing.json"
+  ],
+  "strip": [],
+  "edits": []
+}

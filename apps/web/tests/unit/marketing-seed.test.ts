@@ -13,7 +13,7 @@ const ids = (n: string) => new Set(L(n).map((x) => x.id));
 
 describe("marketing seed", () => {
   it("has the lists", () => {
-    expect(lists.length).toBe(16);
+    expect(lists.length).toBe(17);
   });
 
   it.each(lists.filter(([n]) => n !== "SEED_CONNECTIONS"))(

@@ -1,6 +1,7 @@
 import type { MktState, World } from "./model";
 import {
   SEED_CAMPAIGNS, SEED_CONNECTIONS, SEED_CONSENTS, SEED_CONTENT,
+  SEED_CONTENT_MORE,
   SEED_DELIVERIES, SEED_EVENTS, SEED_FORMS, SEED_HISTORY, SEED_LINKS,
   SEED_PEOPLE, SEED_POSTS, SEED_REGISTRATIONS, SEED_SEGMENTS,
   SEED_SPENDS, SEED_SUBMISSIONS, SEED_TEMPLATES,
@@ -32,7 +33,7 @@ export function world(s: MktState): World {
     submissions: merge(SEED_SUBMISSIONS, s.submissions),
     events: merge(SEED_EVENTS, s.events),
     registrations: merge(SEED_REGISTRATIONS, s.registrations),
-    content: merge(SEED_CONTENT, s.content),
+    content: merge([...SEED_CONTENT, ...SEED_CONTENT_MORE], s.content),
     connections: [...SEED_CONNECTIONS.map((c) =>
       s.connections.find((x) => x.adapterId === c.adapterId) ?? c),
     ...s.connections.filter((x) => !SEED_CONNECTIONS.some((c) =>

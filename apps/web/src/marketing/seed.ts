@@ -66,6 +66,15 @@ export const SEED_CAMPAIGNS: readonly MktCampaign[] = [
     utmCampaign: "sme-webinar",
     landing: "https://www.demo-bank.example/events/sme-webinar",
     decidedBy: M, decidedOn: "2026-10-15", sentOn: "2026-10-16" }),
+  camp(6, { name: "Instagram: branch open day recap",
+    nameAr: "إنستغرام: ملخص اليوم المفتوح في الفرع", channel: "social",
+    platform: "instagram", state: "sent", on: "2026-10-18",
+    body: "Thank you to everyone who visited our branch open day.",
+    bodyAr: "شكراً لكل من زار يومنا المفتوح في الفرع.",
+    templateId: "tpl-s4", utmSource: "instagram", utmMedium: "social",
+    utmCampaign: "open-day-recap",
+    landing: "https://www.demo-bank.example/branches",
+    decidedBy: M, decidedOn: "2026-10-19", sentOn: "2026-10-20" }),
   camp(5, { name: "Savings account tips", nameAr: "نصائح حساب التوفير",
     channel: "email", state: "draft", on: "2026-10-26",
     subject: "Simple savings tips", segmentId: "seg-s4",
@@ -125,6 +134,12 @@ export const SEED_PEOPLE: readonly MktPerson[] = [
     "+971 50 000 0203", "Pearl Clinic", "event", "2026-10-17"),
   person(4, "Sami Karimi", "sami@gulf-print.example",
     "+971 50 000 0204", "Gulf Print House", "event", "2026-10-17"),
+  person(6, "Maitha Al Dhaheri", "maitha@sand-studio.example",
+    "+971 50 000 0206", "Sand Studio", "form", "2026-09-28"),
+  person(7, "Imran Qureshi", "imran@harbour-tech.example",
+    "+971 50 000 0207", "Harbour Tech", "event", "2026-10-17"),
+  person(8, "Dalia Nasr", "dalia@olive-kitchen.example",
+    "+971 50 000 0208", "Olive Kitchen", "form", "2026-10-06"),
   person(5, "Hind Al Ketbi", "hind@desert-rose.example",
     "+971 50 000 0205", "Desert Rose Cafe", "manual", "2026-10-02"),
 ];
@@ -144,6 +159,12 @@ export const SEED_CONSENTS: readonly MktConsent[] = [
   consent(4, "sami@gulf-print.example", "recorded", "event", "2026-10-17"),
   consent(5, "hind@desert-rose.example", "recorded", "manual",
     "2026-10-02"),
+  consent(14, "maitha@sand-studio.example", "recorded", "form",
+    "2026-09-28"),
+  consent(15, "imran@harbour-tech.example", "recorded", "event",
+    "2026-10-17"),
+  consent(16, "dalia@olive-kitchen.example", "recorded", "form",
+    "2026-10-06"),
   consent(6, "hind@desert-rose.example", "opted-out", "opt-out",
     "2026-10-14"),
   consent(7, "hassan@marsa-fresh.example", "recorded", "manual",
@@ -178,11 +199,16 @@ export const SEED_DELIVERIES: readonly MktDelivery[] = [
   del(4, "sami@gulf-print.example", "Sami Karimi", true, false),
   del(5, "hind@desert-rose.example", "Hind Al Ketbi", false, false,
     "skipped", "opted-out"),
+  del(6, "maitha@sand-studio.example", "Maitha Al Dhaheri", true, true),
+  del(7, "imran@harbour-tech.example", "Imran Qureshi", true, false),
+  del(8, "dalia@olive-kitchen.example", "Dalia Nasr", true, true),
 ];
 
 export const SEED_POSTS: readonly MktPost[] = [
   { id: "post-s1", campaignId: "camp-s4", platform: "linkedin",
     on: "2026-10-16", reach: 5400, engagements: 312, clicks: 96 },
+  { id: "post-s2", campaignId: "camp-s6", platform: "instagram",
+    on: "2026-10-20", reach: 8200, engagements: 590, clicks: 143 },
 ];
 
 export const SEED_SPENDS: readonly MktSpend[] = [
@@ -190,6 +216,8 @@ export const SEED_SPENDS: readonly MktSpend[] = [
     amount: 120_000, note: "Design and mailing tool time", by: O },
   { id: "sp-s2", campaignId: "camp-s4", on: "2026-10-16",
     amount: 240_000, note: "Boosted post, entered by hand", by: O },
+  { id: "sp-s4", campaignId: "camp-s6", on: "2026-10-20",
+    amount: 90_000, note: "Photographer, entered by hand", by: O },
   { id: "sp-s3", campaignId: "camp-s2", on: "2026-10-21",
     amount: 80_000, note: "Room and refreshments estimate", by: O },
 ];
@@ -205,6 +233,12 @@ export const SEED_LINKS: readonly MktLink[] = [
   lnk(1, "camp-s1", "Welcome e-mail button",
     "https://www.demo-bank.example/business", "newsletter", "email",
     "business-welcome", 41),
+  lnk(3, "camp-s6", "Open day recap link",
+    "https://www.demo-bank.example/branches", "instagram", "social",
+    "open-day-recap", 143),
+  lnk(4, "camp-s2", "Morning invitation button",
+    "https://www.demo-bank.example/events/sme-morning", "newsletter",
+    "email", "sme-morning", 0),
   lnk(2, "camp-s4", "LinkedIn teaser link",
     "https://www.demo-bank.example/events/sme-webinar", "linkedin",
     "social", "sme-webinar", 96),
@@ -246,6 +280,12 @@ export const SEED_SUBMISSIONS: readonly MktSubmission[] = [
   sub(3, "form-s2", "camp-s4", "Hamdan Al Ali",
     "hamdan@auto-spares.example", "Hamdan Auto Spares", "lead-s08",
     "sme-webinar", "linkedin", "social", "2026-10-17"),
+  sub(5, "form-s1", "camp-s1", "Yousef Karimi",
+    "yousef@al-reem-bakery.example", "Al Reem Bakery", "lead-s05",
+    "business-welcome", "newsletter", "email", "2026-10-15"),
+  sub(6, "form-s2", "camp-s4", "Hassan Al Rumaithi",
+    "hassan@marsa-fresh.example", "Marsa Fresh Foods LLC", "lead-s01",
+    "sme-webinar", "linkedin", "social", "2026-10-18"),
   sub(4, "form-s1", "", "Reem Al Blooshi", "reem@falcon-crest.example",
     "Falcon Crest Contracting LLC", "lead-s04", "", "", "", "2026-09-22"),
 ];
@@ -285,6 +325,14 @@ export const SEED_REGISTRATIONS: readonly MktRegistration[] = [
     "Pearl Clinic", "attended", "2026-10-10"),
   reg(4, "evt-s2", "Sami Karimi", "sami@gulf-print.example",
     "Gulf Print House", "attended", "2026-10-11"),
+  reg(6, "evt-s1", "Maitha Al Dhaheri", "maitha@sand-studio.example",
+    "Sand Studio", "registered", "2026-10-20"),
+  reg(7, "evt-s1", "Imran Qureshi", "imran@harbour-tech.example",
+    "Harbour Tech", "registered", "2026-10-21"),
+  reg(8, "evt-s1", "Dalia Nasr", "dalia@olive-kitchen.example",
+    "Olive Kitchen", "registered", "2026-10-22"),
+  reg(9, "evt-s2", "Maitha Al Dhaheri", "maitha@sand-studio.example",
+    "Sand Studio", "attended", "2026-10-13"),
   reg(5, "evt-s2", "Hala Nasser", "hala@bay-dental.example",
     "Bay Dental", "no-show", "2026-10-12"),
 ];
@@ -303,12 +351,46 @@ export const SEED_CONTENT: readonly MktContent[] = [
     state: "posted", campaignId: "", owner: O, note: "", on: "2026-10-18" },
 ];
 
+const post = (n: number, title: string, titleAr: string,
+  platform: MktContent["platform"], date: string,
+  state: MktContent["state"], campaignId = ""): MktContent => ({
+  id: `cnt-s${n}`, title, titleAr, channel: "social", platform, date,
+  state, campaignId, owner: O, note: "", on: "2026-10-01" });
+
+/** More lines, so the calendar is full from early October onward. */
+export const SEED_CONTENT_MORE: readonly MktContent[] = [
+  post(4, "Welcome to business banking", "أهلاً بكم في خدمات الأعمال",
+    "linkedin", "2026-10-02", "posted"),
+  post(5, "Five questions about company cards",
+    "خمسة أسئلة عن بطاقات الشركات", "instagram", "2026-10-07", "posted"),
+  post(6, "Meet the branch team", "تعرّفوا على فريق الفرع", "facebook",
+    "2026-10-12", "posted"),
+  post(7, "Open day countdown", "العد التنازلي لليوم المفتوح",
+    "instagram", "2026-10-15", "posted"),
+  post(8, "Open day recap", "ملخص اليوم المفتوح", "instagram",
+    "2026-10-20", "posted", "camp-s6"),
+  post(9, "Webinar teaser", "تشويقة الندوة", "linkedin", "2026-10-16",
+    "posted", "camp-s4"),
+  post(10, "Tip of the week: keep records", "نصيحة الأسبوع: احتفظوا " +
+    "بالسجلات", "x", "2026-10-29", "ready"),
+  post(11, "Webinar reminder", "تذكير بالندوة", "linkedin", "2026-11-10",
+    "idea", "camp-s2"),
+  post(12, "Behind the scenes video", "فيديو من خلف الكواليس", "tiktok",
+    "2026-11-14", "drafting"),
+  post(13, "Customer story", "قصة عميل", "youtube", "2026-11-19",
+    "idea"),
+  post(14, "Month in review", "حصاد الشهر", "snapchat", "2026-11-26",
+    "idea"),
+];
+
 export const SEED_CONNECTIONS: readonly MktConnection[] = [
   { adapterId: "demo-linkedin", active: true, on: "2026-10-01", by: O },
   { adapterId: "demo-instagram", active: true, on: "2026-10-01", by: O },
   { adapterId: "demo-site", active: true, on: "2026-10-01", by: O },
   { adapterId: "demo-seo", active: true, on: "2026-10-01", by: O },
   { adapterId: "demo-ai-answers", active: true, on: "2026-10-01", by: O },
+  { adapterId: "demo-ai-ready", active: true, on: "2026-10-01", by: O },
+  { adapterId: "demo-facebook", active: true, on: "2026-10-01", by: O },
 ];
 
 const h = (n: number, recordKind: string, recordId: string, on: string,

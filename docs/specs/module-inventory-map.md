@@ -236,13 +236,15 @@ is the MASTER with everything built and ON; there are no module
 switches and no sector gating (every row says `all`). A client copy is a
 duplicate with groups deleted by `scripts/remove-module.mjs`
 (`docs/ops/new-client-fork.md`). Groups: `sales` holds `crm` and `sales`;
-`inventory` holds `stock`; `procurement` holds `purchase`. `assets` and
+`inventory` holds `stock`; `procurement` holds `purchase`; `marketing`
+holds `marketing` (it reads CRM only through its port). `assets` and
 `budgets` are in no removal group yet (see section 5).
 
 | Id | Folder | Requires | Sectors | Sections | Kinds | Slice |
 |---|---|---|---|---|---|---|
 | `crm` | crm | - | all | same | - | yes |
 | `sales` | sales | - | all | same | - | yes |
+| `marketing` | marketing | - | all | same | - | yes |
 | `purchase` | purchase | `payables` | all | same | - | yes |
 | `stock` | stock | - | all | same | - | yes |
 | `assets` | assets | - | all | same | - | yes |

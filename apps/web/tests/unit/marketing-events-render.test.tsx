@@ -145,7 +145,7 @@ describe("Marketing events", () => {
     await screen.findByRole("heading", { level: 1 });
     const rate = container.querySelector(
       "button[data-explain-src='mkt-evt-att-evt-s2']")!;
-    expect(rate.textContent).toMatch(/67%/);
+    expect(rate.textContent).toMatch(/75%/);
     const row = screen.getByText("Noura Siddiqui").closest("tr")!;
     fireEvent.click(within(row).getByRole("button",
       { name: "Did not attend" }));
@@ -153,7 +153,7 @@ describe("Marketing events", () => {
       .toBe("no-show");
     expect(container.querySelector(
       "button[data-explain-src='mkt-evt-att-evt-s2']")!.textContent)
-      .toMatch(/33%/);
+      .toMatch(/50%/);
   });
 
   it("an event before its day cannot be held and says why", async () => {

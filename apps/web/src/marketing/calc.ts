@@ -232,8 +232,10 @@ export function funnelOf(w: World, leads: Record<string, LeadSnap>):
     w.registrations.filter(known).length;
   const captured = sum((s) => s.captured);
   const spend = sum((s) => s.spend);
+  // A post's engagements stand in for opens, so one funnel serves
+  // e-mail, messages and social posts alike.
   return { reached: sum((s) => s.delivered + s.reach), opened:
-    sum((s) => s.opened), clicked: sum((s) => s.clicked) +
+    sum((s) => s.opened + s.engagements), clicked: sum((s) => s.clicked) +
     w.posts.reduce((a, p) => a + p.clicks, 0), captured, inCrm,
   qualified: sum((s) => s.qualified), converted: sum((s) => s.converted),
   spend, cpl: costPerLead(spend, captured) };

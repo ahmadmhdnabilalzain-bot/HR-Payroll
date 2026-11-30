@@ -85,25 +85,25 @@ describe("Marketing performance", () => {
       const { container } = show("manager", "en");
       await screen.findByRole("heading", { level: 1 });
       const before = reach(container);
-      fireEvent.click(within(card("Facebook"))
+      fireEvent.click(within(card("TikTok"))
         .getByRole("button", { name: "Connect (demo)" }));
       expect(screen.getByText(/^Demo connection: sample figures/)).toBeTruthy();
       expect(screen.getByText("Private messages, people's names, " +
         "passwords")).toBeTruthy();
       fireEvent.click(screen.getByRole("button",
         { name: "Confirm demo connection" }));
-      expect(within(card("Facebook")).getByRole("button",
+      expect(within(card("TikTok")).getByRole("button",
         { name: "Disconnect (demo)" })).toBeTruthy();
       expect(reach(container)).not.toBe(before);
       expect(last!.w.connections.some((c) =>
-        c.adapterId === "demo-facebook" && c.active)).toBe(true);
+        c.adapterId === "demo-tiktok" && c.active)).toBe(true);
     });
 
   it("disconnecting every social adapter shows the empty state",
     async () => {
       show("manager", "en");
       await screen.findByRole("heading", { level: 1 });
-      for (const n of ["Instagram", "LinkedIn"]) {
+      for (const n of ["Instagram", "Facebook", "LinkedIn"]) {
         fireEvent.click(within(card(n))
           .getByRole("button", { name: "Disconnect (demo)" }));
       }

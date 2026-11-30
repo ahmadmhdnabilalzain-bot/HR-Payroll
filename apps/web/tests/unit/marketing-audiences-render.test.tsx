@@ -79,7 +79,7 @@ describe("Marketing audiences", () => {
   it("saves a segment and previews who it matches", async () => {
     show("manager", "en");
     await screen.findByRole("heading", { level: 1 });
-    expect(screen.getByText(/^People matched: 5$/)).toBeTruthy();
+    expect(screen.getByText(/^People matched: 8$/)).toBeTruthy();
     typeIn(/^Name \(English\)/, "Zed list");
     fireEvent.click(screen.getByRole("button", { name: "Save segment" }));
     expect(last!.w.segments.some((x) => x.name === "Zed list")).toBe(true);

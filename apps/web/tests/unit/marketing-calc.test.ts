@@ -107,18 +107,18 @@ describe("stats and funnel on the seed", () => {
     "lead-s08": { state: "new", source: "campaign" } };
   it("statsOf counts deliveries, captures and cost per lead", () => {
     const s = statsOf(W, "camp-s1", leads);
-    expect(s).toMatchObject({ delivered: 4, skipped: 1, opened: 3,
-      clicked: 1, captured: 2, qualified: 2, converted: 1,
-      spend: 120_000, cpl: 60_000 });
+    expect(s).toMatchObject({ delivered: 7, skipped: 1, opened: 6,
+      clicked: 3, captured: 3, qualified: 2, converted: 1,
+      spend: 120_000, cpl: 40_000 });
     expect(statsOf(W, "camp-s4", leads)).toMatchObject({ reach: 5400,
-      captured: 1, cpl: 240_000 });
+      captured: 2, cpl: 120_000 });
   });
   it("funnelOf sums every campaign", () => {
     const f = funnelOf(W, leads);
-    expect(f.captured).toBe(5); // 3 forms + 2 registrations
+    expect(f.captured).toBe(10); // 5 forms + 5 registrations
     expect(f.inCrm).toBe(3);
-    expect(f.spend).toBe(440_000);
-    expect(f.cpl).toBe(88_000);
+    expect(f.spend).toBe(530_000);
+    expect(f.cpl).toBe(53_000);
     expect(funnelOf(W, {}).inCrm).toBe(0);
   });
 });
@@ -127,12 +127,12 @@ describe("events and calendar", () => {
   it("eventCounts and regStateFor", () => {
     const e = { ...SEED_EVENTS[0]!, capacity: 2 };
     const c = eventCounts(e, SEED_REGISTRATIONS);
-    expect(c).toMatchObject({ registered: 2, seatsLeft: 0 });
+    expect(c).toMatchObject({ registered: 5, seatsLeft: 0 });
     expect(regStateFor(e, SEED_REGISTRATIONS)).toBe("waitlist");
-    expect(regStateFor({ ...e, capacity: 3 }, SEED_REGISTRATIONS))
+    expect(regStateFor({ ...e, capacity: 6 }, SEED_REGISTRATIONS))
       .toBe("registered");
     expect(eventCounts(SEED_EVENTS[1]!, SEED_REGISTRATIONS))
-      .toMatchObject({ attended: 2, noShow: 1, seatsLeft: 27 });
+      .toMatchObject({ attended: 3, noShow: 1, seatsLeft: 26 });
   });
   it("calendar entries are in date order, cancelled left out", () => {
     const es = calendarEntries(W);
