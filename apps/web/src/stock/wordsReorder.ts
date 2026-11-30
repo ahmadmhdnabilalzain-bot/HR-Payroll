@@ -57,6 +57,7 @@ export const EN_REO = {
     "line, and the units still to come drop. Nothing is stored for " +
     "that: it is worked out from the receipts.",
   "rcv.none": "No open purchase order lines.",
+  "rcv.recent": "Goods received recently",
   "rcv.absent": "Purchase is not switched on in this copy, so there is " +
     "nothing to receive against here. Goods are received with Stock in " +
     "on Movements.",
@@ -145,6 +146,7 @@ export const AR_REO: Record<keyof typeof EN_REO, string> = {
   "rcv.intro": "بنود أوامر الشراء المفتوحة. استلم البضاعة على بند " +
     "فتنقص الوحدات المتبقية. لا يُخزَّن شيء لذلك: تُحسب من الاستلامات.",
   "rcv.none": "لا بنود أوامر شراء مفتوحة.",
+  "rcv.recent": "بضاعة استُلمت مؤخراً",
   "rcv.absent": "المشتريات غير مفعّلة في هذه النسخة، فلا شيء هنا " +
     "للاستلام عليه. تُستلم البضاعة بإدخال المخزون في الحركات.",
   "rcv.absentLink": "اذهب إلى الحركات",

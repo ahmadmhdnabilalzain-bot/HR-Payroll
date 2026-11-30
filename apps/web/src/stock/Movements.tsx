@@ -8,6 +8,7 @@ import { Amt, Method, Page, Tabs, WhyLine } from "./Bits";
 import type { Item, Movement } from "./model";
 import { planMove } from "./plan";
 import { isSeed, itemOf, placeOf, voidOf } from "./world";
+import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import s from "./stock.module.css";
 import type { WordKey } from "./words";
@@ -89,8 +90,8 @@ export function MoveList(p: { st: Stock; moves: readonly Movement[];
               </span>
               {m.po !== null && <span>{say("loc.po", { no: m.po.no })}
               </span>}
-              {m.ref !== "" && <span>{m.ref}</span>}
-              {m.note !== "" && <span>{m.note}</span>}
+              {m.ref !== "" && <span>{dataText(st.lang, m.ref)}</span>}
+              {m.note !== "" && <span>{dataText(st.lang, m.note)}</span>}
               {m.voids !== null && <span className={s.muted}>
                 {say("mv.counters", { id: m.voids.toUpperCase() })}</span>}
               {back !== undefined && <span className={s.flag}>

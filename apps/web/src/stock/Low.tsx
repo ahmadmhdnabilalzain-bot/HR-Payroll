@@ -70,6 +70,7 @@ export function LowPage(p: { st: Stock }) {
     toast.show(say(asked === null ? "reo.toast.stock"
       : "reo.toast.purchase"));
   };
+  const sep = st.lang === "ar" ? "، " : ", ";
   const unitOf = (id: string): string => {
     const i = w.items.find((x) => x.id === id);
     return i === undefined ? "" : st.unitOf(i.unit);
@@ -162,7 +163,7 @@ export function LowPage(p: { st: Stock }) {
                 day: st.day(q.date), lines: q.lines.map((x) => say(
                   "reo.req.item", { code: w.items.find((i) =>
                     i.id === x.itemId)?.code ?? "", n: st.num(x.qty),
-                  unit: unitOf(x.itemId) })).join(", ") })}</strong>
+                  unit: unitOf(x.itemId) })).join(sep) })}</strong>
               <span className={s.muted}>
                 {say(`reo.via.${q.via}` as const)}{", "}
                 {say(`reo.status.${q.status}` as const)}</span>

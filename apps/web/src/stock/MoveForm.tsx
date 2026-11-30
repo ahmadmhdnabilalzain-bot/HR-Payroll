@@ -10,6 +10,7 @@ import { placeLabel } from "./places";
 import { planMove, type MoveAction } from "./plan";
 import { avgCost } from "./rules";
 import { freeQty, positionOf } from "./world";
+import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import { tryAmt, tryQty } from "./util";
 import s from "./stock.module.css";
@@ -101,7 +102,7 @@ export function MoveForm(p: { st: Stock; itemId?: string; kind?: string;
           unit })}{" "}{say("loc.formFree", { n: st.num(freeQty(w, f.itemId,
           st.today, f.locId)), unit })}</p>
         {useRes && <p className={s.note}>{say("loc.formRes", { ref:
-          held.ref, n: st.num(held.qty) })}</p>}
+          dataText(st.lang, held.ref), n: st.num(held.qty) })}</p>}
         <label className={s.field}>{say("form.date")}
           <input type="date" value={f.date} max={st.today} dir="ltr"
             onChange={(e) => set({ date: e.target.value })} /></label>

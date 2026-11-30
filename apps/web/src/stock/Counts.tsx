@@ -11,6 +11,7 @@ import { countLines, countVarianceValue, movesSince, planClose,
 import { lineExplanation } from "./explainCount";
 import type { Count } from "./model";
 import { kindWord } from "./Movements";
+import { dataText } from "./seedAr";
 import type { Stock } from "./useStock";
 import type { WordKey } from "./words";
 import { itemOf, placeOf } from "./world";
@@ -278,7 +279,7 @@ function CountSheet(p: { st: Stock; id: string }) {
       <p>{say("cnt.head", { place: placeName(st, c.locId),
         day: st.day(c.date), status: say(`cnt.s.${c.status}` as WordKey) })}
       </p>
-      {c.note !== "" && <p className={s.muted}>{c.note}</p>}
+      {c.note !== "" && <p className={s.muted}>{dataText(st.lang, c.note)}</p>}
       {open && <p className={s.honest}>{say("cnt.banner")}</p>}
       {c.status === "closed" && <p className={s.muted}>
         {say("cnt.closedOn", { day: st.day(c.closed) })}</p>}

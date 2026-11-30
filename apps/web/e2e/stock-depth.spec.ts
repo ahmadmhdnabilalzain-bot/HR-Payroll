@@ -91,3 +91,50 @@ test("stock depth: a hold, a short transfer, counts and reports",
       expect(texts.flatMap((x) => findMoney(x)), hash).toEqual([]);
     }
   });
+
+test("stock depth: the seeded count is finished and shows as a variance",
+  async ({ page }) => {
+    await page.goto("/");
+    await go(page, "#/stock/counts/count-1");
+    await expect(heading(page, /Count COUNT-1/)).toBeVisible();
+    // Two lines were counted already; three wait, one is a unit short.
+    await expect(page.getByLabel("CLN-FL: units counted")).toHaveValue("52");
+    await expect(page.getByLabel("HND-SP: units counted")).toHaveValue("13");
+    await expect(page.getByLabel("BIN-LN: units counted")).toHaveValue("");
+    await expect(page.getByRole("button", { name: "Close the count" }))
+      .toBeDisabled();
+    await page.getByLabel("BIN-LN: units counted").fill("20");
+    await page.getByLabel("DSF-5L: units counted").fill("24");
+    await page.getByLabel("SPG-PK: units counted").fill("11");
+    await page.getByRole("button", { name: "Save all lines" }).click();
+    await expect(page.getByText("Count saved.")).toBeVisible();
+    await page.getByRole("button", { name: "Close the count" }).click();
+    await expect(page.getByText("Count closed.").first()).toBeVisible();
+    await expect(page.getByText(/Status: Closed/)).toBeVisible();
+
+    await go(page, "#/stock/variances");
+    await expect(heading(page, /variance/i)).toBeVisible();
+    const row = page.locator("main tbody tr", { hasText: "SPG-PK" });
+    await expect(row).toContainText("COUNT-1");
+    await expect(page.locator("main tbody tr", { hasText: "HND-SP" }))
+      .toBeVisible();
+    await expect(page.getByText("No count has been closed yet."))
+      .toHaveCount(0);
+  });
+
+test("stock depth: the seeded transfer in transit is received",
+  async ({ page }) => {
+    await page.goto("/");
+    await go(page, "#/stock/transfers/xfer-2");
+    await expect(heading(page, /Transfer XFER-2/)).toBeVisible();
+    await expect(page.getByText("In transit").first()).toBeVisible();
+    await page.getByLabel("Units received").fill("6");
+    await page.getByRole("button", { name: "Book the receipt" }).click();
+    await expect(page.getByText(/Received 6 of 6/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Book the receipt" }))
+      .toHaveCount(0);
+    await go(page, "#/stock/by-place");
+    await expect(heading(page, /location/i)).toBeVisible();
+    await expect(page.locator("main tbody tr", { hasText: "In transit" }))
+      .toHaveCount(0);
+  });

@@ -139,10 +139,6 @@ export const ALLOW: readonly Allow[] = [
   { key: "#/assets/register [Disposed]", seats: ["hr", "gm",
     "finance_officer", "accountant"],
     why: "No asset is disposed of until someone records a disposal." },
-  { key: "#/stock/low", seats: ["hr", "gm", "finance_officer",
-    "accountant"],
-    why: "Low stock: every seeded item is above its reorder level, so " +
-      "the list is clear until a stock out takes one down." },
   { key: "#/sales/invoices [Draft]", seats: ["hr", "gm",
     "finance_officer", "accountant"],
     why: "Sales invoices in draft: every seeded invoice is issued or " +
