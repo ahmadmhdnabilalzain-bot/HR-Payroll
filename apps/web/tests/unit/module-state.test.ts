@@ -79,6 +79,10 @@ const REVIEWED: Record<string, string> = {
   "src/pdf/engine/layout.ts": "typesetter for one synchronous build",
   // A memo keyed by the data and the log it read.
   "src/okr/store.ts": "memo keyed by what it reads",
+  "src/wiring/purchase-stock-items.ts": "stock item ids seen, a grow-only " +
+    "set the purchase port reads (advice, never a posting)",
+  "src/wiring/stock-sales.adapter.ts": "the last state seen, read by the " +
+    "CRM stock advice port only",
   "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
 };
 
