@@ -61,7 +61,8 @@ history import, SWIFT code on bank records).
    not cap a payment at exit to the balance (the screen does).
 
 ## Exact next step
-Read the output of the shared unit test run, then write the e2e spec.
+Shorten the `pay.bank-records` label (see Failing tests), rerun
+`tests/unit/panel-labels.test.ts`, then write the e2e spec.
 
 ## Test commands
 - `cd packages/engine && npx vitest run tests/bulk-settle.test.ts
@@ -72,7 +73,11 @@ Read the output of the shared unit test run, then write the e2e spec.
 - `pnpm lines`; `cd apps/web && npx tsc --noEmit`
 
 ## Failing tests
-None known. Passing: engine bulk (22), bulkexit (11), payhist (8),
+1. `tests/unit/panel-labels.test.ts` labels-are-plain-short-names:
+   area `pay.bank-records` label "Bank records and SWIFT codes" has
+   more than 3 words. Fix: rename the nav label to "SWIFT codes" (en)
+   and a short Arabic equivalent in `apps/web/src/payhist/module.ts`.
+Everything else in the shared run passed (248 of 249, 21 files). Passing: engine bulk (22), bulkexit (11), payhist (8),
 kernel-registry, leak-routes, boundaries, audit-coverage, brand,
 module-state, style-rules, arabic-surfaces. The wider shared run was
 in progress at the checkpoint.
