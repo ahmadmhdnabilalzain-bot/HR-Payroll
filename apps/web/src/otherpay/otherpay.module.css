@@ -274,3 +274,8 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.small {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 24px;
+}

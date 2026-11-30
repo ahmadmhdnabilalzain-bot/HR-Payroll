@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { useLedger } from "../ledger/sources";
+import { Tile, Tiles } from "../ui/Card";
+import { DataTable } from "../ui/DataTable";
 import s from "../otherpay/otherpay.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
 import { ctReady, ctView, type CtView } from "./ct";
@@ -18,37 +20,23 @@ import type { Tax } from "./useTax";
  * and the due date; each line opens its working with its rule source
  * and status. The year is open: nothing is estimated for later months.
  */
-function Row(p: { t: Tax; l: CtLine }) {
-  const { t, l } = p;
-  const { say } = t;
-  return (
-    <tr data-line={l.id}>
-      <th scope="row">{l.sign === "less" ? say("less", { what: l.label })
-        : l.label}</th>
-      <td className={s.num}>
-        <Fig value={l.value} ex={l.ex} none={l.words ?? say(
-          `st.${l.status}`)} /></td>
-      <td><Pill state={l.status}>{say(`ct.st.${l.status}`)}</Pill></td>
-    </tr>
-  );
-}
-
 function Lines(p: { t: Tax; lines: CtLine[] }) {
   const { say } = p.t;
   return (
     <section aria-labelledby="ct-lines" className={s.form}>
       <h2 id="ct-lines" className={s.h2}>{say("ct.lines")}</h2>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr>
-            <th scope="col">{say("col.line")}</th>
-            <th scope="col" className={s.num}>{say("col.amount")}</th>
-            <th scope="col">{say("col.status")}</th>
-          </tr></thead>
-          <tbody>{p.lines.map((l) => <Row key={l.id} t={p.t} l={l} />)}
-          </tbody>
-        </table>
-      </div>
+      <DataTable caption={say("ct.lines")} rows={p.lines}
+        rowKey={(l) => l.id} rowData={(l) => ({ "data-line": l.id })}
+        columns={[
+          { key: "line", head: say("col.line"), rowHead: true,
+            cell: (l) => l.sign === "less" ? say("less", { what: l.label })
+              : l.label },
+          { key: "amount", head: say("col.amount"), end: true,
+            cell: (l) => <Fig value={l.value} ex={l.ex}
+              none={l.words ?? say(`st.${l.status}`)} /> },
+          { key: "status", head: say("col.status"), cell: (l) =>
+            <Pill state={l.status}>{say(`ct.st.${l.status}`)}</Pill> },
+        ]} />
     </section>
   );
 }
@@ -93,17 +81,19 @@ export function CtPage(p: { t: Tax }) {
     <Page say={say} on="ct" title={say("ct.title", { period })}
       state={say(`stage.${stage}`)}>
       <p className={s.honest}>{say("ct.lede", { date: t.day(v.asOf) })}</p>
-      <dl className={s.where}>
-        <dt>{say("f.period")}</dt><dd>{period}</dd>
-        <dt>{say("f.due")}</dt><dd>{t.day(v.result.dueDate)}</dd>
-        <dt>{say("f.stage")}</dt>
-        <dd><Pill state={stage}>{say(`stage.${stage}`)}</Pill></dd>
-        <dt>{say("ct.after")}</dt>
-        <dd><Fig value={v.result.taxAfterRelief} ex={after.ex} size="md"
-          none={say("st.not-assessed")} /></dd>
-        <dt>{say("ct.taxable")}</dt>
-        <dd><Fig value={v.result.taxableIncome} ex={taxable.ex} /></dd>
-      </dl>
+      <Tiles cols={4}>
+        <Tile label={say("ct.after")} figure={<Fig
+          value={v.result.taxAfterRelief} ex={after.ex} size="lg"
+          none={say("st.not-assessed")} />}
+        fact={<>{say("ct.taxable")}{" "}<Fig value={v.result.taxableIncome}
+          ex={taxable.ex} /></>} />
+        <Tile label={say("f.period")} figure={<span className={s.small}>
+          {period}</span>} />
+        <Tile label={say("f.due")} figure={<span className={s.small}>
+          {t.day(v.result.dueDate)}</span>} />
+        <Tile label={say("f.stage")} figure={<span className={s.small}>
+          <Pill state={stage}>{say(`stage.${stage}`)}</Pill></span>} />
+      </Tiles>
       <Lines t={t} lines={lines} />
       <AdjForm t={t} v={v} edit={edit} />
       <SbrForm t={t} v={v} edit={edit} />

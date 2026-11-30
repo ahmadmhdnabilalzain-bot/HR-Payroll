@@ -31,8 +31,18 @@
   white-space: nowrap;
 }
 
-.table tbody tr:last-child td {
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
   border-block-end: 0;
+}
+
+.table th.rowHead {
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  text-align: start;
+  white-space: normal;
 }
 
 .table td {
@@ -65,7 +75,8 @@
   inset: 0;
 }
 
-.table td:first-child {
+.table td:first-child,
+.table th.rowHead:first-child {
   position: relative;
 }
 
