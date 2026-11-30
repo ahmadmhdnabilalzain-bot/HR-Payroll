@@ -4,6 +4,32 @@
   background: var(--color-bg);
 }
 
+.tunnel {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-5);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.tunnel a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tunnel a svg {
+  transform: scaleX(-1);
+}
+
+:global([dir="rtl"]) .tunnel a svg {
+  transform: none;
+}
+
 @media (max-width: 760px) {
   .strip {
     display: none;

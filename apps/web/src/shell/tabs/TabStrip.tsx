@@ -22,7 +22,7 @@ export function openInNewTab(href: string): void {
  * route. Hidden on a phone (one page at a time there). Leaving or
  * closing a tab whose form has unsaved entries asks first.
  */
-export function TabStrip(p: { route: Route; on: boolean;
+export function TabStrip(p: { route: Route; on: boolean; tunnel: boolean;
   onNew(): void }) {
   const { t } = useLocale();
   const tabs = useTabs(p.route, p.on);
@@ -38,15 +38,22 @@ export function TabStrip(p: { route: Route; on: boolean;
   const items: TabItem[] = tabs.state.tabs.map((x) => ({
     id: x.id, label: x.title, closable: x.id !== HOME_ID,
     dirty: dirty && x.id === tabs.state.active,
-    icon: x.id === HOME_ID ? <Icon name="home" size={16} /> : undefined,
+    icon: x.id === HOME_ID && x.href === "#/home"
+      ? <Icon name="home" size={16} /> : undefined,
   }));
   return (
     <div className={s.strip}>
-      <TabsBar label={t("nav.tabsLabel")} items={items}
+      {p.tunnel ? (
+        <nav className={s.tunnel} aria-label={t("nav.tunnelLabel")}>
+          <a href="#/home">
+            <Icon name="arrowEnd" size={16} />{t("nav.tunnelBack")}
+          </a>
+        </nav>
+      ) : <TabsBar label={t("nav.tabsLabel")} items={items}
         activeId={tabs.state.active} onSelect={tabs.selectTab}
         onClose={tabs.closeTab} onNew={p.onNew}
         newLabel={t("nav.tabNew")}
-        closeLabel={(title) => t("nav.tabClose", { title })} />
+        closeLabel={(title) => t("nav.tabClose", { title })} />}
       {tabs.pending !== null && (
         <Leave title={tabs.pending.title} onKeep={tabs.cancelLeave}
           onLeave={tabs.confirmLeave} />

@@ -97,6 +97,7 @@ export function App() {
   /* The one route guard: a deep link the role may not open. */
   const allowed = mayOpen(seatOf(state), route);
   const shown = route.section;
+  const tunnel = shown === "pay-run" && allowed;
   const [palette, setPalette] = useState<CommandMode | null>(null);
   const open = useCallback(() => setPalette("go"), []);
   usePaletteHotkeys(open);
@@ -164,10 +165,11 @@ export function App() {
         <TopBar route={route} onSearch={open} />
         <LongSessionNotice />
         <div className={s.frame}>
-          <Rail route={route} />
+          {/* The pay run is a focus page: rail and tabs fold away. */}
+          {!tunnel && <Rail route={route} />}
           <div className={s.content}>
             <TabStrip route={route} on={allowed && route.unknown !== true}
-              onNew={() => setPalette("tab")} />
+              tunnel={tunnel} onNew={() => setPalette("tab")} />
             <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
               ref={main}>
               <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
