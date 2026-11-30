@@ -6070,7 +6070,7 @@ days, with several accounts).
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
 
-## 24dp. Payroll depth 2 built (task 25, 30 Nov 2026)
+## 24dq. Payroll depth 2 built (task 25, 30 Nov 2026)
 - PAY-031 mid-month change `#/midmonth` (engine `mid-month.ts`; policy
   flag or prorate, default flag); PAY-032 deduction basis `#/dedbasis`
   (engine `deduction-basis.ts`; default = today's behaviour); PAY-033
