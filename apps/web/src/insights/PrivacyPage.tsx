@@ -1,0 +1,164 @@
+import { useDemo } from "../demo/state";
+import { formatDate, formatNumber } from "../i18n/format";
+import b from "../ui/button.module.css";
+import { PageFoot, PageHead } from "../ui/templates";
+import { useToast } from "../ui/Toast";
+import { PERSON_COLUMNS } from "./csv";
+import { loadSocial, loadWebsite, KINDS } from "./data";
+import { activeOf, type DataKind, type InsEvent } from "./model";
+import { CAPS, matrixFor } from "./seats";
+import { useInsights } from "./useInsights";
+import type { WordKey } from "./words";
+import x from "./seats.module.css";
+import l from "../ledger/ledger.module.css";
+
+/** What is stored for one kind of data, from the active import. */
+export interface StoredLine {
+  data: DataKind;
+  active: { origin: "csv" | "demo"; owner: string; label: string;
+    rows: number; from: string; to: string } | null;
+}
+
+/** Everything the page says it holds, counted from the real state. */
+export interface PrivacySummary {
+  lines: StoredLine[];
+  imports: number;
+  clears: number;
+  reports: number;
+  /** Entries in each append-only log. */
+  views: number;
+  rules: number;
+  schedules: number;
+  seatChanges: number;
+}
+
+/** The part of the demo state the summary reads (logs may be absent). */
+export interface PrivacyState {
+  insLog: readonly InsEvent[];
+  insSeats?: readonly unknown[] | undefined;
+  insViews?: readonly unknown[] | undefined;
+  insRules?: readonly unknown[] | undefined;
+  insSched?: readonly unknown[] | undefined;
+}
+
+const countOf = (log: readonly InsEvent[], kind: InsEvent["kind"])
+  : number => log.filter((e) => e.kind === kind).length;
+
+/** Pure: the numbers on the privacy page, equal to the logs. */
+export function privacySummary(s: PrivacyState): PrivacySummary {
+  const lines = KINDS.map((data): StoredLine => {
+    const e = activeOf(s.insLog, data);
+    const got = data === "website" ? loadWebsite(s.insLog)
+      : loadSocial(s.insLog);
+    if (e === null || got === null) return { data, active: null };
+    const dates = got.rows.map((r) => r.date).sort();
+    return { data, active: { origin: got.origin, owner: got.owner,
+      label: got.label, rows: got.rows.length, from: dates[0] ?? "",
+      to: dates[dates.length - 1] ?? "" } };
+  });
+  return { lines, imports: countOf(s.insLog, "import"),
+    clears: countOf(s.insLog, "clear"),
+    reports: countOf(s.insLog, "report"),
+    views: s.insViews?.length ?? 0, rules: s.insRules?.length ?? 0,
+    schedules: s.insSched?.length ?? 0,
+    seatChanges: s.insSeats?.length ?? 0 };
+}
+
+/** `#/insights/privacy`: what is stored, what never is, where it lives,
+ * who reads it and how to remove it. No claim beyond what the demo does. */
+export function PrivacyPage() {
+  const api = useInsights();
+  const { say, lang, canAct } = api;
+  const { state } = useDemo();
+  const toast = useToast();
+  const sum = privacySummary(state);
+  const num = (n: number): string => formatNumber(n, lang);
+  const word = (k: string): string => say(k as WordKey);
+  const clear = (data: DataKind): void => {
+    if (api.add({ kind: "clear", data }) === null) {
+      toast.show(say("pv.cleared", { kind: word(`pv.kind.word.${data}`) }));
+    }
+  };
+  const roles = (["gm", "hr", "manager", "it", "employee"] as const)
+    .map((r) => {
+      const m = matrixFor(r, state.insSeats);
+      const on = CAPS.filter((c) => m[c]);
+      return say("pv.who.line", { seat: word(`se.role.${r}`),
+        caps: on.length === 0 ? say("pv.who.none")
+          : on.length === CAPS.length ? say("pv.who.all")
+            : on.map((c) => word(`se.cap.${c}`)).join(", ") });
+    });
+  return (
+    <div className={l["page"]}>
+      <PageHead title={say("pv.title")} lede={say("pv.lede")} />
+      <section className={l["card"]} aria-label={say("pv.stored.h")}>
+        <h2 className={l["h2"]}>{say("pv.stored.h")}</h2>
+        <div className={x["wrap"]} role="region" tabIndex={0}
+          aria-label={say("pv.stored.h")}>
+          <table className={l["table"]}>
+            <thead><tr>
+              {(["kind", "source", "owner", "rows", "period"] as const)
+                .map((k) => (<th key={k} scope="col">
+                  {say(`pv.col.${k}`)}</th>))}
+            </tr></thead>
+            <tbody>{sum.lines.map((r) => (
+              <tr key={r.data}>
+                <th scope="row">{word(`pv.kind.${r.data}`)}</th>
+                {r.active === null ? (
+                  <td colSpan={4}>{say("pv.nothing")}</td>) : (<>
+                  <td>{r.active.origin === "demo" ? say("pv.src.demo")
+                    : say("pv.src.csv", { label: r.active.label })}</td>
+                  <td>{r.active.owner}</td>
+                  <td>{num(r.active.rows)}</td>
+                  <td>{r.active.from === "" ? "-"
+                    : `${formatDate(r.active.from, lang)} - ` +
+                      formatDate(r.active.to, lang)}</td></>)}
+              </tr>))}</tbody>
+          </table>
+        </div>
+        <h3 className={l["label"]}>{say("pv.logs.h")}</h3>
+        <ul className={x["lines"]}>
+          <li>{say("pv.log.views", { n: num(sum.views) })}</li>
+          <li>{say("pv.log.rules", { n: num(sum.rules) })}</li>
+          <li>{say("pv.log.sched", { n: num(sum.schedules) })}</li>
+          <li>{say("pv.log.imports", { a: num(sum.imports),
+            b: num(sum.clears), c: num(sum.reports) })}</li>
+          <li>{say("pv.log.seats", { n: num(sum.seatChanges) })}</li>
+        </ul>
+      </section>
+      <section className={l["card"]} aria-label={say("pv.never.h")}>
+        <h2 className={l["h2"]}>{say("pv.never.h")}</h2>
+        <p className={l["note"]}>{say("pv.never.text")}</p>
+        <p className={l["note"]}>{say("pv.never.cols")}</p>
+        <ul className={x["cols"]}>
+          {PERSON_COLUMNS.map((c) => <li key={c}>{c}</li>)}</ul>
+        <h3 className={l["label"]}>{say("pv.rule.h")}</h3>
+        <p className={l["note"]}>{say("pv.rule")}</p>
+      </section>
+      <section className={l["card"]} aria-label={say("pv.where.h")}>
+        <h2 className={l["h2"]}>{say("pv.where.h")}</h2>
+        <p className={l["note"]}>{say("pv.where")}</p>
+        <h3 className={l["label"]}>{say("pv.who.h")}</h3>
+        <ul className={x["lines"]}>
+          {roles.map((t) => <li key={t}>{t}</li>)}</ul>
+        <p className={l["note"]}>{say("pv.who.note")}</p>
+        <h3 className={l["label"]}>{say("pv.keep.h")}</h3>
+        <p className={l["note"]}>{say("pv.keep")}</p>
+      </section>
+      <section className={l["card"]} aria-label={say("pv.remove.h")}>
+        <h2 className={l["h2"]}>{say("pv.remove.h")}</h2>
+        <p className={l["note"]}>{say("pv.remove.note")}</p>
+        {!canAct && <p className={l["note"]}>{say("pv.remove.cant")}</p>}
+        <div className={l["acts"]}>
+          {KINDS.map((k) => (
+            <button key={k} type="button" className={`${b.btn} ${b.secondary}`}
+              disabled={!canAct || activeOf(state.insLog, k) === null}
+              onClick={() => clear(k)}>{word(`pv.clear.${k}`)}</button>))}
+        </div>
+        {sum.lines.every((r) => r.active === null) && (
+          <p className={l["note"]}>{say("pv.remove.empty")}</p>)}
+      </section>
+      <PageFoot />
+    </div>
+  );
+}

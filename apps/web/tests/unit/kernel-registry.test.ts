@@ -90,7 +90,13 @@ const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
 /** Website and social media insights (24dc). */
 const INSIGHTS_AREAS = ["insights.website", "insights.social",
-  "insights.import"];
+  "insights.import",
+  // The deeper phases (24dp): analysis, saved views, schedules, alerts,
+  // seat permissions and the privacy page.
+  "insights.acquisition", "insights.campaigns", "insights.funnel",
+  "insights.content", "insights.compare", "insights.saved",
+  "insights.schedules", "insights.alerts", "insights.access",
+  "insights.privacy"];
 
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
@@ -288,7 +294,8 @@ const ADDED = {
     // The named connectors' log (24cv).
     "conn-log",
     // The insights log (24dc).
-    "insights-log",
+    "insights-log", "insights-sched", "insights-views", "insights-rules",
+    "insights-seats",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -437,7 +444,9 @@ const ADDED = {
     "proFinance", "proHandoffs", "proPayments", "proRenewed",
     "meetings",
     "bankFeed", "bankChan", "taxReturns", "einvoice",
-    "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
+    "insLog", "insNext", "insSched", "insSchedNext", "insViews",
+    "insViewsNext", "insRules", "insRulesNext", "insSeats", "insSeatsNext",
+    "msgLog", "nextMsg", "removalLog",
     "nextRemoval", "monLog", "nextMon",
     "pension",
     "entities",
@@ -458,7 +467,7 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
-  slices: 78,
+  slices: 80,
 };
 
 /**
@@ -606,7 +615,8 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "assets", "budgets", "crm", "dataimport", "devices",
-        "docgaps", "gexport", "hrflags", "learning", "leaveadv", "ledger",
+        "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
+        "leaveadv", "ledger",
         "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
         "payrun", "people-expiry", "people-more", "people-requests",
         "peopleterms", "purchase", "resign", "sales", "schedule", "stock",
