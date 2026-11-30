@@ -20,6 +20,7 @@ import {
   type RequestLimits,
 } from "./http/request-limits";
 import { DEFAULT_MFA_RECENT_MINUTES } from "./config-ops";
+import type { UploadScanner } from "./files/scan";
 import type { BlobStore } from "./storage/blob";
 import type { MonitorStores } from "./monitor/store";
 import type { UptimeLog } from "./monitor/uptime-log";
@@ -73,6 +74,11 @@ export interface AppDeps {
   monitorStores?: MonitorStores;
   /** This process's uptime record (the probes write it). */
   uptime?: UptimeLog;
+  /**
+   * Upload scanner (default: none, so uploads are not scanned). When
+   * one is configured, an error or timeout refuses the upload.
+   */
+  uploadScanner?: UploadScanner;
 }
 
 /** What handlers get: everything but the raw database. */

@@ -1,4 +1,6 @@
 import type { Db } from "../db/db";
+import type { TenantCtx } from "../db/tenant";
+import type { Enter } from "../http/context";
 
 /** Pure: the start (Unix seconds) of the fixed window holding `nowMs`. */
 export function windowStart(nowMs: number, windowSec: number): number {
@@ -40,4 +42,44 @@ export async function consumeRate(tx: Db, companyId: string, scope: string,
   const count = r!.count;
   return { allowed: count <= limit, remaining: Math.max(0, limit - count),
     resetAt: new Date((start + windowSec) * 1000) };
+}
+
+/** One count a transaction took, so it can be written again. */
+export interface CountedUse {
+  scope: string;
+  key: string;
+  limit: number;
+  windowSec: number;
+  at: Date;
+}
+
+/**
+ * Runs `work` in the tenant's transaction. `note` records each count
+ * the work took. If the transaction then fails (and rolls back, counts
+ * included), each noted count is written again in a short transaction
+ * of its own and the original error is rethrown, so work that failed
+ * after counting still used up its allowance (LEDGER 24ai). A
+ * transaction that commits is never counted twice.
+ */
+export async function countSurvivesFailure<T>(enter: Enter,
+  t: TenantCtx, work: (tx: Db, note: (u: CountedUse) => void) =>
+    Promise<T>): Promise<T> {
+  const noted: CountedUse[] = [];
+  try {
+    return await enter(t, (tx) => {
+      noted.length = 0;
+      return work(tx, (u) => { noted.push(u); });
+    });
+  } catch (err) {
+    if (noted.length > 0 && t.companyId !== null) {
+      const c = t.companyId;
+      await enter(t, async (tx) => {
+        for (const u of noted) {
+          await consumeRate(tx, c, u.scope, u.key, u.limit, u.windowSec,
+            u.at);
+        }
+      }).catch(() => undefined);
+    }
+    throw err;
+  }
 }
