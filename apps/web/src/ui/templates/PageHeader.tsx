@@ -37,7 +37,7 @@ export function PageHeader(p: { crumbs: HeaderCrumb[]; title: string;
   const { t } = useLocale();
   const tone = p.state?.tone ?? "neutral";
   return (
-    <header className={s["head"]}>
+    <header className={s["head"]} data-d="head">
       {p.crumbs.length > 0 && (
         <nav className={s["crumbs"]} aria-label={t("shell.breadcrumb")}>
           <ol>
@@ -54,7 +54,7 @@ export function PageHeader(p: { crumbs: HeaderCrumb[]; title: string;
       <div className={s["row"]} data-static="">
         <h1 className={s["title"]}>{p.title}</h1>
         {p.state !== undefined && (
-          <span className={s["state"]} data-tone={tone}>
+          <span className={s["state"]} data-tone={tone} data-d="state">
             <Mark tone={tone} />
             {p.state.word}
           </span>

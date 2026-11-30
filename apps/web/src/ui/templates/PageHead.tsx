@@ -34,7 +34,7 @@ export function PageHead(p: { title: string; lede?: string | undefined;
   const mask = useMaskText();
   const trail = p.crumbs ?? (p.back === undefined ? [] : [p.back]);
   return (
-    <header className={s.head} data-tabs={underTabs}>
+    <header className={s.head} data-tabs={underTabs} data-d="head">
       {underTabs ? null : trail.length === 0
         ? <div className={s.crumbs} aria-hidden="true" /> : (
           <nav className={s.crumbs} aria-label={t("shell.breadcrumb")}>
@@ -53,7 +53,9 @@ export function PageHead(p: { title: string; lede?: string | undefined;
         <div className={s.titleWrap}>
           {p.face}
           <h1 className={s.title} id={p.id}>{p.title}</h1>
-          {p.badge}
+          {p.badge !== undefined && p.badge !== null && p.badge !== false && (
+            <span data-d="state">{p.badge}</span>
+          )}
         </div>
         {p.actions !== undefined && p.actions !== null &&
           p.actions !== false && (
