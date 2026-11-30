@@ -39,11 +39,11 @@ p { margin: 0 0 3mm; max-width: 150mm; }
 .front, .gen, .mod { break-inside: auto; }
 .front { break-after: page; }
 .front h2.plain, .gen h2, .mod h2 { font-size: 17pt; }
-.front h2.plain { margin: 0 0 7mm; padding-bottom: 3mm; border-bottom: .75pt solid var(--ink); }
+.front h2.plain { margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: .75pt solid var(--ink); }
 .lead { font-size: 11.5pt; line-height: 1.4; max-width: 150mm; margin-bottom: 4mm; }
 .toc { list-style: none; padding: 0; margin: 0; }
 .toc li { border-bottom: .5pt solid var(--line); }
-.toc a { display: flex; align-items: baseline; padding: 1.45mm 0; color: var(--ink); text-decoration: none; font-size: 10pt; }
+.toc a { display: flex; align-items: baseline; padding: 1.05mm 0; color: var(--ink); text-decoration: none; font-size: 9.5pt; }
 .toc .tl { flex: 1; }
 .toc .tp { width: 10mm; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 
@@ -113,3 +113,5 @@ table.kv th.num, table.kv td.num { text-align: right; }
 table.ft thead { break-after: avoid; }
 table.ft tbody tr:first-child { break-before: avoid; }
 .mod table.ft { break-before: avoid; }
+#roles { break-before: auto; margin-top: 12mm; }
+#lang { break-before: auto; margin-top: 10mm; }

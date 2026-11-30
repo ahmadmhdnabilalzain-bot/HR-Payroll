@@ -47,6 +47,7 @@ def parse_who(who):
     roles = []
     base, _, grants = who.partition("+ grants:")
     for tok in re.split(r",\s*", base.strip()):
+        tok = re.sub(r"\s*\(.*", "", tok).strip()
         if tok in INV_ROLE:
             roles.append(INV_ROLE[tok])
     if grants.strip():
@@ -109,10 +110,8 @@ def parse_manifest():
 
 
 SERVER = [
-    ("6.09", "Timesheets", "Prepare, submit and approve timesheets."),
-    ("6.10", "Hours to pay inputs", "Turns approved hours into pay lines."),
-    ("1.04", "Employee record and terms", "Read and change employee details and terms of employment."),
-    ("1.06", "Pay terms and payroll policy", "Per-employee pay terms and the company payroll policy."),
+    ("6.09", "Timesheets and hours to pay", "Prepare, submit and approve timesheets; approved hours become pay inputs."),
+    ("1.04", "Employee record, terms and pay terms", "Read and change employee details, terms of employment, pay terms and the company payroll policy."),
     ("9.02", "Expense policy", "Caps, duplicate checks and policy rules for claims."),
     ("9.03", "Expense reports", "Summary, VAT register, ageing, unpaid and payouts."),
     ("9.07", "Receipt capture", "Attach receipts to claims."),
@@ -165,8 +164,7 @@ NOT_COMPUTED_SLIP = [
     ("Personal income tax", "Not applicable. No income tax rule is held in the rule packs."),
     ("Unemployment insurance (ILOE) premium", "Not computed."),
     ("Bonuses, commissions and benefits in kind", "Not computed. The pay engine takes no input for them. People can record and approve amounts, and the engine does not work them out."),
-    ("UAE-national pension contributions", "Not computed on the payslip. Which fund applies to a company's UAE nationals is for the company to confirm."),
-    ("Pension reduction for unpaid leave, late-payment additions and the unpaid maternity extension", "Not computed."),
+    ("UAE-national pension", "Contributions are not computed on the payslip, nor are reductions for unpaid leave, late-payment additions, the unpaid maternity extension, the government support rate or the rules for government employers. Which fund applies to a company's UAE nationals is for the company to confirm."),
     ("144 working hours in three weeks", "Not checked."),
     ("Ramadan reduced hours in pay", "Not applied. The calendar shows the reduced hours; the pay run does not use them."),
     ("Alimony and the ranking of court debts", "Not computed."),
@@ -175,12 +173,11 @@ NOT_COMPUTED_SLIP = [
     ("Other paid leave (parental, mourning, companion)", "Treated as paid days."),
     ("A salary change in the middle of a month", "One basic and one set of allowances per month."),
     ("Two consecutive rest days worked at most", "Not checked."),
-    ("Government employers", "The private sector is assumed for pension rules."),
-    ("Changes to the pension support rate by Cabinet decision", "Not read."),
 ]
 NOT_COMPUTED_OTHER = [
     ("Time worked below the standard day, half days and warnings", "Flagged for HR with no pay effect until the company sets a policy. Warnings are written cautions or warnings; deduction, suspension and dismissal are not generated from them."),
     ("More than one day of pay lost per unjustified absence", "Shown as text only. The pay computation does not apply a higher number."),
+    ("Check-in and check-out records", "The pay computation does not read them yet."),
     ("Termination: notice pay on closure or insolvency, deductions, other dues, the end-of-service savings scheme, court-set compensation", "Shown as Needs HR decision or Not computed in the settlement document."),
 ]
 
@@ -205,7 +202,7 @@ PLANNED_LATER = [
     "Connectors to a client's ERP, when the ERP is named",
     "360-degree feedback, nine-box talent matrix and succession planning",
     "Job posting to boards and a careers page",
-    "Resume parsing and screening",
+    "CV parsing and screening",
     "An assistant that answers from company policies with citations, and meeting summaries",
     "Course content library and course booking",
     "Flexible benefits and benefits enrolment",
@@ -215,22 +212,22 @@ PLANNED_LATER = [
     "Other UAE pension schemes and the social security of GCC nationals employed in the UAE",
     "Earned wage access, as an opt-in per company policy",
     "Screens for VAT 201, corporate tax and purchase-order matching (calculations exist; no screen yet)",
-    "Arabic letter templates and a native review of Arabic wording",
+    "A native review of the Arabic wording",
     "Two-way calendar sync",
     "Exchange-house layouts of the salary file",
 ]
 
 LIVE_SEATS = [
     ("Finance officer", "Pays claims, reconciles the bank, posts and exports the journal, watches cost against budget."),
-    ("Accountant", "Prepares claims, reconciliation and loan lines for the finance officer."),
-    ("PRO coordinator", "Runs visas, cards and government papers: expiries, PRO cases and letters."),
-    ("Office administrator", "Keeps the document register, company papers and assets."),
-    ("Compliance officer", "Watches expiries, the regulated-role register and policy acknowledgements."),
+    ("Accountant", "Prepares claims, reconciliation and loan lines for the finance officer to check."),
+    ("PRO coordinator", "Runs visas, cards and government papers: expiries, PRO cases, letters from authorities."),
+    ("Office administrator", "Keeps the document register, company papers, assets and the papers of arriving staff."),
+    ("Compliance officer", "Watches expiries, the regulated-role register, policy acknowledgement and the audit trail."),
     ("Fleet manager", "Keeps company cars, their fines and charges, and the asset list."),
-    ("Recruiter", "Works vacancies, candidates and referrals. No offer pay."),
-    ("Branch manager", "Runs a branch: coverage, rosters and attendance corrections."),
-    ("Auditor", "Reads the audit trail and the inspection pack. Changes nothing."),
-    ("Chairman", "Reads the company status area by area. Decides nothing."),
+    ("Recruiter", "Works vacancies, candidates and referrals; no offer pay."),
+    ("Branch manager", "Runs a branch: coverage, rosters, attendance corrections and the people's goals."),
+    ("Auditor", "Reads the audit trail and the inspection pack; changes nothing."),
+    ("Chairman", "Reads the company status area by area; decides nothing here."),
 ]
 
 SHOTS_NOTE = "All names, figures and screens in this guide come from a fictional demonstration company."
@@ -365,11 +362,11 @@ def build(modules, pages):
 {mods}
 
 <section class="gen" id="roles"><h2>Roles and access</h2>
-<p class="purpose">Every screen opens to a role. The five base roles are below. A seat is a base role plus a named grant, so a finance officer can post the journal without being able to open one person's salary.</p>
+<p class="purpose">Every screen opens to a role. The five base roles are below. A seat is a base role plus a named grant, so a finance officer can post the journal without being able to open one person's salary. Chips in the tables show who can open a screen; IT sees money masked everywhere.</p>
 {dl_table([
  ("HR", "Home, People, Time, Pay, Reports and Setup. Runs payroll, leave, documents and hiring."),
  ("General manager (GM)", "The same areas as HR, and the executive dashboard and board pack. Signs off what HR prepares."),
- ("IT", "Home, People, Time, Reports and Setup. No Pay section. Money is masked for IT on screens, PDFs and exports."),
+ ("IT", "Home, People, Time, Reports and Setup. No Pay section, and no one's pay: money is masked for IT on screens, PDFs and exports."),
  ("Manager", "Home, Pay, Time, Requests and Me, for their own pay items, expense claims and approvals, and their team's requests and leave."),
  ("Employee", "The same areas as Manager, limited to their own records."),
 ])}
@@ -380,20 +377,20 @@ def build(modules, pages):
 
 <section class="gen" id="lang"><h2>Arabic and English</h2>
 <p>The product runs in Arabic and in English, with right-to-left layout in Arabic. A visible switch in the top bar changes the language on every screen. Staff words, dates, payslips, reports and the explanation of each figure follow the viewer's language.</p>
-<p>PDFs can be produced in Arabic with embedded Arabic fonts, drawn right to left, and keep copy and search in reading order. Digits are Western unless the company chooses Arabic-Indic digits. The Arabic wording was written for the product and is awaiting a review by a native reader. Arabic letter templates are planned.</p></section>
+<p>Payslips, reports and the explanation of each figure can be produced as Arabic PDFs with embedded Arabic fonts, drawn right to left, with copy and search in reading order. Digits are Western unless the company chooses Arabic-Indic digits. The settlement document PDF is English. Letters have Arabic starter wording. The Arabic wording was written for the product and is awaiting a review by a native reader.</p></section>
 
 <section class="gen" id="devices"><h2>Phone and desktop</h2>
-<p>The screens adapt to phones and to desks. Staff check in and out, request leave, read payslips, approve items and sign on a phone. Layouts for phones have been checked by machine on a set of phone widths. There is a light and a dark theme, a high-contrast bright-room theme, a true-black theme and a compact density.</p>
+<p>The screens adapt to phones and to desks. Staff check in and out, request leave, read payslips, approve items and sign on a phone. There is a light theme and a dark theme, which follow the system setting.</p>
 <p>A native mobile app is not built. The web product is the phone experience.</p></section>
 
 <section class="gen" id="controls"><h2>Security and audit controls</h2>
 <p class="purpose">These are controls the product enforces in its own screens and records. They describe how MubinFlow works. They are not statements about any outside standard.</p>
 {li([
- "Append-only audit trail, hash-chained, with a verify check. Audit lines name the actor, the step and a record, and carry no amounts.",
+ "Append-only audit trail, hash-chained, with a verify check.",
  "No manual typing over a computed figure. Changes to pay go in as corrections, loans, settlements or revisions with an approval.",
  "Two-person rules: pay-run sign-off with no repeat signer, owner-signed corrections with a second check, bank-detail changes verified by someone else, reconciliation signed by someone other than the preparer, ledger rule and mapping changes asked for by one person and signed by another.",
- "Hide amounts: one switch masks money on screens, PDFs, exports and document reading. With amounts hidden, no export file is made.",
- "Role and seat separation: IT sees no pay, and a seat never opens one person's salary.",
+ "Hide amounts: one switch masks money on screens, PDFs, exports and document reading. With amounts hidden, the journal export makes no file.",
+ "Role and seat separation: IT sees no one's pay, and a seat never opens one person's salary.",
  "A second-step check for sensitive routes such as showing a full bank account number.",
  "Time-boxed, read-only auditor access, and a periodic access review.",
  "Undo on actions, and every undo is logged. Nothing is deleted from history.",
@@ -408,9 +405,8 @@ def build(modules, pages):
  ("Bank salary file", "A non-SIF file for banks."),
  ("Journal export", "Generic or summary layout with the company's own account codes. Ties to the trial balance and is logged with a checksum."),
  ("Reports", "CSV and PDF, masked when amounts are hidden or the viewer is IT."),
- ("Payslips, letters and settlement documents", "PDF, in English or Arabic."),
+ ("Payslips, reports, letters and settlement documents", "PDF. Payslips and reports can be in English or Arabic; the settlement document is in English."),
  ("Calendar feeds", "Own leave and key dates in a calendar app (ICS)."),
- ("Inspection pack", "Audit evidence for a reviewer."),
 ])}
 <h3>Connections</h3>
 <p>Email in turns a forwarded email into an item. API keys and webhooks are available, and the server serves a developer guide and an OpenAPI description. Single sign-on through OIDC is built on the server. A direct connection to a bank is not built: the payment channel interface and its labelled Demo channel show how it would work. No accounting product or ERP is connected; the journal export is a file.</p>
@@ -420,7 +416,7 @@ def build(modules, pages):
 </section>
 
 <section class="gen" id="notcomputed"><h2>Not computed, stated on every payslip</h2>
-<p class="purpose">The pay engine prints what it did not calculate on each payslip. Bonuses, commissions and income tax are on the list. Each line is a limit of the pay engine, never a quiet default.</p>
+<p class="purpose">The pay engine prints what it did not calculate on each payslip. Bonuses, commissions and income tax are on the list. Each line is a limit of the pay engine.</p>
 <table class="kv nc"><tbody>{"".join(f"<tr><th scope='row'>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in NOT_COMPUTED_SLIP)}</tbody></table>
 <h3>Also not computed elsewhere in the product</h3>
 <table class="kv nc"><tbody>{"".join(f"<tr><th scope='row'>{e(a)}</th><td>{e(b)}</td></tr>" for a, b in NOT_COMPUTED_OTHER)}</tbody></table>
@@ -428,7 +424,7 @@ def build(modules, pages):
 
 <section class="gen" id="planned"><h2>Planned</h2>
 <p class="purpose">Planned items are not built and are not part of what this guide lists as available. This is a list of intent, with no dates promised. Order within a group does not mean priority.</p>
-<h3>Prioritised</h3>{li(PLANNED_NEXT)}
+<h3>Nearer term</h3>{li(PLANNED_NEXT)}
 <h3>Later, when a client needs it</h3>{li(PLANNED_LATER)}
 </section>
 
@@ -439,7 +435,7 @@ def build(modules, pages):
 <tr><th scope="row"><span class="st st-p">Partial</span></th><td>Part is built. The line says which part, and what is left out.</td></tr>
 <tr><th scope="row">Planned</th><td>Not built. Listed once, in the Planned section.</td></tr>
 </tbody></table>
-<p>In the current demonstration build, the screens run in the browser on fictional data. The server routes are built and tested separately and are not yet connected to those screens. Each figure on a screen is built from the same pay engine the server uses.</p>
+<p>In the current demonstration build, the screens run in the browser on fictional data. The server routes are built and tested separately and are not yet connected to those screens. Pay figures in the demonstration are built by the same pay engine the server uses.</p>
 <p>Outputs such as salary files, settlement documents and Emiratisation figures are working documents for the company to review. They are indicative where marked, each shows its source and status, and none says that a company meets a legal requirement. Where a rule needs a decision from the company or its adviser, the product shows Needs HR decision rather than a number.</p>
 <p class="end">MubinFlow &middot; {DATE} &middot; {VERSION}</p></section>
 </body></html>"""
