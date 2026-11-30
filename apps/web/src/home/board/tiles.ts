@@ -27,6 +27,7 @@ import { registry } from "../../kernel/registry";
 import { enabled } from "../../tenant/modules";
 import { salaryFile } from "../../tenant/say";
 import { payStage } from "../payStage";
+import { signOffTasks } from "../waiting";
 import { renewalsStarted } from "../../people/expiry/session";
 import { areaHref } from "../inbox/model";
 import { teamTodayRows } from "../inbox/team-today";
@@ -443,13 +444,16 @@ export function complianceTile(c: Ctx): Tile {
 
 export function decisionsTile(c: Ctx): Tile {
   const open = decisionsFor(c.d, c.s);
+  const tasks = signOffTasks(c.d, c.s);
   const first = open[0];
-  return { id: "decisions", title: B.decisions, count: open.length,
-    unit: B.waitYou, status: open.length > 0 ? "action" : "ok",
-    worst: first === undefined ? B.noDecisions : first.title.en,
+  const n = open.length + tasks.length;
+  return { id: "decisions", title: B.decisions, count: n,
+    unit: B.waitYou, status: n > 0 ? "action" : "ok",
+    worst: first !== undefined ? first.title.en
+      : tasks[0]?.title ?? B.noDecisions,
     facts: [], href: null, anchor: "approvals-title",
     link: B.openDecisions,
-    due: open.length > 0 ? 0 : null };
+    due: n > 0 ? 0 : null };
 }
 
 /**

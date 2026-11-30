@@ -1,5 +1,5 @@
 import { Suspense, useRef, useState } from "react";
-import { waitingCount } from "../demo/approvals";
+import { waitingRows } from "./waiting";
 import { reducedMotion } from "../demo/motion";
 import { useDemo } from "../demo/state";
 import { formatMonthName, formatNumber } from "../i18n/format";
@@ -43,7 +43,7 @@ export function HomeHr() {
   const at = now < 0 ? steps.length : now + 1;
   const [all, setAll] = useState(false);
   const rest = useRef<HTMLDetailsElement>(null);
-  const waiting = waitingCount(data, state);
+  const waiting = waitingRows(data, state).total;
   const month = formatMonthName(data.headline().runMonth, lang);
   const openAll = (): void => {
     setAll(true);
