@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { CHANNEL_ERROR_STATUS } from "./errors-channels";
+import { CRM_ERROR_STATUS } from "./errors-crm";
 import { LEDGER_ERROR_STATUS } from "./errors-ledger";
+import { MESSAGING_PRIVACY_ERROR_STATUS } from "./errors-messaging";
 import { MONITOR_ERROR_STATUS } from "./errors-monitor";
 import { MONTH_END_ERROR_STATUS } from "./errors-month-end";
 import { PAYABLES_ERROR_STATUS } from "./errors-payables";
@@ -54,6 +56,7 @@ const DOCUMENT_ERROR_STATUS = {
   ACK_NOT_REQUIRED: 409,
   FILE_TOO_LARGE: 413,
   FILE_TYPE_NOT_ALLOWED: 415,
+  FILE_REJECTED_SCAN: 422,
   MALFORMED_PLACEHOLDER: 422,
   UNKNOWN_MERGE_FIELD: 422,
   MERGE_VALUE_MISSING: 422,
@@ -63,6 +66,7 @@ const DOCUMENT_ERROR_STATUS = {
   OVERRIDE_NOT_ALLOWED: 422,
   RATE_LIMITED: 429,
   FILE_QUOTA_EXCEEDED: 429,
+  FILE_SCAN_UNAVAILABLE: 503,
   PDF_RENDERER_UNAVAILABLE: 503,
   PDF_RENDERER_BUSY: 503,
 } as const;
@@ -148,6 +152,8 @@ export const ERROR_STATUS = {
   ...OTHER_PAY_ERROR_STATUS,
   ...FILE_LIFE_ERROR_STATUS,
   ...MONITOR_ERROR_STATUS,
+  ...CRM_ERROR_STATUS,
+  ...MESSAGING_PRIVACY_ERROR_STATUS,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_STATUS;

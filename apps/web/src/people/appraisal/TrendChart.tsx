@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { viewerOf, visibilityFor } from "./access";
@@ -25,12 +26,13 @@ const PAD = 28;
  * appraisals (access.ts); the IT manager sees nothing.
  */
 export function TrendChart(p: { personId: string }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state.role);
   const rows = trendOf(data, state, p.personId).filter((r) =>
     visibilityFor(data, v, r.employeeId, r.cycle.stage).open);
   if (rows.length === 0) {
-    return <p className={s.muted}>No shared appraisal yet.</p>;
+    return <p className={s.muted}>{t("swPeopleRest.trendNone")}</p>;
   }
   const x = (i: number): number => rows.length === 1 ? W / 2
     : PAD + i * (W - 2 * PAD) / (rows.length - 1);
@@ -39,7 +41,7 @@ export function TrendChart(p: { personId: string }) {
   return (
     <div className={s.block} data-appraisal-trend="">
       <svg className={s.trend} viewBox={`0 0 ${W} ${H}`} role="group"
-        aria-label="Rating by review cycle">
+        aria-label={t("swPeopleRest.trendAria")}>
         {[1, 2, 3, 4, 5].map((n) => (
           <g key={n}>
             <line x1={PAD} x2={W - PAD} y1={y(n)} y2={y(n)}
@@ -51,8 +53,9 @@ export function TrendChart(p: { personId: string }) {
           strokeWidth="2" />
         {rows.map((r, i) => (
           <a key={r.id} href={hrefOf("people", "appraisal", r.id)}
-            aria-label={`${r.cycle.spec.name}: ${ratingWords(
-              r.finalRating)}. Open the review.`}>
+            aria-label={t("swPeopleRest.trendOpen", {
+              cycle: r.cycle.spec.name,
+              rating: ratingWords(r.finalRating) })}>
             <circle cx={x(i)} cy={y(r.finalRating!)} r="8"
               fill="var(--color-surface)" stroke="var(--color-text)"
               strokeWidth="2" />
@@ -73,12 +76,14 @@ export function TrendChart(p: { personId: string }) {
 /** The profile's "Appraisal history": nothing at all when the viewer
  * may not read this person's appraisals (IT, a peer). */
 export function AppraisalHistory(p: { personId: string }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state.role);
   if (!visibilityFor(data, v, p.personId, "shared").open) return null;
   return (
     <section className={s.block} aria-labelledby="appr-hist">
-      <h2 id="appr-hist" className={s.blockTitle}>Appraisal history</h2>
+      <h2 id="appr-hist"
+        className={s.blockTitle}>{t("swPeopleRest.trendHistory")}</h2>
       <TrendChart personId={p.personId} />
     </section>
   );

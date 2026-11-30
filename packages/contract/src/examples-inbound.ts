@@ -15,7 +15,8 @@ const settings: InboundSettings = { enabled: true,
     "in.example.com", provider: "configured",
   note: INBOUND_PROCESSING_NOTE };
 
-const item: InboundItem = { id: ID, status: "received", receivedAt: AT,
+const item: InboundItem = { id: ID, kind: "document",
+  resignation: null, status: "received", receivedAt: AT,
   fromAddress: "sara@acme.test", matchedEmployee: { employeeId: EMP,
     name: "Sara A" }, subject: "Taxi receipt",
   textPreview: "See attached.", auth: { spf: "pass", dkim: "pass",

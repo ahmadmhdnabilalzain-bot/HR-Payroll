@@ -53,5 +53,11 @@
  ],
  "auditor_readonly": [
   "#/people/recruiting/referrals"
+ ],
+ "sales_manager": [
+  "#/people/recruiting/referrals"
+ ],
+ "sales_rep": [
+  "#/people/recruiting/referrals"
  ]
 }

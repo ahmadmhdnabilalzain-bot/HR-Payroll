@@ -96,15 +96,15 @@ function years(from: string, to: string): number {
  */
 /** The profile's views: one hub, a tab per part of the record. */
 const VIEWS = [
-  { id: "", label: "Overview" },
-  { id: "job", label: "Job and grade" },
-  { id: "pay", label: "Pay" },
-  { id: "documents", label: "Documents and expiries" },
-  { id: "equipment", label: "Equipment" },
-  { id: "leave", label: "Leave" },
-  { id: "requests", label: "Leave requests" },
-  { id: "kpis", label: "KPIs" },
-  { id: "timeline", label: "Timeline" },
+  { id: "", label: "swPeopleRest.profileViewOverview" },
+  { id: "job", label: "swPeopleRest.profileViewJob" },
+  { id: "pay", label: "swPeopleRest.profileViewPay" },
+  { id: "documents", label: "swPeopleRest.profileViewDocuments" },
+  { id: "equipment", label: "swPeopleRest.profileViewEquipment" },
+  { id: "leave", label: "swPeopleRest.profileViewLeave" },
+  { id: "requests", label: "swPeopleRest.profileViewRequests" },
+  { id: "kpis", label: "swPeopleRest.profileViewKpis" },
+  { id: "timeline", label: "swPeopleRest.profileViewTimeline" },
 ] as const;
 export const PROFILE_VIEWS: readonly string[] = VIEWS.map((v) => v.id)
   .filter((v) => v !== "");
@@ -148,13 +148,13 @@ export function Profile(q: { id: string; view?: string | undefined }) {
         </div>
         <Summary person={x} />
       </header>
-      <nav className={s.views} aria-label="Parts of the record"
+      <nav className={s.views} aria-label={t("swPeopleRest.profileViewsAria")}
         data-profile-views="">
         {views.map((v) => (
           <a key={v.id} href={v.id === "" ? hrefOf("people", x.id)
             : hrefOf("people", x.id, v.id)}
             aria-current={v.id === view ? "page" : undefined}>
-            {v.label}</a>
+            {t(v.label)}</a>
         ))}
       </nav>
       <div className={s.grid}>

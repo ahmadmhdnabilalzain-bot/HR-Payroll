@@ -1,6 +1,8 @@
 import { workedMinutes } from "@payroll/time-client/clock";
 import { hhmmOf, minuteOf } from "../demo/clock-state";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { checksInInApp } from "../hrflags/workmode";
 import b from "../ui/button.module.css";
 import { dayView, meOf, todayOf } from "./model";
@@ -10,26 +12,31 @@ import s from "./clock.module.css";
 const hm = (m: number): string => `${Math.floor(m / 60)} h ${String(
   m % 60).padStart(2, "0")} min`;
 
-const STATUS = { "not-in": "You have not logged attendance today.",
-  working: "You are working.", "on-break": "You are on a break.",
-  done: "You have logged your departure for today." } as const;
+const STATUS: Record<string, MessageKey> = {
+  "not-in": "swMisc.clockStatusNotIn",
+  working: "swMisc.clockStatusWorking",
+  "on-break": "swMisc.clockStatusBreak",
+  done: "swMisc.clockStatusDone" };
 
 /** Words for one event line in today's list. */
-const KIND = { in: "In", out: "Out", "break-start": "Break starts",
-  "break-end": "Break ends" } as const;
+const KIND = { in: "swMisc.clockKindIn", out: "swMisc.clockKindOut",
+  "break-start": "swMisc.clockKindBreakStart",
+  "break-end": "swMisc.clockKindBreakEnd" } as const satisfies
+  Record<string, MessageKey>;
 
 /** Demo-only controls: the network, the demo clock, the agreement. */
 function DemoControls() {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const me = meOf(data, state);
   const times = ["07:55", "08:05", "08:40", "12:00", "13:00", "17:05",
     "18:30", "21:00"];
   const agreed = state.clockConsent[me]?.agreed === true;
   return (
     <details className={s.demo}>
-      <summary>Demo controls</summary>
+      <summary>{t("swMisc.clockDemoControls")}</summary>
       <div className={s.demoBody}>
-        <label className={s.field}>Demo clock
+        <label className={s.field}>{t("swMisc.clockDemoClock")}
           <select value={state.clockNow} onChange={(e) => dispatch({
             type: "clock-now", time: e.target.value })}>
             {[...new Set([state.clockNow, ...times])].sort().map((t) => (
@@ -37,13 +44,12 @@ function DemoControls() {
           </select></label>
         <label><input type="checkbox" checked={state.clockOnline}
           onChange={(e) => dispatch({ type: "clock-online",
-            online: e.target.checked })} /> Online (untick to simulate
-          no signal)</label>
+            online: e.target.checked })} /> {t("swMisc.clockOnline")}</label>
         {agreed && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => dispatch({ type: "clock-consent-withdraw",
               employeeId: me, on: todayOf(data) })}>
-            Withdraw my agreement to the photo</button>)}
+            {t("swMisc.clockWithdraw")}</button>)}
       </div>
     </details>
   );
@@ -52,6 +58,7 @@ function DemoControls() {
 /** The clock: today's state, the next action, the day so far, undo. */
 export function ClockCard() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const c = useClockActions();
   const v = c.view;
   const now = minuteOf(state.clockNow);
@@ -62,25 +69,24 @@ export function ClockCard() {
     return (
       <section className={s.card} aria-labelledby="clock-title"
         data-testid="office-attendance">
-        <h2 id="clock-title" className={s.title}>Your attendance</h2>
-        <p className={s.big}>Your time comes from the office devices.</p>
-        <p className={s.muted}>Logging attendance in the app is for
-          people who work from home. At the office your punches come from
-          the company's own attendance system, so there is nothing to do
-          here.</p>
+        <h2 id="clock-title"
+          className={s.title}>{t("swMisc.clockYourAttendance")}</h2>
+        <p className={s.big}>{t("swMisc.clockOfficeTime")}</p>
+        <p className={s.muted}>{t("swMisc.clockOfficeNote")}</p>
       </section>
     );
   }
   return (
     <section className={s.card} aria-labelledby="clock-title">
       <div className={s.head}>
-        <h2 id="clock-title" className={s.title}>Log attendance</h2>
+        <h2 id="clock-title"
+          className={s.title}>{t("swMisc.clockLogAttendance")}</h2>
         {waiting > 0 && <span className={s.badge}>
-          Waiting to send: {waiting}</span>}
+          {t("swMisc.clockWaitingCount", { count: waiting })}</span>}
       </div>
-      <p className={s.big} role="status">{STATUS[v.phase]}</p>
+      <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>
       <p className={s.muted}>
-        {sh === null || !sh.working ? "No shift today."
+        {sh === null || !sh.working ? t("swMisc.clockNoShift")
           : `Your shift today: ${sh.label}, ${sh.hours}.`}
         {v.inMinute !== null && ` In at ${hhmmOf(v.inMinute)}.`}
         {v.phase !== "not-in" && ` Worked so far: ${hm(workedMinutes(
@@ -97,20 +103,21 @@ export function ClockCard() {
           onClick={() => c.begin(k)}>{WORDS[k]}</button>))}
         {c.undo !== null && (
           <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
-            onClick={c.takeBack}>Undo ({c.undo.seconds} s)</button>)}
+            onClick={c.takeBack}>
+            {t("swMisc.clockUndo", { seconds: c.undo.seconds })}</button>)}
       </div>
       {v.overtime !== null && (
-        <p className={s.note}>{v.overtime.entry.minutes} minutes after your
-          shift. It waits for a decision. It changes pay only if the
-          company's policy says so.</p>)}
+        <p className={s.note}>{t("swMisc.clockOvertimeNote",
+          { minutes: v.overtime.entry.minutes })}</p>)}
       {v.events.length > 0 && (
-        <ul className={s.events} aria-label="Today's clock events">
+        <ul className={s.events} aria-label={t("swMisc.clockTodayEvents")}>
           {v.events.map((e) => (
-            <li key={e.id}><span>{KIND[e.kind]} {hhmmOf(e.minute)}
+            <li key={e.id}><span>{t(KIND[e.kind])} {hhmmOf(e.minute)}
               {e.placeName !== null ? `, at ${e.placeName}` : ""}
-              {e.away ? ", away from site" : ""}
-              {e.deviceTime ? ", device time" : ""}</span>
-            {e.queued && <span className={s.badge}>Waiting to send</span>}
+              {e.away ? t("swMisc.clockAway") : ""}
+              {e.deviceTime ? t("swMisc.clockDeviceTime") : ""}</span>
+            {e.queued && <span className={s.badge}>
+              {t("swMisc.clockWaitingToSend")}</span>}
             </li>))}
         </ul>)}
       <DemoControls />

@@ -61,5 +61,11 @@
  ],
  "auditor_readonly": [
   "#/time-off/more/encash"
+ ],
+ "sales_manager": [
+  "#/time-off/more/encash"
+ ],
+ "sales_rep": [
+  "#/time-off/more/encash"
  ]
 }

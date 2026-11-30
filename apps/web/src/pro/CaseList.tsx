@@ -1,6 +1,7 @@
 import { seatOf } from "../nav/seats";
 import { isHr } from "../people/expiry/model";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import { FilterList, StatusPill } from "../ui/templates";
 import { caseHref, caseViews, type CaseView } from "./model";
@@ -17,37 +18,41 @@ const waitsOnHr = (c: CaseView): boolean => !c.closed && (
  */
 export function CaseList() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rows = caseViews(data, state);
   const hr = isHr(seatOf(state));
   return (
-    <FilterList title="PRO cases"
-      lede={hr ? "Papers shared with the PRO, and what each is waiting " +
-        "for. Share a paper from Documents expiring."
-        : "Papers HR shared with the PRO. HR is handling them."}
+    <FilterList title={t("swProMeDocs.proListTitle")}
+      lede={hr ? t("swProMeDocs.proListLedeHr")
+        : t("swProMeDocs.proListLedeOther")}
       rows={rows} rowKey={(r) => r.case.id} summary={[]}
       searchText={(r) => `${r.case.ref} ${r.case.pro.name} ` +
         `${r.row?.holderName ?? ""}`}
-      searchPlaceholder="Search a case, a name or the PRO"
+      searchPlaceholder={t("swProMeDocs.proListSearch")}
       segments={[
-        { id: "all", label: "All", match: () => true },
-        { id: "wait", label: "Waiting on HR", match: waitsOnHr },
-        { id: "open", label: "Open", match: (r: CaseView) => !r.closed },
-        { id: "closed", label: "Closed", match: (r: CaseView) => r.closed },
+        { id: "all", label: t("swProMeDocs.proListAll"), match: () => true },
+        { id: "wait", label: t("swProMeDocs.proListWaiting"),
+          match: waitsOnHr },
+        { id: "open", label: t("swProMeDocs.proListOpen"),
+          match: (r: CaseView) => !r.closed },
+        { id: "closed", label: t("swProMeDocs.proListClosed"),
+          match: (r: CaseView) => r.closed },
       ]}
       rowHref={(r) => caseHref(r.case.id)}
       columns={[
-        { key: "who", label: "Case", render: (r) => (
-          <span>{r.row?.holderName ?? "Paper"}<span className={s.meta}>
+        { key: "who", label: t("swProMeDocs.proListColCase"),
+          render: (r) => (
+          <span>{r.row?.holderName ?? t("swProMeDocs.proListPaper")}<span
+            className={s.meta}>
             {" "}· {r.case.requestType} · {r.case.ref}</span></span>) },
         { key: "pro", label: "PRO", render: (r) => r.case.pro.name },
-        { key: "by", label: "Needed by", render: (r) =>
+        { key: "by", label: t("swProMeDocs.proListNeededBy"), render: (r) =>
           dayText(r.case.deadline, "en") },
-        { key: "st", label: "Status", render: (r) => (
+        { key: "st", label: t("swProMeDocs.proListStatus"), render: (r) => (
           <StatusPill tone={waitsOnHr(r) ? "warn" : r.closed ? "done"
-            : "neutral"}>{waitsOnHr(r) ? "Waiting on HR"
+            : "neutral"}>{waitsOnHr(r) ? t("swProMeDocs.proListWaiting")
               : data.pro.stepWord[r.status]}</StatusPill>) },
       ]}
-      empty={"Nothing is with the PRO. Open Documents expiring and " +
-        "choose Share with PRO."} />
+      empty={t("swProMeDocs.proListEmpty")} />
   );
 }

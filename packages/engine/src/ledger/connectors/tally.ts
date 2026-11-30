@@ -6,7 +6,7 @@ import type { Target } from "./types";
  * Tally: a voucher sheet for its Journal voucher (the date as
  * yearmonthday, the ledger by name, "Dr" or "Cr" with one positive
  * amount) and a sheet of party ledgers under Sundry Creditors or Sundry
- * Debtors. A mapper only: not certified or endorsed.
+ * Debtors. A mapper only: no endorsement is implied.
  */
 const HEAD = ["Voucher Date", "Voucher Type", "Voucher Number",
   "Ledger Name", "Dr/Cr", "Amount", "Narration"];

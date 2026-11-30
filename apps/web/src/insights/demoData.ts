@@ -27,9 +27,17 @@ const SRC: readonly [TrafficSource, number][] = [["search", 0.34],
   ["other", 0.03]];
 const COUNTRY = ["AE", "AE", "AE", "SA", "EG", "IN"];
 
+/** A second generator for the campaign and conversion columns, so the
+ * first generator's figures (visits, pages) stay as they were. */
+const campaignOf = (source: TrafficSource, k: number): string =>
+  source === "email" ? "careers-newsletter"
+    : source === "social" ? (k < 0.5 ? "linkedin-hiring" : "culture-week")
+      : source === "search" && k < 0.3 ? "search-ads-careers" : "";
+
 /** Website rows: each day, each source, one page, one device. */
 export function demoWebsite(): WebRow[] {
   const rnd = seeded(2611);
+  const extra = seeded(77);
   const rows: WebRow[] = [];
   for (let d = 0; d < DAYS; d++) {
     const growth = 1 + d / DAYS * 0.4;
@@ -40,9 +48,13 @@ export function demoWebsite(): WebRow[] {
       const unique = Math.round(visits * (0.72 + rnd() * 0.12));
       const r = rnd();
       const device = r < 0.58 ? "mobile" : r < 0.95 ? "desktop" : "tablet";
-      rows.push({ date: isoOf(d), source,
-        page: PAGES[Math.floor(rnd() * PAGES.length)]!, visits, unique,
-        device, country: COUNTRY[Math.floor(rnd() * 6)]! });
+      const page = PAGES[Math.floor(rnd() * PAGES.length)]!;
+      const country = COUNTRY[Math.floor(rnd() * 6)]!;
+      const k = extra();
+      rows.push({ date: isoOf(d), source, page, visits, unique, device,
+        country, campaign: campaignOf(source, k),
+        conversions: page.startsWith("/careers/")
+          ? Math.round(visits * 0.06 * (0.5 + k)) : 0 });
     }
   }
   return rows;
@@ -78,7 +90,9 @@ export function demoSocial(): SocRow[] {
       rows.push({ date: isoOf(d), platform: p as SocRow["platform"],
         followers: base[p]!, posts: post ? 1 : 0, reach, engagements,
         post: title,
-        spendFils: post && p === "instagram" ? 15000 : null });
+        spendFils: post && p === "instagram" ? 15000 : null,
+        campaign: !post ? "" : p === "linkedin" || p === "x"
+          ? "linkedin-hiring" : "culture-week" });
     }
   }
   return rows;

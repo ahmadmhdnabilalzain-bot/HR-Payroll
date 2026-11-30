@@ -8,6 +8,8 @@ import type {
 } from "../../demo/data/hiring-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey, T } from "../../i18n/t";
 import { personFor } from "../../demo/time-off";
 import { Outside } from "../../shell/Outside";
 import { Money } from "../../ui/Money";
@@ -45,31 +47,29 @@ const PILL: Record<RequestStatus, StatusTone> = { "with-hr": "warn",
   changes: "warn", "with-gm": "warn", open: "ok", "on-hold": "neutral",
   declined: "neutral", withdrawn: "neutral", filled: "done" };
 
-const NEXT: Record<RequestStatus, string> = {
-  "with-hr": "HR reviews the request. Then the General manager signs " +
-    "off the budget.",
-  changes: "HR asked for changes. The person who raised it updates it " +
-    "and sends it again.",
-  "with-gm": "The General manager signs off the budget, declines it or " +
-    "asks for changes.",
-  open: "An open position on the hiring board. The timeline shows what " +
-    "is due.",
-  "on-hold": "On hold. HR or the General manager can resume it.",
-  declined: "Declined. Nothing more happens on this request.",
-  withdrawn: "Withdrawn. Nothing more happens on this request.",
-  filled: "Filled. The new person is on the staff list or joining.",
+const NEXT: Record<RequestStatus, MessageKey> = {
+  "with-hr": "swHiring.rrNextWithHr",
+  changes: "swHiring.rrNextChanges",
+  "with-gm": "swHiring.rrNextWithGm",
+  open: "swHiring.rrNextOpen",
+  "on-hold": "swHiring.rrNextOnHold",
+  declined: "swHiring.rrNextDeclined",
+  withdrawn: "swHiring.rrNextWithdrawn",
+  filled: "swHiring.rrNextFilled",
 };
 
 const MILE_TONE: Record<MilestoneState, Tone> = { done: "neutral",
   due: "neutral", overdue: "neutral", waiting: "neutral" };
-const MILE_WORD: Record<MilestoneState, string> = { done: "Done",
-  due: "Due", overdue: "Overdue", waiting: "Not started" };
+const MILE_WORD: Record<MilestoneState, MessageKey> = {
+  done: "swHiring.gDone", due: "swHiring.rrMileDue",
+  overdue: "swHiring.gOverdue", waiting: "swHiring.rrMileNotStarted" };
 
 /** One hiring request: details, thread, timeline and its decisions. */
 export function RequestRecord(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const me = personFor(data, state.role);
   const [asking, setAsking] = useState<Act | null>(null);
   const [note, setNote] = useState("");
@@ -98,8 +98,9 @@ export function RequestRecord(p: { id: string }) {
         a.to === "on-hold") ? { key, before: state.moveSteps[key] ?? null,
         set: { value: a.to, from: reqNow(req, state), by: actor.id,
           role: actor.role, on: actor.on } } : null } });
-    toast.show(`${r.title}: ${a.id === "resume" ? "resumed"
-      : a.label.toLowerCase()}`, () => undoStep(id));
+    toast.show(`${r.title}: ${a.id === "resume"
+      ? t("swHiring.rrResumed") : a.label.toLowerCase()}`,
+    () => undoStep(id));
   };
   const start = (a: Act): void => {
     if (a.note === "none") take(a, "");
@@ -116,7 +117,7 @@ export function RequestRecord(p: { id: string }) {
     dispatch({ type: "hiring-message", message: { requestId: r.id, text,
       by: actor.id, role: actor.role, on: actor.on } });
     setMessage("");
-    toast.show("Message sent", () =>
+    toast.show(t("swHiring.rrMsgSent"), () =>
       dispatch({ type: "hiring-message-undo", id }));
   };
   const canEdit = (state.role === "hr" && ["with-hr", "with-gm"]
@@ -132,7 +133,8 @@ export function RequestRecord(p: { id: string }) {
     <div className={h.actions}>
       {last !== null ? (
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => undoStep(last.id)}>Undo</button>
+          onClick={() => undoStep(last.id)}>
+            {t("swHiring.gUndo")}</button>
       ) : primary !== undefined && (
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => start(primary)}>{primary.label}</button>
@@ -144,50 +146,54 @@ export function RequestRecord(p: { id: string }) {
       ))}
       {canEdit && others.length <= 1 && (
         <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => setEditing(true)}>Edit</button>
+          onClick={() => setEditing(true)}>
+            {t("swHiring.gEdit")}</button>
       )}
       {last === null && others.length > 1 && (
-        <MoreMenu label="More actions" items={[
+        <MoreMenu label={t("swHiring.rrMore")} items={[
           ...others.slice(1).map((a) => ({ label: a.label,
             onSelect: () => start(a) })),
-          ...(canEdit ? [{ label: "Edit the request",
+          ...(canEdit ? [{ label: t("swHiring.rrEditRequest"),
             onSelect: () => setEditing(true) }] : [])]} />
       )}
     </div>
   );
   const deciding = staff && ["with-hr", "changes", "with-gm", "on-hold"]
     .includes(r.status);
-  const stats: RecordStat[] = deciding ? costStats(data, state, r)
-    : [{ label: "People", value: String(r.headcount) },
-      { label: "Target start", value: r.start.display },
-      { label: "Time to fill", value: timeline.find((m) =>
-        m.key === "offer")?.state === "done" ? "Offer made" : left === null
-        ? `${r.timeToFillDays} days` : left < 0
-          ? `${-left} days past the target` : `${left} days left` }];
+  const stats: RecordStat[] = deciding ? costStats(data, state, r, t)
+    : [{ label: t("swHiring.rrStatPeople"), value: String(r.headcount) },
+      { label: t("swHiring.rrStatTargetStart"), value: r.start.display },
+      { label: t("swHiring.rrStatTimeToFill"), value: timeline.find((m) =>
+        m.key === "offer")?.state === "done" ? t("swHiring.rrOfferMade")
+        : left === null ? t("swHiring.rrDays", { n: r.timeToFillDays })
+          : left < 0 ? t("swHiring.gPast", { n: -left })
+            : t("swHiring.rrDaysLeft", { n: left }) }];
   return (
     <>
       <RecordTabs title={r.title}
-        lede={`${r.number}, ${r.departmentText}. Raised by ` +
-          `${r.raisedByName} on ${r.raisedOn.display}.`}
-        back={{ label: "Hiring requests", href: hrefOf("people", "hiring",
-          "requests") }}
+        lede={t("swHiring.rrLede", { number: r.number,
+          department: r.departmentText, name: r.raisedByName,
+          date: r.raisedOn.display })}
+        back={{ label: t("swHiring.gReqsTitle"), href: hrefOf("people",
+          "hiring", "requests") }}
         status={{ word: data.hiring.statusText[r.status],
           tone: PILL[r.status] }}
         stats={stats}
-        next={held ? "Finance checks the cost first, then the General " +
-          `manager signs off. ${headWords(data, state, r)}`
-          : deciding ? `${NEXT[r.status]} ${headWords(data, state, r)}`
-            : NEXT[r.status]}
+        next={held ? t("swHiring.rrNextHeld",
+          { words: headWords(data, state, r, t) })
+          : deciding ? `${t(NEXT[r.status])} ${headWords(data, state, r, t)}`
+            : t(NEXT[r.status])}
         actions={actions}
         tabs={[
-          { id: "summary", label: "Summary", render: () => (
+          { id: "summary", label: t("swHiring.rrTabSummary"), render: () => (
             <Summary r={r} band={band} staff={staff} />) },
-          { id: "terms", label: "Package", render: () => (
+          { id: "terms", label: t("swHiring.rrTabPackage"), render: () => (
             <Terms r={r} />) },
-          { id: "thread", label: `Messages (${messages})`, render: () => (
+          { id: "thread", label: t("swHiring.rrTabMessages",
+            { n: messages }), render: () => (
             <div className={h.stack}>
               <Flip keys={r.events.map((e) => e.id)}>
-              <ol className={h.rows} aria-label="Messages and steps">
+              <ol className={h.rows} aria-label={t("swHiring.rrMsgsAria")}>
                 {r.events.map((e) => (
                   <li key={e.id} data-key={e.id} className={h.message}>
                     <span className={h.who}>{`${e.name}, ${e.title}, ` +
@@ -201,7 +207,7 @@ export function RequestRecord(p: { id: string }) {
                           className={`${b.btn} ${b.quiet}`}
                           onClick={() => dispatch({
                             type: "hiring-message-undo", id: e.id })}>
-                          Take back</button>
+                          {t("swHiring.rrTakeBack")}</button>
                       </span>
                     )}
                   </li>
@@ -213,50 +219,52 @@ export function RequestRecord(p: { id: string }) {
                 send();
               }}>
                 <label className={h.field}>
-                  <span>Write a message</span>
+                  <span>{t("swHiring.rrWrite")}</span>
                   <textarea value={message} rows={3}
                     onChange={(e) => setMessage(e.target.value)} />
-                  <small>Everyone on this request sees it, here and on
-                    Home. No email is sent.</small>
+                  <small>{t("swHiring.rrWriteHint")}</small>
                 </label>
                 <div className={h.actions}>
                   <button type="submit" className={`${b.btn} ${b.secondary}`}
-                    disabled={message.trim() === ""}>Send</button>
+                    disabled={message.trim() === ""}>
+                    {t("swHiring.gSend")}</button>
                 </div>
               </form>
             </div>
           ) },
-          { id: "jd", label: "Job description", render: () => (
+          { id: "jd", label: t("swHiring.gJobDescription"), render: () => (
             <p className={h.plain}>{r.jobDescription}</p>) },
-          { id: "criteria", label: "Criteria", render: () => (
+          { id: "criteria", label: t("swHiring.gCriteria"), render: () => (
             <div className={h.stack}>
-              <h3>Must have</h3>
+              <h3>{t("swHiring.gMust")}</h3>
               <ul className={h.list}>{r.mustHave.map((x) =>
                 <li key={x}>{x}</li>)}</ul>
-              <h3>Nice to have</h3>
-              {r.niceToHave.length === 0 ? <p className={h.quiet}>None
-                listed.</p> : <ul className={h.list}>{r.niceToHave.map((x) =>
-                <li key={x}>{x}</li>)}</ul>}
-              <h3>Interview stages</h3>
+              <h3>{t("swHiring.gNice")}</h3>
+              {r.niceToHave.length === 0 ? <p className={h.quiet}>
+                {t("swHiring.rrNoneListed")}</p>
+                : <ul className={h.list}>{r.niceToHave.map((x) =>
+                  <li key={x}>{x}</li>)}</ul>}
+              <h3>{t("swHiring.gStages")}</h3>
               <ol className={h.list}>{r.stages.map((x) => (
                 <li key={x.name}>{`${x.name}: ` +
                   x.panel.map((q) => q.name).join(", ")}</li>))}</ol>
             </div>
           ) },
-          { id: "timeline", label: "Timeline", render: () => (
+          { id: "timeline", label: t("swHiring.gTimeline"), render: () => (
             <div className={h.stack}>
               <Track r={r} />
-              <ol className={h.rows} aria-label="Timeline">
+              <ol className={h.rows} aria-label={t("swHiring.gTimeline")}>
                 {timeline.map((m, i) => (
                   <li key={m.key} className={h.row}>
                     <span className={h.rowHead}>
                       <span className={h.mileNo} data-state={m.state}
                         aria-hidden="true">{i + 1}</span>{m.label}</span>
                     <span>{m.state === "done" && m.due !== null
-                      ? `Target was ${m.due.display}` : m.text}</span>
+                      ? t("swHiring.rrTargetWas", { date: m.due.display })
+                      : m.text}</span>
                     <span className={h.rowEnd} data-state={m.state}>
                       <Dot tone={MILE_TONE[m.state]}>
-                      {MILE_WORD[m.state]}</Dot></span>
+                      {t(MILE_WORD[m.state])}</Dot></span>
                   </li>
                 ))}
               </ol>
@@ -264,7 +272,7 @@ export function RequestRecord(p: { id: string }) {
             </div>
           ) },
           ...(req === undefined ? [] : [{ id: "candidates",
-            label: "Candidates", render: () => (
+            label: t("swHiring.gCandidates"), render: () => (
               <Candidates r={r} />) }]),
         ]} />
       <Sheet open={asking !== null} title={asking?.label ?? ""}
@@ -273,19 +281,18 @@ export function RequestRecord(p: { id: string }) {
           <form className={h.stack} onSubmit={(e) => {
             e.preventDefault();
             if (asking.note === "required" && note.trim() === "") {
-              setNoteProblem("Say what should change, or why.");
+              setNoteProblem(t("swHiring.rrNoteProblem"));
               return;
             }
             take(asking, note.trim());
             setAsking(null);
           }}>
             <label className={h.field}>
-              <span>{asking.note === "required" ? "What and why"
-                : "A note (optional)"}</span>
+              <span>{asking.note === "required" ? t("swHiring.rrWhatWhy")
+                : t("swHiring.rrNoteOptional")}</span>
               <textarea value={note} onChange={(e) =>
                 setNote(e.target.value)} />
-              <small>It goes in the request's messages for everyone on
-                it.</small>
+              <small>{t("swHiring.rrNoteHint")}</small>
             </label>
             {noteProblem !== "" && <p className={h.problems}
               role="alert">{noteProblem}</p>}
@@ -303,15 +310,13 @@ export function RequestRecord(p: { id: string }) {
 
 /** "1 person from 18 Jan 2027": the figures' basis, in words. */
 function headWords(d: ReturnType<typeof useDemo>["data"],
-  s: ReturnType<typeof useDemo>["state"], r: RequestNow): string {
+  s: ReturnType<typeof useDemo>["state"], r: RequestNow, t: T): string {
   const c = hireCost(d, s, r);
-  const basis = `Costed for ${r.headcount === 1 ? "1 person"
-    : `${r.headcount} people`} from ${r.start.display}, at the foot of ` +
-    `grade ${r.grade}.`;
+  const basis = t("swHiring.rrCosted", { people: t("swHiring.gPeople",
+    { count: r.headcount }), start: r.start.display, grade: r.grade });
   if (c.leftAfter >= 0n) return basis;
-  return `${basis} ${c.position !== null ? "Over budget: it costs more " +
-    "than the position's budget left." : "It costs more than is left " +
-    "unspent today; a new position brings its own budget."}`;
+  return `${basis} ${c.position !== null ? t("swHiring.rrOverPos")
+    : t("swHiring.rrOverNew")}`;
 }
 
 /**
@@ -322,14 +327,15 @@ function headWords(d: ReturnType<typeof useDemo>["data"],
  * set beside what is left unspent across the budget today.
  */
 function costStats(d: ReturnType<typeof useDemo>["data"],
-  s: ReturnType<typeof useDemo>["state"], r: RequestNow): RecordStat[] {
+  s: ReturnType<typeof useDemo>["state"], r: RequestNow,
+  t: T): RecordStat[] {
   const c = hireCost(d, s, r);
   const ex = d.hiring.explain;
   const rows = budgetRows(d, s);
-  const leftLabel = c.position !== null ? "Budget left"
-    : "Left unspent today";
+  const leftLabel = c.position !== null ? t("swHiring.rrBudgetLeft")
+    : t("swHiring.gLeftUnspent");
   return [
-    { label: "First-year cost", value: (
+    { label: t("swHiring.gFirstYearCost"), value: (
       <Explainable explanation={ex.hire(r.id, r.title, c.cost,
         c.headcount)}>
         <Money value={c.firstYear} tween={false} />
@@ -343,10 +349,10 @@ function costStats(d: ReturnType<typeof useDemo>["data"],
           title: `${x.title}, ${x.departmentText}`, value: x.left })))}>
         <Money value={c.leftNow} tween={false} />
       </Explainable>) },
-    { label: c.position !== null ? "Left after this hire"
-      : "Unspent less this cost", value: (
+    { label: c.position !== null ? t("swHiring.gLeftAfter")
+      : t("swHiring.gUnspentLess"), value: (
       <Explainable explanation={ex.after(r.id, r.title, { leftLabel,
-        leftNow: c.leftNow, lessLabel: "First-year cost",
+        leftNow: c.leftNow, lessLabel: t("swHiring.gFirstYearCost"),
         less: c.firstYear })}>
         <Money value={c.leftAfter} tween={false} />
       </Explainable>) }];
@@ -359,42 +365,46 @@ function costStats(d: ReturnType<typeof useDemo>["data"],
  */
 function Track(p: { r: RequestNow }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const ms = timelineOf(data, state, p.r);
-  const t = trackOf(data, p.r, ms);
-  const first = t.late[0];
+  const tk = trackOf(data, p.r, ms);
+  const first = tk.late[0];
   const words = p.r.signedOffIso === null
-    ? "The targets are set once the General manager signs off."
-    : first !== undefined ? `Behind plan: ${first.label.toLowerCase()}, ` +
-      `${first.text}.${t.late.length > 1 ? ` ${t.late.length - 1} more ` +
-        `${t.late.length === 2 ? "target is" : "targets are"} late.` : ""}`
-      : ms.every((m) => m.state === "done") ? "Every target is met."
-        : "On plan: every target so far is met.";
-  const placed = t.points.filter((x) => x.at !== null);
+    ? t("swHiring.rrTrackNone")
+    : first !== undefined ? t("swHiring.rrTrackBehind", {
+      label: first.label.toLowerCase(), text: first.text }) +
+      (tk.late.length > 1 ? " " + t("swHiring.rrTrackMore",
+        { count: tk.late.length - 1 }) : "")
+      : ms.every((m) => m.state === "done") ? t("swHiring.rrTrackMet")
+        : t("swHiring.rrTrackOnPlan");
+  const placed = tk.points.filter((x) => x.at !== null);
   return (
     <div className={h.track}>
       <p className={h.trackWords} data-late={first !== undefined}>
         {words}</p>
       {placed.length > 0 && (
-        <div className={h.trackLine} role="img" aria-label={`Targets ` +
-          `from the sign-off to the start; today is ${t.todayText}.`}>
+        <div className={h.trackLine} role="img"
+          aria-label={t("swHiring.rrTrackAria",
+            { today: tk.todayText })}>
           <span className={h.trackRail} />
           {placed.map((x, i) => (
             <span key={x.key} className={h.trackDot} data-state={x.state}
               style={{ insetInlineStart: `${(x.at ?? 0) * 100}%` }}
               title={`${x.label}, ${x.dueText}`}>{i + 1}</span>
           ))}
-          {t.today !== null && (
-            <span className={h.trackToday} data-end={t.today > 0.75}
-              style={{ insetInlineStart: `${t.today * 100}%` }}>
-              <span>Today</span></span>
+          {tk.today !== null && (
+            <span className={h.trackToday} data-end={tk.today > 0.75}
+              style={{ insetInlineStart: `${tk.today * 100}%` }}>
+              <span>{t("swHiring.rrToday")}</span></span>
           )}
         </div>
       )}
       {placed.length > 0 && (
         <div className={h.trackEnds} aria-hidden="true">
-          <span>{`Signed off ${data.hiring.dateText(
-            p.r.signedOffIso ?? "")}`}</span>
-          <span>{`Starts ${p.r.start.display}`}</span>
+          <span>{t("swHiring.rrSignedOffOn", { date: data.hiring
+            .dateText(p.r.signedOffIso ?? "") })}</span>
+          <span>{t("swHiring.rrStartsOn",
+            { date: p.r.start.display })}</span>
         </div>
       )}
     </div>
@@ -412,43 +422,50 @@ function Flip(p: { keys: string[]; children: ReactNode }) {
 function Summary(p: { r: RequestNow; band: { min: Fils; max: Fils };
   staff: boolean }) {
   const { data } = useDemo();
+  const { t } = useLocale();
   const r = p.r;
   return (
     <KeyValues items={[
-      { label: "Hiring manager", value: r.hiringManagerName },
-      { label: "Reason", value: r.reason === "replacement"
-        ? `Replaces ${r.replacesName ?? "someone who left"}`
-        : "A new role" },
-      { label: "Urgency", value: data.hiring.urgencyText[r.urgency] },
-      { label: "Days to find someone", value: `${r.timeToFillDays} days, ` +
-        "from the sign-off" },
-      { label: "Grade", value: `Grade ${r.grade}` },
-      { label: "Basic pay band", value: <><Money value={p.band.min}
-        size="sm" tween={false} />{" to "}<Money value={p.band.max}
+      { label: t("swHiring.gHiringManager"), value: r.hiringManagerName },
+      { label: t("swHiring.gReason"), value: r.reason === "replacement"
+        ? t("swHiring.rrReplaces", { name: r.replacesName ??
+          t("swHiring.rrSomeoneLeft") })
+        : t("swHiring.gNewRole") },
+      { label: t("swHiring.gUrgency"),
+        value: data.hiring.urgencyText[r.urgency] },
+      { label: t("swHiring.gDaysToFind"), value:
+        t("swHiring.rrDaysFromSign", { n: r.timeToFillDays }) },
+      { label: t("swHiring.gGrade"),
+        value: t("swHiring.gGradeN", { grade: r.grade }) },
+      { label: t("swHiring.gBasicBand"), value: <><Money
+        value={p.band.min} size="sm" tween={false} />{" "}
+        {t("swHiring.gTo")}{" "}<Money value={p.band.max}
         size="sm" tween={false} /></> },
-      { label: "Position", value: r.budgetId === null
-        ? "A new position: the budget is signed off with this request"
+      { label: t("swHiring.gPosition"), value: r.budgetId === null
+        ? t("swHiring.rrNewPosBudget")
         : p.staff ? <a className={h.link} href={hrefOf("people", "hiring",
-          "budget", r.budgetId)}>Budgeted position</a>
-          : "A budgeted position" },
+          "budget", r.budgetId)}>{t("swHiring.rrBudgetedPos")}</a>
+          : t("swHiring.rrABudgetedPos") },
     ]} />
   );
 }
 
 function Candidates(p: { r: RequestNow }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const xs = candidatesOf(data, state, p.r);
   const staff = state.role === "hr" || state.role === "gm";
   if (xs.length === 0) {
-    return <p className={h.quiet}>Nobody has applied yet.</p>;
+    return <p className={h.quiet}>{t("swHiring.rrNobody")}</p>;
   }
   return (
     <div className={h.stack}>
-      <ul className={h.rows} aria-label="Candidates">
+      <ul className={h.rows} aria-label={t("swHiring.gCandidates")}>
         {xs.map((c) => (
           <li key={c.id} className={h.row}>
             <span className={h.rowHead}>{c.name}</span>
-            <span>{`${c.source}, applied ${c.appliedOn.display}`}</span>
+            <span>{t("swHiring.rrApplied", { source: c.source,
+              date: c.appliedOn.display })}</span>
             <span className={h.rowEnd}><Dot tone="neutral">
               {STAGE_WORD[c.now]}</Dot></span>
           </li>
@@ -456,7 +473,7 @@ function Candidates(p: { r: RequestNow }) {
       </ul>
       {staff && (
         <a className={h.link} href={hrefOf("people", "moves", "board")}>
-          Open the candidates board</a>
+          {t("swHiring.rrOpenBoard")}</a>
       )}
     </div>
   );
@@ -468,6 +485,7 @@ function EditSheet(p: { r: RequestNow; onClose(): void }) {
   const actor = useActor();
   const toast = useToast();
   const r = p.r;
+  const { t } = useLocale();
   const role = data.hiring.roles().find((x) => x.jobKey === r.jobKey);
   const [jd, setJd] = useState(r.jobDescription);
   const [must, setMust] = useState(r.mustHave.join("\n"));
@@ -480,7 +498,7 @@ function EditSheet(p: { r: RequestNow; onClose(): void }) {
   const split = (s: string) => s.split("\n").map((x) => x.trim())
     .filter((x) => x !== "");
   return (
-    <Sheet open title="Edit the request" onClose={p.onClose}>
+    <Sheet open title={t("swHiring.rrEditRequest")} onClose={p.onClose}>
       <form className={h.stack} onSubmit={(e) => {
         e.preventDefault();
         const found = data.hiring.check({ jobKey: r.jobKey,
@@ -496,33 +514,34 @@ function EditSheet(p: { r: RequestNow; onClose(): void }) {
           jobDescription: jd, mustHave: split(must),
           niceToHave: split(nice), grade, timeToFillDays: Number(ttf),
           by: actor.id, role: actor.role, on: actor.on } });
-        toast.show(`${r.title}: request edited`, () =>
+        toast.show(t("swHiring.rrToastEdited", { title: r.title }), () =>
           dispatch({ type: "hiring-edit-undo", id }));
         p.onClose();
       }}>
         <label className={h.field}>
-          <span>Job description</span>
+          <span>{t("swHiring.gJobDescription")}</span>
           <textarea value={jd} rows={10}
             onChange={(e) => setJd(e.target.value)} />
         </label>
         <label className={h.field}>
-          <span>Must have (one per line)</span>
+          <span>{t("swHiring.rrMustLines")}</span>
           <textarea value={must} onChange={(e) => setMust(e.target.value)} />
         </label>
         <label className={h.field}>
-          <span>Nice to have (one per line)</span>
+          <span>{t("swHiring.rrNiceLines")}</span>
           <textarea value={nice} onChange={(e) => setNice(e.target.value)} />
         </label>
         <label className={h.field}>
-          <span>Grade</span>
+          <span>{t("swHiring.gGrade")}</span>
           <select value={grade} onChange={(e) =>
             setGrade(Number(e.target.value))}>
             {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((g) => (
-              <option key={g} value={g}>{`Grade ${g}`}</option>))}
+              <option key={g} value={g}>{t("swHiring.gGradeN",
+                { grade: g })}</option>))}
           </select>
         </label>
         <label className={h.field}>
-          <span>Days to find someone</span>
+          <span>{t("swHiring.gDaysToFind")}</span>
           <input type="number" inputMode="numeric" value={ttf} min={14}
             max={120} onChange={(e) => setTtf(e.target.value)} />
         </label>
@@ -530,7 +549,7 @@ function EditSheet(p: { r: RequestNow; onClose(): void }) {
           {problem}</p>}
         <div className={h.actions}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Save</button>
+            {t("swHiring.gSave")}</button>
         </div>
       </form>
     </Sheet>

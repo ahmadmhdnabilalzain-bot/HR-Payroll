@@ -12,6 +12,8 @@ import { CaseActions } from "./CaseActions";
 import { ruleWord, rungWord } from "./letter";
 import { imposeLeft, mayAct, STATUS_KEY, visibleCases } from "./model";
 import { warningPdf } from "./pdf";
+import { eventWord } from "./sickWords";
+import { SickCasePage } from "./SickCase";
 import type { CaseStatus, WarnCase } from "./state";
 import s from "./warnings.module.css";
 
@@ -103,6 +105,7 @@ export function CasePage(p: { id: string }) {
       </section>
     );
   }
+  if (k.sick !== undefined) return <SickCasePage c={k} />;
   const day = (iso: string): string => formatDate(iso, lang);
   const nm = (id: string): string => data.people.person(id)?.name[lang]
     ?? id;
@@ -175,7 +178,7 @@ export function CasePage(p: { id: string }) {
             <ol className={s.history}>
               {k.events.map((e, i) => (
                 <li key={`${e.kind}${i}`}>{day(e.on)}{": "}
-                  {t(`warnings.ev_${e.kind}`)}</li>))}
+                  {eventWord(lang, e.kind)}</li>))}
             </ol>
           </div>
         </div>

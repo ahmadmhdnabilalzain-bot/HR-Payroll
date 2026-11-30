@@ -1,5 +1,5 @@
 import { fils } from "@payroll/engine";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { formatDayMonth, formatNumber } from "../i18n/format";
 import { Money } from "../ui/Money";
 import { PageFoot, PageHead } from "../ui/templates";
@@ -8,21 +8,28 @@ import { calcSocial } from "./calc";
 import { socialDoc } from "./docs";
 import { explainSocial, pct } from "./explain";
 import { Cell, Kpi, NoData, ReportButtons, SourceLine } from "./parts";
+import type { Params } from "./params";
+import { PeriodSelect, SaveViewBar } from "./SaveViewBar";
 import { useInsights } from "./useInsights";
+import { inPeriod, periodOf } from "./views";
 import type { WordKey } from "./words";
 import s from "./insights.module.css";
 import l from "../ledger/ledger.module.css";
 
 /** `#/insights/social`: followers, posts, reach and engagement of the
  * company's own accounts, each platform and the top posts. */
-export function SocialPage() {
+export function SocialPage(p: { params?: Params }) {
   const api = useInsights();
   const { say, lang, soc } = api;
-  const c = useMemo(() => calcSocial(soc?.rows ?? []), [soc]);
+  const fromRoute = periodOf(p.params?.["pd"]);
+  const [pd, setPd] = useState(fromRoute);
+  useEffect(() => { setPd(fromRoute); }, [fromRoute]);
+  const rows = useMemo(() => inPeriod(soc?.rows ?? [], pd), [soc, pd]);
+  const c = useMemo(() => calcSocial(rows), [rows]);
   const sourceText = soc === null ? "" : soc.origin === "demo"
     ? say("r.src.demo") : say("r.src.csv", { label: soc.label });
   const why = (id: string) => soc === null ? undefined
-    : explainSocial(id, soc.rows, { source: sourceText, lang });
+    : explainSocial(id, rows, { source: sourceText, lang });
   const num = (n: number): string => formatNumber(n, lang);
   const plat = (k: string): string => say(`p.${k}` as WordKey);
   const signed = (n: number): string =>
@@ -33,8 +40,12 @@ export function SocialPage() {
         actions={soc === null ? undefined : <ReportButtons api={api}
           data="social" doc={() => socialDoc(c, { lang,
             source: sourceText, owner: soc.owner,
-            demo: soc.origin === "demo" })} />} />
-      <SourceLine api={api} data={soc} from={c.from} to={c.to} />
+            demo: soc.origin === "demo",
+            spend: api.can("spend") })} />} />
+      <PeriodSelect value={pd} say={say} onChange={setPd} />
+      <SaveViewBar page="social" params={pd === "all" ? {} : { pd }} />
+      <SourceLine api={api} data={soc === null ? null : { ...soc, rows }}
+        from={c.from} to={c.to} />
       {soc === null ? <NoData api={api} /> : (
         <>
           <div className={s["kpis"]}>
@@ -51,7 +62,7 @@ export function SocialPage() {
               why={why("engagements")} />
             <Kpi label={say("f.rate")} value={pct(c.rate, lang)}
               why={why("rate")} />
-            {c.spendFils > 0 && (
+            {c.spendFils > 0 && api.can("spend") && (
               <Kpi label={say("f.spend")} why={why("spend")}
                 value={<Money value={fils(BigInt(c.spendFils))}
                   tween={false} />} />)}

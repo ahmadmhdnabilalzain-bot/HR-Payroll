@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/desk/concierge"
+ ],
+ "sales_manager": [
+  "#/desk/concierge"
+ ],
+ "sales_rep": [
+  "#/desk/concierge"
  ]
 }

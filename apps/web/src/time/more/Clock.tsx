@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Status } from "../../people/team/common";
 import { Field, SheetForm, useActor, useNames }
   from "../../people/files/common";
@@ -138,6 +139,7 @@ function Code(p: { seed: string }) {
 
 /** T16: kiosk attendance with a code on the wall; no face matching. */
 export function Kiosk() {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const names = useNames();
   const W = M.kiosk;
@@ -146,7 +148,8 @@ export function Kiosk() {
     <>
       <FilterList title={W.title} lede={W.lede} rows={lines}
         rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
-        segments={[{ id: "all", label: "All", match: () => true }]}
+        segments={[{ id: "all", label: t("swShifts.tmAll"),
+          match: () => true }]}
         columns={[
           { key: "p", label: W.person, render: (l) =>
             names.name(l.employeeId) },

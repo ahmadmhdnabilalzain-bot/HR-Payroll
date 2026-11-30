@@ -1,0 +1,146 @@
+import { useMemo } from "react";
+import { ExplainLink } from "../components/explain";
+import { hrefOf } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { formatDate } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
+import b from "../ui/button.module.css";
+import { Money } from "../ui/Money";
+import { RowLink } from "../ui/RowLink";
+import { PageFoot, PageHead } from "../ui/templates";
+import { daysPlain, keyOf, maskIban, toFils } from "./norm";
+import { balancesHeld, overlayPeople } from "./overlay";
+import { batchExplain, heldExplain } from "./explain";
+import { useDemoPeople, useSay } from "./shared";
+import { say as sayIn } from "./strings";
+import s from "./dataimport.module.css";
+
+/** `#/dimport`: the batches, and what the imports hold. */
+export function Overview() {
+  const say = useSay();
+  const { lang } = useLocale();
+  const { state } = useDemo();
+  const demo = useDemoPeople();
+  const batches = state.diBatches;
+  const people = useMemo(() => overlayPeople(demo, batches),
+    [demo, batches]);
+  const held = useMemo(() => [...balancesHeld(batches)], [batches]);
+  const live = batches.filter((x) => x.status !== "rolled-back");
+  const rolled = batches.length - live.length;
+  const perBatch = (k: "people" | "balances") => live.filter((x) =>
+    x.kind === k).map((x) => ({ no: x.no, n: x.kind === "people"
+    ? x.people.length : x.balances.length }));
+  const nameOf = new Map(demo.map((p) => [keyOf(p.id), p.nameEn]));
+  return (
+    <div className={s.frame}>
+      <PageHead title={say("title")} lede={say("lede")}
+        actions={<a className={`${b.btn} ${b.quiet}`}
+          href={hrefOf("dimport", "settings")}>{say("settingsLink")}</a>} />
+      <div className={s.row}>
+        <a className={`${b.btn} ${b.primary}`} data-testid="di-go-people"
+          href={hrefOf("dimport", "people")}>{say("peopleFile")}</a>
+        <a className={`${b.btn} ${b.secondary}`} data-testid="di-go-balances"
+          href={hrefOf("dimport", "balances")}>{say("balancesFile")}</a>
+      </div>
+      <div className={s.cards}>
+        <div className={s.card} data-testid="di-live">
+          <span className={s.muted}>{say("liveBatches")}</span>
+          <span className={s.big}>{live.length}</span>
+          <ExplainLink explanation={batchExplain(lang, "live", batches)}>
+            {say("why")}</ExplainLink>
+        </div>
+        <div className={s.card} data-testid="di-rolled">
+          <span className={s.muted}>{say("rolledBack")}</span>
+          <span className={s.big}>{rolled}</span>
+          <ExplainLink explanation={batchExplain(lang, "rolled", batches)}>
+            {say("why")}</ExplainLink>
+        </div>
+        <div className={s.card} data-testid="di-people-held">
+          <span className={s.muted}>{say("importedPeople")}</span>
+          <span className={s.big}>{people.length}</span>
+          <ExplainLink explanation={heldExplain(lang, "people",
+            perBatch("people"), people.length)}>{say("why")}</ExplainLink>
+        </div>
+        <div className={s.card} data-testid="di-balances-held">
+          <span className={s.muted}>{say("balanceRows")}</span>
+          <span className={s.big}>{held.length}</span>
+          <ExplainLink explanation={heldExplain(lang, "balances",
+            perBatch("balances"), held.length)}>{say("why")}
+          </ExplainLink>
+        </div>
+      </div>
+      <section className={s.block} aria-labelledby="di-batches">
+        <h2 className={s.h2} id="di-batches">{say("batches")}</h2>
+        {batches.length === 0
+          ? <p className={s.note} data-testid="di-none">{say("none")}</p> : (
+            <ul className={s.list}>
+              {[...batches].reverse().map((x) => (
+                <li key={x.no}>
+                  <RowLink href={hrefOf("dimport", "batch", String(x.no))}
+                    className={s.line}>
+                    <strong>{sayIn(lang, "batchLine", { no: x.no,
+                      kind: sayIn(lang, x.kind === "people"
+                        ? "kindPeople" : "kindBalances"),
+                      when: formatDate(x.on, lang) })}</strong>
+                    <span className={s.muted}>{sayIn(lang,
+                      x.status === "live" ? "stLive"
+                        : x.status === "pending" ? "stPending"
+                          : "stRolled")}</span>
+                  </RowLink>
+                </li>))}
+            </ul>)}
+      </section>
+      {people.length > 0 && (
+        <section className={s.block} aria-labelledby="di-overlay">
+          <h2 className={s.h2} id="di-overlay">{say("overlayHead")}</h2>
+          <p className={s.muted}>{say("overlayNote")}</p>
+          <div className={s.scroll}>
+            <table className={s.table} data-testid="di-overlay">
+              <thead><tr><th>{say("colId")}</th><th>{say("colName")}</th>
+                <th>{say("f.department")}</th><th>{say("f.iban")}</th></tr>
+              </thead>
+              <tbody>
+                {people.map((p) => (
+                  <tr key={p.key}>
+                    <td>{p.id}</td>
+                    <td>{lang === "ar" ? p.fields.nameAr ?? p.fields.nameEn
+                      : p.fields.nameEn ?? p.fields.nameAr ??
+                        nameOf.get(p.key)}</td>
+                    <td>{p.fields.department ?? ""}</td>
+                    <td>{p.fields.iban === undefined ? ""
+                      : maskIban(p.fields.iban)}</td>
+                  </tr>))}
+              </tbody>
+            </table>
+          </div>
+        </section>)}
+      {held.length > 0 && (
+        <section className={s.block} aria-labelledby="di-held">
+          <h2 className={s.h2} id="di-held">{say("balancesHead")}</h2>
+          <div className={s.scroll}>
+            <table className={s.table} data-testid="di-held">
+              <thead><tr><th>{say("colId")}</th>
+                <th className={s.end}>{say("colGross")}</th>
+                <th className={s.end}>{say("colDeductions")}</th>
+                <th className={s.end}>{say("colLeave")}</th>
+                <th className={s.end}>{say("colGratuity")}</th></tr></thead>
+              <tbody>
+                {held.map(([k, v]) => (
+                  <tr key={k}>
+                    <td>{k}</td>
+                    <td className={s.end}><Money value={toFils(v.ytdGross)}
+                      tween={false} /></td>
+                    <td className={s.end}><Money
+                      value={toFils(v.ytdDeductions)} tween={false} /></td>
+                    <td className={s.end}>{daysPlain(v.leaveDays)}</td>
+                    <td className={s.end}><Money value={toFils(v.gratuity)}
+                      tween={false} /></td>
+                  </tr>))}
+              </tbody>
+            </table>
+          </div>
+        </section>)}
+      <PageFoot />
+    </div>
+  );
+}

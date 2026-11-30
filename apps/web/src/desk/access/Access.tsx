@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
@@ -21,6 +22,7 @@ import { IDEA, leaversOf, reviewTask, type Leaver } from "./model";
  * read.
  */
 export function Access(p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const { state } = useDemo();
   const all = leaversOf(c, state);
@@ -28,35 +30,30 @@ export function Access(p: { rest: string[] }) {
   const shown = id === undefined ? all
     : all.filter((x) => x.employeeId === id);
   return (
-    <Page id="access" title="Access review for leavers"
-      lede="The company's own systems each leaver must lose, and the
-        equipment still held, with a task for IT to close what is open."
-      {...(id === undefined ? {} : { back: { label: "Access review",
+    <Page id="access" title={t("swDesk.accessTitle")}
+      lede={t("swDesk.accessLede")}
+      {...(id === undefined ? {} : { back: { label: t("swDesk.accessBack"),
         href: hrefOf("desk", "access") } })}
       actions={<DownloadDoc filename="access-review"
         doc={() => accessDoc(all, c.asOf)} />}>
-      <Strip items={[["Leaving or recently left", all.length],
-        ["Systems still open", all.reduce((n, x) => n + x.open, 0)],
-        ["Past the last day with access open", all.filter((x) =>
+      <Strip items={[[t("swDesk.accessStatLeaving"), all.length],
+        [t("swDesk.accessStatOpen"), all.reduce((n, x) => n + x.open, 0)],
+        [t("swDesk.accessStatLate"), all.filter((x) =>
           x.late).length]]} />
       {shown.length === 0 ? (
-        <p className={s.muted}>No one is leaving or has left in the last
-          90 days.</p>
+        <p className={s.muted}>{t("swDesk.accessEmpty")}</p>
       ) : (
-        <ul className={s.list} aria-label="Leavers">
+        <ul className={s.list} aria-label={t("swDesk.accessListLabel")}>
           {shown.map((x) => <Card key={x.employeeId} x={x} />)}
         </ul>)}
-      <Basis>Read from: the leaving list, the staff list and IT's record
-        of equipment. The list of systems is the company's own entry:
-        company-owned systems only, no personal account and no private
-        message is read. Marking a system closed records that a person
-        did it; this page closes nothing itself.</Basis>
+      <Basis>{t("swDesk.accessBasis")}</Basis>
     </Page>
   );
 }
 
 function Card(p: { x: Leaver }) {
   const { x } = p;
+  const { t } = useLocale();
   const c = useDeskLite();
   const act = useDo();
   const it = c.viewer.role === "it";
@@ -69,45 +66,52 @@ function Card(p: { x: Leaver }) {
         <h2 className={s.cardTitle}>{it ? x.name : (
           <a href={itemHref("desk", deskItemId("access", x.employeeId))}>
             {x.name}</a>)}</h2>
-        <Pill strong={x.late}>{x.open === 0 ? "All closed" : x.late
-          ? "Late: access still open" : "Access open"}</Pill>
+        <Pill strong={x.late}>{x.open === 0 ? t("swDesk.accessPillClosed")
+          : x.late ? t("swDesk.accessPillLate")
+            : t("swDesk.accessPillOpen")}</Pill>
       </div>
-      <p className={s.meta}>{x.role}. {x.stage === "leaving"
-        ? "Last working day" : "Left on"} {day(x.lastDay)}.</p>
-      <ul className={s.choices} aria-label={`Systems for ${x.name}`}>
+      <p className={s.meta}>{t(x.stage === "leaving"
+        ? "swDesk.accessMetaLeaving" : "swDesk.accessMetaLeft",
+      { role: x.role, day: day(x.lastDay) })}</p>
+      <ul className={s.choices} aria-label={t("swDesk.accessSystemsFor",
+        { name: x.name })}>
         {x.systems.map((y) => (
           <li key={y.system.id} className={s.check}>
             <span>{y.system.name}
               <span className={s.meta}> {y.system.owner}</span></span>
             {y.state === "closed" ? (
-              <Pill strong>Closed {day(y.closedOn!)}</Pill>
+              <Pill strong>{t("swDesk.accessClosedOn",
+                { day: day(y.closedOn!) })}</Pill>
             ) : (
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => act.log({ idea: IDEA, kind: "access-close",
                   ref: x.employeeId, data: { system: y.system.id } },
-                "Marked closed.")}>
-                Mark {y.system.name} closed</button>)}
+                t("swDesk.accessToastClosed"))}>
+                {t("swDesk.accessMarkOne", { system: y.system.name })}
+              </button>)}
           </li>))}
       </ul>
       {x.equipment.length > 0 && (
-        <p className={s.meta}>Equipment still held: {x.equipment.map((a) =>
-          `${a.tag} ${a.model.name}`).join("; ")}.</p>)}
+        <p className={s.meta}>{t("swDesk.accessEquipment", { list:
+          x.equipment.map((a) => `${a.tag} ${a.model.name}`)
+            .join("; ") })}</p>)}
       {open.length > 0 && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => act.logMany(open.map((y) => ({ idea: IDEA,
               kind: "access-close", ref: x.employeeId,
               data: { system: y.system.id } })),
-            `${String(open.length)} marked closed.`)}>
-            Mark all {open.length} closed</button>
+            t("swDesk.accessToastMany", { n: open.length }))}>
+            {t("swDesk.accessMarkAll", { n: open.length })}</button>
           {x.reviewTaskId === null && (
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => act.book({ title: task.title,
                 assigneeId: personFor(c.d, "it"), dueDate: task.dueDate,
                 note: task.note }, { idea: IDEA, kind: "access-review",
-                ref: x.employeeId }, "Review booked for IT.")}>
-              Book the review for IT</button>)}
-          {x.reviewTaskId !== null && <Pill>Review booked for IT</Pill>}
+                ref: x.employeeId }, t("swDesk.accessToastBooked"))}>
+              {t("swDesk.accessBookBtn")}</button>)}
+          {x.reviewTaskId !== null && (
+            <Pill>{t("swDesk.accessBookedPill")}</Pill>)}
         </div>)}
     </li>
   );

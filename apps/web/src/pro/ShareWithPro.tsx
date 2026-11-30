@@ -2,6 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { dayText } from "../people/words";
 import type { ExpiryView } from "../people/expiry/model";
 import b from "../ui/button.module.css";
@@ -49,6 +50,7 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
   onClosed?(): void }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const [open, setOpen] = useState(p.autoOpen === true);
   const row = p.row;
   const active = activeCaseFor(data, state, row.id);
@@ -60,15 +62,16 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
   if (state.role !== "hr") return null;
   if (active !== undefined && sentId === null) {
     return <a className={`${b.btn} ${b.quiet}`}
-      href={caseHref(active.case.id)}>Open PRO case</a>;
+      href={caseHref(active.case.id)}>
+      {t("swProMeDocs.proShareOpenCase")}</a>;
   }
   if (assigned === null) {
     return (
       <span className={s.row}>
         <button type="button" className={`${b.btn} ${b.quiet}`} disabled>
-          Share with PRO</button>
+          {t("swProMeDocs.proShareTitle")}</button>
         <a className={s.meta} href={hrefOf("setup", "pro")}>
-          No PRO is assigned. Set one in Setup.</a>
+          {t("swProMeDocs.proShareNoPro")}</a>
       </span>
     );
   }
@@ -94,7 +97,7 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
       deadline: asked, urgency: data.pro.urgency(row.daysLeft),
       requestType: pkg.requestType } });
     setSentId(`pc-${seq}`);
-    toast.show(`Shared with ${pro.name}. Case ${ref}.`,
+    toast.show(t("swProMeDocs.proShareToast", { name: pro.name, ref }),
       () => { dispatch({ type: "pro-unshare", caseId: `pc-${seq}` });
         setSentId(null); });
   };
@@ -103,31 +106,38 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
   return (
     <>
       <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => setOpen(true)}>Share with PRO</button>
-      <Sheet open={open} title="Share with PRO" onClose={close}>
+        onClick={() => setOpen(true)}>
+        {t("swProMeDocs.proShareTitle")}</button>
+      <Sheet open={open} title={t("swProMeDocs.proShareTitle")}
+        onClose={close}>
         <div className={s.stack}>
           <Facts items={[
-            ["Case reference", ref], ["Request", pkg.requestType],
-            ["Who or what", pkg.holder],
-            ["Paper", `${pkg.paper.kind}, ${pkg.paper.number}`],
-            ["Issued", dayText(pkg.paper.issuedOn, "en")],
-            ["Ends", `${dayText(pkg.paper.expiresOn, "en")} ` +
+            [t("swProMeDocs.proShareRef"), ref],
+            [t("swProMeDocs.proFactRequest"), pkg.requestType],
+            [t("swProMeDocs.proShareWho"), pkg.holder],
+            [t("swProMeDocs.proFactPaper"),
+              `${pkg.paper.kind}, ${pkg.paper.number}`],
+            [t("swProMeDocs.proFactIssued"),
+              dayText(pkg.paper.issuedOn, "en")],
+            [t("swProMeDocs.proFactEnds"),
+              `${dayText(pkg.paper.expiresOn, "en")} ` +
               `(${pkg.paper.when.toLowerCase()})`],
-            ["Urgency", pkg.urgencyWord],
+            [t("swProMeDocs.proFactUrgency"), pkg.urgencyWord],
           ]} />
           {pkg.person !== null && <Facts items={[
-            ["Employee", pkg.person.name],
-            ["Nationality", pkg.person.nationality],
-            ["Job title", pkg.person.jobTitle],
-            ["Passport number", pkg.person.passportNumber],
-            ["Sponsor", pkg.person.sponsor],
-            ["Contact", pkg.person.contact],
+            [t("swProMeDocs.proFactEmployee"), pkg.person.name],
+            [t("swProMeDocs.proFactNationality"), pkg.person.nationality],
+            [t("swProMeDocs.proFactJobTitle"), pkg.person.jobTitle],
+            [t("swProMeDocs.proFactPassport"), pkg.person.passportNumber],
+            [t("swProMeDocs.proFactSponsor"), pkg.person.sponsor],
+            [t("swProMeDocs.proFactContact"), pkg.person.contact],
           ]} />}
           <div className={s.block}>
-            <h3>Required documents</h3>
-            <p className={s.meta}>Files already on record are attached by
-              themselves. {missing(pkg).length === 0 ? "Nothing is missing."
-                : `${missing(pkg).length} still to come.`}</p>
+            <h3>{t("swProMeDocs.proDocsAria")}</h3>
+            <p className={s.meta}>{missing(pkg).length === 0
+              ? t("swProMeDocs.proShareFilesNone")
+              : t("swProMeDocs.proShareFilesSome",
+                { n: missing(pkg).length })}</p>
             <DocList docs={pkg.docs} />
           </div>
           <div className={s.field}>
@@ -138,53 +148,61 @@ export function ShareWithPro(p: { row: ExpiryView; autoOpen?: boolean;
               {data.pro.directory.map((x) => (
                 <option key={x.id} value={x.id}>{x.name}
                   {x.id === data.pro.suggest(row.kind, assigned.id).id
-                    ? " (suggested)" : ""}</option>
+                    ? ` ${t("swProMeDocs.proShareSuggested")}` : ""}</option>
               ))}
             </select>
           </div>
           <div className={s.field}>
-            <label htmlFor="share-deadline">Needed by</label>
+            <label htmlFor="share-deadline">
+              {t("swProMeDocs.proNeededBy")}</label>
             <input id="share-deadline" type="date" value={asked}
               disabled={sentId !== null}
               onChange={(e) => setDeadline(e.target.value)} />
           </div>
           <div className={s.field}>
-            <label htmlFor="share-note">Note from HR</label>
+            <label htmlFor="share-note">{t("swProMeDocs.proFactNote")}</label>
             <textarea id="share-note" value={text}
               disabled={sentId !== null}
               onChange={(e) => setNote(e.target.value)} />
           </div>
           <div className={s.block}>
-            <h3>Reminders, automatic</h3>
+            <h3>{t("swProMeDocs.proRemindersTitle")}</h3>
             <Reminders list={reminderPlan(asked, data.expiry.asOf,
               "shared")} />
           </div>
-          <section className={s.email} aria-label="Email preview">
-            <span className={s.meta}>To: {email.to}</span>
-            <span className={s.meta}>Subject: {email.subject}</span>
+          <section className={s.email}
+            aria-label={t("swProMeDocs.proShareEmailAria")}>
+            <span className={s.meta}>
+              {t("swProMeDocs.proEmailTo", { to: email.to })}</span>
+            <span className={s.meta}>
+              {t("swProMeDocs.proEmailSubject", { subject: email.subject })}
+            </span>
             <pre>{email.body}</pre>
           </section>
           <p className={s.note}>{data.pro.note}</p>
           {sentId === null ? (
             <span className={s.row}>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={send}>Send to PRO</button>
+                onClick={send}>{t("swProMeDocs.proShareSend")}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={close}>Cancel</button>
+                onClick={close}>{t("swProMeDocs.meCancel")}</button>
             </span>
           ) : (
             <span className={s.row}>
-              <span className={s.line}>Shared with {pro.name}.</span>
+              <span className={s.line}>
+                {t("swProMeDocs.proShareShared", { name: pro.name })}</span>
               <a className={`${b.btn} ${b.primary}`}
-                href={portalHash(token)}>Open as the PRO (demo)</a>
+                href={portalHash(token)}>
+                {t("swProMeDocs.proOpenAsPro")}</a>
               <a className={`${b.btn} ${b.secondary}`}
-                href={caseHref(sentId)}>Open the case</a>
+                href={caseHref(sentId)}>
+                {t("swProMeDocs.proShareOpenTheCase")}</a>
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => { dispatch({ type: "pro-unshare",
                   caseId: sentId }); setSentId(null); }}>
-                Undo the share</button>
+                {t("swProMeDocs.proShareUndo")}</button>
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={close}>Close</button>
+                onClick={close}>{t("swProMeDocs.meClose")}</button>
             </span>
           )}
         </div>

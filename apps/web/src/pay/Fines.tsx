@@ -1,8 +1,10 @@
+import { SendNotice } from "./notice/SendNotice";
 import { personOf } from "../demo/derive";
 import { useGoesIntoText } from "../hrflags/GoesInto";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
@@ -15,38 +17,40 @@ import {
 import { dayMonth, whoIs } from "./derive";
 import { usePay } from "./load";
 import { NotFound, Status } from "./parts";
-import { SendNotice } from "./notice/SendNotice";
 import type { FineChoice, FineDecision } from "./pay-state";
 import s from "./pay.module.css";
 import type { FineView } from "./types";
 
 const LIST = hrefOf("pay-run", "fines");
-const CHOICE: Record<FineChoice, string> = {
-  bank: "The company pays", recover: "Recover from the employee",
+const CHOICE: Record<FineChoice, MessageKey> = {
+  bank: "swPay.finChoiceBank", recover: "swPay.finChoiceRecover",
 };
 
 function FineStatus(p: { d: FineDecision | undefined }) {
-  return p.d === undefined ? <Status tone="check">To decide</Status>
-    : <Status tone="done">{CHOICE[p.d.choice]}</Status>;
+  const { t } = useLocale();
+  return p.d === undefined
+    ? <Status tone="check">{t("swPay.finToDecide")}</Status>
+    : <Status tone="done">{t(CHOICE[p.d.choice])}</Status>;
 }
 
 /** Who pays a fine, on its row: the same buttons as the record. */
 function FineRow(p: { f: FineView }) {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const toast = useToast();
   const d = state.fineDecisions[p.f.id];
   const goes = useGoesIntoText();
   const decide = (choice: FineChoice) => (): void => {
     dispatch({ type: "fine-decide", id: p.f.id, decision: { choice,
       by: personOf(data, state.role), on: data.payCalendar().asOf } });
-    toast.show(choice === "bank" ? "Noted: the company pays this fine"
-      : `Noted: to recover from the employee. ${goes}`,
+    toast.show(choice === "bank" ? t("swPay.finNotedBank")
+      : t("swPay.finNotedRecover", { goes }),
     () => dispatch({ type: "fine-undo", id: p.f.id }));
   };
   return (
     <RowDecision open={d === undefined} mine
-      yes={{ label: "Company pays", run: decide("bank") }}
-      no={{ label: "Recover", run: decide("recover") }}
+      yes={{ label: t("swPay.finCompanyPays"), run: decide("bank") }}
+      no={{ label: t("swPay.finRecover"), run: decide("recover") }}
       undo={() => dispatch({ type: "fine-undo", id: p.f.id })} />
   );
 }
@@ -54,47 +58,48 @@ function FineRow(p: { f: FineView }) {
 /** R24: traffic fines on company cars, waiting for a decision. */
 export function Fines() {
   const { state } = useDemo();
+  const { t } = useLocale();
   const pay = usePay();
   const d = state.fineDecisions;
   return (
-    <FilterList title="Traffic fines"
-      lede="Fines on company cars. Decide who pays each one."
+    <FilterList title={t("swPay.finTitle")} lede={t("swPay.finLede")}
       rows={pay.fines} rowKey={(f) => f.id}
       searchText={(f) => `${f.name} ${f.offence}`}
       rowHref={(f) => hrefOf("pay-run", "fines", f.id)}
       rowActions={(f) => <FineRow f={f} />}
       avatar={(f) => ({ id: f.employeeId, name: f.name })}
       segments={[
-        { id: "open", label: "To decide", match: (f) =>
+        { id: "open", label: t("swPay.finToDecide"), match: (f) =>
           d[f.id] === undefined },
-        { id: "all", label: "All", match: () => true },
+        { id: "all", label: t("swPay.shAll"), match: () => true },
       ]}
       columns={[
-        { key: "who", label: "Driver", render: (f) => f.name },
-        { key: "what", label: "Offence", render: (f) => f.offence },
-        { key: "on", label: "Date", render: (f) => f.date },
-        { key: "amt", label: "Amount", end: true, render: (f) =>
+        { key: "who", label: t("swPay.finDriver"), render: (f) => f.name },
+        { key: "what", label: t("swPay.finOffence"), render: (f) => f.offence },
+        { key: "on", label: t("swPay.shDate"), render: (f) => f.date },
+        { key: "amt", label: t("swPay.shAmount"), end: true, render: (f) =>
           <Money value={f.amount} size="sm" /> },
-        { key: "st", label: "Status", render: (f) =>
+        { key: "st", label: t("swPay.shStatus"), render: (f) =>
           <FineStatus d={d[f.id]} /> },
       ]}
-      empty="Every fine is decided. Choose All to see them." />
+      empty={t("swPay.finEmpty")} />
   );
 }
 
 export function FineRecord(p: { id: string }) {
   const pay = usePay();
+  const { t } = useLocale();
   const f = pay.fines.find((x) => x.id === p.id);
   if (f === undefined) {
-    return <NotFound what="fine" back={{ label: "Traffic fines",
-      href: LIST }} />;
+    return <NotFound what={t("swPay.finNoun")}
+      back={{ label: t("swPay.finTitle"), href: LIST }} />;
   }
   return <FinePage f={f} />;
 }
 
 function FinePage(p: { f: FineView }) {
   const f = p.f;
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const d = state.fineDecisions[f.id];
@@ -102,14 +107,15 @@ function FinePage(p: { f: FineView }) {
   const decide = (choice: FineChoice): void => {
     dispatch({ type: "fine-decide", id: f.id, decision: { choice,
       by: personOf(data, state.role), on: data.payCalendar().asOf } });
-    toast.show(choice === "bank" ? "Noted: the company pays this fine"
-      : `Noted: to recover from the employee. ${goes}`,
+    toast.show(choice === "bank" ? t("swPay.finNotedBank")
+      : t("swPay.finNotedRecover", { goes }),
     () => dispatch({ type: "fine-undo", id: f.id }));
   };
   return (
-    <RecordTabs title={f.name} lede={`${f.offence}, ${f.date}` +
-        (d?.choice === "recover" ? `. ${goes}` : "")}
-      back={{ label: "Traffic fines", href: LIST }}
+    <RecordTabs title={f.name}
+      lede={t(d?.choice === "recover" ? "swPay.finLedeGoes"
+        : "swPay.finLedeOne", { offence: f.offence, date: f.date, goes })}
+      back={{ label: t("swPay.finTitle"), href: LIST }}
       actions={(
         <>
           <SendNotice kind="fine" subject={`${f.name}: ${f.offence}`}
@@ -117,31 +123,33 @@ function FinePage(p: { f: FineView }) {
           {d === undefined ? (
             <>
               <button type="button" className={`${b.btn} ${b.secondary}`}
-                onClick={() => decide("recover")}>{CHOICE.recover}
-              </button>
+                onClick={() => decide("recover")}>
+                {t(CHOICE.recover)}</button>
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => decide("bank")}>{CHOICE.bank}</button>
+                onClick={() => decide("bank")}>
+                {t(CHOICE.bank)}</button>
             </>
           ) : (
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => dispatch({ type: "fine-undo", id: f.id })}>
-              Take back decision</button>
+              {t("swPay.partsTakeBackDecision")}</button>
           )}
         </>
       )}
       stats={[
-        { label: "Amount", value: <Money value={f.amount} size="lg" /> },
+        { label: t("swPay.shAmount"),
+          value: <Money value={f.amount} size="lg" /> },
       ]}
-      tabs={[{ id: "details", label: "Details", render: () => (
+      tabs={[{ id: "details", label: t("swPay.shDetails"), render: () => (
         <div className={s.stack}>
           <KeyValues items={[
-            { label: "Status", value: <FineStatus d={d} /> },
-            { label: "Fine number", value: f.number },
-            { label: "Date", value: f.date },
-            { label: "Driver", value: f.name },
-            ...(d === undefined ? [] : [{ label: "Decided",
-              value: `${CHOICE[d.choice]}: ${whoIs(data, d.by)}, ` +
-                dayMonth(d.on, lang) }]),
+            { label: t("swPay.shStatus"), value: <FineStatus d={d} /> },
+            { label: t("swPay.finNumber"), value: f.number },
+            { label: t("swPay.shDate"), value: f.date },
+            { label: t("swPay.finDriver"), value: f.name },
+            ...(d === undefined ? [] : [{ label: t("swPay.finDecided"),
+              value: t("swPay.finDecidedValue", { choice: t(CHOICE[d.choice]),
+                who: whoIs(data, d.by), date: dayMonth(d.on, lang) }) }]),
           ]} />
           <p className={s.note}>{f.recoveryNote}</p>
           <p className={s.note}>{f.numberNote}.</p>

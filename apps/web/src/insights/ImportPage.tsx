@@ -3,9 +3,10 @@ import { formatDate } from "../i18n/format";
 import { downloadText } from "../lib/download";
 import b from "../ui/button.module.css";
 import { PageFoot, PageHead } from "../ui/templates";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
-import { LAYOUTS, parseSocial, parseWebsite, SAMPLE, type Parsed,
-  type Problem } from "./csv";
+import { LAYOUTS, parseSocial, parseWebsite, rejectionCsv, SAMPLE,
+  type Parsed, type Problem } from "./csv";
 import { DEMO_OWNER, activeOf, type AccountType, type DataKind,
   type InsEvent } from "./model";
 import { useInsights } from "./useInsights";
@@ -15,8 +16,11 @@ import l from "../ledger/ledger.module.css";
 
 const KINDS: readonly DataKind[] = ["website", "social"];
 
-type Result = { kind: DataKind; name: string;
-  parsed: Parsed<unknown> };
+type Result = { kind: DataKind; name: string; src: string;
+  skip: boolean; parsed: Parsed<unknown> };
+
+/** The rejection report kept after an import that skipped lines. */
+type Kept = { name: string; csv: string };
 
 /** `#/insights/import`: the only ways data comes in (a CSV the company
  * brings, or the demo source), what the layouts are, and the log. */
@@ -24,6 +28,7 @@ export function ImportPage() {
   const api = useInsights();
   const { say, lang, canAct } = api;
   const toast = useToast();
+  const { t } = useLocale();
   const [kind, setKind] = useState<DataKind>("website");
   const [owner, setOwner] = useState("");
   const [acct, setAcct] = useState<AccountType>("company");
@@ -31,6 +36,8 @@ export function ImportPage() {
   const [name, setName] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [refused, setRefused] = useState<string | null>(null);
+  const [skip, setSkip] = useState(false);
+  const [report, setReport] = useState<Kept | null>(null);
   const kindWord = (k: DataKind): string => say(`i.kind.${k}` as WordKey);
   const problem = (p: Problem): string => {
     const k = wordOf("e.", p.code);
@@ -43,29 +50,40 @@ export function ImportPage() {
     setRefused(null);
   };
   const check = (): void => {
-    const parsed = kind === "website" ? parseWebsite(text)
-      : parseSocial(text);
-    setResult({ kind, name: name === "" ? "pasted text" : name,
-      parsed: parsed as Parsed<unknown> });
+    const opt = { skipRejected: skip };
+    const parsed = kind === "website" ? parseWebsite(text, opt)
+      : parseSocial(text, opt);
+    setResult({ kind, name: name === "" ? t("swW2G.imPasted") : name,
+      src: text, skip, parsed: parsed as Parsed<unknown> });
     setRefused(null);
   };
   const kept = result !== null && result.kind === kind ? result : null;
   const fileType: AccountType = kept?.parsed.accountType === "personal"
     ? "personal" : acct;
-  const good = kept !== null && kept.parsed.problems.length === 0 &&
-    kept.parsed.rows.length > 0;
+  const bad = kept?.parsed.problems ?? [];
+  const good = kept !== null && kept.parsed.rows.length > 0 &&
+    (kept.skip ? !kept.parsed.refusedFile : bad.length === 0);
+  const reportOf = (r: Result): Kept => ({ name: `insights-${r.kind}-` +
+    "rejections.csv", csv: rejectionCsv(r.parsed.problems, r.src) });
+  const download = (k: Kept): void => downloadText(k.name, k.csv,
+    "text/csv;charset=utf-8");
   const doImport = (): void => {
     if (kept === null || !good) return;
     const base = { kind: "import" as const, origin: "csv" as const,
-      owner, accountType: fileType, label: kept.name };
+      owner, accountType: fileType, label: kept.name,
+      ...(kept.skip ? { rejected: kept.parsed.rejected } : {}) };
     const why = kind === "website"
       ? api.add({ ...base, data: "website",
         rows: kept.parsed.rows as never })
       : api.add({ ...base, data: "social",
         rows: kept.parsed.rows as never });
     if (why !== null) { setRefused(say(`why.${why}` as WordKey)); return; }
-    toast.show(say("i.imported", { n: kept.parsed.rows.length,
-      owner: owner.trim() }));
+    const left = kept.skip ? kept.parsed.rejected : 0;
+    toast.show(left > 0 ? say("i.importedSkip", {
+      n: kept.parsed.rows.length, owner: owner.trim(), m: left })
+      : say("i.imported", { n: kept.parsed.rows.length,
+        owner: owner.trim() }));
+    setReport(left > 0 ? reportOf(kept) : null);
     setResult(null);
     setText("");
     setName("");
@@ -87,9 +105,11 @@ export function ImportPage() {
     setResult(null);
   };
   const detail = (e: InsEvent): string => e.kind === "import"
-    ? say("i.ev.detail.import", { kind: kindWord(e.data),
+    ? say((e.rejected ?? 0) > 0 ? "i.ev.detail.importSkip"
+      : "i.ev.detail.import", { kind: kindWord(e.data),
       source: e.origin === "demo" ? say("r.src.demo") : e.label,
-      owner: e.owner, n: e.origin === "demo" ? "-" : e.rows.length })
+      owner: e.owner, n: e.origin === "demo" ? "-" : e.rows.length,
+      m: e.rejected ?? 0 })
     : e.kind === "report" ? say("i.ev.detail.report",
       { kind: kindWord(e.data), format: e.format })
       : say("i.ev.detail.clear", { kind: kindWord(e.data) });
@@ -151,6 +171,10 @@ export function ImportPage() {
             spellCheck={false}
             onChange={(e) => edit(() => setText(e.target.value))} />
         </div>
+        <label className={s["choice"]}>
+          <input type="checkbox" checked={skip}
+            onChange={(e) => edit(() => setSkip(e.target.checked))} />
+          <span>{say("i.skip")}</span></label>
         <div className={l["acts"]}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={text.trim() === ""} onClick={check}>
@@ -162,13 +186,28 @@ export function ImportPage() {
         </div>
         {kept !== null && (
           <div role="status">
-            <p className={l["alert"]}>{kept.parsed.problems.length === 0
+            <p className={l["alert"]}>{bad.length === 0
               ? say("i.dryOk", { n: kept.parsed.rows.length })
-              : say("i.dryBad", { n: kept.parsed.problems.length })}</p>
+              : kept.skip && good ? say("i.dryAccept",
+                { n: kept.parsed.accepted, m: kept.parsed.rejected })
+                : kept.skip ? say("i.dryRefused")
+                  : say("i.dryBad", { n: bad.length })}</p>
+            {bad.length > 0 && (
+              <div className={l["acts"]}>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  onClick={() => download(reportOf(kept))}>
+                  {say("i.report")}</button>
+              </div>)}
             <ul className={s["problems"]}>
               {kept.parsed.problems.slice(0, 50).map((p, i) => (
                 <li key={`${p.row}-${p.code}-${i}`}>{problem(p)}</li>))}
             </ul>
+          </div>)}
+        {report !== null && kept === null && (
+          <div className={l["acts"]}>
+            <p className={l["note"]}>{say("i.reportKept")}</p>
+            <button type="button" className={`${b.btn} ${b.secondary}`}
+              onClick={() => download(report)}>{say("i.report")}</button>
           </div>)}
         {refused !== null && (
           <p className={l["alert"]} role="alert">{refused}</p>)}

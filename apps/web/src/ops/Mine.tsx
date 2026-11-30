@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import type { ScheduleCellRow } from "../demo/data/time-types";
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import { LinkItem } from "../ui/RowLink";
 import { useDemo } from "../demo/state";
 import { nextSwapId } from "../demo/tasks-state";
@@ -33,6 +34,7 @@ import s from "./ops.module.css";
 
 /** Ask to swap a shift with a colleague: it goes to your manager. */
 function SwapSheet(p: { cell: ScheduleCellRow | null; onClose(): void }) {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { data, state, dispatch } = useDemo();
@@ -58,41 +60,45 @@ function SwapSheet(p: { cell: ScheduleCellRow | null; onClose(): void }) {
       date: c.date, deciderId: who.approverOf(me), reason: why.trim(),
       on: data.people.asOf } });
     p.onClose();
-    toast.show(`Sent to ${who.name(who.approverOf(me))} to decide.`, () =>
+    toast.show(tr("swOkrOps.opsSwapSent",
+      { name: who.name(who.approverOf(me)) }), () =>
       dispatch({ type: "swap-ask-undo", id }));
   };
   return (
-    <Sheet open={c !== null} title="Ask for a swap" onClose={p.onClose}>
+    <Sheet open={c !== null} title={tr("swOkrOps.opsSwapAsk")}
+      onClose={p.onClose}>
       {c !== null && (
         <form className={s.form} onSubmit={(e) => {
           e.preventDefault();
           send();
         }}>
-          <p>{dayText(c.date, who.lang)}: {shiftWords(c)}</p>
-          <label htmlFor={ids.kind}>What you need</label>
+          <p>{dayText(c.date, who.lang)}: {shiftWords(c, tr)}</p>
+          <label htmlFor={ids.kind}>{tr("swOkrOps.opsSwapNeed")}</label>
           <select id={ids.kind} value={kind} onChange={(e) =>
             setKind(e.target.value === "cover" ? "cover" : "swap")}>
-            <option value="swap">Swap days with a colleague</option>
-            <option value="cover">A colleague covers my shift</option>
+            <option value="swap">{tr("swOkrOps.opsSwapKindSwap")}</option>
+            <option value="cover">{tr("swOkrOps.opsSwapKindCover")}</option>
           </select>
-          <label htmlFor={ids.to}>Colleague</label>
+          <label htmlFor={ids.to}>{tr("swOkrOps.opsSwapColleague")}</label>
           <select id={ids.to} value={pick} onChange={(e) =>
             setTo(e.target.value)}>
             {mates.map((r) => <option key={r.employeeId}
               value={r.employeeId}>{who.name(r.employeeId)}</option>)}
           </select>
           {theirs !== undefined && (
-            <p className={s.muted}>Their day: {shiftWords(theirs)}.</p>)}
-          <label htmlFor={ids.why}>Reason</label>
+            <p className={s.muted}>{tr("swOkrOps.opsSwapTheirDay",
+              { shift: shiftWords(theirs, tr) })}</p>)}
+          <label htmlFor={ids.why}>{tr("swOkrOps.opsSwapReason")}</label>
           <textarea id={ids.why} rows={2} value={why}
             onChange={(e) => setWhy(e.target.value)} />
-          <p className={s.muted}>{who.name(who.approverOf(me))} decides.
-            Your schedule changes once it is agreed. Nothing is emailed.</p>
+          <p className={s.muted}>{tr("swOkrOps.opsSwapNote",
+            { name: who.name(who.approverOf(me)) })}</p>
           <div className={s.actions}>
             <button type="submit" className={`${b.btn} ${b.primary} ` +
-              s.btn} disabled={pick === ""}>Send the request</button>
+              s.btn} disabled={pick === ""}>
+              {tr("swOkrOps.opsSwapSend")}</button>
             <button type="button" className={`${b.btn} ${b.quiet} ${s.btn}`}
-              onClick={p.onClose}>Cancel</button>
+              onClick={p.onClose}>{tr("swOkrOps.opsCancel")}</button>
           </div>
         </form>
       )}
@@ -106,6 +112,7 @@ function SwapSheet(p: { cell: ScheduleCellRow | null; onClose(): void }) {
  * my requests and where they stand are under it.
  */
 export function MySchedule() {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { state, dispatch } = useDemo();
@@ -119,21 +126,25 @@ export function MySchedule() {
     x.toId === who.me);
   return (
     <div className={tpl.page}>
-      <PageHead title="My schedule"
+      <PageHead title={tr("swOkrOps.opsMineSchedule")}
         state={row === undefined || weeks[0] === undefined
-          ? { word: "No schedule" } : weekPublished(weeks[0], state)
-            ? { word: "Published", tone: "success" } : { word: "Draft" }}
-        lede={`${who.name(who.me)}. This week and next. Tap a working ` +
-          "day to ask for a swap."} />
-      {row === undefined ? <p className={s.muted}>No schedule for you yet.
-      </p> : weeks.map((w) => (
+          ? { word: tr("swW2C.opsNoSchedule") }
+          : weekPublished(weeks[0], state)
+            ? { word: tr("swOkrOps.opsPublished"), tone: "success" }
+            : { word: tr("swOkrOps.opsDraft") }}
+        lede={tr("swOkrOps.opsMineLede", { name: who.name(who.me) })} />
+      {row === undefined ? <p className={s.muted}>
+        {tr("swOkrOps.opsMineNoSchedule")}</p> : weeks.map((w) => (
         <section key={w.id} className={s.section}
           aria-labelledby={`${w.id}-t`}>
           <h2 id={`${w.id}-t`} className={`${s.h2} ${s.itemEnd} ${s.start}`}>
-            {w.from === from ? "This week" : "Next week"},{" "}
-            {rangeText(w.from, w.to, who.lang)}
-            {weekPublished(w, state) ? <StatusPill tone="ok">Published
-            </StatusPill> : <StatusPill tone="warn">Draft</StatusPill>}
+            {tr(w.from === from ? "swOkrOps.opsMineThisWeek"
+              : "swOkrOps.opsMineNextWeek",
+            { range: rangeText(w.from, w.to, who.lang) })}
+            {weekPublished(w, state) ? <StatusPill tone="ok">
+              {tr("swOkrOps.opsPublished")}</StatusPill>
+              : <StatusPill tone="warn">{tr("swOkrOps.opsDraft")}
+              </StatusPill>}
           </h2>
           <ul className={s.list}>
             {row.cells.filter((c) => c.date >= w.from && c.date <= w.to)
@@ -142,9 +153,11 @@ export function MySchedule() {
                 const body = (
                   <>
                     <span className={s.itemMain}>
-                      <strong>{dayText(c.date, who.lang)}
-                        {c.date === t.asOf ? ", today" : ""}</strong>
-                      <span className={s.muted}>{shiftWords(c)}</span>
+                      <strong>{c.date === t.asOf
+                        ? tr("swOkrOps.opsMineToday",
+                          { day: dayText(c.date, who.lang) })
+                        : dayText(c.date, who.lang)}</strong>
+                      <span className={s.muted}>{shiftWords(c, tr)}</span>
                     </span>
                     <span className={s.itemEnd}><ShiftPill cell={c} />
                     </span>
@@ -155,8 +168,9 @@ export function MySchedule() {
                   <li key={c.date} data-today={c.date === t.asOf}>
                     <button type="button" data-row="day"
                       className={`${s.item} ${s.itemBtn}`}
-                      aria-label={`${dayText(c.date, who.lang)}, ` +
-                        `${shiftWords(c)}. Ask for a swap`}
+                      aria-label={tr("swOkrOps.opsMineAskAria", {
+                        day: dayText(c.date, who.lang),
+                        shift: shiftWords(c, tr) })}
                       onClick={() => setAsk(c)}>{body}</button>
                   </li>
                 ) : (
@@ -169,26 +183,31 @@ export function MySchedule() {
         </section>
       ))}
       <section className={s.section} aria-labelledby="my-swaps">
-        <h2 id="my-swaps" className={s.h2}>My swap requests</h2>
-        {mine.length === 0 ? <p className={s.muted}>None yet.</p> : (
+        <h2 id="my-swaps" className={s.h2}>
+          {tr("swOkrOps.opsMineSwaps")}</h2>
+        {mine.length === 0 ? <p className={s.muted}>
+          {tr("swOkrOps.opsMineNone")}</p> : (
           <ul className={s.list}>
             {mine.map((x) => (
               <LinkItem key={x.id} className={s.item} href={cal}>
                 <span className={s.itemMain}>
                   <strong>{swapLine(x, who.name, dayText(x.date,
-                    who.lang))}</strong>
-                  <span className={s.muted}>Decides:{" "}
-                    {who.name(x.deciderId)}</span>
+                    who.lang), tr)}</strong>
+                  <span className={s.muted}>
+                    {tr("swOkrOps.opsMineDecides",
+                      { name: who.name(x.deciderId) })}</span>
                 </span>
                 <span className={s.itemEnd}>
                   <StatusPill tone={x.state === "waiting" ? "warn"
                     : x.state === "accepted" ? "ok" : "neutral"}>
-                    {x.state === "waiting" ? "Waiting" : x.state ===
-                      "accepted" ? "Agreed" : "Declined"}</StatusPill>
+                    {tr(x.state === "waiting" ? "swOkrOps.opsSwapWaiting"
+                      : x.state === "accepted" ? "swOkrOps.opsSwapAgreed"
+                        : "swOkrOps.opsSwapDeclined")}</StatusPill>
                   {x.isNew && x.state === "waiting" && (
                     <button type="button" className={`${b.btn} ${b.quiet} `
                       + s.btn} onClick={() => dispatch({
-                      type: "swap-ask-undo", id: x.id })}>Withdraw</button>
+                      type: "swap-ask-undo", id: x.id })}>
+                      {tr("swOkrOps.opsMineWithdraw")}</button>
                   )}
                 </span>
               </LinkItem>
@@ -203,38 +222,41 @@ export function MySchedule() {
 
 /** My tasks (bb4): mine, overdue first; a row opens the task. */
 export function MyTasks(p: { rest: string[] }) {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { state } = useDemo();
   const rows = tasksOf(t, state, new Set([who.me]));
   return (
     <>
-      <FilterList title="My tasks"
-        lede={"Your work, overdue first. Tasks given to you also show " +
-          "on Home under To do."}
+      <FilterList title={tr("swOkrOps.opsMineTasks")}
+        lede={tr("swOkrOps.opsMineTasksLede")}
         rows={rows} rowKey={(x) => x.id}
         searchText={(x) => x.title}
         rowActions={(x) => <DoneButton task={x} />}
         segments={[
-          { id: "open", label: "Open", match: (x) => x.phase !== "done" },
-          { id: "overdue", label: "Overdue", match: (x) =>
+          { id: "open", label: tr("swOkrOps.opsOpen"),
+            match: (x) => x.phase !== "done" },
+          { id: "overdue", label: tr("swOkrOps.opsOverdue"), match: (x) =>
             x.phase === "overdue" },
-          { id: "today", label: "Due today", match: (x) =>
+          { id: "today", label: tr("swOkrOps.opsDueToday"), match: (x) =>
             x.phase === "due-today" },
-          { id: "done", label: "Done", match: (x) => x.phase === "done" },
+          { id: "done", label: tr("swOkrOps.opsDone"),
+            match: (x) => x.phase === "done" },
         ]}
         columns={[
-          { key: "t", label: "Task", render: (x) => (
+          { key: "t", label: tr("swOkrOps.opsTask"), render: (x) => (
             <ItemLink type="task" id={x.id}
               href={hrefOf("me", "tasks", x.id)}>{x.title}</ItemLink>) },
-          { key: "s", label: "Status", render: (x) => (
+          { key: "s", label: tr("swOkrOps.opsStatus"), render: (x) => (
             <PhaseStatus phase={x.phase} />) },
-          { key: "d", label: "Deadline", render: (x) =>
-            deadlineText(x, t.asOf, who.lang) },
-          { key: "g", label: "Given by", render: (x) =>
-            x.assignerId === who.me ? "You" : who.name(x.assignerId) },
+          { key: "d", label: tr("swOkrOps.opsDeadline"), render: (x) =>
+            deadlineText(x, t.asOf, who.lang, tr) },
+          { key: "g", label: tr("swOkrOps.opsGivenBy"), render: (x) =>
+            x.assignerId === who.me ? tr("swOkrOps.opsMineYou")
+              : who.name(x.assignerId) },
         ]}
-        empty="Nothing here. Pick another filter." />
+        empty={tr("swOkrOps.opsMineEmpty")} />
       <TaskSheet id={p.rest[1]} back={hrefOf("me", "tasks")}
         allowed={new Set([who.me])} />
     </>

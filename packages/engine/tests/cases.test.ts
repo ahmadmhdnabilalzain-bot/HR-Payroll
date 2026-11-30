@@ -81,3 +81,46 @@ describe("case statuses claim no more than their sources", () => {
     expect([c.status, c.sourceId]).toEqual(want[id]);
   });
 });
+
+/**
+ * PINS TODAY'S BEHAVIOUR; owner/counsel decision (docs/ops/engine-hygiene.md).
+ * Two things are pinned: (1) the engine ranks official, secondary,
+ * convention, so convention is the weaker status; (2) a gratuity case file
+ * declares its status by hand, and the declared status of the one-year,
+ * seven-years and two-year-cap cases ("secondary") is NOT the weakest status
+ * on their traces ("convention"). Do not change either without a decision.
+ */
+describe("weaker-status rule is pinned, not decided", () => {
+  const RANK = ["official", "secondary", "convention"];
+  const declared: Record<string, string> = {
+    "exactly-one-year": "secondary", "seven-years": "secondary",
+    "two-year-cap": "secondary", "leap-day-joiner": "convention",
+    "unpaid-leave-threshold": "official", "five-years": "secondary",
+    "one-day-short": "official", "uae-national": "official",
+  };
+  it("declared statuses and trace-weakest statuses today", async () => {
+    const reports = await runCases(LIBRARY);
+    const got: Record<string, [string, string]> = {};
+    for (const r of reports) {
+      const text = await readFile(join(LIBRARY, `${r.id}.json`), "utf8");
+      const c = JSON.parse(text) as { status: string };
+      const ranks = r.trace.flatMap((l) => l.rules)
+        .map((x) => RANK.indexOf(x.status));
+      got[r.id] = [c.status, RANK[Math.max(...ranks)] ?? "?"];
+    }
+    expect(got).toEqual({
+      "exactly-one-year": ["secondary", "convention"],
+      "five-years": ["secondary", "convention"],
+      "leap-day-joiner": ["convention", "convention"],
+      "one-day-short": ["official", "convention"],
+      "seven-years": ["secondary", "convention"],
+      "two-year-cap": ["secondary", "convention"],
+      "uae-national": ["official", "convention"],
+      "unpaid-leave-threshold": ["official", "convention"],
+    });
+    expect(Object.keys(got).sort()).toEqual(Object.keys(declared).sort());
+    for (const [id, status] of Object.entries(declared)) {
+      expect(got[id]?.[0], id).toBe(status);
+    }
+  });
+});

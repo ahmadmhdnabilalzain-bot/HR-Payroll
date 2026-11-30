@@ -7,10 +7,12 @@ import { useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
 import { formatMonthName, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { usePay } from "../pay/load";
 import { queueRows, requestIsOpen } from "../people/papers/model";
 import { Sparkline } from "../reports/dash/Sparkline";
 import { Money } from "../ui/Money";
+import { Skeleton } from "../ui/Skeleton";
 import {
   gmBoard,
   hrBoard,
@@ -51,6 +53,7 @@ export function Kpis() {
 }
 
 function Explained() {
+  const { t } = useLocale();
   const live = useLiveExplain();
   const list = useListExplain();
   const { scope } = useRunDetail();
@@ -63,9 +66,9 @@ function Explained() {
     <Strip whys={{
       docs: live.docsExplain(data, docs, "Documents expiring, 30 days",
         `ends within ${SOON} days or has already ended`, scope),
-      asks: gm ? handlingWhy(list, hrHandling(data, state), scope)
+      asks: gm ? handlingWhy(list, hrHandling(data, state), scope, t)
         : list.listExplain({ id: "home:requests-open",
-        title: "Requests open", subject: "Staff requests",
+        title: t("swW2G.kpReqOpen"), subject: "Staff requests",
         summary: "Each staff request not yet done or declined, counted " +
           "once.", resultLabel: "Open", scope,
         items: asks.map((r) => `${r.title}, ` +
@@ -77,15 +80,16 @@ type Ctx = ReturnType<typeof useDemo>;
 
 /** What HR is handling, as the three counts it adds up. */
 function handlingWhy(list: ReturnType<typeof useListExplain>,
-  h: HrHandling, scope: string): Explanation {
+  h: HrHandling, scope: string, t: (k: MessageKey) => string)
+  : Explanation {
   return list.countsExplain({ id: "home:hr-handling",
-    title: "HR is handling", subject: "HR's own work",
+    title: t("swW2G.kpHrHandling"), subject: "HR's own work",
     summary: "Documents expiring, government cases and anomaly checks " +
       "that HR owns and is working on, added up.",
     resultLabel: "Handling", scope, parts: [
-      { text: "Documents expiring", n: h.parts.docs },
-      { text: "Government cases", n: h.parts.gov },
-      { text: "Anomaly checks", n: h.parts.found }] });
+      { text: t("swW2G.kpDocsExpiring"), n: h.parts.docs },
+      { text: t("swW2G.kpGovCases"), n: h.parts.gov },
+      { text: t("swW2G.kpAnomaly"), n: h.parts.found }] });
 }
 
 function openAsks(d: Ctx["data"], s: Ctx["state"]) {
@@ -120,7 +124,8 @@ function Strip(p: { whys: Whys }) {
       { id: "staff", href: hrefOf("people"), label: t("home.kpiStaff"),
         value: n(h.headcount), why: run.explain["run:people"],
         sub: t("home.kpiStaffSub", { n: n(today.present) }),
-        line: <Suspense fallback={null}><Headcount /></Suspense> },
+        line: <Suspense fallback={<Skeleton type={12} width="6ch" />}>
+          <Headcount /></Suspense> },
       { id: "held", href: hrefOf("pay-run", "fix"), label: t("home.kpiHeld"),
         value: <Money value={h.heldNetFils} size="lg" />,
         why: run.explain["run:held"],

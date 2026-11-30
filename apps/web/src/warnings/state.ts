@@ -60,7 +60,7 @@ export type CaseStatus = "declined" | "booked" | "issued" | "revoked";
 
 export interface CaseEvent {
   kind: "booked" | "declined" | "statement" | "letter" | "issued" |
-    "grievance" | "answered" | "revoked";
+    "grievance" | "answered" | "revoked" | "evidence" | "finding";
   on: string;
   by: string;
 }
@@ -74,6 +74,49 @@ export interface Statement {
 }
 
 export interface Note { text: string; on: string; by: string }
+
+/**
+ * The grounds the law names for sick leave that is not paid (DL 33/2021
+ * Art 31(4); ER 1/2022 Art 20, as we read it): illness from alcohol or
+ * drugs (the authority report is required), or from breaking safety
+ * instructions. Nothing else is offered: the text names no other.
+ */
+export type SickGround = "alcohol-drugs" | "safety-breach";
+
+/** HR's finding, recorded after the steps. The system never reaches it. */
+export interface SickFinding {
+  /** True: HR found the days unpaid; false: HR found they are paid. */
+  unpaid: boolean;
+  /** The evidence dates HR found unpaid (a subset); none when paid. */
+  days: string[];
+  note: string;
+  on: string;
+  by: string;
+}
+
+/** What a misconduct case about sick leave adds to a case (24ce+). */
+export interface SickCase {
+  ground: SickGround;
+  /** `rec:<absence record id>` or `req:<leave request id>`. */
+  source: string;
+  /** The authority's report is held (required for alcohol or drugs). */
+  authorityReport: boolean;
+  /** The medical report is held. */
+  medicalReport: boolean;
+  finding: SickFinding | null;
+}
+
+export interface SickDraft {
+  employeeId: string;
+  ground: SickGround;
+  source: string;
+  /** The sick days the case is about, frozen. */
+  days: string[];
+  authorityReport: boolean;
+  medicalReport: boolean;
+  bookedOn: string;
+  bookedBy: string;
+}
 
 export interface WarnCase {
   id: string;
@@ -104,6 +147,9 @@ export interface WarnCase {
   grievance: Note | null;
   outcome: Note | null;
   events: CaseEvent[];
+  /** Set only on an ER case about sick leave and misconduct. It uses
+   * this case's own steps: statement, decision, sign-off, take-back. */
+  sick?: SickCase;
 }
 
 export type CaseDraft = Omit<WarnCase, "id" | "reference" | "status" |
@@ -130,7 +176,12 @@ export type WarnAction =
   | { type: "warn-revoke"; id: string; reason: string; on: string;
     by: string }
   | { type: "warn-settings"; settings: Partial<WarnSettings>;
-    on: string; by: string };
+    on: string; by: string }
+  | { type: "warn-sick-open"; draft: SickDraft }
+  | { type: "warn-sick-evidence"; id: string; authorityReport: boolean;
+    medicalReport: boolean; on: string; by: string }
+  | { type: "warn-sick-decide"; id: string; unpaid: boolean;
+    days: string[]; note: string; on: string; by: string };
 
 export const WARN_INITIAL: WarnSlice = { warnCases: [],
   warnSettings: DEFAULT_SETTINGS, warnSeq: 1 };
@@ -142,9 +193,24 @@ const blank = (x: string): boolean => x.trim() === "";
 
 /** Do two cases (same person, same rule) share an evidence date? */
 const overlaps = (cases: readonly WarnCase[], d: CaseDraft): boolean =>
-  cases.some((c) => c.employeeId === d.employeeId &&
+  cases.some((c) => c.sick === undefined && c.employeeId === d.employeeId &&
     c.ruleId === d.ruleId && c.evidence.some((e) =>
       d.evidence.includes(e)));
+
+/** A sick-leave case already holds one of these days for the person
+ * (a declined or taken-back one does not count). */
+const sickOverlaps = (cases: readonly WarnCase[], d: SickDraft): boolean =>
+  cases.some((c) => c.sick !== undefined && c.employeeId === d.employeeId &&
+    c.status !== "revoked" && c.evidence.some((e) => d.days.includes(e)));
+
+/** The decision is allowed: a statement is held, and for an unpaid
+ * finding on alcohol or drugs the authority report is held too. */
+export function sickMayDecide(c: WarnCase, unpaid: boolean): boolean {
+  if (c.sick === undefined || c.status !== "booked" ||
+    c.statement === null) return false;
+  return !(unpaid && c.sick.ground === "alcohol-drugs" &&
+    !c.sick.authorityReport);
+}
 
 function change(s: WarnSlice, id: string,
   fn: (c: WarnCase) => WarnCase | null): WarnSlice {
@@ -185,12 +251,13 @@ export function reduceWarn<S extends WarnSlice>(s: S, a: WarnAction): S {
       events: add(c, "statement", a.on, a.by) }) as S;
     case "warn-letter":
       return change(s, a.id, (c) => c.status !== "booked" ||
-        blank(a.letter.en) || blank(a.letter.ar) ? null
+        c.sick !== undefined || blank(a.letter.en) || blank(a.letter.ar) ? null
         : { ...c, letter: a.letter, edited: true,
           events: add(c, "letter", c.bookedOn, c.bookedBy) }) as S;
     case "warn-issue":
       return change(s, a.id, (c) => c.status !== "booked" ||
-        c.statement === null ? null : { ...c, status: "issued",
+        c.statement === null || (c.sick !== undefined &&
+          c.sick.finding === null) ? null : { ...c, status: "issued",
         issuedOn: a.on, events: add(c, "issued", a.on, a.by) }) as S;
     case "warn-grieve":
       return change(s, a.id, (c) => c.status !== "issued" ||
@@ -207,6 +274,41 @@ export function reduceWarn<S extends WarnSlice>(s: S, a: WarnAction): S {
         blank(a.reason) ? null : { ...c, status: "revoked",
         reason: a.reason.trim(), events: add(c, "revoked", a.on,
           a.by) }) as S;
+    case "warn-sick-open": {
+      const d = a.draft;
+      if (d.days.length === 0 || sickOverlaps(s.warnCases, d)) return s;
+      const c: WarnCase = { id: `warn-${s.warnSeq}`,
+        reference: referenceOf(d.bookedOn, s.warnSeq),
+        employeeId: d.employeeId, ruleId: "absence", rung: "caution",
+        nextRung: null, ladderEnded: false, evidence: [...d.days].sort(),
+        threshold: 1, windowDays: 0, status: "booked",
+        bookedOn: d.bookedOn, bookedBy: d.bookedBy,
+        letter: { en: "", ar: "" }, edited: false, reason: "",
+        statement: null, issuedOn: null, grievance: null, outcome: null,
+        events: [{ kind: "booked", on: d.bookedOn, by: d.bookedBy }],
+        sick: { ground: d.ground, source: d.source,
+          authorityReport: d.authorityReport,
+          medicalReport: d.medicalReport, finding: null } };
+      return { ...s, warnSeq: s.warnSeq + 1,
+        warnCases: [c, ...s.warnCases] };
+    }
+    case "warn-sick-evidence":
+      return change(s, a.id, (c) => c.sick === undefined ||
+        c.status !== "booked" || c.sick.finding !== null ? null
+        : { ...c, sick: { ...c.sick, authorityReport: a.authorityReport,
+          medicalReport: a.medicalReport },
+        events: add(c, "evidence", a.on, a.by) }) as S;
+    case "warn-sick-decide":
+      return change(s, a.id, (c) => {
+        const days = [...new Set(a.days)].filter((x) =>
+          c.evidence.includes(x)).sort();
+        if (c.sick === undefined || c.sick.finding !== null ||
+          !sickMayDecide(c, a.unpaid) || blank(a.note) ||
+          (a.unpaid && days.length === 0)) return null;
+        return { ...c, sick: { ...c.sick, finding: { unpaid: a.unpaid,
+          days: a.unpaid ? days : [], note: a.note.trim(), on: a.on,
+          by: a.by } }, events: add(c, "finding", a.on, a.by) };
+      }) as S;
     case "warn-settings": {
       const next = { ...s.warnSettings, ...a.settings,
         version: s.warnSettings.version + 1 };

@@ -1,0 +1,55 @@
+# GlitchTip with its own PostgreSQL, for the monitoring runbook.
+# Never started by any test. Images are named in the env file and must
+# be pinned by the owner (see docs/ops/ops-scripts.md); the compose
+# sample at https://glitchtip.com/documentation/install was not
+# readable when this file was written (2026-11-30), so check this file
+# against the sample for the version you install.
+#
+#   docker compose --env-file deploy/ops/.env \
+#     -f deploy/ops/glitchtip-compose.yml config
+services:
+  glitchtip-db:
+    image: ${GLITCHTIP_POSTGRES_IMAGE:?set in the env file}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: glitchtip
+      POSTGRES_USER: glitchtip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in the env file}
+    # GlitchTip's partitioned tables need many locks (runbook 4).
+    command: ["postgres", "-c", "max_locks_per_transaction=512"]
+    volumes:
+      - glitchtip-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glitchtip -d glitchtip"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  glitchtip:
+    image: ${GLITCHTIP_IMAGE:?set in the env file}
+    restart: unless-stopped
+    depends_on:
+      glitchtip-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${GLITCHTIP_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: "postgres://glitchtip:${POSTGRES_PASSWORD}\
+        @glitchtip-db:5432/glitchtip"
+      SECRET_KEY: ${SECRET_KEY:?set in the env file}
+      EMAIL_URL: ${EMAIL_URL:?set in the env file}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:?set in the env file}
+      GLITCHTIP_DOMAIN: ${GLITCHTIP_DOMAIN:?set in the env file}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-}
+      ENABLE_USER_REGISTRATION: ${ENABLE_USER_REGISTRATION:-true}
+      # Keep the data (owner ruling LEDGER 24ak): nothing expires.
+      GLITCHTIP_RETENTION_DAYS: ${GLITCHTIP_RETENTION_DAYS:?set}
+      GLITCHTIP_ENABLE_DUCKDB: ${GLITCHTIP_ENABLE_DUCKDB:-true}
+      GLITCHTIP_COLD_STORAGE_BUCKET: ${GLITCHTIP_COLD_STORAGE_BUCKET:-}
+      GLITCHTIP_COLD_STORAGE_CLEANUP_ENABLED: "false"
+    volumes:
+      - glitchtip-uploads:/code/uploads
+
+volumes:
+  glitchtip-pgdata:
+  glitchtip-uploads:

@@ -25,6 +25,10 @@ export interface WebRow {
   unique: number;
   device: string;
   country: string;
+  /** The company's own campaign name for this line ("" when none). */
+  campaign?: string;
+  /** Applications or sign-ups that followed these visits (whole). */
+  conversions?: number;
 }
 
 /** One line of a social file: a day on one platform, or one post. */
@@ -40,11 +44,19 @@ export interface SocRow {
   post: string;
   /** Boosted spend in fils (a whole number, so it saves as JSON). */
   spendFils: number | null;
+  /** The campaign a post or day belongs to ("" when none). */
+  campaign?: string;
 }
 
 export type AccountType = "company" | "personal";
 
 interface Base {
+  /** For the demo source only: the last day it has delivered (ISO). A
+   * scheduled run moves it on; absent means the whole demo period. */
+  through?: string;
+  /** For a CSV import in skip mode: the lines left out (a rejection
+   * report was offered for them). Absent means none. */
+  rejected?: number;
   /** The company's own account that owns these figures. */
   owner: string;
   accountType: AccountType;

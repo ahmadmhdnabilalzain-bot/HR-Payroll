@@ -1,0 +1,1480 @@
+[
+ {
+  "id": "reports.summary",
+  "label": {
+   "en": "Payroll summary",
+   "ar": "ملخص الرواتب"
+  },
+  "route": "#/reports/summary",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "register report"
+  ]
+ },
+ {
+  "id": "reports.departments",
+  "label": {
+   "en": "Cost by department",
+   "ar": "التكلفة حسب القسم"
+  },
+  "route": "#/reports/departments",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": []
+ },
+ {
+  "id": "reports.files",
+  "label": {
+   "en": "Salary file register",
+   "ar": "سجل ملفات الرواتب"
+  },
+  "route": "#/reports/files",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "wps sif"
+  ]
+ },
+ {
+  "id": "reports.nationality",
+  "label": {
+   "en": "Nationalities",
+   "ar": "العدد حسب الجنسية"
+  },
+  "route": "#/reports/nationality",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "headcount by nationality emiratisation nationals"
+  ]
+ },
+ {
+  "id": "reports.documents",
+  "label": {
+   "en": "Document expiry",
+   "ar": "تقرير المستندات"
+  },
+  "route": "#/reports/documents",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "documents expiring report visa passport"
+  ]
+ },
+ {
+  "id": "reports.safety-incidents",
+  "label": {
+   "en": "Safety incidents report",
+   "ar": "تقرير حوادث السلامة"
+  },
+  "route": "#/reports/safety-incidents",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "safety report incidents by month severity"
+  ]
+ },
+ {
+  "id": "reports.elements",
+  "label": {
+   "en": "Pay elements report",
+   "ar": "تقرير عناصر الرواتب"
+  },
+  "route": "#/reports/elements",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X06 elements element variance basic housing",
+   "allowance"
+  ]
+ },
+ {
+  "id": "reports.journal",
+  "label": {
+   "en": "Payroll journal",
+   "ar": "قيود الرواتب"
+  },
+  "route": "#/reports/journal",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X08 journal debit credit finance accounting view"
+  ]
+ },
+ {
+  "id": "reports.analysis",
+  "label": {
+   "en": "Analysis builder",
+   "ar": "منشئ التحليل"
+  },
+  "route": "#/reports/analysis",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X30 analysis builder group by measure chart pivot"
+  ]
+ },
+ {
+  "id": "reports.sign-offs",
+  "label": {
+   "en": "Sign-off report",
+   "ar": "تقرير التوقيعات"
+  },
+  "route": "#/reports/sign-offs",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X32 approval report who signed off declined",
+   "waiting"
+  ]
+ },
+ {
+  "id": "reports.all",
+  "label": {
+   "en": "All reports",
+   "ar": "كل التقارير"
+  },
+  "route": "#/reports",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "catalogue list index"
+  ]
+ },
+ {
+  "id": "reports.trend",
+  "label": {
+   "en": "Payroll trend",
+   "ar": "اتجاه الرواتب"
+  },
+  "route": "#/reports/trend",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "month january october gross net history"
+  ]
+ },
+ {
+  "id": "reports.variance",
+  "label": {
+   "en": "Variance",
+   "ar": "الفرق عن الشهر السابق"
+  },
+  "route": "#/reports/variance",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "variance against last month why pay moved change",
+   "drivers month on month"
+  ]
+ },
+ {
+  "id": "reports.overtime",
+  "label": {
+   "en": "Overtime cost",
+   "ar": "تكلفة العمل الإضافي"
+  },
+  "route": "#/reports/overtime",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "extra hours night work"
+  ]
+ },
+ {
+  "id": "reports.headcount",
+  "label": {
+   "en": "Headcount and turnover",
+   "ar": "العدد ومعدل الدوران"
+  },
+  "route": "#/reports/headcount",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "joiners leavers attrition analytics"
+  ]
+ },
+ {
+  "id": "reports.leave",
+  "label": {
+   "en": "Leave and absence",
+   "ar": "الإجازات والغياب"
+  },
+  "route": "#/reports/leave",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "annual sick unpaid balance days"
+  ]
+ },
+ {
+  "id": "reports.dashboard-hr",
+  "label": {
+   "en": "HR dashboard",
+   "ar": "لوحة الموارد البشرية"
+  },
+  "route": "#/reports/dashboard-hr",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "overview kpi people"
+  ]
+ },
+ {
+  "id": "reports.dashboard-exec",
+  "label": {
+   "en": "Executive dashboard",
+   "ar": "لوحة الإدارة"
+  },
+  "route": "#/reports/dashboard-exec",
+  "roles": [
+   "gm"
+  ],
+  "keywords": [
+   "general manager overview kpi"
+  ]
+ },
+ {
+  "id": "reports.audit",
+  "label": {
+   "en": "Audit trail",
+   "ar": "سجل التدقيق"
+  },
+  "route": "#/reports/audit",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "log history who did what chain fingerprint"
+  ]
+ },
+ {
+  "id": "reports.ask",
+  "label": {
+   "en": "Ask for reports",
+   "ar": "اطلب تقريرا"
+  },
+  "route": "#/reports/ask",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X34 ask for a report in words type say find show",
+   "variance headcount overtime"
+  ]
+ },
+ {
+  "id": "reports.gratuity-liability",
+  "label": {
+   "en": "Gratuity liability",
+   "ar": "التزامات نهاية الخدمة"
+  },
+  "route": "#/reports/gratuity-liability",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "gratuity liability department total accrued"
+  ]
+ },
+ {
+  "id": "reports.employer-cost",
+  "label": {
+   "en": "Employer cost",
+   "ar": "تكلفة صاحب العمل"
+  },
+  "route": "#/reports/employer-cost",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "employer cost gross pension iloe insurance costing"
+  ]
+ },
+ {
+  "id": "reports.owner-brief",
+  "label": {
+   "en": "Owner brief",
+   "ar": "موجز المالك"
+  },
+  "route": "#/reports/owner-brief",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X25 weekly pack owner general manager week to do"
+  ]
+ },
+ {
+  "id": "reports.board-pack",
+  "label": {
+   "en": "Board report",
+   "ar": "حزمة مجلس الإدارة"
+  },
+  "route": "#/reports/board-pack",
+  "roles": [
+   "gm"
+  ],
+  "keywords": [
+   "X26 board directors year to date figures"
+  ]
+ },
+ {
+  "id": "reports.loans",
+  "label": {
+   "en": "Loans report",
+   "ar": "تقرير القروض"
+  },
+  "route": "#/reports/loans",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X11 loans advances owed balance instalment"
+  ]
+ },
+ {
+  "id": "reports.pension-contributions",
+  "label": {
+   "en": "Pension contributions",
+   "ar": "اشتراكات المعاش"
+  },
+  "route": "#/reports/pension-contributions",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "gpssa pension uae nationals law 7 decree 57",
+   "contribution"
+  ]
+ },
+ {
+  "id": "reports.dews-statement",
+  "label": {
+   "en": "DEWS statement",
+   "ar": "كشف ديوز"
+  },
+  "route": "#/reports/dews-statement",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "dews difc employer savings plan contribution",
+   "statement"
+  ]
+ },
+ {
+  "id": "reports.it-dashboard",
+  "label": {
+   "en": "IT dashboard",
+   "ar": "لوحة تقنية المعلومات"
+  },
+  "route": "#/reports/it-dashboard",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X24 access keys webhooks audit chain import sign-",
+   "in"
+  ]
+ },
+ {
+  "id": "reports.cost-budget",
+  "label": {
+   "en": "Cost and budget",
+   "ar": "التكلفة والميزانية"
+  },
+  "route": "#/reports/cost-budget",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X13 cost budget actual department month over under"
+  ]
+ },
+ {
+  "id": "reports.forecast",
+  "label": {
+   "en": "Payroll forecast",
+   "ar": "توقعات الرواتب"
+  },
+  "route": "#/reports/forecast",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X35 payroll forecast plan actual estimate november",
+   "december"
+  ]
+ },
+ {
+  "id": "reports.inspection",
+  "label": {
+   "en": "Inspection pack",
+   "ar": "ملف التفتيش"
+  },
+  "route": "#/reports/inspection",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X33 inspector evidence pdf register sign-offs",
+   "audit chain policy versions auditor room not a",
+   "filing"
+  ]
+ },
+ {
+  "id": "reports.error-remedies",
+  "label": {
+   "en": "Error-remedy record",
+   "ar": "سجل تصحيح الأخطاء"
+  },
+  "route": "#/reports/error-remedies",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X37 payroll error correction who found fix pay run"
+  ]
+ },
+ {
+  "id": "reports.anomalies",
+  "label": {
+   "en": "Anomaly checks",
+   "ar": "فحوصات الاستثناءات"
+  },
+  "route": "#/reports/anomalies",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "R43 anomaly checks unusual swing duplicate iban",
+   "new payee overtime bank details salary change",
+   "rules"
+  ]
+ },
+ {
+  "id": "reports.templates",
+  "label": {
+   "en": "Report templates",
+   "ar": "قوالب التقارير"
+  },
+  "route": "#/reports/templates",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "X12 report templates library saved views my view",
+   "summary variance headcount cost centre leave",
+   "salary file"
+  ]
+ },
+ {
+  "id": "reports.recon",
+  "label": {
+   "en": "Bank reconciliation statement",
+   "ar": "كشف مطابقة الحساب البنكي"
+  },
+  "route": "#/pay-run/recon",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "bank reconciliation statement pdf csv payroll",
+   "against bank"
+  ]
+ },
+ {
+  "id": "it.report",
+  "label": {
+   "en": "IT requests report",
+   "ar": "تقرير طلبات تقنية المعلومات"
+  },
+  "route": "#/it/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "it requests report turnaround stock manual steps",
+   "pdf"
+  ]
+ },
+ {
+  "id": "reports.branches",
+  "label": {
+   "en": "Branch reports",
+   "ar": "تقارير الفروع"
+  },
+  "route": "#/time-off/shifts/reports",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "branch reports labour cost budget overtime",
+   "coverage cost october september"
+  ]
+ },
+ {
+  "id": "fleet.report",
+  "label": {
+   "en": "Fleet report",
+   "ar": "تقرير الأسطول"
+  },
+  "route": "#/fleet/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "fleet report cars fines cost per car per driver",
+   "pdf csv excel"
+  ]
+ },
+ {
+  "id": "reports.okr",
+  "label": {
+   "en": "OKR report",
+   "ar": "تقرير الأهداف"
+  },
+  "route": "#/okr/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "okr report objectives key results pdf csv excel"
+  ]
+ },
+ {
+  "id": "intel.emiratisation",
+  "label": {
+   "en": "Emiratisation optimiser",
+   "ar": "محسن التوطين"
+  },
+  "route": "#/intel/emiratisation",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "emiratisation emirati share target gap posts hire",
+   "nafis mohre cbuae banks insurers sector 45 30"
+  ]
+ },
+ {
+  "id": "intel.pay-equity",
+  "label": {
+   "en": "Pay equity",
+   "ar": "عدالة الأجور"
+  },
+  "route": "#/intel/equity",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "pay equity gap gender nationality tenure appraisal",
+   "unexplained like for like closing the gap proposal"
+  ]
+ },
+ {
+  "id": "intel.latency",
+  "label": {
+   "en": "Approval speed",
+   "ar": "سرعة التوقيع"
+  },
+  "route": "#/intel/latency",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "approval latency heatmap how long approvals wait",
+   "department leave expense hire process"
+  ]
+ },
+ {
+  "id": "intel.routing",
+  "label": {
+   "en": "Approval routing",
+   "ar": "توجيه التوقيع"
+  },
+  "route": "#/intel/routing",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "approval routing delegate stand in on leave late",
+   "service time reroute proposal"
+  ]
+ },
+ {
+  "id": "intel.law",
+  "label": {
+   "en": "Law watch",
+   "ar": "متابعة القوانين"
+  },
+  "route": "#/intel/law",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "law change watch handbook policy redline source",
+   "mohre legislation fta central bank sign off",
+   "suggested"
+  ]
+ },
+ {
+  "id": "intel.gov-settings",
+  "label": {
+   "en": "Governance settings",
+   "ar": "إعدادات الحوكمة"
+  },
+  "route": "#/intel/governance-settings",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "governance settings modules switched on windows",
+   "minimum group cooling off service time retention"
+  ]
+ },
+ {
+  "id": "intel.room",
+  "label": {
+   "en": "Data room",
+   "ar": "غرفة البيانات"
+  },
+  "route": "#/intel/room",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "data room investor board documents link access log",
+   "contracts vesting gratuity liability confidential"
+  ]
+ },
+ {
+  "id": "intel.esg",
+  "label": {
+   "en": "Workforce ESG report",
+   "ar": "تقرير القوى العاملة"
+  },
+  "route": "#/intel/esg",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "esg gender pay parity emiratisation diversity",
+   "commuting emissions sustainability workforce",
+   "report pdf csv excel"
+  ]
+ },
+ {
+  "id": "accountant.workspace",
+  "label": {
+   "en": "Accountant workspace",
+   "ar": "مساحة المحاسب"
+  },
+  "route": "#/accountant",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "accountant external outside share workspace",
+   "comments time box revoke extend period journal",
+   "report read only"
+  ]
+ },
+ {
+  "id": "assets.register",
+  "label": {
+   "en": "Fixed assets",
+   "ar": "الأصول الثابتة"
+  },
+  "route": "#/assets/register",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "fixed assets register asset tag laptop vehicle",
+   "furniture cost depreciation disposal books",
+   "accounting finance"
+  ]
+ },
+ {
+  "id": "assets.categories",
+  "label": {
+   "en": "Asset categories",
+   "ar": "فئات الأصول"
+  },
+  "route": "#/assets/categories",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "asset categories useful life residual percentage",
+   "straight line computer equipment vehicles",
+   "furniture accounts"
+  ]
+ },
+ {
+  "id": "assets.run",
+  "label": {
+   "en": "Depreciation run",
+   "ar": "تشغيل الإهلاك"
+  },
+  "route": "#/assets/run",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "depreciation run monthly month close accumulated",
+   "straight line sign off journal assets"
+  ]
+ },
+ {
+  "id": "assets.report",
+  "label": {
+   "en": "Asset register report",
+   "ar": "تقرير سجل الأصول"
+  },
+  "route": "#/assets/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "asset register report net book value accumulated",
+   "depreciation cost disposals gain loss opening",
+   "balance pdf"
+  ]
+ },
+ {
+  "id": "assist.reports",
+  "label": {
+   "en": "Assistant",
+   "ar": "المساعد"
+  },
+  "route": "#/assist/ask",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "assistant ask question answer rule help leave",
+   "balance payslip papers expiring requests team",
+   "headcount"
+  ]
+ },
+ {
+  "id": "assist.rules",
+  "label": {
+   "en": "Assistant rules",
+   "ar": "قواعد المساعد"
+  },
+  "route": "#/assist/rules",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "assistant rules documented how it works examples",
+   "who can ask"
+  ]
+ },
+ {
+  "id": "ledger.feed",
+  "label": {
+   "en": "Bank feeds",
+   "ar": "موجزات البنك"
+  },
+  "route": "#/ledger/feed",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "bank feed feeds demo statement lines read pull",
+   "duplicates skipped matched not connected",
+   "reconciliation"
+  ]
+ },
+ {
+  "id": "budgets.plan",
+  "label": {
+   "en": "Budgets",
+   "ar": "الميزانيات"
+  },
+  "route": "#/budgets/plan",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "budget budgets plan cost centre department account",
+   "month year version draft sign off finance"
+  ]
+ },
+ {
+  "id": "budgets.actual",
+  "label": {
+   "en": "Budget against actual",
+   "ar": "الميزانية مقابل الفعلي"
+  },
+  "route": "#/budgets/actual",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "budget against actual variance favourable adverse",
+   "forecast reason missing cost centre ledger year to",
+   "date"
+  ]
+ },
+ {
+  "id": "budgets.approval",
+  "label": {
+   "en": "Budget sign-off",
+   "ar": "توقيع الميزانية"
+  },
+  "route": "#/budgets/approval",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "budget sign off decline reason threshold second",
+   "person maker checker"
+  ]
+ },
+ {
+  "id": "commissions.report",
+  "label": {
+   "en": "Commission report",
+   "ar": "تقرير العمولات"
+  },
+  "route": "#/commissions/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "commission report line of business motor medical",
+   "property travel agent broker"
+  ]
+ },
+ {
+  "id": "einvoice.readiness",
+  "label": {
+   "en": "E-invoicing readiness",
+   "ar": "جاهزية الفوترة الإلكترونية"
+  },
+  "route": "#/einvoice",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "e-invoicing einvoice invoicing readiness dates",
+   "deadline tax registration number trn vat numbering",
+   "report pdf service provider"
+  ]
+ },
+ {
+  "id": "einvoice.checks",
+  "label": {
+   "en": "Invoice checks",
+   "ar": "فحوص الفواتير"
+  },
+  "route": "#/einvoice/checks",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "invoice checks mandatory fields trn vat lines",
+   "numbering gap duplicate dates fix sales supplier",
+   "bills"
+  ]
+ },
+ {
+  "id": "einvoice.export",
+  "label": {
+   "en": "Invoice export",
+   "ar": "تصدير الفواتير"
+  },
+  "route": "#/einvoice/export",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "invoice export json xml checksum sha-256 verify",
+   "file structured generic"
+  ]
+ },
+ {
+  "id": "entities.overview",
+  "label": {
+   "en": "All entities",
+   "ar": "كل الكيانات"
+  },
+  "route": "#/entities",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "group entities consolidated headcount payroll cost",
+   "trade licence companies chairman"
+  ]
+ },
+ {
+  "id": "entities.ledger",
+  "label": {
+   "en": "Entity ledger",
+   "ar": "دفتر الكيان"
+  },
+  "route": "#/entities/ledger",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "entity ledger chart of accounts journals trial",
+   "balance base currency"
+  ]
+ },
+ {
+  "id": "ledger.export",
+  "label": {
+   "en": "Journal export",
+   "ar": "تصدير القيود"
+  },
+  "route": "#/ledger/export",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "journal export csv excel xlsx records auditors",
+   "generic lines summary mapping checksum hash log",
+   "exported"
+  ]
+ },
+ {
+  "id": "gratacc.report",
+  "label": {
+   "en": "Gratuity by date",
+   "ar": "المكافأة حسب التاريخ"
+  },
+  "route": "#/gratacc",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "gratuity liability end of service provision",
+   "accrual report date range ledger 2210 5210 eosb"
+  ]
+ },
+ {
+  "id": "insights.website",
+  "label": {
+   "en": "Website insights",
+   "ar": "رؤى الموقع الإلكتروني"
+  },
+  "route": "#/insights/website",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "insights website web traffic visits visitors",
+   "unique sources pages devices countries trend weeks",
+   "careers site analytics demo csv"
+  ]
+ },
+ {
+  "id": "insights.social",
+  "label": {
+   "en": "Social media insights",
+   "ar": "رؤى وسائل التواصل"
+  },
+  "route": "#/insights/social",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "insights social media followers posts reach",
+   "engagement rate linkedin instagram tiktok snapchat",
+   "x top posts platform demo csv"
+  ]
+ },
+ {
+  "id": "insights.import",
+  "label": {
+   "en": "Import insights data",
+   "ar": "استيراد بيانات الرؤى"
+  },
+  "route": "#/insights/import",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "insights import csv upload dry run sample demo",
+   "source company owned accounts saved imports log",
+   "clear"
+  ]
+ },
+ {
+  "id": "labour.report",
+  "label": {
+   "en": "Crews report",
+   "ar": "تقرير الفرق"
+  },
+  "route": "#/labour/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "crews report papers ending trades one person cover",
+   "site"
+  ]
+ },
+ {
+  "id": "reports.learning",
+  "label": {
+   "en": "Learning report",
+   "ar": "تقرير التعلّم"
+  },
+  "route": "#/learning/reports",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "learning report completion course department",
+   "overdue expiring pdf csv excel"
+  ]
+ },
+ {
+  "id": "ledger.journals",
+  "label": {
+   "en": "Journals",
+   "ar": "القيود"
+  },
+  "route": "#/ledger/journals",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "ledger journal entry post reverse manual debit",
+   "credit books accounting finance sign off posted"
+  ]
+ },
+ {
+  "id": "ledger.chart",
+  "label": {
+   "en": "Chart of accounts",
+   "ar": "دليل الحسابات"
+  },
+  "route": "#/ledger/accounts",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "chart of accounts account codes ledger by account",
+   "payroll accounts 2110 5010 liability expense"
+  ]
+ },
+ {
+  "id": "ledger.trial",
+  "label": {
+   "en": "Trial balance",
+   "ar": "ميزان المراجعة"
+  },
+  "route": "#/ledger/trial",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "trial balance debits credits totals balance ledger",
+   "accounts finance"
+  ]
+ },
+ {
+  "id": "ledger.matrix",
+  "label": {
+   "en": "Posting matrix",
+   "ar": "مصفوفة الترحيل"
+  },
+  "route": "#/ledger/matrix",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "posting matrix rules event pay run pay file",
+   "settlement expense accounts debit credit"
+  ]
+ },
+ {
+  "id": "ledger.periods",
+  "label": {
+   "en": "Periods and close",
+   "ar": "الفترات والإقفال"
+  },
+  "route": "#/ledger/periods",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "periods close month end lock soft closed reopen",
+   "second person sign off"
+  ]
+ },
+ {
+  "id": "regroles.report",
+  "label": {
+   "en": "Roles report",
+   "ar": "تقرير الأدوار"
+  },
+  "route": "#/regulated-roles/report",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "regulated roles report record expiry missing"
+  ]
+ },
+ {
+  "id": "reports.builder",
+  "label": {
+   "en": "Report builder",
+   "ar": "منشئ التقارير"
+  },
+  "route": "#/reports/builder",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "REP-018 report builder custom report dataset",
+   "columns filter group sort totals saved view share",
+   "download"
+  ]
+ },
+ {
+  "id": "reports.feed",
+  "label": {
+   "en": "BI feed",
+   "ar": "تغذية البيانات"
+  },
+  "route": "#/reports/feed",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "REP-020 bi feed power bi tableau spreadsheet token",
+   "connect odata json export dataset"
+  ]
+ },
+ {
+  "id": "reports.statutory",
+  "label": {
+   "en": "Statutory layouts",
+   "ar": "النماذج النظامية"
+  },
+  "route": "#/reports/statutory",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "REP-021 statutory templates layouts forms fill own",
+   "records return"
+  ]
+ },
+ {
+  "id": "sales.customers",
+  "label": {
+   "en": "Customers",
+   "ar": "العملاء"
+  },
+  "route": "#/sales/customers",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "customer customers client clients trn payment",
+   "terms contact statement sales receivables"
+  ]
+ },
+ {
+  "id": "sales.quotes",
+  "label": {
+   "en": "Quotes",
+   "ar": "عروض الأسعار"
+  },
+  "route": "#/sales/quotes",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "quote quotes quotation estimate proposal sent",
+   "accepted declined convert invoice sales"
+  ]
+ },
+ {
+  "id": "sales.invoices",
+  "label": {
+   "en": "Sales invoices",
+   "ar": "فواتير المبيعات"
+  },
+  "route": "#/sales/invoices",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "sales invoice invoices issue sign off number",
+   "credit note void vat output receivable billing"
+  ]
+ },
+ {
+  "id": "sales.receipts",
+  "label": {
+   "en": "Customer receipts",
+   "ar": "مقبوضات العملاء"
+  },
+  "route": "#/sales/receipts",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "receipt receipts received payment customer paid",
+   "part paid account statement check matched"
+  ]
+ },
+ {
+  "id": "sales.aging",
+  "label": {
+   "en": "Aged receivables",
+   "ar": "أعمار الذمم المدينة"
+  },
+  "route": "#/sales/aging",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "aged receivables aging ageing overdue past due",
+   "debtors customers owe 1310 report"
+  ]
+ },
+ {
+  "id": "schedule.list",
+  "label": {
+   "en": "Scheduled reports",
+   "ar": "التقارير المجدولة"
+  },
+  "route": "#/schedule/list",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "schedule scheduled reports daily weekly monthly",
+   "recurring send inbox recipients pause resume"
+  ]
+ },
+ {
+  "id": "schedule.log",
+  "label": {
+   "en": "Report run log",
+   "ar": "سجل تشغيل التقارير"
+  },
+  "route": "#/schedule/log",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "schedule run log queued in-app inbox history runs"
+  ]
+ },
+ {
+  "id": "stock.items",
+  "label": {
+   "en": "Stock items",
+   "ar": "أصناف المخزون"
+  },
+  "route": "#/stock/items",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "stock inventory items products goods sku unit of",
+   "measure reorder level warehouse store cost"
+  ]
+ },
+ {
+  "id": "stock.movements",
+  "label": {
+   "en": "Stock movements",
+   "ar": "حركات المخزون"
+  },
+  "route": "#/stock/movements",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "stock movements inventory in out adjustment write",
+   "off damaged count journal books void"
+  ]
+ },
+ {
+  "id": "stock.low",
+  "label": {
+   "en": "Low stock",
+   "ar": "مخزون منخفض"
+  },
+  "route": "#/stock/low",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "low stock reorder level order shortage running out",
+   "inventory"
+  ]
+ },
+ {
+  "id": "stock.valuation",
+  "label": {
+   "en": "Stock valuation",
+   "ar": "تقييم المخزون"
+  },
+  "route": "#/stock/valuation",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "stock valuation inventory value weighted average",
+   "cost report pdf 1320 opening balance"
+  ]
+ },
+ {
+  "id": "taxreturns.vat",
+  "label": {
+   "en": "VAT return",
+   "ar": "إقرار ضريبة القيمة المضافة"
+  },
+  "route": "#/taxreturns/vat",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "vat return 201 boxes output tax input tax payable",
+   "refund quarter prepared for filing portal sign off"
+  ]
+ },
+ {
+  "id": "taxreturns.ct",
+  "label": {
+   "en": "Corporate tax workings",
+   "ar": "حسابات ضريبة الشركات"
+  },
+  "route": "#/taxreturns/ct",
+  "roles": [
+   "hr",
+   "gm"
+  ],
+  "keywords": [
+   "corporate tax return accounting profit adjustments",
+   "taxable income small business relief bands due",
+   "date"
+  ]
+ }
+]

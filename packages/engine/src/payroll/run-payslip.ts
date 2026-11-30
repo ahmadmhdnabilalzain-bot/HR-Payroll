@@ -8,6 +8,7 @@ import { applyDeductions } from "./deductions";
 import { fixedEarnings } from "./earnings";
 import { notApplicableFor, notComputedFor } from "./not-computed";
 import { loadPayrollParams } from "./params";
+import { wpsFixedZeroFlag } from "./review-flags";
 import {
   calculatePayslip,
   DEFAULT_PAYROLL_PACKS,
@@ -90,7 +91,8 @@ function nationalPayslip(input: PayslipInput, packs: PayrollPacks)
     employerCosts: [], gross, totalDeductions: ded.total, net,
     employerCost: fils(0n), caps: ded.caps, deferred: ded.deferred,
     loanBalances: ded.loanBalances,
-    flags: [...d.flags, ...v.flags, ...ded.flags],
+    flags: [...d.flags, ...v.flags, ...ded.flags,
+      ...wpsFixedZeroFlag(earnings, ded.total)],
     notComputed: [NATIONAL_PENSION_NOT_COMPUTED,
       ...notComputedFor(input.wpsRoute)],
     notApplicable: notApplicableFor(e.workerClass) } };

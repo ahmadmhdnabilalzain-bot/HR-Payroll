@@ -3,6 +3,8 @@ import { decideAction, mayDecide, undoAction, verdictOf }
   from "../demo/approvals";
 import type { GovStatus } from "../demo/data/expiry-types";
 import { useDemo, type Verdict } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import { ui } from "../kernel/ui";
 import { personFor } from "../demo/time-off";
 import { IbanForm } from "../home/IbanForm";
@@ -24,9 +26,10 @@ import s from "./item.module.css";
  */
 export function FixPanel(p: { m: ItemModel }) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const f = p.m.fix;
-  if (state.readOnly) return <p className={s.quiet}>Read only: nothing here
-    can be changed.</p>;
+  if (state.readOnly) return <p className={s.quiet}>
+    {t("swMisc.itemReadOnly")}</p>;
   switch (f.kind) {
     case "iban": return <IbanFix m={p.m} f={f} />;
     case "tap": return <TapFix f={f} />;
@@ -45,18 +48,19 @@ export function FixPanel(p: { m: ItemModel }) {
 
 function IbanFix(p: { m: ItemModel; f: Extract<Fix, { kind: "iban" }> }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const save = useSaveIban();
   const flight = useIbanFlight();
   const id = p.f.issue.employeeId ?? "";
-  if (p.m.state === "done") return <p>Fixed: the bank account is saved.</p>;
-  if (state.role !== "hr") return <p className={s.quiet}>HR enters the bank
-    details. Ask HR below.</p>;
+  if (p.m.state === "done") return <p>{t("swMisc.itemIbanSaved")}</p>;
+  if (state.role !== "hr") return <p className={s.quiet}>
+    {t("swMisc.itemHrEntersBank")}</p>;
   if (!open) {
     return <div className={s.row}><button type="button"
       className={`${b.btn} ${b.primary}`} onClick={() => setOpen(true)}>
-      Enter the bank account</button></div>;
+      {t("swMisc.itemEnterBank")}</button></div>;
   }
   return (
     <div ref={box}>
@@ -71,24 +75,26 @@ function IbanFix(p: { m: ItemModel; f: Extract<Fix, { kind: "iban" }> }) {
 function TapFix(p: { f: Extract<Fix, { kind: "tap" }> }) {
   const { state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const i = p.f.issue;
   const done = state.resolved[i.id] !== undefined;
-  if (state.role !== "hr") return <p className={s.quiet}>HR does this
-    step.</p>;
-  const word = p.f.how === "reviewed" ? "Mark reviewed" : "Start renewal";
+  if (state.role !== "hr") return <p className={s.quiet}>
+    {t("swMisc.itemHrStep")}</p>;
+  const word = t(p.f.how === "reviewed" ? "swMisc.itemMarkReviewed"
+    : "swMisc.itemStartRenewal");
   return (
     <div className={s.row}>
       {done ? (
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={() => dispatch({ type: "reopen", id: i.id })}>
-          Take it back</button>
+          {t("swMisc.itemTakeBack")}</button>
       ) : (
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={() => {
             dispatch({ type: "resolve", id: i.id, how: p.f.how });
-            toast.show(p.f.how === "reviewed" ? "Marked reviewed."
-              : "Renewal started.", () => dispatch({ type: "reopen",
-              id: i.id }));
+            toast.show(t(p.f.how === "reviewed"
+              ? "swMisc.itemMarkedReviewed" : "swMisc.itemRenewalStarted"),
+            () => dispatch({ type: "reopen", id: i.id }));
           }}>{word}</button>
       )}
     </div>
@@ -98,50 +104,55 @@ function TapFix(p: { f: Extract<Fix, { kind: "tap" }> }) {
 function DecideFix(p: { f: Extract<Fix, { kind: "decide" }> }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const a = p.f.approval;
   const v = verdictOf(state, a);
   const mine = !state.readOnly && mayDecide(data, state.role, a);
   const made = personFor(data, state.role) === a.checkerId;
   const decide = (verdict: Verdict) => (): void => {
     dispatch(decideAction(data, state.role, a, verdict));
-    toast.show(verdict === "approve" ? "Signed off." : "Declined.",
+    toast.show(verdict === "approve" ? t("swMisc.itemSignedOff")
+      : t("swMisc.itemDeclined"),
       () => dispatch(undoAction(a)));
   };
   return (
     <div className={s.row}>
       <RowDecision open={v === undefined} mine={mine}
         waitingFor={nameOf(data, a.checkerId)}
-        yes={{ label: a.kind === "leave" ? "Book" : "Sign off",
+        yes={{ label: a.kind === "leave" ? t("swMisc.itemBook")
+          : t("swMisc.itemSignOff"),
           run: decide("approve") }}
-        no={{ label: "Decline", run: decide("decline") }}
+        no={{ label: t("swMisc.itemDecline"), run: decide("decline") }}
         undo={made ? () => dispatch(undoAction(a)) : undefined} />
     </div>
   );
 }
 
-const NEXT: Partial<Record<GovStatus, [GovStatus, string]>> = {
-  new: ["in-progress", "Mark in progress"],
-  "in-progress": ["replied", "Mark replied"],
-  replied: ["closed", "Close it"],
+const NEXT: Partial<Record<GovStatus, [GovStatus, MessageKey]>> = {
+  new: ["in-progress", "swMisc.itemMarkInProgress"],
+  "in-progress": ["replied", "swMisc.itemMarkReplied"],
+  replied: ["closed", "swMisc.itemCloseIt"],
 };
 
 function GovFix(p: { f: Extract<Fix, { kind: "gov" }> }) {
   const { state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const l = p.f.letter;
   const next = NEXT[l.status];
   if (state.role !== "hr" || next === undefined) {
-    return state.role === "hr" ? null : <p className={s.quiet}>HR works
-      this letter.</p>;
+    return state.role === "hr" ? null : <p className={s.quiet}>
+      {t("swMisc.itemHrLetter")}</p>;
   }
   return (
     <div className={s.row}>
       <button type="button" className={`${b.btn} ${b.primary}`}
         onClick={() => {
           dispatch({ type: "gov-status", id: l.id, status: next[0] });
-          toast.show(`${next[1]}: done.`, () => dispatch({
+          toast.show(t("swMisc.itemDone", { action: t(next[1]) }), () =>
+            dispatch({
             type: "gov-status", id: l.id, status: null }));
-        }}>{next[1]}</button>
+        }}>{t(next[1])}</button>
     </div>
   );
 }
@@ -149,6 +160,7 @@ function GovFix(p: { f: Extract<Fix, { kind: "gov" }> }) {
 function CheckFix(p: { f: Extract<Fix, { kind: "check" }> }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const { id, personId } = p.f;
   const mark = state.checkMarks[id];
   if (state.role !== "hr" && state.role !== "gm") return null;
@@ -156,7 +168,8 @@ function CheckFix(p: { f: Extract<Fix, { kind: "check" }> }) {
     dispatch({ type: "check-mark", id, employeeId: personId, note: {
       mark: m, by: personFor(data, state.role), role: state.role,
       on: data.people.asOf } });
-    toast.show(`Marked ${m}.`, () => dispatch({ type: "check-unmark", id,
+    toast.show(t(m === "reviewed" ? "swMisc.itemMarkedReviewed"
+      : "swMisc.itemMarkedExpected"), () => dispatch({ type: "check-unmark", id,
       employeeId: personId }));
   };
   return (
@@ -164,13 +177,16 @@ function CheckFix(p: { f: Extract<Fix, { kind: "check" }> }) {
       {mark !== undefined ? (
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={() => dispatch({ type: "check-unmark", id,
-            employeeId: personId })}>Take the mark back</button>
+            employeeId: personId })}>
+            {t("swMisc.itemTakeMarkBack")}</button>
       ) : (
         <>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={set("reviewed")}>Mark reviewed</button>
+            onClick={set("reviewed")}>
+            {t("swMisc.itemMarkReviewed")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={set("expected")}>Mark expected</button>
+            onClick={set("expected")}>
+            {t("swMisc.itemMarkExpected")}</button>
         </>
       )}
     </div>

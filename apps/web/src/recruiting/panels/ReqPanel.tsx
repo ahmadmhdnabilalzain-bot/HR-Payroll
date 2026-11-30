@@ -10,6 +10,7 @@ import { percent } from "../analytics";
 import { candViews, isClosed, postOf, settingOf } from "../log";
 import { chainOfReq, defaultPost, reqByKey } from "../reqs";
 import { useRec } from "../useRec";
+import { EmirCard } from "../../hirecost/EmirCard";
 import { AddCandidate } from "./AddCandidate";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
@@ -27,22 +28,25 @@ const lines = (t: string): string[] => t.split("\n").map((x) => x.trim())
 export function ReqPanel(p: { id: string }) {
   const rec = useRec();
   const { data, state, role } = rec;
+  const { t } = useLocale();
   const r = reqByKey(data, state, p.id);
   if (r === null) return null;
   const hr = role === "hr";
   const tabs = [
-    { id: "position", label: "Position", body: <Position id={p.id} /> },
-    { id: "post", label: "Job post", body: <Post id={p.id} edit={hr} /> },
+    { id: "position", label: t("swRecruiting.reqColPosition"),
+      body: <Position id={p.id} /> },
+    { id: "post", label: t("swRecruiting.reqColPost"),
+      body: <Post id={p.id} edit={hr} /> },
     ...(hr || role === "gm" ? [{ id: "target",
-      label: "Emiratisation", body: <Target id={p.id} /> }] : []),
-    ...(hr ? [{ id: "add", label: "Add a candidate",
+      label: t("swRecruiting.repEmTitle"), body: <Target id={p.id} /> }] : []),
+    ...(hr ? [{ id: "add", label: t("swRecruiting.boardAdd"),
       body: <AddCandidate reqKey={p.id} /> }] : [])];
-  return <Tabs label="Requisition" tabs={tabs} />;
+  return <Tabs label={t("swRecruiting.rqTabsLabel")} tabs={tabs} />;
 }
 
 function Position(p: { id: string }) {
   const { data, state, role } = useRec();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   const r = reqByKey(data, state, p.id)!;
   const chain = chainOfReq(data, r);
@@ -53,40 +57,46 @@ function Position(p: { id: string }) {
     x.stage !== "hired");
   const band = role === "hr" || role === "gm"
     ? data.hiring.band(r.grade) : null;
-  const bandText = band === null ? "" : ` (basic band ${formatAed(
-    band.min)} to ${formatAed(band.max)})`;
+  const bandText = band === null ? "" : t("swRecruiting.rqBand",
+    { min: formatAed(band.min), max: formatAed(band.max) });
   return (
     <div className={s.panel}>
       <dl className={s.facts}>
-        <dt>Position</dt><dd>{r.title}, {r.departmentText}, {r.place}
-        </dd>
-        <dt>Seats</dt><dd>{r.headcount}, grade {r.grade}{mask(bandText)}
-        </dd>
-        <dt>Why</dt><dd>{r.justification}</dd>
-        <dt>Hiring manager</dt><dd>{r.hiringManagerName}</dd>
-        <dt>Start</dt><dd>{formatDate(r.startIso, lang)}</dd>
-        <dt>Budget</dt><dd>{r.budgetId === null ? "A new seat the General " +
-          "manager signed off" : (role === "hr" || role === "gm") ?
-          <a href={hrefOf("people", "hiring", "budget", r.budgetId)}>
-            Open the budget position</a> : "A budgeted position"}</dd>
-        <dt>Request</dt><dd><a href={hrefOf("people", "hiring",
-          "requests", r.request.id)}>{r.request.number}</a>, signed off
-          {r.signedOffIso === null ? "" : ` on ${formatDate(
-            r.signedOffIso, lang)}`}</dd>
-        <dt>Signed by</dt><dd>{data.signing.chainText(chain)}</dd>
+        <dt>{t("swRecruiting.reqColPosition")}</dt><dd>{t(
+          "swRecruiting.rqPositionLine", { title: r.title,
+            department: r.departmentText, place: r.place })}</dd>
+        <dt>{t("swRecruiting.rqSeats")}</dt><dd>{t(
+          "swRecruiting.reqSeatsGrade", { seats: r.headcount,
+            grade: r.grade })}{mask(bandText)}</dd>
+        <dt>{t("swRecruiting.rqWhy")}</dt><dd>{r.justification}</dd>
+        <dt>{t("swRecruiting.rqManager")}</dt><dd>{r.hiringManagerName}</dd>
+        <dt>{t("swRecruiting.rqStart")}</dt><dd>{formatDate(r.startIso,
+          lang)}</dd>
+        <dt>{t("swRecruiting.rqBudget")}</dt><dd>{r.budgetId === null
+          ? t("swRecruiting.rqNewSeat") : (role === "hr" || role === "gm")
+            ? <a href={hrefOf("people", "hiring", "budget", r.budgetId)}>{t(
+              "swRecruiting.rqOpenBudget")}</a>
+            : t("swRecruiting.rqBudgeted")}</dd>
+        <dt>{t("swRecruiting.rqRequest")}</dt><dd><a href={hrefOf("people",
+          "hiring", "requests", r.request.id)}>{r.request.number}</a>{
+          r.signedOffIso === null ? t("swRecruiting.rqSignedOff")
+            : t("swRecruiting.rqSignedOffOn", { date: formatDate(
+              r.signedOffIso, lang) })}</dd>
+        <dt>{t("swRecruiting.rqSignedBy")}</dt><dd>{data.signing.chainText(
+          chain)}</dd>
       </dl>
       <div className={s.group}>
-        <h3 className={s.h3}>Pipeline</h3>
+        <h3 className={s.h3}>{t("swRecruiting.rqPipeline")}</h3>
         <ul className={s.chain}>
           {stages.map((x) => (
             <li key={x.stage}><strong>{x.label}</strong>
               <span>{open.filter((c) => c.stageNow === x.stage).length}
-              </span><span className={s.quiet}>{x.ownerText}, target {
-                x.days} days</span></li>
+              </span><span className={s.quiet}>{t("swRecruiting.rqStageLine",
+                { owner: x.ownerText, days: x.days })}</span></li>
           ))}
         </ul>
-        <p><a href={hrefOf("people", "recruiting", "board", r.key)}>Open
-          the pipeline board for this position</a></p>
+        <p><a href={hrefOf("people", "recruiting", "board", r.key)}>{t(
+          "swRecruiting.rqOpenBoard")}</a></p>
       </div>
     </div>
   );
@@ -94,6 +104,7 @@ function Position(p: { id: string }) {
 
 function Target(p: { id: string }) {
   const rec = useRec();
+  const { t } = useLocale();
   const { data, state } = rec;
   const r = reqByKey(data, state, p.id)!;
   const em = data.recruiting.emiratisation();
@@ -108,35 +119,36 @@ function Target(p: { id: string }) {
     const n = Math.round(Number(v) * 100);
     if (!(n >= 0 && n <= 10000) || n === bps) return;
     rec.run({ kind: "setting", key: "emiratisationTargetBps", value: n,
-      before: bps }, `The Emiratisation target is now ${percent(n)}.`);
+      before: bps }, t("swRecruiting.rqTargetSet",
+      { share: percent(n) }));
   };
   return (
     <div className={s.panel}>
       <dl className={s.facts}>
-        <dt>UAE nationals now</dt><dd>{em.uaeNationals} of {em.headcount}
-          , {percent(now)}</dd>
-        <dt>{TheEmployer()}'s target</dt><dd>{percent(bps)}</dd>
-        <dt>If these seats go to UAE nationals</dt><dd>{percent(after)}
-          </dd>
-        <dt>UAE national candidates for this seat</dt><dd>{cands.filter(
-          (c) => c.uaeNational).length} of {cands.length} in the pipeline
-        </dd>
+        <dt>{t("swRecruiting.rqUaeNow")}</dt><dd>{t("swRecruiting.repEmUae",
+          { uae: em.uaeNationals, headcount: em.headcount,
+            share: percent(now) })}</dd>
+        <dt>{t("swRecruiting.repEmTargetLabel", {
+          employer: TheEmployer() })}</dt><dd>{percent(bps)}</dd>
+        <dt>{t("swRecruiting.rqIfSeats")}</dt><dd>{percent(after)}</dd>
+        <dt>{t("swRecruiting.rqUaeCands")}</dt><dd>{t(
+          "swRecruiting.rqUaeInPipeline", { n: cands.filter(
+            (c) => c.uaeNational).length, total: cands.length })}</dd>
       </dl>
-      <p className={s.note}>{data.recruiting.emiratisationNote} Where a
-        hire is a UAE national {theEmployer()} keeps their nationality,
-        labour ministry and pension registration, and whether the post is
-        a key position, for its report to the central bank.</p>
+      <p className={s.note}>{data.recruiting.emiratisationNote}{" "}{t(
+        "swRecruiting.rqEmNote", { employer: theEmployer() })}</p>
       {rec.role === "hr" && (
         <form className={s.row} onSubmit={(e) => { e.preventDefault();
           save(); }}>
-          <label className={s.field}>Target, percent of headcount
+          <label className={s.field}>{t("swRecruiting.rqTargetPct")}
             <input inputMode="decimal" value={v} onChange={(e) =>
               setV(e.target.value.replace(/[^\d.]/g, ""))} /></label>
           <button type="submit" className={`${b.btn} ${b.secondary}`}
-            disabled={Math.round(Number(v) * 100) === bps}>Save the
-            target</button>
+            disabled={Math.round(Number(v) * 100) === bps}>{t(
+              "swRecruiting.repSaveTarget")}</button>
         </form>
       )}
+      <EmirCard r={r} />
     </div>
   );
 }
@@ -144,7 +156,7 @@ function Target(p: { id: string }) {
 function Post(p: { id: string; edit: boolean }) {
   const rec = useRec();
   const { data, state } = rec;
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const r = reqByKey(data, state, p.id)!;
   const cur = postOf(data, state, r);
   const [draft, setDraft] = useState<JobPost>(cur.post);
@@ -153,90 +165,95 @@ function Post(p: { id: string; edit: boolean }) {
   const showBand = p.edit || rec.role === "gm";
   const save = (): void => {
     rec.run({ kind: "post-save", reqKey: r.key, post: draft },
-      "Job post saved.");
+      t("swRecruiting.rqPostSaved"));
     setOpen(false);
   };
   return (
     <div className={s.panel}>
-      <p className={s.quiet}>{cur.edited ? "Edited by HR." : "Built " +
-        "from the role profile and the grade; HR edits it before it goes " +
-        "out."}</p>
+      <p className={s.quiet}>{cur.edited ? t("swRecruiting.rqEditedByHr")
+        : t("swRecruiting.rqBuilt")}</p>
       <div className={s.group}>
-        <h3 className={s.h3}>{post.title}, {post.place}</h3>
+        <h3 className={s.h3}>{t("swRecruiting.rqPostHead", { title: post.title,
+          place: post.place })}</h3>
         <p>{post.summary}</p>
-        <h4 className={s.h3}>What you will do</h4>
+        <h4 className={s.h3}>{t("swRecruiting.rqDuties")}</h4>
         <ul>{post.duties.map((x) => <li key={x}>{x}</li>)}</ul>
-        <h4 className={s.h3}>What you need</h4>
+        <h4 className={s.h3}>{t("swRecruiting.rqMust")}</h4>
         <ul>{post.mustHave.map((x) => <li key={x}>{x}</li>)}</ul>
         {post.niceToHave.length > 0 && (<>
-          <h4 className={s.h3}>It helps if you</h4>
+          <h4 className={s.h3}>{t("swRecruiting.rqNice")}</h4>
           <ul>{post.niceToHave.map((x) => <li key={x}>{x}</li>)}</ul></>)}
-        <p className={s.quiet}>Grade {r.grade}. {post.closing === "" ? ""
-          : `Closes ${formatDate(post.closing, lang)}.`} {showBand
-          ? "The pay band is for HR and is not in the post." : ""}</p>
+        <p className={s.quiet}>{t("swRecruiting.rqGrade", { grade: r.grade })}
+          {" "}{post.closing === "" ? "" : t("swRecruiting.rqCloses",
+            { date: formatDate(post.closing, lang) })}{" "}{showBand
+          ? t("swRecruiting.rqBandHr") : ""}</p>
       </div>
       {cur.published && (
-        <p><a href={hrefOf("people", "recruiting", "referrals")}>Know
-          someone for this position? Refer them to HR</a></p>
+        <p><a href={hrefOf("people", "recruiting", "referrals")}>{t(
+          "swRecruiting.rqRefer")}</a></p>
       )}
       {p.edit && (
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-expanded={open} onClick={() => { setDraft(post);
-              setOpen(!open); }}>{open ? "Close the editor"
-              : "Edit the post"}</button>
+              setOpen(!open); }}>{open ? t("swRecruiting.rqCloseEditor")
+              : t("swRecruiting.rqEditPost")}</button>
           {cur.published ? (
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => rec.run({ kind: "post-publish", reqKey: r.key,
-                on: false }, "Taken down from the internal board.")}>
-              Take it down</button>
+                on: false }, t("swRecruiting.rqTakenDown"))}>
+              {t("swRecruiting.rqTakeDown")}</button>
           ) : (
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => rec.run({ kind: "post-publish", reqKey: r.key,
-                on: true }, `Published inside ${theEmployer()}. Nothing was ` +
-                "posted outside.")}>Publish inside {theEmployer()}</button>
+                on: true }, t("swRecruiting.rqPublishedToast",
+                { employer: theEmployer() }))}>{t(
+                "swRecruiting.rqPublish", { employer: theEmployer() })}
+            </button>
           )}
           <button type="button" className={`${b.btn} ${b.quiet}`} disabled
-            aria-describedby="seam">Post outside {theEmployer()}</button>
+            aria-describedby="seam">{t("swRecruiting.rqPostOutside",
+            { employer: theEmployer() })}</button>
         </div>
       )}
       <p id="seam" className={s.quiet}>{cur.published
-        ? `Published inside ${theEmployer()}${cur.publishedOn === null ? ""
-          : ` on ${formatDate(cur.publishedOn, lang)}`}. ` : "Not " +
-          "published. "}{`Posting outside ${theEmployer()} (a job board or ` +
-        `${theEmployer()}'s website) is not connected: it needs a job ` +
-        "board account and a person to confirm the wording."}</p>
+        ? cur.publishedOn === null ? t("swRecruiting.rqSeamPub",
+          { employer: theEmployer() }) : t("swRecruiting.rqSeamPubOn",
+          { employer: theEmployer(), date: formatDate(cur.publishedOn,
+            lang) }) : t("swRecruiting.rqSeamNot",
+          { employer: theEmployer() })}</p>
       {p.edit && open && (
         <form className={s.group} onSubmit={(e) => { e.preventDefault();
           save(); }}>
-          <label className={s.field}>Title
+          <label className={s.field}>{t("swRecruiting.rqTitle")}
             <input value={draft.title} onChange={(e) => setDraft({
               ...draft, title: e.target.value })} /></label>
-          <label className={s.field}>About the role
+          <label className={s.field}>{t("swRecruiting.rqAbout")}
             <textarea value={draft.summary} onChange={(e) => setDraft({
               ...draft, summary: e.target.value })} /></label>
-          <label className={s.field}>What you will do (one per line)
+          <label className={s.field}>{t("swRecruiting.rqDutiesLines")}
             <textarea value={draft.duties.join("\n")} onChange={(e) =>
               setDraft({ ...draft, duties: lines(e.target.value) })} />
           </label>
-          <label className={s.field}>What you need (one per line)
+          <label className={s.field}>{t("swRecruiting.rqMustLines")}
             <textarea value={draft.mustHave.join("\n")} onChange={(e) =>
               setDraft({ ...draft, mustHave: lines(e.target.value) })} />
           </label>
-          <label className={s.field}>It helps if you (one per line)
+          <label className={s.field}>{t("swRecruiting.rqNiceLines")}
             <textarea value={draft.niceToHave.join("\n")} onChange={(e) =>
               setDraft({ ...draft, niceToHave: lines(e.target.value) })} />
           </label>
-          <label className={s.field}>Closing date
+          <label className={s.field}>{t("swRecruiting.rqClosingDate")}
             <input type="date" value={draft.closing} onChange={(e) =>
               setDraft({ ...draft, closing: e.target.value })} /></label>
           <div className={s.row}>
             <button type="submit" className={`${b.btn} ${b.primary}`}
               disabled={draft.title.trim() === "" ||
-                draft.duties.length === 0}>Save the post</button>
+                draft.duties.length === 0}>{t(
+                "swRecruiting.rqSavePost")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setDraft(defaultPost(data, r, state))}>Start again
-              from the role profile</button>
+              onClick={() => setDraft(defaultPost(data, r, state))}>{t(
+                "swRecruiting.rqAgain")}</button>
           </div>
         </form>
       )}

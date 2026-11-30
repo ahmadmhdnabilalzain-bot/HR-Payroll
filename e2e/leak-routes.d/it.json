@@ -1,0 +1,29 @@
+{
+ "hr": [
+  "#/it/requests",
+  "#/it/stock",
+  "#/it/assets",
+  "#/it/report"
+ ],
+ "gm": [
+  "#/it/requests",
+  "#/it/stock",
+  "#/it/assets",
+  "#/it/report"
+ ],
+ "it": [
+  "#/it/requests",
+  "#/it/stock",
+  "#/it/assets",
+  "#/it/report"
+ ],
+ "finance_officer": [
+  "#/it/assets"
+ ],
+ "office_admin": [
+  "#/it/assets"
+ ],
+ "fleet_manager": [
+  "#/it/assets"
+ ]
+}

@@ -9,7 +9,9 @@ import {
 } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { actorOf } from "./actor";
-import { packVersions, ruleOf, STATUS_WORD } from "./data";
+import type { T } from "../../i18n/t";
+import { packVersions, ruleOf } from "./data";
+import { WORD_KEY } from "./StatusWord";
 import { choiceOf } from "./state";
 
 /** A number a company may choose, held to what the law allows. */
@@ -78,7 +80,7 @@ export function limitError(n: number, e: Edit): string | null {
  * the coming pay months, so no October figure changes.
  */
 export function RuleSettings(p: { spec: PageSpec }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const actor = actorOf(data, state);
@@ -92,9 +94,9 @@ export function RuleSettings(p: { spec: PageSpec }) {
       const r = i.rule === undefined ? null : ruleOf(i.rule[0], i.rule[1]);
       const mine = choiceOf(state.ruleEdits, i.key);
       const base = i.value ?? r?.value ?? "";
-      const status = r === null ? null : STATUS_WORD[r.status];
+      const status = r === null ? null : t(WORD_KEY[r.status]);
       const help = [i.help ?? r?.text, mine !== null
-        ? "Your company's choice." : status].filter(Boolean).join(" ");
+        ? t("swSetup.rsYourChoice") : status].filter(Boolean).join(" ");
       return { key: i.key, label: i.label, help,
         value: mine === null || i.edit === undefined ? base
           : fmt(mine.value, i.edit.unit),
@@ -105,14 +107,16 @@ export function RuleSettings(p: { spec: PageSpec }) {
   const log: ChangeLogEntry[] = [
     ...state.ruleEdits.filter((e) => keys.has(e.key)).map((e) => ({
       when: formatDate(e.on, lang), who: `${e.who}, ${e.role}`,
-      what: e.undone ? `${e.what} (undone)` : e.what })),
-    ...baselines(items, (iso) => formatDate(iso, lang)),
+      what: e.undone ? t("swSetup.setUndone", { what: e.what })
+        : e.what })),
+    ...baselines(items, (iso) => formatDate(iso, lang), t),
   ];
 
   const onSave = (key: string, text: string): string | null => {
     const item = items.find((i) => i.key === key);
     const edit = item?.edit;
-    if (item === undefined || edit === undefined) return "Not editable.";
+    if (item === undefined || edit === undefined) return t(
+      "swSetup.rsNotEditable");
     const n = parseChoice(text, edit.unit);
     if (n === null) {
       return `Enter a number of ${edit.unit === "%" ? "per cent" : edit.unit}` +
@@ -122,19 +126,19 @@ export function RuleSettings(p: { spec: PageSpec }) {
     if (bad !== null) return bad;
     const now = choiceOf(state.ruleEdits, key);
     const was = now === null ? null : fmt(now.value, edit.unit);
-    if (was === fmt(n, edit.unit)) return "That is already the setting.";
+    if (was === fmt(n, edit.unit)) return t("swSetup.rsAlready");
     const what = `${item.label} set to ${fmt(n, edit.unit)}`;
     const nextId = state.nextRuleEdit;
     dispatch({ type: "rule-edit", edit: { key, value: n, what,
       who: actor.who, role: actor.role, on: actor.on } });
-    toast.show(`${what}. It applies from the next pay month; October ` +
-      "does not change.", () => dispatch({ type: "rule-undo",
+    toast.show(t("swSetup.rsToast", { what }),
+      () => dispatch({ type: "rule-undo",
       id: nextId }));
     return null;
   };
 
   const lede = actor.canEdit ? p.spec.lede
-    : `${p.spec.lede} You can read these; the HR manager changes them.`;
+    : t("swSetup.rsReadOnly", { lede: p.spec.lede });
   return (
     <SettingsPage title={p.spec.title} lede={lede} groups={groups}
       log={log} {...(actor.canEdit ? { onSave } : {})} />
@@ -142,11 +146,12 @@ export function RuleSettings(p: { spec: PageSpec }) {
 }
 
 /** The packs a page reads, as the first lines of its change log. */
-function baselines(items: ItemSpec[], when: (iso: string) => string)
-  : ChangeLogEntry[] {
+function baselines(items: ItemSpec[], when: (iso: string) => string,
+  t: T): ChangeLogEntry[] {
   const ids = new Set(items.flatMap((i) =>
     i.rule === undefined ? [] : [i.rule[0]]));
   return packVersions().filter((v) => ids.has(v.packId)).map((v) => ({
-    when: when(v.effectiveFrom), who: "Rule set",
-    what: `${v.name}: version ${v.version} in force` }));
+    when: when(v.effectiveFrom), who: t("swSetup.rsRuleSet"),
+    what: t("swSetup.rsBaseline", { name: v.name,
+      version: v.version }) }));
 }

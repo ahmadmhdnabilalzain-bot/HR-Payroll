@@ -1,5 +1,7 @@
 import { detailAudit } from "../../demo/people-overlay";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "../papers/History";
@@ -15,38 +17,42 @@ const LIST = hrefOf("people", "requests", "changes");
 /** P32: changes of personal details that staff asked for. */
 export function Changes() {
   const p = useRequests();
+  const { t } = useLocale();
   const rows = changeRows(p.data, p.state);
   return (
-    <FilterList title="Profile change requests"
-      lede={"Changes people asked to make to their own details. Open one " +
-        "to update the record, ask for proof or decline."}
+    <FilterList title={t("swRequests.chgTitle")}
+      lede={t("swRequests.chgLede")}
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.field} ${p.nameOf(r.employeeId)}`}
       rowHref={(r) => hrefOf("people", "requests", "changes", r.id)}
       segments={[
-        { id: "todo", label: "To do", match: changeIsOpen },
-        { id: "done", label: "Closed", match: (r) => !changeIsOpen(r) },
-        { id: "all", label: "All", match: () => true },
+        { id: "todo", label: t("swRequests.segToDo"),
+          match: changeIsOpen },
+        { id: "done", label: t("swRequests.segClosed"),
+          match: (r) => !changeIsOpen(r) },
+        { id: "all", label: t("swRequests.segAll"), match: () => true },
       ]}
       columns={[
-        { key: "t", label: "Change", render: (r) => (
+        { key: "t", label: t("swRequests.chgColChange"), render: (r) => (
           <Stack main={r.field} sub={p.nameOf(r.employeeId)} />) },
-        { key: "n", label: "New value", render: (r) => r.proposed },
-        { key: "r", label: "Raised", render: (r) => p.when(r.raisedOn) },
-        { key: "w", label: "Waiting", render: (r) =>
+        { key: "n", label: t("swRequests.chgColNew"),
+          render: (r) => r.proposed },
+        { key: "r", label: t("swRequests.colRaised"),
+          render: (r) => p.when(r.raisedOn) },
+        { key: "w", label: t("swRequests.colWaiting"), render: (r) =>
           r.waiting === null ? "" : waitText(r.waiting) },
-        { key: "s", label: "Status", render: (r) => {
+        { key: "s", label: t("swRequests.colStatus"), render: (r) => {
           const [word, tone] = CHANGE_STATUS[r.status];
           return <Status word={word} tone={tone} />;
         } },
       ]}
-      empty="Nothing waiting. Changes staff ask for arrive here." />
+      empty={t("swRequests.chgEmpty")} />
   );
 }
 
-function historyOf(p: Requests, r: ChangeRow): HistoryItem[] {
-  const raised: HistoryItem = { text: `Asked for by ` +
-    `${p.nameOf(r.employeeId)}`, when: p.when(r.raisedOn), tone: "info" };
+function historyOf(p: Requests, r: ChangeRow, t: T): HistoryItem[] {
+  const raised: HistoryItem = { text: t("swRequests.accHistAskedBy",
+    { name: p.nameOf(r.employeeId) }), when: p.when(r.raisedOn), tone: "info" };
   if (r.step === null) return [raised];
   const [word, tone] = CHANGE_STATUS[r.status];
   return [raised, { text: p.byLine(VERB[r.status] ?? word, r.step),
@@ -56,10 +62,11 @@ function historyOf(p: Requests, r: ChangeRow): HistoryItem[] {
 /** One change request, with the decision. */
 export function ChangeRecord(props: { id: string }) {
   const p = useRequests();
+  const { t } = useLocale();
   const r = changeRows(p.data, p.state).find((x) => x.id === props.id);
   if (r === undefined) {
-    return <NotFound what="change request" back="Profile changes"
-      href={LIST} />;
+    return <NotFound what="change request"
+      back={t("swRequests.chgBack")} href={LIST} />;
   }
   const [word] = CHANGE_STATUS[r.status];
   const set = (status: string, msg: string): void => {
@@ -73,49 +80,55 @@ export function ChangeRecord(props: { id: string }) {
   const actions = changeIsOpen(r) ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
-        onClick={() => set("done", `Record updated for ` +
-          `${p.nameOf(r.employeeId)}.`)}>Update the record</button>
+        onClick={() => set("done", t("swRequests.chgUpdatedMsg",
+          { name: p.nameOf(r.employeeId) }))}>
+        {t("swRequests.chgUpdate")}</button>
       {needsProof && (
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => set("proof", "Proof asked for.")}>
-          Ask for proof</button>
+          onClick={() => set("proof", t("swRequests.chgProofMsg"))}>
+          {t("swRequests.chgAskProof")}</button>
       )}
       <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => set("declined", "Change declined.")}>
-        Decline</button>
+        onClick={() => set("declined",
+          t("swRequests.chgDeclinedMsg"))}>
+        {t("swRequests.btnDecline")}</button>
     </>
   ) : r.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
       onClick={() => p.dispatch({ type: "req-undo", id: r.id })}>
-      Reopen</button>
+      {t("swRequests.btnReopen")}</button>
   ) : undefined;
   return (
     <RecordTabs person={r.employeeId}
       title={r.field} lede={`${p.nameOf(r.employeeId)}, ` +
-      p.roleOf(r.employeeId)} back={{ label: "Profile changes",
+      p.roleOf(r.employeeId)} back={{ label: t("swRequests.chgBack"),
       href: LIST }}
-    stats={[{ label: "Status", value: word },
-      { label: "Raised", value: p.when(r.raisedOn) },
-      { label: "Open for", value: r.waiting === null ? "Closed"
-        : waitText(r.waiting) }]}
+    stats={[{ label: t("swRequests.colStatus"), value: word },
+      { label: t("swRequests.colRaised"), value: p.when(r.raisedOn) },
+      { label: t("swRequests.colOpenFor"), value: r.waiting === null
+        ? t("swRequests.statClosed") : waitText(r.waiting) }]}
     actions={actions}
     tabs={[
-      { id: "change", label: "Change", render: () => (
+      { id: "change", label: t("swRequests.chgColChange"),
+        render: () => (
         <div className={s.block}>
           <KeyValues items={[
-            { label: "Person", value: <a className={s.link}
+            { label: t("swRequests.colPerson"),
+              value: <a className={s.link}
               href={hrefOf("people", r.employeeId)}>
               {p.nameOf(r.employeeId)}</a> },
-            { label: "On file now", value: r.current },
-            { label: "New value", value: r.proposed },
-            { label: "Proof to see", value: r.proof },
-            { label: "Assigned to", value: p.nameOf(r.assignedTo) },
-            ...(r.note === "" ? [] : [{ label: "Note",
+            { label: t("swRequests.chgKvOnFile"), value: r.current },
+            { label: t("swRequests.chgColNew"), value: r.proposed },
+            { label: t("swRequests.chgKvProof"), value: r.proof },
+            { label: t("swRequests.colAssignedTo"),
+              value: p.nameOf(r.assignedTo) },
+            ...(r.note === "" ? [] : [{
+              label: t("swRequests.colNote"),
               value: r.note }]),
           ]} />
         </div>) },
-      { id: "history", label: "History",
-        render: () => <History items={historyOf(p, r)} /> },
+      { id: "history", label: t("swRequests.tabHistory"),
+        render: () => <History items={historyOf(p, r, t)} /> },
     ]} />
   );
 }

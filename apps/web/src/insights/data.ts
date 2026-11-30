@@ -15,12 +15,17 @@ export interface Loaded<R> {
   rows: R[];
 }
 
+const upTo = <R extends { date: string }>(rows: R[], through?: string)
+  : R[] => through === undefined ? rows
+  : rows.filter((r) => r.date <= through);
+
 export function loadWebsite(log: readonly InsEvent[])
   : Loaded<WebRow> | null {
   const e = activeOf(log, "website");
   if (e === null || e.data !== "website") return null;
   return { origin: e.origin, owner: e.owner, label: e.label, seq: e.seq,
-    rows: e.origin === "demo" ? demoWebsite() : e.rows };
+    rows: e.origin === "demo" ? upTo(demoWebsite(), e.through)
+      : e.rows };
 }
 
 export function loadSocial(log: readonly InsEvent[])
@@ -28,7 +33,8 @@ export function loadSocial(log: readonly InsEvent[])
   const e = activeOf(log, "social");
   if (e === null || e.data !== "social") return null;
   return { origin: e.origin, owner: e.owner, label: e.label, seq: e.seq,
-    rows: e.origin === "demo" ? demoSocial() : e.rows };
+    rows: e.origin === "demo" ? upTo(demoSocial(), e.through)
+      : e.rows };
 }
 
 /** Who may open Insights, and who may import and take reports. */

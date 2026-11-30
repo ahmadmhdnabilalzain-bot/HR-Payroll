@@ -1,0 +1,57 @@
+{
+ "hr": [
+  "#/airticket/my",
+  "#/airticket/register",
+  "#/airticket/claims",
+  "#/airticket/setup"
+ ],
+ "gm": [
+  "#/airticket/my",
+  "#/airticket/register",
+  "#/airticket/claims",
+  "#/airticket/setup"
+ ],
+ "manager": [
+  "#/airticket/my",
+  "#/airticket/register",
+  "#/airticket/claims"
+ ],
+ "employee": [
+  "#/airticket/my"
+ ],
+ "finance_officer": [
+  "#/airticket/my"
+ ],
+ "accountant": [
+  "#/airticket/my"
+ ],
+ "pro_coordinator": [
+  "#/airticket/my"
+ ],
+ "office_admin": [
+  "#/airticket/my"
+ ],
+ "compliance_officer": [
+  "#/airticket/my"
+ ],
+ "fleet_manager": [
+  "#/airticket/my"
+ ],
+ "recruiter": [
+  "#/airticket/my"
+ ],
+ "branch_manager": [
+  "#/airticket/my",
+  "#/airticket/register",
+  "#/airticket/claims"
+ ],
+ "auditor_readonly": [
+  "#/airticket/my"
+ ],
+ "sales_manager": [
+  "#/airticket/my"
+ ],
+ "sales_rep": [
+  "#/airticket/my"
+ ]
+}

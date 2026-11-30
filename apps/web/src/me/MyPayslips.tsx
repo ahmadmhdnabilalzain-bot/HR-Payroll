@@ -50,7 +50,8 @@ export function MyPayslips() {
           { key: "n", label: t("me.colNet"), end: true,
             render: (x) => <Money value={x.netFils} size="sm" /> }]}
         rowActions={(x) => x.current ? <OpenDocument kind="payslip"
-          subject={me} variant="button">Open</OpenDocument> : null}
+          subject={me} variant="button">
+          {t("swProMeDocs.meOpen")}</OpenDocument> : null}
         empty={t("me.payslipsEmpty")} />
     <Suspense fallback={null}><MyCommission /></Suspense>
     </>

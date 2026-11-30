@@ -15,7 +15,7 @@ const shift = (ym: string, step: number): string => {
 /** T07: public holidays on a month view. Sample dates only. */
 export function Holidays(p: { d: StructureData }) {
   const { d } = p;
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const first = d.holidays[0]!.from.slice(0, 7);
   const last = d.holidays.at(-1)!.to.slice(0, 7);
   const [month, setMonth] = useState((d.nextHoliday ?? d.holidays[0]!)
@@ -28,19 +28,20 @@ export function Holidays(p: { d: StructureData }) {
   };
   return (
     <div>
-      <MonthCalendar title="Public holidays"
-        lede="Expected dates. The Cabinet announces the final ones."
+      <MonthCalendar title={t("swSetup.hlTitle")}
+        lede={t("swSetup.hlLede")}
         month={month} monthLabel={formatMonth(month, lang)}
-        rows={[{ id: "hol", label: "Public holiday" }]} events={events}
+        rows={[{ id: "hol", label: t("swSetup.hlRow") }]} events={events}
         onMonth={step} />
-      <section className={s.below} aria-label="All holidays">
-        <h2 className={s.sectionTitle}>The year</h2>
-        <Rows label="All holidays" rows={d.holidays.map((h) => ({
+      <section className={s.below} aria-label={t("swSetup.hlAll")}>
+        <h2 className={s.sectionTitle}>{t("swSetup.hlYear")}</h2>
+        <Rows label={t("swSetup.hlAll")} rows={d.holidays.map((h) => ({
           key: h.id, title: h.name,
           help: `${h.display.dates}, ${h.display.weekdays}`,
           value: (
             <Status tone={h.state === "upcoming" ? "ok" : "none"}>
-              {h.display.when}. {h.display.workingDays}</Status>) }))} />
+              {t("swSetup.hlWhen", { when: h.display.when,
+                days: h.display.workingDays })}</Status>) }))} />
       </section>
     </div>
   );

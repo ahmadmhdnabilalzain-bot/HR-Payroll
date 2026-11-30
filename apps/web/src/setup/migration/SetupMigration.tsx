@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { canSeePayRecords } from "../../pay/derive";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { PageHead } from "../../ui/templates";
 import type { ViewProps } from "../../views";
@@ -16,16 +17,16 @@ import s from "../../pay/gate/gate.module.css";
  */
 export function SetupMigration(p: ViewProps) {
   const { state } = useDemo();
+  const { t } = useLocale();
   const loading = <div className={s.page}>
-    <p className={s.muted}>Working it out…</p></div>;
+    <p className={s.muted}>{t("swSetup.migWorking")}</p></div>;
   if (p.rest[1] === "fields") return <CustomFields />;
   if (!canSeePayRecords(state.role)) {
     return (
       <div className={s.page}>
-        <PageHead title="This page is outside your view"
-          lede={"It shows people's pay: it is for the HR manager and " +
-            "the General manager."}
-          back={{ label: "Back to Home", href: hrefOf("home") }} />
+        <PageHead title={t("swSetup.migOutside")}
+          lede={t("swSetup.migOutsideLede")}
+          back={{ label: t("swSetup.migBackHome"), href: hrefOf("home") }} />
       </div>
     );
   }

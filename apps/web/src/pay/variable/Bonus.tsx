@@ -34,8 +34,6 @@ import { useVariableSource } from "./load";
 import s from "../pay.module.css";
 
 const LIST = hrefOf("pay-run", "bonus");
-const LEDE = "A bonus paid off-cycle, outside the monthly run. HR " +
-  "prepares the run and the General manager signs it off.";
 
 /** Send, sign off or decline a run on its list row (24ap). */
 function RowAct(p: { r: BonusRun }) {
@@ -51,7 +49,7 @@ function RowAct(p: { r: BonusRun }) {
       <button type="button" className={`${b.btn} ${b.secondary}`}
         onClick={() => {
           dispatch({ type: "bonus-send", id: p.r.id, stamp });
-          toast.show(`Sent to ${mc.checker} to sign off. ${goes}`, () =>
+          toast.show(t("swPay.bonSentGoes", { who: mc.checker, goes }), () =>
             dispatch({ type: "bonus-unsend", id: p.r.id }));
         }}>{t("payfx.bonusSend")}</button>
     );
@@ -59,7 +57,8 @@ function RowAct(p: { r: BonusRun }) {
   const decide = (verdict: "signed" | "declined") => (): void => {
     dispatch({ type: "bonus-decide", id: p.r.id,
       decision: { ...stamp, verdict } });
-    toast.show(verdict === "signed" ? "Signed off" : "Declined", () =>
+    toast.show(t(verdict === "signed" ? "swPay.partsSignedOff"
+      : "swPay.partsDeclined"), () =>
       dispatch({ type: "bonus-undecide", id: p.r.id }));
   };
   return (
@@ -75,26 +74,28 @@ function RowAct(p: { r: BonusRun }) {
 /** R13: bonus runs, newest first; HR prepares one with the form. */
 export function BonusRuns() {
   const v = useVariableSource();
+  const { t } = useLocale();
   const { state } = useDemo();
   const [open, setOpen] = useState(false);
   const runs = state.bonusRuns;
   const prepare = state.role === "hr" ? (
     <button type="button" className={`${b.btn} ${b.primary}`}
-      onClick={() => setOpen(true)}>New bonus run</button>
+      onClick={() => setOpen(true)}>
+      {t("swPay.bonNew")}</button>
   ) : null;
   if (runs.length === 0) {
     return (
       <>
         <div className={s.page}>
-          <PageHead title="Bonus runs" lede={LEDE} />
+          <PageHead title={t("swPay.shBonusRuns")} lede={t("swPay.bonLede")} />
           <div className={vs.empty}>
             <p>{state.role === "hr"
-              ? `No bonus run yet. Prepare the ${v.bonus.label}.`
-              : "No bonus run yet. HR prepares one for you to sign off."}
+              ? t("swPay.bonNonePrepare", { label: v.bonus.label })
+              : t("swPay.bonNoneHr")}
             </p>
             {prepare}
             <details className={vs.how}>
-              <summary>How the bonus is worked out</summary>
+              <summary>{t("swPay.bonHow")}</summary>
               <p>{v.bonus.basis}</p>
             </details>
           </div>
@@ -106,35 +107,36 @@ export function BonusRuns() {
   }
   return (
     <>
-      <FilterList title="Bonus runs" lede={LEDE}
+      <FilterList title={t("swPay.shBonusRuns")} lede={t("swPay.bonLede")}
         rows={runs} rowKey={(r) => r.id} searchText={(r) => r.label}
         rowHref={(r) => hrefOf("pay-run", "bonus", r.id)}
         rowActions={(r) => <RowAct r={r} />}
         segments={[
-          { id: "all", label: "All", match: () => true },
-          { id: "draft", label: "Draft", match: (r) =>
+          { id: "all", label: t("swPay.shAll"), match: () => true },
+          { id: "draft", label: t("swPay.bonWordDraft"), match: (r) =>
             bonusStatus(r) === "draft" },
-          { id: "wait", label: "Waiting", match: (r) =>
+          { id: "wait", label: t("swPay.shWaiting"), match: (r) =>
             bonusStatus(r) === "waiting" },
-          { id: "done", label: "Signed off", match: (r) =>
+          { id: "done", label: t("swPay.partsSignedOff"), match: (r) =>
             bonusStatus(r) === "signed" },
         ]}
         columns={[
-          { key: "n", label: "Run", render: (r) => r.label },
-          { key: "p", label: "People", end: true, render: (r) =>
+          { key: "n", label: t("swPay.bonColRun"), render: (r) => r.label },
+          { key: "p", label: t("swPay.runPeople"), end: true, render: (r) =>
             <span className="tabular">{r.totals.count}</span> },
           { key: "g", label: runs.every((r) => r.totals.net ===
-            r.totals.gross) ? "Bonus" : "Gross", end: true, render: (r) =>
+            r.totals.gross) ? t("swPay.bonColBonus") : t("swPay.shGross"),
+            end: true, render: (r) =>
             <Money value={r.totals.gross} size="sm" /> },
           ...(runs.every((r) => r.totals.net === r.totals.gross) ? [] : [
-            { key: "net", label: "Net", end: true, render: (r: BonusRun) =>
+            { key: "net", label: t("swPay.runNet"), end: true,
+              render: (r: BonusRun) =>
               <Money value={r.totals.net} size="sm" /> }]),
-          { key: "st", label: "Status", render: (r) =>
+          { key: "st", label: t("swPay.shStatus"), render: (r) =>
             <BonusState run={r} /> },
         ]}
         empty={state.role === "hr"
-          ? "No bonus run yet. Prepare the Q3 performance bonus."
-          : "No bonus run yet. HR prepares one for you to sign off."}
+          ? t("swPay.bonEmptyHr") : t("swPay.bonNoneHr")}
         emptyAction={prepare}
         actions={runs.length > 0 ? prepare : undefined} />
       {open && <NewBonus onClose={() => setOpen(false)} />}
@@ -145,6 +147,7 @@ export function BonusRuns() {
 /** FA: choose who is in the run; the figures come from the engine. */
 function NewBonus(p: { onClose(): void }) {
   const v = useVariableSource();
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const mc = useMakerChecker();
@@ -156,27 +159,26 @@ function NewBonus(p: { onClose(): void }) {
       r.rating === 5) && !taken.has(r.employeeId))
       .map((r) => r.employeeId);
     if (ids.length === 0) {
-      return "Everyone in that choice is already in a bonus run.";
+      return t("swPay.bonAlready");
     }
-    const t = v.totalsOf(ids);
+    const tot = v.totalsOf(ids);
     const id = bonusIdFor(state);
     dispatch({ type: "bonus-new", draft: { planId: plan.id,
       label: plan.label, scope, ids, created: { by: mc.makerId,
         role: state.role, on: mc.today },
-      totals: { count: t.count, gross: t.gross, net: t.net } } });
-    toast.show(`Prepared ${plan.label}. Review it, then send it to ` +
-      `${data.employee(mc.checkerId).name.en}`, () =>
+      totals: { count: tot.count, gross: tot.gross, net: tot.net } } });
+    toast.show(t("swPay.bonPrepared", { label: plan.label,
+      name: data.employee(mc.checkerId).name.en }), () =>
       dispatch({ type: "bonus-remove", id }));
     return null;
   };
   return (
-    <ApprovalForm open title="New bonus run" maker={mc.maker}
-      checker={mc.checker} submitLabel="Prepare the run"
+    <ApprovalForm open title={t("swPay.bonNew")} maker={mc.maker}
+      checker={mc.checker} submitLabel={t("swPay.bonPrepare")}
       onClose={p.onClose} onSubmit={submit}
       fields={[
         { key: "scope", label: plan.label, kind: "select", required: true,
-          initial: "all", help: "People already in a bonus run are " +
-            "left out. You review every figure before it is sent.",
+          initial: "all", help: t("swPay.bonScopeHelp"),
           options: plan.scopes.map((x) => ({ value: x.id,
             label: x.label })) },
       ]} />
@@ -184,11 +186,12 @@ function NewBonus(p: { onClose(): void }) {
 }
 
 export function BonusRecord(p: { id: string }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const run = state.bonusRuns.find((r) => r.id === p.id);
   if (run === undefined) {
-    return <NotFound what="bonus run" back={{ label: "Bonus runs",
-      href: LIST }} />;
+    return <NotFound what={t("swPay.bonNoun")}
+      back={{ label: t("swPay.shBonusRuns"), href: LIST }} />;
   }
   return <Run run={run} />;
 }
@@ -196,7 +199,7 @@ export function BonusRecord(p: { id: string }) {
 function Run(p: { run: BonusRun }) {
   const r = p.run;
   const v = useVariableSource();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const mc = useMakerChecker();
@@ -208,14 +211,14 @@ function Run(p: { run: BonusRun }) {
     toast.show(text, back);
   const send = (): void => {
     dispatch({ type: "bonus-send", id: r.id, stamp });
-    undo(`Sent to ${mc.checker} to sign off`, () =>
+    undo(t("swPay.bonSent", { who: mc.checker }), () =>
       dispatch({ type: "bonus-unsend", id: r.id }));
   };
   const decide = (verdict: "signed" | "declined"): void => {
     dispatch({ type: "bonus-decide", id: r.id,
       decision: { ...stamp, verdict } });
-    undo(verdict === "signed" ? "Signed off. It shows in Other " +
-      "payments" : "Declined. HR can prepare it again",
+    undo(t(verdict === "signed" ? "swPay.bonToastSigned"
+      : "swPay.bonToastDeclined"),
     () => dispatch({ type: "bonus-undecide", id: r.id }));
   };
   const isHr = state.role === "hr";
@@ -225,67 +228,74 @@ function Run(p: { run: BonusRun }) {
       {st === "draft" && isHr && (
         <>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={send}>Send for sign-off</button>
+            onClick={send}>{t("payfx.bonusSend")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => {
               dispatch({ type: "bonus-remove", id: r.id });
               location.hash = LIST;
-            }}>Remove this draft</button>
+            }}>{t("swPay.bonRemove")}</button>
         </>
       )}
       {st === "waiting" && isGm && (
         <>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("signed")}>Sign off</button>
+            onClick={() => decide("signed")}>
+            {t("swPay.partsSignOff")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => decide("declined")}>Decline</button>
+            onClick={() => decide("declined")}>
+            {t("swPay.partsDecline")}</button>
         </>
       )}
       {st === "waiting" && isHr && (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => dispatch({ type: "bonus-unsend", id: r.id })}>
-          Take back</button>
+          {t("swPay.shTakeBack")}</button>
       )}
       <SendNotice kind="bonus" subject={r.label}
         href={hrefOf("pay-run", "bonus", r.id)} />
       <DownloadDoc menu={false} doc={(): PdfDoc => ({ kind: "statement",
-        title: `Bonus run: ${r.label}`, subtitle: `${BONUS_WORD[st]}. ` +
-          `Paid on ${v.bonus.payDateText}.`,
-        meta: [["People", r.totals.count]],
-        sections: [{ kvs: [["Gross bonus", { fils: r.totals.gross }],
-          ["Net bonus", { fils: r.totals.net }]] },
-        { heading: "People in the run", table: { columns: ["Person", "Job",
-          "Rating", "Rate of basic", "Bonus", "Deductions", "Net"],
+        title: t("swPay.bonPdfTitle", { label: r.label }),
+        subtitle: t("swPay.bonPdfSub", { status: t(BONUS_WORD[st]),
+          date: v.bonus.payDateText }),
+        meta: [[t("swPay.runPeople"), r.totals.count]],
+        sections: [{ kvs: [[t("swPay.bonGross"), { fils: r.totals.gross }],
+          [t("swPay.bonNet"), { fils: r.totals.net }]] },
+        { heading: t("swPay.bonPeopleRun"), table: { columns: [
+          t("swPay.shPerson"), t("swPay.bonJob"), t("swPay.bonRating"),
+          t("swPay.bonRate"), t("swPay.bonColBonus"),
+          t("swPay.shDeductions"), t("swPay.runNet")],
         rows: rows.map((x) => [x.name, x.jobText, x.rating, x.display.rate,
           { fils: x.bonus }, { fils: x.deductions }, { fils: x.net }]),
-        total: ["Total", "", "", "", { fils: r.totals.gross }, "",
+        total: [t("swPay.bonTotal"), "", "", "",
+          { fils: r.totals.gross }, "",
           { fils: r.totals.net }] } },
         { paragraphs: [v.bonus.notComputed] },
-        { heading: "History", kvs: history.map((h): [string, string] =>
-          [h.what, h.when]) }] })} />
+        { heading: t("swPay.bonHistory"),
+          kvs: history.map((h): [string, string] =>
+            [h.what, h.when]) }] })} />
       {(st === "signed" || st === "declined") && isGm && (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => dispatch({ type: "bonus-undecide", id: r.id })}>
-          Take back the decision</button>
+          {t("swPay.bonTakeBackDecision")}</button>
       )}
     </>
   );
   const next = st === "draft"
-    ? (isHr ? "Check each figure, then send the run to " +
-      `${mc.checker} to sign off.` : "HR has not sent this run yet.")
-    : st === "waiting" ? (isGm ? "Check the figures, then sign off or " +
-      "decline." : `Waiting for ${mc.checker} to sign it off.`)
-      : st === "signed" ? "Signed off. It is in Other payments " +
-        `and is paid on ${v.bonus.payDateText}.`
-        : "Declined. HR can prepare a new run.";
+    ? (isHr ? t("swPay.bonNextDraftHr", { who: mc.checker })
+      : t("swPay.bonNextDraft"))
+    : st === "waiting" ? (isGm ? t("swPay.bonNextWaitGm")
+      : t("swPay.bonNextWait", { who: mc.checker }))
+      : st === "signed" ? t("swPay.bonNextSigned",
+        { date: v.bonus.payDateText })
+        : t("swPay.bonNextDeclined");
   const history = [
-    { when: formatDate(r.created.on, lang), what: `Prepared by ` +
-      `${name(r.created.by)}` },
+    { when: formatDate(r.created.on, lang), what: t("swPay.bonHistPrepared",
+      { name: name(r.created.by) }) },
     ...(r.sent === null ? [] : [{ when: formatDate(r.sent.on, lang),
-      what: `Sent for sign-off by ${name(r.sent.by)}` }]),
+      what: t("swPay.bonHistSent", { name: name(r.sent.by) }) }]),
     ...(r.decision === null ? [] : [{ when: formatDate(r.decision.on, lang),
-      what: `${r.decision.verdict === "signed" ? "Signed off" : "Declined"}` +
-        ` by ${name(r.decision.by)}` }]),
+      what: t(r.decision.verdict === "signed" ? "swPay.bonHistSigned"
+        : "swPay.bonHistDeclined", { name: name(r.decision.by) }) }]),
   ];
   const ids = rows.map((x) => x.employeeId);
   const same = r.totals.net === r.totals.gross;
@@ -296,24 +306,23 @@ function Run(p: { run: BonusRun }) {
   const people = (
     <div className={s.stack}>
       <PayoutMeter selected={r.totals.gross} eligible={eligible.gross}
-        figure={gross} text={`${r.totals.count} of ${eligible.count} ` +
-          `eligible people, ${r.totals.gross === eligible.gross ? "all of "
-            : ""}${eligible.display.gross} eligible in all`} />
-      <VarList label="People in the run">
+        figure={gross} text={t(r.totals.gross === eligible.gross
+          ? "swPay.bonMeterAll" : "swPay.bonMeter", { count: r.totals.count,
+          eligible: eligible.count, gross: eligible.display.gross })} />
+      <VarList label={t("swPay.bonPeopleRun")}>
         {rows.map((x) => (
           <VarRow key={x.employeeId}
             title={<NameLink href={hrefOf("people", x.employeeId)}>
               {x.name}</NameLink>}
-            note={`${x.jobText}. Rated ${x.rating} \u00b7 ` +
-              `${x.display.rate} of basic`}
+            note={t("swPay.bonRowNote", { job: x.jobText, rating: x.rating,
+              rate: x.display.rate })}
             end={<Explainable explanation={v.bonusAmount(x)}>
               <Money value={x.bonus} size="sm" /></Explainable>} />
         ))}
       </VarList>
-      {same && <p className={s.muted}>No deductions are taken from this
-        bonus, so each person is paid the full amount.</p>}
+      {same && <p className={s.muted}>{t("swPay.bonNoDeductions")}</p>}
       <details className={vs.how}>
-        <summary>How the bonus is worked out</summary>
+        <summary>{t("swPay.bonHow")}</summary>
         <p>{v.bonus.basis}</p>
         <p>{v.bonus.notComputed}</p>
       </details>
@@ -321,37 +330,36 @@ function Run(p: { run: BonusRun }) {
   );
   return (
     <RecordTabs title={r.label}
-      lede={`An off-cycle bonus for ${r.totals.count} ` +
-        `${r.totals.count === 1 ? "person" : "people"}, paid on ` +
-        v.bonus.payDateText}
-      back={{ label: "Bonus runs", href: LIST }}
-      status={{ word: BONUS_WORD[st], tone: st === "signed" ? "done"
+      lede={t("swPay.bonRecLede", { count: r.totals.count,
+        date: v.bonus.payDateText })}
+      back={{ label: t("swPay.shBonusRuns"), href: LIST }}
+      status={{ word: t(BONUS_WORD[st]), tone: st === "signed" ? "done"
         : st === "waiting" ? "warn" : "neutral" }}
       stats={[
-        same ? { label: "Bonus to pay", value: (
+        same ? { label: t("swPay.bonToPay"), value: (
           <>
             <Explainable explanation={v.runNet(ids)}>
               <Money value={r.totals.net} size="lg" /></Explainable>
-            <small className={vs.under}>No deductions</small>
+            <small className={vs.under}>{t("swPay.bonNoDed")}</small>
           </>) }
-          : { label: "Gross bonus", value: gross },
-        ...(same ? [] : [{ label: "Net bonus", value: (
+          : { label: t("swPay.bonGross"), value: gross },
+        ...(same ? [] : [{ label: t("swPay.bonNet"), value: (
           <Explainable explanation={v.runNet(ids)}>
             <Money value={r.totals.net} size="lg" /></Explainable>) }]),
-        { label: "People", value: String(r.totals.count) },
+        { label: t("swPay.runPeople"), value: String(r.totals.count) },
       ]}
       next={next} actions={actions} history={history}
       tabs={[
-        { id: "people", label: `People (${rows.length})`,
+        { id: "people", label: t("swPay.bonPeopleN", { count: rows.length }),
           render: () => people },
-        ...(same ? [] : [{ id: "slips", label: "Net after deductions",
+        ...(same ? [] : [{ id: "slips", label: t("swPay.bonNetAfter"),
           render: () => (
             <>
               <p className={s.muted}>{v.bonus.notComputed}</p>
-              <VarList label="Net after deductions">
+              <VarList label={t("swPay.bonNetAfter")}>
                 {rows.map((x) => (
                   <VarRow key={x.employeeId} title={x.name}
-                    note={<>Deductions taken{" "}
+                    note={<>{t("swPay.bonDedTaken")}{" "}
                       <Money value={x.deductions} size="sm" /></>}
                     end={<Explainable explanation={v.bonusNet(x)}>
                       <Money value={x.net} size="sm" /></Explainable>} />

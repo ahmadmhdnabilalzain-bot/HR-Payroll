@@ -38,6 +38,11 @@ const ARTICLES: Record<string, RuleSource> = {
   DL33_ART33: { url: LAW_URL, note: DL33 + "Article 33(1)-(2)" },
   DL33_ART34: { url: LAW_URL, note: DL33 + "Article 34" },
   DL33_ART39: { url: LAW_URL, note: DL33 + "Article 39(1)(c)" },
+  DL33_ART31_4: { url: LAW_URL, note: DL33 + "Article 31(4) (sick leave " +
+    "is not paid when the illness results from misconduct)" },
+  ER1_2022_ART20: { url: LEG + "1547", note: ER1 + "Article 20 (no sick " +
+    "leave for illness caused by alcohol or drugs, or by breach of " +
+    "safety instructions)" },
   DL33_ART9: { url: LAW_URL, note: DL33 + "Article 9(1)-(6)" },
   DL33_ART43: { url: LAW_URL, note: DL33 + "Article 43(1)-(5)" },
   DL33_ART44: { url: LAW_URL, note: DL33 +

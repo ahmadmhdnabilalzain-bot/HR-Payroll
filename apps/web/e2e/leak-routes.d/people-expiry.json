@@ -39,5 +39,11 @@
  ],
  "auditor_readonly": [
   "#/people/papers/expiring"
+ ],
+ "sales_manager": [
+  "#/people/papers/expiring"
+ ],
+ "sales_rep": [
+  "#/people/papers/expiring"
  ]
 }

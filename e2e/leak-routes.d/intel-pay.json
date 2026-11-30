@@ -1,0 +1,95 @@
+{
+ "hr": [
+  "#/intel-pay/liability",
+  "#/intel-pay/wps",
+  "#/intel-pay/recurring",
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/travel",
+  "#/intel-pay/dependants",
+  "#/intel-pay/lattice",
+  "#/intel-pay/settings"
+ ],
+ "gm": [
+  "#/intel-pay/liability",
+  "#/intel-pay/wps",
+  "#/intel-pay/recurring",
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/travel",
+  "#/intel-pay/dependants",
+  "#/intel-pay/lattice",
+  "#/intel-pay/settings"
+ ],
+ "manager": [
+  "#/intel-pay/lattice"
+ ],
+ "employee": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "finance_officer": [
+  "#/intel-pay/liability",
+  "#/intel-pay/recurring",
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "accountant": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "pro_coordinator": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "office_admin": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "compliance_officer": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "fleet_manager": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "recruiter": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "branch_manager": [
+  "#/intel-pay/lattice"
+ ],
+ "auditor_readonly": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ]
+}

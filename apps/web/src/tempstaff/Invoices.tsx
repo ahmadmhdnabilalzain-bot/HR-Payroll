@@ -1,0 +1,164 @@
+import { fils } from "@payroll/engine";
+import { useState } from "react";
+import { Explainable } from "../components/explain";
+import { formatDate } from "../i18n/format";
+import b from "../ui/button.module.css";
+import { Money } from "../ui/Money";
+import { StatusPill } from "../ui/templates";
+import { addDays, mondayOf } from "./dates";
+import { useTemp } from "./ctx";
+import { diffExplain, expectedExplain } from "./explain";
+import { hoursText } from "./hours";
+import { mayAct, seesPay, workingFor } from "./model";
+import { Field, Pick } from "./parts";
+import { invoiceId } from "./state";
+import s from "./tempstaff.module.css";
+import { rateOf } from "./Workers";
+
+const F = (n: number) => fils(BigInt(n));
+
+/** `#/tempstaff/invoices`: per agency and period, the hours signed off
+ * times the agreed rates is what the invoice should be. The agency's
+ * own total is written beside it; the difference is shown, and a
+ * check can be marked ready for payables (a record only: nothing is
+ * posted anywhere). */
+export function Invoices() {
+  const { tx, lang, state, on, by, dispatch, say } = useTemp();
+  const last = addDays(mondayOf(on), -7);
+  const weeks = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) =>
+    addDays(mondayOf(on), -7 * i)).reverse();
+  const [agencyId, setAgencyId] = useState(state.tmpAgencies[0]?.id ?? "");
+  const [from, setFrom] = useState(last);
+  const [to, setTo] = useState(last);
+  const [total, setTotal] = useState("");
+  const [ref, setRef] = useState("");
+  const [note, setNote] = useState("");
+  if (!seesPay(state)) {
+    return <p className={s.note} role="status" data-testid="temp-outside">
+      {tx("noPayHere")}</p>;
+  }
+  const inv = state.tmpInvoices.find((x) =>
+    x.id === invoiceId(agencyId, from, to));
+  const w = workingFor(state, agencyId, from, to, inv?.totalFils ?? null);
+  const typed = rateOf(total) ?? (total.trim() === "0" ? 0 : null);
+  const who = (id: string): string =>
+    state.tmpWorkers.find((x) => x.id === id)?.name ?? id;
+  const act = mayAct(state);
+  const diff = w.diff;
+  const ready = inv !== undefined && inv.handoff === null &&
+    w.waiting === 0 && w.lines.length > 0 &&
+    (diff === 0 || note.trim() !== "");
+  const label = `${formatDate(from, lang)} - ${formatDate(addDays(to, 6),
+    lang)}`;
+  return (
+    <div className={s.block}>
+      <p className={s.note}>{tx("invoiceRule")}</p>
+      {state.tmpAgencies.length === 0 ? (
+        <p className={s.muted}>{tx("noAgency")}</p>
+      ) : (<>
+        <div className={s.form}>
+          <Pick id="iv-agency" label={tx("agency")} value={agencyId}
+            onChange={setAgencyId} options={state.tmpAgencies.map((a) =>
+              ({ value: a.id, label: a.name }))} />
+          <Pick id="iv-from" label={tx("fromWeek")} value={from}
+            onChange={(v) => { setFrom(v); if (to < v) setTo(v); }}
+            options={weeks.map((d) => ({ value: d,
+              label: formatDate(d, lang) }))} />
+          <Pick id="iv-to" label={tx("toWeek")} value={to}
+            onChange={(v) => { setTo(v); if (from > v) setFrom(v); }}
+            options={weeks.map((d) => ({ value: d,
+              label: formatDate(d, lang) }))} />
+        </div>
+        <div className={s.card} data-testid="temp-invoice">
+          <strong>{label}</strong>
+          <dl className={s.facts}>
+            <dt>{tx("hoursSigned")}</dt>
+            <dd data-testid="inv-hours">{tx("hoursN",
+              { h: hoursText(w.minutes) })}</dd>
+            <dt>{tx("expected")}</dt>
+            <dd data-testid="inv-expected">
+              <Explainable explanation={expectedExplain(tx, lang, w, who,
+                `${agencyId} ${label}`)}>
+                <Money value={F(w.expected)} size="md" tween={false} />
+              </Explainable></dd>
+            <dt>{tx("invoiceTotal")}</dt>
+            <dd data-testid="inv-total">{inv === undefined
+              ? tx("notRecorded")
+              : <Money value={F(inv.totalFils)} size="md"
+                tween={false} />}</dd>
+            <dt>{tx("difference")}</dt>
+            <dd data-testid="inv-diff">{diff === null
+              ? tx("notRecorded")
+              : (<Explainable explanation={diffExplain(tx, w,
+                `${agencyId} ${label}`)}>
+                <Money value={F(diff)} size="md" tween={false}
+                  signed /></Explainable>)}</dd>
+          </dl>
+          {w.waiting > 0 && (
+            <p className={s.note}>{tx("waitingSheets", { n: w.waiting })}</p>)}
+          {w.declined > 0 && (
+            <p className={s.note}>{tx("declinedSheets", { n: w.declined })}
+            </p>)}
+          {w.lines.length === 0 && (
+            <p className={s.muted}>{tx("noSignedHours")}</p>)}
+        </div>
+        {act && inv?.handoff == null && (
+          <form className={s.form} aria-label={tx("recordTotal")}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (typed === null || ref.trim() === "") return;
+              dispatch({ type: "tmp-invoice-total", agencyId, from, to,
+                totalFils: typed, invoiceRef: ref, on, by });
+              say("toastTotal");
+            }}>
+            <Field id="iv-total" label={tx("invoiceTotal")} value={total}
+              onChange={setTotal} hint="0.00" />
+            <Field id="iv-ref" label={tx("invoiceNo")} value={ref}
+              onChange={setRef} />
+            <div className={s.row}>
+              <button type="submit" disabled={typed === null ||
+                ref.trim() === ""} className={`${b.btn} ${b.primary}`}>
+                {tx("recordTotal")}</button>
+            </div>
+          </form>)}
+        {inv?.handoff != null ? (
+          <div className={s.card} data-testid="inv-ready">
+            <StatusPill tone="ok">{tx("readyForPayables")}</StatusPill>
+            <p className={s.muted}>{tx("readyNote",
+              { date: formatDate(inv.handoff.on, lang) })}</p>
+            {inv.handoff.note !== "" && (
+              <p className={s.note}>{inv.handoff.note}</p>)}
+            {act && (
+              <div className={s.row}>
+                <button type="button" className={`${b.btn} ${b.secondary}`}
+                  onClick={() => {
+                    dispatch({ type: "tmp-invoice-take-back", id: inv.id,
+                      on, by });
+                    say("toastTakenBack");
+                  }}>{tx("takeBack")}</button>
+              </div>)}
+          </div>
+        ) : act && inv !== undefined && (
+          <form className={s.form} aria-label={tx("markReady")}
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!ready) return;
+              dispatch({ type: "tmp-invoice-handoff", id: inv.id, note,
+                on, by });
+              setNote("");
+              say("toastReady");
+            }}>
+            {diff !== 0 && (
+              <Field id="iv-note" label={tx("differenceNote")}
+                value={note} onChange={setNote} />)}
+            <p className={s.muted}>{tx("readyHint")}</p>
+            <div className={s.row}>
+              <button type="submit" disabled={!ready}
+                className={`${b.btn} ${b.primary}`}>{tx("markReady")}
+              </button>
+            </div>
+          </form>)}
+      </>)}
+    </div>
+  );
+}

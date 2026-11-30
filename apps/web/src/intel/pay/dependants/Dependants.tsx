@@ -13,6 +13,7 @@ import { typedFils } from "../money";
 import { useMemo, useState } from "react";
 import { useDemo } from "../../../demo/state";
 import { nextTaskId } from "../../../demo/tasks-state";
+import { useLocale } from "../../../i18n/LocaleProvider";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
 import { Empty, PageHead } from "../../../ui/templates";
@@ -34,6 +35,7 @@ export function Dependants() {
 
 function Body() {
   const ip = useIp();
+  const { t } = useLocale();
   const { c, viewer, log, settings } = ip;
   const day = useDay();
   const { dispatch, state } = useDemo();
@@ -68,33 +70,36 @@ function Body() {
   };
   const nBlock = own ? 0 : blockers.length;
   const word = nBlock > 0
-    ? { word: `${String(nBlock)} stop${nBlock === 1 ? "" : "s"}`,
+    ? { word: t("swW2E.depStops", { count: nBlock }),
       tone: "warning" as const }
     : due.length > 0
-      ? { word: `${String(due.length)} to renew` }
-      : { word: "Up to date", tone: "success" as const };
+      ? { word: t("swW2E.depToRenew", { n: String(due.length) }) }
+      : { word: t("swW2E.depUpToDate"), tone: "success" as const };
   return (
     <section className={s.page} aria-labelledby="ip-dep">
-      <PageHead id="ip-dep" title="Dependants and allowances"
+      <PageHead id="ip-dep" title={t("swIntelPay.pageDependants")}
         state={word}
-        lede={`Family visas and Emirates IDs, and the school and air-ticket
-          allowances, with the balance left. Renewals start ${String(
-          settings.renewalLeadDays)} days before an expiry.`}
+        lede={t("swIntelPay.depLede", { days: settings.renewalLeadDays })}
         actions={bal === null ? null : <DownloadDoc filename="dependants"
-          doc={() => ({ kind: "report", title: "Dependants and allowances",
-            sections: [{ table: { columns: ["Relation", "Visa ends",
-              "Emirates ID ends"], rows: mine.map((x) => [x.relation,
+          doc={() => ({ kind: "report",
+            title: t("swIntelPay.pageDependants"),
+            sections: [{ table: { columns: [t("swIntelPay.depColRelation"),
+              t("swIntelPay.depColVisaEnds"), t("swIntelPay.depColEidEnds")],
+            rows: mine.map((x) => [x.relation,
               x.visaEndsOn, x.eidEndsOn]) } },
-            { heading: "Allowances left", table: {
-              columns: ["Allowance", "Left"],
-              rows: [...bal.school.map((x) => [`School, ${x.name}`,
+            { heading: t("swIntelPay.depAllowancesLeft"), table: {
+              columns: [t("swIntelPay.depColAllowance"),
+                t("swIntelPay.depColLeft")],
+              rows: [...bal.school.map((x) => [
+                t("swIntelPay.depSchoolNamed", { name: x.name }),
                 { fils: x.left }]),
-              ["Air tickets", `${String(bal.tickets.left)} of ${String(
-                bal.tickets.allowed)}`]] } },
-            { heading: "Basis", paragraphs: [FAMILY_RULES_NOTE] }] })} />} />
+              [t("swIntelPay.depAirTickets"), t("swIntelPay.depOfLeft", {
+                rest: bal.tickets.left, allowed: bal.tickets.allowed })]] } },
+            { heading: t("swIntelPay.basis"),
+              paragraphs: [FAMILY_RULES_NOTE] }] })} />} />
       {own ? null : (
         <div className={s.field}>
-          <label htmlFor="ip-dep-who">Sponsor</label>
+          <label htmlFor="ip-dep-who">{t("swIntelPay.depSponsor")}</label>
           <select id="ip-dep-who" className={s.select} value={pick}
             onChange={(e) => setPick(e.target.value)}>
             {sponsors.map((id) => <option key={id} value={id}>
@@ -103,21 +108,22 @@ function Body() {
         </div>)}
       {!own && blockers.length > 0 ? (
         <div className={s.note} role="alert">
-          <strong>Blocker</strong>
+          <strong>{t("swIntelPay.depBlocker")}</strong>
           <ul className={s.list}>{blockers.map((b) => (
             <li key={b.sponsorId}>{b.text}</li>))}</ul>
         </div>) : null}
-      {mine.length === 0 ? <Empty compact title="No dependants are registered"
-        why="Add them to the person's record to see visas and allowances."
-      /> : (
-        <Section id="ip-dep-reg" title="Register">
+      {mine.length === 0 ? <Empty compact title={t("swW2E.depNoneTitle")}
+        why={t("swW2E.depNoneWhy")} /> : (
+        <Section id="ip-dep-reg" title={t("swIntelPay.depRegister")}>
           <div className={s.tableWrap}>
             <table className={s.table}>
-              <caption className="visually-hidden">Dependants</caption>
-              <thead><tr><th scope="col">Dependant</th>
-                <th scope="col">Visa ends</th>
-                <th scope="col">Emirates ID ends</th>
-                <th scope="col">Renewal starts</th></tr></thead>
+              <caption className="visually-hidden">
+                {t("swIntelPay.depCaption")}</caption>
+              <thead><tr><th scope="col">{t("swIntelPay.depColDependant")}</th>
+                <th scope="col">{t("swIntelPay.depColVisaEnds")}</th>
+                <th scope="col">{t("swIntelPay.depColEidEnds")}</th>
+                <th scope="col">{t("swIntelPay.depColRenewal")}</th>
+              </tr></thead>
               <tbody>
                 {mine.map((x) => {
                   const rs = due.filter((r) => r.depId === x.id);
@@ -132,15 +138,19 @@ function Body() {
                             && e.docKind === r.docKind);
                           return (
                             <div key={r.docKind} className={s.row}>
-                              <span>{r.docKind === "visa" ? "Visa" : "ID"}:
+                              <span>{t(r.docKind === "visa"
+                                ? "swIntelPay.depDocVisa"
+                                : "swIntelPay.depDocId")}:
                                 {" "}{day(r.startOn)}{r.daysToStart > 0
-                                  ? ` (in ${String(r.daysToStart)} days)`
-                                  : ""}</span>
+                                  ? t("swIntelPay.depInDays",
+                                    { count: r.daysToStart }) : ""}</span>
                               {done !== undefined ? <>
-                                <Chip>Task made</Chip>
-                                {hr ? <Btn label="Undo" onClick={() =>
-                                  ip.undo(done.seq)} /> : null}</>
-                                : hr ? <Btn label="Start now" onClick={() =>
+                                <Chip>{t("swIntelPay.taskMade")}</Chip>
+                                {hr ? <Btn label={t("swIntelPay.undo")}
+                                  onClick={() => ip.undo(done.seq)} />
+                                  : null}</>
+                                : hr ? <Btn label={t("swIntelPay.depStartNow")}
+                                  onClick={() =>
                                   start(x.id, r.docKind, `${x.name}'s ${
                                     r.docKind === "visa" ? "residence visa"
                                       : "Emirates ID"}`)} /> : null}
@@ -152,16 +162,15 @@ function Body() {
               </tbody>
             </table>
           </div>
-          <p className={s.muted}>The dates are also in the expiring papers
-            list: <a href="#/people/papers/expiring">open it</a>.</p>
+          <p className={s.muted}>{t("swIntelPay.depDatesAlso")}
+            {" "}<a href="#/people/papers/expiring">
+              {t("swIntelPay.depOpenIt")}</a>.</p>
         </Section>)}
-      {bal === null ? <Empty compact
-        title="No allowance terms are entered for this person"
-        why="The contract's school and air-ticket terms appear here."
-      /> : <Allowances sponsor={sponsor} claims={claims}
-        own={own} />}
+      {bal === null ? <Empty compact title={t("swW2E.depNoTermsTitle")}
+        why={t("swW2E.depNoTermsWhy")} />
+        : <Allowances sponsor={sponsor} claims={claims} own={own} />}
       <Basis>{`${FAMILY_RULES_NOTE} Terms from the contract: ${
-        ALLOWANCE_TERMS.find((t) => t.sponsorId === sponsor)?.clause
+        ALLOWANCE_TERMS.find((a) => a.sponsorId === sponsor)?.clause
         ?? "none entered"}.`}</Basis>
     </section>
   );
@@ -170,6 +179,7 @@ function Body() {
 function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
   own: boolean }) {
   const ip = useIp();
+  const { t } = useLocale();
   const day = useDay();
   const b = balanceFor(ip.c, p.sponsor, p.claims, ip.today)!;
   const [kind, setKind] = useState<"school" | "ticket">("school");
@@ -183,54 +193,57 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
   const canClaim = canAct(ip.viewer) && (p.own || ip.viewer.role === "hr");
   const mine = ofKind(ip.log, "dep-claim");
   return (
-    <Section id="ip-dep-al" title="Allowances"
-      lede="Contractual, not statutory. A claim over what is left is refused
-        with the number left.">
+    <Section id="ip-dep-al" title={t("swIntelPay.depAllowances")}
+      lede={t("swIntelPay.depAllowancesLede")}>
       <ul className={s.cards}>
         {b.school.map((x) => (
           <li key={x.depId} className={s.card}>
             <div className={s.cardHead}>
-              <h3 className={s.cardTitle}>School fees, {x.name}</h3>
-              <span className={s.row}><Chip>Allowed <Money value={x.cap}
-                size="sm" /></Chip><Chip>Left <Money value={x.left}
+              <h3 className={s.cardTitle}>
+                {t("swIntelPay.depSchoolNamed", { name: x.name })}</h3>
+              <span className={s.row}><Chip>{t("swIntelPay.depAllowed")} <Money
+                value={x.cap} size="sm" /></Chip><Chip>{t(
+                "swIntelPay.depColLeft")} <Money value={x.left}
                 size="sm" /></Chip></span>
             </div>
           </li>))}
         <li className={s.card}>
           <div className={s.cardHead}>
-            <h3 className={s.cardTitle}>Air tickets</h3>
-            <span className={s.row}><Chip>{String(b.tickets.left)} of {
-              String(b.tickets.allowed)} left</Chip><Chip>Up to <Money
-              value={b.tickets.ticketMax} size="sm" /> each</Chip></span>
+            <h3 className={s.cardTitle}>{t("swIntelPay.depAirTickets")}</h3>
+            <span className={s.row}><Chip>{t("swIntelPay.depOfLeftTail", {
+              rest: b.tickets.left, allowed: b.tickets.allowed })}</Chip>
+            <Chip>{t("swIntelPay.depUpTo")} <Money
+              value={b.tickets.ticketMax} size="sm" /> {t(
+              "swIntelPay.depEach")}</Chip></span>
           </div>
         </li>
       </ul>
       {canClaim ? (
         <div className={s.form}>
-          <div className={s.field}><label htmlFor="ip-cl-kind">Claim for
-            </label>
+          <div className={s.field}><label htmlFor="ip-cl-kind">
+            {t("swIntelPay.depClaimFor")}</label>
             <select id="ip-cl-kind" className={s.select} value={kind}
               onChange={(e) => setKind(e.target.value as "school" | "ticket")}>
-              <option value="school">School fees</option>
-              <option value="ticket">An air ticket</option>
+              <option value="school">{t("swIntelPay.depSchool")}</option>
+              <option value="ticket">{t("swIntelPay.depAirTicketOne")}</option>
             </select></div>
           {kind === "school" ? (
-            <div className={s.field}><label htmlFor="ip-cl-child">Child
-              </label>
+            <div className={s.field}><label htmlFor="ip-cl-child">
+              {t("swIntelPay.depChild")}</label>
               <select id="ip-cl-child" className={s.select} value={child}
                 onChange={(e) => setChild(e.target.value)}>
                 {b.school.map((x) => <option key={x.depId} value={x.depId}>
                   {x.name}</option>)}
               </select></div>) : null}
-          <div className={s.field}><label htmlFor="ip-cl-amt">Amount (AED)
-            </label>
+          <div className={s.field}><label htmlFor="ip-cl-amt">
+            {t("swIntelPay.depAmount")}</label>
             <input id="ip-cl-amt" className={s.input} inputMode="decimal"
               value={amt} onChange={(e) => setAmt(e.target.value)} /></div>
-          <div className={s.field}><label htmlFor="ip-cl-note">Note (the
-            invoice or booking)</label>
+          <div className={s.field}><label htmlFor="ip-cl-note">
+            {t("swIntelPay.depNote")}</label>
             <input id="ip-cl-note" className={s.input} value={note}
               onChange={(e) => setNote(e.target.value)} /></div>
-          <Btn kind="primary" label="Record the claim" disabled={
+          <Btn kind="primary" label={t("swIntelPay.depRecord")} disabled={
             parsed === null || refusal !== null || note.trim() === ""}
           onClick={() => {
             if (parsed === null) return;
@@ -243,17 +256,19 @@ function Allowances(p: { sponsor: string; claims: AllowanceClaim[];
           {refusal === null ? null : <p className={s.note} role="alert">
             {refusal}</p>}
         </div>) : null}
-      <h3 className={s.cardTitle}>Claims this year</h3>
+      <h3 className={s.cardTitle}>{t("swIntelPay.depClaimsYear")}</h3>
       <ul className={s.list}>
         {p.claims.filter((x) => x.sponsorId === p.sponsor).map((x) => {
           const logged = mine.find((e) => `ac-new-${String(e.seq)}` === x.id);
           return (
             <li key={x.id} className={s.item}>
-              <span>{x.allowance === "school" ? "School fees" : "Air ticket"
+              <span>{x.allowance === "school" ? t("swIntelPay.depSchool")
+                : t("swIntelPay.depAirTicket")
               }: <Money value={x.amount} size="sm" />. {x.note}</span>
               <span className={s.muted}>{day(x.on)}{" "}
                 {logged !== undefined && canAct(ip.viewer) ? (
-                  <Btn label="Undo" onClick={() => ip.undo(logged.seq)} />)
+                  <Btn label={t("swIntelPay.undo")}
+                    onClick={() => ip.undo(logged.seq)} />)
                   : null}</span></li>);
         })}
       </ul>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { CoverCell, Gap, RoleKey } from "../demo/data/shifts-types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
 import { buildView, type Scope } from "./model";
@@ -15,6 +16,7 @@ const hourWord = (m: number): string =>
 /** One role's hours down the side, the week's weekdays across. */
 function RoleGrid(p: { role: RoleKey; branchId: string; week: string[];
   cells: CoverCell[] }) {
+  const { t } = useLocale();
   const { data: d } = useDemo();
   const ruleIds = new Set(d.shifts.rules.filter((r) => r.branchId ===
     p.branchId && r.role === p.role).map((r) => r.id));
@@ -25,10 +27,11 @@ function RoleGrid(p: { role: RoleKey; branchId: string; week: string[];
     mine.find((c) => c.date === date && c.at === h);
   return (
     <div className={s.scroll} role="region" tabIndex={0}
-      aria-label={`${d.shifts.roleWord[p.role]}, hours by day`}>
+      aria-label={t("swShifts.cvAria", {
+        role: d.shifts.roleWord[p.role] })}>
       <table className={s.grid}>
         <caption className="visually-hidden">
-          {d.shifts.roleWord[p.role]}: people on shift against the minimum
+          {t("swShifts.cvCaption", { role: d.shifts.roleWord[p.role] })}
         </caption>
         <thead><tr><th scope="col">{d.shifts.roleWord[p.role]}</th>
           {days.map((x) => <th key={x} scope="col">
@@ -40,13 +43,14 @@ function RoleGrid(p: { role: RoleKey; branchId: string; week: string[];
                 const c = at(x, h);
                 if (c === undefined) return <td key={x} />;
                 const word = c.status === "gap"
-                  ? `short ${String(c.min - c.have)}`
-                  : c.status === "over" ? `over ${String(c.have - c.max)}`
-                    : "ok";
+                  ? t("swShifts.cvShort", { n: String(c.min - c.have) })
+                  : c.status === "over"
+                    ? t("swShifts.cvOver", { n: String(c.have - c.max) })
+                    : t("swShifts.cvOk");
                 return (
                   <td key={x}><span className={s.cov}
-                    data-state={c.status}>{c.have}, min {c.min}, {word}
-                  </span></td>
+                    data-state={c.status}>{t("swShifts.cvCell", {
+                      have: c.have, min: c.min, word })}</span></td>
                 );
               })}
             </tr>
@@ -58,6 +62,7 @@ function RoleGrid(p: { role: RoleKey; branchId: string; week: string[];
 }
 
 function GapRow(p: { g: Gap; mayAct: boolean; over: boolean }) {
+  const { t } = useLocale();
   const { data: d } = useDemo();
   const [open, setOpen] = useState(false);
   return (
@@ -68,7 +73,7 @@ function GapRow(p: { g: Gap; mayAct: boolean; over: boolean }) {
         {!p.over && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Hide suggestions" : "Who could fill it"}</button>
+            {open ? t("swShifts.cvHide") : t("swShifts.cvWho")}</button>
         )}
       </div>
       {open && <SuggestList gap={p.g} mayAct={p.mayAct} />}
@@ -77,6 +82,7 @@ function GapRow(p: { g: Gap; mayAct: boolean; over: boolean }) {
 }
 
 export function Coverage(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data: d, state } = useDemo();
   const v = buildView(d, state.shifts);
   const { branchId, monday } = p.where;
@@ -89,33 +95,36 @@ export function Coverage(p: { where: Where; scope: Scope }) {
   const shownOver = all ? overs : overs.slice(0, 6);
   const may = p.scope.canPlan(branchId);
   return (
-    <Frame where={p.where} scope={p.scope} title="Coverage"
-      lede={"Each hour of each day against the minimum and most people the " +
-        "branch asked for. Gaps and over-cover are written in words and " +
-        "borders, not colour."}>
+    <Frame where={p.where} scope={p.scope} title={t("swShifts.cvTitle")}
+      lede={t("swShifts.cvLede")}>
       {roles.map((r) => <RoleGrid key={r} role={r} branchId={branchId}
         week={week} cells={v.grid} />)}
-      <p className={s.muted}>A thick border is a gap, a dashed border is
-        more people than wanted.</p>
+      <p className={s.muted}>{t("swShifts.cvLegend")}</p>
       <section className={s.section} aria-labelledby="gaps-h">
-        <h2 className={s.h2} id="gaps-h">Gaps in the 8 weeks
-          ({gaps.length})</h2>
-        {gaps.length === 0 ? <p className={s.muted}>No gaps.</p> : (
+        <h2 className={s.h2} id="gaps-h">{t(
+          "swShifts.cvGapsHead", { n: gaps.length })}</h2>
+        {gaps.length === 0 ? (
+          <p className={s.muted}>{t("swShifts.cvNoGaps")}</p>
+        ) : (
           <ul className={s.list}>{gaps.map((g) => (
             <GapRow key={g.id} g={g} mayAct={may} over={false} />))}</ul>
         )}
       </section>
       <section className={s.section} aria-labelledby="over-h">
-        <h2 className={s.h2} id="over-h">More people than wanted
-          ({overs.length})</h2>
-        {overs.length === 0 ? <p className={s.muted}>None.</p> : (
+        <h2 className={s.h2} id="over-h">{t(
+          "swShifts.cvOverHead", { n: overs.length })}</h2>
+        {overs.length === 0 ? (
+          <p className={s.muted}>{t("swShifts.cvNone")}</p>
+        ) : (
           <>
             <ul className={s.list}>{shownOver.map((g) => (
               <GapRow key={g.id} g={g} mayAct={may} over />))}</ul>
             {overs.length > 6 && (
               <button type="button" className={`${b.btn} ${b.quiet}`}
-                onClick={() => setAll(!all)}>{all ? "Show fewer"
-                : `Show all ${String(overs.length)}`}</button>
+                onClick={() => setAll(!all)}>{all
+                  ? t("swShifts.cvFewer")
+                  : t("swShifts.cvAll", { n: String(overs.length) })}
+                </button>
             )}
           </>
         )}

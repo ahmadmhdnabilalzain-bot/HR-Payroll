@@ -31,7 +31,7 @@ interface Row {
  * is the company's setting.
  */
 export function Clawbacks() {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { state } = useDemo();
   const days = windowDays(state);
   const rows: Row[] = statements(days).flatMap((s) => s.clawbacks.map((c) =>
@@ -39,28 +39,27 @@ export function Clawbacks() {
       line: LINE_WORD(c.line), cancelledOn: c.cancelledOn,
       days: c.daysInForce, inWindow: c.inWindow, amount: c.amount })));
   return (
-    <FilterList title="Cancelled policies" meta={<NotPayroll />}
-      lede={`A policy cancelled within ${days} days of its start ` +
-        "gives its commission back. The amount is netted against the " +
-        "payee's later commission and any balance is carried forward. " +
-        "It is never taken from a salary."}
-      back={{ label: "Agent and broker commission",
+    <FilterList title={t("swMisc.comCancelled")}
+      meta={<NotPayroll />}
+      lede={t("swMisc.comClawLede", { days })}
+      back={{ label: t("swMisc.comTitle"),
         href: "#/commissions/statements" }}
       rows={rows} rowKey={(x) => x.key} summary={[]}
       searchText={(x) => `${x.statement.payee.name} ${x.ref} ${x.line}`}
       rowHref={(x) => itemHref("agent-statement", x.statement.payee.id)}
       columns={[
-        { key: "p", label: "Policy", render: (x: Row) => (
+        { key: "p", label: t("swMisc.comColPolicy"), render: (x: Row) => (
           <span>{x.ref}<small>{x.statement.payee.name}, {x.line}</small>
           </span>) },
-        { key: "d", label: "Cancelled", render: (x) =>
-          `${formatDate(x.cancelledOn, lang)}, day ${x.days}` },
-        { key: "w", label: "Window", render: (x) =>
-          x.inWindow ? "Inside" : "Outside" },
-        { key: "a", label: "Given back", end: true, render: (x) =>
-          x.amount === 0n ? "None"
+        { key: "d", label: t("swMisc.comColCancelled"), render: (x) =>
+          t("swMisc.comCancelledDay", { date: formatDate(x.cancelledOn,
+            lang), days: x.days }) },
+        { key: "w", label: t("swMisc.comColWindow"), render: (x) =>
+          x.inWindow ? t("swMisc.comInside") : t("swMisc.comOutside") },
+        { key: "a", label: t("swMisc.comColGivenBack"), end: true,
+          render: (x) => x.amount === 0n ? t("swMisc.comNone")
             : <Money value={x.amount} size="sm" /> },
       ]}
-      empty="No policy was cancelled this month." />
+      empty={t("swMisc.comNoneCancelled")} />
   );
 }

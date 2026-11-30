@@ -46,8 +46,11 @@ export function Page(p: { title: string; children: ReactNode }) {
 
 const TABS: [WordKey, string[]][] = [
   ["tab.home", []], ["tab.items", ["items"]],
-  ["tab.movements", ["movements"]], ["tab.low", ["low"]],
-  ["tab.valuation", ["valuation"]],
+  ["tab.movements", ["movements"]], ["tab.locations", ["locations"]],
+  ["tab.transfers", ["transfers"]], ["tab.reservations", ["reservations"]],
+  ["tab.counts", ["counts"]], ["tab.low", ["low"]],
+  ["tab.receipts", ["receipts"]], ["tab.valuation", ["valuation"]],
+  ["tab.byplace", ["by-place"]], ["tab.variances", ["variances"]],
 ];
 
 /** The pages of Stock, one row; the current one is marked. */
