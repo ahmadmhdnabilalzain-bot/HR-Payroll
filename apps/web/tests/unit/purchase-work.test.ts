@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type DemoState, type Role } from "../../src/demo/state";
 import type { PurchaseState, Requisition } from "../../src/purchase/model";
+import { SEED_ORDERS, SEED_REQS } from "../../src/purchase/seed";
 import {
-  nextStep, purchaseNotes, purchaseTasks, waitingCount, waitingFor,
+  centreHeads, nextStep, purchaseNotes, purchaseTasks, waitingCount,
+  waitingFor,
 } from "../../src/purchase/work";
+import { meOf } from "../../src/payrun/flow/view";
 import { findMoney } from "../../src/ui/moneyScan";
 import { P } from "./purchase-rep-fixture";
 
@@ -29,12 +32,22 @@ const as = (role: Role, meId: string, p: PurchaseState = W,
   ({ ...INITIAL, role, meId, purchase: p, ...extra });
 
 describe("purchase work items", () => {
-  it("is empty for the untouched demo, for every seat", () => {
+  it("the untouched demo asks only a department head", () => {
+    // The seed (purchase/seed.ts): REQ-0002 and PO-0003 wait for a
+    // department head; nothing else asks anyone.
+    const want: Record<Role, [string[], string[]]> = {
+      hr: [[], []], employee: [[], []], it: [[], []],
+      gm: [[], []],
+      manager: [["pur-req-task:req-s2", "pur-po-task:po-s3"],
+        ["pur-req-ask:req-s2:emp-016", "pur-po-ask:po-s3:emp-016"]],
+    };
     for (const role of ["hr", "gm", "manager", "employee", "it"] as const) {
       const s = { ...INITIAL, role };
-      expect(waitingCount(s, "emp-x")).toBe(0);
-      expect(purchaseTasks(d, s)).toEqual([]);
-      expect(purchaseNotes(d, s)).toEqual([]);
+      const me = meOf(d, s);
+      const [tasks, notes] = want[role];
+      expect(waitingCount(s, me, d.payCalendar().asOf)).toBe(tasks.length);
+      expect(purchaseTasks(d, s).map((r) => r.id)).toEqual(tasks);
+      expect(purchaseNotes(d, s).map((n) => n.id)).toEqual(notes);
     }
   });
 
@@ -115,5 +128,47 @@ describe("purchase work items", () => {
     for (const n of [...mine, ...head]) {
       expect(findMoney(`${n.title} ${n.body}`)).toEqual([]);
     }
+  });
+});
+
+describe("the department-head step asks the centre's head", () => {
+  const heads = centreHeads(d);
+  const today = d.payCalendar().asOf;
+  const asMgr = (meId: string): DemoState =>
+    ({ ...INITIAL, role: "manager", meId });
+
+  it("finds the head of the seed's cost centre from the roster", () => {
+    expect(SEED_REQS[1]!.costCentre).toBe("CC-130");
+    expect(heads("CC-130")).toBe("emp-016");
+    // An unknown centre names no one.
+    expect(heads("NOPE")).toBeNull();
+  });
+
+  it("asks only emp-016 for REQ-0002 and PO-0003", () => {
+    const head = waitingFor(asMgr("emp-016"), "emp-016", today, heads);
+    expect(head.reqs.map((r) => r.number)).toEqual(["REQ-0002"]);
+    expect(head.orders.map((o) => o.number)).toEqual(["PO-0003"]);
+    for (const branch of ["emp-003", "emp-004"]) {
+      const x = waitingFor(asMgr(branch), branch, today, heads);
+      expect([branch, x.reqs, x.orders]).toEqual([branch, [], []]);
+      expect(waitingCount(asMgr(branch), branch, today, heads)).toBe(0);
+      expect(purchaseTasks(d, asMgr(branch))).toEqual([]);
+      expect(purchaseNotes(d, asMgr(branch))).toEqual([]);
+    }
+    expect(purchaseTasks(d, asMgr("emp-016")).map((r) => r.id)).toEqual(
+      ["pur-req-task:req-s2", "pur-po-task:po-s3"]);
+  });
+
+  it("without head data any department-head seat is asked", () => {
+    // Pins the fallback: no headOf, or a centre the roster cannot
+    // name, leaves the step to every manager seat (never to no one).
+    expect(waitingFor(asMgr("emp-003"), "emp-003", today).orders.map(
+      (o) => o.id)).toEqual([SEED_ORDERS[2]!.id]);
+    const p: PurchaseState = { ...INITIAL.purchase, requisitions:
+      INITIAL.purchase.requisitions.map((r) => ({ ...r,
+        costCentre: "NOPE" })) };
+    const s = { ...asMgr("emp-003"), purchase: p };
+    expect(waitingFor(s, "emp-003", today, heads).reqs.map((r) =>
+      r.number)).toEqual(["REQ-0002"]);
   });
 });

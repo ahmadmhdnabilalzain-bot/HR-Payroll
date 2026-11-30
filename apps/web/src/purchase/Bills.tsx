@@ -116,7 +116,8 @@ export function MatchList(p: { pur: Pur }) {
         {ready.map((o) => <ToBillRow key={o.id} pur={pur} o={o} />)}
       </ul>
       <h2 className={s.h2}>{say("inv.all")}</h2>
-      <div className={b.seg} role="group" aria-label={say("inv.filter")}>
+      <div className={`${b.seg} ${b.segWrap}`} role="group"
+        aria-label={say("inv.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
             className={b.segItem}
