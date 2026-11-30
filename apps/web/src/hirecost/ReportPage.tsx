@@ -4,7 +4,7 @@ import { formatMonth } from "../i18n/format";
 import h from "../people/hiring/hiring.module.css";
 import { DownloadPdf, reportPdf } from "../pdf";
 import { Money } from "../ui/Money";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { deptRows, monthRows, sampleRecords } from "./calc";
 import { Explain, ExplainButton, Guard, SubNav, pct, Tag } from "./Bits";
@@ -75,7 +75,7 @@ export function ReportPage() {
         </label>
         <p className={h.quiet}>{say("repSampleNote")}</p>
         {sample && <p className={s.line}><Tag>{say("sampleTag")}</Tag></p>}
-        {total === 0 && <p className={h.quiet}>{say("repNone")}</p>}
+        {total === 0 && <Empty compact title={say("repNone")} />}
         <section className={s.block} aria-labelledby="rp-dept">
           <h2 id="rp-dept" className={h.section}>{say("repDept")}</h2>
           <div className={h.tableWrap}>

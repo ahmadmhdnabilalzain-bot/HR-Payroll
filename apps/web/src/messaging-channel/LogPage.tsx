@@ -3,7 +3,7 @@ import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { useToast } from "../ui/Toast";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { Page } from "../ledger/bits";
 import { consents, deliveries, queuedOf, type Delivery } from "./model";
 import { useMsg } from "./useMsg";
@@ -40,7 +40,7 @@ export function LogPage() {
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={waiting === 0} onClick={read}>{say("l.read")}</button>
         </div>
-        {rows.length === 0 ? <p className={l.note}>{say("l.none")}</p> : (
+        {rows.length === 0 ? <Empty compact title={say("l.none")} /> : (
           <div className={x.scroll} role="region" tabIndex={0}
             aria-label={say("l.title")}>
             <table className={l.table} data-testid="msg-log">
@@ -69,8 +69,8 @@ export function LogPage() {
       <section className={l.card} aria-label={say("l.consents")} data-static="">
         <h2 className={l.h2}>{say("l.consents")}</h2>
         <p className={l.note}>{say("l.consentsHelp")}</p>
-        {consents(log).length === 0 ? <p className={l.note}>
-          {say("l.noConsents")}</p> : (
+        {consents(log).length === 0
+          ? <Empty compact title={say("l.noConsents")} /> : (
           <ul className={l.list} aria-label={say("l.consents")}>
             {consents(log).map((c) => (
               <li key={c.employee} className={l.item}>

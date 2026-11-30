@@ -1,5 +1,6 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { openCommand } from "./commandBus";
+import { buttonClass } from "../ui/Button";
 import { Glyph } from "./glyphs";
 import s from "./AskField.module.css";
 
@@ -12,7 +13,9 @@ import s from "./AskField.module.css";
 export function AskField(p: { className?: string }) {
   const { t } = useLocale();
   return (
-    <button type="button" className={`${s.field} ${p.className ?? ""}`}
+    <button type="button"
+      className={buttonClass("secondary", "m",
+        `${s.field} ${p.className ?? ""}`)}
       data-ask=""
       onClick={() => openCommand("ask")}>
       <Glyph name="ask" size={18} />

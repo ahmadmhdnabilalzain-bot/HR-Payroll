@@ -129,7 +129,7 @@ test("file check: no WPS wording when it does not apply; fixes and recheck",
     await expect(page.getByText(/Bank letter, 1 Oct 2026/)).toBeVisible();
     await go(page, "#/intel-pay/settings");
     await page.getByLabel("Applies", { exact: true }).selectOption("yes");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save the setting" }).click();
     await go(page, "#/intel-pay/wps");
     await expect(h1(page, "Salary file check (WPS)")).toBeVisible();
   });

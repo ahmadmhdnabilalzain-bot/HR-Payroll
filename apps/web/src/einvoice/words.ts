@@ -249,7 +249,7 @@ export const WORDS = {
   "x.pickFile": ["File to verify", "الملف المراد التحقق منه"],
   "x.written": ["Checksum it should have", "مجموع التحقق المفترض"],
   "x.useCurrent": ["Use the checksum above", "استعمل المجموع أعلاه"],
-  "x.verifyNow": ["Verify", "تحقق"],
+  "x.verifyNow": ["Verify the file", "تحقق من الملف"],
   "x.match": ["The file matches the checksum.",
     "الملف يطابق مجموع التحقق."],
   "x.noMatch": ["The file does not match the checksum. It is not the " +

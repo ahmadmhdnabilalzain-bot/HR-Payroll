@@ -1,6 +1,6 @@
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { hoursOf } from "./calc";
 import { monthOf } from "./dates";
 import { Entries } from "./Entries";
@@ -30,8 +30,8 @@ export function Mine(p: { period: string }) {
       <p className={s.status}>{t("billing.mineTotal",
         { billable: hoursOf(sum(true)), internal: hoursOf(sum(false)) })}
       </p>
-      {mine.length === 0 ? <p className={s.quiet}>
-        {t("billing.mineNone")}</p> : (
+      {mine.length === 0 ? <Empty compact
+        title={t("billing.mineNone")} /> : (
         <Entries entries={mine} by="project" />)}
       <LogForm />
     </div>

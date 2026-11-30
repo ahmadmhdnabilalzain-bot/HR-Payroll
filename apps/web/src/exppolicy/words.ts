@@ -55,7 +55,7 @@ export const WORDS = {
     "النسخة {n}، حُفظت في {on}: {state}، {count} حدود"],
   "set.stateOn": ["on", "تعمل"],
   "set.stateOff": ["off", "متوقفة"],
-  "set.noVersion": ["No version saved yet. No limits are set.",
+  "set.noVersion": ["Not saved yet. No limits are set.",
     "لم تُحفظ نسخة بعد. لا توجد حدود."],
   "set.note": ["Block stops the claim until the person is asked again; " +
     "flag lets it go on and shows it to HR. A missing receipt and a " +

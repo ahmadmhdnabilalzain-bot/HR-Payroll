@@ -10,7 +10,7 @@ import { dedbasisExplain } from "../payfx/dedbasis-explain";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import {
   BPS_MAX,
@@ -129,8 +129,8 @@ function Rows(p: { run: DedRun }) {
           <div key={k} data-testid={`ded-list-${k}`}>
             <h3 className={s.title}>{t(TYPE_KEY[k])}</h3>
             {rows.length === 0 ? (
-              <p className={s.muted}>{t("dedbasis.nobody",
-                { month: run.month })}</p>
+              <Empty compact title={t("dedbasis.nobody",
+                { month: run.month })} />
             ) : (
               <div className={s.list}>
                 <div className={`${s.row} ${s.head}`} aria-hidden="true">

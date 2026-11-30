@@ -15,8 +15,8 @@ export const EN = {
   rulesLink: "Rules",
   mineLink: "My missing documents",
   outside: "This page is not open to your role.",
-  noRules: "No rules yet, so nothing is flagged. Define the rules, or " +
-    "start from the suggested list and edit it.",
+  noRules: "Rules are not defined yet, so nothing is flagged. Define " +
+    "them, or start from the suggested list and edit it.",
   summaryTitle: "By rule",
   ruleLine: "{kind}, {who}",
   scopeAll: "everyone",

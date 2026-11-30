@@ -114,7 +114,7 @@ export const billing = {
   withdrawnLine: "Withdrawn by {name} on {date}.",
   madeLine: "Made by {name} on {date}.",
   totalLabel: "Total",
-  taxNote: "No tax rate is set up for this company, so no tax is added.",
+  taxNote: "This company has no tax rate set up, so no tax is added.",
   recordLines: "{n} lines",
   readOnly: "You can read this list. HR and the General manager hand " +
     "records to finance.",

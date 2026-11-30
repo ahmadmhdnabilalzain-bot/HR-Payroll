@@ -1,5 +1,6 @@
 import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
+import { Empty } from "../ui/templates";
 import { LinkItem } from "../ui/RowLink";
 import { Page, Rules, SignNote, Tabs } from "./Bits";
 import { countExplain } from "./explain";
@@ -71,8 +72,8 @@ export function Overview(p: { c: Contracts }) {
       </ul>
       <h2 className={s.h2}>{say("ov.calendar")}</h2>
       <p className={s.muted}>{say("ov.calendarNote")}</p>
-      {months.length === 0 && <p className={s.muted}>
-        {say("ov.calendarNone")}</p>}
+      {months.length === 0 && <Empty compact
+        title={say("ov.calendarNone")} />}
       {months.map((m) => (
         <section key={m.month} className={s.month}
           aria-label={monthName(c, m.month)}>

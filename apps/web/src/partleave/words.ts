@@ -92,7 +92,7 @@ export const EN = {
   "set.save": "Save these settings",
   "set.saved": "Saved.",
   "set.version": "Version {n} saved on {date}.",
-  "set.none": "No version saved yet. The company defaults apply.",
+  "set.none": "Not saved yet. The company defaults apply.",
   "set.outside": "Only HR and the General manager change these settings.",
   "time.h": "{h}h",
   "time.hm": "{h}h {m}m",
@@ -216,7 +216,7 @@ export const AR: Record<WordKey, string> = {
   "set.save": "احفظ هذه الإعدادات",
   "set.saved": "تم الحفظ.",
   "set.version": "النسخة {n} حُفظت في {date}.",
-  "set.none": "لا نسخة محفوظة بعد. تسري الإعدادات الافتراضية للشركة.",
+  "set.none": "غير محفوظ بعد. تسري الإعدادات الافتراضية للشركة.",
   "set.outside": "الموارد البشرية والمدير العام فقط يغيّران هذه " +
     "الإعدادات.",
   "time.h": "{h} س",

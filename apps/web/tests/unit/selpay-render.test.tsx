@@ -82,7 +82,7 @@ describe("Selective payments page", () => {
     show(page);
     await waitFor(() => screen.getByTestId("selpay-list"));
     expect(document.body.textContent).toContain("No pay is split");
-    expect(document.body.textContent).toContain("No version saved yet");
+    expect(document.body.textContent).toContain("Not saved yet");
     expect(screen.queryByTestId("selpay-run-note")).toBeNull();
   }, SLOW);
 

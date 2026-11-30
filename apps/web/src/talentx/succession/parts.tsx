@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Button } from "../../ui/Button";
 import { Drawer } from "../../ui/Drawer";
+import { Empty } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { POINTS, READINESS, strengthOf, type Bench, type Counts,
   type Payload, type Readiness, type Risk } from "./model";
@@ -93,7 +94,7 @@ export function Steps(p: { o: SuccApi; limit?: number }): ReactNode {
   return (
     <section className={s.section} aria-labelledby="sx-steps">
       <h2 id="sx-steps" className={s.h2}>{say("steps")}</h2>
-      {rows.length === 0 ? <p className={s.muted}>{say("noSteps")}</p> : (
+      {rows.length === 0 ? <Empty compact title={say("noSteps")} /> : (
         <ul className={s.list}>
           {rows.map((e) => (
             <li key={e.id} className={s.row}>

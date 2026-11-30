@@ -9,7 +9,7 @@ import { meOf, stampNow } from "../../payrun/flow/view";
 import { wps as tenantRoute } from "../../tenant/tenant";
 import b from "../../ui/button.module.css";
 import { Outside } from "../../shell/Outside";
-import { PageHeader } from "../../ui/templates";
+import { Empty, PageHeader } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { routeExplain, routeWord } from "./explain";
 import { mayChangeRoute, WPS_ROUTES } from "./state";
@@ -53,7 +53,8 @@ export function WpsRoute() {
   return (
     <div className={s["wrap"]} data-d="wps-route">
       <PageHeader title={t("wpsroute.title")} crumbs={[
-        { label: t("shell.navSetup"), href: hrefOf("setup") }]} />
+        { label: t("shell.navSetup"), href: hrefOf("setup") }]}
+        state={{ word: name(now) }} />
       <p className={s["muted"]}>{t("wpsroute.lede")}</p>
       <p className={s["now"]}>
         <span className={s["muted"]}>{t("wpsroute.current")}</span>
@@ -91,7 +92,7 @@ export function WpsRoute() {
       </form>
       <h2 className={s["h2"]}>{t("wpsroute.logTitle")}</h2>
       {state.wpsRoute.log.length === 0
-        ? <p className={s["muted"]}>{t("wpsroute.logNone")}</p> : (
+        ? <Empty compact title={t("wpsroute.logNone")} /> : (
           <ol className={s["log"]}>
             {[...state.wpsRoute.log].reverse().map((e) => (
               <li key={e.seq}>{t("wpsroute.logLine", {
