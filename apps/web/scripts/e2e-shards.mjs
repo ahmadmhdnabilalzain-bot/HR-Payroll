@@ -88,6 +88,7 @@ const quick = [
     "purchase")),
   shard("einvoice", "quick", 15, spec("einvoice-readiness")),
   shard("crm", "quick", 15, spec("crm")),
+  shard("helpdesk", "quick", 15, spec("helpdesk")),
   shard("warnings", "quick", 15, spec("warnings", "er-sick-misconduct")),
   shard("security-platform", "quick", 25, spec("second-step",
     "photo-privacy", "residency", "config-versions", "notify-email",

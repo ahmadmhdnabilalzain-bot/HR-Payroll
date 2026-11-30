@@ -18,9 +18,14 @@ import { isOpen, policyOf, world } from "./world";
  * not move). Titles and links hold no message text and no address.
  */
 export interface Waiting { mine: Ticket[]; warn: Ticket[]; late: Ticket[];
-  unassigned: Ticket[] }
+  unassigned: Ticket[];
+  /** The escalation chain: tickets escalated to this person by hand,
+   * those past their limit in a queue they lead, and, for the General
+   * manager, those well past it (level 3). */
+  escalated: Ticket[] }
 
-const NONE: Waiting = { mine: [], warn: [], late: [], unassigned: [] };
+const NONE: Waiting = { mine: [], warn: [], late: [], unassigned: [],
+  escalated: [] };
 
 export function waitingFor(d: DemoData, s: DemoState, me: string): Waiting {
   const seat = seatOfState(s);
@@ -33,7 +38,14 @@ export function waitingFor(d: DemoData, s: DemoState, me: string): Waiting {
     t.assignee === me && (acc !== "it" || t.kind === "staff"));
   const badge = (t: Ticket) => clocksOf(t, policyOf(w, t),
     s.helpdesk.settings, now).badge;
-  return { mine,
+  const leads = new Set(w.queues.filter((q) => q.lead === me)
+    .map((q) => q.id));
+  const gm = s.role === "gm";
+  const chain = w.tickets.filter((t) => made.has(t.id) && isOpen(t) &&
+    t.assignee !== me && (acc !== "it" || t.kind === "staff") &&
+    (t.escalatedTo === me || (leads.has(t.queueId) && t.autoLevel >= 2) ||
+    (gm && t.autoLevel >= 3)));
+  return { mine, escalated: chain,
     warn: mine.filter((t) => badge(t) === "warning"),
     late: mine.filter((t) => badge(t) === "breached"),
     unassigned: w.tickets.filter((t) => made.has(t.id) && isOpen(t) &&
@@ -52,6 +64,9 @@ export function deskNotes(d: DemoData, s: DemoState): NoteRow[] {
   ...x.warn.map((t) => sessionNote(me, `hd-warn:${t.id}:${me}`, day,
     "A ticket is close to its SLA", `Ticket ${t.ref}.`, TICKET(t.id), {
       title: "تذكرة قريبة من مهلة الخدمة", text: `التذكرة ${t.ref}.` })),
+  ...x.escalated.map((t) => sessionNote(me, `hd-esc:${t.id}:${me}`, day,
+    "A ticket was escalated to you", `Ticket ${t.ref}.`, TICKET(t.id), {
+      title: "تذكرة رُفعت إليك", text: `التذكرة ${t.ref}.` })),
   ];
 }
 
@@ -59,8 +74,12 @@ export function deskTasks(d: DemoData, s: DemoState): TaskRow[] {
   const me = meOf(d, s);
   const x = waitingFor(d, s, me);
   const day = d.payCalendar().asOf;
-  return x.mine.map((t) => sessionTask(me, `hd-task:${t.id}`,
+  return [...x.mine.map((t) => sessionTask(me, `hd-task:${t.id}`,
     `Answer ticket ${t.ref}`, t.status === "new" ? "New" : "Open", day,
     TICKET(t.id), { title: `أجب على التذكرة ${t.ref}`,
-      text: t.status === "new" ? "جديدة" : "مفتوحة" }));
+      text: t.status === "new" ? "جديدة" : "مفتوحة" })),
+  ...x.escalated.map((t) => sessionTask(me, `hd-esc-task:${t.id}`,
+    `Look at escalated ticket ${t.ref}`, "Past its service limit", day,
+    TICKET(t.id), { title: `راجع التذكرة المرفوعة ${t.ref}`,
+      text: "تجاوزت حد الخدمة" }))];
 }

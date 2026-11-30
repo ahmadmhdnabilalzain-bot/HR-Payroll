@@ -43,7 +43,7 @@ export const visitOf = (w: World, id: string): Visit | undefined =>
 /** A ticket's thread, oldest first. */
 export const threadOf = (w: World, ticketId: string): Message[] =>
   w.messages.filter((m) => m.ticketId === ticketId)
-    .sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1));
+    .sort((a, b) => a.at - b.at);
 
 /** Tickets that can still change. */
 export const isOpen = (t: Ticket): boolean => t.status !== "resolved" &&

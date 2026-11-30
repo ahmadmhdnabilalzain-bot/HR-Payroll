@@ -90,6 +90,8 @@ const REVIEWED: Record<string, string> = {
     "CRM stock advice port only",
   "src/crm/ports.ts": "the sales and stock ports, set once at wiring",
   "src/helpdesk/ports.ts": "the customer and visit ports, set at wiring",
+  "src/wiring/crm-helpdesk.adapter.ts": "the last CRM state its effect " +
+    "saw, read by the customer lookup port (advice only)",
 };
 
 describe("module-level state", () => {

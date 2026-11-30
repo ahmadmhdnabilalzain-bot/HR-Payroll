@@ -18,7 +18,8 @@ const STOP = new Set(["the", "and", "for", "with", "this", "that", "from",
   "hello", "dear", "thanks", "thank", "regards", "كيف", "في", "من", "على",
   "هذا", "مع", "الى", "إلى"]);
 
-const keep = (ws: string[]): string[] => ws.filter((w) => !STOP.has(w));
+const keep = (ws: string[]): string[] => ws.filter((w) =>
+  w.length > 2 && !STOP.has(w));
 
 /** The first queue whose keywords appear in the text; else the default
  * for the kind (the first queue of that kind). */
@@ -78,12 +79,14 @@ export interface Suggestion { article: Article; score: number;
   matched: string[] }
 
 /** Published articles for this audience that share words with the ticket,
- * best first, at most `max`. Score: shared words, title words count
- * double, tags count double. Needs two points at least. */
+ * best first, at most `max`. Score: shared words (three letters or more):
+ * a title word counts 2, a tag 2, a body word 1, and a word from the
+ * ticket's subject counts double. Needs two points at least. */
 export function suggestArticles(subject: string, body: string,
   articles: readonly Article[], kind: "customer" | "staff", max = 3):
   Suggestion[] {
-  const ws = new Set(keep(words(`${subject} ${subject} ${body}`)));
+  const inSubject = new Set(keep(words(subject)));
+  const ws = new Set([...inSubject, ...keep(words(body))]);
   const out: Suggestion[] = [];
   for (const a of articles) {
     if (!a.published) continue;
@@ -95,8 +98,8 @@ export function suggestArticles(subject: string, body: string,
     const matched: string[] = [];
     let score = 0;
     for (const w of ws) {
-      const p = (title.has(w) ? 2 : 0) + (tags.has(w) ? 2 : 0) +
-        (text.has(w) ? 1 : 0);
+      const p = ((title.has(w) ? 2 : 0) + (tags.has(w) ? 2 : 0) +
+        (text.has(w) ? 1 : 0)) * (inSubject.has(w) ? 2 : 1);
       if (p > 0) { score += p; matched.push(w); }
     }
     if (score >= 2) out.push({ article: a, score, matched });

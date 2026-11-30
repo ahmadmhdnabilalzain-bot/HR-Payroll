@@ -1,6 +1,7 @@
 import { nextTaskId } from "../demo/tasks-state";
 import type { GrantId } from "../nav/seats";
-import { deskAccess, mayManage, mayWork, seatOfState, type DeskAccess,
+import { deskAccess, mayManage, mayOpen, mayWork, seatOfState,
+  type DeskAccess,
   type Seat } from "./access";
 import type { DeskAction } from "./actions";
 import { dayOf } from "./clock";
@@ -49,7 +50,11 @@ const save = (c: Cx, t: Ticket): void => {
  * breach, raised one priority step. Runs after every step, on the same
  * minute, so it is the same on a replay. */
 function sweep(c: Cx, at: number): void {
-  for (const t of [...c.w.tickets]) {
+  // Only tickets that live in the state (made in the demo, or acted on:
+  // a seeded ticket joins when someone touches it). The seeded rows are
+  // for the pages; they show their live clocks without being rewritten.
+  const own = new Set(c.d.tickets.map((t) => t.id));
+  for (const t of c.w.tickets.filter((x) => own.has(x.id))) {
     const pol = policyOf(c.w, t);
     const lvl = levelOf(t, pol, c.d.settings, at);
     if (lvl <= t.autoLevel) continue;
@@ -77,7 +82,7 @@ function create(c: Cx, a: A<"hd-ticket-create">): boolean {
   if (!emailOk(clean(x.requesterEmail, 120))) return false;
   // A requester may open a staff ticket; opening a customer ticket
   // takes an agent (manual, e-mail in, web form entry).
-  if (x.kind === "customer" && !mayWork(c.acc)) return false;
+  if (x.kind === "customer" && !mayOpen(c.acc, "customer")) return false;
   if (x.kind === "staff" && (c.acc === "read")) return false;
   const text = `${subject} ${body}`;
   const route = x.queueId === null
@@ -419,6 +424,14 @@ function run(c: Cx, a: DeskAction, s: DeskHost): boolean {
     case "hd-handoff-task": return handoffTask(c, a, s);
     case "hd-visit-request": return visitRequest(c, a);
     case "hd-visit-set": return visitSet(c, a);
+    case "hd-article-vote": {
+      const x = c.w.articles.find((y) => y.id === a.id);
+      if (x === undefined || !x.published) return false;
+      c.d.articles = put(c.d.articles, a.helpful
+        ? { ...x, helpful: x.helpful + 1 }
+        : { ...x, notHelpful: x.notHelpful + 1 });
+      return true;
+    }
     case "hd-clock-advance":
       if (!mayWork(c.acc) || !Number.isInteger(a.minutes) ||
         a.minutes < 1 || a.minutes > 7 * 1440) return false;
