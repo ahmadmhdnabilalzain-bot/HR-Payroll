@@ -5,7 +5,7 @@ import { DownloadPdf } from "../pdf";
 import type { PdfDoc } from "../pdf/types";
 import { useOptionalToast } from "../ui/Toast";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useViews, type ViewsApi } from "./SaveViewBar";
 import { listDoc, pageTitle, restOf, settingsText, viewDoc,
   type SavedView, type ViewWhy } from "./views";
@@ -114,7 +114,7 @@ export function SavedPage() {
     <section className={l["card"]} aria-label={say(title)}
       {...(items.length === 0 ? { "data-static": "" } : {})}>
       <h2 className={l["h2"]}>{say(title)}</h2>
-      {items.length === 0 ? <p className={l["note"]}>{say(empty)}</p> : (
+      {items.length === 0 ? <Empty compact title={say(empty)} /> : (
         <div className={s["scroll"]} role="region" tabIndex={0}
           aria-label={say(title)}>
           <table className={l["table"]}>

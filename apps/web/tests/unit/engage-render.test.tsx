@@ -100,7 +100,8 @@ describe("Engagement, rendered", () => {
       show(["builder"]);
       fireEvent.change(await screen.findByLabelText("Survey title"),
         { target: { value: "Tools check" } });
-      fireEvent.click(screen.getByRole("button", { name: "Publish" }));
+      fireEvent.click(screen.getByRole("button",
+        { name: "Publish survey" }));
       expect(await screen.findByText("Add at least one question."))
         .toBeTruthy();
       fireEvent.click(screen.getByRole("button", { name: "Add a question" }));
@@ -108,7 +109,8 @@ describe("Engagement, rendered", () => {
         { target: { value: "Do you have what you need?" } });
       fireEvent.change(screen.getByLabelText("Question 1: kind"),
         { target: { value: "yesno" } });
-      fireEvent.click(screen.getByRole("button", { name: "Publish" }));
+      fireEvent.click(screen.getByRole("button",
+        { name: "Publish survey" }));
       expect(await screen.findByText("Survey published.")).toBeTruthy();
     });
 

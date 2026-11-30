@@ -1,10 +1,12 @@
 ## #/
 +
++AED 1,635.77
 +AED 5,787.10
 , HR manager
 /
 1 person is out, 0 on leave
 1 person, payment account
+1,635.77
 12 within 60 days
 19,669.06
 2 bank details are missing. Pay is held until they are fixed.
@@ -114,6 +116,7 @@ October pay run
 October: prepared, not paid yet
 Open
 Operations
+Other changes
 Overtime above the daily limit
 Paid
 Pay
@@ -2133,6 +2136,7 @@ MubinFlow demo: fictional data
 My time card
 No proof is awaited.
 Nobody is unexplained today. The check runs after 10:00; move the demo clock on the Clock card to try it.
+Nothing here
 Nothing recorded yet.
 Off
 Open
@@ -2480,6 +2484,7 @@ Month-end close
 MubinFlow demo: fictional data
 No accountant
 Not set
+Nothing here
 Nothing is shared yet. Share a closed period, a journal or a report.
 Open comments
 Operations
@@ -2820,6 +2825,7 @@ Letter batches
 Letter library
 Letters
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for you.
 Open
 Operations
@@ -2936,7 +2942,6 @@ Mid-month salary change
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
-No version saved yet.
 Noora Al Shamsi
 Omar Farouk
 On. When switched off no page shows a figure.
@@ -2976,6 +2981,7 @@ Spouse
 Switch the air ticket allowance on
 Switch the allowance on, set the company default for each grade and give one person their own terms. A saved version is never edited: a change is a new version.
 Use this where a contract differs from the default.
+Version not saved yet.
 Vikram Rao
 WPS route
 Who is covered
@@ -4063,9 +4069,9 @@ All reports
 Analysis builder
 Anomaly checks
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
-Ask
 Ask for reports
 Ask in your own words, or pick a question. Each answer names the rule it followed and the records it read.
+Ask question
 Ask, search or run a command
 Assistant
 Assistant rules
@@ -4593,6 +4599,7 @@ No bank is connected, and none is assumed. A live feed refuses until a connectio
 Not connected
 Not read yet
 Nothing has been read yet.
+Nothing here
 Nothing real is contacted. The lines are fictional ones for the Payroll account, Zarqan Demo Bank, made the same way every time.
 Open
 Open bank reconciliation
@@ -4944,7 +4951,7 @@ Inbox
 Make draft record
 MubinFlow demo: fictional data
 No draft records yet.
-No tax rate is set up for this company, so no tax is added.
+Nothing here
 October 2026
 One record for each project and month, built from signed-off billable hours. Handing a record to finance marks it and writes the audit line; it posts nothing and raises no invoice.
 Open
@@ -4961,6 +4968,7 @@ Setup
 Signed in as
 Skip to the page
 Systems migration support
+This company has no tax rate set up, so no tax is added.
 Treasury process map
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -5064,6 +5072,7 @@ My project hours
 My surveys
 Nimal Perera
 Noora Al Shamsi
+Nothing here
 October 2026
 Omar Farouk
 Open
@@ -6724,10 +6733,11 @@ My calendar
 Nimal Perera
 No Out of office entry to change yet: sync first.
 No sync has run yet.
-No version saved yet: calendar sync is off.
 Noora Al Shamsi
 Not connected for anyone yet.
 Not connected: needs the client's own app registration
+Not saved yet: calendar sync is off.
+Nothing here
 Omar Farouk
 Open
 Operations
@@ -6847,6 +6857,7 @@ My project hours
 My surveys
 No booked leave in the calendar yet.
 No busy time has come in yet.
+Nothing here
 Open
 Operations
 Paste a request
@@ -7419,6 +7430,7 @@ MubinFlow demo: fictional data
 November 2026
 Obligations
 Obligations not done and past their due day.
+Open
 Operations
 Overdue obligations
 Overview
@@ -7565,6 +7577,7 @@ Marsa Fresh Foods LLC
 MubinFlow demo: fictional data
 New contract
 Obligations
+Open
 Operations
 Overview
 Owner
@@ -7786,6 +7799,7 @@ Neither party is in breach for a delay or failure caused by an event outside its
 Neither party may pass its rights or duties under this agreement to anyone else without the other party's written agreement, which is not to be withheld without good reason.
 Notices
 Obligations
+Open
 Operations
 Overview
 Pay
@@ -7896,6 +7910,7 @@ Import
 Inbox
 MubinFlow demo: fictional data
 Obligations
+Open
 Operations
 Overview
 Owner of a new contract
@@ -7913,7 +7928,7 @@ Reminders reach the owner's To do and bell for contracts made in this company's 
 Reports
 Retention run
 Rules used
-Save
+Save settings
 Search people and actions
 Security review
 Setup
@@ -9382,6 +9397,7 @@ Import settings
 Inbox
 MubinFlow demo: fictional data
 No batch has been committed yet.
+Nothing here
 Open
 Opening balances file
 Operations
@@ -9498,7 +9514,6 @@ Night
 Night ends
 Night extra (added, in percent)
 Night starts
-No version saved yet: the starting values are shown.
 Nothing
 Only the minutes a person clocked as a break.
 Open
@@ -9548,6 +9563,7 @@ Type a day's clock times and see how the policy treats it. Nothing is saved.
 Under the minimum is an absence; up to the length is a half day; above it and under the standard day is below the standard.
 Unpaid break (minutes)
 Using the values in the form above, saved or not.
+Version not saved yet: the starting values are shown.
 What is taken off for breaks
 Worked
 Worked 540 min.
@@ -9821,7 +9837,8 @@ Net pay before this deduction
 Net pay of these people, today
 Net pay of these people, under the policy
 No one has this kind of deduction in the October 2026 run.
-No version saved yet: every deduction keeps its current basis.
+Not saved yet: every deduction keeps its current basis.
+Nothing here
 Open
 Operations
 Other deductions
@@ -13792,7 +13809,7 @@ Missing now
 MubinFlow demo: fictional data
 No reminder sent yet.
 No requirement is waived.
-No rules yet, so nothing is flagged. Define the rules, or start from the suggested list and edit it.
+Nothing here
 Nothing is missing for this filter.
 Open
 Operations
@@ -13803,6 +13820,7 @@ Reminder log
 Reports
 Retail and branches
 Rules
+Rules are not defined yet, so nothing is flagged. Define them, or start from the suggested list and edit it.
 Search people and actions
 Setup
 Signed in as
@@ -14812,6 +14830,7 @@ Low stock
 Month-end close
 MubinFlow demo: fictional data
 Nothing has been exported yet.
+Nothing here
 Of the exact file you download. The same invoices on the same day always give the same file and the same checksum.
 Only invoices that pass every check
 Open
@@ -14853,8 +14872,8 @@ This product's own neutral layout, version 1.0. It is not the layout of any auth
 Trial balance
 Use the checksum above
 VAT return
-Verify
 Verify a file
+Verify the file
 What was exported
 Which invoices
 [aria-label] 29 waiting
@@ -15025,7 +15044,7 @@ Opens on
 Operations
 Pay
 People
-Publish
+Publish survey
 Questions
 Recognition wall
 Reports
@@ -15543,7 +15562,7 @@ Limits
 Limits for each category and grade, and the amount above which a receipt is needed. A saved policy is a new version; older versions stay on the list.
 Mid-month salary change
 MubinFlow demo: fictional data
-No version saved yet. No limits are set.
+Not saved yet. No limits are set.
 On, with no limits set until you add some. While off, nothing is checked.
 Open
 Operations
@@ -15626,6 +15645,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No claim breaks the policy.
+Nothing here
 Open
 Operations
 Pay
@@ -16025,6 +16045,7 @@ Download
 Download PDF
 Drag a PDF or a zip of PDFs here, paste one, or choose a file. I read it and fill in a draft. Nothing is sent until a person signs it off.
 Driver at the time
+Driver not on record
 Driver notified
 Drop a document
 Duplicate of the monitor invoice
@@ -16063,7 +16084,6 @@ My week
 NP
 New
 Nimal Perera
-No driver on record
 Not keeping a safe distance, Abu Dhabi 12 61794
 Operations
 PRO fee invoice: visa renewals
@@ -16898,13 +16918,13 @@ Hiring budget
 Hiring costs
 Hiring requests
 Home
+Hourly cost not set: interview time cannot be costed yet.
 Hourly cost, AED
 Inbox
 Interview slots
 Interviews
 Job postings
 MubinFlow demo: fictional data
-No hourly cost set: interview time cannot be costed yet.
 Offers
 Open
 Open positions
@@ -17142,6 +17162,7 @@ Leave
 Month Cost of hire Hires Per hire
 MubinFlow demo: fictional data
 Nationality
+Nothing here
 Nothing to show yet: no cost has been recorded.
 OKR report
 Open
@@ -17247,8 +17268,7 @@ Keep candidate data for this many months after a requisition closes
 Letter templates
 MubinFlow demo: fictional data
 No decision recorded yet.
-No retention period set: choose one
-No retention period set: choose one. Nothing is due while no period is set.
+Nothing here
 Open
 Operations
 PRO
@@ -17257,6 +17277,8 @@ Pay
 People
 Reports
 Request templates
+Retention period not set: choose one
+Retention period not set: choose one. Nothing is due while no period is set.
 Save the period
 Search people and actions
 Setup
@@ -17912,6 +17934,7 @@ MubinFlow demo: fictional data
 Needed columns: date, platform, posts, reach, engagements
 Needed columns: date, source, page, visits, unique_visitors
 Nothing has been imported or taken yet.
+Nothing here
 Open
 Operations
 Optional columns: device, country, campaign, conversions
@@ -18013,6 +18036,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18098,6 +18122,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18182,6 +18207,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18265,6 +18291,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18347,6 +18374,7 @@ Import insights data
 Inbox
 MubinFlow demo: fictional data
 No data yet. Import a CSV file or use the demo source.
+Nothing here
 One period against the one before it, for the website and for social media.
 Open
 Operations
@@ -18430,6 +18458,7 @@ MubinFlow demo: fictional data
 My views
 No views are saved yet. Use Save this view on a page.
 Nobody has shared a view yet.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18505,6 +18534,7 @@ Company-owned accounts only. These figures come from accounts the company owns. 
 Compare two periods
 Daily
 Data Source How often Last run Loaded through Next due Status Rows loaded Run
+Due now: none.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 FK
 Fatima Al Ketbi
@@ -18518,7 +18548,7 @@ Inbox
 MubinFlow demo: fictional data
 Never Nothing loaded - Schedule off 0 rows
 No schedule has been changed and nothing has been run yet.
-Nothing is due.
+Nothing here
 Off
 Open
 Operations
@@ -18635,6 +18665,7 @@ Name of the rule (up to 60 characters)
 No alert rules yet. Add one below, or add the example rules.
 No rule crossed in an earlier week.
 No rule is crossing in the last complete week.
+Nothing here
 Open
 Operations
 Pages and posts
@@ -18738,6 +18769,7 @@ Inbox
 Manager
 MubinFlow demo: fictional data
 Nobody has changed anything yet. Every seat has its default.
+Nothing here
 Only the General manager can change this table. You can read it.
 Open
 Operations
@@ -18884,6 +18916,7 @@ Manager: nothing in Insights
 MubinFlow demo: fictional data
 Names, emails, phone numbers, IP addresses, cookie or device ids, handles, or any column about a private person. Only totals are kept.
 No account is connected.
+Nothing here
 Nothing to clear.
 Open
 Open Social media insights
@@ -22495,7 +22528,7 @@ Price jump flagged above (percent)
 Reports
 Rule change preview
 Salary file settings
-Save
+Save the setting
 Search people and actions
 Setup
 Share held (%)
@@ -25319,6 +25352,7 @@ New news item
 News
 News and pages
 No news written yet.
+Nothing here
 Open
 Operations
 Org chart
@@ -26495,7 +26529,6 @@ Medical fitness test of a new hire: Not computed. Reason: no official day count 
 Monthly basic salary, AED
 MubinFlow demo: fictional data
 Nationality
-No number is shown for these, because the sources we read do not confirm one.
 Not a payslip deduction here. Who must pay is not confirmed.
 Notice and leave
 OKR report
@@ -26518,6 +26551,7 @@ Signed in as
 Skip to the page
 Statutory reference
 Succession report
+These show no number, because the sources we read do not confirm one.
 This company's salary route is set as outside the Wage Protection System in Setup. The test below is for reference only.
 Transferred (the {salaryFile}), AED
 Type a monthly basic salary to see the amount in the notice.
@@ -27632,10 +27666,7 @@ Your settlement document
 0
 29
 3
-486.00
 7
-AED
-AED 486.00
 Accountant workspace
 Aged receivables
 All pages
@@ -27660,14 +27691,10 @@ Depreciation run
 Download
 Download PDF
 E-invoicing readiness
-EPB-0001
-EXB-0001
 Each row is a line of the posting matrix and where it stands now.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Expense claim signed off
-Expense claim signed off, Rafiq Hossain, 16 September 2026
 Expense claims repaid with the salary file
-Expense claims repaid, Rafiq Hossain, 28 September 2026
 Expense reports
 FK
 Fatima Al Ketbi
@@ -27676,7 +27703,6 @@ Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
-History from before this demo's ledger began: shown for the record and kept out of every total here, so the trial balance and the statements are as they were.
 Home
 Inbox
 Invoice checks
@@ -27699,7 +27725,6 @@ Payroll forecast
 Payroll journal
 People
 Periods and close
-Posted before the demo
 Posted so far
 Posting matrix
 Print
@@ -27752,7 +27777,6 @@ What posts next
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
-[aria-label] Posted before the demo
 [aria-label] Sections
 [aria-label] Suggested next steps
 [aria-label] Undo history
@@ -28395,11 +28419,8 @@ What was decided
 ⌘K
 ## #/ledger/expense-map
 , HR manager
-185.00
-239.00
 29
 3
-486.00
 6250 Parking Not decided Required Claim Design choice, confirm with the accountant
 6630 Local transport and taxis Not decided Required Claim Design choice, confirm with the accountant
 6660 Telephone and internet Not decided Required Claim Design choice, confirm with the accountant
@@ -28407,18 +28428,11 @@ What was decided
 7
 A category with no entry
 A claim whose category has no entry posts to the account below with VAT Not decided, and says so on the journal. It is never blocked and never put on a guessed account.
-AED
-AED 185.00
-AED 239.00
-AED 486.00
 Air ticket entitlements
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
-CLM-S1Rafiq Hossain: Client lunch, Saffron Terrace Client entertainment 6510 Entertainment (non-staff)
-CLM-S2Shamma Al Zaabi: Taxi and parking, Blue Falcon Cabs Taxi and local transport 6630 Local transport and taxis
-CLM-S3Nimal Perera: Office supplies, Paper Dune Stationers Office supplies 6670 Office supplies
 Calendar sync
 Categories claims use that have no entry
 Category Account VAT code Receipt Route Source State Change
@@ -28427,14 +28441,10 @@ Changes so far
 Check against FTA Decision 17 case: parking
 Check against FTA Decision 17 case: phone-internet
 Check against FTA Decision 17 case: transport
-Claim Category Ledger account Amount Where it stands
-Claims to the ledger
 Client entertainment 6510 Entertainment (non-staff) Not decided Required Claim Design choice, confirm with the accountant
 Client gifts 6520 Gifts to non-staff Not decided Required Claim Design choice, confirm with the accountant
-Declined: Ordered through a purchase request instead.Decided by Arjun Menon on 8 October 2026
 Deduction basis
 Deductions
-Each claim's category names its account on the map above. A claim signed off is booked to that account; a declined claim posts nothing. 3 categories on 3 accounts
 End of service
 Every category in use has an entry.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -28477,7 +28487,6 @@ Payroll policy defaults
 People
 Per diem 6650 Per diem allowances No VAT line Not needed Claim Design choice, confirm with the accountant
 Postage and courier 6550 Postage and courier Not decided Required Claim Design choice, confirm with the accountant
-Posted and repaid before the demoDecided by Arjun Menon on 16 September 2026Open the journal
 Reports
 Rule change preview
 Salary file settings
@@ -28485,7 +28494,6 @@ Salik and road tolls 6220 Salik and tolls Not decided Required Claim Design choi
 Search people and actions
 Setup
 Signed in as
-Signed off, waiting to be bookedDecided by Arjun Menon on 22 October 2026Book to the ledger
 Skip to the page
 Small IT equipment 6110 Computer equipment expensed Not decided Required Supplier bill first Design choice, confirm with the accountant
 Software and subscriptions 6120 Software Not decided Required Claim Design choice, confirm with the accountant
@@ -28508,7 +28516,6 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] All pages in People
 [aria-label] All pages in Reports
 [aria-label] All pages in Setup
-[aria-label] Book to the ledger: CLM-S2
 [aria-label] Categories claims use that have no entry
 [aria-label] Change: Client entertainment
 [aria-label] Change: Client gifts
@@ -28534,7 +28541,6 @@ Which ledger account each kind of expense claim posts to. These are starting cho
 [aria-label] Change: Training and courses
 [aria-label] Change: Visa and ID costs
 [aria-label] Changes so far
-[aria-label] Claims to the ledger
 [aria-label] Display and language
 [aria-label] Expense accounts
 [aria-label] Hide amounts
@@ -28731,6 +28737,7 @@ Library samples
 MubinFlow demo: fictional data
 New blank template
 No-objection letter
+Nothing here
 Offer
 Offer of employment
 Onboarding
@@ -28839,6 +28846,7 @@ Letter library
 Letters
 MubinFlow demo: fictional data
 No batch yet.
+Nothing here
 Open
 Operations
 Paper letters
@@ -29216,6 +29224,7 @@ Messaging channel
 MubinFlow demo: fictional data
 Named connectors
 Nobody has turned notices on yet. Each person does it on their own page, Message notices.
+Nothing here
 Notice types
 Open
 Open the delivery log
@@ -29226,7 +29235,7 @@ People
 Pick someone who turned notices on and a kind. The message is queued in the delivery log. Nothing is sent to anyone.
 Reports
 Salaries sent for payment
-Save
+Save notices
 Search people and actions
 Send a test notice
 Send payroll notices and a locked payslip link to a phone, only to people who turned it on for themselves.
@@ -29310,6 +29319,7 @@ MubinFlow demo: fictional data
 Named connectors
 No message has been sent.
 Nobody has started.
+Nothing here
 Open
 Operations
 Pay
@@ -29536,8 +29546,9 @@ New allowances a month, added, in dirhams
 New monthly basic, in dirhams
 Nimal Perera
 No salary change is dated inside this month.
-No version saved yet: a change is a flag only.
 Noora Al Shamsi
+Not saved yet: a change is a flag only.
+Nothing here
 Omar Farouk
 Once the General manager signs it off, the payslip of that month is worked out again: the days before the date at the old basic and allowances, the days from the date at the new.
 Open
@@ -33099,6 +33110,7 @@ Leave · Rafiq Hossain
 Leave: Leave request
 Microsoft Teams
 MubinFlow demo: fictional data
+Nothing here
 Nothing posted yet.
 Open
 Operations
@@ -33224,6 +33236,7 @@ MubinFlow demo: fictional data
 Named connectors
 No figures are written in this message.
 Nothing has been sent yet.
+Nothing here
 Off. Nothing is sent while this is off.
 Open
 Operations
@@ -36047,6 +36060,7 @@ Leave liability
 Leave type
 MubinFlow demo: fictional data
 No part-day request yet.
+Nothing here
 Open
 Operations
 Part-day booking
@@ -36139,6 +36153,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits for your sign off.
 Open
 Operations
@@ -36225,6 +36240,7 @@ Leave entitlements
 Leave grants
 Leave liability
 MubinFlow demo: fictional data
+Nothing here
 Nothing waits to be booked.
 Open
 Operations
@@ -36317,7 +36333,7 @@ If off, people can ask only for the first or the second half of a day.
 Inbox
 Mid-month salary change
 MubinFlow demo: fictional data
-No version saved yet. The company defaults apply.
+Not saved yet. The company defaults apply.
 Open
 Operations
 Part-day leave
@@ -36413,6 +36429,7 @@ FK
 Fatima Al Ketbi
 Fatima Al Ketbi Human resources Full-time (no hours set) Open
 Fold the rail
+Full-time week not set: previews cannot be worked out yet.
 Full-time week, hours
 Grace Wanjiru Human resources Full-time (no hours set) Open
 Hamdan Al Dhaheri Retail and branches Full-time (no hours set) Open
@@ -36440,7 +36457,6 @@ Mariam Al Suwaidi Retail and branches Full-time (no hours set) Open
 Moza Al Kaabi Retail and branches Full-time (no hours set) Open
 MubinFlow demo: fictional data
 Nimal Perera Operations Full-time (no hours set) Open
-No full-time week set: previews cannot be worked out yet.
 Noora Al Shamsi Retail and branches Full-time (no hours set) Open
 Offers
 Omar Farouk Corporate banking Full-time (no hours set) Open
@@ -36612,6 +36628,7 @@ Nimal Perera 28 January 2024 27 July 2024 6 No flag Explain 1 counted within the
 None recorded here yet.
 Noora Al Shamsi
 Note (needed for a different employer or separate company)
+Nothing here
 Offers
 Omar Farouk
 Open
@@ -37465,6 +37482,7 @@ MubinFlow demo: fictional data
 No note has been sent.
 No pay request waits for a decision.
 Notes sent to the General manager
+Nothing here
 Open
 Pay before joining
 Pay proposals
@@ -40389,6 +40407,7 @@ Hiring checks
 MubinFlow demo: fictional data
 No correction has been prepared for this run.
 No recall once a file exists
+Nothing here
 Off-cycle
 Once the salary file is issued the run is not recalled and the file is not edited. A change then is a correction: money owed to a person is a rectification payment, money owed back is a deduction carried into next month's run.
 Open
@@ -49004,6 +49023,7 @@ Ask, search or run a command
 Ayesha Siddiqui
 Categories
 Category
+Category not set yet
 Category report
 Company grades
 Contingent: agency or contractor
@@ -49039,8 +49059,6 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 News and pages
 Nimal Perera
-No category yet
-No probation · 8 h a day · Not a shift worker
 Noora Al Shamsi
 Omar Farouk
 Open
@@ -49082,6 +49100,7 @@ Structure sandbox
 Terms and categories
 The terms and pay terms in force today, the category, and any change waiting for the General manager.
 Vikram Rao
+Without probation · 8 h a day · Not a shift worker
 Youssef Adel
 [aria-label] 29 waiting
 [aria-label] 3 waiting
@@ -49164,7 +49183,7 @@ MubinFlow demo: fictional data
 Nearest
 No cap set
 No day set
-No version saved yet: these are the starting values.
+Not saved yet: these are the starting values.
 One-off cap in AED (blank for none)
 Open
 Operations
@@ -49378,6 +49397,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Categories
+Category not set yet
 Category report
 Contingent
 Contingent: agency or contractor
@@ -49404,7 +49424,6 @@ Learning report
 Leave
 MubinFlow demo: fictional data
 Nationality
-No category yet
 OKR report
 Open
 Operations
@@ -49618,6 +49637,7 @@ Hide amounts
 Home
 Inbox
 MubinFlow demo: fictional data
+Open
 Open a shift to start selling
 Open the shift
 Operations
@@ -49702,6 +49722,7 @@ Demo only. The card terminal is a Demo terminal and nothing is sent to a bank or
 Discount sign-offs
 Discounts waiting
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every sale has synced.
 FK
 Fatima Al Ketbi
 Fold the rail
@@ -49711,8 +49732,8 @@ How this is worked out: Today's sales
 Inbox
 MubinFlow demo: fictional data
 No one has asked for a discount above their limit.
-No shift open
-Nothing is waiting to sync.
+Nothing here
+Open
 Open a shift at the till to start selling.
 Operations
 Overview
@@ -49727,6 +49748,7 @@ Saved on this till
 Search people and actions
 Setup
 Shift
+Shift closed
 Shifts
 Signed in as
 Skip to the page
@@ -49815,6 +49837,7 @@ Home
 Inbox
 Juma Al Zaabi
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -49944,6 +49967,7 @@ Home
 Inbox
 Juma Al Zaabi
 MubinFlow demo: fictional data
+Open
 Open a shift to start selling
 Open the shift
 Opened 28 September 2026
@@ -50035,6 +50059,7 @@ Hide amounts
 Home
 Inbox
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -50206,6 +50231,7 @@ Notebook, A4, ruled
 Notebook, A5, ruled
 OOS
 On the till
+Open
 Operations
 Overview
 PAP-A4 · 6290 0010 0005 9 · Stationery
@@ -50326,6 +50352,7 @@ How this is worked out: The VAT rate
 Inbox
 Manager
 MubinFlow demo: fictional data
+Open
 Operations
 Overview
 Pay
@@ -53203,9 +53230,9 @@ MubinFlow demo: fictional data
 Name
 Name of this view
 Nationality
-No filters: every row is used.
 No grouping (a plain list)
 No saved views yet. Save the report you built and it waits here.
+Nothing here
 Open
 Operations
 Overtime
@@ -53234,6 +53261,7 @@ Staff number Name Department Grade Nationality Joined on
 Status
 Statutory layouts
 Up
+Without filters, every row is used.
 ZB-0001 Khalid Al Nuaimi Executive office 10 AE 2018-04-19
 ZB-0002 Sara Haddad Executive office 3 JO 2014-03-20
 ZB-0003 Mariam Al Suwaidi Retail and branches 7 AE 2016-01-02
@@ -53397,7 +53425,7 @@ Link to BI tools
 MubinFlow demo: fictional data
 Name the client and tick at least one dataset.
 No token yet. Add one for each client.
-No vendor connector is claimed: any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
+Nothing here
 One token per client, and each token lists the datasets it may read. Any other dataset is refused.
 Open
 Operations
@@ -53426,6 +53454,7 @@ Statutory layouts
 Text that a spreadsheet would read as a formula is written with a leading apostrophe, so it stays text.
 The IT seat never reads pay, and its tokens are refused.
 Tokens
+Vendor connectors: none is claimed. Any tool that reads CSV or JSON over HTTPS with a bearer header can use it.
 What the endpoint would return for your seat, from the demo's own data. The first 8 rows are shown.
 ZB-0004,Hamdan Al Dhaheri,Retail and branches,7,AE,2017-02-06,active
 ZB-0007,Ayesha Siddiqui,Retail and branches,2,PK,2025-10-08,active
@@ -57470,7 +57499,7 @@ MubinFlow demo: fictional data
 No changes yet.
 Not recorded yet.
 Not stated
-Nothing here claims any provider's location or certification.
+Nothing here
 Nothing written.
 On the company's own server
 Open
@@ -57493,6 +57522,7 @@ Setup
 Signed in as
 Skip to the page
 The demonstration host is not for client data. Do not enter real company or staff records into it.
+This page claims no provider's location or certification.
 This records where the company says its data is kept. It does not move data and it is not a statement about any provider.
 What this setting does and does not do
 Where it runs
@@ -58154,6 +58184,7 @@ Home
 Inbox
 MubinFlow demo: fictional data
 No run started from this page yet.
+Nothing here
 November 2026
 October 2026
 Off-cycle
@@ -59294,6 +59325,7 @@ Move on 5 minutes
 MubinFlow demo: fictional data
 No code has been asked for yet.
 Nothing has been changed yet.
+Nothing here
 Off
 Off: no screen asks for the step.
 Open
@@ -59305,7 +59337,7 @@ Permissions
 Reports
 Roles
 Salary change
-Save
+Save this limit
 Search people and actions
 Second step
 Sending a payment or a pay file
@@ -59528,8 +59560,9 @@ Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
 No pay is split. Choose a person above to pay part now.
-No version saved yet: one person sets a split.
 Noora Al Shamsi
+Not saved yet: one person sets a split.
+Nothing here
 Nothing is carried yet.
 Omar Farouk
 One person
@@ -64274,9 +64307,8 @@ Inbox
 Mid-month salary change
 MubinFlow demo: fictional data
 No change yet. The route is the company's starting setting.
-No salary file
-No salary file is made and its dates are not shown. Choose this only with written evidence kept with the company records.
 Not confirmed yet
+Nothing here
 Operations
 Part-day leave settings
 Pay
@@ -64291,6 +64323,7 @@ Payroll policy defaults
 People
 Reports
 Rule change preview
+Salary file not made
 Salary file required
 Salary file route
 Salary file settings
@@ -64299,6 +64332,7 @@ Search people and actions
 Setup
 Signed in as
 Skip to the page
+The salary file is not made and its dates are not shown. Choose this only with written evidence kept with the company records.
 The salary file is still made, with a note that the route is not confirmed.
 WPS route
 Whether a monthly salary file is made for each pay run. Your company decides which route applies and keeps the evidence for it with the company records.
@@ -65221,6 +65255,7 @@ My schedule
 My shifts
 Next month
 No day in October 2026 is below a minimum.
+Nothing here
 October 2026
 Open
 Operations
@@ -65305,7 +65340,8 @@ Inbox
 Leave
 MubinFlow demo: fictional data
 No minimum yet.
-Nothing saved yet.
+Not saved yet.
+Nothing here
 Open
 Operations
 Pay
@@ -66989,6 +67025,7 @@ In force
 Inbox
 Midday-break evidence
 MubinFlow demo: fictional data
+Nothing here
 Nothing here yet.
 Open
 Open a suspension
@@ -67209,8 +67246,6 @@ Mona Elsayed
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
-No meeting link yet
-No scorecard yet.
 Noor Al Mazrouei
 Noora Al Shamsi
 Offers
@@ -67253,8 +67288,10 @@ Skip to the page
 Spread 0.8
 Tariq Bashir
 Tess Alvarez
+The meeting link is not set yet
 Time
 Vikram Rao
+Waiting for the first scorecard.
 Wen Zhao
 Youssef Adel
 [aria-label] 29 waiting
@@ -68183,6 +68220,7 @@ Nimal Perera
 Nine-box
 No step has been taken yet.
 Noora Al Shamsi
+Nothing here
 Omar Farouk
 Open
 Operations
@@ -68304,6 +68342,7 @@ MubinFlow demo: fictional data
 Named groups of people to grow for future roles. Add and remove members with a reason; every step can be undone.
 Nine-box
 No step has been taken yet.
+Nothing here
 Open
 Operations
 Pay
@@ -68495,6 +68534,7 @@ Letter templates
 Meeting links per interview slot, scorecards and skill question sets with an automatic score, shown on the candidate.
 MubinFlow demo: fictional data
 No changes yet.
+Nothing here
 On
 Open
 Operations
@@ -68735,6 +68775,7 @@ Months to keep (1 to 120)
 MubinFlow demo: fictional data
 Name of a new check type
 No changes yet.
+Nothing here
 On
 Open
 Operations
@@ -69111,6 +69152,7 @@ MubinFlow demo: fictional data
 No adjustment is entered.
 Not computed here
 Not elected
+Nothing here
 Only what this product's ledger holds: the rest of the client's own books is not read.
 Operations
 Pay
@@ -69238,6 +69280,7 @@ MubinFlow demo: fictional data
 My schedule
 My shifts
 No agency is registered yet.
+Nothing here
 Open
 Operations
 Pay
@@ -70781,21 +70824,19 @@ FK
 Fatima Al Ketbi
 Fictional demo data. Rules as we read them.
 Fold the rail
-Held in the file
 Hide amounts
 Home
 Inbox
-Jose Reyes · WRN-2026-0002
 Kiosk attendance
 MubinFlow demo: fictional data
 My time card
+No case yet.
 Off
 Open
 Operations
 Pay
 People
 Phone attendance
-Priya Nair · WRN-2026-0001
 Punches
 Register
 Reports
@@ -70808,7 +70849,6 @@ Sick leave cases
 Signed in as
 Skip to the page
 Suggested by the attendance rules
-Taken back
 Today
 Warnings
 Work from home
@@ -70854,8 +70894,6 @@ Work-from-home agent
 absence without a justification
 hours below the standard day
 late arrival
-written caution · 21 September 2026
-written caution · 28 September 2026
 العربية
 ⌘K
 ## #/wfh-agent/people
@@ -70887,6 +70925,7 @@ My time card
 Never captured, with no switch
 No one has decided yet. Each person agrees on their own work-from-home agent page.
 No screenshots or screen video. No keystrokes. No page contents. No window titles. No web addresses. No camera or microphone.
+Nothing here
 One yes or no per minute: active or idle. Only while you are clocked in for remote work and not paused. App categories are not collected by the demo agent.
 Open
 Operations

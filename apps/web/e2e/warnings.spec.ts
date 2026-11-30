@@ -136,7 +136,8 @@ test("warnings: the employee's own case, statement, grievance, answer",
     await page.getByLabel("From").fill("2026-10-26");
     await page.getByLabel("Until").fill("2026-10-26");
     await page.getByLabel("Reason (HR only)").fill("Did not call in");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save this record",
+      exact: true }).click();
     await go(page, "#/warnings");
     await page.getByTestId("warn-suggestions").getByRole("link",
       { name: "Jose Reyes" }).click();

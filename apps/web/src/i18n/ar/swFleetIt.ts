@@ -140,7 +140,7 @@ export const swFleetIt: ArOf<typeof en> = {
   flSegGone: "مستبعدة",
   flSegAll: "الكل",
   flEmptyCars: "لا توجد سيارات للعرض.",
-  flNoDriver: "لا سائق مسجل",
+  flNoDriver: "السائق غير مسجل",
   flFinesTitle: "المخالفات المرورية",
   flFinesSub: "{n} مخالفة",
   flColNotice: "الإشعار",

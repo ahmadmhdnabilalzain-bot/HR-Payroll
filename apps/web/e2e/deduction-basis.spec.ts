@@ -23,7 +23,7 @@ test("deduction basis: current by default, a policy is saved",
     await page.goto("/");
     await go(page, "#/dedbasis");
     await expect(h1(page)).toHaveText("Deduction basis");
-    await expect(page.getByText(/^No version saved yet/)).toBeVisible();
+    await expect(page.getByText(/^Not saved yet/)).toBeVisible();
     await expect(page.getByTestId("dedbasis-list")).toBeVisible();
     await expect(page.getByText(/^Current: a fixed sum as asked; the/)
       .first()).toBeVisible();

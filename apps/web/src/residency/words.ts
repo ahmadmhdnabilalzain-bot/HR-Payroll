@@ -57,7 +57,7 @@ export const EN = {
   "host.needs": "Either way the product needs Postgres 16, its database " +
     "roles, a list of outbound hosts, and a place for backups. The " +
     "ops notes list them.",
-  "host.none": "Nothing here claims any provider's location or " +
+  "host.none": "This page claims no provider's location or " +
     "certification.",
   "h.title": "History",
   "h.none": "No changes yet.",
@@ -118,7 +118,7 @@ export const AR: Record<keyof typeof EN, string> = {
   "host.needs": "وفي الحالتين يحتاج المنتج إلى Postgres 16 وأدوار " +
     "قاعدة بياناته وقائمة بالمضيفين الخارجيين ومكاناً للنسخ " +
     "الاحتياطية. تسردها ملاحظات التشغيل.",
-  "host.none": "لا يدّعي شيء هنا موقع أي مزوّد أو شهادته.",
+  "host.none": "هذه الصفحة لا تدّعي موقع أي مزوّد أو شهادته.",
   "h.title": "السجل",
   "h.none": "لا تغييرات بعد.",
   "h.set": "سجّل {name}: {value}.",

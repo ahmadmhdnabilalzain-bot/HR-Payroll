@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { Empty } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { Amt, Back, Err, Page, Status, Tabs } from "./Bits";
 import { planVoid } from "./plan";
@@ -34,19 +35,19 @@ export function SalesList(p: { pos: Pos }) {
       <label className={s.field}>{say("sa.find")}
         <input type="search" value={text} dir="ltr"
           onChange={(e) => setText(e.target.value)} /></label>
-      <div className={s.actions} role="group" aria-label={say("sa.filter")}>
+      <div className={b.seg} role="group" aria-label={say("sa.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setFilter(f)}>{say(`sf.${f}`)}</button>))}
       </div>
-      <div className={s.actions} role="group" aria-label={say("sa.how")}>
+      <div className={b.seg} role="group" aria-label={say("sa.how")}>
         {HOWS.map((f) => (
           <button key={f} type="button" aria-pressed={how === f}
-            className={`${b.btn} ${how === f ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setHow(f)}>{say(`sh2.${f}`)}</button>))}
       </div>
-      {rows.length === 0 && <p className={s.muted}>{say("sa.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("sa.none")} />}
       <ul className={s.rows}>
         {rows.map((x) => (
           <li key={x.id} className={s.row}>

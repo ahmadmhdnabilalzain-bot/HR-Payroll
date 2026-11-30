@@ -6,7 +6,7 @@ import { personFor } from "../demo/time-off";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { atClaimsVisible, atMayAct } from "./logic";
 import { Guard, StateWord, useDay } from "./Parts";
 import type { AtClaim } from "./state";
@@ -41,7 +41,7 @@ export function Queue() {
               aria-pressed={seg === k} onClick={() => setSeg(k)}>
               {w(k === "mine" ? "toAct" : "all")}</button>))}
         </div>
-        {rows.length === 0 ? <p className={s.muted}>{w("nothingToDo")}</p>
+        {rows.length === 0 ? <Empty compact title={w("nothingToDo")} />
           : <ul className={s.list}>{rows.map((c) => (
             <li key={c.id} className={s.row}>
               <span className={s.cell}>
