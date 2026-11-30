@@ -1,0 +1,113 @@
+.spine {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  min-inline-size: 0;
+}
+
+/* The line from this marker to the next. */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 11px;
+  inset-inline: 30px 0;
+  border-block-start: 1px solid var(--color-divider-strong);
+}
+
+.step[data-state="done"]:not(:last-child)::after {
+  border-block-start: 2px solid var(--color-text);
+  inset-block-start: 10px;
+}
+
+.step[data-state="now"]:not(:last-child)::after {
+  border-block-start: 2px dashed var(--color-text);
+  inset-block-start: 10px;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 2px;
+  min-block-size: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.link:hover .label {
+  text-decoration: underline;
+}
+
+a.link:focus-visible {
+  outline: var(--focus-w, 2px) solid var(--color-focus);
+  outline-offset: var(--focus-gap, 2px);
+}
+
+.mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-divider-strong);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.step[data-state="done"] .mark {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.step[data-state="now"] .mark {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 4px var(--color-text);
+}
+
+.core {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.label {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.step[data-state="now"] .label {
+  font-weight: 600;
+}
+
+.word {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.step[data-state="now"] .word {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .label {
+    font-size: var(--text-sm);
+  }
+
+  .step:not(:last-child)::after {
+    inset-inline-start: 26px;
+  }
+}

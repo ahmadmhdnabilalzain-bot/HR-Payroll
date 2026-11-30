@@ -1,0 +1,95 @@
+.head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-inline-start: var(--space-2);
+  color: var(--color-text-faint);
+}
+
+.crumbs a {
+  color: inherit;
+}
+
+.crumbs li:last-child {
+  color: var(--color-text);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.titleBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: var(--text-title-lh);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.mark {
+  inline-size: 8px;
+  block-size: 8px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--color-text);
+}
+
+.state[data-tone="warning"] {
+  color: var(--color-warning);
+}
+
+.state[data-tone="warning"] .mark {
+  border-color: var(--color-warning);
+  background: var(--color-warning);
+}
+
+.state[data-tone="danger"] {
+  color: var(--color-danger);
+}
+
+.state[data-tone="danger"] .mark {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+}
+
+.state[data-tone="success"] .mark {
+  background: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
