@@ -45,6 +45,7 @@ export function DataTable<R>(p: { caption: string; columns: Column<R>[];
             return (
               <tr key={p.rowKey(r)} className={s["row"]}
                 data-link={to !== undefined || undefined}
+                data-rowlink={to !== undefined ? "" : undefined}
                 {...(p.rowData?.(r) ?? {})}>
                 {p.columns.map((c, i) => {
                   const body = i === 0 && to !== undefined

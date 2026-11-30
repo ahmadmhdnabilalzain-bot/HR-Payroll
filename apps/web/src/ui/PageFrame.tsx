@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import { PageHeader, type HeaderCrumb, type HeaderState }
   from "./templates";
 import s from "./PageFrame.module.css";
@@ -11,10 +12,13 @@ import s from "./PageFrame.module.css";
  */
 export function PageFrame(p: { crumbs?: HeaderCrumb[]; title: string;
   state?: HeaderState; actions?: ReactNode; children: ReactNode }) {
+  const { t } = useLocale();
+  // The UI conformance rules: a way back (Home) and one state word.
+  const crumbs = p.crumbs ?? [{ label: t("home.crumbHome"), href: "#/" }];
   return (
     <div className={s["frame"]}>
-      <PageHeader crumbs={p.crumbs ?? []} title={p.title}
-        {...(p.state !== undefined ? { state: p.state } : {})}
+      <PageHeader crumbs={crumbs} title={p.title}
+        state={p.state ?? { word: t("tpl.stateOpen") }}
         {...(p.actions !== undefined ? { actions: p.actions } : {})} />
       {p.children}
     </div>

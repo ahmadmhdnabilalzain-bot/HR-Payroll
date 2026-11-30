@@ -9823,7 +9823,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -9878,7 +9878,7 @@
    "numerals": [
     "\"AED 626,290.32\"",
     "\"AED 637,000.00\"",
-    "\"−AED 10,709.68\""
+    "\"\u2212AED 10,709.68\""
    ]
   },
   "threw": null
@@ -10311,7 +10311,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
