@@ -27,8 +27,101 @@
   "apps/web/e2e/leak-routes.d/gexport.json",
   "apps/web/tests/unit/erp-it-mask.test.ts",
   "apps/web/tests/unit/otherpay-rules.test.ts",
-  "apps/web/e2e/pay-chain.spec.ts",
-  "apps/web/tests/unit/kernel-registry.test.ts"
+  "packages/api/src/ledger",
+  "packages/api/src/payables",
+  "packages/engine/src/ledger",
+  "packages/engine/src/vat",
+  "packages/contract/src/modules/finance.ts",
+  "packages/api/src/routes/ledger-reports.ts",
+  "packages/api/src/routes/ledger.ts",
+  "packages/api/src/routes/month-end.ts",
+  "packages/api/src/routes/payables.ts",
+  "packages/contract/src/errors-ledger.ts",
+  "packages/contract/src/errors-month-end.ts",
+  "packages/contract/src/errors-payables.ts",
+  "packages/contract/src/examples-ledger-reports.ts",
+  "packages/contract/src/examples-ledger.ts",
+  "packages/contract/src/examples-month-end.ts",
+  "packages/contract/src/examples-payables.ts",
+  "packages/contract/src/ledger-chart.ts",
+  "packages/contract/src/ledger-dimensions.ts",
+  "packages/contract/src/ledger-journal.ts",
+  "packages/contract/src/ledger-money.ts",
+  "packages/contract/src/ledger-month-end.ts",
+  "packages/contract/src/ledger-posting.ts",
+  "packages/contract/src/ledger-reports.ts",
+  "packages/contract/src/ledger-tax.ts",
+  "packages/contract/src/registry-ledger-reports.ts",
+  "packages/contract/src/registry-ledger.ts",
+  "packages/contract/src/registry-month-end.ts",
+  "packages/contract/src/registry-payables.ts",
+  "packages/contract/src/routes-ledger-reports.ts",
+  "packages/contract/src/routes-ledger.ts",
+  "packages/contract/src/routes-month-end.ts",
+  "packages/contract/src/routes-payables.ts",
+  "packages/api/tests/finance-module.test.ts",
+  "packages/api/tests/journal-core.test.ts",
+  "packages/api/tests/journal-pg.integration.test.ts",
+  "packages/api/tests/ledger-api-errors.test.ts",
+  "packages/api/tests/ledger-contract-pins.test.ts",
+  "packages/api/tests/ledger-control-pg.integration.test.ts",
+  "packages/api/tests/ledger-control.test.ts",
+  "packages/api/tests/ledger-kernel.test.ts",
+  "packages/api/tests/ledger-money-wire.test.ts",
+  "packages/api/tests/ledger-pages.test.ts",
+  "packages/api/tests/ledger-pg.integration.test.ts",
+  "packages/api/tests/ledger-reports-pg.integration.test.ts",
+  "packages/api/tests/ledger-reports-routes.test.ts",
+  "packages/api/tests/ledger-reports.test.ts",
+  "packages/api/tests/ledger-routes.test.ts",
+  "packages/api/tests/ledger-templates.test.ts",
+  "packages/api/tests/month-end-routes.test.ts",
+  "packages/api/tests/month-end-view.test.ts",
+  "packages/api/tests/month-end-wire.test.ts",
+  "packages/api/tests/pay-journal.test.ts",
+  "packages/api/tests/payables-pg.integration.test.ts",
+  "packages/api/tests/payables-routes.test.ts",
+  "packages/api/tests/helpers/accrual-cases.ts",
+  "packages/api/tests/helpers/close.ts",
+  "packages/api/tests/helpers/conformance-ledger-reports.ts",
+  "packages/api/tests/helpers/conformance-ledger.ts",
+  "packages/api/tests/helpers/conformance-month-end.ts",
+  "packages/api/tests/helpers/control-cases.ts",
+  "packages/api/tests/helpers/control-world.ts",
+  "packages/api/tests/helpers/journal-cases.ts",
+  "packages/api/tests/helpers/journal-world.ts",
+  "packages/api/tests/helpers/ledger-cases.ts",
+  "packages/api/tests/helpers/matrix-cases.ts",
+  "packages/api/tests/helpers/posting-cases.ts",
+  "packages/api/tests/helpers/report-cases.ts",
+  "packages/engine/tests/ledger-accrual.test.ts",
+  "packages/engine/tests/ledger-bill.test.ts",
+  "packages/engine/tests/ledger-einvoice-ports.test.ts",
+  "packages/engine/tests/ledger-export.test.ts",
+  "packages/engine/tests/ledger-journal.test.ts",
+  "packages/engine/tests/ledger-money.test.ts",
+  "packages/engine/tests/ledger-periods.test.ts",
+  "packages/engine/tests/ledger-reports.test.ts",
+  "packages/engine/tests/ledger-rules.test.ts",
+  "packages/engine/tests/ledger-treatment.test.ts",
+  "packages/engine/tests/vat-adjust.test.ts",
+  "packages/engine/tests/vat-apportion.test.ts",
+  "packages/engine/tests/vat-box201.test.ts",
+  "packages/engine/tests/vat-calc.test.ts",
+  "packages/engine/tests/vat-documents.test.ts",
+  "packages/engine/tests/vat-helpers.ts",
+  "packages/engine/tests/vat-line.test.ts",
+  "packages/engine/tests/vat-parity.test.ts",
+  "packages/engine/tests/vat-periods.test.ts",
+  "packages/engine/tests/vat-unverified.test.ts",
+  "packages/engine/tests/vat201-fixture.ts",
+  "packages/engine/tests/vat201-props.test.ts",
+  "packages/engine/tests/vat201.test.ts",
+  "packages/engine/tests/expense-map.test.ts",
+  "packages/api/tests/posting-event-lists.test.ts",
+  "packages/contract/tests/ledger-reports-examples.test.ts",
+  "packages/demo-data/tests/accrual-fixture.test.ts",
+  "packages/api/tests/pay-run-chain.test.ts"
  ],
  "strip": [
   {
@@ -390,6 +483,301 @@
   {
    "file": "apps/web/src/setup/home/summary.ts",
    "pattern": "^  \"ledger\\.[a-z-]+\": [^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "^/\\*\\* The finance ledger[\\s\\S]*?\\];\\n(?=/\\*\\* Supplier)"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "^/\\*\\* Supplier payables[^\\n]*\\n[\\s\\S]*?\\];\\n\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "^/\\*\\* The journal export page[^\\n]*\\n[^\\n]*\\n\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\\.\\.\\.LEDGER_AREAS, "
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\\.\\.\\.PAYABLES_AREAS, "
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\\.\\.\\.GEX_AREAS, "
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"ledger\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"payables\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"ledger-log\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"ledgerLog\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"nextLedger\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"gexLog\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"nextGex\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "\"gexport\",? ?"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": " +$",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "^ *// The payables module[\\s\\S]*?\"pay-stmt-add\",\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "pattern": "^ *// The journal export log[^\\n]*\\n *\"gex-log\",\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/fixtures/today-set.json",
+   "pattern": "^  \\[\\n   \"setup\\.(erp|gl|teams)\",\\n[^\\]]*\\],\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/fixtures/today-set.json",
+   "pattern": "^  \\[\\n   \"(pay|reports)\\.recon\",\\n[^\\]]*\\],\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/fixtures/today-set.json",
+   "pattern": "^  \"recon\",\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/fixtures/today-set.json",
+   "pattern": "^  \"recon-[a-z-]+\": \"reduceRecon\",\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/fixtures/today-set.json",
+   "pattern": "^  \"recon\": \"[0-9a-f]+\",\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/fixtures/today-set.json",
+   "pattern": "^  \"recon-[a-z-]+\",\\n"
+  },
+  {
+   "file": "apps/web/e2e/pay-chain.spec.ts",
+   "pattern": "^ *// The books mark[\\s\\S]*?Marked as paid.*\\n"
+  },
+  {
+   "file": "apps/web/e2e/pay-chain.spec.ts",
+   "pattern": "^ *// The statement matches[\\s\\S]*?Re-issue.*\\n"
+  },
+  {
+   "file": "apps/web/e2e/pay-chain.spec.ts",
+   "pattern": "^ *// With the rectification[\\s\\S]*?Signed off by.*\\n"
+  },
+  {
+   "file": "apps/web/e2e/pay-chain.spec.ts",
+   "pattern": "^ *await expect\\(page\\.getByText\\(\"The statement.*\\n.*\\n"
+  },
+  {
+   "file": "apps/web/e2e/pay-chain.spec.ts",
+   "pattern": "^ *// Its journals[\\s\\S]*?PR-0001.*\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "pattern": "\"ledger\", \"payables\", \"recon\", "
+  },
+  {
+   "file": "packages/contract/src/index.ts",
+   "pattern": "^export \\* from \"\\./ledger-(?!grants|payables)[a-z-]+\";\\n"
+  },
+  {
+   "file": "packages/contract/src/index.ts",
+   "pattern": "^export \\* from \"\\./modules/finance\";\\n"
+  },
+  {
+   "file": "packages/contract/src/errors.ts",
+   "pattern": "^import[^;]*-(ledger|month-end|payables)\";\\n"
+  },
+  {
+   "file": "packages/contract/src/examples.ts",
+   "pattern": "^import[^;]*-(ledger|month-end|payables)\";\\n"
+  },
+  {
+   "file": "packages/contract/src/registry.ts",
+   "pattern": "^import[^;]*-(ledger|month-end|payables)\";\\n"
+  },
+  {
+   "file": "packages/contract/src/routes.ts",
+   "pattern": "^import[^;]*-(ledger|month-end|payables)\";\\n"
+  },
+  {
+   "file": "packages/contract/src/errors.ts",
+   "pattern": "^ *\\.\\.\\.(LEDGER|PAYABLES|MONTH_END)_[A-Z_]+,\\n"
+  },
+  {
+   "file": "packages/contract/src/examples.ts",
+   "pattern": "^ *\\.\\.\\.(LEDGER|PAYABLES|MONTH_END)_[A-Z_]+,\\n"
+  },
+  {
+   "file": "packages/contract/src/registry.ts",
+   "pattern": "^ *\\.\\.\\.(LEDGER|PAYABLES|MONTH_END)_[A-Z_]+,\\n"
+  },
+  {
+   "file": "packages/contract/src/routes.ts",
+   "pattern": "(LEDGER|MONTH_END|PAYABLES)_ROUTES,\\s*"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "pattern": "^export \\* from \"\\./(ledger|vat)\";\\n"
+  },
+  {
+   "file": "packages/api/src/expense-app.ts",
+   "pattern": "^import[^;]*(ledger|payables|month-end)[^;]*;\\n"
+  },
+  {
+   "file": "packages/api/src/expense-app.ts",
+   "pattern": "^ *\\.\\.\\.(FINANCE|PAYABLES)_SUBJECT_HANDLERS,\\n"
+  },
+  {
+   "file": "packages/api/src/expense-app.ts",
+   "pattern": "^ *register(Payables|Ledger|MonthEnd)Routes.*\\n"
+  },
+  {
+   "file": "packages/api/src/deps.ts",
+   "pattern": "^import[^;]*grant-holders\";\\n"
+  },
+  {
+   "file": "packages/api/src/deps.ts",
+   "pattern": "^ *// A finance grant is held[^\\n]*\\n *grantHolders: fin.*\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/chain.ts",
+   "pattern": "^import[^;]*\\.\\./ledger/[^;]*;\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/chain.ts",
+   "pattern": "^ *if \\(steps\\.some[\\s\\S]*?Reachable\\(ctx, c\\);\\n *\\}\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/chain.ts",
+   "pattern": "^/\\*\\*\\n \\* A finance step names[\\s\\S]*?\\n\\}\\n\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/chain.ts",
+   "pattern": "^  const entity = await pay[\\s\\S]*?user!\\.id\\);\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/pay-runs.ts",
+   "pattern": "^import[^;]*\\.\\./ledger/[^;]*;\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/pay-runs.ts",
+   "pattern": "^  const entities = await.*\\n.*LEDGER_ENTITY_REQUIRED.*\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/pay-runs.ts",
+   "pattern": "^ *// The outbox row[\\s\\S]*?approvedBy[^\\n]*\\n"
+  },
+  {
+   "file": "packages/api/src/payroll/pay-runs.ts",
+   "pattern": "^/\\*\\* Live ledger entities[\\s\\S]*?\\n\\}\\n\\n"
+  },
+  {
+   "file": "packages/api/tests/helpers/test-app.ts",
+   "pattern": "^import[^;]*grant-holders\";\\n"
+  },
+  {
+   "file": "packages/api/tests/helpers/test-app.ts",
+   "pattern": "^\\n *// Finance grants[^\\n]*\\n *grantHolders: fin.*\\n"
+  },
+  {
+   "file": "packages/api/tests/helpers/api-flow.ts",
+   "pattern": "^import[^;]*conformance-ledger\";\\n"
+  },
+  {
+   "file": "packages/api/tests/helpers/api-flow.ts",
+   "pattern": "^ *const led = await ledgerSetup[^;]*;\\n"
+  },
+  {
+   "file": "packages/api/tests/helpers/api-flow.ts",
+   "pattern": "^ *await ledgerFlow.*\\n"
+  },
+  {
+   "file": "packages/api/tests/leak.test.ts",
+   "pattern": "^  (LEDGER|MONTH_END|PAYABLES)_ROUTES,\\n"
+  },
+  {
+   "file": "packages/api/tests/leak.test.ts",
+   "pattern": "\\.\\.\\.(LEDGER|PAYABLES|MONTH_END)_ROUTES,\\s*"
+  },
+  {
+   "file": "packages/contract/tests/iban-and-pages.test.ts",
+   "pattern": "^  \\w*(CURSOR|Query|ReadList|PAGE_MAX),\\n"
+  },
+  {
+   "file": "packages/contract/tests/iban-and-pages.test.ts",
+   "pattern": "^describe\\(\"a list says[\\s\\S]*?\\n\\}\\);\\n\\n"
+  },
+  {
+   "file": "packages/api/tests/pay-fix-gates.test.ts",
+   "pattern": "^ *// No ledger entity[\\s\\S]*?posted: false \\}\\);\\n"
+  },
+  {
+   "file": "packages/api/tests/pay-fix-gates.test.ts",
+   "pattern": "^ *// More than one active[\\s\\S]*?code = 'B'\"\\);\\n"
+  },
+  {
+   "file": "scripts/pg-test-files.json",
+   "pattern": "^  \"tests/(accrual-pg2?|journal-pg|posting-pg)\\.[^\\n]*\\n"
+  },
+  {
+   "file": "scripts/pg-test-files.json",
+   "pattern": "^  \"tests/(ledger[a-z-]*-pg|payables-pg)\\.[^\\n]*\\n"
+  },
+  {
+   "file": "packages/contract/tests/routes.test.ts",
+   "pattern": "^ *// Slice D's seven[\\s\\S]*?\\.toBe\\(true\\);\\n"
+  },
+  {
+   "file": "packages/contract/tests/recent-mfa.test.ts",
+   "pattern": "\"(bookMonthEnd|pinPostingWorker|postJournalDraft)\",? ?"
+  },
+  {
+   "file": "packages/contract/tests/recent-mfa.test.ts",
+   "pattern": "\"(repostPostingSource|setAccrualMethod|signOffMonthEnd)\",? ?"
+  },
+  {
+   "file": "packages/contract/tests/recent-mfa.test.ts",
+   "pattern": "\"(signOffPostingRule)\",? ?"
+  },
+  {
+   "file": "packages/contract/tests/recent-mfa.test.ts",
+   "pattern": " +$",
+   "optional": true
+  },
+  {
+   "file": "packages/contract/tests/recent-mfa.test.ts",
+   "pattern": "^ +\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/engine/tests/no-tax-figures.test.ts",
+   "pattern": "^describe\\(\"engine ledger[\\s\\S]*?\\n\\}\\);\\n\\n"
   }
  ],
  "edits": [
@@ -454,11 +842,6 @@
    "file": "apps/web/scripts/e2e-shards.mjs",
    "find": "\"pdf\", \"sandbox-ledger\", \"rule-change\"",
    "replace": "\"pdf\", \"rule-change\""
-  },
-  {
-   "file": "apps/web/scripts/e2e-shards.mjs",
-   "find": "\"checks-wp\", \"pay-chain\",",
-   "replace": "\"checks-wp\","
   },
   {
    "file": "apps/web/scripts/e2e-shards.mjs",
@@ -568,6 +951,55 @@
    "file": "apps/web/src/payrun/flow/LifeCard.tsx",
    "find": "const { reconciled, others }",
    "replace": "const { others }"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "toHaveLength(51 + ADDED.slices)",
+   "replace": "toHaveLength(50 + ADDED.slices)"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "  slices: 16,",
+   "replace": "  slices: 13,"
+  },
+  {
+   "file": "apps/web/e2e/pay-chain.spec.ts",
+   "regex": true,
+   "replace": "goto(\"/#/otherpay/new\")",
+   "find": "getByRole.*Open Other payments.*click\\(\\)"
+  },
+  {
+   "file": "packages/contract/src/routes.ts",
+   "find": "HR_ROUTES, PAYMENT_ROUTES, ",
+   "replace": "HR_ROUTES,\n  PAYMENT_ROUTES, "
+  },
+  {
+   "file": "packages/api/src/payroll/chain.ts",
+   "regex": true,
+   "find": "  const c = ctx\\.tenant!\\.companyId;\\n\\}\\n",
+   "replace": "  return false;\n}\n"
+  },
+  {
+   "file": "packages/api/src/payroll/pay-runs.ts",
+   "regex": true,
+   "replace": "attention]",
+   "find": "attention,\\n *\\.\\.\\.\\(entities[\\s\\S]*?\\}\\]\\)\\]"
+  },
+  {
+   "file": "packages/api/src/payroll/pay-runs.ts",
+   "find": "posted: entities === 1,",
+   "replace": "posted: false,"
+  },
+  {
+   "file": "packages/api/tests/approval-registry.test.ts",
+   "regex": true,
+   "find": "\"expense-claim\",\\n +\"journal\"[^\\]]*\\]",
+   "replace": "\"expense-claim\"]"
+  },
+  {
+   "file": "packages/api/tests/pay-fix-gates.test.ts",
+   "find": "oneOffs: 1, posted: true",
+   "replace": "oneOffs: 1, posted: false"
   }
  ]
 }
