@@ -45,6 +45,7 @@ export function BinderPage(p: { person?: string | undefined }) {
     : openCase(state, p.person, v.me);
   return (
     <GovPage id="binder-h" title="Case binder"
+      state={mine === null ? { word: "Closed" } : { word: "Case open" }}
       lede="One person's records for a case, in one file with a contents
         page, a code and an access log. It opens for a case with a reason,
         never for browsing."

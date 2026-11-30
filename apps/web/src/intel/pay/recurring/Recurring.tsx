@@ -13,7 +13,7 @@ import { nextTaskId } from "../../../demo/tasks-state";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { canAct, seesPerson } from "../access";
 import { Basis, Btn, Chip, Guard, ipHref, NotAvailable, Section, Strip }
   from "../parts";
@@ -53,6 +53,8 @@ function List() {
   return (
     <section className={s.page} aria-labelledby="ip-rec">
       <PageHead id="ip-rec" title="Recurring charges"
+        state={open.length === 0 ? { word: "Up to date", tone: "success" }
+          : { word: `${String(open.length)} open`, tone: "warning" }}
         lede="Licences, retainers, cards and fees that may no longer be
           right. Each finding has next steps you can turn into tasks."
         actions={<DownloadDoc filename="recurring-charges"
@@ -81,8 +83,8 @@ function List() {
               size="sm" /> a month.</p>
           </li>))}
       </ul>
-      {shown.length === 0 ? <p className={s.note}>No open finding.</p>
-        : null}
+      {shown.length === 0 ? <Empty compact title="No open finding"
+        why="Nothing recurring looks wrong right now." /> : null}
       <div className={s.actions}>
         <Btn label={showAll ? "Hide dismissed" : "Show dismissed too"}
           onClick={() => setShowAll(!showAll)} />

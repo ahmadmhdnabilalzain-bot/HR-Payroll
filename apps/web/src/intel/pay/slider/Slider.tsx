@@ -56,6 +56,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-sl">
       <PageHead id="ip-sl" title="Compensation slider"
+        state={!any ? { word: "Nothing traded" }
+          : !r.feasible ? { word: "Over the limit", tone: "warning" }
+            : { word: "Draft" }}
         lede="Trade cash for something else with the total cost to the
           company held the same. The consequences are shown before anything
           can be proposed." />

@@ -40,6 +40,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-hb">
       <PageHead id="ip-hb" title="Commission hold-back"
+        state={rule === null ? { word: "Rule off" }
+          : t.ready > 0n ? { word: "Ready to release", tone: "warning" }
+            : { word: "Rule on" }}
         lede={`A share of each salesperson's commission is held until the
           client's payment is recorded, then released on sign-off.`}
         actions={<DownloadDoc filename="commission-hold-back"

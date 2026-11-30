@@ -1,6 +1,6 @@
 import { boomerangs, isListed, type OpenRole } from "./data";
 import b from "../../ui/button.module.css";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { canAlumni } from "./access";
 import { css as s, dayText, NotAvailable, Notice, Strip } from "./parts";
 import { useIntel } from "./useIntel";
@@ -27,6 +27,10 @@ export function AlumniPage() {
   return (
     <section className={s.page} aria-labelledby="al-h">
       <PageHead id="al-h" title="Alumni"
+        state={hits.length > 0
+          ? { word: `${String(hits.length)} match${hits.length === 1 ? ""
+            : "es"}`, tone: "warning" }
+          : { word: `${String(listed.length)} listed` }}
         lede={"People who left and agreed to hear about openings. Nobody " +
           "is listed without consent given at exit."}
         back={{ label: "Hiring", href: "#/people/moves/vacancies" }} />
@@ -35,8 +39,9 @@ export function AlumniPage() {
         ["Matches with open roles", hits.length]]} />
       <div className={s.section}>
         <h2 className={s.h2}>Open roles that match</h2>
-        {hits.length === 0 ? <p className={s.muted}>No open role matches
-          anyone on the list.</p> : (
+        {hits.length === 0 ? <Empty compact
+          title="No open role matches anyone on the list"
+          why="A match shows here when a role opens that fits." /> : (
           <ul className={s.list}>
             {hits.map((h) => (
               <li key={`${h.alumnusId}-${h.roleId}`} className={s.item}>

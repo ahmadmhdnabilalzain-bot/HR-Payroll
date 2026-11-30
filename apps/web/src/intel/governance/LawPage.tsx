@@ -13,7 +13,7 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { StatusPill } from "../../ui/templates";
+import { Empty, StatusPill } from "../../ui/templates";
 import { canAct, gate, viewerOf } from "./access";
 import { useGovDo } from "./actions";
 import { Block, GovPage, NotOpen, SceneNote, Strip, govHref } from "./bits";
@@ -36,6 +36,8 @@ export function LawPage() {
   const waiting = drafts.filter((d) => d.signoff === null).length;
   return (
     <GovPage id="law-h" title="Law watch"
+      state={waiting > 0 ? { word: `${String(waiting)} waiting`,
+        tone: "warning" } : { word: "Up to date", tone: "success" }}
       lede="Official sources for the handbook, and suggested changes to
         the written policies when one of them moves. A person reads the
         source, a person writes the words, a second person signs off."
@@ -47,7 +49,8 @@ export function LawPage() {
       <Sources may={canAct(v, "lawwatch")} />
       {canAct(v, "lawwatch") && <NewNote />}
       <Block id="law-drafts" title="Suggested changes">
-        {drafts.length === 0 ? <p className={s.muted}>No drafts yet.</p> : (
+        {drafts.length === 0 ? <Empty compact title="No drafts yet"
+          why="A suggested change shows here once a note is saved." /> : (
           <ul className={s.list}>
             {drafts.map((d) => <Draft key={d.seq} d={d} />)}
           </ul>)}

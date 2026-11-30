@@ -38,6 +38,8 @@ export function LatencyPage() {
     .map((c) => c.median ?? 0));
   return (
     <GovPage id="lat-h" title="Approval speed"
+      state={grid.grand.hidden ? { word: "Median hidden" }
+        : { word: `Median ${String(grid.grand.median)} h` }}
       lede="Where approvals wait, by department and by kind of request.
         This is about the process, not about people."
       back={{ label: "Governance", href: govHref() }}>

@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
-import { PageHead } from "../../../ui/templates";
+import { Empty, PageHead } from "../../../ui/templates";
 import { Basis, Chip, Guard, Section, useDay } from "../parts";
 import { useIp } from "../store";
 import s from "../ip.module.css";
@@ -38,6 +38,8 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-lat">
       <PageHead id="ip-lat" title="Career lattice"
+        state={l === null ? { word: "Nobody to show" }
+          : { word: `Now ${l.current.code}` }}
         lede={office ? "Any person's next two grades and what the roles " +
           "there ask for." : manager ? "Your team's next grades and the " +
           "skills they ask for, without any pay." : "Your next two " +
@@ -54,7 +56,8 @@ function Body() {
             </option>)}
           </select>
         </div>) : null}
-      {l === null ? <p className={s.muted}>No one to show.</p>
+      {l === null ? <Empty compact title="No one to show"
+        why="People you may see appear here." />
         : <View l={l} money={money} />}
       {money ? null : <p className={s.note}>{LATTICE_NO_PAY}</p>}
       <Basis>A promotion is not promised: this is a map of what the

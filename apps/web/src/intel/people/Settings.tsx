@@ -21,6 +21,8 @@ export function Settings() {
   return (
     <section className={s.page} aria-labelledby="is-h">
       <PageHead id="is-h" title="People and culture modules"
+        state={{ word: `${String(MODULES.filter((m) => st.flags[m.id])
+          .length)} of ${String(MODULES.length)} on` }}
         lede={"Each module is switched on or off for this company. Where a " +
           "module carries a legal risk it is off by default for a real " +
           "company, with the risk beside the switch."}

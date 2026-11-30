@@ -34,7 +34,7 @@ function Body() {
   const view = useMemo(() => buildTicker(c, today, settings, log),
     [c, today, settings, log]);
   const persons = seesPerson(viewer);
-  const method = settings.accrualMethod === null ? "No method chosen"
+  const method = settings.accrualMethod === null ? "Method not chosen"
     : METHOD_WORD[settings.accrualMethod];
   const d = view.day;
   const tomorrow = view.series[1];
@@ -43,6 +43,9 @@ function Body() {
   return (
     <section className={s.page} aria-labelledby="ip-liab">
       <PageHead id="ip-liab" title="Liability ticker"
+        state={settings.accrualMethod === null
+          ? { word: "Method needed", tone: "warning" }
+          : { word: "Live" }}
         lede={`What the company would owe for end of service and unused
           leave if each person left on ${day(today)}, from the engine.`}
         actions={<DownloadDoc filename="liability-ticker"
