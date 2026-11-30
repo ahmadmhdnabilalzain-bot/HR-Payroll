@@ -1,0 +1,20 @@
+import { parseAmountInput } from "../i18n/amount-input";
+import { isFils, type Fils } from "./model";
+
+/** An amount a person typed, in whole fils; null when it is not one. */
+export function tryAmt(text: string): Fils | null {
+  try {
+    const n = Number(parseAmountInput(text));
+    return isFils(n) ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Fils as the plain text an input starts with: "1250.50". */
+export const plainAmt = (n: Fils): string =>
+  `${Math.trunc(n / 100)}.${String(n % 100).padStart(2, "0")}`;
+
+/** A whole number typed; -1 when it is not one. */
+export const whole = (t: string): number => /^\d{1,7}$/.test(t.trim())
+  ? Number(t) : -1;

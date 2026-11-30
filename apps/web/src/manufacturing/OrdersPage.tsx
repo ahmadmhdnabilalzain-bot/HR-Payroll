@@ -1,7 +1,13 @@
-import { Page } from "./Bits";
+import { OrderDetail } from "./OrderDetail";
+import { OrderForm } from "./OrderForm";
+import { OrderList } from "./OrderList";
 import type { Mfg } from "./useMfg";
 
-/** Stub until its fork writes it. */
+/** `#/mfg/orders[/new | /<id>[/edit]]`. */
 export function OrdersPage(p: { st: Mfg; rest: string[] }) {
-  return <Page title={p.st.say("tab.home")}><p /></Page>;
+  const [a, b] = p.rest;
+  if (a === undefined) return <OrderList st={p.st} />;
+  if (a === "new") return <OrderForm st={p.st} id="" />;
+  if (b === "edit") return <OrderForm st={p.st} id={a} />;
+  return <OrderDetail st={p.st} id={a} />;
 }

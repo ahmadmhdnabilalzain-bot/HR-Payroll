@@ -12,7 +12,7 @@ import {
 } from "./model";
 import { CODE, clean, put, type Host } from "./rules";
 import { partOf } from "./world";
-import { UNIT_IDS } from "../stock/model";
+import { UNIT_IDS } from "./units";
 import { explode, type BomDef } from "./math/bom";
 
 export interface LineInput { partId: string; qty: number;

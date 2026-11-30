@@ -2,7 +2,7 @@ import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { meOf } from "../payrun/flow/view";
-import { UNITS } from "../stock/model";
+import { UNITS } from "./units";
 import { mayView, mayWork, seatOfState, type Seat } from "./access";
 import type { MfgAction } from "./state";
 import type { Part } from "./model";

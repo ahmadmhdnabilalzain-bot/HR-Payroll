@@ -7,6 +7,7 @@ import * as legacy from "../../src/kernel/legacy-order";
 import { buildUi, ui } from "../../src/kernel/ui";
 import { INITIAL } from "../../src/demo/state";
 import { SECTIONS } from "../../src/demo/route";
+import { MFG_TYPES } from "../../src/manufacturing/state";
 import { PURCHASE_TYPES } from "../../src/purchase/state";
 import { ITEM_TYPES } from "../../src/item/href";
 import { ALL_AREAS } from "../../src/nav/areas";
@@ -45,6 +46,11 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 /** Supplier payables (suppliers, bills, payment batches, statement check). */
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
+
+/** Manufacturing: parts, BOMs, orders, plan, capacity, costing. */
+const MFG_AREAS = ["mfg.overview", "mfg.parts", "mfg.boms",
+  "mfg.routings", "mfg.orders", "mfg.mrp", "mfg.capacity",
+  "mfg.costing"];
 
 /** Stock: items, movements, low stock, valuation (Reports, Finance). */
 const STOCK_AREAS = ["stock.items", "stock.movements", "stock.low",
@@ -156,7 +162,7 @@ const ADDED = {
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2, ...DESK_BATCH_3,
-    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS,
+    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...STOCK_AREAS, ...MFG_AREAS,
     ...BUDGETS_AREAS, ...ASSETS_AREAS, ...SALES_AREAS, ...EINV_AREAS,
     ...FEED_AREAS,
     "me.resign",
@@ -250,7 +256,7 @@ const ADDED = {
     "notify-cards", "notify-email", "security-review", "crm", "books",
     "airticket", "calsync", "dayrules", "exppolicy", "partleave", "staffing",
     "purchase", "suspension", "intranet", "docgaps", "pterms", "dimport",
-    "tempstaff", "uxpeople"],
+    "tempstaff", "uxpeople", "mfg"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning", "suspension",
     "tempsheet", "run-step", "other-payment"],
@@ -418,6 +424,8 @@ const ADDED = {
     "stf-save",
     // The purchase module (task 17).
     ...PURCHASE_TYPES,
+    // The manufacturing module.
+    ...MFG_TYPES,
     // People core (24dl task 19).
     "susp-open", "susp-signoff", "susp-decline", "susp-takeback",
     "susp-lift", "susp-review", "susp-policy", "net-news-save",
@@ -484,14 +492,14 @@ const ADDED = {
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
     "atSettings", "atEntitlements", "atClaims", "atNext", "calsync",
     "dayrulesPolicy", "expPolicy", "expExceptions", "partSettings",
-    "partRequests", "staffingVersions", "purchase",
+    "partRequests", "staffingVersions", "purchase", "mfg",
     "suspCases", "suspPolicy", "suspSeq", "dgRules", "dgReminders",
     "dgWaivers", "dgSeq", "netNews", "netPages", "netHidePhone",
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices",
     "resignChanges", "uxPeople", "uxShell", "uxflow"],
-  slices: 88,
+  slices: 89,
 };
 
 /**
@@ -641,7 +649,7 @@ describe("the registry equals today's lists", () => {
         "absence", "assets", "budgets", "crm", "dataimport", "devices",
         "docgaps", "gexport", "hrflags", "insights-alerts", "learning",
         "leaveadv", "ledger",
-        "loanask", "meetings", "monitor", "otherpay", "pay", "payables",
+        "loanask", "meetings", "mfg", "monitor", "otherpay", "pay", "payables",
         "payrun", "people-expiry", "people-more", "people-requests",
         "peopleterms", "purchase", "resign", "sales", "schedule", "stock",
         "suspension", "tempstaff", "timeoff", "warnings", "workflow"]);
@@ -652,7 +660,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "recruiting", "absence", "assets", "budgets",
         "crm", "dataimport", "docgaps", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
+        "loanask", "meetings", "mfg", "otherpay", "pay", "payables",
+        "payrun",
         "people-expiry", "people-more", "peopleterms", "purchase", "resign",
         "sales", "stock", "suspension", "tempstaff",
         "warnings"]);
