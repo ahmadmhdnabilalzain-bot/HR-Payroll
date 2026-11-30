@@ -19,7 +19,7 @@ const snap = () => page.evaluate(() => { const w = document.querySelector("[data
     skip: sk.map((b) => b.innerText.trim() + "@" + Math.round(b.getBoundingClientRect().right) + "," + Math.round(b.getBoundingClientRect().top)).slice(0, 2), inert: shell ? shell.tagName + "." + String(shell.className).slice(0, 24) : null,
     h1: document.querySelector("main h1")?.innerText ?? null, skel: document.querySelectorAll("[class*='bone'],[class*='skeleton']").length, boot: !!document.querySelector("#boot-fallback[data-show]"), text: document.body.innerText.trim().length,
     fcp: Math.round(performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? -1) }; }).catch(() => ({ err: "nav" }));
-const marks = mode.match(/throttle|fast3g|cpu4/) ? [200, 600, 1500, 3000, 6000, 10000, 15000, 25000, 40000, 60000] : mode === "film" ? [200, 600, 1500, 3000, 5000, 8000, 11000, 15000] : [200, 600, 1500, 3000];
+const marks = mode.match(/throttle|fast3g|cpu4/) ? [200, 600, 1500, 3000, 6000, 10000, 15000, 25000, 40000, 60000, 80000, 100000] : mode === "film" ? [200, 600, 1500, 3000, 5000, 8000, 11000, 15000] : [200, 600, 1500, 3000];
 let firstH1 = null;
 for (const m of marks) { const wait = m - (Date.now() - t0); if (wait > 0) await page.waitForTimeout(wait); const s = await snap(); console.log(`${mode} @${m}ms`, JSON.stringify(s), `reqs=${reqs} bytes=${(bytes / 1024 | 0)}KB`);
   if ([200, 600, 1500].includes(m) || (mode === "film" && [3000, 8000].includes(m)) || (mode.match(/throttle|fast3g/) && [6000, 15000].includes(m))) await page.screenshot({ path: `${OUT}/first-${mode}-${m}.jpg`, type: "jpeg", quality: 50 }).catch(() => {});

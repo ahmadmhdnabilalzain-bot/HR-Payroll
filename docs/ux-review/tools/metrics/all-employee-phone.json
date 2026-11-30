@@ -1,0 +1,7418 @@
+[
+ {
+  "route": "#/absence/person/emp-017",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Jose Reyes",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "56px"
+  },
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 127,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   },
+   {
+    "el": "table._table_ect4a_134",
+    "scroll": 428,
+    "client": 358
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1638,
+  "pageH": 1213,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/airticket/my",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My air ticket",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 29,250.00\nAED\n29,250"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 101,
+   "15": 1,
+   "17": 23,
+   "22": 9
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 92,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 322,
+    "h": 32,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 322,
+    "h": 32,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 322,
+    "h": 32,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 322,
+    "h": 32,
+    "text": ""
+   },
+   {
+    "el": "select",
+    "w": 322,
+    "h": 26,
+    "text": "No request\ntv-001\ntv-101"
+   },
+   {
+    "el": "a",
+    "w": 93,
+    "h": 17,
+    "text": "Air ticket claims"
+   }
+  ],
+  "radii": {
+   "8px": 11,
+   "12px": 1
+  },
+  "pads": {
+   "12px 12px": 4,
+   "16px 16px": 1,
+   "8px 12px": 7
+  },
+  "chars": 1925,
+  "pageH": 1993,
+  "anims": 1,
+  "empty": "No claims yet"
+ },
+ {
+  "route": "#/me/ask",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Request something",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 50,
+   "17": 30,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 755,
+    "client": 306
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2428,
+  "pageH": 3164,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/assist/ask",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Assistant",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Ask"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 91,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 92,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1718,
+  "pageH": 1049,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/assist/rules",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Assistant rules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "height": "55.5px"
+  },
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 218,
+   "17": 50,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 95,
+  "smallTaps": 12,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 153,
+    "h": 17,
+    "text": "What is my leave balance?"
+   },
+   {
+    "el": "a",
+    "w": 226,
+    "h": 17,
+    "text": "How many days of leave do I ha"
+   },
+   {
+    "el": "a",
+    "w": 158,
+    "h": 17,
+    "text": "Which payslips can I open?"
+   },
+   {
+    "el": "a",
+    "w": 211,
+    "h": 17,
+    "text": "Which payslip months are avail"
+   },
+   {
+    "el": "a",
+    "w": 195,
+    "h": 17,
+    "text": "What was my net pay last month"
+   },
+   {
+    "el": "a",
+    "w": 163,
+    "h": 17,
+    "text": "How much did I take home?"
+   },
+   {
+    "el": "a",
+    "w": 193,
+    "h": 17,
+    "text": "Which of my papers are expirin"
+   },
+   {
+    "el": "a",
+    "w": 157,
+    "h": 17,
+    "text": "When does my visa expire?"
+   },
+   {
+    "el": "a",
+    "w": 216,
+    "h": 17,
+    "text": "What requests of mine are stil"
+   },
+   {
+    "el": "a",
+    "w": 199,
+    "h": 17,
+    "text": "Which of my requests are waiti"
+   }
+  ],
+  "radii": {
+   "8px": 15
+  },
+  "pads": {
+   "16px 16px": 15
+  },
+  "chars": 6388,
+  "pageH": 5162,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/assist/scan",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Scan a receipt",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Choose a text file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 88,
+   "15": 3,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 92,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 1603,
+  "pageH": 1116,
+  "anims": 1,
+  "empty": "Nothing is added up or made up; a field it cannot find is left for you"
+ },
+ {
+  "route": "#/billing/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My project hours",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Log hours"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 6,
+   "13": 183,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2803,
+  "pageH": 3200,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/calsync/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My calendar",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 84,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1359,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "No booked leave in the calendar yet"
+ },
+ {
+  "route": "#/me/clock",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Log attendance",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 22,
+   "15": 2,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 731,
+    "client": 306
+   }
+  ],
+  "taps": 24,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 345,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/attendance",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My attendance",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 59,
+   "13": 72,
+   "15": 2,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 728,
+    "client": 306
+   }
+  ],
+  "taps": 53,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 3
+  },
+  "pads": {
+   "12px 12px": 3
+  },
+  "chars": 839,
+  "pageH": 1261,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/compoff",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My comp-off",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "56px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How it is worked out"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 118,
+   "15": 2,
+   "17": 12,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_1ptuv_134",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 88,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "12px 16px": 4
+  },
+  "chars": 1780,
+  "pageH": 1531,
+  "anims": 1,
+  "empty": "No request yet"
+ },
+ {
+  "route": "#/",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Your October pay arrives on 30 Oct.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "500",
+   "lineHeight": "30px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.2px"
+  },
+  "h1top": 129,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Request leave"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 2,
+   "13": 54,
+   "15": 8,
+   "17": 33,
+   "22": 3,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 30,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1544,
+  "pageH": 3121,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-001",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This profile is outside your view.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "26.4px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.44px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 9,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 118,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-001/payslip",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This profile is outside your view.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "26.4px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.44px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 9,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 118,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-002",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This profile is outside your view.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "26.4px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.44px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 9,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 118,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-002/payslip",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This profile is outside your view.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "26.4px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.44px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 9,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 118,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-003",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This profile is outside your view.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "26.4px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.44px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 9,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 118,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-003/payslip",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This profile is outside your view.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "26.4px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.44px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 9,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 118,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 2,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 16,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 230,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/desk/concierge",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Where do I go?",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How many leave days do I"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 5,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 89,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1498,
+  "pageH": 874,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/desk/dates",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check dates before you ask",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 2,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 434,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 807,
+  "pageH": 1407,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/desk/focus",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Calendar focus",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Why this figure"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 7,
+   "17": 10,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 481,
+    "client": 382
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 258,
+    "h": 22,
+    "text": "27 October 2026, 14:00 to 14:3"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 1343,
+  "pageH": 1876,
+  "anims": 2,
+  "empty": "Each is a suggestion to the organiser to consider moving it; nothing is declined for anyon"
+ },
+ {
+  "route": "#/desk/landing",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "First weeks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 85,
+   "17": 6,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 1432,
+  "pageH": 872,
+  "anims": 2,
+  "empty": "Nothing is sent to anyone until a person books a step"
+ },
+ {
+  "route": "#/desk/paste",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Write a leave request",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Annual leave 3 to 7 Dece"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 4,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 88,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1710,
+  "pageH": 1064,
+  "anims": 2,
+  "empty": "Nothing is sent until you press Send"
+ },
+ {
+  "route": "#/desk/remit",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Remittance split",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Save instruction"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 92,
+   "15": 2,
+   "17": 6,
+   "22": 2,
+   "25.5": 2
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "New instruction"
+   },
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "My instructions"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 88,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1,
+   "12px": 1
+  },
+  "pads": {
+   "12px 16px": 1,
+   "24px 24px": 1
+  },
+  "chars": 2524,
+  "pageH": 1820,
+  "anims": 2,
+  "empty": "Nothing here changes how salary is paid or the payroll file, and nothing here moves money"
+ },
+ {
+  "route": "#/desk/residence",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Days outside the UAE",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Why this figure"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 88,
+   "15": 5,
+   "17": 7,
+   "22": 2,
+   "28": 3,
+   "25.5": 1
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "Declare a trip"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 90,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 1
+  },
+  "chars": 1939,
+  "pageH": 1618,
+  "anims": 2,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/desk/safety",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Short safety trainings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "I have read this"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 95,
+   "15": 4,
+   "17": 22,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 95,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 152,
+    "h": 22,
+    "text": "Lifting and carrying"
+   },
+   {
+    "el": "a",
+    "w": 113,
+    "h": 22,
+    "text": "Slips and trips"
+   },
+   {
+    "el": "a",
+    "w": 230,
+    "h": 22,
+    "text": "Fire exits and assembly point"
+   },
+   {
+    "el": "a",
+    "w": 156,
+    "h": 22,
+    "text": "Working at a screen"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 2574,
+  "pageH": 2404,
+  "anims": 2,
+  "empty": ""
+ },
+ {
+  "route": "#/desk/trees",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Which one do I need?",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 83,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 85,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1551,
+  "pageH": 921,
+  "anims": 2,
+  "empty": "The answers are read from its own leave rules and letter catalogue; nothing here is advice"
+ },
+ {
+  "route": "#/desk/week",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My week",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "75.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 63,
+   "15": 4,
+   "17": 10,
+   "22": 2,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 481,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 4,
+   "24px 24px": 1
+  },
+  "chars": 1132,
+  "pageH": 2157,
+  "anims": 2,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/docgaps/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My missing documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "0\nHow this is worked out"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 84,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1267,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing is missing on your file"
+ },
+ {
+  "route": "#/docread",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents read",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Choose a file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 18,
+   "15": 3,
+   "17": 8,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 18,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 1,
+   "24px 24px": 1
+  },
+  "chars": 843,
+  "pageH": 1264,
+  "anims": 1,
+  "empty": "Nothing here changes pay"
+ },
+ {
+  "route": "#/doc",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 514,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Choose a file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 163,
+   "15": 27,
+   "17": 33,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 131,
+  "smallTaps": 10,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 116,
+    "h": 22,
+    "text": "Residence visa"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 93,
+    "h": 22,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 92,
+    "h": 22,
+    "text": "Emirates ID"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 69,
+    "h": 22,
+    "text": "Passport"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 167,
+    "h": 22,
+    "text": "Employment contract"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 138,
+    "h": 22,
+    "text": "Degree certificate"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 46,
+    "h": 22,
+    "text": "Photo"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 172,
+    "h": 22,
+    "text": "Payslip, October 2026"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 322,
+    "h": 22,
+    "text": "Policy acknowledgement: Staff "
+   }
+  ],
+  "radii": {
+   "12px": 1,
+   "8px": 1
+  },
+  "pads": {
+   "12px 12px": 1,
+   "2px 2px": 1
+  },
+  "chars": 3233,
+  "pageH": 4395,
+  "anims": 1,
+  "empty": "Nothing is sent until a person signs it off"
+ },
+ {
+  "route": "#/engage/wall",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Recognition wall",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 169,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 1,
+   "17": 46,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 23,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 86,
+    "h": 22,
+    "text": "Jose Reyes"
+   }
+  ],
+  "radii": {
+   "8px": 1,
+   "12px": 10
+  },
+  "pads": {
+   "2px 2px": 1,
+   "16px 16px": 10
+  },
+  "chars": 1607,
+  "pageH": 2677,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/engage/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My surveys",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 88,
+   "15": 1,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 1243,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/engage/give",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Give recognition",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Teamwork"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 87,
+   "15": 2,
+   "17": 7,
+   "22": 1,
+   "10.8": 1
+  },
+  "badFonts": [
+   {
+    "px": 10.8,
+    "el": "small",
+    "text": "No cash value: leave out amounts, prices"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 92,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 1748,
+  "pageH": 977,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/exitdoc",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Your settlement document",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 81,
+   "17": 5,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 1122,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/exppolicy/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My claim checks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 81,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1126,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/fleet/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My car and fines",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "56px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Add a photo (placeholder"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 9,
+   "13": 142,
+   "15": 2,
+   "17": 38,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 96,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 151,
+    "h": 22,
+    "text": "Open the car record"
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 2606,
+  "pageH": 2502,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/intel/skills",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My skills",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Confirm"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 100,
+   "15": 13,
+   "17": 14,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 104,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 2778,
+  "pageH": 2061,
+  "anims": 1,
+  "empty": "Nothing is taken from outside the app, and nothing about health, religion, nationality or "
+ },
+ {
+  "route": "#/intel/one-on-one",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "1-on-1",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Add topic"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 85,
+   "15": 1,
+   "17": 10,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 85,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1665,
+  "pageH": 1086,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/ppe",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "PPE and uniform is not on for your company",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 169,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 14,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 164,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/intel/roll-call",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Roll-call",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 1,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1516,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here tracks where anyone is"
+ },
+ {
+  "route": "#/intel-pay/holdback",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Commission hold-back",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "133.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 13,
+   "13": 125,
+   "15": 1,
+   "17": 16,
+   "22": 9
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 426,
+    "client": 322
+   }
+  ],
+  "taps": 87,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 5,
+   "0px 0px": 1
+  },
+  "chars": 2268,
+  "pageH": 1637,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/slider",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Compensation slider",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 102,
+   "17": 35,
+   "22": 7
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 90,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "summary",
+    "w": 358,
+    "h": 26,
+    "text": "Locked: not offered"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 2759,
+  "pageH": 2098,
+  "anims": 1,
+  "empty": "No proposal yet"
+ },
+ {
+  "route": "#/intel-pay/lattice",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Career lattice",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "114px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 5,
+   "13": 105,
+   "15": 1,
+   "17": 10,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 86,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 5,
+   "0px 0px": 1
+  },
+  "chars": 2092,
+  "pageH": 1585,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/dependants",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Dependants and allowances",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 83,
+   "15": 2,
+   "17": 6,
+   "22": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 1789,
+  "pageH": 1150,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel-pay/travel",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Business travel",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 86,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1441,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here says a per diem is tax-free or deductible"
+ },
+ {
+  "route": "#/intel/pulse",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Weekly pulse",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Demo: ask as if today we"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 81,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1276,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/intel/knowledge",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leaver knowledge",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 83,
+   "15": 1,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1293,
+  "pageH": 866,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/report",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Raise a concern",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 32,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 358,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Send concern"
+  },
+  "tables": 0,
+  "fonts": {
+   "13": 7,
+   "15": 2,
+   "17": 4,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 5,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 455,
+  "pageH": 1000,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intranet",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Company news",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "17": 10,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 87,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1209,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intranet/pages",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Intranet pages",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "17": 10,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 87,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1201,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intranet/directory",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "People directory",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "30 people\nHow this is wo"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 115,
+   "17": 160,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 97,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 30
+  },
+  "pads": {
+   "12px 12px": 30
+  },
+  "chars": 6297,
+  "pageH": 7407,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/learning/catalogue",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Course catalogue",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n12"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 96,
+   "15": 5,
+   "17": 31,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 40,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1520,
+  "pageH": 2232,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/learning/paths",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Learning paths",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "3 of 5 done\nHow this is "
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 24,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 3
+  },
+  "pads": {
+   "8px 12px": 3
+  },
+  "chars": 562,
+  "pageH": 1078,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/learning/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My learning",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "6\nHow this is worked out"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 111,
+   "15": 1,
+   "17": 24,
+   "22": 2,
+   "28": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 102,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6,
+   "8px": 8
+  },
+  "pads": {
+   "16px 16px": 5,
+   "8px 12px": 8,
+   "24px 24px": 1
+  },
+  "chars": 2127,
+  "pageH": 2288,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/leaveadv",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leave salary in advance",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1310,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/loanask",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Loan requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1366,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/payslips",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My payslips",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 21,
+   "13": 49,
+   "15": 1,
+   "17": 17,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 692,
+    "client": 306
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 810,
+  "pageH": 1572,
+  "anims": 6,
+  "empty": null
+ },
+ {
+  "route": "#/me/documents",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 31,
+   "15": 5,
+   "17": 10,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 692,
+    "client": 306
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 116,
+    "h": 22,
+    "text": "Residence visa"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 93,
+    "h": 22,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 92,
+    "h": 22,
+    "text": "Emirates ID"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 69,
+    "h": 22,
+    "text": "Passport"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 519,
+  "pageH": 1236,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/me/leave",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My leave",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 19,
+   "15": 2,
+   "17": 7,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 692,
+    "client": 306
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 330,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "No requests yet"
+ },
+ {
+  "route": "#/me/profile",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Jose Reyes",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "17": 18,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 699,
+    "client": 306
+   },
+   {
+    "el": "div._tabs_7x55n_401",
+    "scroll": 392,
+    "client": 358
+   }
+  ],
+  "taps": 24,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 502,
+  "pageH": 1179,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/requests",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "17": 17,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 603,
+    "client": 382
+   }
+  ],
+  "taps": 18,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 675,
+  "pageH": 1343,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/meetings",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Meetings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 22,
+   "15": 1,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 481,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 476,
+  "pageH": 939,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/messages",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Messages",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 9,
+   "13": 25,
+   "15": 1,
+   "17": 13,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 22,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 278,
+    "h": 28,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 630,
+  "pageH": 1168,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/messaging",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Message notices",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Turn on"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 93,
+   "15": 2,
+   "17": 13,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 87,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 3,
+   "16px 16px": 1
+  },
+  "chars": 2362,
+  "pageH": 2032,
+  "anims": 1,
+  "empty": "Demo channel: nothing is sent to anyone"
+ },
+ {
+  "route": "#/time-off",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Time off",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Request time off"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "17": 18,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 434,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 16px": 1
+  },
+  "chars": 571,
+  "pageH": 1302,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-017/payslip",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "October 2026 payslip",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "57px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 12,450.00\nAED\n12,450"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 13,
+   "13": 55,
+   "15": 1,
+   "17": 42,
+   "22": 4,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 34,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a._asideLink_1ip5m_110",
+    "w": 73,
+    "h": 22,
+    "text": "•••• 0017"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1173,
+  "pageH": 2104,
+  "anims": 4,
+  "empty": null
+ },
+ {
+  "route": "#/me/expenses",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My expenses",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 514,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 22,
+   "15": 4,
+   "17": 7,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 717,
+    "client": 306
+   }
+  ],
+  "taps": 24,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "12px 12px": 1,
+   "32px 24px": 1
+  },
+  "chars": 888,
+  "pageH": 1313,
+  "anims": 1,
+  "empty": "Nothing is sent until a person signs it off"
+ },
+ {
+  "route": "#/me/timecard",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My time card",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Correct"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 54,
+   "15": 19,
+   "17": 47,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 34,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 247,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1162,
+  "pageH": 3187,
+  "anims": 3,
+  "empty": null
+ },
+ {
+  "route": "#/me/kpis",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My KPIs",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 39,
+   "17": 8,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 689,
+    "client": 306
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 462,
+  "pageH": 910,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/notify-email/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My notifications",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Save"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 88,
+   "15": 3,
+   "17": 16,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 96,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 24,
+    "h": 24,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1608,
+  "pageH": 1502,
+  "anims": 1,
+  "empty": "Nothing is sent to a real address"
+ },
+ {
+  "route": "#/notify-email/mailbox",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Demo mailbox",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1167,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Demo mailbox: nothing is sent to a real address"
+ },
+ {
+  "route": "#/okr/company",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Objectives and key results",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 204,
+   "15": 2,
+   "17": 36,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 534,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 307,
+    "h": 22,
+    "text": "Serve every customer faster an"
+   }
+  ],
+  "radii": {
+   "12px": 13
+  },
+  "pads": {
+   "16px 16px": 13
+  },
+  "chars": 4284,
+  "pageH": 6474,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/okr/me",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My OKRs",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 75,
+   "15": 1,
+   "17": 15,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 534,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 309,
+    "h": 22,
+    "text": "Cut payment errors before the "
+   },
+   {
+    "el": "a",
+    "w": 220,
+    "h": 22,
+    "text": "Learn the reconciliation tool"
+   }
+  ],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 7
+  },
+  "chars": 1425,
+  "pageH": 2544,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/okr/checkins",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check-ins",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "17": 10,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 534,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 785,
+  "pageH": 1337,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/okr/departments",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Department objectives",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 33,
+   "17": 15,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 534,
+    "client": 382
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 9,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 125,
+    "h": 22,
+    "text": "Executive office"
+   },
+   {
+    "el": "a",
+    "w": 157,
+    "h": 22,
+    "text": "Retail and branches"
+   },
+   {
+    "el": "a",
+    "w": 146,
+    "h": 22,
+    "text": "Corporate banking"
+   },
+   {
+    "el": "a",
+    "w": 87,
+    "h": 22,
+    "text": "Operations"
+   },
+   {
+    "el": "a",
+    "w": 115,
+    "h": 22,
+    "text": "Credit and risk"
+   },
+   {
+    "el": "a",
+    "w": 93,
+    "h": 22,
+    "text": "Compliance"
+   },
+   {
+    "el": "a",
+    "w": 62,
+    "h": 22,
+    "text": "Finance"
+   },
+   {
+    "el": "a",
+    "w": 138,
+    "h": 22,
+    "text": "Human resources"
+   },
+   {
+    "el": "a",
+    "w": 185,
+    "h": 22,
+    "text": "Information technology"
+   }
+  ],
+  "radii": {
+   "12px": 9
+  },
+  "pads": {
+   "16px 16px": 9
+  },
+  "chars": 930,
+  "pageH": 1885,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/okr/tree",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Alignment tree",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 169,
+   "17": 28,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 534,
+    "client": 382
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2425,
+  "pageH": 3336,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/tasks",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My tasks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Open\n3"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 32,
+   "15": 3,
+   "17": 9,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 481,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "a._link_1al83_118",
+    "w": 266,
+    "h": 22,
+    "text": "Reconcile yesterday's settleme"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 325,
+    "h": 22,
+    "text": "Release outgoing payments befo"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 276,
+    "h": 22,
+    "text": "Clear the payment exception qu"
+   }
+  ],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 497,
+  "pageH": 1126,
+  "anims": 2,
+  "empty": null
+ },
+ {
+  "route": "#/home/notices",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Notices",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 34,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 481,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1089,
+  "pageH": 1109,
+  "anims": 4,
+  "empty": null
+ },
+ {
+  "route": "#/me/schedule",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My schedule",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "107px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "28 October\nLate, 11:00 t"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 11,
+   "13": 41,
+   "17": 27,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 843,
+  "pageH": 2259,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/partleave/mine",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Part-day leave",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "4h off this day (0.5 of "
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 22,
+   "15": 1,
+   "17": 15,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 434,
+    "client": 382
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 787,
+  "pageH": 1562,
+  "anims": 1,
+  "empty": "No part-day request yet"
+ },
+ {
+  "route": "#/me/appraisal",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Jose Reyes, Annual review 2026",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 201,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 9,
+   "13": 29,
+   "15": 4,
+   "17": 29,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 716,
+    "client": 306
+   },
+   {
+    "el": "div._tabs_7x55n_401",
+    "scroll": 443,
+    "client": 358
+   }
+  ],
+  "taps": 27,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1065,
+  "pageH": 2038,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/esign/link",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "A signing link",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 132,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/sign",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents to sign",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 24,
+   "15": 8,
+   "17": 14,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 750,
+    "client": 306
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 699,
+  "pageH": 1319,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/more/encash",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leave encashment",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Ask for encashment"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "15": 2,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 434,
+    "client": 382
+   }
+  ],
+  "taps": 18,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 299,
+  "pageH": 932,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/people/papers/expiring",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My papers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n4"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 17,
+   "13": 116,
+   "15": 8,
+   "17": 10,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 108,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 116,
+    "h": 22,
+    "text": "Residence visa"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 93,
+    "h": 22,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 92,
+    "h": 22,
+    "text": "Emirates ID"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 69,
+    "h": 22,
+    "text": "Passport"
+   }
+  ],
+  "radii": {
+   "12px": 4,
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 4,
+   "2px 2px": 1
+  },
+  "chars": 1643,
+  "pageH": 1507,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/change-details",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Change my details",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "15": 1,
+   "17": 8,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 749,
+    "client": 306
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 438,
+  "pageH": 903,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/calendar",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My calendar",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "0px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "52px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 89,
+   "15": 3,
+   "17": 10,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 712,
+    "client": 306
+   },
+   {
+    "el": "div._calScroll_7x55n_1081",
+    "scroll": 763,
+    "client": 358
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "0px 0px": 1
+  },
+  "chars": 747,
+  "pageH": 1232,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/help",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Help",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 19,
+   "15": 8,
+   "17": 43,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 668,
+    "client": 306
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 8
+  },
+  "pads": {
+   "24px 24px": 8
+  },
+  "chars": 1767,
+  "pageH": 3565,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/hr-requests",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My requests and letters",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Ask for an air ticket"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 41,
+   "15": 4,
+   "17": 15,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 603,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 263,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 804,
+  "pageH": 1322,
+  "anims": 6,
+  "empty": null
+ },
+ {
+  "route": "#/me/access-request",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Request access or a role change",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Request access or a role"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 17,
+   "15": 2,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 603,
+    "client": 382
+   }
+  ],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 431,
+  "pageH": 1008,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/people/team/org",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Organisation chart",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 45,
+   "13": 37,
+   "15": 5,
+   "17": 22,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 57,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 306,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "8px 12px": 1
+  },
+  "chars": 957,
+  "pageH": 1588,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/team/grades",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Company grades",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Archive clerk"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 57,
+   "17": 73,
+   "22": 12
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 10
+  },
+  "pads": {
+   "16px 16px": 10
+  },
+  "chars": 3922,
+  "pageH": 5402,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/team/org/emp-017",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Organisation chart",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": -644,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 66,
+   "13": 110,
+   "15": 5,
+   "17": 26,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "8px 12px": 1
+  },
+  "chars": 2231,
+  "pageH": 1852,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/policies",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Policy answers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 35,
+   "15": 1,
+   "17": 15,
+   "22": 1,
+   "25.5": 1
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "All policies"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 692,
+    "client": 306
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 8
+  },
+  "pads": {
+   "16px 16px": 8
+  },
+  "chars": 1402,
+  "pageH": 2203,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/people/verify/check",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check a letter",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "52px",
+   "paddingLeft": "24px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Check"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 16,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 16,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 359,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/pterms/person/emp-017",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My terms",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Explain these terms"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 96,
+   "15": 1,
+   "17": 9,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 86,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 190,
+    "h": 17,
+    "text": "Company policy defaults in for"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 1476,
+  "pageH": 1400,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/photo-privacy",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Photo privacy",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 129,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 18,
+   "17": 8,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 485,
+  "pageH": 964,
+  "anims": 1,
+  "empty": "Try it below: nothing is stored or sent"
+ },
+ {
+  "route": "#/people/recruiting/referrals",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Refer a candidate",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "height": "93px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Send to HR"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "15": 1,
+   "17": 13,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 603,
+    "client": 382
+   }
+  ],
+  "taps": 23,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 685,
+  "pageH": 1218,
+  "anims": 1,
+  "empty": "This is a proposal only: nothing is added to pay, and the owner and counsel settle the rul"
+ },
+ {
+  "route": "#/resign",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Resignations",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "15": 2,
+   "17": 9,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 1440,
+  "pageH": 948,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/review360/requests",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My feedback requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "17": 10,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 85,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1222,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/review360/subject/r360-q4-2026/emp-017",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Jose Reyes",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Suggest"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 84,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 86,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1609,
+  "pageH": 851,
+  "anims": 1,
+  "empty": null
+ },
+ {
+  "route": "#/me/shifts",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My shifts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Claim it"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 30,
+   "15": 8,
+   "17": 51,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 43,
+  "smallTaps": 15,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 2929,
+  "pageH": 3164,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/suspension/person/emp-017",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My suspension status",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 84,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1205,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/me/report-incident",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Report a safety incident",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "999px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "More"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 20,
+   "15": 2,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 749,
+    "client": 306
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 24px": 1
+  },
+  "chars": 482,
+  "pageH": 1111,
+  "anims": 1,
+  "empty": "Nothing here yet"
+ },
+ {
+  "route": "#/warnings/person/emp-017",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "My warnings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 82,
+   "17": 6,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1225,
+  "pageH": 851,
+  "anims": 1,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/wfh-agent/me",
+  "role": "employee",
+  "vp": "phone",
+  "shot": null,
+  "title": "Work-from-home agent",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Agree"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 83,
+   "15": 2,
+   "17": 19,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 8058,
+    "client": 382
+   }
+  ],
+  "taps": 85,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 2345,
+  "pageH": 1840,
+  "anims": 1,
+  "empty": "Nothing is counted until you agree"
+ }
+]
