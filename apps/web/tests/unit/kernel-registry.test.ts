@@ -224,7 +224,8 @@ const ADDED = {
     "reports.pterms-category", "me.pterms", "setup.data-import",
     "time.tempstaff"],
   sections: [
-    "parttime", "hirecost", "commissions", "regulated-roles", "labour", "ledger", "resign",
+    "parttime", "hirecost", "commissions", "regulated-roles", "labour",
+    "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
@@ -424,7 +425,8 @@ const ADDED = {
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
-  stateKeys: ["partTime", "hireCost", "agentMonths", "regRoleSignoffs", "agentSettings",
+  stateKeys: ["partTime", "hireCost", "agentMonths", "regRoleSignoffs",
+    "agentSettings",
     "nextAgentSetting", "regRoleEdits", "nextRegRoleEdit", "labour",
     "ledgerLog", "nextLedger", "resignations", "resignMarks", "nextResign",
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
@@ -472,7 +474,7 @@ const ADDED = {
     "netSeq", "ptPolicy", "ptChanges", "ptCategories", "ptAssign",
     "diBatches", "diSeq", "diRuns", "diRunSeq", "diSettings",
     "tmpAgencies", "tmpWorkers", "tmpPlaces", "tmpSheets", "tmpInvoices"],
-  slices: 82,
+  slices: 84,
 };
 
 /**
