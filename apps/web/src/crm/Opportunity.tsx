@@ -4,12 +4,14 @@ import type { CrmField, CrmOpportunity, CrmValues } from
   "../api/contract";
 import { Explainable } from "../components/explain";
 import { navigate } from "../demo/route";
+import { DataTable } from "../ui/DataTable";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
-import { AmountInput, Amt, Page, parseAmount, StagePill,
+import { AmountInput, Amt, Page, parseAmount, StagePill, Tabs,
   TimelinePanel, AttachmentsPanel, ActivitiesPanel } from "./bits";
 import { crmHref, dueExplain, forecastExplain, plain }
   from "./pipe-util";
+import { Pill, totalOf } from "./Quotes";
 import { moveCheck } from "./state";
 import type { Crm } from "./useCrm";
 import s from "./crm-pipeline.module.css";
@@ -276,7 +278,9 @@ export function OppPage(p: { crm: Crm; id: string }) {
   const dates = renewal === undefined || term === null ? null
     : renewalDates(wonOn, term, rule.remindDaysBefore);
   return (
-    <Page title={opp.name}
+    <Page title={opp.name} state={{ word: st === undefined ? opp.stage
+      : crm.label(st.label), tone: st?.kind === "won" ? "success"
+        : st?.kind === "lost" ? "danger" : "neutral" }}
       {...(crm.canWork ? { actions: (
         <>
           <a className={`${b.btn} ${b.secondary}`}
@@ -286,6 +290,7 @@ export function OppPage(p: { crm: Crm; id: string }) {
             href={crmHref("quotes", "new", opp.id)}>{say("opp.newQuote")}
           </a>
         </>) } : {})}>
+      <Tabs at="opportunities" />
       <div className={s.stack}>
         <a href={crmHref("pipeline")}>{say("opp.back")}</a>
         <h2 className={s.h2}>{say("opp.summary")}</h2>
@@ -331,13 +336,17 @@ export function OppPage(p: { crm: Crm; id: string }) {
         <h2 className={s.h2}>{say("opp.quotes")}</h2>
         {quotes.length === 0 ? <p className={s.muted}>
           {say("opp.quotesNone")}</p> : (
-          <ul className={s.rows}>
-            {quotes.map((q) => (
-              <li key={q.id} className={s.row}>
-                <a href={crmHref("quotes", q.id)}>{say("opp.quoteRow", {
-                  ref: q.ref, state: say(`opp.q.${q.state}`) })}</a>
-              </li>))}
-          </ul>)}
+          <DataTable caption={say("opp.quotes")} rows={quotes}
+            rowKey={(q) => q.id}
+            href={(q) => crmHref("quotes", q.id)} columns={[
+              { key: "ref", head: say("quo.col.ref"), cell: (q) => q.ref },
+              { key: "state", head: say("quo.col.state"),
+                cell: (q) => <Pill crm={crm} state={q.state} /> },
+              { key: "valid", head: say("quo.col.valid"),
+                cell: (q) => crm.day(q.current.validUntil) },
+              { key: "total", head: say("quo.col.total"), end: true,
+                cell: (q) => <Amt n={totalOf(q, tpl.quote.vatPercent)} /> },
+            ]} />)}
         {st?.kind === "won" && (
           <>
             <h2 className={s.h2}>{say("opp.renewal")}</h2>

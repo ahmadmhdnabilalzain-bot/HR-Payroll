@@ -16,7 +16,9 @@ import s from "./templates.module.css";
 export function Paper(p: { company: string; title: string;
   label: string; reference?: string | undefined;
   date?: string | undefined; sign?: ReactNode;
-  stamp?: string | undefined; children: ReactNode }) {
+  stamp?: string | undefined;
+  /** A document with a table: the body takes the paper's width. */
+  wide?: boolean; children: ReactNode }) {
   const tagline = LETTERHEAD.tagline;
   return (
     <article className={s["paper"]} aria-label={p.label}>
@@ -31,7 +33,8 @@ export function Paper(p: { company: string; title: string;
         </span>
       </header>
       <h2 className={s["paperTitle"]}>{p.title}</h2>
-      <div className={s["paperBody"]}>{p.children}</div>
+      <div className={s["paperBody"]} data-wide={p.wide === true || undefined}>
+        {p.children}</div>
       {(p.sign !== undefined || p.stamp !== undefined) && (
         <footer className={s["paperSign"]}>
           {p.sign}

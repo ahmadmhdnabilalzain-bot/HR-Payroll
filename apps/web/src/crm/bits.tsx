@@ -6,6 +6,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { Empty as SharedEmpty, PageHead } from "../ui/templates";
+import type { HeaderState } from "../ui/templates/StateWord";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import b from "../ui/button.module.css";
 import { activitiesOf, attachmentsOf, eventsOf } from "./world";
@@ -15,8 +16,8 @@ import s from "./crm.module.css";
 
 /** An amount (whole fils): always through <Money/>, so Hide amounts
  * and the IT manager's mask apply. */
-export function Amt(p: { n: number }) {
-  return <Money value={fils(BigInt(p.n))} size="sm" />;
+export function Amt(p: { n: number; size?: "xl" | "lg" | "md" | "sm" }) {
+  return <Money value={fils(BigInt(p.n))} size={p.size ?? "sm"} />;
 }
 
 /**
@@ -48,10 +49,11 @@ export function AmountInput(p: { label: string; value: string;
 }
 
 export function Page(p: { title: string; children: ReactNode;
-  actions?: ReactNode }) {
+  actions?: ReactNode; state?: HeaderState }) {
   return (
     <div className={s.wrap}>
-      <PageHead title={p.title} actions={p.actions} />
+      <PageHead title={p.title} actions={p.actions}
+        {...(p.state === undefined ? {} : { state: p.state })} />
       {p.children}
     </div>
   );

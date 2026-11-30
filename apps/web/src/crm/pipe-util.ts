@@ -30,7 +30,8 @@ export function forecastExplain(crm: Crm, opps: CrmOpportunity[],
   const { say } = crm;
   const rows = forecastRows(opps.map((o) => ({ id: o.id, stage: o.stage,
     value: o.value })), crm.tpl.stages).filter((r) =>
-    crm.stage(r.stage)?.kind === "open");
+    crm.stage(r.stage)?.kind === "open")
+    .sort((a, c) => c.weighted - a.weighted || a.id.localeCompare(c.id));
   if (rows.length === 0) return undefined;
   const total = fils(BigInt(rows.reduce((a, r) => a + r.weighted, 0)));
   return {

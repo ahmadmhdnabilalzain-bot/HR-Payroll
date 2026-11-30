@@ -1564,6 +1564,10 @@ a.row:focus-visible {
   max-inline-size: 62ch;
 }
 
+.paperBody[data-wide] {
+  max-inline-size: none;
+}
+
 .paperBody p {
   margin: 0;
 }

@@ -162,11 +162,13 @@
   display: grid;
   gap: var(--space-2);
   margin: 0;
-  max-inline-size: 420px;
+  justify-self: end;
+  inline-size: min(100%, 320px);
 }
 .totals > div {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: var(--space-4);
   font-size: var(--text-sm);
 }
@@ -177,9 +179,37 @@
   margin: 0;
 }
 .grand {
-  font-weight: 600;
-  border-block-start: 1px solid var(--color-divider-strong);
+  border-block-start: 2px solid var(--color-text);
   padding-block-start: var(--space-2);
+}
+.grand dt,
+.grand dd {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+.parties,
+.signRec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+.parties dt,
+.signRec dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.parties dd,
+.signRec dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .parties,
+  .signRec {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .table {
   inline-size: 100%;

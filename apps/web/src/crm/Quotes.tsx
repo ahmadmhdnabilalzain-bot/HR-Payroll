@@ -3,8 +3,11 @@ import { quoteTotals, signOffCheck } from "@payroll/engine/crm";
 import type { CrmQuote, CrmQuoteState } from "../api/contract";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
-import { DownloadPdf } from "../pdf";
+import { useLocale } from "../i18n/LocaleProvider";
+import { DataTable } from "../ui/DataTable";
 import { RowChevron, RowLink } from "../ui/RowLink";
+import { Status, type Tone } from "../ui/Status";
+import { Paper, PaperDesk } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { AttachmentsPanel, Amt, Page, Tabs, TimelinePanel } from "./bits";
 import { ConvertResult, QuoteActions, missingKinds } from "./QuoteActions";
@@ -19,14 +22,19 @@ export { QuoteEditor };
 const STATES: CrmQuoteState[] = ["draft", "waiting", "signed-off", "sent",
   "accepted", "rejected", "expired", "converted", "declined"];
 
-const totalOf = (q: CrmQuote, pct: number): number =>
+export const totalOf = (q: CrmQuote, pct: number): number =>
   quoteTotals(q.current.lines.map((l) => ({ id: l.id,
     qtyMilli: l.qtyMilli, unit: l.unit, discountBp: l.discountBp })), pct)
     .total;
 
-function Pill(p: { crm: Crm; state: CrmQuoteState }) {
-  return <span className={s.pill} data-state={p.state}>
-    {p.crm.say(`quo.st.${p.state}`)}</span>;
+const TONE: Record<CrmQuoteState, Tone> = { draft: "neutral",
+  waiting: "check", "signed-off": "done", sent: "neutral", accepted: "done",
+  rejected: "bad", expired: "bad", converted: "done", declined: "bad" };
+
+/** A quotation's state: a dot and the word. */
+export function Pill(p: { crm: Crm; state: CrmQuoteState }) {
+  return <Status tone={TONE[p.state]}>
+    {p.crm.say(`quo.st.${p.state}`)}</Status>;
 }
 
 /** Can this viewer sign this quotation off right now? */
@@ -126,80 +134,90 @@ export function QuotePage(p: { crm: Crm; id: string }) {
     const x = tpl.attachmentKinds.find((a) => a.id === k);
     return x === undefined ? k : crm.label(x.label);
   };
+  const { t: tr } = useLocale();
+  const signed = q.decidedBy !== null && q.decidedOn !== null
+    && !["draft", "waiting", "declined"].includes(q.state);
+  const party = (c: { name: string; nameAr: string } | undefined): string =>
+    c === undefined ? "-" : crm.lang === "ar" && c.nameAr !== ""
+      ? c.nameAr : c.name;
+  const heading = say("quo.heading", { quote: crm.word("quote"),
+    ref: q.ref });
   return (
-    <Page title={say("quo.heading", { quote: crm.word("quote"),
-      ref: q.ref })}>
+    <Page title={heading} state={{ word: say(`quo.st.${q.state}`),
+      tone: q.state === "declined" || q.state === "rejected"
+        ? "danger" : signed ? "success" : "neutral" }}>
       <Tabs at="quotes" />
-      <div className={s.bar}>
-        <Pill crm={crm} state={q.state} />
-        <DownloadPdf label={say("quo.pdf")} menu={false}
-          doc={() => quotePdf(q, w, tpl, crm.lang, crm.who, v.n)} />
-      </div>
       {old && (
         <p className={s.banner} role="status">
           {say("quo.viewing", { n: v.n })}{" "}
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => setSeen(null)}>{say("quo.back")}</button>
         </p>)}
-      <dl className={s.facts}>
-        <div><dt>{say("quo.company")}</dt><dd>{co === undefined ? "-"
-          : crm.lang === "ar" && co.nameAr !== "" ? co.nameAr : co.name}
-        </dd></div>
-        <div><dt>{say("quo.contact")}</dt><dd>{ct?.name ?? "-"}</dd></div>
-        <div><dt>{say("quo.opp")}</dt><dd>{opp === undefined ? "-" : (
-          <a href={hrefOf("crm", "opportunities", opp.id)}>{opp.name}</a>)}
-        </dd></div>
-        <div><dt>{say("quo.valid")}</dt><dd>{crm.day(v.validUntil)}</dd>
-        </div>
-        <div><dt>{say("quo.preparedBy")}</dt><dd>
-          {say("quo.byOn", { who: crm.who(v.by), day: crm.day(v.on) })}
-        </dd></div>
-        <div><dt>{say("quo.signedBy")}</dt><dd>
-          {q.decidedBy !== null && q.decidedOn !== null
-            && q.state !== "declined"
-            ? say("quo.signedLine", { who: crm.who(q.decidedBy),
-              day: crm.day(q.decidedOn) }) : say("quo.notSigned")}</dd>
-        </div>
-      </dl>
+      <PaperDesk label={say("quo.pdf")}
+        pdf={() => quotePdf(q, w, tpl, crm.lang, crm.who, v.n)}>
+        <Paper wide company={crm.data.companyName[crm.lang]}
+          title={heading} label={heading} reference={q.ref}
+          date={crm.day(v.on)}
+          {...(signed ? { stamp: tr("tpl.paperSignedOff") } : {})}
+          sign={(
+            <dl className={s.signRec}>
+              <div><dt>{say("quo.preparedBy")}</dt><dd>
+                {say("quo.byOn", { who: crm.who(v.by),
+                  day: crm.day(v.on) })}</dd></div>
+              <div><dt>{say("quo.signedBy")}</dt><dd>
+                {signed && q.decidedBy !== null
+                  ? say("quo.byOn", { who: crm.who(q.decidedBy),
+                    day: crm.day(q.decidedOn) })
+                  : say("quo.notSigned")}</dd></div>
+            </dl>)}>
+          <dl className={s.parties}>
+            <div><dt>{say("quo.company")}</dt><dd>{party(co)}</dd></div>
+            <div><dt>{say("quo.contact")}</dt><dd>{ct?.name ?? "-"}</dd>
+            </div>
+            <div><dt>{say("quo.opp")}</dt><dd>{opp === undefined ? "-" : (
+              <a href={hrefOf("crm", "opportunities", opp.id)}>
+                {opp.name}</a>)}</dd></div>
+            <div><dt>{say("quo.valid")}</dt><dd>{crm.day(v.validUntil)}
+            </dd></div>
+          </dl>
+          <DataTable caption={say("quo.lines")} rows={v.lines}
+            rowKey={(l) => l.id} columns={[
+              { key: "desc", head: say("quo.desc"), cell: (l) =>
+                `${offer(l.offerType)}: ${l.description}` },
+              { key: "qty", head: say("quo.qty"), end: true,
+                cell: (l) => qtyText(l.qtyMilli) },
+              { key: "unit", head: say("quo.unit"), end: true,
+                cell: (l) => <Amt n={l.unit} /> },
+              { key: "disc", head: say("quo.disc"), end: true,
+                cell: (l) => pctText(l.discountBp) },
+              { key: "net", head: say("quo.lineNet"), end: true,
+                cell: (l) => <Amt n={t.lines[v.lines.indexOf(l)]?.net
+                  ?? 0} /> },
+            ]} />
+          <dl className={s.totals}>
+            <div><dt>{say("quo.subtotal")}</dt><dd><Explainable
+              explanation={ex.subtotal}><Amt n={t.subtotal} />
+            </Explainable></dd></div>
+            <div><dt>{say("quo.discount")}</dt><dd><Explainable
+              explanation={ex.discount}><Amt n={t.discount} />
+            </Explainable></dd></div>
+            <div><dt>{say("quo.vat", { pct })}</dt><dd><Explainable
+              explanation={ex.vat}><Amt n={t.vat} /></Explainable></dd>
+            </div>
+            <div className={s.grand}><dt>{say("quo.total")}</dt><dd>
+              <Explainable explanation={ex.total}>
+                <Amt n={t.total} size="lg" /></Explainable></dd></div>
+          </dl>
+          {v.note !== "" && <p>{v.note}</p>}
+        </Paper>
+      </PaperDesk>
       {q.state === "declined" && q.decidedBy !== null && (
         <p className={s.banner}>{say("quo.declinedLine", {
           who: crm.who(q.decidedBy), day: crm.day(q.decidedOn),
           reason: q.decideReason })}</p>)}
-      <p className={s.muted}>{q.needs === null ? say("quo.needsNone")
-        : say("quo.needsLine", { role: say(`quo.role.${q.needs}`) })}</p>
-      <div className={s.scroll}>
-        <table className={s.table}>
-          <thead><tr>
-            <th>{say("quo.desc")}</th><th className={s.num}>
-              {say("quo.qty")}</th><th className={s.num}>{say("quo.unit")}
-            </th><th className={s.num}>{say("quo.disc")}</th>
-            <th className={s.num}>{say("quo.lineNet")}</th></tr></thead>
-          <tbody>
-            {v.lines.map((l, i) => (
-              <tr key={l.id}>
-                <td>{offer(l.offerType)}: {l.description}</td>
-                <td className={s.num}>{qtyText(l.qtyMilli)}</td>
-                <td className={s.num}><Amt n={l.unit} /></td>
-                <td className={s.num}>{pctText(l.discountBp)}</td>
-                <td className={s.num}><Amt n={t.lines[i]?.net ?? 0} /></td>
-              </tr>))}
-          </tbody>
-        </table>
-      </div>
-      <dl className={s.totals}>
-        <div><dt>{say("quo.subtotal")}</dt><dd><Explainable
-          explanation={ex.subtotal}><Amt n={t.subtotal} /></Explainable>
-        </dd></div>
-        <div><dt>{say("quo.discount")}</dt><dd><Explainable
-          explanation={ex.discount}><Amt n={t.discount} /></Explainable>
-        </dd></div>
-        <div><dt>{say("quo.vat", { pct })}</dt><dd><Explainable
-          explanation={ex.vat}><Amt n={t.vat} /></Explainable></dd></div>
-        <div className={s.grand}><dt>{say("quo.total")}</dt><dd>
-          <Explainable explanation={ex.total}><Amt n={t.total} />
-          </Explainable></dd></div>
-      </dl>
-      {v.note !== "" && <p>{v.note}</p>}
+      {!signed && <p className={s.muted}>{q.needs === null
+        ? say("quo.needsNone")
+        : say("quo.needsLine", { role: say(`quo.role.${q.needs}`) })}</p>}
       {!old && <QuoteActions crm={crm} q={q}
         onEdit={() => setEditing(true)} />}
       <ConvertResult crm={crm} q={q} />
@@ -225,7 +243,6 @@ export function QuotePage(p: { crm: Crm; id: string }) {
             <li key={d + i}>{say("quo.nudgeAt",
               { n: i + 1, day: crm.day(d) })}</li>))}
         </ul>)}
-      <h2 className={s.h2}>{say("quo.attach")}</h2>
       {tpl.quote.sendRequires.length > 0 && (
         <>
           <p className={s.muted}>{say("quo.required")}</p>
@@ -239,7 +256,6 @@ export function QuotePage(p: { crm: Crm; id: string }) {
           </ul>
         </>)}
       <AttachmentsPanel kind="quote" id={q.id} />
-      <h2 className={s.h2}>{say("quo.timeline")}</h2>
       <TimelinePanel kind="quote" id={q.id} />
     </Page>
   );
