@@ -5712,3 +5712,33 @@ handover promise in 24cv; gap row 1, native mobile apps, is re-labelled
 and Android apps, on the App Store and Google Play, are coming." No date,
 no store ratings or approval claims, never "available now". Until then
 the product runs in the phone browser (built).
+
+### 24da. Zoho gaps added as pending builds (30 Nov 2026)
+Source: docs/marketing/inventory/zoho-research.md (branch claude/wip-zoho),
+sources Z01 to Z26 retrieved 30 Nov 2026; "MubinFlow today" rests on a
+keyword search, so each row is confirmed in code when it is built. Zoho
+also documents seed rows 1, 3 to 7, 9 to 14 and 18 to 21 (add "Zoho" to
+their "Documented by"). Rule 24cw applies: items a client's PRO or bank
+already handles, or that make this a full ERP, are marked for the owner.
+
+| # | Capability | Documented by | MubinFlow today | Status |
+|---|-----------|---------------|-----------------|--------|
+| 23 | Bank-specific SIF and bank-advice formats (Al-Ansari, CBD, ADCB, HSBC, Sharjah Islamic Bank; .sif and .csv) | Zoho (Z03: 8 May 2024, 3 Jul 2024, 17 Dec 2024, 12 Jun 2025) | SIF file made and checked; per-bank layouts not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 24 | Gratuity accrual posted to the ledger after each approved pay run | Zoho (Z03: 4 Feb 2026) | Payroll journal posting exists (20.06); accrual posting not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 25 | Gratuity liability report by chosen date or range | Zoho (Z03: 8 Apr 2024, 17 Dec 2024) | Not found in the feature manifest | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 26 | Bulk final settlement from an imported file, with unpaid leave for gratuity | Zoho (Z03: 12 Apr 2024, 2 Mar 2026) | Not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 27 | Resettlement pay run for staff who left without full pay | Zoho (Z03: 28 May 2024, 8 Oct 2025) | Not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 28 | Recurring and unit-based or formula earnings (quarterly to biennial), basic from gross, air travel allowance | Zoho (Z03: 16 Apr 2024, 1 Jul 2024, 13 Oct 2025, 21 Nov 2025, 14 Jan 2026) | Not found (bonus runs and loans exist) | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 29 | WhatsApp payroll bot: payslip download as password-protected PDF, payroll notifications | Zoho (Z03: 19 Feb 2025, 13 Jan 2026) | Decisions by phone through a messaging app (24.14); no payslip bot | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 30 | Employee requests a loan from the portal; loan limit from accrued gratuity | Zoho (Z03: 29 Dec 2025, 20 Jan 2026) | Loans and advances (7.08); self-request and limit not confirmed | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 31 | Pro-rated employer and employee social-security contributions by days worked | Zoho (Z03: 20 Mar 2025) | Not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 32 | Compensatory off; Bradford absence score | Zoho (Z12, Z13 (S)) | Not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 33 | Shift rotation, shift patterns, shift change requests | Zoho (Z12 (S)) | Rosters and shifts exist; rotation not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 34 | Benefits plan enrolment and eligibility, dependants management | Zoho (Z13 (S, US-style People Plus column)) | Benefits recorded beside pay | SCOPE TO CONFIRM (US-style benefits) |
+| 35 | Accountant collaboration workspace | Zoho (Z03: 22 Jan 2026) | Auditor seat and evidence room only | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 36 | Mail merge and e-signature template library for HR documents | Zoho (Z12 (S)) | Letters from templates and on-screen signing exist (3.04, 3.08); merge and template library not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 37 | Import of past salary revision history; SWIFT code on bank records | Zoho (Z03: 23 Mar 2026, 20 Mar 2025) | Pay before joining (4.11); the others not found | PENDING BUILD: COMMITTED FOR HANDOVER (24cv) |
+| 38 | Books-level finance breadth: bank feeds, VAT and corporate-tax filing, UAE eInvoicing readiness, sales invoicing, inventory, fixed assets, budgeting | Zoho (Z16, Z17, Z18) | Ledger, supplier payables, bank reconciliation exist; sales invoicing, inventory, assets not found | SCOPE TO CONFIRM (not a full ERP, owner point 23) |
+| 39 | Temp-worker staffing (schedule temps, timesheets, invoices) | Zoho (Z21 (S)) | Not in product | PROBABLY OUT OF SCOPE (owner to confirm) |
+| 40 | Compliance attestations listed (AICPA SOC, ISO 27001, 27017, 27018, 9001) | Zoho (Z02) | None documented by us | OWNER TO RULE (certification, not a feature) |
+| 41 | "Giving module" on the top Payroll plan | Zoho (Z02) | Meaning not explained in the pages read | NOT LOGGED until understood |
