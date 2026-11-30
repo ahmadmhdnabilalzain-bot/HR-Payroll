@@ -1,0 +1,18 @@
+{
+ "hr": [
+  "#/schedule",
+  "#/schedule/log"
+ ],
+ "gm": [
+  "#/schedule",
+  "#/schedule/log"
+ ],
+ "manager": [
+  "#/schedule",
+  "#/schedule/log"
+ ],
+ "branch_manager": [
+  "#/schedule",
+  "#/schedule/log"
+ ]
+}

@@ -93,10 +93,12 @@ const ADDED = {
     "learning.expiring", "me.learning", "reports.learning",
     // Engagement: surveys and the recognition wall.
     "engage.surveys", "engage.builder", "engage.wall",
-    "me.engage-surveys", "me.engage-give"],
+    "me.engage-surveys", "me.engage-give",
+    // Scheduled reports.
+    "schedule.list", "schedule.log"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "learning", "engage"],
+    "warnings", "exitdoc", "learning", "engage", "schedule"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -146,7 +148,10 @@ const ADDED = {
     "learn-log", "learn-unlog",
     // Engagement: surveys and recognition.
     "engage-survey", "engage-answer", "engage-kudo", "engage-hide",
-    "engage-unhide"],
+    "engage-unhide",
+    // Scheduled reports.
+    "sched-add", "sched-pause", "sched-resume", "sched-delete",
+    "sched-run"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -158,8 +163,9 @@ const ADDED = {
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
-    "learnLog", "nextLearn", "engage"],
-  slices: 17,
+    "learnLog", "nextLearn", "engage",
+    "schedAdded", "schedMarks", "schedRuns", "schedSeq"],
+  slices: 19,
 };
 
 /**
@@ -309,7 +315,8 @@ describe("the registry equals today's lists", () => {
         "absence", "gexport", "hrflags", "learning", "leaveadv", "ledger",
         "otherpay", "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "resign", "schedule", "timeoff",
+        "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);
