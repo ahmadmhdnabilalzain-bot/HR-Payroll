@@ -3,6 +3,7 @@ import { NoManualEdits, useGoesIntoText } from "../hrflags/GoesInto";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
@@ -26,12 +27,13 @@ import {
 } from "./parts";
 import type { PayRequest } from "./pay-state";
 import s from "./pay.module.css";
-import type { CorrectionView } from "./types";
+import type { CorrectionView, EarlierCorrectionView } from "./types";
 
 const LIST = hrefOf("pay-run", "corrections");
 
 type Row = { key: string; name: string; month: string;
-  cor: CorrectionView | null; req: PayRequest | null };
+  cor: CorrectionView | null; req: PayRequest | null;
+  old: EarlierCorrectionView | null };
 
 /** R20: corrections to months already paid, owed in the next run. */
 export function Corrections() {
@@ -46,10 +48,12 @@ export function Corrections() {
   const reqs = requestsOf(state, ["correction"]).filter((r) =>
     requestState(state, r) !== "withdrawn");
   const rows: Row[] = [
-    ...reqs.map((r) => ({ key: r.id, cor: null, req: r,
+    ...reqs.map((r) => ({ key: r.id, cor: null, req: r, old: null,
       month: r.month ?? "", name: data.employee(r.employeeId).name.en })),
     ...pay.corrections.map((c) => ({ key: c.id, name: c.name,
-      month: c.month, cor: c, req: null })),
+      month: c.month, cor: c, req: null, old: null })),
+    ...pay.earlierCorrections.map((c) => ({ key: c.id, name: c.name,
+      month: c.month, cor: null, req: null, old: c })),
   ];
   const submit = (v: FormValues): string | null => {
     const who = pay.people.find((p) => p.id === v["person"]);
@@ -87,16 +91,20 @@ export function Corrections() {
             match: (r) => r.cor !== null },
           { id: "wait", label: t("swPay.shWaiting"), match: (r) =>
             r.req !== null && requestState(state, r.req) === "waiting" },
+          { id: "old", label: t("swPay.corrSegEarlier"), match: (r) =>
+            r.old !== null },
         ]}
         columns={[
           { key: "who", label: t("swPay.shPerson"), render: (r) => r.name },
           { key: "m", label: t("swPay.shMonth"), render: (r) => r.month },
           { key: "amt", label: t("swPay.shOwed"), end: true, render: (r) =>
-            <Money value={r.cor?.amount ?? r.req!.amount} size="sm" /> },
+            <Money value={r.cor?.amount ?? r.old?.amount ?? r.req!.amount}
+              size="sm" /> },
           { key: "st", label: t("swPay.shStatus"), render: (r) => r.req !== null
             ? <RequestStatus r={r.req} />
-            : <Status tone="neutral">
-              {t("swPay.corrPaysIn", { month: r.cor!.payIn })}</Status> },
+            : r.old !== null ? <EarlierStatus c={r.old} />
+              : <Status tone="neutral">
+                {t("swPay.corrPaysIn", { month: r.cor!.payIn })}</Status> },
         ]}
         empty={t("swPay.corrEmpty")}
         actions={(
@@ -127,12 +135,22 @@ export function Corrections() {
   );
 }
 
+function EarlierStatus(p: { c: EarlierCorrectionView }) {
+  const { t } = useLocale();
+  return p.c.status === "paid"
+    ? <Status tone="done">{t("swPay.corrPaidIn", { month: p.c.payIn ?? "" })}
+    </Status>
+    : <Status tone="neutral">{t("swPay.partsDeclined")}</Status>;
+}
+
 export function CorrectionRecord(p: { id: string }) {
   const { state } = useDemo();
   const { t } = useLocale();
   const pay = usePay();
   const cor = pay.corrections.find((c) => c.id === p.id);
   if (cor !== undefined) return <CorrectionPage c={cor} />;
+  const old = pay.earlierCorrections.find((c) => c.id === p.id);
+  if (old !== undefined) return <EarlierPage c={old} />;
   const req = requestsOf(state, ["correction"]).find((r) => r.id === p.id);
   if (req !== undefined) return <RequestPage r={req} />;
   return <NotFound what={t("swPay.corrNoun")}
@@ -169,6 +187,44 @@ function CorrectionPage(p: { c: CorrectionView }) {
               value: t("swPay.corrRunOf", { month: c.payIn }) },
           ]} />
           <p className={s.note}>{t("swPay.corrNote")}</p>
+        </div>
+      ) }]} />
+  );
+}
+
+function EarlierPage(p: { c: EarlierCorrectionView }) {
+  const c = p.c;
+  const { t, lang } = useLocale();
+  return (
+    <RecordTabs title={c.name}
+      lede={t("swPay.corrLedeTo", { month: c.month })}
+      back={{ label: t("swPay.corrTitle"), href: LIST }}
+      actions={(
+        <a className={`${b.btn} ${b.quiet}`}
+          href={hrefOf("people", c.employeeId)}>
+          {t("swPay.shOpenProfile")}</a>
+      )}
+      stats={[
+        { label: t(c.status === "paid" ? "swPay.corrStatPaid"
+          : "swPay.corrStatAsked"), value: (
+          <Explainable explanation={c.explanation}>
+            <Money value={c.amount} size="lg" />
+          </Explainable>) },
+        { label: t("swPay.corrPaidThen"),
+          value: <Money value={c.paidNet} size="lg" /> },
+        { label: t("swPay.corrShouldBe"),
+          value: <Money value={c.correctNet} size="lg" /> },
+      ]}
+      tabs={[{ id: "details", label: t("swPay.shDetails"), render: () => (
+        <div className={s.stack}>
+          <KeyValues items={[
+            { label: t("swPay.shStatus"), value: <EarlierStatus c={c} /> },
+            { label: t("swPay.corrWhatWrong"), value: c.reason },
+            { label: t("swPay.shDecision"), value: c.decision },
+            { label: t("swPay.corrDecidedOn"),
+              value: formatDate(c.decidedOn, lang) },
+          ]} />
+          <p className={s.note}>{t("swPay.corrEarlierNote")}</p>
         </div>
       ) }]} />
   );

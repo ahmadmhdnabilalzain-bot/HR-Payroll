@@ -77,6 +77,14 @@ export const swPay = {
     "Net pay for the month is worked out again by the same " +
     "calculation; nothing is typed by hand.",
   corrLedeSent: "Correction to {month}, sent {date}",
+  corrSegEarlier: "Decided earlier",
+  corrPaidIn: "Paid in {month}",
+  corrStatPaid: "Paid",
+  corrStatAsked: "Asked for",
+  corrDecidedOn: "Decided on",
+  corrEarlierNote:
+    "Shown for the record. This was decided before this month's run; " +
+    "the amount is in no run total on this page.",
   // ---- Expenses.tsx ----
   expTitle: "Expense claims",
   expNoun: "claim",
@@ -202,6 +210,15 @@ export const swPay = {
     "No deductions yet. The first is in {month} 2026, in that month's " +
     "pay run.",
   loanBalanceAfter: "Balance after:",
+  loanSchedule: "Schedule",
+  loanSchedNone: "No instalments.",
+  loanSchedTaken: "Taken",
+  loanSchedThisRun: "In this run",
+  loanSchedLater: "To come",
+  loanSchedNote:
+    "Each date is the day pay goes out. An instalment still to come is " +
+    "checked against the deduction limits in its own run, so it may be " +
+    "smaller.",
   loanTerms: "Terms",
   loanReference: "Reference",
   loanReqSent: "{what} request, sent {date}",
@@ -241,6 +258,12 @@ export const swPay = {
     "No comparison: this is the first month shown. Open July to see " +
     "changes against June.",
   runPayslipsN: { one: "Payslips ({count})", other: "Payslips ({count})" },
+  runLedePrepared: { one: "Prepared for {date}, {count} people",
+    other: "Prepared for {date}, {count} people" },
+  runReview: "Review and sign off this run",
+  runSlipHeld: "Held",
+  runSlipLeft: "Left",
+  runSlipJoined: "Joined",
   runPayslips: "Payslips",
   // ---- Revisions.tsx ----
   revEnterBasic: "Enter the new monthly basic in dirhams, for example 9500.",

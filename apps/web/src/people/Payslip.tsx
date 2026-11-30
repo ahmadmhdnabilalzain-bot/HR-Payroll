@@ -76,26 +76,33 @@ export function lastFour(masked: string | null): string | null {
  * figures that are worked out (overtime, a capped loan, totals), so it
  * stays a hint and not a texture. Print prints the document alone.
  */
-export function Payslip(q: { id: string }) {
+export function Payslip(q: { id: string; month?: string | undefined }) {
   const { lang, t } = useLocale();
   usePaperTheme();
   const { data, state } = useDemo();
   const x = data.people.person(q.id);
-  const slip = data.people.payslip(q.id);
+  const now = data.headline().runMonth;
+  // A month before the current one is read from the payroll history.
+  const past = q.month !== undefined && q.month !== now;
+  const slip = past ? data.people.pastPayslip(q.id, q.month ?? "")
+    : data.people.payslip(q.id);
   if (x === null) return null;
-  const month = formatMonth(data.headline().runMonth, lang);
+  const month = formatMonth(past ? q.month ?? now : now, lang);
   const allowed = canSeePay(data, state, q.id);
   return (
     <div className={`${p.page} ${p.headed}`}>
-      <PageHead title={t("people.payslipTitle", { month })}
+      <PageHead title={past ? t("people.pastSlipTitle", { month })
+        : t("people.payslipTitle", { month })}
+        {...(past ? { lede: t("people.pastSlipLede") } : {})}
         crumbs={[
           ...(state.role === "employee" ? []
             : [{ label: t("people.back"), href: hrefOf("people") }]),
           { label: x.name[lang], href: hrefOf("people", q.id) },
         ]}
-        {...(allowed && slip !== null ? { state: slip.held !== null
-          ? { word: t("people.slipHeld"), tone: "warning" as const }
-          : { word: t("people.slipIssued") } } : {})} />
+        {...(allowed && slip !== null ? { state: past
+          ? { word: t("people.pastSlipPaid") } : slip.held !== null
+            ? { word: t("people.slipHeld"), tone: "warning" as const }
+            : { word: t("people.slipIssued") } } : {})} />
       {!allowed ? (
         <p className={p.empty}>{t("people.payslipPrivate")}</p>
       ) : slip === null ? (
@@ -103,11 +110,11 @@ export function Payslip(q: { id: string }) {
       ) : (
         <AskProvider slip={slip}>
           <div className={s.layout}>
-            <Slip slip={slip} />
-            <Aside slip={slip} />
+            <Slip slip={slip} past={past} />
+            <Aside slip={slip} past={past} />
           </div>
-          <NextSlipNote employeeId={slip.employeeId} />
-          <SplitSlipNote employeeId={slip.employeeId} />
+          {!past && <NextSlipNote employeeId={slip.employeeId} />}
+          {!past && <SplitSlipNote employeeId={slip.employeeId} />}
         </AskProvider>
       )}
       <Footnote />
@@ -144,7 +151,7 @@ function pensionPdf(row: ReturnType<typeof usePensionRow>,
 }
 
 /** Beside the document: where the pay went, Print, the working. */
-function Aside(q: { slip: PayslipView }) {
+function Aside(q: { slip: PayslipView; past: boolean }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const x = data.people.person(q.slip.employeeId);
@@ -157,13 +164,14 @@ function Aside(q: { slip: PayslipView }) {
   const to = lastFour(x?.ibanMasked ?? null);
   const day = formatDayMonth(data.payCalendar().payday, lang);
   const net = useExplained(q.slip, q.slip.netTraceId, t("people.net"));
-  const row = usePensionRow(q.slip.employeeId);
+  const pensionRow = usePensionRow(q.slip.employeeId);
+  const row = q.past ? null : pensionRow;
   const pw = usePensionWords();
   const slipDoc = () => payslipPdf({ slip: q.slip,
     extra: pensionPdf(row, pw, lang),
     name: x?.name[lang] ?? "", role: x?.role[lang] ?? "",
     number: x?.number ?? "", lang, t,
-    month: formatMonth(data.headline().runMonth, lang),
+    month: formatMonth(q.slip.month, lang),
     paidTo: q.slip.held !== null ? t("people.held") : to ??
       t("people.ibanMissing"),
     net: { explanation: net, words: explainWords(t, lang) } });
@@ -177,7 +185,7 @@ function Aside(q: { slip: PayslipView }) {
               : to === null ? t("people.ibanMissing")
                 : <span dir="ltr" className="tabular">{to}</span>}</a></dd>
         </div>
-        {q.slip.held === null && (
+        {q.slip.held === null && !q.past && (
           <div>
             <dt>{t("people.paidOn")}</dt>
             <dd>{onHref === undefined ? day
@@ -191,7 +199,7 @@ function Aside(q: { slip: PayslipView }) {
       <ExplainLink explanation={net} className={s.asideLink}>
         {t("people.howNet")}
       </ExplainLink>
-      <Months slip={q.slip} />
+      <Months slip={q.slip} past={q.past} />
     </aside>
   );
 }
@@ -201,13 +209,18 @@ function Aside(q: { slip: PayslipView }) {
  * each (grey, this month in ink), newest first. Past months come from
  * the payroll history, net only.
  */
-function Months(q: { slip: PayslipView }) {
+function Months(q: { slip: PayslipView; past: boolean }) {
   const { lang, t } = useLocale();
   const { data } = useDemo();
-  const past = data.home.payslips(q.slip.employeeId).slice(-5).reverse();
+  const before = data.home.payslips(q.slip.employeeId);
+  const past = before.slice(q.past ? -9 : -5).reverse();
+  const cur = q.past ? data.people.payslip(q.slip.employeeId) : q.slip;
   if (past.length === 0) return null;
-  const rows = [{ month: q.slip.month, netFils: q.slip.netFils,
-    now: true }, ...past.map((x) => ({ ...x, now: false }))];
+  const rows = [...(cur === null ? [] : [{ month: cur.month,
+    grossFils: cur.grossFils, netFils: cur.netFils,
+    now: !q.past, current: true }]),
+  ...past.map((x) => ({ ...x, now: q.past && x.month === q.slip.month,
+    current: false }))];
   const max = rows.reduce((m, x) => (x.netFils > m ? x.netFils : m), 1n);
   return (
     <section className={s.months} aria-labelledby="slip-months">
@@ -216,7 +229,7 @@ function Months(q: { slip: PayslipView }) {
       <ol className={s.monthList}>
         {rows.map((x) => (
           <LinkItem key={x.month} className={s.month} data-now={x.now}
-            href={x.now ? hrefOf("people", q.slip.employeeId, "payslip")
+            href={x.current ? hrefOf("people", q.slip.employeeId, "payslip")
               : hrefOf("people", q.slip.employeeId, "payslip", x.month)}>
             <span className={s.monthName}>{formatMonth(x.month, lang)}</span>
             <Money value={x.netFils} size="sm" tween={false} />
@@ -310,7 +323,7 @@ function NetHero(q: { slip: PayslipView; depth?: string | undefined }) {
   );
 }
 
-function Slip(q: { slip: PayslipView }) {
+function Slip(q: { slip: PayslipView; past: boolean }) {
   const { lang, t } = useLocale();
   const { data } = useDemo();
   const slip = q.slip;
@@ -321,12 +334,13 @@ function Slip(q: { slip: PayslipView }) {
   const first = useFirstReveal("payslip-head");
   // Pension and DEWS on top of the run: null while both settings are
   // off, so the payslip is exactly the run's.
-  const pr = usePensionRow(slip.employeeId);
+  const pensionRow = usePensionRow(slip.employeeId);
+  const pr = q.past ? null : pensionRow;
   const foot = pensionFoot(pr, usePensionWords(), lang);
   const computed = pr?.pension.status === "computed";
   return (
     <article className={s.slip} aria-label={t("people.payslipTitle",
-      { month: formatMonth(data.headline().runMonth, lang) })}>
+      { month: formatMonth(slip.month, lang) })}>
       <header className={`${s.docHead} ${first ? dp.depth : ""}`}>
         <span className={s.employer}>{data.companyName[lang]}</span>
         <span className={s.period}>{t("people.period", {

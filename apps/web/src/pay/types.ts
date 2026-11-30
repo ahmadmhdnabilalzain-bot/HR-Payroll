@@ -15,6 +15,14 @@ export interface LedgerLine {
 
 export type LoanStatus = "active" | "closed" | "starts";
 
+/** One dated instalment: taken, in this run, or still to come. */
+export interface ScheduleLine {
+  /** ISO date; the screen formats it for the language. */
+  on: string;
+  amount: Fils;
+  state: "taken" | "this-run" | "later";
+}
+
 export interface LoanView {
   ref: string;
   employeeId: string;
@@ -27,6 +35,8 @@ export interface LoanView {
   firstDeduction: string;
   note: string;
   ledger: LedgerLine[];
+  /** Every instalment with its date (the amounts add up to principal). */
+  schedule: ScheduleLine[];
   /** The explanation of a capped instalment, when there is one. */
   explainId: string | null;
 }
@@ -56,6 +66,25 @@ export interface CorrectionView {
   correctNet: Fils;
   amount: Fils;
   payIn: string;
+  explanation: Explanation;
+}
+
+/** A correction already decided: paid in an earlier run, or declined. */
+export interface EarlierCorrectionView {
+  id: string;
+  employeeId: string;
+  name: string;
+  month: string;
+  reason: string;
+  status: "paid" | "declined";
+  /** The month of the run it was paid in (null when declined). */
+  payIn: string | null;
+  /** ISO date it was paid or declined. */
+  decidedOn: string;
+  decision: string;
+  paidNet: Fils;
+  correctNet: Fils;
+  amount: Fils;
   explanation: Explanation;
 }
 
@@ -177,6 +206,8 @@ export interface PayView {
   loans: LoanView[];
   revisions: RevisionView[];
   corrections: CorrectionView[];
+  /** Decided before the demo day; in no run total. */
+  earlierCorrections: EarlierCorrectionView[];
   fines: FineView[];
   settlements: SettlementView[];
   runs: PastRunView[];

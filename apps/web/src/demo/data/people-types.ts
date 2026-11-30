@@ -198,6 +198,8 @@ export interface PeopleData {
   person(id: string): Person | null;
   departments(): DepartmentOption[];
   payslip(employeeId: string): PayslipView | null;
+  /** A month before October (`YYYY-MM`), line by line; null if none. */
+  pastPayslip(employeeId: string, month: string): PayslipView | null;
   /** One payslip figure for the shared explain panel. */
   explain(payslipId: string, traceId: string, label: string,
     lang: "en" | "ar"): Explanation;

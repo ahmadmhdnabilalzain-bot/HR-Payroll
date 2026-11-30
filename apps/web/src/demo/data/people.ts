@@ -5,16 +5,19 @@ import {
   countLeaveHalves,
   daysBetween,
   fils,
+  type Payslip,
 } from "@payroll/engine";
 import {
   ANNUAL_POLICY,
   DEMO_LABELS,
+  explainLine,
   explainPayslipLine,
   isDemoLabelKey,
   holidays,
   isHoliday,
   isWorkingDay,
   PENSION_NOT_COMPUTED,
+  pastMonthSlips,
   payslipByEmployee,
   type DemoCompany,
   type DemoEmployee,
@@ -102,11 +105,10 @@ function toPerson(c: DemoCompany, e: DemoEmployee): Person {
     approverId: approverIn(c.employees, e.id) };
 }
 
-function payslipOf(c: DemoCompany, employeeId: string)
-  : PayslipView | null {
-  const s = payslipByEmployee(c, employeeId);
-  if (s === null) return null;
-  const p = s.payslip;
+/** One engine payslip as the page reads it (current or past month). */
+function viewOf(id: string, employeeId: string, p: Payslip,
+  pension: PayslipView["pension"], held: string | null,
+  rulesScope: Localized): PayslipView {
   const codeOf = (traceId: string): string | null =>
     traceId.includes("#") ? traceId.split("#")[1] ?? null : null;
   const lines: PayslipLineView[] = [
@@ -117,17 +119,37 @@ function payslipOf(c: DemoCompany, employeeId: string)
       group: "deduction" as const, engineLabel: l.label, kind: l.kind,
       code: codeOf(l.traceId), amountFils: l.amount })),
   ];
-  return { id: s.id, employeeId, month: `${p.year}-${String(p.month)
+  return { id, employeeId, month: `${p.year}-${String(p.month)
     .padStart(2, "0")}`, payStart: p.payStart, payEnd: p.payEnd,
   daysInPeriod: p.daysInPeriod, unpaidDays: p.unpaidDays, lines,
   grossFils: p.gross, deductionsFils: p.totalDeductions, netFils: p.net,
   grossTraceId: "earn.gross", deductionsTraceId: "ded.total",
-  netTraceId: "pay.net",
-  pension: s.pension === null ? null : { status: "not-computed",
-    traceId: s.pension.traceId, text: { en: PENSION_NOT_COMPUTED.en,
-      ar: PENSION_NOT_COMPUTED.ar } },
-  held: s.sif.included ? null : s.sif.reason,
-  rulesScope: label("scope.rules") };
+  netTraceId: "pay.net", pension, held, rulesScope };
+}
+
+function payslipOf(c: DemoCompany, employeeId: string)
+  : PayslipView | null {
+  const s = payslipByEmployee(c, employeeId);
+  if (s === null) return null;
+  return viewOf(s.id, employeeId, s.payslip, s.pension === null ? null
+    : { status: "not-computed", traceId: s.pension.traceId,
+      text: { en: PENSION_NOT_COMPUTED.en, ar: PENSION_NOT_COMPUTED.ar } },
+  s.sif.included ? null : s.sif.reason, label("scope.rules"));
+}
+
+/** A month before October (`YYYY-MM`, January to September) as paid. */
+function pastSlip(c: DemoCompany, employeeId: string, month: string) {
+  const m = /^2026-(0[1-9])$/.exec(month)?.[1];
+  if (m === undefined) return null;
+  return pastMonthSlips(c, Number(m)).find((x) =>
+    x.employeeId === employeeId) ?? null;
+}
+
+function pastPayslipOf(c: DemoCompany, employeeId: string, month: string)
+  : PayslipView | null {
+  const s = pastSlip(c, employeeId, month);
+  return s === null ? null : viewOf(s.id, employeeId, s.payslip, null,
+    null, label("scope.rules"));
 }
 
 /** A payslip line in the payslip's own words (English: the working's
@@ -145,13 +167,26 @@ const lineWords = (l: PayslipLineView): string =>
 
 function explainOf(c: DemoCompany, payslipId: string, traceId: string,
   title: string, lang: "en" | "ar") {
-  const x = explainPayslipLine(c, payslipId, traceId);
-  const slip = c.payRun.payslips.find((p) => p.id === payslipId);
+  const cur = c.payRun.payslips.find((p) => p.id === payslipId);
+  // A past month's payslip id is `ps-2026-MM-<employee>`.
+  const past = cur !== undefined ? undefined : [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    .flatMap((m) => pastMonthSlips(c, m)).find((p) => p.id === payslipId);
+  const slip = cur ?? past;
+  const line = past?.trace.find((l) => l.id === traceId);
+  if (past !== undefined && line === undefined) {
+    throw new Error(`payslip ${payslipId} has no trace line ${traceId}`);
+  }
+  const x = past === undefined || line === undefined
+    ? explainPayslipLine(c, payslipId, traceId)
+    : explainLine(c, payslipId, line);
   const who = c.employees.find((e) => e.id === slip?.employeeId);
-  const pension = traceId === slip?.pension?.traceId;
+  const pension = traceId === cur?.pension?.traceId;
   // Net pay is worked from its earnings (each line as the payslip
   // names it), so the panel shows how gross is made.
-  const view = slip === undefined ? null : payslipOf(c, slip.employeeId);
+  const view = slip === undefined ? null : past === undefined
+    ? payslipOf(c, slip.employeeId)
+    : viewOf(past.id, past.employeeId, past.payslip, null, null,
+      label("scope.rules"));
   const gross = traceId !== view?.netTraceId ? undefined : view.lines
     .filter((l) => l.group === "earning").map((l) => ({
       label: lineWords(l), fils: String(l.amountFils) }));
@@ -261,6 +296,7 @@ export function adaptPeople(c: DemoCompany): PeopleData {
     departments: () => c.departments.map((d) => ({ id: d.id,
       name: label(d.labelKey) })),
     payslip: (id) => payslipOf(c, id),
+    pastPayslip: (id, month) => pastPayslipOf(c, id, month),
     explain: (payslipId, traceId, title, lang) =>
       explainOf(c, payslipId, traceId, title, lang),
     emiratesIdFull: (id) => c.employees.find((e) => e.id === id)

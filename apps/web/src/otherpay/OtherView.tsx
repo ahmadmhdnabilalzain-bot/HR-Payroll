@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { itemHref } from "../item/href";
 import type { ViewProps } from "../kernel/ui";
 import { useToast } from "../ui/Toast";
+import { EARLIER } from "./earlier";
 import { bonusRunRows, type BonusRunRow } from "./runs";
 import { Amt, NotPayroll, Page, Status } from "./bits";
 import { OtherForm } from "./OtherForm";
@@ -43,6 +44,36 @@ function Elsewhere(p: { o: Other }) {
               <span className={s.muted}>{note}</span>
             </span>
             <span className={s.rowSide}><NotPayroll say={say} /></span>
+          </li>))}
+      </ul>
+    </>
+  );
+}
+
+/** Payments paid or declined earlier, read only, for the record. */
+function EarlierList(p: { o: Other }) {
+  const { say } = p.o;
+  return (
+    <>
+      <h2 className={s.h2}>{say("earlier.title")}</h2>
+      <p className={s.muted}>{say("earlier.sub")}</p>
+      <ul className={s.rows}>
+        {EARLIER.map((x) => (
+          <li key={x.id} className={s.row}>
+            <span className={s.rowMain}>
+              <span>{say(`type.${x.type}`)}: {say(x.note)}</span>
+              <span className={s.muted}>{p.o.payee(x.payee)}</span>
+              <span className={s.muted}>{x.state === "paid"
+                ? say("earlier.paid", { date: p.o.day(x.on),
+                  ref: x.ref ?? "" })
+                : say("earlier.declined", { date: p.o.day(x.on),
+                  why: say(x.why ?? "earlier.w6") })}</span>
+            </span>
+            <span className={s.rowSide}>
+              <Amt n={x.amount} />
+              <Status state={x.state} say={say} />
+              <NotPayroll say={say} />
+            </span>
           </li>))}
       </ul>
     </>
@@ -132,6 +163,7 @@ function List(p: { o: Other }) {
             </li>))}
         </ul>
       )}
+      <EarlierList o={o} />
       {o.names && <Elsewhere o={o} />}
     </Page>
   );
