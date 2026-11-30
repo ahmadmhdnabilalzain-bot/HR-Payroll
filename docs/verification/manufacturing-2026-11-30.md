@@ -107,3 +107,26 @@ Lot tracking and serials, engineering change control, shop-floor barcode
 capture, machine maintenance, tool life, work-in-progress ageing, byproducts
 and co-products, planning of capacity inside MRP (capacity is a separate
 view), multi-currency, stock movements written into the stock module.
+
+## Tests and proof (head commit is in the report)
+- Unit: mfg-math-* (74), mfg-core (23), mfg-master-render (16),
+  mfg-ops-render (31); registry, module-state, chart drift, panel labels,
+  leak-routes lists regenerated for the new routes.
+- e2e: `e2e/manufacturing.spec.ts` in its own shard `manufacturing`
+  (desktop and phone pass): every page heading, release of MO-0002,
+  a part added, the plan run, and "Waiting for a decision" still 4.
+- Golden text regenerated (hr, gm). The committed files were already
+  behind the integration branch (they still said "7 to check"; the story
+  is 2 stop pay and 6 to check), and the new routes and the
+  Manufacturing group add wording. Figure proof: none of net 933,730.94,
+  gross 938,680.94, file 908,430.94 / 25,300.00 held, leaver 191,702.27
+  or the hiring totals is among the removed lines; Waiting for a decision
+  stays 4.
+- Independent review (fresh reviewer agent; no advisor tool in this
+  session): 10 findings, all fixed (undo of issues and returns, double
+  planning of buys, draft-order components in MRP, BOM activate cycle
+  check, routing lock while orders are live, part kind freeze, rework
+  undo link, close date) with regression tests.
+- Known failing before this work, not touched: crm-removal (a stray
+  api test file) and ui-conformance (stale audit JSON); group-tabs times
+  out under load but passes alone.
