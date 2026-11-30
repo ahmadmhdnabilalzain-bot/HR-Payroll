@@ -86,3 +86,19 @@ chart-template test constants updated for finance-a's accounts.
 Web wiring of the new routes; warnings letter PDF; loss of raise and
 promotion sanctions; the deduction cap number; Arabic texts need native
 review.
+
+## Checks on the final tree
+- `pnpm lines`, `pnpm -r typecheck`: clean.
+- API suite: all files pass after the fixes (real PostgreSQL included);
+  contract 217 pass. Web unit tests: only the ui-conformance ratchet (3,
+  known) failed in the last full run; the other two (group-tabs, tenant
+  inline) were fixed or pass alone.
+- Engine: 3 failures in files this task did not touch
+  (`connectors/dynamics.ts` wording and clock use; pension proration
+  "Not computed").
+- Shard `pay`: 76 passed, 1 failed (`pay-chain.spec.ts`: "Waiting for
+  Finance" matches two elements). Shard `golden`: 2 failed, the demo text
+  now shows new lines from other modules (recognition wall, nine-box,
+  Bradford score, WFH agent, "All 13 priorities"). Neither area was
+  edited by this task; not proven against the base commit. Needs the
+  controller's wording-only golden update with figure proof.
