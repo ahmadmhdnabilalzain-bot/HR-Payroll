@@ -105,7 +105,8 @@ export function PlatformPage(p: { platform: Platform }) {
       <SourceLine api={api} data={{ ...soc, rows: mine }} from={own.from}
         to={own.to} />
       <Dashboard api={api} hub={own} figs={ph} platform={platform}
-        readings={reading === "" ? [] : [reading]} extra={postsCard} />
+        readings={reading === "" ? [] : [{ id: `platform:${platform}`,
+          text: reading }]} extra={postsCard} />
       <p className={c["quiet"]}>
         {back}
         {connected && <DisconnectButton api={api} platform={platform}

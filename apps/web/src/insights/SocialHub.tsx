@@ -12,7 +12,7 @@ import { explainHub } from "./explain-hub";
 import { pct } from "./explain";
 import { connectedOf, type Platform } from "./model";
 import { Cell, Kpi, ReportButtons, SourceLine } from "./parts";
-import { platformReading, readingsOf } from "./readings";
+import { platformReading, readingEntries } from "./readings";
 import { useInsights, type InsightsApi } from "./useInsights";
 import type { WordKey } from "./words";
 import c from "./social-hub.module.css";
@@ -77,7 +77,8 @@ type Figs = Omit<PlatformHub, "platform" | "bestPost"> & {
  * opens its working.
  */
 export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
-  platform?: Platform; readings: string[]; extra?: ReactNode }) {
+  platform?: Platform; readings: { id: string; text: string }[];
+  extra?: ReactNode }) {
   const { api, hub, figs, platform } = p;
   const { say, lang, soc } = api;
   const num = (n: number): string => formatNumber(n, lang);
@@ -158,9 +159,11 @@ export function Dashboard(p: { api: InsightsApi; hub: Hub; figs: Figs;
       {p.readings.length > 0 && (
         <section className={l["card"]} aria-label={say("sh.readings")}>
           <h2 className={l["h2"]}>{say("sh.readings")}</h2>
-          <ul className={c["readList"]}>{p.readings.map((r, i) => (
-            <li key={`${i}-${r}`}>
-              <Cell why={why("trend")}>{r}</Cell></li>))}</ul>
+          <ul className={c["readList"]}>{p.readings.map((r) => (
+            <li key={r.id}>
+              <Cell why={soc === null ? undefined : explainHub(
+                `reading:${r.id}`, rows, { source: factsOf(api).source,
+                  lang })}>{r.text}</Cell></li>))}</ul>
         </section>)}
       {p.extra}
     </div>
@@ -195,7 +198,7 @@ export function SocialHub() {
       <SourceLine api={api} data={any ? soc : null} from={hub.from}
         to={hub.to} />
       {any && <Dashboard api={api} hub={hub} figs={hub.total}
-        readings={readingsOf(hub, lang)} />}
+        readings={readingEntries(hub, lang)} />}
       {!canAct && <p className={l["note"]}>{say("sh.readonly")}</p>}
       <ul className={c["cards"]} aria-label={say("sh.cards")}>
         {CARD_PLATFORMS.map((p) => {
@@ -228,7 +231,7 @@ export function SocialHub() {
                       value={pct(ph.rate, lang)} />
                   </div>
                   <p className={c["reading"]}>
-                    <Cell why={why(`trend:${p}`)}>
+                    <Cell why={why(`reading:platform:${p}`)}>
                       {platformReading(ph, hub, lang)}</Cell></p>
                 </>)}
               {canAct && (
