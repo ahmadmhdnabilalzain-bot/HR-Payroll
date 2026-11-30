@@ -5,6 +5,7 @@ import { motion, useChartMotion } from "../chartMotion";
 import { formatMoney, formatSignedMoney, MINUS }
   from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import { CopySlide, HiddenChart } from "./ChartKit";
 import s from "./templates.module.css";
 import { safeAnimate } from "../safeAnimate";
 
@@ -77,6 +78,11 @@ export function BarChart(p: { data: BarDatum[]; label: string;
   useChartMotion(svg, p.data.map((d) => `${d.label}${d.value}`).join(),
     w > 0);
   const hide = state.hideAmounts;
+  if (hide) {
+    return (
+      <figure className={s.chart} ref={box}><HiddenChart height={h} /></figure>
+    );
+  }
   return (
     <figure className={s.chart} ref={box}>
       <figcaption className="visually-hidden">{p.label}</figcaption>
@@ -109,12 +115,9 @@ export function BarChart(p: { data: BarDatum[]; label: string;
               </g>
             );
           })}
-          {hide && (
-            <text x={w} y={14} textAnchor="end" className={s.tick}>
-              {HIDDEN}</text>
-          )}
         </svg>
       )}
+      <CopySlide host={box} title={p.label} name="chart" />
     </figure>
   );
 }
@@ -217,6 +220,14 @@ export function Waterfall(p: { steps: WaterfallStep[]; label: string }) {
   const xS = x(spans[0]?.to ?? 0n);
   const xE = x(spans.at(-1)?.to ?? 0n);
   const hide = state.hideAmounts;
+  // Hide amounts: the bars' lengths are figures too, so nothing is drawn.
+  if (hide) {
+    return (
+      <figure className={s.chart} ref={box}>
+        <HiddenChart height={Math.min(h, 220)} />
+      </figure>
+    );
+  }
   return (
     <figure className={s.chart} ref={box}>
       <figcaption className="visually-hidden">{p.label}</figcaption>
@@ -278,6 +289,7 @@ export function Waterfall(p: { steps: WaterfallStep[]; label: string }) {
               : `AED ${compact(BigInt(Math.round(min)))}` })}</text>
         </svg>
       )}
+      <CopySlide host={box} title={p.label} name="waterfall" />
     </figure>
   );
 }
