@@ -448,7 +448,8 @@ export const swIntelPeople = {
   surveyLede:
     "Thirty days after the last day, with the leaver's consent given at " +
     "exit. HR sees groups, never a single answer.",
-  surveyStatAnswers: "Answers so far",
+  surveyStatAnswers: "Answers",
+  surveyStatSoFar: "Answers so far",
   surveyStatConsents: "Consents given",
   surveyStatWaiting: "Surveys waiting",
   surveyWhyHead: "Why people left",

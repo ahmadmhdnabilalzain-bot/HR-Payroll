@@ -49,7 +49,7 @@ export function SurveyPage() {
         lede={t("swIntelPeople.surveyLede")}
         back={{ label: t("swIntelPeople.knowBackMoves"),
           href: "#/people/moves/leavers" }} />
-      <Strip items={[[t("swIntelPeople.surveyStatAnswers"), all],
+      <Strip items={[[t("swIntelPeople.surveyStatSoFar"), all],
         [t("swIntelPeople.surveyStatConsents"),
           Object.values(i.is.surveyConsent).filter((c) => c.yes).length],
         [t("swIntelPeople.surveyStatWaiting"),
