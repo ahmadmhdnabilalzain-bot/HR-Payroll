@@ -79,7 +79,7 @@ export const rot = {
   newGap: "A new coverage gap: {what}.",
   apply: "Put on the roster as a draft",
   nothing: "Nothing to write: the roster already matches.",
-  hrOnly: "HR and branch managers put a rotation on the roster.",
+  hrOnly: "HR and managers put a rotation on the roster.",
   toastApplied: "{n} days are on the roster as a draft. Publish each week " +
     "when you are ready.",
   aApplied: "{who} put the {name} rotation on the {branch} roster from " +
