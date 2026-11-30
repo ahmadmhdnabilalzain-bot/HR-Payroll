@@ -17,7 +17,8 @@ import { reducePayables, type BillInput } from "../payables/state";
  * receipt of an item line also yields stock movement intents and the
  * accrual goes to the stock account; off, receipt only, no movement,
  * the accrual goes to the line's expense account. The stock module
- * reads `stockIntents` (postings.ts) and calls `provideStock` at merge.
+ * reads `stockIntents` (stock-intents.ts) and calls `provideStock` at
+ * merge.
  */
 export interface PayablesPort {
   available: boolean;
@@ -65,6 +66,17 @@ export function provideStock(p: StockPort | null): void {
   provided = p;
 }
 
+/** The port for a given provider and switch (the default reads both). */
+export const stockPortWith = (p: StockPort | null, on: boolean)
+  : StockPort => p !== null && on && p.on ? p : NO_STOCK;
+
 export function stockPort(): StockPort {
-  return provided !== null && enabled("stock") ? provided : NO_STOCK;
+  return stockPortWith(provided, provided !== null && enabled("stock"));
 }
+
+/** The account a received order line accrues to: the stock account
+ * when stock is on and the line is a known item, else its own. */
+export const accrualAccount = (l: { account: string;
+  itemId: string | null }, stock: StockPort): string =>
+  stock.on && l.itemId !== null && stock.hasItem(l.itemId)
+    ? stock.account : l.account;

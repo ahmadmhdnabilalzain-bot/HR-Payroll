@@ -27,6 +27,7 @@ export * from "./ledger-dimensions";
 export * from "./ledger-journal";
 export * from "./ledger-posting";
 export * from "./ledger-payables";
+export * from "./purchase";
 export * from "./ledger-month-end";
 export * from "./tenant-config";
 export * from "./docread-map";

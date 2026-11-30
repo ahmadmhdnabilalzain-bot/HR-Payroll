@@ -1,6 +1,7 @@
-import { Page } from "./Bits";
-import type { Pur } from "./usePur";
-
-export const OrderList = (_p: { pur: Pur }) => <Page title="OrderList" />;
-export const OrderForm = (_p: { pur: Pur; id: string; from?: string }) => <Page title="OrderForm" />;
-export const OrderPage = (_p: { pur: Pur; id: string }) => <Page title="OrderPage" />;
+/**
+ * Purchase orders (area 3): the list, the draft form and the order's
+ * page, each in its own file (order-list, order-form, order-page).
+ */
+export { OrderList } from "./order-list";
+export { OrderForm } from "./order-form";
+export { OrderPage } from "./order-page";

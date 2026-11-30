@@ -69,7 +69,7 @@ describe("purchaseNet and line amounts", () => {
   it("telescopes three partial receipts of 333 milli at unit 1", () => {
     // per receipt 0.333 rounds to 0; cumulative rounding telescopes
     const cum = [333, 666, 999].map((q) => purchaseNet(q, 1));
-    const steps = cum.map((c, i) => c - (i === 0 ? 0 : cum[i - 1]));
+    const steps = cum.map((c, i) => c - (i === 0 ? 0 : cum[i - 1]!));
     expect(steps.reduce((a, b) => a + b, 0)).toBe(purchaseNet(999, 1));
     expect(cum).toEqual([0, 1, 1]);
     expect(purchaseNet(999, 1)).toBe(1);
@@ -151,7 +151,7 @@ describe("compareQuotes", () => {
   it("is valid on its last day", () => {
     const r = compareQuotes(lines, [q("A", 1, "2026-11-30",
       { L1: 1, L2: 1 })], "2026-11-30");
-    expect(r.quotes[0].expired).toBe(false);
+    expect(r.quotes[0]!.expired).toBe(false);
     expect(r.recommendedId).toBe("A");
   });
 
@@ -185,7 +185,7 @@ describe("compareQuotes", () => {
     });
     const r = compareQuotes([], [q("A", 0, "2026-12-01", {})],
       "2026-11-30");
-    expect(r.quotes[0].complete).toBe(true);
+    expect(r.quotes[0]!.complete).toBe(true);
     expect(r.recommendedId).toBe("A");
     expect(() => compareQuotes(lines, [], "30/11/2026")).toThrow(/asOf/);
     expect(() => compareQuotes(lines, [q("A", 1, "2026-02-30", {})],
