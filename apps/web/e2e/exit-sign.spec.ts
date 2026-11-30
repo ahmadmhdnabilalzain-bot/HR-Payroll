@@ -41,6 +41,12 @@ test("the leaver signs in the app; the cancellation step then opens",
     await page.getByRole("tab", { name: "Settlement document" }).click();
     // The default document is the settlement, unchanged by the settings.
     await expect(page.locator("main")).toContainText("191,702.27");
+    // The days served are derived from the records (24cm, 24cn): shown
+    // read-only with their basis, and there is nothing to type.
+    await expect(page.getByTestId("notice-served")).toContainText(
+      "Derived from the attendance record: 40 of 40 notice days");
+    await expect(page.getByTestId("notice-served").locator("input"))
+      .toHaveCount(0);
     await page.getByRole("button", { name: "Issue the settlement document" })
       .click();
     await expect(page.locator("main")).toContainText(
