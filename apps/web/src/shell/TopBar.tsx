@@ -1,6 +1,6 @@
 import { seatOf } from "../nav/seats";
 import { PRODUCT_NAME } from "../brand";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -17,30 +17,13 @@ import s from "./TopBar.module.css";
 
 export function Ribbon() {
   const { lang, t } = useLocale();
-  const [open, setOpen] = useState(false);
-  // Touch has no title tooltip: a tap on the ribbon shows the hint.
+  // A notice, not a control: nothing to tap (the 44 px target rule), the
+  // fuller sentence is its tooltip and is read out with it.
   return (
-    <div
-      className={s.ribbon}
-      data-demo-banner=""
-      title={t("shell.ribbonHint")}
-      role="button"
-      tabIndex={0}
-      aria-expanded={open}
-      onClick={() => setOpen((v) => !v)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setOpen((v) => !v);
-        }
-      }}
-    >
+    <div className={s.ribbon} data-demo-banner=""
+      title={t("shell.ribbonHint")}>
       <span>{t("shell.ribbon", { product: PRODUCT_NAME[lang] })}</span>
-      {open ? (
-        <span className={s.ribbonHint} role="status">
-          {t("shell.ribbonHint")}
-        </span>
-      ) : null}
+      <span className="visually-hidden">{t("shell.ribbonHint")}</span>
     </div>
   );
 }

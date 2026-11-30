@@ -26,9 +26,10 @@ const LEAVE_MS = 160;
  * A strip of tabs (concept D): one tab stop, arrows move between tabs,
  * Home and End jump, Enter or Space opens the focused tab, Delete closes
  * it; a closed tab shrinks away and a new one grows in (both skipped
- * under reduced motion). Roles: tablist, tab (aria-selected), close
- * buttons outside the tab element, so a tab is one control. Used for
- * the shell's open pages; any list of views can use it.
+ * under reduced motion). Each tab is a page (it changes the route), so
+ * the strip is a labelled navigation landmark and the current tab says
+ * aria-current="page" (not the tablist pattern, which needs panels).
+ * Used for the shell's open pages; any list of pages can use it.
  */
 export function TabsBar(p: {
   label: string;
@@ -39,8 +40,6 @@ export function TabsBar(p: {
   onNew?(): void;
   newLabel?: string;
   closeLabel(title: string): string;
-  /** The element the tabs control (aria-controls), when there is one. */
-  panelId?: string;
   className?: string;
 }) {
   const row = useRef<HTMLDivElement>(null);
@@ -103,16 +102,17 @@ export function TabsBar(p: {
     }
   };
   return (
-    <div ref={row} role="tablist" aria-label={p.label} data-tabs=""
+    <nav ref={row} aria-label={p.label} data-tabs=""
       className={`${s.bar} ${p.className ?? ""}`} onKeyDown={onKey}>
       {shown.map(({ item, leaving }) => (
         <div key={item.id} className={s.tab}
           data-active={item.id === p.activeId}
           data-enter={!seen.current.has(item.id) || undefined}
           data-leaving={leaving || undefined}>
-          <button type="button" role="tab" data-tab={item.id}
-            className={s.label} aria-selected={item.id === p.activeId}
-            aria-controls={p.panelId} tabIndex={leaving ? -1
+          <button type="button" data-tab={item.id}
+            className={s.label}
+            aria-current={item.id === p.activeId ? "page" : undefined}
+            tabIndex={leaving ? -1
               : item.id === tabbable ? 0 : -1}
             onFocus={() => setStop(item.id)}
             onClick={() => p.onSelect(item.id)}>
@@ -145,6 +145,6 @@ export function TabsBar(p: {
           </svg>
         </button>
       )}
-    </div>
+    </nav>
   );
 }

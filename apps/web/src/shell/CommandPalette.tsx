@@ -159,7 +159,7 @@ function Palette(p: { onClose(): void; mode: CommandMode }) {
       .filter((c) => c.group === "actions")],
     people: ranked(all, text).filter((c) => c.group === "people"),
     go: ranked(all, text).filter((c) => c.group === "go"), recent };
-  const order = groupsFor(scope, text);
+  const order = groupsFor(scope, text, act.commands.length > 0);
   const ordered = order.flatMap((g) => byGroup[g]);
   const shown = ordered;
   const cur = shown[at];

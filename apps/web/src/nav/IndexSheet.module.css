@@ -285,7 +285,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .dialog {
     inset-block-start: 0;
     block-size: 100dvh;
@@ -327,5 +327,14 @@
 
   .row {
     min-block-size: 48px;
+  }
+}
+
+@media (pointer: coarse) {
+  .pill,
+  .close,
+  .quiet,
+  .filter input {
+    min-block-size: 44px;
   }
 }

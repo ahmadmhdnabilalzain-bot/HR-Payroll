@@ -109,8 +109,14 @@
   overscroll-behavior: contain;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .drawer {
     inline-size: 100vw;
+  }
+}
+
+@media (pointer: coarse) {
+  .close {
+    min-block-size: 44px;
   }
 }

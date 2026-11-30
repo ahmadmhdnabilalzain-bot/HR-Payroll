@@ -227,8 +227,14 @@
   transform: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .rail {
     display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .footBtn {
+    block-size: 44px;
   }
 }

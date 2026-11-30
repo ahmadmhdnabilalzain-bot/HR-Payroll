@@ -360,10 +360,14 @@
 }
 
 /* Phone: sections move to a bottom bar; the top keeps the tools. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .inner {
-    gap: var(--space-2);
-    padding-inline: var(--space-4);
+    gap: var(--space-1);
+    padding-inline: var(--space-3);
+  }
+
+  .langBtn {
+    padding-inline: var(--space-1);
   }
 
   .roleText,
@@ -394,7 +398,11 @@
   }
 
   .tools {
-    gap: var(--space-1);
+    gap: 0;
+  }
+
+  .langBtn {
+    font-size: var(--text-sm);
   }
 
   .brand {
@@ -402,7 +410,8 @@
   }
 
   .brand :global(.wordmark) {
-    block-size: 15px;
+    block-size: auto;
+    inline-size: 92px;
   }
 
   .search {

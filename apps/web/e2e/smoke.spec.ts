@@ -60,10 +60,13 @@ test("an entry survives a reload, and reset clears it", async (
 test("dark-theme", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("heading", { level: 1 }).waitFor();
-  const desk = page.getByRole("button", { name: "Switch to dark theme" });
-  // On a phone the theme sits in the one overflow menu (the avatar).
-  if (await desk.isVisible()) await desk.click();
-  else {
+  // On a desktop the four-way theme switch sits in the display menu
+  // (top bar); on a phone it sits in the one overflow menu (the avatar).
+  const desk = page.getByRole("button", { name: "Display and language" });
+  if (await desk.isVisible()) {
+    await desk.click();
+    await page.getByRole("radio", { name: "Ink" }).click();
+  } else {
     await page.getByRole("button", { name: /Signed in as/ }).click();
     await page.getByRole("menuitem", { name: "Switch to dark theme" })
       .click();

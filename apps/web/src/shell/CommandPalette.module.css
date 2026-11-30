@@ -318,7 +318,7 @@
 
 /* Phone: the command surface is a full sheet; the preview becomes a
  * strip under the list (the open button stays reachable). */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .dialog {
     inset: 0;
     inline-size: 100vw;
@@ -369,6 +369,13 @@
 /* Touch: rows are 44 px. */
 @media (pointer: coarse) {
   .item {
+    min-block-size: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .open,
+  .openTab {
     min-block-size: 44px;
   }
 }
