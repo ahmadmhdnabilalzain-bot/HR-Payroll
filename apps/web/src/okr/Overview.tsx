@@ -28,7 +28,10 @@ export function Overview(p: { cycleId?: string | undefined }) {
     "work lines up.";
   return (
     <section className={s.page} aria-labelledby="okr-h">
-      <PageHead id="okr-h" title="Objectives and key results" lede={lede}
+      <PageHead id="okr-h"
+        state={{ word:
+          cycle.state === "open" ? "Open" : "Closed" }}
+        title="Objectives and key results" lede={lede}
         actions={(
           <>
             <a className={`${b.btn} ${b.secondary}`} href={okrHref("tree")}>

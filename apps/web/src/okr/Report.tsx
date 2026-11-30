@@ -28,7 +28,8 @@ export function Report(p: { cycleId?: string | undefined }) {
   const t = tally(objs, krs);
   return (
     <section className={s.page} aria-labelledby="rep-h">
-      <PageHead id="rep-h" title="OKR report"
+      <PageHead id="rep-h"
+        state={{ word: cycle.label }} title="OKR report"
         lede={`${cycle.label}: every objective and key result you may see,
           as one table.`}
         back={{ label: "Objectives", href: okrHref() }}

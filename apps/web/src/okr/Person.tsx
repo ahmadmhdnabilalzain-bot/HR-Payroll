@@ -26,7 +26,10 @@ export function Person(p: { id: string | "me" }) {
   const t = tally(objs, krs);
   return (
     <section className={s.page} aria-labelledby="per-h">
-      <PageHead id="per-h" title={mine ? "My OKRs" : who.name.en}
+      <PageHead id="per-h"
+        state={{ word:
+          mine ? "Mine" : "Read only" }}
+        title={mine ? "My OKRs" : who.name.en}
         lede={mine ? "Your objectives and key results, and how they line " +
           "up with your department's." : `${who.role.en}, ${
           who.department.en}.`}

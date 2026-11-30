@@ -58,7 +58,7 @@ export function PageHead(p: { title: string; lede?: string | undefined;
           <h1 className={s.title} id={p.id}>{p.title}</h1>
           {p.badge !== undefined && p.badge !== null && p.badge !== false
             ? <span data-d="state">{p.badge}</span>
-            : p.state !== undefined && <StateWord state={p.state} />}
+            : <StateWord state={p.state ?? { word: t("tpl.stateOpen") }} />}
         </div>
         {p.actions !== undefined && p.actions !== null &&
           p.actions !== false && (

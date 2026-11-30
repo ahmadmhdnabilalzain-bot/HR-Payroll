@@ -14,7 +14,8 @@ export function Departments() {
   const name = useName();
   return (
     <section className={s.page} aria-labelledby="deps-h">
-      <PageHead id="deps-h" title="Department objectives"
+      <PageHead id="deps-h"
+        state={{ word: "Open to all staff" }} title="Department objectives"
         lede="Each department's objectives are open to all staff of the
           bank: it is how everyone sees what the others are working on."
         back={{ label: "Objectives", href: okrHref() }} />

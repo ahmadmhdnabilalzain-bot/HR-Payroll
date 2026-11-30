@@ -57,7 +57,10 @@ export function Review(p: { cycleId: string }) {
   };
   return (
     <section className={s.page} aria-labelledby="rv-h">
-      <PageHead id="rv-h" title={`Review: ${cycle.label}`}
+      <PageHead id="rv-h"
+        state={{ word:
+          cycle.state === "open" ? "Open" : "Closed" }}
+        title={`Review: ${cycle.label}`}
         lede="What moved, what slipped, what was decided and what carries
           on. The summary is drafted from the numbers: edit it."
         back={{ label: "Objectives", href: okrHref("cycle", cycle.id) }}
