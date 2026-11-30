@@ -1,7 +1,7 @@
 import type { DemoData } from "../demo/data/types";
 import { createT } from "../i18n/t";
 import type { PdfDoc, PdfSigner } from "../pdf/types";
-import { letterLines, ruleWord, rungWord } from "./letter";
+import { heldLetter, letterLines, ruleWord, rungWord } from "./letter";
 import type { WarnCase } from "./state";
 
 /**
@@ -29,7 +29,7 @@ export function warningPdf(d: DemoData, k: WarnCase): PdfDoc {
     meta: [[t("warnings.pdfEmployee"), `${person?.name.en ?? ""} (${
       person?.number ?? ""})`], [t("warnings.pdfRule"),
       ruleWord(k.ruleId, "en")]],
-    sections: [{ paragraphs: letterLines(k.letter.en) }],
+    sections: [{ paragraphs: letterLines(heldLetter(d, k, "en")) }],
     signers,
     verifyOf: { letterId: k.id, employeeId: k.employeeId },
   };

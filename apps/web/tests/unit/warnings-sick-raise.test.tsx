@@ -16,9 +16,14 @@ const rec = (from: string, to: string, days: number, by: string) => ({
     noShowKey: null, proofNeeded: false, recordedBy: by, role: "hr",
     recordedOn: source.at({}).people.asOf } }) as unknown as Action;
 
+/** Sick cases only: the demo's seeded history holds two others. */
+const sickCases = (s: { warnCases: { sick?: unknown }[] }): number =>
+  s.warnCases.filter((c) => c.sick !== undefined).length;
+
 /** Two sick records that share 7 Oct; a case is open on the first. */
 function Seed(p: { children: React.ReactNode }) {
   const { state, dispatch } = useDemo();
+  const n = sickCases(state);
   const [done, setDone] = useState(false);
   useEffect(() => {
     dispatch(rec("2026-10-05", "2026-10-07", 3, "hr"));
@@ -26,7 +31,7 @@ function Seed(p: { children: React.ReactNode }) {
     setDone(true);
   }, [dispatch]);
   useEffect(() => {
-    if (!done || state.absences.length < 2 || state.warnCases.length > 0) {
+    if (!done || state.absences.length < 2 || n > 0) {
       return;
     }
     const first = state.absences.find((r) => r.startDate === "2026-10-05")!;
@@ -35,8 +40,8 @@ function Seed(p: { children: React.ReactNode }) {
       days: ["2026-10-05", "2026-10-06", "2026-10-07"],
       authorityReport: true, medicalReport: false,
       bookedOn: "2026-10-01", bookedBy: "hr" } } as unknown as Action);
-  }, [done, state.absences, state.warnCases.length, dispatch]);
-  return state.warnCases.length > 0 ? <>{p.children}</> : null;
+  }, [done, state.absences, n, dispatch]);
+  return n > 0 ? <>{p.children}</> : null;
 }
 
 function Second() {
@@ -44,7 +49,7 @@ function Second() {
   const other = state.absences.find((r) => r.startDate === "2026-10-07")!;
   return (<>
     <SickRaise source={`rec:${other.id}`} />
-    <p data-testid="n">{state.warnCases.length}</p>
+    <p data-testid="n">{sickCases(state)}</p>
   </>);
 }
 

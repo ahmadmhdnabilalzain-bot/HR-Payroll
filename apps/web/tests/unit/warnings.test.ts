@@ -3,7 +3,7 @@ import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { loadTimeSource, peekTime } from "../../src/demo/data/time-load";
 import type { TimeData } from "../../src/demo/data/time-types";
-import { INITIAL, reduce, type Action, type DemoState }
+import { INITIAL as START, reduce, type Action, type DemoState }
   from "../../src/demo/state";
 import { personFor } from "../../src/demo/time-off";
 import { itemHref } from "../../src/item/href";
@@ -14,7 +14,7 @@ import { warnNotes, warnTasks } from "../../src/warnings/feeds";
 import { mayAct, profileCount, visibleCases, waitsForHr }
   from "../../src/warnings/model";
 import { warningPdf } from "../../src/warnings/pdf";
-import { DEFAULT_SETTINGS, referenceOf, type WarnAction }
+import { DEFAULT_SETTINGS, referenceOf, WARN_EMPTY, type WarnAction }
   from "../../src/warnings/state";
 import { allSuggestions, draftOf, stepFor, suggestionsFor }
   from "../../src/warnings/suggest";
@@ -26,6 +26,9 @@ const ABSENT = "emp-005";
 const HR = d.people.personas().hrId;
 const EMP = d.people.personas().employeeId;
 let time: TimeData;
+/** The flows below walk from no case at all; the seeded history is
+ * tested in warnings-seed.test.ts. */
+const INITIAL: DemoState = { ...START, ...WARN_EMPTY };
 
 const send = (s: DemoState, a: WarnAction): DemoState =>
   reduce(s, a as unknown as Action);
@@ -57,11 +60,15 @@ beforeAll(async () => {
 
 describe("the untouched demo story has nothing new", () => {
   it("every rule starts off, so there is no suggestion, task or note", () => {
-    expect(INITIAL.warnSettings.rules.every((r) => !r.enabled)).toBe(true);
-    expect(allSuggestions(d, INITIAL, time)).toEqual([]);
-    expect(warnTasks(d, INITIAL)).toEqual([]);
-    expect(warnNotes(d, INITIAL)).toEqual([]);
-    expect(INITIAL.warnCases).toEqual([]);
+    expect(START.warnSettings.rules.every((r) => !r.enabled)).toBe(true);
+    expect(allSuggestions(d, START, time)).toEqual([]);
+    for (const r of ["hr", "gm", "manager", "employee", "it"] as const) {
+      expect(warnTasks(d, role(START, r))).toEqual([]);
+      expect(warnNotes(d, role(START, r))).toEqual([]);
+    }
+    // Two seeded cases, decided before the demo began (seed.ts).
+    expect(START.warnCases.map((c) => c.status)).toEqual(["issued",
+      "revoked"]);
   });
 });
 
