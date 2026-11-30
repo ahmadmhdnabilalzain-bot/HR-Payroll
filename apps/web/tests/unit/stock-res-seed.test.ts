@@ -36,10 +36,13 @@ describe("the stock hold seed", () => {
   });
 
   it("reduces free stock only by the live holds, and no item is low", () => {
-    expect(reservedQty(w, "item-s1", TODAY)).toBe(10);
-    expect(freeQty(w, "item-s1", TODAY)).toBe(50);
-    expect(freeQty(w, "item-s2", TODAY)).toBe(10);
-    expect(freeQty(w, "item-s5", TODAY)).toBe(35);
+    expect(reservedQty(w, "item-s4", TODAY)).toBe(100);
+    expect(freeQty(w, "item-s4", TODAY)).toBe(500);
+    expect(freeQty(w, "item-s5", TODAY)).toBe(25);
+    // Paper, toner and cleaner are untouched (the POS demo sells them).
+    expect(freeQty(w, "item-s1", TODAY)).toBe(60);
+    expect(freeQty(w, "item-s2", TODAY)).toBe(12);
+    expect(freeQty(w, "item-s3", TODAY)).toBe(120);
     expect(lowRows(w, TODAY)).toEqual([]);
   });
 
@@ -50,7 +53,7 @@ describe("the stock hold seed", () => {
     expect(rel.res.find((r) => r.id === "res-s1")!.status)
       .toBe("released");
     const add = reduceStock(seat, { type: "stk-res-add",
-      itemId: "item-s1", locId: "loc-s1", qty: 5, ref: "Job", until: "",
+      itemId: "item-s4", locId: "loc-s1", qty: 5, ref: "Job", until: "",
       date: TODAY, by: "emp-028", on: TODAY }).stock;
     expect(add.res.map((r) => r.id)).toContain("res-5");
   });
