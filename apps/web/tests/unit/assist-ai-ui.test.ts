@@ -34,7 +34,8 @@ describe("words-ai", () => {
   });
   it("never claims real AI or 'approved'", () => {
     const en = Object.values(WORDS_AI).map((p) => p[0]).join("\n");
-    expect(en).not.toMatch(/\bAI\b|artificial|intelligen|smart|LLM|GPT|powered/i);
+    expect(en).not.toMatch(/\bAI\b|artificial|intelligen|smart|LLM|GPT/i);
+    expect(en).not.toMatch(/powered/i);
     expect(en).not.toMatch(/\bapprov/i);
   });
 });
