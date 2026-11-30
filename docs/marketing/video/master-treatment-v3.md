@@ -97,7 +97,7 @@ interface, in the spatial style of section 4.2; never a full page).
 | 14 | 1:25 | 4 s | PP | The closed case: the amount, two names with their days, the word Closed | Macro in depth. |
 | 15 | 1:29 | 5 s | F | A calendar and a clock; a colleague looks up | The music gathers. |
 | 16 | 1:34 | 5 s | DM | The figure fills the frame; its digits roll into place: AED 933,730.94 | Look frame 2. Section 4.3. |
-| 17 | 1:39 | 7 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected | Macro: two lines and one field. |
+| 17 | 1:39 | 7 s | PP | What is missing is found and one item corrected; then the real Payroll checks screen: two people paid to one account | Macro: two lines and one field. |
 | 18 | 1:46 | 3 s | DM | A gap in the line closes; the line runs clean to the payday mark | The low impact of section 5. |
 | 19 | 1:49 | 4 s | F | The manager again, at the desk, looking at one page | The film returns to the person who asked. |
 | 20 | 1:53 | 7 s | PP | The answer, on the figure itself: lower than September by AED 19,669.06, and three names with the reason beside each: left, joined, loan | The real "why this number" of the product, as three large lines. The opening question is answered here. |
@@ -145,7 +145,7 @@ as a separate stem so a recorded human voice can replace it (recommended for the
 | 06 | And the person who signs it asks: why is it this number? |
 | 08 | This is MubinFlow. |
 | 08 | Your people, their time, their pay and your books, in one place. |
-| 09 | Designed for UAE businesses. |
+| 09 | Built for organisations in the UAE, in Arabic and English. |
 | 10 | It starts with people. |
 | 10 | One record for each person, and everyone looking at the same picture. |
 | 12 | A visa is about to expire. |
@@ -153,8 +153,8 @@ as a separate stem so a recorded human voice can replace it (recommended for the
 | 14 | Nothing to chase. |
 | 15 | Then comes payday. |
 | 17 | Before anyone signs, MubinFlow checks for what is missing. |
-| 17 | A bank account not on file. A number typed wrong. |
-| 18 | Fixed before payday, not after. |
+| 17 | And for what needs a second look: two people paid to one account. |
+| 18 | Caught before payday, not after. |
 | 19 | And the question from the start? |
 | 20 | Now the answer is on the page: who left, who joined, and what changed. |
 | 21 | So the one who asked can sign. One signs off, another releases. |
@@ -355,3 +355,21 @@ connector (OpenArt) is connected and could make the faceless atmosphere test of 
 The 50 stills, the 25 video-only screens and the captures stay on the branch. The screens are the source of
 the nine product-proof moments; the flat-window shot engine is not reused. A 90-second version is cut from
 this film after it is approved (beats 01, 04 to 08, 15 to 24, 32, 33), not built separately.
+
+## Revision for a bank's board (30 Nov 2026, evening)
+
+The first audience is a bank's board and executives. Changes made before the first assembled cut, so there is
+one version to judge and not two:
+
+- Beat 09 voice: "Built for organisations in the UAE, in Arabic and English." (was "Designed for UAE businesses.")
+- Beat 17 now holds two real screens in turn: what is missing is found first, then the product's own Payroll
+  checks page ("Two people are paid to one account", "A bank account changed shortly before pay day"). Voice:
+  "And for what needs a second look: two people paid to one account." Beat 18: "Caught before payday, not after."
+- Nothing retail, stock, manufacturing or point of sale appears anywhere in the film.
+- Considered and left out of the main film: the access review for leavers and the cash-flow forecast (both real
+  and strong, but each would interrupt the single pay-run story; the forecast and the assistant are used in the
+  reels), the Emiratisation optimiser (its page names a regulator's rule), entities (group view is off in the
+  demo). The full survey is in `wave8-screens-for-film.md`.
+- Reels: reel 2 is the corporate relationship pipeline (stages as the product names them: New, Contacted,
+  Meeting, Application, Under review); reel 4 opens its proof on Payroll checks; reel 6 shows the report builder
+  and the assistant, with the sentence that each answer names the rule it followed.

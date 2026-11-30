@@ -92,8 +92,8 @@
     },
     {
      "id": "b3",
-     "text": "Designed for UAE businesses.",
-     "say": "Designed for U A E businesses.",
+     "text": "Built for organisations in the UAE, in Arabic and English.",
+     "say": "Built for organisations in the U A E, in Arabic and English.",
      "gap": 0.4
     }
    ]
@@ -184,12 +184,12 @@
     },
     {
      "id": "e3",
-     "text": "A bank account not on file. A number typed wrong.",
+     "text": "And for what needs a second look: two people paid to one account.",
      "gap": 0.35
     },
     {
      "id": "e4",
-     "text": "Fixed before payday, not after.",
+     "text": "Caught before payday, not after.",
      "gap": 0.4
     }
    ]

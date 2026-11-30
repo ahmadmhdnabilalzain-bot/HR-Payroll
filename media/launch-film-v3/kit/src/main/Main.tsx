@@ -52,7 +52,10 @@ export const beatEl = (b: Beat, v: Vo): React.ReactNode => {
     case 13: return <Stations len={L} />;
     case 14: return <Card3D src="v-pro-case-s6" region={[250, 160, 820, 395]} kicker="PRO-0001" lines={["Nothing to chase."]} sub="The price, the sign-off, the payment and the invoice, together." wideW={900} />;
     case 16: return <Figure len={L} />;
-    case 17: return <Card3D src="L1-fix" later={[{ src: "L3-iban-filled", at: 3.4 }]} region={[110, 548, 770, 350]} kicker="Before anyone signs" lines={["What is missing", "is found first."]} wideW={900} />;
+    case 17: return <>
+      <Sequence durationInFrames={90}><Card3D src="L1-fix" region={[110, 548, 770, 350]} kicker="Before anyone signs" lines={["What is missing", "is found first."]} wideW={900} /></Sequence>
+      <Sequence from={90}><Card3D src="w8-intel-fraud" region={[258, 566, 640, 304]} kicker="Before the money moves" lines={["What needs a second", "look is shown."]} wideW={900} /></Sequence>
+    </>;
     case 18: return <GapCloses len={L} />;
     case 20: return <Answer />;
     case 21: return <Sig />;

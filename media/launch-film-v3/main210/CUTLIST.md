@@ -14,7 +14,7 @@ stem `main210/vo_am_fenrir_working.m4a` (separate from music and effects). Clip 
 | 06 | 0:35.0 | 6 s | DM | Why is it this number? Hold. Cut to black on the beat. |  | And the person who signs it asks: why is it this number? (0:35.4) |
 | 07 | 0:41.0 | 8 s | DM (3D) | The threads pull into one line; the camera travels through the structure |  | (music) |
 | 08 | 0:49.0 | 6 s | DM | The wordmark, on the audio signature |  | This is MubinFlow. (0:49.7) / Your people, their time, their pay and your books, in one place. (0:52.0) |
-| 09 | 0:55.0 | 5 s | F | Morning. The same desk, the same manager, unhurried | F09 take 1, 0.5 to 5.5 | Designed for UAE businesses. (0:55.8) |
+| 09 | 0:55.0 | 5 s | F | Morning. The same desk, the same manager, unhurried | F09 take 1, 0.5 to 5.5 | Built for organisations in the UAE, in Arabic and English. (0:55.8) |
 | 10 | 1:00.0 | 6 s | F | People: someone new is welcomed; a team at a table | F10b take 2, 1.5 to 4.5; F10a take 1, 1.0 to 4.0 | It starts with people. (1:00.7) / One record for each person, and everyone looking at the same picture. (1:02.7) |
 | 11 | 1:06.0 | 6 s | DM | A person card leaves the structure, turns, gains depth and opens into that person's record |  | (music) |
 | 12 | 1:12.0 | 5 s | F | A passport and papers on a desk, hands | F14a take 2, 1.5 to 4.0; F14b take 1, 0.5 to 3.0 | A visa is about to expire. (1:13.0) |
@@ -22,8 +22,8 @@ stem `main210/vo_am_fenrir_working.m4a` (separate from music and effects). Clip 
 | 14 | 1:25.0 | 4 s | PP | The closed case: the amount, two names with their days, the word Closed |  | Nothing to chase. (1:25.7) |
 | 15 | 1:29.0 | 5 s | F | A calendar and a clock; a colleague looks up | F17 take 2, 0.5 to 5.5 | Then comes payday. (1:31.4) |
 | 16 | 1:34.0 | 5 s | DM | The figure fills the frame; its digits roll into place: AED 933,730.94 |  | (music) |
-| 17 | 1:39.0 | 7 s | PP | Two things are missing: a bank account not on file, a number typed wrong. One is corrected |  | Before anyone signs, MubinFlow checks for what is missing. (1:39.2) / A bank account not on file. A number typed wrong. (1:43.0) |
-| 18 | 1:46.0 | 3 s | DM | A gap in the line closes; the line runs clean to the payday mark |  | Fixed before payday, not after. (1:46.3) |
+| 17 | 1:39.0 | 7 s | PP | What is missing is found and one item corrected; then the real Payroll checks screen: two people paid to one account |  | Before anyone signs, MubinFlow checks for what is missing. (1:39.2) / And for what needs a second look: two people paid to one account. (1:43.0) |
+| 18 | 1:46.0 | 3 s | DM | A gap in the line closes; the line runs clean to the payday mark |  | Caught before payday, not after. (1:46.3) |
 | 19 | 1:49.0 | 4 s | F | The manager again, at the desk, looking at one page | F09 take 2, 1.0 to 5.0 | And the question from the start? (1:49.6) |
 | 20 | 1:53.0 | 7 s | PP | The answer, on the figure itself: lower than September by AED 19,669.06, and three names with the reason beside each: left, joined, loan |  | Now the answer is on the page: who left, who joined, and what changed. (1:53.3) |
 | 21 | 2:00.0 | 6 s | PP | The manager signs: the signature draws, the seal settles; a second name appears beside it |  | So the one who asked can sign. One signs off, another releases. (2:00.3) |

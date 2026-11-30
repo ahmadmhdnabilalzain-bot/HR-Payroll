@@ -172,7 +172,7 @@ export const GapCloses: React.FC<{ len: number }> = ({ len }) => {
       <div style={{ position: "absolute", left: W / 2 - 200, top: y - 200, width: 400, height: 400, borderRadius: 200, border: `2px solid ${C.warm}`, transform: `scale(${0.1 + hit * 1.1})`, opacity: t > 1.2 ? (1 - hit) * 0.9 : 0 }} />
       <div style={{ position: "absolute", left: xr - 8, top: y - 7, width: 16, height: 16, borderRadius: 8, background: C.warm, opacity: t > 1.2 ? 1 : 0 }} />
       <Ruler at={0} y={tall ? H * 0.5 + 6 : y + 6} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: y - (tall ? 240 : 210), textAlign: "center", fontFamily: FONT, fontSize: tall ? 78 : 84, fontWeight: 500, letterSpacing: -2.1, color: C.paper, opacity: pr(t, 1.3, 0.5), transform: `translateY(${(1 - pr(t, 1.3, 0.5, "soft")) * 20}px)` }}>Fixed before payday.</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: y - (tall ? 240 : 210), textAlign: "center", fontFamily: FONT, fontSize: tall ? 78 : 84, fontWeight: 500, letterSpacing: -2.1, color: C.paper, opacity: pr(t, 1.3, 0.5), transform: `translateY(${(1 - pr(t, 1.3, 0.5, "soft")) * 20}px)` }}>Caught before payday.</div>
     </Stage>
   );
 };
