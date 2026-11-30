@@ -102,7 +102,7 @@ const SampleTag: React.FC = () => (
   <div style={{ position: "absolute", right: 110, bottom: 26, fontFamily: FONT, fontSize: 24, color: M.g500, letterSpacing: 0.2 }}>Sample data · Zarqan Demo Bank</div>
 );
 
-/** The film's line: six stations, the current one lit; a warm head marks where the story is. */
+/** The film's line: six stations, the current one lit; a paper head marks where the story is. */
 export const STATIONS = ["People", "PRO", "Payroll", "The working", "The books", "Reach"] as const;
 const Ribbon: React.FC<{ index: number; first: boolean }> = ({ index, first }) => {
   const f = useKitFrame();
@@ -204,7 +204,7 @@ const UiBody: React.FC<{ u: UiShot; len: number }> = ({ u, len }) => {
                 if (hp <= 0) return null;
                 const q = m(h.r[0], h.r[1]);
                 return (
-                  <div key={i} style={{ position: "absolute", left: q.x - 12, top: q.y - 10, width: h.r[2] * q.s + 24, height: h.r[3] * q.s + 20, borderRadius: 14, border: `3px solid ${M.accent}`, boxShadow: `0 0 0 4000px rgba(16,21,28,${0.34 * hp})`, opacity: hp }} />
+                  <div key={i} style={{ position: "absolute", left: q.x - 12, top: q.y - 10, width: h.r[2] * q.s + 24, height: h.r[3] * q.s + 20, borderRadius: 14, border: `3px solid ${M.ring}`, boxShadow: `0 0 0 4000px rgba(16,21,28,${0.34 * hp})`, opacity: hp }} />
                 );
               })}
               {(u.click ?? []).map((c) => {
@@ -350,15 +350,15 @@ const seqFrame = (f: number, len: number, f0: number, f1: number) => Math.round(
 const Seq3dBody: React.FC<{ s: Seq3dShot; len: number }> = ({ s, len }) => {
   const f = useKitFrame();
   const n = nearest(s.seq, seqFrame(f, len, s.f0, s.f1));
-  const nodes = (chainNodes as unknown as { frames: Record<string, { c: [number, number] }[]> }).frames[String(n)];
+  const nodes = (chainNodes as unknown as { frames: Record<string, { centre: [number, number]; bbox: [number, number, number, number] }[]> }).frames[String(n)];
   const lp = s.label ? prog(f, Math.round(s.label.t * FPS), 8, "out") : 0;
   const node = s.label && nodes ? nodes[s.label.node] : null;
   return (
     <>
       <Img src={staticFile(`3d/${s.seq}/${s.seq}_${pad(n)}.png`)} style={{ position: "absolute", inset: 0, width: W, height: H }} />
       {s.label && node ? (
-        <div style={{ position: "absolute", left: node.c[0] * W + 90, top: node.c[1] * H - 26, display: "flex", alignItems: "center", gap: 14, fontFamily: FONT, fontSize: 40, fontWeight: 500, color: M.paper, opacity: lp, transform: `translateX(${(1 - lp) * 18}px)` }}>
-          <span style={{ width: 14, height: 14, borderRadius: 7, background: "#7fbf9c" }} />
+        <div style={{ position: "absolute", left: (node.bbox[2] + 0.02) * W, top: node.centre[1] * H - 26, display: "flex", alignItems: "center", gap: 14, fontFamily: FONT, fontSize: 40, fontWeight: 500, color: M.paper, opacity: lp, transform: `translateX(${(1 - lp) * 18}px)` }}>
+          <span style={{ width: 14, height: 14, borderRadius: 7, background: M.paper }} />
           {s.label.text}
         </div>
       ) : null}
@@ -396,8 +396,9 @@ const PinBody: React.FC<{ s: PinShot; len: number }> = ({ s, len }) => {
           {later.map((l, i) => (l.p > 0 ? <Img key={i} src={staticFile(`cap/${l.src}.png`)} style={{ position: "absolute", inset: 0, width: vp[0], height: vp[1], opacity: l.p }} /> : null))}
         </div>
       ) : null}
+      {(HAVE[key + "_glass"] ?? []).includes(n) ? <Img src={staticFile(`3d/b/${key}_glass_${pad(n)}.png`)} style={{ position: "absolute", inset: 0, width: W, height: H, mixBlendMode: "screen" }} /> : null}
       {s.under ? (
-        <div style={{ position: "absolute", left: 0, right: 0, top: 966, textAlign: "center", fontFamily: FONT, fontSize: 28, color: M.g300, letterSpacing: 0.2, opacity: prog(f, 8, 10, "out") }}>{s.under}</div>
+        <div style={{ position: "absolute", left: 1200, top: 470, width: 560, fontFamily: FONT, fontSize: 36, lineHeight: 1.5, color: M.g300, letterSpacing: 0.2, opacity: prog(f, 8, 10, "out") }}>{s.under.split("  ·  ").map((t, i) => <div key={i} style={{ color: i === 0 ? M.paper : M.g300, fontWeight: i === 0 ? 500 : 400 }}>{t}</div>)}</div>
       ) : null}
     </>
   );

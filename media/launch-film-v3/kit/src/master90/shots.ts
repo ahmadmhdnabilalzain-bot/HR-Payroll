@@ -116,13 +116,13 @@ export const SHOTS: Shot[] = [
     ],
   },
   ui(8, "reports-on-schedule", ["h2", 0, -0.2], "v-report-scheduled-s1", [660, 400, 840], { b: [640, 400, 800], swaps: [{ src: "v-report-scheduled-s2", t: 0.5 }] }),
-  { k: "3d", scene: 8, slug: "audit-chain", at: ["h3", 0, -0.25], seq: "c", f0: 0, f1: 71, copy: C8, label: { text: "Chain checked", node: 6, t: 1.1 } },
+  { k: "3d", scene: 8, slug: "audit-chain", at: ["h3", 0, -0.25], seq: "c", f0: 0, f1: 71, copy: C8, stillAt: 0.97, label: { text: "Chain checked", node: 6, t: 0.95 } },
   ui(8, "chain-checked", ["h3", 4, 0.15], "audit-checked", [600, 300, 780], { b: [580, 300, 720], hl: [{ r: [258, 322, 236, 28], t: 0.3 }], copy: C8, copyKeep: true }),
   { k: "pin", scene: 8, slug: "app-icon", at: ["h4", 0, -0.3], variant: "phone", src: "v-phone-springboard-s1", swaps: [{ src: "v-phone-springboard-s2", t: 0.7 }], f0: 0, f1: 47 },
   { k: "pin", scene: 8, slug: "app-goes-with-you", at: ["h4", 4, 0.0], variant: "phone", src: "v-phone-leave-s1", f0: 47, f1: 71, under: "iOS and Android apps  ·  App Store  ·  Google Play" },
 
   /* ---- 09 Brand finale (82-90) */
-  { k: "3d", scene: 9, slug: "lines-converge", at: 82.0, seq: "d", f0: 0, f1: 36 },
-  { k: "3d", scene: 9, slug: "wordmark-forms", at: ["i1", 0, -0.1], seq: "d", f0: 36, f1: 95 },
+  { k: "3d", scene: 9, slug: "lines-converge", at: 82.0, seq: "d", f0: 26, f1: 52 },
+  { k: "3d", scene: 9, slug: "wordmark-forms", at: ["i1", 0, -0.1], seq: "d", f0: 52, f1: 95 },
   { k: "end", scene: 9, slug: "end-card", at: 85.6 },
 ];

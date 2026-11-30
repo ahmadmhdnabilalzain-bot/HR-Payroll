@@ -1,1 +1,67 @@
-{"frames":{}}
+{
+ "fps": 24,
+ "res": [
+  1280,
+  720
+ ],
+ "variant": "phone",
+ "order": [
+  "top-left",
+  "top-right",
+  "bottom-right",
+  "bottom-left"
+ ],
+ "coords": "normalised image coords, x right, y down, 0..1",
+ "screen_aspect": {
+  "panel": [
+   1440,
+   900
+  ],
+  "phone": [
+   390,
+   844
+  ]
+ },
+ "screen_corner_radius_frac_of_width": {
+  "panel": 0.0101,
+  "phone": 0.11578
+ },
+ "frames": {
+  "35": [
+   [
+    0.408864,
+    0.161939
+   ],
+   [
+    0.589032,
+    0.166658
+   ],
+   [
+    0.594499,
+    0.868374
+   ],
+   [
+    0.412794,
+    0.876077
+   ]
+  ],
+  "65": [
+   [
+    0.408525,
+    0.13403
+   ],
+   [
+    0.589998,
+    0.13963
+   ],
+   [
+    0.59481,
+    0.846175
+   ],
+   [
+    0.41189,
+    0.853227
+   ]
+  ]
+ }
+}

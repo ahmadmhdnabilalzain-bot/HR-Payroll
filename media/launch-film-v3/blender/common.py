@@ -29,7 +29,7 @@ GREY_1 = "#e4e6e9"
 GREY_2 = "#c9ccd1"
 GREY_3 = "#868c95"
 GREY_4 = "#5b6068"
-WARM = "#F0B65A"
+WARM = "#f4f6f8"  # was a warm accent (#F0B65A); the film is ink, paper and grey only
 
 
 # --------------------------------------------------------------------------- colour
