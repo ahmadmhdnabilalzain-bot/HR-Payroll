@@ -52,7 +52,7 @@ function Library() {
         {asked === null ? null : (
           <Answer question={asked} key={asked} />)}
         <section aria-labelledby="lib" className={s.stack}>
-          <h2 id="lib" style={{ margin: 0 }}>{t("swProMeDocs.polAll")}</h2>
+          <h2 id="lib" className={p.sectionTitle}>{t("swProMeDocs.polAll")}</h2>
           <ul className={p.list}>
             {lib.map((x) => {
               const ack = state.policyAcks[ackKey(me, x.id)];

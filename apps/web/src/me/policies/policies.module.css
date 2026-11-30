@@ -197,3 +197,10 @@
     inline-size: 100%;
   }
 }
+
+/* A section title on the page: the 17 px headline step, not the
+ * browser default for an h2. */
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+}

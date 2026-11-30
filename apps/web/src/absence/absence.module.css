@@ -126,6 +126,17 @@
   font-size: var(--text-sm);
 }
 
+@media (pointer: coarse) {
+  .field input,
+  .field select {
+    min-block-size: 44px;
+  }
+}
+
+.field small {
+  font-size: var(--text-2xs);
+}
+
 .fixPanel {
   display: grid;
   gap: var(--space-3);

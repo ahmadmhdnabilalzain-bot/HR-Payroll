@@ -18,7 +18,7 @@ export function Answer(props: { question: string }) {
       aria-label={t("swProMeDocs.polAnswerAria")}>
       {top === undefined ? (
         <>
-          <h2 style={{ margin: 0 }}>{data.policies.notCovered}</h2>
+          <h2 className={p.sectionTitle}>{data.policies.notCovered}</h2>
           <p className={s.muted}>{t("swProMeDocs.polNotFound")}</p>
         </>
       ) : (
