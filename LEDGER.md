@@ -6768,3 +6768,24 @@ tests; e-invoicing readiness storage; server PRO share portal; API notice
 wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
+
+### 24dy-subs. Built: subscriptions and recurring billing (30 Nov 2026)
+Branch claude/build-subscriptions (gap 5 of the module catalogue). A new
+optional module, ON in the master: customer contracts with plans, monthly,
+quarterly and annual billing, draft invoices made through Sales invoicing
+(never issued by this module), renewals with a reminder a month before the
+term ends (the days are data on the industry template), pauses, upgrades
+and downgrades pro rata in whole fils, VAT at the engine's standard rate
+through the same rule pack Sales uses, revenue spread over the term with
+the deferral posted through the ledger's books hook (Dr 4010 Cr 2420 at
+issue, Dr 2420 Cr 4010 each month earned, released if the invoice is
+voided), MRR, ARR and churn tiles with explain drawers, and a customer
+statement. Four industry templates as data (gym, software service,
+insurance renewal, facilities). Details, decisions and open items:
+docs/verification/subscriptions-2026-11-30.md.
+- One new account, 2420 Deferred revenue, in the demo chart and the API
+  starting chart (the drift test holds them together). Journals sit in the
+  sales series; the ledger's source union is unchanged.
+- No headline figure moved: the demo's contracts have no Sales invoice
+  behind them and so post nothing. The chart page gained one line, so the
+  two golden text files changed by that wording only.

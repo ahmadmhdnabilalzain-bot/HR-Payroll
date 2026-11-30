@@ -145,6 +145,8 @@ export const ACCOUNTS: readonly LedgerAccount[] = [
   a("2410", "Intercompany payable", "ذمم دائنة بين الشركات", "liability",
     "credit", "normal",
     "Owed to a group company."),
+  a("2420", "Deferred revenue", "إيرادات مؤجلة", "liability", "credit",
+    "normal", "Subscription invoices issued, not yet earned."),
   a("2610", "Commissions payable", "عمولات مستحقة الدفع", "liability", "credit",
     "normal",
     "Commissions owed to brokers (insurer profile only).",

@@ -5,6 +5,7 @@ import { purchasePostings, ACCRUED, RULE_GRNI, type PurchasePosting }
 import { stockPort } from "../purchase/ports";
 import { salesPostings } from "../sales/postings";
 import { stockPostings } from "../stock/postings";
+import { subscriptionsPostings } from "../subscriptions/postings";
 import type { Mode } from "./accounts";
 import type { BooksPosting } from "./derive";
 
@@ -20,7 +21,7 @@ import type { BooksPosting } from "./derive";
  */
 export function booksPostings(s: DemoState, mode: Mode): BooksPosting[] {
   return [...salesPostings(s, mode), ...stockPostings(s, mode),
-    ...assetPostings(s, mode),
+    ...assetPostings(s, mode), ...subscriptionsPostings(s, mode),
     // Goods received not billed, and its clearing (task 27).
     ...purchasePostings(s, mode).flatMap(withoutStockHalf).map(
       (p): BooksPosting => ({ ...p, source: "purchase" })),

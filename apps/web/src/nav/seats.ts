@@ -95,6 +95,9 @@ export const GRANTS: readonly Grant[] = [
       "budgets.plan", "budgets.actual", "budgets.approval",
       "sales.customers", "sales.quotes", "sales.invoices", "sales.receipts",
       "sales.aging",
+      "subscriptions.overview", "subscriptions.contracts",
+      "subscriptions.billing", "subscriptions.renewals",
+      "subscriptions.plans", "subscriptions.statements",
       // The tax returns: prepares or reviews (finance-b tax).
       "taxreturns.vat", "taxreturns.ct",
       // CRM and sales, read only (24dk).
@@ -126,6 +129,9 @@ export const GRANTS: readonly Grant[] = [
       "assets.report",
       "sales.customers", "sales.quotes", "sales.invoices", "sales.receipts",
       "sales.aging",
+      "subscriptions.overview", "subscriptions.contracts",
+      "subscriptions.billing", "subscriptions.renewals",
+      "subscriptions.plans", "subscriptions.statements",
       "entities.rates", "entities.ledger", "entities.recharges",
       // CRM and sales, read only (24dk).
       "crm.overview", "crm.leads", "crm.contacts", "crm.pipeline",

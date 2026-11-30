@@ -680,6 +680,25 @@
       "wrongSide": "show"
     },
     {
+      "code": "2420",
+      "name": "Deferred revenue",
+      "nameAr": "إيرادات مؤجلة",
+      "nameArReviewed": false,
+      "type": "liability",
+      "normalSide": "credit",
+      "contra": false,
+      "class": "normal",
+      "modes": [
+        "sub-ledger",
+        "books"
+      ],
+      "profile": null,
+      "ctTag": null,
+      "defaultTaxCode": null,
+      "presentation": {},
+      "wrongSide": "show"
+    },
+    {
       "code": "2610",
       "name": "Commissions payable",
       "nameAr": "عمولات مستحقة الدفع",
