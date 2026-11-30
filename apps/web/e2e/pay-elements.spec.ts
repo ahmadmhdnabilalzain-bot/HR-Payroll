@@ -20,7 +20,7 @@ async function go(page: Page, hash: string): Promise<void> {
 const h1 = (page: Page) => page.getByRole("heading", { level: 1 });
 
 test("create, change and end an element; the next run reads it only " +
-  "when on", async ({ page }) => {
+  "when on", async ({ page }, info) => {
   test.setTimeout(180_000);
   await page.goto("/");
   await go(page, "#/payelements");
@@ -74,7 +74,9 @@ test("create, change and end an element; the next run reads it only " +
     .toBeVisible();
   await expect(page.getByText(/^Version 1, saved by /)).toBeVisible();
 
-  // Hide amounts masks every figure.
+  // Hide amounts masks every figure (the toggle is in the desktop top
+  // bar; the phone's is covered by the leak scan).
+  if (info.project.name !== "desktop") return;
   await page.getByRole("button", { name: /Hide amounts/ }).first().click();
   await expect(page.locator("main")).not.toContainText(/AED\s*\d/);
   await page.getByRole("button", { name: /Show amounts/ }).first().click();
