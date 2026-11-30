@@ -25,7 +25,7 @@ export const parttime = {
   weekClear: "Clear it",
   weekSaved: "Full-time week saved.",
   weekCleared: "Full-time week cleared.",
-  weekNone: "No full-time week set: previews cannot be worked out yet.",
+  weekNone: "Full-time week not set: previews cannot be worked out yet.",
   weekNow: "The company's full-time week: {hours} hours.",
   weekBad: "Enter hours above 0, with at most two decimals.",
   colPerson: "Person",

@@ -46,7 +46,7 @@ export const swIntelPay = {
   naGoHome: "Go to Home",
   // ---- Settings ----
   undo: "Undo",
-  save: "Save",
+  save: "Save the setting",
   setWpsYes: "Applies",
   setWpsNo: "Does not apply",
   setWpsUnconfirmed: "Not confirmed",

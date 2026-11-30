@@ -7,7 +7,7 @@ import { nextKey } from "../payrun/runkey/key";
 import { RunKeyMessage } from "../payrun/runkey/RunKeyMessage";
 import { useCreateRun } from "../payrun/runkey/useCreateRun";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import s from "./runkey.module.css";
 
@@ -50,7 +50,7 @@ export function StartRun(_p: ViewProps) {
       <p className={s.muted} data-testid="runkey-absorbed">
         {t("runkey.absorbed", { n: r.absorbed })}</p>
       <h2 className={s.title}>{t("runkey.listHead")}</h2>
-      {r.runs.length === 0 ? <p className={s.muted}>{t("runkey.none")}</p> : (
+      {r.runs.length === 0 ? <Empty compact title={t("runkey.none")} /> : (
         <ul className={s.list} data-testid="runkey-list">
           {r.runs.map((x) => (
             <li key={x.id} className={s.row}>

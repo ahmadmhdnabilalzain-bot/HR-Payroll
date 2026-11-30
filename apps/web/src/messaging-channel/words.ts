@@ -40,7 +40,7 @@ export const WORDS = {
     "the person has turned notices on. Messages never carry an amount.",
   "لا يخرج إشعار إلا إذا كان نوعه مفعّلًا هنا وكان الشخص قد فعّل " +
     "الإشعارات. لا تحمل الرسائل أي مبلغ."],
-  "s.save": ["Save", "حفظ"],
+  "s.save": ["Save notices", "حفظ الإشعارات"],
   "s.saved": ["Messaging channel saved.", "تم حفظ قناة المراسلة."],
   "s.sample": ["Send a test notice", "أرسل إشعارًا تجريبيًا"],
   "s.sampleHelp": ["Pick someone who turned notices on and a kind. The " +

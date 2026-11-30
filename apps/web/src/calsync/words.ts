@@ -31,7 +31,7 @@ export const EN = {
   "save": "Save settings",
   "saved": "Calendar sync settings saved.",
   "version": "Version {n}, saved on {on}.",
-  "noVersion": "No version saved yet: calendar sync is off.",
+  "noVersion": "Not saved yet: calendar sync is off.",
   "privacy.title": "What is shared",
   "privacy.body": "Only Out of office busy time: the days, and nothing " +
     "else. The leave type and the reason are never sent, and the title " +
@@ -119,7 +119,7 @@ export const AR: Record<WordKey, string> = {
   "save": "احفظ الإعدادات",
   "saved": "حُفظت إعدادات مزامنة التقويم.",
   "version": "الإصدار {n}، حُفظ في {on}.",
-  "noVersion": "لم يُحفظ أي إصدار بعد: المزامنة متوقفة.",
+  "noVersion": "غير محفوظ بعد: المزامنة متوقفة.",
   "privacy.title": "ما الذي يُشارَك",
   "privacy.body": "وقت «خارج المكتب» المشغول فقط: الأيام ولا شيء غيرها. " +
     "لا يُرسل نوع الإجازة ولا سببها أبدًا، ولا يُقرأ عنوان الحدث أو " +

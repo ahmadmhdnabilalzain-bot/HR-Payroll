@@ -46,7 +46,7 @@ export const swIntelPay: ArOf<typeof en> = {
   naGoHome: "الانتقال إلى الرئيسية",
   // ---- Settings ----
   undo: "تراجع",
-  save: "حفظ",
+  save: "حفظ الإعداد",
   setWpsYes: "ينطبق",
   setWpsNo: "لا ينطبق",
   setWpsUnconfirmed: "لم يتم تأكيده",

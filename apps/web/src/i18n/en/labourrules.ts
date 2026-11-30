@@ -234,7 +234,7 @@ export const labourrules = {
   exAnnex1: "Each date is the due date plus the day number Annex 1 " +
     "lists. No amount is computed.",
   weTitle: "What we do not compute",
-  weLede: "No number is shown for these, because the sources we read " +
+  weLede: "These show no number, because the sources we read " +
     "do not confirm one.",
   gccTitle: "GCC nationals",
   gccText: "GCC nationals are covered by their home-country scheme " +

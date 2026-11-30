@@ -17,7 +17,7 @@ import { selpayExplain } from "../payfx/selpay-explain";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { eligible, rowsOf, totalsOf, type SelRow } from "./model";
 import { signOffOf, type SignOff } from "./state";
@@ -123,7 +123,7 @@ function Body() {
         <h2 id="selpay-list" className={s.title}>
           {t("selpay.listTitle", { month })}</h2>
         <p className={s.muted}>{t("selpay.noAccount")}</p>
-        {rows.length === 0 ? <p className={s.muted}>{t("selpay.none")}</p> : (
+        {rows.length === 0 ? <Empty compact title={t("selpay.none")} /> : (
           <div className={s.list}>
             <div className={`${s.row} ${s.head}`} aria-hidden="true">
               <span>{t("selpay.colPerson")}</span>
@@ -307,8 +307,8 @@ function Carried(p: { rows: readonly SelRow[] }) {
   return (
     <div data-testid="selpay-carried">
       <h3 className={s.title}>{t("selpay.carryTitle")}</h3>
-      {out.length === 0 ? <p className={s.muted}>{t("selpay.carryNone")}</p>
-        : (
+      {out.length === 0
+        ? <Empty compact title={t("selpay.carryNone")} /> : (
           <ul className={s.sums}>
             {out.map((r) => (
               <li key={r.employeeId} style={{ display: "flex",

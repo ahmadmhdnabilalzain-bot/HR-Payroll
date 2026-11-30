@@ -17,7 +17,7 @@ export const selpay = {
     "before the file pays only the part now.",
   saveSetting: "Save setting",
   settingSaved: "Setting saved",
-  noVersion: "No version saved yet: one person sets a split.",
+  noVersion: "Not saved yet: one person sets a split.",
   version: "Version {n}, saved {on}",
   sumFile: "The payment file pays",
   sumHeld: "Held for later",

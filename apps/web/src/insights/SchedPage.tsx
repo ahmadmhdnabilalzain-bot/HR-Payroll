@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import { meOf } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { activeOf, DEMO_OWNER, type DataKind, type InsDraft }
   from "./model";
@@ -186,8 +186,7 @@ export function SchedPage() {
       </section>
       <section className={l["card"]} aria-label={say("sc.histH")}>
         <h2 className={l["h2"]}>{say("sc.histH")}</h2>
-        {log.length === 0 ? <p className={l["note"]}>
-          {say("sc.histNone")}</p> : (
+        {log.length === 0 ? <Empty compact title={say("sc.histNone")} /> : (
           <div className={c["scroll"]} role="region" tabIndex={0}
             aria-label={say("sc.histH")}>
             <table className={l["table"]}>

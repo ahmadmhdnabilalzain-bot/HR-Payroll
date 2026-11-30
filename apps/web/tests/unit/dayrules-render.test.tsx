@@ -48,7 +48,7 @@ describe("the policy page", () => {
     expect(await screen.findByText("Day and overtime policy"))
       .toBeTruthy();
     expect(screen.getByTestId("dr-version").textContent)
-      .toContain("No version saved");
+      .toContain("Version not saved");
     fireEvent.change(screen.getByLabelText(/Tolerance \(minutes\)/),
       { target: { value: "10" } });
     fireEvent.click(screen.getByRole("button",

@@ -16,7 +16,7 @@ export const midmonth = {
     "old basic and allowances, the days from the date at the new.",
   save: "Save policy",
   saved: "Mid-month salary change policy saved",
-  noVersion: "No version saved yet: a change is a flag only.",
+  noVersion: "Not saved yet: a change is a flag only.",
   version: "Version {n}, saved {on}",
   listTitle: "Salary changes inside {month}",
   listNone: "No salary change is dated inside this month.",

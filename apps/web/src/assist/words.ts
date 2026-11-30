@@ -29,7 +29,7 @@ export const WORDS = {
   "a.ask": ["Ask a question", "اطرح سؤالا"],
   "a.placeholder": ["For example: What is my leave balance?",
     "مثال: ما هو رصيد إجازاتي؟"],
-  "a.go": ["Ask", "اسأل"],
+  "a.go": ["Ask question", "اطرح السؤال"],
   "a.chips": ["Questions you can ask", "أسئلة يمكنك طرحها"],
   "a.answer": ["Answer", "الجواب"],
   "a.ruleLine": ["Rule {id}: {text}", "القاعدة {id}: {text}"],
