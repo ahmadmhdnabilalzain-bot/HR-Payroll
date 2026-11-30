@@ -19,7 +19,7 @@ H = html.escape
 RETRIEVED = "30 November 2026"
 PAGE2_ROWS = int(os.environ.get("SPLIT", "14"))
 PAGE3_END = int(os.environ.get("SPLIT2", "29"))  # table rows up to here end on page 3; any left over start page 4   # table rows on page 2; the rest go on page 3
-BEHIND_ON_P4 = int(os.environ.get("BSPLIT", "8"))  # they-have rows that start on page 4; the rest go on page 5
+BEHIND_ON_P4 = int(os.environ.get("BSPLIT", "7"))  # they-have rows that start on page 4; the rest go on page 5
 PAGES = 5
 
 LABEL = {"ND": "Not documented", "P": "Partial"}
@@ -186,16 +186,17 @@ def evidence_map(rows, counts, found):
     open(os.path.join(SRC, "evidence-map.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
-SHADES = [("#15140f", "#faf9f6"), ("#5c5a52", "#faf9f6"), ("#a6a399", "#15140f"), ("#d6d3ca", "#15140f")]
+SHADES = [("#15140f", "#faf9f6"), ("#8c897f", "#faf9f6")]
 
 
 def cover(rows, counts):
     per = [sum(1 for r in rows if r["sec"] == i) for i in range(len(R.SECTIONS))]
-    segs = "".join(f'<div class="seg" style="flex:{n};background:{SHADES[i % 4][0]};color:{SHADES[i % 4][1]}"><b>{n}</b></div>' for i, n in enumerate(per))
-    key = "".join(f'<span><i class="sw" style="background:{SHADES[i % 4][0]}"></i>{H(R.SECTIONS[i])} <b>{n}</b></span>' for i, n in enumerate(per))
+    ords = "".join(f'<div style="flex:{n}">{i + 1}</div>' for i, n in enumerate(per))
+    segs = "".join(f'<div class="seg" style="flex:{n};background:{SHADES[i % 2][0]};color:{SHADES[i % 2][1]}"><b>{n}</b></div>' for i, n in enumerate(per))
+    key = "".join(f'<span><i class="sw" style="background:{SHADES[i % 2][0]}"></i>{i + 1} {H(R.SECTIONS[i])} <b>{n}</b></span>' for i, n in enumerate(per))
     return (f'<div class="cov"><p class="covh"><b>{counts["total"]}</b> differences in our favour, by area '
             f'({counts["demo"]} shown in the demonstration, {counts["handover"]} available at handover)</p>'
-            f'<div class="bar">{segs}</div><div class="key">{key}</div>'
+            f'<div class="ords">{ords}</div><div class="bar">{segs}</div><div class="key">{key}</div>'
             f'<p class="split">Separate list, page 4: <b>{counts["behind"]}</b> features they have and we do not. Their entries are whole features or modules; ours are single mechanisms.</p></div>')
 
 
@@ -255,7 +256,7 @@ def main():
 </section>
 
 <section class="page" id="p4">
-  {top("They have, we do not")}
+  {top((f"Rows {n3 + 1} to {n4} &middot; " if t4 else "") + "They have, we do not")}
   {t4}
   <h2 class="sec{' h3b' if t4 else ''}">When the client says&hellip;</h2>
   <div class="obj">{says}</div>
@@ -267,9 +268,9 @@ def main():
 <section class="page" id="p5">
   {top("They have, we do not &middot; sources")}
   {b5}
-  <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here)</h2>
+  <h2 class="sec h3b">Sources, retrieved {RETRIEVED} (numbers in the tables point here; full URLs in docs/research/*-sources.md)</h2>
   <ul class="src">{srcs}</ul>
-  <p class="note">Vendor pages were read by tool and help-centre article bodies were not, so a vendor may document more than we saw. Our status comes from the product and its code (docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
+  <p class="note">Our status comes from the product and its code (docs/marketing/src/evidence-map.md). Nothing here says a rule or figure meets a legal requirement.</p>
   {foot(5)}
 </section>
 </body></html>"""

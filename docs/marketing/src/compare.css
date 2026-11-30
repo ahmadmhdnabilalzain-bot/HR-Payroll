@@ -138,3 +138,16 @@ td:first-child{padding-left:6mm;text-indent:-6mm}
 table.bh td:first-child{padding-left:0;text-indent:0}
 
 tr.g td:first-child{padding-left:2mm;text-indent:0}
+
+.ords{display:flex;font-size:8pt;color:var(--ink-3);margin:0 0 .4mm}
+.ords>div{text-align:center;min-width:0}
+.sw{border-color:var(--ink)}
+/* 8 pt floor */
+.legend,.key,.split,.foot,.note,.src,.src li,th,.sr,sup.sr,.top span,.ho,.vn,.sec,tr.g td,.rn,.ords{font-size:8pt}
+
+table.bh td{padding:.45mm 2.5mm .45mm 0}
+table.bh .wy{margin-top:0}
+.obj div{padding:1mm 0}
+
+#p3 td,#p4 td{padding-top:.6mm;padding-bottom:.6mm}
+#p4 table.bh td{padding-top:.45mm;padding-bottom:.45mm}

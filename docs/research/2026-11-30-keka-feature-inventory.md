@@ -478,16 +478,18 @@ Sources: `2026-11-30-keka-api-and-reviews.md` (Firecrawl agent runs on the API r
 
 | Sheet row (old or current) | Old Keka cell | Finding after folding this evidence | Result in the sheet |
 |---|---|---|---|
-| Step-up check on sensitive screens (old lead 4) | no MFA stated | Wrong: the two-factor article 23.1 exists. | Row removed (Bayzat also documents MFA and re-authentication) |
+| Second check before a full account number shows (old lead 4) | no MFA stated | The two-factor sign-in article 23.1 exists, so "no MFA stated" was wrong. Two-factor sign-in is not a check before revealing a bank account number, and Bayzat documents re-authentication for payments and sensitive data changes (inventory 13.5). | Restored as a table row: Keka Not documented (two-factor sign-in named), Bayzat Partial (re-authentication named) |
 | Arabic reports and figure explanations (old lead 9, now a low table row) | no Arabic output stated | G2 lists Arabic as supported; the mobile app lists none; UAE pages name none. | Not documented, worded exactly that way (Arabic reports and figure explanations) |
-| Bank statement matching | partial, reports | Payroll "reconciliation reports" and ride-expense reconciliation exist; the gap table lists Keka for BP-05. | Row removed |
+| Bank statement matching | partial, reports | Payroll "reconciliation reports" and ride-expense reconciliation exist (research notes 29 Nov, lines 620 to 623); no statement import or match found in any Keka file. The gap table lists Keka for BP-05 from those same reports. | Restored: Keka Not documented, payroll reconciliation reports named |
 | Short-day flag; no-show flag | AI flags; attendance rules | Early-leaving penalisation, regularisation and attendance rules are documented (23.3). | Rows removed |
 | Warnings suggested from attendance | not documented | Penalisation policies deduct pay; written cautions not found. | Kept, Keka cell names penalisation (warnings from attendance) |
-| Licence register for regulated roles | course renewals | Compliance course library with renewals; the gap table LD-02 lists Keka. | Row removed |
-| Structure sandbox | scenario planning on payroll cost | The gap table CH-15 lists Keka for a restructure sandbox with cost impact. | Row removed |
-| Gratuity rows (settlement by route, days served, liability) | not documented or partial | Gratuity, 365 days, 5/6-day weeks and tracked liability are documented (23.2). | Removed, except the leaver signing the settlement (settlement signed in the app) |
+| Licence register for regulated roles | course renewals | Compliance course library with renewals (Keka Learn, add-on); a register of licences held for regulated jobs was not found. The gap table LD-02 lists Keka for training tracking. | Restored as a sector-option row: Keka Not documented, course library named |
+| Structure sandbox | scenario planning on payroll cost | The gap table CH-15 cites FB 5.14 (Darwinbox), SB 4.10 (Zoho, HONO, Darwinbox) and F2:271 (HONO); none is Keka. Keka documents scenario planning on payroll cost only. | Restored: Keka Not documented, scenario planning named |
+| Settlement lines by exit route; notice days from attendance | not documented | Help article 399467425340 says gratuity is payable on "resignation, retirement, or termination"; Bayzat 2.12 enforces notice for resignations and terminations. Neither names probation, dismissal, closure or insolvency lines, nor counts notice days served from attendance (the Keka API lists notice periods only). | Restored: both Not documented, the nearest items named in each cell |
 | DEWS, air tickets, annual-leave advance, duty resumption | listed partly | Documented (23.2). | They-have section, each as its own row |
 | Sick-leave pay | not in sheet | Documented (23.2); ours exists (LV-04). | No row |
 | Overtime approval chain, expense approval chains, helpdesk | not in sheet | Documented (23.3); ours exists. | No row (dropped list in evidence-map.md) |
 | API | not in sheet | A paid add-on, 98 requests, no webhooks found (23.5). | Noted in the integrations row |
 | Prices | $199 per 50 employees | Conflicts with $20 per user (23.8). | Removed from the sheet; the price question answers "This sheet does not compare prices." |
+| Gratuity liability figures | partial | Keka documents gratuity liability tracked through employment (1.4). | Removed |
+| Period lock on closed periods | not in sheet | Keka payroll page: "Disburse and close the cycle" (research notes line 622) is a payroll close; no ledger period lock found. | Restored: Keka Not documented, payroll close named |
