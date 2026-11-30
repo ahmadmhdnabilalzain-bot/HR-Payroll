@@ -102,7 +102,7 @@ export function ExpenseMapPage() {
           ? { word: say("state.waiting", { n: asks.length }),
             tone: "warning" }
           : { word: say("state.upToDate"), tone: "success" }} />
-      <section className={s.card} aria-label={say("em.title")}>
+      <section className={`${s.card} ${s.wide}`} aria-label={say("em.title")}>
         <p className={s.note}>{say("em.vatNote")}</p>
         <table className={s.table}>
           <thead>

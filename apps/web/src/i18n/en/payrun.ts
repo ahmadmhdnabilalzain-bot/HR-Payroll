@@ -3,7 +3,7 @@ import type { EnNamespace } from "../types";
 /** The Pay run section: Review, Fix, Approve, Pay. */
 export const payrun = {
   title: "{month} pay run",
-  sub: "Pays on {date}",
+  sub: "Pay date {date}",
   steps: "Pay run steps",
   stepOf: "Step {n} of 4",
   review: "Review",
