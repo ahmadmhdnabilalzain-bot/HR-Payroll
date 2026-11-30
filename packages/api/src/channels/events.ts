@@ -17,6 +17,8 @@ export type DomainEvent =
   | { type: "leave.decided"; leaveRequestId: string; employeeId: string;
     start: string; end: string; outcome: "approved" | "rejected" }
   | { type: "pay-run.approved"; payRunId: string; period: Period }
+  | { type: "pay-run.attention"; payRunId: string; period: Period;
+    heldPayees: number }
   | { type: "inbound.received"; itemId: string }
   | { type: "webhook.paused"; endpointId: string }
   | { type: "sso.linked"; userId: string; provider: "google" | "microsoft" }

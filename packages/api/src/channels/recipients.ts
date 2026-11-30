@@ -124,6 +124,10 @@ export async function recipientsFor(tx: Db, c: string, e: DomainEvent)
     case "pay-run.approved": return to(await payRunUsers(tx, c, e.payRunId),
       { kind: "payslip-available", vars: { period: period(e.period) },
         link: { routeId: "listMyPayslips", id: null } });
+    case "pay-run.attention": return to(await ofRoles(tx, c,
+      ["owner", "hr"]), { kind: "pay-run-attention",
+      vars: { period: period(e.period), count: String(e.heldPayees) },
+      link: { routeId: "getPayRun", id: e.payRunId } });
     case "inbound.received": return to(await ofRoles(tx, c, ["owner", "hr"]),
       { kind: "inbound-received", vars: {},
         link: { routeId: "getInboundItem", id: e.itemId } });

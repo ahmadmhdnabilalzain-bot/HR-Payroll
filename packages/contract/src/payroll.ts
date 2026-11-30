@@ -72,6 +72,11 @@ export const PayRunCreate = z.object({
   entries: z.array(PayRunEntry).max(1000),
   /** Approved claims HR keeps out of this run (they stay approved). */
   excludeClaimIds: z.array(Id).max(500).optional(),
+  /**
+   * Make a run for a month before the latest signed-off one (refused
+   * otherwise: deduction balances would be taken out of order). Audited.
+   */
+  allowEarlierPeriod: z.boolean().optional(),
 });
 export type PayRunCreate = z.infer<typeof PayRunCreate>;
 
@@ -81,6 +86,23 @@ export const PayRunProblem = z.object({
   missing: z.array(z.string()),
 });
 export type PayRunProblem = z.infer<typeof PayRunProblem>;
+
+/**
+ * Something a run shows its signers (LEDGER 24bo). `stop`: the run is
+ * not signed off while it stands (people who cannot be computed,
+ * absence days nobody has decided), except `HELD_PAYEES`, which stops
+ * the file (policy `hold`), not the sign-off. `review`:
+ * listed for the second person (typed one-offs, a run nothing was
+ * posted for). A count and a code; `amount` only for the typed total.
+ */
+export const RunAttention = z.object({
+  code: z.enum(["HELD_PAYEES", "PEOPLE_NOT_COMPUTED", "ABSENCE_UNDECIDED",
+    "ONE_OFFS_TYPED", "NOT_POSTED", "SHARED_ACCOUNTS"]),
+  level: z.enum(["stop", "review"]),
+  count: z.number().int().min(0),
+  amount: Money.optional(),
+});
+export type RunAttention = z.infer<typeof RunAttention>;
 
 export const PayRunStatus = z.enum(["draft", "approved", "void"]);
 
@@ -135,6 +157,13 @@ export const PayRun = z.object({
    * an approved one.
    */
   timeInputs: z.enum(["none-recorded", "timesheets"]).optional(),
+  /** What the signers must see first; absent from older servers. */
+  attention: z.array(RunAttention).optional(),
+  /**
+   * People the run could not compute, each with the missing input by
+   * name (never an amount). The run cannot be signed off while any.
+   */
+  uncomputed: z.array(PayRunProblem).optional(),
   changedSinceLastRun: z.array(z.object({
     employeeId: Id,
     fields: z.array(z.enum(["new", "salary", "bank", "labourPersonId"])),

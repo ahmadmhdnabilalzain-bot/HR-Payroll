@@ -8,6 +8,7 @@ import { listEmployees, sealerFor } from "../people/employees";
 import {
   accountOf,
   fixable,
+  uaeOnlyOf,
   stillMatches,
   withCorrections,
   type Account,
@@ -142,7 +143,7 @@ export async function requestAccountCorrection(ctx: IdCtx): Promise<Reply> {
   const effective = withCorrections(snap.employees,
     (await signedOffAccounts(tx, deps, c, run.id)).accounts);
   const { fixes, stillBlocked } = fixable(effective,
-    await liveAccounts(tx, deps, c));
+    await liveAccounts(tx, deps, c), uaeOnlyOf(snap.policy));
   if (fixes.size === 0) throw new ApiError("CORRECTION_NOTHING_TO_FIX");
   const writers = await lastWriters(tx, c, [...fixes.keys()]);
   if (wroteAny(writers, ctx.user!.id)) throw new ApiError("SOD_VIOLATION");

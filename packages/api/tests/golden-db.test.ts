@@ -263,9 +263,19 @@ describe("golden (database): the API pay run on the demo company", () => {
   });
 
   it("the salary file pays net: 908,430.94, with 25,300.00 held", async () => {
-    const f = await as(hr, "POST", `/v1/pay-runs/${runId}/sif`);
+    // The held person has no account: by default no file is made. The
+    // client pays that person another way (manual), and the file is
+    // made by a second person, not the one who prepared the run.
+    const stop = await as(hr, "POST", `/v1/pay-runs/${runId}/sif`);
+    expect(stop.body.error.code).toBe("FILE_HELD_PAYEES");
+    expect((await as(owner, "PUT", "/v1/payroll-policy", {
+      overtimeMinMinutes: 0, overtimeRoundMinutes: 1,
+      overtimeRounding: "nearest", noAccountPolicy: "manual" })).status)
+      .toBe(200);
+    const f = await as(owner2, "POST", `/v1/pay-runs/${runId}/sif`);
     expect(f.status, f.text).toBe(201);
     expect(f.body.total).toBe("908430.94");
+    expect(f.body.heldLeftOut).toBe(1);
     const run = await as(hr, "GET", `/v1/pay-runs/${runId}`);
     expect(run.body.heldNet).toBe("25300.00");
     expect(933730.94 - 25300 === 908430.94).toBe(true);

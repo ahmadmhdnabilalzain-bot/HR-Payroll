@@ -47,11 +47,15 @@ describe("wire cap and counts", () => {
         [meal(w.cats, "600000000.00", { date: `2026-03-1${i}` })]);
     }
     const r = await postRun(w.ctx, w.s.hr, w.s, "cap-1", MARCH);
-    expect(r.status, r.text).toBe(422);
-    expect(r.body.error.code).toBe("PAY_RUN_PROBLEMS");
-    expect(r.body.error.detail.problems).toContainEqual({
+    // The person is named and left out; the others are made, and the run
+    // is not signed off while that person is named on it (LEDGER 24bo).
+    expect(r.status, r.text).toBe(201);
+    expect(r.body.uncomputed).toContainEqual({
       employeeId: w.s.emp.report, code: "VALIDATION_FAILED",
       missing: ["net"] });
+    expect(r.body.reimbursementTotal).toBe("0.00");
+    const a = await as(w, w.o2, "POST", `/v1/pay-runs/${r.body.id}/approve`);
+    expect(a.body.error.code).toBe("RUN_PEOPLE_NOT_COMPUTED");
   });
 
   it("approval refuses when the claims to mark differ from the run",

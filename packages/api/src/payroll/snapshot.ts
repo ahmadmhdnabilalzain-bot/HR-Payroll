@@ -1,4 +1,8 @@
-import type { PayRunCreate, PayRunProblem } from "@payroll/contract";
+import type {
+  PayRunCreate,
+  PayRunProblem,
+  Period,
+} from "@payroll/contract";
 import { fils } from "@payroll/engine";
 import { canonicalJson, sha256Hex } from "../audit/canonical";
 import type { Db } from "../db/db";
@@ -7,16 +11,32 @@ import { claimsForNewRun, claimsOfRun } from "../expenses/run-claims";
 import { listEmployees, sealerFor } from "../people/employees";
 import { wpsRouteOf } from "../tenant/wps-route";
 import { inPeriod, type RunSnapshot, type SnapshotEmployee } from "./compute";
+import { inputsAsOf } from "./cutoff";
+import { DEFAULT_POLICY, type FrozenPolicy } from "./policy";
 import { problemsError } from "./problems";
 import { loadPolicy } from "./policy-store";
-import { loadRunInputs } from "./run-load";
+import { loadRunInputs } from "./run-load-inputs";
 import { EMPTY_INPUTS } from "./run-types";
 
 /**
  * Which approved claims a snapshot pays: for a new run, the approved
  * unlinked ones (minus exclusions); for a stored run, its linked ones.
  */
-export type ClaimSource = { newRun: true } | { runId: string };
+export type ClaimSource = { newRun: true } |
+  { runId: string; asOf: string | null };
+
+/**
+ * What a new run reads its inputs as of (see `inputsAsOf`): the moment
+ * this month was first calculated is read from the runs of the month.
+ */
+async function newRunAsOf(tx: Db, deps: HandlerDeps, companyId: string,
+  p: Period, policy: FrozenPolicy): Promise<string> {
+  const [r] = await tx.query<{ first: string | Date | null }>(
+    `SELECT min(created_at) AS first FROM pay_runs WHERE company_id = $1
+     AND year = $2 AND month = $3`, [companyId, p.year, p.month]);
+  return inputsAsOf(deps.now(), p, policy.cutoffDay,
+    r?.first == null ? null : new Date(r.first));
+}
 
 /**
  * Everything a run's arithmetic depends on, read in the request's
@@ -55,9 +75,12 @@ export async function buildSnapshot(tx: Db, deps: HandlerDeps,
     employees.push(e);
   }
   if (unreadable.length > 0) throw problemsError(unreadable);
+  const policy = await loadPolicy(tx, companyId);
+  const asOf = "runId" in source ? source.asOf
+    : await newRunAsOf(tx, deps, companyId, body.period, policy);
   const loaded = await loadRunInputs(tx, deps, companyId, body.period,
     employees.map((e) => ({ id: e.employeeId, joiningDate: e.joiningDate,
-      lastWorkingDate: e.lastWorkingDate })));
+      lastWorkingDate: e.lastWorkingDate })), policy, asOf);
   for (const e of employees) {
     e.inputs = loaded.byEmployee.get(e.employeeId)!;
     e.unpaidLeaveDays = e.inputs.absences.filter((a) =>
@@ -70,7 +93,7 @@ export async function buildSnapshot(tx: Db, deps: HandlerDeps,
   return { period: body.period, employees, entries: body.entries,
     reimbursements, timeInputs: loaded.timeInputs,
     wpsRoute: await wpsRouteOf(tx, companyId),
-    policy: await loadPolicy(tx, companyId) };
+    policy, ...(asOf === null ? {} : { inputsAsOf: asOf }) };
 }
 
 /** Keyed fingerprint under the company key (`Sealer.mac`). */
@@ -111,6 +134,8 @@ export async function openSnapshot(tx: Db, deps: HandlerDeps,
       l.balance = fils(BigInt(l.balance));
     }
   }
+  // A snapshot sealed before the newer settings read them as defaults.
+  if (s.policy !== undefined) s.policy = { ...DEFAULT_POLICY, ...s.policy };
   s.reimbursements = (s.reimbursements ?? []).map((r) => ({ ...r,
     amount: fils(BigInt(r.amount)) }));
   return s;

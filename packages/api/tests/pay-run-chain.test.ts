@@ -47,7 +47,8 @@ describe("pay run sign-off chain", () => {
     r.body.error.code;
 
   beforeAll(async () => {
-    ctx = await makeApp({ mfaRecentMinutes: 15 });
+    ctx = await makeApp({ mfaRecentMinutes: 15,
+      start: "2028-01-05T08:00:00.000Z" });
     s = await seedCompany(ctx, "chain");
     owner2 = await addOwner(ctx, s);
     hr2 = await member(ctx, s.owner, s.companyId, "hr2.chain@example.com",

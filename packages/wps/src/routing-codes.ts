@@ -40,3 +40,18 @@ export const ROUTING_CODES: readonly RoutingCode[] = [
 export function lookupRouting(code: string): string | null {
   return ROUTING_CODES.find((r) => r.code === code)?.name ?? null;
 }
+
+/**
+ * Routing codes whose IBAN bank digits (5 to 7) are verified to equal
+ * routing code digits 2 to 4: the two banks whose guide samples show it
+ * (Dubai Islamic Bank, Emirates Islamic). For any other code the match
+ * is unverified, so a difference is not an error there.
+ */
+export const VERIFIED_IBAN_BANK_ROUTING: readonly string[] = [
+  "802420101", "703420114"];
+
+/** The IBAN bank digits a verified routing code must have, else null. */
+export function verifiedIbanBankDigits(code: string): string | null {
+  return VERIFIED_IBAN_BANK_ROUTING.includes(code) ? code.slice(1, 4)
+    : null;
+}

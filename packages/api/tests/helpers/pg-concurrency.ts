@@ -4,6 +4,7 @@ import { verifyChain } from "../../src/audit/audit";
 import { userById } from "../../src/auth/accounts";
 import { totpAttempt } from "../../src/auth/login";
 import { withTenant } from "../../src/db/tenant";
+import { seedAttendance } from "./seed-attendance";
 import {
   call,
   enableMfa,
@@ -134,6 +135,8 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
         `/v1/employees/${e.body.id}/salary`, { components: [{ code: "basic",
           label: "B", labelAr: null, amount: "4000.00",
           sifBucket: "fixed" }] });
+      await seedAttendance(ctx.deps, a.companyId, { year: 2026, month: 3 },
+        a.userId);
       const post = () => call(ctx.app, a.token, a.companyId, "POST",
         "/v1/pay-runs", { period: { year: 2026, month: 3 }, entries: [] },
         { "idempotency-key": "same" });
@@ -150,7 +153,8 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
 
   it("a salary change racing an approval is never missed", async () => {
     const { db, admin } = await open();
-    const ctx = await makeApp({ db });
+    // July: the six months paid below have all begun (LEDGER 24bo).
+    const ctx = await makeApp({ db, start: "2026-07-01T08:00:00.000Z" });
     const a = await signup(ctx.app, "race2");
     const ta = (await enableMfa(ctx.app, ctx.clock, a)).token;
     const inv = await call(ctx.app, ta, a.companyId, "POST",
@@ -173,6 +177,8 @@ export function pgConcurrencyCases(open: () => Promise<DbPair>): void {
         `/v1/employees/${e.body.id}/salary`, salaryBody("4000.00"));
     }
     for (let m = 1; m <= 6; m++) {
+      await seedAttendance(ctx.deps, a.companyId, { year: 2026, month: m },
+        a.userId);
       const run = await call(ctx.app, ta, a.companyId, "POST",
         "/v1/pay-runs", { period: { year: 2026, month: m }, entries: [] },
         { "idempotency-key": `m${m}` });

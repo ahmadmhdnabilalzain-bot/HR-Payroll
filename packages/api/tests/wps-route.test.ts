@@ -318,16 +318,23 @@ describe("a file belongs to the kind it was made for", () => {
       const c = await as(f.w, hr, "GET", `/v1/salary-files/${id}`);
       // The old file is never relabelled or returned as the other kind.
       expect([b.status, c.status]).toEqual([404, 404]);
+      // The old file was downloaded: its maker cannot also make the one
+      // that replaces it (a second person does, LEDGER 24bo).
+      expect(a.body.error.code).toBe("FILE_SECOND_PERSON_REQUIRED");
       // The new route needs the employer settings an `excluded` company
       // never entered: refused, and the old file is left as it was.
-      expect(a.body.error.code).toBe("COMPANY_WPS_SETTINGS_MISSING");
+      const o2 = f.w.o2;
+      const none = await as(f.w, o2, "POST", `/v1/pay-runs/${f.runId}/sif`);
+      expect(none.body.error.code).toBe("COMPANY_WPS_SETTINGS_MISSING");
       const wps = await as(f.w, f.w.s.owner, "PATCH", "/v1/company",
         { wps: { employerId: "0000000123456",
           bankRoutingCode: "802420101" } });
       expect(wps.status, wps.text).toBe(200);
       // Making the file for the new route now replaces it (LEDGER 24ac;
       // before, this answered 404 and the run had no file of its kind).
-      const made = await as(f.w, hr, "POST", `/v1/pay-runs/${f.runId}/sif`);
+      const same = await as(f.w, hr, "POST", `/v1/pay-runs/${f.runId}/sif`);
+      expect(same.body.error.code).toBe("FILE_SECOND_PERSON_REQUIRED");
+      const made = await as(f.w, o2, "POST", `/v1/pay-runs/${f.runId}/sif`);
       expect(made.status, made.text).toBe(201);
       expect(made.body.supersedes).toBe(id);
       // The fixture downloaded the old file: the answer says so.

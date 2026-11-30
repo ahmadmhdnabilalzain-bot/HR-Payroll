@@ -143,15 +143,19 @@ describe("pay records, policy and the computed run", () => {
       await withTenant(ctx.deps.db, { companyId: s.companyId,
         userId: null }, (tx) => tx.query(`INSERT INTO timesheets (id,
         company_id, employee_id, year, month, status, created_at) VALUES
-        ($1, $2, $3, 2027, 1, 'draft', now())`,
+        ($1, $2, $3, 2026, 2, 'draft', now())`,
       [ctx.deps.newId(), s.companyId, s.emp.report]));
-      const r = await postRun(ctx, s.hr, s, "jan-1", { period:
-        { year: 2027, month: 1 }, entries: [] });
-      expect(r.status).toBe(422);
+      // No attendance records: named by input and count, never paid in
+      // full by default (24bj 5). Called direct: postRun seeds them.
+      const r = await call(ctx.app, s.hr.token, s.companyId, "POST",
+        "/v1/pay-runs", { period:
+        { year: 2026, month: 2 }, entries: [] },
+      { "idempotency-key": "feb-1" });
+      expect(r.status, r.text).toBe(422);
       expect(r.body.error.code).toBe("PAY_RUN_PROBLEMS");
       expect(r.body.error.detail.counts).toEqual([
-        { name: "timesheet", count: "3" },
-        { name: "timesheetNotApproved", count: "1" }]);
+        { name: "attendanceNotApproved", count: "1" },
+        { name: "attendanceRecords", count: "3" }]);
       expect(r.body.error.detail.problems).toHaveLength(4);
       expect(r.text).not.toMatch(/\d+\.\d{2}/);
     });
@@ -164,7 +168,7 @@ describe("pay records, policy and the computed run", () => {
     const run = await postRun(ctx, s.hr, s, "mar-1", { period:
       { year: 2026, month: 3 }, entries: [] });
     expect(run.status, run.text).toBe(201);
-    expect(run.body.timeInputs).toBe("none-recorded");
+    expect(run.body.timeInputs).toBe("timesheets");
     const slips = (await as(s.hr, "GET",
       `/v1/pay-runs/${run.body.id}/payslips`)).body.items as any[];
     const mine = slips.find((p) => p.employeeId === e)!;
@@ -172,8 +176,7 @@ describe("pay records, policy and the computed run", () => {
       salaryNet: "3122.22", net: "3122.22" });
     expect(mine.deductions).toEqual([expect.objectContaining({
       ref: "LN-9", kind: "loan", amount: "600.00" })]);
-    expect(mine.notComputed).toContain("no timesheets for this month: " +
-      "overtime and rest-day pay are not included");
+    expect(mine.notComputed.join(" ")).not.toMatch(/timesheet/i);
     const gross = Number(run.body.gross) * 100;
     expect(Number(run.body.net) * 100).toBe(gross - 60000);
     const ok = await as(owner2, "POST", `/v1/pay-runs/${run.body.id}/approve`);
@@ -248,8 +251,22 @@ describe("a held payee (no account on file)", () => {
         { year: 2026, month: 3 }, entries: [] });
       await as(owner2, "POST", `/v1/pay-runs/${run.body.id}/approve`);
       await as(s.owner, "PATCH", "/v1/company", { wps: WPS });
-      const f = await as(s.hr, "POST", `/v1/pay-runs/${run.body.id}/sif`);
+      // The default policy holds the file while the payee is unresolved.
+      const stop = await as(s.hr, "POST", `/v1/pay-runs/${run.body.id}/sif`);
+      expect(stop.status).toBe(409);
+      expect(stop.body.error.code).toBe("FILE_HELD_PAYEES");
+      expect(stop.body.error.detail.count).toBe("1");
+      // By design (manual payment): left out, and a second person makes it.
+      expect((await as(s.owner, "PUT", "/v1/payroll-policy", {
+        overtimeMinMinutes: 0, overtimeRoundMinutes: 1,
+        overtimeRounding: "nearest", noAccountPolicy: "manual" })).status)
+        .toBe(200);
+      const own = await as(s.hr, "POST", `/v1/pay-runs/${run.body.id}/sif`);
+      expect(own.status).toBe(403);
+      expect(own.body.error.code).toBe("FILE_SECOND_PERSON_REQUIRED");
+      const f = await as(owner2, "POST", `/v1/pay-runs/${run.body.id}/sif`);
       expect(f.status, f.text).toBe(201);
+      expect(f.body.heldLeftOut).toBe(1);
       expect(Number(f.body.total) * 100).toBe(
         Number(run.body.net) * 100 - 250000);
     });

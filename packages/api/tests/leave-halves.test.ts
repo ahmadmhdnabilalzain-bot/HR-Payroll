@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { withTenant } from "../src/db/tenant";
 import { unpaidLeaveDaysIn } from "../src/leave/balances";
 import { seedCompany, type Seeded } from "./helpers/seed";
+import { seedAttendance } from "./helpers/seed-attendance";
 import { asUser, policy, seedTime } from "./helpers/seed-time";
 import { makeApp } from "./helpers/test-app";
 
@@ -76,6 +77,10 @@ describe("half-day leave", () => {
     expect(n).toBe(1);
     const run = await as(s.hr, "POST", "/v1/pay-runs", undefined);
     expect(run.status).toBe(400);
+    // April is payable once it has begun; attendance is on record.
+    ctx.clock.advance(32 * 86_400_000);
+    await seedAttendance(ctx.deps, s.companyId,
+      { year: 2026, month: 4 }, s.hr.userId);
     const r = await ctx.app.request("/v1/pay-runs", { method: "POST",
       headers: { authorization: `Bearer ${s.hr.token}`,
         "x-company-id": s.companyId, "content-type": "application/json",
@@ -83,11 +88,14 @@ describe("half-day leave", () => {
       body: JSON.stringify({ period: { year: 2026, month: 4 },
         entries: [] }) });
     const body = await r.json() as any;
-    expect(r.status).toBe(422);
-    expect(body.error.code).toBe("PAY_RUN_PROBLEMS");
-    expect(body.error.detail.problems).toEqual([{
+    // Named, not a whole day: the run is made with the person left out
+    // and cannot be signed off while they are on it (LEDGER 24bo).
+    expect(r.status).toBe(201);
+    expect(body.uncomputed).toEqual([{
       employeeId: s.emp.report, code: "VALIDATION_FAILED",
       missing: ["halfDayAbsence"] }]);
+    const a = await as(s.owner, "POST", `/v1/pay-runs/${body.id}/approve`);
+    expect(a.body.error.code).toBe("RUN_PEOPLE_NOT_COMPUTED");
   });
 
   it("am_and_pm_of_two_types_keep_their_own_types", async () => {

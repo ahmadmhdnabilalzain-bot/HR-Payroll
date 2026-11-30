@@ -96,7 +96,7 @@ export async function unpaidReport(ctx: ReqCtx): Promise<UnpaidRow[]> {
 interface PayoutDb { employee_id: string; full_name: string;
   number: string; claim_ids: string[]; total: bigint }
 
-/** Per-employee totals of a run's claims: a list, not a bank file. */
+/** Per-employee totals of a run's claims: a list, not a payment file. */
 export async function payoutsReport(ctx: ReqCtx<unknown, PayoutsQuery>)
   : Promise<Payouts> {
   const c = ctx.tenant!.companyId;

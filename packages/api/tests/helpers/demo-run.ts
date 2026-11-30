@@ -66,7 +66,8 @@ export function inputsOfDemo(e: DemoEmployee) {
   deductions: [],
   loans: i.loans.map((l) => ({ id: `loan-${l.ref}`, ...l })),
   serviceUnpaidLeaveDays: 0, unusedLeave: unusedLeaveOfDemo(e),
-  unrecordedDays: 0,
+  unrecordedDays: 0, unexplained: [] as string[],
+  absenceDecisions: [] as never[],
   missing: [] as string[] };
 }
 

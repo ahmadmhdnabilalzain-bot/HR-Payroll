@@ -14,11 +14,15 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   computePayRun,
-  NO_TIMESHEETS_NOTE,
   type RunSnapshot,
   type SnapshotEmployee,
 } from "../src/payroll/compute";
+import { entryOverRecords } from "../src/payroll/compute";
 import { EMPTY_INPUTS } from "../src/payroll/run-types";
+
+/** Run-level and per-person problems together. */
+const everyProblem = (o: { problems: unknown[]; uncomputed: unknown[] }) =>
+  [...o.problems, ...o.uncomputed] as any[];
 
 const E1 = "00000000-0000-4000-8000-0000000000e1";
 const E2 = "00000000-0000-4000-8000-0000000000e2";
@@ -50,7 +54,7 @@ const both = [{ code: "basic", amount: "3000.00" },
 describe("computePayRun", () => {
   it("compute_full_month", () => {
     const out = computePayRun(snap([emp()]));
-    expect(out.problems).toEqual([]);
+    expect(everyProblem(out)).toEqual([]);
     expect(out.gross).toBe(550000n);
     const p = out.payslips[0]!;
     expect(p.lines.map((l) => [l.code, l.amount, l.kind])).toEqual([
@@ -65,8 +69,9 @@ describe("computePayRun", () => {
     expect(basic.rules.length).toBeGreaterThan(0);
     expect(PAY_TRACE_RESULT.safeParse(basic.result).success).toBe(true);
     expect(p.notComputed).toEqual(expect.arrayContaining([
-      "personal income tax: n/a (no rule in the rule packs)",
-      NO_TIMESHEETS_NOTE]));
+      "personal income tax: n/a (no rule in the rule packs)"]));
+    // No "no timesheet" wording or state: time comes from attendance.
+    expect(p.notComputed.join(" ")).not.toMatch(/timesheet/i);
     expect(p.notComputed).not.toContain("proration for partial months");
     expect(p.settlement).toBeNull();
     expect(p.held).toBeNull();
@@ -74,7 +79,7 @@ describe("computePayRun", () => {
 
   it("compute_joiner_is_prorated_by_the_engine", () => {
     const out = computePayRun(snap([emp({ joiningDate: "2026-03-10" })]));
-    expect(out.problems).toEqual([]);
+    expect(everyProblem(out)).toEqual([]);
     // 22 of 31 days: 4,000.00 and 1,500.00, rounded once per line.
     expect(out.payslips[0]!.lines.map((l) => l.amount)).toEqual([
       283871n, 106452n]);
@@ -86,7 +91,7 @@ describe("computePayRun", () => {
     const out = computePayRun(snap([emp({ unpaidLeaveDays: 3,
       inputs: { ...EMPTY_INPUTS, absences: days.map((date) => ({ date,
         kind: "unpaid" as const })) } })]));
-    expect(out.problems).toEqual([]);
+    expect(everyProblem(out)).toEqual([]);
     expect(out.payslips[0]!.unpaidDays).toBe(3);
     // 56 of 62 half-days are paid.
     expect(out.payslips[0]!.lines.map((l) => l.amount)).toEqual([
@@ -97,7 +102,7 @@ describe("computePayRun", () => {
     const out = computePayRun(snap([emp()], [{ employeeId: E1,
       componentOverrides: both }]));
     expect(out.payslips).toEqual([]);
-    expect(out.problems).toEqual([{ employeeId: E1,
+    expect(everyProblem(out)).toEqual([{ employeeId: E1,
       code: "VALIDATION_FAILED", missing: ["componentOverrides"] }]);
   });
 
@@ -122,7 +127,7 @@ describe("computePayRun", () => {
           amount: "1.00" }] },
         { employeeId: E1 },
         { employeeId: "00000000-0000-4000-8000-0000000000ff" }]));
-      expect(out.problems).toEqual(expect.arrayContaining([
+      expect(everyProblem(out)).toEqual(expect.arrayContaining([
         { employeeId: E2, code: "SALARY_MISSING", missing: ["salary"] },
         { employeeId: E1, code: "VALIDATION_FAILED",
           missing: ["componentOverrides"] },
@@ -140,7 +145,7 @@ describe("computePayRun", () => {
         { code: "bonus", label: "B", amount: "1.00",
           sifBucket: "otherAllowances" }] }]));
     expect(out.payslips).toEqual([]);
-    expect(out.problems).toEqual([{ employeeId: E1,
+    expect(everyProblem(out)).toEqual([{ employeeId: E1,
       code: "VALIDATION_FAILED", missing: ["bonus"] }]);
   });
 
@@ -150,7 +155,7 @@ describe("computePayRun", () => {
         sifBucket: "fixed" }] });
     const out = computePayRun(snap([big(E1), big(E2)]));
     expect(out.payslips).toEqual([]);
-    expect(out.problems).toEqual([{ employeeId: E2,
+    expect(everyProblem(out)).toEqual([{ employeeId: E2,
       code: "VALIDATION_FAILED", missing: ["runGross"] }]);
   });
 
@@ -158,7 +163,7 @@ describe("computePayRun", () => {
     const out = computePayRun(snap([emp({ lastWorkingDate: "2026-02-28" }),
       emp({ employeeId: E2, joiningDate: "2026-04-01" })]));
     expect(out.payslips).toEqual([]);
-    expect(out.problems).toEqual([]);
+    expect(everyProblem(out)).toEqual([]);
   });
 
   const leaver = (over: Partial<SnapshotEmployee> = {}) =>
@@ -174,7 +179,7 @@ describe("computePayRun", () => {
   it("compute_leaver_settlement", () => {
     const out = computePayRun(snap([leaver()], [{ employeeId: E1,
       ...inputs }]));
-    expect(out.problems).toEqual([]);
+    expect(everyProblem(out)).toEqual([]);
     const s = out.payslips[0]!.settlement!;
     expect(s.status).toBe("computed");
     if (s.status !== "computed") return;
@@ -187,17 +192,47 @@ describe("computePayRun", () => {
 
   it("entered unpaid leave over service lowers the gratuity", () => {
     // Review worked example: 200 unpaid days give 20,794.52, not 22,986.30.
-    const out = computePayRun(snap([leaver()], [{ employeeId: E1,
+    // An entry is used only where the records give nothing (null).
+    const none = leaver({ inputs: { ...EMPTY_INPUTS,
+      serviceUnpaidLeaveDays: null } });
+    const out = computePayRun(snap([none], [{ employeeId: E1,
       unusedLeaveDays: 0, serviceUnpaidLeaveDays: 200 }]));
     const s = out.payslips[0]!.settlement!;
     expect(s.status === "computed" && s.gratuity).toBe(2079452n);
     expect(direct().value.gratuity).toBe(2298630n);
   });
 
+  it("stored records win: an entry that differs is a named problem", () => {
+    // Records say 0 unpaid days over service; typing 200 is not a way
+    // to change the settlement (24bj 3: no manual edits).
+    const out = computePayRun(snap([leaver()], [{ employeeId: E1,
+      unusedLeaveDays: 0, serviceUnpaidLeaveDays: 200 }]));
+    expect(out.payslips).toEqual([]);
+    expect(out.uncomputed).toEqual([{ employeeId: E1,
+      code: "VALIDATION_FAILED",
+      missing: ["serviceUnpaidLeaveDays:differsFromRecords"] }]);
+    // The same value as the records is no difference.
+    const same = computePayRun(snap([leaver()], [{ employeeId: E1,
+      unusedLeaveDays: 0, serviceUnpaidLeaveDays: 0 }]));
+    expect(everyProblem(same)).toEqual([]);
+  });
+
+  it("an entered unused-leave day count that differs from the records is " +
+    "a named problem", () => {
+    const share = { num: 1860, den: 372, annualDays: 30, fullMonths: 2,
+      workedInLastMonth: 15, daysInLastMonth: 31, takenDays: 0 };
+    const withShare = leaver({ inputs: { ...EMPTY_INPUTS, unusedLeave:
+      share } });
+    expect(entryOverRecords({ employeeId: E1, unusedLeaveDays: 5 },
+      withShare.inputs!)).toEqual([]);
+    expect(entryOverRecords({ employeeId: E1, unusedLeaveDays: 6 },
+      withShare.inputs!)).toEqual(["unusedLeaveDays:differsFromRecords"]);
+  });
+
   it("compute_midmonth_leaver_uses_recurring_basic", () => {
     const mid = leaver({ lastWorkingDate: "2026-03-15" });
     const out = computePayRun(snap([mid], [{ employeeId: E1, ...inputs }]));
-    expect(out.problems).toEqual([]);
+    expect(everyProblem(out)).toEqual([]);
     const s = out.payslips[0]!.settlement!;
     expect(s.status === "computed" && s.total).toBe(
       direct({ lwd: "2026-03-15" }).value.total);
@@ -223,27 +258,27 @@ describe("computePayRun", () => {
       const out = computePayRun(snap([leaver({
         workerClass: "gcc-national" })], [{ employeeId: E1, ...inputs }]));
       expect(out.payslips).toEqual([]);
-      expect(out.problems).toEqual([{ employeeId: E1,
+      expect(everyProblem(out)).toEqual([{ employeeId: E1,
         code: "VALIDATION_FAILED", missing: [`${code}: workerClass`] }]);
     });
 
   it("compute_leaver_needs_leave_days", () => {
     // Service unpaid days are counted from records unless a half day
     // makes the count a person's call (null): then they are named too.
-    expect(computePayRun(snap([leaver()])).problems).toEqual([{
+    expect(everyProblem(computePayRun(snap([leaver()])))).toEqual([{
       employeeId: E1, code: "SETTLEMENT_INPUT_REQUIRED",
       missing: ["unusedLeaveDays"] }]);
     const half = leaver({ inputs: { ...EMPTY_INPUTS,
       serviceUnpaidLeaveDays: null } });
-    expect(computePayRun(snap([half])).problems).toEqual([{
+    expect(everyProblem(computePayRun(snap([half])))).toEqual([{
       employeeId: E1, code: "SETTLEMENT_INPUT_REQUIRED",
       missing: ["unusedLeaveDays", "serviceUnpaidLeaveDays"] }]);
-    expect(computePayRun(snap([half], [{ employeeId: E1,
-      unusedLeaveDays: 0 }])).problems).toEqual([{ employeeId: E1,
+    expect(everyProblem(computePayRun(snap([half], [{ employeeId: E1,
+      unusedLeaveDays: 0 }])))).toEqual([{ employeeId: E1,
       code: "SETTLEMENT_INPUT_REQUIRED",
       missing: ["serviceUnpaidLeaveDays"] }]);
-    expect(computePayRun(snap([half], [{ employeeId: E1,
-      serviceUnpaidLeaveDays: 0 }])).problems[0]?.missing).toEqual(
+    expect(everyProblem(computePayRun(snap([half], [{ employeeId: E1,
+      serviceUnpaidLeaveDays: 0 }])))[0]?.missing).toEqual(
       ["unusedLeaveDays"]);
   });
 

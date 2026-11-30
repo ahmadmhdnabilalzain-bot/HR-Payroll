@@ -1,6 +1,6 @@
 import {
   DEFAULT_PAYROLL_POLICY,
-  type PayrollPolicyInput,
+  type PolicyValues,
 } from "@payroll/contract";
 import type { OvertimeEntry } from "@payroll/engine";
 
@@ -11,7 +11,7 @@ import type { OvertimeEntry } from "@payroll/engine";
  * it; the rates, divisors and caps are the engine's sourced rule-pack
  * values and are not policy.
  */
-export interface FrozenPolicy extends PayrollPolicyInput {
+export interface FrozenPolicy extends PolicyValues {
   /** 0: no policy was set, these are the defaults. */
   version: number;
 }
@@ -21,7 +21,11 @@ export const DEFAULT_POLICY: FrozenPolicy = {
 
 const MINUTES_IN_DAY = 1440;
 
-function rounded(m: number, p: PayrollPolicyInput): number {
+/** The part of the policy that prices overtime. */
+export type OvertimePolicy = Pick<PolicyValues, "overtimeMinMinutes" |
+  "overtimeRoundMinutes" | "overtimeRounding">;
+
+function rounded(m: number, p: OvertimePolicy): number {
   const step = p.overtimeRoundMinutes;
   const q = p.overtimeRounding === "down" ? Math.floor(m / step)
     : p.overtimeRounding === "up" ? Math.ceil(m / step)
@@ -30,7 +34,7 @@ function rounded(m: number, p: PayrollPolicyInput): number {
 }
 
 export function applyOvertimePolicy(entries: readonly OvertimeEntry[],
-  p: PayrollPolicyInput = DEFAULT_POLICY): OvertimeEntry[] {
+  p: OvertimePolicy = DEFAULT_POLICY): OvertimeEntry[] {
   const out: OvertimeEntry[] = [];
   for (const e of entries) {
     if (e.minutes < p.overtimeMinMinutes) continue;

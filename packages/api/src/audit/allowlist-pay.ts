@@ -21,6 +21,17 @@ export const PAY_AUDIT_CHECKS: Record<string, Check> = {
   chainWho: (v) => Array.isArray(v) && v.length >= 2 && v.length <= 5 &&
     v.every(oneOf(["hr", "finance", "owner"])),
   consentOnFile: (v) => typeof v === "boolean",
+  // Run attention items and file gates (LEDGER 24bo): counts and words.
+  posted: (v) => typeof v === "boolean",
+  oneOffs: isInt,
+  uncomputed: isInt,
+  undecidedDays: isInt,
+  heldLeftOut: isInt,
+  heldPolicy: oneOf(["hold", "manual", "pay-next-month"]),
+  absenceDecision: oneOf(["justified-leave", "unpaid-leave", "unjustified"]),
+  sharedAccounts: isInt,
+  earlierPeriod: (v) => v === true,
+  secondPerson: (v) => typeof v === "boolean",
   overtimeMinMinutes: isInt,
   overtimeRoundMinutes: isInt,
   overtimeRounding: oneOf(["down", "nearest", "up"]),

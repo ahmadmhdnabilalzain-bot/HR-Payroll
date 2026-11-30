@@ -12,6 +12,7 @@ import type { Db } from "../db/db";
 import { toMoney } from "../db/money";
 import { FileReply, Reply, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import type { HandlerDeps } from "../deps";
 import { sealerFor } from "../people/employees";
 import {
   requireKind,
@@ -21,7 +22,10 @@ import {
 } from "../tenant/wps-route";
 import { dubaiDate } from "../time/dubai";
 import { signedOffAccounts } from "./account-corrections";
-import { loadRun } from "./pay-runs";
+import { withCorrections } from "./payee-account";
+import { loadRun, type RunRow } from "./pay-runs";
+import { loadPolicy } from "./policy-store";
+import { openSnapshot } from "./snapshot";
 import { bankDrift, loadSifBatch } from "./sif";
 import {
   blocking,
@@ -84,7 +88,62 @@ async function toFile(tx: Db, ctx: ReqCtx, r: SifRow, kind: FileKind,
     bankChangedSinceApproval: r.bank_drift, supersedes: r.supersedes,
     supersedesWasDownloaded: r.supersedes_downloaded,
     supersededBy: await replacementOf(tx, ctx.tenant!.companyId, r.id),
+    heldLeftOut: await heldNow(tx, ctx.deps, ctx.tenant!.companyId,
+      await loadRun(tx, ctx.tenant!.companyId, r.pay_run_id)),
   } as SifFile | SalaryFile;
+}
+
+/**
+ * People of the run with no payment account still, after the signed-off
+ * corrections are laid over the approved snapshot: they are left out of
+ * the file (a count; never a name or an account).
+ */
+export async function heldNow(tx: Db, deps: HandlerDeps, companyId: string,
+  run: RunRow): Promise<number> {
+  const snap = await openSnapshot(tx, deps, companyId, run.id,
+    run.snapshot_enc);
+  const eff = withCorrections(snap.employees,
+    (await signedOffAccounts(tx, deps, companyId, run.id)).accounts);
+  return eff.filter((e) => e.bank === null).length;
+}
+
+/**
+ * True when `userId` is a second person for the run: not the one who
+ * prepared it and, when the run has a chain, a signer of a step after the
+ * first (LEDGER 24bo). Pure over the two reads it makes.
+ */
+export async function isSecondPerson(tx: Db, companyId: string,
+  run: Pick<RunRow, "id" | "created_by" | "chain">, userId: string)
+  : Promise<boolean> {
+  if (userId === run.created_by) return false;
+  if (run.chain === null) return true;
+  const rows = await tx.query(
+    `SELECT 1 FROM pay_run_signoffs WHERE company_id = $1 AND
+     pay_run_id = $2 AND signed_by = $3 AND step >= 2`,
+    [companyId, run.id, userId]);
+  return rows.length > 0;
+}
+
+/**
+ * The gate on making a file while people are left out for want of an
+ * account (24bj 2, LEDGER 24bo). Policy `hold` (the default): no file
+ * while any such person is unresolved; resolve it through the signed-off
+ * correction. Policy `manual` or `pay-next-month`: the amounts stay
+ * out of the file by design, and the file is made by a second person.
+ */
+async function gateHeld(ctx: IdCtx, run: RunRow) {
+  const c = ctx.tenant!.companyId;
+  const held = await heldNow(ctx.tx, ctx.deps, c, run);
+  if (held === 0) return { held, policy: null, second: false };
+  const policy = (await loadPolicy(ctx.tx, c)).noAccountPolicy;
+  if (policy === "hold") {
+    throw new ApiError("FILE_HELD_PAYEES", undefined,
+      { count: String(held) });
+  }
+  if (!(await isSecondPerson(ctx.tx, c, run, ctx.user!.id))) {
+    throw new ApiError("FILE_SECOND_PERSON_REQUIRED");
+  }
+  return { held, policy, second: true };
 }
 
 export async function loadSif(tx: Db, companyId: string, id: string) {
@@ -124,8 +183,10 @@ function refuseErrors(kind: FileKind, findings: readonly Finding[]): never {
 /** Why a new file replaces the run's current one (see `reissueReason`). */
 type Reissue = { prior: SifRow; reason: "route-changed" | "account-corrected" };
 
+type Gate = Awaited<ReturnType<typeof gateHeld>>;
+
 async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind,
-  re: Reissue | null) {
+  re: Reissue | null, gate: Gate) {
   const { tx, deps } = ctx;
   const c = ctx.tenant!.companyId;
   const out = generate(await loadSifBatch(tx, deps, c, runId, at,
@@ -158,7 +219,10 @@ async function store(ctx: ReqCtx, runId: string, at: Date, kind: FileKind,
   await appendAudit(tx, { companyId: c, at: at.toISOString(),
     actorUserId: ctx.user!.id, action: `${KIND[kind].audit}.generated`,
     entityType: KIND[kind].entity, entityId: id, data: { fileName,
-      errorCount: errors, warningCount: findings.length - errors } });
+      errorCount: errors, warningCount: findings.length - errors,
+      heldLeftOut: gate.held,
+      ...(gate.policy === null ? {} : { heldPolicy: gate.policy,
+        secondPerson: gate.second }) } });
   if (re !== null) {
     // The chain is in the audit trail: which file, why, and whether the
     // one it replaced had been downloaded (two may now be with the payer).
@@ -212,8 +276,16 @@ async function generateFile(ctx: IdCtx, kind: FileKind): Promise<Reply> {
     return new Reply(200, await toFile(ctx.tx, ctx, sameKind(prior, kind),
       kind, route));
   }
+  // A route change after the file was downloaded replaces a file that may
+  // be with the payer already: another person makes the second one.
+  if (prior !== null && reason === "route-changed" &&
+    prior.created_by === ctx.user!.id &&
+    await wasDownloaded(ctx.tx, c, prior.id)) {
+    throw new ApiError("FILE_SECOND_PERSON_REQUIRED");
+  }
+  const gate = await gateHeld(ctx, run);
   const id = await store(ctx, run.id, ctx.deps.now(), kind,
-    prior === null || reason === null ? null : { prior, reason });
+    prior === null || reason === null ? null : { prior, reason }, gate);
   return new Reply(201, await toFile(ctx.tx, ctx,
     await loadSif(ctx.tx, c, id), kind, route));
 }

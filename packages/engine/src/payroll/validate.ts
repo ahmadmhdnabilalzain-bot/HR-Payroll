@@ -1,4 +1,9 @@
-import { daysInMonth, formatIsoDate, parseIsoDate } from "../dates";
+import {
+  daysBetween,
+  daysInMonth,
+  formatIsoDate,
+  parseIsoDate,
+} from "../dates";
 import { EngineError } from "../errors";
 import type { Fils } from "../money";
 import type { PayrollParams } from "./params";
@@ -149,6 +154,21 @@ function checkMinutes(input: PayslipInput, p: PayrollParams): void {
 function checkDays(input: PayslipInput, w: PayWindow,
   p: PayrollParams): void {
   checkDates(input.absences.map((a) => a.date), "absences", w);
+  input.absences.forEach((a, i) => {
+    const n = a.extraDays ?? 0;
+    if (!isWhole(n) || n < 0 || (n > 0 && a.kind !== "unpaid")) {
+      fail("INVALID_LEAVE_DAYS", "extraDays must be a whole number of " +
+        "at least 0, on an unpaid absence", `absences[${i}].extraDays`,
+      String(n));
+    }
+  });
+  const unpaidTotal = input.absences.filter((a) => a.kind === "unpaid")
+    .reduce((n, a) => n + 1 + (a.extraDays ?? 0), 0);
+  const employed = daysBetween(w.payStart, w.payEnd) + 1;
+  if (unpaidTotal > employed) {
+    fail("INVALID_LEAVE_DAYS", "unpaid days exceed the days employed",
+      "absences", String(unpaidTotal));
+  }
   checkDates(input.overtime.map((o) => o.date), "overtime", w);
   checkDates(input.restDayWork.map((r) => r.date), "restDayWork", w);
   checkMinutes(input, p);

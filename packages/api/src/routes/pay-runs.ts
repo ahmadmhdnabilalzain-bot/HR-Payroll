@@ -2,6 +2,10 @@ import type { PayRunCreate } from "@payroll/contract";
 import type { AppDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
 import {
+  decideAbsence,
+  listUnexplainedAbsences,
+} from "../payroll/absence-decisions";
+import {
   declineAccountCorrection,
   listAccountCorrections,
   requestAccountCorrection,
@@ -62,6 +66,8 @@ export function registerPayRunRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "listAccountCorrections", listAccountCorrections);
   register(app, deps, "signOffAccountCorrection", signOffAccountCorrection);
   register(app, deps, "declineAccountCorrection", declineAccountCorrection);
+  register(app, deps, "listUnexplainedAbsences", listUnexplainedAbsences);
+  register(app, deps, "decideAbsence", decideAbsence);
   register(app, deps, "getPayrollPolicy", getPayrollPolicy);
   register(app, deps, "putPayrollPolicy", putPayrollPolicy);
   register(app, deps, "getPayTerms", getPayTerms);
