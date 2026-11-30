@@ -20,6 +20,7 @@
   --color-text-faint: #626770;
   --color-accent: #10151c;
   --color-accent-hover: #2b323c;
+  --color-accent-press: #000000;
   --color-accent-soft: #ebecee;
   --color-on-accent: #ffffff;
   --color-trace: #3b414a;
@@ -153,8 +154,12 @@
    * the surface scale. */
   --tone-0: var(--color-bg);
   --tone-1: var(--color-surface);
-  --tone-2: var(--color-surface-2);
-  --tone-3: var(--color-grey-200);
+  --tone: var(--color-surface-2);
+  --tone-2: var(--color-grey-200);
+  --tone-3: var(--color-grey-300);
+  /* Ink states: hover and press of an ink fill (concept D names). */
+  --ink-hover: var(--color-accent-hover);
+  --ink-press: var(--color-accent-press);
   /* Figures: clean tabular lining numerals, no slashed zero. */
   --nums: "tnum" 1, "lnum" 1, "zero" 0;
   --nums-gap: 0.2em;
@@ -174,6 +179,7 @@
   --color-text-faint: #8d939b;
   --color-accent: #f4f6f8;
   --color-accent-hover: #ffffff;
+  --color-accent-press: #ffffff;
   --color-accent-soft: #2c2e32;
   --color-on-accent: #10151c;
   --color-trace: #c9ccd1;
@@ -241,6 +247,7 @@
   --color-text-faint: #404040;
   --color-accent: #000000;
   --color-accent-hover: #2b2b2b;
+  --color-accent-press: #000000;
   --color-accent-soft: #e6e6e6;
   --color-on-accent: #ffffff;
   --color-trace: #1c1c1c;
@@ -285,6 +292,7 @@
   --color-text-faint: #9c9c9c;
   --color-accent: #ffffff;
   --color-accent-hover: #d4d4d4;
+  --color-accent-press: #ffffff;
   --color-accent-soft: #262626;
   --color-on-accent: #000000;
   --color-trace: #d0d0d0;
