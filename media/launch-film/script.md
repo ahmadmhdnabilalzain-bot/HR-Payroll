@@ -1,6 +1,6 @@
 # MubinFlow launch film: script (as recorded)
 
-Voice: Kokoro 82M, bm_george (British male), speed 0.94, local, no cloud. Length 214.9 s. 1920x1080, 30 fps.
+Voice: Kokoro 82M, bm_george (British male), speed 0.94 (0.86-0.9 on the big numbers and key lines, with 0.3-0.9 s pauses before key lines), local, no cloud. TTS-only respellings: 'dirhems' for dirhams, 'Mubeen Flow' for MubinFlow, 'H R', 'U A E', 'P D F'. Length 214.9 s. 1920x1080, 30 fps.
 
 All people and figures are the product's fictional demo data. Rules held: ink, paper and grey only; Sign off / Decide / Fix; no compliance or approval claims; no vendor names; nothing that is not built (no direct bank payment, no native app, no model calls: the command surface is described as answering from your own records).
 

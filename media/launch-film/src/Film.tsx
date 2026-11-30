@@ -22,7 +22,7 @@ const ORDER: { id: string; C: React.FC; tone: Tone; to?: string; extra?: number 
 /** The product's own reminder: every person and figure is made up. On the product screens only. */
 const Chip: React.FC = () => {
   const g = useCurrentFrame();
-  const on = (g >= gStart("S06") + 60 && g < gStart("S10") + 20) || (g >= gStart("S11") + 10 && g < gStart("S16") - 4);
+  const on = (g >= gStart("S06") + 16 && g < gStart("S10") + 6) || (g >= gStart("S11") + 28 && g < gStart("S16") - 4);
   if (!on) return null;
   return (
     <div style={{ position: "absolute", left: 40, bottom: 30, display: "flex", alignItems: "center", gap: 10, fontFamily: FONT, fontSize: 17, color: PAPER.ink3 }}>
