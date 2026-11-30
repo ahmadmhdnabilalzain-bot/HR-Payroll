@@ -10,7 +10,7 @@ import { CLOCK } from "../helpers/session-clock";
 
 /** The idle state machine, on fake timers (the clock is Date.now). */
 const MIN = 60_000;
-const IDLE = 15 * MIN;
+const IDLE = 10 * MIN;
 const COUNT = 60_000;
 
 interface Rig {
@@ -104,8 +104,8 @@ describe("activity", () => {
 
   it("after a sleep is not activity: the tab warns instead", () => {
     const r = rig();
-    // Timers frozen (asleep), the clock moved on 15.5 minutes.
-    vi.setSystemTime(Date.now() + 15.5 * MIN);
+    // Timers frozen (asleep), the clock moved on 10.5 minutes.
+    vi.setSystemTime(Date.now() + 10.5 * MIN);
     r.m.activity();
     expect(r.m.phase()).toBe("warning");
     expect(r.m.remainingMs()).toBe(COUNT - 30_000);

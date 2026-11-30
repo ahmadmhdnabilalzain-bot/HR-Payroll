@@ -4,7 +4,7 @@
  * a cycle through the tenant and the registry.
  */
 export const DEFAULTS = {
-  idleMinutes: 15,
+  idleMinutes: 10,
   countdownSeconds: 60,
   longSessionHours: 8,
 } as const;
