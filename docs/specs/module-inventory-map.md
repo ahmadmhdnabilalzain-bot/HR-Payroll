@@ -243,6 +243,7 @@ duplicate with groups deleted by `scripts/remove-module.mjs`
 |---|---|---|---|---|---|---|
 | `crm` | crm | - | all | same | - | yes |
 | `sales` | sales | - | all | same | - | yes |
+| `subscriptions` | subscriptions | - | all | same | - | yes |
 | `purchase` | purchase | `payables` | all | same | - | yes |
 | `stock` | stock | - | all | same | - | yes |
 | `assets` | assets | - | all | same | - | yes |

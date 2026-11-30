@@ -85,9 +85,11 @@ Resume date maths, cycle-change proration, invoice net mismatch, locked
 month skipping, invalid dates, effect retrying old bills.
 
 ## What remains
-- A plan change straight after a resume skips proration (cur cleared).
-- A plan change after the old period ended can backdate the first bill.
-- Per-row period-lock skip in revenue runs has no unit test.
+- The removal kit has no group for `subscriptions` yet (it should go with
+  the sales group; its files are the folder, the adapter and the one line
+  in ledger/books.ts).
+- The 2420 tie-out block sums this module's own journals; the unit test
+  proves it equals the ledger's 2420 balance.
 - ui-conformance and crm-removal unit tests fail on files outside this
   module (payrun/RunBar.tsx; packages/api/tests/wfh-settings.test.ts).
 - No advisor tool existed in this session; an independent reviewer agent
