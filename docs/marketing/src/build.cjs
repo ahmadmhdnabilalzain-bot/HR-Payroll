@@ -6,6 +6,7 @@ const D = __dirname;
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage();
+  await pg.emulateMedia({ media: 'print' });
   await pg.goto('file://' + path.join(D, 'page.html'));
   await pg.evaluate(() => document.fonts.ready);
   const over = await pg.evaluate(() => [...document.querySelectorAll('.page')].map((p) => {
@@ -13,6 +14,9 @@ const D = __dirname;
     const lastContent = kids[kids.length - 2].getBoundingClientRect().bottom;
     return { id: p.id, scroll: p.scrollHeight, client: p.clientHeight, contentBottom: Math.round(lastContent), footBottom: Math.round(last), pageBottom: Math.round(p.getBoundingClientRect().bottom) };
   }));
+  const small = await pg.evaluate(() => { const bad = new Set(); const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const n = w.currentNode; if (!n.textContent.trim()) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize) * 0.75; if (fs < 7.49) bad.add(n.parentElement.tagName + '.' + n.parentElement.className + ' ' + fs.toFixed(2)); } return [...bad]; });
+  console.log('SMALL', JSON.stringify(small));
   console.log(JSON.stringify(over));
   const bad = over.filter((o) => o.scroll > o.client);
   if (bad.length) { console.error('OVERFLOW', JSON.stringify(bad)); process.exitCode = 1; }
