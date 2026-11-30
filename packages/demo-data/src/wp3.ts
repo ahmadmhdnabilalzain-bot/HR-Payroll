@@ -295,6 +295,13 @@ const ALLOWANCE_TEXT: Record<string, string> = {
 
 const isoIn = (base: string, days: number) => addDays(base, days);
 
+/**
+ * The seeded leaver gave the company default notice in full (40 days,
+ * LEDGER 24ck), so the settlement shows no unserved days (24cn; it was
+ * 31 before, which the attendance record then showed as 9 days short).
+ */
+export const LEAVER_NOTICE_DAYS = 40;
+
 /** The pay package at the foot of a grade: the band floor. */
 function entryPackage(grade: number): { basic: bigint;
   allowances: Allowance[] } {
@@ -614,7 +621,7 @@ function buildLeavers(c: readonly DemoEmployee[], run: DemoCompany["payRun"],
   due: string): LeaverChecklistView[] {
   const e = c.find((x) => x.cases.includes("leaver"))!;
   const end = e.leavingDate!;
-  const sub = isoIn(end, -31);
+  const sub = isoIn(end, -LEAVER_NOTICE_DAYS);
   const items = itemsOf([
     ["resignation", "Resignation letter received", "hr", sub, sub],
     ["accepted", "Resignation accepted, last day agreed", "hr",
@@ -645,7 +652,7 @@ function buildLeavers(c: readonly DemoEmployee[], run: DemoCompany["payRun"],
 function buildEndings(es: readonly DemoEmployee[]): EmploymentEndView[] {
   const e = es.find((x) => x.cases.includes("leaver"))!;
   const gm = es.find((x) => x.jobKey === "general-manager")!;
-  const sub = isoIn(e.leavingDate!, -31);
+  const sub = isoIn(e.leavingDate!, -LEAVER_NOTICE_DAYS);
   const n = daysBetween(sub, e.leavingDate!);
   return [{ employeeId: e.id, personName: e.fullName, kind: "resignation",
     submittedOn: shortDateOf(sub), lastWorkingDay: shortDateOf(e.leavingDate!),

@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { personFor } from "../demo/time-off";
+import { useTimeData } from "../time/shared";
 import { DownloadPdf } from "../pdf";
 import type { SettlementView } from "../pay/types";
 import p from "../pay/pay.module.css";
@@ -16,6 +17,7 @@ import {
   choiceOk,
   isStale,
   noticeFor,
+  owedDays,
   resolveChoice,
   stateOf,
   type DocState,
@@ -23,6 +25,7 @@ import {
 } from "./model";
 import { settlementDocPdf } from "./pdf";
 import { RouteBox } from "./RouteBox";
+import { servedFor } from "./served";
 import { SignBox } from "./SignBox";
 import { liveDoc } from "./state";
 import { basisWord, routeWord } from "./words";
@@ -66,12 +69,19 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
   const dues = state.otherDues[x.employeeId];
   const settlement = { gratuity: x.gratuity, leavePay: x.leavePay };
   const fallback = (n: number): number => Number.isNaN(n) ? contract : n;
+  // Days served come from the records, never from the form (24cm). A
+  // document already issued is rebuilt from the records as they stand
+  // now, so it shows as out of date when the records have changed.
+  const time = useTimeData();
+  const noticeDays = live === null ? fallback(r.period) : live.noticeDays;
+  const route0 = live === null ? r.route : live.route;
+  const served = servedFor(data, state, time, x.employeeId,
+    owedDays({ route: route0, period: noticeDays }));
+  const served0 = served.derivable ? served.served : null;
   const built = buildDoc(live === null ? { route: r.route, wage, dues,
-    settlement, noticeDays: fallback(r.period),
-    noticeServedDays: fallback(r.served), choices: r.choices }
-    : { route: live.route, wage, dues, settlement,
-      noticeDays: live.noticeDays, noticeServedDays: live.noticeServedDays,
-      choices: live.choices });
+    settlement, noticeDays, noticeServedDays: served0, choices: r.choices }
+    : { route: live.route, wage, dues, settlement, noticeDays,
+      noticeServedDays: served0, choices: live.choices });
   const lines = live === null ? built.lines : live.lines;
   const total = live === null ? built.total : live.total;
   const stale = live !== null && isStale(live, built);
@@ -91,7 +101,7 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
       {stale && <p className={p.note}>{t("exitdoc.staleNote")}</p>}
       {live === null && isHr && (
         <RouteBox employeeId={x.employeeId} value={choice}
-          onChange={setChoice} />)}
+          served={served} onChange={setChoice} />)}
       {live !== null && (
         <>
           <p>{routeWord(t, route)}</p>
@@ -119,7 +129,7 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
                 issuedBy: me, issuedOn: data.people.asOf,
                 lastDay: x.lastDay, payBy: x.due,
                 noticeDays: r.route === "probation" ? 14 : r.period,
-                noticeServedDays: r.served, choices: r.choices,
+                noticeServedDays: served0, choices: r.choices,
                 lines: built.lines, total: built.total } });
               toast.show(t("exitdoc.issuedToast", { name: x.name }));
             }}>{t("exitdoc.issue")}</button>

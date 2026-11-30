@@ -37,7 +37,12 @@ export interface DocInputs {
   route: ExitRoute;
   /** The notice period the contract holds (DL Art 43(1)). */
   noticeDays: number;
-  noticeServedDays: number;
+  /**
+   * Days served, DERIVED from the records (`served.ts`); never typed.
+   * Null when no notice dates are on record: then no allowance is
+   * worked out and the document says so ("allowance-no-notice").
+   */
+  noticeServedDays: number | null;
   /**
    * The last wage received: the basic wage plus the cash allowances (DL
    * Art 1 "Wage"), the wage Art 43(2) to (4) use for the notice
@@ -99,6 +104,10 @@ export const shown = (l: SettleLine): Fils | null =>
   l.amount === null ? null : l.direction === "from-employee" && l.inTotal
     ? fils(-l.amount) : l.amount;
 
+/** What the engine measures the days served against. */
+const owed = (i: Pick<DocInputs, "route" | "noticeDays">): number =>
+  i.route === "probation" ? PROBATION_NOTICE_DAYS : i.noticeDays;
+
 export function buildDoc(i: DocInputs): Built {
   const c = i.choices ?? CHOICES_DEFAULT;
   const lines: SettleLine[] = [
@@ -123,7 +132,8 @@ export function buildDoc(i: DocInputs): Built {
   const deductOn = c.clientDeduct && !c.deductRemoved;
   const result = i.wage === null ? null : routeDues({ route: i.route,
     lastWageMonthly: i.wage, noticeDays: i.noticeDays,
-    noticeServedDays: i.noticeServedDays, dailyDivisor: c.dailyDivisor,
+    noticeServedDays: i.noticeServedDays ?? owed(i),
+    dailyDivisor: c.dailyDivisor,
     deductOwed: deductOn, deductFrom: before,
     ...(c.hrNoticeDays > 0 ? { hrNoticeDays: c.hrNoticeDays } : {}) })
     .value;
@@ -134,6 +144,14 @@ export function buildDoc(i: DocInputs): Built {
       status: "needs-hr", direction: "none", inTotal: false, text: "",
       basis: "DL Art 43(3)" });
   } else {
+    if (i.noticeServedDays === null && (i.route === "resignation" ||
+      i.route === "notice" || i.route === "probation")) {
+      // No notice start or last working date is on record: the days
+      // served cannot be derived, so no allowance is worked out.
+      lines.push({ id: "allowance-no-notice", kind: "route", amount: null,
+        status: "needs-hr", direction: "none", inTotal: false, text: "",
+        basis: "DL Art 43(3)" });
+    }
     for (const d of result.dues) {
       if (d.id === "other-dues" && i.dues !== undefined) continue;
       lines.push(fromDue(d, d.id === "allowance-closure-hr"
@@ -194,15 +212,14 @@ export const noticeFor = (s: Pick<DemoState, "exitPolicy" |
   s.noticeOverrides[employeeId] ?? s.exitPolicy.noticeDays;
 
 /**
- * What HR picks on the issue form. `period` and `served` of null mean
- * "the default": the notice the contract holds, fully served. HR
- * changes `served` when the person did not work all of it; the default
- * document therefore carries no unserved days and no allowance.
+ * What HR picks on the issue form. A `period` of null means
+ * "the default": the notice the contract holds. The days served are
+ * NOT a choice: they are derived from the records (`served.ts`, owner
+ * ruling 24cm), so there is no field for them here.
  */
 export interface RouteChoice {
   route: ExitRoute;
   period: string | null;
-  served: string | null;
   deductRemoved: boolean;
   deductReason: string;
   hrNoticeDays: string;
@@ -210,7 +227,7 @@ export interface RouteChoice {
 }
 
 export const CHOICE_INITIAL: RouteChoice = { route: "resignation",
-  period: null, served: null, deductRemoved: false, deductReason: "",
+  period: null, deductRemoved: false, deductReason: "",
   hrNoticeDays: "", hrNoticeReason: "" };
 
 /** Whole days, or NaN. */
@@ -222,18 +239,20 @@ export interface Resolved {
   route: ExitRoute;
   /** NaN while the field holds something that is not whole days. */
   period: number;
-  served: number;
   hrNoticeDays: number;
   choices: DocChoices;
 }
 
+/** The days the notice period owes: 14 in probation (Art 9), else the
+ * contract's; what the days served are measured against. */
+export const owedDays = (r: Pick<Resolved, "route" | "period">): number =>
+  r.route === "probation" ? PROBATION_NOTICE_DAYS : r.period;
+
 export function resolveChoice(c: RouteChoice, policy: ExitPolicy,
   contractNotice: number): Resolved {
   const period = c.period === null ? contractNotice : days(c.period);
-  const served = c.served === null ? c.route === "probation"
-    ? PROBATION_NOTICE_DAYS : period : days(c.served);
   const hr = c.hrNoticeDays.trim() === "" ? 0 : days(c.hrNoticeDays);
-  return { route: c.route, period, served, hrNoticeDays: hr,
+  return { route: c.route, period, hrNoticeDays: hr,
     choices: { dailyDivisor: policy.dailyDivisor,
       clientDeduct: policy.deductOwed, deductRemoved: c.deductRemoved,
       deductReason: c.deductReason.trim(),
@@ -243,20 +262,17 @@ export function resolveChoice(c: RouteChoice, policy: ExitPolicy,
 
 /**
  * Are the figures usable for this route? The period is Art 43(1)'s 30
- * to 90 days (Art 9: 14 in probation); the days served cannot be more
- * than the period; a removed deduction and an added notice line each
- * need a reason (the reason is kept on the document, and audited by the
- * step that issues it).
+ * to 90 days (Art 9: 14 in probation); a removed deduction and an added
+ * notice line each need a reason (the reason is kept on the document,
+ * and audited by the step that issues it).
  */
 export function choiceOk(r: Resolved, c: RouteChoice): boolean {
-  if (Number.isNaN(r.period) || Number.isNaN(r.served) ||
-    Number.isNaN(r.hrNoticeDays)) return false;
+  if (Number.isNaN(r.period) || Number.isNaN(r.hrNoticeDays)) return false;
   const probation = r.route === "probation";
   const limit = probation ? PROBATION_NOTICE_DAYS : r.period;
   if (!probation && (r.period < NOTICE_MIN || r.period > NOTICE_MAX)) {
     return false;
   }
-  if (r.served > limit) return false;
   if (c.deductRemoved && c.deductReason.trim() === "") return false;
   if (r.hrNoticeDays > 0 && (c.hrNoticeReason.trim() === "" ||
     r.hrNoticeDays > limit)) return false;

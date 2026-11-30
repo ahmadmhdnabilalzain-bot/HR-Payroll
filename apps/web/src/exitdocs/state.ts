@@ -90,7 +90,8 @@ export interface SettleDoc {
   lastDay: string;
   payBy: string;
   noticeDays: number;
-  noticeServedDays: number;
+  /** Derived from the records at issue (24cm); null if not derivable. */
+  noticeServedDays: number | null;
   choices: DocChoices;
   lines: SettleLine[];
   /** The total as issued: the settlement total plus the route's lines. */
@@ -177,8 +178,10 @@ export function draftValid(d: SettleDraft): boolean {
     ((d.route === "closure" || d.route === "insolvency") &&
       c.hrNoticeReason.trim() !== "" && Number.isSafeInteger(
         c.hrNoticeDays) && c.hrNoticeDays > 0 && c.hrNoticeDays <= period);
-  return periodOk && Number.isSafeInteger(d.noticeServedDays) &&
-    d.noticeServedDays >= 0 && d.noticeServedDays <= period &&
+  const servedOk = d.noticeServedDays === null ||
+    (Number.isSafeInteger(d.noticeServedDays) &&
+      d.noticeServedDays >= 0 && d.noticeServedDays <= period);
+  return periodOk && servedOk &&
     (!c.deductRemoved || c.deductReason.trim() !== "") && hrLineOk;
 }
 

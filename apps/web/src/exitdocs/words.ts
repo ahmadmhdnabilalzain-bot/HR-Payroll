@@ -49,6 +49,7 @@ export function statusWord(t: T, s: DueStatus): string {
 export const LINE_IDS = ["gratuity", "leave", "dues", "notice-wage",
   "allowance-due", "allowance-owed", "allowance-deduction",
   "allowance-deduction-off", "allowance-remainder", "allowance-closure",
-  "allowance-closure-hr", "allowance-unknown", "gratuity-effect",
+  "allowance-closure-hr", "allowance-unknown", "allowance-no-notice",
+  "gratuity-effect",
   "ilo-insurance", "redundancy-pay", "savings-scheme", "deductions",
   "other-dues"] as const;

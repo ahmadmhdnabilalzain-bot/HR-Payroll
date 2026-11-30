@@ -12,6 +12,7 @@ import {
   choiceOk,
   type RouteChoice,
 } from "./model";
+import type { ServedFigures } from "./served";
 import { CompanySettings, ContractNotice } from "./Settings";
 import { basisWord, routeWord, stepWord } from "./words";
 
@@ -27,7 +28,7 @@ import { basisWord, routeWord, stepWord } from "./words";
  * with a reason that stays on the document.
  */
 export function RouteBox(p2: { employeeId: string; value: RouteChoice;
-  onChange(v: RouteChoice): void }) {
+  served: ServedFigures; onChange(v: RouteChoice): void }) {
   const { t: tr } = useLocale();
   const { data, state } = useDemo();
   const v = p2.value;
@@ -40,8 +41,6 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
   const probation = v.route === "probation";
   const set = (patch: Partial<RouteChoice>): void =>
     p2.onChange({ ...v, ...patch });
-  const onRecord = data.moves.endings().find((e) =>
-    e.employeeId === p2.employeeId)?.noticeDays;
   const text = (n: number): string => Number.isNaN(n) ? "" : String(n);
   return (
     <section className={p.section} aria-labelledby="xd-route">
@@ -65,15 +64,8 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
           onChange={(e) => set({ period: e.target.value })} />
           <small>{tr("exitdoc.noticeFrom", { days: contract })}</small>
         </label>
-        <label className={t.field}>
-          <span>{tr("exitdoc.noticeServed")}</span>
-          <input inputMode="numeric" value={v.served ?? text(r.served)}
-            onChange={(e) => set({ served: e.target.value })} />
-          <small>{tr("exitdoc.noticeHelp")}</small>
-          {onRecord !== undefined && (
-            <small>{tr("exitdoc.noticeOnRecord", { days: onRecord })}</small>
-          )}
-        </label>
+        <ServedBasis served={p2.served} />
+        <small>{tr("exitdoc.noticeHelp")}</small>
         {v.route === "resignation" && <Deduction value={v} set={set} />}
         {mayAddNotice(v.route) && <HrNotice value={v} set={set} />}
         {!choiceOk(r, v) && (
@@ -95,6 +87,35 @@ export function RouteBox(p2: { employeeId: string; value: RouteChoice;
           ? tr("exitdoc.warningsNone")
           : tr("exitdoc.warnings", { count: warned })}</p>)}
     </section>
+  );
+}
+
+/**
+ * The days served, read-only, with the basis (24cm): worked out from
+ * the notice start, the last working date and the attendance record.
+ * There is nothing to type here.
+ */
+function ServedBasis(q: { served: ServedFigures }) {
+  const { t: tr } = useLocale();
+  const s = q.served;
+  const c = s.counts;
+  return (
+    <div className={t.field} data-testid="notice-served">
+      <span>{tr("exitdoc.noticeServed")}</span>
+      {!s.derivable ? <p className={p.note}>{tr("exitdoc.servedNone")}</p> : (
+        <>
+          <p className={p.rowText}>{tr("exitdoc.servedBasis",
+            { served: s.served, period: s.period })}</p>
+          <small>{tr("exitdoc.servedDetail", { elapsed: s.elapsed,
+            worked: c.worked, leave: c.leave, off: c.off,
+            absent: c.absent })}</small>
+          {c["no-record"] > 0 && (
+            <small>{tr("exitdoc.servedNoRecord", { days: c["no-record"],
+              from: s.coversFrom ?? "" })}</small>)}
+          {s.shortfall > 0 && (
+            <small>{tr("exitdoc.servedShort", { days: s.shortfall })}</small>)}
+        </>)}
+    </div>
   );
 }
 

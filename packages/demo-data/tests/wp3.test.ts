@@ -270,8 +270,8 @@ describe("WP3 joiner and leaver checklists", () => {
     const x = employmentEndView(c, e.id)!;
     expect(x.kind).toBe("resignation");
     expect(x.lastWorkingDay.iso).toBe(e.leavingDate);
-    expect(x.noticeDays).toBe(31);
-    expect(x.noticeText).toBe("31 days of notice, from 14 Sep 2026 " +
+    expect(x.noticeDays).toBe(40);
+    expect(x.noticeText).toBe("40 days of notice, from 5 Sep 2026 " +
       "to 15 Oct 2026");
     expect(employeeById(c, x.acceptedBy.employeeId).jobKey)
       .toBe("general-manager");

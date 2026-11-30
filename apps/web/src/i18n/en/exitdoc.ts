@@ -46,14 +46,23 @@ export const exitdoc = {
   noticePeriod: "Notice period (days)",
   noticeServed: "Days of notice served",
   noticeHelp: "The contract holds 30 to 90 days (Art 43). Probation uses " +
-    "14. Start from the whole period; lower this only when the person did " +
-    "not work all of it.",
+    "14. The days served are not entered by hand: they come from the " +
+    "notice start, the last working date and the attendance record.",
   noticeFrom: "From the contract, or the company default: {days} days.",
-  noticeOnRecord: "The ending on record shows {days} days of notice " +
-    "given. Check the days served against it.",
-  noticeBad: "Check the notice. The period is 30 to 90 days, the days " +
-    "served cannot be more than the period, and a removed deduction or an " +
-    "added notice line needs a reason.",
+  servedBasis: "Derived from the attendance record: {served} of {period} " +
+    "notice days",
+  servedDetail: "{elapsed} days from the notice start to the last working " +
+    "date: {worked} worked, {leave} on approved leave, {off} rest days or " +
+    "holidays, {absent} absent.",
+  servedNoRecord: "{days} of those days come before the attendance record " +
+    "begins ({from}); no absence is on record for them, so they count as " +
+    "served.",
+  servedShort: "{days} days short of the notice period. The warning " +
+    "allowance for them is worked out below.",
+  servedNone: "Not derived: no notice start date or last working date is " +
+    "on record for this person, so no warning allowance is worked out.",
+  noticeBad: "Check the notice. The period is 30 to 90 days, and a removed " +
+    "deduction or an added notice line needs a reason.",
   deductCase: "Take the allowance the person owes from this settlement",
   deductCaseHelp: "On by default. If you turn it off for this case, give " +
     "the reason; it stays on the document.",
@@ -182,6 +191,9 @@ export const exitdoc = {
     "say it applies",
   lineAllowanceUnknown: "Warning allowance for the notice not served",
   hintAllowanceUnknown: "The contract salary is not on file",
+  lineAllowanceNoNotice: "Warning allowance for the notice not served",
+  hintAllowanceNoNotice: "No notice start date or last working date is on " +
+    "record, so the days served cannot be derived",
   lineGratuityEffect: "Gratuity unchanged by the dismissal",
   hintGratuityEffect: "Art 51 has no exception; nothing in Art 44 takes " +
     "it away",

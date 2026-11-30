@@ -34,7 +34,7 @@ export function settlementDocPdf(d: DemoData, doc: SettleDoc): PdfDoc {
     [t("exitdoc.pdfRoute"), routeWord(t, doc.route)],
     [t("exitdoc.pdfLastDay"), doc.lastDay],
     [t("exitdoc.pdfPayBy"), doc.payBy],
-    [t("exitdoc.pdfNotice"), `${doc.noticeServedDays} / ${
+    [t("exitdoc.pdfNotice"), `${doc.noticeServedDays ?? "-"} / ${
       doc.noticeDays}`]],
     sections: [{ table: { columns: [t("exitdoc.colLine"),
       t("exitdoc.pdfBasis"), t("exitdoc.pdfStatus"),
