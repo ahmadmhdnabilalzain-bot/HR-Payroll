@@ -6311,3 +6311,18 @@ docs/verification/reports-builder-2026-11-30.md.
   crm-sales-2026-11-30.md for the removal kit.
 - CRM and sales invoicing are one sold group (24dm note): the sales port
   fallback keeps CRM working until the sales module is wired at merge.
+
+### 24dz. Owner rulings, 30 Nov 2026 evening: WPS, El Nilein logo (hospitality profiles explained)
+- WPS file versus bank transfer (the open 24ba question) is CLOSED: they are
+  one flow. A bank transfer of salaries includes the WPS integration; there
+  is no separate 'WPS file or transfer' choice for the client. Screens and
+  settings must not present them as two options; the salary file and its
+  result lines are the transfer's own record.
+- El Nilein logo (24u): no logo image. The client name stays as TEXT. The
+  item is closed; nothing to build.
+- Hospitality and logistics sector profiles (UAE-012, 24w): explained to the
+  owner as sector presets (configuration data) already in build-people-core
+  (task 19); the owner was asked only to confirm; default stays: build.
+- OPEN with the owner: whether the master repo's English screens say 'the
+  company' instead of 'the bank' wherever the client is not a bank (the
+  audit found 'central bank' hard-coded in ReqPanel for every client).
