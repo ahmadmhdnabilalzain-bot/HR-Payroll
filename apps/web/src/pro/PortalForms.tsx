@@ -22,23 +22,24 @@ const ASKS: ProAskKind[] = ["missing-document", "authorisation-letter",
 export function RequestForm(p: { c: CaseView; docs: RequiredDoc[] }) {
   const { data, dispatch } = useDemo();
   const toast = useToast();
+  const say = useProWords();
   const [kind, setKind] = useState<ProAskKind>("missing-document");
   const [doc, setDoc] = useState(p.docs[0]?.label ?? "");
   const [note, setNote] = useState("");
   const send = (): void => {
     const what = kind === "missing-document" ? doc
-      : kind === "authorisation-letter" ? `For ${p.c.case.ref}`
-        : "Advance against the quotation";
+      : kind === "authorisation-letter" ? say("pf.forRef", {
+        ref: p.c.case.ref }) : say("pf.advance");
     const detail = note.trim() === "" ? what : `${what}. ${note.trim()}`;
     dispatch({ type: "pro-ask", ask: { caseId: p.c.case.id, kind,
       detail, who: p.c.case.pro.name, on: data.expiry.asOf } });
     setNote("");
-    toast.show(`Request sent to ${theEmployer()}.`);
+    toast.show(say("pf.reqSent", { who: theEmployer() }));
   };
   return (
     <div className={s.stack}>
       <div className={s.field}>
-        <label htmlFor="ask-kind">I need</label>
+        <label htmlFor="ask-kind">{say("pf.need")}</label>
         <select id="ask-kind" value={kind}
           onChange={(e) => setKind(e.target.value as ProAskKind)}>
           {ASKS.map((k) => (
@@ -48,7 +49,7 @@ export function RequestForm(p: { c: CaseView; docs: RequiredDoc[] }) {
       </div>
       {kind === "missing-document" && (
         <div className={s.field}>
-          <label htmlFor="ask-doc">Which document</label>
+          <label htmlFor="ask-doc">{say("pf.which")}</label>
           <select id="ask-doc" value={doc}
             onChange={(e) => setDoc(e.target.value)}>
             {p.docs.map((x) => (
@@ -58,13 +59,13 @@ export function RequestForm(p: { c: CaseView; docs: RequiredDoc[] }) {
         </div>
       )}
       <div className={s.field}>
-        <label htmlFor="ask-note">Note (optional)</label>
+        <label htmlFor="ask-note">{say("pf.note")}</label>
         <textarea id="ask-note" value={note}
           onChange={(e) => setNote(e.target.value)} />
       </div>
       <span className={s.row}>
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={send}>Send request</button>
+          onClick={send}>{say("pf.sendReq")}</button>
       </span>
     </div>
   );
@@ -119,7 +120,7 @@ export function QuoteForm(p: { c: CaseView }) {
     setWhat("");
     setFile(null);
     setDays("");
-    toast.show(`Quotation sent to ${theEmployer()}.`);
+    toast.show(say("pf.quoteSent", { who: theEmployer() }));
   };
   return (
     <div className={s.stack}>
@@ -141,7 +142,7 @@ export function QuoteForm(p: { c: CaseView }) {
       <p className={s.line}>Total {bad ? "not valid yet"
         : formatMoney(total, "en")}</p>
       <div className={s.field}>
-        <label htmlFor="q-what">What the fees cover</label>
+        <label htmlFor="q-what">{say("pf.what")}</label>
         <textarea id="q-what" value={what}
           onChange={(e) => setWhat(e.target.value)} />
       </div>
@@ -151,7 +152,7 @@ export function QuoteForm(p: { c: CaseView }) {
           onChange={(e) => setUntil(e.target.value)} />
       </div>
       <div className={s.field}>
-        <label htmlFor="q-file">Attach the file</label>
+        <label htmlFor="q-file">{say("pf.attach")}</label>
         <input id="q-file" type="file" onChange={(e) => {
           const f = e.target.files?.[0];
           if (f !== undefined) setFile({ name: f.name,
@@ -160,17 +161,17 @@ export function QuoteForm(p: { c: CaseView }) {
         <span className={s.row}>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => setFile({ name: sample, size: "212 kB" })}>
-            Use a sample file</button>
+            {say("pf.sample")}</button>
           {file !== null && <span className={s.chip}>{file.name}
             {" "}({file.size})</span>}
         </span>
-        <span className={s.meta}>Demo: only the file name and size are
-          kept. Nothing is uploaded.</span>
+        <span className={s.meta}>{say("pf.demo")}</span>
       </div>
       {error !== "" && <p role="alert" className={s.flag}>{error}</p>}
       <span className={s.row}>
         <button type="button" className={`${b.btn} ${b.primary}`}
-          onClick={send}>Send to {theEmployer()}</button>
+          onClick={send}>{say("pf.sendTo",
+            { who: theEmployer() })}</button>
       </span>
     </div>
   );
