@@ -23,7 +23,9 @@ import { timeoff } from "./timeoff";
 import { tpl } from "./tpl";
 import { warnings } from "./warnings";
 import { welcome } from "./welcome";
+import { wfh } from "./wfh";
 
 export const ar: ArOf<EnCatalog> = { absence, common, errors, shell, home,
   people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me, welcome,
-  resign, flags, exitdoc, warnings, kit, nav };
+  resign, flags, exitdoc, warnings, kit, nav,
+  wfh };
