@@ -1,0 +1,55 @@
+{
+  "group": "inventory",
+  "needs": [],
+  "delete": [
+    "apps/web/src/stock",
+    "packages/contract/src/stock",
+    "packages/contract/src/stock*",
+    "packages/api/src/stock",
+    "packages/api/src/stock*",
+    "packages/engine/src/stock",
+    "packages/engine/src/stock*",
+    "packages/demo-data/src/stock*",
+    "apps/web/e2e/stock*",
+    "apps/web/tests/unit/stock*",
+    "apps/web/e2e/leak-routes.d/stock.json"
+  ],
+  "strip": [
+    {
+      "file": "apps/web/scripts/e2e-shards.mjs",
+      "pattern": "^.*\\bstock[\\w.-]*\\.spec\\.ts.*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^.*[\"']stock[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^.*[\"']stock[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import \\{[^}]*stockPostings[^}]*\\} from \"[^\"]*\";\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^[^\\n]*\\bstockPostings\\([^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/derive.ts",
+      "pattern": "^import \\{[^}]*stockPostings[^}]*\\} from \"[^\"]*\";\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/derive.ts",
+      "pattern": "^[^\\n]*\\bstockPostings\\([^\\n]*\\n",
+      "optional": true
+    }
+  ],
+  "edits": []
+}

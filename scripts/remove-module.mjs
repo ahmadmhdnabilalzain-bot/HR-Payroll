@@ -94,13 +94,26 @@ function pruneBroken(base, plan) {
   return gone.length;
 }
 
+/** A `delete` path may end in `*` (a prefix glob on the last segment):
+ * "apps/web/e2e/crm*" matches every sibling whose name starts "crm".
+ * No match means nothing to delete, like a missing path. */
+export function expand(base, p) {
+  if (!p.endsWith("*")) return [p];
+  const cut = p.lastIndexOf("/") + 1;
+  const dir = join(base, p.slice(0, cut));
+  if (!existsSync(dir)) return [];
+  const pre = p.slice(cut, -1);
+  return readdirSync(dir).filter((n) => n.startsWith(pre))
+    .map((n) => p.slice(0, cut) + n);
+}
+
 export function apply(base, names, groups, dryRun) {
   const list = closure(groups, names);
   for (const n of list) if (!groups[n]) throw new Error(`no group ${n}`);
   log(`removing: ${list.join(", ")}${dryRun ? " (dry run)" : ""}`);
   for (const n of list) {
     const g = groups[n];
-    for (const p of g.delete ?? []) {
+    for (const p of (g.delete ?? []).flatMap((d) => expand(base, d))) {
       const at = join(base, p);
       if (!existsSync(at)) { log(`skip   ${p} (not there)`); continue; }
       log(`delete ${p}`);

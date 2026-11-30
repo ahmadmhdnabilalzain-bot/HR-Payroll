@@ -1,0 +1,83 @@
+{
+  "group": "sales",
+  "needs": [
+    "finance"
+  ],
+  "delete": [
+    "apps/web/src/crm",
+    "packages/contract/src/crm",
+    "packages/contract/src/crm*",
+    "packages/api/src/crm",
+    "packages/api/src/crm*",
+    "packages/engine/src/crm",
+    "packages/engine/src/crm*",
+    "packages/demo-data/src/crm*",
+    "apps/web/e2e/crm*",
+    "apps/web/tests/unit/crm*",
+    "apps/web/e2e/leak-routes.d/crm.json",
+    "apps/web/src/sales",
+    "packages/contract/src/sales",
+    "packages/contract/src/sales*",
+    "packages/api/src/sales",
+    "packages/api/src/sales*",
+    "packages/engine/src/sales",
+    "packages/engine/src/sales*",
+    "packages/demo-data/src/sales*",
+    "apps/web/e2e/sales*",
+    "apps/web/tests/unit/sales*",
+    "apps/web/e2e/leak-routes.d/sales.json"
+  ],
+  "strip": [
+    {
+      "file": "apps/web/scripts/e2e-shards.mjs",
+      "pattern": "^.*\\bcrm[\\w.-]*\\.spec\\.ts.*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^.*[\"']crm[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^.*[\"']crm[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/scripts/e2e-shards.mjs",
+      "pattern": "^.*\\bsales[\\w.-]*\\.spec\\.ts.*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^.*[\"']sales[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^.*[\"']sales[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import \\{[^}]*salesPostings[^}]*\\} from \"[^\"]*\";\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^[^\\n]*\\bsalesPostings\\([^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/derive.ts",
+      "pattern": "^import \\{[^}]*salesPostings[^}]*\\} from \"[^\"]*\";\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/derive.ts",
+      "pattern": "^[^\\n]*\\bsalesPostings\\([^\\n]*\\n",
+      "optional": true
+    }
+  ],
+  "edits": []
+}

@@ -1,0 +1,57 @@
+{
+  "group": "procurement",
+  "needs": [
+    "finance"
+  ],
+  "delete": [
+    "apps/web/src/purchase",
+    "packages/contract/src/purchase",
+    "packages/contract/src/purchase*",
+    "packages/api/src/purchase",
+    "packages/api/src/purchase*",
+    "packages/engine/src/purchase",
+    "packages/engine/src/purchase*",
+    "packages/demo-data/src/purchase*",
+    "apps/web/e2e/purchase*",
+    "apps/web/tests/unit/purchase*",
+    "apps/web/e2e/leak-routes.d/purchase.json"
+  ],
+  "strip": [
+    {
+      "file": "apps/web/scripts/e2e-shards.mjs",
+      "pattern": "^.*\\bpurchase[\\w.-]*\\.spec\\.ts.*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/kernel-registry.test.ts",
+      "pattern": "^.*[\"']purchase[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/tests/unit/module-state.test.ts",
+      "pattern": "^.*[\"']purchase[\"'].*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import \\{[^}]*purchasePostings[^}]*\\} from \"[^\"]*\";\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^[^\\n]*\\bpurchasePostings\\([^\\n]*\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/derive.ts",
+      "pattern": "^import \\{[^}]*purchasePostings[^}]*\\} from \"[^\"]*\";\\n",
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/derive.ts",
+      "pattern": "^[^\\n]*\\bpurchasePostings\\([^\\n]*\\n",
+      "optional": true
+    }
+  ],
+  "edits": []
+}
