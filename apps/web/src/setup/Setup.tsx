@@ -18,6 +18,7 @@ import { SetupHome } from "./home/SetupHome";
 import { Templates } from "./signing/Templates";
 import { WhoSigns } from "./signing/WhoSigns";
 import { seatOf } from "../nav/seats";
+import { ConnectorsView } from "../connectors/ConnectorsView";
 
 /**
  * One Setup view for the registry. Rule screens live under
@@ -54,6 +55,9 @@ function SetupFront() {
 
 function SetupArea(p: ViewProps) {
   if (p.rest[0] === "erp") return <SetupErp {...p} />;
+  if (p.rest[0] === "connectors") {
+    return <ConnectorsView rest={p.rest.slice(1)} />;
+  }
   if (p.rest[0] === "auditor") return <AuditorAccess />;
   if (p.rest[0] === "pro") return <SetupPro />;
   if (p.rest[0] === "more") return <SetupMore {...p} />;

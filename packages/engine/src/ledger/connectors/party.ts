@@ -120,8 +120,10 @@ export function readParties(layout: PartyLayout, text: string): PartyRead {
     }
     if (problems.length === before) parties.push(p);
   });
-  return { parties, problems, ok: problems.length === 0 &&
-    parties.length > 0 };
+  if (parties.length === 0 && problems.length === 0) {
+    bad(1, "empty-file", "", "");
+  }
+  return { parties, problems, ok: problems.length === 0 };
 }
 
 /** The table of a party file in a layout (the demo's sample files). */

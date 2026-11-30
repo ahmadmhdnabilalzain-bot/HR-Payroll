@@ -51,6 +51,9 @@ const FLOW_AREAS = ["pay.check", "otherpay.list"];
 /** The journal export page (24bx). */
 const GEX_AREAS = ["ledger.export"];
 
+/** The named connectors page (24cv). */
+const CONN_AREAS = ["setup.connectors"];
+
 /** The hiring requisition's settings and Finance check, and leave
  * salary in advance (24cf). */
 const REQ_AREAS = ["setup.hire-rules", "hirepol.check",
@@ -84,7 +87,7 @@ const ADDED = {
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
     ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
-    ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
+    ...FLOW_AREAS, ...GEX_AREAS, ...CONN_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
@@ -121,6 +124,8 @@ const ADDED = {
     "emirati",
     // The journal export log (24bx).
     "gex-log",
+    // The named connectors' log (24cv).
+    "conn-log",
     // The settlement document of the exit flow (24cd).
     "settle-doc-issue", "settle-doc-sign", "settle-doc-refuse",
     "settle-doc-withdraw", "settle-doc-undo",
@@ -145,9 +150,10 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
+    "connLog", "nextConn",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+  slices: 17,
 };
 
 /**

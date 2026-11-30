@@ -45,7 +45,7 @@ const quick = [
     "data-display",
     "explain-figures", "verify-wp27", "sweep-wp19-reports")),
   shard("setup", "quick", 15, spec("setup-access", "setup-erp",
-    "setup-rules", "setup-structure")),
+    "setup-rules", "setup-structure", "connectors")),
   shard("sweeps", "quick", 20, spec("sweep-people", "sweep-wp19-more")),
   shard("blank-ratchet", "quick", 30, spec("blank-pages")),
   shard("session", "quick", 10, spec("session-reminder")),
