@@ -241,3 +241,13 @@ describe("verify access, words, audit, registration", () => {
     expect(e.op.k).toBe("start");
   });
 });
+
+describe("review fixes", () => {
+  it("clamps the keep-until day and rejects an impossible date", async () => {
+    const m = await import("../../src/talentx/verify/model");
+    expect(m.addMonths("2026-08-31", 6)).toBe("2027-02-28");
+    expect(m.isRealDate("2026-13-45")).toBe(false);
+    expect(m.isRealDate("2026-02-29")).toBe(false);
+    expect(m.isRealDate("2028-02-29")).toBe(true);
+  });
+});

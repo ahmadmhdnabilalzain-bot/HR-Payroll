@@ -55,3 +55,17 @@ Shard: added to `people` in apps/web/scripts/e2e-shards.mjs.
 
 ## MASTER-FEATURES status notes
 HIR-012, HIR-013, PER-023, PER-024: built (this branch), pending merge.
+
+## Review and decisions taken
+An independent reviewer read the diff. Fixed: switch undo now only takes
+back the newest live edit of a feature; payprop submit checks the pool on
+file, not one passed in the action; keep-until date clamps to the month's
+last day; consent date must be a real date. Decisions taken (conservative
+default, not changed): role checks on undo of payprop and switch steps stay
+in the screens (the demo store has no per-action identity beyond the stamp),
+and some payprop back-out steps have no second undo; succession undo of an
+older step keeps the log and the replay as they are. Reducers of assess,
+verify and payprop do not read the switch; the views gate on it. The wave
+baseline's known red tests (checks-wp 7 to check, setup-home candidate
+retention, ui-conformance routes, arabic gaps, home-board) fail with the
+four features switched off too.

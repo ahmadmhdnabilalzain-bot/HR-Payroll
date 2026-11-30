@@ -194,7 +194,8 @@ function reduceProposal<S extends PayPropSlice>(s: S,
         : put({ ...p, comment: null });
     case "payprop-submit":
       return a.stamp.role !== "hr" || st !== "draft" ||
-        isOver(s, p, a.pool) ? s : put({ ...p, submitted: a.stamp });
+        isOver(s, p, poolOf(s, p.cycleId) ?? a.pool) ? s
+        : put({ ...p, submitted: a.stamp });
     case "payprop-unsubmit":
       return st !== "waiting" ? s : put({ ...p, submitted: null });
     case "payprop-decide":

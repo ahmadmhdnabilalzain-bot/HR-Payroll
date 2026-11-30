@@ -90,4 +90,14 @@ describe("talent extras switches", () => {
       expect(p.en).not.toMatch(/approved/i);
     }
   });
+
+  it("undo only the newest live edit of a feature", () => {
+    const a = on(off0, "assess");
+    const b = reduceTalentSwitch(a, { type: "talent-switch",
+      feature: "assess", on: false, by: "emp-001", role: "hr",
+      at: "2026-10-31" });
+    const first = a.talentLog[0]?.id ?? 0;
+    expect(reduceTalentSwitch(b, { type: "talent-switch-undo",
+      id: first })).toBe(b);
+  });
 });

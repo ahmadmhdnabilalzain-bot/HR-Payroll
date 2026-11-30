@@ -48,6 +48,9 @@ export function reduceTalentSwitch<S extends TalentSwitchSlice>(s: S,
   }
   const e = s.talentLog.find((x) => x.id === a.id);
   if (e === undefined || e.undone) return s;
+  const latest = s.talentLog.find((x) => x.feature === e.feature &&
+    !x.undone);
+  if (latest?.id !== e.id) return s;
   const talentOn = { ...s.talentOn, [e.feature]: !e.on };
   mirrorTalent(talentOn);
   return { ...s, talentOn, talentLog: s.talentLog.map((x) =>

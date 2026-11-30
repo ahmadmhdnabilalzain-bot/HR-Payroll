@@ -125,10 +125,31 @@ export function statusOf(c: VerifyCase): StatusId {
 export const isCleared = (c: VerifyCase): boolean =>
   standing(c)?.verdict === "cleared";
 
+/** Days in a month of a year (month 1 to 12), without a Date. */
+export function daysIn(year: number, month: number): number {
+  if (month === 2) {
+    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
+      ? 29 : 28;
+  }
+  return [4, 6, 9, 11].includes(month) ? 30 : 31;
+}
+
+/** A real calendar date written YYYY-MM-DD. */
+export function isRealDate(iso: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  const y = Number(iso.slice(0, 4));
+  const m = Number(iso.slice(5, 7));
+  const d = Number(iso.slice(8, 10));
+  return m >= 1 && m <= 12 && d >= 1 && d <= daysIn(y, m);
+}
+
 export function addMonths(iso: string, months: number): string {
   const m = Number(iso.slice(5, 7)) - 1 + months;
-  return `${Number(iso.slice(0, 4)) + Math.floor(m / 12)}-` +
-    `${String((m % 12) + 1).padStart(2, "0")}-${iso.slice(8, 10)}`;
+  const year = Number(iso.slice(0, 4)) + Math.floor(m / 12);
+  const month = (m % 12) + 1;
+  const day = Math.min(Number(iso.slice(8, 10)), daysIn(year, month));
+  return `${year}-${String(month).padStart(2, "0")}-` +
+    String(day).padStart(2, "0");
 }
 
 const put = (f: Fold, id: string, fn: (c: VerifyCase) => VerifyCase): Fold =>
@@ -190,7 +211,7 @@ export function applyEvent(f: Fold, e: VerifyEvent): Fold | null {
   switch (o.k) {
     case "consent":
       return c.consent !== null || o.note.trim() === "" ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(o.date) ? null
+        !isRealDate(o.date) ? null
         : put(f, c.id, (x) => ({ ...x, consent: { ...stamp(e),
           date: o.date, note: o.note.trim() } }));
     case "start":
