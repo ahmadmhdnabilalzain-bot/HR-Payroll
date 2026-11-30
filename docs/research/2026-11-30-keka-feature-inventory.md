@@ -453,3 +453,44 @@ See the final message and the sources file for page counts. Short version:
 - Product pages were summarised by a model (Firecrawl `query`), not read as raw HTML, so absence in this file is weak evidence of absence on the page.
 - Not done: help-centre article-level reading (only the home index), release notes content, API reference, Apple App Store, Software Advice/Capterra/Trustpilot, per-country Gulf pages other than UAE, customer stories, the 6 000-odd compliance and glossary pages (India/US SEO content, not product features), `/ae/sub-processors`, `/ae/support`.
 - Three background research agents were started (API docs, help centre, review sites); their results are delivered to the main conversation and were not available when this file was written.
+
+---
+
+## 23. Added 30 Nov 2026: API reference, review sites and help-centre index (folded in)
+
+Sources: `2026-11-30-keka-api-and-reviews.md` (Firecrawl agent runs on the API reference and review sites) and `2026-11-30-keka-helpcentre-firecrawl-raw.json.txt` (98 help articles; titles, scope tags and short descriptions only, bodies not read). These replace the "not done" items in section 22. Articles are cited by id: `help.keka.com/hc/en-us/articles/<id>`.
+
+### 23.1 New facts
+
+| # | Fact | Source | Region tag |
+|---|---|---|---|
+| 23.1 | A two-factor sign-in article exists: "2 Factor Authentication on keka" (id 39946899604497). Section 17 said MFA was not stated; it is documented in the help centre. | help article | Global |
+| 23.2 | Help articles tagged UAE/GCC: End of Service Gratuity in GCC (399467425340); gratuity on 365 days (412089365401); gratuity for 5-day and 6-day weeks (470582152334); DEWS contributions for DIFC (399468389153); GCC social insurance (399466953423, 412080499713); annual leave advance (399467733774); sick leave payment (399467882521); air ticket benefits (399467135529), multi-year claims (418642680605), last claim date (479543039038); duty resumption after extended leave (517066827248). | help articles | UAE/GCC |
+| 23.3 | Global articles: weekly overtime approval chain (499843197125); early-leaving penalisation, release note and set-up (499838679429, 499838807612); penalisation policies (399467472325); geo-location client alerts (499709458642); kiosk and biometric integration (399466949330 and others); bulk regularisation (399466110327); instant comp-off (480246816110); approval chain at expense category level (399466014575); expense advances (399467791668); currency conversion (399467780354); helpdesk (categories, tickets, SLA reports, mobile). | help articles | Global |
+| 23.4 | No help article found for WPS, SIF, GPSSA or Emiratisation. | help index | n/a |
+| 23.5 | API reference: 98 request entries in 15 groups (the payroll group has salary components, pay groups, pay cycles, pay register, pay batches, payments, full and final). OAuth 2.0 style token, 50 requests per minute per endpoint. The API is an add-on that needs a subscription. No webhook group found. | apidocs.keka.com | Global |
+| 23.6 | The G2 page lists Arabic among supported languages (29 Middle East reviews). The Android app listing names English, Telugu, Tamil, Hindi, Kannada and Japanese. Keka UAE pages name no Arabic or right-to-left output. | G2; Google Play | n/a |
+| 23.7 | Ratings snapshots: G2 4.4 (2,533 reviews), Capterra 4.4 (93), Software Advice 4.4 (162), TrustRadius 7.1 of 10 (37). Repeated complaints: limited customisation, reporting limits, lag, support response, mobile bugs. No independent UAE customer review found. | review sites | n/a |
+| 23.8 | Review sites quote from $20 per user per month; a UAE listicle quotes $199 per month for 50 employees. They conflict and neither is a Keka pricing page. Not used anywhere in the sales sheet. | G2, Capterra, GetApp; section 19 | n/a |
+
+### 23.9 Re-check of the "Keka: Not documented" cells in the sales sheet (compare_rows.py)
+
+| Sheet row | Old Keka cell | Finding after folding this evidence | Result in the sheet |
+|---|---|---|---|
+| Step-up check on sensitive screens | no MFA stated | Wrong: the two-factor article 23.1 exists. | Row removed (Bayzat documents MFA and re-authentication too) |
+| Arabic output | no Arabic output stated | G2 lists Arabic as supported; the mobile app lists none; UAE pages name none. | Not documented, worded exactly that way, low in the table |
+| Reconciliation | partial, reports | Payroll "reconciliation reports" and ride-expense reconciliation only; bank statement matching not found. | Not documented for bank statements; the nearby items named |
+| Short day flag | AI flags | Early-leaving penalisation (23.3) matches in kind. | Row removed |
+| Absence rules | per-group rules | Attendance rules, regularisation and penalisation are documented. | Row removed |
+| Warnings | not documented | Penalisation policies deduct pay; written cautions not found. | Not documented, penalisation named |
+| Regulated roles | course renewals | Compliance course library only; a licence register not found. | Not documented, course renewals named |
+| DEWS (they-have section) | Bayzat blog only | Keka also documents DEWS (23.2). | Both named |
+| Gratuity rows | settlement, routes, liability | Gratuity, 365 days, 5/6-day weeks documented. | Removed, except the signed settlement document |
+| Air tickets, annual-leave advance | partly listed | Documented by Keka (23.2). | Stay in the they-have section |
+| Sick-leave pay | not in sheet | Documented (23.2); ours exists (LV-04). | No row |
+| Duty resumption | not in sheet | Documented (23.2); no match in our code. | Added to the they-have section |
+| Overtime approval chain | not in sheet | Documented (23.3); ours exists (TA-09). | No row |
+| Expense approval chains | partial | Category-level approval chain documented (23.3). | Expense row narrowed to VAT and tax-number checks, which neither documents |
+| Helpdesk | not in sheet | Documented (23.3); ours exists (AD-01). | No row |
+| API | not in sheet | A paid add-on, no webhooks found (23.5). | Noted in the integrations row |
+| Prices | $199 per 50 employees | Conflicts with $20 per user (23.8). | Removed from the sheet |
