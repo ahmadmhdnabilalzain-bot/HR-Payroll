@@ -102,3 +102,29 @@ review.
   Bradford score, WFH agent, "All 13 priorities"). Neither area was
   edited by this task; not proven against the base commit. Needs the
   controller's wording-only golden update with figure proof.
+
+## Merge of waves 7 and 8 (controller's request)
+Merged origin/claude/integration-wave7 and then wave8; conflicts were
+shared lists only (kept both sides). Wave7 held two migrations numbered
+2094, which broke every API test: `2094_ext_code_validate.sql` is renumbered
+`2097_ext_code_validate.sql` (nothing deployed). My migrations: 2110, 2115
+to 2117, 2120 to 2123, 2125, 2126, 2130, 2131, 2140.
+
+Counts on the merged tree (API: 2376 pass; contract 281 of 282; engine
+1671 of 1675; web unit 5666 of 5681). Red and NOT in files of this task:
+`matchDevicePunch` flow (device attendance), `bi_dataset_allow` delete
+grant (BI), pg pool-leak count (load sensitive), WPS wording (ILOE note),
+engine `purity` and `payroll-contrib-proration`, contract
+`listStaffingFlags` example, web arabic parity, intranet, second-step and
+hire-cost strings, dashboards, home-board, setup-home, group-tabs, ui
+conformance (3 known).
+
+## Decisions taken
+- Six routes of mine are listed as reviewed, not step-up guarded, in
+  second-step-routes.test.ts: they record data or mappings and move no
+  money (audited, role checked).
+- 5510 and 5520 corporate-tax tag: wave7's `deductible` kept.
+- My hiring one-step "what next" wording in RequestRecord.tsx was dropped in
+  the merge in favour of wave7's translated version; the one-step chain
+  still works (its sign-off text uses the generic next step).
+- The deduction cap in warnings stays "asked for" (conflicting texts).

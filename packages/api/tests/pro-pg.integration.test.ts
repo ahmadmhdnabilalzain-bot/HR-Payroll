@@ -33,8 +33,9 @@ describe.skipIf(!ADMIN_URL)("PRO share portal, real PostgreSQL", () => {
         `/v1/pro/portal/${token}`, undefined, xff(1));
       expect(open.status, open.text).toBe(200);
       expect(open.body.ref).toBe("PRO-0001");
+      const last = token.endsWith("A") ? "B" : "A";
       const wrong = await call(ctx.app, null, null, "GET",
-        `/v1/pro/portal/${token.slice(0, -1)}A`, undefined, xff(1));
+        `/v1/pro/portal/${token.slice(0, -1)}${last}`, undefined, xff(1));
       expect(wrong.status).toBe(404);
     });
 

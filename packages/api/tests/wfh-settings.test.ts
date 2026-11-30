@@ -119,7 +119,9 @@ describe("wfh settings and notice", () => {
       "bills.content_hash", "payment_batches.content_hash",
       // Task 33: a length of time (months, days), not a screen window.
       "supplier_threshold_settings.window_months",
-      "warning_cases.window_days"]);
+      "warning_cases.window_days",
+      // A CRM contact's job title.
+      "crm_contacts.title"]);
     const cols = await ctx.deps.db.query<{ table_name: string;
       column_name: string }>(`SELECT table_name, column_name
       FROM information_schema.columns
