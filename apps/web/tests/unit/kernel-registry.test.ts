@@ -95,10 +95,12 @@ const ADDED = {
     // The workflow builder (24cv, gap 18).
     "setup.workflows",
     // The accountant workspace.
-    "accountant.workspace"],
+    "accountant.workspace",
+    // Mail merge and the letter library (gap 36).
+    "people.letter-library", "people.letter-batches"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc", "benchmarks", "careers", "workflow", "accountant"],
+    "warnings", "exitdoc", "benchmarks", "careers", "workflow", "accountant", "mailmerge"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -154,7 +156,9 @@ const ADDED = {
     "acct-grant", "acct-ungrant", "acct-extend", "acct-extend-undo",
     "acct-revoke", "acct-reinstate", "acct-share", "acct-unshare",
     "acct-withdraw", "acct-rewind", "acct-comment", "acct-uncomment",
-    "acct-resolve", "acct-reopen", "acct-view"],
+    "acct-resolve", "acct-reopen", "acct-view",
+    // Mail merge (gap 36).
+    "mm-template-save", "mm-batch"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -170,7 +174,8 @@ const ADDED = {
     "postLog", "nextPost",
     "wfChains", "wfLog", "nextWf",
     "acctGrant", "acctRevoked", "acctChanges", "acctShares",
-    "acctComments", "acctResolved", "acctViews", "nextAcct"],
+    "acctComments", "acctResolved", "acctViews", "nextAcct",
+    "mmTemplates", "mmBatches", "mmSeq"],
   slices: 17,
 };
 
