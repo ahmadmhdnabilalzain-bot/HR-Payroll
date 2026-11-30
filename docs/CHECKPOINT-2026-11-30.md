@@ -93,7 +93,7 @@ run (status in docs/verification/e2e-baseline-status-2026-11-30.md).
 Release candidate = claude/affectionate-carson-0qoxdu (app code frozen at
 the 576073a state; Blueprint CSP hash added in f86d543). Do not merge any
 build branch into it before the deploy.
-Resume at 19:18 Dubai: gates and my e2e first (deploy by 11 pm to 12 am),
+Resume at 19:21 Dubai (15:21 UTC): gates and my e2e first (deploy by 11 pm to 12 am),
 plus build pair 1; then pairs, two at a time. Gate B findings to fix
 first: employee bell dead list items; Decisions heading focus after
 #/home/decisions; session-reminder spec timing after the 10 minute idle
