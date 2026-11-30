@@ -1,0 +1,59 @@
+// NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+import { meOf } from "../payrun/flow/view";
+import type { Area, NavCtx } from "../nav/types";
+import { waitingCount } from "./work";
+
+const ROLES = ["hr", "gm", "manager"] as const;
+const at = (...rest: string[]) => ({ section: "purchase" as const, rest });
+const count = (c: NavCtx): number | null => {
+  const n = waitingCount(c.state, meOf(c.data, c.state));
+  return n === 0 ? null : n;
+};
+
+/**
+ * Purchasing: requisitions, quotes, orders, receipts, bills to match,
+ * commitments and supplier performance. A new nav group `purchase` in
+ * the Finance section (section "pay"). Finance seats join once
+ * nav/seats.ts lists these ids for them (the module's LEDGER note).
+ */
+export const AREAS: readonly Area[] = [
+  { id: "purchase.requisitions", section: "pay", group: "purchase",
+    label: { en: "Purchase requisitions", ar: "طلبات الشراء" },
+    status: "live", archetype: "custom", roles: ROLES,
+    route: at("requisitions"), count,
+    keywords: "purchase requisition request buy department head sign off" },
+  { id: "purchase.rfq", section: "pay", group: "purchase",
+    label: { en: "Supplier quotes", ar: "عروض أسعار الموردين" },
+    status: "live", archetype: "custom", roles: ROLES, route: at("rfq"),
+    keywords: "rfq request for quotation quote compare supplier price" },
+  { id: "purchase.orders", section: "pay", group: "purchase",
+    label: { en: "Purchase orders", ar: "أوامر الشراء" },
+    status: "live", archetype: "custom", roles: ROLES, route: at("orders"),
+    keywords: "purchase order po supplier terms version pdf letterhead" },
+  { id: "purchase.receipts", section: "pay", group: "purchase",
+    label: { en: "Goods received", ar: "استلام البضائع" },
+    status: "live", archetype: "custom", roles: ROLES,
+    route: at("receipts"),
+    keywords: "goods receipt grn delivery received partial stock" },
+  { id: "purchase.bills", section: "pay", group: "purchase",
+    label: { en: "Bills to match", ar: "فواتير للمطابقة" },
+    status: "live", archetype: "custom", roles: ROLES, route: at("bills"),
+    keywords: "three way match bill order receipt tolerance hand over " +
+      "payables" },
+  { id: "purchase.commitments", section: "pay", group: "purchase",
+    label: { en: "Open orders and commitments",
+      ar: "الأوامر المفتوحة والالتزامات" },
+    status: "live", archetype: "custom", roles: ROLES,
+    route: at("commitments"),
+    keywords: "commitments open orders received not billed accrual" },
+  { id: "purchase.performance", section: "pay", group: "purchase",
+    label: { en: "Supplier performance", ar: "أداء الموردين" },
+    status: "live", archetype: "custom", roles: ROLES,
+    route: at("performance"),
+    keywords: "supplier performance on time price variance delivery" },
+  { id: "purchase.settings", section: "setup", group: "purchase",
+    label: { en: "Purchase settings", ar: "إعدادات المشتريات" },
+    status: "live", archetype: "custom", roles: ["hr", "gm"],
+    route: at("settings"),
+    keywords: "purchase tolerances sign off route amount cost centre" },
+];
