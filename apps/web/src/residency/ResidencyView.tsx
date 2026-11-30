@@ -6,7 +6,7 @@ import type { ViewProps } from "../kernel/ui";
 import { seatOfSession } from "../payrun/flow/model";
 import { meOf, stampNow } from "../payrun/flow/view";
 import { Outside } from "../shell/Outside";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
@@ -146,7 +146,7 @@ function Page() {
       <section className={h.group} aria-labelledby="rs-hist">
         <h2 id="rs-hist" className={h.section}>{say("h.title")}</h2>
         {res.history.length === 0 ? (
-          <p className={r.quiet}>{say("h.none")}</p>) : (
+          <Empty compact title={say("h.none")} />) : (
           <ol className={r.history} aria-label={say("h.title")}>
             {[...res.history].reverse().map((e) => (
               <li key={e.seq}>

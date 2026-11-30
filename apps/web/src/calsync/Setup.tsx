@@ -8,7 +8,7 @@ import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { RowLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { COMPANY, settingOf, type SyncItem } from "./state";
 import { demoSeed, everyoneOf, planSync } from "./sync";
 import { useCalWords, type WordKey } from "./words";
@@ -131,7 +131,8 @@ export function CalsyncSetup() {
                 }}>{w("conn.disconnect", { who: name(k) })}</button>))}
           </div>
           {(["google", "outlook"] as const).map((k) => (
-            <div key={k} className={s.card} data-off="true">
+            // Needs the client's own account to connect: information only.
+            <div key={k} className={s.card} data-off="true" data-static="">
               <strong>{w(`conn.${k}`)}</strong>
               <span>{w("conn.notConnected")}</span>
             </div>))}
@@ -145,7 +146,7 @@ export function CalsyncSetup() {
         {!ready && <p className={s.muted}>{w("sync.needOn")}</p>}
         <h3 className={s.title}>{w("demo.title")}</h3>
         <p className={s.muted}>{w("demo.help")}</p>
-        {first === undefined ? <p className={s.muted}>{w("demo.none")}</p>
+        {first === undefined ? <Empty compact title={w("demo.none")} />
           : may && (
             <div className={s.stack}>
               <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -156,7 +157,7 @@ export function CalsyncSetup() {
       </section>
       <section className={s.form} aria-labelledby="cal-log">
         <h2 id="cal-log" className={s.title}>{w("log.title")}</h2>
-        {c.log.length === 0 ? <p className={s.muted}>{w("log.none")}</p>
+        {c.log.length === 0 ? <Empty compact title={w("log.none")} />
           : [...c.log].reverse().map((r, i) => (
             <div key={r.id} className={s.form}>
               <p className={s.counts}><strong>{w("log.run", {

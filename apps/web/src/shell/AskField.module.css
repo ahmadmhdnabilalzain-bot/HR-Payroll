@@ -1,6 +1,7 @@
 .field {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: var(--space-3);
   inline-size: 100%;
   min-block-size: 44px;

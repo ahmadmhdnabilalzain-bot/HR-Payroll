@@ -48,6 +48,7 @@ export const WORDS = {
   lockLabel: ["Minutes a lock lasts", "دقائق مدة القفل"],
   range: ["From {min} to {max}", "من {min} إلى {max}"],
   save: ["Save", "حفظ"],
+  saveLimit: ["Save this limit", "حفظ هذا الحد"],
   saved: ["Saved.", "تم الحفظ."],
   badNumber: ["Type a whole number from {min} to {max}.",
     "اكتب عدداً صحيحاً من {min} إلى {max}."],

@@ -15,7 +15,7 @@ import {
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { useMidRun } from "./model";
 import { midPolicyOf, type MidPolicy } from "./state";
@@ -103,7 +103,7 @@ function Changes(p: { run: MidRun; may: boolean }) {
         <h2 id="mid-list" className={s.title}>
           {t("midmonth.listTitle", { month: run.month })}</h2>
         {run.rows.length === 0 ? (
-          <p className={s.muted}>{t("midmonth.listNone")}</p>
+          <Empty compact title={t("midmonth.listNone")} />
         ) : (
           <div className={s.list}>
             {run.rows.map((r) => (

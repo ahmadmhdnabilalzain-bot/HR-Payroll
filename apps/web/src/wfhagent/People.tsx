@@ -1,7 +1,7 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import { NeverCaptured } from "./Consent";
 import { Evidence } from "./Evidence";
 import { evidenceOf, peopleOf } from "./model";
@@ -27,10 +27,12 @@ export function People() {
     <div className={s.page}>
       <PageHead title={t("wfh.peopleTitle")} lede={t("wfh.peopleLede")} />
       <NeverCaptured />
-      <section className={s.card} aria-labelledby="wfh-people">
+      {/* Each person row below links to their page; the tile is a list. */}
+      <section className={s.card} aria-labelledby="wfh-people"
+        data-static="">
         <h2 id="wfh-people" className={s.title}>{t("wfh.back")}</h2>
-        {rows.length === 0 ? <p className={s.text}>
-          {t("wfh.peopleEmpty")}</p> : (
+        {rows.length === 0
+          ? <Empty compact title={t("wfh.peopleEmpty")} /> : (
           <ul className={s.days}>
             {rows.map((r) => (
               <li key={r.employeeId} className={s.day}>

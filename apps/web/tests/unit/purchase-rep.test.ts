@@ -13,7 +13,7 @@ import { arrivedOn, perfRows } from "../../src/purchase/perf-rows";
 import { perfCells, perfDoc } from "../../src/purchase/perf-table";
 import { pctText, qtyText, lastStamp } from "../../src/purchase/report-ctx";
 import { overviewFigures } from "../../src/purchase/report-overview";
-import { PURCHASE_INITIAL } from "../../src/purchase/model";
+import { PURCHASE_EMPTY } from "../../src/purchase/model";
 import { latin1, pdfText } from "../helpers/pdf-text";
 import { ctx, P, TODAY } from "./purchase-rep-fixture";
 
@@ -111,7 +111,7 @@ describe("commitments", () => {
   });
 
   it("an empty slice gives no rows and zero totals", () => {
-    const e = ctx(PURCHASE_INITIAL);
+    const e = ctx(PURCHASE_EMPTY);
     expect(commitAll(e)).toEqual([]);
     expect(signedNoOrder(e)).toEqual([]);
     expect(sumOf([]).open).toBe(0);
@@ -241,7 +241,7 @@ describe("supplier performance", () => {
   });
 
   it("is empty with no orders", () => {
-    expect(perfRows(ctx(PURCHASE_INITIAL))).toEqual([]);
+    expect(perfRows(ctx(PURCHASE_EMPTY))).toEqual([]);
   });
 });
 
@@ -250,7 +250,7 @@ describe("overview and helpers", () => {
     expect(overviewFigures(c, NO_WAIT)).toEqual({ reqsWaiting: 0,
       ordersWaiting: 0, toReceive: 2, toMatch: 1, openTotal: 185_000,
       overdue: 1 });
-    expect(overviewFigures(ctx(PURCHASE_INITIAL), NO_WAIT).openTotal)
+    expect(overviewFigures(ctx(PURCHASE_EMPTY), NO_WAIT).openTotal)
       .toBe(0);
   });
 
@@ -260,6 +260,6 @@ describe("overview and helpers", () => {
     expect(pctText(7_500)).toBe("75.0%");
     expect(pctText(-125, true)).toBe("-1.3%");
     expect(lastStamp(P)).toBe("2026-11-14");
-    expect(lastStamp(PURCHASE_INITIAL)).toBe("");
+    expect(lastStamp(PURCHASE_EMPTY)).toBe("");
   });
 });

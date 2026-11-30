@@ -35,7 +35,8 @@ export function UptimePage() {
             onClick={() => setHow(true)}>{say("u.how")}</button>
         </div>
       </section>
-      <section className={l.card} aria-label={say("u.incidents")}>
+      <section className={l.card} aria-label={say("u.incidents")}
+        data-static="">
         <h2 className={l.h2}>{say("u.incidents")}</h2>
         {u.incidents.length === 0 ? <p className={l.note}>
           {say("u.noIncidents")}</p> : (

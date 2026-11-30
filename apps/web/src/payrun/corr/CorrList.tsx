@@ -1,7 +1,7 @@
 import { fils } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
 import { Money } from "../../ui/Money";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import b from "../../ui/button.module.css";
 import { Account } from "./Account";
 import { NoRecall } from "./NoRecall";
@@ -27,7 +27,7 @@ export function CorrList() {
         <p className={s.why} role="status" data-testid="corr-why">
           {why}</p>)}
       <h2 className={s.blockTitle}>{say("list.heading")}</h2>
-      {items.length === 0 ? <p className={s.stepSub}>{say("list.empty")}</p>
+      {items.length === 0 ? <Empty compact title={say("list.empty")} />
         : (
           <table className={s.table}>
             <thead>

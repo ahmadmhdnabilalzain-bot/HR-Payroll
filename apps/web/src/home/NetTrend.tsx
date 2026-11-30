@@ -8,6 +8,7 @@ import { useDemo } from "../demo/state";
 import { payStage } from "./payStage";
 import { usePay } from "../pay/load";
 import { amountsHidden } from "../ui/mask";
+import { driverRows } from "./trendDrivers";
 import type { PastRunView } from "../pay/types";
 import { Money } from "../ui/Money";
 import { Avatar } from "../ui/Avatar";
@@ -34,7 +35,6 @@ function monthIn(label: string, lang: Lang): string {
     : formatMonthName(`2026-${String(n + 1).padStart(2, "0")}`, lang);
 }
 
-const abs = (v: bigint): bigint => (v < 0n ? -v : v);
 
 interface Pt {
   x: number;
@@ -91,8 +91,8 @@ export function NetTrend() {
   if (last === undefined || first === undefined) return null;
   const change = last.change ?? 0n;
   const before = runs.at(-2);
-  const drivers = [...last.changes].sort((a, b) =>
-    Number(abs(b.change) - abs(a.change))).slice(0, DRIVERS);
+  const { named: drivers, other } = driverRows(change, last.changes,
+    DRIVERS);
   const solid = pts.slice(0, Math.max(paid, 1));
   const tail = pts.slice(Math.max(paid - 1, 0));
   return (
@@ -170,6 +170,16 @@ export function NetTrend() {
             </a>
           </li>
         ))}
+        {other !== null && (
+          <li>
+            <span className={s.driver}>
+              <span className={s.who}>
+                <span className={s.name}>{t("home.trendOther")}</span>
+              </span>
+              <Signed value={other} />
+            </span>
+          </li>
+        )}
       </ul>
     </section>
   );

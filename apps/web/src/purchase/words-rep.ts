@@ -54,7 +54,7 @@ export const EN_REP = {
   "rep.f.group": "Totals by",
   "rep.f.bySupplier": "Supplier",
   "rep.f.byCentre": "Cost centre",
-  "rep.f.sort": "Sort by",
+  "rep.f.sortPerf": "Sort suppliers by",
   "rep.f.byName": "Name",
   "rep.f.byOnTime": "Delivered by the promised date",
   "rep.f.byVariance": "Price difference",
@@ -161,8 +161,9 @@ export const EN_REP = {
   "ov.s3": "Quotes are asked for and compared; one is chosen with a " +
     "reason.",
   "ov.s4": "The order is signed off and sent to the supplier.",
-  "ov.s5": "Goods are received, in parts if need be; each receipt " +
-    "posts what is received and not billed.",
+  "ov.s5": "Goods are received, in parts if need be. With the ledger's " +
+    "posting hook on, goods received and not yet billed are accrued; " +
+    "the demo's seeded receipts post nothing.",
   "ov.s6": "The supplier's bill is matched against the order and the " +
     "receipts, then handed to Payables to book and pay.",
   "ov.honest": "Purchase records and checks. It moves no money: " +
@@ -239,7 +240,7 @@ export const AR_REP: Record<keyof typeof EN_REP, string> = {
   "rep.f.group": "الإجماليات حسب",
   "rep.f.bySupplier": "المورّد",
   "rep.f.byCentre": "مركز التكلفة",
-  "rep.f.sort": "رتّب حسب",
+  "rep.f.sortPerf": "رتّب الموردين حسب",
   "rep.f.byName": "الاسم",
   "rep.f.byOnTime": "التسليم بحلول الموعد",
   "rep.f.byVariance": "فرق السعر",
@@ -341,8 +342,9 @@ export const AR_REP: Record<keyof typeof EN_REP, string> = {
   "ov.s2": "يُوقَّع خطوة بخطوة حسب المبلغ؛ لا أحد يوقّع طلبه.",
   "ov.s3": "تُطلب العروض وتُقارن؛ ويُختار أحدها مع سبب.",
   "ov.s4": "يُوقَّع الأمر ويُرسل إلى المورّد.",
-  "ov.s5": "تُستلم البضائع، على دفعات إن لزم؛ وكل إيصال يقيّد المستلم " +
-    "غير المفوتر.",
+  "ov.s5": "تُستلم البضائع، على دفعات إن لزم. حين يعمل خطاف الترحيل في " +
+    "الدفتر، تُستحق البضائع المستلمة التي لم تُفوتر بعد؛ أما إيصالات " +
+    "العرض المزروعة فلا تقيّد شيئًا.",
   "ov.s6": "تُطابق فاتورة المورّد مع الأمر والإيصالات، ثم تُسلّم إلى " +
     "الدائنين لتسجيلها ودفعها.",
   "ov.honest": "المشتريات تسجّل وتتحقق. لا تنقل أي مال: الدائنون " +

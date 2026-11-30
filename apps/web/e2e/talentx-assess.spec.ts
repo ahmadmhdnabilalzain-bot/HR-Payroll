@@ -24,7 +24,8 @@ test("HR sets an https meeting link, opened in the client's tool",
     await expect(page.getByRole("heading", { name: "Interview slots" })
       .first()).toBeVisible();
     const slot = page.locator("[data-slot=slot-s2]");
-    await expect(slot.getByText("No meeting link yet")).toBeVisible();
+    await expect(slot.getByText("The meeting link is not set yet"))
+      .toBeVisible();
     await slot.getByLabel("Meeting link (https)")
       .fill("http://meet.example.com/x");
     await slot.getByRole("button", { name: "Save link" }).click();

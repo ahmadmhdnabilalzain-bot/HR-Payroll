@@ -1,8 +1,11 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
+import { LinkItem } from "../ui/RowLink";
 import b from "../ui/button.module.css";
 import { membersOf } from "./people";
+import { canReadResults } from "./access";
 import { Page, Pill } from "./parts";
+import { surveyHref } from "./steps";
 import { useEngage } from "./useEngage";
 import s from "./engage.module.css";
 
@@ -22,8 +25,15 @@ export function MySurveys() {
         <ul className={s.list} aria-label={say("my.title")}>
           {mine.map((r) => {
             const done = r.answered.includes(viewer.me);
+            const todo = r.phase === "open" && !done && !viewer.readOnly;
+            // To answer: the answer page. Otherwise results readers open
+            // the survey; for everyone else an answered or closed survey
+            // is a status line only.
+            const href = todo ? hrefOf("engage", "answer", r.def.id)
+              : canReadResults(viewer) ? surveyHref(r.def.id) : undefined;
             return (
-              <li key={r.def.id} className={s.card}>
+              <LinkItem key={r.def.id} className={s.card} href={href}
+                data-static={href === undefined ? "" : undefined}>
                 <div className={s.cardHead}>
                   <h2 className={s.cardTitle}>{r.def.title}</h2>
                   <Pill strong={r.phase === "open" && !done}>
@@ -40,7 +50,7 @@ export function MySurveys() {
                       href={hrefOf("engage", "answer", r.def.id)}>
                       {say("my.answer")}</a>
                   </div>)}
-              </li>);
+              </LinkItem>);
           })}
         </ul>)}
     </Page>

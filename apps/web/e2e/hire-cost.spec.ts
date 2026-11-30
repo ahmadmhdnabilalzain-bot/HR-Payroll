@@ -20,7 +20,7 @@ test("cost of hire: add a cost, explain the total, void it, read the " +
   await page.goto("/");
   await go(page, "#/hirecost");
   await expect(heading(page, "Cost of hire")).toBeVisible();
-  await expect(page.getByText(/No hourly cost set/)).toBeVisible();
+  await expect(page.getByText(/Hourly cost not set/)).toBeVisible();
   await page.getByRole("link", { name: /^Open:/ }).first().click();
   await expect(heading(page, /^Cost of hire: /)).toBeVisible();
   await expect(page.getByText(/No costs recorded yet/)).toBeVisible();
@@ -102,7 +102,7 @@ async ({ page }) => {
   await go(page, "#/hirecost/retention");
   await expect(heading(page, "Candidate data retention")).toBeVisible();
   await expect(page.locator("[data-retention]")).toContainText(
-    "No retention period set: choose one");
+    "Retention period not set: choose one");
   await expect(page.locator("[data-due-none='unset']")).toContainText(
     "Nothing is due while no period is set");
   await page.getByLabel(/^Keep candidate data for this many months/)

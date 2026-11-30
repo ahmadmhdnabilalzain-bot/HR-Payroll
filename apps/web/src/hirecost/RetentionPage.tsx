@@ -2,7 +2,7 @@ import { useState } from "react";
 import { itemHref } from "../item/href";
 import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { decided, dueList, type DueRow } from "./calc";
 import { Explain, ExplainButton, Guard, SubNav } from "./Bits";
@@ -140,8 +140,8 @@ export function RetentionPage() {
         <section className={s.block} aria-labelledby="rt-done">
           <h2 id="rt-done" className={h.section}>{say("retDecidedTitle")}
           </h2>
-          {done.length === 0 ? <p className={h.quiet}>
-            {say("retDecidedNone")}</p> : (
+          {done.length === 0
+            ? <Empty compact title={say("retDecidedNone")} /> : (
             <ul className={h.list} data-decided="">
               {done.map(({ cand, review }) => (
                 <li key={cand.id}>{cand.name}{": "}

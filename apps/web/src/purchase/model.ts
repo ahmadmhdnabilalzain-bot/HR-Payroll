@@ -4,6 +4,13 @@ import type {
   Tolerances,
 } from "@payroll/engine";
 import type { TaxCode } from "../payables/model";
+import {
+  SEED_INVOICES,
+  SEED_NEXT,
+  SEED_ORDERS,
+  SEED_RECEIPTS,
+  SEED_REQS,
+} from "./seed";
 
 /**
  * Purchase in the demo (task 17): requisitions, requests for quotation,
@@ -249,8 +256,21 @@ export const DEFAULT_SETTINGS: PurchaseSettings = {
   routes: DEFAULT_ROUTES,
 };
 
-export const PURCHASE_INITIAL: PurchaseState = {
+/** An empty slice: no rows, every counter at 1 (tests start here). */
+export const PURCHASE_EMPTY: PurchaseState = {
   requisitions: [], rfqs: [], orders: [], receipts: [], invoices: [],
   settings: DEFAULT_SETTINGS,
   next: { req: 1, rfq: 1, order: 1, receipt: 1, invoice: 1, line: 1 },
+};
+
+/**
+ * The demo's start: the fictional seed (seed.ts), plain data, with the
+ * counters after it. The seed posts nothing to the ledger and waits on
+ * no one but the signers of its two waiting rows (work.ts).
+ */
+export const PURCHASE_INITIAL: PurchaseState = {
+  ...PURCHASE_EMPTY,
+  requisitions: [...SEED_REQS], orders: [...SEED_ORDERS],
+  receipts: [...SEED_RECEIPTS], invoices: [...SEED_INVOICES],
+  next: { ...SEED_NEXT },
 };

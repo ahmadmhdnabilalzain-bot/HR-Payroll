@@ -65,7 +65,7 @@ export const DR_EN = {
   "set.save": "Save as a new version",
   "set.saved": "Saved as version {n}.",
   "set.version": "Version {n}, saved on {on}.",
-  "set.none": "No version saved yet: the starting values are shown.",
+  "set.none": "Version not saved yet: the starting values are shown.",
   "set.history": "Versions",
   "set.histLine": "Version {n}, {on}",
   "set.outside": "The day and overtime policy is set by HR and the " +
