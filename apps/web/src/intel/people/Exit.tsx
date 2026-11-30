@@ -5,6 +5,7 @@ import {
   type RegulatedClass,
   type RegStep,
 } from "./data";
+import { regulator } from "../../tenant/say";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -50,7 +51,7 @@ function ExitList(p: { i: Intel }) {
       <PageHead id="ex-h" title="Regulated exits"
         state={open > 0 ? { word: `${String(open)} steps open`,
           tone: "warning" } : { word: "Up to date", tone: "success" }}
-        lede={"Steps the Central Bank text asks for when a regulated person " +
+        lede={`Steps ${regulator()} text asks for when a regulated person ` +
           "leaves, with what is still open beside the settlement date. " +
           "As we read the text; HR decides who is regulated."}
         back={{ label: "Joining and leaving",
@@ -160,7 +161,7 @@ function Flags(p: { i: Intel }) {
   return (
     <div className={s.section}>
       <h2 className={s.h2}>Who is regulated</h2>
-      <p className={s.muted}>Entered by HR from the Central Bank's list of
+      <p className={s.muted}>Entered by HR from {regulator()}'s list of
         authorised positions. Which positions beyond the Board and Senior
         Management count was not found in the text read, so it is never
         worked out here.</p>
@@ -226,7 +227,7 @@ export function ExitPanel(p: { id: string }) {
       <Beside v={v} />
       {v.steps.length > 0 && (
         <div className={s.section}>
-          <h2 className={s.h2}>Steps the Central Bank text asks for</h2>
+          <h2 className={s.h2}>Steps {regulator()} text asks for</h2>
           {v.steps.map((st) => (
             <StepCard key={st.id} i={i} v={v} step={st} write={canWrite} />))}
         </div>)}
@@ -301,7 +302,7 @@ function StepCard(p: { i: Intel; v: ExitView; step: RegStep;
             i.do({ type: "non-objection", employeeId: id, reference: ref,
               on });
             i.audit("people.non-objection-recorded", "Regulated exit",
-              `HR recorded a Central Bank non-objection for ${v.name}.`);
+              `HR recorded a non-objection from ${regulator()} for ${v.name}.`);
           }} /> : step.id === "notify" ? <Notify i={i} id={id} v={v} />
           : <Interview i={i} id={id} v={v} />)}
       {step.id === "notify" && v.record.notified !== null &&
@@ -351,7 +352,7 @@ function Notify(p: { i: Intel; id: string; v: ExitView }) {
         i.do({ type: "notified", employeeId: id, reference: ref, on,
           proofFile: file });
         i.audit("people.regulator-notified", "Regulated exit",
-          `HR recorded the notice to the Central Bank for ${v.name}.`);
+          `HR recorded the notice to ${regulator()} for ${v.name}.`);
       }
     }}>
       {v.record.noticeReceivedOn === null && (

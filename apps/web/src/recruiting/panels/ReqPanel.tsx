@@ -13,7 +13,7 @@ import { useRec } from "../useRec";
 import { AddCandidate } from "./AddCandidate";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
-import { TheEmployer, theEmployer } from "../../tenant/say";
+import { regulator, TheEmployer, theEmployer } from "../../tenant/say";
 
 const lines = (t: string): string[] => t.split("\n").map((x) => x.trim())
   .filter((x) => x !== "");
@@ -125,7 +125,7 @@ function Target(p: { id: string }) {
       <p className={s.note}>{data.recruiting.emiratisationNote} Where a
         hire is a UAE national {theEmployer()} keeps their nationality,
         labour ministry and pension registration, and whether the post is
-        a key position, for its report to the central bank.</p>
+        a key position, for its report to {regulator()}.</p>
       {rec.role === "hr" && (
         <form className={s.row} onSubmit={(e) => { e.preventDefault();
           save(); }}>

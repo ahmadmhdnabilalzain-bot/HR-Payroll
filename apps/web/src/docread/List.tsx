@@ -123,8 +123,9 @@ export function List(p: { bundle?: string }) {
                     ? `Proposes a new end date: ${d.values.idExpires ?? ""}.`
                     : "No paper on file matches this name."}</span>)}
                 {d.target === "payable" && d.state === "signed-off" && (
-                  <span className={s.muted}>Ready for booking. Booking comes
-                    with the finance ledger, a later step.</span>)}
+                  <span className={s.muted}>Ready to start a bill from.{" "}
+                    <a href="#/payables/bills">Open Bills</a> to book it.
+                  </span>)}
                 {d.reason !== "" && <span>{d.reason}</span>}
               </div>
               <span className={s.status} data-state={d.state}>
