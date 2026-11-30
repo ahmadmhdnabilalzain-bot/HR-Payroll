@@ -11,7 +11,9 @@
  *   node scripts/ui-conformance.mjs                 # print a summary
  *   node scripts/ui-conformance.mjs --md <file>     # write the report
  *   node scripts/ui-conformance.mjs --json <file>   # write per-screen data
- *   node scripts/ui-conformance.mjs --only people   # one area (prefix)
+ *   node scripts/ui-conformance.mjs --only people,pay  # areas (prefixes)
+ *   node scripts/ui-conformance.mjs --hash "#/a,#/b"   # these routes
+ *   node scripts/ui-conformance.mjs --list             # failures in words
  *   UI_BASE_URL=http://localhost:4421 ...           # use a running app
  *
  * The browser part is `probe()` in ./ui-conformance-probe.mjs, so the
@@ -36,7 +38,9 @@ const flag = (n) => {
   const i = args.indexOf(n);
   return i < 0 ? null : args[i + 1] ?? null;
 };
-const ONLY = flag("--only");
+const ONLY = flag("--only")?.split(",") ?? null;
+/** `--hash "#/a,#/b"`: only these routes (a quick re-check). */
+const HASHES = flag("--hash")?.split(",") ?? null;
 const MD = flag("--md");
 const JSON_OUT = flag("--json");
 const PORT = Number(process.env.UI_PORT ?? "4421");
@@ -186,8 +190,11 @@ async function main() {
   }
   try {
     await waitFor(BASE);
-    const all = screens().filter((s) => ONLY === null ||
-      areaOf(s.hash, s.module).toLowerCase().startsWith(ONLY.toLowerCase()));
+    const all = screens().filter((s) =>
+      (ONLY === null || ONLY.some((o) => areaOf(s.hash, s.module)
+        .toLowerCase().startsWith(o.toLowerCase()))) &&
+      (HASHES === null || HASHES.includes(s.hash) ||
+        HASHES.includes(s.key)));
     const browser = await chromium.launch({
       args: ["--disable-dev-shm-usage"] });
     const out = [];
@@ -273,6 +280,13 @@ function report(out) {
     writeFileSync(JSON_OUT, `${JSON.stringify(out, null, 1)}\n`);
   }
   console.log(text.split("\n## Non-conforming")[0]);
+  if (args.includes("--list")) {
+    for (const r of out.filter((x) => failing(x).length > 0)) {
+      const why = failing(r).map((c) => `${c.id}${r.detail[c.id] ===
+        undefined ? "" : ` (${r.detail[c.id].slice(0, 2).join("; ")})`}`);
+      console.log(`${r.key} [${r.seat}] ${why.join(", ")}`);
+    }
+  }
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
