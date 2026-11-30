@@ -61,11 +61,12 @@ export const isBillEvent = (e: PostingEventType): boolean =>
 /**
  * Pay terms that may reach an account outside the pay-confidential
  * class: the social security payable is a run total, not a person's
- * pay (Appendix A names 2140 and 2130 as run totals). Nothing else.
+ * pay (Appendix A names 2140 and 2130 as run totals), and an Other
+ * payment's owed or reimbursement credit (2020, 2130). Nothing else.
  */
 export const OPEN_RUN_TOTAL_TERMS: readonly PostingTerm[] = [
   "social.security", "release.cleared", "release.cash",
-  "origination.cash"];
+  "origination.cash", "other.owed", "other.reimbursement"];
 
 /** A term that carries no pay: the dry run does not class its account. */
 export const isPayTerm = (t: PostingTerm): boolean =>

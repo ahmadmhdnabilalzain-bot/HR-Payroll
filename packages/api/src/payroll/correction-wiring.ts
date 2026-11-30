@@ -8,7 +8,7 @@ export function wireCorrectionPorts(): void {
       const id = await createRectification(tx, deps, companyId, {
         employeeId: req.employeeId, amountFils: req.amountFils,
         reason: req.reason, payRunId: req.payRunId, kind: "pay-error",
-        preparedBy: req.by });
+        preparedBy: req.preparedBy });
       return { status: "created", reference: id };
     },
   });

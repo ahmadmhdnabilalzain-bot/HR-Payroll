@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { withTenant } from "../src/db/tenant";
+import { wireCorrectionPorts } from "../src/payroll/correction-wiring";
 import {
   PENDING_PORTS,
   setCorrectionPorts,
@@ -190,7 +191,27 @@ describe("pay corrections", () => {
       amount: "75.50", status: "created", reference: "OP-1" }]);
     expect(seen).toEqual([{ correctionId: made.body.id, payRunId: run,
       employeeId: s.emp.report, amountFils: 7550n,
-      reason: "Overtime entered wrongly", by: expect.any(String) }]);
+      reason: "Overtime entered wrongly", by: owner2.userId,
+      preparedBy: s.hr.userId }]);
+  });
+
+  it("the system-made rectification is prepared by the correction's " +
+    "preparer, so later sign-offs are other people", async () => {
+    wireCorrectionPorts();
+    const run = await approvedRun();
+    const made = await create(run, lines(owed(s.emp.report, "40.00")));
+    const done = await sign(made.body.id);
+    expect(done.status, done.text).toBe(200);
+    const ref = done.body.effects[0].reference as string;
+    const op = await as(s.hr, "GET", `/v1/other-payments/${ref}`);
+    expect(op.status, op.text).toBe(200);
+    expect(op.body).toMatchObject({ type: "rectification",
+      preparedBy: s.hr.userId });
+    expect(op.body.approvalChain.steps[0].signedBy).toBe(s.hr.userId);
+    // The owner who signed the correction can still sign the payment.
+    const signed = await as(owner2, "POST",
+      `/v1/other-payments/${ref}/sign-off`);
+    expect(signed.status, signed.text).toBe(200);
   });
 
   it("decline and void are for a draft only",

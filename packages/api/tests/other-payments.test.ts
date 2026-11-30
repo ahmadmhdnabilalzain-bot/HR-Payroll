@@ -8,6 +8,7 @@ import {
 import { withTenant } from "../src/db/tenant";
 import { openPayload, inputOf } from "../src/ledger/outbox";
 import { createRectification } from "../src/otherpay/create";
+import { returnedLineOf } from "../src/otherpay/returned-line";
 import { loadPayment, toWire } from "../src/otherpay/store";
 import {
   addOwner,
@@ -79,7 +80,27 @@ describe("other payments", () => {
       .status).toBe(200);
     expect((await as(s.hr, "POST", `/v1/pay-runs/${runId}/sif`)).status)
       .toBe(201);
+    // Issued, sent, and the institution returned lines 1 and 2.
+    expect((await as(s.owner, "POST",
+      `/v1/pay-runs/${runId}/file-life/issue`)).status).toBe(201);
+    expect((await as(s.hr, "POST", `/v1/pay-runs/${runId}/payment`,
+      { reference: "PORTAL-OP-1" })).status).toBe(201);
+    const res = await as(s.hr, "POST",
+      `/v1/pay-runs/${runId}/file-life/result`,
+      { list: "1, returned, account closed\n2, returned, account closed" });
+    expect(res.status, res.text).toBe(201);
   });
+  /** The recorded result of a file line: its own fils and person. */
+  const lineFacts = async (line: number) => {
+    const f = await withTenant(ctx.deps.db, { companyId: s.companyId,
+      userId: s.hr.userId }, (tx) => returnedLineOf(tx, ctx.deps,
+      s.companyId, runId, line));
+    expect(f, `line ${line}`).not.toBeNull();
+    expect(f!.employeeId).not.toBeNull();
+    return f!;
+  };
+  const money = (f: bigint) => `${f / 100n}.${String(f % 100n)
+    .padStart(2, "0")}`;
 
   it("owner and HR only: a manager and an employee are refused",
     async () => {
@@ -256,7 +277,7 @@ describe("other payments", () => {
     const id = p.id as string;
     const pay = (reference: string) => as(s.hr, "POST",
       `/v1/other-payments/${id}/payment`, { reference });
-    const stmt = (b: Record<string, unknown>) => as(s.hr, "POST",
+    const stmt = (b: Record<string, unknown>) => as(s.owner, "POST",
       `/v1/other-payments/${id}/statement-line`,
       { reference: "ZDB-777001", date: "2028-01-07", amount: "1000.00",
         ...b });
@@ -282,7 +303,7 @@ describe("other payments", () => {
     expect(ok.status, ok.text).toBe(200);
     expect(ok.body.statementMatch).toMatchObject({
       statementReference: "ZDB-777001", statementDate: "2028-01-07",
-      matchedBy: s.hr.userId });
+      matchedBy: s.owner.userId });
     expect(code(await stmt({}))).toBe("OTHER_PAY_ALREADY_MATCHED");
     const audit = (await as(s.owner, "GET", "/v1/audit-events")).body.items
       .map((e: { action: string }) => e.action);
@@ -295,36 +316,70 @@ describe("other payments", () => {
   });
 
   it("a rectification names an approved run, a person on it and, for a " +
-    "returned line, its file line and own amount", async () => {
+    "returned line, its file line, its person and its own amount",
+  async () => {
+    const l1 = await lineFacts(1);
+    const own = l1.employeeId!;
+    const amt = money(l1.fils);
     const post = (b: Record<string, unknown>) => as(s.hr, "POST",
-      "/v1/other-payments", { type: "rectification",
-        employeeId: s.emp.report, amount: "300.00",
-        reason: "Line came back", ...b });
+      "/v1/other-payments", { type: "rectification", employeeId: own,
+        amount: amt, reason: "Line came back", ...b });
     const draft = await postRun(ctx, s.hr, s, "op-run-2",
       { period: { year: 2027, month: 2 }, entries: [] });
     expect(code(await post({ rectification: { payRunId: draft.body.id,
       kind: "pay-error" } }))).toBe("OTHER_PAY_RUN_NOT_APPROVED");
     const r = { payRunId: runId, kind: "rejected-line", returnedLine: 1 };
+    // No free figure: not the line's amount, typed either way.
+    expect(code(await post({ amount: money(l1.fils + 1n),
+      rectification: r }))).toBe("OTHER_PAY_LINE_AMOUNT");
     expect(code(await post({ rectification: { ...r,
-      returnedAmount: "299.99" } }))).toBe("OTHER_PAY_LINE_AMOUNT");
+      returnedAmount: money(l1.fils + 1n) } })))
+      .toBe("OTHER_PAY_LINE_AMOUNT");
+    // A line the file does not have, or that was not returned.
     expect(code(await post({ rectification: { ...r, returnedLine: 999 } })))
       .toBe("VALIDATION_FAILED");
-    const ok = await post({ rectification: { ...r,
-      returnedAmount: "300.00" } });
+    expect(code(await post({ rectification: { ...r, returnedLine: 3 } })))
+      .toBe("VALIDATION_FAILED");
+    // Another person's line.
+    const other = Object.values(s.emp).find((e) => e !== own)!;
+    expect(code(await post({ employeeId: other, rectification: r })))
+      .toBe("VALIDATION_FAILED");
+    // A pay error names no file line.
+    expect(code(await post({ rectification: { payRunId: runId,
+      kind: "pay-error", returnedLine: 1 } }))).toBe("VALIDATION_FAILED");
+    const ok = await post({ rectification: { ...r, returnedAmount: amt } });
     expect(ok.status, ok.text).toBe(201);
     expect(ok.body).toMatchObject({ type: "rectification",
       rectification: { payRunId: runId, kind: "rejected-line",
-        returnedLine: 1, returnedAmount: "300.00" } });
+        returnedLine: 1, returnedAmount: amt } });
     // One live rectification for a returned line; a void frees it.
     expect(code(await post({ rectification: r })))
       .toBe("OTHER_PAY_LINE_TAKEN");
     await as(s.hr, "POST", `/v1/other-payments/${ok.body.id}/void`);
     expect((await post({ rectification: r })).status).toBe(201);
-    // A pay error needs no line.
-    const err = await post({ rectification: { payRunId: runId,
-      kind: "pay-error" } });
+    // A pay error needs no line, and a free figure.
+    const err = await post({ amount: "300.00", rectification: {
+      payRunId: runId, kind: "pay-error" } });
     expect(err.status, err.text).toBe(201);
   });
+
+  it("separation of duties on the payment and its statement check",
+    async () => {
+      const p = await make({ amount: "90.00" });
+      const id = p.id as string;
+      await signAll(id);
+      const pay = (u: SeedUser) => as(u, "POST",
+        `/v1/other-payments/${id}/payment`, { reference: "ZDB-SOD-1" });
+      const stmt = (u: SeedUser) => as(u, "POST",
+        `/v1/other-payments/${id}/statement-line`, { reference:
+          "ZDB-SOD-1", date: "2028-01-07", amount: "90.00" });
+      // owner2 gave the last signature: not the one to record it.
+      expect(code(await pay(owner2))).toBe("SOD_VIOLATION");
+      expect((await pay(s.hr)).status).toBe(200);
+      // The recorder does not read the statement.
+      expect(code(await stmt(s.hr))).toBe("SOD_VIOLATION");
+      expect((await stmt(s.owner)).status).toBe(200);
+    });
 
   it("createRectification (for the pay-correction records)", async () => {
     const id = await withTenant(ctx.deps.db, { companyId: s.companyId,
@@ -416,7 +471,7 @@ describe("other payments", () => {
       await signAll(id);
       await as(s.hr, "POST", `/v1/other-payments/${id}/payment`,
         { reference: "ZDB-900001" });
-      await as(s.hr, "POST", `/v1/other-payments/${id}/statement-line`,
+      await as(s.owner, "POST", `/v1/other-payments/${id}/statement-line`,
         { reference: "ZDB-900001", date: "2028-01-08", amount: "800.00" });
       const ev = await events(id);
       expect(ev.map((e) => e.event)).toEqual(["other-payment",
@@ -426,10 +481,12 @@ describe("other payments", () => {
       expect(ev.some((e) => e.source_type === "pay-run")).toBe(false);
       // A returned line is never expensed twice: no accrual, only the
       // release (2110 cleared to 1090) and the statement match.
+      const l2 = await lineFacts(2);
       const r = await as(s.hr, "POST", "/v1/other-payments", {
-        type: "rectification", employeeId: s.emp.manager,
-        amount: "150.00", reason: "Returned line", rectification: {
-          payRunId: runId, kind: "rejected-line", returnedLine: 2 } });
+        type: "rectification", employeeId: l2.employeeId,
+        amount: money(l2.fils), reason: "Returned line",
+        rectification: { payRunId: runId, kind: "rejected-line",
+          returnedLine: 2 } });
       expect(r.status, r.text).toBe(201);
       await signAll(r.body.id);
       expect((await events(r.body.id)).map((e) => e.event)).toEqual([]);
@@ -437,6 +494,12 @@ describe("other payments", () => {
         { reference: "ZDB-900002" });
       expect((await events(r.body.id)).map((e) => e.event))
         .toEqual(["other-payment-release"]);
+      // A settlement is expensed like the rest (no link to a booked
+      // final settlement, so it never clears 2110 on its own).
+      const st = await make({ type: "settlement", amount: "60.00" });
+      await signAll(st.id);
+      expect((await events(st.id)).map((e) => e.event))
+        .toEqual(["other-payment"]);
       // And the pay run's own entries are the pay run's alone.
       const runEvents = await sql<{ event: string }>(
         `SELECT event FROM posting_events WHERE company_id = $1

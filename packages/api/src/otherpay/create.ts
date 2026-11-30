@@ -11,6 +11,7 @@ import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
 import { ApiError } from "../http/errors";
 import type { ReqCtx } from "../http/context";
+import { returnedLineOf } from "./returned-line";
 import {
   DEFAULT_OTHER_PAY_CHAIN,
   loadPayment,
@@ -38,7 +39,7 @@ export interface RectificationInput {
   kind: OtherPayRectKind;
   /** The file line that came back (kind rejected-line). */
   returnedLine?: number;
-  /** That line's own amount in fils; defaults to the payment's. */
+  /** Optional: must equal that line's recorded amount and the payment's. */
   returnedAmountFils?: bigint;
   /** The person preparing it (signs step 1). */
   preparedBy: string;
@@ -55,12 +56,12 @@ const refuse = (message: string, field: string): ApiError =>
   new ApiError("VALIDATION_FAILED", message, { field });
 
 /** The rectification's run and line, checked against the records. */
-async function checkRectification(tx: Db, companyId: string,
-  i: OtherPayInput): Promise<void> {
+async function checkRectification(tx: Db, deps: HandlerDeps,
+  companyId: string, i: OtherPayInput): Promise<void> {
   const r = i.rectification!;
-  const [run] = await tx.query<{ status: string; employee_count: number }>(
-    `SELECT status, employee_count FROM pay_runs
-     WHERE company_id = $1 AND id = $2`, [companyId, r.payRunId]);
+  const [run] = await tx.query<{ status: string }>(
+    `SELECT status FROM pay_runs WHERE company_id = $1 AND id = $2`,
+    [companyId, r.payRunId]);
   if (run === undefined) throw new ApiError("NOT_FOUND");
   if (run.status !== "approved") {
     throw new ApiError("OTHER_PAY_RUN_NOT_APPROVED");
@@ -71,15 +72,32 @@ async function checkRectification(tx: Db, companyId: string,
   if (person.length === 0) {
     throw refuse("the person is not on that run", "employeeId");
   }
-  if (r.kind !== "rejected-line") return;
+  if (r.kind !== "rejected-line") {
+    // Only a returned line clears 2110; a pay error is expensed.
+    if (r.returnedLine !== undefined || r.returnedAmountFils !== undefined) {
+      throw refuse("a pay error names no file line", "returnedLine");
+    }
+    return;
+  }
   const file = await tx.query(
     `SELECT 1 FROM sif_files WHERE company_id = $1 AND pay_run_id = $2`,
     [companyId, r.payRunId]);
   if (file.length === 0) throw new ApiError("OTHER_PAY_RUN_NOT_ISSUED");
-  if (r.returnedLine === undefined || r.returnedLine > run.employee_count) {
-    throw refuse("the run's file has no such line", "returnedLine");
+  if (r.returnedLine === undefined) {
+    throw refuse("name the file line that came back", "returnedLine");
   }
-  if ((r.returnedAmountFils ?? i.amountFils) !== i.amountFils) {
+  const line = await returnedLineOf(tx, deps, companyId, r.payRunId,
+    r.returnedLine);
+  if (line === null) {
+    throw refuse("that line is not recorded as returned", "returnedLine");
+  }
+  if (line.employeeId !== i.employeeId) {
+    throw refuse("that line is not this person's", "employeeId");
+  }
+  // The line's own amount, from the recorded result: no free figure.
+  if (i.amountFils !== line.fils ||
+    (r.returnedAmountFils !== undefined &&
+      r.returnedAmountFils !== line.fils)) {
     throw new ApiError("OTHER_PAY_LINE_AMOUNT");
   }
   const taken = await tx.query(
@@ -110,7 +128,7 @@ export async function insertOtherPayment(tx: Db, deps: HandlerDeps,
     [companyId, i.employeeId]);
   if (person.length === 0) throw new ApiError("NOT_FOUND");
   if (i.rectification !== undefined) {
-    await checkRectification(tx, companyId, i);
+    await checkRectification(tx, deps, companyId, i);
   }
   const id = deps.newId();
   const at = deps.now().toISOString();
