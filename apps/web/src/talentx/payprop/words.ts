@@ -130,8 +130,8 @@ export const W = {
     "monthly basics, in AED. Only the General manager sets it.",
   ar: "أقصى ما يمكن أن تضيفه زيادات الدورة إلى الرواتب الأساسية " +
     "الشهرية بالدرهم. يحدده المدير العام فقط." },
-  poolLabel: { en: "Pool in AED a month (for example 15000)",
-    ar: "الميزانية بالدرهم شهريا (مثلا 15000)" },
+  poolLabel: { en: "Pool in AED a month",
+    ar: "الميزانية بالدرهم شهريا" },
   poolSave: { en: "Set the pool", ar: "تحديد الميزانية" },
   poolBad: { en: "Enter an amount in dirhams, more than zero.",
     ar: "أدخل مبلغا بالدرهم أكبر من صفر." },
