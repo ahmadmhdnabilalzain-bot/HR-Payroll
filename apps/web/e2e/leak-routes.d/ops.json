@@ -95,5 +95,15 @@
   "#/me/tasks",
   "#/home/notices",
   "#/me/schedule"
+ ],
+ "service_manager": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "service_agent": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
  ]
 }

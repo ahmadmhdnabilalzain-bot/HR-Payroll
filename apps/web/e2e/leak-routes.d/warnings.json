@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/warnings/person/emp-017"
+ ],
+ "service_manager": [
+  "#/warnings/person/emp-017"
+ ],
+ "service_agent": [
+  "#/warnings/person/emp-017"
  ]
 }

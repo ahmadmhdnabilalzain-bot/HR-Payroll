@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/calsync/mine"
+ ],
+ "service_manager": [
+  "#/calsync/mine"
+ ],
+ "service_agent": [
+  "#/calsync/mine"
  ]
 }

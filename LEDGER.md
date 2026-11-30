@@ -6768,3 +6768,14 @@ tests; e-invoicing readiness storage; server PRO share portal; API notice
 wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
+
+### 24ec. Built: customer service and helpdesk (gap 4, 30 Nov 2026)
+Branch claude/build-helpdesk. Module `helpdesk`: tickets from e-mail in,
+web form and manual entry (Demo channels), queues and assignment, SLA
+clocks (first response, resolution) with warnings, escalation chain and
+canned replies, internal notes, help articles suggested on a new ticket,
+satisfaction after closing, hand-off to a task or a site visit, reports
+(backlog, SLA met, first response, satisfaction, workload), and the staff
+variant 'My requests' on the same engine. Grants service_manager and
+service_agent; customer e-mail masked for read-only seats. Details,
+decisions and what remains: docs/verification/helpdesk-2026-11-30.md.

@@ -58,5 +58,13 @@
  "sales_rep": [
   "#/me/clock",
   "#/me/attendance"
+ ],
+ "service_manager": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "service_agent": [
+  "#/me/clock",
+  "#/me/attendance"
  ]
 }

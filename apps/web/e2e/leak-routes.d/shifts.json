@@ -55,5 +55,11 @@
  ],
  "sales_rep": [
   "#/me/shifts"
+ ],
+ "service_manager": [
+  "#/me/shifts"
+ ],
+ "service_agent": [
+  "#/me/shifts"
  ]
 }

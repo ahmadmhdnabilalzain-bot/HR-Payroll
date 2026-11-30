@@ -151,6 +151,8 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   // here: the kit regenerates them (LEAK_ROUTES_WRITE=1, golden spec).
   // Web tests that list every module, area, action or state slice.
   "apps/web/tests/unit/boundaries.test.ts": "allows @payroll/engine/crm",
+  "apps/web/tests/unit/helpdesk-boundary.test.ts": "the helpdesk's own " +
+    "boundary test names the crm folder it must never import",
   "apps/web/tests/unit/kernel-registry.test.ts": "areas, sections, " +
     "action types and state keys of the crm module",
   "apps/web/tests/unit/module-state.test.ts": "src/crm/ports.ts is a " +
@@ -160,6 +162,7 @@ const REGISTRATIONS_TO_REMOVE: Record<string, string> = {
   "packages/api/tests/helpers/api-flow.ts": "crm in the flow helper",
   "packages/api/tests/helpers/seed-rows.ts": "crm seed rows",
   "packages/api/tests/leak.test.ts": "crm tables in the leak test",
+  "packages/api/tests/wfh-settings.test.ts": "crm table in the fixtures",
   "packages/contract/src/errors.ts": "re-exports the crm error codes",
   "packages/contract/src/examples.ts": "re-exports the crm examples",
   "packages/contract/src/index.ts": "re-exports crm, crm-templates, " +

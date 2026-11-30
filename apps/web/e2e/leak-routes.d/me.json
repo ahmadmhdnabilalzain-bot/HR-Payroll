@@ -89,5 +89,19 @@
   "#/me/leave",
   "#/me/profile",
   "#/me/requests"
+ ],
+ "service_manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "service_agent": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
  ]
 }

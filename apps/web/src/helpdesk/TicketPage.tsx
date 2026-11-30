@@ -1,3 +1,4 @@
+import { maskEmail, showDetails } from "./mask";
 import { Explainable } from "../components/explain";
 import { DemoClock, deskHref, lineOf, Page, PriorityPill, SlaBadge, span,
   StatusPill } from "./bits";
@@ -63,7 +64,9 @@ function Requester(p: { desk: Desk; t: Ticket }) {
   return (
     <p className={x.facts}>
       <span className={x.who}>{requesterOf(desk, t)}</span>
-      {t.requesterEmail === "" ? null : <span>{t.requesterEmail}</span>}
+      {t.requesterEmail === "" ? null : <span dir="ltr">
+        {showDetails(desk.access) ? t.requesterEmail
+          : maskEmail(t.requesterEmail)}</span>}
       {known === null ? null : <span>{desk.say("tk.cust.known", {
         name: known.name, company: known.company })}</span>}
       <span>{desk.say(`core.kind.${t.kind}` as WordKey)}</span>

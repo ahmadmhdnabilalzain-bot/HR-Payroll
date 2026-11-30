@@ -46,5 +46,11 @@
  ],
  "sales_rep": [
   "#/docread"
+ ],
+ "service_manager": [
+  "#/docread"
+ ],
+ "service_agent": [
+  "#/docread"
  ]
 }

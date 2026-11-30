@@ -36,7 +36,7 @@ export const AREAS: readonly Area[] = [
     status: "live", archetype: "custom", roles: AGENTS,
     route: at("intake"), keywords: "new ticket e-mail web form manual " +
       "paste intake بريد نموذج إضافة" },
-  { id: "helpdesk.articles", section: "pay", group: "service",
+  { id: "helpdesk.articles", section: "me", group: "mine",
     label: { en: "Help articles", ar: "مقالات المساعدة" },
     status: "live", archetype: "LF", route: at("articles"),
     keywords: "knowledge base articles help answers how to " +

@@ -46,5 +46,11 @@
  ],
  "sales_rep": [
   "#/desk/paste"
+ ],
+ "service_manager": [
+  "#/desk/paste"
+ ],
+ "service_agent": [
+  "#/desk/paste"
  ]
 }

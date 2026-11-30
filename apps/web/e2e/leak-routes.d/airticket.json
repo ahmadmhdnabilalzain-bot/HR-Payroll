@@ -53,5 +53,11 @@
  ],
  "sales_rep": [
   "#/airticket/my"
+ ],
+ "service_manager": [
+  "#/airticket/my"
+ ],
+ "service_agent": [
+  "#/airticket/my"
  ]
 }
