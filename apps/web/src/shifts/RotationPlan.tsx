@@ -150,11 +150,13 @@ export function RotationPlan(p: { where: Where; scope: Scope }) {
       <p className={s.muted}>{t("rot.planLede")}</p>
       <div className={s.form}>
         <label className={s.field}><span>{t("rot.fTemplate")}</span>
-          <select value={tplId} onChange={(e) => setTplId(e.target.value)}>
+          <select value={tplId} aria-label={t("rot.fTemplate")}
+            onChange={(e) => setTplId(e.target.value)}>
             {tpls.map((x) => <option key={x.id} value={x.id}>{x.name}
             </option>)}</select></label>
         <label className={s.field}><span>{t("rot.fTeam")}</span>
-          <select value={team} onChange={(e) => setTeam(e.target.value)}>
+          <select value={team} aria-label={t("rot.fTeam")}
+            onChange={(e) => setTeam(e.target.value)}>
             <option value="all">{t("rot.teamAll", { branch: d.shifts
               .branch(branchId).name })}</option>
             {roles.map((r) => <option key={r} value={r}>{t("rot.teamRole", {
@@ -176,6 +178,7 @@ export function RotationPlan(p: { where: Where; scope: Scope }) {
               Number(e.target.value) || 0)))} /></label>
         <label className={s.field}><span>{t("rot.fMax")}</span>
           <input type="number" min={1} max={14} value={max}
+            aria-label={t("rot.fMax")}
             onChange={(e) => setMax(Math.min(14, Math.max(1,
               Number(e.target.value) || 1)))} /></label>
       </div>

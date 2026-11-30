@@ -131,13 +131,15 @@ export function ChangeAsk(p: { people: readonly Person[] }) {
     <div className={s.form}>
       {p.people.length > 1 && (
         <label className={s.field}><span>{t("rot.fFor")}</span>
-          <select value={who} onChange={(e) => { setWho(e.target.value);
+          <select value={who} aria-label={t("rot.fFor")}
+            onChange={(e) => { setWho(e.target.value);
             setDate(""); }}>
             {p.people.map((x) => <option key={x.id} value={x.id}>{x.name}
             </option>)}</select></label>
       )}
       <label className={s.field}><span>{t("rot.fDay")}</span>
-        <select value={date} onChange={(e) => setDate(e.target.value)}>
+        <select value={date} aria-label={t("rot.fDay")}
+          onChange={(e) => setDate(e.target.value)}>
           <option value="">{t("rot.chooseDay")}</option>
           {days.map((c) => <option key={c.date} value={c.date}>
             {d.shifts.lib.dayWord(c.date)}: {shiftLabel(d, c.shiftId!)}
@@ -150,7 +152,8 @@ export function ChangeAsk(p: { people: readonly Person[] }) {
               x, false, date === "" ? d.shifts.asOf : date)}</option>))}
         </select></label>
       <label className={s.field}><span>{t("rot.fWhy")}</span>
-        <input value={reason} onChange={(e) => setReason(e.target.value)} />
+        <input value={reason} aria-label={t("rot.fWhy")}
+          onChange={(e) => setReason(e.target.value)} />
       </label>
       <button type="button" className={`${b.btn} ${b.primary}`}
         disabled={!asked || !chk.ok || reason.trim() === ""} onClick={go}>

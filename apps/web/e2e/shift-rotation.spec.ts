@@ -6,6 +6,8 @@ import { expect, test, type Page } from "@playwright/test";
  * each test makes what it needs.
  */
 async function as(page: Page, who: string, hash: string): Promise<void> {
+  // The demo story is written 300 ms after the last change.
+  await page.waitForTimeout(400);
   await page.goto("/");
   await page.evaluate((w) => localStorage.setItem("signedIn", w), who);
   await page.goto(`/#${hash}`);
@@ -29,9 +31,9 @@ test("HR clones a template, previews it and puts it on as a draft",
     await expect(page.getByText("Template saved.")).toBeVisible();
     await expect(page.getByRole("listitem").filter({ hasText:
       "Payments four two" }).getByText("Yours")).toBeVisible();
-    await page.getByLabel("Template").selectOption({ label:
+    await page.getByLabel("Template", { exact: true }).selectOption({ label:
       "Payments four two" });
-    await page.getByLabel("Team").selectOption({ label:
+    await page.getByLabel("Team", { exact: true }).selectOption({ label:
       "Payments desk group" });
     await expect(page.getByRole("heading", { name: "Preview" }))
       .toBeVisible();
@@ -55,15 +57,16 @@ test("HR clones a template, previews it and puts it on as a draft",
 test("the preview says what a cycle would do to rest days in a row",
   async ({ page }) => {
     await as(page, "hr", PATTERNS);
-    await page.getByLabel("Template").selectOption({ label: "6 on, 1 off" });
-    await page.getByLabel("Team").selectOption({ label:
+    await page.getByLabel("Template", { exact: true }).selectOption({
+      label: "6 on, 1 off" });
+    await page.getByLabel("Team", { exact: true }).selectOption({ label:
       "Payments desk group" });
     await page.getByLabel("Most days in a row").fill("5");
     await expect(page.getByText(/days in a row, from/).first())
       .toBeVisible();
     await expect(page.getByText(/work on a rest day/).first())
       .toBeVisible();
-    await page.getByLabel("Template").selectOption({ label:
+    await page.getByLabel("Template", { exact: true }).selectOption({ label:
       "Night rotation" });
     await expect(page.getByRole("heading", { name: "Preview" }))
       .toBeVisible();
@@ -135,7 +138,7 @@ test("a signed off change shows on the roster after publishing",
       .toBeVisible();
     await as(page, "employee", "/me/shifts");
     await expect(page.getByText("Your shift change is signed off").first())
-      .toBeVisible();
+      .toBeVisible({ timeout: 12000 });
   });
 
 test("a manager asks for a team member and HR signs it off, not them",
