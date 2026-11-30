@@ -113,7 +113,7 @@ function bound(c: BuilderColumn, text: string): Raw {
   return text.trim();
 }
 
-function matches(c: BuilderColumn, f: Filter, v: Raw): boolean {
+export function matches(c: BuilderColumn, f: Filter, v: Raw): boolean {
   const lo = bound(c, f.value);
   if (lo === null) return true;
   if (f.op === "contains") {

@@ -76,6 +76,13 @@ export interface ReportDef {
   sort: { col: string; dir: "asc" | "desc" } | null;
   /** A totals row at the foot. */
   totals: boolean;
+  /** Optional, added later (analysis-bridge.ts); a saved view without
+   * them runs exactly as before. A second grouping column. */
+  groupBy2?: string | null;
+  /** Add a chart spec to the result. */
+  chart?: boolean;
+  /** Add a pivot (first group down, second across) to the result. */
+  pivot?: boolean;
 }
 
 /** Who is looking: the masking rule is applied from this, once. */

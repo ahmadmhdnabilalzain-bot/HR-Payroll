@@ -18,6 +18,7 @@ import {
   defaultDef, resultPdfDoc, resultSheet, runReport, validateDef, viewerOf,
   visibleColumns,
 } from "./engine";
+import { runWithAnalysis } from "./analysis-bridge";
 import { BuilderGate } from "./gate";
 import type {
   Agg, BuilderColumn, BuilderDataset, Filter, FilterOp, OutCell, ReportDef,
@@ -140,7 +141,7 @@ function Inner(p: {
   }, [ds.id]);
   const result: RunResult | null = useMemo(() => {
     if (bad.length > 0 || def.columns.length === 0) return null;
-    try { return runReport(def, ds, ctx, v); } catch { return null; }
+    try { return runWithAnalysis(def, ds, ctx, v); } catch { return null; }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [def, ds, ctx.data, ctx.state, bad.length, loaded]);
   const set = (patch: Partial<ReportDef>): void =>
