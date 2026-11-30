@@ -1,0 +1,56 @@
+:root{--bg:#faf9f6;--tone:#f1efe9;--line:#dcd9d0;--line-strong:#85817a;--ink:#15140f;--ink-2:#46443c;--ink-3:#66635a}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:8.6pt;line-height:1.38;font-feature-settings:"tnum" 1,"lnum" 1,"zero" 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:13mm 15mm 11mm;position:relative;page-break-after:always;break-after:page;display:flex;flex-direction:column;background:var(--bg)}
+.page:last-child{page-break-after:auto;break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line-strong);padding-bottom:2.5mm;margin-bottom:5mm}
+.top img{height:4.6mm;display:block}
+.top span{font-size:7pt;color:var(--ink-3);letter-spacing:.02em}
+h1{font-size:22pt;line-height:1.1;font-weight:600;letter-spacing:-.018em;margin:0 0 2.5mm;max-width:170mm}
+.lede{font-size:10pt;line-height:1.42;color:var(--ink-2);margin:0 0 3.5mm;max-width:168mm}
+.legend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2mm 0;margin:0 0 4mm;font-size:7.4pt;color:var(--ink-2)}
+.legend b{color:var(--ink);font-weight:600}
+.adv{display:grid;grid-template-columns:7mm 1fr;column-gap:3mm;padding:3mm 0;border-top:1px solid var(--line)}
+.adv.first{border-top:1px solid var(--line-strong)}
+.n{font-size:13pt;font-weight:300;color:var(--ink-3);line-height:1}
+h2{font-size:10.4pt;font-weight:600;margin:0 0 1mm;letter-spacing:-.005em}
+p{margin:0 0 1mm}
+.them{font-size:7.5pt;color:var(--ink-3);line-height:1.35;margin:0}
+.them b{color:var(--ink-2);font-weight:600}
+sup{font-size:6pt;line-height:0;color:var(--ink-3);font-weight:500;vertical-align:super}
+.sub{font-size:8.2pt;color:var(--ink-3);margin:0 0 2mm}
+h3{font-size:8pt;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--ink-3);margin:0 0 2mm}
+.uae{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm;margin-bottom:4mm}
+.uae .adv{grid-template-columns:1fr;padding:2.4mm 0}
+table{width:100%;border-collapse:collapse;font-size:7.7pt;margin-top:1mm}
+th{text-align:left;font-weight:600;font-size:7.4pt;color:var(--ink-2);border-bottom:1.5px solid var(--ink);padding:1.4mm 1.5mm 1.4mm 0}
+td{border-bottom:1px solid var(--line);padding:1.25mm 1.5mm 1.25mm 0;vertical-align:top;line-height:1.28}
+td:first-child{font-weight:500;width:58mm}
+td.us,th.us{background:var(--tone);padding-left:1.5mm}
+.s{display:inline-block;width:2.5mm;height:2.5mm;border-radius:50%;border:1.1px solid var(--ink);vertical-align:-.4mm;margin-right:1.2mm;box-sizing:border-box}
+.s.b{background:var(--ink)}
+.s.h{background:conic-gradient(var(--ink) 0 50%,transparent 50% 100%)}
+.s.n{background:transparent;border-color:var(--ink-3)}
+.note{font-size:7pt;color:var(--ink-3);margin:1.5mm 0 0;line-height:1.35}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}
+.box{border:1px solid var(--ink);padding:3mm 3.5mm;margin-bottom:3.5mm}
+.box h3{color:var(--ink);margin-bottom:1.5mm}
+.box ul{margin:0;padding:0 0 0 3.2mm}
+.box li{margin:0 0 1mm}
+.q{display:grid;grid-template-columns:7mm 1fr;column-gap:3mm;padding:2mm 0;border-top:1px solid var(--line)}
+.q.first{border-top:1px solid var(--line-strong)}
+.src{columns:2;column-gap:7mm;font-size:6.7pt;line-height:1.32;color:var(--ink-2);margin:0;padding:0;list-style:none}
+.src li{break-inside:avoid;margin:0 0 .7mm;padding-left:4.5mm;text-indent:-4.5mm}
+.src b{font-weight:600;color:var(--ink)}
+.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:1.8mm;font-size:6.6pt;color:var(--ink-3);display:flex;justify-content:space-between}
+#p3 .lede{font-size:10.6pt}
+#p3 .box{font-size:9pt;line-height:1.42;padding:4mm 4.5mm;margin-bottom:5mm}
+#p3 .box li{margin-bottom:1.6mm}
+#p3 .note{font-size:8pt}
+#p3 h3{margin-top:1mm;margin-bottom:2.5mm}
+#p3 .q{padding:3mm 0}
+#p3 .q h2{font-size:11pt}
+#p3 .q p{font-size:9pt}
+#p3 .src{font-size:7.1pt;line-height:1.4}
+#p3 .src li{margin-bottom:1mm}
