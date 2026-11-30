@@ -112,3 +112,22 @@ palette Enter went to: #/people/emp-028/payslip | October 2026 payslip
     {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
     {"kind":"INVISIBLE","op":0,"culprit":"div._page_2hfb2_6._headed_2hfb2_18","anim":"_enter_2hfb2_1","playState":"paused","trans":"all","sample":"People","n":49}
     anims: _enter_2hfb2_1 op=0 tf=matrix(1, 0, 0, 1, 0, 4) clip=- ; _lift_1ip5m_1 op=1 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _depth-in_1yk6x_1 op=1 tf=matrix3d(1, 0, 0, 0, 0, 0.987688,  clip=-
+## paused role-menu: h1=Today chars=2601 checked=522 invisible=7 covered=10
+    {"kind":"COVERED","el":"button._menuItem_113a9_299","by":"a._label_ikvak_51._link_ikvak_46","sample":"SH\nOffice administrator\nSara H"}
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"h2._sentence_9sb5r_14","anim":"_swap-in_9sb5r_1","playState":"paused","trans":"all","sample":"2 bank details are missing. Pay is held ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._act_ul6e9_159","anim":"_fade-in_ul6e9_1","playState":"paused","trans":"all","sample":"Enter bank details","n":1}
+    anims: _swap-in_9sb5r_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _fade-in_ul6e9_1 op=0 tf=- clip=- ; _reveal_ul6e9_1 op=1 tf=- clip=-
+## paused role-gm: h1=Today chars=2901 checked=405 invisible=9 covered=5
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"paused","trans":"opacity","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"h2._sentence_9sb5r_14","anim":"_swap-in_9sb5r_1","playState":"paused","trans":"all","sample":"2 bank details are missing. Pay is held ","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"div._act_ul6e9_159","anim":"_fade-in_ul6e9_1","playState":"paused","trans":"all","sample":"Sign off October pay","n":3}
+    anims: _swap-in_9sb5r_1 op=0 tf=matrix(1, 0, 0, 1, 0, 6) clip=- ; _fade-in_ul6e9_1 op=0 tf=- clip=- ; _reveal_ul6e9_1 op=1 tf=- clip=-
+errors []

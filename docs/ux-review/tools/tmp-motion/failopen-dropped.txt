@@ -1,0 +1,93 @@
+## dropped home: h1=Today chars=2601 checked=461 invisible=5 covered=5
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped people: h1=People chars=2904 checked=206 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped payrun: h1=Review October pay chars=3782 checked=134 invisible=0 covered=0
+## dropped reports-summary: h1=Payroll summary chars=1201 checked=79 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped reports-trend: h1=Payroll trend chars=3319 checked=154 invisible=6 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"p._note_7x55n_1436","anim":"none","playState":"running","trans":"none","sample":"January to September are worked out agai","n":1}
+    {"kind":"INVISIBLE","op":0,"culprit":"footer._foot_7x55n_1444.","anim":"none","playState":"running","trans":"none","sample":"Fictional demo data. Rules as we read th","n":1}
+## dropped crm: h1=CRM and sales chars=1503 checked=78 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped journals: h1=Journals chars=1520 checked=109 invisible=5 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"footer._foot_7x55n_1444.","anim":"none","playState":"running","trans":"none","sample":"Fictional demo data. Rules as we read th","n":1}
+## dropped insights: h1=Website insights chars=446 checked=45 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped timeoff: h1=Time off chars=8973 checked=616 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped org: h1=Organisation chart chars=1418 checked=152 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped home2: h1=Today chars=2601 checked=461 invisible=4 covered=4
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in Operations","n":4}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped drawer: h1=Today chars=2601 checked=482 invisible=5 covered=48
+    {"kind":"COVERED","el":"a._brand_113a9_40","by":"div._scrim_1oy2e_93","sample":""}
+    {"kind":"COVERED","el":"button._search_113a9_68","by":"div._scrim_1oy2e_93","sample":"Ask, search or run a command\nS"}
+    {"kind":"COVERED","el":"button._iconBtn_113a9_119._bell_psuee_180","by":"p._subject_1oy2e_187","sample":""}
+    {"kind":"COVERED","el":"a._iconBtn_113a9_119._btn_1h60e_3","by":"p._subject_1oy2e_187","sample":""}
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in People","n":5}
+drawer closed: true
+## dropped palette: h1=Today chars=2601 checked=1768 invisible=5 covered=0
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in People","n":5}
+palette Enter went to: #/people/emp-028/payslip | October 2026 payslip
+## dropped after-palette: h1=October 2026 payslip chars=1437 checked=84 invisible=5 covered=5
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped role-menu: h1=Today chars=2601 checked=522 invisible=5 covered=10
+    {"kind":"COVERED","el":"button._menuItem_113a9_299","by":"a._label_ikvak_51._link_ikvak_46","sample":"SH\nOffice administrator\nSara H"}
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+## dropped role-gm: h1=Today chars=2901 checked=405 invisible=5 covered=5
+    {"kind":"INVISIBLE","op":0,"culprit":"button._index_1chry_82","anim":"none","playState":"running","trans":"none","sample":"All pages in People","n":5}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+    {"kind":"COVERED","el":"button._index_1chry_82","by":"span.","sample":""}
+errors []

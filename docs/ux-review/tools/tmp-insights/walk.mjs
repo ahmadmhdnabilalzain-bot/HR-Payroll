@@ -24,7 +24,9 @@ log("exec svg text",await page.evaluate(()=>[...document.querySelectorAll("main 
 // rail Reports
 if(vp==="desktop"){ await page.click("nav a:has-text('Reports'), aside a:has-text('Reports')").catch(e=>log("rail click fail",String(e).slice(0,100))); }
 else { await go("#/reports"); }
-await page.waitForTimeout(900); log("after rail hash",await page.evaluate(()=>location.hash)); await shot("02-reports-index");
+await page.waitForTimeout(900); log("after rail hash",await page.evaluate(()=>location.hash), "rail href", await page.evaluate(()=>[...document.querySelectorAll("a")].filter(a=>a.innerText.trim().startsWith("Reports")).map(a=>a.getAttribute("href")+"@"+Math.round(a.getBoundingClientRect().left)).join(",")));
+log("ask on this page?", await page.evaluate(()=>/Ask for a report/.test(document.querySelector("main").innerText)), "tab strip has Reports/All?", await page.evaluate(()=>[...document.querySelectorAll("main nav a")].map(a=>a.innerText.trim()).join(" | ")));
+await go("#/reports"); await shot("02-reports-index");
 const box=page.getByRole("textbox",{name:/ask for a report/i}).first();
 log("ask boxes",await page.getByRole("textbox",{name:/ask/i}).count(), await page.evaluate(()=>[...document.querySelectorAll("main input,main textarea")].map(i=>(i.getAttribute("aria-label")||i.placeholder||i.name)+"@"+Math.round(i.getBoundingClientRect().top))));
 const inp=(await box.count())?box:page.locator("main input[type=text],main input[type=search],main textarea").first();

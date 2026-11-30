@@ -1,0 +1,3143 @@
+[
+ {
+  "route": "#/people",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people--hr-desktop.jpg",
+  "title": "People",
+  "h1count": 2,
+  "h1": {
+   "fontSize": "17px",
+   "fontWeight": "600",
+   "lineHeight": "22.1px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "normal"
+  },
+  "h1top": 202,
+  "h1left": 232,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n31"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 165,
+   "13": 103,
+   "15": 96,
+   "17": 2,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1300,
+    "client": 1160
+   }
+  ],
+  "taps": 80,
+  "smallTaps": 29,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 2904,
+  "pageH": 1018,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-001",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-emp-001--hr-desktop.jpg",
+  "title": "Khalid Al Nuaimi",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 336,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "400",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "6px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": ""
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 57,
+   "13": 91,
+   "15": 97,
+   "17": 12,
+   "22": 3,
+   "28": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 54,
+  "smallTaps": 16,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 2
+  },
+  "chars": 3395,
+  "pageH": 4451,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/people/team/org",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-team-org--hr-desktop.jpg",
+  "title": "Organisation chart",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 59,
+   "13": 57,
+   "15": 35,
+   "17": 2,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1300,
+    "client": 1160
+   }
+  ],
+  "taps": 74,
+  "smallTaps": 24,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 11
+  },
+  "pads": {
+   "16px 16px": 1,
+   "0px 0px": 10
+  },
+  "chars": 1418,
+  "pageH": 1262,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/people/team/overview",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-team-overview--hr-desktop.jpg",
+  "title": "People overview",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "This month"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 31,
+   "15": 24,
+   "17": 1,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1300,
+    "client": 1160
+   }
+  ],
+  "taps": 39,
+  "smallTaps": 23,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 624,
+  "pageH": 953,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off--hr-desktop.jpg",
+  "title": "Time off",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Request time off"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 383,
+   "13": 254,
+   "15": 266,
+   "17": 5,
+   "22": 2,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1738,
+    "client": 1160
+   }
+  ],
+  "taps": 56,
+  "smallTaps": 26,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 16px": 1
+  },
+  "chars": 8973,
+  "pageH": 6924,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/today",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-today--hr-desktop.jpg",
+  "title": "Attendance today",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "26"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 75,
+   "15": 95,
+   "17": 7,
+   "28": 7
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1418,
+    "client": 1160
+   }
+  ],
+  "taps": 76,
+  "smallTaps": 66,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 15
+  },
+  "pads": {
+   "16px 16px": 15
+  },
+  "chars": 2070,
+  "pageH": 1989,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/time-off/attendance",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-attendance--hr-desktop.jpg",
+  "title": "Attendance today",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Everyone\n30"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 37,
+   "15": 167,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1577,
+    "client": 1160
+   }
+  ],
+  "taps": 68,
+  "smallTaps": 26,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1819,
+  "pageH": 2200,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/shifts",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-shifts--hr-desktop.jpg",
+  "title": "Shifts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "height": "66px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 3,
+   "13": 354,
+   "15": 24,
+   "17": 2,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 198,
+  "smallTaps": 21,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 4,
+   "0px 0px": 1
+  },
+  "chars": 4233,
+  "pageH": 2239,
+  "anims": 0,
+  "empty": "The rule pack and the company settings find nothing to say about this week"
+ },
+ {
+  "route": "#/time-off/roster",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-roster--hr-desktop.jpg",
+  "title": "Shifts and rosters",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "0px",
+   "paddingLeft": "16px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(255, 255, 255)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "48px"
+  },
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 3,
+   "13": 788,
+   "15": 77,
+   "17": 1,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 60,
+  "smallTaps": 51,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "0px 0px": 1,
+   "16px 16px": 5
+  },
+  "chars": 12526,
+  "pageH": 2333,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/balances",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-balances--hr-desktop.jpg",
+  "title": "Leave balances",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Active today\n30"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 35,
+   "15": 137,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1738,
+    "client": 1160
+   }
+  ],
+  "taps": 68,
+  "smallTaps": 27,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1624,
+  "pageH": 2224,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/clock-log",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-clock-log--hr-desktop.jpg",
+  "title": "Attendance log",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Save setting"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 31,
+   "15": 17,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1577,
+    "client": 1160
+   }
+  ],
+  "taps": 38,
+  "smallTaps": 25,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 739,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "No clock events yet today"
+ },
+ {
+  "route": "#/pay-run/fix",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-fix--hr-desktop.jpg",
+  "title": "Fix October pay",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "500",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.28px"
+  },
+  "h1top": 232,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "600",
+   "borderRadius": "8px",
+   "height": "40px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Fix 2 issues first"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 5,
+   "13": 46,
+   "15": 42,
+   "17": 1,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 31,
+  "smallTaps": 22,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   },
+   {
+    "el": "a",
+    "w": 44,
+    "h": 24,
+    "text": "Pay run"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1920,
+  "pageH": 1626,
+  "anims": 9,
+  "empty": null
+ },
+ {
+  "route": "#/pay-run/review",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-review--hr-desktop.jpg",
+  "title": "Review October pay",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "500",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.28px"
+  },
+  "h1top": 232,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "57px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 933,730.94\nAED\n933,7"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 27,
+   "13": 120,
+   "15": 90,
+   "17": 8,
+   "22": 8,
+   "28": 1,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 61,
+  "smallTaps": 49,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   },
+   {
+    "el": "a",
+    "w": 44,
+    "h": 24,
+    "text": "Pay run"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 3782,
+  "pageH": 2824,
+  "anims": 10,
+  "empty": "Nothing is paid to them in it"
+ },
+ {
+  "route": "#/pay-run/approve",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-approve--hr-desktop.jpg",
+  "title": "Sign off October pay",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "500",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.28px"
+  },
+  "h1top": 229,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "12px",
+   "paddingLeft": "1px",
+   "height": "47.5px"
+  },
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 17,
+   "13": 79,
+   "15": 43,
+   "17": 1,
+   "22": 5,
+   "28": 1,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 25,
+  "smallTaps": 14,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   },
+   {
+    "el": "a",
+    "w": 44,
+    "h": 24,
+    "text": "Pay run"
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "12px 16px": 1
+  },
+  "chars": 2031,
+  "pageH": 1735,
+  "anims": 1,
+  "empty": ""
+ },
+ {
+  "route": "#/pay-run/runs",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-runs--hr-desktop.jpg",
+  "title": "Pay runs",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 245,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 31,
+   "13": 77,
+   "15": 23,
+   "17": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 40,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   },
+   {
+    "el": "a._tab_zx20y_9",
+    "w": 69,
+    "h": 32,
+    "text": "Pay run"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1271,
+  "pageH": 999,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/pay-run/loans",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-loans--hr-desktop.jpg",
+  "title": "Loans and advances",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 245,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "New loan"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 27,
+   "13": 47,
+   "15": 18,
+   "17": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 28,
+  "smallTaps": 15,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   },
+   {
+    "el": "a._tab_zx20y_9",
+    "w": 59,
+    "h": 32,
+    "text": "Loans"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 729,
+  "pageH": 999,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/pay-run/gate",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-gate--hr-desktop.jpg",
+  "title": "Checks before pay",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 380,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n6"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 50,
+   "15": 26,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 51,
+  "smallTaps": 40,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   },
+   {
+    "el": "a._tab_zx20y_9",
+    "w": 69,
+    "h": 32,
+    "text": "Pay run"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1361,
+  "pageH": 1039,
+  "anims": 0,
+  "empty": "Nothing is paid to them in it"
+ },
+ {
+  "route": "#/people/emp-001/payslip",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-emp-001-payslip--hr-desktop.jpg",
+  "title": "October 2026 payslip",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "57px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 97,250.00\nAED\n97,250"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 15,
+   "13": 58,
+   "15": 53,
+   "17": 3,
+   "22": 3,
+   "28": 1,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 37,
+  "smallTaps": 22,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 32px": 1
+  },
+  "chars": 1444,
+  "pageH": 1334,
+  "anims": 3,
+  "empty": null
+ },
+ {
+  "route": "#/people/files/documents",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-files-documents--hr-desktop.jpg",
+  "title": "Documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Add a file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 30,
+   "15": 29,
+   "17": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1178,
+    "client": 1160
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 22,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 625,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "Nothing is sent anywhere, and a reload clears them"
+ },
+ {
+  "route": "#/people/papers/expiring",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-papers-expiring--hr-desktop.jpg",
+  "title": "Documents expiring",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n24"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 63,
+   "13": 163,
+   "15": 161,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1178,
+    "client": 1160
+   }
+  ],
+  "taps": 115,
+  "smallTaps": 38,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 3594,
+  "pageH": 4224,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/people/requests/helpdesk",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-requests-helpdesk--hr-desktop.jpg",
+  "title": "HR help desk",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Needs a reply\n3"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 41,
+   "15": 32,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1436,
+    "client": 1160
+   }
+  ],
+  "taps": 41,
+  "smallTaps": 25,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 729,
+  "pageH": 953,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/people/requests/changes",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-requests-changes--hr-desktop.jpg",
+  "title": "Profile change requests",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "To do\n4"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 40,
+   "15": 37,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1436,
+    "client": 1160
+   }
+  ],
+  "taps": 41,
+  "smallTaps": 25,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 739,
+  "pageH": 953,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/pay-run/settlements/emp-001",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-settlements-emp-001--hr-desktop.jpg",
+  "title": "No such settlement",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 229,
+  "h1left": 152,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1440,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 8,
+   "15": 8,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 12,
+  "smallTaps": 9,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "a",
+    "w": 118,
+    "h": 23,
+    "text": "Back to Home"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 131,
+  "pageH": 999,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/people/papers/visas",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/people-papers-visas--hr-desktop.jpg",
+  "title": "Visas and government cases",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Open\n2"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 35,
+   "15": 24,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1178,
+    "client": 1160
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 22,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 527,
+  "pageH": 953,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/doc",
+  "role": "hr",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/hrpay/doc--hr-desktop.jpg",
+  "title": "Documents",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 438,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Choose a file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 248,
+   "15": 1451,
+   "17": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1178,
+    "client": 1160
+   }
+  ],
+  "taps": 151,
+  "smallTaps": 61,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "12px 12px": 1
+  },
+  "chars": 21644,
+  "pageH": 21024,
+  "anims": 0,
+  "empty": "Nothing is sent until a person signs it off"
+ }
+]

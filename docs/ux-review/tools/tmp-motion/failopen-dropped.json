@@ -1,0 +1,677 @@
+{
+ "home": {
+  "h1": "Today",
+  "mainChars": 2601,
+  "total": 461,
+  "hidden": 5,
+  "dead": 5,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in People",
+    "n": 5
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "people": {
+  "h1": "People",
+  "mainChars": 2904,
+  "total": 206,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "payrun": {
+  "h1": "Review October pay",
+  "mainChars": 3782,
+  "total": 134,
+  "hidden": 0,
+  "dead": 0,
+  "out": [],
+  "pausedAnims": []
+ },
+ "reports-summary": {
+  "h1": "Payroll summary",
+  "mainChars": 1201,
+  "total": 79,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "reports-trend": {
+  "h1": "Payroll trend",
+  "mainChars": 3319,
+  "total": 154,
+  "hidden": 6,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "p._note_7x55n_1436",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "January to September are worked out agai",
+    "n": 1
+   },
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "footer._foot_7x55n_1444.",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "Fictional demo data. Rules as we read th",
+    "n": 1
+   }
+  ],
+  "pausedAnims": []
+ },
+ "crm": {
+  "h1": "CRM and sales",
+  "mainChars": 1503,
+  "total": 78,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "journals": {
+  "h1": "Journals",
+  "mainChars": 1520,
+  "total": 109,
+  "hidden": 5,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "footer._foot_7x55n_1444.",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "Fictional demo data. Rules as we read th",
+    "n": 1
+   }
+  ],
+  "pausedAnims": []
+ },
+ "insights": {
+  "h1": "Website insights",
+  "mainChars": 446,
+  "total": 45,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "timeoff": {
+  "h1": "Time off",
+  "mainChars": 8973,
+  "total": 616,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "org": {
+  "h1": "Organisation chart",
+  "mainChars": 1418,
+  "total": 152,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "home2": {
+  "h1": "Today",
+  "mainChars": 2601,
+  "total": 461,
+  "hidden": 4,
+  "dead": 4,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in Operations",
+    "n": 4
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "drawer": {
+  "h1": "Today",
+  "mainChars": 2601,
+  "total": 482,
+  "hidden": 5,
+  "dead": 48,
+  "out": [
+   {
+    "kind": "COVERED",
+    "el": "a._brand_113a9_40",
+    "by": "div._scrim_1oy2e_93",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._search_113a9_68",
+    "by": "div._scrim_1oy2e_93",
+    "sample": "Ask, search or run a command\nS"
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "by": "p._subject_1oy2e_187",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "by": "p._subject_1oy2e_187",
+    "sample": ""
+   },
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in People",
+    "n": 5
+   }
+  ],
+  "pausedAnims": []
+ },
+ "palette": {
+  "h1": "Today",
+  "mainChars": 2601,
+  "total": 1768,
+  "hidden": 5,
+  "dead": 0,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in People",
+    "n": 5
+   }
+  ],
+  "pausedAnims": []
+ },
+ "after-palette": {
+  "h1": "October 2026 payslip",
+  "mainChars": 1437,
+  "total": 84,
+  "hidden": 5,
+  "dead": 5,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in People",
+    "n": 5
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "role-menu": {
+  "h1": "Today",
+  "mainChars": 2601,
+  "total": 522,
+  "hidden": 5,
+  "dead": 10,
+  "out": [
+   {
+    "kind": "COVERED",
+    "el": "button._menuItem_113a9_299",
+    "by": "a._label_ikvak_51._link_ikvak_46",
+    "sample": "SH\nOffice administrator\nSara H"
+   },
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in People",
+    "n": 5
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ },
+ "role-gm": {
+  "h1": "Today",
+  "mainChars": 2901,
+  "total": 405,
+  "hidden": 5,
+  "dead": 5,
+  "out": [
+   {
+    "kind": "INVISIBLE",
+    "op": 0,
+    "culprit": "button._index_1chry_82",
+    "anim": "none",
+    "playState": "running",
+    "trans": "none",
+    "sample": "All pages in People",
+    "n": 5
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   },
+   {
+    "kind": "COVERED",
+    "el": "button._index_1chry_82",
+    "by": "span.",
+    "sample": ""
+   }
+  ],
+  "pausedAnims": []
+ }
+}

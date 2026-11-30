@@ -6,6 +6,7 @@ const inits = {
   noanimate: () => { try { delete Element.prototype.animate; delete Element.prototype.getAnimations; } catch {} },
   paused: () => { const add = () => { const s = document.createElement("style"); s.textContent = "*,*::before,*::after{animation-play-state:paused!important}"; (document.head || document.documentElement).appendChild(s); };
     if (document.documentElement) add(); else document.addEventListener("readystatechange", add, { once: true }); },
+  dropped: () => { const add = () => { const s = document.createElement("style"); s.textContent = "*,*::before,*::after{animation:none!important;transition:none!important}"; (document.head || document.documentElement).appendChild(s); }; if (document.documentElement) add(); else document.addEventListener("readystatechange", add, { once: true }); },
   nowebgl: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { if (/webgl/i.test(String(t))) return null; return g.call(this, t, ...a); };
     if (window.OffscreenCanvas) { const og = OffscreenCanvas.prototype.getContext; OffscreenCanvas.prototype.getContext = function (t, ...a) { if (/webgl/i.test(String(t))) return null; return og.call(this, t, ...a); }; } },
 };

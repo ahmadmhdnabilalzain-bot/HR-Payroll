@@ -1,0 +1,109 @@
+[
+ {
+  "route": "#/time-off/team-today",
+  "role": "manager",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-team-today--manager-phone.jpg",
+  "title": "Team today",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Give a task"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 21,
+   "13": 73,
+   "15": 1,
+   "17": 24,
+   "22": 1,
+   "28": 7
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 982,
+    "client": 382
+   }
+  ],
+  "taps": 46,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "a._link_1al83_118",
+    "w": 96,
+    "h": 17,
+    "text": "Decide on Home"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 107,
+    "h": 22,
+    "text": "Rafiq Hossain"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 136,
+    "h": 22,
+    "text": "Shamma Al Zaabi"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 99,
+    "h": 22,
+    "text": "Arjun Menon"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 87,
+    "h": 22,
+    "text": "Jose Reyes"
+   },
+   {
+    "el": "a._link_1al83_118",
+    "w": 101,
+    "h": 22,
+    "text": "Nimal Perera"
+   }
+  ],
+  "radii": {
+   "12px": 11,
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 11,
+   "2px 2px": 1
+  },
+  "chars": 1277,
+  "pageH": 2565,
+  "anims": 1,
+  "empty": ""
+ }
+]

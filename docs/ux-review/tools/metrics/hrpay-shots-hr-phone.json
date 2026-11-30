@@ -1,0 +1,780 @@
+[
+ {
+  "route": "#/people",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/people--hr-phone.jpg",
+  "title": "People",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "17px",
+   "fontWeight": "600",
+   "lineHeight": "22.1px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "normal"
+  },
+  "h1top": 168,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n31"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 187,
+   "13": 124,
+   "15": 1,
+   "17": 69
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1300,
+    "client": 382
+   }
+  ],
+  "taps": 96,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2752,
+  "pageH": 2273,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/people/emp-001",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/people-emp-001--hr-phone.jpg",
+  "title": "Khalid Al Nuaimi",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 163,
+  "h1left": 92,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "6px",
+   "backgroundColor": "rgb(228, 230, 233)",
+   "text": ""
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 55,
+   "13": 91,
+   "15": 4,
+   "17": 94,
+   "22": 8
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "nav._views_5ieyc_465",
+    "scroll": 823,
+    "client": 358
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 272,
+    "h": 22,
+    "text": "khalid.al.nuaimi@zarqan-demo.t"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 2
+  },
+  "chars": 3395,
+  "pageH": 5783,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/time-off",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off--hr-phone.jpg",
+  "title": "Time off",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Request time off"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 381,
+   "13": 223,
+   "17": 273,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1738,
+    "client": 382
+   }
+  ],
+  "taps": 41,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 16px": 1
+  },
+  "chars": 8970,
+  "pageH": 10645,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/roster",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-roster--hr-phone.jpg",
+  "title": "Shifts and rosters",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "0px",
+   "paddingLeft": "16px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(255, 255, 255)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "57px"
+  },
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 788,
+   "15": 46,
+   "17": 21,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1006,
+    "client": 382
+   },
+   {
+    "el": "div._gridScroll_g0pwr_206",
+    "scroll": 820,
+    "client": 356
+   }
+  ],
+  "taps": 53,
+  "smallTaps": 30,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 62,
+    "h": 39,
+    "text": "Khalid Al Nuaimi"
+   },
+   {
+    "el": "a",
+    "w": 88,
+    "h": 19,
+    "text": "Sara Haddad"
+   },
+   {
+    "el": "a",
+    "w": 69,
+    "h": 39,
+    "text": "Mariam Al Suwaidi"
+   },
+   {
+    "el": "a",
+    "w": 76,
+    "h": 39,
+    "text": "Hamdan Al Dhaheri"
+   },
+   {
+    "el": "a",
+    "w": 89,
+    "h": 19,
+    "text": "Maria Santos"
+   },
+   {
+    "el": "a",
+    "w": 59,
+    "h": 39,
+    "text": "Noora Al Shamsi"
+   },
+   {
+    "el": "a",
+    "w": 56,
+    "h": 39,
+    "text": "Ayesha Siddiqui"
+   },
+   {
+    "el": "a",
+    "w": 63,
+    "h": 39,
+    "text": "Saeed Al Mazrouei"
+   },
+   {
+    "el": "a",
+    "w": 73,
+    "h": 19,
+    "text": "Kavya Iyer"
+   },
+   {
+    "el": "a",
+    "w": 96,
+    "h": 19,
+    "text": "Moza Al Kaabi"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "0px 0px": 1,
+   "16px 16px": 5
+  },
+  "chars": 12526,
+  "pageH": 3154,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/pay-run/review",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-review--hr-phone.jpg",
+  "title": "Review October pay",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "500",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.28px"
+  },
+  "h1top": 205,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "57px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 933,730.94\nAED\n933,7"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 25,
+   "13": 156,
+   "15": 1,
+   "17": 61,
+   "22": 9,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 47,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 3738,
+  "pageH": 4186,
+  "anims": 10,
+  "empty": "Nothing is paid to them in it"
+ },
+ {
+  "route": "#/people/emp-001/payslip",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/people-emp-001-payslip--hr-phone.jpg",
+  "title": "October 2026 payslip",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "57px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 97,250.00\nAED\n97,250"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 13,
+   "13": 58,
+   "15": 1,
+   "17": 44,
+   "22": 4,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 30,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "a._asideLink_1ip5m_110",
+    "w": 73,
+    "h": 22,
+    "text": "•••• 0001"
+   },
+   {
+    "el": "a._asideLink_1ip5m_110",
+    "w": 51,
+    "h": 22,
+    "text": "30 Oct"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1444,
+  "pageH": 2155,
+  "anims": 3,
+  "empty": null
+ },
+ {
+  "route": "#/people/papers/expiring",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/people-papers-expiring--hr-phone.jpg",
+  "title": "Documents expiring",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "All\n24"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 61,
+   "13": 208,
+   "15": 72,
+   "17": 31,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1178,
+    "client": 382
+   }
+  ],
+  "taps": 83,
+  "smallTaps": 11,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 53,
+    "h": 17,
+    "text": "Passport"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 108,
+    "h": 17,
+    "text": "Medical insurance"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 115,
+    "h": 17,
+    "text": "Vehicle registration"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 71,
+    "h": 17,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 105,
+    "h": 17,
+    "text": "Vehicle insurance"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 88,
+    "h": 17,
+    "text": "Residence visa"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 71,
+    "h": 17,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 71,
+    "h": 17,
+    "text": "Labour card"
+   },
+   {
+    "el": "a._open_jrsq6_208",
+    "w": 88,
+    "h": 17,
+    "text": "Residence visa"
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 3575,
+  "pageH": 5675,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/time-off/shifts",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/time-off-shifts--hr-phone.jpg",
+  "title": "Shifts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "8px",
+   "height": "105px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 354,
+   "15": 4,
+   "17": 11,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1006,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_18sow_94",
+    "scroll": 640,
+    "client": 356
+   }
+  ],
+  "taps": 142,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 4,
+   "0px 0px": 1
+  },
+  "chars": 4233,
+  "pageH": 3785,
+  "anims": 0,
+  "empty": "The rule pack and the company settings find nothing to say about this week"
+ },
+ {
+  "route": "#/pay-run/loans",
+  "role": "hr",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/hrpay/pay-run-loans--hr-phone.jpg",
+  "title": "Loans and advances",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 205,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "New loan"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 25,
+   "13": 54,
+   "15": 1,
+   "17": 9,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 618,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 691,
+  "pageH": 1357,
+  "anims": 0,
+  "empty": null
+ }
+]
