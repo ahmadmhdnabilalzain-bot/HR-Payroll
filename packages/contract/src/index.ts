@@ -78,6 +78,8 @@ export * from "./onboarding";
 export * from "./exits";
 export * from "./goals";
 export * from "./monitor";
+export * from "./messaging-channel";
+export * from "./privacy-removal";
 export * from "./bi-feed";
 export * from "./routes";
 export { ALL_ROLES, DECIDERS, IT, OWNER, PAYROLL } from "./route-def";

@@ -5,6 +5,7 @@ import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
 import { EXPENSE_EXAMPLES } from "./examples-expenses";
 import { LEDGER_EXAMPLES } from "./examples-ledger";
+import { MESSAGING_PRIVACY_EXAMPLES } from "./examples-messaging";
 import { MONITOR_EXAMPLES } from "./examples-monitor";
 import { MONTH_END_EXAMPLES } from "./examples-month-end";
 import { PAYABLES_EXAMPLES } from "./examples-payables";
@@ -38,6 +39,7 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...TENANT_EXAMPLES,
   ...DEVICE_EXAMPLES,
   ...MONITOR_EXAMPLES,
+  ...MESSAGING_PRIVACY_EXAMPLES,
   ...BI_EXAMPLES,
   ...CRM_EXAMPLES,
   ...PURCHASE_EXAMPLES,

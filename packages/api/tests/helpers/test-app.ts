@@ -96,6 +96,8 @@ export interface AppOpts {
   monitorStores?: MonitorStores;
   /** The uptime record (default: none). */
   uptime?: UptimeLog;
+  /** Removal on request: the policy read (default: the tenant's). */
+  removalPolicy?: AppDeps["removalPolicy"];
 }
 
 /** Plan 6's name for the same options. */
@@ -138,6 +140,8 @@ export async function makeApp(opts: AppOpts = {}) {
     ...(opts.monitorStores === undefined ? {}
       : { monitorStores: opts.monitorStores }),
     ...(opts.uptime === undefined ? {} : { uptime: opts.uptime }),
+    ...(opts.removalPolicy === undefined ? {}
+      : { removalPolicy: opts.removalPolicy }),
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });

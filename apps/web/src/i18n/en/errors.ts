@@ -367,4 +367,13 @@ export const errors = {
     "rule.",
   MONITOR_RULES_CHANGED: "The alert rules changed since you opened " +
     "them. Reload and try again.",
+  MESSAGING_PHONE_INVALID: "That phone number is not valid.",
+  MESSAGING_NO_EMPLOYEE: "You have no employee record to opt in with.",
+  MESSAGING_NOT_OPTED_IN: "This person has not opted in on their phone.",
+  MESSAGING_KIND_OFF: "The company has switched that notice off.",
+  MESSAGING_PARAMS: "This notice needs a month or dates to be sent.",
+  MESSAGING_SETTINGS_CHANGED: "The settings changed since you opened " +
+    "them. Reload and try again.",
+  PRIVACY_REMOVAL_OFF: "Removal on request is off in the company policy.",
+  PRIVACY_REMOVAL_DECIDED: "This request already has a decision.",
 } satisfies EnNamespace;

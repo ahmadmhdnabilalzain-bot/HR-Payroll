@@ -42,7 +42,7 @@ const quick = [
     "open-document", "docread", "entities-group", "entities-moves",
     "ats-depth", "engage", "review360")),
   shard("requests", "quick", 25, spec("ask-words", "asks-bb1",
-    "requests-wp14", "it-requests", "pro-share",
+    "requests-wp14", "it-requests", "waiting-count", "pro-share",
     "pro-transaction", "ops-bb4", "audit-room", "accountant-workspace",
     "audit-grows", "workflow-builder", "assist")),
   shard("time", "quick", 20, spec("time", "time-finish", "shifts", "clock",
