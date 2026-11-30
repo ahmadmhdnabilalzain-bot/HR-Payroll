@@ -5651,8 +5651,8 @@ Zoho research (docs/marketing/inventory/zoho-research.md) is merged.
 | 10 | Biometric devices and face check-in | Bayzat, Keka | Device settings, check-in web/phone/kiosk | PENDING BUILD |
 | 11 | Payroll for several entities | Keka, Bayzat | One legal entity per account | PENDING BUILD |
 | 12 | Payroll in several currencies | Bayzat | One currency per account | PENDING BUILD |
-| 13 | UAE-national pension computation (GPSSA) | Keka | Shown as Not computed with the reason | PENDING BUILD (rule source to confirm) |
-| 14 | DEWS for DIFC | Keka, Bayzat | Not in product | PENDING BUILD |
+| 13 | UAE-national pension computation (GPSSA) | Keka | Shown as Not computed with the reason | PENDING BUILD: COMMITTED FOR HANDOVER (owner, 30 Nov) |
+| 14 | DEWS for DIFC | Keka, Bayzat | Not in product | PENDING BUILD: COMMITTED FOR HANDOVER (owner, 30 Nov) |
 | 15 | Duty resumption after long leave | Keka | Not in product | PENDING BUILD |
 | 16 | Pay penalty for early leaving as a company policy | Keka, Bayzat | Flag only; no pay effect | PENDING BUILD |
 | 17 | Pay benchmarks and pay-gap checks (market data) | Keka | Compensation slider and drafts; no market data | PENDING BUILD |
@@ -5660,7 +5660,7 @@ Zoho research (docs/marketing/inventory/zoho-research.md) is merged.
 | 19 | AI assistants (Copilot, assistants, MCP server) | Bayzat, Keka | Rule-based finders; no AI assistant | PENDING BUILD |
 | 20 | Receipt scanning (OCR) as a product feature | Bayzat, Keka | Sample-document reader and text PDFs | PENDING BUILD |
 | 21 | Scheduled report delivery | Bayzat, Keka | Analysis builder, saved views; no scheduling | PENDING BUILD |
-| 22 | Intercompany chat (named in 24by) | named by the owner | Messages (direct threads) built | CHECK |
+| 22 | Intercompany chat (named in 24by) | named by the owner | Messages (direct threads) built | PENDING BUILD: COMMITTED FOR HANDOVER (owner, 30 Nov) |
 
 ### 24cw. Owner ruling: insurance brokerage is out of scope (30 Nov 2026)
 Insurance brokerage, insurance cards and global accounts are not needed:
@@ -5670,3 +5670,17 @@ a "they have, we do not" row in sales material. The existing recording of
 cover per person stays as built. Treat any other competitor feature that
 the client's own PRO or bank already handles the same way: flag it to the
 owner as "probably out of scope" rather than adding it as pending build.
+
+### 24cx. Owner ruling: pension, DEWS and chat are ready at handover (30 Nov 2026)
+The owner confirmed that UAE-national pension computation (GPSSA), DEWS
+for DIFC, and intercompany chat will all be ready at handover. They are
+promises like every other pending build (24cv). Build conditions:
+- Pension and DEWS rules are built from primary sources only (the
+  authority's own text), held in the rule packs with a source and a
+  status per value, and shown "as we read it" in explain drawers. Until
+  the rule source is confirmed in the pack, the payslip keeps "Not
+  computed" with the reason, and the demo does not show a figure.
+- No sales or product text claims regulator acceptance, compliance or
+  certification for any of the three.
+- Intercompany chat extends the built Messages (direct threads) across
+  legal entities, which depends on the multi-entity build (gap 11).
