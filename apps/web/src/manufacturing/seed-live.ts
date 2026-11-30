@@ -190,6 +190,11 @@ rework("mo-s7", 1, 20, "wc-s1", "Door re-cut to size", "2026-10-26");
 // Orders with no history yet are live, not opening work: their steps post.
 for (const id of ["mo-s2", "mo-s3", "mo-s6"]) ord(id).seed = false;
 
+// Released for next week: desk tops, the first work at the saw.
+open(8, "part-s7", 10, "2026-10-28", "2026-11-06", "2026-10-27",
+  "Tops for the two desk orders.");
+ord("mo-s8").seed = false;
+
 // Fourteen days of shifts at each centre (a Friday and weekend off).
 const DAYS = ["2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15",
   "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-26",
@@ -219,7 +224,7 @@ const planned = run.planned.map((p, i) => ({ id: `pln-${i + 1}`,
 export const MFG_SEEDED: MfgState = { ...acc, oee, planned,
   runs: [{ id: "run-s1", date: DAY, by: MAKER, horizon: 60,
     planned: planned.map((p) => p.id), shortages: run.shortages }],
-  next: { ...acc.next, order: 8, issue: acc.issues.length + 1,
+  next: { ...acc.next, order: 9, issue: acc.issues.length + 1,
     receipt: acc.receipts.length + 1, scrap: acc.scraps.length + 1,
     oplog: acc.opLogs.length + 1, run: 2, planned: planned.length + 1,
     oee: oee.length + 1 } };
