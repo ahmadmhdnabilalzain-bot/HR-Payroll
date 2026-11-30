@@ -24,7 +24,7 @@ Kit defaults follow: `TypeLine sizePct 10`, `lineHeight 1.28` (a little tighter 
 | **In-place word fade (sentence building)** | Oracle throughout (e.g. 35.5 s "with Oracle AI Database,", 37.1 s "developers can be more productive") | each word ramps from 0 to full over **2 to 4 frames at 30 fps (70 to 130 ms)**, brightness ramps grey to white; word starts follow each other **2.3 frames apart on average in that line** (f1069, f1072, f1073, f1076 = 3, 1, 3 frames) but 5 to 11 frames apart in the next lines ("It's" / "an" / "AI-optimized" at +0, +9, +14 f; "that" / "simplifies" / "app development" at 0, +11, +18 f). Cadence is NOT constant: it follows the sentence's phrasing | H on the ramp, M on cadence | `TypeLine mode="append"` / `TypeAppend` (`staggerMs` 100, `durMs` 120, `ease` linear) |
 | **Hard replace** | Oracle: a card is removed in one frame and the next card starts at once (no exit animation) | exit = 0 frames | `TypeLine exit={{at, mode:"cut"}}` |
 | **Hard word swap in a slot** | Odoo 139.88 to 141.84 s ("Sales", "Supply chain", "Accounting", "Websites", "Human resources") | swap on one frame, held about 1.0 to 1.3 s each (5 swaps in about 3 s) | `TypeSwap` (`everyFrames` 18, punch 1.06 over 4 f) |
-| **Per-character typing in a chat bubble** | Odoo all chat scenes (bubbles type in, caret visible), Oracle 10.8 s ("To unlock the potential" types word by word over about 25 f) | about 30 to 40 ms per character for bubbles; Oracle word cadence about 5 f | `TypeLine mode="type"` (34 ms per char, caret blinks) |
+| **Per-character typing in a chat bubble** | Odoo all chat scenes (bubbles type in, caret visible), Oracle 10.8 s ("To unlock the potential" types in word by word, finishing in 10 to 20 f) | about 30 to 40 ms per character for bubbles; Oracle word cadence about 3 to 5 f | `TypeLine mode="type"` (34 ms per char, caret blinks) |
 | **Mask / rise reveal** | Not found in these three films: none of them slides words out of a clipped line box; their type is flat and fast | n/a | `TypeLine mode="rise"` is a kit choice (premium editorial feel), parameters from Emil: 420 ms, `out` ease, 80 ms stagger. Flagged **kit-derived, not measured** |
 | **Scale / blur-in** | not found | n/a | `TypeLine mode="scale"`, kit-derived |
 | **Per-word wipe** | not found | n/a | `TypeLine mode="mask"`, kit-derived |
@@ -68,7 +68,7 @@ Hold per card measured from first word on to the cut or replacement:
 
 ## 5. Lower-third plates (SAP)  `[M]`
 
-Navy bar, white name in semibold at about 4 % of frame height, a smaller light title under it, a brand wedge at the left. Animation: a 1 px line draws across, the bar fills upward over about 6 f, the name fades in left to right over about 10 f (total about 9 f for the bar, 375 ms at 24 fps). No exit animation: the plate leaves on the next cut. Appears 0 to 4 frames after the cut into the interview shot. Kit: `LowerThird`.
+Navy bar, white name in semibold (height about 4 % of frame `[L]`, eyeballed), a smaller light title under it, a brand wedge at the left. Animation: a 1 px line draws across, the bar fills upward over about 6 f, the name fades in left to right over about 10 f (total about 9 f for the bar, 375 ms at 24 fps). No exit animation: the plate leaves on the next cut. Appears 0 to 4 frames after the cut into the interview shot. Kit: `LowerThird`.
 
 ## 6. Counters and numerals
 

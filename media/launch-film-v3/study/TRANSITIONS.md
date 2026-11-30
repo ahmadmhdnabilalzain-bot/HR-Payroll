@@ -60,7 +60,7 @@ Reading: Oracle and SAP are cut films (86 % and 95 % hard cuts) whose craft is c
 
 ### A7. Flash / light leak on arrival  `[H]`
 - **Where:** SAP, five times: f85 (3.55 s), f178 (7.42 s), f665 (27.7 s), f938 (39.1 s), f1501 (62.6 s).
-- **Pattern (4 of 5):** the hard cut comes first (f84, f176, f663, f937); the flash starts **two frames later** and overlays the new shot. The fifth (f1501) cuts onto a full-white frame.
+- **Pattern (4 of 5):** the hard cut comes first (f84, f176, f663, f937); the flash starts **one to two frames later** (f85 after cut f84; f178 after f176; f665 after f663; f938 after f937) and overlays the new shot. The fifth (f1501) cuts onto a full-white frame.
 - **Frames:** 5 to 6 at 23.976 fps (208 to 250 ms), **double peak**. Mean luma on f172..f183: 107 107 106 106 107 107 182 136 235 212 216 91. As a white-overlay opacity over the new shot that is: 0.51, 0.20, 0.86, 0.71, 0.74, then 0. A warm orange band sweeps in from the left edge for the first 2 frames.
 - **Why it works:** it is an *accent on arrival*, not a cover for the cut; the new picture was already on screen.
 - **Kit:** `DropFlash` (`curve`, `stepMs` 41.7, `swapIdx`, `color`; defaults reproduce the measured curve, swap at the first frame, flash two frames later).

@@ -256,7 +256,7 @@ export const ShareElementMorph: React.FC<ShareElementMorphProps> = ({ a, b, rect
 /* ------------------------------------------------------------------ drop flash (light leak) */
 
 export type DropFlashProps = TransitionBase & {
-  /** white-overlay opacity per source frame, starting at the cut. Default = SAP 7.4 s measured at 24 fps: the cut comes first, the flash starts 2 frames later,
+  /** white-overlay opacity per source frame, starting at the cut. Default = SAP 7.4 s measured at 24 fps: the cut comes first, the flash starts 1-2 frames later,
    *  luma 107 -> 235 -> 91 gives alpha .51 .20 .86 .71 .74 .00 */
   curve?: number[];
   /** ms per curve sample (41.7 = one 24 fps frame) */
@@ -266,7 +266,7 @@ export type DropFlashProps = TransitionBase & {
   color?: string;
 };
 
-/** SAP warm flash: hard cut, then two frames later a light-leak onset and a double-peak overexposure, 5-6 frames (200-250 ms), on the NEW shot. */
+/** SAP warm flash: hard cut, then 1-2 frames later a light-leak onset and a double-peak overexposure, 5-6 frames (200-250 ms), on the NEW shot. */
 export const DropFlash: React.FC<DropFlashProps> = ({ a, b, curve = [0, 0, 0.51, 0.2, 0.86, 0.71, 0.74, 0.05, 0], stepMs = 41.7, swapIdx = 0, color = "#FFE9C8" }) => {
   const f = useKitFrame();
   const { fps } = useKitSize();
