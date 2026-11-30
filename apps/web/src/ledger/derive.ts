@@ -79,6 +79,15 @@ export interface Sources {
   others?: readonly OtherPosting[];
   /** Journals for booked bills and paid proposals (ledger/supplier). */
   supplier?: readonly SupplierPosting[];
+  /** The gratuity accrual of the signed-off run (gratacc). Left out
+   * while the client's posting setting is off: nothing changes then. */
+  gratuity?: readonly AccrualPosting[];
+}
+
+/** An accrual journal: plain lines that keep their department. */
+export interface AccrualPosting extends Omit<OtherPosting, "lines"> {
+  lines: readonly { account: string; debit: bigint; credit: bigint;
+    department: string | null }[];
 }
 
 /** The same shape: plain lines, balanced, with the step's date. */
@@ -106,7 +115,7 @@ export interface JLine {
 export type Origin = "system" | "manual" | "reversal";
 export type SourceKey = "pay-run" | "salary-file" | "stmt-match" |
   "final-settlement" | "expense-claim" | "expense-paid" | "manual" |
-  "reversal" | "other-payment" | "supplier";
+  "reversal" | "other-payment" | "supplier" | "gratuity-accrual";
 
 export interface Journal {
   id: string;
@@ -163,7 +172,7 @@ export interface Ledger {
 }
 
 const SERIES = { manual: "MJ", reversal: "RV", file: "PF", stmt: "BM",
-  other: "OP", supplier: "AP" };
+  other: "OP", supplier: "AP", gratuity: "GA" };
 
 const TERM_OF_DEBIT: readonly [RegExp, PostingTerm][] = [
   [/^basic salary$|^back pay/i, "earnings.basic"],
@@ -469,6 +478,26 @@ export function buildLedger(src: Sources): Ledger {
       rolledUp: false, lines: o.lines.map((l, i) => lineOf(i + 1,
         l.account, l.debit, l.credit, null)) }, count), o.id,
     "unbalanced");
+  }
+
+  // The gratuity accrual of the signed-off run, when posting is on.
+  if (src.gratuity !== undefined) {
+    let n = 0;
+    for (const o of src.gratuity) {
+      const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+      if (p === null) continue;
+      const j = add(seal({ ...base(o.id, SERIES.gratuity, "system",
+        "gratuity-accrual"), detail: o.detail, entryDate: o.date,
+      postingDate: p.postingDate, period: periodOf(p.postingDate),
+      originalPeriod: p.originalPeriod, postedBy: o.by,
+      ruleId: "gratuity-accrual", ruleVersion: 1, rolledUp: o.lines
+        .every((l) => l.department === null), lines: o.lines.map((l, i) =>
+        lineOf(i + 1, l.account, l.debit, l.credit, l.department)) },
+      count), o.id, "unbalanced");
+      if (j !== null) n += 1;
+    }
+    standing.push({ event: "gratuity-accrual", posted: n,
+      waiting: n > 0 ? null : "run-unsigned" });
   }
 
   // What people did in the ledger itself, in the order they did it.

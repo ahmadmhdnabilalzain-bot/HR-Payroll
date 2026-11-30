@@ -18,9 +18,9 @@ import { payPolicyOf } from "./state";
  *
  * The demo's October payroll is calculated and not closed, today is the
  * 27th: with no cut-off day every entry goes to November, which is also
- * where the pay-effects module (payfx) already puts it. The module is
- * NOT re-routed by a cut-off day: the sentence follows the setting, the
- * next-run lists do not (reported as a residual in LEDGER 24bk).
+ * where the pay-effects module (payfx) already puts it. The pay
+ * effects follow the same rule (`payfx/route.ts`): with a cut-off day,
+ * an entry made on or before it is worked into the run month.
  */
 export type Into = "this" | "next";
 export type Why = "closed" | "after-cutoff" | "calculated" | "before-cutoff";
