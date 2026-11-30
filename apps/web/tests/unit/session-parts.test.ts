@@ -21,10 +21,10 @@ afterEach(() => {
 });
 
 describe("settings", () => {
-  it("defaults to 15 minutes, 60 seconds and 8 hours, on", () => {
+  it("defaults to 10 minutes, 60 seconds and 8 hours, on", () => {
     use("zarqan");
     expect(sessionSettings("")).toEqual({ enabled: true,
-      idleMs: 15 * MIN, countdownMs: 60_000, longSessionMs: 8 * 60 * MIN });
+      idleMs: 10 * MIN, countdownMs: 60_000, longSessionMs: 8 * 60 * MIN });
   });
 
   it("the El Nilein pack sets ten minutes and nothing else", () => {
@@ -57,7 +57,7 @@ describe("settings", () => {
   it("falls back for a number that is zero, negative or not a number", () => {
     withSession({ enabled: true, settings: { idleMinutes: 0,
       countdownSeconds: -5, longSessionHours: "soon" } });
-    expect(sessionSettings("")).toMatchObject({ idleMs: 15 * MIN,
+    expect(sessionSettings("")).toMatchObject({ idleMs: 10 * MIN,
       countdownMs: 60_000, longSessionMs: 8 * 60 * MIN });
   });
 
@@ -67,11 +67,11 @@ describe("settings", () => {
       "&sessionCountdownSeconds=6")).toMatchObject({ idleMs: 3000,
       countdownMs: 6000 });
     expect(sessionSettings("?sessionIdleSeconds=99999" +
-      "&sessionCountdownSeconds=61")).toMatchObject({ idleMs: 15 * MIN,
+      "&sessionCountdownSeconds=61")).toMatchObject({ idleMs: 10 * MIN,
       countdownMs: 60_000 });
     for (const bad of ["0", "-3", "abc", "", "0.2", "Infinity"]) {
       expect(sessionSettings(`?sessionIdleSeconds=${bad}`).idleMs)
-        .toBe(15 * MIN);
+        .toBe(10 * MIN);
     }
     expect(sessionSettings("?sessionIdleSeconds=3").enabled).toBe(true);
   });

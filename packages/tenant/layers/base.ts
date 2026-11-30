@@ -58,7 +58,7 @@ export const BASE: LayerInput = {
     retention: { classes: [] },
     security: {
       mfaRoles: ["hr", "gm", "it"],
-      sessionIdleMinutes: 15,
+      sessionIdleMinutes: 10,
       sessionAbsoluteMinutes: 480,
       ipAllowList: [],
       passwordMinLength: 12,
@@ -75,7 +75,7 @@ export const BASE: LayerInput = {
     { path: "access.chairmanReadOnly", rule: "true" },
     { path: "security.stepUpIbanChange", rule: "true" },
     { path: "security.passwordMinLength", rule: "min", value: 12 },
-    { path: "security.sessionIdleMinutes", rule: "max", value: 15 },
+    { path: "security.sessionIdleMinutes", rule: "max", value: 10 },
     { path: "security.sessionAbsoluteMinutes", rule: "max", value: 480 },
     { path: "identity.currency", rule: "fixed" },
     { path: "identity.timezone", rule: "fixed" },

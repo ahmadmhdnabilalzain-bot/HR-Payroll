@@ -2376,13 +2376,13 @@ nothing from it).
 
 **How a tenant sets the numbers.** Module settings, like commissions:
 `modules.session.settings` in a pack, all optional:
-`idleMinutes` (15), `countdownSeconds` (60), `longSessionHours` (8);
+`idleMinutes` (10), `countdownSeconds` (60), `longSessionHours` (8);
 `modules.session.enabled: false` switches the reminder and the notice
 off. The module is on for every sector unless a pack says otherwise.
 The El Nilein pack sets `idleMinutes: 10`; no other pack was touched.
 A value that is missing, zero, negative or not a number falls back to
 the default. Decision: idle and long-session times are clamped to the
-tenant's own `security.sessionIdleMinutes` (base 15, locked at most 15)
+tenant's own `security.sessionIdleMinutes` (base 10, locked at most 10)
 and `sessionAbsoluteMinutes` (480), so the reminder never waits longer
 than the session is allowed to. The digest of the El Nilein pack moved
 with its content (no test pins the value).
