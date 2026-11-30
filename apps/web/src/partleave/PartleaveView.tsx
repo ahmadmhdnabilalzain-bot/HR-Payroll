@@ -1,6 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import b from "../ui/button.module.css";
 import type { ViewProps } from "../views";
 import { PartForm } from "./Form";
@@ -26,7 +26,7 @@ function Wall(p: { canSet: boolean }) {
 
 function Rows(p: { rows: ReturnType<typeof visibleRequests>;
   none: string }) {
-  return p.rows.length === 0 ? <p className={s.muted}>{p.none}</p> : (
+  return p.rows.length === 0 ? <Empty compact title={p.none} /> : (
     <ul className={s.list}>
       {p.rows.map((r) => <RequestRow key={r.id} r={r} />)}
     </ul>);

@@ -1,5 +1,6 @@
 import { switchLabel } from "../demo/sign-in";
 import { useRunApproval, useSwitchRole } from "../demo/actions";
+import { hrefOf } from "../demo/route";
 import { runApprovalId } from "../demo/derive";
 import { decisionLocked, useDemo } from "../demo/state";
 import { useRunDetail } from "../demo/useRunDetail";
@@ -106,10 +107,14 @@ export function ApproveStep(p: { go: Go }) {
                 {t("payrun.preparedWhen", { date: formatDate(
                   detail.preparedOn, lang), time: detail.preparedAt })}
               </p>
+              <a className={s.inlineLink} href={hrefOf("pay-run", "review")}>
+                {t("payrun.seePrepared")}</a>
             </div>
           </li>
           {fin !== null && <ChainItem row={fin} />}
-          <li className={s.chainItem}
+          {/* The step being acted on here: its stamp and Undo are the
+              controls, so the item itself is information only. */}
+          <li className={s.chainItem} data-static=""
             data-state={verdict === "approve" ? "done"
               : verdict === "decline" ? "bad" : "now"}>
             <span className={s.chainNode} aria-hidden="true">

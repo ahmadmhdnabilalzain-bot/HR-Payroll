@@ -4,7 +4,7 @@ import { hrefOf, navigate } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { Card } from "./Card";
 import { CATEGORIES, CATEGORY_LABEL, type Category } from "./library";
@@ -61,7 +61,7 @@ export function Library() {
       <section className={s.group} aria-labelledby="mm-mine">
         <h2 id="mm-mine" className={s.groupTitle}>{t("mailmerge.mine")}</h2>
         {mine.length === 0 ? (state.mmTemplates.length === 0
-          ? <p className={s.muted}>{t("mailmerge.mineNone")}</p> : none)
+          ? <Empty compact title={t("mailmerge.mineNone")} /> : none)
           : (
             <ul className={s.cards}>
               {mine.map((x) => (

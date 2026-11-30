@@ -24,7 +24,7 @@ export const dedbasis = {
     "still applies the Article 25 limits.",
   save: "Save policy",
   saved: "Deduction basis saved",
-  noVersion: "No version saved yet: every deduction keeps its current " +
+  noVersion: "Not saved yet: every deduction keeps its current " +
     "basis.",
   version: "Version {n}, saved {on}",
   draftNote: "These figures show what the policy above would take if " +

@@ -272,11 +272,12 @@ test("setup and the library", async ({ page }) => {
   await expect(h1(page, "Contract reminders")).toBeVisible();
   await page.getByLabel("Remind this many days before the end")
     .fill("45");
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save settings", exact: true })
+    .click();
   await expect(page.getByText("Saved.")).toBeVisible();
   await page.getByLabel("Remind this many days before the end")
     .fill("0");
-  await expect(page.getByRole("button", { name: "Save", exact: true }))
+  await expect(page.getByRole("button", { name: "Save settings", exact: true }))
     .toBeDisabled();
   await go(page, "#/contracts/library");
   await expect(page.locator("main li strong", { hasText: "Governing law" }))

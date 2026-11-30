@@ -28,7 +28,7 @@ export function Waiting(p: { period: string }) {
   const me = personFor(data, state.role);
   return (
     <section className={s.block} aria-labelledby="bill-wait">
-      <h2 id="bill-wait" className={s.title}>
+      <h2 id="bill-wait" className={s.title} tabIndex={-1}>
         {t("billing.waitingTitle")} ({rows.length})</h2>
       <p className={s.lede}>{t("billing.waitingLede")}</p>
       {rows.length === 0 ? <p className={s.quiet}>

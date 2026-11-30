@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Status, type Tone } from "../setup/access/ui";
 import b from "../ui/button.module.css";
-import { KeyValues, RecordTabs } from "../ui/templates";
+import { Empty, KeyValues, RecordTabs } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { useItemLabel } from "./ItemBody";
 import { openCount, type Status as Win } from "./model";
@@ -72,7 +72,7 @@ export function Finance() {
         { label: say("openCount"), value: open }]}
         actions={actions}
         tabs={[{ id: "shared", label: say("tab.shared"), render: () =>
-          shares.length === 0 ? <p className={s.note}>{say("sh.empty")}</p>
+          shares.length === 0 ? <Empty compact title={say("sh.empty")} />
             : (
               <ul className={s.list} aria-label={say("tab.shared")}>
                 {shares.map((x) => (

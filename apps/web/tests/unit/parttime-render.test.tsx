@@ -63,7 +63,7 @@ describe("part-time pages", () => {
     page("hr", []);
     expect(await screen.findByRole("heading", { level: 1,
       name: "Part-time workers" })).toBeTruthy();
-    expect(screen.getByText(/No full-time week set/)).toBeTruthy();
+    expect(screen.getByText(/Full-time week not set/)).toBeTruthy();
     const rows = document.querySelectorAll("[data-people] tbody tr");
     expect(rows.length).toBe(emps.length);
     for (const a of document.querySelectorAll("[data-people] a")) {
@@ -86,7 +86,7 @@ describe("part-time pages", () => {
   it("the week page saves, and the person page previews, explains",
     async () => {
       page("hr", [], false, ["person", emps[0]!.id]);
-      await screen.findAllByText(/No full-time week set/);
+      await screen.findAllByText(/Full-time week not set/);
       type("Full-time week, hours", "40");
       click("Save the full-time week");
       expect(probe().startsWith("40|")).toBe(true);
@@ -104,7 +104,7 @@ describe("part-time pages", () => {
 
   it("masks the gratuity under Hide amounts", async () => {
     page("hr", [], true, ["person", expat.id]);
-    await screen.findAllByText(/No full-time week set/);
+    await screen.findAllByText(/Full-time week not set/);
     type("Full-time week, hours", "40");
     click("Save the full-time week");
     type("Contract hours a week", "20");

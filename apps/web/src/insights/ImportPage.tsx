@@ -3,7 +3,7 @@ import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { downloadText } from "../lib/download";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import { LAYOUTS, parseSocial, parseWebsite, rejectionCsv, SAMPLE,
@@ -242,10 +242,9 @@ export function ImportPage() {
             </div>
           </div>))}
       </section>
-      <section className={l["card"]} aria-label={say("i.logH")}>
+      <section className={l["card"]} aria-label={say("i.logH")} data-static="">
         <h2 className={l["h2"]}>{say("i.logH")}</h2>
-        {api.log.length === 0 ? <p className={l["note"]}>
-          {say("i.logNone")}</p> : (
+        {api.log.length === 0 ? <Empty compact title={say("i.logNone")} /> : (
           <div className={s["scroll"]} role="region" tabIndex={0}
             aria-label={say("i.logH")}>
             <table className={l["table"]}>

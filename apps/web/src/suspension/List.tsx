@@ -3,7 +3,7 @@ import { useDemo } from "../demo/state";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead, StatusPill, type StatusTone }
+import { Empty, PageFoot, PageHead, StatusPill, type StatusTone }
   from "../ui/templates";
 import { mayRun, shownOn, visibleCases, type Shown }
   from "./model";
@@ -32,7 +32,7 @@ export function SuspensionList() {
   const block = (title: string, rows: Suspension[], id: string) => (
     <div className={s.block}>
       <h2 className={s.h2}>{title}</h2>
-      {rows.length === 0 ? <p className={s.muted}>{x("none")}</p> : (
+      {rows.length === 0 ? <Empty compact title={x("none")} /> : (
         <ul className={s.list} data-testid={id}>
           {rows.map((k) => (
             <li key={k.id} className={s.line}>

@@ -6,6 +6,7 @@ import { useDemo } from "../demo/state";
 import { parseAmountInput } from "../i18n/amount-input";
 import { DownloadPdf } from "../pdf";
 import b from "../ui/button.module.css";
+import { LinkItem } from "../ui/RowLink";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { Frame } from "./Common";
@@ -43,10 +44,20 @@ export function Readiness(p: { api: EinvApi }) {
       <ul className={x.tiles}>
         {([["r.invoices", checked.docs.length], ["r.clean", checked.clean],
           ["r.failing", failing]] as [WordKey, number][]).map(([k, n]) => (
-          <li key={k} className={x.tile}>
-            <span className={l.note}>{say(k)}</span>
-            <span className={x.tileNum}>{n}</span>
-          </li>))}
+          k === "r.failing" ? (
+            // The invoices with something to fix have their own list.
+            <LinkItem key={k} className={x.tile}
+              href={hrefOf("einvoice", "checks")}>
+              <span className={l.note}>{say(k)}</span>
+              <span className={x.tileNum}>{n}</span>
+            </LinkItem>
+          ) : (
+            // Counts of all and of clean invoices: no list page holds
+            // them, so these two are information only.
+            <li key={k} className={x.tile} data-static="">
+              <span className={l.note}>{say(k)}</span>
+              <span className={x.tileNum}>{n}</span>
+            </li>)))}
       </ul>
       <section className={l.card} aria-label={say("r.checks")}>
         <h2 className={l.h2}>{say("r.checks")}</h2>

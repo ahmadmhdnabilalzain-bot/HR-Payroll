@@ -3,7 +3,7 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { PageFoot, PageHead } from "../../ui/templates";
+import { Empty, PageFoot, PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import type { ViewProps } from "../../kernel/ui";
 import { buildCard, cardText, KINDS, KIND_LABEL, TOOLS, type CardKind,
@@ -225,7 +225,7 @@ export function ChatCards(_p: ViewProps) {
       </div>
       <div className={s.block}>
         <h2 className={s.h2}>{t("log")}</h2>
-        {nc.posts.length === 0 ? <p className={s.muted}>{t("logEmpty")}</p> : (
+        {nc.posts.length === 0 ? <Empty compact title={t("logEmpty")} /> : (
           <div className={s.scroll} tabIndex={0} role="region"
             aria-label={t("log")}>
             <table className={s.table} data-testid="post-log">

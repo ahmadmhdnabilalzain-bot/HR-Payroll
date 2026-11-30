@@ -4,6 +4,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useMakerChecker } from "../../demo/makerChecker";
 import b from "../../ui/button.module.css";
+import { Empty } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { cleanShare } from "./state";
 import type { BuilderDataset, ReportDef, SavedReport } from "./types";
@@ -83,7 +84,7 @@ export function ViewsPanel(p: { def: ReportDef; dataset: BuilderDataset;
         <button type="button" className={`${b.btn} ${b.primary}`}
           disabled={name.trim() === ""} onClick={save}>{w("save")}</button>
       </div>
-      {list.length === 0 && <p className={s.muted}>{w("none")}</p>}
+      {list.length === 0 && <Empty compact title={w("none")} />}
       <ul className={s.list}>
         {list.map((v) => {
           const mine = v.role === state.role;

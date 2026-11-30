@@ -2,7 +2,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { formatDate, formatNumber } from "../i18n/format";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { PERSON_COLUMNS } from "./csv";
 import { CONNECTION_LABEL, loadSocial, loadWebsite, KINDS } from "./data";
@@ -141,7 +141,7 @@ export function PrivacyPage() {
       <section className={l["card"]} aria-label={say("cn.pv.h")}>
         <h2 className={l["h2"]}>{say("cn.pv.h")}</h2>
         {conns.length === 0 ? (
-          <p className={l["note"]}>{say("cn.pv.none")}</p>) : (
+          <Empty compact title={say("cn.pv.none")} />) : (
           <ul className={x["lines"]}>
             {conns.map((c) => (
               <li key={`${c.data}-${c.platform}`}>{say("cn.pv.line", {
@@ -196,7 +196,7 @@ export function PrivacyPage() {
               onClick={() => clear(k)}>{word(`pv.clear.${k}`)}</button>))}
         </div>
         {sum.lines.every((r) => r.active === null) && (
-          <p className={l["note"]}>{say("pv.remove.empty")}</p>)}
+          <Empty compact title={say("pv.remove.empty")} />)}
       </section>
       <PageFoot />
     </div>

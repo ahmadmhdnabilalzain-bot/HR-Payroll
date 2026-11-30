@@ -2,6 +2,8 @@ import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import { PageHead } from "../ui/templates";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { DENOMS, type Counts, type Fils } from "./model";
@@ -37,10 +39,15 @@ export function AmountInput(p: { label: string; value: string;
   );
 }
 
-export function Page(p: { title: string; children: ReactNode }) {
+/** The shared D head (title at 28, breadcrumb, one state word) over
+ * the page. */
+export function Page(p: { title: string; children: ReactNode;
+  state?: string }) {
+  const { t } = useLocale();
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title}
+        state={{ word: p.state ?? t("tpl.stateOpen") }} />
       {p.children}
     </div>
   );

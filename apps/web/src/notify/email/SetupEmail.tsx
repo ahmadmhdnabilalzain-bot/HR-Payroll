@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
@@ -137,7 +137,7 @@ export function SetupEmail() {
         </div>
       </Block>
       <Block title={t("log")}>
-        {ne.log.length === 0 ? <p className={s.muted}>{t("logEmpty")}</p> : (
+        {ne.log.length === 0 ? <Empty compact title={t("logEmpty")} /> : (
           <div className={s.tableWrap} tabIndex={0} role="region"
             aria-label={t("log")}>
             <table className={s.table}>

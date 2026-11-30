@@ -27,7 +27,7 @@ export const W = {
   filters: { en: "Filters", ar: "عوامل التصفية" },
   filterAdd: { en: "Add a filter", ar: "إضافة عامل تصفية" },
   filterRemove: { en: "Remove filter {n}", ar: "حذف عامل التصفية {n}" },
-  filterNone: { en: "No filters: every row is used.",
+  filterNone: { en: "Without filters, every row is used.",
     ar: "لا توجد عوامل تصفية: تُستخدم كل الصفوف." },
   filterColumn: { en: "Filter {n} column", ar: "عمود عامل التصفية {n}" },
   filterOp: { en: "Filter {n} test", ar: "شرط عامل التصفية {n}" },

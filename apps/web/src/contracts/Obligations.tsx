@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { Page, Rules, Tabs } from "./Bits";
+import { Empty } from "../ui/templates";
 import { countExplain } from "./explain";
 import { ObRow } from "./ObPanel";
 import type { Contracts } from "./useContracts";
@@ -42,7 +43,7 @@ export function ObligationsPage(p: { c: Contracts; filter?: string }) {
       </ul>
       <p className={s.muted} role="status">{say("obs.count",
         { n: c.num(rows.length) })}</p>
-      {rows.length === 0 && <p className={s.muted}>{say("obs.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("obs.none")} />}
       <ul className={s.rows}>
         {rows.map((o) => <ObRow key={o.id} c={c} o={o} withContract />)}
       </ul>

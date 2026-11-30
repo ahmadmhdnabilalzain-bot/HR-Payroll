@@ -12,6 +12,7 @@ export const absence = {
   personLede: "Balances, records and proof.",
   open: "Open",
   save: "Save",
+  saveRecord: "Save this record",
   saved: "Recorded for {name}.",
   savedSick: "Recorded as sick leave for {name}. Proof awaited.",
   keptOpen: "{name}'s absence is kept open.",

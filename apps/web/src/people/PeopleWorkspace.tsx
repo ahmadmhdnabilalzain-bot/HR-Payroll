@@ -7,6 +7,7 @@ import { formatNumber } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { DensitySwitch } from "../prefs/DensitySwitch";
 import { Drawer, useDrawerParam } from "../ui/Drawer";
+import { PageHead } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { attentionIds } from "./attention";
 import { filterPeople } from "./filter";
@@ -95,22 +96,22 @@ export function PeopleWorkspace() {
   const title = state.role === "manager" ? t("people.titleTeam")
     : t("people.title");
   return (
+    <>
+    <PageHead id="ws-title" title={title}
+      actions={state.role === "hr" ? (
+        <a className={`${b.btn} ${b.primary}`}
+          href={hrefOf("people", "more")}>
+          {t("people.addEmployee")}
+        </a>) : undefined} />
     <div className={s.page} data-drawer={hist && cur !== null ? "open"
       : undefined}>
       <section className={s.listPane} aria-labelledby="ws-title">
         <header className={s.listHead}>
           {/* The count sits outside the heading: the tab and the
             * window title read the heading alone ("People"). */}
-          <h1 id="ws-title" className={s.title}>{title}</h1>
           <span className={s.count} aria-label={t("people.wsCount",
             { count: formatNumber(mine.length, lang) })}>
             {formatNumber(mine.length, lang)}</span>
-          {state.role === "hr" && (
-            <a className={`${b.btn} ${b.primary} ${s.add}`}
-              href={hrefOf("people", "more")}>
-              {t("people.addEmployee")}
-            </a>
-          )}
         </header>
         <div role="tablist" aria-label={t("people.wsViews")}
           className={s.views}>
@@ -156,5 +157,6 @@ export function PeopleWorkspace() {
         {cur !== null && <HistoryList personId={cur.id} />}
       </Drawer>
     </div>
+    </>
   );
 }

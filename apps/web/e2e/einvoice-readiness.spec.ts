@@ -146,13 +146,15 @@ test("export: JSON and XML with a checksum, verified, audited",
     await input.setInputFiles(saved);
     await page.getByRole("button", { name: "Use the checksum above" })
       .click();
-    await page.getByRole("button", { name: "Verify", exact: true }).click();
+    await page.getByRole("button", { name: "Verify the file",
+      exact: true }).click();
     await expect(page.locator("[data-einv=verify]"))
       .toContainText("The file matches the checksum.");
     const changed = info.outputPath("changed.json");
     writeFileSync(changed, `${body} `);
     await input.setInputFiles(changed);
-    await page.getByRole("button", { name: "Verify", exact: true }).click();
+    await page.getByRole("button", { name: "Verify the file",
+      exact: true }).click();
     await expect(page.locator("[data-einv=verify]"))
       .toContainText("does not match");
 

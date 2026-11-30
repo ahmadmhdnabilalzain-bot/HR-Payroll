@@ -6,7 +6,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { Drawer } from "../ui/Drawer";
 import { useRowLink } from "../ui/RowLink";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { mayReadStaffing, scopeOf, shiftMonth, staffingFlagsFor }
   from "./calc";
@@ -124,9 +124,12 @@ function StaffingScreen() {
           onClick={() => setYm(shiftMonth(ym, 1))}>
           {say(lang, "next")}</button>
       </div>
-      <h2 className={s.sub} data-testid="staffing-count">
-        {flags.length === 0 ? say(lang, "none", { month })
-          : say(lang, "count", { count: flags.length, month })}</h2>
+      {flags.length === 0 ? (
+        <div data-testid="staffing-count">
+          <Empty compact title={say(lang, "none", { month })} /></div>
+      ) : (
+        <h2 className={s.sub} data-testid="staffing-count">
+          {say(lang, "count", { count: flags.length, month })}</h2>)}
       <ul className={s.list}>
         {flags.map((f) => <Day key={key(f)} flag={f}
           onOpen={() => setOpen(f)} />)}

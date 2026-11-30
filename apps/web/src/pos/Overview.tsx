@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
+import { Empty } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { Amt, Err, Page, Tabs } from "./Bits";
 import { takingsExplain } from "./explain";
@@ -54,8 +55,8 @@ export function Overview(p: { pos: Pos }) {
         </li>
       </ul>
       <h2 className={s.h2}>{say("ov.signTitle")}</h2>
-      {w.signoffs.length === 0 && <p className={s.muted}>
-        {say("ov.signNone")}</p>}
+      {w.signoffs.length === 0 && <Empty compact
+        title={say("ov.signNone")} />}
       <ul className={s.rows}>
         {[...w.signoffs].reverse().map((x) => (
           <SignRow key={x.id} pos={pos} x={x} />))}

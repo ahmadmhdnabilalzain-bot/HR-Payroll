@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { LinkItem } from "../ui/RowLink";
 import { Amt, Page, Rules, Tabs } from "./Bits";
 import { countExplain } from "./explain";
@@ -70,7 +71,7 @@ export function RegisterPage(p: { c: Contracts; preset?: string }) {
       </div>
       <p className={s.muted} role="status">{say("reg.count",
         { n: c.num(rows.length) })}</p>
-      {rows.length === 0 && <p className={s.muted}>{say("reg.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("reg.none")} />}
       <ul className={s.rows}>
         {rows.map((x) => {
           const href = hrefOf("contracts", "contract", x.id);
