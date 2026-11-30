@@ -154,8 +154,8 @@ export function panelOf(role: Viewer, section: SectionId)
       a.group === group.id) })).filter((x) => x.areas.length > 0);
 }
 
-const WORD_ORDER: readonly SectionId[] = ["home", "people", "time", "pay",
-  "reports", "setup", "requests", "me"];
+export const WORD_ORDER: readonly SectionId[] = ["home", "people", "time",
+  "pay", "reports", "setup", "requests", "me"];
 
 /**
  * The bar words a seat sees: Home, then words with a reachable area.

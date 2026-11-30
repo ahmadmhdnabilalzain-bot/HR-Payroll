@@ -6,6 +6,9 @@ import { useDemo, type Role } from "./demo/state";
 import { useLocale } from "./i18n/LocaleProvider";
 import { CommandPalette, usePaletteHotkeys } from "./shell/CommandPalette";
 import { GroupTabs } from "./shell/GroupTabs";
+import { Rail } from "./shell/Rail";
+import { IndexSheet } from "./nav/IndexSheet";
+import { useRecent } from "./shell/useRecent";
 import { Outside } from "./shell/Outside";
 import { RouteBoundary } from "./shell/RouteBoundary";
 import { IndicatorBar, PhoneClock } from "./clock/Bars";
@@ -94,6 +97,7 @@ export function App() {
   const [palette, setPalette] = useState(false);
   const open = useCallback(() => setPalette(true), []);
   usePaletteHotkeys(open);
+  useRecent(route, state.signedIn && allowed && !welcome);
   const View = VIEWS[shown] ?? VIEWS.home ?? (() => null);
   /* The tab names the page: Home, else the page's own heading. */
   const main = useRef<HTMLElement>(null);
@@ -155,17 +159,23 @@ export function App() {
         <IndicatorBar />
         <TopBar route={route} onSearch={open} />
         <LongSessionNotice />
-        <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
-          ref={main}>
-          <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
-            {route.unknown === true ? <Outside key="missing" missing /> : <>
-              {allowed && <GroupTabs route={route} />}
-              {allowed ? <View key={shown} rest={route.rest} />
-              : <Outside key={`outside-${shown}`} />}
-            </>}
-          </RouteBoundary>
-        </main>
+        <div className={s.frame}>
+          <Rail route={route} />
+          <div className={s.content}>
+            <main className={`${s.main} ${phoneClock ? clockCss.padded : ""}`}
+              ref={main}>
+              <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
+                {route.unknown === true ? <Outside key="missing" missing /> : <>
+                  {allowed && <GroupTabs route={route} />}
+                  {allowed ? <View key={shown} rest={route.rest} />
+                  : <Outside key={`outside-${shown}`} />}
+                </>}
+              </RouteBoundary>
+            </main>
+          </div>
+        </div>
         <PhoneTabs route={route} />
+        <IndexSheet />
         {phoneClock && <PhoneClock />}
       </div>
       {first && (

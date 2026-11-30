@@ -1,0 +1,250 @@
+import { useEffect, useMemo, useRef, useState, type CSSProperties,
+  type KeyboardEvent } from "react";
+import { hrefOf, useRoute } from "../demo/route";
+import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import { Glyph } from "../shell/glyphs";
+import { useModal } from "../ui/presence";
+import { closeIndex, openIndex, useIndexOpen } from "./indexStore";
+import { indexGroups, indexSections } from "./indexModel";
+import { useNavPrefs } from "./navPrefs";
+import { areasFor, routeOf, WORD } from "./registry";
+import { seatOf } from "./seats";
+import { shortOf } from "./short";
+import type { Area, SectionId } from "./types";
+import s from "./IndexSheet.module.css";
+
+/**
+ * "All pages" (concept D, section-index-open): a full-width sheet under
+ * the top bar for one section: its groups with live counts, a filter
+ * field, a section switcher (so every section stays one step away on a
+ * phone, where the rail is hidden), and a right column of Pinned,
+ * Recent and Saved views kept per person. Keys: arrows move between
+ * pages, Enter opens, P pins or unpins, Esc closes. A native modal
+ * dialog, so focus is trapped and returns to what opened it.
+ */
+export function IndexSheet() {
+  const open = useIndexOpen();
+  const ref = useRef<HTMLDialogElement>(null);
+  const shown = useModal(ref, open !== null);
+  const route = useRoute();
+  const { t } = useLocale();
+  useEffect(() => closeIndex(), [route]);
+  // The sheet drops from the bottom edge of the bar (the ribbon above
+  // it scrolls away), so measure where that is each time it opens.
+  useEffect(() => {
+    if (open === null) return;
+    const bar = document.querySelector('[data-vt="bar"]');
+    const edge = bar?.getBoundingClientRect().bottom ?? 57;
+    ref.current?.style.setProperty("--ix-top", `${Math.round(edge)}px`);
+  }, [open]);
+  return (
+    <dialog ref={ref} className={s.dialog} onClose={closeIndex}
+      aria-label={t("nav.allPages")}>
+      {shown && open !== null && <Sheet section={open} />}
+    </dialog>
+  );
+}
+
+function Sheet(p: { section: SectionId }) {
+  const { lang, t } = useLocale();
+  const { data, state } = useDemo();
+  const nav = useNavPrefs();
+  const seat = seatOf(state);
+  const c = { data, state };
+  const [query, setQuery] = useState("");
+  const body = useRef<HTMLDivElement>(null);
+  const groups = useMemo(() => indexGroups(seat, p.section, c, lang,
+    t("shell.groupMore"), query), [seat, p.section, data, state, lang, t,
+    query]);
+  const sections = indexSections(seat);
+  const all = areasFor(seat);
+  const label = t(WORD[p.section]);
+  const pages = groups.reduce((n, g) => n + g.rows.length, 0);
+  const waiting = groups.flatMap((g) => g.rows).reduce((n, r) =>
+    n + (r.count ?? 0), 0);
+  const rows = (): HTMLAnchorElement[] => [...(body.current
+    ?.querySelectorAll<HTMLAnchorElement>("a[data-area]") ?? [])];
+  const move = (e: KeyboardEvent<HTMLElement>): void => {
+    const el = e.target as HTMLElement;
+    const list = rows();
+    const at = list.indexOf(el as HTMLAnchorElement);
+    const go = (i: number): void => {
+      e.preventDefault();
+      list[(i + list.length) % list.length]?.focus();
+    };
+    if (e.key === "ArrowDown" && at < 0 && list.length > 0) go(0);
+    else if (at < 0) return;
+    else if (e.key === "ArrowDown") go(at + 1);
+    else if (e.key === "ArrowUp" && at === 0) {
+      e.preventDefault();
+      body.current?.querySelector<HTMLElement>("input")?.focus();
+    } else if (e.key === "ArrowUp") go(at - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(list.length - 1);
+    else if (e.key.toLowerCase() === "p" && !e.metaKey && !e.ctrlKey) {
+      const id = el.dataset["area"];
+      if (id !== undefined) {
+        e.preventDefault();
+        nav.pin(id);
+      }
+    }
+  };
+  const pinned = nav.pins.map((id) => all.find((a) => a.id === id))
+    .filter((a): a is Area => a !== undefined);
+  const here = location.hash;
+  const savedHere = nav.saved.some((v) => v.href === here);
+  return (
+    <div className={s.sheet} ref={body} onKeyDown={move}>
+      <div className={s.main}>
+        <header className={s.head}>
+          <div>
+            <h2 className={s.title}>{label}</h2>
+            <p className={s.summary}>
+              {t("nav.indexSummary", { count: pages })}
+              {waiting > 0 && `, ${t("nav.indexWaiting",
+                { count: waiting })}`}
+            </p>
+            <p className={s.keys} aria-hidden="true">
+              <kbd>↑</kbd><kbd>↓</kbd>{t("shell.keyMove")}{" "}
+              <kbd>↵</kbd>{t("shell.keyOpen")}{" "}
+              <kbd>P</kbd>{t("nav.indexKeys")}{" "}
+              <kbd>Esc</kbd>{t("shell.keyClose")}
+            </p>
+          </div>
+          <label className={s.filter}>
+            <Glyph name="filter" size={18} />
+            <span className="visually-hidden">
+              {t("nav.indexFilter", { section: label })}
+            </span>
+            <input type="search" autoFocus value={query}
+              placeholder={t("nav.indexFilter", { section: label })}
+              data-no-dirty=""
+              onChange={(e) => setQuery(e.target.value)} />
+          </label>
+          <button type="button" className={s.close} onClick={closeIndex}>
+            {t("nav.indexClose")}
+          </button>
+        </header>
+        <nav className={s.switch} aria-label={t("nav.indexSections")}>
+          {sections.map((w) => (
+            <button key={w} type="button" className={s.pill}
+              aria-pressed={w === p.section}
+              onClick={() => {
+                setQuery("");
+                openIndex(w);
+              }}>{t(WORD[w])}</button>
+          ))}
+        </nav>
+        {groups.length === 0 ? (
+          <p className={s.none} role="status">
+            {t("nav.indexNoMatch", { query })}
+          </p>
+        ) : (
+          <div className={s.groups}>
+            {groups.map((g, gi) => (
+              <section key={g.id} className={s.group}
+                aria-labelledby={`ix-${g.id}`}
+                style={{ "--i": gi } as CSSProperties}>
+                <h3 id={`ix-${g.id}`} className={s.groupName}>{g.label}</h3>
+                <ul className={s.rows}>
+                  {g.rows.map((r) => (
+                    <li key={r.area.id} className={s.item}>
+                      <a className={s.row} href={r.href}
+                        data-area={r.area.id}
+                        aria-keyshortcuts="P"
+                        data-stop={r.area.stopsPay === true ? "true"
+                          : undefined}>
+                        <span className={s.name}>{r.label}</span>
+                        {r.count !== null && (
+                          <span className={s.num}>{r.count}</span>
+                        )}
+                        {nav.pins.includes(r.area.id) && (
+                          <span className={s.pinned}
+                            role="img" aria-label={t("nav.indexPinned")}>
+                            <Glyph name="pin" size={14} />
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+      <aside className={s.side}>
+        <List title={t("nav.indexPinned")} empty={t("nav.indexNoPins")}
+          items={pinned.map((a) => ({ key: a.id,
+            label: shortOf(a, lang), hint: t(WORD[a.section]),
+            href: hrefOf(routeOf(a, c).section,
+              ...(routeOf(a, c).rest ?? [])) }))} />
+        <List title={t("nav.indexRecent")} empty={t("nav.indexNoRecent")}
+          items={nav.recent.map((r) => ({ key: r.href, label: r.label,
+            hint: ago(r.at, lang), href: r.href }))} />
+        <List title={t("nav.indexSaved")} empty={t("nav.indexNoSaved")}
+          items={nav.saved.map((v) => ({ key: v.id, label: v.label,
+            hint: "", href: v.href }))}
+          action={savedHere
+            ? { label: t("nav.indexUnsave"), run: () => nav.unsave(here) }
+            : { label: t("nav.indexSave"), run: () => nav.save({ id: here,
+              label: pageLabel(), href: here }) }} />
+      </aside>
+    </div>
+  );
+}
+
+interface Item {
+  key: string;
+  label: string;
+  hint: string;
+  href: string;
+}
+
+function List(p: { title: string; empty: string; items: Item[];
+  action?: { label: string; run(): void } }) {
+  const id = `ix-side-${p.title}`;
+  return (
+    <section className={s.list} aria-labelledby={id}>
+      <h3 id={id} className={s.groupName}>{p.title}</h3>
+      {p.items.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
+        <ul className={s.rows}>
+          {p.items.map((i) => (
+            <li key={i.key} className={s.item}>
+              <a className={s.row} href={i.href}>
+                <span className={s.name}>{i.label}</span>
+                {i.hint !== "" && <span className={s.hint}>{i.hint}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {p.action !== undefined && (
+        <button type="button" className={s.quiet} onClick={p.action.run}>
+          {p.action.label}
+        </button>
+      )}
+    </section>
+  );
+}
+
+/** The heading of the page under the sheet, else the path. */
+export function pageLabel(): string {
+  const h1 = document.querySelector("main h1")?.textContent?.trim();
+  return h1 !== undefined && h1 !== "" ? h1 : location.hash.replace("#/", "");
+}
+
+const AGO: Record<"en" | "ar", [string, string, string]> = {
+  en: ["now", "min", "h"], ar: ["الآن", "د", "س"] };
+
+/** A short age: "now", "5 min", "3 h", else the date. */
+export function ago(at: number, lang: "en" | "ar", now = Date.now()): string {
+  const m = Math.max(0, Math.round((now - at) / 60000));
+  const [n, min, h] = AGO[lang];
+  if (m < 1) return n;
+  if (m < 60) return `${m} ${min}`;
+  if (m < 60 * 24) return `${Math.round(m / 60)} ${h}`;
+  return new Date(at).toLocaleDateString(lang === "ar" ? "ar-AE" : "en-GB",
+    { day: "numeric", month: "short" });
+}

@@ -1,23 +1,16 @@
 import { seatOf } from "../nav/seats";
 import { PRODUCT_NAME } from "../brand";
-import { useEffect, useId, useRef, useState } from "react";
-import { hrefOf, navigate, type Route } from "../demo/route";
+import { useId, useState } from "react";
+import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
-import { useTheme } from "../theme/ThemeProvider";
-import {
-  areasFor,
-  barFor,
-  firstRoute,
-  WORD,
-  WORD_ICON,
-  wordOfRoute,
-} from "../nav/registry";
-import type { SectionId } from "../nav/types";
+import { barFor, wordOfRoute } from "../nav/registry";
+import { phoneSlots, railFor, railOf } from "../nav/rail";
+import { openIndex } from "../nav/indexStore";
 import { NotificationsButton } from "../home/inbox/Notifications";
 import { MessagesButton } from "../messages/MessagesButton";
 import { Icon } from "../ui/Icon";
-import { SectionPanel } from "./SectionPanel";
+import { DisplayMenu } from "./DisplayMenu";
 import { RoleMenu } from "./RoleMenu";
 import { Wordmark } from "./Wordmark";
 import s from "./TopBar.module.css";
@@ -52,6 +45,13 @@ export function Ribbon() {
   );
 }
 
+/**
+ * The reduced top bar (concept D): the wordmark, the command field
+ * (Cmd K), then notifications, messages, the language switch (Arabic
+ * stays a visible option), the display menu (theme and row density),
+ * Hide amounts and the person menu. The six words moved to the left
+ * rail (shell/Rail.tsx); on a phone the bottom bar (PhoneTabs) has them.
+ */
 export function TopBar(p: { route: Route; onSearch(): void }) {
   const { lang, t } = useLocale();
   return (
@@ -61,24 +61,23 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
         <a className={s.brand} href={hrefOf("home")}>
           <Wordmark label={PRODUCT_NAME[lang]} />
         </a>
-        <Words route={p.route} />
+        <button type="button" className={s.search} onClick={p.onSearch}
+          title={t("shell.searchHint")} data-command=""
+          aria-keyshortcuts="Control+K Meta+K /">
+          <Icon name="search" />
+          <span className={s.searchText}>{t("nav.cmdField")}</span>
+          <span className="visually-hidden">{t("shell.searchHint")}</span>
+          <kbd className={s.kbd} aria-hidden="true">⌘K</kbd>
+        </button>
         <div className={s.tools}>
-          <button type="button" className={s.search} onClick={p.onSearch}
-            title={t("shell.searchHint")}
-            aria-keyshortcuts="Control+K Meta+K /">
-            <Icon name="search" />
-            <span className={s.searchText}>{t("shell.search")}</span>
-            <span className="visually-hidden">{t("shell.searchHint")}</span>
-            <kbd className={s.kbd} aria-hidden="true">⌘K</kbd>
-          </button>
           {/* The bell stays in the bar on a phone too. */}
           <NotificationsButton className={s.iconBtn ?? ""} />
           <MessagesButton className={s.iconBtn ?? ""} />
-          <span className={s.deskTools}>
-            <AmountsToggle />
-            <ThemeToggle />
-          </span>
           <LangToggle />
+          <span className={s.deskTools}>
+            <DisplayMenu className={s.iconBtn ?? ""} />
+            <AmountsToggle />
+          </span>
           <RoleMenu />
         </div>
       </div>
@@ -87,84 +86,40 @@ export function TopBar(p: { route: Route; onSearch(): void }) {
 }
 
 /**
- * The bar's words (navigation map, section 1). Home is a link; every
- * other word opens its panel, and a second click goes straight to the
- * word's first area. The words come from the registry, per role.
- */
-const hrefOfRoute = (r: { section: Route["section"]; rest?: string[] })
-  : string => hrefOf(r.section, ...(r.rest ?? []));
-
-function Words(p: { route: Route }) {
-  const { t } = useLocale();
-  const { data, state } = useDemo();
-  const [open, setOpen] = useState<SectionId | null>(null);
-  const btns = useRef(new Map<SectionId, HTMLButtonElement>());
-  const c = { data, state };
-  const here = wordOfRoute(seatOf(state), p.route, c);
-  useEffect(() => setOpen(null), [p.route, state.role]);
-  return (
-    <nav className={s.nav} aria-label={t("shell.sections")}>
-      {barFor(seatOf(state)).map((w) => w === "home" ||
-        areasFor(seatOf(state), w).length === 1 ? (
-        <a key={w} className={s.navItem} href={w === "home" ? hrefOf("home")
-          : hrefOfRoute(firstRoute(seatOf(state), w, c))}
-          aria-current={here === w ? "page" : undefined}>
-          {t(WORD[w])}
-        </a>
-      ) : (
-        <button key={w} type="button" className={s.navItem}
-          ref={(el) => {
-            if (el !== null) btns.current.set(w, el);
-          }}
-          aria-expanded={open === w} aria-controls={`panel-${w}`}
-          aria-current={here === w ? "page" : undefined}
-          onClick={() => {
-            if (open !== w) return setOpen(w);
-            const r = firstRoute(seatOf(state), w, c);
-            setOpen(null);
-            navigate(r.section, ...(r.rest ?? []));
-          }}>
-          {t(WORD[w])}
-        </button>
-      ))}
-      {open !== null && (
-        <SectionPanel section={open} label={t(WORD[open])}
-          anchor={btns.current.get(open) ?? null}
-          onClose={() => setOpen(null)} />
-      )}
-    </nav>
-  );
-}
-
-/**
- * The phone bar: four tabs (Home and the next three words), each
- * opening its section page; "More" holds the rest. Search sits in the
- * header. The count of tabs never changes during a session.
+ * The phone's bottom bar: five slots (concept D, LEDGER 24ct): Home,
+ * then the next three rail words, then "More", which opens the index
+ * sheet (its section switcher keeps every other word reachable). The
+ * count of slots never changes during a session; the bar clears the
+ * home indicator (safe-area inset).
  */
 export function PhoneTabs(p: { route: Route }) {
   const { t } = useLocale();
   const { data, state } = useDemo();
-  const words = barFor(seatOf(state));
-  const here = p.route.section === "s"
-    ? (words.find((w) => w === p.route.rest[0]) ?? "more")
-    : wordOfRoute(seatOf(state), p.route, { data, state });
+  const seat = seatOf(state);
+  const entries = railFor(seat);
+  const slots = phoneSlots(entries);
+  const word = wordOfRoute(seat, p.route, { data, state });
+  const at = railOf(entries, word, p.route);
+  const here = slots.some((e) => e.id === at) ? at : "more";
   return (
     <nav className={s.tabs} aria-label={t("shell.sections")}
       data-vt="phone">
-      {words.slice(0, 4).map((w) => (
-        <a key={w} className={s.tab} href={w === "home" ? hrefOf("home")
-          : hrefOf("s", w)} aria-current={here === w ? "page" : undefined}>
-          <Icon name={WORD_ICON[w]} size={22} />
-          <span>{t(WORD[w])}</span>
+      {slots.map((e) => (
+        <a key={e.id} className={s.tab} href={e.id === "home" ?
+          hrefOf("home") : e.id === "inbox" ? hrefOf("home", "tasks")
+            : hrefOf("s", e.id)}
+          aria-current={here === e.id ? "page" : undefined}>
+          <Icon name={e.icon} size={22} />
+          <span>{t(e.label)}</span>
         </a>
       ))}
-      {words.length > 4 && (
-        <a className={s.tab} href={hrefOf("s")}
-          aria-current={here === "more" ? "page" : undefined}>
-          <Icon name="more" size={22} />
-          <span>{t("shell.navMore")}</span>
-        </a>
-      )}
+      <button type="button" className={s.tab} aria-haspopup="dialog"
+        aria-current={here === "more" ? "page" : undefined}
+        onClick={() => openIndex(word !== null && word !== "home" ? word
+          : (barFor(seat).find((w) => w !== "home") ?? "people"))}>
+        <Icon name="more" size={22} />
+        <span>{t("shell.navMore")}</span>
+      </button>
     </nav>
   );
 }
@@ -175,35 +130,20 @@ function AmountsToggle() {
   const label = state.hideAmounts ? t("shell.showAmounts")
     : t("shell.hideAmounts");
   return (
-    <button type="button" className={s.iconBtn} aria-label={label}
-      title={label} aria-pressed={state.hideAmounts}
+    <button type="button" className={`${s.iconBtn ?? ""} ${s.amounts ?? ""}`}
+      aria-label={label} title={label} aria-pressed={state.hideAmounts}
       onClick={() => dispatch({ type: "toggle-amounts" })}>
       <span className={s.swap} data-on={state.hideAmounts}>
         <Icon name="eye" size={18} />
         <Icon name="eyeOff" size={18} />
       </span>
-    </button>
-  );
-}
-
-function ThemeToggle() {
-  const { t } = useLocale();
-  const { resolved, setPref } = useTheme();
-  const dark = resolved === "dark";
-  const label = dark ? t("shell.toLight") : t("shell.toDark");
-  return (
-    <button type="button" className={s.iconBtn} aria-label={label}
-      title={label} onClick={() => setPref(dark ? "light" : "dark")}>
-      <span className={s.swap} data-on={dark}>
-        <Icon name="moon" size={18} />
-        <Icon name="sun" size={18} />
-      </span>
+      <span className={s.amountsText} aria-hidden="true">{label}</span>
     </button>
   );
 }
 
 /**
- * The language switch, beside the theme switch: it shows the name of
+ * The language switch, beside the display menu: it shows the name of
  * the language it switches to, in that language's own script. The
  * review status of the Arabic text is said here and nowhere else.
  */

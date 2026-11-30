@@ -148,7 +148,8 @@
   color: var(--color-on-accent);
 }
 
-:global([data-theme="dark"]) .count[data-stop="true"] {
+:global(:is([data-theme="dark"], [data-theme="oled"]))
+  .count[data-stop="true"] {
   color: var(--color-bg);
 }
 

@@ -32,17 +32,18 @@
 .inner {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
-  max-inline-size: var(--container);
+  gap: var(--space-4);
   block-size: 56px;
-  margin-inline: auto;
-  padding-inline: var(--space-6);
+  padding-inline: var(--space-4);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  inline-size: 184px;
   padding-block: 4px;
+  padding-inline-start: var(--space-1);
   text-decoration: none;
   border-radius: var(--radius-control);
 }
@@ -53,70 +54,8 @@
   color: var(--color-brand);
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.navItem {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  block-size: 32px;
-  padding-inline: var(--space-3);
-  border-radius: var(--radius-control);
-  color: var(--color-text-muted);
-  font-size: var(--text-md);
-  font-weight: 500;
-  text-decoration: none;
-  transition: color var(--dur-fast) ease, background-color var(--dur-fast)
-    ease;
-}
-
-.navItem svg {
-  display: none;
-}
-
-button.navItem {
-  border: 0;
-  background: transparent;
-}
-
-.navSearch,
 .tabs {
   display: none;
-}
-
-.nav {
-  position: static;
-}
-
-@media (hover: hover) {
-  a.navItem:hover {
-    color: var(--color-text);
-  }
-}
-
-a.navItem:active {
-  color: var(--color-text);
-}
-
-.navItem[aria-current="page"],
-.navItem[aria-expanded="true"] {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-/* While a panel is open only its word wears the pill. */
-.nav:has([aria-expanded="true"])
-  .navItem[aria-current="page"]:not([aria-expanded="true"]) {
-  background: transparent;
-}
-
-.navItem[aria-disabled="true"] {
-  color: var(--color-text-faint);
-  cursor: default;
 }
 
 .tools {
@@ -130,8 +69,9 @@ a.navItem:active {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  block-size: 34px;
-  min-inline-size: 200px;
+  flex: 0 1 640px;
+  block-size: 40px;
+  min-inline-size: 0;
   padding-inline: var(--space-3) var(--space-2);
   border: 1px solid var(--color-divider-strong);
   border-radius: var(--radius-control);
@@ -149,6 +89,18 @@ a.navItem:active {
 
 .search:active {
   border-color: var(--color-border);
+}
+
+/* Hide amounts: the icon and its words (the words yield when narrow). */
+.amounts {
+  gap: var(--space-2);
+  grid-auto-flow: column;
+  padding-inline: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.amountsText {
+  white-space: nowrap;
 }
 
 .searchText {
@@ -386,24 +338,24 @@ a.navItem:active {
 
 /* The language button (always there since 24ca) takes room: a narrower
  * search box keeps the bar on one line down to 1081 px. */
-@media (max-width: 1400px) {
-  .inner {
-    gap: var(--space-4);
-  }
-
-  .search {
-    min-inline-size: 120px;
+@media (max-width: 1180px) {
+  .amountsText {
+    display: none;
   }
 }
 
-@media (max-width: 1080px) {
-  .search {
-    min-inline-size: 0;
+@media (max-width: 900px) {
+  .brand {
+    inline-size: auto;
   }
 
   .searchText,
   .kbd {
     display: none;
+  }
+
+  .search {
+    flex: none;
   }
 }
 
@@ -445,15 +397,16 @@ a.navItem:active {
     gap: var(--space-1);
   }
 
+  .brand {
+    inline-size: auto;
+  }
+
   .brand :global(.wordmark) {
     block-size: 15px;
   }
 
-  .nav {
-    display: none;
-  }
-
   .search {
+    flex: none;
     min-block-size: 44px;
     min-inline-size: 44px;
     padding-inline: var(--space-2);
@@ -484,10 +437,18 @@ a.navItem:active {
     justify-content: center;
     gap: 2px;
     min-block-size: 52px;
+    border: 0;
+    background: transparent;
     color: var(--color-text-muted);
+    font: inherit;
     font-size: var(--text-xs);
     font-weight: 500;
     text-decoration: none;
+  }
+
+  .tab:focus-visible {
+    outline: var(--focus-w, 2px) solid var(--color-focus);
+    outline-offset: -4px;
   }
 
   .tab[aria-current="page"] {
