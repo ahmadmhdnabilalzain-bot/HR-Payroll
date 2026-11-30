@@ -14,14 +14,14 @@ const fold = (x: string): string => x.toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** The "go" rows the palette builds from the registry (commands.ts). */
-function goRows(role: Role): { rows: Command[]; hrefs: Map<string, string> } {
+function goRows(role: Role, lang: "en" | "ar" = "en"): { rows: Command[]; hrefs: Map<string, string> } {
   const state = { ...INITIAL, role };
   const hrefs = new Map<string, string>();
   const rows = areasFor(role).map((a): Command => {
     const r = routeOf(a, { data, state });
     const href = hrefOf(r.section, ...(r.rest ?? []));
     hrefs.set(a.id, href);
-    return { id: `go:${a.id}`, group: "go", label: a.label.en, hint: "",
+    return { id: `go:${a.id}`, group: "go", label: a.label[lang], hint: "",
       icon: "file", keywords: `go open ${a.label.en} ${a.label.ar} ` +
         `${a.keywords ?? ""}`, href, run: () => undefined };
   });
@@ -49,6 +49,21 @@ describe("search: a page's name opens that page first", () => {
           bad.push(`${two} -> ${f2?.label}`);
         }
         if (!namesPage(rows, two)) bad.push(`${two}: not a name`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("Arabic titles open their own page first too", () => {
+    const { rows } = goRows("hr", "ar");
+    const bad: string[] = [];
+    for (const c of rows) {
+      const title = fold(c.label);
+      const twins = rows.filter((x) => fold(x.label) === title);
+      const first = ranked(rows, c.label)[0];
+      if (first === undefined || fold(first.label) !== title ||
+        (twins.length === 1 && first.href !== c.href)) {
+        bad.push(`${c.label} -> ${first?.label}`);
       }
     }
     expect(bad).toEqual([]);
