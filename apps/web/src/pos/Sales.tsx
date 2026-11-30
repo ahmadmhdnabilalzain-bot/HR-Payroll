@@ -21,12 +21,21 @@ export function SalesList(p: { pos: Pos }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [how, setHow] = useState<How>("all");
   const q = text.replace(/\s+/g, "").toUpperCase();
+  const inFilter = (x: (typeof w.sales)[number], f: Filter): boolean =>
+    f === "all" || (f === "void" ? x.void !== null
+      : f === "queued" ? x.sync === "queued" && x.void === null
+        : x.void === null);
+  const inHow = (x: (typeof w.sales)[number], h: How): boolean =>
+    h === "all" || x.payments.some((y) => y.method === h);
   const rows = [...w.sales].reverse().filter((x) =>
-    (q === "" || x.number.includes(q)) &&
-    (filter === "all" || (filter === "void" ? x.void !== null
-      : filter === "queued" ? x.sync === "queued" && x.void === null
-        : x.void === null)) &&
-    (how === "all" || x.payments.some((y) => y.method === how)));
+    (q === "" || x.number.includes(q)) && inFilter(x, filter) &&
+    inHow(x, how));
+  // A chip with nothing behind it is not drawn (never "all" or the
+  // chosen one): it would be a blank page one press away.
+  const filters = FILTERS.filter((f) => f === "all" || f === filter ||
+    w.sales.some((x) => inFilter(x, f)));
+  const hows = HOWS.filter((f) => f === "all" || f === how ||
+    w.sales.some((x) => inHow(x, f)));
   return (
     <Page title={say("sa.title")}>
       <Tabs at="sales" say={say} office={pos.canPrice} />
@@ -35,13 +44,13 @@ export function SalesList(p: { pos: Pos }) {
         <input type="search" value={text} dir="ltr"
           onChange={(e) => setText(e.target.value)} /></label>
       <div className={s.actions} role="group" aria-label={say("sa.filter")}>
-        {FILTERS.map((f) => (
+        {filters.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
             className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
             onClick={() => setFilter(f)}>{say(`sf.${f}`)}</button>))}
       </div>
       <div className={s.actions} role="group" aria-label={say("sa.how")}>
-        {HOWS.map((f) => (
+        {hows.map((f) => (
           <button key={f} type="button" aria-pressed={how === f}
             className={`${b.btn} ${how === f ? b.primary : b.quiet}`}
             onClick={() => setHow(f)}>{say(`sh2.${f}`)}</button>))}
