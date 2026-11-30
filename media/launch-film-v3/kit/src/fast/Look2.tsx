@@ -43,7 +43,7 @@ const Stack: React.FC<{ t0: number; items: [string, string, string][] }> = ({ t0
 type Sh = [number, Fx, (len: number) => React.ReactNode];
 const s = (x: number) => Math.round(x * F30);
 const SHOTS: Sh[] = [
-  [0, "cut", (len) => <Shot file="F01_take1" from={15} len={len} whip={0} z0={1.02} z1={1.1}><Stack t0={0} items={[["Every month,", "k0", "every"], ["a promise.", "k0", "promise"]]} /></Shot>],
+  [0, "cut", (len) => <Shot file="F01_take1" from={15} len={len} whip={0} z0={1.03} z1={1.2}><Stack t0={0} items={[["Every month,", "k0", "every"], ["a promise.", "k0", "promise"]]} /></Shot>],
   [s(W("k1") - 0.45), "sweep", (len) => <Shot file="F02a_take1" from={20} len={len} whip={0}><Stack t0={W("k1") - 0.45} items={[["Every name.", "k1", "every"], ["Every figure.", "k1", "figure"], ["Before it is sent.", "k1", "checked"]]} /></Shot>],
   [s(W("k2") - 0.45), "focus", (len) => <Shot file="F05a_take2" from={0} len={len} z0={1} z1={1} whip={0} dark={0.12}><Insert trk={trk as any} from={0} src="home" region={[216, 96, 1224, 640]} /><Chips t0={W("k2") - 0.45} ox={390} oy={480} line="k2" farAt={W("k3")} goneAt={W("k4") - 0.3} /></Shot>],
   [s(W("k2", "bank") - 0.2), "left", (len) => <Shot file="F05b_take2" from={20} len={len} whip={0} dark={0.2}><Chips t0={W("k2", "bank") - 0.2} ox={390} oy={480} line="k2" farAt={W("k3")} goneAt={W("k4") - 0.3} /><div style={{ position: "absolute", left: 0, right: 0, top: 850 }}><Words line="k3" y={0} size={92} center hot="different" t0={W("k2", "bank") - 0.2} /></div></Shot>],
@@ -51,9 +51,9 @@ const SHOTS: Sh[] = [
   [s(W("k5") - 0.5), "scale", () => <Counter line="k5" t0={W("k5") - 0.5} />],
   [s(W("k6") - 0.4), "focus", () => <Wordmark len={2.4} />],
   [s(W("k7") - 0.5), "push", () => <Fly t0={W("k7") - 0.5} list={[["People", "x-people", [216, 96, 1224, 765]], ["Payroll", "home", [216, 96, 1224, 765]], ["Finance", "L10-journal-pr", [216, 96, 1224, 765]], ["Controls", "x-audit", [216, 96, 1224, 765]], ["العربية", "x-home-ar", [0, 96, 1224, 765]]]} stops={[W("k7", "people") + 0.25, W("k7", "payroll") + 0.3, W("k7", "finance") + 0.3, W("k7", "controls") + 0.3, W("k8", "arabic") + 0.3]} gridAt={999} arAt={W("k8")} />],
-  [s(W("k9") - 0.5), "right", (len) => <PlaneShot src="x-people" kicker="People" head={["One record", "for every", "employee."]} bg="F10b_take2" bgFrom={20} side={1} len={len} />],
-  [s(W("k10") - 0.5), "sweep", (len) => <PlaneShot src="person-aisha" kicker="Contracts · Documents · Visas" head={["In one place.", "Flagged before", "they expire."]} side={-1} len={len} later={{ src: "x-exec", at: W("k10", "flagged") - W("k10") + 0.5, region: [240, 760, 900, 150] }} />],
-  [s(W("k11") - 0.5), "up", (len) => <PlaneShot src="w8-recruit-board" region={[255, 300, 760, 440]} kicker="Hiring" head={["Stage by stage.", "Against", "a budget."]} bg="F10a_take1" bgFrom={20} side={1} len={len} later={{ src: "x-hiring-budget", at: W("k11", "against") - W("k11") + 0.5, region: [240, 520, 1000, 330] }} />],
+  [s(W("k9") - 0.5), "scale", (len) => <PlaneShot src="x-people" kicker="People" head={["One record", "for every", "employee."]} bg="F10b_take2" bgFrom={20} side={1} len={len} />],
+  [s(W("k10") - 0.5), "up", (len) => <PlaneShot src="person-aisha" kicker="Contracts · Documents · Visas" head={["In one place.", "Flagged before", "they expire."]} side={-1} len={len} later={{ src: "x-exec", at: W("k10", "flagged") - W("k10") + 0.5, region: [240, 760, 900, 150] }} />],
+  [s(W("k11") - 0.5), "left", (len) => <PlaneShot src="w8-recruit-board" region={[255, 300, 760, 440]} kicker="Hiring" head={["Stage by stage.", "Against", "a budget."]} bg="F10a_take1" bgFrom={20} side={1} len={len} later={{ src: "x-hiring-budget", at: W("k11", "against") - W("k11") + 0.5, region: [240, 520, 1000, 330] }} />],
 ];
 export const Look2: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
   <VoCtx.Provider value={vo}>

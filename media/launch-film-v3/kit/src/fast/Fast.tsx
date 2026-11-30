@@ -23,7 +23,7 @@ const wordAt = (line: string, w: string) => { const l = (vo as any).lines.find((
 
 /* ---------------------------------------------------------------- footage, full bleed, always moving */
 export const Shot: React.FC<{ file: string; from?: number; len: number; z0?: number; z1?: number; ox?: number; oy?: number; dark?: number; whip?: -1 | 0 | 1; children?: React.ReactNode }> =
-  ({ file, from = 0, len, z0 = 1.04, z1 = 1.12, ox = 50, oy = 50, dark = 0.25, whip = 1, children }) => {
+  ({ file, from = 0, len, z0 = 1.04, z1 = 1.17, ox = 50, oy = 50, dark = 0.25, whip = 1, children }) => {
     const f = useCurrentFrame(), dir = React.useContext(DirCtx);
     const k = f / len;
     const inn = whip ? 1 - p(f, 0, 5, "out") : 0;          // 5-frame whip in
@@ -192,7 +192,7 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
   const ent = p(t, 0.1, 0.6, "io"), k = t / (len / F30);
   const pw = 1060, ph = Math.min(700, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
   const cx = side > 0 ? W - 110 - w2 / 2 : 110 + w2 / 2, cy = H / 2 + 6;
-  const ry = -side * (lerp(34, 11, ent) - k * 5), blur = (1 - ent) * 26;
+  const ry = -side * (lerp(34, 13, ent) - k * 9), blur = 0;
   const sp = swap ? p(t, later!.at, 0.3) : 1;
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
@@ -206,9 +206,9 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} style={{ position: "absolute", top: 0, bottom: 0, left: ((i * 300 - t * 70 * side) % 2400 + 2400) % 2400 - 240, width: 1, background: C.hair, opacity: 0.45 }} />)}
       </>)}
       <div style={{ position: "absolute", inset: 0, perspective: 1900, perspectiveOrigin: `${side > 0 ? 30 : 70}% 50%` }}>
-        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${side * (1 - ent) * 520}px) translateZ(${lerp(-260, 0, ent) + k * 46}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
+        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${side * (1 - ent) * 520}px) translateZ(${lerp(-260, 0, ent) + k * 120}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
           <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
-            <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 14}px) scale(${1 + k * 0.012})`, transformOrigin: "0 0" }} />
+            <div style={{ position: "absolute", inset: 0, ...cropStyle(s2, r, w2), opacity: swap ? sp : 1, transform: `translateY(${-k * 26}px) scale(${1 + k * 0.03})`, transformOrigin: "0 0" }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2), opacity: 1 - sp }} /> : null}
             {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}` }} /> : null}
             <div style={{ position: "absolute", left: 0, right: 0, top: `${(k * 130) - 15}%`, height: 90, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)", mixBlendMode: "overlay" }} />
