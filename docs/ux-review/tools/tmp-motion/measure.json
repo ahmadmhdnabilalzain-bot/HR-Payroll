@@ -1,0 +1,515 @@
+[
+ {
+  "label": "route Home>People (pass 0)",
+  "frames": 32,
+  "first": 1.3,
+  "max": 87.5,
+  "over32": 1,
+  "over50": 1,
+  "newAt": 88.8,
+  "readableAt": 88.8,
+  "stableAt": 88.8,
+  "minOp": 1,
+  "opTrace": "1:1 103:1 138:1 169:1 203:1 236:1 269:1 303:1 336:1 369:1 403:1 436:1 469:1 503:1",
+  "yTrace": "207>202",
+  "railAt": 88.8,
+  "rail": "Home>People\n29",
+  "cls": 0,
+  "clsN": 2,
+  "clsSrc": [
+   "88ms 0.0000 SPAN._text_1fqw9_87 101>101 h20>20;BUTTON._add_1fqw9_100 96>96 h32>32",
+   "386ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [
+   {
+    "t": 15,
+    "d": 70
+   }
+  ],
+  "animsMax": 6
+ },
+ {
+  "label": "route People>Pay run (pass 0)",
+  "frames": 32,
+  "first": 1.5,
+  "max": 82.1,
+  "over32": 1,
+  "over50": 1,
+  "newAt": 83.6,
+  "readableAt": 83.6,
+  "stableAt": 83.6,
+  "minOp": 1,
+  "opTrace": "2:1 101:1 139:1 157:1 187:1 221:1 254:1 287:1 321:1 370:1 403:1 436:1 471:1 503:1",
+  "yTrace": "202>232",
+  "railAt": 83.6,
+  "rail": "People\n29>Pay",
+  "cls": 0.1658,
+  "clsN": 2,
+  "clsSrc": [
+   "83ms 0.1352 DIV._frame_zaj2k_30 89>137 h811>763",
+   "384ms 0.0307 FOOTER._foot_7x55n_1444 _footLine_3vk 788>0 h35>0"
+  ],
+  "longtasks": [
+   {
+    "t": 3,
+    "d": 78
+   }
+  ],
+  "animsMax": 22
+ },
+ {
+  "label": "route Pay run>Reports (pass 0)",
+  "frames": 34,
+  "first": 65.8,
+  "max": 20.4,
+  "over32": 0,
+  "over50": 0,
+  "newAt": 65.8,
+  "readableAt": 65.8,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "66:1 83:1 116:1 149:1 183:1 216:1 251:1 284:1 316:1 349:1 383:1 416:1 453:1 484:1",
+  "yTrace": "199",
+  "railAt": null,
+  "rail": "Reports\n7>Reports\n7",
+  "cls": 0.1352,
+  "clsN": 1,
+  "clsSrc": [
+   "64ms 0.1352 DIV._frame_zaj2k_30 137>89 h763>811"
+  ],
+  "longtasks": [
+   {
+    "t": 1,
+    "d": 62
+   }
+  ],
+  "animsMax": 4
+ },
+ {
+  "label": "route Reports>#/crm (pass 0)",
+  "frames": 36,
+  "first": 0.5,
+  "max": 50,
+  "over32": 1,
+  "over50": 0,
+  "newAt": 50.5,
+  "readableAt": 50.5,
+  "stableAt": 50.5,
+  "minOp": 1,
+  "opTrace": "1:1 52:1 71:1 104:1 138:1 172:1 205:1 240:1 271:1 304:1 338:1 371:1 404:1 437:1",
+  "yTrace": "199>183",
+  "railAt": 50.5,
+  "rail": "Reports\n7>Pay\n7",
+  "cls": 0,
+  "clsN": 1,
+  "clsSrc": [
+   "50ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [],
+  "animsMax": 4
+ },
+ {
+  "label": "route crm>#/ledger/journals (pass 0)",
+  "frames": 36,
+  "first": 1.6,
+  "max": 45.7,
+  "over32": 1,
+  "over50": 0,
+  "newAt": 348.4,
+  "readableAt": 348.4,
+  "stableAt": 348.4,
+  "minOp": 1,
+  "opTrace": "2:1 50:null 83:null 114:null 148:null 181:null 214:null 250:null 281:null 314:null 348:1 383:1 414:1 448:1",
+  "yTrace": "183>>199",
+  "railAt": 47.3,
+  "rail": "Pay\n7>Reports\n7",
+  "cls": 0,
+  "clsN": 1,
+  "clsSrc": [
+   "47ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [],
+  "animsMax": 25
+ },
+ {
+  "label": "route journals>Home (pass 0)",
+  "frames": 30,
+  "first": 1.8,
+  "max": 132.1,
+  "over32": 1,
+  "over50": 1,
+  "newAt": 133.9,
+  "readableAt": 133.9,
+  "stableAt": 133.9,
+  "minOp": 1,
+  "opTrace": "2:1 151:1 181:1 214:1 247:1 281:1 314:1 347:1 381:1 414:1 447:1 481:1 516:1 547:1",
+  "yTrace": "199>207",
+  "railAt": 133.9,
+  "rail": "Reports\n7>Home",
+  "cls": 0,
+  "clsN": 1,
+  "clsSrc": [
+   "132ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32;SPAN._text_1fqw9_87 101>101 h20>20"
+  ],
+  "longtasks": [
+   {
+    "t": 3,
+    "d": 127
+   }
+  ],
+  "animsMax": 23
+ },
+ {
+  "label": "route Home>People (pass 1)",
+  "frames": 34,
+  "first": 8.5,
+  "max": 53.8,
+  "over32": 2,
+  "over50": 1,
+  "newAt": 62.3,
+  "readableAt": 62.3,
+  "stableAt": 62.3,
+  "minOp": 1,
+  "opTrace": "9:1 67:1 93:1 126:1 159:1 192:1 226:1 259:1 292:1 325:1 384:1 408:1 442:1 475:1",
+  "yTrace": "207>202",
+  "railAt": 62.3,
+  "rail": "Home>People\n29",
+  "cls": 0,
+  "clsN": 2,
+  "clsSrc": [
+   "62ms 0.0000 SPAN._text_1fqw9_87 101>101 h20>20;BUTTON._add_1fqw9_100 96>96 h32>32",
+   "363ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [],
+  "animsMax": 6
+ },
+ {
+  "label": "route People>Pay run (pass 1)",
+  "frames": 36,
+  "first": 2.7,
+  "max": 48.5,
+  "over32": 1,
+  "over50": 0,
+  "newAt": 51.2,
+  "readableAt": 51.2,
+  "stableAt": 51.2,
+  "minOp": 1,
+  "opTrace": "3:1 55:1 75:1 106:1 139:1 173:1 207:1 240:1 273:1 311:1 339:1 373:1 406:1 440:1",
+  "yTrace": "202>232",
+  "railAt": 51.2,
+  "rail": "People\n29>Pay",
+  "cls": 0.1352,
+  "clsN": 1,
+  "clsSrc": [
+   "51ms 0.1352 DIV._frame_zaj2k_30 89>137 h811>763"
+  ],
+  "longtasks": [],
+  "animsMax": 10
+ },
+ {
+  "label": "route Pay run>Reports (pass 1)",
+  "frames": 35,
+  "first": 0.5,
+  "max": 62.2,
+  "over32": 1,
+  "over50": 1,
+  "newAt": 62.7,
+  "readableAt": 62.7,
+  "stableAt": 62.7,
+  "minOp": 1,
+  "opTrace": "1:1 65:1 85:1 119:1 153:1 186:1 219:1 252:1 286:1 319:1 352:1 386:1 419:1 452:1",
+  "yTrace": "232>199",
+  "railAt": 62.7,
+  "rail": "Pay>Reports\n7",
+  "cls": 0.1352,
+  "clsN": 1,
+  "clsSrc": [
+   "62ms 0.1352 DIV._frame_zaj2k_30 137>89 h763>811"
+  ],
+  "longtasks": [
+   {
+    "t": 1,
+    "d": 59
+   }
+  ],
+  "animsMax": 4
+ },
+ {
+  "label": "route Reports>#/crm (pass 1)",
+  "frames": 35,
+  "first": 49.9,
+  "max": 24.5,
+  "over32": 0,
+  "over50": 0,
+  "newAt": 49.9,
+  "readableAt": 49.9,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "50:1 56:1 87:1 121:1 154:1 188:1 222:1 254:1 288:1 322:1 354:1 387:1 420:1 454:1",
+  "yTrace": "183",
+  "railAt": null,
+  "rail": "Pay\n7>Pay\n7",
+  "cls": 0,
+  "clsN": 1,
+  "clsSrc": [
+   "50ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [],
+  "animsMax": 4
+ },
+ {
+  "label": "route crm>#/ledger/journals (pass 1)",
+  "frames": 36,
+  "first": 1.5,
+  "max": 43.9,
+  "over32": 1,
+  "over50": 0,
+  "newAt": 45.4,
+  "readableAt": 45.4,
+  "stableAt": 45.4,
+  "minOp": 1,
+  "opTrace": "2:1 52:1 82:1 115:1 149:1 185:1 215:1 250:1 282:1 315:1 349:1 382:1 415:1 449:1",
+  "yTrace": "183>199",
+  "railAt": 45.4,
+  "rail": "Pay\n7>Reports\n7",
+  "cls": 0,
+  "clsN": 1,
+  "clsSrc": [
+   "45ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [],
+  "animsMax": 4
+ },
+ {
+  "label": "route journals>Home (pass 1)",
+  "frames": 31,
+  "first": 1.2,
+  "max": 123.4,
+  "over32": 1,
+  "over50": 1,
+  "newAt": 124.6,
+  "readableAt": 124.6,
+  "stableAt": 124.6,
+  "minOp": 1,
+  "opTrace": "1:1 135:1 163:1 197:1 229:1 265:1 296:1 329:1 362:1 396:1 429:1 463:1 495:1 528:1",
+  "yTrace": "199>207",
+  "railAt": 124.6,
+  "rail": "Reports\n7>Home",
+  "cls": 0,
+  "clsN": 1,
+  "clsSrc": [
+   "124ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32;SPAN._text_1fqw9_87 101>101 h20>20"
+  ],
+  "longtasks": [
+   {
+    "t": 2,
+    "d": 120
+   }
+  ],
+  "animsMax": 23
+ },
+ {
+  "label": "drawer open (Why this number)",
+  "frames": 36,
+  "first": 11.7,
+  "max": 18.2,
+  "over32": 0,
+  "over50": 0,
+  "newAt": null,
+  "readableAt": null,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "12:null 41:null 75:null 109:null 141:null 175:null 209:null 241:null 275:null 309:null 341:null 375:null 408:null 442:null",
+  "yTrace": "",
+  "railAt": null,
+  "rail": "Home>Home",
+  "cls": 0,
+  "clsN": 0,
+  "clsSrc": [],
+  "longtasks": [],
+  "animsMax": 29
+ },
+ {
+  "label": "drawer close (Esc)",
+  "frames": 36,
+  "first": 4,
+  "max": 22.4,
+  "over32": 0,
+  "over50": 0,
+  "newAt": null,
+  "readableAt": null,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "4:1 37:1 70:1 102:1 136:1 169:1 205:1 241:1 269:1 302:1 335:1 370:1 408:1 435:1",
+  "yTrace": "207",
+  "railAt": null,
+  "rail": "Home>Home",
+  "cls": 0,
+  "clsN": 0,
+  "clsSrc": [],
+  "longtasks": [],
+  "animsMax": 3
+ },
+ {
+  "label": "palette open (Ctrl+K)",
+  "frames": 27,
+  "first": 0.6,
+  "max": 188.9,
+  "over32": 1,
+  "over50": 1,
+  "newAt": 189.5,
+  "readableAt": 189.5,
+  "stableAt": 189.5,
+  "minOp": 1,
+  "opTrace": "1:null 195:1 221:1 254:1 292:1 321:1 354:1 391:1 423:1 454:1 488:1 521:1 554:1 587:1",
+  "yTrace": ">109",
+  "railAt": null,
+  "rail": "Home>Home",
+  "cls": 0,
+  "clsN": 0,
+  "clsSrc": [],
+  "longtasks": [
+   {
+    "t": 3,
+    "d": 181
+   }
+  ],
+  "animsMax": 1
+ },
+ {
+  "label": "palette close (Esc)",
+  "frames": 30,
+  "first": 122.7,
+  "max": 19.4,
+  "over32": 0,
+  "over50": 0,
+  "newAt": null,
+  "readableAt": null,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "123:1 148:1 172:1 207:1 240:1 273:1 305:1 338:1 372:1 405:1 438:1 471:1 505:1 538:1",
+  "yTrace": "207",
+  "railAt": null,
+  "rail": "Home>Home",
+  "cls": 0,
+  "clsN": 0,
+  "clsSrc": [],
+  "longtasks": [
+   {
+    "t": 23,
+    "d": 105
+   }
+  ],
+  "animsMax": 5
+ },
+ {
+  "label": "tab switch (People: Needs action)",
+  "frames": 34,
+  "first": 70.7,
+  "max": 25.5,
+  "over32": 0,
+  "over50": 0,
+  "newAt": 70.7,
+  "readableAt": 70.7,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "71:1 78:1 117:1 142:1 175:1 209:1 241:1 275:1 310:1 342:1 375:1 408:1 442:1 475:1",
+  "yTrace": "243",
+  "railAt": null,
+  "rail": "People\n29>People\n29",
+  "cls": 0.1056,
+  "clsN": 2,
+  "clsSrc": [
+   "70ms 0.1056 LI._row_111io_12 _item_ie3vz_135 468>356 h56>56;LI._row_111io_12 _item_ie3vz_135 804>412 h56>56;LI._row_111io_12 _item_ie3vz_135 860>468 h40>56",
+   "342ms 0.0000 ? 423>423 h17>17"
+  ],
+  "longtasks": [
+   {
+    "t": -2,
+    "d": 72
+   }
+  ],
+  "animsMax": 11
+ },
+ {
+  "label": "group tab (People > Overview)",
+  "frames": 34,
+  "first": 9.3,
+  "max": 52.9,
+  "over32": 2,
+  "over50": 1,
+  "newAt": 62.2,
+  "readableAt": 62.2,
+  "stableAt": 62.2,
+  "minOp": 1,
+  "opTrace": "9:1 65:1 115:1 142:1 175:1 208:1 242:1 275:1 308:1 342:1 375:1 408:1 442:1 475:1",
+  "yTrace": "202>199",
+  "railAt": null,
+  "rail": "People\n29>People\n29",
+  "cls": 0.0001,
+  "clsN": 2,
+  "clsSrc": [
+   "62ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32",
+   "359ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [],
+  "animsMax": 3
+ },
+ {
+  "label": "group tab (Overview > Positions)",
+  "frames": 32,
+  "first": 8.5,
+  "max": 91.8,
+  "over32": 2,
+  "over50": 1,
+  "newAt": 100.3,
+  "readableAt": 100.3,
+  "stableAt": 100.3,
+  "minOp": 1,
+  "opTrace": "9:1 105:1 127:1 158:1 192:1 225:1 258:1 311:1 357:1 375:1 410:1 443:1 475:1 508:1",
+  "yTrace": "199",
+  "railAt": null,
+  "rail": "People\n29>People\n29",
+  "cls": 0.0001,
+  "clsN": 2,
+  "clsSrc": [
+   "100ms 0.0000 BUTTON._add_1fqw9_100 96>96 h32>32",
+   "392ms 0.0001 BUTTON._add_1fqw9_100 96>96 h32>32"
+  ],
+  "longtasks": [
+   {
+    "t": 10,
+    "d": 88
+   }
+  ],
+  "animsMax": 21
+ },
+ {
+  "label": "role switch (HR > General manager)",
+  "frames": 24,
+  "first": 194.5,
+  "max": 56.2,
+  "over32": 1,
+  "over50": 1,
+  "newAt": null,
+  "readableAt": null,
+  "stableAt": 0,
+  "minOp": 1,
+  "opTrace": "195:1 209:1 294:1 316:1 341:1 372:1 406:1 440:1 472:1 507:1 539:1 572:1 605:1 639:1",
+  "yTrace": "207",
+  "railAt": null,
+  "rail": "Home>Home",
+  "cls": 0.0189,
+  "clsN": 1,
+  "clsSrc": [
+   "194ms 0.0189 SECTION._spine_3levs_10 696>854 h135>46;DIV._wrap_ikvak_2 855>0 h45>0;LI._step_4vdqb_10 753>0 h78>0"
+  ],
+  "longtasks": [
+   {
+    "t": -4,
+    "d": 198
+   }
+  ],
+  "animsMax": 10
+ }
+]

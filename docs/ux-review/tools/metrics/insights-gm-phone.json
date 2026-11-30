@@ -1,0 +1,10706 @@
+[
+ {
+  "route": "#/benchmarks",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay benchmarks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Load the sample file"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 19,
+   "15": 2,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 22,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "32px 16px": 1
+  },
+  "chars": 462,
+  "pageH": 949,
+  "anims": 0,
+  "empty": "Nothing here is market data unless you import it"
+ },
+ {
+  "route": "#/reports/inspection/room",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Auditor's view",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 14,
+   "15": 2,
+   "17": 5,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 163,
+  "pageH": 851,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/desk/access",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Access review for leavers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 10,
+   "17": 15,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 128,
+    "h": 22,
+    "text": "James Whitfield"
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 4
+  },
+  "chars": 1406,
+  "pageH": 1637,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/agency",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Agency placements",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 7,
+   "13": 58,
+   "15": 3,
+   "17": 12,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2722,
+    "client": 382
+   }
+  ],
+  "taps": 44,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 84,
+    "h": 22,
+    "text": "Kavya Iyer"
+   },
+   {
+    "el": "a",
+    "w": 106,
+    "h": 22,
+    "text": "Rana Haddad"
+   },
+   {
+    "el": "a",
+    "w": 126,
+    "h": 22,
+    "text": "Ayesha Siddiqui"
+   }
+  ],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 7
+  },
+  "chars": 1475,
+  "pageH": 1496,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/asof",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "The company on a date",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 58,
+   "15": 1,
+   "17": 14,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 4
+  },
+  "chars": 1063,
+  "pageH": 1528,
+  "anims": 0,
+  "empty": "Nothing is projected for a coming date"
+ },
+ {
+  "route": "#/desk/bonus",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Bonus pool drafts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "114.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Save the draft"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 7,
+   "13": 56,
+   "15": 2,
+   "17": 9,
+   "22": 2,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2152,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 629,
+    "client": 358
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 4,
+   "24px 24px": 1
+  },
+  "chars": 1370,
+  "pageH": 1642,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/desk/building",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Building and energy",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "217px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 60,
+   "15": 29,
+   "17": 13,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 564,
+    "client": 358
+   }
+  ],
+  "taps": 57,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 2004,
+  "pageH": 2966,
+  "anims": 0,
+  "empty": "A proposal is a question about space; nothing is closed here"
+ },
+ {
+  "route": "#/desk/cashflow",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Payroll cash-flow forecast",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "133.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 4,
+  "fonts": {
+   "12": 29,
+   "13": 92,
+   "15": 16,
+   "17": 10,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 369,
+    "client": 358
+   }
+  ],
+  "taps": 57,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 2442,
+  "pageH": 5273,
+  "anims": 0,
+  "empty": "Later pay dates assume the same file amount as the current run: nothing is forecast about "
+ },
+ {
+  "route": "#/desk/concierge",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Where do I go?",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How many leave days do I"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 36,
+   "15": 5,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2905,
+    "client": 382
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 852,
+  "pageH": 874,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/courier",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Paper letters",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 48,
+   "15": 4,
+   "17": 10,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1436,
+    "client": 382
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 203,
+    "h": 22,
+    "text": "Salary certificate, original"
+   },
+   {
+    "el": "a",
+    "w": 217,
+    "h": 22,
+    "text": "No-objection letter, original"
+   },
+   {
+    "el": "a",
+    "w": 202,
+    "h": 22,
+    "text": "Experience letter, original"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 1221,
+  "pageH": 1721,
+  "anims": 0,
+  "empty": "The step marks are what people recorded; nothing is sent or posted by this page"
+ },
+ {
+  "route": "#/desk/cover",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Cover while away",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "173px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Decline"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 59,
+   "15": 5,
+   "17": 8,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1503,
+    "client": 382
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 108,
+    "h": 22,
+    "text": "Rafiq Hossain"
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 4
+  },
+  "chars": 1468,
+  "pageH": 1826,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/ct-flags",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Corporate tax flags",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "61px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 39,
+   "13": 132,
+   "15": 23,
+   "17": 47,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 531,
+    "client": 358
+   }
+  ],
+  "taps": 45,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 12
+  },
+  "pads": {
+   "16px 16px": 12
+  },
+  "chars": 6136,
+  "pageH": 5873,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/dates",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Check dates before you ask",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 2,
+   "17": 7,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1503,
+    "client": 382
+   }
+  ],
+  "taps": 32,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 850,
+  "pageH": 1410,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/dup-work",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Duplicate-work radar",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "15": 14,
+   "17": 15,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 45,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 295,
+    "h": 22,
+    "text": "Finance and Operations: simila"
+   },
+   {
+    "el": "a",
+    "w": 205,
+    "h": 22,
+    "text": "IT and Legal: similar titles"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 1938,
+  "pageH": 2201,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/equity",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Share plans",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "407px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Mark the statement revie"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 25,
+   "13": 78,
+   "15": 3,
+   "17": 10,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 618,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 359,
+    "client": 324
+   }
+  ],
+  "taps": 20,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 202,
+    "h": 22,
+    "text": "Long-term incentive units"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1535,
+  "pageH": 3417,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/desk/focus",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Calendar focus",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 25,
+   "13": 122,
+   "15": 16,
+   "17": 18,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1418,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 546,
+    "client": 358
+   }
+  ],
+  "taps": 51,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 258,
+    "h": 22,
+    "text": "27 October 2026, 09:00 to 09:3"
+   },
+   {
+    "el": "a",
+    "w": 258,
+    "h": 22,
+    "text": "27 October 2026, 14:00 to 14:3"
+   },
+   {
+    "el": "a",
+    "w": 258,
+    "h": 22,
+    "text": "28 October 2026, 10:00 to 10:4"
+   },
+   {
+    "el": "a",
+    "w": 266,
+    "h": 22,
+    "text": "3 November 2026, 09:00 to 09:3"
+   }
+  ],
+  "radii": {
+   "12px": 9
+  },
+  "pads": {
+   "16px 16px": 9
+  },
+  "chars": 3195,
+  "pageH": 3744,
+  "anims": 0,
+  "empty": "Each is a suggestion to the organiser to consider moving it; nothing is declined for anyon"
+ },
+ {
+  "route": "#/desk/fuel",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Fuel card fills",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "134px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 29,
+   "13": 109,
+   "15": 5,
+   "17": 16,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 2356,
+  "pageH": 3117,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/hiroi",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Hiring return and revenue per head",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "80.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 41,
+   "13": 162,
+   "15": 3,
+   "17": 16,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 616,
+    "client": 358
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 470,
+    "client": 358
+   }
+  ],
+  "taps": 44,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 73,
+    "h": 37,
+    "text": "Relationship manager"
+   },
+   {
+    "el": "a",
+    "w": 42,
+    "h": 37,
+    "text": "Credit analyst"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 3702,
+  "pageH": 3003,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/ip-leak",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leaver checklist for company information",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 81,
+   "15": 22,
+   "17": 14,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 128,
+    "h": 22,
+    "text": "James Whitfield"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 3490,
+  "pageH": 3600,
+  "anims": 0,
+  "empty": "Nothing here reads a personal account, personal email, messages, files or browsing, and th"
+ },
+ {
+  "route": "#/desk/landing",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "First weeks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "17": 9,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 1049,
+  "pageH": 1426,
+  "anims": 0,
+  "empty": "Nothing is sent to anyone until a person books a step"
+ },
+ {
+  "route": "#/desk/midday",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Midday-break evidence",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 87,
+   "15": 53,
+   "17": 140,
+   "22": 1,
+   "28": 3,
+   "25.5": 1
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "Your midday-break setting"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 52,
+  "smallTaps": 9,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "a",
+    "w": 140,
+    "h": 22,
+    "text": "2 November 2026"
+   },
+   {
+    "el": "a",
+    "w": 140,
+    "h": 22,
+    "text": "4 November 2026"
+   }
+  ],
+  "radii": {
+   "12px": 19
+  },
+  "pads": {
+   "16px 16px": 19
+  },
+  "chars": 5254,
+  "pageH": 7940,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/paste",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Write a leave request",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Annual leave 3 to 7 Dece"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 36,
+   "15": 4,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2905,
+    "client": 382
+   }
+  ],
+  "taps": 42,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1064,
+  "pageH": 1064,
+  "anims": 0,
+  "empty": "Nothing is sent until you press Send"
+ },
+ {
+  "route": "#/desk/policy-gap",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Policy against practice",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 148,
+   "15": 22,
+   "17": 17,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 51,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 269,
+    "h": 22,
+    "text": "Notice served against the cont"
+   },
+   {
+    "el": "a",
+    "w": 324,
+    "h": 22,
+    "text": "Probation length against the w"
+   },
+   {
+    "el": "a",
+    "w": 212,
+    "h": 22,
+    "text": "Probation past its end date"
+   },
+   {
+    "el": "a",
+    "w": 235,
+    "h": 22,
+    "text": "Leave asked for ahead of time"
+   },
+   {
+    "el": "a",
+    "w": 215,
+    "h": 22,
+    "text": "Medical proof for sick leave"
+   },
+   {
+    "el": "a",
+    "w": 283,
+    "h": 22,
+    "text": "Leave advance: months to recov"
+   }
+  ],
+  "radii": {
+   "12px": 13
+  },
+  "pads": {
+   "16px 16px": 13
+  },
+  "chars": 3894,
+  "pageH": 3913,
+  "anims": 0,
+  "empty": "Working hours against clock-in spread: no written working-hours setting is held, so there "
+ },
+ {
+  "route": "#/desk/quota",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sales quota balancer",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Save the target"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 5,
+   "13": 41,
+   "15": 4,
+   "17": 7,
+   "22": 2,
+   "28": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 6,
+   "24px 24px": 1
+  },
+  "chars": 1998,
+  "pageH": 2097,
+  "anims": 0,
+  "empty": "Nothing here changes a target record, a commission or any pay"
+ },
+ {
+  "route": "#/desk/remit",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Remittance split",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Save instruction"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 49,
+   "15": 2,
+   "17": 6,
+   "22": 2,
+   "28": 2,
+   "25.5": 3
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "New instruction"
+   },
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "My instructions"
+   },
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "Use across the company"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2905,
+    "client": 382
+   }
+  ],
+  "taps": 42,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1,
+   "12px": 3
+  },
+  "pads": {
+   "12px 16px": 1,
+   "24px 24px": 1,
+   "16px 16px": 2
+  },
+  "chars": 2018,
+  "pageH": 2042,
+  "anims": 0,
+  "empty": "Nothing here changes how salary is paid or the payroll file, and nothing here moves money"
+ },
+ {
+  "route": "#/desk/residence",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Days outside the UAE",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 51,
+   "15": 16,
+   "17": 32,
+   "22": 1,
+   "28": 3,
+   "25.5": 2
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "Declare a trip"
+   },
+   {
+    "px": 25.5,
+    "el": "h2",
+    "text": "Your company's limit and alerts"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 53,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 8
+  },
+  "pads": {
+   "16px 16px": 8
+  },
+  "chars": 2476,
+  "pageH": 3446,
+  "anims": 0,
+  "empty": "Nothing is filed and no authority is claimed to accept anything"
+ },
+ {
+  "route": "#/desk/safety",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Short safety trainings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 43,
+   "15": 5,
+   "17": 23,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1434,
+    "client": 382
+   }
+  ],
+  "taps": 42,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 152,
+    "h": 22,
+    "text": "Lifting and carrying"
+   },
+   {
+    "el": "a",
+    "w": 113,
+    "h": 22,
+    "text": "Slips and trips"
+   },
+   {
+    "el": "a",
+    "w": 230,
+    "h": 22,
+    "text": "Fire exits and assembly point"
+   },
+   {
+    "el": "a",
+    "w": 156,
+    "h": 22,
+    "text": "Working at a screen"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 1837,
+  "pageH": 2570,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/desk/space",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Office space",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 4,
+  "fonts": {
+   "12": 1,
+   "13": 184,
+   "15": 12,
+   "17": 12,
+   "22": 1,
+   "28": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 686,
+    "client": 358
+   },
+   {
+    "el": "div._tableWrap_9mpcb_175",
+    "scroll": 391,
+    "client": 358
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 2969,
+  "pageH": 4416,
+  "anims": 0,
+  "empty": "A proposal is a proposal: nothing is applied"
+ },
+ {
+  "route": "#/desk/table",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Build a staff table",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Everyone in Compliance"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "15": 6,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 754,
+  "pageH": 1002,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/trees",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Which one do I need?",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 37,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2905,
+    "client": 382
+   }
+  ],
+  "taps": 39,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 905,
+  "pageH": 921,
+  "anims": 0,
+  "empty": "The answers are read from its own leave rules and letter catalogue; nothing here is advice"
+ },
+ {
+  "route": "#/desk/vendors",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Outsourced vendors",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "56px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 88,
+   "15": 4,
+   "17": 16,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 38,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 232,
+    "h": 22,
+    "text": "Brightline Facilities (fiction"
+   },
+   {
+    "el": "a",
+    "w": 215,
+    "h": 22,
+    "text": "Sentinel Security (fictional)"
+   }
+  ],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 1942,
+  "pageH": 2615,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/desk/week",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "My week",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "75.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 73,
+   "15": 4,
+   "17": 10,
+   "22": 2,
+   "28": 8
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1418,
+    "client": 382
+   }
+  ],
+  "taps": 34,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 9
+  },
+  "pads": {
+   "16px 16px": 8,
+   "24px 24px": 1
+  },
+  "chars": 1271,
+  "pageH": 2264,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/insights/website",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Website insights",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "69px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 6,
+  "fonts": {
+   "12": 1,
+   "13": 191,
+   "15": 5,
+   "17": 27,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 373,
+    "client": 310
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 342,
+    "client": 310
+   }
+  ],
+  "taps": 57,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 9
+  },
+  "pads": {
+   "16px 16px": 3,
+   "24px 24px": 6
+  },
+  "chars": 3918,
+  "pageH": 4755,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/social",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Social media insights",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "69px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 145,
+   "15": 10,
+   "17": 77,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 445,
+    "client": 310
+   }
+  ],
+  "taps": 75,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 18
+  },
+  "pads": {
+   "16px 16px": 16,
+   "24px 24px": 2
+  },
+  "chars": 5421,
+  "pageH": 5118,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/import",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Add data by file",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "161.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Use demo data for Websit"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 65,
+   "15": 8,
+   "17": 15,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 6,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 347,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 4
+  },
+  "chars": 2818,
+  "pageH": 3431,
+  "anims": 0,
+  "empty": "Nothing is fetched from any network"
+ },
+ {
+  "route": "#/insights/analysis/acquisition",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Where visitors come from",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "104px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 148,
+   "15": 5,
+   "17": 21,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 679,
+    "client": 310
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 9
+  },
+  "pads": {
+   "24px 24px": 3,
+   "16px 16px": 6
+  },
+  "chars": 4466,
+  "pageH": 2853,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/analysis/campaigns",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Campaigns",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "83.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 159,
+   "15": 4,
+   "17": 20,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 880,
+    "client": 310
+   }
+  ],
+  "taps": 85,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 4490,
+  "pageH": 1811,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/analysis/funnel",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Hiring funnel",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "69px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 77,
+   "15": 4,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 328,
+    "client": 310
+   }
+  ],
+  "taps": 46,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 4
+  },
+  "chars": 2021,
+  "pageH": 2130,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/analysis/content",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pages and posts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "69px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 198,
+   "15": 4,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 469,
+    "client": 310
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 519,
+    "client": 310
+   }
+  ],
+  "taps": 92,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 4
+  },
+  "chars": 4680,
+  "pageH": 2932,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/analysis/compare",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Compare two periods",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "69px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download report"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 129,
+   "15": 4,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 375,
+    "client": 310
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 381,
+    "client": 310
+   }
+  ],
+  "taps": 65,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 4
+  },
+  "chars": 2967,
+  "pageH": 2441,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/saved",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Saved views",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 26,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 526,
+  "pageH": 851,
+  "anims": 0,
+  "empty": "No views are saved yet"
+ },
+ {
+  "route": "#/insights/schedules",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Scheduled imports",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "131.5px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "59.5px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "22 November 2026\nHow thi"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 58,
+   "15": 3,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 717,
+    "client": 310
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 1516,
+  "pageH": 1431,
+  "anims": 0,
+  "empty": "Nothing is due"
+ },
+ {
+  "route": "#/insights/alerts",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Alert rules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Add example rules"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "15": 2,
+   "17": 13,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 4
+  },
+  "chars": 1316,
+  "pageH": 1933,
+  "anims": 0,
+  "empty": "Nothing is sent by email, phone or any messaging channel"
+ },
+ {
+  "route": "#/insights/access",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Seat permissions",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "220px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Why can this seat open t"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 49,
+   "15": 2,
+   "17": 8,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1651,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 728,
+    "client": 310
+   }
+  ],
+  "taps": 63,
+  "smallTaps": 30,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "General manager: Website"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "General manager: Social media"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "General manager: Spend"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "General manager: Import"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "General manager: Reports"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "General manager: Alerts"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "HR: Website"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "HR: Social media"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "HR: Spend"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "HR: Import"
+   }
+  ],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 1371,
+  "pageH": 1875,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/insights/privacy",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Privacy and data",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "122.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Clear website data"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 75,
+   "15": 4,
+   "17": 21,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1652,
+    "client": 382
+   },
+   {
+    "el": "table._table_6wzb7_162",
+    "scroll": 367,
+    "client": 310
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "24px 24px": 5
+  },
+  "chars": 2717,
+  "pageH": 3079,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/fraud",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Payroll checks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 58,
+   "17": 17,
+   "22": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 278,
+    "h": 22,
+    "text": "Two people are paid to one acc"
+   },
+   {
+    "el": "a",
+    "w": 214,
+    "h": 22,
+    "text": "Paid with no recent activity"
+   },
+   {
+    "el": "a",
+    "w": 292,
+    "h": 22,
+    "text": "Paid in this run with no paper"
+   },
+   {
+    "el": "a",
+    "w": 249,
+    "h": 22,
+    "text": "Two people list the same phone"
+   }
+  ],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 1611,
+  "pageH": 1840,
+  "anims": 0,
+  "empty": "Nothing here changes pay"
+ },
+ {
+  "route": "#/intel/binder",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Case binder",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Open the case"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 28,
+   "15": 1,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1690,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1317,
+  "pageH": 1047,
+  "anims": 0,
+  "empty": "Nothing here is filed or sent; entries stay in this browser tab only"
+ },
+ {
+  "route": "#/intel/step-up",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Step-up approval",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "8px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Fill a sample account"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "15": 2,
+   "17": 8,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 26,
+  "smallTaps": 4,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1347,
+  "pageH": 1667,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/latency",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Approval speed",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "55.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "By department"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 138,
+   "15": 2,
+   "17": 7,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 485,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_124wv_177",
+    "scroll": 502,
+    "client": 356
+   }
+  ],
+  "taps": 19,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "12px 16px": 1,
+   "0px 0px": 1
+  },
+  "chars": 1526,
+  "pageH": 1712,
+  "anims": 0,
+  "empty": "Nothing here is filed or sent; entries stay in this browser tab only"
+ },
+ {
+  "route": "#/intel/routing",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Approval routing",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Confirm the proposal"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 100,
+   "15": 21,
+   "17": 34,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 485,
+    "client": 382
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 13,
+   "8px": 11
+  },
+  "pads": {
+   "12px 16px": 1,
+   "16px 16px": 12,
+   "12px 12px": 11
+  },
+  "chars": 6424,
+  "pageH": 6443,
+  "anims": 0,
+  "empty": "Nothing to do"
+ },
+ {
+  "route": "#/intel/law",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Law watch",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Check now"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 47,
+   "15": 9,
+   "17": 21,
+   "22": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 485,
+    "client": 382
+   }
+  ],
+  "taps": 30,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 6,
+   "24px 24px": 1
+  },
+  "chars": 2521,
+  "pageH": 3489,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/governance-settings",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Governance settings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Save"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 70,
+   "15": 10,
+   "17": 36,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 485,
+    "client": 382
+   }
+  ],
+  "taps": 21,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 17
+  },
+  "pads": {
+   "16px 16px": 17
+  },
+  "chars": 3613,
+  "pageH": 4490,
+  "anims": 0,
+  "empty": "Nothing here is filed or sent; entries stay in this browser tab only"
+ },
+ {
+  "route": "#/intel/bus-factor",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Bus-factor",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 64,
+   "15": 30,
+   "17": 30,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 44,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 16
+  },
+  "pads": {
+   "16px 16px": 16
+  },
+  "chars": 3826,
+  "pageH": 4454,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/skills",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Skills and gigs",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Confirm"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 48,
+   "15": 15,
+   "17": 28,
+   "22": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 57,
+  "smallTaps": 12,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 5,
+   "24px 24px": 2
+  },
+  "chars": 2728,
+  "pageH": 3484,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/ramp",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "New-hire progress",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 36,
+   "17": 18,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 26,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "16px 16px": 2
+  },
+  "chars": 1491,
+  "pageH": 1456,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/intel/one-on-one",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "1-on-1",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Add topic"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 41,
+   "15": 21,
+   "17": 23,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 48,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 11
+  },
+  "pads": {
+   "16px 16px": 10,
+   "24px 24px": 1
+  },
+  "chars": 1660,
+  "pageH": 3111,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/role-creep",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Role review prompts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Book a review"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 61,
+   "15": 2,
+   "17": 40,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 4
+  },
+  "chars": 3093,
+  "pageH": 3433,
+  "anims": 0,
+  "empty": "Nothing is written to a grade, and the people checked are told nothing by this page"
+ },
+ {
+  "route": "#/intel/contractors",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Contractor signals",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Prompt for review"
+  },
+  "tables": 4,
+  "fonts": {
+   "12": 39,
+   "13": 118,
+   "15": 6,
+   "17": 30,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 7
+  },
+  "chars": 2866,
+  "pageH": 3420,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/clash",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Calendar check",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 32,
+   "17": 20,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 42,
+  "smallTaps": 12,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 883,
+  "pageH": 1527,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/housing",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Housing and bed-space is not on for your company",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 187,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 14,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 176,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/ppe",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "PPE and uniform is not on for your company",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 169,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 14,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 14,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 164,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/roll-call",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Roll-call",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Start for 30 people"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "15": 2,
+   "17": 7,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 824,
+  "pageH": 1110,
+  "anims": 0,
+  "empty": "Nothing here tracks where anyone is"
+ },
+ {
+  "route": "#/intel/ops-settings",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 163,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/liability",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Liability ticker",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "55.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 159,
+   "13": 306,
+   "15": 3,
+   "17": 49,
+   "22": 8
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 618,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 596,
+    "client": 356
+   }
+  ],
+  "taps": 25,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 6
+  },
+  "pads": {
+   "16px 16px": 5,
+   "0px 0px": 1
+  },
+  "chars": 7441,
+  "pageH": 6302,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/intel-pay/wps",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Bank file check",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 62,
+   "15": 7,
+   "17": 17,
+   "22": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 382
+   }
+  ],
+  "taps": 55,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 8
+  },
+  "pads": {
+   "16px 16px": 8
+  },
+  "chars": 2091,
+  "pageH": 2489,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/recurring",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Recurring charges",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 15,
+   "13": 88,
+   "15": 2,
+   "17": 16,
+   "22": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 382
+   }
+  ],
+  "taps": 55,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "a",
+    "w": 283,
+    "h": 22,
+    "text": "Monthly PRO retainer: price up"
+   },
+   {
+    "el": "a",
+    "w": 279,
+    "h": 22,
+    "text": "Data analysis licence: price u"
+   },
+   {
+    "el": "a",
+    "w": 313,
+    "h": 22,
+    "text": "Wps file processing fee: new t"
+   }
+  ],
+  "radii": {
+   "12px": 11
+  },
+  "pads": {
+   "16px 16px": 11
+  },
+  "chars": 2102,
+  "pageH": 2167,
+  "anims": 0,
+  "empty": "Findings are prompts, not decisions: nothing is cancelled and no supplier is contacted"
+ },
+ {
+  "route": "#/intel-pay/holdback",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Commission hold-back",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "133.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 5,
+  "fonts": {
+   "12": 65,
+   "13": 235,
+   "15": 1,
+   "17": 20,
+   "22": 9
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2152,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 447,
+    "client": 322
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 426,
+    "client": 322
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 429,
+    "client": 322
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 447,
+    "client": 322
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 425,
+    "client": 322
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 14
+  },
+  "pads": {
+   "16px 16px": 9,
+   "0px 0px": 5
+  },
+  "chars": 3799,
+  "pageH": 4265,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/slider",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Compensation slider",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 51,
+   "17": 35,
+   "22": 7
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2152,
+    "client": 382
+   }
+  ],
+  "taps": 39,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "summary",
+    "w": 358,
+    "h": 26,
+    "text": "Locked: not offered"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 2452,
+  "pageH": 2197,
+  "anims": 0,
+  "empty": "No proposal yet"
+ },
+ {
+  "route": "#/intel-pay/travel",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Business travel",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 19,
+   "13": 73,
+   "15": 7,
+   "17": 44,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2152,
+    "client": 382
+   }
+  ],
+  "taps": 39,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 4,
+   "24px 24px": 1
+  },
+  "chars": 2902,
+  "pageH": 2942,
+  "anims": 0,
+  "empty": "Nothing here says a per diem is tax-free or deductible"
+ },
+ {
+  "route": "#/intel-pay/dependants",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Dependants and allowances",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "153px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 15,
+   "13": 93,
+   "15": 1,
+   "17": 21,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1178,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1ndh9_92",
+    "scroll": 415,
+    "client": 356
+   }
+  ],
+  "taps": 29,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "12px 16px": 1,
+   "0px 0px": 1,
+   "16px 16px": 3
+  },
+  "chars": 1986,
+  "pageH": 2220,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/lattice",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Career lattice",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "172.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 3,
+   "13": 53,
+   "15": 1,
+   "17": 9,
+   "22": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2054,
+    "client": 382
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "16px 16px": 3,
+   "0px 0px": 1
+  },
+  "chars": 1724,
+  "pageH": 1605,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel-pay/settings",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay intelligence settings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Save"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 46,
+   "15": 3,
+   "17": 13,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2703,
+    "client": 382
+   }
+  ],
+  "taps": 46,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1941,
+  "pageH": 2309,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/exit",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Regulated exits",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "75px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Show the steps"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 112,
+   "15": 1,
+   "17": 9,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_lv7e0_175",
+    "scroll": 450,
+    "client": 377
+   },
+   {
+    "el": "div._tableWrap_lv7e0_175",
+    "scroll": 409,
+    "client": 377
+   }
+  ],
+  "taps": 53,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "a._link_lv7e0_316",
+    "w": 52,
+    "h": 37,
+    "text": "James Whitfield"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 4760,
+  "pageH": 3505,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/knowledge",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leaver knowledge",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 39,
+   "17": 12,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   }
+  ],
+  "taps": 31,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 1442,
+  "pageH": 1653,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/survey",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Exit follow-up survey",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "55.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Record the leaver's answ"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 62,
+   "15": 1,
+   "17": 10,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "16px 16px": 3
+  },
+  "chars": 1415,
+  "pageH": 2132,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/alumni",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 163,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/decisions",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Decision log",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 80,
+   "15": 3,
+   "17": 21,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_lv7e0_175",
+    "scroll": 476,
+    "client": 358
+   }
+  ],
+  "taps": 32,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3,
+   "8px": 8
+  },
+  "pads": {
+   "16px 16px": 3,
+   "12px 16px": 1,
+   "12px 12px": 7
+  },
+  "chars": 2535,
+  "pageH": 3335,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/intel/retention",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 163,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/pulse",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Weekly pulse",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Demo: ask as if today we"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 50,
+   "15": 1,
+   "17": 11,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1451,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4,
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 4,
+   "12px 16px": 1
+  },
+  "chars": 859,
+  "pageH": 2087,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/concerns",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Concerns",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": null,
+  "btn": null,
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 1,
+   "17": 6,
+   "22": 2,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1434,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5,
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 4,
+   "24px 24px": 1,
+   "12px 16px": 1
+  },
+  "chars": 615,
+  "pageH": 1194,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/room",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Data room",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Open"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 117,
+   "15": 13,
+   "17": 26,
+   "22": 3,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 382
+   }
+  ],
+  "taps": 72,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 10,
+   "8px": 7
+  },
+  "pads": {
+   "16px 16px": 8,
+   "12px 12px": 7,
+   "24px 24px": 2
+  },
+  "chars": 2902,
+  "pageH": 4090,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/intel/esg",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Workforce report for ESG reporting",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 3,
+  "fonts": {
+   "12": 1,
+   "13": 95,
+   "15": 2,
+   "17": 12,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_lv7e0_175",
+    "scroll": 642,
+    "client": 324
+   }
+  ],
+  "taps": 48,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5,
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 5,
+   "12px 16px": 1
+  },
+  "chars": 2325,
+  "pageH": 3066,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/culture-settings",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "People and culture modules",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Demo tenant"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 58,
+   "15": 4,
+   "17": 28,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2206,
+    "client": 382
+   }
+  ],
+  "taps": 46,
+  "smallTaps": 10,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Regulated roles in the exit fl"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Knowledge capture at exit: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Follow-up exit survey: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Anonymous concerns channel: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Decision post-mortem log: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Retention indicators: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Anonymous weekly pulse: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Investor and board data room: "
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "ESG workforce report: on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Alumni list and boomerang aler"
+   }
+  ],
+  "radii": {
+   "8px": 11,
+   "12px": 2
+  },
+  "pads": {
+   "12px 16px": 1,
+   "16px 16px": 2,
+   "12px 12px": 10
+  },
+  "chars": 3045,
+  "pageH": 3284,
+  "anims": 0,
+  "empty": "Nothing here says the product, or your use of it, is lawful"
+ },
+ {
+  "route": "#/intel/report",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Raise a concern",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 32,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 358,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Send concern"
+  },
+  "tables": 0,
+  "fonts": {
+   "13": 7,
+   "15": 2,
+   "17": 4,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 5,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 455,
+  "pageH": 1000,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/whatif",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Labour-law what-if",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "60.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 11,
+   "13": 117,
+   "15": 2,
+   "17": 9,
+   "22": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1879,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1v1mk_184",
+    "scroll": 425,
+    "client": 358
+   }
+  ],
+  "taps": 60,
+  "smallTaps": 8,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 3,
+   "8px": 5
+  },
+  "pads": {
+   "16px 16px": 3,
+   "12px 12px": 5
+  },
+  "chars": 3813,
+  "pageH": 4234,
+  "anims": 0,
+  "empty": "Nothing here changes anything"
+ },
+ {
+  "route": "#/intel/merge",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 163,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/intel/emiratisation",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Emiratisation optimiser",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "55.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 1,
+   "13": 108,
+   "15": 1,
+   "17": 10,
+   "22": 9
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1v1mk_184",
+    "scroll": 619,
+    "client": 324
+   }
+  ],
+  "taps": 50,
+  "smallTaps": 2,
+  "smallSample": [
+   {
+    "el": "summary._muted_1v1mk_55",
+    "w": 324,
+    "h": 20,
+    "text": "Rules used and their sources"
+   },
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 7
+  },
+  "pads": {
+   "16px 16px": 7
+  },
+  "chars": 3951,
+  "pageH": 3060,
+  "anims": 0,
+  "empty": "The target is met, so there is nothing to propose"
+ },
+ {
+  "route": "#/intel/equity",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay equity",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "75px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 3,
+   "13": 78,
+   "15": 1,
+   "17": 13,
+   "22": 5
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._tableWrap_1v1mk_184",
+    "scroll": 493,
+    "client": 358
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 5
+  },
+  "pads": {
+   "16px 16px": 5
+  },
+  "chars": 2309,
+  "pageH": 2599,
+  "anims": 0,
+  "empty": "Nothing is flagged for any person and nothing changes in pay"
+ },
+ {
+  "route": "#/intel/settings",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "This page is for HR",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 145,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 13,
+   "15": 1,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 15,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 163,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/summary",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Payroll summary",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 21,
+   "13": 49,
+   "15": 19,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 38,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1131,
+  "pageH": 1339,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/departments",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Cost by department",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 19,
+   "13": 45,
+   "15": 40,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 51,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1369,
+  "pageH": 1833,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/files",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Salary file register",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 3,
+   "13": 37,
+   "15": 12,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "4px 4px": 1
+  },
+  "chars": 798,
+  "pageH": 1116,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/nationality",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Headcount by nationality",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 40,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1299,
+  "pageH": 1920,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/documents",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Documents expiring",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 639,
+   "17": 7,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 54,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 7681,
+  "pageH": 13640,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/owner-brief",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Owner brief",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 9,
+   "13": 47,
+   "15": 65,
+   "17": 9,
+   "22": 1,
+   "28": 10
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   }
+  ],
+  "taps": 56,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 3370,
+  "pageH": 4267,
+  "anims": 0,
+  "empty": "Nothing is held out now"
+ },
+ {
+  "route": "#/reports/loans",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Loans report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 19,
+   "13": 46,
+   "15": 17,
+   "17": 7,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1141,
+  "pageH": 1184,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/pension-contributions",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pension contributions",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 413,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/dews-statement",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "DEWS statement",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 141,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 25,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   }
+  ],
+  "taps": 28,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 414,
+  "pageH": 851,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/it-dashboard",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "IT dashboard",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Check the chain"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 30,
+   "15": 25,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1401,
+  "pageH": 1789,
+  "anims": 0,
+  "empty": "Nothing here says a security standard is met"
+ },
+ {
+  "route": "#/reports/elements",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Pay elements report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 27,
+   "15": 53,
+   "17": 7,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1287,
+  "pageH": 1602,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/journal",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Payroll journal",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 60,
+   "15": 130,
+   "17": 7,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 89,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 3706,
+  "pageH": 4703,
+  "anims": 0,
+  "empty": "It is not an accounting entry: nothing is posted, and account codes are for your accountan"
+ },
+ {
+  "route": "#/reports/analysis",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Analysis builder",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 38,
+   "15": 23,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "4px 4px": 1
+  },
+  "chars": 986,
+  "pageH": 1801,
+  "anims": 0,
+  "empty": "Nothing here is saved; choose again to build another table"
+ },
+ {
+  "route": "#/reports/sign-offs",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Sign-off report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 32,
+   "15": 147,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 37,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2951,
+  "pageH": 3003,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/safety-incidents",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Safety incidents report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 36,
+   "15": 27,
+   "17": 7,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 37,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "4px 4px": 1
+  },
+  "chars": 888,
+  "pageH": 1304,
+  "anims": 0,
+  "empty": "Nothing here is sent to any authority"
+ },
+ {
+  "route": "#/reports/ask",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Ask for a report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Show report"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 157,
+   "15": 1,
+   "17": 121,
+   "22": 1,
+   "25.5": 1
+  },
+  "badFonts": [
+   {
+    "px": 25.5,
+    "el": "h2.visually-hidden",
+    "text": "Ask for a report"
+   }
+  ],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   }
+  ],
+  "taps": 59,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 10217,
+  "pageH": 12146,
+  "anims": 0,
+  "empty": "Nothing is written for you"
+ },
+ {
+  "route": "#/reports/builder",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Report builder",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "height": "50px"
+  },
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Download"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 51,
+   "15": 3,
+   "17": 222,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_gkes3_52",
+    "scroll": 793,
+    "client": 310
+   }
+  ],
+  "taps": 70,
+  "smallTaps": 10,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Staff number"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Name"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Department"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Grade"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Nationality"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Joined on"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Status"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Basic salary"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": "Show Gross pay"
+   },
+   {
+    "el": "input",
+    "w": 20,
+    "h": 20,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 2990,
+  "pageH": 3947,
+  "anims": 0,
+  "empty": "No saved views yet"
+ },
+ {
+  "route": "#/reports/feed",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Link to BI tools",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "height": "229px"
+  },
+  "btn": {
+   "fontSize": "17px",
+   "fontWeight": "400",
+   "borderRadius": "12px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(255, 255, 255)",
+   "text": "Add token"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 45,
+   "17": 65,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_9g3ve_31",
+    "scroll": 483,
+    "client": 310
+   },
+   {
+    "el": "pre._code_9g3ve_125",
+    "scroll": 564,
+    "client": 308
+   },
+   {
+    "el": "pre._code_9g3ve_125",
+    "scroll": 525,
+    "client": 308
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 4
+  },
+  "pads": {
+   "24px 24px": 4
+  },
+  "chars": 3698,
+  "pageH": 4856,
+  "anims": 0,
+  "empty": "No token yet"
+ },
+ {
+  "route": "#/reports/statutory",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Statutory layouts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 165,
+  "h1left": 0,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "56px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(239, 239, 236)",
+   "text": "Employee register with n"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 240,
+   "15": 2,
+   "17": 9,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_1ijxr_35",
+    "scroll": 464,
+    "client": 390
+   }
+  ],
+  "taps": 46,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2994,
+  "pageH": 3219,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/anomalies",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Anomaly checks",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "4px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "4px",
+   "height": "75.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 25,
+   "13": 133,
+   "15": 17,
+   "17": 16,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_l5ilc_66",
+    "scroll": 480,
+    "client": 358
+   }
+  ],
+  "taps": 63,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 3006,
+  "pageH": 3101,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/templates",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Report templates",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 40,
+   "15": 13,
+   "17": 13,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   }
+  ],
+  "taps": 48,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "8px": 6
+  },
+  "pads": {
+   "16px 16px": 6
+  },
+  "chars": 1391,
+  "pageH": 2084,
+  "anims": 0,
+  "empty": "No saved views yet"
+ },
+ {
+  "route": "#/reports/gratuity-provision",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Gratuity provision",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 29,
+   "13": 147,
+   "15": 3,
+   "17": 38,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 618,
+    "client": 382
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "2px 2px": 1
+  },
+  "chars": 3657,
+  "pageH": 3837,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/gratuity-liability",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Gratuity liability",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 21,
+   "13": 80,
+   "15": 45,
+   "17": 7,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 76,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 2446,
+  "pageH": 1844,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/employer-cost",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Employer cost",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 101,
+   "13": 127,
+   "15": 115,
+   "17": 7,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 33,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 3787,
+  "pageH": 3917,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/inspection",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Inspection pack",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "8px",
+   "paddingLeft": "16px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "16px",
+   "height": "75.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 129,
+   "13": 321,
+   "15": 3,
+   "17": 56,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "ul._months_ojcu4_32",
+    "scroll": 969,
+    "client": 358
+   }
+  ],
+  "taps": 48,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "0px 0px": 1
+  },
+  "chars": 7299,
+  "pageH": 6179,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/error-remedies",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Error-remedy record",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 7,
+   "13": 85,
+   "15": 1,
+   "17": 63,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   }
+  ],
+  "taps": 40,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 3787,
+  "pageH": 2855,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/comp-plan",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Compensation planning",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "4px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "4px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Nothing to sign off yet"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 115,
+   "13": 296,
+   "15": 3,
+   "17": 38,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2054,
+    "client": 382
+   },
+   {
+    "el": "div._scroll_1shx8_41",
+    "scroll": 480,
+    "client": 358
+   }
+  ],
+  "taps": 62,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 4785,
+  "pageH": 4342,
+  "anims": 2,
+  "empty": "Nothing to sign off yet"
+ },
+ {
+  "route": "#/reports/workforce-plan",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Workforce planning",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 21,
+   "13": 53,
+   "15": 95,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2054,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 35,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1844,
+  "pageH": 2216,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/cost-budget",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Cost and budget",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 81,
+   "13": 150,
+   "15": 35,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 75,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 3519,
+  "pageH": 2413,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/forecast",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Payroll forecast",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 49,
+   "13": 108,
+   "15": 43,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 65,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 3200,
+  "pageH": 2313,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Reports",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Show report"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 157,
+   "15": 1,
+   "17": 122,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   }
+  ],
+  "taps": 59,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 10182,
+  "pageH": 12160,
+  "anims": 0,
+  "empty": "Nothing is written for you"
+ },
+ {
+  "route": "#/reports/trend",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Payroll trend",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 65,
+   "13": 105,
+   "15": 68,
+   "17": 8,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 56,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 3150,
+  "pageH": 2792,
+  "anims": 9,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/variance",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Variance against last month",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 15,
+   "13": 49,
+   "15": 27,
+   "17": 8,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 49,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1614,
+  "pageH": 2201,
+  "anims": 25,
+  "empty": null
+ },
+ {
+  "route": "#/reports/overtime",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Overtime cost",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 23,
+   "13": 50,
+   "15": 44,
+   "17": 8,
+   "22": 1,
+   "28": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1905,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 46,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1740,
+  "pageH": 2290,
+  "anims": 14,
+  "empty": null
+ },
+ {
+  "route": "#/reports/headcount",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Headcount and turnover",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 66,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 47,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1067,
+  "pageH": 1818,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/leave",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Leave and absence",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "22.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 29,
+   "15": 37,
+   "17": 7,
+   "22": 1,
+   "28": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   },
+   {
+    "el": "div._tableScroll_7x55n_1374",
+    "scroll": 560,
+    "client": 358
+   }
+  ],
+  "taps": 36,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 1023,
+  "pageH": 1476,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/reports/dashboard-hr",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "HR dashboard",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 59,
+   "15": 50,
+   "17": 26,
+   "22": 1,
+   "28": 4
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   }
+  ],
+  "taps": 60,
+  "smallTaps": 3,
+  "smallSample": [
+   {
+    "el": "a._panelLink_1e8up_254",
+    "w": 117,
+    "h": 22,
+    "text": "Before sign-off"
+   },
+   {
+    "el": "a._panelLink_1e8up_254",
+    "w": 166,
+    "h": 22,
+    "text": "People by nationality"
+   },
+   {
+    "el": "a._panelLink_1e8up_254",
+    "w": 175,
+    "h": 22,
+    "text": "People by department"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 3066,
+  "pageH": 4081,
+  "anims": 14,
+  "empty": null
+ },
+ {
+  "route": "#/reports/audit",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Audit trail",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "17px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "height": "203.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 1,
+   "13": 355,
+   "15": 3,
+   "17": 93,
+   "22": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2314,
+    "client": 382
+   },
+   {
+    "el": "section._wrap_1grtv_1",
+    "scroll": 452,
+    "client": 390
+   }
+  ],
+  "taps": 43,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 308,
+    "h": 42,
+    "text": ""
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 11267,
+  "pageH": 9251,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/intel/merge-shared",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Shared structure drafts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 181,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 1,
+   "13": 31,
+   "17": 6,
+   "22": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1328,
+    "client": 382
+   }
+  ],
+  "taps": 32,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {},
+  "pads": {},
+  "chars": 443,
+  "pageH": 851,
+  "anims": 0,
+  "empty": "Nothing has been shared with you"
+ },
+ {
+  "route": "#/reports/board-pack",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Board report",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 19,
+   "13": 56,
+   "15": 51,
+   "17": 19,
+   "22": 1,
+   "28": 11
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   }
+  ],
+  "taps": 60,
+  "smallTaps": 0,
+  "smallSample": [],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "24px 24px": 3
+  },
+  "chars": 3112,
+  "pageH": 3301,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/reports/dashboard-exec",
+  "role": "gm",
+  "vp": "phone",
+  "shot": null,
+  "title": "Executive dashboard",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "600",
+   "lineHeight": "28px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 157,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "44px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 33,
+   "13": 97,
+   "15": 35,
+   "17": 24,
+   "22": 1,
+   "28": 6
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 1930,
+    "client": 382
+   }
+  ],
+  "taps": 65,
+  "smallTaps": 12,
+  "smallSample": [
+   {
+    "el": "a._panelLink_1e8up_254",
+    "w": 117,
+    "h": 22,
+    "text": "Before sign-off"
+   },
+   {
+    "el": "a._panelLink_1e8up_254",
+    "w": 216,
+    "h": 22,
+    "text": "Gross pay, month on month"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Feb"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Mar"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Apr"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, May"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Jun"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Jul"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Aug"
+   },
+   {
+    "el": "a._barLink_1e8up_679",
+    "w": 34,
+    "h": 276,
+    "text": "Variance, Sep"
+   }
+  ],
+  "radii": {
+   "12px": 3
+  },
+  "pads": {
+   "20px 20px": 3
+  },
+  "chars": 3771,
+  "pageH": 4356,
+  "anims": 29,
+  "empty": "Net pay with no valid bank account yet"
+ }
+]

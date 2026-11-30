@@ -1,0 +1,126 @@
+[
+ {
+  "route": "#/",
+  "role": "hr",
+  "vp": "laptop",
+  "shot": "../../docs/ux-review/shots/shell/home--hr-laptop.jpg",
+  "title": "Today",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "500",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.28px"
+  },
+  "h1top": 207,
+  "h1left": 248,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1064,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "57px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 933,730.94\nAED\n933,7"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 86,
+   "13": 374,
+   "15": 157,
+   "17": 10,
+   "22": 10,
+   "28": 26,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 91,
+  "smallTaps": 39,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 543,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 13 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 171,
+    "h": 34,
+    "text": "FK\nSigned in as\nFatima Al Ketb"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 17
+  },
+  "pads": {
+   "16px 24px": 17
+  },
+  "chars": 2601,
+  "pageH": 1625,
+  "anims": 39,
+  "empty": ""
+ }
+]

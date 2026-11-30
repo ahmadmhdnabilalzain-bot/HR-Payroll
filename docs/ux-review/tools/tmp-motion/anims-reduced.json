@@ -1,0 +1,121 @@
+{
+ "Home load": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 0
+ },
+ "Home>People": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 4
+ },
+ "tab Needs action": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 3
+ },
+ "group tab Overview": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 51
+ },
+ "org chart": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 56
+ },
+ "People>Pay run": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 354
+ },
+ "Reports summary": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 56
+ },
+ "Reports trend": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 75
+ },
+ "crm": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 46
+ },
+ "crm pipeline": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 49
+ },
+ "ledger journals": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 48
+ },
+ "insights": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 0
+ },
+ "time-off": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 130
+ },
+ "Home": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 140
+ },
+ "drawer open": {
+  "anims": {
+   "waapi @ DIV._layer_1oy2e_64 dur=120 end=120 iter=1": 3
+  },
+  "css": [],
+  "settledAfterMs": 88
+ },
+ "drawer close": {
+  "anims": {
+   "waapi @ DIV._layer_1oy2e_64 dur=120 end=120 iter=1": 3
+  },
+  "css": [],
+  "settledAfterMs": 133
+ },
+ "palette open": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 3
+ },
+ "palette type": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 0
+ },
+ "palette close": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 14
+ },
+ "bell menu": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 13
+ },
+ "role menu open": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 2
+ },
+ "role switch GM": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 2
+ },
+ "fold rail": {
+  "anims": {},
+  "css": [],
+  "settledAfterMs": 49
+ }
+}

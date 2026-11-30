@@ -1,0 +1,2941 @@
+[
+ {
+  "route": "#/purchase/requisitions",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-requisitions--gm-desktop.jpg",
+  "title": "Purchase requisitions",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "38px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 7,
+   "13": 68,
+   "15": 21,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 70,
+  "smallTaps": 50,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 2
+  },
+  "pads": {
+   "12px 12px": 2
+  },
+  "chars": 1057,
+  "pageH": 953,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/purchase/rfq",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-rfq--gm-desktop.jpg",
+  "title": "Supplier quotes",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "38px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 59,
+   "15": 17,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 66,
+  "smallTaps": 46,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 803,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/purchase/orders",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-orders--gm-desktop.jpg",
+  "title": "Purchase orders",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "59.5px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "1\nWaiting for sign-off"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 9,
+   "13": 73,
+   "15": 26,
+   "22": 3,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 71,
+  "smallTaps": 45,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 6
+  },
+  "pads": {
+   "12px 12px": 6
+  },
+  "chars": 1479,
+  "pageH": 1064,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/purchase/receipts",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-receipts--gm-desktop.jpg",
+  "title": "Goods received",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 60,
+   "15": 27,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 66,
+  "smallTaps": 44,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 3
+  },
+  "pads": {
+   "12px 12px": 3
+  },
+  "chars": 1153,
+  "pageH": 972,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/purchase/bills",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-bills--gm-desktop.jpg",
+  "title": "Bills to match",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "38px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 66,
+   "15": 33,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 69,
+  "smallTaps": 49,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 4
+  },
+  "pads": {
+   "12px 12px": 4
+  },
+  "chars": 1357,
+  "pageH": 1175,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/purchase/commitments",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-commitments--gm-desktop.jpg",
+  "title": "Commitments and open orders",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "height": "92.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 53,
+   "13": 141,
+   "15": 52,
+   "17": 1,
+   "22": 2,
+   "28": 1,
+   "56": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 98,
+  "smallTaps": 70,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 3373,
+  "pageH": 1483,
+  "anims": 0,
+  "empty": "Signed off, no order yet"
+ },
+ {
+  "route": "#/purchase/performance",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-performance--gm-desktop.jpg",
+  "title": "Supplier performance",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "61px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 2,
+  "fonts": {
+   "12": 57,
+   "13": 192,
+   "15": 19,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 3486,
+    "client": 1160
+   }
+  ],
+  "taps": 113,
+  "smallTaps": 85,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 4040,
+  "pageH": 1230,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/purchase/settings",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-settings--gm-desktop.jpg",
+  "title": "Purchase settings",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Save tolerances"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 51,
+   "15": 37,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 2206,
+    "client": 1160
+   }
+  ],
+  "taps": 70,
+  "smallTaps": 41,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 2
+  },
+  "pads": {
+   "12px 12px": 2
+  },
+  "chars": 1893,
+  "pageH": 1730,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/stock/items",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-items--gm-desktop.jpg",
+  "title": "Stock items",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 13,
+   "13": 89,
+   "15": 27,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 87,
+  "smallTaps": 64,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 5
+  },
+  "pads": {
+   "12px 12px": 5
+  },
+  "chars": 1596,
+  "pageH": 1202,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/stock/movements",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-movements--gm-desktop.jpg",
+  "title": "Stock movements",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "38px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "All"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 13,
+   "13": 105,
+   "15": 52,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 92,
+  "smallTaps": 70,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 5
+  },
+  "pads": {
+   "12px 12px": 5
+  },
+  "chars": 2254,
+  "pageH": 1482,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/stock/low",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-low--gm-desktop.jpg",
+  "title": "Low stock",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 77,
+   "15": 17,
+   "22": 2,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 80,
+  "smallTaps": 59,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 1460,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/stock/valuation",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-valuation--gm-desktop.jpg",
+  "title": "Stock valuation",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "height": "48.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 37,
+   "13": 122,
+   "15": 61,
+   "17": 1,
+   "22": 2,
+   "28": 1,
+   "56": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 106,
+  "smallTaps": 80,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "12px 12px": 1
+  },
+  "chars": 3155,
+  "pageH": 1344,
+  "anims": 0,
+  "empty": ""
+ },
+ {
+  "route": "#/stock/locations",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-locations--gm-desktop.jpg",
+  "title": "Locations",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 11,
+   "13": 87,
+   "15": 25,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 81,
+  "smallTaps": 59,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 4
+  },
+  "pads": {
+   "12px 12px": 4
+  },
+  "chars": 1496,
+  "pageH": 953,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/stock/transfers",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-transfers--gm-desktop.jpg",
+  "title": "Transfers",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "20.5px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 0.00\nAED\n0.00\nHow th"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 5,
+   "13": 83,
+   "15": 17,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 86,
+  "smallTaps": 64,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1543,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "Moving stock between places posts nothing to the books"
+ },
+ {
+  "route": "#/stock/reservations",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-reservations--gm-desktop.jpg",
+  "title": "Reservations",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "6px",
+   "height": "38px",
+   "paddingLeft": "12px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Held"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 81,
+   "15": 18,
+   "22": 2,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 86,
+  "smallTaps": 64,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 2
+  },
+  "pads": {
+   "24px 24px": 2
+  },
+  "chars": 1604,
+  "pageH": 1009,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/stock/counts",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-counts--gm-desktop.jpg",
+  "title": "Stock counts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 73,
+   "15": 17,
+   "22": 1,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 81,
+  "smallTaps": 59,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "12px": 1
+  },
+  "pads": {
+   "24px 24px": 1
+  },
+  "chars": 1072,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/stock/receipts",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-receipts--gm-desktop.jpg",
+  "title": "Receipts",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": null,
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 74,
+   "15": 16,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 81,
+  "smallTaps": 59,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1191,
+  "pageH": 953,
+  "anims": 0,
+  "empty": "Nothing is stored for that: it is worked out from the receipts"
+ },
+ {
+  "route": "#/stock/by-place",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-by-place--gm-desktop.jpg",
+  "title": "Stock by location",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "letterSpacing": "0.2px",
+   "backgroundColor": "rgb(241, 242, 244)"
+  },
+  "td": {
+   "fontSize": "15px",
+   "paddingTop": "12px",
+   "paddingLeft": "16px",
+   "height": "48.5px"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 13,
+   "13": 92,
+   "15": 60,
+   "17": 1,
+   "22": 2,
+   "28": 1,
+   "56": 3
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 99,
+  "smallTaps": 73,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 2248,
+  "pageH": 1056,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/stock/variances",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/stock-variances--gm-desktop.jpg",
+  "title": "Count variances",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 199,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgb(16, 21, 28)",
+   "text": "Download PDF"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 7,
+   "13": 82,
+   "15": 21,
+   "17": 1,
+   "22": 3,
+   "28": 1,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [
+   {
+    "el": "ul._tabs_zx20y_9",
+    "scroll": 5691,
+    "client": 1160
+   }
+  ],
+  "taps": 84,
+  "smallTaps": 59,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 1,
+   "12px": 1
+  },
+  "pads": {
+   "12px 12px": 1,
+   "24px 24px": 1
+  },
+  "chars": 1593,
+  "pageH": 997,
+  "anims": 0,
+  "empty": "Nothing here"
+ },
+ {
+  "route": "#/purchase/requisitions/req-s2",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-requisitions-req-s2--gm-desktop.jpg",
+  "title": "Requisition REQ-0002",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "400",
+   "borderRadius": "0px",
+   "height": "20.5px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "AED 2,050.00\nAED\n2,050.0"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 13,
+   "13": 71,
+   "15": 18,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 35,
+  "smallTaps": 16,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1097,
+  "pageH": 1142,
+  "anims": 0,
+  "empty": "Nothing is ordered from it yet"
+ },
+ {
+  "route": "#/purchase/requisitions/new",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-requisitions-new--gm-desktop.jpg",
+  "title": "Raise a requisition",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": null,
+  "td": null,
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Add a line"
+  },
+  "tables": 0,
+  "fonts": {
+   "12": 3,
+   "13": 36,
+   "15": 20,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 43,
+  "smallTaps": 14,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "12px 12px": 1
+  },
+  "chars": 937,
+  "pageH": 1153,
+  "anims": 0,
+  "empty": "Nothing is ordered from this form"
+ },
+ {
+  "route": "#/purchase/orders/po-s1",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-orders-po-s1--gm-desktop.jpg",
+  "title": "PO-0001 v1",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How this is worked out"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 13,
+   "13": 87,
+   "15": 29,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 46,
+  "smallTaps": 20,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1474,
+  "pageH": 1782,
+  "anims": 0,
+  "empty": null
+ },
+ {
+  "route": "#/purchase/orders/po-s2",
+  "role": "gm",
+  "vp": "desktop",
+  "shot": "../../docs/ux-review/shots/purchase/purchase-orders-po-s2--gm-desktop.jpg",
+  "title": "PO-0002 v1",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "28px",
+   "fontWeight": "600",
+   "lineHeight": "34px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.4px"
+  },
+  "h1top": 183,
+  "h1left": 260,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 1224,
+  "th": {
+   "fontSize": "13px",
+   "fontWeight": "600",
+   "textTransform": "none",
+   "color": "rgb(21, 23, 26)",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "13px",
+   "paddingTop": "8px",
+   "paddingLeft": "12px",
+   "height": "36.5px"
+  },
+  "btn": {
+   "fontSize": "13px",
+   "fontWeight": "500",
+   "borderRadius": "0px",
+   "height": "44px",
+   "paddingLeft": "0px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "How this is worked out"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 13,
+   "13": 89,
+   "15": 28,
+   "28": 1
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 47,
+  "smallTaps": 21,
+  "smallSample": [
+   {
+    "el": "a._brand_113a9_40",
+    "w": 184,
+    "h": 26,
+    "text": ""
+   },
+   {
+    "el": "button._search_113a9_68",
+    "w": 640,
+    "h": 40,
+    "text": "Ask, search or run a command\nS"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._bell_psuee_180",
+    "w": 34,
+    "h": 34,
+    "text": "Notifications, 14 unread"
+   },
+   {
+    "el": "a._iconBtn_113a9_119._btn_1h60e_3",
+    "w": 34,
+    "h": 34,
+    "text": "Messages"
+   },
+   {
+    "el": "button._langBtn_113a9_120",
+    "w": 53,
+    "h": 34,
+    "text": "العربية\nArabic text is checked"
+   },
+   {
+    "el": "button._iconBtn_113a9_119",
+    "w": 34,
+    "h": 34,
+    "text": "Display and language"
+   },
+   {
+    "el": "button._iconBtn_113a9_119._amounts_113a9_95",
+    "w": 123,
+    "h": 34,
+    "text": "Hide amounts"
+   },
+   {
+    "el": "button._roleBtn_113a9_219",
+    "w": 180,
+    "h": 34,
+    "text": "KN\nSigned in as\nKhalid Al Nuai"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "All pages"
+   },
+   {
+    "el": "button._footBtn_1chry_109",
+    "w": 199,
+    "h": 40,
+    "text": "Fold the rail"
+   }
+  ],
+  "radii": {},
+  "pads": {},
+  "chars": 1437,
+  "pageH": 1791,
+  "anims": 0,
+  "empty": null
+ }
+]

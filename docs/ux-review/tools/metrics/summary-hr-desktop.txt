@@ -1,0 +1,270 @@
+routes: 543
+
+## h1 count != 1
+#/people h1x2
+#/talent-payprop/table h1x2
+
+## h1 style (size/weight/lh)
+523x 28px/600/34px  e.g. #/absence
+12x 22px/600/33px  e.g. #/contracts
+7x 28px/500/34px  e.g. #/
+1x 17px/600/22.1px  e.g. #/people
+
+## h1 top px
+401x 199  e.g. #/absence
+81x 183  e.g. #/assets/register
+19x 159  e.g. #/assist/ask
+18x 245  e.g. #/pay-run/more/prior
+7x 229  e.g. #/pay-run/settlements/emp-001
+3x 232  e.g. #/pay-run/fix
+2x 217  e.g. #/pay-run/check
+2x 243  e.g. #/taxreturns/vat
+2x 438  e.g. #/doc
+1x 16  e.g. #/intel/report
+1x 175  e.g. #/second-step
+1x 200  e.g. #/people/appraisal/apr-cyc-2026-q4-emp-007
+1x 202  e.g. #/people
+1x 207  e.g. #/
+1x 231  e.g. #/setup/wps-route
+1x 247  e.g. #/uxpeople
+1x 281  e.g. #/pay-run/corrections
+
+## h1 left px
+483x 260  e.g. #/absence
+31x 152  e.g. #/pay-run/settlements/emp-001
+17x 216  e.g. #/assist/ask
+4x 248  e.g. #/notify-email/settings
+3x 336  e.g. #/people/emp-001
+1x 232  e.g. #/people
+1x 308  e.g. #/people/appraisal/apr-cyc-2026-q4-emp-007
+1x 416  e.g. #/intel/report
+1x 480  e.g. #/people/esign/link
+1x 630  e.g. #/partleave/setup
+
+## main padding (top/left) + width
+511x 0px/0px w1224  e.g. #/absence
+31x 0px/0px w1440  e.g. #/pay-run/settlements/emp-001
+1x 0px/0px w608  e.g. #/intel/report
+
+## th style
+49x 13px/500/none/pad 12px 16px/bg rgb(241, 242, 244)/rgb(91, 96, 104)  e.g. #/assets/report
+30x 13px/500/none/pad 8px 12px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/desk/asof
+15x 13px/600/none/pad 12px 12px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/einvoice
+11x 13px/700/none/pad 8px 12px/bg rgba(0, 0, 0, 0)/rgb(21, 23, 26)  e.g. #/absence/balances
+8x 13px/600/none/pad 8px 12px/bg rgba(0, 0, 0, 0)/rgb(21, 23, 26)  e.g. #/assets/categories
+4x 13px/500/none/pad 0px 0px/bg rgb(241, 242, 244)/rgb(91, 96, 104)  e.g. #/time-off/more/cover
+4x 13px/400/none/pad 8px 8px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/people/recruiting/postings
+3x 13px/700/none/pad 8px 8px/bg rgba(0, 0, 0, 0)/rgb(21, 23, 26)  e.g. #/assist/rules
+3x 13px/500/none/pad 12px 16px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/pay-run/gate/what-if
+3x 13px/600/none/pad 8px 8px/bg rgb(241, 242, 244)/rgb(21, 23, 26)  e.g. #/time-off/shifts
+1x 15px/700/none/pad 1px 1px/bg rgba(0, 0, 0, 0)/rgb(21, 23, 26)  e.g. #/people/growth/appraisals/cyc-2026-q4/reports
+1x 12px/500/none/pad 4px 1px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/time-off
+1x 13px/400/none/pad 8px 1px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/pay-run/approve
+1x 13px/500/none/pad 10px 0px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/pay-run/pay
+1x 13px/500/none/pad 8px 8px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/time-off/schedules
+1x 13px/500/none/pad 8px 12px/bg rgb(255, 255, 255)/rgb(91, 96, 104)  e.g. #/people/talent/skills
+1x 13px/500/none/pad 8px 16px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/reports/inspection
+1x 15px/600/none/pad 12px 12px/bg rgba(0, 0, 0, 0)/rgb(91, 96, 104)  e.g. #/reports/audit
+1x 15px/700/none/pad 12px 12px/bg rgba(0, 0, 0, 0)/rgb(21, 23, 26)  e.g. #/talent-assess/results
+1x 13px/500/none/pad 0px 16px/bg rgb(255, 255, 255)/rgb(21, 23, 26)  e.g. #/time-off/roster
+
+## td style
+52x 15px/pad 12px 16px  e.g. #/assets/report
+50x 13px/pad 8px 12px  e.g. #/absence/balances
+15x 13px/pad 12px 12px  e.g. #/einvoice
+7x 13px/pad 8px 8px  e.g. #/assist/rules
+5x 13px/pad 0px 0px  e.g. #/time-off/more/cover
+4x 15px/pad 8px 8px  e.g. #/people/recruiting/postings
+2x 15px/pad 12px 12px  e.g. #/reports/audit
+1x 15px/pad 1px 1px  e.g. #/people/growth/appraisals/cyc-2026-q4/reports
+1x 15px/pad 0px 0px  e.g. #/time-off
+1x 15px/pad 12px 1px  e.g. #/pay-run/approve
+1x 15px/pad 10px 0px  e.g. #/pay-run/pay
+1x 13px/pad 8px 16px  e.g. #/reports/inspection
+
+## first button
+282x 44px/15px/500/r8px  e.g. #/absence
+49x 44px/13px/500/r6px  e.g. #/setup/request-templates
+13x 32px/15px/500/r8px  e.g. #/books/payables
+8x 20.5px/13px/400/r0px  e.g. #/assets/run
+8x 44px/13px/400/r999px  e.g. #/assist/rules
+8x 38px/13px/500/r6px  e.g. #/engage/wall
+7x 32px/13px/500/r999px  e.g. #/me/ask
+7x 44px/15px/500/r0px  e.g. #/dimport
+5x 57px/15px/400/r0px  e.g. #/
+4x 44px/13px/400/r8px  e.g. #/ledger/feed
+4x 44px/15px/400/r8px  e.g. #/people/emp-001
+3x 44px/13px/500/r0px  e.g. #/dayrules/days
+3x 31.7969px/15px/400/r0px  e.g. #/learning
+2x 23.5px/13px/400/r0px  e.g. #/airticket/register
+2x 23.5px/22px/600/r0px  e.g. #/assets/register
+2x 44px/15px/400/r0px  e.g. #/people/team/grades
+
+## card-like radii
+942x 12px in 50 modules
+489x 8px in 29 modules
+13x 20px in 1 modules
+2x 14px in 2 modules
+
+## card-like padding (top left)
+699x 16px 16px in 27 modules
+387x 12px 12px in 19 modules
+216x 24px 24px in 31 modules
+56x 8px 12px in 5 modules
+37x 0px 0px in 7 modules
+22x 12px 16px in 7 modules
+17x 16px 24px in 1 modules
+7x 32px 24px in 6 modules
+3x 32px 32px in 1 modules
+1x 32px 16px in 1 modules
+1x 24px 16px in 1 modules
+
+## fonts used (px: count)
+{"12":7315,"13":40041,"15":26827,"17":1385,"22":404,"28":818,"56":112,"10.8":11,"22.5":11,"17.6":1}
+
+## off-token fonts
+#/absence/balances: 10.8px small "The law: 15"; 10.8px small "The law: 30"; 10.8px small "The law: 90"
+#/desk/midday: 22.5px h2 "Your midday-break setting"
+#/desk/remit: 22.5px h2 "New instruction"; 22.5px h2 "My instructions"; 22.5px h2 "Use across the company"
+#/desk/residence: 22.5px h2 "Declare a trip"; 22.5px h2 "Your company's limit and alerts"
+#/engage/give: 10.8px small "No cash value: leave out amounts, prices"
+#/exppolicy/setup: 22.5px h2 "Limits"; 22.5px h2 "Versions"
+#/hirepol: 17.6px h3 "Add a position"
+#/me/policies: 22.5px h2 "All policies"
+#/reports/ask: 22.5px h2.visually-hidden "Ask for a report"
+#/runkey: 22.5px h2._title_t49hm_25 "Runs started here"
+
+## page wider than viewport
+
+
+## elements past the edge (no scroller parent)
+
+
+## sideways scrollers
+433x ul._tabs  e.g. #/absence
+2x ul._tabs+div._scroll  e.g. #/people/talent/skills
+1x div._board  e.g. #/crm/pipeline
+
+## widest scrollers
+#/accountant ul._tabs_zx20y_9 5691/1160
+#/assets/register ul._tabs_zx20y_9 5691/1160
+#/assets/categories ul._tabs_zx20y_9 5691/1160
+#/assets/run ul._tabs_zx20y_9 5691/1160
+#/assets/report ul._tabs_zx20y_9 5691/1160
+#/ledger/feed ul._tabs_zx20y_9 5691/1160
+#/books/statements ul._tabs_zx20y_9 5691/1160
+#/books/close ul._tabs_zx20y_9 5691/1160
+#/books/recurring ul._tabs_zx20y_9 5691/1160
+#/books/import ul._tabs_zx20y_9 5691/1160
+#/books/payables ul._tabs_zx20y_9 5691/1160
+#/books/integrity ul._tabs_zx20y_9 5691/1160
+#/budgets/plan ul._tabs_zx20y_9 5691/1160
+#/budgets/actual ul._tabs_zx20y_9 5691/1160
+#/budgets/approval ul._tabs_zx20y_9 5691/1160
+
+## tap targets <44: worst routes
+#/budgets/actual 140/158
+#/reports/journal 102/116
+#/ledger/accounts 96/109
+#/purchase/performance 85/113
+#/taxreturns/vat 85/107
+#/insights/analysis/content 82/99
+#/stock/valuation 80/106
+#/sales/aging 79/93
+#/gratacc 78/97
+#/learning 77/107
+#/reports/documents 77/90
+#/time-off/team-today 77/105
+#/assets/report 75/93
+#/taxreturns/ct 74/92
+#/stock/by-place 73/99
+#/einvoice 72/88
+#/people/growth/appraisals/cyc-2026-q4/calibration 70/100
+#/purchase/commitments 70/98
+#/sales/invoices 70/86
+#/stock/movements 70/92
+#/reports/gratuity-liability 69/83
+#/talent-assess/interviews 69/88
+#/books/integrity 67/83
+#/insights/analysis/campaigns 67/92
+#/time-off/tasks 67/82
+
+## tap targets <44: commonest elements (from 10-per-page samples)
+1022x button._footBtn 199x40 "All pages" e.g. #/absence
+542x a.a9_40 184x26 "" e.g. #/absence
+542x button.a9_68 640x40 "Ask, search or run a command
+S" e.g. #/absence
+542x button._iconBtn._bell 34x34 "Notifications, 11 unread" e.g. #/absence
+542x a._iconBtn.h60e_3 34x34 "Messages" e.g. #/absence
+542x button._langBtn 53x34 "العربية
+Arabic text is checked" e.g. #/absence
+542x button._iconBtn 34x34 "Display and language" e.g. #/absence
+542x button._iconBtn.a9_95 123x34 "Hide amounts" e.g. #/absence
+542x button._roleBtn 171x34 "FK
+Signed in as
+Fatima Al Ketb" e.g. #/absence
+31x a 118x23 "Back to Home" e.g. #/pay-run/settlements/emp-001
+10x a._tab 148x32 "General manager list" e.g. #/pay-run/more/prior
+9x a._tab 69x32 "Pay run" e.g. #/pay-run/bonus
+4x a 44x24 "Pay run" e.g. #/pay-run/fix
+3x a._tab 59x32 "Loans" e.g. #/pay-run/more/exit
+2x a._tab 90x32 "Pay groups" e.g. #/pay-run/groups
+
+small taps total 18397 of 28514 (65%); routes with any: 542
+
+## thin pages (<250 chars)
+#/pay-run/settlements/emp-001 131ch "No such settlement"
+#/pay-run/settlements/emp-002 131ch "No such settlement"
+#/pay-run/settlements/emp-003 131ch "No such settlement"
+#/reports/inspection/room 163ch "Auditor's view"
+#/entities 180ch "Group view is off"
+#/entities/profile 180ch "Group view is off"
+#/entities/rates 180ch "Group view is off"
+#/entities/pay 180ch "Group view is off"
+#/entities/ledger 180ch "Group view is off"
+#/entities/moves 180ch "Group view is off"
+#/entities/recharges 180ch "Group view is off"
+#/exppolicy/breaches 234ch "Policy breaches"
+#/intel/housing 161ch "Housing and bed-space is not on for your company"
+#/intel/ppe 149ch "PPE and uniform is not on for your company"
+
+## longest pages
+#/doc 21024px
+#/intel/retention 7330px
+#/time-off 6924px
+#/crm/templates 6920px
+#/time-off/tasks 6850px
+#/people/verify/expiry 6848px
+#/reports/documents 6567px
+#/reports/audit 6167px
+#/setup/rules/packs 6029px
+#/reports 5794px
+#/reports/ask 5781px
+#/desk/midday 5085px
+
+## empty-state wording
+45x Nothing here  e.g. #/airticket/my
+37x   e.g. #/
+5x Nothing here yet  e.g. #/time-off/more/leave-for
+3x No version saved yet  e.g. #/airticket/setup
+3x A disposal month carries a full month too; nothing is charged after the life ends or after  e.g. #/assets/categories
+3x Nothing is sent to or accepted by any authority  e.g. #/einvoice
+3x Nothing is deleted  e.g. #/hirecost/retention
+3x Nothing here is filed or sent; entries stay in this browser tab only  e.g. #/intel/binder
+3x Demo channel: nothing is sent to anyone  e.g. #/messaging/setup
+3x Nothing is connected yet  e.g. #/setup/more/whatsapp
+2x Nothing here changes pay  e.g. #/docread
+2x Nothing is sent until a person signs it off  e.g. #/doc
+2x Demo mailbox: nothing is sent to a real address  e.g. #/notify-email/settings
+2x Nothing is imported  e.g. #/setup/migration/parallel
+2x Nothing here is sent to any authority  e.g. #/people/safety/iloe
+2x No category yet  e.g. #/pterms/people
+2x Nothing is written for you  e.g. #/reports/ask
+2x No saved views yet  e.g. #/reports/builder
+2x No step has been taken yet  e.g. #/talent-succession/map
+1x No company values yet: the law's apply  e.g. #/absence/balances
+1x Nothing is shared yet  e.g. #/accountant
+1x Nothing is ever deleted  e.g. #/assets/register
+1x No version saved yet: both are flags only  e.g. #/attpay
+1x This is a demonstration: nothing is sent to anyone and no institution is contacted  e.g. #/bankchan
+1x Nothing has been read yet  e.g. #/ledger/feed

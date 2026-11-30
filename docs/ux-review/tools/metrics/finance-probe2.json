@@ -1,0 +1,3215 @@
+{
+ "#/ledger/journals": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Journals",
+   "activeIdx": 25,
+   "activeLeft": 3297,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Journals",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Up to date",
+    "fontSize": "13px",
+    "color": "rgb(45, 106, 79)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_7x55n_1338",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 48,
+    "td": {
+     "fontSize": "15px",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 938,680.94 AED 938,680.9",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Journal:start | Date:start | Source:start | What it is:start | Amount:end | State:start",
+    "tfoot": false,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download PDF",
+    "c": "button._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Print",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Copy link",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Download",
+    "c": "button._moreBtn_7x55n_181._moreText_7x55n_192",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "underline",
+    "paddingLeft": "16px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Up to date|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(45, 106, 79)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1pzgd_1|Posted (1)|{\"fontSize\":\"15px\",\"fontWeight\":\"400\",\"height\":\"22.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/ledger/trial": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Trial balance",
+   "activeIdx": 27,
+   "activeLeft": 3509,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Trial balance",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Ready",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_7x55n_1338",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 48,
+    "td": {
+     "fontSize": "15px",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 4,950.00 AED 4,950.00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 4,950.00 AED 4,950.00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Account:start | Debit:end | Credit:end | Balance:end | Side:start",
+    "tfoot": true,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download PDF",
+    "c": "button._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Print",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Copy link",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Download",
+    "c": "button._moreBtn_7x55n_181._moreText_7x55n_192",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "underline",
+    "paddingLeft": "16px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Ready|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/books/statements": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Statements",
+   "activeIdx": 11,
+   "activeLeft": 1585,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Statements",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav._tabs_15ueo_10",
+    "role": null,
+    "label": "Statements",
+    "top": 277,
+    "n": 4,
+    "item": {
+     "c": "a._tab_15ueo_10",
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "height": "44px",
+     "borderRadius": "0px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Trial balance",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "0px",
+     "borderBottomWidth": "2px",
+     "fontWeight": "600"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Ready",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_7x55n_1338",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 48,
+    "td": {
+     "fontSize": "15px",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 4,950.00 AED 4,950.00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 4,950.00 AED 4,950.00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Account:start | Debit:end | Credit:end | Balance:end | Side:start",
+    "tfoot": true,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download PDF",
+    "c": "button._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Print",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Copy link",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Download",
+    "c": "button._moreBtn_7x55n_181._moreText_7x55n_192",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "underline",
+    "paddingLeft": "16px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Ready|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/payables/bills": {
+  "strip": {
+   "n": 31,
+   "scrollW": 3486,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Supplier bills",
+   "activeIdx": 18,
+   "activeLeft": 2084,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 31,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Supplier bills",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Supplier payables",
+    "top": 265,
+    "n": 5,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Bills",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   },
+   {
+    "nav": "div._actions_y4s5i_212",
+    "role": "group",
+    "label": "Filter bills",
+    "top": 659,
+    "n": 6,
+    "item": {
+     "c": "button._btn_tczxv_4._secondary_tczxv_6",
+     "fontSize": "15px",
+     "fontWeight": "500",
+     "height": "44px",
+     "borderRadius": "8px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "All",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "8px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Up to date",
+    "fontSize": "13px",
+    "color": "rgb(45, 106, 79)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [
+   {
+    "t": "Enter a bill",
+    "c": "a._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Up to date|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(45, 106, 79)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_y4s5i_131|Paid|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"25.5px\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgb(21, 23, 26)\",\"color\":\"rgb(246, 246, 244)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"12px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "22px",
+    "fontWeight": "500",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500",
+   "none/15px/500",
+   "none/13px/400",
+   "underline/15px/400"
+  ]
+ },
+ "#/payables/bills/bill-s1": {
+  "navs": [
+   {
+    "nav": "nav._crumbs_7x55n_38",
+    "role": null,
+    "label": "Location",
+    "top": 127,
+    "n": 1,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "0px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Bill GP-2026-0388",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(91, 96, 104)",
+     "borderRadius": "0px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "400"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Supplier payables",
+    "top": 233,
+    "n": 5,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Bills",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Open",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_y4s5i_218",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(21, 23, 26)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 37,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 3,200.00 AED 3,200.00",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 160.00 AED 160.00",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Line:start | Ledger account:start | Tax code:start | Net:start | VAT:start",
+    "tfoot": true,
+    "wrapRadius": "0px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "c": "table._table_y4s5i_218",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(21, 23, 26)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 37,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 3,200.00 AED 3,200.00",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Ledger account:start | Debit:start | Credit:start",
+    "tfoot": false,
+    "wrapRadius": "0px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Open|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_y4s5i_131|Paid|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"25.5px\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgb(21, 23, 26)\",\"color\":\"rgb(246, 246, 244)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"12px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "div._wrap_y4s5i_2",
+   "paddingLeft": "32px",
+   "paddingTop": "24px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": true,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/400",
+   "underline/13px/400"
+  ]
+ },
+ "#/budgets/plan": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Budgets",
+   "activeIdx": 17,
+   "activeLeft": 2319,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Budgets",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Budgets",
+    "top": 233,
+    "n": 4,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Budgets",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   },
+   {
+    "nav": "div._seg_tczxv_12",
+    "role": "group",
+    "label": "Show budgets",
+    "top": 522,
+    "n": 6,
+    "item": {
+     "c": "button._segItem_tczxv_12",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "38px",
+     "borderRadius": "6px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "All",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "color": "rgb(255, 255, 255)",
+     "borderRadius": "6px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Open",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Open|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1btz0_131|Signed off|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"25.5px\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgb(21, 23, 26)\",\"color\":\"rgb(246, 246, 244)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"12px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/budgets/actual": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Budget against actual",
+   "activeIdx": 18,
+   "activeLeft": 2396,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Budget against actua",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Budgets",
+    "top": 277,
+    "n": 4,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Against actual",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   },
+   {
+    "nav": "div._seg_tczxv_12",
+    "role": "group",
+    "label": "Show",
+    "top": 321,
+    "n": 2,
+    "item": {
+     "c": "button._segItem_tczxv_12",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "38px",
+     "borderRadius": "6px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Expenses",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "color": "rgb(255, 255, 255)",
+     "borderRadius": "6px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Ready",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_7x55n_1338",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 70,
+    "td": {
+     "fontSize": "15px",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 875,000.00 AED 875,000.0",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 0.00 AED 0.00 How this i",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "+AED 875,000.00 + AED 875,00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "100.0%",
+      "align": "end",
+      "fvn": "tabular-nums",
+      "fs": "15px"
+     },
+     {
+      "t": "+AED 87,500.00 + AED 87,500.",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 175,000.00 AED 175,000.0",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "0",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "15px"
+     }
+    ],
+    "heads": "Cost centre:start | Budget to date:end | Actual to date:end | Variance to date:end | Variance %:end | Reading:start | Variance this month:end | Full-year forecast:end | Reasons:start",
+    "tfoot": true,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download PDF",
+    "c": "button._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Print",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Copy link",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Download",
+    "c": "button._moreBtn_7x55n_181._moreText_7x55n_192",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "underline",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Expenses",
+    "c": "button._segItem_tczxv_12",
+    "height": "38px",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "borderRadius": "6px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgb(255, 255, 255)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "none",
+    "paddingLeft": "12px"
+   },
+   {
+    "t": "Income",
+    "c": "button._segItem_tczxv_12",
+    "height": "38px",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "borderRadius": "6px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(91, 96, 104)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "none",
+    "paddingLeft": "12px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Ready|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/assets/register": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Fixed assets",
+   "activeIdx": 6,
+   "activeLeft": 985,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Fixed assets",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Fixed assets",
+    "top": 233,
+    "n": 4,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Register",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   },
+   {
+    "nav": "div._seg_tczxv_12",
+    "role": "group",
+    "label": "Show",
+    "top": 583,
+    "n": 4,
+    "item": {
+     "c": "button._segItem_tczxv_12",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "38px",
+     "borderRadius": "6px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "All",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "color": "rgb(255, 255, 255)",
+     "borderRadius": "6px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Open",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Open|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1upbw_131|In use|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"25.5px\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"12px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/assets/report": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Asset register report",
+   "activeIdx": 9,
+   "activeLeft": 1340,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Asset register repor",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Fixed assets",
+    "top": 277,
+    "n": 4,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Report",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Ready",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_7x55n_1338",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 48,
+    "td": {
+     "fontSize": "15px",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 26,255.00 AED 26,255.00 ",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 15,272.40 AED 15,272.40 ",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 10,982.60 AED 10,982.60 ",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 15,272.40 AED 15,272.40",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Category:start | Cost:end | Accumulated depreciation:end | Net book value:end | Of which brought forward:end",
+    "tfoot": true,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "c": "table._table_1upbw_220",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(21, 23, 26)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 37,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 7,800.00 AED 7,800.00",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 6,045.00 AED 6,045.00",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 1,755.00 AED 1,755.00",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Tag:start | Description:start | Category:start | Cost:start | Accumulated depreciation:start | Net book value:start | Status:start",
+    "tfoot": true,
+    "wrapRadius": "0px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "c": "table._table_1upbw_220",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(21, 23, 26)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": null,
+    "td": null,
+    "nums": [],
+    "heads": "Tag:start | Disposal date:start | Method:start | Cost:start | Accumulated depreciation:start | Proceeds:start | Gain or loss:start",
+    "tfoot": false,
+    "wrapRadius": "0px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download PDF",
+    "c": "button._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Print",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Copy link",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Download",
+    "c": "button._moreBtn_7x55n_181._moreText_7x55n_192",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "underline",
+    "paddingLeft": "16px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Ready|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/taxreturns/vat": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "VAT return",
+   "activeIdx": 46,
+   "activeLeft": 5686,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "VAT return",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Tax returns",
+    "top": 199,
+    "n": 2,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "VAT return",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   }
+  ],
+  "h1": {
+   "top": 243,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Being prepared",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_1omnn_218",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(21, 23, 26)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 115,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 4,354,200.00 AED 4,354,2",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 217,710.00 AED 217,710.0",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 0.00 AED 0.00 How this i",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Box:start | Amount:start | VAT:start | Adjustment:start | Status:start",
+    "tfoot": false,
+    "wrapRadius": "0px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Being prepared|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1omnn_131|Being prepared|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"auto\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"12px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/taxreturns/ct": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Corporate tax workings",
+   "activeIdx": 47,
+   "activeLeft": 5776,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Corporate tax workin",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "Tax returns",
+    "top": 199,
+    "n": 2,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Corporate tax",
+     "backgroundColor": "rgb(21, 23, 26)",
+     "color": "rgb(246, 246, 244)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   }
+  ],
+  "h1": {
+   "top": 243,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Being prepared",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_1omnn_218",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(21, 23, 26)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 38,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "8px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 10,287,200.00 AED 10,287",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Line:start | Amount:start | Status:start",
+    "tfoot": false,
+    "wrapRadius": "0px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Being prepared|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1omnn_131|Being prepared|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"auto\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"12px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/einvoice": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "E-invoicing readiness",
+   "activeIdx": 20,
+   "activeLeft": 2672,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "E-invoicing readines",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav.",
+    "role": null,
+    "label": "E-invoicing",
+    "top": 297,
+    "n": 3,
+    "item": {
+     "c": "a.",
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "height": "44px",
+     "borderRadius": "8px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Readiness",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "8px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "600"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Open",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_6wzb7_162._wide_j4wrm_55",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "12px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 64,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "12px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "1",
+      "align": "start",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Check:start | Passed:start | Failing:start",
+    "tfoot": false,
+    "wrapRadius": "0px/12px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   },
+   {
+    "c": "table._table_6wzb7_162._wide_j4wrm_55",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "12px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 46,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "12px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [],
+    "heads": "Rule:start | Value:start | Status:start",
+    "tfoot": false,
+    "wrapRadius": "0px/12px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Open|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/accountant": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Accountant workspace",
+   "activeIdx": 5,
+   "activeLeft": 821,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Accountant workspace",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "div._tabs_7x55n_401",
+    "role": "tablist",
+    "label": null,
+    "top": 313,
+    "n": 3,
+    "item": {
+     "c": "button.",
+     "fontSize": "15px",
+     "fontWeight": "500",
+     "height": "44px",
+     "borderRadius": "0px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Shared items",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "0px",
+     "borderBottomWidth": "2px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span.",
+    "t": "No accountant",
+    "fontSize": "15px",
+    "color": "rgb(21, 23, 26)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [
+   {
+    "t": "Shared items",
+    "c": "button.",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "0px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "none",
+    "paddingLeft": "12px"
+   },
+   {
+    "t": "Time box",
+    "c": "button.",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "0px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(91, 96, 104)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "none",
+    "paddingLeft": "12px"
+   },
+   {
+    "t": "View log",
+    "c": "button.",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "0px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(91, 96, 104)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "none",
+    "paddingLeft": "12px"
+   }
+  ],
+  "chips": [
+   "span._pillWrap_7x55n_836|No accountant|{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"height\":\"28px\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgb(241, 242, 244)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"12px\"}",
+   "span._status_7nbct_2|No accountant|{\"fontSize\":\"13px\",\"fontWeight\":\"500\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/billing": {
+  "strip": {
+   "n": 2,
+   "scrollW": 257,
+   "clientW": 257,
+   "scrollLeft": 0,
+   "active": "Project billing",
+   "activeIdx": 0,
+   "activeLeft": 248,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(21, 23, 26)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 2,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Project billing",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "div._step_1eg01_43",
+    "role": "group",
+    "label": "Month: October 2026",
+    "top": 301,
+    "n": 1,
+    "item": {
+     "c": "a._stepLink_1eg01_50",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "8px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": null
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Open",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [
+   {
+    "t": "Draft invoice records",
+    "c": "a._btn_tczxv_4._secondary_tczxv_6",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(124, 129, 138)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "My project hours",
+    "c": "a._btn_tczxv_4._quiet_tczxv_7",
+    "height": "32px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Open|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_7x55n_612|Active|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500",
+   "none/15px/500",
+   "none/13px/400",
+   "underline/15px/500",
+   "none/15px/400"
+  ]
+ },
+ "#/ledger/matrix": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Posting matrix",
+   "activeIdx": 28,
+   "activeLeft": 3613,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Posting matrix",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "6 posting rules",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_6wzb7_162",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "600",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "paddingTop": "12px",
+     "paddingLeft": "12px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 401,
+    "td": {
+     "fontSize": "13px",
+     "paddingTop": "12px",
+     "paddingLeft": "12px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [],
+    "heads": "Event:start | Posts:start | Series:start | Rule:start | Where it stands:start",
+    "tfoot": false,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|6 posting rules|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1pzgd_1|Posted (1)|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/ledger/periods": {
+  "strip": {
+   "n": 48,
+   "scrollW": 5691,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Periods and close",
+   "activeIdx": 29,
+   "activeLeft": 3727,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 48,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Periods and close",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 183,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Up to date",
+    "fontSize": "13px",
+    "color": "rgb(45, 106, 79)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Up to date|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(45, 106, 79)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}",
+   "span._status_1pzgd_1|Closed|{\"fontSize\":\"15px\",\"fontWeight\":\"400\",\"height\":\"22.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500"
+  ]
+ },
+ "#/pay-run/recon": {
+  "strip": {
+   "n": 31,
+   "scrollW": 3486,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Bank reconciliation",
+   "activeIdx": 9,
+   "activeLeft": 955,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 181,
+    "n": 31,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Bank reconciliation",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   },
+   {
+    "nav": "nav._periods_1wv10_11",
+    "role": null,
+    "label": "Month",
+    "top": 343,
+    "n": 2,
+    "item": {
+     "c": "a._chip_1wv10_17",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "999px",
+     "borderTopWidth": "1px",
+     "paddingLeft": "16px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "October 2026",
+     "backgroundColor": "rgb(16, 21, 28)",
+     "color": "rgb(255, 255, 255)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "1px",
+     "fontWeight": "400"
+    }
+   }
+  ],
+  "h1": {
+   "top": 229,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Waiting for the bank statement",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [],
+  "chips": [
+   "a._chip_1wv10_17|September 2026|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"44px\",\"borderRadius\":\"999px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(21, 23, 26)\",\"borderTopWidth\":\"1px\",\"borderTopStyle\":\"solid\",\"paddingLeft\":\"16px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   },
+   {
+    "fontSize": "17px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500",
+   "none/13px/400"
+  ]
+ },
+ "#/gratacc": {
+  "strip": {
+   "n": 15,
+   "scrollW": 1905,
+   "clientW": 1160,
+   "scrollLeft": 0,
+   "active": "Gratuity by date",
+   "activeIdx": 13,
+   "activeLeft": 1889,
+   "activeStyle": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "fontWeight": "500",
+    "borderRadius": "999px",
+    "color": "rgb(21, 23, 26)"
+   },
+   "item": {
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "height": "32px",
+    "paddingLeft": "12px",
+    "color": "rgb(91, 96, 104)"
+   }
+  },
+  "navs": [
+   {
+    "nav": "nav._wrap_zx20y_3",
+    "role": null,
+    "label": "In this group",
+    "top": 135,
+    "n": 15,
+    "item": {
+     "c": "a._tab_zx20y_9",
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "height": "32px",
+     "borderRadius": "999px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "12px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Gratuity by date",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(21, 23, 26)",
+     "borderRadius": "999px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "500"
+    }
+   }
+  ],
+  "h1": {
+   "top": 199,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Ready",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [
+   {
+    "c": "table._table_7x55n_1338",
+    "th": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "color": "rgb(91, 96, 104)",
+     "backgroundColor": "rgb(241, 242, 244)",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "textTransform": "none",
+     "borderBottomWidth": "1px"
+    },
+    "rowH": 70,
+    "td": {
+     "fontSize": "15px",
+     "paddingTop": "12px",
+     "paddingLeft": "16px",
+     "borderBottomWidth": "1px",
+     "borderBottomColor": "rgb(227, 227, 223)"
+    },
+    "nums": [
+     {
+      "t": "AED 0.00 AED 0.00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 0.00 AED 0.00 How this i",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     },
+     {
+      "t": "AED 0.00 AED 0.00",
+      "align": "end",
+      "fvn": "lining-nums tabular-nums",
+      "fs": "13px"
+     }
+    ],
+    "heads": "Person:start | Department:start | At the start (30 September 2026):end | At the end (27 October 2026):end | Change:end | Note:start",
+    "tfoot": true,
+    "wrapRadius": "12px/0px",
+    "wrapBg": "rgba(0, 0, 0, 0)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download PDF",
+    "c": "button._btn_tczxv_4._primary_tczxv_5",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(16, 21, 28)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "Print",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Copy link",
+    "c": "button._btn_tczxv_4._quiet_tczxv_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgba(0, 0, 0, 0)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "underline",
+    "paddingLeft": "8px"
+   },
+   {
+    "t": "Download",
+    "c": "button._moreBtn_7x55n_181._moreText_7x55n_192",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "500",
+    "borderRadius": "8px",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopColor": "rgb(21, 23, 26)",
+    "borderTopStyle": "none",
+    "textDecorationLine": "underline",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "1 October 2026",
+    "c": "button._button_1x4eu_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "borderTopColor": "rgb(207, 208, 204)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   },
+   {
+    "t": "27 October 2026",
+    "c": "button._button_1x4eu_7",
+    "height": "44px",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "borderRadius": "8px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "borderTopColor": "rgb(207, 208, 204)",
+    "borderTopStyle": "solid",
+    "textDecorationLine": "none",
+    "paddingLeft": "16px"
+   }
+  ],
+  "chips": [
+   "span._state_1h1mb_74|Ready|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "nav._wrap_zx20y_3",
+   "paddingLeft": "32px",
+   "paddingTop": "8px",
+   "maxWidth": "1200px",
+   "width": "1200px"
+  },
+  "crumb": false,
+  "h2": [
+   {
+    "fontSize": "15px",
+    "fontWeight": "600",
+    "marginBottom": "0px"
+   }
+  ],
+  "links": [
+   "none/13px/500",
+   "underline/15px/400"
+  ]
+ },
+ "#/entities": {
+  "navs": [
+   {
+    "nav": "nav._crumbs_7x55n_38",
+    "role": null,
+    "label": "Location",
+    "top": 103,
+    "n": 1,
+    "item": {
+     "c": "a.",
+     "fontSize": "13px",
+     "fontWeight": "400",
+     "height": "44px",
+     "borderRadius": "0px",
+     "borderTopWidth": "0px",
+     "paddingLeft": "0px",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "textDecorationLine": "none"
+    },
+    "cur": {
+     "t": "Group view is off",
+     "backgroundColor": "rgba(0, 0, 0, 0)",
+     "color": "rgb(91, 96, 104)",
+     "borderRadius": "0px",
+     "borderBottomWidth": "0px",
+     "fontWeight": "400"
+    }
+   }
+  ],
+  "h1": {
+   "top": 159,
+   "status": {
+    "c": "span._state_1h1mb_74",
+    "t": "Open",
+    "fontSize": "13px",
+    "color": "rgb(91, 96, 104)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "0px",
+    "paddingLeft": "0px"
+   }
+  },
+  "tables": [],
+  "btns": [],
+  "chips": [
+   "span._state_1h1mb_74|Open|{\"fontSize\":\"13px\",\"fontWeight\":\"400\",\"height\":\"19.5px\",\"borderRadius\":\"0px\",\"backgroundColor\":\"rgba(0, 0, 0, 0)\",\"color\":\"rgb(91, 96, 104)\",\"borderTopWidth\":\"0px\",\"borderTopStyle\":\"none\",\"paddingLeft\":\"0px\"}"
+  ],
+  "mainPad": {
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none"
+  },
+  "inner": {
+   "c": "section.",
+   "paddingLeft": "0px",
+   "paddingTop": "0px",
+   "maxWidth": "none",
+   "width": "1224px"
+  },
+  "crumb": true,
+  "h2": [],
+  "links": [
+   "none/13px/400",
+   "underline/15px/400"
+  ]
+ }
+}

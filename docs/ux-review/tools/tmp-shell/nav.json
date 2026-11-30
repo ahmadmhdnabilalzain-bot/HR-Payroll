@@ -1,0 +1,8278 @@
+{
+ "hr": {
+  "rail": [
+   {
+    "id": "home",
+    "text": "Home",
+    "href": "#/home",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "inbox",
+    "text": "Inbox",
+    "href": "#/home/tasks",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "people",
+    "text": "People 29",
+    "href": "#/people",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "time",
+    "text": "Operations 7",
+    "href": "#/time-off",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "pay",
+    "text": "Pay 3",
+    "href": "#/pay-run/review",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "reports",
+    "text": "Reports 7",
+    "href": "#/reports/summary",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "setup",
+    "text": "Setup 3",
+    "href": "#/setup",
+    "h": 44,
+    "w": 199
+   }
+  ],
+  "pills": [
+   "People",
+   "Operations",
+   "Pay",
+   "Reports",
+   "Setup",
+   "Requests",
+   "Me"
+  ],
+  "sections": {
+   "People": [
+    {
+     "group": "Team",
+     "rows": [
+      [
+       "people.everyone",
+       "Everyone",
+       "#/people"
+      ],
+      [
+       "people.overview",
+       "Overview",
+       "#/people/team/overview"
+      ],
+      [
+       "people.positions",
+       "Positions",
+       "#/people/team/positions"
+      ],
+      [
+       "people.sites",
+       "Group staff",
+       "#/people/team/sites"
+      ],
+      [
+       "people.centres",
+       "Cost centres",
+       "#/people/team/cost-centres"
+      ],
+      [
+       "people.org",
+       "Org chart",
+       "#/people/team/org"
+      ],
+      [
+       "people.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ],
+      [
+       "intel.org-merge",
+       "Structure sandbox",
+       "#/intel/merge"
+      ],
+      [
+       "airticket.register",
+       "Air ticket register",
+       "#/airticket/register"
+      ],
+      [
+       "people.net-manage",
+       "News and pages",
+       "#/intranet/manage"
+      ],
+      [
+       "people.terms",
+       "Terms and categories",
+       "#/pterms/people"
+      ],
+      [
+       "uxpeople.care",
+       "People care",
+       "#/uxpeople"
+      ]
+     ]
+    },
+    {
+     "group": "Hiring",
+     "rows": [
+      [
+       "people.requisitions",
+       "Open positions",
+       "#/people/moves/requisitions"
+      ],
+      [
+       "people.board",
+       "Candidates",
+       "#/people/moves/board"
+      ],
+      [
+       "people.offers",
+       "Offers",
+       "#/people/moves/offers"
+      ],
+      [
+       "people.vacancies",
+       "Advertised jobs",
+       "#/people/moves/vacancies"
+      ],
+      [
+       "people.referrals",
+       "Referrals and agencies",
+       "#/people/moves/referrals"
+      ],
+      [
+       "people.hiring-budget",
+       "Hiring budget",
+       "#/people/hiring/budget"
+      ],
+      [
+       "people.hiring-requests",
+       "Hiring requests",
+       "#/people/hiring/requests"
+      ],
+      [
+       "people.recruiting",
+       "Recruiting",
+       "#/people/recruiting"
+      ],
+      [
+       "people.rec-board",
+       "Pipeline board",
+       "#/people/recruiting/board"
+      ],
+      [
+       "people.rec-interviews",
+       "Interviews",
+       "#/people/recruiting/interviews"
+      ],
+      [
+       "people.rec-offers",
+       "Recruiting offers",
+       "#/people/recruiting/offers"
+      ],
+      [
+       "people.rec-reports",
+       "Recruiting reports",
+       "#/people/recruiting/reports"
+      ],
+      [
+       "intel.alumni",
+       "Alumni",
+       "#/intel/alumni"
+      ],
+      [
+       "assess.interviews",
+       "Interview slots",
+       "#/talent-assess/interviews"
+      ],
+      [
+       "assess.sets",
+       "Question sets",
+       "#/talent-assess/sets"
+      ],
+      [
+       "assess.results",
+       "Assessment results",
+       "#/talent-assess/results"
+      ],
+      [
+       "desk.agency",
+       "Agency placements",
+       "#/desk/agency"
+      ],
+      [
+       "people.hire-cost",
+       "Hiring costs",
+       "#/hirecost"
+      ],
+      [
+       "people.hire-emirati",
+       "Emiratisation plan",
+       "#/hirecost/emirati"
+      ],
+      [
+       "people.part-time",
+       "Part-time workers",
+       "#/parttime"
+      ],
+      [
+       "people.probation-check",
+       "Probation check",
+       "#/parttime/probation"
+      ],
+      [
+       "people.rec-postings",
+       "Job postings",
+       "#/people/recruiting/postings"
+      ],
+      [
+       "people.rec-pool-match",
+       "Pool and alumni",
+       "#/people/recruiting/pool-match"
+      ],
+      [
+       "verify.cases",
+       "Background checks",
+       "#/talent-verify"
+      ]
+     ]
+    },
+    {
+     "group": "Joining and leaving",
+     "rows": [
+      [
+       "people.probation",
+       "Probation",
+       "#/people/growth/probation"
+      ],
+      [
+       "people.joiners",
+       "Joiners",
+       "#/people/moves/joiners"
+      ],
+      [
+       "people.leavers",
+       "Leavers",
+       "#/people/moves/leavers"
+      ],
+      [
+       "people.transfers",
+       "Transfers",
+       "#/people/moves/transfers"
+      ],
+      [
+       "people.end",
+       "End employment",
+       "#/people/moves/end"
+      ],
+      [
+       "people.exit",
+       "Exit interviews",
+       "#/people/exit"
+      ],
+      [
+       "people.new-employee",
+       "New employee",
+       "#/people/more/new"
+      ],
+      [
+       "people.signing-profiles",
+       "Signing profiles",
+       "#/people/esign/profiles"
+      ],
+      [
+       "people.signing-links",
+       "Signing links",
+       "#/people/esign/links"
+      ],
+      [
+       "people.signing-link",
+       "Send to sign",
+       "#/people/esign/link"
+      ],
+      [
+       "intel.whatif",
+       "Labour-law what-if",
+       "#/intel/whatif"
+      ],
+      [
+       "intel.exit",
+       "Regulated exits",
+       "#/intel/exit"
+      ],
+      [
+       "intel.knowledge",
+       "Leaver knowledge",
+       "#/intel/knowledge"
+      ],
+      [
+       "intel.survey",
+       "Exit follow-up survey",
+       "#/intel/survey"
+      ],
+      [
+       "desk.access",
+       "Access review",
+       "#/desk/access"
+      ],
+      [
+       "desk.ip-leak",
+       "Leaver checklist",
+       "#/desk/ip-leak"
+      ],
+      [
+       "desk.landing",
+       "First weeks",
+       "#/desk/landing"
+      ]
+     ]
+    },
+    {
+     "group": "Requests and letters",
+     "rows": [
+      [
+       "people.staff-requests",
+       "Staff requests",
+       "#/people/papers/requests"
+      ],
+      [
+       "people.letters",
+       "Letters",
+       "#/people/papers/letters"
+      ],
+      [
+       "people.profile-changes",
+       "Profile changes",
+       "#/people/requests/changes"
+      ],
+      [
+       "people.travel",
+       "Travel and tickets",
+       "#/people/requests/travel"
+      ],
+      [
+       "people.helpdesk",
+       "HR help desk",
+       "#/people/requests/helpdesk"
+      ],
+      [
+       "people.signatures",
+       "E-signatures",
+       "#/people/files/signatures"
+      ],
+      [
+       "people.letter-codes",
+       "Verifiable letters",
+       "#/people/verify/letters"
+      ],
+      [
+       "people.letter-check",
+       "Check a letter",
+       "#/people/verify/check"
+      ],
+      [
+       "people.waiting-hr",
+       "Waiting on HR",
+       "#/people/papers/waiting"
+      ],
+      [
+       "airticket.claims",
+       "Air ticket claims",
+       "#/airticket/claims"
+      ],
+      [
+       "desk.courier",
+       "Paper letters",
+       "#/desk/courier"
+      ],
+      [
+       "people.letter-library",
+       "Letter library",
+       "#/mailmerge"
+      ],
+      [
+       "people.letter-batches",
+       "Letter batches",
+       "#/mailmerge/batches"
+      ]
+     ]
+    },
+    {
+     "group": "Documents and visas",
+     "rows": [
+      [
+       "people.expiring",
+       "Expiring",
+       "#/people/papers/expiring"
+      ],
+      [
+       "people.visas",
+       "Visas",
+       "#/people/papers/visas"
+      ],
+      [
+       "people.documents",
+       "Document library",
+       "#/people/files/documents"
+      ],
+      [
+       "people.doc-intake",
+       "Document intake",
+       "#/people/verify/intake"
+      ],
+      [
+       "people.doc-expiry",
+       "Expiry list",
+       "#/people/verify/expiry"
+      ],
+      [
+       "people.gov-letters",
+       "Government letters",
+       "#/people/papers/gov-letters"
+      ],
+      [
+       "people.pro-cases",
+       "PRO cases",
+       "#/people/papers/pro"
+      ],
+      [
+       "people.documents-all",
+       "Documents",
+       "#/doc"
+      ],
+      [
+       "people.docread",
+       "Documents read",
+       "#/docread"
+      ],
+      [
+       "ip.dependants",
+       "Dependants",
+       "#/intel-pay/dependants"
+      ],
+      [
+       "people.docgaps",
+       "Missing documents",
+       "#/docgaps"
+      ]
+     ]
+    },
+    {
+     "group": "Papers and safety",
+     "rows": [
+      [
+       "people.warnings",
+       "Warnings",
+       "#/people/papers/warnings"
+      ],
+      [
+       "people.compliance",
+       "Checks",
+       "#/people/papers/compliance"
+      ],
+      [
+       "people.calendar",
+       "Calendar",
+       "#/people/papers/calendar"
+      ],
+      [
+       "people.emiratisation",
+       "Emiratisation",
+       "#/people/papers/emiratisation"
+      ],
+      [
+       "people.pension",
+       "Pension",
+       "#/people/papers/pension"
+      ],
+      [
+       "people.insurance",
+       "Health insurance",
+       "#/people/safety/insurance"
+      ],
+      [
+       "people.incidents",
+       "Safety incidents",
+       "#/people/safety/incidents"
+      ],
+      [
+       "people.iloe",
+       "ILOE insurance",
+       "#/people/safety/iloe"
+      ],
+      [
+       "people.policies",
+       "Policies",
+       "#/people/safety/policies"
+      ],
+      [
+       "intel.concerns",
+       "Concerns",
+       "#/intel/concerns"
+      ],
+      [
+       "desk.safety",
+       "Short trainings",
+       "#/desk/safety"
+      ],
+      [
+       "people.labour-hire",
+       "Hire reminders",
+       "#/labourrules/hire"
+      ],
+      [
+       "people.labour-exit",
+       "Leavers and dues",
+       "#/labourrules/exit"
+      ],
+      [
+       "people.labour-notice",
+       "Notice and leave",
+       "#/labourrules/notice"
+      ]
+     ]
+    },
+    {
+     "group": "Growth",
+     "rows": [
+      [
+       "people.appraisals",
+       "Appraisals",
+       "#/people/growth/appraisals"
+      ],
+      [
+       "people.goals",
+       "Goals",
+       "#/people/growth/goals"
+      ],
+      [
+       "people.performance",
+       "Departments",
+       "#/people/growth/performance"
+      ],
+      [
+       "people.skills",
+       "Skills",
+       "#/people/talent/skills"
+      ],
+      [
+       "people.training",
+       "Training and learning",
+       "#/people/talent/training"
+      ],
+      [
+       "people.surveys",
+       "Engagement surveys",
+       "#/people/talent/surveys"
+      ],
+      [
+       "people.comp-plan",
+       "Compensation planning",
+       "#/reports/comp-plan"
+      ],
+      [
+       "people.workforce-plan",
+       "Workforce planning",
+       "#/reports/workforce-plan"
+      ],
+      [
+       "people.calibration",
+       "Calibration and sign-off",
+       "#/people/growth/appraisals/cyc-2026-q4/calibration"
+      ],
+      [
+       "ip.lattice",
+       "Career lattice",
+       "#/intel-pay/lattice"
+      ],
+      [
+       "learning.home",
+       "Learning",
+       "#/learning"
+      ],
+      [
+       "learning.catalogue",
+       "Course catalogue",
+       "#/learning/catalogue"
+      ],
+      [
+       "learning.paths",
+       "Learning paths",
+       "#/learning/paths"
+      ],
+      [
+       "learning.expiring",
+       "Expiring trainings",
+       "#/learning/expiring"
+      ],
+      [
+       "people.review360",
+       "360 feedback",
+       "#/review360"
+      ],
+      [
+       "people.ninebox",
+       "Nine-box",
+       "#/people/growth/appraisals/cyc-2026-q4/nine-box"
+      ],
+      [
+       "succession.map",
+       "Succession",
+       "#/talent-succession/map"
+      ],
+      [
+       "succession.pools",
+       "Talent pools",
+       "#/talent-succession/pools"
+      ]
+     ]
+    },
+    {
+     "group": "Engagement",
+     "rows": [
+      [
+       "engage.surveys",
+       "Surveys",
+       "#/engage/surveys"
+      ],
+      [
+       "engage.builder",
+       "Survey builder",
+       "#/engage/builder"
+      ],
+      [
+       "engage.wall",
+       "Recognition wall",
+       "#/engage/wall"
+      ]
+     ]
+    },
+    {
+     "group": "Checks and cases",
+     "rows": [
+      [
+       "intel.fraud",
+       "Payroll checks",
+       "#/intel/fraud"
+      ],
+      [
+       "intel.binder",
+       "Case binder",
+       "#/intel/binder"
+      ],
+      [
+       "desk.building",
+       "Building and energy",
+       "#/desk/building"
+      ],
+      [
+       "desk.ct-flags",
+       "Corporate tax flags",
+       "#/desk/ct-flags"
+      ],
+      [
+       "desk.dup-work",
+       "Duplicate-work radar",
+       "#/desk/dup-work"
+      ],
+      [
+       "desk.fuel",
+       "Fuel card fills",
+       "#/desk/fuel"
+      ],
+      [
+       "desk.hiroi",
+       "Hiring return",
+       "#/desk/hiroi"
+      ],
+      [
+       "desk.midday",
+       "Midday-break evidence",
+       "#/desk/midday"
+      ],
+      [
+       "desk.policy-gap",
+       "Policy against practice",
+       "#/desk/policy-gap"
+      ],
+      [
+       "desk.quota",
+       "Sales quota balancer",
+       "#/desk/quota"
+      ],
+      [
+       "desk.residence",
+       "Time abroad",
+       "#/desk/residence"
+      ],
+      [
+       "desk.vendors",
+       "Outsourced vendors",
+       "#/desk/vendors"
+      ],
+      [
+       "people.suspension",
+       "Suspension",
+       "#/suspension"
+      ]
+     ]
+    },
+    {
+     "group": "People insight",
+     "rows": [
+      [
+       "intel.decisions",
+       "Decision log",
+       "#/intel/decisions"
+      ],
+      [
+       "intel.retention",
+       "Retention prompts",
+       "#/intel/retention"
+      ],
+      [
+       "intel.pulse",
+       "Weekly pulse",
+       "#/intel/pulse"
+      ],
+      [
+       "intel.bus-factor",
+       "Bus-factor",
+       "#/intel/bus-factor"
+      ],
+      [
+       "intel.skills",
+       "Skills and gigs",
+       "#/intel/skills"
+      ],
+      [
+       "intel.ramp",
+       "New-hire progress",
+       "#/intel/ramp"
+      ],
+      [
+       "intel.one-on-one",
+       "1-on-1 brief",
+       "#/intel/one-on-one"
+      ],
+      [
+       "intel.role-creep",
+       "Role review prompts",
+       "#/intel/role-creep"
+      ],
+      [
+       "intel.contractors",
+       "Contractor signals",
+       "#/intel/contractors"
+      ],
+      [
+       "intel.clash",
+       "Calendar check",
+       "#/intel/clash"
+      ],
+      [
+       "intel.roll-call",
+       "Roll-call",
+       "#/intel/roll-call"
+      ],
+      [
+       "desk.asof",
+       "Company by date",
+       "#/desk/asof"
+      ],
+      [
+       "desk.space",
+       "Office space",
+       "#/desk/space"
+      ],
+      [
+       "desk.table",
+       "Staff table",
+       "#/desk/table"
+      ]
+     ]
+    }
+   ],
+   "Operations": [
+    {
+     "group": "Today",
+     "rows": [
+      [
+       "ops.attendance",
+       "Attendance today",
+       "#/time-off/today"
+      ],
+      [
+       "ops.team-today",
+       "Team today",
+       "#/time-off/team-today"
+      ],
+      [
+       "ops.tasks",
+       "Tasks",
+       "#/time-off/tasks"
+      ],
+      [
+       "ops.my-tasks",
+       "My tasks",
+       "#/me/tasks"
+      ],
+      [
+       "ops.announcements",
+       "Announcements",
+       "#/home/notices"
+      ],
+      [
+       "it.requests",
+       "IT requests",
+       "#/it/requests"
+      ],
+      [
+       "it.stock",
+       "IT stock",
+       "#/it/stock"
+      ],
+      [
+       "it.assets",
+       "Equipment records",
+       "#/it/assets"
+      ],
+      [
+       "fleet.vehicles",
+       "Company cars",
+       "#/fleet/vehicles"
+      ],
+      [
+       "fleet.fines",
+       "Traffic fines",
+       "#/fleet/fines"
+      ],
+      [
+       "fleet.reminders",
+       "Fleet reminders",
+       "#/fleet/reminders"
+      ],
+      [
+       "desk.focus",
+       "Calendar focus",
+       "#/desk/focus"
+      ],
+      [
+       "desk.my-week",
+       "My week",
+       "#/desk/week"
+      ],
+      [
+       "ops.meetings",
+       "Meetings",
+       "#/meetings"
+      ]
+     ]
+    },
+    {
+     "group": "Objectives (OKRs)",
+     "rows": [
+      [
+       "okr.company",
+       "Objectives",
+       "#/okr/company"
+      ],
+      [
+       "okr.me",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "okr.checkins",
+       "Check-ins",
+       "#/okr/checkins"
+      ],
+      [
+       "okr.departments",
+       "Department objectives",
+       "#/okr/departments"
+      ],
+      [
+       "okr.tree",
+       "Alignment tree",
+       "#/okr/tree"
+      ],
+      [
+       "okr.dashboard",
+       "OKR dashboard",
+       "#/okr/dashboard"
+      ],
+      [
+       "okr.review",
+       "Quarterly review",
+       "#/okr/review/q4-2026"
+      ]
+     ]
+    },
+    {
+     "group": "Leave",
+     "rows": [
+      [
+       "time.requests",
+       "Requests",
+       "#/time-off"
+      ],
+      [
+       "time.balances",
+       "Balances",
+       "#/time-off/balances"
+      ],
+      [
+       "time.leave-for",
+       "Record leave",
+       "#/time-off/more/leave-for"
+      ],
+      [
+       "time.encash",
+       "Leave encashment",
+       "#/time-off/more/encash"
+      ],
+      [
+       "time.liability",
+       "Leave liability",
+       "#/time-off/more/liability"
+      ],
+      [
+       "time.comp-off",
+       "Comp-off days",
+       "#/time-off/more/comp-off"
+      ],
+      [
+       "time.grants",
+       "Leave grants",
+       "#/time-off/more/grants"
+      ],
+      [
+       "time.leave-balances",
+       "Leave entitlements",
+       "#/absence/balances"
+      ],
+      [
+       "time.comp-off-ledger",
+       "Comp-off ledger",
+       "#/compoff"
+      ],
+      [
+       "desk.cover",
+       "Cover while away",
+       "#/desk/cover"
+      ],
+      [
+       "desk.dates",
+       "Check dates",
+       "#/desk/dates"
+      ],
+      [
+       "time.partleave",
+       "Part-day leave",
+       "#/partleave/mine"
+      ],
+      [
+       "time.partleave-signoff",
+       "Part-day sign off",
+       "#/partleave/signoff"
+      ],
+      [
+       "time.partleave-book",
+       "Part-day booking",
+       "#/partleave/book"
+      ],
+      [
+       "time.duty-resumption",
+       "Return from leave",
+       "#/resume"
+      ]
+     ]
+    },
+    {
+     "group": "Attendance",
+     "rows": [
+      [
+       "time.today",
+       "Today",
+       "#/time-off/attendance"
+      ],
+      [
+       "time.register",
+       "Register",
+       "#/time-off/register"
+      ],
+      [
+       "time.punches",
+       "Punches",
+       "#/time-off/punches"
+      ],
+      [
+       "time.corrections",
+       "Attendance corrections",
+       "#/time-off/more/corrections"
+      ],
+      [
+       "time.phone",
+       "Phone attendance",
+       "#/time-off/more/phone"
+      ],
+      [
+       "time.wfh",
+       "Work from home",
+       "#/time-off/more/wfh"
+      ],
+      [
+       "time.kiosk",
+       "Kiosk attendance",
+       "#/time-off/more/kiosk"
+      ],
+      [
+       "time.my-card",
+       "My time card",
+       "#/me/timecard"
+      ],
+      [
+       "time.clock-log",
+       "Attendance log",
+       "#/time-off/clock-log"
+      ],
+      [
+       "time.absences",
+       "Absences",
+       "#/absence"
+      ],
+      [
+       "time.bradford",
+       "Bradford score",
+       "#/absence/bradford"
+      ],
+      [
+       "time.days-from-hours",
+       "Days from hours",
+       "#/dayrules/days"
+      ],
+      [
+       "time.warnings",
+       "Warnings",
+       "#/warnings"
+      ],
+      [
+       "time.wfh-agent",
+       "Work-from-home agent",
+       "#/wfh-agent/people"
+      ]
+     ]
+    },
+    {
+     "group": "Rosters",
+     "rows": [
+      [
+       "ops.schedules",
+       "Schedules",
+       "#/time-off/schedules"
+      ],
+      [
+       "ops.my-schedule",
+       "My schedule",
+       "#/me/schedule"
+      ],
+      [
+       "time.roster",
+       "Rosters",
+       "#/time-off/roster"
+      ],
+      [
+       "time.plan",
+       "Planning",
+       "#/time-off/plan"
+      ],
+      [
+       "time.against",
+       "Late and absent",
+       "#/time-off/against"
+      ],
+      [
+       "time.cover",
+       "Minimum on shift",
+       "#/time-off/more/cover"
+      ],
+      [
+       "ops.shifts",
+       "Shifts and branches",
+       "#/time-off/shifts"
+      ],
+      [
+       "ops.my-shifts",
+       "My shifts",
+       "#/me/shifts"
+      ],
+      [
+       "time.staffing",
+       "Staffing",
+       "#/staffing"
+      ],
+      [
+       "time.tempstaff",
+       "Temp staffing",
+       "#/tempstaff"
+      ]
+     ]
+    },
+    {
+     "group": "Overtime",
+     "rows": [
+      [
+       "time.overtime",
+       "To decide",
+       "#/time-off/overtime"
+      ],
+      [
+       "time.crew",
+       "Crew",
+       "#/time-off/overtime/crew"
+      ]
+     ]
+    },
+    {
+     "group": "Project billing",
+     "rows": [
+      [
+       "time.billing",
+       "Project billing",
+       "#/billing"
+      ],
+      [
+       "time.billing-drafts",
+       "Draft invoice records",
+       "#/billing/drafts"
+      ]
+     ]
+    },
+    {
+     "group": "Contracts",
+     "rows": [
+      [
+       "contracts.overview",
+       "Contracts overview",
+       "#/contracts"
+      ],
+      [
+       "contracts.register",
+       "Contract register",
+       "#/contracts/register"
+      ],
+      [
+       "contracts.obligations",
+       "Contract obligations",
+       "#/contracts/obligations"
+      ],
+      [
+       "contracts.library",
+       "Templates and clauses",
+       "#/contracts/library"
+      ]
+     ]
+    }
+   ],
+   "Pay": [
+    {
+     "group": "This month",
+     "rows": [
+      [
+       "pay.run",
+       "Pay run",
+       "#/pay-run/review"
+      ],
+      [
+       "pay.approve",
+       "Sign-off",
+       "#/pay-run/approve"
+      ],
+      [
+       "pay.file",
+       "Salary file",
+       "#/pay-run/pay"
+      ],
+      [
+       "pay.runs",
+       "Past runs",
+       "#/pay-run/runs"
+      ],
+      [
+       "pay.offcycle",
+       "Off-cycle",
+       "#/pay-run/off-cycle"
+      ],
+      [
+       "pay.gate",
+       "Checks before pay",
+       "#/pay-run/gate"
+      ],
+      [
+       "pay.what-if",
+       "What-if",
+       "#/pay-run/gate/what-if"
+      ],
+      [
+       "pay.advice",
+       "Salary file list",
+       "#/pay-run/gate/advice"
+      ],
+      [
+       "pay.bonus",
+       "Bonus runs",
+       "#/pay-run/bonus"
+      ],
+      [
+       "pay.recon",
+       "Bank reconciliation",
+       "#/pay-run/recon"
+      ],
+      [
+       "pay.branches",
+       "Branch pay",
+       "#/time-off/shifts/pay"
+      ],
+      [
+       "ip.wps",
+       "File check",
+       "#/intel-pay/wps"
+      ],
+      [
+       "ip.recurring",
+       "Recurring charges",
+       "#/intel-pay/recurring"
+      ],
+      [
+       "bankchan.page",
+       "Bank channel",
+       "#/bankchan"
+      ],
+      [
+       "desk.cashflow",
+       "Payroll cash cover",
+       "#/desk/cashflow"
+      ],
+      [
+       "hirepol.check",
+       "Hiring checks",
+       "#/hirepol/check"
+      ],
+      [
+       "otherpay.list",
+       "Other payments",
+       "#/otherpay"
+      ],
+      [
+       "payables.suppliers",
+       "Suppliers",
+       "#/payables/suppliers"
+      ],
+      [
+       "payables.bills",
+       "Supplier bills",
+       "#/payables/bills"
+      ],
+      [
+       "payables.payments",
+       "Supplier payments",
+       "#/payables/payments"
+      ],
+      [
+       "payables.statement",
+       "Supplier statement check",
+       "#/payables/statement"
+      ],
+      [
+       "pay.check",
+       "Finance check",
+       "#/pay-run/check"
+      ],
+      [
+       "pay.runcorr",
+       "Run corrections",
+       "#/pay-run/run-corrections"
+      ],
+      [
+       "purchase.requisitions",
+       "Purchase requisitions",
+       "#/purchase/requisitions"
+      ],
+      [
+       "purchase.rfq",
+       "Supplier quotes",
+       "#/purchase/rfq"
+      ],
+      [
+       "purchase.orders",
+       "Purchase orders",
+       "#/purchase/orders"
+      ],
+      [
+       "purchase.receipts",
+       "Goods received",
+       "#/purchase/receipts"
+      ],
+      [
+       "purchase.bills",
+       "Bills to match",
+       "#/purchase/bills"
+      ],
+      [
+       "purchase.commitments",
+       "Commitments",
+       "#/purchase/commitments"
+      ],
+      [
+       "purchase.performance",
+       "Supplier performance",
+       "#/purchase/performance"
+      ],
+      [
+       "pay.start-run",
+       "Start a run",
+       "#/runkey"
+      ]
+     ]
+    },
+    {
+     "group": "Changes",
+     "rows": [
+      [
+       "pay.gm",
+       "General manager list",
+       "#/pay-run/gm"
+      ],
+      [
+       "pay.corrections",
+       "Corrections",
+       "#/pay-run/corrections"
+      ],
+      [
+       "pay.revisions",
+       "Revisions",
+       "#/pay-run/revisions"
+      ],
+      [
+       "pay.expenses",
+       "Expenses",
+       "#/pay-run/expenses"
+      ],
+      [
+       "pay.fines",
+       "Fines",
+       "#/pay-run/fines"
+      ],
+      [
+       "pay.deductions",
+       "Deductions",
+       "#/pay-run/deductions"
+      ],
+      [
+       "pay.hold",
+       "Salary hold",
+       "#/pay-run/gate/holds"
+      ],
+      [
+       "pay.commission",
+       "Sales commission",
+       "#/pay-run/commission"
+      ],
+      [
+       "pay.prior",
+       "Pay before joining",
+       "#/pay-run/more/prior"
+      ],
+      [
+       "pay.sandbox",
+       "Pay-structure sandbox",
+       "#/pay-run/more/sandbox"
+      ],
+      [
+       "ip.holdback",
+       "Commission hold-back",
+       "#/intel-pay/holdback"
+      ],
+      [
+       "ip.slider",
+       "Compensation slider",
+       "#/intel-pay/slider"
+      ],
+      [
+       "ip.travel",
+       "Business travel",
+       "#/intel-pay/travel"
+      ],
+      [
+       "desk.bonus",
+       "Bonus pool drafts",
+       "#/desk/bonus"
+      ],
+      [
+       "leaveadv.list",
+       "Leave advances",
+       "#/leaveadv"
+      ],
+      [
+       "loanask.list",
+       "Loan requests",
+       "#/loanask"
+      ],
+      [
+       "payprop.proposals",
+       "Pay proposals",
+       "#/talent-payprop/proposals"
+      ],
+      [
+       "pay.selective-payments",
+       "Selective payments",
+       "#/selpay"
+      ]
+     ]
+    },
+    {
+     "group": "Owed and leaving",
+     "rows": [
+      [
+       "pay.loans",
+       "Loans",
+       "#/pay-run/loans"
+      ],
+      [
+       "pay.settlements",
+       "Settlements",
+       "#/pay-run/settlements"
+      ],
+      [
+       "pay.gratuity-provision",
+       "Gratuity provision",
+       "#/reports/gratuity-provision"
+      ],
+      [
+       "pay.exit",
+       "People leaving",
+       "#/pay-run/more/exit"
+      ],
+      [
+       "ip.liability",
+       "Liability ticker",
+       "#/intel-pay/liability"
+      ],
+      [
+       "desk.equity",
+       "Share plans",
+       "#/desk/equity"
+      ]
+     ]
+    },
+    {
+     "group": "Pay controls",
+     "rows": [
+      [
+       "intel.stepup",
+       "Step-up approval",
+       "#/intel/step-up"
+      ],
+      [
+       "benchmarks.bands",
+       "Pay benchmarks",
+       "#/benchmarks"
+      ],
+      [
+       "exppolicy.breaches",
+       "Policy breaches",
+       "#/exppolicy/breaches"
+      ]
+     ]
+    },
+    {
+     "group": "Sales",
+     "rows": [
+      [
+       "crm.overview",
+       "CRM overview",
+       "#/crm"
+      ],
+      [
+       "crm.leads",
+       "Leads",
+       "#/crm/leads"
+      ],
+      [
+       "crm.contacts",
+       "Contacts and companies",
+       "#/crm/contacts"
+      ],
+      [
+       "crm.pipeline",
+       "Sales pipeline",
+       "#/crm/pipeline"
+      ],
+      [
+       "crm.activities",
+       "Sales activities",
+       "#/crm/activities"
+      ],
+      [
+       "crm.quotes",
+       "Quotations",
+       "#/crm/quotes"
+      ],
+      [
+       "crm.renewals",
+       "Due for renewal",
+       "#/crm/renewals"
+      ],
+      [
+       "crm.nudges",
+       "Quotation follow-ups",
+       "#/crm/nudges"
+      ],
+      [
+       "crm.reports",
+       "Sales reports",
+       "#/crm/reports"
+      ]
+     ]
+    },
+    {
+     "group": "Point of sale",
+     "rows": [
+      [
+       "pos.till",
+       "Till",
+       "#/pos/till"
+      ],
+      [
+       "pos.overview",
+       "Till overview",
+       "#/pos"
+      ],
+      [
+       "pos.sales",
+       "Till sales",
+       "#/pos/sales"
+      ],
+      [
+       "pos.shifts",
+       "Till shifts",
+       "#/pos/shifts"
+      ],
+      [
+       "pos.returns",
+       "Till returns",
+       "#/pos/returns"
+      ],
+      [
+       "pos.products",
+       "Till products",
+       "#/pos/products"
+      ],
+      [
+       "pos.setup",
+       "Till setup",
+       "#/pos/setup"
+      ]
+     ]
+    },
+    {
+     "group": "Recurring pay",
+     "rows": [
+      [
+       "payelements.list",
+       "Recurring pay",
+       "#/payelements"
+      ],
+      [
+       "payelements.contributions",
+       "Days-worked contributions",
+       "#/payelements/contributions"
+      ]
+     ]
+    },
+    {
+     "group": "Imports and history",
+     "rows": [
+      [
+       "pay.bulk-settle",
+       "Bulk final settlements",
+       "#/bulkexit"
+      ],
+      [
+       "pay.resettle",
+       "Resettlement runs",
+       "#/bulkexit/resettle"
+      ],
+      [
+       "pay.salary-history",
+       "Salary history import",
+       "#/payhist"
+      ],
+      [
+       "pay.bank-records",
+       "SWIFT bank records",
+       "#/payhist/banks"
+      ]
+     ]
+    }
+   ],
+   "Reports": [
+    {
+     "group": "Pay reports",
+     "rows": [
+      [
+       "reports.summary",
+       "Payroll summary",
+       "#/reports/summary"
+      ],
+      [
+       "reports.departments",
+       "Cost by department",
+       "#/reports/departments"
+      ],
+      [
+       "reports.files",
+       "File register",
+       "#/reports/files"
+      ],
+      [
+       "reports.elements",
+       "Pay elements report",
+       "#/reports/elements"
+      ],
+      [
+       "reports.trend",
+       "Payroll trend",
+       "#/reports/trend"
+      ],
+      [
+       "reports.variance",
+       "Variance",
+       "#/reports/variance"
+      ],
+      [
+       "reports.overtime",
+       "Overtime cost",
+       "#/reports/overtime"
+      ],
+      [
+       "reports.employer-cost",
+       "Employer cost",
+       "#/reports/employer-cost"
+      ],
+      [
+       "reports.loans",
+       "Loans report",
+       "#/reports/loans"
+      ],
+      [
+       "reports.pension-contributions",
+       "Pension contributions",
+       "#/reports/pension-contributions"
+      ],
+      [
+       "reports.dews-statement",
+       "DEWS statement",
+       "#/reports/dews-statement"
+      ],
+      [
+       "reports.recon",
+       "Bank reconciliation statement",
+       "#/pay-run/recon"
+      ],
+      [
+       "reports.branches",
+       "Branch reports",
+       "#/time-off/shifts/reports"
+      ],
+      [
+       "gratacc.report",
+       "Gratuity by date",
+       "#/gratacc"
+      ],
+      [
+       "payprop.report",
+       "Pay proposal report",
+       "#/talent-payprop/report"
+      ]
+     ]
+    },
+    {
+     "group": "People and dashboards",
+     "rows": [
+      [
+       "reports.nationality",
+       "Nationality",
+       "#/reports/nationality"
+      ],
+      [
+       "reports.documents",
+       "Documents",
+       "#/reports/documents"
+      ],
+      [
+       "reports.safety-incidents",
+       "Safety incidents report",
+       "#/reports/safety-incidents"
+      ],
+      [
+       "reports.headcount",
+       "Headcount",
+       "#/reports/headcount"
+      ],
+      [
+       "reports.leave",
+       "Leave",
+       "#/reports/leave"
+      ],
+      [
+       "reports.dashboard-hr",
+       "HR dashboard",
+       "#/reports/dashboard-hr"
+      ],
+      [
+       "reports.owner-brief",
+       "Owner brief",
+       "#/reports/owner-brief"
+      ],
+      [
+       "reports.it-dashboard",
+       "IT dashboard",
+       "#/reports/it-dashboard"
+      ],
+      [
+       "reports.okr",
+       "OKR report",
+       "#/okr/report"
+      ],
+      [
+       "intel.esg",
+       "Workforce ESG report",
+       "#/intel/esg"
+      ],
+      [
+       "reports.hire-cost",
+       "Cost per hire",
+       "#/hirecost/report"
+      ],
+      [
+       "reports.labour-reference",
+       "Statutory reference",
+       "#/labourrules/reference"
+      ],
+      [
+       "reports.learning",
+       "Learning report",
+       "#/learning/reports"
+      ],
+      [
+       "reports.pterms-category",
+       "Employees by category",
+       "#/pterms/report"
+      ],
+      [
+       "succession.report",
+       "Succession report",
+       "#/talent-succession/report"
+      ]
+     ]
+    },
+    {
+     "group": "Finance links",
+     "rows": [
+      [
+       "reports.journal",
+       "Payroll journal",
+       "#/reports/journal"
+      ],
+      [
+       "reports.gratuity-liability",
+       "Gratuity liability",
+       "#/reports/gratuity-liability"
+      ],
+      [
+       "reports.cost-budget",
+       "Cost and budget",
+       "#/reports/cost-budget"
+      ],
+      [
+       "reports.forecast",
+       "Payroll forecast",
+       "#/reports/forecast"
+      ],
+      [
+       "intel.room",
+       "Data room",
+       "#/intel/room"
+      ],
+      [
+       "accountant.workspace",
+       "Accountant workspace",
+       "#/accountant"
+      ],
+      [
+       "assets.register",
+       "Fixed assets",
+       "#/assets/register"
+      ],
+      [
+       "assets.categories",
+       "Asset categories",
+       "#/assets/categories"
+      ],
+      [
+       "assets.run",
+       "Depreciation run",
+       "#/assets/run"
+      ],
+      [
+       "assets.report",
+       "Asset register report",
+       "#/assets/report"
+      ],
+      [
+       "ledger.feed",
+       "Bank feeds",
+       "#/ledger/feed"
+      ],
+      [
+       "books.statements",
+       "Statements",
+       "#/books/statements"
+      ],
+      [
+       "books.close",
+       "Month-end close",
+       "#/books/close"
+      ],
+      [
+       "books.recurring",
+       "Recurring journals",
+       "#/books/recurring"
+      ],
+      [
+       "books.import",
+       "Invoice file import",
+       "#/books/import"
+      ],
+      [
+       "books.payables",
+       "Supplier extras",
+       "#/books/payables"
+      ],
+      [
+       "books.integrity",
+       "Books integrity",
+       "#/books/integrity"
+      ],
+      [
+       "budgets.plan",
+       "Budgets",
+       "#/budgets/plan"
+      ],
+      [
+       "budgets.actual",
+       "Budget against actual",
+       "#/budgets/actual"
+      ],
+      [
+       "budgets.approval",
+       "Budget sign-off",
+       "#/budgets/approval"
+      ],
+      [
+       "einvoice.readiness",
+       "E-invoicing readiness",
+       "#/einvoice"
+      ],
+      [
+       "einvoice.checks",
+       "Invoice checks",
+       "#/einvoice/checks"
+      ],
+      [
+       "einvoice.export",
+       "Invoice export",
+       "#/einvoice/export"
+      ],
+      [
+       "exppolicy.reports",
+       "Expense reports",
+       "#/exppolicy/reports"
+      ],
+      [
+       "ledger.export",
+       "Journal export",
+       "#/ledger/export"
+      ],
+      [
+       "ledger.journals",
+       "Journals",
+       "#/ledger/journals"
+      ],
+      [
+       "ledger.chart",
+       "Chart of accounts",
+       "#/ledger/accounts"
+      ],
+      [
+       "ledger.trial",
+       "Trial balance",
+       "#/ledger/trial"
+      ],
+      [
+       "ledger.matrix",
+       "Posting matrix",
+       "#/ledger/matrix"
+      ],
+      [
+       "ledger.periods",
+       "Periods and close",
+       "#/ledger/periods"
+      ],
+      [
+       "sales.customers",
+       "Customers",
+       "#/sales/customers"
+      ],
+      [
+       "sales.quotes",
+       "Quotes",
+       "#/sales/quotes"
+      ],
+      [
+       "sales.invoices",
+       "Sales invoices",
+       "#/sales/invoices"
+      ],
+      [
+       "sales.receipts",
+       "Customer receipts",
+       "#/sales/receipts"
+      ],
+      [
+       "sales.aging",
+       "Aged receivables",
+       "#/sales/aging"
+      ],
+      [
+       "stock.items",
+       "Stock items",
+       "#/stock/items"
+      ],
+      [
+       "stock.movements",
+       "Stock movements",
+       "#/stock/movements"
+      ],
+      [
+       "stock.low",
+       "Low stock",
+       "#/stock/low"
+      ],
+      [
+       "stock.valuation",
+       "Stock valuation",
+       "#/stock/valuation"
+      ],
+      [
+       "stock.locations",
+       "Stock locations",
+       "#/stock/locations"
+      ],
+      [
+       "stock.transfers",
+       "Stock transfers",
+       "#/stock/transfers"
+      ],
+      [
+       "stock.reservations",
+       "Stock reservations",
+       "#/stock/reservations"
+      ],
+      [
+       "stock.counts",
+       "Stock counts",
+       "#/stock/counts"
+      ],
+      [
+       "stock.receipts",
+       "Stock receipts",
+       "#/stock/receipts"
+      ],
+      [
+       "stock.byplace",
+       "Stock by location",
+       "#/stock/by-place"
+      ],
+      [
+       "stock.variances",
+       "Count variances",
+       "#/stock/variances"
+      ],
+      [
+       "taxreturns.vat",
+       "VAT return",
+       "#/taxreturns/vat"
+      ],
+      [
+       "taxreturns.ct",
+       "Corporate tax workings",
+       "#/taxreturns/ct"
+      ]
+     ]
+    },
+    {
+     "group": "Analysis and trail",
+     "rows": [
+      [
+       "reports.analysis",
+       "Analysis builder",
+       "#/reports/analysis"
+      ],
+      [
+       "reports.sign-offs",
+       "Sign-off report",
+       "#/reports/sign-offs"
+      ],
+      [
+       "reports.all",
+       "All reports",
+       "#/reports"
+      ],
+      [
+       "reports.audit",
+       "Audit trail",
+       "#/reports/audit"
+      ],
+      [
+       "reports.ask",
+       "Ask for reports",
+       "#/reports/ask"
+      ],
+      [
+       "reports.inspection",
+       "Inspection pack",
+       "#/reports/inspection"
+      ],
+      [
+       "reports.error-remedies",
+       "Error-remedy record",
+       "#/reports/error-remedies"
+      ],
+      [
+       "reports.anomalies",
+       "Anomaly checks",
+       "#/reports/anomalies"
+      ],
+      [
+       "reports.templates",
+       "Report templates",
+       "#/reports/templates"
+      ],
+      [
+       "it.report",
+       "IT requests report",
+       "#/it/report"
+      ],
+      [
+       "fleet.report",
+       "Fleet report",
+       "#/fleet/report"
+      ],
+      [
+       "intel.emiratisation",
+       "Emiratisation optimiser",
+       "#/intel/emiratisation"
+      ],
+      [
+       "intel.pay-equity",
+       "Pay equity",
+       "#/intel/equity"
+      ],
+      [
+       "assist.reports",
+       "Assistant",
+       "#/assist/ask"
+      ],
+      [
+       "assist.rules",
+       "Assistant rules",
+       "#/assist/rules"
+      ],
+      [
+       "reports.builder",
+       "Report builder",
+       "#/reports/builder"
+      ],
+      [
+       "reports.feed",
+       "BI feed",
+       "#/reports/feed"
+      ],
+      [
+       "reports.statutory",
+       "Statutory layouts",
+       "#/reports/statutory"
+      ],
+      [
+       "schedule.list",
+       "Scheduled reports",
+       "#/schedule/list"
+      ],
+      [
+       "schedule.log",
+       "Report run log",
+       "#/schedule/log"
+      ]
+     ]
+    },
+    {
+     "group": "Insights",
+     "rows": [
+      [
+       "insights.website",
+       "Website insights",
+       "#/insights/website"
+      ],
+      [
+       "insights.social",
+       "Social media insights",
+       "#/insights/social"
+      ],
+      [
+       "insights.import",
+       "Import insights data",
+       "#/insights/import"
+      ],
+      [
+       "insights.acquisition",
+       "Visitor sources",
+       "#/insights/analysis/acquisition"
+      ],
+      [
+       "insights.campaigns",
+       "Campaign insights",
+       "#/insights/analysis/campaigns"
+      ],
+      [
+       "insights.funnel",
+       "Hiring funnel",
+       "#/insights/analysis/funnel"
+      ],
+      [
+       "insights.content",
+       "Pages and posts",
+       "#/insights/analysis/content"
+      ],
+      [
+       "insights.compare",
+       "Compare two periods",
+       "#/insights/analysis/compare"
+      ],
+      [
+       "insights.saved",
+       "Saved views",
+       "#/insights/saved"
+      ],
+      [
+       "insights.schedules",
+       "Scheduled imports",
+       "#/insights/schedules"
+      ],
+      [
+       "insights.alerts",
+       "Alert rules",
+       "#/insights/alerts"
+      ],
+      [
+       "insights.access",
+       "Seat permissions",
+       "#/insights/access"
+      ],
+      [
+       "insights.privacy",
+       "Privacy and data",
+       "#/insights/privacy"
+      ]
+     ]
+    },
+    {
+     "group": "Process and rules",
+     "rows": [
+      [
+       "intel.latency",
+       "Approval speed",
+       "#/intel/latency"
+      ],
+      [
+       "intel.routing",
+       "Approval routing",
+       "#/intel/routing"
+      ],
+      [
+       "intel.law",
+       "Law watch",
+       "#/intel/law"
+      ],
+      [
+       "intel.gov-settings",
+       "Governance settings",
+       "#/intel/governance-settings"
+      ]
+     ]
+    }
+   ],
+   "Setup": [
+    {
+     "group": "People rules",
+     "rows": [
+      [
+       "setup.grades",
+       "Grades and levels",
+       "#/setup/structure/grades"
+      ],
+      [
+       "setup.custom-fields",
+       "Custom fields",
+       "#/setup/migration/fields"
+      ],
+      [
+       "setup.jobs",
+       "Jobs and grades",
+       "#/setup/structure/jobs"
+      ],
+      [
+       "setup.documents",
+       "Document types",
+       "#/setup/structure/documents"
+      ],
+      [
+       "setup.letters",
+       "Letter templates",
+       "#/setup/structure/letters"
+      ],
+      [
+       "setup.checklists",
+       "Checklist templates",
+       "#/setup/structure/checklists"
+      ],
+      [
+       "setup.kpis",
+       "KPI library",
+       "#/setup/structure/kpis"
+      ],
+      [
+       "setup.request-templates",
+       "Request templates",
+       "#/setup/request-templates"
+      ],
+      [
+       "setup.pro",
+       "PRO",
+       "#/setup/pro"
+      ],
+      [
+       "intel.settings",
+       "Workforce intelligence",
+       "#/intel/settings"
+      ],
+      [
+       "intel.ops-settings",
+       "Insight and operations",
+       "#/intel/ops-settings"
+      ],
+      [
+       "setup.candidate-retention",
+       "Candidate data retention",
+       "#/hirecost/retention"
+      ],
+      [
+       "setup.hire-rules",
+       "Hiring setup",
+       "#/hirepol"
+      ],
+      [
+       "setup.pterms-categories",
+       "Employee categories",
+       "#/pterms/categories"
+      ],
+      [
+       "setup.suspension",
+       "Suspension pay policy",
+       "#/suspension/settings"
+      ],
+      [
+       "talentsw.setup",
+       "Talent extras",
+       "#/talent-extras"
+      ],
+      [
+       "verify.settings",
+       "Background check settings",
+       "#/talent-verify/settings"
+      ]
+     ]
+    },
+    {
+     "group": "Time rules",
+     "rows": [
+      [
+       "setup.rule-packs",
+       "Rules",
+       "#/setup/rules/packs"
+      ],
+      [
+       "setup.leave",
+       "Leave",
+       "#/setup/rules/leave"
+      ],
+      [
+       "setup.hours",
+       "Hours",
+       "#/setup/rules/hours"
+      ],
+      [
+       "setup.holidays",
+       "Holidays",
+       "#/setup/rules/holidays"
+      ],
+      [
+       "setup.devices",
+       "Attendance devices",
+       "#/setup/structure/devices"
+      ],
+      [
+       "setup.public-holidays",
+       "Holiday calendar",
+       "#/setup/structure/holidays"
+      ],
+      [
+       "setup.day-rules",
+       "Day rules",
+       "#/dayrules"
+      ],
+      [
+       "setup.staffing",
+       "Staffing minimums",
+       "#/staffing/setup"
+      ]
+     ]
+    },
+    {
+     "group": "Pay rules",
+     "rows": [
+      [
+       "setup.paygroups",
+       "Pay groups",
+       "#/pay-run/groups"
+      ],
+      [
+       "setup.payelements",
+       "Pay elements",
+       "#/pay-run/elements"
+      ],
+      [
+       "setup.eos",
+       "End of service",
+       "#/setup/rules/end-of-service"
+      ],
+      [
+       "setup.deductions",
+       "Deductions",
+       "#/setup/rules/deductions"
+      ],
+      [
+       "setup.calendar",
+       "Pay calendar",
+       "#/setup/rules/calendar"
+      ],
+      [
+       "setup.wps",
+       "Salary file settings",
+       "#/setup/rules/wps"
+      ],
+      [
+       "setup.exemptions",
+       "Pay exclusions",
+       "#/setup/structure/exemptions"
+      ],
+      [
+       "setup.rule-change",
+       "Rule change preview",
+       "#/setup/rule-change"
+      ],
+      [
+       "ip.settings",
+       "Pay intelligence settings",
+       "#/intel-pay/settings"
+      ],
+      [
+       "airticket.setup",
+       "Air ticket entitlements",
+       "#/airticket/setup"
+      ],
+      [
+       "setup.attendance-pay",
+       "Attendance in pay",
+       "#/attpay"
+      ],
+      [
+       "setup.calsync",
+       "Calendar sync",
+       "#/calsync"
+      ],
+      [
+       "setup.deduction-basis",
+       "Deduction basis",
+       "#/dedbasis"
+      ],
+      [
+       "exppolicy.setup",
+       "Expense policy",
+       "#/exppolicy/setup"
+      ],
+      [
+       "setup.pay-policy",
+       "Pay settings",
+       "#/paypolicy"
+      ],
+      [
+       "ledger.expense-map",
+       "Expense accounts",
+       "#/ledger/expense-map"
+      ],
+      [
+       "setup.mid-month-change",
+       "Mid-month salary change",
+       "#/midmonth"
+      ],
+      [
+       "setup.partleave",
+       "Part-day leave settings",
+       "#/partleave/setup"
+      ],
+      [
+       "payprop.table",
+       "Pay proposal table",
+       "#/talent-payprop/table"
+      ],
+      [
+       "setup.pterms",
+       "Payroll policy defaults",
+       "#/pterms"
+      ],
+      [
+       "setup.wps-route",
+       "WPS route",
+       "#/setup/wps-route"
+      ]
+     ]
+    },
+    {
+     "group": "Access and sign-off",
+     "rows": [
+      [
+       "setup.users",
+       "Users",
+       "#/setup/access/users"
+      ],
+      [
+       "setup.roles",
+       "Roles",
+       "#/setup/access/roles"
+      ],
+      [
+       "setup.who",
+       "Permissions",
+       "#/setup/access/who"
+      ],
+      [
+       "setup.rules",
+       "Sign-off rules",
+       "#/setup/access/rules"
+      ],
+      [
+       "setup.separation",
+       "Duties",
+       "#/setup/access/separation"
+      ],
+      [
+       "setup.signin",
+       "Sign-in",
+       "#/setup/access/sign-in"
+      ],
+      [
+       "setup.review",
+       "Access review",
+       "#/setup/access/review"
+      ],
+      [
+       "setup.sign-off",
+       "Sign-off levels",
+       "#/setup/structure/sign-off"
+      ],
+      [
+       "setup.access-requests",
+       "Access requests",
+       "#/people/requests/access"
+      ],
+      [
+       "setup.splits",
+       "Change sign-off",
+       "#/people/requests/splits"
+      ],
+      [
+       "setup.cover",
+       "Decision cover",
+       "#/people/more/cover"
+      ],
+      [
+       "setup.auditor",
+       "Auditor access",
+       "#/setup/auditor"
+      ],
+      [
+       "setup.who-signs",
+       "Who signs what",
+       "#/setup/who-signs"
+      ],
+      [
+       "setup.second-step",
+       "Second step",
+       "#/second-step"
+      ],
+      [
+       "setup.workflows",
+       "Workflow builder",
+       "#/workflow"
+      ]
+     ]
+    },
+    {
+     "group": "Connections",
+     "rows": [
+      [
+       "setup.keys",
+       "API keys",
+       "#/setup/connections/keys"
+      ],
+      [
+       "setup.hooks",
+       "Webhooks",
+       "#/setup/connections/hooks"
+      ],
+      [
+       "setup.whatsapp",
+       "Decisions by message",
+       "#/setup/more/whatsapp"
+      ],
+      [
+       "setup.calendar-feeds",
+       "Calendar feeds",
+       "#/setup/more/calendar"
+      ],
+      [
+       "setup.email-in",
+       "Email in",
+       "#/setup/more/email-in"
+      ],
+      [
+       "setup.erp",
+       "ERP connection",
+       "#/setup/erp/erp"
+      ],
+      [
+       "setup.gl",
+       "Accounting",
+       "#/setup/erp/gl"
+      ],
+      [
+       "setup.teams",
+       "Chat messages",
+       "#/setup/erp/teams"
+      ],
+      [
+       "setup.connectors",
+       "Named connectors",
+       "#/setup/connectors"
+      ],
+      [
+       "setup.messaging",
+       "Messaging channel",
+       "#/messaging/setup"
+      ],
+      [
+       "setup.messaging-log",
+       "Message delivery log",
+       "#/messaging/log"
+      ],
+      [
+       "setup.notify-email",
+       "E-mail notifications",
+       "#/notify-email/settings"
+      ]
+     ]
+    },
+    {
+     "group": "Data and company",
+     "rows": [
+      [
+       "setup.parallel",
+       "Compare old payroll",
+       "#/setup/migration/parallel"
+      ],
+      [
+       "setup.company",
+       "Company",
+       "#/setup/rules/company"
+      ],
+      [
+       "setup.import",
+       "Import",
+       "#/setup/data/import"
+      ],
+      [
+       "setup.location",
+       "Data location",
+       "#/setup/data/location"
+      ],
+      [
+       "setup.privacy",
+       "Privacy and retention",
+       "#/setup/privacy/settings"
+      ],
+      [
+       "setup.privacy-register",
+       "Personal data kept",
+       "#/setup/privacy/register"
+      ],
+      [
+       "setup.privacy-requests",
+       "Data requests",
+       "#/setup/privacy/requests"
+      ],
+      [
+       "setup.privacy-run",
+       "Retention run",
+       "#/setup/privacy/run"
+      ],
+      [
+       "setup.help",
+       "Help",
+       "#/me/help"
+      ],
+      [
+       "intel.culture-settings",
+       "Culture modules",
+       "#/intel/culture-settings"
+      ],
+      [
+       "setup.config-versions",
+       "Configuration versions",
+       "#/config-versions"
+      ],
+      [
+       "contracts.setup",
+       "Contract reminders",
+       "#/contracts/setup"
+      ],
+      [
+       "setup.crm-templates",
+       "CRM templates",
+       "#/crm/templates"
+      ],
+      [
+       "setup.data-import",
+       "People import",
+       "#/dimport"
+      ],
+      [
+       "setup.chat-cards",
+       "Chat cards",
+       "#/notify-cards"
+      ],
+      [
+       "setup.photo-privacy",
+       "Photo privacy",
+       "#/photo-privacy"
+      ],
+      [
+       "purchase.settings",
+       "Purchase settings",
+       "#/purchase/settings"
+      ],
+      [
+       "setup.residency",
+       "Data residency",
+       "#/residency"
+      ],
+      [
+       "setup.security-review",
+       "Security review",
+       "#/security-review"
+      ]
+     ]
+    }
+   ],
+   "Requests": [
+    {
+     "group": "Requests",
+     "rows": [
+      [
+       "requests.refer",
+       "Refer a candidate",
+       "#/people/recruiting/referrals"
+      ]
+     ]
+    }
+   ],
+   "Me": [
+    {
+     "group": "Me",
+     "rows": [
+      [
+       "me.policies",
+       "Policy answers",
+       "#/me/policies"
+      ],
+      [
+       "me.ask",
+       "Request something",
+       "#/me/ask"
+      ],
+      [
+       "me.concern",
+       "Raise a concern",
+       "#/intel/report"
+      ],
+      [
+       "airticket.mine",
+       "My air ticket",
+       "#/airticket/my"
+      ],
+      [
+       "me.project-hours",
+       "My project hours",
+       "#/billing/mine"
+      ],
+      [
+       "me.calsync",
+       "Synced calendar",
+       "#/calsync/mine"
+      ],
+      [
+       "desk.concierge",
+       "Find a screen",
+       "#/desk/concierge"
+      ],
+      [
+       "desk.paste",
+       "Paste a request",
+       "#/desk/paste"
+      ],
+      [
+       "desk.remit",
+       "Remittance split",
+       "#/desk/remit"
+      ],
+      [
+       "desk.trees",
+       "Leave or letter?",
+       "#/desk/trees"
+      ],
+      [
+       "me.engage-surveys",
+       "My surveys",
+       "#/engage/mine"
+      ],
+      [
+       "me.engage-give",
+       "Give recognition",
+       "#/engage/give"
+      ],
+      [
+       "me.settlement-doc",
+       "Your settlement document",
+       "#/exitdoc"
+      ],
+      [
+       "me.net-news",
+       "Company news",
+       "#/intranet"
+      ],
+      [
+       "me.net-pages",
+       "Intranet pages",
+       "#/intranet/pages"
+      ],
+      [
+       "me.net-directory",
+       "People directory",
+       "#/intranet/directory"
+      ],
+      [
+       "me.learning",
+       "My learning",
+       "#/learning/mine"
+      ],
+      [
+       "me.leave-advance",
+       "Leave advance",
+       "#/leaveadv"
+      ],
+      [
+       "me.loan-ask",
+       "Loan request",
+       "#/loanask"
+      ],
+      [
+       "me.messaging",
+       "Message notices",
+       "#/messaging"
+      ],
+      [
+       "me.notify-email",
+       "My notifications",
+       "#/notify-email/mine"
+      ],
+      [
+       "me.demo-mailbox",
+       "Demo mailbox",
+       "#/notify-email/mailbox"
+      ],
+      [
+       "me.resign",
+       "Resignation",
+       "#/resign"
+      ],
+      [
+       "me.feedback-requests",
+       "My feedback requests",
+       "#/review360/requests"
+      ]
+     ]
+    },
+    {
+     "group": "Messages",
+     "rows": [
+      [
+       "me.messages",
+       "Messages",
+       "#/messages"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "gm": {
+  "rail": [
+   {
+    "id": "home",
+    "text": "Home",
+    "href": "#/home",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "inbox",
+    "text": "Inbox 4",
+    "href": "#/home/tasks",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "people",
+    "text": "People 31",
+    "href": "#/people",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "time",
+    "text": "Operations 14",
+    "href": "#/time-off",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "pay",
+    "text": "Pay 3",
+    "href": "#/pay-run/review",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "reports",
+    "text": "Reports 7",
+    "href": "#/reports/summary",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "setup",
+    "text": "Setup 2",
+    "href": "#/setup",
+    "h": 44,
+    "w": 199
+   }
+  ],
+  "pills": [
+   "People",
+   "Operations",
+   "Pay",
+   "Reports",
+   "Setup",
+   "Requests",
+   "Me"
+  ],
+  "sections": {
+   "People": [
+    {
+     "group": "Team",
+     "rows": [
+      [
+       "people.everyone",
+       "Everyone",
+       "#/people"
+      ],
+      [
+       "people.overview",
+       "Overview",
+       "#/people/team/overview"
+      ],
+      [
+       "people.positions",
+       "Positions",
+       "#/people/team/positions"
+      ],
+      [
+       "people.sites",
+       "Group staff",
+       "#/people/team/sites"
+      ],
+      [
+       "people.centres",
+       "Cost centres",
+       "#/people/team/cost-centres"
+      ],
+      [
+       "people.org",
+       "Org chart",
+       "#/people/team/org"
+      ],
+      [
+       "people.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ],
+      [
+       "intel.org-merge-shared",
+       "Shared structure drafts",
+       "#/intel/merge-shared"
+      ],
+      [
+       "airticket.register",
+       "Air ticket register",
+       "#/airticket/register"
+      ],
+      [
+       "people.net-manage",
+       "News and pages",
+       "#/intranet/manage"
+      ],
+      [
+       "people.terms",
+       "Terms and categories",
+       "#/pterms/people"
+      ],
+      [
+       "uxpeople.care",
+       "People care",
+       "#/uxpeople"
+      ]
+     ]
+    },
+    {
+     "group": "Hiring",
+     "rows": [
+      [
+       "people.requisitions",
+       "Open positions",
+       "#/people/moves/requisitions"
+      ],
+      [
+       "people.board",
+       "Candidates",
+       "#/people/moves/board"
+      ],
+      [
+       "people.offers",
+       "Offers",
+       "#/people/moves/offers"
+      ],
+      [
+       "people.vacancies",
+       "Advertised jobs",
+       "#/people/moves/vacancies"
+      ],
+      [
+       "people.referrals",
+       "Referrals and agencies",
+       "#/people/moves/referrals"
+      ],
+      [
+       "people.hiring-budget",
+       "Hiring budget",
+       "#/people/hiring/budget"
+      ],
+      [
+       "people.hiring-requests",
+       "Hiring requests",
+       "#/people/hiring/requests"
+      ],
+      [
+       "people.recruiting",
+       "Recruiting",
+       "#/people/recruiting"
+      ],
+      [
+       "people.rec-board",
+       "Pipeline board",
+       "#/people/recruiting/board"
+      ],
+      [
+       "people.rec-interviews",
+       "Interviews",
+       "#/people/recruiting/interviews"
+      ],
+      [
+       "people.rec-offers",
+       "Recruiting offers",
+       "#/people/recruiting/offers"
+      ],
+      [
+       "people.rec-reports",
+       "Recruiting reports",
+       "#/people/recruiting/reports"
+      ],
+      [
+       "assess.interviews",
+       "Interview slots",
+       "#/talent-assess/interviews"
+      ],
+      [
+       "assess.sets",
+       "Question sets",
+       "#/talent-assess/sets"
+      ],
+      [
+       "assess.results",
+       "Assessment results",
+       "#/talent-assess/results"
+      ],
+      [
+       "desk.agency",
+       "Agency placements",
+       "#/desk/agency"
+      ],
+      [
+       "people.hire-cost",
+       "Hiring costs",
+       "#/hirecost"
+      ],
+      [
+       "people.hire-emirati",
+       "Emiratisation plan",
+       "#/hirecost/emirati"
+      ],
+      [
+       "people.part-time",
+       "Part-time workers",
+       "#/parttime"
+      ],
+      [
+       "people.probation-check",
+       "Probation check",
+       "#/parttime/probation"
+      ],
+      [
+       "people.rec-postings",
+       "Job postings",
+       "#/people/recruiting/postings"
+      ],
+      [
+       "people.rec-pool-match",
+       "Pool and alumni",
+       "#/people/recruiting/pool-match"
+      ],
+      [
+       "verify.cases",
+       "Background checks",
+       "#/talent-verify"
+      ]
+     ]
+    },
+    {
+     "group": "Joining and leaving",
+     "rows": [
+      [
+       "people.probation",
+       "Probation",
+       "#/people/growth/probation"
+      ],
+      [
+       "people.joiners",
+       "Joiners",
+       "#/people/moves/joiners"
+      ],
+      [
+       "people.leavers",
+       "Leavers",
+       "#/people/moves/leavers"
+      ],
+      [
+       "people.transfers",
+       "Transfers",
+       "#/people/moves/transfers"
+      ],
+      [
+       "people.end",
+       "End employment",
+       "#/people/moves/end"
+      ],
+      [
+       "people.exit",
+       "Exit interviews",
+       "#/people/exit"
+      ],
+      [
+       "people.new-employee",
+       "New employee",
+       "#/people/more/new"
+      ],
+      [
+       "people.signing-profiles",
+       "Signing profiles",
+       "#/people/esign/profiles"
+      ],
+      [
+       "people.signing-links",
+       "Signing links",
+       "#/people/esign/links"
+      ],
+      [
+       "people.signing-link",
+       "Send to sign",
+       "#/people/esign/link"
+      ],
+      [
+       "intel.whatif",
+       "Labour-law what-if",
+       "#/intel/whatif"
+      ],
+      [
+       "intel.exit",
+       "Regulated exits",
+       "#/intel/exit"
+      ],
+      [
+       "intel.knowledge",
+       "Leaver knowledge",
+       "#/intel/knowledge"
+      ],
+      [
+       "intel.survey",
+       "Exit follow-up survey",
+       "#/intel/survey"
+      ],
+      [
+       "desk.access",
+       "Access review",
+       "#/desk/access"
+      ],
+      [
+       "desk.ip-leak",
+       "Leaver checklist",
+       "#/desk/ip-leak"
+      ],
+      [
+       "desk.landing",
+       "First weeks",
+       "#/desk/landing"
+      ]
+     ]
+    },
+    {
+     "group": "Requests and letters",
+     "rows": [
+      [
+       "people.staff-requests",
+       "Staff requests",
+       "#/people/papers/requests"
+      ],
+      [
+       "people.letters",
+       "Letters",
+       "#/people/papers/letters"
+      ],
+      [
+       "people.profile-changes",
+       "Profile changes",
+       "#/people/requests/changes"
+      ],
+      [
+       "people.travel",
+       "Travel and tickets",
+       "#/people/requests/travel"
+      ],
+      [
+       "people.helpdesk",
+       "HR help desk",
+       "#/people/requests/helpdesk"
+      ],
+      [
+       "people.signatures",
+       "E-signatures",
+       "#/people/files/signatures"
+      ],
+      [
+       "people.letter-codes",
+       "Verifiable letters",
+       "#/people/verify/letters"
+      ],
+      [
+       "people.letter-check",
+       "Check a letter",
+       "#/people/verify/check"
+      ],
+      [
+       "people.waiting-hr",
+       "Waiting on HR",
+       "#/people/papers/waiting"
+      ],
+      [
+       "airticket.claims",
+       "Air ticket claims",
+       "#/airticket/claims"
+      ],
+      [
+       "desk.courier",
+       "Paper letters",
+       "#/desk/courier"
+      ],
+      [
+       "people.letter-library",
+       "Letter library",
+       "#/mailmerge"
+      ],
+      [
+       "people.letter-batches",
+       "Letter batches",
+       "#/mailmerge/batches"
+      ]
+     ]
+    },
+    {
+     "group": "Documents and visas",
+     "rows": [
+      [
+       "people.expiring",
+       "Expiring",
+       "#/people/papers/expiring"
+      ],
+      [
+       "people.visas",
+       "Visas",
+       "#/people/papers/visas"
+      ],
+      [
+       "people.documents",
+       "Document library",
+       "#/people/files/documents"
+      ],
+      [
+       "people.doc-intake",
+       "Document intake",
+       "#/people/verify/intake"
+      ],
+      [
+       "people.doc-expiry",
+       "Expiry list",
+       "#/people/verify/expiry"
+      ],
+      [
+       "people.gov-letters",
+       "Government letters",
+       "#/people/papers/gov-letters"
+      ],
+      [
+       "people.pro-cases",
+       "PRO cases",
+       "#/people/papers/pro"
+      ],
+      [
+       "people.documents-all",
+       "Documents",
+       "#/doc"
+      ],
+      [
+       "people.docread",
+       "Documents read",
+       "#/docread"
+      ],
+      [
+       "ip.dependants",
+       "Dependants",
+       "#/intel-pay/dependants"
+      ],
+      [
+       "people.docgaps",
+       "Missing documents",
+       "#/docgaps"
+      ]
+     ]
+    },
+    {
+     "group": "Papers and safety",
+     "rows": [
+      [
+       "people.warnings",
+       "Warnings",
+       "#/people/papers/warnings"
+      ],
+      [
+       "people.compliance",
+       "Checks",
+       "#/people/papers/compliance"
+      ],
+      [
+       "people.calendar",
+       "Calendar",
+       "#/people/papers/calendar"
+      ],
+      [
+       "people.emiratisation",
+       "Emiratisation",
+       "#/people/papers/emiratisation"
+      ],
+      [
+       "people.pension",
+       "Pension",
+       "#/people/papers/pension"
+      ],
+      [
+       "people.insurance",
+       "Health insurance",
+       "#/people/safety/insurance"
+      ],
+      [
+       "people.incidents",
+       "Safety incidents",
+       "#/people/safety/incidents"
+      ],
+      [
+       "people.iloe",
+       "ILOE insurance",
+       "#/people/safety/iloe"
+      ],
+      [
+       "people.policies",
+       "Policies",
+       "#/people/safety/policies"
+      ],
+      [
+       "intel.concerns",
+       "Concerns",
+       "#/intel/concerns"
+      ],
+      [
+       "desk.safety",
+       "Short trainings",
+       "#/desk/safety"
+      ],
+      [
+       "people.labour-hire",
+       "Hire reminders",
+       "#/labourrules/hire"
+      ],
+      [
+       "people.labour-exit",
+       "Leavers and dues",
+       "#/labourrules/exit"
+      ],
+      [
+       "people.labour-notice",
+       "Notice and leave",
+       "#/labourrules/notice"
+      ]
+     ]
+    },
+    {
+     "group": "Growth",
+     "rows": [
+      [
+       "people.appraisals",
+       "Appraisals",
+       "#/people/growth/appraisals"
+      ],
+      [
+       "people.goals",
+       "Goals",
+       "#/people/growth/goals"
+      ],
+      [
+       "people.performance",
+       "Departments",
+       "#/people/growth/performance"
+      ],
+      [
+       "people.skills",
+       "Skills",
+       "#/people/talent/skills"
+      ],
+      [
+       "people.training",
+       "Training and learning",
+       "#/people/talent/training"
+      ],
+      [
+       "people.surveys",
+       "Engagement surveys",
+       "#/people/talent/surveys"
+      ],
+      [
+       "people.comp-plan",
+       "Compensation planning",
+       "#/reports/comp-plan"
+      ],
+      [
+       "people.workforce-plan",
+       "Workforce planning",
+       "#/reports/workforce-plan"
+      ],
+      [
+       "people.calibration",
+       "Calibration and sign-off",
+       "#/people/growth/appraisals/cyc-2026-q4/calibration"
+      ],
+      [
+       "ip.lattice",
+       "Career lattice",
+       "#/intel-pay/lattice"
+      ],
+      [
+       "learning.home",
+       "Learning",
+       "#/learning"
+      ],
+      [
+       "learning.catalogue",
+       "Course catalogue",
+       "#/learning/catalogue"
+      ],
+      [
+       "learning.paths",
+       "Learning paths",
+       "#/learning/paths"
+      ],
+      [
+       "learning.expiring",
+       "Expiring trainings",
+       "#/learning/expiring"
+      ],
+      [
+       "people.review360",
+       "360 feedback",
+       "#/review360"
+      ],
+      [
+       "people.ninebox",
+       "Nine-box",
+       "#/people/growth/appraisals/cyc-2026-q4/nine-box"
+      ],
+      [
+       "succession.map",
+       "Succession",
+       "#/talent-succession/map"
+      ],
+      [
+       "succession.pools",
+       "Talent pools",
+       "#/talent-succession/pools"
+      ]
+     ]
+    },
+    {
+     "group": "Engagement",
+     "rows": [
+      [
+       "engage.surveys",
+       "Surveys",
+       "#/engage/surveys"
+      ],
+      [
+       "engage.wall",
+       "Recognition wall",
+       "#/engage/wall"
+      ]
+     ]
+    },
+    {
+     "group": "Checks and cases",
+     "rows": [
+      [
+       "intel.fraud",
+       "Payroll checks",
+       "#/intel/fraud"
+      ],
+      [
+       "intel.binder",
+       "Case binder",
+       "#/intel/binder"
+      ],
+      [
+       "desk.building",
+       "Building and energy",
+       "#/desk/building"
+      ],
+      [
+       "desk.ct-flags",
+       "Corporate tax flags",
+       "#/desk/ct-flags"
+      ],
+      [
+       "desk.dup-work",
+       "Duplicate-work radar",
+       "#/desk/dup-work"
+      ],
+      [
+       "desk.fuel",
+       "Fuel card fills",
+       "#/desk/fuel"
+      ],
+      [
+       "desk.hiroi",
+       "Hiring return",
+       "#/desk/hiroi"
+      ],
+      [
+       "desk.midday",
+       "Midday-break evidence",
+       "#/desk/midday"
+      ],
+      [
+       "desk.policy-gap",
+       "Policy against practice",
+       "#/desk/policy-gap"
+      ],
+      [
+       "desk.quota",
+       "Sales quota balancer",
+       "#/desk/quota"
+      ],
+      [
+       "desk.residence",
+       "Time abroad",
+       "#/desk/residence"
+      ],
+      [
+       "desk.vendors",
+       "Outsourced vendors",
+       "#/desk/vendors"
+      ],
+      [
+       "people.suspension",
+       "Suspension",
+       "#/suspension"
+      ]
+     ]
+    },
+    {
+     "group": "People insight",
+     "rows": [
+      [
+       "intel.decisions",
+       "Decision log",
+       "#/intel/decisions"
+      ],
+      [
+       "intel.pulse",
+       "Weekly pulse",
+       "#/intel/pulse"
+      ],
+      [
+       "intel.bus-factor",
+       "Bus-factor",
+       "#/intel/bus-factor"
+      ],
+      [
+       "intel.skills",
+       "Skills and gigs",
+       "#/intel/skills"
+      ],
+      [
+       "intel.ramp",
+       "New-hire progress",
+       "#/intel/ramp"
+      ],
+      [
+       "intel.one-on-one",
+       "1-on-1 brief",
+       "#/intel/one-on-one"
+      ],
+      [
+       "intel.role-creep",
+       "Role review prompts",
+       "#/intel/role-creep"
+      ],
+      [
+       "intel.contractors",
+       "Contractor signals",
+       "#/intel/contractors"
+      ],
+      [
+       "intel.clash",
+       "Calendar check",
+       "#/intel/clash"
+      ],
+      [
+       "intel.roll-call",
+       "Roll-call",
+       "#/intel/roll-call"
+      ],
+      [
+       "desk.asof",
+       "Company by date",
+       "#/desk/asof"
+      ],
+      [
+       "desk.space",
+       "Office space",
+       "#/desk/space"
+      ],
+      [
+       "desk.table",
+       "Staff table",
+       "#/desk/table"
+      ]
+     ]
+    }
+   ],
+   "Operations": [
+    {
+     "group": "Today",
+     "rows": [
+      [
+       "ops.attendance",
+       "Attendance today",
+       "#/time-off/today"
+      ],
+      [
+       "ops.team-today",
+       "Team today",
+       "#/time-off/team-today"
+      ],
+      [
+       "ops.tasks",
+       "Tasks",
+       "#/time-off/tasks"
+      ],
+      [
+       "ops.my-tasks",
+       "My tasks",
+       "#/me/tasks"
+      ],
+      [
+       "ops.announcements",
+       "Announcements",
+       "#/home/notices"
+      ],
+      [
+       "it.requests",
+       "IT requests",
+       "#/it/requests"
+      ],
+      [
+       "it.stock",
+       "IT stock",
+       "#/it/stock"
+      ],
+      [
+       "it.assets",
+       "Equipment records",
+       "#/it/assets"
+      ],
+      [
+       "fleet.vehicles",
+       "Company cars",
+       "#/fleet/vehicles"
+      ],
+      [
+       "fleet.fines",
+       "Traffic fines",
+       "#/fleet/fines"
+      ],
+      [
+       "fleet.reminders",
+       "Fleet reminders",
+       "#/fleet/reminders"
+      ],
+      [
+       "desk.focus",
+       "Calendar focus",
+       "#/desk/focus"
+      ],
+      [
+       "desk.my-week",
+       "My week",
+       "#/desk/week"
+      ],
+      [
+       "ops.meetings",
+       "Meetings",
+       "#/meetings"
+      ]
+     ]
+    },
+    {
+     "group": "Objectives (OKRs)",
+     "rows": [
+      [
+       "okr.company",
+       "Objectives",
+       "#/okr/company"
+      ],
+      [
+       "okr.me",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "okr.checkins",
+       "Check-ins",
+       "#/okr/checkins"
+      ],
+      [
+       "okr.departments",
+       "Department objectives",
+       "#/okr/departments"
+      ],
+      [
+       "okr.tree",
+       "Alignment tree",
+       "#/okr/tree"
+      ],
+      [
+       "okr.dashboard",
+       "OKR dashboard",
+       "#/okr/dashboard"
+      ],
+      [
+       "okr.review",
+       "Quarterly review",
+       "#/okr/review/q4-2026"
+      ]
+     ]
+    },
+    {
+     "group": "Leave",
+     "rows": [
+      [
+       "time.requests",
+       "Requests",
+       "#/time-off"
+      ],
+      [
+       "time.balances",
+       "Balances",
+       "#/time-off/balances"
+      ],
+      [
+       "time.encash",
+       "Leave encashment",
+       "#/time-off/more/encash"
+      ],
+      [
+       "time.liability",
+       "Leave liability",
+       "#/time-off/more/liability"
+      ],
+      [
+       "time.comp-off",
+       "Comp-off days",
+       "#/time-off/more/comp-off"
+      ],
+      [
+       "time.grants",
+       "Leave grants",
+       "#/time-off/more/grants"
+      ],
+      [
+       "time.leave-balances",
+       "Leave entitlements",
+       "#/absence/balances"
+      ],
+      [
+       "time.comp-off-ledger",
+       "Comp-off ledger",
+       "#/compoff"
+      ],
+      [
+       "desk.cover",
+       "Cover while away",
+       "#/desk/cover"
+      ],
+      [
+       "desk.dates",
+       "Check dates",
+       "#/desk/dates"
+      ],
+      [
+       "time.partleave",
+       "Part-day leave",
+       "#/partleave/mine"
+      ],
+      [
+       "time.partleave-signoff",
+       "Part-day sign off",
+       "#/partleave/signoff"
+      ],
+      [
+       "time.duty-resumption",
+       "Return from leave",
+       "#/resume"
+      ]
+     ]
+    },
+    {
+     "group": "Attendance",
+     "rows": [
+      [
+       "time.today",
+       "Today",
+       "#/time-off/attendance"
+      ],
+      [
+       "time.register",
+       "Register",
+       "#/time-off/register"
+      ],
+      [
+       "time.punches",
+       "Punches",
+       "#/time-off/punches"
+      ],
+      [
+       "time.corrections",
+       "Attendance corrections",
+       "#/time-off/more/corrections"
+      ],
+      [
+       "time.phone",
+       "Phone attendance",
+       "#/time-off/more/phone"
+      ],
+      [
+       "time.wfh",
+       "Work from home",
+       "#/time-off/more/wfh"
+      ],
+      [
+       "time.my-card",
+       "My time card",
+       "#/me/timecard"
+      ],
+      [
+       "time.clock-log",
+       "Attendance log",
+       "#/time-off/clock-log"
+      ],
+      [
+       "time.absences",
+       "Absences",
+       "#/absence"
+      ],
+      [
+       "time.bradford",
+       "Bradford score",
+       "#/absence/bradford"
+      ],
+      [
+       "time.days-from-hours",
+       "Days from hours",
+       "#/dayrules/days"
+      ],
+      [
+       "time.warnings",
+       "Warnings",
+       "#/warnings"
+      ],
+      [
+       "time.wfh-agent",
+       "Work-from-home agent",
+       "#/wfh-agent/people"
+      ]
+     ]
+    },
+    {
+     "group": "Rosters",
+     "rows": [
+      [
+       "ops.schedules",
+       "Schedules",
+       "#/time-off/schedules"
+      ],
+      [
+       "ops.my-schedule",
+       "My schedule",
+       "#/me/schedule"
+      ],
+      [
+       "time.roster",
+       "Rosters",
+       "#/time-off/roster"
+      ],
+      [
+       "time.plan",
+       "Planning",
+       "#/time-off/plan"
+      ],
+      [
+       "time.against",
+       "Late and absent",
+       "#/time-off/against"
+      ],
+      [
+       "time.cover",
+       "Minimum on shift",
+       "#/time-off/more/cover"
+      ],
+      [
+       "ops.shifts",
+       "Shifts and branches",
+       "#/time-off/shifts"
+      ],
+      [
+       "ops.my-shifts",
+       "My shifts",
+       "#/me/shifts"
+      ],
+      [
+       "time.staffing",
+       "Staffing",
+       "#/staffing"
+      ],
+      [
+       "time.tempstaff",
+       "Temp staffing",
+       "#/tempstaff"
+      ]
+     ]
+    },
+    {
+     "group": "Overtime",
+     "rows": [
+      [
+       "time.overtime",
+       "To decide",
+       "#/time-off/overtime"
+      ],
+      [
+       "time.crew",
+       "Crew",
+       "#/time-off/overtime/crew"
+      ]
+     ]
+    },
+    {
+     "group": "Project billing",
+     "rows": [
+      [
+       "time.billing",
+       "Project billing",
+       "#/billing"
+      ],
+      [
+       "time.billing-drafts",
+       "Draft invoice records",
+       "#/billing/drafts"
+      ]
+     ]
+    },
+    {
+     "group": "Contracts",
+     "rows": [
+      [
+       "contracts.overview",
+       "Contracts overview",
+       "#/contracts"
+      ],
+      [
+       "contracts.register",
+       "Contract register",
+       "#/contracts/register"
+      ],
+      [
+       "contracts.obligations",
+       "Contract obligations",
+       "#/contracts/obligations"
+      ],
+      [
+       "contracts.library",
+       "Templates and clauses",
+       "#/contracts/library"
+      ]
+     ]
+    }
+   ],
+   "Pay": [
+    {
+     "group": "This month",
+     "rows": [
+      [
+       "pay.run",
+       "Pay run",
+       "#/pay-run/review"
+      ],
+      [
+       "pay.approve",
+       "Sign-off",
+       "#/pay-run/approve"
+      ],
+      [
+       "pay.file",
+       "Salary file",
+       "#/pay-run/pay"
+      ],
+      [
+       "pay.runs",
+       "Past runs",
+       "#/pay-run/runs"
+      ],
+      [
+       "pay.offcycle",
+       "Off-cycle",
+       "#/pay-run/off-cycle"
+      ],
+      [
+       "pay.gate",
+       "Checks before pay",
+       "#/pay-run/gate"
+      ],
+      [
+       "pay.what-if",
+       "What-if",
+       "#/pay-run/gate/what-if"
+      ],
+      [
+       "pay.advice",
+       "Salary file list",
+       "#/pay-run/gate/advice"
+      ],
+      [
+       "pay.bonus",
+       "Bonus runs",
+       "#/pay-run/bonus"
+      ],
+      [
+       "pay.recon",
+       "Bank reconciliation",
+       "#/pay-run/recon"
+      ],
+      [
+       "pay.branches",
+       "Branch pay",
+       "#/time-off/shifts/pay"
+      ],
+      [
+       "ip.wps",
+       "File check",
+       "#/intel-pay/wps"
+      ],
+      [
+       "ip.recurring",
+       "Recurring charges",
+       "#/intel-pay/recurring"
+      ],
+      [
+       "bankchan.page",
+       "Bank channel",
+       "#/bankchan"
+      ],
+      [
+       "desk.cashflow",
+       "Payroll cash cover",
+       "#/desk/cashflow"
+      ],
+      [
+       "hirepol.check",
+       "Hiring checks",
+       "#/hirepol/check"
+      ],
+      [
+       "otherpay.list",
+       "Other payments",
+       "#/otherpay"
+      ],
+      [
+       "payables.suppliers",
+       "Suppliers",
+       "#/payables/suppliers"
+      ],
+      [
+       "payables.bills",
+       "Supplier bills",
+       "#/payables/bills"
+      ],
+      [
+       "payables.payments",
+       "Supplier payments",
+       "#/payables/payments"
+      ],
+      [
+       "payables.statement",
+       "Supplier statement check",
+       "#/payables/statement"
+      ],
+      [
+       "pay.check",
+       "Finance check",
+       "#/pay-run/check"
+      ],
+      [
+       "pay.runcorr",
+       "Run corrections",
+       "#/pay-run/run-corrections"
+      ],
+      [
+       "purchase.requisitions",
+       "Purchase requisitions",
+       "#/purchase/requisitions"
+      ],
+      [
+       "purchase.rfq",
+       "Supplier quotes",
+       "#/purchase/rfq"
+      ],
+      [
+       "purchase.orders",
+       "Purchase orders",
+       "#/purchase/orders"
+      ],
+      [
+       "purchase.receipts",
+       "Goods received",
+       "#/purchase/receipts"
+      ],
+      [
+       "purchase.bills",
+       "Bills to match",
+       "#/purchase/bills"
+      ],
+      [
+       "purchase.commitments",
+       "Commitments",
+       "#/purchase/commitments"
+      ],
+      [
+       "purchase.performance",
+       "Supplier performance",
+       "#/purchase/performance"
+      ],
+      [
+       "pay.start-run",
+       "Start a run",
+       "#/runkey"
+      ]
+     ]
+    },
+    {
+     "group": "Changes",
+     "rows": [
+      [
+       "pay.gm",
+       "General manager list",
+       "#/pay-run/gm"
+      ],
+      [
+       "pay.corrections",
+       "Corrections",
+       "#/pay-run/corrections"
+      ],
+      [
+       "pay.revisions",
+       "Revisions",
+       "#/pay-run/revisions"
+      ],
+      [
+       "pay.expenses",
+       "Expenses",
+       "#/pay-run/expenses"
+      ],
+      [
+       "pay.fines",
+       "Fines",
+       "#/pay-run/fines"
+      ],
+      [
+       "pay.deductions",
+       "Deductions",
+       "#/pay-run/deductions"
+      ],
+      [
+       "pay.hold",
+       "Salary hold",
+       "#/pay-run/gate/holds"
+      ],
+      [
+       "pay.commission",
+       "Sales commission",
+       "#/pay-run/commission"
+      ],
+      [
+       "pay.prior",
+       "Pay before joining",
+       "#/pay-run/more/prior"
+      ],
+      [
+       "pay.sandbox",
+       "Pay-structure sandbox",
+       "#/pay-run/more/sandbox"
+      ],
+      [
+       "ip.holdback",
+       "Commission hold-back",
+       "#/intel-pay/holdback"
+      ],
+      [
+       "ip.slider",
+       "Compensation slider",
+       "#/intel-pay/slider"
+      ],
+      [
+       "ip.travel",
+       "Business travel",
+       "#/intel-pay/travel"
+      ],
+      [
+       "desk.bonus",
+       "Bonus pool drafts",
+       "#/desk/bonus"
+      ],
+      [
+       "leaveadv.list",
+       "Leave advances",
+       "#/leaveadv"
+      ],
+      [
+       "loanask.list",
+       "Loan requests",
+       "#/loanask"
+      ],
+      [
+       "payprop.proposals",
+       "Pay proposals",
+       "#/talent-payprop/proposals"
+      ],
+      [
+       "pay.selective-payments",
+       "Selective payments",
+       "#/selpay"
+      ]
+     ]
+    },
+    {
+     "group": "Owed and leaving",
+     "rows": [
+      [
+       "pay.loans",
+       "Loans",
+       "#/pay-run/loans"
+      ],
+      [
+       "pay.settlements",
+       "Settlements",
+       "#/pay-run/settlements"
+      ],
+      [
+       "pay.gratuity-provision",
+       "Gratuity provision",
+       "#/reports/gratuity-provision"
+      ],
+      [
+       "pay.exit",
+       "People leaving",
+       "#/pay-run/more/exit"
+      ],
+      [
+       "ip.liability",
+       "Liability ticker",
+       "#/intel-pay/liability"
+      ],
+      [
+       "desk.equity",
+       "Share plans",
+       "#/desk/equity"
+      ]
+     ]
+    },
+    {
+     "group": "Pay controls",
+     "rows": [
+      [
+       "intel.stepup",
+       "Step-up approval",
+       "#/intel/step-up"
+      ],
+      [
+       "benchmarks.bands",
+       "Pay benchmarks",
+       "#/benchmarks"
+      ],
+      [
+       "exppolicy.breaches",
+       "Policy breaches",
+       "#/exppolicy/breaches"
+      ]
+     ]
+    },
+    {
+     "group": "Sales",
+     "rows": [
+      [
+       "crm.overview",
+       "CRM overview",
+       "#/crm"
+      ],
+      [
+       "crm.leads",
+       "Leads",
+       "#/crm/leads"
+      ],
+      [
+       "crm.contacts",
+       "Contacts and companies",
+       "#/crm/contacts"
+      ],
+      [
+       "crm.pipeline",
+       "Sales pipeline",
+       "#/crm/pipeline"
+      ],
+      [
+       "crm.activities",
+       "Sales activities",
+       "#/crm/activities"
+      ],
+      [
+       "crm.quotes",
+       "Quotations",
+       "#/crm/quotes"
+      ],
+      [
+       "crm.renewals",
+       "Due for renewal",
+       "#/crm/renewals"
+      ],
+      [
+       "crm.nudges",
+       "Quotation follow-ups",
+       "#/crm/nudges"
+      ],
+      [
+       "crm.reports",
+       "Sales reports",
+       "#/crm/reports"
+      ]
+     ]
+    },
+    {
+     "group": "Point of sale",
+     "rows": [
+      [
+       "pos.till",
+       "Till",
+       "#/pos/till"
+      ],
+      [
+       "pos.overview",
+       "Till overview",
+       "#/pos"
+      ],
+      [
+       "pos.sales",
+       "Till sales",
+       "#/pos/sales"
+      ],
+      [
+       "pos.shifts",
+       "Till shifts",
+       "#/pos/shifts"
+      ],
+      [
+       "pos.returns",
+       "Till returns",
+       "#/pos/returns"
+      ],
+      [
+       "pos.products",
+       "Till products",
+       "#/pos/products"
+      ],
+      [
+       "pos.setup",
+       "Till setup",
+       "#/pos/setup"
+      ]
+     ]
+    },
+    {
+     "group": "Recurring pay",
+     "rows": [
+      [
+       "payelements.list",
+       "Recurring pay",
+       "#/payelements"
+      ],
+      [
+       "payelements.contributions",
+       "Days-worked contributions",
+       "#/payelements/contributions"
+      ]
+     ]
+    },
+    {
+     "group": "Imports and history",
+     "rows": [
+      [
+       "pay.bulk-settle",
+       "Bulk final settlements",
+       "#/bulkexit"
+      ],
+      [
+       "pay.resettle",
+       "Resettlement runs",
+       "#/bulkexit/resettle"
+      ],
+      [
+       "pay.salary-history",
+       "Salary history import",
+       "#/payhist"
+      ],
+      [
+       "pay.bank-records",
+       "SWIFT bank records",
+       "#/payhist/banks"
+      ]
+     ]
+    }
+   ],
+   "Reports": [
+    {
+     "group": "Pay reports",
+     "rows": [
+      [
+       "reports.summary",
+       "Payroll summary",
+       "#/reports/summary"
+      ],
+      [
+       "reports.departments",
+       "Cost by department",
+       "#/reports/departments"
+      ],
+      [
+       "reports.files",
+       "File register",
+       "#/reports/files"
+      ],
+      [
+       "reports.elements",
+       "Pay elements report",
+       "#/reports/elements"
+      ],
+      [
+       "reports.trend",
+       "Payroll trend",
+       "#/reports/trend"
+      ],
+      [
+       "reports.variance",
+       "Variance",
+       "#/reports/variance"
+      ],
+      [
+       "reports.overtime",
+       "Overtime cost",
+       "#/reports/overtime"
+      ],
+      [
+       "reports.employer-cost",
+       "Employer cost",
+       "#/reports/employer-cost"
+      ],
+      [
+       "reports.loans",
+       "Loans report",
+       "#/reports/loans"
+      ],
+      [
+       "reports.pension-contributions",
+       "Pension contributions",
+       "#/reports/pension-contributions"
+      ],
+      [
+       "reports.dews-statement",
+       "DEWS statement",
+       "#/reports/dews-statement"
+      ],
+      [
+       "reports.recon",
+       "Bank reconciliation statement",
+       "#/pay-run/recon"
+      ],
+      [
+       "reports.branches",
+       "Branch reports",
+       "#/time-off/shifts/reports"
+      ],
+      [
+       "gratacc.report",
+       "Gratuity by date",
+       "#/gratacc"
+      ],
+      [
+       "payprop.report",
+       "Pay proposal report",
+       "#/talent-payprop/report"
+      ]
+     ]
+    },
+    {
+     "group": "People and dashboards",
+     "rows": [
+      [
+       "reports.nationality",
+       "Nationality",
+       "#/reports/nationality"
+      ],
+      [
+       "reports.documents",
+       "Documents",
+       "#/reports/documents"
+      ],
+      [
+       "reports.safety-incidents",
+       "Safety incidents report",
+       "#/reports/safety-incidents"
+      ],
+      [
+       "reports.headcount",
+       "Headcount",
+       "#/reports/headcount"
+      ],
+      [
+       "reports.leave",
+       "Leave",
+       "#/reports/leave"
+      ],
+      [
+       "reports.dashboard-hr",
+       "HR dashboard",
+       "#/reports/dashboard-hr"
+      ],
+      [
+       "reports.dashboard-exec",
+       "Executive",
+       "#/reports/dashboard-exec"
+      ],
+      [
+       "reports.owner-brief",
+       "Owner brief",
+       "#/reports/owner-brief"
+      ],
+      [
+       "reports.board-pack",
+       "Board report",
+       "#/reports/board-pack"
+      ],
+      [
+       "reports.it-dashboard",
+       "IT dashboard",
+       "#/reports/it-dashboard"
+      ],
+      [
+       "reports.okr",
+       "OKR report",
+       "#/okr/report"
+      ],
+      [
+       "intel.esg",
+       "Workforce ESG report",
+       "#/intel/esg"
+      ],
+      [
+       "reports.hire-cost",
+       "Cost per hire",
+       "#/hirecost/report"
+      ],
+      [
+       "reports.labour-reference",
+       "Statutory reference",
+       "#/labourrules/reference"
+      ],
+      [
+       "reports.learning",
+       "Learning report",
+       "#/learning/reports"
+      ],
+      [
+       "reports.pterms-category",
+       "Employees by category",
+       "#/pterms/report"
+      ],
+      [
+       "succession.report",
+       "Succession report",
+       "#/talent-succession/report"
+      ]
+     ]
+    },
+    {
+     "group": "Finance links",
+     "rows": [
+      [
+       "reports.journal",
+       "Payroll journal",
+       "#/reports/journal"
+      ],
+      [
+       "reports.gratuity-liability",
+       "Gratuity liability",
+       "#/reports/gratuity-liability"
+      ],
+      [
+       "reports.cost-budget",
+       "Cost and budget",
+       "#/reports/cost-budget"
+      ],
+      [
+       "reports.forecast",
+       "Payroll forecast",
+       "#/reports/forecast"
+      ],
+      [
+       "intel.room",
+       "Data room",
+       "#/intel/room"
+      ],
+      [
+       "accountant.workspace",
+       "Accountant workspace",
+       "#/accountant"
+      ],
+      [
+       "assets.register",
+       "Fixed assets",
+       "#/assets/register"
+      ],
+      [
+       "assets.categories",
+       "Asset categories",
+       "#/assets/categories"
+      ],
+      [
+       "assets.run",
+       "Depreciation run",
+       "#/assets/run"
+      ],
+      [
+       "assets.report",
+       "Asset register report",
+       "#/assets/report"
+      ],
+      [
+       "ledger.feed",
+       "Bank feeds",
+       "#/ledger/feed"
+      ],
+      [
+       "books.statements",
+       "Statements",
+       "#/books/statements"
+      ],
+      [
+       "books.close",
+       "Month-end close",
+       "#/books/close"
+      ],
+      [
+       "books.recurring",
+       "Recurring journals",
+       "#/books/recurring"
+      ],
+      [
+       "books.import",
+       "Invoice file import",
+       "#/books/import"
+      ],
+      [
+       "books.payables",
+       "Supplier extras",
+       "#/books/payables"
+      ],
+      [
+       "books.integrity",
+       "Books integrity",
+       "#/books/integrity"
+      ],
+      [
+       "budgets.plan",
+       "Budgets",
+       "#/budgets/plan"
+      ],
+      [
+       "budgets.actual",
+       "Budget against actual",
+       "#/budgets/actual"
+      ],
+      [
+       "budgets.approval",
+       "Budget sign-off",
+       "#/budgets/approval"
+      ],
+      [
+       "einvoice.readiness",
+       "E-invoicing readiness",
+       "#/einvoice"
+      ],
+      [
+       "einvoice.checks",
+       "Invoice checks",
+       "#/einvoice/checks"
+      ],
+      [
+       "einvoice.export",
+       "Invoice export",
+       "#/einvoice/export"
+      ],
+      [
+       "exppolicy.reports",
+       "Expense reports",
+       "#/exppolicy/reports"
+      ],
+      [
+       "ledger.export",
+       "Journal export",
+       "#/ledger/export"
+      ],
+      [
+       "ledger.journals",
+       "Journals",
+       "#/ledger/journals"
+      ],
+      [
+       "ledger.chart",
+       "Chart of accounts",
+       "#/ledger/accounts"
+      ],
+      [
+       "ledger.trial",
+       "Trial balance",
+       "#/ledger/trial"
+      ],
+      [
+       "ledger.matrix",
+       "Posting matrix",
+       "#/ledger/matrix"
+      ],
+      [
+       "ledger.periods",
+       "Periods and close",
+       "#/ledger/periods"
+      ],
+      [
+       "sales.customers",
+       "Customers",
+       "#/sales/customers"
+      ],
+      [
+       "sales.quotes",
+       "Quotes",
+       "#/sales/quotes"
+      ],
+      [
+       "sales.invoices",
+       "Sales invoices",
+       "#/sales/invoices"
+      ],
+      [
+       "sales.receipts",
+       "Customer receipts",
+       "#/sales/receipts"
+      ],
+      [
+       "sales.aging",
+       "Aged receivables",
+       "#/sales/aging"
+      ],
+      [
+       "stock.items",
+       "Stock items",
+       "#/stock/items"
+      ],
+      [
+       "stock.movements",
+       "Stock movements",
+       "#/stock/movements"
+      ],
+      [
+       "stock.low",
+       "Low stock",
+       "#/stock/low"
+      ],
+      [
+       "stock.valuation",
+       "Stock valuation",
+       "#/stock/valuation"
+      ],
+      [
+       "stock.locations",
+       "Stock locations",
+       "#/stock/locations"
+      ],
+      [
+       "stock.transfers",
+       "Stock transfers",
+       "#/stock/transfers"
+      ],
+      [
+       "stock.reservations",
+       "Stock reservations",
+       "#/stock/reservations"
+      ],
+      [
+       "stock.counts",
+       "Stock counts",
+       "#/stock/counts"
+      ],
+      [
+       "stock.receipts",
+       "Stock receipts",
+       "#/stock/receipts"
+      ],
+      [
+       "stock.byplace",
+       "Stock by location",
+       "#/stock/by-place"
+      ],
+      [
+       "stock.variances",
+       "Count variances",
+       "#/stock/variances"
+      ],
+      [
+       "taxreturns.vat",
+       "VAT return",
+       "#/taxreturns/vat"
+      ],
+      [
+       "taxreturns.ct",
+       "Corporate tax workings",
+       "#/taxreturns/ct"
+      ]
+     ]
+    },
+    {
+     "group": "Analysis and trail",
+     "rows": [
+      [
+       "reports.analysis",
+       "Analysis builder",
+       "#/reports/analysis"
+      ],
+      [
+       "reports.sign-offs",
+       "Sign-off report",
+       "#/reports/sign-offs"
+      ],
+      [
+       "reports.all",
+       "All reports",
+       "#/reports"
+      ],
+      [
+       "reports.audit",
+       "Audit trail",
+       "#/reports/audit"
+      ],
+      [
+       "reports.ask",
+       "Ask for reports",
+       "#/reports/ask"
+      ],
+      [
+       "reports.inspection",
+       "Inspection pack",
+       "#/reports/inspection"
+      ],
+      [
+       "reports.error-remedies",
+       "Error-remedy record",
+       "#/reports/error-remedies"
+      ],
+      [
+       "reports.anomalies",
+       "Anomaly checks",
+       "#/reports/anomalies"
+      ],
+      [
+       "reports.templates",
+       "Report templates",
+       "#/reports/templates"
+      ],
+      [
+       "it.report",
+       "IT requests report",
+       "#/it/report"
+      ],
+      [
+       "fleet.report",
+       "Fleet report",
+       "#/fleet/report"
+      ],
+      [
+       "intel.emiratisation",
+       "Emiratisation optimiser",
+       "#/intel/emiratisation"
+      ],
+      [
+       "intel.pay-equity",
+       "Pay equity",
+       "#/intel/equity"
+      ],
+      [
+       "assist.reports",
+       "Assistant",
+       "#/assist/ask"
+      ],
+      [
+       "assist.rules",
+       "Assistant rules",
+       "#/assist/rules"
+      ],
+      [
+       "reports.builder",
+       "Report builder",
+       "#/reports/builder"
+      ],
+      [
+       "reports.feed",
+       "BI feed",
+       "#/reports/feed"
+      ],
+      [
+       "reports.statutory",
+       "Statutory layouts",
+       "#/reports/statutory"
+      ],
+      [
+       "schedule.list",
+       "Scheduled reports",
+       "#/schedule/list"
+      ],
+      [
+       "schedule.log",
+       "Report run log",
+       "#/schedule/log"
+      ]
+     ]
+    },
+    {
+     "group": "Insights",
+     "rows": [
+      [
+       "insights.website",
+       "Website insights",
+       "#/insights/website"
+      ],
+      [
+       "insights.social",
+       "Social media insights",
+       "#/insights/social"
+      ],
+      [
+       "insights.import",
+       "Import insights data",
+       "#/insights/import"
+      ],
+      [
+       "insights.acquisition",
+       "Visitor sources",
+       "#/insights/analysis/acquisition"
+      ],
+      [
+       "insights.campaigns",
+       "Campaign insights",
+       "#/insights/analysis/campaigns"
+      ],
+      [
+       "insights.funnel",
+       "Hiring funnel",
+       "#/insights/analysis/funnel"
+      ],
+      [
+       "insights.content",
+       "Pages and posts",
+       "#/insights/analysis/content"
+      ],
+      [
+       "insights.compare",
+       "Compare two periods",
+       "#/insights/analysis/compare"
+      ],
+      [
+       "insights.saved",
+       "Saved views",
+       "#/insights/saved"
+      ],
+      [
+       "insights.schedules",
+       "Scheduled imports",
+       "#/insights/schedules"
+      ],
+      [
+       "insights.alerts",
+       "Alert rules",
+       "#/insights/alerts"
+      ],
+      [
+       "insights.access",
+       "Seat permissions",
+       "#/insights/access"
+      ],
+      [
+       "insights.privacy",
+       "Privacy and data",
+       "#/insights/privacy"
+      ]
+     ]
+    },
+    {
+     "group": "Process and rules",
+     "rows": [
+      [
+       "intel.latency",
+       "Approval speed",
+       "#/intel/latency"
+      ],
+      [
+       "intel.routing",
+       "Approval routing",
+       "#/intel/routing"
+      ],
+      [
+       "intel.law",
+       "Law watch",
+       "#/intel/law"
+      ],
+      [
+       "intel.gov-settings",
+       "Governance settings",
+       "#/intel/governance-settings"
+      ]
+     ]
+    }
+   ],
+   "Setup": [
+    {
+     "group": "People rules",
+     "rows": [
+      [
+       "setup.grades",
+       "Grades and levels",
+       "#/setup/structure/grades"
+      ],
+      [
+       "setup.custom-fields",
+       "Custom fields",
+       "#/setup/migration/fields"
+      ],
+      [
+       "setup.jobs",
+       "Jobs and grades",
+       "#/setup/structure/jobs"
+      ],
+      [
+       "setup.documents",
+       "Document types",
+       "#/setup/structure/documents"
+      ],
+      [
+       "setup.letters",
+       "Letter templates",
+       "#/setup/structure/letters"
+      ],
+      [
+       "setup.checklists",
+       "Checklist templates",
+       "#/setup/structure/checklists"
+      ],
+      [
+       "setup.kpis",
+       "KPI library",
+       "#/setup/structure/kpis"
+      ],
+      [
+       "setup.request-templates",
+       "Request templates",
+       "#/setup/request-templates"
+      ],
+      [
+       "setup.pro",
+       "PRO",
+       "#/setup/pro"
+      ],
+      [
+       "setup.candidate-retention",
+       "Candidate data retention",
+       "#/hirecost/retention"
+      ],
+      [
+       "setup.hire-rules",
+       "Hiring setup",
+       "#/hirepol"
+      ],
+      [
+       "setup.pterms-categories",
+       "Employee categories",
+       "#/pterms/categories"
+      ],
+      [
+       "setup.suspension",
+       "Suspension pay policy",
+       "#/suspension/settings"
+      ],
+      [
+       "talentsw.setup",
+       "Talent extras",
+       "#/talent-extras"
+      ],
+      [
+       "verify.settings",
+       "Background check settings",
+       "#/talent-verify/settings"
+      ]
+     ]
+    },
+    {
+     "group": "Time rules",
+     "rows": [
+      [
+       "setup.rule-packs",
+       "Rules",
+       "#/setup/rules/packs"
+      ],
+      [
+       "setup.leave",
+       "Leave",
+       "#/setup/rules/leave"
+      ],
+      [
+       "setup.hours",
+       "Hours",
+       "#/setup/rules/hours"
+      ],
+      [
+       "setup.holidays",
+       "Holidays",
+       "#/setup/rules/holidays"
+      ],
+      [
+       "setup.devices",
+       "Attendance devices",
+       "#/setup/structure/devices"
+      ],
+      [
+       "setup.public-holidays",
+       "Holiday calendar",
+       "#/setup/structure/holidays"
+      ],
+      [
+       "setup.day-rules",
+       "Day rules",
+       "#/dayrules"
+      ],
+      [
+       "setup.staffing",
+       "Staffing minimums",
+       "#/staffing/setup"
+      ]
+     ]
+    },
+    {
+     "group": "Pay rules",
+     "rows": [
+      [
+       "setup.paygroups",
+       "Pay groups",
+       "#/pay-run/groups"
+      ],
+      [
+       "setup.payelements",
+       "Pay elements",
+       "#/pay-run/elements"
+      ],
+      [
+       "setup.eos",
+       "End of service",
+       "#/setup/rules/end-of-service"
+      ],
+      [
+       "setup.deductions",
+       "Deductions",
+       "#/setup/rules/deductions"
+      ],
+      [
+       "setup.calendar",
+       "Pay calendar",
+       "#/setup/rules/calendar"
+      ],
+      [
+       "setup.wps",
+       "Salary file settings",
+       "#/setup/rules/wps"
+      ],
+      [
+       "setup.exemptions",
+       "Pay exclusions",
+       "#/setup/structure/exemptions"
+      ],
+      [
+       "setup.rule-change",
+       "Rule change preview",
+       "#/setup/rule-change"
+      ],
+      [
+       "ip.settings",
+       "Pay intelligence settings",
+       "#/intel-pay/settings"
+      ],
+      [
+       "airticket.setup",
+       "Air ticket entitlements",
+       "#/airticket/setup"
+      ],
+      [
+       "setup.attendance-pay",
+       "Attendance in pay",
+       "#/attpay"
+      ],
+      [
+       "setup.calsync",
+       "Calendar sync",
+       "#/calsync"
+      ],
+      [
+       "setup.deduction-basis",
+       "Deduction basis",
+       "#/dedbasis"
+      ],
+      [
+       "exppolicy.setup",
+       "Expense policy",
+       "#/exppolicy/setup"
+      ],
+      [
+       "setup.pay-policy",
+       "Pay settings",
+       "#/paypolicy"
+      ],
+      [
+       "ledger.expense-map",
+       "Expense accounts",
+       "#/ledger/expense-map"
+      ],
+      [
+       "setup.mid-month-change",
+       "Mid-month salary change",
+       "#/midmonth"
+      ],
+      [
+       "setup.partleave",
+       "Part-day leave settings",
+       "#/partleave/setup"
+      ],
+      [
+       "payprop.table",
+       "Pay proposal table",
+       "#/talent-payprop/table"
+      ],
+      [
+       "setup.pterms",
+       "Payroll policy defaults",
+       "#/pterms"
+      ],
+      [
+       "setup.wps-route",
+       "WPS route",
+       "#/setup/wps-route"
+      ]
+     ]
+    },
+    {
+     "group": "Access and sign-off",
+     "rows": [
+      [
+       "setup.users",
+       "Users",
+       "#/setup/access/users"
+      ],
+      [
+       "setup.roles",
+       "Roles",
+       "#/setup/access/roles"
+      ],
+      [
+       "setup.who",
+       "Permissions",
+       "#/setup/access/who"
+      ],
+      [
+       "setup.rules",
+       "Sign-off rules",
+       "#/setup/access/rules"
+      ],
+      [
+       "setup.separation",
+       "Duties",
+       "#/setup/access/separation"
+      ],
+      [
+       "setup.signin",
+       "Sign-in",
+       "#/setup/access/sign-in"
+      ],
+      [
+       "setup.review",
+       "Access review",
+       "#/setup/access/review"
+      ],
+      [
+       "setup.sign-off",
+       "Sign-off levels",
+       "#/setup/structure/sign-off"
+      ],
+      [
+       "setup.access-requests",
+       "Access requests",
+       "#/people/requests/access"
+      ],
+      [
+       "setup.splits",
+       "Change sign-off",
+       "#/people/requests/splits"
+      ],
+      [
+       "setup.cover",
+       "Decision cover",
+       "#/people/more/cover"
+      ],
+      [
+       "setup.auditor",
+       "Auditor access",
+       "#/setup/auditor"
+      ],
+      [
+       "setup.who-signs",
+       "Who signs what",
+       "#/setup/who-signs"
+      ],
+      [
+       "setup.second-step",
+       "Second step",
+       "#/second-step"
+      ],
+      [
+       "setup.workflows",
+       "Workflow builder",
+       "#/workflow"
+      ]
+     ]
+    },
+    {
+     "group": "Connections",
+     "rows": [
+      [
+       "setup.keys",
+       "API keys",
+       "#/setup/connections/keys"
+      ],
+      [
+       "setup.hooks",
+       "Webhooks",
+       "#/setup/connections/hooks"
+      ],
+      [
+       "setup.whatsapp",
+       "Decisions by message",
+       "#/setup/more/whatsapp"
+      ],
+      [
+       "setup.calendar-feeds",
+       "Calendar feeds",
+       "#/setup/more/calendar"
+      ],
+      [
+       "setup.email-in",
+       "Email in",
+       "#/setup/more/email-in"
+      ],
+      [
+       "setup.erp",
+       "ERP connection",
+       "#/setup/erp/erp"
+      ],
+      [
+       "setup.gl",
+       "Accounting",
+       "#/setup/erp/gl"
+      ],
+      [
+       "setup.teams",
+       "Chat messages",
+       "#/setup/erp/teams"
+      ],
+      [
+       "setup.connectors",
+       "Named connectors",
+       "#/setup/connectors"
+      ],
+      [
+       "setup.messaging",
+       "Messaging channel",
+       "#/messaging/setup"
+      ],
+      [
+       "setup.messaging-log",
+       "Message delivery log",
+       "#/messaging/log"
+      ],
+      [
+       "setup.notify-email",
+       "E-mail notifications",
+       "#/notify-email/settings"
+      ]
+     ]
+    },
+    {
+     "group": "Data and company",
+     "rows": [
+      [
+       "setup.parallel",
+       "Compare old payroll",
+       "#/setup/migration/parallel"
+      ],
+      [
+       "setup.company",
+       "Company",
+       "#/setup/rules/company"
+      ],
+      [
+       "setup.import",
+       "Import",
+       "#/setup/data/import"
+      ],
+      [
+       "setup.location",
+       "Data location",
+       "#/setup/data/location"
+      ],
+      [
+       "setup.privacy",
+       "Privacy and retention",
+       "#/setup/privacy/settings"
+      ],
+      [
+       "setup.privacy-register",
+       "Personal data kept",
+       "#/setup/privacy/register"
+      ],
+      [
+       "setup.privacy-requests",
+       "Data requests",
+       "#/setup/privacy/requests"
+      ],
+      [
+       "setup.privacy-run",
+       "Retention run",
+       "#/setup/privacy/run"
+      ],
+      [
+       "setup.help",
+       "Help",
+       "#/me/help"
+      ],
+      [
+       "intel.culture-settings",
+       "Culture modules",
+       "#/intel/culture-settings"
+      ],
+      [
+       "setup.config-versions",
+       "Configuration versions",
+       "#/config-versions"
+      ],
+      [
+       "contracts.setup",
+       "Contract reminders",
+       "#/contracts/setup"
+      ],
+      [
+       "setup.crm-templates",
+       "CRM templates",
+       "#/crm/templates"
+      ],
+      [
+       "setup.data-import",
+       "People import",
+       "#/dimport"
+      ],
+      [
+       "setup.chat-cards",
+       "Chat cards",
+       "#/notify-cards"
+      ],
+      [
+       "setup.photo-privacy",
+       "Photo privacy",
+       "#/photo-privacy"
+      ],
+      [
+       "purchase.settings",
+       "Purchase settings",
+       "#/purchase/settings"
+      ],
+      [
+       "setup.residency",
+       "Data residency",
+       "#/residency"
+      ],
+      [
+       "setup.security-review",
+       "Security review",
+       "#/security-review"
+      ]
+     ]
+    }
+   ],
+   "Requests": [
+    {
+     "group": "Requests",
+     "rows": [
+      [
+       "requests.refer",
+       "Refer a candidate",
+       "#/people/recruiting/referrals"
+      ]
+     ]
+    }
+   ],
+   "Me": [
+    {
+     "group": "Me",
+     "rows": [
+      [
+       "me.policies",
+       "Policy answers",
+       "#/me/policies"
+      ],
+      [
+       "me.ask",
+       "Request something",
+       "#/me/ask"
+      ],
+      [
+       "me.concern",
+       "Raise a concern",
+       "#/intel/report"
+      ],
+      [
+       "airticket.mine",
+       "My air ticket",
+       "#/airticket/my"
+      ],
+      [
+       "me.project-hours",
+       "My project hours",
+       "#/billing/mine"
+      ],
+      [
+       "me.calsync",
+       "Synced calendar",
+       "#/calsync/mine"
+      ],
+      [
+       "desk.concierge",
+       "Find a screen",
+       "#/desk/concierge"
+      ],
+      [
+       "desk.paste",
+       "Paste a request",
+       "#/desk/paste"
+      ],
+      [
+       "desk.remit",
+       "Remittance split",
+       "#/desk/remit"
+      ],
+      [
+       "desk.trees",
+       "Leave or letter?",
+       "#/desk/trees"
+      ],
+      [
+       "me.engage-surveys",
+       "My surveys",
+       "#/engage/mine"
+      ],
+      [
+       "me.engage-give",
+       "Give recognition",
+       "#/engage/give"
+      ],
+      [
+       "me.settlement-doc",
+       "Your settlement document",
+       "#/exitdoc"
+      ],
+      [
+       "me.net-news",
+       "Company news",
+       "#/intranet"
+      ],
+      [
+       "me.net-pages",
+       "Intranet pages",
+       "#/intranet/pages"
+      ],
+      [
+       "me.net-directory",
+       "People directory",
+       "#/intranet/directory"
+      ],
+      [
+       "me.learning",
+       "My learning",
+       "#/learning/mine"
+      ],
+      [
+       "me.leave-advance",
+       "Leave advance",
+       "#/leaveadv"
+      ],
+      [
+       "me.loan-ask",
+       "Loan request",
+       "#/loanask"
+      ],
+      [
+       "me.messaging",
+       "Message notices",
+       "#/messaging"
+      ],
+      [
+       "me.notify-email",
+       "My notifications",
+       "#/notify-email/mine"
+      ],
+      [
+       "me.demo-mailbox",
+       "Demo mailbox",
+       "#/notify-email/mailbox"
+      ],
+      [
+       "me.resign",
+       "Resignation",
+       "#/resign"
+      ],
+      [
+       "me.feedback-requests",
+       "My feedback requests",
+       "#/review360/requests"
+      ]
+     ]
+    },
+    {
+     "group": "Messages",
+     "rows": [
+      [
+       "me.messages",
+       "Messages",
+       "#/messages"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "manager": {
+  "rail": [
+   {
+    "id": "home",
+    "text": "Home",
+    "href": "#/home",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "pay",
+    "text": "Pay 2",
+    "href": "#/people/emp-016/payslip",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "time",
+    "text": "Operations 7",
+    "href": "#/time-off",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "requests",
+    "text": "Requests 1",
+    "href": "#/time-off",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "me",
+    "text": "Me 6",
+    "href": "#/people/team/org/emp-016",
+    "h": 44,
+    "w": 199
+   }
+  ],
+  "pills": [
+   "People",
+   "Operations",
+   "Pay",
+   "Reports",
+   "Setup",
+   "Requests",
+   "Me"
+  ],
+  "sections": {
+   "People": [
+    {
+     "group": "Team",
+     "rows": [
+      [
+       "people.org",
+       "Org chart",
+       "#/people/team/org"
+      ],
+      [
+       "people.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ],
+      [
+       "airticket.register",
+       "Air ticket register",
+       "#/airticket/register"
+      ]
+     ]
+    },
+    {
+     "group": "Hiring",
+     "rows": [
+      [
+       "people.recruiting",
+       "Recruiting",
+       "#/people/recruiting"
+      ],
+      [
+       "people.rec-board",
+       "Pipeline board",
+       "#/people/recruiting/board"
+      ],
+      [
+       "people.rec-interviews",
+       "Interviews",
+       "#/people/recruiting/interviews"
+      ],
+      [
+       "assess.interviews",
+       "Interview slots",
+       "#/talent-assess/interviews"
+      ],
+      [
+       "assess.results",
+       "Assessment results",
+       "#/talent-assess/results"
+      ],
+      [
+       "verify.cases",
+       "Background checks",
+       "#/talent-verify"
+      ]
+     ]
+    },
+    {
+     "group": "Joining and leaving",
+     "rows": [
+      [
+       "people.signing-link",
+       "Send to sign",
+       "#/people/esign/link"
+      ],
+      [
+       "intel.knowledge",
+       "Leaver knowledge",
+       "#/intel/knowledge"
+      ],
+      [
+       "desk.landing",
+       "First weeks",
+       "#/desk/landing"
+      ]
+     ]
+    },
+    {
+     "group": "Requests and letters",
+     "rows": [
+      [
+       "people.letter-check",
+       "Check a letter",
+       "#/people/verify/check"
+      ],
+      [
+       "airticket.claims",
+       "Air ticket claims",
+       "#/airticket/claims"
+      ]
+     ]
+    },
+    {
+     "group": "Documents and visas",
+     "rows": [
+      [
+       "people.docread",
+       "Documents read",
+       "#/docread"
+      ],
+      [
+       "people.docgaps",
+       "Missing documents",
+       "#/docgaps"
+      ]
+     ]
+    },
+    {
+     "group": "Growth",
+     "rows": [
+      [
+       "people.training",
+       "Training and learning",
+       "#/people/talent/training"
+      ],
+      [
+       "ip.lattice",
+       "Career lattice",
+       "#/intel-pay/lattice"
+      ],
+      [
+       "learning.home",
+       "Learning",
+       "#/learning"
+      ],
+      [
+       "learning.catalogue",
+       "Course catalogue",
+       "#/learning/catalogue"
+      ],
+      [
+       "learning.paths",
+       "Learning paths",
+       "#/learning/paths"
+      ],
+      [
+       "learning.expiring",
+       "Expiring trainings",
+       "#/learning/expiring"
+      ],
+      [
+       "people.review360",
+       "360 feedback",
+       "#/review360"
+      ],
+      [
+       "people.ninebox",
+       "Nine-box",
+       "#/review360/ninebox/cyc-2026-q4"
+      ]
+     ]
+    },
+    {
+     "group": "Engagement",
+     "rows": [
+      [
+       "engage.wall",
+       "Recognition wall",
+       "#/engage/wall"
+      ]
+     ]
+    },
+    {
+     "group": "People insight",
+     "rows": [
+      [
+       "intel.bus-factor",
+       "Bus-factor",
+       "#/intel/bus-factor"
+      ],
+      [
+       "intel.skills",
+       "Skills and gigs",
+       "#/intel/skills"
+      ],
+      [
+       "intel.ramp",
+       "New-hire progress",
+       "#/intel/ramp"
+      ],
+      [
+       "intel.one-on-one",
+       "1-on-1 brief",
+       "#/intel/one-on-one"
+      ],
+      [
+       "intel.role-creep",
+       "Role review prompts",
+       "#/intel/role-creep"
+      ],
+      [
+       "intel.clash",
+       "Calendar check",
+       "#/intel/clash"
+      ],
+      [
+       "intel.roll-call",
+       "Roll-call",
+       "#/intel/roll-call"
+      ]
+     ]
+    }
+   ],
+   "Operations": [
+    {
+     "group": "Today",
+     "rows": [
+      [
+       "ops.attendance",
+       "Attendance today",
+       "#/time-off/today"
+      ],
+      [
+       "ops.team-today",
+       "Team today",
+       "#/time-off/team-today"
+      ],
+      [
+       "ops.tasks",
+       "Tasks",
+       "#/time-off/tasks"
+      ],
+      [
+       "ops.my-tasks",
+       "My tasks",
+       "#/me/tasks"
+      ],
+      [
+       "ops.announcements",
+       "Announcements",
+       "#/home/notices"
+      ],
+      [
+       "fleet.vehicles",
+       "Company cars",
+       "#/fleet/vehicles"
+      ],
+      [
+       "fleet.fines",
+       "Traffic fines",
+       "#/fleet/fines"
+      ],
+      [
+       "desk.focus",
+       "Calendar focus",
+       "#/desk/focus"
+      ],
+      [
+       "desk.my-week",
+       "My week",
+       "#/desk/week"
+      ],
+      [
+       "ops.meetings",
+       "Meetings",
+       "#/meetings"
+      ]
+     ]
+    },
+    {
+     "group": "Objectives (OKRs)",
+     "rows": [
+      [
+       "okr.company",
+       "Objectives",
+       "#/okr/company"
+      ],
+      [
+       "okr.me",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "okr.checkins",
+       "Check-ins",
+       "#/okr/checkins"
+      ],
+      [
+       "okr.departments",
+       "Department objectives",
+       "#/okr/departments"
+      ],
+      [
+       "okr.tree",
+       "Alignment tree",
+       "#/okr/tree"
+      ],
+      [
+       "okr.review",
+       "Quarterly review",
+       "#/okr/review/q4-2026"
+      ]
+     ]
+    },
+    {
+     "group": "Leave",
+     "rows": [
+      [
+       "time.requests",
+       "Requests",
+       "#/time-off"
+      ],
+      [
+       "time.balances",
+       "Balances",
+       "#/time-off/balances"
+      ],
+      [
+       "time.leave-balances",
+       "Leave entitlements",
+       "#/absence/balances"
+      ],
+      [
+       "time.comp-off-ledger",
+       "Comp-off ledger",
+       "#/compoff"
+      ],
+      [
+       "desk.cover",
+       "Cover while away",
+       "#/desk/cover"
+      ],
+      [
+       "desk.dates",
+       "Check dates",
+       "#/desk/dates"
+      ],
+      [
+       "time.partleave",
+       "Part-day leave",
+       "#/partleave/mine"
+      ],
+      [
+       "time.partleave-signoff",
+       "Part-day sign off",
+       "#/partleave/signoff"
+      ]
+     ]
+    },
+    {
+     "group": "Attendance",
+     "rows": [
+      [
+       "time.today",
+       "Today",
+       "#/time-off/attendance"
+      ],
+      [
+       "time.register",
+       "Register",
+       "#/time-off/register"
+      ],
+      [
+       "time.my-card",
+       "My time card",
+       "#/me/timecard"
+      ],
+      [
+       "time.clock-log",
+       "Attendance log",
+       "#/time-off/clock-log"
+      ],
+      [
+       "time.absences",
+       "Absences",
+       "#/absence"
+      ]
+     ]
+    },
+    {
+     "group": "Rosters",
+     "rows": [
+      [
+       "ops.schedules",
+       "Schedules",
+       "#/time-off/schedules"
+      ],
+      [
+       "ops.my-schedule",
+       "My schedule",
+       "#/me/schedule"
+      ],
+      [
+       "time.roster",
+       "Rosters",
+       "#/time-off/roster"
+      ],
+      [
+       "time.against",
+       "Late and absent",
+       "#/time-off/against"
+      ],
+      [
+       "ops.shifts",
+       "Shifts and branches",
+       "#/time-off/shifts"
+      ],
+      [
+       "ops.my-shifts",
+       "My shifts",
+       "#/me/shifts"
+      ],
+      [
+       "time.staffing",
+       "Staffing",
+       "#/staffing"
+      ],
+      [
+       "time.tempstaff",
+       "Temp staffing",
+       "#/tempstaff"
+      ]
+     ]
+    },
+    {
+     "group": "Overtime",
+     "rows": [
+      [
+       "time.overtime",
+       "To decide",
+       "#/time-off/overtime"
+      ],
+      [
+       "time.crew",
+       "Crew",
+       "#/time-off/overtime/crew"
+      ]
+     ]
+    },
+    {
+     "group": "Project billing",
+     "rows": [
+      [
+       "time.billing",
+       "Project billing",
+       "#/billing"
+      ],
+      [
+       "time.billing-drafts",
+       "Draft invoice records",
+       "#/billing/drafts"
+      ]
+     ]
+    },
+    {
+     "group": "Contracts",
+     "rows": [
+      [
+       "contracts.overview",
+       "Contracts overview",
+       "#/contracts"
+      ],
+      [
+       "contracts.register",
+       "Contract register",
+       "#/contracts/register"
+      ],
+      [
+       "contracts.obligations",
+       "Contract obligations",
+       "#/contracts/obligations"
+      ]
+     ]
+    }
+   ],
+   "Pay": [
+    {
+     "group": "This month",
+     "rows": [
+      [
+       "pay.myslip",
+       "My payslip",
+       "#/people/emp-016/payslip"
+      ],
+      [
+       "pay.branches",
+       "Branch pay",
+       "#/time-off/shifts/pay"
+      ],
+      [
+       "purchase.requisitions",
+       "Purchase requisitions",
+       "#/purchase/requisitions"
+      ],
+      [
+       "purchase.rfq",
+       "Supplier quotes",
+       "#/purchase/rfq"
+      ],
+      [
+       "purchase.orders",
+       "Purchase orders",
+       "#/purchase/orders"
+      ],
+      [
+       "purchase.receipts",
+       "Goods received",
+       "#/purchase/receipts"
+      ],
+      [
+       "purchase.bills",
+       "Bills to match",
+       "#/purchase/bills"
+      ],
+      [
+       "purchase.commitments",
+       "Commitments",
+       "#/purchase/commitments"
+      ],
+      [
+       "purchase.performance",
+       "Supplier performance",
+       "#/purchase/performance"
+      ]
+     ]
+    },
+    {
+     "group": "Point of sale",
+     "rows": [
+      [
+       "pos.till",
+       "Till",
+       "#/pos/till"
+      ],
+      [
+       "pos.overview",
+       "Till overview",
+       "#/pos"
+      ],
+      [
+       "pos.sales",
+       "Till sales",
+       "#/pos/sales"
+      ],
+      [
+       "pos.shifts",
+       "Till shifts",
+       "#/pos/shifts"
+      ],
+      [
+       "pos.returns",
+       "Till returns",
+       "#/pos/returns"
+      ]
+     ]
+    }
+   ],
+   "Reports": [
+    {
+     "group": "Pay reports",
+     "rows": [
+      [
+       "reports.branches",
+       "Branch reports",
+       "#/time-off/shifts/reports"
+      ]
+     ]
+    },
+    {
+     "group": "People and dashboards",
+     "rows": [
+      [
+       "reports.okr",
+       "OKR report",
+       "#/okr/report"
+      ],
+      [
+       "reports.learning",
+       "Learning report",
+       "#/learning/reports"
+      ]
+     ]
+    },
+    {
+     "group": "Analysis and trail",
+     "rows": [
+      [
+       "schedule.list",
+       "Scheduled reports",
+       "#/schedule/list"
+      ],
+      [
+       "schedule.log",
+       "Report run log",
+       "#/schedule/log"
+      ]
+     ]
+    },
+    {
+     "group": "Insights",
+     "rows": [
+      [
+       "insights.website",
+       "Website insights",
+       "#/insights/website"
+      ],
+      [
+       "insights.social",
+       "Social media insights",
+       "#/insights/social"
+      ],
+      [
+       "insights.import",
+       "Import insights data",
+       "#/insights/import"
+      ],
+      [
+       "insights.acquisition",
+       "Visitor sources",
+       "#/insights/analysis/acquisition"
+      ],
+      [
+       "insights.campaigns",
+       "Campaign insights",
+       "#/insights/analysis/campaigns"
+      ],
+      [
+       "insights.funnel",
+       "Hiring funnel",
+       "#/insights/analysis/funnel"
+      ],
+      [
+       "insights.content",
+       "Pages and posts",
+       "#/insights/analysis/content"
+      ],
+      [
+       "insights.compare",
+       "Compare two periods",
+       "#/insights/analysis/compare"
+      ],
+      [
+       "insights.saved",
+       "Saved views",
+       "#/insights/saved"
+      ],
+      [
+       "insights.schedules",
+       "Scheduled imports",
+       "#/insights/schedules"
+      ],
+      [
+       "insights.alerts",
+       "Alert rules",
+       "#/insights/alerts"
+      ],
+      [
+       "insights.access",
+       "Seat permissions",
+       "#/insights/access"
+      ],
+      [
+       "insights.privacy",
+       "Privacy and data",
+       "#/insights/privacy"
+      ]
+     ]
+    }
+   ],
+   "Setup": [
+    {
+     "group": "Data and company",
+     "rows": [
+      [
+       "setup.photo-privacy",
+       "Photo privacy",
+       "#/photo-privacy"
+      ]
+     ]
+    }
+   ],
+   "Requests": [
+    {
+     "group": "Requests",
+     "rows": [
+      [
+       "requests.waiting",
+       "Waiting for you",
+       "#/time-off"
+      ],
+      [
+       "requests.mine",
+       "My requests",
+       "#/me/requests"
+      ],
+      [
+       "requests.asks",
+       "Requests and letters",
+       "#/me/hr-requests"
+      ],
+      [
+       "requests.access",
+       "Access or role",
+       "#/me/access-request"
+      ],
+      [
+       "requests.cover",
+       "My cover",
+       "#/me/cover"
+      ],
+      [
+       "requests.hire",
+       "Request a hire",
+       "#/people/hiring/requests"
+      ],
+      [
+       "requests.refer",
+       "Refer a candidate",
+       "#/people/recruiting/referrals"
+      ],
+      [
+       "assist.scan-requests",
+       "Scan a receipt",
+       "#/assist/scan"
+      ]
+     ]
+    }
+   ],
+   "Me": [
+    {
+     "group": "Me",
+     "rows": [
+      [
+       "me.org",
+       "My reporting line",
+       "#/people/team/org/emp-016"
+      ],
+      [
+       "me.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ],
+      [
+       "me.guidelines",
+       "Company guidelines",
+       "#/me/policies"
+      ],
+      [
+       "me.payslips",
+       "My payslips",
+       "#/me/payslips"
+      ],
+      [
+       "me.documents",
+       "My documents",
+       "#/me/documents"
+      ],
+      [
+       "me.leave",
+       "My leave",
+       "#/me/leave"
+      ],
+      [
+       "me.profile",
+       "My profile",
+       "#/me/profile"
+      ],
+      [
+       "me.change-details",
+       "Change my details",
+       "#/me/change-details"
+      ],
+      [
+       "me.calendar",
+       "My calendar",
+       "#/me/calendar"
+      ],
+      [
+       "me.help",
+       "Help",
+       "#/me/help"
+      ],
+      [
+       "me.expenses",
+       "My expenses",
+       "#/me/expenses"
+      ],
+      [
+       "me.kpis",
+       "My KPIs",
+       "#/me/kpis"
+      ],
+      [
+       "me.team-reviews",
+       "Team reviews",
+       "#/me/team-reviews"
+      ],
+      [
+       "me.sign",
+       "Documents to sign",
+       "#/me/sign"
+      ],
+      [
+       "me.policies",
+       "Policy answers",
+       "#/me/policies"
+      ],
+      [
+       "me.report-incident",
+       "Report an incident",
+       "#/me/report-incident"
+      ],
+      [
+       "me.ask",
+       "Request something",
+       "#/me/ask"
+      ],
+      [
+       "me.papers-expiring",
+       "My papers",
+       "#/people/papers/expiring"
+      ],
+      [
+       "me.appraisal",
+       "My appraisal",
+       "#/me/appraisal"
+      ],
+      [
+       "me.documents-all",
+       "All my documents",
+       "#/doc"
+      ],
+      [
+       "fleet.mine",
+       "Car and fines",
+       "#/fleet/mine"
+      ],
+      [
+       "me.okr",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "me.clock",
+       "Log attendance",
+       "#/me/clock"
+      ],
+      [
+       "me.attendance",
+       "My attendance",
+       "#/me/attendance"
+      ],
+      [
+       "me.pulse",
+       "Weekly pulse",
+       "#/intel/pulse"
+      ],
+      [
+       "me.retention",
+       "Team conversations",
+       "#/intel/retention"
+      ],
+      [
+       "me.knowledge",
+       "Leaver knowledge",
+       "#/intel/knowledge"
+      ],
+      [
+       "me.concern",
+       "Raise a concern",
+       "#/intel/report"
+      ],
+      [
+       "intel.my-skills",
+       "My skills",
+       "#/intel/skills"
+      ],
+      [
+       "intel.my-one-on-ones",
+       "My 1-on-1s",
+       "#/intel/one-on-one"
+      ],
+      [
+       "intel.my-roll-call",
+       "Roll-call",
+       "#/intel/roll-call"
+      ],
+      [
+       "me.absence",
+       "My absences",
+       "#/absence/person/emp-016"
+      ],
+      [
+       "airticket.mine",
+       "My air ticket",
+       "#/airticket/my"
+      ],
+      [
+       "assist.me",
+       "Assistant",
+       "#/assist/ask"
+      ],
+      [
+       "assist.rules-me",
+       "Assistant rules",
+       "#/assist/rules"
+      ],
+      [
+       "assist.scan",
+       "Scan a receipt",
+       "#/assist/scan"
+      ],
+      [
+       "me.project-hours",
+       "My project hours",
+       "#/billing/mine"
+      ],
+      [
+       "me.calsync",
+       "Synced calendar",
+       "#/calsync/mine"
+      ],
+      [
+       "me.comp-off",
+       "My comp-off",
+       "#/compoff"
+      ],
+      [
+       "desk.concierge",
+       "Find a screen",
+       "#/desk/concierge"
+      ],
+      [
+       "desk.my-landing",
+       "My first weeks",
+       "#/desk/landing"
+      ],
+      [
+       "desk.paste",
+       "Paste a request",
+       "#/desk/paste"
+      ],
+      [
+       "desk.remit",
+       "Remittance split",
+       "#/desk/remit"
+      ],
+      [
+       "desk.my-residence",
+       "My trips abroad",
+       "#/desk/residence"
+      ],
+      [
+       "desk.my-safety",
+       "My short trainings",
+       "#/desk/safety"
+      ],
+      [
+       "desk.trees",
+       "Leave or letter?",
+       "#/desk/trees"
+      ],
+      [
+       "me.docgaps",
+       "My missing documents",
+       "#/docgaps/mine"
+      ],
+      [
+       "me.engage-surveys",
+       "My surveys",
+       "#/engage/mine"
+      ],
+      [
+       "me.engage-give",
+       "Give recognition",
+       "#/engage/give"
+      ],
+      [
+       "me.settlement-doc",
+       "Your settlement document",
+       "#/exitdoc"
+      ],
+      [
+       "me.net-news",
+       "Company news",
+       "#/intranet"
+      ],
+      [
+       "me.net-pages",
+       "Intranet pages",
+       "#/intranet/pages"
+      ],
+      [
+       "me.net-directory",
+       "People directory",
+       "#/intranet/directory"
+      ],
+      [
+       "me.learning",
+       "My learning",
+       "#/learning/mine"
+      ],
+      [
+       "me.leave-advance",
+       "Leave advance",
+       "#/leaveadv"
+      ],
+      [
+       "me.loan-ask",
+       "Loan request",
+       "#/loanask"
+      ],
+      [
+       "me.messaging",
+       "Message notices",
+       "#/messaging"
+      ],
+      [
+       "me.notify-email",
+       "My notifications",
+       "#/notify-email/mine"
+      ],
+      [
+       "me.demo-mailbox",
+       "Demo mailbox",
+       "#/notify-email/mailbox"
+      ],
+      [
+       "me.pterms",
+       "My terms",
+       "#/pterms/person/emp-016"
+      ],
+      [
+       "me.resign",
+       "Resignation",
+       "#/resign"
+      ],
+      [
+       "me.feedback-requests",
+       "My feedback requests",
+       "#/review360/requests"
+      ],
+      [
+       "me.360-result",
+       "My 360 result",
+       "#/review360/subject/r360-q4-2026/emp-016"
+      ],
+      [
+       "me.suspension",
+       "My suspension status",
+       "#/suspension/person/emp-016"
+      ],
+      [
+       "me.warnings",
+       "My warnings",
+       "#/warnings/person/emp-016"
+      ],
+      [
+       "me.wfh-agent",
+       "Work-from-home agent",
+       "#/wfh-agent/me"
+      ]
+     ]
+    },
+    {
+     "group": "Messages",
+     "rows": [
+      [
+       "me.messages",
+       "Messages",
+       "#/messages"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "employee": {
+  "rail": [
+   {
+    "id": "home",
+    "text": "Home",
+    "href": "#/home",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "pay",
+    "text": "Pay",
+    "href": "#/people/emp-017/payslip",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "time",
+    "text": "Operations 3",
+    "href": "#/time-off",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "requests",
+    "text": "Requests",
+    "href": "#/me/requests",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "me",
+    "text": "Me 5",
+    "href": "#/people/team/org/emp-017",
+    "h": 44,
+    "w": 199
+   }
+  ],
+  "pills": [
+   "People",
+   "Operations",
+   "Pay",
+   "Setup",
+   "Requests",
+   "Me"
+  ],
+  "sections": {
+   "People": [
+    {
+     "group": "Team",
+     "rows": [
+      [
+       "people.org",
+       "Org chart",
+       "#/people/team/org"
+      ],
+      [
+       "people.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ]
+     ]
+    },
+    {
+     "group": "Joining and leaving",
+     "rows": [
+      [
+       "people.signing-link",
+       "Send to sign",
+       "#/people/esign/link"
+      ]
+     ]
+    },
+    {
+     "group": "Requests and letters",
+     "rows": [
+      [
+       "people.letter-check",
+       "Check a letter",
+       "#/people/verify/check"
+      ]
+     ]
+    },
+    {
+     "group": "Documents and visas",
+     "rows": [
+      [
+       "people.docread",
+       "Documents read",
+       "#/docread"
+      ]
+     ]
+    },
+    {
+     "group": "Growth",
+     "rows": [
+      [
+       "learning.catalogue",
+       "Course catalogue",
+       "#/learning/catalogue"
+      ],
+      [
+       "learning.paths",
+       "Learning paths",
+       "#/learning/paths"
+      ]
+     ]
+    },
+    {
+     "group": "Engagement",
+     "rows": [
+      [
+       "engage.wall",
+       "Recognition wall",
+       "#/engage/wall"
+      ]
+     ]
+    }
+   ],
+   "Operations": [
+    {
+     "group": "Today",
+     "rows": [
+      [
+       "ops.my-tasks",
+       "My tasks",
+       "#/me/tasks"
+      ],
+      [
+       "ops.announcements",
+       "Announcements",
+       "#/home/notices"
+      ],
+      [
+       "desk.focus",
+       "Calendar focus",
+       "#/desk/focus"
+      ],
+      [
+       "desk.my-week",
+       "My week",
+       "#/desk/week"
+      ],
+      [
+       "ops.meetings",
+       "Meetings",
+       "#/meetings"
+      ]
+     ]
+    },
+    {
+     "group": "Objectives (OKRs)",
+     "rows": [
+      [
+       "okr.company",
+       "Objectives",
+       "#/okr/company"
+      ],
+      [
+       "okr.me",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "okr.checkins",
+       "Check-ins",
+       "#/okr/checkins"
+      ],
+      [
+       "okr.departments",
+       "Department objectives",
+       "#/okr/departments"
+      ],
+      [
+       "okr.tree",
+       "Alignment tree",
+       "#/okr/tree"
+      ]
+     ]
+    },
+    {
+     "group": "Leave",
+     "rows": [
+      [
+       "time.requests",
+       "Requests",
+       "#/time-off"
+      ],
+      [
+       "time.encash",
+       "Leave encashment",
+       "#/time-off/more/encash"
+      ],
+      [
+       "desk.dates",
+       "Check dates",
+       "#/desk/dates"
+      ],
+      [
+       "time.partleave",
+       "Part-day leave",
+       "#/partleave/mine"
+      ]
+     ]
+    },
+    {
+     "group": "Attendance",
+     "rows": [
+      [
+       "time.my-card",
+       "My time card",
+       "#/me/timecard"
+      ]
+     ]
+    },
+    {
+     "group": "Rosters",
+     "rows": [
+      [
+       "ops.my-schedule",
+       "My schedule",
+       "#/me/schedule"
+      ],
+      [
+       "ops.my-shifts",
+       "My shifts",
+       "#/me/shifts"
+      ]
+     ]
+    }
+   ],
+   "Pay": [
+    {
+     "group": "This month",
+     "rows": [
+      [
+       "pay.myslip",
+       "My payslip",
+       "#/people/emp-017/payslip"
+      ]
+     ]
+    }
+   ],
+   "Setup": [
+    {
+     "group": "Data and company",
+     "rows": [
+      [
+       "setup.photo-privacy",
+       "Photo privacy",
+       "#/photo-privacy"
+      ]
+     ]
+    }
+   ],
+   "Requests": [
+    {
+     "group": "Requests",
+     "rows": [
+      [
+       "requests.mine",
+       "My requests",
+       "#/me/requests"
+      ],
+      [
+       "requests.asks",
+       "Requests and letters",
+       "#/me/hr-requests"
+      ],
+      [
+       "requests.access",
+       "Access or role",
+       "#/me/access-request"
+      ],
+      [
+       "requests.refer",
+       "Refer a candidate",
+       "#/people/recruiting/referrals"
+      ],
+      [
+       "assist.scan-requests",
+       "Scan a receipt",
+       "#/assist/scan"
+      ]
+     ]
+    }
+   ],
+   "Me": [
+    {
+     "group": "Me",
+     "rows": [
+      [
+       "me.org",
+       "My reporting line",
+       "#/people/team/org/emp-017"
+      ],
+      [
+       "me.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ],
+      [
+       "me.guidelines",
+       "Company guidelines",
+       "#/me/policies"
+      ],
+      [
+       "me.payslips",
+       "My payslips",
+       "#/me/payslips"
+      ],
+      [
+       "me.documents",
+       "My documents",
+       "#/me/documents"
+      ],
+      [
+       "me.leave",
+       "My leave",
+       "#/me/leave"
+      ],
+      [
+       "me.profile",
+       "My profile",
+       "#/me/profile"
+      ],
+      [
+       "me.change-details",
+       "Change my details",
+       "#/me/change-details"
+      ],
+      [
+       "me.calendar",
+       "My calendar",
+       "#/me/calendar"
+      ],
+      [
+       "me.help",
+       "Help",
+       "#/me/help"
+      ],
+      [
+       "me.expenses",
+       "My expenses",
+       "#/me/expenses"
+      ],
+      [
+       "me.kpis",
+       "My KPIs",
+       "#/me/kpis"
+      ],
+      [
+       "me.sign",
+       "Documents to sign",
+       "#/me/sign"
+      ],
+      [
+       "me.policies",
+       "Policy answers",
+       "#/me/policies"
+      ],
+      [
+       "me.report-incident",
+       "Report an incident",
+       "#/me/report-incident"
+      ],
+      [
+       "me.ask",
+       "Request something",
+       "#/me/ask"
+      ],
+      [
+       "me.papers-expiring",
+       "My papers",
+       "#/people/papers/expiring"
+      ],
+      [
+       "me.appraisal",
+       "My appraisal",
+       "#/me/appraisal"
+      ],
+      [
+       "me.documents-all",
+       "All my documents",
+       "#/doc"
+      ],
+      [
+       "fleet.mine",
+       "Car and fines",
+       "#/fleet/mine"
+      ],
+      [
+       "me.okr",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "me.clock",
+       "Log attendance",
+       "#/me/clock"
+      ],
+      [
+       "me.attendance",
+       "My attendance",
+       "#/me/attendance"
+      ],
+      [
+       "me.pulse",
+       "Weekly pulse",
+       "#/intel/pulse"
+      ],
+      [
+       "me.knowledge",
+       "Leaver knowledge",
+       "#/intel/knowledge"
+      ],
+      [
+       "me.concern",
+       "Raise a concern",
+       "#/intel/report"
+      ],
+      [
+       "intel.my-skills",
+       "My skills",
+       "#/intel/skills"
+      ],
+      [
+       "intel.my-one-on-ones",
+       "My 1-on-1s",
+       "#/intel/one-on-one"
+      ],
+      [
+       "intel.my-roll-call",
+       "Roll-call",
+       "#/intel/roll-call"
+      ],
+      [
+       "ip.me-holdback",
+       "Held commission",
+       "#/intel-pay/holdback"
+      ],
+      [
+       "ip.me-slider",
+       "Pay trade-off",
+       "#/intel-pay/slider"
+      ],
+      [
+       "ip.me-lattice",
+       "My career lattice",
+       "#/intel-pay/lattice"
+      ],
+      [
+       "ip.me-family",
+       "My family",
+       "#/intel-pay/dependants"
+      ],
+      [
+       "ip.me-travel",
+       "My business trips",
+       "#/intel-pay/travel"
+      ],
+      [
+       "me.absence",
+       "My absences",
+       "#/absence/person/emp-017"
+      ],
+      [
+       "airticket.mine",
+       "My air ticket",
+       "#/airticket/my"
+      ],
+      [
+       "assist.me",
+       "Assistant",
+       "#/assist/ask"
+      ],
+      [
+       "assist.rules-me",
+       "Assistant rules",
+       "#/assist/rules"
+      ],
+      [
+       "assist.scan",
+       "Scan a receipt",
+       "#/assist/scan"
+      ],
+      [
+       "me.project-hours",
+       "My project hours",
+       "#/billing/mine"
+      ],
+      [
+       "me.calsync",
+       "Synced calendar",
+       "#/calsync/mine"
+      ],
+      [
+       "me.comp-off",
+       "My comp-off",
+       "#/compoff"
+      ],
+      [
+       "desk.concierge",
+       "Find a screen",
+       "#/desk/concierge"
+      ],
+      [
+       "desk.my-landing",
+       "My first weeks",
+       "#/desk/landing"
+      ],
+      [
+       "desk.paste",
+       "Paste a request",
+       "#/desk/paste"
+      ],
+      [
+       "desk.remit",
+       "Remittance split",
+       "#/desk/remit"
+      ],
+      [
+       "desk.my-residence",
+       "My trips abroad",
+       "#/desk/residence"
+      ],
+      [
+       "desk.my-safety",
+       "My short trainings",
+       "#/desk/safety"
+      ],
+      [
+       "desk.trees",
+       "Leave or letter?",
+       "#/desk/trees"
+      ],
+      [
+       "me.docgaps",
+       "My missing documents",
+       "#/docgaps/mine"
+      ],
+      [
+       "me.engage-surveys",
+       "My surveys",
+       "#/engage/mine"
+      ],
+      [
+       "me.engage-give",
+       "Give recognition",
+       "#/engage/give"
+      ],
+      [
+       "me.settlement-doc",
+       "Your settlement document",
+       "#/exitdoc"
+      ],
+      [
+       "exppolicy.mine",
+       "My claim checks",
+       "#/exppolicy/mine"
+      ],
+      [
+       "me.net-news",
+       "Company news",
+       "#/intranet"
+      ],
+      [
+       "me.net-pages",
+       "Intranet pages",
+       "#/intranet/pages"
+      ],
+      [
+       "me.net-directory",
+       "People directory",
+       "#/intranet/directory"
+      ],
+      [
+       "me.learning",
+       "My learning",
+       "#/learning/mine"
+      ],
+      [
+       "me.leave-advance",
+       "Leave advance",
+       "#/leaveadv"
+      ],
+      [
+       "me.loan-ask",
+       "Loan request",
+       "#/loanask"
+      ],
+      [
+       "me.messaging",
+       "Message notices",
+       "#/messaging"
+      ],
+      [
+       "me.notify-email",
+       "My notifications",
+       "#/notify-email/mine"
+      ],
+      [
+       "me.demo-mailbox",
+       "Demo mailbox",
+       "#/notify-email/mailbox"
+      ],
+      [
+       "me.pterms",
+       "My terms",
+       "#/pterms/person/emp-017"
+      ],
+      [
+       "me.resign",
+       "Resignation",
+       "#/resign"
+      ],
+      [
+       "me.feedback-requests",
+       "My feedback requests",
+       "#/review360/requests"
+      ],
+      [
+       "me.360-result",
+       "My 360 result",
+       "#/review360/subject/r360-q4-2026/emp-017"
+      ],
+      [
+       "me.suspension",
+       "My suspension status",
+       "#/suspension/person/emp-017"
+      ],
+      [
+       "me.warnings",
+       "My warnings",
+       "#/warnings/person/emp-017"
+      ],
+      [
+       "me.wfh-agent",
+       "Work-from-home agent",
+       "#/wfh-agent/me"
+      ]
+     ]
+    },
+    {
+     "group": "Messages",
+     "rows": [
+      [
+       "me.messages",
+       "Messages",
+       "#/messages"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "it": {
+  "rail": [
+   {
+    "id": "home",
+    "text": "Home",
+    "href": "#/home",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "inbox",
+    "text": "Inbox",
+    "href": "#/home/tasks",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "people",
+    "text": "People 1",
+    "href": "#/people",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "time",
+    "text": "Operations 2",
+    "href": "#/time-off",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "reports",
+    "text": "Reports",
+    "href": "#/reports/audit",
+    "h": 44,
+    "w": 199
+   },
+   {
+    "id": "setup",
+    "text": "Setup 2",
+    "href": "#/setup",
+    "h": 44,
+    "w": 199
+   }
+  ],
+  "pills": [
+   "People",
+   "Operations",
+   "Reports",
+   "Setup",
+   "Me"
+  ],
+  "sections": {
+   "People": [
+    {
+     "group": "Team",
+     "rows": [
+      [
+       "people.everyone",
+       "Everyone",
+       "#/people"
+      ],
+      [
+       "people.org",
+       "Org chart",
+       "#/people/team/org"
+      ],
+      [
+       "people.grades",
+       "Company grades",
+       "#/people/team/grades"
+      ]
+     ]
+    },
+    {
+     "group": "Joining and leaving",
+     "rows": [
+      [
+       "people.signing-profiles",
+       "Signing profiles",
+       "#/people/esign/profiles"
+      ],
+      [
+       "people.signing-links",
+       "Signing links",
+       "#/people/esign/links"
+      ],
+      [
+       "people.signing-link",
+       "Send to sign",
+       "#/people/esign/link"
+      ],
+      [
+       "desk.access",
+       "Access review",
+       "#/desk/access"
+      ],
+      [
+       "desk.ip-leak",
+       "Leaver checklist",
+       "#/desk/ip-leak"
+      ]
+     ]
+    },
+    {
+     "group": "Requests and letters",
+     "rows": [
+      [
+       "people.signatures",
+       "E-signatures",
+       "#/people/files/signatures"
+      ],
+      [
+       "people.letter-check",
+       "Check a letter",
+       "#/people/verify/check"
+      ]
+     ]
+    },
+    {
+     "group": "Documents and visas",
+     "rows": [
+      [
+       "people.documents",
+       "Document library",
+       "#/people/files/documents"
+      ],
+      [
+       "people.documents-all",
+       "Documents",
+       "#/doc"
+      ],
+      [
+       "people.docread",
+       "Documents read",
+       "#/docread"
+      ]
+     ]
+    },
+    {
+     "group": "Papers and safety",
+     "rows": [
+      [
+       "desk.safety",
+       "Short trainings",
+       "#/desk/safety"
+      ]
+     ]
+    },
+    {
+     "group": "Engagement",
+     "rows": [
+      [
+       "engage.wall",
+       "Recognition wall",
+       "#/engage/wall"
+      ]
+     ]
+    },
+    {
+     "group": "People insight",
+     "rows": [
+      [
+       "intel.roll-call",
+       "Roll-call",
+       "#/intel/roll-call"
+      ]
+     ]
+    }
+   ],
+   "Operations": [
+    {
+     "group": "Today",
+     "rows": [
+      [
+       "ops.attendance",
+       "Attendance today",
+       "#/time-off/today"
+      ],
+      [
+       "ops.my-tasks",
+       "My tasks",
+       "#/me/tasks"
+      ],
+      [
+       "ops.announcements",
+       "Announcements",
+       "#/home/notices"
+      ],
+      [
+       "it.requests",
+       "IT requests",
+       "#/it/requests"
+      ],
+      [
+       "it.stock",
+       "IT stock",
+       "#/it/stock"
+      ],
+      [
+       "it.assets",
+       "Equipment records",
+       "#/it/assets"
+      ],
+      [
+       "desk.my-week",
+       "My week",
+       "#/desk/week"
+      ],
+      [
+       "ops.meetings",
+       "Meetings",
+       "#/meetings"
+      ]
+     ]
+    },
+    {
+     "group": "Objectives (OKRs)",
+     "rows": [
+      [
+       "okr.company",
+       "Objectives",
+       "#/okr/company"
+      ],
+      [
+       "okr.me",
+       "My OKRs",
+       "#/okr/me"
+      ],
+      [
+       "okr.checkins",
+       "Check-ins",
+       "#/okr/checkins"
+      ],
+      [
+       "okr.tree",
+       "Alignment tree",
+       "#/okr/tree"
+      ]
+     ]
+    },
+    {
+     "group": "Leave",
+     "rows": [
+      [
+       "time.requests",
+       "Requests",
+       "#/time-off"
+      ],
+      [
+       "desk.dates",
+       "Check dates",
+       "#/desk/dates"
+      ]
+     ]
+    },
+    {
+     "group": "Attendance",
+     "rows": [
+      [
+       "time.today",
+       "Today",
+       "#/time-off/attendance"
+      ],
+      [
+       "time.register",
+       "Register",
+       "#/time-off/register"
+      ],
+      [
+       "time.phone",
+       "Phone attendance",
+       "#/time-off/more/phone"
+      ],
+      [
+       "time.wfh",
+       "Work from home",
+       "#/time-off/more/wfh"
+      ],
+      [
+       "time.kiosk",
+       "Kiosk attendance",
+       "#/time-off/more/kiosk"
+      ],
+      [
+       "time.devices",
+       "Attendance devices",
+       "#/devices"
+      ],
+      [
+       "time.device-punches",
+       "Device punches",
+       "#/devices/match"
+      ]
+     ]
+    },
+    {
+     "group": "Rosters",
+     "rows": [
+      [
+       "ops.my-schedule",
+       "My schedule",
+       "#/me/schedule"
+      ],
+      [
+       "time.tempstaff",
+       "Temp staffing",
+       "#/tempstaff"
+      ]
+     ]
+    }
+   ],
+   "Reports": [
+    {
+     "group": "People and dashboards",
+     "rows": [
+      [
+       "reports.it-dashboard",
+       "IT dashboard",
+       "#/reports/it-dashboard"
+      ]
+     ]
+    },
+    {
+     "group": "Analysis and trail",
+     "rows": [
+      [
+       "reports.audit",
+       "Audit trail",
+       "#/reports/audit"
+      ],
+      [
+       "it.report",
+       "IT requests report",
+       "#/it/report"
+      ],
+      [
+       "assist.reports",
+       "Assistant",
+       "#/assist/ask"
+      ],
+      [
+       "assist.rules",
+       "Assistant rules",
+       "#/assist/rules"
+      ],
+      [
+       "monitor.errors",
+       "Error monitoring",
+       "#/monitor"
+      ],
+      [
+       "monitor.uptime",
+       "Uptime status",
+       "#/monitor/uptime"
+      ]
+     ]
+    }
+   ],
+   "Setup": [
+    {
+     "group": "People rules",
+     "rows": [
+      [
+       "setup.grades",
+       "Grades and levels",
+       "#/setup/structure/grades"
+      ],
+      [
+       "setup.custom-fields",
+       "Custom fields",
+       "#/setup/migration/fields"
+      ],
+      [
+       "setup.jobs",
+       "Jobs and grades",
+       "#/setup/structure/jobs"
+      ],
+      [
+       "setup.documents",
+       "Document types",
+       "#/setup/structure/documents"
+      ],
+      [
+       "setup.letters",
+       "Letter templates",
+       "#/setup/structure/letters"
+      ],
+      [
+       "setup.checklists",
+       "Checklist templates",
+       "#/setup/structure/checklists"
+      ],
+      [
+       "setup.kpis",
+       "KPI library",
+       "#/setup/structure/kpis"
+      ]
+     ]
+    },
+    {
+     "group": "Time rules",
+     "rows": [
+      [
+       "setup.rule-packs",
+       "Rules",
+       "#/setup/rules/packs"
+      ],
+      [
+       "setup.leave",
+       "Leave",
+       "#/setup/rules/leave"
+      ],
+      [
+       "setup.hours",
+       "Hours",
+       "#/setup/rules/hours"
+      ],
+      [
+       "setup.holidays",
+       "Holidays",
+       "#/setup/rules/holidays"
+      ],
+      [
+       "setup.devices",
+       "Attendance devices",
+       "#/setup/structure/devices"
+      ],
+      [
+       "setup.public-holidays",
+       "Holiday calendar",
+       "#/setup/structure/holidays"
+      ]
+     ]
+    },
+    {
+     "group": "Pay rules",
+     "rows": [
+      [
+       "setup.paygroups",
+       "Pay groups",
+       "#/pay-run/groups"
+      ],
+      [
+       "setup.payelements",
+       "Pay elements",
+       "#/pay-run/elements"
+      ],
+      [
+       "setup.eos",
+       "End of service",
+       "#/setup/rules/end-of-service"
+      ],
+      [
+       "setup.deductions",
+       "Deductions",
+       "#/setup/rules/deductions"
+      ],
+      [
+       "setup.calendar",
+       "Pay calendar",
+       "#/setup/rules/calendar"
+      ],
+      [
+       "setup.wps",
+       "Salary file settings",
+       "#/setup/rules/wps"
+      ],
+      [
+       "setup.exemptions",
+       "Pay exclusions",
+       "#/setup/structure/exemptions"
+      ],
+      [
+       "setup.rule-change",
+       "Rule change preview",
+       "#/setup/rule-change"
+      ]
+     ]
+    },
+    {
+     "group": "Access and sign-off",
+     "rows": [
+      [
+       "setup.users",
+       "Users",
+       "#/setup/access/users"
+      ],
+      [
+       "setup.roles",
+       "Roles",
+       "#/setup/access/roles"
+      ],
+      [
+       "setup.who",
+       "Permissions",
+       "#/setup/access/who"
+      ],
+      [
+       "setup.rules",
+       "Sign-off rules",
+       "#/setup/access/rules"
+      ],
+      [
+       "setup.separation",
+       "Duties",
+       "#/setup/access/separation"
+      ],
+      [
+       "setup.signin",
+       "Sign-in",
+       "#/setup/access/sign-in"
+      ],
+      [
+       "setup.review",
+       "Access review",
+       "#/setup/access/review"
+      ],
+      [
+       "setup.sign-off",
+       "Sign-off levels",
+       "#/setup/structure/sign-off"
+      ],
+      [
+       "setup.access-requests",
+       "Access requests",
+       "#/people/requests/access"
+      ],
+      [
+       "setup.splits",
+       "Change sign-off",
+       "#/people/requests/splits"
+      ],
+      [
+       "setup.auditor",
+       "Auditor access",
+       "#/setup/auditor"
+      ],
+      [
+       "setup.second-step",
+       "Second step",
+       "#/second-step"
+      ]
+     ]
+    },
+    {
+     "group": "Connections",
+     "rows": [
+      [
+       "setup.keys",
+       "API keys",
+       "#/setup/connections/keys"
+      ],
+      [
+       "setup.hooks",
+       "Webhooks",
+       "#/setup/connections/hooks"
+      ],
+      [
+       "setup.whatsapp",
+       "Decisions by message",
+       "#/setup/more/whatsapp"
+      ],
+      [
+       "setup.calendar-feeds",
+       "Calendar feeds",
+       "#/setup/more/calendar"
+      ],
+      [
+       "setup.email-in",
+       "Email in",
+       "#/setup/more/email-in"
+      ],
+      [
+       "setup.erp",
+       "ERP connection",
+       "#/setup/erp/erp"
+      ],
+      [
+       "setup.gl",
+       "Accounting",
+       "#/setup/erp/gl"
+      ],
+      [
+       "setup.teams",
+       "Chat messages",
+       "#/setup/erp/teams"
+      ],
+      [
+       "setup.monitor-rules",
+       "Alert rules",
+       "#/monitor/rules"
+      ],
+      [
+       "setup.notify-email",
+       "E-mail notifications",
+       "#/notify-email/settings"
+      ]
+     ]
+    },
+    {
+     "group": "Data and company",
+     "rows": [
+      [
+       "setup.company",
+       "Company",
+       "#/setup/rules/company"
+      ],
+      [
+       "setup.import",
+       "Import",
+       "#/setup/data/import"
+      ],
+      [
+       "setup.location",
+       "Data location",
+       "#/setup/data/location"
+      ],
+      [
+       "setup.privacy",
+       "Privacy and retention",
+       "#/setup/privacy/settings"
+      ],
+      [
+       "setup.privacy-register",
+       "Personal data kept",
+       "#/setup/privacy/register"
+      ],
+      [
+       "setup.privacy-requests",
+       "Data requests",
+       "#/setup/privacy/requests"
+      ],
+      [
+       "setup.privacy-run",
+       "Retention run",
+       "#/setup/privacy/run"
+      ],
+      [
+       "setup.help",
+       "Help",
+       "#/me/help"
+      ],
+      [
+       "setup.config-versions",
+       "Configuration versions",
+       "#/config-versions"
+      ],
+      [
+       "setup.chat-cards",
+       "Chat cards",
+       "#/notify-cards"
+      ],
+      [
+       "setup.photo-privacy",
+       "Photo privacy",
+       "#/photo-privacy"
+      ],
+      [
+       "setup.residency",
+       "Data residency",
+       "#/residency"
+      ],
+      [
+       "setup.security-review",
+       "Security review",
+       "#/security-review"
+      ]
+     ]
+    }
+   ],
+   "Me": [
+    {
+     "group": "Me",
+     "rows": [
+      [
+       "me.policies",
+       "Policy answers",
+       "#/me/policies"
+      ],
+      [
+       "me.ask",
+       "Request something",
+       "#/me/ask"
+      ],
+      [
+       "me.papers-expiring",
+       "My papers",
+       "#/people/papers/expiring"
+      ],
+      [
+       "me.concern",
+       "Raise a concern",
+       "#/intel/report"
+      ],
+      [
+       "desk.concierge",
+       "Find a screen",
+       "#/desk/concierge"
+      ],
+      [
+       "desk.paste",
+       "Paste a request",
+       "#/desk/paste"
+      ],
+      [
+       "desk.trees",
+       "Leave or letter?",
+       "#/desk/trees"
+      ],
+      [
+       "me.engage-surveys",
+       "My surveys",
+       "#/engage/mine"
+      ],
+      [
+       "me.engage-give",
+       "Give recognition",
+       "#/engage/give"
+      ],
+      [
+       "me.net-news",
+       "Company news",
+       "#/intranet"
+      ],
+      [
+       "me.net-pages",
+       "Intranet pages",
+       "#/intranet/pages"
+      ],
+      [
+       "me.net-directory",
+       "People directory",
+       "#/intranet/directory"
+      ],
+      [
+       "me.messaging",
+       "Message notices",
+       "#/messaging"
+      ],
+      [
+       "me.notify-email",
+       "My notifications",
+       "#/notify-email/mine"
+      ],
+      [
+       "me.demo-mailbox",
+       "Demo mailbox",
+       "#/notify-email/mailbox"
+      ],
+      [
+       "me.resign",
+       "Resignation",
+       "#/resign"
+      ]
+     ]
+    },
+    {
+     "group": "Messages",
+     "rows": [
+      [
+       "me.messages",
+       "Messages",
+       "#/messages"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

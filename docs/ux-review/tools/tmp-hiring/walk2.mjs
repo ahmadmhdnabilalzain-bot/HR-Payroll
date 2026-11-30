@@ -1,0 +1,36 @@
+import { createRequire } from "node:module";
+const require = createRequire(process.cwd() + "/");
+const { chromium } = require("@playwright/test");
+const vpName = process.argv[2] || "desktop";
+const only = (process.argv[3] || "").split(",").filter(Boolean);
+const VP = { desktop: [1440, 900], laptop: [1280, 720], phone: [390, 844] };
+const [w, h] = VP[vpName];
+const out = "../../docs/ux-review/shots/hiring";
+const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
+const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: vpName === "phone", hasTouch: vpName === "phone" });
+await ctx.addInitScript(() => { try { localStorage.setItem("opening", "seen"); if (!sessionStorage.getItem("__ux_seeded")) { localStorage.setItem("signedIn", "hr"); sessionStorage.setItem("__ux_seeded", "1"); } } catch {} });
+const page = await ctx.newPage();
+page.on("pageerror", (e) => console.log("PAGEERR", String(e).slice(0, 200)));
+await page.goto("http://localhost:4317/");
+await page.waitForSelector("main");
+const want = (n) => !only.length || only.includes(n);
+const shot = async (n, full) => { await page.waitForTimeout(800); const m = await page.evaluate(() => ({ hash: location.hash, h1: document.querySelector("main h1")?.innerText, ov: document.documentElement.scrollWidth - innerWidth, H: document.documentElement.scrollHeight, sticky: [...document.querySelectorAll("body *")].filter((e) => ["sticky", "fixed"].includes(getComputedStyle(e).position) && e.getBoundingClientRect().height > 20).map((e) => (e.className + "").slice(0, 30) + ":" + Math.round(e.getBoundingClientRect().height)).slice(0, 8) })); console.log(n, JSON.stringify(m)); if (want(n)) await page.screenshot({ path: `${out}/s5-${n}--hr-${vpName}.jpg`, type: "jpeg", quality: 55, fullPage: !!full }); };
+const go = async (hsh) => { await page.evaluate((x) => { location.hash = x; }, hsh); await page.waitForTimeout(700); };
+const clickHref = async (href) => { const l = page.locator(`main a[href="${href}"]`).last(); await l.scrollIntoViewIfNeeded(); await l.click(); await page.waitForTimeout(600); };
+const info = async (label, fn) => { try { console.log(label, JSON.stringify(await page.evaluate(fn))); } catch (e) { console.log(label, "ERR", String(e).slice(0, 150)); } };
+try {
+await go("#/people/hiring/budget"); await shot("01-budget", vpName === "phone");
+await go("#/people/recruiting"); await shot("02-recruiting", vpName === "phone");
+await clickHref("#/people/recruiting/board"); await shot("03-board", vpName === "phone");
+await info("board", () => { const b = document.querySelector('[class*="_board_"]'); const s = getComputedStyle(b); const c = b.children[0].getBoundingClientRect(); return { gtc: s.gridTemplateColumns, ox: s.overflowX, sw: b.scrollWidth, cw: b.clientWidth, colW: Math.round(c.width), cols: b.children.length, btn: [...b.querySelectorAll("button")].slice(0, 1).map((x) => Math.round(x.getBoundingClientRect().width) + "x" + Math.round(x.getBoundingClientRect().height)) }; });
+await go("#/people/recruiting"); await clickHref("#/people/recruiting/offers"); await shot("05b-rec-offers");
+await page.locator("main").getByText("Anika Rao").first().click(); await page.waitForTimeout(600); await shot("06b-rec-offer-anika", true);
+await info("offer-h", () => [...document.querySelectorAll("main h1,main h2,main h3")].map((e) => e.tagName + ":" + getComputedStyle(e).fontSize + "/" + getComputedStyle(e).fontWeight + ":" + e.innerText.slice(0, 40)));
+await go("#/people/recruiting/reports"); await shot("07-reports", vpName === "phone");
+await go("#/people/recruiting/cv"); await page.getByRole("button", { name: /Use the sample: relationship manager/ }).click(); await shot("09-cv-sample", vpName === "phone");
+await info("cv-controls", () => { const m = document.querySelector("main"); const cb = m.querySelector("input[type=checkbox]"); const sel = m.querySelector("select"); const r = cb?.getBoundingClientRect(); const s = sel && getComputedStyle(sel); return { cb: r && [Math.round(r.width), Math.round(r.height), getComputedStyle(cb).appearance], sel: s && [s.appearance, s.height, s.borderRadius, s.fontSize], opts: [...m.querySelectorAll("select")].map((x) => x.selectedOptions[0]?.text), fieldset: (() => { const f = m.querySelector("fieldset"); return f && getComputedStyle(f).border; })() }; });
+await go("#/people/recruiting/ranking"); await page.locator("main").getByRole("link", { name: "Relationship manager" }).first().click(); await shot("10b-rank-rm", true);
+await info("rank-h", () => ({ hash: location.hash, th: (() => { const t = document.querySelector("main th"); if (!t) return null; const s = getComputedStyle(t); return [s.fontSize, s.fontWeight, s.padding]; })() }));
+await go("#/item/rec-candidate/cand-005"); await shot("04-candidate", vpName === "phone");
+} catch (e) { console.log("FAIL", String(e).slice(0, 400)); }
+await browser.close();

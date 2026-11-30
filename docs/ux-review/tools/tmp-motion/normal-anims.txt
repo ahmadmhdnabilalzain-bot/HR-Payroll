@@ -1,0 +1,753 @@
+## Home load | last running finite anim seen at ~ 1273 ms
+   ANIM tr:transform @ SPAN._fill_30g1n_82 dur=320 end=320 iter=1 runningSamples 54
+   ANIM _swap-in_9sb5r_1 @ H2._sentence_9sb5r_14 dur=320 end=320 iter=1 runningSamples 6
+   ANIM _fade-in_ul6e9_1 @ DIV._act_ul6e9_159 dur=200 end=200 iter=1 runningSamples 3
+   ANIM _rail-fill_ul6e9_1 @ SPAN._barHeld_ul6e9_19 dur=720 end=1340 iter=1 runningSamples 28
+   ANIM _rail-fill_ul6e9_1 @ SPAN._barReady_ul6e9_93 dur=720 end=980 iter=1 runningSamples 20
+   ANIM _sweep_k2oum_1 @ SPAN._bone_k2oum_8::after dur=1400 end=Infinity iter=Infinity runningSamples 4
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=440 iter=1 runningSamples 8
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=480 iter=1 runningSamples 9
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=520 iter=1 runningSamples 10
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=560 iter=1 runningSamples 11
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=600 iter=1 runningSamples 12
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=640 iter=1 runningSamples 13
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=680 iter=1 runningSamples 13
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=720 iter=1 runningSamples 15
+   ANIM _tile-in_1f97q_1 @ LI._cell_1f97q_106 dur=320 end=760 iter=1 runningSamples 75
+   ANIM _row-in_15a0v_1 @ LI._item_15a0v_62 dur=320 end=470 iter=1 runningSamples 9
+   ANIM _row-in_15a0v_1 @ LI._item_15a0v_62 dur=320 end=560 iter=1 runningSamples 11
+   ANIM _row-in_15a0v_1 @ LI._item_15a0v_62 dur=320 end=650 iter=1 runningSamples 13
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   ANIM waapi @ path._line_1u0w7_45 dur=480 end=480 iter=1 runningSamples 11
+   ANIM waapi @ path._tail_1u0w7_46 dur=200 end=600 iter=1 runningSamples 14
+   ANIM waapi @ LI. dur=200 end=612 iter=1 runningSamples 14
+   ANIM waapi @ LI. dur=200 end=624 iter=1 runningSamples 14
+   ANIM waapi @ LI. dur=200 end=636 iter=1 runningSamples 15
+   ANIM waapi @ LI. dur=200 end=648 iter=1 runningSamples 15
+   ANIM waapi @ LI. dur=200 end=660 iter=1 runningSamples 15
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS animation _rail-fill_ul6e9_1 0.72s delay 0.62 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS animation _rail-fill_ul6e9_1 0.72s delay 0.26 SPAN._barReady_ul6e9_93
+## Home>People | last running finite anim seen at ~ 135 ms
+   ANIM tr:background-color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 5
+   ANIM tr:color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 8
+   ANIM tr:opacity @ BUTTON._index_1chry_82 dur=120 end=120 iter=1 runningSamples 1
+   ANIM tr:background-color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 4
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._view_ie3vz_56
+   CSS transition 0.12s delay 0 LI._row_111io_12
+   CSS transition 0.12s delay 0 LI._row_111io_12::after
+   CSS transition 0.12s delay 0 SPAN._kind_111io_79
+   CSS transition 0.12s delay 0 SPAN._reveal_111io_86
+   CSS transition 0.12s delay 0.12 SPAN._reveal_111io_86
+   CSS transition 0.12s delay 0 BUTTON._segItem_tczxv_12
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+## tab Needs action | last running finite anim seen at ~ 218 ms
+   ANIM tr:opacity @ BUTTON._index_1chry_82 dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:color @ BUTTON._view_ie3vz_56 dur=120 end=120 iter=1 runningSamples 4
+   ANIM tr:background-color @ LI._row_111io_12 dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:background-color @ LI._row_111io_12::after dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:clip-path @ LI._row_111io_12::after dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:opacity @ SPAN._kind_111io_79 dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:opacity @ SPAN._reveal_111io_86 dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:transform @ SPAN._reveal_111io_86 dur=120 end=120 iter=1 runningSamples 2
+   ANIM waapi @ SPAN._ghostFace_7blmd_124 dur=120 end=120 iter=1 runningSamples 2
+   ANIM waapi @ SPAN._lead_7blmd_15 dur=120 end=240 iter=1 runningSamples 5
+   ANIM waapi @ SPAN._stack_7blmd_85 dur=120 end=240 iter=1 runningSamples 5
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._view_ie3vz_56
+   CSS transition 0.12s delay 0 LI._row_111io_12
+   CSS transition 0.12s delay 0 LI._row_111io_12::after
+   CSS transition 0.12s delay 0 SPAN._kind_111io_79
+   CSS transition 0.12s delay 0 SPAN._reveal_111io_86
+   CSS transition 0.12s delay 0.12 SPAN._reveal_111io_86
+   CSS transition 0.12s delay 0 BUTTON._segItem_tczxv_12
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+## group tab Overview | last running finite anim seen at ~ 263 ms
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 6
+   ANIM waapi @ UL._tabs_zx20y_9::before dur=250 end=250 iter=1 runningSamples 7
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 BUTTON.
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## org chart | last running finite anim seen at ~ 291 ms
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 3
+   ANIM waapi @ UL._tabs_zx20y_9::before dur=250 end=250 iter=1 runningSamples 6
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._button_azxef_6
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## People>Pay run | last running finite anim seen at ~ 879 ms
+   ANIM _swap-in_3vkmx_1 @ DIV._swap_3vkmx_21 dur=200 end=200 iter=1 runningSamples 5
+   ANIM _skel-in_pvmbq_1 @ DIV._skeleton_pvmbq_87 dur=120 end=180 iter=1 runningSamples 4
+   ANIM _sweep_k2oum_1 @ SPAN._bone_k2oum_8::after dur=1400 end=Infinity iter=Infinity runningSamples 126
+   ANIM tr:opacity @ DIV._line_15qrx_5 dur=160 end=160 iter=1 runningSamples 8
+   ANIM _progress-run_15qrx_1 @ DIV._line_15qrx_5::before dur=1400 end=Infinity iter=Infinity runningSamples 5
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=320 iter=1 runningSamples 7
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=348 iter=1 runningSamples 8
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=376 iter=1 runningSamples 9
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=404 iter=1 runningSamples 9
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=432 iter=1 runningSamples 10
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=460 iter=1 runningSamples 11
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=488 iter=1 runningSamples 11
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=516 iter=1 runningSamples 11
+   ANIM _row-in_3vkmx_1 @ LI._row_3vkmx_252 dur=320 end=544 iter=1 runningSamples 12
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.12s delay 0 A.
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS animation _swap-in_3vkmx_1 0.2s delay 0 DIV._swap_3vkmx_21
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS animation _row-in_3vkmx_1 0.32s delay 0 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.028 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.056 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.084 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.112 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.14 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.168 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.196 LI._row_3vkmx_252
+   CSS animation _row-in_3vkmx_1 0.32s delay 0.224 LI._row_3vkmx_252
+   CSS transition 0.2s delay 0 SPAN._chev_3vkmx_642
+## Reports summary | last running finite anim seen at ~ 187 ms
+   ANIM tr:background-color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 4
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## Reports trend | last running finite anim seen at ~ 1101 ms
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 3
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=600 iter=1 runningSamples 13
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=630 iter=1 runningSamples 14
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=660 iter=1 runningSamples 15
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=690 iter=1 runningSamples 16
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=720 iter=1 runningSamples 16
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=750 iter=1 runningSamples 17
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=780 iter=1 runningSamples 17
+   ANIM waapi @ rect._barLight_1e8up_314 dur=600 end=810 iter=1 runningSamples 18
+   ANIM waapi @ rect._barDark_1e8up_310 dur=600 end=840 iter=1 runningSamples 18
+   ANIM waapi @ rect._dashed_t41u2_68 dur=600 end=870 iter=1 runningSamples 19
+   ANIM waapi @ text._value_1e8up_319 dur=200 end=990 iter=1 runningSamples 22
+   ANIM waapi @ text._valueInk_1e8up_325 dur=200 end=1002 iter=1 runningSamples 22
+   ANIM waapi @ UL._tabs_zx20y_9::before dur=250 end=250 iter=1 runningSamples 6
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## crm | last running finite anim seen at ~ 124 ms
+   ANIM tr:background-color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 2
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## crm pipeline | last running finite anim seen at ~ 314 ms
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 6
+   ANIM waapi @ UL._tabs_zx20y_9::before dur=250 end=250 iter=1 runningSamples 6
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## ledger journals | last running finite anim seen at ~ 511 ms
+   ANIM tr:background-color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 3
+   ANIM _skel-in_pvmbq_1 @ DIV._skeleton_pvmbq_87 dur=120 end=180 iter=1 runningSamples 4
+   ANIM _sweep_k2oum_1 @ SPAN._bone_k2oum_8::after dur=1400 end=Infinity iter=Infinity runningSamples 126
+   ANIM tr:opacity @ DIV._line_15qrx_5 dur=160 end=160 iter=1 runningSamples 8
+   ANIM _progress-run_15qrx_1 @ DIV._line_15qrx_5::before dur=1400 end=Infinity iter=Infinity runningSamples 5
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## insights | last running finite anim seen at ~ 0 ms
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._btn_tczxv_4
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## time-off | last running finite anim seen at ~ 441 ms
+   ANIM tr:background-color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:background-color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 3
+   ANIM tr:color @ A._tab_zx20y_9 dur=120 end=120 iter=1 runningSamples 3
+   ANIM _enter_2hfb2_1 @ DIV._page_2hfb2_6 dur=320 end=320 iter=1 runningSamples 8
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0 A._tab_zx20y_9
+   CSS animation _enter_2hfb2_1 0.32s delay 0 DIV._page_2hfb2_6
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.12s delay 0 A._row_16imu_5
+   CSS transition 0.12s delay 0 LI._request_7y4wy_43
+   CSS transition 0.12s delay 0 LI._offItem_7y4wy_667
+   CSS animation _sheet-in_7y4wy_1 0.32s delay 0 DIALOG._sheet_7y4wy_196
+   CSS transition 0.12s delay 0 DIALOG._dialog_146yd_7
+   CSS transition 0.12s delay 0 DIALOG._dialog_1myi9_1
+   CSS animation boot-reveal 0s delay 10 DIV.
+## Home | last running finite anim seen at ~ 825 ms
+   ANIM tr:background-color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:color @ A._link_1chry_50 dur=120 end=120 iter=1 runningSamples 6
+   ANIM tr:transform @ SPAN._barHeld_ul6e9_19 dur=320 end=320 iter=1 runningSamples 8
+   ANIM tr:transform @ SPAN._barReady_ul6e9_93 dur=320 end=320 iter=1 runningSamples 8
+   ANIM tr:transform @ SPAN._fill_30g1n_82 dur=320 end=320 iter=1 runningSamples 72
+   ANIM _swap-in_9sb5r_1 @ H2._sentence_9sb5r_14 dur=320 end=320 iter=1 runningSamples 8
+   ANIM _fade-in_ul6e9_1 @ DIV._act_ul6e9_159 dur=200 end=200 iter=1 runningSamples 5
+   ANIM _row-in_15a0v_1 @ LI._item_15a0v_62 dur=320 end=470 iter=1 runningSamples 11
+   ANIM _row-in_15a0v_1 @ LI._item_15a0v_62 dur=320 end=560 iter=1 runningSamples 13
+   ANIM _row-in_15a0v_1 @ LI._item_15a0v_62 dur=320 end=650 iter=1 runningSamples 15
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## drawer open | last running finite anim seen at ~ 1768 ms
+   ANIM _fade_1oy2e_1 @ DIV._scrim_1oy2e_93 dur=280 end=280 iter=1 runningSamples 6
+   ANIM _slide_1oy2e_1 @ DIV._panel_1oy2e_100 dur=280 end=280 iter=1 runningSamples 6
+   ANIM _rule-draw_1oy2e_1 @ SPAN._resultRule_1oy2e_264 dur=320 end=740 iter=1 runningSamples 17
+   ANIM _step-in_1oy2e_1 @ LI._step_1oy2e_138 dur=280 end=640 iter=1 runningSamples 14
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=680 iter=1 runningSamples 15
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=680 iter=1 runningSamples 15
+   ANIM _step-in_1oy2e_1 @ LI._step_1oy2e_138 dur=280 end=736 iter=1 runningSamples 17
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=776 iter=1 runningSamples 17
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=776 iter=1 runningSamples 17
+   ANIM _step-in_1oy2e_1 @ LI._step_1oy2e_138 dur=280 end=1056 iter=1 runningSamples 24
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1096 iter=1 runningSamples 25
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=1096 iter=1 runningSamples 25
+   ANIM _step-in_1oy2e_1 @ LI._step_1oy2e_138 dur=280 end=1152 iter=1 runningSamples 26
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1192 iter=1 runningSamples 27
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=1192 iter=1 runningSamples 27
+   ANIM _step-in_1oy2e_1 @ LI._step_1oy2e_138 dur=280 end=1248 iter=1 runningSamples 28
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1288 iter=1 runningSamples 29
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=1288 iter=1 runningSamples 29
+   ANIM _step-in_1oy2e_1 @ LI._step_1oy2e_138 dur=280 end=1568 iter=1 runningSamples 35
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1608 iter=1 runningSamples 36
+   ANIM _check-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=420 end=1748 iter=1 runningSamples 39
+   ANIM _after-in_1oy2e_1 @ SECTION._section_1oy2e_291 dur=280 end=1848 iter=1 runningSamples 80
+   ANIM _after-in_1oy2e_1 @ P._scope_1oy2e_538 dur=280 end=1848 iter=1 runningSamples 40
+   ANIM _after-in_1oy2e_1 @ DIV._after_1oy2e_139 dur=280 end=1848 iter=1 runningSamples 40
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   ANIM waapi @ DIV._result_1oy2e_237 dur=420 end=420 iter=1 runningSamples 10
+   ANIM waapi @ SPAN._resultFigure_1oy2e_248 dur=420 end=420 iter=1 runningSamples 10
+   ANIM waapi @ BUTTON._trigger_1oy2e_3 dur=420 end=420 iter=1 runningSamples 10
+   ANIM waapi @ BUTTON._trigger_1oy2e_3 dur=200 end=620 iter=1 runningSamples 14
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## drawer close | last running finite anim seen at ~ 181 ms
+   ANIM _fade-out_1oy2e_1 @ DIV._scrim_1oy2e_93 dur=200 end=200 iter=1 runningSamples 5
+   ANIM _slide-out_1oy2e_1 @ DIV._panel_1oy2e_100 dur=200 end=200 iter=1 runningSamples 5
+   ANIM _rule-draw_1oy2e_1 @ SPAN._resultRule_1oy2e_264 dur=320 end=740 iter=1 runningSamples 0
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=680 iter=1 runningSamples 0
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=680 iter=1 runningSamples 0
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=776 iter=1 runningSamples 0
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=776 iter=1 runningSamples 0
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1096 iter=1 runningSamples 0
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=1096 iter=1 runningSamples 0
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1192 iter=1 runningSamples 0
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=1192 iter=1 runningSamples 0
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1288 iter=1 runningSamples 0
+   ANIM _value-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=280 end=1288 iter=1 runningSamples 0
+   ANIM _rule-draw_1oy2e_1 @ LI._step_1oy2e_138::after dur=320 end=1608 iter=1 runningSamples 0
+   ANIM _check-in_1oy2e_1 @ SPAN._roll_1oy2e_387 dur=420 end=1748 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## palette open | last running finite anim seen at ~ 141 ms
+   ANIM _rise_1myi9_1 @ DIV._previewBody_1myi9_109 dur=160 end=160 iter=1 runningSamples 4
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## palette type | last running finite anim seen at ~ 87 ms
+   ANIM _rise_1myi9_1 @ DIV._previewBody_1myi9_109 dur=160 end=160 iter=1 runningSamples 3
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## palette close | last running finite anim seen at ~ 125 ms
+   ANIM tr:display @ DIALOG._dialog_1myi9_1 dur=120 end=120 iter=1 runningSamples 3
+   ANIM tr:opacity @ DIALOG._dialog_1myi9_1 dur=120 end=120 iter=1 runningSamples 3
+   ANIM tr:overlay @ DIALOG._dialog_1myi9_1 dur=120 end=120 iter=1 runningSamples 3
+   ANIM tr:transform @ DIALOG._dialog_1myi9_1 dur=120 end=120 iter=1 runningSamples 3
+   ANIM tr:opacity @ DIALOG._dialog_1myi9_1::backdrop dur=120 end=120 iter=1 runningSamples 3
+   ANIM _rise_1myi9_1 @ DIV._previewBody_1myi9_109 dur=160 end=160 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## bell menu | last running finite anim seen at ~ 313 ms
+   ANIM tr:transform @ DIALOG._sheet_7x55n_909 dur=320 end=320 iter=1 runningSamples 8
+   ANIM tr:opacity @ DIALOG._sheet_7x55n_909::backdrop dur=320 end=320 iter=1 runningSamples 8
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.32s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 LI._note_psuee_196
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+## role menu open | last running finite anim seen at ~ 89 ms
+   ANIM tr:display @ DIALOG._sheet_7x55n_909 dur=200 end=200 iter=1 runningSamples 3
+   ANIM tr:overlay @ DIALOG._sheet_7x55n_909 dur=200 end=200 iter=1 runningSamples 3
+   ANIM tr:transform @ DIALOG._sheet_7x55n_909 dur=200 end=200 iter=1 runningSamples 3
+   ANIM tr:opacity @ DIALOG._sheet_7x55n_909::backdrop dur=200 end=200 iter=1 runningSamples 3
+   ANIM tr:opacity @ DIV._menu_113a9_208 dur=120 end=120 iter=1 runningSamples 3
+   ANIM tr:transform @ DIV._menu_113a9_208 dur=120 end=120 iter=1 runningSamples 3
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.12s delay 0 DIV._menu_113a9_208
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+## role switch GM | last running finite anim seen at ~ 285 ms
+   ANIM tr:opacity @ DIV._menu_113a9_208 dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:transform @ DIV._menu_113a9_208 dur=120 end=120 iter=1 runningSamples 2
+   ANIM tr:transform @ SPAN._barHeld_ul6e9_19 dur=320 end=320 iter=1 runningSamples 7
+   ANIM tr:transform @ SPAN._barReady_ul6e9_93 dur=320 end=320 iter=1 runningSamples 7
+   ANIM _swap-in_9sb5r_1 @ H2._sentence_9sb5r_14 dur=320 end=320 iter=1 runningSamples 7
+   ANIM _fade-in_ul6e9_1 @ DIV._act_ul6e9_159 dur=200 end=200 iter=1 runningSamples 4
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   ANIM waapi @ LI. dur=320 end=320 iter=1 runningSamples 14
+   ANIM waapi @ SPAN._col_7blmd_110 dur=320 end=320 iter=1 runningSamples 7
+   ANIM waapi @ SPAN._slot_7blmd_99 dur=320 end=320 iter=1 runningSamples 7
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+## fold rail | last running finite anim seen at ~ 185 ms
+   ANIM tr:width @ ASIDE._rail_1chry_8 dur=200 end=200 iter=1 runningSamples 4
+   ANIM tr:opacity @ SPAN._text_1chry_71 dur=120 end=120 iter=1 runningSamples 27
+   ANIM tr:transform @ SPAN._fold_1chry_210 dur=200 end=200 iter=1 runningSamples 4
+   ANIM waapi @ path._sparkLine_1e8up_164 dur=480 end=480 iter=1 runningSamples 0
+   ANIM waapi @ path._sparkDot_1e8up_187 dur=200 end=600 iter=1 runningSamples 0
+   CSS transition 0.2s delay 0 BODY.
+   CSS transition 0.16s delay 0 DIV._line_15qrx_5
+   CSS transition 0.12s delay 0 BUTTON._search_113a9_68
+   CSS transition 0.12s delay 0 BUTTON._iconBtn_113a9_119
+   CSS transition 0.2s delay 0 DIALOG._sheet_7x55n_909
+   CSS transition 0.12s delay 0 A._iconBtn_113a9_119
+   CSS transition 0.12s delay 0 BUTTON._langBtn_113a9_120
+   CSS transition 0.2s delay 0 svg.
+   CSS transition 0.24s delay 0 DIALOG._drawer_opius_7
+   CSS transition 0.2s delay 0 ASIDE._rail_1chry_8
+   CSS transition 0.12s delay 0 A._link_1chry_50
+   CSS transition 0.12s delay 0 SPAN._text_1chry_71
+   CSS transition 0.12s delay 0 BUTTON._index_1chry_82
+   CSS transition 0.2s delay 0 SPAN._fold_1chry_210
+   CSS transition 0.12s delay 0.12 DIV._bar_11eyv_11
+   CSS transition 0.12s delay 0 A.
+   CSS animation _swap-in_9sb5r_1 0.32s delay 0 H2._sentence_9sb5r_14
+   CSS transition 0.12s delay 0 BUTTON._trigger_1oy2e_3
+   CSS transition 0.2s delay 0 SPAN._settled_7blmd_134
+   CSS animation _fade-in_ul6e9_1 0.2s delay 0 DIV._act_ul6e9_159
+   CSS transition 0.12s delay 0 BUTTON._btn_tczxv_4
+   CSS transition 0.32s delay 0 SPAN._barHeld_ul6e9_19
+   CSS transition 0.32s delay 0 SPAN._barReady_ul6e9_93
+   CSS transition 0.12s delay 0 DIV._row_16imu_5
+   CSS transition 0.12s delay 0 A._driver_1u0w7_196
+[]

@@ -1,0 +1,383 @@
+[
+ {
+  "q": "trial balance",
+  "total": 4,
+  "first": {
+   "group": "Answer",
+   "label": "Trial balance",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Trial balance",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Statements",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Books integrity",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/trial",
+  "h1": "Reports"
+ },
+ {
+  "q": "vat return",
+  "total": 2,
+  "first": {
+   "group": "Answer",
+   "label": "VAT return",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "VAT return",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/vat",
+  "h1": "Reports"
+ },
+ {
+  "q": "stock valuation",
+  "total": 3,
+  "first": {
+   "group": "Answer",
+   "label": "Stock valuation",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Stock valuation",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Stock by location",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/valuation",
+  "h1": "Reports"
+ },
+ {
+  "q": "website insights",
+  "total": 5,
+  "first": {
+   "group": "Answer",
+   "label": "Website insights",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Website insights",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Campaign insights",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Compare two periods",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Saved views",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/website",
+  "h1": "Reports"
+ },
+ {
+  "q": "bank reconciliation",
+  "total": 4,
+  "first": {
+   "group": "Answer",
+   "label": "Bank reconciliation statement",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Bank reconciliation",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Bank reconciliation statement",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "Bank feeds",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/recon",
+  "h1": "Reports"
+ },
+ {
+  "q": "supplier bills",
+  "total": 4,
+  "first": {
+   "group": "Answer",
+   "label": "Supplier extras",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Supplier bills",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Supplier payments",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Invoice checks",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/payables",
+  "h1": "Reports"
+ },
+ {
+  "q": "low stock",
+  "total": 3,
+  "first": {
+   "group": "Answer",
+   "label": "Stock items",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Low stock",
+    "hint": "Reports"
+   },
+   {
+    "group": "Jump to",
+    "label": "IT stock",
+    "hint": "Operations"
+   }
+  ],
+  "hash": "#/reports/items",
+  "h1": "Reports"
+ },
+ {
+  "q": "pipeline",
+  "total": 6,
+  "first": {
+   "group": "Jump to",
+   "label": "Pipeline board",
+   "hint": "People"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Sales pipeline",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Candidates",
+    "hint": "People"
+   },
+   {
+    "group": "Jump to",
+    "label": "Recruiting",
+    "hint": "People"
+   },
+   {
+    "group": "Jump to",
+    "label": "CRM overview",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Sales reports",
+    "hint": "Pay"
+   }
+  ],
+  "hash": "#/people/recruiting/board",
+  "h1": "Pipeline"
+ },
+ {
+  "q": "sales",
+  "total": 12,
+  "first": {
+   "group": "Jump to",
+   "label": "Sales commission",
+   "hint": "Pay"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Sales pipeline",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Sales activities",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Sales reports",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Sales quota balancer",
+    "hint": "People"
+   },
+   {
+    "group": "Jump to",
+    "label": "Sales invoices",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/pay-run/commission",
+  "h1": "Sales commission"
+ },
+ {
+  "q": "purchase orders",
+  "total": 1,
+  "first": {
+   "group": "Jump to",
+   "label": "Purchase orders",
+   "hint": "Pay"
+  },
+  "next": [],
+  "hash": "#/purchase/orders",
+  "h1": "Purchase orders"
+ },
+ {
+  "q": "crm",
+  "total": 2,
+  "first": {
+   "group": "Jump to",
+   "label": "CRM overview",
+   "hint": "Pay"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "CRM templates",
+    "hint": "Setup"
+   }
+  ],
+  "hash": "#/crm",
+  "h1": "CRM and sales"
+ },
+ {
+  "q": "journals",
+  "total": 2,
+  "first": {
+   "group": "Jump to",
+   "label": "Journals",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Recurring journals",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/ledger/journals",
+  "h1": "Journals"
+ },
+ {
+  "q": "settlements",
+  "total": 2,
+  "first": {
+   "group": "Jump to",
+   "label": "Final settlements",
+   "hint": "Pay"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Bulk final settlements",
+    "hint": "Pay"
+   }
+  ],
+  "hash": "#/pay-run/settlements",
+  "h1": "Final settlements"
+ },
+ {
+  "q": "hiring budget",
+  "total": 4,
+  "first": {
+   "group": "Answer",
+   "label": "Cost and budget",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Hiring budget",
+    "hint": "People"
+   },
+   {
+    "group": "Jump to",
+    "label": "Hiring checks",
+    "hint": "Pay"
+   },
+   {
+    "group": "Jump to",
+    "label": "Cost per hire",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/cost-budget",
+  "h1": "Cost and budget"
+ },
+ {
+  "q": "executive dashboard",
+  "total": 1,
+  "first": {
+   "group": "Answer",
+   "label": "HR dashboard",
+   "hint": "Reports"
+  },
+  "next": [],
+  "hash": "#/reports/dashboard-hr",
+  "h1": "HR dashboard"
+ },
+ {
+  "q": "audit trail",
+  "total": 2,
+  "first": {
+   "group": "Answer",
+   "label": "Audit trail",
+   "hint": "Reports"
+  },
+  "next": [
+   {
+    "group": "Jump to",
+    "label": "Audit trail",
+    "hint": "Reports"
+   }
+  ],
+  "hash": "#/reports/audit",
+  "h1": "Audit trail"
+ }
+]

@@ -1,0 +1,85 @@
+[
+ {
+  "route": "#/",
+  "role": "employee",
+  "vp": "phone",
+  "shot": "../../docs/ux-review/shots/shell/home--employee-phone.jpg",
+  "title": "Your October pay arrives on 30 Oct.",
+  "h1count": 1,
+  "h1": {
+   "fontSize": "22px",
+   "fontWeight": "500",
+   "lineHeight": "30px",
+   "marginTop": "0px",
+   "marginBottom": "0px",
+   "letterSpacing": "-0.2px"
+  },
+  "h1top": 129,
+  "h1left": 16,
+  "mainPad": {
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "paddingRight": "0px",
+   "maxWidth": "none"
+  },
+  "mainW": 390,
+  "th": {
+   "fontSize": "12px",
+   "fontWeight": "500",
+   "textTransform": "none",
+   "color": "rgb(91, 96, 104)",
+   "paddingTop": "4px",
+   "paddingLeft": "1px",
+   "letterSpacing": "normal",
+   "backgroundColor": "rgba(0, 0, 0, 0)"
+  },
+  "td": {
+   "fontSize": "17px",
+   "paddingTop": "0px",
+   "paddingLeft": "0px",
+   "height": "auto"
+  },
+  "btn": {
+   "fontSize": "15px",
+   "fontWeight": "500",
+   "borderRadius": "8px",
+   "height": "44px",
+   "paddingLeft": "16px",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "text": "Request leave"
+  },
+  "tables": 1,
+  "fonts": {
+   "12": 2,
+   "13": 54,
+   "15": 8,
+   "17": 33,
+   "22": 3,
+   "56": 2
+  },
+  "badFonts": [],
+  "docOverflow": 0,
+  "wide": [],
+  "scrollers": [],
+  "taps": 30,
+  "smallTaps": 1,
+  "smallSample": [
+   {
+    "el": "input",
+    "w": 13,
+    "h": 13,
+    "text": ""
+   }
+  ],
+  "radii": {
+   "8px": 1
+  },
+  "pads": {
+   "16px 16px": 1
+  },
+  "chars": 1544,
+  "pageH": 3121,
+  "anims": 1,
+  "empty": null
+ }
+]

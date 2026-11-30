@@ -1,0 +1,119 @@
+FILES 260 transition decls 109 animation decls 104
+
+DURATIONS [["--dur-fast",90],["--dur-base",39],["--dur-slow",31],["VAR:--d-hover",13],["LIT:320ms",9],["--dur-hover",9],["LIT:0s",7],["LIT:160ms",7],["VAR:--i",7],["--dur-drawer",6],["VAR:--d",4],["LIT:420ms",3],["VAR:--steps-ms",3],["LIT:40ms",3],["--dur-hero",3],["LIT:1400ms",3],["VAR:--drawer-ms",2],["VAR:--close-ms",2],["LIT:80ms",2],["LIT:280ms",2],["LIT:28ms",2],["LIT:60ms",2],["LIT:0.01ms",2],["--dur-tab",2],["LIT:90ms",2],["VAR:--after-steps",1],["LIT:720ms",1],["LIT:260ms",1],["LIT:620ms",1],["LIT:120ms",1],["LIT:20ms",1],["LIT:600ms",1],["LIT:200ms",1],["--dur-route-in",1],["--dur-stagger",1],["LIT:30ms",1],["--route-out",1],["--route-in",1],["--route-in-delay",1],["LIT:900ms",1],["--dur-press",1],["--spring",1],["VAR:--d-press",1],["VAR:--d-settle",1],["LIT:140ms",1],["LIT:240ms",1],["LIT:400ms",1],["LIT:700ms",1]]
+
+EASES [["--ease-out",112],["LIT:ease",28],["--ease",21],["--ease-in-out",15],["--ease-ledger",10],["--drawer-ease",4],["LIT:cubic-bezier(0.32,0.72,0,1)",3],["LIT:ease-out",3],["--close-ease",2],["LIT:linear",2],["LIT:cubic-bezier(0.2,0.8,0.2,1)",2]]
+
+PROPS [["background-color",33],["transform",28],["opacity",24],["color",16],["border-color",10],["cubic-bezier(0.2,",8],["overlay",7],["display",7],["background",6],["inline-size",3],["visibility",2],["none",2],["grid-template-rows",2],["box-shadow",1],["outline-color",1],["margin-block-start",1],["min-block-size",1],["text-decoration-color",1],["filter",1],["clip-path",1],["420ms",1],["inset-inline",1],["cubic-bezier(0.4,",1]]
+
+HARD DUR count 57
+ src/components/explain/Explain.module.css:272 animation: rule-draw 320ms var(--ease-out, ease-out) both
+ src/components/explain/Explain.module.css:273 animation-delay: 420ms
+ src/components/explain/Explain.module.css:330 animation: rule-draw 320ms var(--ease-out, ease-out) both
+ src/components/explain/Explain.module.css:390 animation-delay: calc(var(--d, 0ms) + 40ms)
+ src/components/explain/Explain.module.css:396 animation-duration: 420ms
+ src/components/explain/Explain.module.css:697 animation: rule-draw 420ms var(--ease-out, ease-out) both
+ src/components/explain/Explain.module.css:698 animation-delay: calc(var(--d, 0ms) + 80ms)
+ src/home/HeroBar.module.css:26 transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast)
+ src/home/HeroBar.module.css:39 transition-delay: 0s
+ src/home/PayRunHero.module.css:15 animation: rail-fill 720ms var(--ease-out, ease-out) 260ms both
+ src/home/PayRunHero.module.css:15 animation: rail-fill 720ms var(--ease-out, ease-out) 260ms both
+ src/home/PayRunHero.module.css:20 animation-delay: 620ms
+ src/home/PayRunHero.module.css:314 animation: fade-in 160ms var(--ease-out)
+ src/home/StatusLead.module.css:27 animation-delay: 280ms
+ src/home/StatusLead.module.css:42 animation: ghost-out 160ms var(--ease-out) 160ms both
+ src/home/StatusLead.module.css:42 animation: ghost-out 160ms var(--ease-out) 160ms both
+ src/home/board/Board.module.css:114 animation-delay: calc(var(--i, 0) * 40ms + 120ms)
+ src/home/board/Board.module.css:114 animation-delay: calc(var(--i, 0) * 40ms + 120ms)
+ src/nav/IndexSheet.module.css:185 animation-delay: calc(var(--i, 0) * 20ms)
+ src/payrun/PayRun.module.css:207 animation: hint-in 320ms var(--ease-out) 600ms both
+ src/payrun/PayRun.module.css:207 animation: hint-in 320ms var(--ease-out) 600ms both
+ src/payrun/PayRun.module.css:261 animation-delay: calc(min(var(--i, 0), 8) * 28ms)
+ src/payrun/PayRun.module.css:644 transition: transform 200ms var(--ease-out)
+ src/payrun/PayRun.module.css:751 transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out)
+ src/payrun/PayRun.module.css:751 transition: background-color 320ms var(--ease-out), color 320ms var(--ease-out)
+ src/payrun/PayRun.module.css:906 transition: background-color 320ms ease, color 320ms ease
+ src/payrun/PayRun.module.css:906 transition: background-color 320ms ease, color 320ms ease
+ src/payrun/RunBar.module.css:96 transition: inline-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 320ms ease
+ src/payrun/RunBar.module.css:96 transition: inline-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 320ms ease
+ src/people/Payslip.module.css:17 animation: lift 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both
+ src/people/Picker.module.css:70 animation: pop 160ms var(--ease-out)
+ src/reports/screens/exec.module.css:10 animation: depth-in var(--dur-hero, 480ms) var(--ease-out, cubic-bezier(0.2, 0, 0, 1)) 60ms both
+ src/shell/CommandPalette.module.css:110 animation: rise 160ms cubic-bezier(0.32, 0.72, 0, 1) both
+ src/shell/CompanyStatus.module.css:62 animation: status-rise var(--dur-slow, 320ms) var(--ease-out, cubic-bezier(0.2, 0, 0, 1)) calc(var(--i, 0) * 30ms) both
+ src/shell/SectionPanel.module.css:100 animation-delay: calc(min(var(--i), 8) * 28ms)
+ src/shell/SignIn.module.css:68 animation: sign-in-rise var(--dur-slow, 320ms) var(--ease-out, cubic-bezier(0.2, 0, 0, 1)) calc(var(--i, 0) * 40ms) both
+ src/theme/base.css:160 animation-duration: 0.01ms !important
+ src/theme/base.css:161 animation-delay: 0s !important
+ src/theme/base.css:163 transition-duration: 0.01ms !important
+ src/theme/base.css:164 transition-delay: 0s !important
+ src/timeoff/timeoff.module.css:77 animation: arrive 900ms var(--ease-out)
+ src/ui/ProgressLine.module.css:15 transition: opacity 160ms var(--ease, ease-out)
+ src/ui/ProgressLine.module.css:36 animation: progress-run 1400ms var(--ease, ease-out) infinite
+ src/ui/Row.module.css:97 transition: opacity var(--dur-hover, 120ms) var(--ease-ledger, ease-out), transform var(--dur-hover, 120ms) var(--ease-ledger, ease-out), visibility 0s linear var(--dur-hover, 120ms)
+ src/ui/Row.module.css:113 transition-delay: 0s
+ src/ui/Row.module.css:128 transition-delay: 0s
+ src/ui/Skeleton.module.css:23 animation: sweep 1400ms var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) infinite
+ src/ui/Toast.module.css:41 transition-duration: 160ms
+ src/ui/Toast.module.css:55 animation: wipe var(--dur-slow, 320ms) var(--ease-out) 90ms both
+ src/ui/Toast.module.css:59 animation: unwipe var(--dur-slow, 320ms) var(--ease-out) 90ms both
+ src/ui/button.module.css:337 animation: btn-line 1400ms var(--ease) infinite
+ src/ui/depth.module.css:15 animation-delay: 80ms
+ src/ui/templates/motion.module.css:93 animation: skel-in var(--dur-fast, 120ms) var(--ease-out, cubic-bezier(0.2, 0, 0, 1)) 60ms both
+ src/ui/templates/templates.module.css:1927 animation-duration: 140ms
+ src/ui/templates/templates.module.css:1932 animation-duration: 240ms
+ src/welcome/Welcome.module.css:12 transition: opacity 400ms ease-out
+ src/welcome/Welcome.module.css:178 transition: opacity 700ms var(--ease-out)
+
+HARD EASE count 38
+ src/components/explain/Explain.module.css:15 ease | border-color var(--dur-fast) ease, color var(--dur-fast) ease
+ src/components/explain/Explain.module.css:15 ease | border-color var(--dur-fast) ease, color var(--dur-fast) ease
+ src/docs/docs.module.css:231 ease | background-color var(--dur-fast) ease
+ src/home/Departments.module.css:44 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fa
+ src/home/Departments.module.css:44 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fa
+ src/home/Departments.module.css:44 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fa
+ src/home/HeroBar.module.css:26 linear | opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), visibility 0s 
+ src/home/NetTrend.module.css:213 ease | background-color var(--dur-fast) ease
+ src/home/PeopleStrip.module.css:27 ease | background-color var(--dur-fast) ease
+ src/home/inbox/inbox.module.css:309 ease | background-color var(--dur-fast) ease
+ src/payrun/PayRun.module.css:906 ease | background-color 320ms ease, color 320ms ease
+ src/payrun/PayRun.module.css:906 ease | background-color 320ms ease, color 320ms ease
+ src/payrun/PayRun.module.css:1091 ease | background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out)
+ src/payrun/RunBar.module.css:19 ease | border-color var(--dur-fast) ease
+ src/payrun/RunBar.module.css:96 cubic-bezier(0.2,0.8,0.2,1) | inline-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 320ms ease
+ src/payrun/RunBar.module.css:96 ease | inline-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 320ms ease
+ src/people/Payslip.module.css:17 cubic-bezier(0.2,0.8,0.2,1) | lift 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both
+ src/people/Picker.module.css:20 ease | border-color var(--dur-fast) ease
+ src/people/Profile.module.css:224 ease | background-color var(--dur-fast) ease
+ src/shell/CommandPalette.module.css:110 cubic-bezier(0.32,0.72,0,1) | rise 160ms cubic-bezier(0.32, 0.72, 0, 1) both
+ src/shell/GroupTabs.module.css:30 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fas
+ src/shell/GroupTabs.module.css:30 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fas
+ src/shell/SectionList.module.css:52 ease | background-color var(--dur-fast) ease
+ src/shell/SectionPanel.module.css:113 ease | background-color var(--dur-fast) ease
+ src/shell/TopBar.module.css:81 ease | border-color var(--dur-fast) ease
+ src/shell/TopBar.module.css:129 ease | color var(--dur-fast) ease, background-color var(--dur-fast) ease
+ src/shell/TopBar.module.css:129 ease | color var(--dur-fast) ease, background-color var(--dur-fast) ease
+ src/timeoff/timeoff.module.css:370 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease
+ src/timeoff/timeoff.module.css:370 ease | background-color var(--dur-fast) ease, color var(--dur-fast) ease
+ src/ui/Row.module.css:97 linear | opacity var(--dur-hover, 120ms) var(--ease-ledger, ease-out), transform var(--dur-hover, 1
+ src/ui/RowLink.module.css:69 ease | transform var(--dur-fast) var(--ease-out), color var(--dur-fast) ease
+ src/ui/templates/templates.module.css:391 ease | color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out)
+ src/ui/templates/templates.module.css:868 ease | color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out)
+ src/ui/templates/templates.module.css:1928 cubic-bezier(0.32,0.72,0,1) | cubic-bezier(0.32, 0.72, 0, 1)
+ src/ui/templates/templates.module.css:1933 cubic-bezier(0.32,0.72,0,1) | cubic-bezier(0.32, 0.72, 0, 1)
+ src/ux/shell/ContextPill.module.css:97 ease-out | rise var(--dur-fast, 120ms) ease-out
+ src/ux/shell/FocusMode.module.css:71 ease-out | foldIn var(--dur-fast, 120ms) ease-out
+ src/welcome/Welcome.module.css:12 ease-out | opacity 400ms ease-out
+
+LAYOUT PROPS count 11
+ src/home/Departments.module.css:44 box-shadow | background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease
+ src/me/policies/policies.module.css:184 inline-size | inline-size var(--dur-base, 200ms) var(--ease-out)
+ src/payrun/PayRun.module.css:386 grid-template-rows | grid-template-rows var(--dur-slow) var(--ease-in-out), margin-block-start var(--dur-slow) var(--ease
+ src/payrun/PayRun.module.css:386 margin-block-start | grid-template-rows var(--dur-slow) var(--ease-in-out), margin-block-start var(--dur-slow) var(--ease
+ src/payrun/PayRun.module.css:402 grid-template-rows | grid-template-rows var(--dur-slow) var(--ease-in-out), min-block-size var(--dur-slow) var(--ease-in-
+ src/payrun/PayRun.module.css:402 min-block-size | grid-template-rows var(--dur-slow) var(--ease-in-out), min-block-size var(--dur-slow) var(--ease-in-
+ src/payrun/RunBar.module.css:96 inline-size | inline-size 320ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 320ms ease
+ src/shell/Rail.module.css:23 inline-size | inline-size var(--dur-base, 200ms) var(--ease-out, cubic-bezier(0.2, 0, 0, 1))
+ src/shell/TopBar.module.css:166 filter | opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), filter var(--dur
+ src/ui/Row.module.css:31 clip-path | clip-path var(--dur-hover, 120ms) var(--ease-ledger, ease-out), background-color var(--dur-hover, 12
+ src/ui/templates/templates.module.css:480 inset-inline | inset-inline var(--d-hover, 120ms) var(--ease, ease-out), background-color var(--d-hover, 120ms) var
