@@ -9,7 +9,7 @@ const EXTENSIONS = new Set([
 ]);
 const SKIP_DIRS = new Set([
   "node_modules", "dist", "dist-offline", ".superpowers", "test-results",
-  "playwright-report",
+  "playwright-report", ".expo",
 ]);
 const SKIP_FILES = new Set([
   "pnpm-lock.yaml",
