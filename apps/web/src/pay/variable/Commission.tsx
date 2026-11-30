@@ -18,6 +18,7 @@ import {
   type StatusTone,
 } from "../../ui/templates";
 import { NotFound, useMakerChecker } from "../parts";
+import { SendNotice } from "../notice/SendNotice";
 import { useVariableSource } from "./load";
 import type { CommissionStatement } from "./source";
 import { Clawback, varStyles as r } from "./rows";
@@ -146,8 +147,15 @@ function Record(p: { st: CommissionStatement }) {
     <RecordTabs title={`${x.name}, ${v.commission.monthText}`}
       lede={`${x.jobText}, ${x.departmentText}`}
       back={{ label: "Sales commission", href: LIST }}
-      actions={<DownloadDoc menu={false} doc={() => statementPdf(v, x,
-        `Commission statement, ${v.commission.monthText}: ${x.name}`, hold)} />}
+      actions={(
+        <>
+          <SendNotice kind="commission" subject={x.name}
+            href={hrefOf("pay-run", "commission", x.employeeId)} />
+          <DownloadDoc menu={false} doc={() => statementPdf(v, x,
+            `Commission statement, ${v.commission.monthText}: ${x.name}`,
+            hold)} />
+        </>
+      )}
       avatar={{ id: x.employeeId, name: x.name }}
       status={{ word: COMMISSION_WORD[status], tone: TONE[status] }}
       stats={[
