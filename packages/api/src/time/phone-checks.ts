@@ -18,7 +18,7 @@ export const DEFAULT_PHONE_CHECK_POLICY: PhoneCheckPolicy = "off";
 
 export type PhoneCheckException = "weak-fix" | "impossible-travel" | null;
 
-export interface PreviousPunch { point: GeoPoint; at: Date }
+export interface PreviousPunch { point: GeoPoint; atMs: number }
 
 export interface PhoneCheckResult {
   applied: boolean;
@@ -29,7 +29,7 @@ const toPoint = (p: GeoPoint) => ({ latitude: p.lat, longitude: p.lng });
 
 export function phoneChecks(policy: PhoneCheckPolicy, onDate: string,
   reading: Reading | null, previous: PreviousPunch | null,
-  now: Date): PhoneCheckResult {
+  nowMs: number): PhoneCheckResult {
   if (policy === "off" || reading === null) {
     return { applied: false, exception: null };
   }
@@ -38,8 +38,8 @@ export function phoneChecks(policy: PhoneCheckPolicy, onDate: string,
     return { applied: true, exception: "weak-fix" };
   }
   if (previous !== null && impossibleTravel(
-    { point: toPoint(previous.point), at: previous.at },
-    { point: toPoint(reading), at: now }, p)) {
+    { point: toPoint(previous.point), atMs: previous.atMs },
+    { point: toPoint(reading), atMs: nowMs }, p)) {
     return { applied: true, exception: "impossible-travel" };
   }
   return { applied: true, exception: null };

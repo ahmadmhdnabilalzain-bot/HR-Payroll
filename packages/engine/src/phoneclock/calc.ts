@@ -92,11 +92,11 @@ export function checkFence(
 
 /** True when the move between two punches is faster than a road vehicle. */
 export function impossibleTravel(
-  from: { point: Point; at: Date },
-  to: { point: Point; at: Date },
+  from: { point: Point; atMs: number },
+  to: { point: Point; atMs: number },
   p: PhoneParams,
 ): boolean {
-  const hours = Math.max((to.at.getTime() - from.at.getTime()) / 3_600_000,
+  const hours = Math.max((to.atMs - from.atMs) / 3_600_000,
     1 / 3600);
   const km = distanceMeters(from.point, to.point) / 1000;
   return km / hours > p.maxSpeedKmh && km > p.minTravelKm;

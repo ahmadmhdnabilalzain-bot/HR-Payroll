@@ -63,24 +63,24 @@ describe("check fence", () => {
 });
 
 describe("impossible travel", () => {
-  const t0 = new Date("2026-11-30T08:00:00Z");
-  const at = (min: number) => new Date(t0.getTime() + min * 60_000);
+  const t0 = Date.parse("2026-11-30T08:00:00Z");
+  const at = (min: number) => t0 + min * 60_000;
   it("flags 100 km in ten minutes", () => {
-    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, at: t0 },
-      { point: { latitude: 25.9, longitude: 55 }, at: at(10) }, P)).toBe(true);
+    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, atMs: t0 },
+      { point: { latitude: 25.9, longitude: 55 }, atMs: at(10) }, P)).toBe(true);
   });
   it("allows a short walk", () => {
-    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, at: t0 },
-      { point: { latitude: 25.001, longitude: 55 }, at: at(10) }, P))
+    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, atMs: t0 },
+      { point: { latitude: 25.001, longitude: 55 }, atMs: at(10) }, P))
       .toBe(false);
   });
   it("never calls a move of 1 km or less impossible", () => {
-    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, at: t0 },
-      { point: { latitude: 25.008, longitude: 55 }, at: t0 }, P)).toBe(false);
+    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, atMs: t0 },
+      { point: { latitude: 25.008, longitude: 55 }, atMs: t0 }, P)).toBe(false);
   });
   it("allows a normal drive", () => {
-    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, at: t0 },
-      { point: { latitude: 25.45, longitude: 55 }, at: at(60) }, P))
+    expect(impossibleTravel({ point: { latitude: 25, longitude: 55 }, atMs: t0 },
+      { point: { latitude: 25.45, longitude: 55 }, atMs: at(60) }, P))
       .toBe(false);
   });
 });

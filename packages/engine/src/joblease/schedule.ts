@@ -9,7 +9,7 @@ export type Schedule =
   | { kind: "daily"; hour: number; minute: number };
 
 export type LastRun = {
-  startedAt: Date;
+  startedAtMs: number;
   status: "RUNNING" | "SUCCEEDED" | "FAILED" | "SKIPPED";
   /** Failed runs in a row up to and including this one. */
   consecutiveFailures?: number;
@@ -18,16 +18,15 @@ export type LastRun = {
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 
-/** The latest daily slot (a UTC instant) at or before `now`. */
+/** The latest daily slot (UTC epoch ms) at or before `nowMs`. */
 export function latestDailySlot(
-  p: JobParams, hour: number, minute: number, now: Date,
-): Date {
+  p: JobParams, hour: number, minute: number, nowMs: number,
+): number {
   const offset = p.utcOffsetMinutes * MINUTE;
-  const local = new Date(now.getTime() + offset);
-  const slotLocal = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(),
-    local.getUTCDate(), hour, minute);
-  const slot = slotLocal - offset;
-  return new Date(slot <= now.getTime() ? slot : slot - DAY);
+  const local = nowMs + offset;
+  const dayStart = Math.floor(local / DAY) * DAY;
+  const slot = dayStart + (hour * 60 + minute) * MINUTE - offset;
+  return slot <= nowMs ? slot : slot - DAY;
 }
 
 function intervalMinutes(schedule: Schedule): number {
@@ -53,32 +52,31 @@ export function retryDelayMinutes(
  * next one, so a fresh database does not start every daily job at once.
  */
 export function nextDue(
-  p: JobParams, schedule: Schedule, last: LastRun, now: Date,
-): Date {
+  p: JobParams, schedule: Schedule, last: LastRun, nowMs: number,
+): number {
   if (!last) {
-    if (schedule.kind === "every") return now;
-    const slot = latestDailySlot(p, schedule.hour, schedule.minute, now);
-    const late = now.getTime() - slot.getTime();
-    return late <= p.firstRunGraceMinutes * MINUTE
-      ? slot : new Date(slot.getTime() + DAY);
+    if (schedule.kind === "every") return nowMs;
+    const slot = latestDailySlot(p, schedule.hour, schedule.minute, nowMs);
+    const late = nowMs - slot;
+    return late <= p.firstRunGraceMinutes * MINUTE ? slot : slot + DAY;
   }
   if (last.status === "FAILED") {
     const wait = retryDelayMinutes(p, last.consecutiveFailures ?? 1,
       intervalMinutes(schedule));
-    return new Date(last.startedAt.getTime() + wait * MINUTE);
+    return last.startedAtMs + wait * MINUTE;
   }
   if (schedule.kind === "every") {
-    return new Date(last.startedAt.getTime() + schedule.minutes * MINUTE);
+    return last.startedAtMs + schedule.minutes * MINUTE;
   }
-  const slot = latestDailySlot(p, schedule.hour, schedule.minute, now);
-  return last.startedAt < slot ? slot : new Date(slot.getTime() + DAY);
+  const slot = latestDailySlot(p, schedule.hour, schedule.minute, nowMs);
+  return last.startedAtMs < slot ? slot : slot + DAY;
 }
 
 export function isDue(
-  p: JobParams, schedule: Schedule, last: LastRun, now: Date,
+  p: JobParams, schedule: Schedule, last: LastRun, nowMs: number,
 ): boolean {
   if (last?.status === "RUNNING") return false;
-  return nextDue(p, schedule, last, now).getTime() <= now.getTime();
+  return nextDue(p, schedule, last, nowMs) <= nowMs;
 }
 
 const two = (n: number): string => String(n).padStart(2, "0");

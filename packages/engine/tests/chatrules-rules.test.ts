@@ -82,16 +82,16 @@ describe("message text", () => {
 });
 
 describe("editing", () => {
-  const now = new Date("2026-11-30T12:00:00Z");
-  const m = { senderId: "me", createdAt: new Date("2026-11-30T00:00:00Z"),
-    deletedAt: null };
+  const now = Date.parse("2026-11-30T12:00:00Z");
+  const m = { senderId: "me", createdAtMs: Date.parse("2026-11-30T00:00:00Z"),
+    deletedAtMs: null };
   it("allows the sender within 24 hours", () => {
     expect(canEditMessage(m, "me", now, P)).toBe(true);
   });
   it("refuses others, deleted messages and late edits", () => {
     expect(canEditMessage(m, "x", now, P)).toBe(false);
-    expect(canEditMessage({ ...m, deletedAt: now }, "me", now, P)).toBe(false);
-    expect(canEditMessage(m, "me", new Date("2026-12-02T00:00:00Z"), P))
+    expect(canEditMessage({ ...m, deletedAtMs: now }, "me", now, P)).toBe(false);
+    expect(canEditMessage(m, "me", Date.parse("2026-12-02T00:00:00Z"), P))
       .toBe(false);
   });
 });
@@ -115,7 +115,7 @@ describe("mentions", () => {
 });
 
 describe("retention", () => {
-  const now = new Date("2026-11-30T00:00:00Z");
+  const now = Date.parse("2026-11-30T00:00:00Z");
   it("maps the choices to days", () => {
     expect(retentionDays("KEEP_ALWAYS", null, P)).toBeNull();
     expect(retentionDays("DAYS_90", null, P)).toBe(90);
@@ -128,8 +128,8 @@ describe("retention", () => {
   });
   it("gives the cutoff or null", () => {
     expect(retentionCutoff("KEEP_ALWAYS", null, now, P)).toBeNull();
-    expect(retentionCutoff("DAYS_90", null, now, P)?.toISOString())
-      .toBe("2026-09-01T00:00:00.000Z");
+    expect(retentionCutoff("DAYS_90", null, now, P))
+      .toBe(Date.parse("2026-09-01T00:00:00Z"));
   });
   it("reports a bad custom period as a code", () => {
     expect(customRetentionProblem(null, P)?.code).toBe("CHAT_RETENTION_WHOLE");
@@ -142,8 +142,8 @@ describe("retention", () => {
 });
 
 describe("activity", () => {
-  const now = new Date("2026-11-30T12:00:00Z");
-  const ago = (min: number) => new Date(now.getTime() - min * 60_000);
+  const now = Date.parse("2026-11-30T12:00:00Z");
+  const ago = (min: number) => new Date(now - min * 60_000);
   it("reads as now, minutes, hours or days", () => {
     expect(activityLabel(null, now, P).code).toBe("CHAT_ACTIVE_NEVER");
     expect(activityLabel(ago(5), now, P).code).toBe("CHAT_ACTIVE_NOW");

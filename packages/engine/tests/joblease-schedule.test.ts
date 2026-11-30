@@ -5,17 +5,18 @@ import {
 } from "../src/joblease";
 
 const P = jobParams("2026-11-30");
-const at = (s: string) => new Date(s);
+const at = (s: string) => Date.parse(s);
+const iso = (ms: number) => new Date(ms).toISOString();
 const daily: Schedule = { kind: "daily", hour: 6, minute: 30 };
 // 06:30 at +04:00 is 02:30 UTC.
 
 describe("latest daily slot", () => {
   it("is today's slot once it has passed", () => {
-    expect(latestDailySlot(P, 6, 30, at("2026-11-30T05:00:00Z")).toISOString())
+    expect(iso(latestDailySlot(P, 6, 30, at("2026-11-30T05:00:00Z"))))
       .toBe("2026-11-30T02:30:00.000Z");
   });
   it("is yesterday's slot before it", () => {
-    expect(latestDailySlot(P, 6, 30, at("2026-11-30T01:00:00Z")).toISOString())
+    expect(iso(latestDailySlot(P, 6, 30, at("2026-11-30T01:00:00Z"))))
       .toBe("2026-11-29T02:30:00.000Z");
   });
 });
@@ -37,45 +38,45 @@ describe("next due", () => {
   });
   it("starts a never-run daily job within the grace window", () => {
     const now = at("2026-11-30T03:30:00Z");
-    expect(nextDue(P, daily, null, now).toISOString())
+    expect(iso(nextDue(P, daily, null, now)))
       .toBe("2026-11-30T02:30:00.000Z");
   });
   it("waits for the next slot when the grace window has passed", () => {
     const now = at("2026-11-30T08:00:00Z");
-    expect(nextDue(P, daily, null, now).toISOString())
+    expect(iso(nextDue(P, daily, null, now)))
       .toBe("2026-12-01T02:30:00.000Z");
   });
   it("adds the interval to the last start", () => {
-    const last = { startedAt: at("2026-11-30T10:00:00Z"),
+    const last = { startedAtMs: at("2026-11-30T10:00:00Z"),
       status: "SUCCEEDED" as const };
-    expect(nextDue(P, { kind: "every", minutes: 15 }, last,
-      at("2026-11-30T10:05:00Z")).toISOString())
+    expect(iso(nextDue(P, { kind: "every", minutes: 15 }, last,
+      at("2026-11-30T10:05:00Z"))))
       .toBe("2026-11-30T10:15:00.000Z");
   });
   it("retries a failed run after the back-off", () => {
-    const last = { startedAt: at("2026-11-30T10:00:00Z"),
+    const last = { startedAtMs: at("2026-11-30T10:00:00Z"),
       status: "FAILED" as const, consecutiveFailures: 2 };
-    expect(nextDue(P, { kind: "every", minutes: 120 }, last,
-      at("2026-11-30T10:05:00Z")).toISOString())
+    expect(iso(nextDue(P, { kind: "every", minutes: 120 }, last,
+      at("2026-11-30T10:05:00Z"))))
       .toBe("2026-11-30T11:00:00.000Z");
   });
   it("runs a daily job again at the next slot after it ran", () => {
-    const last = { startedAt: at("2026-11-30T02:31:00Z"),
+    const last = { startedAtMs: at("2026-11-30T02:31:00Z"),
       status: "SUCCEEDED" as const };
-    expect(nextDue(P, daily, last, at("2026-11-30T09:00:00Z")).toISOString())
+    expect(iso(nextDue(P, daily, last, at("2026-11-30T09:00:00Z"))))
       .toBe("2026-12-01T02:30:00.000Z");
   });
 });
 
 describe("is due", () => {
   it("is never due while running", () => {
-    const last = { startedAt: at("2026-11-30T00:00:00Z"),
+    const last = { startedAtMs: at("2026-11-30T00:00:00Z"),
       status: "RUNNING" as const };
     expect(isDue(P, { kind: "every", minutes: 1 }, last,
       at("2026-11-30T09:00:00Z"))).toBe(false);
   });
   it("is due when the next moment has passed", () => {
-    const last = { startedAt: at("2026-11-30T08:00:00Z"),
+    const last = { startedAtMs: at("2026-11-30T08:00:00Z"),
       status: "SUCCEEDED" as const };
     expect(isDue(P, { kind: "every", minutes: 30 }, last,
       at("2026-11-30T08:31:00Z"))).toBe(true);

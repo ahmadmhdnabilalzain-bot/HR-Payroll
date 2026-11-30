@@ -96,13 +96,17 @@ export function isRateLimited(sentInWindow: number, p: ChatParams): boolean {
 
 /** A sender may edit within the edit window, while not deleted. */
 export function canEditMessage(
-  message: { senderId: string; createdAt: Date; deletedAt: Date | null },
+  message: {
+    senderId: string; createdAtMs: number; deletedAtMs: number | null;
+  },
   userId: string,
-  now: Date,
+  nowMs: number,
   p: ChatParams,
 ): boolean {
-  if (message.senderId !== userId || message.deletedAt) return false;
-  const age = now.getTime() - message.createdAt.getTime();
+  if (message.senderId !== userId || message.deletedAtMs !== null) {
+    return false;
+  }
+  const age = nowMs - message.createdAtMs;
   return age <= p.editWindowHours * 3_600_000;
 }
 
@@ -155,11 +159,11 @@ export function retentionDays(
 export function retentionCutoff(
   retention: RetentionChoice,
   customDays: number | null,
-  now: Date,
+  nowMs: number,
   p: ChatParams,
-): Date | null {
+): number | null {
   const days = retentionDays(retention, customDays, p);
-  return days === null ? null : new Date(now.getTime() - days * 86_400_000);
+  return days === null ? null : nowMs - days * 86_400_000;
 }
 
 /** Checks a custom retention period typed by an administrator. */
@@ -183,12 +187,12 @@ export function customRetentionProblem(
 
 /** Activity as a code plus params: now, minutes, hours or days ago. */
 export function activityLabel(
-  lastActiveAt: Date | null,
-  now: Date,
+  lastActiveAtMs: number | null,
+  nowMs: number,
   p: ChatParams,
 ): Problem {
-  if (!lastActiveAt) return { code: "CHAT_ACTIVE_NEVER", params: {} };
-  const minutes = Math.floor((now.getTime() - lastActiveAt.getTime()) / 60_000);
+  if (lastActiveAtMs === null) return { code: "CHAT_ACTIVE_NEVER", params: {} };
+  const minutes = Math.floor((nowMs - lastActiveAtMs) / 60_000);
   if (minutes < p.activeNowMinutes) {
     return { code: "CHAT_ACTIVE_NOW", params: {} };
   }
