@@ -87,10 +87,14 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "setup.attendance-pay", "time.duty-resumption"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc",
+    // Payroll depth D.
+    "attpay", "resume"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -135,7 +139,9 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +152,10 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    // Payroll depth D.
+    "attPay", "resumes", "resumePolicy"],
+  slices: 16 + 2,
 };
 
 /**

@@ -17,6 +17,8 @@ import {
   calculatePayslip,
   DEFAULT_PAYROLL_PACKS,
   fils,
+  type AttendanceDayIn,
+  type AttendancePayPolicy,
   type DeductionRequest,
   type Fils,
   type LoanInstalment,
@@ -27,6 +29,7 @@ import { withIbans } from "../demo/data/adapter";
 import { detailOf } from "../demo/data/run-detail";
 import type { RunDetail } from "../demo/data/run-types";
 import { demoCompany } from "../tenant/company";
+import { attendanceRunOf, type AttRun } from "./attendance";
 import type { FxContext, FxItem } from "./effects";
 import { HOLD_WORDS } from "./hold";
 
@@ -81,6 +84,10 @@ export interface PayFx {
   /** The run month's payslips with the entries a cut-off day puts in
    * it (24bk); empty with no cut-off day. */
   thisRun(items: readonly FxItem[]): NextRun;
+  /** The run month's payslips with the attendance the policies let
+   * reach pay (24bl, 24ch); no pay effect with the defaults. */
+  attendance(days: ReadonlyMap<string, readonly AttendanceDayIn[]>,
+    policy: AttendancePayPolicy, cutoffDay: number | null): AttRun;
 }
 
 const sum = (xs: readonly bigint[]): Fils =>
@@ -182,6 +189,8 @@ export function buildPayFx(): PayFx {
     nextRun: (items) => nextRunOf(base, items),
     thisRun: (items) => runOf(base, items,
       { year: base.payRun.year, month: base.payRun.month }),
+    attendance: (days, policy, cutoffDay) => attendanceRunOf(base, days,
+      policy, cutoffDay),
   };
 }
 
