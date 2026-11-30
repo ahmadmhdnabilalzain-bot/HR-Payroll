@@ -18,7 +18,7 @@ const D = __dirname;
     while (w.nextNode()) { const n = w.currentNode; if (!n.textContent.trim()) continue; const fs = parseFloat(getComputedStyle(n.parentElement).fontSize) * 0.75; if (fs < 7.49) bad.add(n.parentElement.tagName + '.' + n.parentElement.className + ' ' + fs.toFixed(2)); } return [...bad]; });
   console.log('SMALL', JSON.stringify(small));
   console.log(JSON.stringify(over));
-  const bad = over.filter((o) => o.scroll > o.client);
+  const bad = over.filter((o) => o.scroll > o.client || o.footBottom > o.pageBottom - 30);
   if (bad.length) { console.error('OVERFLOW', JSON.stringify(bad)); process.exitCode = 1; }
   await pg.pdf({ path: path.join(D, '..', 'MubinFlow-vs-Bayzat-Keka.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
   await b.close();
