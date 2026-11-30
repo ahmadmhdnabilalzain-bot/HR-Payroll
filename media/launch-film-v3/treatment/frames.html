@@ -1,0 +1,92 @@
+<!doctype html><meta charset="utf-8"><title>Look frames</title>
+<style>
+@font-face{font-family:Plex;src:url(../kit/public/IBMPlexSans-400.ttf);font-weight:400}
+@font-face{font-family:Plex;src:url(../kit/public/IBMPlexSans-500.ttf);font-weight:500}
+@font-face{font-family:Plex;src:url(../kit/public/IBMPlexSans-600.ttf);font-weight:600}
+:root{--ink:#10151c;--deep:#0b0f14;--paper:#f4f6f8;--g3:#c9ccd1;--g5:#868c95;--g7:#5b6068;--hair:#2b3440;--warm:#F0B65A}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink);font-family:Plex,sans-serif;color:var(--paper)}
+.f{position:absolute;inset:0;display:none;overflow:hidden}
+.stage{position:absolute;inset:0;background:radial-gradient(1500px 900px at 28% 16%,rgba(201,204,209,.085),rgba(201,204,209,0) 72%),var(--ink)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 78% 78% at 50% 50%,rgba(0,0,0,0) 58%,rgba(4,6,9,.55) 100%);pointer-events:none}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.tag{position:absolute;right:110px;bottom:40px;font-size:22px;color:var(--g5);letter-spacing:.2px}
+.kick{font-size:24px;letter-spacing:3.2px;text-transform:uppercase;color:var(--g5);font-weight:500}
+h1{font-weight:500;font-size:84px;line-height:1.08;letter-spacing:-2.2px}
+.sub{font-size:32px;line-height:1.4;color:var(--g3);font-weight:400}
+
+/* A footage slate */
+#A .plate{position:absolute;inset:0;background:
+  radial-gradient(900px 620px at 74% 38%,rgba(240,182,90,.20),rgba(240,182,90,0) 70%),
+  radial-gradient(1300px 800px at 20% 80%,rgba(120,140,170,.16),rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,#0d1218 0%,#141b25 55%,#0a0e13 100%)}
+#A .win{position:absolute;top:150px;height:520px;border:1px solid rgba(244,246,248,.06);background:linear-gradient(180deg,rgba(240,182,90,.10),rgba(240,182,90,.02));filter:blur(14px)}
+#A .bar{position:absolute;left:0;right:0;height:96px;background:#06080b}
+#A .slate{position:absolute;left:110px;top:150px;border:1.5px dashed rgba(244,246,248,.38);border-radius:10px;padding:22px 28px;font-size:23px;line-height:1.6;color:var(--g3);background:rgba(11,15,20,.55)}
+#A .slate b{color:var(--paper);font-weight:600;letter-spacing:2.4px;font-size:21px}
+#A .vo{position:absolute;left:110px;bottom:210px;width:1200px}
+/* B designed motion */
+#B .bg3d{position:absolute;inset:-60px;background:url(../kit/public/3d/a/a_0061.png) center/cover;filter:blur(7px) brightness(.62);opacity:.9;transform:scale(1.12)}
+#B .num{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:400;font-size:292px;letter-spacing:-11px;line-height:1;font-feature-settings:"tnum" 1,"lnum" 1}
+#B .num small{font-size:120px;color:var(--g5);letter-spacing:-3px;margin-left:8px}
+#B .cur{font-size:64px;letter-spacing:2px;color:var(--g5);vertical-align:top;position:relative;top:34px;margin-right:26px;font-weight:500}
+#B .roll{display:inline-block;position:relative;color:var(--paper)}
+#B .roll i{position:absolute;left:0;font-style:normal;opacity:.09;filter:blur(4px)}
+#B .roll i.u{top:-236px}#B .roll i.d{top:236px;opacity:.06}
+#B .cap{position:absolute;left:0;right:0;top:690px;text-align:center;font-size:34px;color:var(--g3)}
+#B .ruler{position:absolute;left:160px;top:930px;width:1600px;height:60px}
+#B .ruler b{position:absolute;top:0;width:2px;background:var(--g7)}
+#B .pay{position:absolute;top:880px;font-size:22px;color:var(--warm);letter-spacing:2px;font-weight:500}
+/* C product proof */
+#C .txt{position:absolute;left:110px;top:300px;width:720px}
+#C .scene{position:absolute;left:820px;top:90px;width:1100px;height:900px;perspective:2200px;perspective-origin:38% 46%}
+.card{position:absolute;border-radius:22px;background-color:var(--paper);background-repeat:no-repeat;overflow:hidden}
+#C .back{left:300px;top:60px;width:760px;height:358px;background-image:url(../kit/public/cap/v-payrun-sent-s2.png);background-size:1855px auto;background-position:-457px -394px;transform:translateZ(-520px) rotateY(-26deg) rotateX(5deg);filter:blur(5px) brightness(.72);box-shadow:0 60px 140px rgba(0,0,0,.6)}
+#C .front{left:120px;top:330px;width:700px;height:420px;background-image:url(../kit/public/cap/L8-signed.png);background-size:2653px auto;background-position:-1731px -534px;transform:rotateY(-17deg) rotateX(5deg) rotateZ(.6deg);box-shadow:0 2px 4px rgba(0,0,0,.4),0 40px 80px rgba(0,0,0,.55),0 110px 200px rgba(0,0,0,.5)}
+#C .front:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.0) 30%,rgba(255,255,255,.34) 46%,rgba(255,255,255,0) 58%);mix-blend-mode:screen}
+#C .edge{position:absolute;left:120px;top:330px;width:700px;height:420px;border-radius:22px;border:1.5px solid rgba(255,255,255,.55);transform:rotateY(-17deg) rotateX(5deg) rotateZ(.6deg)}
+#C .floor{position:absolute;left:60px;top:770px;width:820px;height:150px;background:radial-gradient(ellipse 50% 50% at 50% 0%,rgba(0,0,0,.6),rgba(0,0,0,0) 75%);transform:rotateY(-17deg);filter:blur(12px)}
+#C .seal{position:absolute;left:640px;top:575px;width:210px;height:210px;transform:translateZ(120px) rotateY(-17deg) rotateX(5deg) rotate(-9deg)}
+#C .lbl{position:absolute;font-size:22px;color:var(--g5);letter-spacing:.3px}
+/* D wordmark */
+#D img{position:absolute;left:560px;top:372px;width:800px}
+#D .line{position:absolute;left:0;right:0;top:596px;text-align:center;font-size:46px;font-weight:400;color:var(--paper);letter-spacing:-.5px}
+#D .desc{position:absolute;left:0;right:0;top:676px;text-align:center;font-size:28px;color:var(--g5)}
+</style>
+<div class="f" id="A"><div class="plate"></div>
+ <div class="win" style="left:1050px;width:210px"></div><div class="win" style="left:1300px;width:210px"></div><div class="win" style="left:1550px;width:210px"></div>
+ <div class="grain"></div>
+ <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 600 L 760 600 C 1060 600, 1160 470, 1460 470 L 1960 470" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".85"/><circle cx="760" cy="600" r="7" fill="#F0B65A"/></svg>
+ <div class="slate"><b>FOOTAGE SLATE · CLIP TO BE LICENSED</b><br>Beat 05 · 9 seconds · three cuts<br>Late office, one person at a desk, seen from behind or in profile<br>Warm practical light, shallow focus, screens unreadable<br>Graded to ink: blacks at #10151c, skin kept natural</div>
+ <div class="vo"><div class="kick" style="margin-bottom:22px">Voice</div><h1 style="font-size:72px">And every month, someone asks<br>the same question.</h1></div>
+ <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div><div class="vig"></div>
+ <div class="tag" style="bottom:34px">Look frame 1 of 4 · footage-led · the picture is a placeholder, the type, line and grade are final</div></div>
+
+<div class="f" id="B"><div class="stage"></div><div class="bg3d"></div><div class="vig"></div>
+ <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 812 C 500 812, 620 812, 960 812 L 1960 812" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".8"/><circle cx="1484" cy="812" r="8" fill="#F0B65A"/></svg>
+ <div class="kick" style="position:absolute;left:0;right:0;top:232px;text-align:center">October · payday in three days</div>
+ <div class="num"><span class="cur">AED</span>933,7<span class="roll">3<i class="u">2</i><i class="d">4</i></span><span class="roll">0<i class="u">9</i><i class="d">1</i></span><small>.94</small></div>
+ <div class="cap">What thirty-one people are owed this month.</div>
+ <div class="ruler" id="ruler"></div><div class="pay" id="pay">PAYDAY</div>
+ <div class="grain"></div><div class="tag">Sample data · Zarqan Demo Bank · Look frame 2 of 4 · designed motion</div></div>
+
+<div class="f" id="C"><div class="stage"></div>
+ <svg width="1920" height="1080" style="position:absolute;inset:0"><path d="M -40 884 L 760 884 C 980 884, 1040 700, 1280 640 S 1700 380, 1960 330" fill="none" stroke="#f4f6f8" stroke-width="2.5" opacity=".75"/></svg>
+ <div class="scene"><div class="card back"></div><div class="floor"></div><div class="card front"></div><div class="edge"></div>
+  <svg class="seal" viewBox="0 0 210 210"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset=".5" stop-color="#9aa0a9"/><stop offset="1" stop-color="#dfe2e6"/></linearGradient><path id="arc" d="M 105 105 m -74 0 a 74 74 0 1 1 148 0 a 74 74 0 1 1 -148 0"/></defs>
+   <circle cx="105" cy="105" r="100" fill="rgba(16,21,28,.82)" stroke="url(#m)" stroke-width="5"/><circle cx="105" cy="105" r="60" fill="none" stroke="url(#m)" stroke-width="1.5"/>
+   <text font-family="Plex" font-size="15" font-weight="600" letter-spacing="5.3" fill="#dfe2e6"><textPath href="#arc">SIGNED OFF · ONE SIGNS · ANOTHER RELEASES · </textPath></text>
+   <path d="M 80 106 L 98 124 L 132 88" fill="none" stroke="#F0B65A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="txt"><div class="kick" style="margin-bottom:26px">Payday</div><h1>One person signs.<br>Another releases.</h1><p class="sub" style="margin-top:30px">No one pays alone.</p></div>
+ <div class="vig"></div><div class="grain"></div><div class="tag">Sample data · Zarqan Demo Bank · Look frame 3 of 4 · product proof</div></div>
+
+<div class="f" id="D"><div class="stage"></div>
+ <svg width="1920" height="1080" style="position:absolute;inset:0"><g fill="none" stroke="#f4f6f8" stroke-width="2" opacity=".7"><path d="M -40 470 C 250 500, 380 536, 560 536 L 1360 536 C 1540 536, 1670 500, 1960 470"/><path d="M -40 610 C 250 580, 380 536, 560 536"/><path d="M 1960 610 C 1670 580, 1540 536, 1360 536"/></g><path d="M 1010 536 L 1180 536" stroke="#F0B65A" stroke-width="3"/></svg>
+ <img src="../kit/public/brand/mubinflow-wordmark-paper.svg"><div class="line">Everything in its place. Everything in flow.</div><div class="desc">HR, payroll and finance, designed for UAE businesses.</div>
+ <div class="vig"></div><div class="grain"></div><div class="tag">Look frame 4 of 4 · wordmark</div></div>
+<script>
+const f=new URLSearchParams(location.search).get("f")||"A";document.getElementById(f).style.display="block";
+const r=document.getElementById("ruler");for(let d=0;d<31;d++){const b=document.createElement("b");b.style.left=(1600*d/30)+"px";b.style.height=(d===29?46:d%7===0?26:16)+"px";if(d===29)b.style.background="#F0B65A";r.appendChild(b)}
+document.getElementById("pay").style.left=(160+1600*29/30-44)+"px";
+document.fonts.ready.then(()=>document.documentElement.classList.add("ready"));
+</script>
