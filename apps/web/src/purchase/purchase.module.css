@@ -8,3 +8,11 @@
   min-inline-size: 0;
   max-inline-size: 100%;
 }
+
+/* A text link that is a tap target in its own right (back links, the
+ * add-a-supplier link): at least 44 px tall, the words stay inline. */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
