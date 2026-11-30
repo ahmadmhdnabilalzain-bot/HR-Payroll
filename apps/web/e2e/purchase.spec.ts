@@ -13,10 +13,10 @@ import { findMoney } from "../src/ui/moneyScan";
  * reports, the order PDF, Hide amounts, the IT manager's wall, every
  * link on the pages, a phone-sized screen and Arabic.
  *
- * The default route sends anything over AED 5,000 to a finance officer,
- * a step no demo seat signs yet (no finance grant lists the purchase
- * areas), so the General manager first sets the larger tiers to
- * department head, then General manager.
+ * The starting routes are the department head alone up to AED 5,000,
+ * then the department head and the General manager. A finance officer
+ * step is added in Purchase settings once a finance seat holds the
+ * purchase areas.
  */
 async function asRole(page: Page, name: RegExp): Promise<void> {
   await page.getByRole("button", { name: /^Signed in as/ }).click();
@@ -129,18 +129,10 @@ test("a purchase: requisition, quotes, order, receipts, matched bill",
       "signs it off.")).toBeVisible();
     await expect(signOff(page)).toHaveCount(0);
 
-    // The General manager routes the larger tiers to themselves.
+    // The starting routes use the seats every company has.
     await asRole(page, /General manager/);
     await go(page, "#/purchase/settings");
     await expect(heading(page, "Purchase settings")).toBeVisible();
-    const tiers = page.getByRole("group", { name: "Who signs off, in order" });
-    await tiers.nth(1).getByRole("checkbox", { name: "Finance officer" })
-      .uncheck();
-    await tiers.nth(1).getByRole("checkbox", { name: "General manager" })
-      .check();
-    await tiers.nth(2).getByRole("checkbox", { name: "Finance officer" })
-      .uncheck();
-    await page.getByRole("button", { name: "Save routes" }).click();
     await page.getByLabel("A net amount to try").fill("6000");
     await expect(page.getByText("Signed off by: Department head, " +
       "General manager.")).toBeVisible();

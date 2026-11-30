@@ -57,10 +57,8 @@ describe("route by amount (DEFAULT_ROUTES)", () => {
     const r = (n: number) => signOffRoute(n, "CC-110", DEFAULT_ROUTES);
     expect(r(0)).toEqual(["department-head"]);
     expect(r(500_000)).toEqual(["department-head"]);
-    expect(r(500_001)).toEqual(["department-head", "finance-officer"]);
-    expect(r(5_000_000)).toEqual(["department-head", "finance-officer"]);
-    expect(r(5_000_001)).toEqual(["department-head", "finance-officer",
-      "gm"]);
+    expect(r(500_001)).toEqual(["department-head", "gm"]);
+    expect(r(5_000_001)).toEqual(["department-head", "gm"]);
   });
   it("fixes the route at send time from the estimate", () => {
     // 2 units at 2,500.00 = 5,000.00: the first band exactly.
@@ -71,12 +69,11 @@ describe("route by amount (DEFAULT_ROUTES)", () => {
     const big = step(save(PURCHASE_INITIAL, { lines: [line({
       estUnitFils: 250_001 })] }), { type: "pur-req-submit", id: "req-1",
       by: MAKER, on: DAY });
-    expect(req(big).route).toEqual(["department-head", "finance-officer"]);
+    expect(req(big).route).toEqual(["department-head", "gm"]);
     const top = step(save(PURCHASE_INITIAL, { lines: [line({
       qtyMilli: 10_000, estUnitFils: 600_000 })] }), { type:
       "pur-req-submit", id: "req-1", by: MAKER, on: DAY });
-    expect(req(top).route).toEqual(["department-head", "finance-officer",
-      "gm"]);
+    expect(req(top).route).toEqual(["department-head", "gm"]);
   });
   it("refuses to send when no route covers the amount", () => {
     const none = { ...PURCHASE_INITIAL, settings: {

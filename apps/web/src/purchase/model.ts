@@ -234,12 +234,14 @@ export interface PurchaseSlice {
   purchase: PurchaseState;
 }
 
-/** Sign-off routes by amount (fils): the starting rules. */
+/**
+ * Sign-off routes by amount (fils): the starting rules use the seats
+ * every company has (department head, General manager). A company with
+ * a finance seat adds the "finance-officer" step in Purchase settings.
+ */
 export const DEFAULT_ROUTES: RouteRule[] = [{ costCentre: "*", tiers: [
   { upToFils: 500_000, steps: ["department-head"] },
-  { upToFils: 5_000_000, steps: ["department-head", "finance-officer"] },
-  { upToFils: null,
-    steps: ["department-head", "finance-officer", "gm"] }] }];
+  { upToFils: null, steps: ["department-head", "gm"] }] }];
 
 export const DEFAULT_SETTINGS: PurchaseSettings = {
   tolerances: { qtyBp: 200, priceBp: 100, absFils: 500 },

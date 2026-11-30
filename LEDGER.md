@@ -6070,7 +6070,7 @@ days, with several accounts).
   sessions use them as reference, never as a spec: the contract (section 6)
   and the owner rulings win where they differ.
 
-### 24dp. Purchase module built (task 17, 30 Nov 2026)
+### 24pur. Purchase module built (task 17, 30 Nov 2026)
 - Status word: BUILT in the web demo, engine, contract and API; ON in the
   master per 24dm; not deployed. Branch claude/build-purchase.
 - One folder `apps/web/src/purchase`: requisitions with a sign-off route
