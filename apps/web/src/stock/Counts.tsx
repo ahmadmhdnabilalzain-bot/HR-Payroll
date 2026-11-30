@@ -14,6 +14,7 @@ import { kindWord } from "./Movements";
 import type { Stock } from "./useStock";
 import type { WordKey } from "./words";
 import { itemOf, placeOf } from "./world";
+import { Empty } from "../ui/templates";
 import s from "./stock.module.css";
 
 const placeName = (st: Stock, id: string): string => {
@@ -37,7 +38,7 @@ function CountList(p: { st: Stock }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("stock", "counts", "new")}>{say("cnt.start")}</a>
       </div>}
-      {rows.length === 0 && <p className={s.muted}>{say("cnt.none")}</p>}
+      {rows.length === 0 && <Empty compact title={say("cnt.none")} />}
       <ul className={s.rows}>
         {rows.map((c) => {
           const href = hrefOf("stock", "counts", c.id);

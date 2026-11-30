@@ -1,3 +1,4 @@
+import { PageHead } from "../../ui/templates";
 import { useState } from "react";
 import { XML_LIMITS } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
@@ -77,7 +78,7 @@ export function EinvoicePage(_p: { rest: string[] }) {
   const refusal = res !== null && !res.ok ? res : null;
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{say("title")}</h1>
+      <PageHead title={say("title")} />
       <p className={s.muted}>{say("lede")}</p>
       <p className={s.muted}>{say("limits")}</p>
       <div className={s.form}>

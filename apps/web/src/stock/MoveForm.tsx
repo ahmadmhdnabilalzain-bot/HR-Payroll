@@ -75,10 +75,10 @@ export function MoveForm(p: { st: Stock; itemId?: string; kind?: string;
       <Tabs at="movements" say={say} />
       <Method say={say} />
       {crumb(st, "mv.back", ["movements"])}
-      <div className={s.seg} role="group" aria-label={say("form.kind")}>
+      <div className={b.seg} role="group" aria-label={say("form.kind")}>
         {KINDS.map((k) => (
           <button key={k} type="button" aria-pressed={kind === k}
-            className={`${b.btn} ${kind === k ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setKind(k)}>{say(`form.k.${k}` as WordKey)}
           </button>))}
       </div>

@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
@@ -33,7 +34,7 @@ export function Overview() {
   if (!g.ok) {
     return (
       <section className={s.page}>
-        <h1>{say("a.ov.title")}</h1>
+        <PageHead title={say("a.ov.title")} />
         <p role="alert">{say("a.ov.noRate", { ccy: g.ccy, date: g.date })}</p>
         <a href={hrefOf("entities", "rates")}>{say("a.sw.rates")}</a>
       </section>
@@ -42,7 +43,7 @@ export function Overview() {
   const name = (id: string): string => entityOf(id)?.name.en ?? id;
   return (
     <section className={s.page}>
-      <h1>{say("a.ov.title")}</h1>
+      <PageHead title={say("a.ov.title")} />
       <p className={s.note}>{say("a.ov.month", { month: GROUP_MONTH })}</p>
       {active === ALL ? <AllTable c={g.c} open={setWhich} />
         : <Card c={g.c} id={active} open={setWhich}

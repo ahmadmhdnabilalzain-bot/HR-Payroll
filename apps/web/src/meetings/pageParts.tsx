@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import type { ReactNode } from "react";
 import type { Reply } from "./model";
 import s from "./page.module.css";
@@ -6,7 +7,7 @@ import type { Say } from "./words";
 export function Wrap(p: { title: string; children: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{p.title}</h1>
+      <PageHead title={p.title} />
       {p.children}
     </div>
   );

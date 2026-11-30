@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
+import { PageHead } from "../ui/templates";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import b from "../ui/button.module.css";
 import { activitiesOf, attachmentsOf, eventsOf } from "./world";
@@ -50,10 +51,7 @@ export function Page(p: { title: string; children: ReactNode;
   actions?: ReactNode }) {
   return (
     <div className={s.wrap}>
-      <div className={s.head}>
-        <h1 className={s.h1}>{p.title}</h1>
-        {p.actions}
-      </div>
+      <PageHead title={p.title} actions={p.actions} />
       {p.children}
     </div>
   );

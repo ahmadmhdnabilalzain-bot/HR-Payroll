@@ -137,10 +137,10 @@ export function MovementsPage(p: { st: Stock }) {
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("stock", "movements", "new")}>{say("mv.add")}</a>
       </div>}
-      <div className={s.actions} role="group" aria-label={say("mv.filter")}>
+      <div className={b.seg} role="group" aria-label={say("mv.filter")}>
         {FILTERS.map((k) => (
           <button key={k} type="button" aria-pressed={f === k}
-            className={`${b.btn} ${f === k ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setF(k)}>{say(k === "xfer" ? "loc.mfXfer"
               : `mf.${k}` as WordKey)}</button>))}
       </div>

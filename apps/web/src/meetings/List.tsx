@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { RowLink } from "../ui/RowLink";
@@ -70,11 +71,11 @@ export function MeetingsList() {
     !past.includes(m));
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{say("core.title")}</h1>
-      <p className={s.honest}>{say("list.lede")}</p>
-      {o.may ? <p><a className={`${b.btn} ${b.primary}`} data-new-meeting
-        href={hrefOf("meetings", "new")}>{say("list.new")}</a></p>
-        : <p className={s.muted}>{say("list.readOnly")}</p>}
+      <PageHead title={say("core.title")} lede={say("list.lede")}
+        actions={o.may ? <a className={`${b.btn} ${b.primary}`}
+          data-new-meeting
+          href={hrefOf("meetings", "new")}>{say("list.new")}</a> : undefined} />
+      {!o.may && <p className={s.muted}>{say("list.readOnly")}</p>}
       {seen.length === 0 && <p className={s.muted}>{say("list.none")}</p>}
       <Group o={o} id="mt-today" title={say("list.today")} items={todays} />
       <Group o={o} id="mt-up" title={say("list.upcoming")} items={rest} />

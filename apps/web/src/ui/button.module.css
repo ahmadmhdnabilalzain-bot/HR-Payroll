@@ -239,6 +239,10 @@
   background: var(--color-surface);
 }
 
+.segWrap {
+  flex-wrap: wrap;
+}
+
 .segItem {
   display: inline-flex;
   align-items: center;
@@ -254,6 +258,7 @@
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--d-hover, 120ms) var(--ease),
     color var(--d-hover, 120ms) var(--ease);
@@ -261,7 +266,7 @@
 
 @media (hover: hover) {
   .segItem:hover:not([aria-pressed="true"], [aria-checked="true"],
-    :disabled) {
+    [aria-current="page"], :disabled) {
     background: var(--color-surface-2);
     color: var(--color-text);
   }
@@ -273,7 +278,8 @@
 }
 
 .segItem[aria-pressed="true"],
-.segItem[aria-checked="true"] {
+.segItem[aria-checked="true"],
+.segItem[aria-current="page"] {
   background: var(--color-accent);
   color: var(--color-on-accent);
 }

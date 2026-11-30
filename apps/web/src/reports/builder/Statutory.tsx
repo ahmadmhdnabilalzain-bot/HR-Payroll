@@ -5,7 +5,9 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { DownloadPdf } from "../../pdf";
 import { Drawer } from "../../ui/Drawer";
 import { DownloadData } from "../../ui/DownloadData";
+import { buttonClass } from "../../ui/Button";
 import { Money } from "../../ui/Money";
+import { PageHead } from "../../ui/templates";
 import { sheetsOfPdf } from "../../lib/exportData";
 import { BuilderGate } from "./gate";
 import type { OutCell } from "./types";
@@ -57,10 +59,7 @@ function Statutory() {
     JSON.stringify(defOf(t, sel)))}`;
   return (
     <section className={s.page}>
-      <header className={s.head}>
-        <h1 className={s.h1}>{ws("title")}</h1>
-        <p className={s.lede}>{ws("lede")}</p>
-      </header>
+      <PageHead title={ws("title")} lede={ws("lede")} />
       <div className={s.cols}>
         <ul className={s.list} aria-label={ws("listLabel")}>
           {list.map((x) => (
@@ -96,7 +95,7 @@ function Statutory() {
               return sheetsOfPdf(doc());
             }} filename={t.id} />
             <a className={s.link} href={href}>{ws("saveView")}</a>
-            <button type="button" className={s.link}
+            <button type="button" className={buttonClass("quiet")}
               onClick={() => setWhy(true)}>{ws("explain")}</button>
           </div>
           <div className={s.scroll}>

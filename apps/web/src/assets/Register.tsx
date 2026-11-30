@@ -47,11 +47,11 @@ export function Register(p: { a: Assets }) {
       {mayWork(a.seat) && <div className={s.actions}>
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("assets", "new")}>{say("reg.add")}</a></div>}
-      <div className={s.actions} role="group"
+      <div className={b.seg} role="group"
         aria-label={say("reg.filter")}>
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={filter === f}
-            className={`${b.btn} ${filter === f ? b.primary : b.quiet}`}
+            className={b.segItem}
             onClick={() => setFilter(f)}>{say(`sf.${f}`)}</button>))}
       </div>
       {rows.length === 0 && <p className={s.muted}>{say("reg.none")}</p>}
