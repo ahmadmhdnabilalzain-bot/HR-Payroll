@@ -41,6 +41,8 @@ export const EN = {
   "check.title": "Finance check of the pay run",
   "check.sub": "HR prepared the {month} run. Finance checks the totals, " +
     "then the General Manager gives the final sign-off.",
+  "check.stWait": "Waiting for Finance", "check.stChecked": "Checked",
+  "check.stBack": "Sent back",
   "check.figures": "What you are checking",
   "check.net": "Net pay to {n} people",
   "check.file": "In the file, {n} people",
@@ -185,6 +187,8 @@ export const AR: Record<WordKey, string> = {
   "act.submit": "سجّل وجهته",
   "act.result": "سجّل النتيجة",
   "act.close": "أغلق كشف الرواتب",
+  "check.stWait": "بانتظار المالية", "check.stChecked": "تمت المراجعة",
+  "check.stBack": "أُعيد",
   "check.title": "مراجعة المالية لكشف الرواتب",
   "check.sub": "أعدّت الموارد البشرية كشف {month}. تراجع المالية " +
     "المجاميع، ثم يعطي المدير العام التوقيع النهائي.",

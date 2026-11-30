@@ -141,8 +141,16 @@
 
 .word[data-verdict="fix"] .mark {
   border: 1.5px solid var(--color-text);
-  background: linear-gradient(135deg, transparent 45%,
-    var(--color-text) 45% 55%, transparent 55%);
+  background: transparent;
+  position: relative;
+}
+
+.word[data-verdict="fix"] .mark::after {
+  content: "";
+  position: absolute;
+  inset: 50% -2px auto;
+  border-block-start: 1.5px solid var(--color-text);
+  transform: rotate(-45deg);
 }
 
 .link {
