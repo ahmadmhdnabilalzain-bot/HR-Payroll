@@ -18,7 +18,8 @@ import { Main, MAIN_FRAMES, Reels, REELS_FRAMES, ReelFilm, REELS } from "./main/
 // Fonts: IBM Plex Sans, three weights, loaded once; the render waits for them (no fallback-font flicker).
 const handle = delayRender("IBM Plex Sans");
 Promise.all(
-  [400, 500, 600].map((w) => loadFont({ family: "IBM Plex Sans", url: staticFile(`IBMPlexSans-${w}.ttf`), weight: String(w) })),
+  [...[400, 500, 600].map((w) => loadFont({ family: "IBM Plex Sans", url: staticFile(`IBMPlexSans-${w}.ttf`), weight: String(w) })),
+   ...[400, 500].map((w) => loadFont({ family: "IBM Plex Sans Arabic", url: staticFile(`IBMPlexSansArabic-${w}.woff2`), weight: String(w) }))],
 )
   .then(() => continueRender(handle))
   .catch((e) => {
