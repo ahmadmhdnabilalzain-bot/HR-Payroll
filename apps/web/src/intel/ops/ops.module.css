@@ -129,7 +129,9 @@ select.input {
 /* A quiet text button is 32 px by default: here it is a full target. */
 .actions > button,
 .cardHead > button,
-.row > button {
+.row > button,
+.card button,
+.section button {
   min-block-size: 44px;
 }
 
