@@ -219,12 +219,17 @@ const BASE = {
   "المصدر أحد: direct أو search أو social أو email أو referral أو " +
     "other. لا يزيد unique_visitors على visits. campaign اسم حملة الشركة " +
     "(حتى 60 حرفًا). conversions عدد صحيح."],
-  "i.colNote.social": ["platform is one of linkedin, instagram, tiktok, " +
-    "snapchat, x, other. engagements may not be above reach. spend_aed " +
-    "is an amount in dirhams. campaign is the company's own campaign " +
-    "name (up to 60 characters).", "المنصة إحدى: linkedin وinstagram " +
-    "وtiktok وsnapchat وx وother. لا تزيد engagements على reach. " +
-    "spend_aed مبلغ بالدرهم. campaign اسم حملة الشركة (حتى 60 حرفًا)."],
+  "i.colNote.social": ["platform is one of linkedin, instagram, " +
+    "facebook, tiktok, snapchat, x, youtube, other. engagements may not " +
+    "be above reach. spend_aed is an amount in dirhams. campaign is the " +
+    "company's own campaign name (up to 60 characters). likes, comments, " +
+    "shares, saves and clicks are whole numbers whose sum may not be " +
+    "above engagements. hour is a whole number from 0 to 23.",
+  "المنصة إحدى: linkedin وinstagram وfacebook وtiktok وsnapchat وx " +
+    "وyoutube وother. لا تزيد engagements على reach. spend_aed مبلغ " +
+    "بالدرهم. campaign اسم حملة الشركة (حتى 60 حرفًا). likes وcomments " +
+    "وshares وsaves وclicks أعداد صحيحة لا يزيد مجموعها على " +
+    "engagements. hour عدد صحيح من 0 إلى 23."],
   "i.logH": ["Saved imports and reports", "الاستيرادات والتقارير المحفوظة"],
   "i.logNone": ["Nothing has been imported or taken yet.",
     "لم يُستورد أو يُصدر شيء بعد."],
@@ -279,6 +284,12 @@ const BASE = {
     "الزوار الفريدون أكثر من الزيارات"],
   "e.INS_ENGAGEMENT_ABOVE_REACH": ["Engagements are above reach",
     "التفاعلات أكثر من الوصول"],
+  "e.INS_SPLIT_ABOVE_ENGAGEMENTS": ["Likes, comments, shares, saves " +
+    "and clicks add up to more than engagements",
+  "مجموع الإعجابات والتعليقات والمشاركات والحفظ والنقرات أكبر من " +
+    "التفاعلات"],
+  "e.INS_BAD_HOUR": ["The hour is not a whole number from 0 to 23",
+    "الساعة ليست عددًا صحيحًا من 0 إلى 23"],
   "e.INS_UNSAFE_TEXT": ["{column} starts with = + - or @, or a control " +
     "character", "{column} يبدأ بـ = أو + أو - أو @ أو رمز تحكم"],
   "e.INS_DUPLICATE_ROW": ["This line repeats an earlier line (same " +

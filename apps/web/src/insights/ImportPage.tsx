@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { downloadText } from "../lib/download";
 import b from "../ui/button.module.css";
@@ -113,7 +114,11 @@ export function ImportPage() {
       : say("i.ev.detail.clear", { kind: kindWord(e.data) });
   return (
     <div className={l["page"]}>
-      <PageHead title={say("t.import")} lede={say("l.import")} />
+      <PageHead title={say("cn.file.title")} lede={say("l.import")} />
+      <p className={l["note"]}>{say("cn.file.note")}{" "}
+        <a href={hrefOf("insights", "social")}>{say("t.social")}</a>
+        {", "}
+        <a href={hrefOf("insights", "website")}>{say("t.website")}</a></p>
       <p className={l["note"]}>{say("r.rule")}</p>
       {!canAct && <p className={l["note"]}>{say("r.readOnly")}</p>}
       <section className={l["card"]} aria-label={say("i.demoH")}>
