@@ -103,6 +103,7 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
   const { t } = useLocale();
   const [result, setResult] = useState<DecisionResult>("met");
   const [learned, setLearned] = useState("");
+  const [missing, setMissing] = useState(false);
   const late = d.result === null && i.today > d.reviewOn;
   return (
     <li className={s.item}>
@@ -121,6 +122,8 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
       {d.result === null && p.write && i.today >= d.reviewOn && (
         <form className={s.form} onSubmit={(e) => {
           e.preventDefault();
+          if (learned.trim() === "") { setMissing(true); return; }
+          setMissing(false);
           i.do({ type: "decision-review", id: d.id, result, learned,
             on: i.today });
           i.audit("people.decision-reviewed", "Decision log",
@@ -136,6 +139,8 @@ function Row(p: { i: Intel; d: Decision; write: boolean }) {
           <label className={s.field}>{t("swIntelPeople.decisionsWhatLearned")}
             <textarea className={`${s.input} ${s.area}`} value={learned}
               onChange={(e) => setLearned(e.target.value)} /></label>
+          {missing && <span role="alert">
+            {t("swIntelPeople.decisionsNeedLearned")}</span>}
           <div className={s.row}>
             <button type="submit" className={`${b.btn} ${b.secondary}`}>
               {t("swIntelPeople.decisionsRecordReview")}</button>

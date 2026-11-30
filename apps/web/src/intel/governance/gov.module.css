@@ -106,6 +106,9 @@
 }
 
 .cardTitle a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   color: inherit;
 }
 
@@ -138,6 +141,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  min-block-size: 44px;
   gap: var(--space-2);
 }
 

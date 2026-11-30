@@ -3,6 +3,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { commutingEmissions, headCounts, payParity } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
+import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import { canEsg } from "./access";
 import { esgDoc } from "./docs";
@@ -124,6 +125,7 @@ export function EsgPage() {
 function Entries(p: { i: Intel; edit: boolean }) {
   const { i } = p;
   const { t } = useLocale();
+  const toast = useToast();
   const f = i.is.factor;
   const [kg, setKg] = useState(f.kgPerKm === null ? "" : String(f.kgPerKm));
   const [src, setSrc] = useState(f.source);
@@ -137,6 +139,7 @@ function Entries(p: { i: Intel; edit: boolean }) {
           kgPerKm: kg.trim() === "" ? null : Number(kg), source: src } });
         i.audit("reports.esg-factor-entered", "Workforce report",
           "The commuting emission factor entry was changed.");
+        toast.show(t("swIntelPeople.esgFactorSaved"));
       }}>
         <label className={s.field}>
           {t("swIntelPeople.esgFactorLabel", { mode: f.mode })}

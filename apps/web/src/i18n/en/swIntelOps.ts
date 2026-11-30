@@ -434,6 +434,7 @@ export const swIntelOps = {
   setSource: "Source: {source}",
   setName: "Name",
   setAddDate: "Add date",
+  setNeedAll: "Give the date, the name and where you read it first.",
   setRamIntro: "The same record Shifts keeps: enter the dates the " +
     "company follows once. The working day is cut by {hours} hours, " +
     "as the rule pack reads it (Cabinet Resolution 1/2022, Art " +

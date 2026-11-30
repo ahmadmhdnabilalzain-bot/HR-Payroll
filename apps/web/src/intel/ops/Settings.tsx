@@ -124,7 +124,10 @@ function Holidays() {
   const rows = [...c.d.intelOps.holidays, ...c.set.holidayAdd]
     .filter((h) => !c.set.holidayDrop.includes(h.id));
   const add = (): void => {
-    if (date === "" || name.trim() === "" || source.trim() === "") return;
+    if (date === "" || name.trim() === "" || source.trim() === "") {
+      toast.show(t("swIntelOps.setNeedAll"));
+      return;
+    }
     const id = `hol-new-${String(c.set.holidayAdd.length + 1)}`;
     const before = c.set.holidayAdd;
     dispatch({ type: "ops-set", patch: { holidayAdd: [...before,
