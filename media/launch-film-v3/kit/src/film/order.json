@@ -1,0 +1,21 @@
+[
+  { "id": "open", "reps": [5, "v01", "v02", "v02b"] },
+  { "id": "reveal", "big": true },
+  { "id": "people", "big": true, "shots": 2, "at": [0, 2] },
+  { "id": "documents", "big": true, "shots": 2, "at": [0, 1] },
+  { "id": "leave", "big": true, "shots": 1 },
+  { "id": "attendance", "big": true, "shots": 2, "at": [0, 1] },
+  { "id": "expenses", "big": true, "shots": 2, "at": [0, 1] },
+  { "id": "hiring", "shots": 1 },
+  { "id": "ops", "big": true, "shots": 1 },
+  { "id": "payroll", "big": true, "shots": 1 },
+  { "id": "explain", "shots": 2, "at": [0, 1] },
+  { "id": "wps", "big": true, "shots": 2, "at": [0, 1] },
+  { "id": "signoff", "big": true, "shots": 3, "at": [0, 2, 3] },
+  { "id": "ledger", "shots": 2, "at": [0, 2] },
+  { "id": "reports", "big": true, "shots": 2 },
+  { "id": "hide", "shots": 2, "at": [0, 1] },
+  { "id": "uae", "big": true, "shots": 2, "at": [0, 1] },
+  { "id": "arabic", "shots": 1 },
+  { "id": "close", "big": true, "reps": ["v20b", "v22"] }
+]
