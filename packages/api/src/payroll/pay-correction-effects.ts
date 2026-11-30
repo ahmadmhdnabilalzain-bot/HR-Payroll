@@ -53,7 +53,8 @@ export async function applyEffects(tx: Db, deps: HandlerDeps, c: string,
     if (n > 0n) {
       const res = await correctionPorts().rectify(tx, deps, c, {
         correctionId: r.id, payRunId: r.pay_run_id, employeeId,
-        amountFils: n, reason, by: actor });
+        amountFils: n, reason, by: actor,
+        preparedBy: r.prepared_by });
       out.push({ kind: "rectification", employeeId,
         direction: "owed-to-person", amountFils: abs(n),
         status: res.status === "created" ? "created" : "pending",

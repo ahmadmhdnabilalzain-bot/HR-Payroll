@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   convertToFils,
+  dryRun,
   evaluateRule,
   fils,
   matchStatement,
@@ -65,13 +66,28 @@ describe("Other payment rules (LEDGER 24ba)", () => {
       .toEqual(["2020 700/0", "1090 0/700"]);
   });
 
-  it("a leaver settlement clears 2110 (the settlement entry booked it)",
-    () => {
-      const f: OtherPayFacts = { type: "settlement", returnedLine: false };
-      expect(otherPayAccrual(f, 19_170_227n)).toBeNull();
-      expect(lines(evaluateRule(RELEASE, otherPayRelease(f, 19_170_227n))))
-        .toEqual(["2110 19170227/0", "1090 0/19170227"]);
-    });
+  it("a settlement is accrued like the others: no link to a booked " +
+    "final settlement, so 2110 is never assumed owed", () => {
+    const f: OtherPayFacts = { type: "settlement", returnedLine: false };
+    expect(lines(evaluateRule(ACCRUAL, otherPayAccrual(f, 19_170_227n)!)))
+      .toEqual(["5090 19170227/0", "2020 0/19170227"]);
+    expect(lines(evaluateRule(RELEASE, otherPayRelease(f, 19_170_227n))))
+      .toEqual(["2020 19170227/0", "1090 0/19170227"]);
+  });
+
+  it("the shipped rules pass the dry run on class-normal accounts", () => {
+    const accounts = new Map(["5090", "2020", "2130", "2110", "1090"]
+      .map((c): [string, { active: boolean; class: string }] => [c,
+        { active: true, class: c === "5090" || c === "2110"
+          ? "pay-confidential" : "normal" }]));
+    const f: OtherPayFacts = { type: "reimbursement", returnedLine: false };
+    expect(dryRun(ACCRUAL, accounts, otherPayAccrual(f, 4_000n)!))
+      .toEqual([]);
+    expect(dryRun(RELEASE, accounts, otherPayRelease(f, 4_000n)))
+      .toEqual([]);
+    const g: OtherPayFacts = { type: "bonus", returnedLine: false };
+    expect(dryRun(ACCRUAL, accounts, otherPayAccrual(g, 5n)!)).toEqual([]);
+  });
 
   it("every type balances on accrual and on release", () => {
     for (const type of TYPES) {

@@ -173,8 +173,8 @@ export async function voidOtherPayment(ctx: IdCtx): Promise<OtherPayment> {
 
 /**
  * Records the payment: the institution's reference, typed by the person
- * who recorded it. This records; it does not move money. Queues the
- * release in the same transaction.
+ * who recorded it, who is not the final signer. This records; it does
+ * not move money. Queues the release in the same transaction.
  */
 export async function recordOtherPayment(ctx: IdCtx<OtherPayPaymentInput>)
   : Promise<OtherPayment> {
@@ -185,6 +185,8 @@ export async function recordOtherPayment(ctx: IdCtx<OtherPayPaymentInput>)
   if (r.status !== "signed-off") {
     throw new ApiError("OTHER_PAY_NOT_SIGNED_OFF");
   }
+  // The person who gave the final signature does not record the payment.
+  if (r.signed_off_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
   const at = deps.now().toISOString();
   await tx.query(
     `INSERT INTO other_payment_payments (company_id, other_payment_id,
@@ -221,6 +223,8 @@ export async function attachStatementLine(
   const r = await mustLoad(ctx, true);
   if (r.status !== "paid") throw new ApiError("OTHER_PAY_NOT_PAID");
   if (r.matched_by !== null) throw new ApiError("OTHER_PAY_ALREADY_MATCHED");
+  // The statement is read by someone other than who recorded the payment.
+  if (r.paid_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
   const b = await openBody(tx, deps, c, r);
   const why = matchStatement({ amount: fils(BigInt(b.amount)),
     reference: r.paid_reference! }, { reference: body.reference,

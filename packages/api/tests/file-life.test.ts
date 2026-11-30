@@ -189,11 +189,15 @@ describe("pay file lifecycle", () => {
         const g = await as(w, owner(), "GET", url(id));
         const paid = fils(g.body.results.paid);
         expect(paid).toBeGreaterThan(0n);
-        const bad = await as(w, hr(), "POST", url(id, "/reconcile"),
+        const same = await as(w, hr(), "POST", url(id, "/reconcile"),
+          { statementDebit: g.body.results.paid });
+        expect([same.status, same.body.error.code])
+          .toEqual([403, "SOD_VIOLATION"]);
+        const bad = await as(w, owner(), "POST", url(id, "/reconcile"),
           { statementDebit: "0.01" });
         expect([bad.status, bad.body.error.detail.rule])
           .toEqual([409, "statement-differs"]);
-        const ok = await as(w, hr(), "POST", url(id, "/reconcile"),
+        const ok = await as(w, owner(), "POST", url(id, "/reconcile"),
           { statementDebit: g.body.results.paid });
         expect(ok.status, ok.text).toBe(201);
         expect(ok.body.state).toBe("reconciled");
@@ -204,7 +208,7 @@ describe("pay file lifecycle", () => {
         expect(await terms(m[0]!)).toMatchObject({
           "release.cleared": paid.toString(),
           "release.cash": paid.toString() });
-        const again = await as(w, hr(), "POST", url(id, "/reconcile"),
+        const again = await as(w, owner(), "POST", url(id, "/reconcile"),
           { statementDebit: g.body.results.paid });
         expect([again.status, again.body.error.detail.rule])
           .toEqual([409, "already-reconciled"]);
@@ -217,6 +221,85 @@ describe("pay file lifecycle", () => {
         .toEqual([409, "closer-issued"]);
       const open = await as(w, hr(), "POST", url(id, "/close"));
       expect([open.status, open.body.error.detail.rule])
+        .toEqual([409, "returned-open"]);
+    });
+  });
+
+  describe("closing after the returned line is paid", () => {
+    it("a paid, statement-matched rectification settles the line",
+      async () => {
+        const id = await withFile("fl-close-ret", {
+          period: { year: 2026, month: 7 }, entries: [] });
+        expect((await as(w, owner(), "POST", url(id, "/issue"))).status)
+          .toBe(201);
+        await sent(id);
+        const r = await as(w, hr(), "POST", url(id, "/result"),
+          { list: "1, returned, account closed" });
+        expect(r.status, r.text).toBe(201);
+        const rec = await as(w, owner(), "POST", url(id, "/reconcile"),
+          { statementDebit: r.body.results.paid });
+        expect(rec.status, rec.text).toBe(201);
+        const line = r.body.results.lines[0];
+        const early = await as(w, hr(), "POST", url(id, "/close"));
+        expect(early.body.error.detail.rule).toBe("returned-open");
+        // The line's person: the one the rectification is accepted for.
+        const op = async (emp: string) => as(w, hr(), "POST",
+          "/v1/other-payments", { type: "rectification", employeeId: emp,
+            amount: line.amount, reason: "Returned line",
+            rectification: { payRunId: id, kind: "rejected-line",
+              returnedLine: 1 } });
+        let made: Awaited<ReturnType<typeof op>> | undefined;
+        for (const emp of Object.values(w.s.emp)) {
+          const t = await op(emp);
+          if (t.status === 201) { made = t; break; }
+        }
+        expect(made, "the line's person").toBeDefined();
+        const pid = made!.body.id as string;
+        expect((await as(w, w.o2, "POST",
+          `/v1/other-payments/${pid}/sign-off`)).status).toBe(200);
+        // Signed off and even paid, but not yet matched: still open.
+        expect((await as(w, hr(), "POST",
+          `/v1/other-payments/${pid}/payment`, { reference: "ZDB-RET-1" }))
+          .status).toBe(200);
+        const open = await as(w, owner(), "GET", url(id));
+        expect(open.body.returnedOpen).toBe(1);
+        expect((await as(w, owner(), "POST",
+          `/v1/other-payments/${pid}/statement-line`, { reference:
+            "ZDB-RET-1", date: "2026-08-02", amount: line.amount }))
+          .status).toBe(200);
+        const settled = await as(w, owner(), "GET", url(id));
+        expect(settled.body.returnedOpen).toBe(0);
+        const done = await as(w, hr(), "POST", url(id, "/close"));
+        expect(done.status, done.text).toBe(201);
+        expect(done.body.state).toBe("closed");
+      });
+  });
+
+  describe("a run where every line came back", () => {
+    it("reconciles with no debit and no clearing posting", async () => {
+      const id = await withFile("fl-allret", { period: { year: 2026,
+        month: 8 }, entries: [] });
+      expect((await as(w, owner(), "POST", url(id, "/issue"))).status)
+        .toBe(201);
+      const n = (await sent(id)).count;
+      const list = Array.from({ length: n }, (_, i) =>
+        `${i + 1}, returned, account closed`).join("\n");
+      const r = await as(w, hr(), "POST", url(id, "/result"), { list });
+      expect(r.status, r.text).toBe(201);
+      expect(r.body.results.paid).toBe("0.00");
+      const before = (await events("statement-match")).length;
+      const bad = await as(w, owner(), "POST", url(id, "/reconcile"),
+        { statementDebit: "1.00" });
+      expect([bad.status, bad.body.error.detail.rule])
+        .toEqual([409, "statement-differs"]);
+      const ok = await as(w, owner(), "POST", url(id, "/reconcile"),
+        { statementDebit: "0.00" });
+      expect(ok.status, ok.text).toBe(201);
+      expect(ok.body.state).toBe("reconciled");
+      expect((await events("statement-match")).length).toBe(before);
+      // Every returned line is still owed: not closeable until paid.
+      const shut = await as(w, hr(), "POST", url(id, "/close"));
+      expect([shut.status, shut.body.error.detail.rule])
         .toEqual([409, "returned-open"]);
     });
   });
@@ -239,7 +322,7 @@ describe("pay file lifecycle", () => {
         const notYet = await as(w, hr(), "POST", url(id, "/close"));
         expect([notYet.status, notYet.body.error.detail.rule])
           .toEqual([409, "not-reconciled"]);
-        const m = await as(w, hr(), "POST", url(id, "/reconcile"),
+        const m = await as(w, owner(), "POST", url(id, "/reconcile"),
           { statementDebit: r.body.total });
         expect(m.status, m.text).toBe(201);
         const done = await as(w, hr(), "POST", url(id, "/close"));

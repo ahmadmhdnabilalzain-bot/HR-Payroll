@@ -13,9 +13,9 @@ import type { PostingEventInput, PostingRule } from "./rules";
  *   follows is the pay file's own `statement-match` (1090 to cash).
  *
  * Money already booked as owed in 2110 (a line the institution
- * returned, or a leaver settlement the final-settlement journal booked)
- * is never expensed twice: it has no accrual at all, and its release
- * clears 2110 directly.
+ * returned) is never expensed twice: it has no accrual at all, and its
+ * release clears 2110 directly. A settlement has no link to a booked
+ * final settlement here, so it is accrued like the other types.
  */
 export const OTHER_PAY_EVENTS = ["other-payment",
   "other-payment-release"] as const;
@@ -54,11 +54,12 @@ export interface OtherPayFacts {
 
 /**
  * True when the amount is already owed in salaries payable (2110): a
- * returned line (the file's journal left it open) or a leaver
- * settlement (the final-settlement journal booked it).
+ * returned line (the file's journal left it open). A settlement is not
+ * assumed booked: with no source id of a final settlement to require,
+ * treating it as booked could pay a leaver twice.
  */
 export const clearsSalariesPayable = (f: OtherPayFacts): boolean =>
-  f.returnedLine || f.type === "settlement";
+  f.returnedLine;
 
 const one = (terms: Record<string, LedgerFils>)
   : PostingEventInput["groups"] =>

@@ -19,8 +19,14 @@ export interface RectificationRequest {
   amountFils: bigint;
   /** The correction's reason, as the person wrote it. */
   reason: string;
-  /** The person who signed the correction off (prepares the payment). */
+  /** The person who signed the correction off. */
   by: string;
+  /**
+   * The correction's preparer: signs step 1 of the payment's chain, so
+   * the later sign-offs fall to other people (a sole owner who signed
+   * the correction last is never made the preparer).
+   */
+  preparedBy: string;
 }
 
 export interface RectificationResult {

@@ -84,13 +84,19 @@ async function sentOf(tx: Db, c: string, runId: string):
 }
 
 /**
- * The returned lines whose rectification is paid. The server has no
- * Other payments record yet (spec 10a is the next build), so no line is
- * settled: a run with a returned line stays open until that exists.
+ * The returned lines whose rectification is paid and matched to the
+ * statement (an Other payment of kind rejected-line, status paid).
  */
-export async function settledReturnedLines(_tx: Db, _c: string,
-  _runId: string): Promise<ReadonlySet<number>> {
-  return new Set();
+export async function settledReturnedLines(tx: Db, c: string,
+  runId: string): Promise<ReadonlySet<number>> {
+  const rows = await tx.query<{ returned_line: number }>(
+    `SELECT p.returned_line FROM other_payments p
+     JOIN other_payment_statement_matches m ON m.company_id = p.company_id
+       AND m.other_payment_id = p.id
+     WHERE p.company_id = $1 AND p.linked_pay_run_id = $2
+       AND p.rect_kind = 'rejected-line' AND p.status = 'paid'
+       AND p.returned_line IS NOT NULL`, [c, runId]);
+  return new Set(rows.map((r) => r.returned_line));
 }
 
 interface FileRowLite { id: string; file_name: string; total: bigint;
@@ -322,8 +328,9 @@ async function clearing(tx: Db, deps: HandlerDeps, c: string, run: RunRow,
 
 /**
  * The statement match, signed off: the statement's debit for the file
- * must equal what the institution paid. Queues the clearing of 1090 to
- * the mode's cash side.
+ * must equal what the institution paid, by someone other than who
+ * recorded the results. Queues the clearing of 1090 to the mode's cash
+ * side (nothing to clear when every line came back).
  */
 export async function reconcileFile(ctx: ReqCtx<FileReconcileInput,
   unknown, { id: string }>): Promise<Reply> {
@@ -335,14 +342,20 @@ export async function reconcileFile(ctx: ReqCtx<FileReconcileInput,
   if (!s.has("issued")) throw rule("not-issued");
   if (res === undefined) throw rule("no-results");
   if (s.has("reconciled")) throw rule("already-reconciled");
+  // The person who recorded the results does not reconcile them.
+  if (res.done_by === ctx.user!.id) throw new ApiError("SOD_VIOLATION");
   const paid = BigInt(res.paid_fils ?? 0n);
   const debit: Fils = parseAed(body.statementDebit);
-  if (paid === 0n || debit !== paid) throw rule("statement-differs");
+  // An all-returned file paid nothing: the statement shows no debit.
+  if (debit !== paid) throw rule("statement-differs");
   const at = deps.now().toISOString();
   await put(tx, c, run.id, "reconciled", res.file_id, ctx.user!.id, at,
     { statement_fils: debit });
   await done(ctx, run, "reconciled", res.file_id, at);
-  await clearing(tx, deps, c, run, res.file_id, "statement-match", paid, at);
+  if (paid > 0n) {
+    await clearing(tx, deps, c, run, res.file_id, "statement-match", paid,
+      at);
+  }
   return new Reply(201, await view(tx, deps, c, run));
 }
 
