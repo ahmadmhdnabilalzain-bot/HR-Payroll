@@ -5519,3 +5519,10 @@ the owner; the owner gets business questions only. Settled as defaults:
 - Leave-advance payment should post to the books (backlog build item).
 - Everything else stands as built: VAT defaults, rate limits, sticky MFA
   routes, benefits in kind, the cancellation lock as a screen rule, IA-03.
+
+### 24cp. How open questions are answered (owner, 30 Nov)
+
+Order for any open question: (1) the UAE rules and standards (primary
+sources, quoted); (2) the advisor; (3) only if neither answers, ask the
+owner. The owner decides business matters; technical and rules questions
+are not sent to the owner while a source or the advisor can settle them.
