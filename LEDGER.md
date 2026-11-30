@@ -5785,3 +5785,25 @@ already handles, or that make this a full ERP, are marked for the owner.
   as a small feature; no tax-exemption claim.
 - Still open: MOHRE/PRO filing and salary cards (flagged out of scope in
   24cw: the client's PRO and bank handle them), website insights.
+
+### 24dd. Owner direction: sell real daily jobs, not side modules (30 Nov 2026)
+- Giving campaigns (Zoho "Giving module", 24dc): on request only; never
+  used as an advantage or listed in sales material.
+- What the owner wants the salesman to say: real everyday jobs, as
+  questions a manager asks. "Can a staff generate a resignation letter from
+  the portal?" "Can a staff schedule a meeting through the portal?" "Can a
+  staff log in from home, and how is attendance recorded?" "Can a staff do
+  things related to operations?" and, for management, "what reports does
+  the system show, compared to the others?"
+- Answers today (code-checked 30 Nov): resignation letter with notice,
+  signing chain and decision, and the letter as a PDF: BUILT (demo).
+  Work-from-home days and attendance by web, phone or kiosk: BUILT (demo);
+  the work-from-home desktop agent: committed for handover. Tasks, My week,
+  announcements, messages, rosters, shift swaps, requests: BUILT (demo).
+  Meetings: today only a meeting link from an absence in the client's own
+  tool (at handover); a full MEETING SCHEDULER (book a meeting with a
+  colleague or manager, invite, link, agenda, minutes, with the AI meeting
+  assistant from 24dc) is COMMITTED for handover. In-app video calls stay
+  excluded (the client's own tool carries the call).
+- Sales material is organised by these jobs ("Can my staff...?") and by the
+  management reports compared with the others.
