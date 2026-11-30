@@ -15,6 +15,7 @@ import { assertRuntimeRole } from "./db/role-check";
 import { systemDeps } from "./deps";
 import { opsExtras, startConfiguredScheduler } from "./jobs/start";
 import { buildSha, withHealth } from "./monitor/health";
+import { uptimeLog } from "./monitor/uptime-log";
 import { letterRenderer } from "./pdf/setup";
 import { fsBlobStore } from "./storage/fs-blob";
 
@@ -49,15 +50,17 @@ export function runServer(db: Db, cfg: Config, opts: ServeOpts = {})
   : RunningServer {
   const env = opts.env ?? process.env;
   const pdf = letterRenderer(cfg, log);
+  const uptime = uptimeLog();
   const deps = systemDeps(db, cfg.masterKey, fsBlobStore(cfg.receiptsDir),
     { channels: buildChannelPorts(cfg), pdf,
       trustProxyHops: cfg.trustProxyHops,
-      signupEnabled: cfg.signupEnabled, ...opsExtras(cfg) });
+      signupEnabled: cfg.signupEnabled, uptime, ...opsExtras(cfg) });
   const app = createApp(deps);
   const scheduler = startConfiguredScheduler(cfg, deps, db);
   const build = buildSha(env);
   initServerMonitor({ MONITOR_RELEASE: build, ...env });
-  const served = withHealth(app, { db, build, now: () => Date.now() });
+  const served = withHealth(app, { db, build, now: () => Date.now(),
+    log: uptime });
   const server = serve({ fetch: served.fetch, port: cfg.port });
   let stopping: Promise<void> | null = null;
   const stop = (): Promise<void> => {
