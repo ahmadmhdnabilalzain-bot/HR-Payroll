@@ -19,6 +19,16 @@
   ],
   "strip": [
     {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/stock[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/stock[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
       "file": "packages/mcp/src/report-catalogue.json",
       "pattern": "^ \\{\\n  \"id\": \"stock\\.[\\s\\S]*?^ \\},?\\n"
     },

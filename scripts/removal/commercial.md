@@ -15,7 +15,9 @@ files were written before the code existed).
   routes/crm.ts and migration 951_crm.sql; contract crm, crm-api,
   crm-templates, errors-crm, examples-crm, registry-crm, routes-crm;
   engine crm and its `./crm` export; their tests; the wiring adapters
-  crm-sales*, crm-stock and stock-sales*.
+  crm-sales*, crm-stock and stock-sales*; three desk ideas that read
+  sales directly (desk/quota, desk/hiroi, desk/cashflow, a known
+  exception in module-boundary.test.ts), with their tests and specs.
 - inventory: web folder stock, its two e2e specs, leak-route file and
   unit tests (`stock-*`); the wiring adapters crm-stock, purchase-stock*
   and stock-sales*. Stock is web only: no API, contract or engine code.
@@ -40,10 +42,14 @@ files were written before the code existed).
   and engine barrels, API test helpers (flow, seed rows, leak test),
   the MCP report catalogue rows, the blank-page allow-list and the
   seat-matrix count.
-- Central test lists (kernel-registry, module-state, e2e-shards) are
-  cut by optional strips and a relative slice count (`- n`, so several
-  groups compose). When the lists are per-module files (`kernel.expect`,
-  `shards.d`) the strips match nothing and the group deletes the files.
+- Registries are per module now (`kernel.expect.ts`, `state.reviewed.ts`
+  in the folder, `e2e/shards.d/<group>.json`): they go with the folder
+  or by one delete. What is still central is cut by strips: the inbox
+  note and task id lists of kernel-registry.test.ts, the two wiring
+  entries of module-state.test.ts, `shards.d/intel.json` (desk specs),
+  `shards.d/books.json` (assets, budgets), the blank-page allow-list,
+  the golden text sections of the removed routes, the MCP report
+  catalogue rows, the seat-matrix count and the boundary exceptions.
 
 ## Ports and soft links (verified)
 Removing one commercial module leaves the others compiling and their

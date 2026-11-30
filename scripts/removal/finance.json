@@ -2,7 +2,6 @@
  "group": "finance",
  "needs": [],
  "delete": [
-  "apps/web/src/ledger",
   "apps/web/src/payables",
   "apps/web/src/recon",
   "apps/web/src/setup/erp",
@@ -29,7 +28,6 @@
   "apps/web/tests/unit/otherpay-rules.test.ts",
   "packages/api/src/ledger",
   "packages/api/src/payables",
-  "packages/engine/src/ledger",
   "packages/engine/src/vat",
   "packages/contract/src/modules/finance.ts",
   "packages/api/src/routes/ledger-reports.ts",
@@ -131,7 +129,144 @@
   "apps/web/e2e/leak-routes.d/assets.json",
   "apps/web/e2e/leak-routes.d/budgets.json",
   "apps/web/tests/unit/assets-*",
-  "apps/web/tests/unit/budgets-*"
+  "apps/web/tests/unit/budgets-*",
+  "apps/web/src/books",
+  "apps/web/e2e/leak-routes.d/books.json",
+  "apps/web/e2e/shards.d/books.json",
+  "apps/web/tests/unit/books*",
+  "apps/web/src/einvoice",
+  "apps/web/e2e/leak-routes.d/einvoice.json",
+  "apps/web/e2e/shards.d/einvoice.json",
+  "apps/web/tests/unit/einvoice*",
+  "apps/web/src/bankchan",
+  "apps/web/e2e/leak-routes.d/bankchan.json",
+  "apps/web/e2e/shards.d/bankchan.json",
+  "apps/web/tests/unit/bankchan*",
+  "apps/web/src/bankfeed",
+  "apps/web/e2e/leak-routes.d/bankfeed.json",
+  "apps/web/e2e/shards.d/bankfeed.json",
+  "apps/web/tests/unit/bankfeed*",
+  "apps/web/src/taxreturns",
+  "apps/web/e2e/leak-routes.d/taxreturns.json",
+  "apps/web/e2e/shards.d/taxreturns.json",
+  "apps/web/tests/unit/taxreturns*",
+  "apps/web/src/accountant",
+  "apps/web/e2e/leak-routes.d/accountant.json",
+  "apps/web/e2e/shards.d/accountant.json",
+  "apps/web/tests/unit/accountant*",
+  "apps/web/e2e/books*.spec.ts",
+  "apps/web/e2e/einvoice*.spec.ts",
+  "apps/web/e2e/accountant*.spec.ts",
+  "packages/engine/src/books",
+  "packages/engine/src/bankfeed",
+  "packages/engine/tests/books-*",
+  "packages/engine/tests/expense-events.test.ts",
+  "packages/engine/tests/ledger-*",
+  "packages/engine/tests/other-pay.test.ts",
+  "packages/engine/tests/bank-feed.test.ts",
+  "packages/contract/src/ledger-expense.ts",
+  "packages/contract/src/examples-ledger-expense.ts",
+  "packages/contract/src/registry-ledger-expense.ts",
+  "packages/contract/src/routes-ledger-expense.ts",
+  "packages/contract/src/ledger-payables-gaps.ts",
+  "packages/api/src/routes/payables-gaps.ts",
+  "packages/api/src/routes/ledger-expense.ts",
+  "packages/api/tests/expense-chart-topup.test.ts",
+  "packages/api/tests/expense-claim-ledger.test.ts",
+  "packages/api/tests/expense-claim-ledger-pg.integration.test.ts",
+  "packages/api/tests/month-end-race-pg.integration.test.ts",
+  "packages/api/tests/helpers/expense-ledger-cases.ts",
+  "packages/api/tests/helpers/month-end-race-cases.ts",
+  "packages/engine/src/ledger/accrual-rules.ts",
+  "packages/engine/src/ledger/accrual-schedules.ts",
+  "packages/engine/src/ledger/bill.ts",
+  "packages/engine/src/ledger/clearing.ts",
+  "packages/engine/src/ledger/connectors/csv.ts",
+  "packages/engine/src/ledger/connectors/dynamics.ts",
+  "packages/engine/src/ledger/connectors/index.ts",
+  "packages/engine/src/ledger/connectors/lines.ts",
+  "packages/engine/src/ledger/connectors/odoo.ts",
+  "packages/engine/src/ledger/connectors/oracle.ts",
+  "packages/engine/src/ledger/connectors/party.ts",
+  "packages/engine/src/ledger/connectors/quickbooks.ts",
+  "packages/engine/src/ledger/connectors/sap.ts",
+  "packages/engine/src/ledger/connectors/table.ts",
+  "packages/engine/src/ledger/connectors/tally.ts",
+  "packages/engine/src/ledger/connectors/types.ts",
+  "packages/engine/src/ledger/connectors/xero.ts",
+  "packages/engine/src/ledger/connectors/zoho.ts",
+  "packages/engine/src/ledger/dupes.ts",
+  "packages/engine/src/ledger/einvoice-dictionary.ts",
+  "packages/engine/src/ledger/einvoice-in.ts",
+  "packages/engine/src/ledger/einvoice-paths.ts",
+  "packages/engine/src/ledger/einvoice-ports.ts",
+  "packages/engine/src/ledger/einvoice-scope.ts",
+  "packages/engine/src/ledger/expense-events.ts",
+  "packages/engine/src/ledger/export.ts",
+  "packages/engine/src/ledger/index.ts",
+  "packages/engine/src/ledger/match.ts",
+  "packages/engine/src/ledger/origination.ts",
+  "packages/engine/src/ledger/other-pay-rules.ts",
+  "packages/engine/src/ledger/periods.ts",
+  "packages/engine/src/ledger/report-cash.ts",
+  "packages/engine/src/ledger/report-close.ts",
+  "packages/engine/src/ledger/report-document.ts",
+  "packages/engine/src/ledger/report-lines.ts",
+  "packages/engine/src/ledger/report-rows.ts",
+  "packages/engine/src/ledger/report-statements.ts",
+  "packages/engine/src/ledger/report-trial.ts",
+  "packages/engine/src/ledger/report-types.ts",
+  "packages/engine/src/ledger/treatment.ts",
+  "packages/engine/src/ledger/xml-strict.ts",
+  "apps/web/src/ledger/ChartPage.tsx",
+  "apps/web/src/ledger/ClaimAccount.tsx",
+  "apps/web/src/ledger/Decide.tsx",
+  "apps/web/src/ledger/ExpenseMapPage.tsx",
+  "apps/web/src/ledger/JournalPage.tsx",
+  "apps/web/src/ledger/JournalsPage.tsx",
+  "apps/web/src/ledger/LedgerView.tsx",
+  "apps/web/src/ledger/MapChangeForm.tsx",
+  "apps/web/src/ledger/MapWaiting.tsx",
+  "apps/web/src/ledger/MatrixPage.tsx",
+  "apps/web/src/ledger/NewJournal.tsx",
+  "apps/web/src/ledger/PaidCard.tsx",
+  "apps/web/src/ledger/PeriodsPage.tsx",
+  "apps/web/src/ledger/TrialPage.tsx",
+  "apps/web/src/ledger/accounts.ts",
+  "apps/web/src/ledger/areas.ts",
+  "apps/web/src/ledger/audit.ts",
+  "apps/web/src/ledger/bits.tsx",
+  "apps/web/src/ledger/books.ts",
+  "apps/web/src/ledger/derive.ts",
+  "apps/web/src/ledger/kernel.expect.ts",
+  "apps/web/src/ledger/ledger.module.css",
+  "apps/web/src/ledger/mapEnv.ts",
+  "apps/web/src/ledger/mapForm.ts",
+  "apps/web/src/ledger/mapLog.ts",
+  "apps/web/src/ledger/matrix.ts",
+  "apps/web/src/ledger/module.ts",
+  "apps/web/src/ledger/module.ui.tsx",
+  "apps/web/src/ledger/notes.ts",
+  "apps/web/src/ledger/periods.ts",
+  "apps/web/src/ledger/sources.ts",
+  "apps/web/src/ledger/state.ts",
+  "apps/web/src/ledger/supplier.ts",
+  "apps/web/src/ledger/words-map.ts",
+  "apps/web/src/ledger/words.ts",
+  "apps/web/src/connectors",
+  "apps/web/e2e/connectors.spec.ts",
+  "apps/web/e2e/leak-routes.d/connectors.json",
+  "apps/web/e2e/shards.d/connectors.json",
+  "apps/web/tests/unit/connectors*",
+  "apps/web/src/bulkexit/events.ts",
+  "apps/web/src/leaveadv/events.ts",
+  "apps/web/tests/unit/leaveadv-posting.test.ts",
+  "apps/web/src/desk/ctflags",
+  "apps/web/e2e/desk-ctflags.spec.ts",
+  "apps/web/e2e/shards.d/desk-ctflags.json",
+  "apps/web/tests/unit/desk-ctflags.test.ts",
+  "apps/web/tests/unit/desk-render-ctflags.test.tsx",
+  "packages/api/tests/pay-chain-groups.test.ts"
  ],
  "strip": [
   {
@@ -775,6 +910,305 @@
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "pattern": " +$",
    "optional": true
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "pattern": "^export \\* from \"\\./(bankfeed|books)\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/contract/src/index.ts",
+   "pattern": "^export \\{\\n  BLOCKED_REASON_CODES,[\\s\\S]*?month-end\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/contract/src/index.ts",
+   "pattern": "^export \\* from \"\\./ledger-payables-gaps\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/contract/tests/ext-code.test.ts",
+   "pattern": "^\\n  it\\(\"is the schema the entity[\\s\\S]*?\\n  \\}\\);\\n"
+  },
+  {
+   "file": "packages/api/src/expenses/claims.ts",
+   "pattern": "^import[^;]*ledger/expense-claim-posting\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/expenses/claims.ts",
+   "pattern": "^  // An approved claim voided[\\s\\S]*?\\n  \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/expenses/subject.ts",
+   "pattern": "^import[^;]*ledger/expense-claim-posting\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/expenses/subject.ts",
+   "pattern": "^    // A claim signed off[\\s\\S]*?\\n    \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payroll/pay-correction-effects.ts",
+   "pattern": "^import[^;]*ledger/staff-origination\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payroll/pay-correction-effects.ts",
+   "pattern": "^      // What the run will take[\\s\\S]*?\\n      \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payroll/pay-records.ts",
+   "pattern": "^import[^;]*ledger/staff-origination\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payroll/pay-records.ts",
+   "pattern": "^  // A loan paid out or a charge[\\s\\S]*?\\n  \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payroll/chain-groups.ts",
+   "pattern": "^  if \\(steps\\.some[\\s\\S]*?Reachable[^\\n]*\\n  \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payments/file-life.ts",
+   "pattern": "^import[^;]*ledger/(api-errors|file-clearing)\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payments/file-life.ts",
+   "pattern": "^  if \\(t\\.paid > 0n\\) await clearing[^;]*;\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payments/file-life.ts",
+   "pattern": "^  if \\(paid > 0n\\) \\{\\n    await cle[\\s\\S]*?\\n  \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/payments/file-life.ts",
+   "pattern": "^async function clearing[\\s\\S]*?\\n\\}\\n\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/flow.ts",
+   "pattern": "^import \\{\\n  queueOtherPay[\\s\\S]*?other-pay-events\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/flow.ts",
+   "pattern": "^/\\*\\* The posting facts[\\s\\S]*?\\n\\}\\n\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/flow.ts",
+   "pattern": "^ *await queueOtherPay(Accrual|Release|Statement)[^;]*;\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/chain.ts",
+   "pattern": "^import[^;]*ledger/(grants|payroll-events)\";\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/chain.ts",
+   "pattern": "^/\\*\\* A finance step needs[\\s\\S]*?\\n\\}\\n\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/chain.ts",
+   "pattern": "^  if \\(steps\\.some[^\\n]*financeReachable[^\\n]*\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/src/otherpay/chain.ts",
+   "pattern": "^  const entity = await pay[\\s\\S]*?user!\\.id\\);\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "pattern": "^export \\* from \"\\./ledger\";\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/setup/Setup.tsx",
+   "pattern": "^import[^;]*connectors/ConnectorsView\";\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/setup/Setup.tsx",
+   "pattern": "^ *if \\(p\\..*\"connectors\"[\\s\\S]*?\\n  \\}\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/api/contract.ts",
+   "pattern": "^  BLOCKED_REASON_CODES,\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/bulkexit.test.ts",
+   "pattern": "^import[^;]*bulkexit/events\";\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/bulkexit.test.ts",
+   "pattern": "^import[^;]*ledger/(derive|sources)\";\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/bulkexit.test.ts",
+   "pattern": "^describe\\(\"the books\"[\\s\\S]*?\\n\\}\\);\\n\\n?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/gratacc/ledger.ts",
+   "pattern": "^import[^;]*ledger/derive\";\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/gratacc/ledger.ts",
+   "pattern": "^/\\*\\* `\\{\\}` while posting[\\s\\S]*?\\n\\}\\n\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/pay-corrections.test.ts",
+   "pattern": "^    // Owed back[\\s\\S]*?origination\" \\}\\]\\);\\n",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (anchorLedgerHead): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (bookMonthEnd|createBill): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (createBillFromReading): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (createBillFromXml): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (createJournalDraft): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (createSupplier): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (decideExpenseSchedule): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (declineMonthEnd): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (pinPostingWorker): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (postJournalDraft): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (prepareExpenseSchedule): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (prepareMonthEnd): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (proposePaymentBatch): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (proposePostingRule): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (putBillFieldReview): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (putSupplierThresholdSettings): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (recordSupplierVerification): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (repostPostingSource): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (requestPeriodClose): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (requestSupplierBankChange): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (runPosting): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (setAccrualMethod): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (setExpenseGroupAccount): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (signOffMonthEnd): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (signOffPostingRule): .*\\n( {4}.*\\n)*",
+   "optional": true
+  },
+  {
+   "file": "packages/api/tests/second-step-routes.test.ts",
+   "pattern": "^  (submitBill|updateBill): .*\\n( {4}.*\\n)*",
+   "optional": true
   }
  ],
  "edits": [
@@ -967,6 +1401,146 @@
    "file": "packages/api/tests/pay-fix-gates.test.ts",
    "find": "oneOffs: 1, posted: true",
    "replace": "oneOffs: 1, posted: false"
+  },
+  {
+   "file": "packages/contract/tests/ext-code.test.ts",
+   "find": "import { FinanceEntitySettings, extCodeSchema }",
+   "replace": "import { extCodeSchema }"
+  },
+  {
+   "file": "packages/api/src/payroll/chain-groups.ts",
+   "find": "{ assertFinanceReachable, refuse }",
+   "replace": "{ refuse }"
+  },
+  {
+   "file": "packages/api/src/otherpay/chain.ts",
+   "find": "  const c = ctx.tenant!.companyId;\n}\n",
+   "replace": "  return false;\n}\n"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/accrual\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/expense-map\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/gratuity-accrual\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/gratuity-liability\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/journal\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/money\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "packages/engine/src/index.ts",
+   "find": "\"./payments\";",
+   "replace": "\"./ledger/rules\";\nexport * from \"./payments\";"
+  },
+  {
+   "file": "apps/web/src/gratacc/ledger.ts",
+   "find": "import { CURRENT } from \"../recon/model\";",
+   "replace": "const CURRENT = \"2026-10\";"
+  },
+  {
+   "file": "apps/web/src/gratacc/Posting.tsx",
+   "find": "hrefOf(\"ledger\", \"journals\", `auto:${a.key}`)",
+   "replace": "hrefOf(\"home\")"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/LogPage.tsx",
+   "find": "import { Page } from \"../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/LogPage.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/MyPage.tsx",
+   "find": "import { Page } from \"../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/MyPage.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/SetupPage.tsx",
+   "find": "import { Page } from \"../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/SetupPage.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/monitor/ErrorsPage.tsx",
+   "find": "import { Page } from \"../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/monitor/ErrorsPage.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/monitor/RulesPage.tsx",
+   "find": "import { Page } from \"../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/monitor/RulesPage.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/monitor/UptimePage.tsx",
+   "find": "import { Page } from \"../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/monitor/UptimePage.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/setup/privacy/Removal.tsx",
+   "find": "import { Page } from \"../../ledger/bits\";",
+   "replace": "const Page = (p: Pp) => <div>{p.children}</div>;"
+  },
+  {
+   "file": "apps/web/src/setup/privacy/Removal.tsx",
+   "find": "<div>{p.children}</div>;",
+   "replace": "<div>{p.children}</div>;\ntype Pp = React.PropsWithChildren;"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/useMsg.ts",
+   "find": "import { RUN } from \"../ledger/sources\";",
+   "replace": "const RUN = \"2026-10\";"
+  },
+  {
+   "file": "apps/web/src/messaging-channel/SetupPage.tsx",
+   "find": "import { RUN } from \"../ledger/sources\";",
+   "replace": "const RUN = \"2026-10\";"
   }
  ]
 }

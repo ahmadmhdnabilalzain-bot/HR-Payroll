@@ -24,6 +24,16 @@
   ],
   "strip": [
     {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/purchase[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/purchase[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
       "file": "apps/web/src/setup/home/summary.ts",
       "pattern": "^  \"purchase\\.settings\": [^\\n]*\\n"
     },
@@ -60,16 +70,6 @@
     {
       "file": "apps/web/src/ledger/books.ts",
       "pattern": "^/\\*\\*\\n \\* With stock on[\\s\\S]*?^\\}\\n"
-    },
-    {
-      "file": "apps/web/e2e/golden/hr.golden.txt",
-      "pattern": "^## #/purchase[^\\n]*\\n[\\s\\S]*?(?=^## #/|(?![\\s\\S]))",
-      "optional": true
-    },
-    {
-      "file": "apps/web/e2e/golden/gm.golden.txt",
-      "pattern": "^## #/purchase[^\\n]*\\n[\\s\\S]*?(?=^## #/|(?![\\s\\S]))",
-      "optional": true
     },
     {
       "file": "packages/api/src/expense-app.ts",

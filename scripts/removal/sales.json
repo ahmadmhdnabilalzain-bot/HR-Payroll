@@ -32,6 +32,21 @@
     "packages/contract/tests/crm*",
     "packages/engine/src/crm",
     "packages/engine/tests/crm*",
+    "apps/web/src/desk/quota",
+    "apps/web/src/desk/hiroi",
+    "apps/web/src/desk/cashflow",
+    "apps/web/tests/unit/desk-quota*",
+    "apps/web/tests/unit/desk-hiroi*",
+    "apps/web/tests/unit/desk-cashflow*",
+    "apps/web/tests/unit/desk-render-quota*",
+    "apps/web/tests/unit/desk-render-hiroi*",
+    "apps/web/tests/unit/desk-render-cashflow*",
+    "apps/web/e2e/desk-quota.spec.ts",
+    "apps/web/e2e/desk-hiroi.spec.ts",
+    "apps/web/e2e/desk-cashflow.spec.ts",
+    "apps/web/e2e/leak-routes.d/desk-quota.json",
+    "apps/web/e2e/leak-routes.d/desk-hiroi.json",
+    "apps/web/e2e/leak-routes.d/desk-cashflow.json",
     "apps/web/src/wiring/crm-sales*",
     "apps/web/src/wiring/crm-stock.adapter.ts",
     "apps/web/src/wiring/stock-sales*",
@@ -42,6 +57,68 @@
     {
       "file": "packages/mcp/src/report-catalogue.json",
       "pattern": "^ \\{\\n  \"id\": \"sales\\.[\\s\\S]*?^ \\},?\\n"
+    },
+    {
+      "file": "apps/web/e2e/shards.d/intel.json",
+      "pattern": "\"desk-quota\", ?"
+    },
+    {
+      "file": "apps/web/e2e/shards.d/intel.json",
+      "pattern": "\"desk-hiroi\", ?"
+    },
+    {
+      "file": "apps/web/e2e/shards.d/intel.json",
+      "pattern": "\"desk-cashflow\", ?"
+    },
+    {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/crm[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/crm[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/sales/[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/sales/[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/desk/quota[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/desk/quota[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/desk/hiroi[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/desk/hiroi[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/hr.golden.txt",
+      "pattern": "^## #/desk/cashflow[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
+    },
+    {
+      "file": "apps/web/e2e/golden/gm.golden.txt",
+      "pattern": "^## #/desk/cashflow[^\\n]*\\n(?:(?!## #/)[^\\n]*\\n)*",
+      "optional": true
     },
     {
       "file": "apps/web/src/ledger/books.ts",

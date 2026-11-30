@@ -149,7 +149,41 @@
   "apps/web/src/nav/areas/time-finish.ts",
   "apps/web/src/nav/areas/time.ts",
   "apps/web/src/nav/areas/verify.ts",
-  "apps/web/src/okr",
+  "apps/web/src/okr/CheckInForm.tsx",
+  "apps/web/src/okr/CheckIns.tsx",
+  "apps/web/src/okr/Dashboard.tsx",
+  "apps/web/src/okr/Departments.tsx",
+  "apps/web/src/okr/ItemFix.tsx",
+  "apps/web/src/okr/KrPage.tsx",
+  "apps/web/src/okr/NewObjective.tsx",
+  "apps/web/src/okr/NotAvailable.tsx",
+  "apps/web/src/okr/ObjectivePage.tsx",
+  "apps/web/src/okr/OkrView.tsx",
+  "apps/web/src/okr/Overview.tsx",
+  "apps/web/src/okr/Person.tsx",
+  "apps/web/src/okr/Report.tsx",
+  "apps/web/src/okr/Review.tsx",
+  "apps/web/src/okr/Tree.tsx",
+  "apps/web/src/okr/access.ts",
+  "apps/web/src/okr/actions.ts",
+  "apps/web/src/okr/audit.ts",
+  "apps/web/src/okr/bits.tsx",
+  "apps/web/src/okr/doc.ts",
+  "apps/web/src/okr/draft.ts",
+  "apps/web/src/okr/evidence.ts",
+  "apps/web/src/okr/item.ts",
+  "apps/web/src/okr/math.ts",
+  "apps/web/src/okr/model.ts",
+  "apps/web/src/okr/module.ts",
+  "apps/web/src/okr/module.ui.tsx",
+  "apps/web/src/okr/notes.ts",
+  "apps/web/src/okr/okr.module.css",
+  "apps/web/src/okr/parts.tsx",
+  "apps/web/src/okr/risk.ts",
+  "apps/web/src/okr/select.ts",
+  "apps/web/src/okr/state.reviewed.ts",
+  "apps/web/src/okr/store.ts",
+  "apps/web/src/okr/summary.ts",
   "apps/web/src/ops/AttendanceToday.tsx",
   "apps/web/src/ops/Schedules.tsx",
   "apps/web/src/people/appraisal",
@@ -159,7 +193,14 @@
   "apps/web/src/people/files/Signatures.tsx",
   "apps/web/src/people/files/signing.ts",
   "apps/web/src/people/growth",
-  "apps/web/src/people/hiring",
+  "apps/web/src/people/hiring/Budget.tsx",
+  "apps/web/src/people/hiring/Hiring.tsx",
+  "apps/web/src/people/hiring/Meter.tsx",
+  "apps/web/src/people/hiring/RequestForm.tsx",
+  "apps/web/src/people/hiring/RequestList.tsx",
+  "apps/web/src/people/hiring/RequestRecord.tsx",
+  "apps/web/src/people/hiring/model.ts",
+  "apps/web/src/people/hiring/module.ts",
   "apps/web/src/people/more",
   "apps/web/src/people/moves",
   "apps/web/src/people/papers",
@@ -181,7 +222,6 @@
   "apps/web/src/people/safety",
   "apps/web/src/people/talent",
   "apps/web/src/people/verify",
-  "apps/web/src/pro",
   "apps/web/src/recruiting",
   "apps/web/src/resign",
   "apps/web/src/shifts",
@@ -198,7 +238,15 @@
   "apps/web/src/time/finish",
   "apps/web/src/time/more",
   "apps/web/src/time/time.module.css",
-  "apps/web/src/timeoff",
+  "apps/web/src/timeoff/RequestSheet.tsx",
+  "apps/web/src/timeoff/Requests.tsx",
+  "apps/web/src/timeoff/TeamCalendar.tsx",
+  "apps/web/src/timeoff/TimeOff.tsx",
+  "apps/web/src/timeoff/draft.ts",
+  "apps/web/src/timeoff/eligibility.ts",
+  "apps/web/src/timeoff/leaveHref.ts",
+  "apps/web/src/timeoff/module.ts",
+  "apps/web/src/timeoff/notes.ts",
   "apps/web/src/warnings",
   "apps/web/tests/unit/appraisal-outputs.test.ts",
   "apps/web/tests/unit/appraisal.test.ts",
@@ -253,7 +301,131 @@
   "apps/web/tests/unit/verify-wp27.test.ts",
   "apps/web/tests/unit/warnings-render.test.tsx",
   "apps/web/tests/unit/warnings.test.ts",
-  "apps/web/e2e/shards.d/hr.json"
+  "apps/web/e2e/shards.d/hr.json",
+  "apps/web/src/postings",
+  "apps/web/src/hirecost",
+  "apps/web/src/review360",
+  "apps/web/src/talentx",
+  "apps/web/src/pension",
+  "apps/web/src/staffing",
+  "apps/web/src/partleave",
+  "apps/web/src/resume",
+  "apps/web/src/dayrules",
+  "apps/web/src/labourrules",
+  "apps/web/src/peopleterms",
+  "apps/web/src/airticket",
+  "apps/web/src/ux/people",
+  "apps/web/src/desk/policygap",
+  "apps/web/src/desk/ipleak",
+  "apps/web/src/desk/hiroi",
+  "apps/web/src/desk/midday",
+  "apps/web/e2e/leak-routes.d/postings.json",
+  "apps/web/e2e/leak-routes.d/hirecost.json",
+  "apps/web/e2e/leak-routes.d/review360.json",
+  "apps/web/e2e/leak-routes.d/staffing.json",
+  "apps/web/e2e/leak-routes.d/partleave.json",
+  "apps/web/e2e/leak-routes.d/resume.json",
+  "apps/web/e2e/leak-routes.d/dayrules.json",
+  "apps/web/e2e/leak-routes.d/labourrules.json",
+  "apps/web/e2e/leak-routes.d/peopleterms.json",
+  "apps/web/e2e/leak-routes.d/airticket.json",
+  "apps/web/e2e/leak-routes.d/uxpeople.json",
+  "apps/web/e2e/leak-routes.d/talentx-assess.json",
+  "apps/web/e2e/leak-routes.d/talentx-payprop.json",
+  "apps/web/e2e/leak-routes.d/talentx-succession.json",
+  "apps/web/e2e/leak-routes.d/talentx-switch.json",
+  "apps/web/e2e/leak-routes.d/talentx-verify.json",
+  "apps/web/e2e/leak-routes.d/desk-hiroi.json",
+  "apps/web/e2e/leak-routes.d/desk-ipleak.json",
+  "apps/web/e2e/leak-routes.d/desk-midday.json",
+  "apps/web/e2e/leak-routes.d/desk-policygap.json",
+  "apps/web/e2e/airticket.spec.ts",
+  "apps/web/e2e/dayrules.spec.ts",
+  "apps/web/e2e/desk-hiroi.spec.ts",
+  "apps/web/e2e/desk-ipleak.spec.ts",
+  "apps/web/e2e/desk-midday.spec.ts",
+  "apps/web/e2e/desk-policygap.spec.ts",
+  "apps/web/e2e/hire-cost.spec.ts",
+  "apps/web/e2e/job-postings.spec.ts",
+  "apps/web/e2e/labour-rules.spec.ts",
+  "apps/web/e2e/partleave.spec.ts",
+  "apps/web/e2e/pension-dews.spec.ts",
+  "apps/web/e2e/pension-gcc.spec.ts",
+  "apps/web/e2e/peopleterms.spec.ts",
+  "apps/web/e2e/review360.spec.ts",
+  "apps/web/e2e/staffing.spec.ts",
+  "apps/web/e2e/talentx-assess.spec.ts",
+  "apps/web/e2e/talentx-payprop.spec.ts",
+  "apps/web/e2e/talentx-succession.spec.ts",
+  "apps/web/e2e/talentx-switch.spec.ts",
+  "apps/web/e2e/talentx-verify.spec.ts",
+  "apps/web/e2e/ux-people-ideas.spec.ts",
+  "apps/web/e2e/ux-people-lifecycle.spec.ts",
+  "apps/web/e2e/assist-ai.spec.ts",
+  "apps/web/e2e/assist.spec.ts",
+  "apps/web/e2e/calsync.spec.ts",
+  "apps/web/e2e/compoff-bradford.spec.ts",
+  "apps/web/e2e/engage.spec.ts",
+  "apps/web/e2e/intranet.spec.ts",
+  "apps/web/e2e/leak-routes.d/assist.json",
+  "apps/web/e2e/leak-routes.d/benchmarks.json",
+  "apps/web/e2e/leak-routes.d/calsync.json",
+  "apps/web/e2e/leak-routes.d/compoff.json",
+  "apps/web/e2e/leak-routes.d/engage.json",
+  "apps/web/e2e/leak-routes.d/intranet.json",
+  "apps/web/e2e/leak-routes.d/learning.json",
+  "apps/web/e2e/leak-routes.d/mailmerge.json",
+  "apps/web/e2e/leak-routes.d/parttime.json",
+  "apps/web/e2e/leak-routes.d/suspension.json",
+  "apps/web/e2e/leak-routes.d/tempstaff.json",
+  "apps/web/e2e/leak-routes.d/wfhagent.json",
+  "apps/web/e2e/learning.spec.ts",
+  "apps/web/e2e/mail-merge.spec.ts",
+  "apps/web/e2e/part-time.spec.ts",
+  "apps/web/e2e/pay-benchmarks.spec.ts",
+  "apps/web/e2e/suspension.spec.ts",
+  "apps/web/e2e/tempstaff.spec.ts",
+  "apps/web/e2e/wfh-agent.spec.ts",
+  "apps/web/src/assist",
+  "apps/web/src/benchmarks",
+  "apps/web/src/calsync",
+  "apps/web/src/compoff",
+  "apps/web/src/demo/joiner-pay.ts",
+  "apps/web/src/engage",
+  "apps/web/src/i18n/ar/hirecost.ts",
+  "apps/web/src/i18n/ar/labourrules.ts",
+  "apps/web/src/i18n/ar/learning.ts",
+  "apps/web/src/i18n/ar/mailmerge.ts",
+  "apps/web/src/i18n/ar/parttime.ts",
+  "apps/web/src/i18n/ar/postings.ts",
+  "apps/web/src/i18n/ar/resume.ts",
+  "apps/web/src/i18n/ar/wfh.ts",
+  "apps/web/src/i18n/en/hirecost.ts",
+  "apps/web/src/i18n/en/labourrules.ts",
+  "apps/web/src/i18n/en/learning.ts",
+  "apps/web/src/i18n/en/mailmerge.ts",
+  "apps/web/src/i18n/en/parttime.ts",
+  "apps/web/src/i18n/en/postings.ts",
+  "apps/web/src/i18n/en/resume.ts",
+  "apps/web/src/i18n/en/wfh.ts",
+  "apps/web/src/intranet",
+  "apps/web/src/learning",
+  "apps/web/src/mailmerge",
+  "apps/web/src/nav/areas/assist.ts",
+  "apps/web/src/nav/areas/mailmerge.ts",
+  "apps/web/src/nav/areas/postings.ts",
+  "apps/web/src/parttime",
+  "apps/web/src/pro",
+  "apps/web/src/reports/pension",
+  "apps/web/src/suspension",
+  "apps/web/src/tempstaff",
+  "apps/web/src/ux/flow/LeavePicker.tsx",
+  "apps/web/src/ux/flow/coverage.ts",
+  "apps/web/src/wfhagent",
+  "apps/web/tests/unit/talentx-payprop-mods.ts",
+  "apps/web/tests/unit/desk-render-ipleak.test.tsx",
+  "apps/web/tests/unit/desk-render-midday.test.tsx",
+  "apps/web/tests/unit/desk-render-policygap.test.tsx"
  ],
  "edits": [
   {
@@ -5571,168 +5743,6 @@
    "replace": "href: hrefOf(\"me\", \"policies\"), go: \"Open Policies\" },\n"
   },
   {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}ar[^]*?oom\",\n",
-   "replace": "@@H39@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H39@@",
-   "replace": "    areas: [\n      \"pay.gratuity-provision\", \"rep@@Z220@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z220@@",
-   "replace": "orts.grat@@H40@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H40@@",
-   "replace": "uity-liability\",\n      \"reports.cost-budget\", \"r@@Z221@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z221@@",
-   "replace": "eports.fo@@H41@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H41@@",
-   "replace": "recast\",\n      \"people.centres\", \"setup.gl\", \"@@Z222@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z222@@",
-   "replace": "setup.erp@@H42@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H42@@",
-   "replace": "\",\n      \"reports.audit\", \"intel.fraud\", \"inte@@Z223@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z223@@",
-   "replace": "l.room\",@@H43@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H43@@",
-   "replace": "\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {6}\"pay\\.c[^]*?ist\",\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}areas: \\[\"pa[^]*?urnals\",\n",
-   "replace": "    areas: [\n      \"ledger.journals\",\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}areas: \\[\"pe[^]*?es\"\\],\n",
-   "replace": "    areas: [],\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}areas: \\[\"pe[^]*?odes\", \"it\\.assets\"\\],\n",
-   "replace": "    areas: [],\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}areas: \\[\"people\\.e[^]*?ns\"\\],\n",
-   "replace": "@@H44@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H44@@",
-   "replace": "    areas: [\"reports.audit\", \"reports.inspection\"@@Z224@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z224@@",
-   "replace": ", \"repor@@H45@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H45@@",
-   "replace": "ts.headcount\",\n      \"reports.documents\", \"intel@@Z225@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z225@@",
-   "replace": ".exit\", @@H46@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H46@@",
-   "replace": "\"intel.concerns\"],\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "    areas: [\"pay.fines\", \"it.assets\"],\n",
-   "replace": "    areas: [],\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}areas: \\[\"pe[^]*?ni\"\\],\n",
-   "replace": "    areas: [\"intel.alumni\"],\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {4}areas: \\[\"ti[^]*?ls\"\\],\n",
-   "replace": "    areas: [\"people.goals\"],\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": " {6}\"reports\\.das[^]*?red\",\n",
-   "replace": "      \"reports.audit\", \"intel.org-merge-shared\",\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": "  \"pay\\.ru[^]*?lip\",\n",
-   "replace": ""
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": "  \"people\\.of[^]*?tes\",\n",
-   "replace": "@@H47@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H47@@",
-   "replace": "  \"reports.departments\", \n  \"reports.employer-cos@@Z226@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@Z226@@",
-   "replace": "t\",\n  @@H48@@"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "find": "@@H48@@",
-   "replace": "\"reports.ask\", \"reports.templates\",\n"
-  },
-  {
-   "file": "apps/web/src/nav/seats.ts",
-   "regex": true,
-   "find": "  \"tim[^]*?ver\",\n",
-   "replace": ""
-  },
-  {
    "file": "apps/web/tests/unit/audit-coverage.test.ts",
    "find": "    const b = text.indexOf(\"const SANDBOX\");\n",
    "replace": "    const b = text.indexOf(\"type Make\");\n"
@@ -6539,14 +6549,2038 @@
    "replace": ""
   },
   {
-   "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "import { filesUnder, readWeb } from \"../helpers/files\";",
-   "replace": "@@K1@@"
+   "file": "apps/web/src/App.tsx",
+   "find": "import { AgentBar } from \"./wfhagent/AgentBar\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "regex": true,
+   "find": "  // The car[^]*?;\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/App.tsx",
+   "find": "        <AgentBar />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "find": "import { useMemo, useState } from \"react\";\n",
+   "replace": "import { useMemo, useState } from \"react\";@@Y1@@"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "find": "@@Y1@@",
+   "replace": "\nimport { useLocale } from \"../i18n/Locale@@Y2@@"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "find": "@@Y2@@",
+   "replace": "Provider\";\nimport @@H2@@"
+  },
+  {
+   "file": "apps/web/src/docread/Review.tsx",
+   "find": "@@H2@@",
+   "replace": "type { MessageKey } from \"../i18n/t\";\n"
+  },
+  {
+   "file": "apps/web/src/home/Columns.tsx",
+   "find": "import { requestRows } from \"../demo/time-off\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/Columns.tsx",
+   "regex": true,
+   "find": "  const leav[^]*?\\)\\[0\\];\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/Columns.tsx",
+   "regex": true,
+   "find": " {4}\\.\\.\\.\\(l[^]*? \\}\\]\\),\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "find": "import { EverydayTiles } from \"../ui/EverydayTiles\";\n",
+   "replace": "import { EverydayTiles } from \"../ui/Everyd@@Y3@@"
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "find": "@@Y3@@",
+   "replace": "ayTiles\";\nimport { TodayMeetings } from \"@@Y4@@"
+  },
+  {
+   "file": "apps/web/src/home/EmployeeHome.tsx",
+   "find": "@@Y4@@",
+   "replace": "../meetings/TodayMeetings\";\n"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "regex": true,
+   "find": "import \\{ que[^]*?del\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "regex": true,
+   "find": "function ope[^]*?pen\\);\n",
+   "replace": "@@H3@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@H3@@",
+   "replace": "interface OpenAsk { title: string; employeeI@@Y5@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@Y5@@",
+   "replace": "d: string;\n  wait@@H4@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@H4@@",
+   "replace": "ing: number | null }\n\n/** Staff requests b@@Y6@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@Y6@@",
+   "replace": "elong to the HR mo@@H5@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@H5@@",
+   "replace": "dule: none in this copy. */\nfunction openAs@@Y7@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@Y7@@",
+   "replace": "ks(_d: Ctx[\"data@@H6@@"
+  },
+  {
+   "file": "apps/web/src/home/Kpis.tsx",
+   "find": "@@H6@@",
+   "replace": "\"], _s: Ctx[\"state\"]): OpenAsk[] {\n  return [];\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "import { quietMoments } from \"../../ux/people/support\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "\n\n\n\n\n\n\n\n\n\n\n\n\nex[^]*?\n\\}\n\n\n\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "\n\nexport function p",
+   "replace": "\nexport function p"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "\n\n/** Ti",
+   "replace": "/** Ti"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  return byP[^]*?\"hr\"\\)\\]\\);\n",
+   "replace": "  return byPriority(moduleTiles(c, \"hr\"));\n"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "regex": true,
+   "find": "  const coun[^]*? \\} \\};\n",
+   "replace": "@@H7@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H7@@",
+   "replace": "  const count = found;\n  return { count, te@@Y8@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Y8@@",
+   "replace": "xt: fill(B.hrHandl@@H8@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H8@@",
+   "replace": "ing, { n: count, docs: 0,\n    gov: 0, found@@Y9@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Y9@@",
+   "replace": " }), href: link(c,@@H9@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H9@@",
+   "replace": " \"people.compliance\"),\n    parts: { docs:@@Y10@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@Y10@@",
+   "replace": " 0, gov: 0, found @@H10@@"
+  },
+  {
+   "file": "apps/web/src/home/board/tiles.ts",
+   "find": "@@H10@@",
+   "replace": "} };\n"
+  },
+  {
+   "file": "apps/web/src/intel/governance/RoutingPage.tsx",
+   "find": "import { DelegateBoard } from \"../../ux/people/DelegateBoard\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/intel/governance/RoutingPage.tsx",
+   "find": "      <DelegateBoard />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/item/ItemPage.tsx",
+   "regex": true,
+   "find": " {6}\\{ha[^]*?\\}</p>\n",
+   "replace": "</p>\n"
+  },
+  {
+   "file": "apps/web/src/ledger/sources.ts",
+   "find": "import { chequeRefs } from \"../pro/money\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ledger/sources.ts",
+   "regex": true,
+   "find": " {4}su[^]*?\\(s\\)\\),\n",
+   "replace": "@@H11@@"
+  },
+  {
+   "file": "apps/web/src/ledger/sources.ts",
+   "find": "@@H11@@",
+   "replace": "    supplier: [...supplierPostings(s.payable@@Y11@@"
+  },
+  {
+   "file": "apps/web/src/ledger/sources.ts",
+   "find": "@@Y11@@",
+   "replace": "s, modeOf(), {}),@@H12@@"
+  },
+  {
+   "file": "apps/web/src/ledger/sources.ts",
+   "find": "@@H12@@",
+   "replace": "\n"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "regex": true,
+   "find": " {18}[^]*?ole\\],\n",
+   "replace": "@@H13@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@H13@@",
+   "replace": "                  role: ROLE_WORD[current.ro@@Y12@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@Y12@@",
+   "replace": "le] ?? current.rol@@H14@@"
+  },
+  {
+   "file": "apps/web/src/me/policies/PolicyPage.tsx",
+   "find": "@@H14@@",
+   "replace": "e,\n"
+  },
+  {
+   "file": "apps/web/src/meetings/useMeetings.ts",
+   "find": "import { requestRows, visibleIds } from \"../demo/time-off\";\n",
+   "replace": "import { visibleIds } from \"../demo/time-off\";\n"
+  },
+  {
+   "file": "apps/web/src/meetings/useMeetings.ts",
+   "find": "import { buildView } from \"../shifts/model\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/meetings/useMeetings.ts",
+   "regex": true,
+   "find": " {4}co[^]*?ng\"\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/meetings/useMeetings.ts",
+   "regex": true,
+   "find": " {6}onL[^]*? {3}\\},\n",
+   "replace": "      onLeave: () => false,\n      roster: () => null,\n"
+  },
+  {
+   "file": "apps/web/src/nav/areas/sweep-pay.ts",
+   "regex": true,
+   "find": "  \\{ id: \"reports\\.p[^]*?t\" \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/kernel.expect.ts",
+   "regex": true,
+   "find": " {4}\"r[^]*?ent\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/registry.ts",
+   "find": "import { talentAreaOn } from \"../talentx/switch/mirror\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/registry.ts",
+   "find": "  if (!talentAreaOn(a.id)) return false;\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payables/BankCheck.tsx",
+   "find": "import { proRefOfBatch } from \"../pro/money\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payables/BankCheck.tsx",
+   "find": "import { sayIn as sayPro } from \"../pro/words\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payables/BankCheck.tsx",
+   "regex": true,
+   "find": "  const p[^]*?\n  \\};\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payables/BankCheck.tsx",
+   "find": "                {proTag(bt.id)}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payables/usePay.ts",
+   "find": "import { chequeRefs } from \"../pro/money\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payables/usePay.ts",
+   "regex": true,
+   "find": "  const r[^]*?fs\\]\\);\n",
+   "replace": "  const rec = useMemo(() => reconcile(w, {}), [w]);\n"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "  annualNow,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "  requestRows,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "regex": true,
+   "find": "export[^]*?ts\"\\];\n",
+   "replace": "@@H15@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "@@H15@@",
+   "replace": "export type RecordTab = \"overview\" | \"pay@@Y13@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "@@Y13@@",
+   "replace": "\" | \"documents\"@@H16@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "@@H16@@",
+   "replace": ";\nconst TABS: RecordTab[] = [\"overview\", @@Y14@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "@@Y14@@",
+   "replace": "\"pay\", \"documen@@H17@@"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "find": "@@H17@@",
+   "replace": "ts\"];\n"
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "regex": true,
+   "find": "  const b[^]*?= x\\.id\\);\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "regex": true,
+   "find": " {8}<div><dt>\\{t\\(\"people\\.wsLea[^]*?/div>\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/PeopleRecord.tsx",
+   "regex": true,
+   "find": " {8}\\{p\\.t[^]*?y\"\\)\\} />\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "import { Onion } from \"../ux/people/Onion\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "          {all && <Onion person={x} />}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "regex": true,
+   "find": " {10}\\{on\\(\"job\"\\) && <Recog[^]*?\\} />\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/people/Profile.tsx",
+   "find": "    <PersonBand id={q.person.id} />\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/Reports.tsx",
+   "find": "import { PENSION_SCREENS } from \"./pension\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/Reports.tsx",
+   "find": "  ...PENSION_SCREENS,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "find": "import { PENSION_BLURBS } from \"./pension\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "find": "  ...PENSION_BLURBS,\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "find": "  const crumbs = useReportCrumbs();\n",
+   "replace": "  const crumbs = useReportCrumbs();\n  const@@Y15@@"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "find": "@@Y15@@",
+   "replace": " { t } = useLocale();\n"
+  },
+  {
+   "file": "apps/web/src/reports/screens/Headcount.tsx",
+   "find": "        joined: list([...src.joiners, ...joinerNames], t),\n",
+   "replace": "        joined: list(src.joiners, t),\n"
+  },
+  {
+   "file": "apps/web/src/setup/home/summary.ts",
+   "regex": true,
+   "find": "  \"setup\\.can[^]*?ses\",\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "regex": true,
+   "find": " {4}\\{ name: t\\(\"swMisc\\.csTim[^]*?\"\\) \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "regex": true,
+   "find": "  rene[^]*?ion\\];\n",
+   "replace": "@@H18@@"
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "find": "@@H18@@",
+   "replace": "  requestLetter, explainNet, scheduleMeeting@@Y16@@"
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "find": "@@Y16@@",
+   "replace": ", groupViewAction]@@H19@@"
+  },
+  {
+   "file": "apps/web/src/shell/actions/core.ts",
+   "find": "@@H19@@",
+   "replace": ";\n"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "regex": true,
+   "find": "import \\{ cre[^]*?del\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "regex": true,
+   "find": "  // N[^]*?;\n  \\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ux/flow/explain.ts",
+   "find": "import { money, text, count, type Explanation }\n",
+   "replace": "import { money, type Explanation }\n"
+  },
+  {
+   "file": "apps/web/src/ux/flow/explain.ts",
+   "find": "import { DEFAULT_MIN_PERCENT, needAtWork } from \"./coverage\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ux/flow/explain.ts",
+   "regex": true,
+   "find": "\n/\\*\\*\n [^]*? \\};\n\\}\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/ux/shell/history.ts",
+   "regex": true,
+   "find": "  \\{ .{28}time[^]*?draw.{28} \\},\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "regex": true,
+   "find": "  mirrorTalent\\(state\\.talentOn\\);[^]*?newEndings\\]\\);\\n",
+   "replace": "@@Q51919x0@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Q51919x0@@",
+   "replace": "  const { decided } = state;\n  const data =@@Y17@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Y17@@",
+   "replace": " useMemo(() => w@@Q51919x1@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Q51919x1@@",
+   "replace": "ithMe(\n    p.source.at(state.ibans),\n    s@@Y18@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Y18@@",
+   "replace": "tate.meId, state@@Q51919x2@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Q51919x2@@",
+   "replace": ".role === \"manager\"),\n  [p.source, state.@@Y19@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Y19@@",
+   "replace": "ibans, state.meI@@Q51919x3@@"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "@@Q51919x3@@",
+   "replace": "d, state.role, decided]);\n"
+  },
+  {
+   "file": "apps/web/src/demo/state.tsx",
+   "find": "import { mirrorTalent } from \"../talentx/switch/mirror\";\n",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(it[.]assets)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(hirepol[.]check)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]expiring)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]doc-expiry)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]pro-cases)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]gov-letters)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]visas)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]documents)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]doc-intake)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]calendar)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]insurance)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]letter-codes)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]compliance)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]emiratisation)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]policies)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]training)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]incidents)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(reports[.]safety-incidents)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]board)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]vacancies)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]referrals)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(time[.]corrections)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]offers)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]requisitions)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]hiring-requests)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]transfers)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]joiners)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]leavers)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]end)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]exit)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]new-employee)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(people[.]letters)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(time[.]encash)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(time[.]liability)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "find": "\"(setup[.]cover)\",? ?",
+   "replace": "",
+   "regex": true,
+   "optional": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"reports[.]safety-incidents\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"reports[.]pension[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"reports[.]dews-statement\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"it[.]report\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"reports[.]branches\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"fleet[.]report\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"reports[.]okr\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"assist[.]reports\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"assist[.]rules\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"labour[.]report\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "packages/mcp/src/report-catalogue.json",
+   "find": " \\{\n  \"id\": \"reports[.]learning\",[^]*?\n \\},?\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/pension/GccRecords.tsx\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/pension/model.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/pension/state.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/ux/people/DelegateBoard.tsx\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/ux/people/audit.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/ux/people/board.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/ux/people/explain.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/ux/people/model.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "find": "      \"src/ux/people/state.ts\",\n",
+   "replace": "",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/desk/hiroi/demo-adapter[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/ux/people/Onion[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/ux/people/board[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/accountant/sample[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/it/ItAskForm[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/monitor/model[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/tests/unit/module-boundary.test.ts",
+   "find": "  \\{ from: \"apps/web/src/schedule/notes[^]*?\\},\n",
+   "replace": "",
+   "regex": true
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "label=\"Waiting on the General manager\"",
+   "replace": "label={t(\"swMisc.csWaitingGm\")}"
+  },
+  {
+   "file": "apps/web/src/shell/CompanyStatus.tsx",
+   "find": "label=\"Audit trail\"",
+   "replace": "label={t(\"swMisc.csAuditTrail\")}"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "}>Take back decision</button>",
+   "replace": "}>\n                      {t(\"swRecon.listT@@Y1@@"
+  },
+  {
+   "file": "apps/web/src/docread/List.tsx",
+   "find": "@@Y1@@",
+   "replace": "akeBackDecision\")}</button>"
+  },
+  {
+   "file": "apps/web/tests/unit/waiting-count.test.ts",
+   "regex": true,
+   "find": "    expect\\(tasks[^]*?bask-001\"\\]\\)\\);\n",
+   "replace": ""
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
-   "find": "\"tests/unit/fixtures/today-set.json\"));\n",
-   "replace": "@@K3@@"
+   "regex": true,
+   "find": "\"tests/unit/fixtures/today-set[.]json\"\\)\\);\\n",
+   "replace": "@@Q72030x0@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x0@@",
+   "replace": "\"tests/unit/fixtures/today-set.json\"));\n/@@Y1@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y1@@",
+   "replace": "** Ids that only@@Q72030x1@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x1@@",
+   "replace": " the HR group owns. */\nconst HR_GONE: Reado@@Y2@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y2@@",
+   "replace": "nlySet<string> =@@Q72030x2@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x2@@",
+   "replace": " new Set([\n  \"appr-ack appr-ack-undo appr-@@Y3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y3@@",
+   "replace": "auto appr-cycle-@@Q72030x3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x3@@",
+   "replace": "remove appr-cycle-save \",\n  \"appr-lock ap@@Y4@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y4@@",
+   "replace": "pr-mgr-reopen ap@@Q72030x4@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x4@@",
+   "replace": "pr-mgr-save appr-mgr-send appr-move \",\n  @@Y5@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y5@@",
+   "replace": "\"appr-move-undo @@Q72030x5@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x5@@",
+   "replace": "appr-note appr-note-undo appr-proposal \",\n@@Y6@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y6@@",
+   "replace": "  \"appr-proposa@@Q72030x6@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x6@@",
+   "replace": "l-undo appr-remind appr-remind-undo appr-res@@Y7@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y7@@",
+   "replace": "et \",\n  \"appr@@Q72030x7@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x7@@",
+   "replace": "-reset-undo appr-self-reopen appr-self-save @@Y8@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y8@@",
+   "replace": "appr-self-send @@Q72030x8@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x8@@",
+   "replace": "\",\n  \"appr-signoff appr-signoff-undo appr@@Y9@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y9@@",
+   "replace": "-split appr-spli@@Q72030x9@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x9@@",
+   "replace": "t-undo \",\n  \"appr-stage appr-stage-undo a@@Y10@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y10@@",
+   "replace": "ppr-unlock appr-@@Q72030x10@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x10@@",
+   "replace": "weight apprAcks \",\n  \"apprAuto apprCycles@@Y11@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y11@@",
+   "replace": " apprLocked appr@@Q72030x11@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x11@@",
+   "replace": "Mgr apprMoves apprNotes \",\n  \"apprProposa@@Y12@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y12@@",
+   "replace": "ls apprReminders@@Q72030x12@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x12@@",
+   "replace": " apprResets apprSelf apprSigned \",\n  \"app@@Y13@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y13@@",
+   "replace": "rSplits apprStag@@Q72030x13@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x13@@",
+   "replace": "e apprWeights budget-ask budget-ask-undo \",@@Y14@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y14@@",
+   "replace": "\n  \"budget-dec@@Q72030x14@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x14@@",
+   "replace": "ide budget-undecide budgetAsks budgetDecisio@@Y15@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y15@@",
+   "replace": "ns \",\n  \"cloc@@Q72030x15@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x15@@",
+   "replace": "k-alert clock-consent clock-consent-withdraw@@Y16@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y16@@",
+   "replace": " clock-event \",@@Q72030x16@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x16@@",
+   "replace": "\n  \"clock-now clock-online clock-pause clo@@Y17@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y17@@",
+   "replace": "ck-photo-view cl@@Q72030x17@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x17@@",
+   "replace": "ock-resume \",\n  \"clock-setting clock-undo@@Y18@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y18@@",
+   "replace": " clockConsent cl@@Q72030x18@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x18@@",
+   "replace": "ockEvents clockNow \",\n  \"clockOnline cloc@@Y19@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y19@@",
+   "replace": "kPaused clockSeq@@Q72030x19@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x19@@",
+   "replace": " clockSetting clockViews \",\n  \"codesWithd@@Y20@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y20@@",
+   "replace": "rawn covers desk@@Q72030x20@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x20@@",
+   "replace": ".agency desk.cover desk.dates eid-hide \",\n@@Y21@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y21@@",
+   "replace": "  \"eid-show eid@@Q72030x21@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x21@@",
+   "replace": "Log eidShown ending-new ending-undo esign es@@Y22@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y22@@",
+   "replace": "ignLog \",\n  \"@@Q72030x22@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x22@@",
+   "replace": "expiry-renew expiry-unrenew expiry-unupload @@Y23@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y23@@",
+   "replace": "expiry-upload \"@@Q72030x23@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x23@@",
+   "replace": ",\n  \"expiryUploads fine finish-grant finis@@Y24@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y24@@",
+   "replace": "h-grant-restore @@Q72030x24@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x24@@",
+   "replace": "\",\n  \"finish-grant-withdraw finish-incide@@Y25@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y25@@",
+   "replace": "nt finish-incide@@Q72030x25@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x25@@",
+   "replace": "nt-restore \",\n  \"finish-incident-withdraw@@Y26@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y26@@",
+   "replace": " fleet fleet-log@@Q72030x26@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x26@@",
+   "replace": " fleet-reminder fleet-unlog \",\n  \"fleet.f@@Y27@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y27@@",
+   "replace": "ines fleet.mine @@Q72030x27@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x27@@",
+   "replace": "fleet.reminders fleet.report fleet.vehicles @@Y28@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y28@@",
+   "replace": "\",\n  \"fleetLo@@Q72030x28@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x28@@",
+   "replace": "g gov-assign gov-comment gov-reply gov-statu@@Y29@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y29@@",
+   "replace": "s gov-uncomment @@Q72030x29@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x29@@",
+   "replace": "\",\n  \"gov-unreply govComments govOwner go@@Y30@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y30@@",
+   "replace": "vReplies govStat@@Q72030x30@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x30@@",
+   "replace": "us grants \",\n  \"hiring-draft-clear hiring@@Y31@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y31@@",
+   "replace": "-draft-save hiri@@Q72030x31@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x31@@",
+   "replace": "ng-edit hiring-edit-undo \",\n  \"hiring-mes@@Y32@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y32@@",
+   "replace": "sage hiring-mess@@Q72030x32@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x32@@",
+   "replace": "age-undo hiring-raise hiring-raise-undo \",@@Y33@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y33@@",
+   "replace": "\n  \"hiring-step@@Q72030x33@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x33@@",
+   "replace": " hiring-step-undo hiringDrafts hiringEdits @@Y34@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y34@@",
+   "replace": "\",\n  \"hiringMe@@Q72030x34@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x34@@",
+   "replace": "ssages hiringNew hiringSteps incidentReports@@Y35@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y35@@",
+   "replace": " intakes it \",@@Q72030x35@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x35@@",
+   "replace": "\n  \"it-log it-unlog it.assets it.report it@@Y36@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y36@@",
+   "replace": ".requests it.sto@@Q72030x36@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x36@@",
+   "replace": "ck itLog \",\n  \"me.appraisal me.attendance@@Y37@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y37@@",
+   "replace": " me.calendar me.@@Q72030x37@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x37@@",
+   "replace": "change-details me.clock \",\n  \"me.help me.@@Y38@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y38@@",
+   "replace": "kpis me.leave me@@Q72030x38@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x38@@",
+   "replace": ".okr me.papers-expiring \",\n  \"me.report-i@@Y39@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y39@@",
+   "replace": "ncident me.sign @@Q72030x39@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x39@@",
+   "replace": "me.team-reviews more-cover \",\n  \"more-cov@@Y40@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y40@@",
+   "replace": "er-restore more-@@Q72030x40@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x40@@",
+   "replace": "cover-withdraw more-fix more-fix-restore \",@@Y41@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y41@@",
+   "replace": "\n  \"more-fix-w@@Q72030x41@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x41@@",
+   "replace": "ithdraw more-hire more-hire-restore more-hir@@Y42@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y42@@",
+   "replace": "e-withdraw \",\n@@Q72030x42@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x42@@",
+   "replace": "  \"move-step move-undo moveSteps newEndings@@Y43@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y43@@",
+   "replace": " newHires newMov@@Q72030x43@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x43@@",
+   "replace": "es \",\n  \"newRequests nextEsign nextExpiry@@Y44@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y44@@",
+   "replace": " nextFinish next@@Q72030x44@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x44@@",
+   "replace": "Fleet nextHiring \",\n  \"nextIntake nextIt @@Y45@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y45@@",
+   "replace": "nextMore nextMov@@Q72030x45@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x45@@",
+   "replace": "e nextOkr nextPaper nextPro \",\n  \"nextRec@@Y46@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y46@@",
+   "replace": " nextReq nextReq@@Q72030x46@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x46@@",
+   "replace": "uest okr okr-log okr-unlog okr.checkins \",@@Y47@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y47@@",
+   "replace": "\n  \"okr.company@@Q72030x47@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x47@@",
+   "replace": " okr.dashboard okr.departments okr.me okr.re@@Y48@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y48@@",
+   "replace": "view \",\n  \"ok@@Q72030x48@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x48@@",
+   "replace": "r.tree okrLog ops.attendance ops.my-schedule@@Y49@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y49@@",
+   "replace": " ops.my-shifts @@Q72030x49@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x49@@",
+   "replace": "\",\n  \"ops.schedules ops.shifts paper-step@@Y50@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y50@@",
+   "replace": " paper-undo pay.@@Q72030x50@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x50@@",
+   "replace": "branches \",\n  \"people.board people.calend@@Y51@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y51@@",
+   "replace": "ar people.calibr@@Q72030x51@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x51@@",
+   "replace": "ation people.compliance \",\n  \"people.doc-@@Y52@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y52@@",
+   "replace": "expiry people.do@@Q72030x52@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x52@@",
+   "replace": "c-intake people.documents \",\n  \"people.em@@Y53@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y53@@",
+   "replace": "iratisation peop@@Q72030x53@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x53@@",
+   "replace": "le.end people.exit people.expiring \",\n  \"@@Y54@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y54@@",
+   "replace": "people.gov-lette@@Q72030x54@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x54@@",
+   "replace": "rs people.helpdesk people.hiring-budget \",@@Y55@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y55@@",
+   "replace": "\n  \"people.hiri@@Q72030x55@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x55@@",
+   "replace": "ng-requests people.iloe people.incidents \",@@Y56@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y56@@",
+   "replace": "\n  \"people.ins@@Q72030x56@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x56@@",
+   "replace": "urance people.joiners people.leavers people.@@Y57@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y57@@",
+   "replace": "letter-check \",@@Q72030x57@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x57@@",
+   "replace": "\n  \"people.letter-codes people.letters peo@@Y58@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y58@@",
+   "replace": "ple.new-employee@@Q72030x58@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x58@@",
+   "replace": " \",\n  \"people.offers people.pension peopl@@Y59@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y59@@",
+   "replace": "e.policies peopl@@Q72030x59@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x59@@",
+   "replace": "e.pro-cases \",\n  \"people.profile-changes @@Y60@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y60@@",
+   "replace": "people.rec-board@@Q72030x60@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x60@@",
+   "replace": " people.rec-interviews \",\n  \"people.rec-o@@Y61@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y61@@",
+   "replace": "ffers people.rec@@Q72030x61@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x61@@",
+   "replace": "-reports people.recruiting \",\n  \"people.r@@Y62@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y62@@",
+   "replace": "eferrals people.@@Q72030x62@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x62@@",
+   "replace": "requisitions people.signatures \",\n  \"peop@@Y63@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y63@@",
+   "replace": "le.signing-link @@Q72030x63@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x63@@",
+   "replace": "people.signing-links people.signing-profiles@@Y64@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y64@@",
+   "replace": " \",\n  \"people@@Q72030x64@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x64@@",
+   "replace": ".skills people.staff-requests people.surveys@@Y65@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y65@@",
+   "replace": " people.training@@Q72030x65@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x65@@",
+   "replace": " \",\n  \"people.transfers people.travel peo@@Y66@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y66@@",
+   "replace": "ple.vacancies pe@@Q72030x66@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x66@@",
+   "replace": "ople.visas \",\n  \"people.waiting-hr people@@Y67@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y67@@",
+   "replace": ".warnings pro pr@@Q72030x67@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x67@@",
+   "replace": "o-answer pro-ask pro-decide \",\n  \"pro-mov@@Y68@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y68@@",
+   "replace": "e pro-quote pro-@@Q72030x68@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x68@@",
+   "replace": "say pro-seen pro-set pro-share pro-unanswer @@Y69@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y69@@",
+   "replace": "\",\n  \"pro-und@@Q72030x69@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x69@@",
+   "replace": "ecide pro-unmove pro-unshare proAnswers proA@@Y70@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y70@@",
+   "replace": "ssigned proCases@@Q72030x70@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x70@@",
+   "replace": " \",\n  \"proDecisions proMessages proMoves @@Y71@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y71@@",
+   "replace": "proQuotes proReq@@Q72030x71@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x71@@",
+   "replace": "uests proSeen \",\n  \"punch-match punch-unm@@Y72@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y72@@",
+   "replace": "atch punchMatche@@Q72030x72@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x72@@",
+   "replace": "d rec rec-candidate \",\n  \"rec-interview r@@Y73@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y73@@",
+   "replace": "ec-offer rec-rem@@Q72030x73@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x73@@",
+   "replace": "inder rec-requisition recLog \",\n  \"ref-ma@@Y74@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y74@@",
+   "replace": "rk ref-unmark re@@Q72030x74@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x74@@",
+   "replace": "ferralMarks renew renewals reports.branches @@Y75@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y75@@",
+   "replace": "\",\n  \"reports@@Q72030x75@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x75@@",
+   "replace": ".okr reports.safety-incidents req-chain-step@@Y76@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y76@@",
+   "replace": " req-chain-undo @@Q72030x76@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x76@@",
+   "replace": "\",\n  \"req-new req-new-undo req-reply req-@@Y77@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y77@@",
+   "replace": "reply-undo req-s@@Q72030x77@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x77@@",
+   "replace": "tep req-undo \",\n  \"reqChain reqMade reqRe@@Y78@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y78@@",
+   "replace": "plies reqSteps r@@Q72030x78@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x78@@",
+   "replace": "equest-leave request-new \",\n  \"requests r@@Y79@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y79@@",
+   "replace": "equests.access r@@Q72030x79@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x79@@",
+   "replace": "equests.asks requests.cover requests.hire \"@@Y80@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y80@@",
+   "replace": ",\n  \"requests.@@Q72030x80@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x80@@",
+   "replace": "mine requests.refer requests.waiting restore@@Y81@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y81@@",
+   "replace": "-leave \",\n  \"@@Q72030x81@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x81@@",
+   "replace": "safety-mark safety-unmark safetyMarks setup.@@Y82@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y82@@",
+   "replace": "access-requests @@Q72030x82@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x82@@",
+   "replace": "\",\n  \"setup.cover setup.help setup.pro se@@Y83@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y83@@",
+   "replace": "tup.splits sh-do@@Q72030x83@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x83@@",
+   "replace": " shift \",\n  \"shift-claim shift-gap shift-@@Y84@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y84@@",
+   "replace": "swap shift-warni@@Q72030x84@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x84@@",
+   "replace": "ng shifts \",\n  \"staff-move-new staff-move@@Y85@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y85@@",
+   "replace": "-undo time-decid@@Q72030x85@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x85@@",
+   "replace": "e time-undo time.against \",\n  \"time.balan@@Y86@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y86@@",
+   "replace": "ces time.clock-l@@Q72030x86@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x86@@",
+   "replace": "og time.comp-off time.corrections \",\n  \"t@@Y87@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y87@@",
+   "replace": "ime.cover time.c@@Q72030x87@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x87@@",
+   "replace": "rew time.encash time.grants time.kiosk \",\n@@Y88@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y88@@",
+   "replace": "  \"time.leave-f@@Q72030x88@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x88@@",
+   "replace": "or time.liability time.my-card time.overtime@@Y89@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y89@@",
+   "replace": " time.phone \",@@Q72030x89@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x89@@",
+   "replace": "\n  \"time.plan time.punches time.register t@@Y90@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y90@@",
+   "replace": "ime.requests tim@@Q72030x90@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x90@@",
+   "replace": "e.roster \",\n  \"time.today time.wfh timeDe@@Y91@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y91@@",
+   "replace": "cided timeFixes @@Q72030x91@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x91@@",
+   "replace": "vehicle verify-intake \",\n  \"verify-restor@@Y92@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y92@@",
+   "replace": "e verify-unintak@@Q72030x92@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x92@@",
+   "replace": "e verify-withdraw withdraw-leave \",\n].join@@Y93@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y93@@",
+   "replace": "(\"\").split(\" @@Q72030x93@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x93@@",
+   "replace": "\"));\nconst keepHr = (x: string): boolean =@@Y94@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y94@@",
+   "replace": "> !HR_GONE.has(x@@Q72030x94@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x94@@",
+   "replace": ");\nconst onlyHr = (o: Record<string, string@@Y95@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y95@@",
+   "replace": ">) =>\n  Object.@@Q72030x95@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x95@@",
+   "replace": "fromEntries(Object.entries(o).filter(\n    (@@Y96@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y96@@",
+   "replace": "[k]) => keepHr(k@@Q72030x96@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x96@@",
+   "replace": ") && k !== \"steps\"));\ntoday.areas = today@@Y97@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y97@@",
+   "replace": ".areas.filter(\n@@Q72030x97@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x97@@",
+   "replace": "  (a) => keepHr(a[0] ?? \"\"));\ntoday.secti@@Y98@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y98@@",
+   "replace": "ons = today.sect@@Q72030x98@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x98@@",
+   "replace": "ions.filter(keepHr);\ntoday.views = today.vi@@Y99@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y99@@",
+   "replace": "ews.filter(keepH@@Q72030x99@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x99@@",
+   "replace": "r);\ntoday.itemTypes = today.itemTypes.filte@@Y100@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y100@@",
+   "replace": "r(keepHr);\ntoda@@Q72030x100@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x100@@",
+   "replace": "y.fixKinds = today.fixKinds.filter(\n  (x) =@@Y101@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y101@@",
+   "replace": "> keepHr(x) && x@@Q72030x101@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x101@@",
+   "replace": " !== \"gov\");\ntoday.reducers = onlyHr(toda@@Y102@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y102@@",
+   "replace": "y.reducers);\nto@@Q72030x102@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x102@@",
+   "replace": "day.initialKeys = today.initialKeys.filter(@@Y103@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y103@@",
+   "replace": "\n  (x) => keepHr@@Q72030x103@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x103@@",
+   "replace": "(x) && x !== \"steps\");\ntoday.initial = on@@Y104@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y104@@",
+   "replace": "lyHr(today.initi@@Q72030x104@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q72030x104@@",
+   "replace": "al);\ntoday.auditCases = today.auditCases.filter(keepHr);\n"
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
@@ -6557,13 +8591,118 @@
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "find": "toHaveLength(51 + ADDED.slices)",
-   "replace": "toHaveLength(23)"
+   "replace": "toHaveLength(61)"
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "regex": true,
-   "find": "\"hiring\", \"asks\", \"it\"[^]*?\"warnings\"\\]\\);",
-   "replace": "@@K24@@"
+   "find": "\"hiring\", \"asks\", \"it\"[^]*?\"workflow\"\\]\\);",
+   "replace": "@@Q22573x0@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x0@@",
+   "replace": "\"asks\", \"tasks-assigned\", \"tasks-swap\"@@Y2@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y2@@",
+   "replace": ", \"assets\",\n @@Q22573x1@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x1@@",
+   "replace": "       \"budgets\", \"crm\", \"dataimport\",@@Y3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y3@@",
+   "replace": " \"devices\", \"@@Q22573x2@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x2@@",
+   "replace": "docgaps\", \"gexport\",\n        \"insights-@@Y4@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y4@@",
+   "replace": "alerts\", \"ledg@@Q22573x3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x3@@",
+   "replace": "er\", \"meetings\", \"monitor\", \"payables@@Y5@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y5@@",
+   "replace": "\",\n        \"pu@@Q22573x4@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x4@@",
+   "replace": "rchase\", \"sales\", \"schedule\", \"stock\"@@Y6@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y6@@",
+   "replace": ", \"workflow\"])@@Q22573x5@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x5@@",
+   "replace": ";"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y105@@",
+   "replace": ", \"assets\", \"@@Q22573x1@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x1@@",
+   "replace": "budgets\", \"crm\",\n        \"dataimport\",@@Y106@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y106@@",
+   "replace": " \"devices\", \"@@Q22573x2@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x2@@",
+   "replace": "docgaps\", \"gexport\", \"insights-alerts\",@@Y107@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y107@@",
+   "replace": "\n        \"ledg@@Q22573x3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x3@@",
+   "replace": "er\", \"meetings\", \"monitor\", \"payables@@Y108@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y108@@",
+   "replace": "\", \"purchase\",@@Q22573x4@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x4@@",
+   "replace": " \"sales\",\n        \"schedule\", \"stock\"@@Y109@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y109@@",
+   "replace": ", \"workflow\"])@@Q22573x5@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q22573x5@@",
+   "replace": ";"
   },
   {
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
@@ -6574,7 +8713,67 @@
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "regex": true,
    "find": "\"hiring\", \"asks\", \"recruiting\"[^]*?\"warnings\"\\]\\);",
-   "replace": "@@K29@@"
+   "replace": "@@Q12096x0@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q12096x0@@",
+   "replace": "\"asks\", \"assets\", \"budgets\", \"crm\", @@Y110@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y110@@",
+   "replace": "\"dataimport\", @@Q12096x1@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q12096x1@@",
+   "replace": "\"docgaps\",\n        \"gexport\", \"ledger@@Y111@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y111@@",
+   "replace": "\", \"meetings\",@@Q12096x2@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q12096x2@@",
+   "replace": " \"payables\", \"purchase\", \"sales\",\n   @@Y112@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Y112@@",
+   "replace": "     \"stock\"])@@Q12096x3@@"
+  },
+  {
+   "file": "apps/web/tests/unit/kernel-registry.test.ts",
+   "find": "@@Q12096x3@@",
+   "replace": ";"
+  },
+  {
+   "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+   "find": "\"home/Kpis.tsx:49\"",
+   "replace": "\"home/Kpis.tsx:46\""
+  },
+  {
+   "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+   "find": "\"home/PeopleStrip.tsx:44\"",
+   "replace": "\"home/PeopleStrip.tsx:32\""
+  },
+  {
+   "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+   "find": "\"item/ItemPage.tsx:120\"",
+   "replace": "\"item/ItemPage.tsx:119\""
+  },
+  {
+   "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+   "find": "\"reports/Reports.tsx:70\"",
+   "replace": "\"reports/Reports.tsx:54\""
+  },
+  {
+   "file": "apps/web/tests/unit/ui-conformance.baseline.json",
+   "find": "\"reports/Reports.tsx:79\"",
+   "replace": "\"reports/Reports.tsx:63\""
   }
  ]
 }

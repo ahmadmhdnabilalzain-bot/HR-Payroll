@@ -1,36 +1,38 @@
 # Removal kit: the Finance group (scripts/removal/finance.json)
 
 Run on a COPY: `node scripts/remove-module.mjs finance --root <copy>`.
-Checked on a copy of 2b69074.
+Checked on a copy of edd6964d. `finance,payroll` together runs strict.
 
 ## What goes
-- Web: ledger, payables, recon, setup/erp (ERP connect, and the Teams
-  card page that lives in it), gexport, with demo data, nav area files,
-  e2e specs, leak-route files and unit tests.
-- Backend: packages/api/src/{ledger,payables}, their routes (ledger,
-  ledger-reports, month-end, payables), engine/src/{ledger,vat},
-  contract ledger-*, routes/errors/examples/registry-(ledger|month-end|
-  payables) and modules/finance, plus their tests and test helpers.
-- Edits (data) cut every caller: payroll/chain.ts (a finance step can
-  no longer be signed), pay-runs.ts (no posting queue, no NOT_POSTED
-  note), deps.ts, expense-app.ts, contract index/errors/routes lists,
-  web pay step, home tiles, nav seats, e2e shards, frozen test lists
-  (kernel-registry and its today-set fixture, recent-mfa, pg list).
-- The pay-chain e2e walk keeps its payroll steps; its books and
-  statement steps are cut. The run close no longer waits for them.
-- Deleted whole (entirely about finance): pay-run-chain.test.ts,
-  posting-event-lists.test.ts, engine expense-map test.
+- Web: ledger (but claims.ts stays), payables, recon, setup/erp, gexport,
+  books, einvoice, bankchan, bankfeed, taxreturns, accountant,
+  connectors, assets, budgets, desk/ctflags, with specs, leak-route and
+  shard files and unit tests.
+- Backend: api ledger, payables and their routes; engine vat, books,
+  bankfeed and the ledger folder; contract ledger, payables, month-end,
+  expense posting schemas, routes, errors, examples, registry.
+- Edits cut every caller: pay chain (finance steps cannot be signed),
+  pay-runs, other pay, file life, staff origination, expense claim
+  posting, deps, expense-app, frozen test lists.
 
 ## Kept on purpose
-- Migrations: one ordered chain; finance tables stay in the schema,
-  unused. Their seed helpers stay so the tenancy tests still pass.
-- contract ledger-grants.ts and ledger-payables.ts: approvals and the
-  document reader use them. Approval chains still know finance grants.
-- demo-data recon.ts, recon-match.ts, wpe-erp.ts: intel-pay uses them.
-- otherpay (payroll rectifications): only its ledger feed goes.
-- pay/Ledger.tsx is deductions and off-cycle pay, not the ledger.
+- engine/src/ledger: accrual, gratuity-accrual, gratuity-liability,
+  expense-map, journal, money, rules (gratuity report, loan limit and
+  expense categories read them). Web gratacc stays, minus its posting.
+- Migrations (one ordered chain): finance tables stay, unused.
+- contract ledger-grants and ledger-payables; demo-data recon.
+
+## BLOCKERS (web does not compile without Finance)
+1. pro/money.ts, handoff.ts, MoneyPanel.tsx and demo/pro-state.ts read
+   the payables slice (PRO quotations are handed to supplier payables).
+   Refactor: move that money half into a `pro-finance` module.
+2. payrun/flow DemoChannel.tsx and demo.ts import bankchan/match.ts and
+   StatusTable.tsx, which read payables bills and the engine bill code.
+   Refactor: move the salary-file half of bankchan/match into payrun.
+Also: monitor, messaging-channel and setup/privacy used ledger/bits
+Page; the kit inlines a plain Page (move it to ui/ in master).
 
 ## Not run
-Playwright (e2e edits unverified); *.integration tests (need PostgreSQL).
-Failing at HEAD, not from this group: lines:test tenant-words baseline;
-shard verify (waiting-count, session-reminder).
+Playwright; *.integration tests. Failing at HEAD, not from this group:
+engine purity and proration, contract recent-mfa and examples, api
+tenancy, delete-grants, conformance, second-step reviewed list.
