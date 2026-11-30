@@ -4,6 +4,7 @@ import { decisionTime, nowMs, recordDecision } from "../payrun/model";
 import { hrefOf } from "../demo/route";
 import type { Issue } from "../demo/data/types";
 import { useDemo } from "../demo/state";
+import { payStage } from "./payStage";
 import {
   formatDayMonth,
   formatList,
@@ -25,13 +26,17 @@ import tl from "./TextLink.module.css";
  */
 export function StatusSentence() {
   const { lang, t } = useLocale();
-  const { data } = useDemo();
+  const { data, state } = useDemo();
   const run = useRunApproval();
   const h = data.headline();
   const month = formatMonthName(h.runMonth, lang);
   const checker = data.employee(data.runPeople().checkerId).name[lang]
     .replace(/ /g, "\u00a0");
-  const sentence = run.phase === "file" ? t("home.statusFile", { month })
+  const stage = payStage(state);
+  const sentence = run.phase === "file"
+    ? t(stage === "paid" ? "home.statusPaid"
+      : stage === "issued" ? "home.statusIssued" : "home.statusFile",
+    { month })
     : run.phase === "declined" ? t("home.statusDeclined", { month })
     : run.phase === "approve"
       ? (run.isChecker ? t("home.statusApproveYou", { month })

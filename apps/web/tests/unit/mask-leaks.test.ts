@@ -49,6 +49,7 @@ const KEPT: readonly string[] = [
   "AE** **** **** **** ***0001", "784-****-*******-*", "12 of 250",
   "Federal Decree-Law 33 of 2021, Article 31", "Resolution 340/2026",
   "Choose days in 2026, the year of this balance.", "+971",
+  "a fingerprint (SHA-256), so an edit shows",
   "\u0631\u0642\u0645 33 \u0644\u0633\u0646\u0629 2021",
 ];
 

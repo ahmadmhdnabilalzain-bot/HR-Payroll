@@ -15,7 +15,8 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { ReconStep } from "../recon/ReconStep";
 import { LedgerPaid } from "../ledger/PaidCard";
 import { LifeCard } from "./flow/LifeCard";
-import { fileFormat, paySub, readyText } from "../tenant/salary";
+import { fileBank, fileBankCap, fileFormat, paySub, readyText }
+  from "../tenant/salary";
 import s from "./PayRun.module.css";
 
 /** When the file was downloaded in this visit (ms), if it was. */
@@ -44,7 +45,7 @@ export function PayStep() {
   const { data, state } = useDemo();
   const a = useRunApproval();
   const d = useRunDetail();
-  const f = d.file;
+  const f = { ...d.file, bank: fileBank(d.file.bank) };
   const ready = a.phase === "file";
   const got = useDownloaded();
   const issues = f.findings.filter((x) => x.kind === "issue");
@@ -102,7 +103,7 @@ export function PayStep() {
               sections: [{ kvs: [
                 [t("payrun.sumPeople"), f.people],
                 [t("payrun.sumAmount"), { fils: f.total }],
-                [t("payrun.sumBank"), f.bank],
+                [t("payrun.sumBank"), fileBankCap(d.file.bank)],
                 [t("payrun.sumDated"), formatDate(f.dated, lang)],
                 [t("payrun.fileName"), f.fileName],
                 [t("payrun.lines"), t("payrun.linesValue", {
@@ -127,7 +128,7 @@ export function PayStep() {
           </div>
           <div className={s.sumLine}>
             <dt>{t("payrun.sumBank")}</dt>
-            <dd>{f.bank}</dd>
+            <dd>{fileBankCap(d.file.bank)}</dd>
           </div>
           <div className={s.sumLine}>
             <dt>{t("payrun.sumDated")}</dt>

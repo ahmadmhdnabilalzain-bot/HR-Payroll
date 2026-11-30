@@ -3,6 +3,7 @@ import { hrefOf, navigate } from "../demo/route";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { AmountInput, Amt, crumb, Page, Tabs } from "./Bits";
+import { whereOf } from "./where";
 import { billNet, billTotal, billVat, duplicatesOf, findingsOf,
   workOutVat } from "./bills";
 import { EXPENSE_ACCOUNTS, TAX_CODE_NAMES } from "./chart";
@@ -173,7 +174,8 @@ export function BillForm(p: { pay: Pay; id: string; initial?: BillInput }) {
             <p className={s.muted}>{say("form.checks")}</p>
             <ul className={s.checks}>
               {found.map((x) => <li key={`${x.code}${x.path}`}>
-                {say(`f.${x.code}` as never)} ({x.path})</li>)}
+                {say(`f.${x.code}` as never)}{whereOf(x.path, say) !== "" &&
+                  ` (${whereOf(x.path, say)})`}</li>)}
             </ul>
           </>)}
         {msg !== "" && <p className={s.error} role="alert">{msg}</p>}

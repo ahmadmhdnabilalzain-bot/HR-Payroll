@@ -1,5 +1,21 @@
 import type { T } from "../i18n/t";
+import { payrollBank } from "./say";
 import { words, wps } from "./tenant";
+
+/**
+ * The bank a salary file goes to. Its own name when the tenant names
+ * one; else the generic word ("the payroll bank"), never the client's
+ * own name (a contractor does not pay its crews into itself).
+ */
+export function fileBank(name: string): string {
+  return words().payrollBankName !== "" ? name : payrollBank();
+}
+
+/** The same, to start a sentence or fill a label. */
+export function fileBankCap(name: string): string {
+  const b = fileBank(name);
+  return b.charAt(0).toUpperCase() + b.slice(1);
+}
 
 /**
  * The salary-file wording that depends on the tenant's route
