@@ -139,12 +139,14 @@ test("the IT manager has no fleet", async ({ page }) => {
 
 test("fines never join Waiting for a decision", async ({ page }) => {
   await page.goto("/#/");
+  // Home's "Waiting for a decision" list and the Operations count in
+  // the left rail: the two places a waiting item would show.
   const waiting = async (): Promise<string> => {
-    await page.getByRole("button", { name: /^Operations/ }).first()
-      .click();
-    const text = await page.locator("body").innerText();
-    await page.keyboard.press("Escape");
-    return text.slice(text.indexOf("WAITING"), text.indexOf("GO TO"));
+    const list = page.locator('section[aria-labelledby="dec-title"]');
+    await expect(list).toBeVisible();
+    const ops = page.getByRole("navigation", { name: "Sections" })
+      .getByRole("link", { name: /^Operations/ });
+    return `${await list.innerText()}\n${await ops.innerText()}`;
   };
   const before = await waiting();
   await go(page, "#/item/fine/fine-001");

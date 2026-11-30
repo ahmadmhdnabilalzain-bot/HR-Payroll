@@ -50,7 +50,8 @@ test("an employee reports an incident and it reaches the HR log",
     await page.goto("/#/home");
     await roleAs(page, "Employee");
     await page.goto("/#/me/report-incident");
-    await page.getByRole("button", { name: "Report an incident" }).click();
+    await page.getByRole("main")
+      .getByRole("button", { name: "Report an incident" }).click();
     await page.getByLabel("What happened").fill(
       "A loose tile by the lift. Nobody fell.");
     await page.getByRole("button", { name: "Send to HR" }).click();

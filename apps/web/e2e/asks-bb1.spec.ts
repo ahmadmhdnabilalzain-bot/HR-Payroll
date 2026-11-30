@@ -34,7 +34,7 @@ test("salary certificate: employee asks, HR then the GM sign off",
       .toBeVisible();
 
     await asRole(page, /^HR manager/);
-    await go(page, "#/");
+    await go(page, "#/home/tasks");
     await page.getByRole("link", { name: /Sign off: Salary certificate/ })
       .first().click();
     await page.getByRole("button", { name: "Sign off", exact: true })
