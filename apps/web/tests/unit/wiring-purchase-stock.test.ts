@@ -15,8 +15,8 @@ import { line, order, receive, TODAY } from "./purchase-gr.fixture";
 
 /** Purchase <-> stock adapter: on (installed) and off (uninstalled). */
 const SEED_VALUE = 60 * 8_500;
-const run = (s: DemoState, ...as: object[]): DemoState =>
-  as.reduce((x, a) => reduce(x, a as Action), s);
+const run = (s: DemoState, ...as: unknown[]): DemoState =>
+  as.reduce<DemoState>((x, a) => reduce(x, a as Action), s);
 
 const base = (): DemoState => ({ ...INITIAL, role: "hr", seatGrants: [],
   readOnly: false, purchase: { ...INITIAL.purchase, orders: [order({
@@ -135,12 +135,12 @@ describe("purchase to stock, stock on", () => {
 
   it("postings balance (books plus purchase)", () => {
     const s = run(base(), receive([["ol-1", 10_000]]));
-    const list = [...booksPostings(s, "company")];
+    const list = [...booksPostings(s, "S")];
     let n = 0n;
     for (const j of list) for (const l of j.lines) n += l.debit - l.credit;
     expect(n).toBe(0n);
-    expect(postingsBalance(purchasePostings(s, "company"))).toBe(0n);
-    expect(purchasePostings(s, "company")[0]!.lines[0]!.account)
+    expect(postingsBalance(purchasePostings(s, "S"))).toBe(0n);
+    expect(purchasePostings(s, "S")[0]!.lines[0]!.account)
       .toBe("1320");
   });
 
@@ -150,7 +150,7 @@ describe("purchase to stock, stock on", () => {
   // purchase half of stock-routed lines (withoutStockHalf).
   it("inventory is debited once per receipt", () => {
     const s = run(base(), receive([["ol-1", 10_000]]));
-    const dr = booksPostings(s, "company").flatMap((j) => j.lines)
+    const dr = booksPostings(s, "S").flatMap((j) => j.lines)
       .filter((l) => l.account === "1320")
       .reduce((a, l) => a + l.debit, 0n);
     expect(dr).toBe(90_000n);
@@ -165,7 +165,7 @@ describe("purchase to stock, stock off", () => {
     expect(s.purchase.receipts).toHaveLength(1);
     expect(s.stock.moves).toHaveLength(0);
     expect(stockIntents(s)).toEqual([]);
-    const j = purchasePostings(s, "company");
+    const j = purchasePostings(s, "S");
     expect(j[0]!.lines[0]!.account).toBe("6110");
     const low = run(s, out(59));
     expect(low.purchase.requisitions).toHaveLength(0);
