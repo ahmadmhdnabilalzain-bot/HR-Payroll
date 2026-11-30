@@ -366,7 +366,7 @@ const ADDED = {
     "learn-log", "learn-unlog", "engage-survey", "engage-answer",
     "engage-kudo", "engage-hide", "engage-unhide", "sched-add",
     "sched-pause", "sched-resume", "sched-delete", "sched-run",
-    "assist-log", "r360-log", "r360-unlog",
+    "assist-log", "assist-ai-settings", "r360-log", "r360-unlog",
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
     "rb-token-add", "rb-token-revoke", "rb-export",
@@ -446,7 +446,7 @@ const ADDED = {
     "acctComments", "acctResolved", "acctViews", "nextAcct",
     "mmTemplates", "mmBatches", "mmSeq",
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
-    "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
+    "schedRuns", "schedSeq", "assistLog", "aiSettings", "nextAssist", "r360Log",
     "nextR360",
     "rbuilder",
     "midPolicy", "midChanges", "dedBasis", "runKey", "selPay", "crm",
