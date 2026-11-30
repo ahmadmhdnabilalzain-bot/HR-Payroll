@@ -169,7 +169,7 @@ const ADDED = {
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "insLog", "insNext", "msgLog", "nextMsg", "removalLog",
     "nextRemoval"],
-  slices: 17,
+  slices: 20,
 };
 
 /**

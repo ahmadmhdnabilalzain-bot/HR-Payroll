@@ -72,3 +72,15 @@ None known; leak.test.ts result pending at checkpoint.
   monitor keeps long history.
 - Reports are not audited one by one; fired alerts and rule signings
   are.
+
+## Security review findings to fix on resume (added by controller)
+
+- `packages/api/src/monitor/service.ts`: recompute the fingerprint on the
+  server from kind, message and route (ignore the client's); take the seat
+  from the caller's context, not the body; use `receivedAt` (or a small
+  window) instead of the client's `at` when evaluating alerts; rate-limit
+  reports per user.
+- `packages/api/src/monitor/health.ts`: unauthenticated probe hits must not
+  write the IT uptime record. Record a periodic internal check (timer that
+  runs the database ping) or sample at most one entry per interval per
+  target; record only real readiness results; never count /healthz as "up".
