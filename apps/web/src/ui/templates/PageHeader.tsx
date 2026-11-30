@@ -29,7 +29,7 @@ export function PageHeader(p: {
           <li aria-current="page" data-static="">{p.title}</li>
         </ol>
       </nav>
-      <div className={s.row}>
+      <div className={s.row} data-static="">
         <div className={s.titleBox} data-static="">
           <h1 className={s.title}>{p.title}</h1>
           {p.state !== undefined && (

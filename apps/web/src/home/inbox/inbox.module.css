@@ -341,3 +341,13 @@ a.noteTitle:active {
     transition: none;
   }
 }
+
+/* The name link in a row is a 44 px target (the row is 56). */
+@media (pointer: coarse), (max-width: 760px) {
+  .what {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    margin-block: -8px;
+  }
+}

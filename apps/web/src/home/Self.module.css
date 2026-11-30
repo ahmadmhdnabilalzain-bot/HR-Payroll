@@ -200,3 +200,17 @@
     font-size: var(--text-2xl);
   }
 }
+
+/* Every row is a 44 px target on a phone or touch screen. */
+@media (pointer: coarse), (max-width: 760px) {
+  .row {
+    min-block-size: 56px;
+  }
+
+  .rowTitle {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    margin-block: -8px;
+  }
+}

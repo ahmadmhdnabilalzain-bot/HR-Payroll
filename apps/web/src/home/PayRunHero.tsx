@@ -94,7 +94,8 @@ export function PayRunHero() {
           </div>
           <ReadyBar total={h.headcount} file={h.sifTotalFils}
             held={h.heldNetFils} />
-          <p className={s.caveat}>{h.netNote[lang]}</p>
+          <p className={s.caveat}>{t("home.netNote", {
+            count: run.people.filter((x) => x.national).length })}</p>
           <div className={s.slot} data-reserve={reserve}>
             {editing !== null ? (
               <CardIban issue={editing} onDone={() => setEditing(null)} />

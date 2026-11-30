@@ -231,4 +231,8 @@ export const home = {
   tileSign: "To sign",
   tileHelp: "Help",
   askPlaceholder: "Ask about your pay, leave or documents",
+  netNote: { one: "Net pay excludes pension for the {count} UAE " +
+    "national; to be set up once the fund is confirmed",
+  other: "Net pay excludes pension for the {count} UAE nationals; to " +
+    "be set up once the fund is confirmed" },
 } satisfies EnNamespace;
