@@ -45,6 +45,10 @@ const LEDGER_AREAS = ["ledger.journals", "ledger.chart", "ledger.trial",
 const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
   "payables.payments", "payables.statement"];
 
+/** The books of a small company (24dm). */
+const BOOKS_AREAS = ["books.statements", "books.close", "books.recurring",
+  "books.import", "books.payables", "books.integrity"];
+
 /** The pay run's Finance check and Other payments (24bf). */
 const FLOW_AREAS = ["pay.check", "otherpay.list"];
 
@@ -83,14 +87,15 @@ const ADDED = {
     "commissions.statements", "commissions.clawbacks",
     "commissions.report", "regroles.register", "regroles.report",
     "commissions.settings", "regroles.list", ...DESK_BATCH_2,
-    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, "me.resign",
+    ...LABOUR_AREAS, ...LEDGER_AREAS, ...PAYABLES_AREAS, ...BOOKS_AREAS,
+    "me.resign",
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
     "me.settlement-doc"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "books"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -99,7 +104,8 @@ const ADDED = {
     "agentcom-undecide", "agentcom-book", "agentcom-unbook",
     "regrole-signoff", "regrole-unsign", "agentcom-setting",
     "agentcom-setting-undo", "regrole-list", "regrole-list-undo",
-    "labour-log", "labour-unlog", "ledger-log", "resign-new", "resign-mark",
+    "labour-log", "labour-unlog", "ledger-log", "books-log", "resign-new",
+    "resign-mark",
     "resign-unmark",
     // The absence module (24bb).
     "absence-record", "absence-void", "absence-proof", "absence-keep-open",
@@ -145,9 +151,10 @@ const ADDED = {
     "absences", "absenceMarks", "absenceCalls", "absencePolicy",
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
-    "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
+    "booksLog", "nextBooks", "settleDocs", "nextSettleDoc", "hirePol",
+    "leaveAdv", "warnCases",
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+  slices: 17,
 };
 
 /**

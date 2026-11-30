@@ -13,6 +13,7 @@ import { otherPostings } from "../otherpay/events";
 import { rejectedFils, seatOfSession } from "../payrun/flow/model";
 import { tenantConfig } from "../tenant/tenant";
 import type { Mode } from "./accounts";
+import type { OtherPosting } from "./derive";
 import { claimsOf } from "./claims";
 import { supplierPostings } from "./supplier";
 import {
@@ -57,6 +58,18 @@ export function payLinesOf(x: ExtrasSource,
     account: l.account, department: l.department, amount: l.amount }));
 }
 
+/**
+ * A port for optional modules' journals (commercial-modules contract
+ * 4): a module registers a function that reads its own state and
+ * returns plain postings. The ledger never imports the module, so
+ * removing the module removes its journals and nothing else.
+ */
+type PostingHook = (s: DemoState, mode: Mode) => readonly OtherPosting[];
+const HOOKS: PostingHook[] = [];
+export function addPostingHook(h: PostingHook): void {
+  if (!HOOKS.includes(h)) HOOKS.push(h);
+}
+
 /** Everything the ledger reads, from the demo's state and its chunks. */
 export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
   pay: PayView): Sources {
@@ -76,7 +89,8 @@ export function sourcesOf(d: DemoData, s: DemoState, x: ExtrasSource,
     recon: reconIn(d, s), log: s.ledgerLog,
     rejected: BigInt(rejectedFils(s.runFlow)),
     others: otherPostings(s.otherPay),
-    supplier: supplierPostings(s.payables, modeOf()) };
+    supplier: [...supplierPostings(s.payables, modeOf()),
+      ...HOOKS.flatMap((h) => h(s, modeOf()))] };
 }
 
 export interface LedgerApi {

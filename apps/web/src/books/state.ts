@@ -1,3 +1,5 @@
+import type { LedgerEvent } from "../ledger/state";
+import { whyNotBooks } from "./rules";
 import type { BooksDraftEvent, BooksEvent } from "./types";
 
 /**
@@ -16,7 +18,12 @@ export type BooksAction = { type: "books-log"; event: BooksDraftEvent };
 
 export const BOOKS_INITIAL: BooksSlice = { booksLog: [], nextBooks: 1 };
 
+/** The ledger's log, when the host state has one (the rules read it). */
+const ledgerOf = (s: object): readonly LedgerEvent[] | undefined =>
+  (s as { ledgerLog?: LedgerEvent[] }).ledgerLog;
+
 export function reduceBooks<S extends BooksSlice>(s: S, a: BooksAction): S {
+  if (whyNotBooks(s.booksLog, a.event, ledgerOf(s)) !== null) return s;
   return { ...s, booksLog: [...s.booksLog,
     { ...a.event, seq: s.nextBooks } as BooksEvent],
   nextBooks: s.nextBooks + 1 };
