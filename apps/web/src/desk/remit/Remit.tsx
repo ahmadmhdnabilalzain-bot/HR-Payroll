@@ -125,7 +125,7 @@ export function Remit(_p: { rest: string[] }) {
                   ref: x.split.ref }, say("ended"))}
                 ref0={port.instruct({ currency: x.split.currency,
                   amount: x.amount ?? fils(0n),
-                  beneficiary: x.split.label, ref: x.split.ref })
+                  ref: x.split.ref })
                   .reference} />))}
           </ul>)}
       </section>

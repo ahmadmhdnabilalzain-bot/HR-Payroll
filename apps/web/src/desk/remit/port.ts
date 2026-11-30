@@ -35,9 +35,9 @@ export interface Quote {
 }
 
 export interface InstructionRequest extends QuoteRequest {
-  /** A short label the employee typed ("Mother"). Not an account. */
-  beneficiary: string;
-  /** The record's own reference in this product. */
+  /** The record's own opaque reference in this product. The label the
+   * employee typed for the beneficiary stays in the app and never goes
+   * through the port. */
   ref: string;
 }
 

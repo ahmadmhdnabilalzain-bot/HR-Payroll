@@ -77,3 +77,16 @@ figure moved; the desk log starts empty.
   built or claimed.
 - Rules a later session may confirm from primary sources are listed in each
   spec under "not verified".
+
+## Decisions taken
+- Independent review (30 Nov, after the wave8 merge) found two port-contract
+  points. Remit: the typed beneficiary label no longer goes through the
+  partner port (fixed; only the opaque record reference does). Focus: the
+  calendar port still carries the organiser and attendee staff ids of the
+  app's own meetings, because the cost needs each attendee's grade band and
+  the demo adapter reads this app's own Meetings feed. Conservative default
+  kept, no titles, notes or content cross the port; a real calendar adapter
+  must be reviewed for that field before it is connected.
+- Wave8 already contained this branch (merged by the controller); nothing
+  further to merge. The 13 unit failures listed in the report are identical
+  on the wave base.

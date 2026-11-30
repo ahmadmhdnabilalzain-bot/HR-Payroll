@@ -152,7 +152,7 @@ describe("remittance split: the port", () => {
   it("is a labelled demo adapter whose instruct sends nothing", () => {
     expect(port.info.demo).toBe(true);
     const r = port.instruct({ currency: "INR", amount: fils(100n),
-      beneficiary: "Mother", ref: "rs-1" });
+      ref: "rs-1" });
     expect(r.sent).toBe(false);
     expect(r.reference).toBe("DEMO-rs-1");
     expect(port.quote({ currency: "INR", amount: fils(1n) })!.sample)
@@ -174,7 +174,7 @@ describe("remittance split: the port", () => {
     expect(Object.keys(q).sort()).toEqual(["adapter", "currency", "fee",
       "rateMicro", "sample"]);
     const r = port.instruct({ currency: "INR", amount: fils(100n),
-      beneficiary: "x", ref: "r" });
+      ref: "r" });
     expect(Object.keys(r).sort()).toEqual(["adapter", "reference",
       "sent"]);
   });
