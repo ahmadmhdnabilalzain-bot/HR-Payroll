@@ -56,7 +56,7 @@ export function ItemList(p: { st: Stock }) {
 }
 
 const blank = (): ItemFields => ({ code: "", name: "", nameAr: "",
-  unit: "each", reorder: 0, note: "" });
+  unit: "each", reorder: 0, max: 0, note: "" });
 
 /** `#/stock/items/new` and `#/stock/items/<id>/edit`. */
 export function ItemForm(p: { st: Stock; id: string }) {
@@ -66,7 +66,7 @@ export function ItemForm(p: { st: Stock; id: string }) {
   const was = w.items.find((i) => i.id === p.id);
   const [f, setF] = useState<ItemFields>(was === undefined ? blank()
     : { code: was.code, name: was.name, nameAr: was.nameAr, unit: was.unit,
-      reorder: was.reorder, note: was.note });
+      reorder: was.reorder, max: was.max, note: was.note });
   const [level, setLevel] = useState(String(f.reorder));
   const lv = /^\d{1,7}$/.test(level.trim()) ? Number(level) : -1;
   const next = { ...f, reorder: lv };

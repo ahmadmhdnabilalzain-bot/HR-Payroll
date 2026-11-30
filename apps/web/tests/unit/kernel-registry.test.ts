@@ -47,7 +47,9 @@ const PAYABLES_AREAS = ["payables.suppliers", "payables.bills",
 
 /** Stock: items, movements, low stock, valuation (Reports, Finance). */
 const STOCK_AREAS = ["stock.items", "stock.movements", "stock.low",
-  "stock.valuation"];
+  "stock.valuation", "stock.locations", "stock.transfers",
+  "stock.reservations", "stock.counts", "stock.receipts", "stock.byplace",
+  "stock.variances"];
 
 /** Budgets: plan, against actual, sign-off (Reports, Finance). */
 const BUDGETS_AREAS = ["budgets.plan", "budgets.actual",
@@ -213,6 +215,11 @@ const ADDED = {
     // The stock module: items and movements.
     "stk-item-add", "stk-item-edit", "stk-in", "stk-out", "stk-adjust",
     "stk-void",
+    // Stock depth: places, transfers, holds, counts and reorder requests.
+    "stk-place-add", "stk-place-edit", "stk-xfer-send", "stk-xfer-receive",
+    "stk-xfer-cancel", "stk-res-add", "stk-res-release",
+    "stk-count-start", "stk-count-line", "stk-count-close",
+    "stk-count-cancel", "stk-req-raise", "stk-req-close",
     // The fixed assets module.
     "fa-asset-add", "fa-asset-edit", "fa-run-prepare", "fa-run-withdraw",
     "fa-run-decide", "fa-dispose", "fa-cat-ask", "fa-cat-decide",

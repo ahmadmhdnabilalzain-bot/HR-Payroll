@@ -1,6 +1,10 @@
 import type { AuditAddition } from "../demo/audit-state";
 import type { AuditCtx } from "../kernel/define";
 import type { StockAction } from "./state";
+import { auditCount } from "./auditCount";
+import { auditPlaces } from "./auditPlaces";
+import { auditReorder } from "./auditReorder";
+import { auditRes } from "./auditRes";
 import { itemOf, moveOf, world } from "./world";
 
 /**
@@ -42,5 +46,8 @@ export function stockAudit(a: StockAction, c: AuditCtx):
         "with a reason. The first movement stays; a counter-movement " +
         "was added.");
     }
+    default:
+      return auditPlaces(a, c) ?? auditRes(a, c) ?? auditCount(a, c) ??
+        auditReorder(a, c);
   }
 }

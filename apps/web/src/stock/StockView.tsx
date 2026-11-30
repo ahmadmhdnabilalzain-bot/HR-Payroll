@@ -3,7 +3,14 @@ import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
 import { Loading } from "../ui/templates";
 import { Amt, Method, Page, Tabs } from "./Bits";
+import { ByPlacePage } from "./ByPlace";
+import { CountsPage } from "./Counts";
 import { ItemForm, ItemList } from "./Items";
+import { LocationsPage } from "./Locations";
+import { ReceiptsPage } from "./Receipts";
+import { ReservationsPage } from "./Reservations";
+import { TransfersPage } from "./Transfers";
+import { VariancesPage } from "./Variances";
 import { ItemPage } from "./ItemPage";
 import { LowPage } from "./Low";
 import { MoveForm } from "./MoveForm";
@@ -70,6 +77,17 @@ function Routed(p: { st: Stock; rest: string[] }) {
       {...(d === undefined ? {} : { kind: d })} />;
     return <MovementsPage st={st} />;
   }
+  if (a === "locations") return <LocationsPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "transfers") return <TransfersPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "reservations") return <ReservationsPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "counts") return <CountsPage st={st} rest={p.rest.slice(1)} />;
+  if (a === "receipts") return <ReceiptsPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "by-place") return <ByPlacePage st={st} rest={[]} />;
+  if (a === "variances") return <VariancesPage st={st} rest={[]} />;
   if (a === "low") return <LowPage st={st} />;
   if (a === "valuation") return <ValuationPage st={st} />;
   return <Overview st={st} />;

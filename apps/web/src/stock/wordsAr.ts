@@ -1,8 +1,20 @@
 // NEEDS NATIVE REVIEW: the Arabic below is authored by Claude and
 // checked by the advisor method, not native reviewed.
-import type { WordKey } from "./words";
+import { BASE_EN } from "./wordsEn";
+import { AR_LOC } from "./wordsLoc";
+import { AR_RES } from "./wordsRes";
+import { AR_CNT } from "./wordsCount";
+import { AR_REO } from "./wordsReorder";
+import { AR_REP } from "./wordsRep";
 
-export const AR: Record<WordKey, string> = {
+const BASE_AR: Record<keyof typeof BASE_EN, string> = {
+  "tab.locations": "المواقع", "tab.transfers": "التحويلات",
+  "tab.reservations": "الحجوزات", "tab.counts": "الجرد",
+  "tab.receipts": "الاستلام", "tab.byplace": "حسب الموقع",
+  "tab.variances": "فروقات الجرد",
+  "mv.k.xout": "تحويل صادر", "mv.k.xin": "تحويل وارد",
+  "mv.r.purchase": "أمر شراء", "x.k.xout": "تحويل صادر",
+  "x.k.xin": "تحويل وارد",
   cancel: "إلغاء", loading: "جارٍ تحميل المخزون",
   "who.team": "فريق المالية",
   "na.title": "غير متاح",
@@ -185,3 +197,7 @@ export const AR: Record<WordKey, string> = {
   "why.bad-level": "أدخل حد إعادة الطلب عدداً صحيحاً، 0 أو أكثر.",
   "why.unit-locked": "لا تتغير الوحدة بعد أن تصبح للصنف حركات.",
 };
+
+/** The base words and each slice's own, as one table. */
+export const AR = { ...BASE_AR, ...AR_LOC, ...AR_RES, ...AR_CNT,
+  ...AR_REO, ...AR_REP };
