@@ -187,7 +187,10 @@ function Sheet(p: { section: SectionId }) {
         )}
       </div>
       <aside className={s.side}>
-        <List title={t("nav.indexPinned")} empty={t("nav.indexNoPins")}
+        <List title={t("nav.indexPinned")}
+          empty={t(typeof matchMedia === "function"
+          && matchMedia("(hover: none)").matches
+          ? "nav.indexNoPinsTouch" : "nav.indexNoPins")}
           items={pinned.map((a) => ({ key: a.id,
             label: shortOf(a, lang), hint: t(WORD[a.section]),
             href: hrefOf(routeOf(a, c).section,

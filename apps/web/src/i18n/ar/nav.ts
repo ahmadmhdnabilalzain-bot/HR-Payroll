@@ -20,6 +20,7 @@ export const nav: ArOf<typeof en> = {
   indexRecent: "الأخيرة",
   indexSaved: "العروض المحفوظة",
   indexNoPins: "اضغط P على صفحة لتثبيتها.",
+  indexNoPinsTouch: "الصفحات المثبتة تظهر هنا.",
   indexNoRecent: "الصفحات التي تفتحها تظهر هنا.",
   indexNoSaved: "لا شيء محفوظ بعد.",
   indexSave: "حفظ هذه الصفحة",

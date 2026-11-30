@@ -17,6 +17,7 @@ export const nav = {
   indexRecent: "Recent",
   indexSaved: "Saved views",
   indexNoPins: "Press P on a page to pin it.",
+  indexNoPinsTouch: "Pinned pages show here.",
   indexNoRecent: "Pages you open will show here.",
   indexNoSaved: "Nothing saved yet.",
   indexSave: "Save this page",
