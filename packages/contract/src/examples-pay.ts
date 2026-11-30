@@ -137,9 +137,20 @@ const payrollPolicy = {
   overtimeMinMinutes: 0,
   overtimeRoundMinutes: 1,
   overtimeRounding: "nearest",
+  noAccountPolicy: "hold",
+  cutoffDay: null,
+  oneOffCap: null,
+  unjustifiedDeductionDays: 1,
+  accountsPolicy: "uae",
   version: 0,
   setBy: null,
   setAt: null,
+};
+
+const absenceDecisionInput = {
+  employeeId: IDS.employee,
+  date: "2026-03-12",
+  decision: "unjustified",
 };
 
 const payRunChain = {
@@ -169,6 +180,11 @@ export const PAY_EXAMPLES: Record<string, unknown> = {
   PayRunChainInput: { steps: payRunChain.steps },
   PayRunApprovalChain: approvalChain,
   PayrollPolicy: payrollPolicy,
+  AbsenceDecisionInput: absenceDecisionInput,
+  AbsenceDecision: { ...absenceDecisionInput, version: 1,
+    decidedBy: IDS.user, decidedAt: "2026-03-28T08:00:00Z" },
+  UnexplainedAbsenceList: { items: [{ employeeId: IDS.employee,
+    date: "2026-03-12", decision: null }] },
   PayTerms: payTerms,
   PayDeduction: payDeduction,
   PayDeductionList: { items: [payDeduction] },
