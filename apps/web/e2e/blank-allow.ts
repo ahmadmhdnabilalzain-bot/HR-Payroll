@@ -29,7 +29,8 @@ const OWN_PAGE = ["accountant", "auditor_readonly", "branch_manager",
 
 export const ALLOW: readonly Allow[] = [
   // A person's own "ask" lists: clear until the person asks.
-  { key: "#/me/clock", seats: [...OWN_PAGE, "employee"],
+  { key: "#/me/clock", seats: [...OWN_PAGE.filter((r) =>
+    r !== "office_admin" && r !== "branch_manager"), "employee"],
     why: "The clock card for a person who has not logged attendance yet " +
       "today; it fills with the first log." },
   { key: "#/me/report-incident", seats: [...OWN_PAGE, "employee"],
@@ -132,23 +133,21 @@ export const ALLOW: readonly Allow[] = [
   { key: "#/payables/bills [Waiting]", seats: ["hr", "gm"],
     why: "Supplier bills waiting for sign-off: every seeded bill is " +
       "settled, so none waits until someone sends one on screen." },
-  { key: "#/assets/register [Fully depreciated]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
+  { key: "#/assets/register [Fully depreciated]", seats: ["finance_officer",
+    "accountant"],
     why: "No seeded asset is fully depreciated yet, so the filter is " +
       "clear until the end of an asset's life." },
-  { key: "#/assets/register [Disposed]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
+  { key: "#/assets/register [Disposed]", seats: ["finance_officer",
+    "accountant"],
     why: "No asset is disposed of until someone records a disposal." },
   { key: "#/stock/low", seats: ["hr", "gm", "finance_officer",
     "accountant"],
     why: "Low stock: every seeded item is above its reorder level, so " +
       "the list is clear until a stock out takes one down." },
-  { key: "#/sales/invoices [Draft]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
+  { key: "#/sales/invoices [Draft]", seats: ["hr", "gm", "accountant"],
     why: "Sales invoices in draft: every seeded invoice is issued or " +
       "voided, so none is a draft until someone writes one on screen." },
-  { key: "#/sales/invoices [Waiting]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
+  { key: "#/sales/invoices [Waiting]", seats: ["hr", "gm", "accountant"],
     why: "Sales invoices waiting for sign-off: none waits until someone " +
       "sends one on screen." },
 ];
