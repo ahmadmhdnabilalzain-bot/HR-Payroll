@@ -6768,3 +6768,21 @@ tests; e-invoicing readiness storage; server PRO share portal; API notice
 wording. Deduction cap stays asked for (conflicting texts); no figure
 moved. Details, decisions and open items:
 docs/verification/api-people-ledger-2026-11-30.md.
+
+### 24ec. Built: Marketing (gap 2, branch claude/build-marketing)
+Module `apps/web/src/marketing` (ON in the master, no switch): campaigns by
+e-mail, message and social post with audiences drawn from CRM segments (read
+through a port) or Marketing's own list, templates, a sign-off step
+(never your own, never by someone who wrote or submitted it), a schedule and
+a SIMULATED send through a demo adapter that skips anyone without recorded
+consent or who opted out; tracked UTM links; capture forms and event
+registrations that make real CRM leads in the same step (wiring adapter, own
+fallback when CRM is absent); attribution to campaigns, funnel and cost per
+lead (spend is typed in by a person, posts nothing); events and webinars
+with capacity and a waiting list; a content calendar; a performance
+dashboard in the three 24ea categories (social media; search and website;
+AI assistants and agents) fed only by labelled demo adapters, with no
+credential asked or stored. Two seat grants (`marketing_manager`,
+`marketing_exec`); explain drawers, audit lines and Arabic parity on every
+screen. No figure moved: nothing posts or touches pay. Details, decisions
+and open items: docs/verification/marketing-2026-11-30.md.
