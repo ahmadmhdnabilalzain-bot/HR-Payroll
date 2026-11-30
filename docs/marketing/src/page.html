@@ -5,17 +5,17 @@
 <section class="page" id="p1">
   <div class="top"><img src="wordmark-ink.svg" alt="MubinFlow"><span>Comparison for decision makers &middot; as published on their public pages, November 2026</span></div>
   <h1>Every figure on a payslip can say where it came from</h1>
-  <p class="lede">MubinFlow compared with Bayzat and Keka: six things we have built that neither company shows on its public pages, and an honest list of where they lead today.</p>
+  <p class="lede">MubinFlow compared with Bayzat and Keka: six places where our product works differently, what their public pages show instead, and an honest list of where they lead today.</p>
   <p class="legend"><b>How to read this.</b> <b>Built</b> means working today in the MubinFlow demonstration product, on sample data; the server routes are tested separately and are not yet connected to the screens end to end. MubinFlow is not yet in live use at any client. <b>Shown</b> means stated on the vendor's public pages (their wording, not tested by us). <b>Not shown</b> means we did not find it on the pages we read; that is not proof it is absent. Numbers in small type point to the source list on page 3.</p>
 
   <div class="adv first"><div class="n">1</div><div>
     <h2>Why this number</h2>
     <p>Click any figure on a payslip or report. You see the rule behind it, the inputs it used and the status of its source: official, secondary, convention or unsourced. The same view exports to PDF, so a finance reviewer can keep the working with the result.</p>
-    <p class="them"><b>On their pages:</b> no per-figure explanation shown by Bayzat or Keka. Keka describes AI answers that cite sources and AI error checks, which are vendor claims.<sup>15</sup></p></div></div>
+    <p class="them"><b>On their pages:</b> no per-figure explanation shown by Bayzat or Keka. Keka describes AI answers that cite sources and AI error checks, which are vendor claims.<sup>10,15</sup></p></div></div>
 
   <div class="adv"><div class="n">2</div><div>
     <h2>Two signers, and an audit trail you can test</h2>
-    <p>A pay run moves through a chain of sign-offs in which no person signs twice. The server enforces this with a database key and trigger, not only in the screen. Account corrections need the owner's signature and a fresh second factor. The audit trail is hash-chained and has a verify check, so an auditor can confirm that no entry was changed.</p>
+    <p>A pay run moves through a chain of sign-offs in which no person signs twice. The server enforces this with a database key and trigger as well as in code. Account corrections need the owner's signature and a fresh second factor. The audit trail is hash-chained and has a verify check, so an auditor can confirm that no entry was changed.</p>
     <p class="them"><b>On their pages:</b> both show an approval step (Keka: maker-checker validation;<sup>9</sup> Bayzat: one-click payroll approval and multi-level leave approvals)<sup>1,3</sup> and audit logs.<sup>2,9</sup> A rule against repeat signers and a verifiable trail are not shown.</p></div></div>
 
   <div class="adv"><div class="n">3</div><div>
@@ -25,18 +25,18 @@
 
   <div class="adv"><div class="n">4</div><div>
     <h2>The payslip says what was not calculated</h2>
-    <p>Every payslip carries a list of what the engine did not work out. The current build lists 17 items, among them personal income tax, bonuses and commissions (no input yet), unemployment insurance and the 144-hour rule. Nobody has to read silence as a calculation.</p>
+    <p>Every payslip carries a list of what the engine did not work out. The current build lists up to 17 items, among them personal income tax, bonuses and commissions (no input yet), unemployment insurance and the 144-hour rule.</p>
     <p class="them"><b>On their pages:</b> not shown by either.</p></div></div>
 
   <div class="adv"><div class="n">5</div><div>
-    <h2>One system, from attendance to the company's own ledger</h2>
-    <p>Attendance and leave feed payroll. An approved pay run posts journals through the client's own chart of accounts into a general ledger inside the product, with trial balance, periods and close, supplier bills and bank reconciliation. There is no double entry and no separate accounting product.</p>
-    <p class="them"><b>On their pages:</b> Bayzat shows accounts payable and accounting integrations (Xero, QuickBooks, Tally; SAP, Oracle, Dynamics);<sup>2,6</sup> Keka shows payroll journals and ERP and accounting integrations.<sup>9,10</sup> A general ledger inside the product is not shown by either. We have no named connectors yet.</p></div></div>
+    <h2>One system, from time and pay to the company's own ledger</h2>
+    <p>Approved overtime and unpaid leave enter the pay run as inputs. An approved pay run posts journals through the client's own chart of accounts into a general ledger inside the product, with trial balance, periods and close, supplier bills and bank reconciliation. Nothing is keyed in twice, and there is no separate accounting product.</p>
+    <p class="them"><b>On their pages:</b> Bayzat shows accounts payable and accounting integrations (Xero, QuickBooks, Tally; SAP, Oracle, Dynamics);<sup>2,6,17</sup> Keka shows payroll journals and ERP and accounting integrations.<sup>9,10</sup> A general ledger inside the product is not shown by either. We have no named connectors yet.</p></div></div>
 
   <div class="adv"><div class="n">6</div><div>
     <h2>Configured per client: words, modules and rules</h2>
-    <p>Vocabulary, modules and rule values are set in layered packs (a bank, an insurer, a contractor) and saved as signed, versioned configuration. Four sample packs exist today.</p>
-    <p class="them"><b>On their pages:</b> Bayzat shows custom roles, policy templates and Studio apps<sup>1,4</sup> and Keka shows custom pay structures.<sup>9</sup> Per-client wording and signed, versioned configuration are not shown by either.</p></div></div>
+    <p>Vocabulary, modules and rule values are set in layered packs (a bank, an insurer, a contractor) and saved as versioned packs. Four sample packs exist today.</p>
+    <p class="them"><b>On their pages:</b> Bayzat shows custom roles, policy templates and Studio apps<sup>18,3,4</sup> and Keka shows custom pay structures.<sup>9</sup> Per-client wording and versioned packs are not shown by either.</p></div></div>
 
   <div class="foot"><span>MubinFlow statements come from our own build records, 29 to 30 November 2026.</span><span>1 / 3</span></div>
 </section>
@@ -49,12 +49,12 @@
   <div class="uae">
     <div class="adv first"><div>
       <h2>UAE rules, each with its source</h2>
-      <p>Gratuity and final settlement, the WPS salary file (SIF), leave rules, Emiratisation and NAFIS are built as rule packs. Each rule shows its source and status, and a rules-and-sources page lists them. The Emiratisation pack holds 67 rules. This describes what we built and cite; it is not a statement that any client complies with the law.</p>
+      <p>Gratuity and final settlement, the WPS salary file (SIF), leave rules, Emiratisation and NAFIS are built in, with rule packs that carry each rule's source and status and a rules-and-sources page that lists them. The Emiratisation pack holds 67 rules. This describes what we built and cite; it is not a statement that any client complies with the law.</p>
       <p class="them"><b>On their pages:</b> both show gratuity and SIF;<sup>1,10</sup> Keka shows Emiratisation ratios and GPSSA in one line each.<sup>10,11</sup> Per-rule sources are not shown.</p></div></div>
     <div class="adv first"><div>
       <h2>Exit settlement signed in the app</h2>
       <p>HR issues a settlement document from the computed figures. The leaver signs in the app with their name and a tick, and the visa-cancellation step stays locked until then. Each step can be undone and is audited. Where the law text is silent, the screen says "Needs HR decision" instead of guessing.</p>
-      <p class="them"><b>On their pages:</b> Bayzat shows a final settlement report<sup>1</sup> and Keka final-and-full settlement documents;<sup>9</sup> a document the leaver signs is not shown by either.</p></div></div>
+      <p class="them"><b>On their pages:</b> Bayzat shows a final settlement report<sup>1</sup> and Keka full-and-final settlement documents;<sup>9</sup> a document the leaver signs is not shown by either.</p></div></div>
     <div class="adv"><div>
       <h2>Warnings and discipline, decided by people</h2>
       <p>Rules for late arrival, absence without justification and hours below standard suggest a warning letter when enough events fall inside the window. HR books or declines each one; nothing is sent automatically. The case holds the person's statement, any grievance and the 30 and 60 day clocks. Every rule starts switched off until the client enters its own penalty regulation.</p>
@@ -81,9 +81,9 @@
       <tr><td>General ledger and bookkeeping inside the product</td><td class="us"><i class="s b"></i>Built</td><td><i class="s n"></i>Not shown</td><td><i class="s n"></i>Not shown</td></tr>
       <tr><td>Warning letters suggested from attendance</td><td class="us"><i class="s b"></i>Built</td><td><i class="s h"></i>App named only<sup>4</sup></td><td><i class="s n"></i>Not shown</td></tr>
       <tr><td>Arabic and English with right-to-left</td><td class="us"><i class="s b"></i>Built, review pending</td><td><i class="s h"></i>Shown<sup>8</sup></td><td><i class="s h"></i>Shown<sup>13</sup></td></tr>
-      <tr><td>Direct bank payment or exchange-house payout</td><td class="us"><i class="s n"></i>Not built (file only)</td><td><i class="s h"></i>Shown<sup>2,5</sup></td><td><i class="s n"></i>Not shown<sup>10</sup></td></tr>
+      <tr><td>Direct bank payment or exchange-house payout</td><td class="us"><i class="s n"></i>Not built (file only)</td><td><i class="s h"></i>Shown<sup>2,5</sup></td><td><i class="s n"></i>Not shown<sup>9</sup></td></tr>
       <tr><td>Native mobile app</td><td class="us"><i class="s n"></i>Not built</td><td><i class="s h"></i>Shown<sup>8</sup></td><td><i class="s h"></i>Shown<sup>16</sup></td></tr>
-      <tr><td>Named accounting and ERP connectors</td><td class="us"><i class="s n"></i>Not built</td><td><i class="s h"></i>Shown<sup>2,6</sup></td><td><i class="s h"></i>Shown<sup>10</sup></td></tr>
+      <tr><td>Named accounting and ERP connectors</td><td class="us"><i class="s n"></i>Not built</td><td><i class="s h"></i>Shown<sup>2,6</sup></td><td><i class="s h"></i>Shown<sup>10,19</sup></td></tr>
     </tbody>
   </table>
   <p class="note"><i class="s b"></i>Built (demonstration product) &nbsp; <i class="s h"></i>Shown on their public pages &nbsp; <i class="s n"></i>Not shown, or not built. Our GPSSA pension calculation is partial (unpaid-leave reduction and late additions are not computed), so it is left out of this table. Keka's Emiratisation line is one sentence of vendor wording.</p>
@@ -93,15 +93,15 @@
 <section class="page" id="p3">
   <div class="top"><img src="wordmark-ink.svg" alt="MubinFlow"><span>Comparison for decision makers &middot; as published on their public pages, November 2026</span></div>
   <h1>Where they lead today, and three questions for any demo</h1>
-  <p class="lede">An honest page is more useful to a decision maker than a flattering one. Here is what to weigh against the advantages.</p>
+  <p class="lede">Weigh these against the advantages on pages 1 and 2.</p>
 
   <div class="box">
     <h3>Where they lead today</h3>
     <div class="cols">
       <ul>
-        <li><b>Bayzat:</b> group health insurance with claims and a dashboard, corporate cards, accounts payable payments, and an exchange-house payroll route with funds confirmation and payment status.<sup>5,7</sup> It also shows AI-assisted hiring.<sup>15</sup></li>
+        <li><b>Bayzat:</b> group health insurance with claims and a dashboard, corporate cards, accounts payable payments,<sup>17</sup> and an exchange-house payroll route with funds confirmation and payment status.<sup>5,7</sup> It also shows AI-assisted hiring.<sup>15</sup></li>
         <li><b>Keka:</b> broader recruitment, performance, learning and engagement modules,<sup>15</sup> a payroll run per trade licence on one platform,<sup>11</sup> and 120+ biometric devices.<sup>11</sup></li>
-        <li><b>Both:</b> native mobile apps,<sup>8,16</sup> and stated ISO 27001 and SOC 2 Type II attestation (vendor statements; we have not seen the reports).<sup>14</sup> Both state thousands of customer companies (vendor claims).<sup>11,14</sup></li>
+        <li><b>Both:</b> native mobile apps,<sup>8,16</sup> and stated ISO 27001 and SOC 2 Type II attestation (vendor statements; we have not seen the reports).<sup>14</sup> Both state thousands of customer companies (vendor claims).<sup>10,14</sup></li>
       </ul>
       <ul>
         <li><b>Not built in MubinFlow:</b> direct bank payment (we generate the salary file; a bank channel is added once a client's bank and its file or API details are known).</li>
@@ -137,8 +137,11 @@
     <li><b>12</b> Keka help centre, article title only, help.keka.com</li>
     <li><b>13</b> Keka profile on G2 (review site), g2.com/products/keka/reviews</li>
     <li><b>14</b> Bayzat security page; Keka data processing addendum</li>
-    <li><b>15</b> Keka AI, hiring and performance pages; Bayzat applicant tracking page</li>
+    <li><b>15</b> Keka AI, hiring, performance, learning and engagement pages; Bayzat applicant tracking page</li>
     <li><b>16</b> Keka, UAE pricing page (mobile app line), keka.com/ae/pricing</li>
+    <li><b>17</b> Bayzat, accounts payable page, bayzat.com/accounts-payable</li>
+    <li><b>18</b> Bayzat, employee records page, bayzat.com/employee-records</li>
+    <li><b>19</b> Keka, home and marketplace pages (named integrations), keka.com</li>
   </ol>
   <div class="foot"><span>MubinFlow statements come from our own build records, 29 to 30 November 2026. This page makes no legal or compliance claim.</span><span>3 / 3</span></div>
 </section>
