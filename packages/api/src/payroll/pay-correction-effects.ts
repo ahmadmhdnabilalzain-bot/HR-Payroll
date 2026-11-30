@@ -2,6 +2,11 @@ import type { PayCorrectionEffect } from "@payroll/contract";
 import { appendAudit } from "../audit/audit";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
+import { originationKindOf, queueOrigination } from
+  "../ledger/staff-origination";
+import { sealerFor } from "../people/employees";
+import { dubaiDate } from "../time/dubai";
+import { sealAmounts } from "./deduction-seal";
 import { correctionPorts } from "./correction-ports";
 import type { CorrectionRow, OpenLine, StoredEffect } from
   "./pay-correction-store";
@@ -61,16 +66,28 @@ export async function applyEffects(tx: Db, deps: HandlerDeps, c: string,
     } else if (n < 0n) {
       const id = deps.newId();
       const ref = deductionRef(r.id);
+      // Sealed at rest like every deduction: no clear amount is stored.
+      const sealed = sealAmounts(
+        await sealerFor(tx, deps, c, "pay_deductions"), id, -n, null);
       await tx.query(
         `INSERT INTO pay_deductions (id, company_id, employee_id, kind,
-           ref, amount_fils, instalment_fils, consent_on_file, status,
+           ref, amount_enc, instalment_enc, consent_on_file, status,
            created_by, created_at)
-         VALUES ($1, $2, $3, 'overpayment', $4, $5, NULL, false, 'open',
-           $6, $7)`, [id, c, employeeId, ref, abs(n), actor, at]);
+         VALUES ($1, $2, $3, 'overpayment', $4, $5, $6, false, 'open',
+           $7, $8)`, [id, c, employeeId, ref, sealed.amount_enc,
+          sealed.instalment_enc, actor, at]);
       await appendAudit(tx, { companyId: c, at, actorUserId: actor,
         action: "pay-deduction.created", entityType: "pay-deduction",
         entityId: id, data: { employeeId, kind: "overpayment",
           consentOnFile: false } });
+      // What the run will take back is owed to the company: debit the
+      // receivable once, as a loan or a charge does.
+      const origin = originationKindOf("overpayment");
+      if (origin !== null) {
+        await queueOrigination(tx, deps, c, { kind: origin,
+          sourceType: "pay-deduction", sourceId: id, amount: -n,
+          date: dubaiDate(new Date(at)), by: actor }, at);
+      }
       out.push({ kind: "deduction", employeeId, direction: "owed-back",
         amountFils: abs(n), status: "carried", reference: ref });
     }

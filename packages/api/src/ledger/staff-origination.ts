@@ -41,6 +41,8 @@ export function originationKindOf(deductionKind: string)
   : OriginationKind | null {
   switch (deductionKind) {
     case "loan": return "loan";
+    // Pay paid in excess and owed back: a receivable like an advance.
+    case "overpayment": return "advance";
     case "violation":
     case "damage": return "fine";
     default: return null;
@@ -77,7 +79,8 @@ export async function backfillOriginationPosting(tx: Db, deps: HandlerDeps,
     `SELECT d.id, d.kind, d.amount_fils, d.instalment_fils, d.amount_enc,
        d.instalment_enc, d.created_by, d.created_at
      FROM pay_deductions d
-     WHERE d.company_id = $1 AND d.kind IN ('loan', 'violation', 'damage')
+     WHERE d.company_id = $1 AND d.kind IN ('loan', 'violation',
+       'damage', 'overpayment')
        AND NOT EXISTS (SELECT 1 FROM posting_events e
          WHERE e.company_id = d.company_id
            AND e.source_type = 'pay-deduction'
