@@ -3,7 +3,14 @@ import { hrefOf } from "../demo/route";
 import type { ViewProps } from "../kernel/ui";
 import { Loading } from "../ui/templates";
 import { Amt, Method, Page, Tabs } from "./Bits";
+import { ByPlacePage } from "./ByPlace";
+import { CountsPage } from "./Counts";
 import { ItemForm, ItemList } from "./Items";
+import { LocationsPage } from "./Locations";
+import { ReceiptsPage } from "./Receipts";
+import { ReservationsPage } from "./Reservations";
+import { TransfersPage } from "./Transfers";
+import { VariancesPage } from "./Variances";
 import { ItemPage } from "./ItemPage";
 import { LowPage } from "./Low";
 import { MoveForm } from "./MoveForm";
@@ -57,7 +64,7 @@ function Overview(p: { st: Stock }) {
 
 function Routed(p: { st: Stock; rest: string[] }) {
   const { st } = p;
-  const [a, b, c, d] = p.rest;
+  const [a, b, c, d, e] = p.rest;
   if (a === "items") {
     if (b === "new") return <ItemForm st={st} id="" />;
     if (b === undefined) return <ItemList st={st} />;
@@ -67,9 +74,21 @@ function Routed(p: { st: Stock; rest: string[] }) {
   if (a === "movements") {
     if (b === "new") return <MoveForm st={st}
       {...(c === undefined ? {} : { itemId: c })}
-      {...(d === undefined ? {} : { kind: d })} />;
+      {...(d === undefined ? {} : { kind: d })}
+      {...(e === undefined ? {} : { resId: e })} />;
     return <MovementsPage st={st} />;
   }
+  if (a === "locations") return <LocationsPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "transfers") return <TransfersPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "reservations") return <ReservationsPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "counts") return <CountsPage st={st} rest={p.rest.slice(1)} />;
+  if (a === "receipts") return <ReceiptsPage st={st}
+    rest={p.rest.slice(1)} />;
+  if (a === "by-place") return <ByPlacePage st={st} rest={[]} />;
+  if (a === "variances") return <VariancesPage st={st} rest={[]} />;
   if (a === "low") return <LowPage st={st} />;
   if (a === "valuation") return <ValuationPage st={st} />;
   return <Overview st={st} />;

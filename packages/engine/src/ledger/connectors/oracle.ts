@@ -6,7 +6,7 @@ import type { Target } from "./types";
  * Oracle: the general ledger journal import interface (a status of NEW,
  * a ledger, accounting date as year/month/day, the account in segment 1,
  * entered debit and credit). Supplier and customer files follow the
- * product's own sheet names. A mapper only: not certified or endorsed.
+ * product's own sheet names. A mapper only: no endorsement is implied.
  */
 const HEAD = ["STATUS", "LEDGER_ID", "ACCOUNTING_DATE", "CURRENCY_CODE",
   "DATE_CREATED", "ACTUAL_FLAG", "USER_JE_CATEGORY_NAME",

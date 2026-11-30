@@ -1,5 +1,6 @@
 import { useDemo } from "../demo/state";
 import { DropBar } from "../docread/DropDocument";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import { Money } from "../ui/Money";
 import { FilterList, StatusPill } from "../ui/templates";
@@ -17,81 +18,92 @@ const VTONE = { "in-service": "ok", workshop: "warn",
 /** `#/fleet/vehicles`: the company cars, each opening its record. */
 export function Vehicles() {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const rows = visibleVehicles(data, state, w);
   const name = (id: string | undefined): string => id === undefined
-    ? "Nobody" : data.people.person(id)?.name.en ?? id;
+    ? tr("swFleetIt.flNobody") : data.people.person(id)?.name.en ?? id;
   const doc = (xs: VehicleView[]): PdfDoc => ({ kind: "list",
-    title: "Company cars", subtitle: `${xs.length} cars`, landscape: true,
-    sections: [{ table: { columns: ["Plate", "Car", "Held by", "Status",
-      "Registration ends", "Insurance ends"], rows: xs.map((v) => [
+    title: tr("swFleetIt.flCarsTitle"),
+    subtitle: tr("swFleetIt.flCarsSub", { n: xs.length }), landscape: true,
+    sections: [{ table: { columns: [tr("swFleetIt.flColPlate"),
+      tr("swFleetIt.flColCar"), tr("swFleetIt.flColHeldBy"),
+      tr("swFleetIt.flColStatus"), tr("swFleetIt.flColRegEnds"),
+      tr("swFleetIt.flColInsEnds")], rows: xs.map((v) => [
       data.fleet.plateText(v.plate), `${v.year} ${data.fleet.vehicleName(
         v)}`, name(v.holder?.employeeId), data.fleet.statusText[v.status],
       dayWord(v.registrationEndsOn), dayWord(v.insuranceEndsOn)]) } }] });
   return (
-    <FilterList title="Company cars"
-      lede={isOffice(state.role) ? "Every car, who holds it and when its " +
-        "papers and service run out. Registration and insurance are in " +
-        "Documents expiring too." : "The cars your team holds."}
-      meta={<span>Fleet: {forFleetCount(data, state)}</span>}
+    <FilterList title={tr("swFleetIt.flCarsTitle")}
+      lede={isOffice(state.role) ? tr("swFleetIt.flCarsLedeOffice")
+        : tr("swFleetIt.flCarsLedeOther")}
+      meta={<span>{tr("swFleetIt.flFleetMeta", {
+        n: forFleetCount(data, state) })}</span>}
       rows={rows} rowKey={(v) => v.id}
       searchText={(v) => `${data.fleet.plateText(v.plate)} ${
         data.fleet.vehicleName(v)} ${name(v.holder?.employeeId)}`}
       rowHref={(v) => itemHref("vehicle", v.id)}
       {...(isOffice(state.role) ? { pdf: doc } : {})}
-      segments={[{ id: "road", label: "On the road", match: (v) =>
-        v.status !== "disposed" },
-      { id: "free", label: "Not held", match: (v) => v.holder === null &&
-        v.status === "in-service" },
-      { id: "shop", label: "In the workshop", match: (v) =>
+      segments={[{ id: "road", label: tr("swFleetIt.flSegRoad"),
+        match: (v) => v.status !== "disposed" },
+      { id: "free", label: tr("swFleetIt.flSegFree"), match: (v) =>
+        v.holder === null && v.status === "in-service" },
+      { id: "shop", label: tr("swFleetIt.flSegShop"), match: (v) =>
         v.status === "workshop" },
-      { id: "gone", label: "Disposed", match: (v) =>
+      { id: "gone", label: tr("swFleetIt.flSegGone"), match: (v) =>
         v.status === "disposed" },
-      { id: "all", label: "All", match: () => true }]}
+      { id: "all", label: tr("swFleetIt.flSegAll"), match: () => true }]}
       columns={[
-        { key: "p", label: "Plate", render: (v) => data.fleet.plateText(
+        { key: "p", label: tr("swFleetIt.flColPlate"),
+          render: (v) => data.fleet.plateText(
           v.plate) },
-        { key: "c", label: "Car", render: (v) => `${v.year} ${v.colour} ${
+        { key: "c", label: tr("swFleetIt.flColCar"),
+          render: (v) => `${v.year} ${v.colour} ${
           data.fleet.vehicleName(v)}` },
-        { key: "h", label: "Held by", render: (v) => name(
+        { key: "h", label: tr("swFleetIt.flColHeldBy"), render: (v) => name(
           v.holder?.employeeId) },
-        { key: "s", label: "Status", render: (v) => (
+        { key: "s", label: tr("swFleetIt.flColStatus"), render: (v) => (
           <StatusPill tone={VTONE[v.status]}>{data.fleet.statusText[
             v.status]}</StatusPill>) },
-        { key: "r", label: "Registration ends", render: (v) => dayWord(
+        { key: "r", label: tr("swFleetIt.flColRegEnds"), render: (v) => dayWord(
           v.registrationEndsOn) },
-        { key: "i", label: "Insurance ends", render: (v) => dayWord(
+        { key: "i", label: tr("swFleetIt.flColInsEnds"), render: (v) => dayWord(
           v.insuranceEndsOn) },
-        { key: "k", label: "Odometer", end: true, render: (v) => kmText(
+        { key: "k", label: tr("swFleetIt.flColOdometer"), end: true,
+          render: (v) => kmText(
           v.odometerKm) }]}
-      empty="No cars to show." />
+      empty={tr("swFleetIt.flEmptyCars")} />
   );
 }
 
 /** `#/fleet/fines`: the fines inbox. Employees use My car and fines. */
 export function Fines() {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const rows = visibleFines(data, state, w);
   const office = isOffice(state.role);
   const name = (id: string | null): string => id === null
-    ? "Driver not on record" : data.people.person(id)?.name.en ?? id;
+    ? tr("swFleetIt.flNoDriver") : data.people.person(id)?.name.en ?? id;
   const doc = (xs: FineView[]): PdfDoc => ({ kind: "list",
-    title: "Traffic fines", subtitle: `${xs.length} fines`, landscape: true,
-    sections: [{ table: { columns: ["Notice", "Date and time", "Car",
-      "Driver", "Offence", "Amount", "Status"], rows: xs.map((f) => [
+    title: tr("swFleetIt.flFinesTitle"),
+    subtitle: tr("swFleetIt.flFinesSub", { n: xs.length }), landscape: true,
+    sections: [{ table: { columns: [tr("swFleetIt.flColNotice"),
+      tr("swFleetIt.flColDateTime"), tr("swFleetIt.flColCar"),
+      tr("swFleetIt.flColDriver"), tr("swFleetIt.flColOffence"),
+      tr("swFleetIt.flColAmount"), tr("swFleetIt.flColStatus")],
+      rows: xs.map((f) => [
       f.fine.number, momentWord(f.fine.at), data.fleet.plateText(
         f.vehicle.plate), name(f.driverId), f.fine.offence,
       { fils: f.fine.amount }, FINE_TEXT[f.status]]) } }] });
   return (
     <>
     <DropBar target="fine" />
-    <FilterList title="Traffic fines"
-      lede={state.role === "gm" ? "Fines the company is asked to pay, and " +
-        "recovery proposals, waiting for your sign-off."
-        : "Each fine is linked to the car and to whoever held it at that " +
-          "date and time, and the driver is told in the app."}
-      meta={<span>Fleet: {forFleetCount(data, state)}</span>}
+    <FilterList title={tr("swFleetIt.flFinesTitle")}
+      lede={state.role === "gm" ? tr("swFleetIt.flFinesLedeGm")
+        : tr("swFleetIt.flFinesLedeOther")}
+      meta={<span>{tr("swFleetIt.flFleetMeta", {
+        n: forFleetCount(data, state) })}</span>}
       rows={rows} rowKey={(f) => f.id}
       searchText={(f) => `${f.fine.number} ${f.fine.offence} ${
         data.fleet.plateText(f.vehicle.plate)} ${name(f.driverId)}`}
@@ -100,30 +112,36 @@ export function Fines() {
         : { id: f.driverId, name: name(f.driverId) }}
       {...(office ? { pdf: doc } : {})}
       segments={[
-        { id: "act", label: state.role === "gm" ? "To sign off" : "To act on",
-          match: (f) => state.role === "gm" ? f.waiting !== null
+        { id: "act", label: tr(state.role === "gm" ? "swFleetIt.flSegSign"
+          : "swFleetIt.flSegAct"), match: (f) => state.role === "gm" ?
+            f.waiting !== null
             : f.status === "new" || f.status === "driver-notified" ||
               f.status === "disputed" },
-        { id: "mid", label: "In progress", match: (f) =>
+        { id: "mid", label: tr("swFleetIt.flSegMid"), match: (f) =>
           f.status === "to-recover" || f.waiting !== null },
-        { id: "done", label: "Settled", match: (f) =>
+        { id: "done", label: tr("swFleetIt.flSegDone"), match: (f) =>
           f.status === "paid-by-company" || f.status === "recovered" ||
           f.status === "closed" },
-        { id: "all", label: "All", match: () => true }]}
+        { id: "all", label: tr("swFleetIt.flSegAll"), match: () => true }]}
       columns={[
-        { key: "n", label: "Fine", render: (f) => `${f.fine.offence}, ${
+        { key: "n", label: tr("swFleetIt.flColFine"),
+          render: (f) => `${f.fine.offence}, ${
           data.fleet.plateText(f.vehicle.plate)}` },
-        { key: "w", label: "When", render: (f) => momentWord(f.fine.at) },
-        { key: "d", label: "Driver at the time", render: (f) =>
+        { key: "w", label: tr("swFleetIt.flColWhen"),
+          render: (f) => momentWord(f.fine.at) },
+        { key: "d", label: tr("swFleetIt.flColDriverThen"), render: (f) =>
           name(f.driverId) },
-        { key: "a", label: "Amount", end: true, render: (f) => (
+        { key: "a", label: tr("swFleetIt.flColAmount"), end: true,
+          render: (f) => (
           <Money value={f.fine.amount} size="sm" />) },
-        { key: "p", label: "Points", end: true, render: (f) =>
+        { key: "p", label: tr("swFleetIt.flColPoints"), end: true,
+          render: (f) =>
           f.fine.points },
-        { key: "s", label: "Status", render: (f) => (
+        { key: "s", label: tr("swFleetIt.flColStatus"), render: (f) => (
           <StatusPill tone={TONE[f.status]}>{f.waiting === null
-            ? FINE_TEXT[f.status] : "Waiting for sign-off"}</StatusPill>) }]}
-      empty="No fines to show." />
+            ? FINE_TEXT[f.status]
+            : tr("swFleetIt.flWaitingSign")}</StatusPill>) }]}
+      empty={tr("swFleetIt.flEmptyFines")} />
     </>
   );
 }
@@ -131,32 +149,38 @@ export function Fines() {
 /** `#/fleet/reminders`: what is due, each opening its record. */
 export function Reminders() {
   const { data } = useDemo();
+  const { t: tr } = useLocale();
   const w = useWorld();
   const rows = dueReminders(data, w);
   const doc = (xs: Reminder[]): PdfDoc => ({ kind: "list",
-    title: "Fleet reminders", subtitle: `${xs.length} due`,
-    sections: [{ table: { columns: ["Reminder", "What", "Date"],
+    title: tr("swFleetIt.flRemTitle"),
+    subtitle: tr("swFleetIt.flRemSub", { n: xs.length }),
+    sections: [{ table: { columns: [tr("swFleetIt.flColReminder"),
+      tr("swFleetIt.flColWhat"), tr("swFleetIt.flColDate")],
       rows: xs.map((r) => [KIND_WORD[r.kind], r.title, dayWord(r.dueOn)]) }
     }] });
   return (
-    <FilterList title="Fleet reminders"
-      lede={"Made by the system from the dates and the notices: papers " +
-        "that end, services, early-payment windows and driving licences."}
+    <FilterList title={tr("swFleetIt.flRemTitle")}
+      lede={tr("swFleetIt.flRemLede")}
       rows={rows} rowKey={(r) => r.id} pdf={doc}
       searchText={(r) => `${r.title} ${KIND_WORD[r.kind]}`}
       rowHref={(r) => itemHref("fleet-reminder", r.id)}
-      segments={[{ id: "all", label: "All", match: () => true },
+      segments={[{ id: "all", label: tr("swFleetIt.flSegAll"),
+        match: () => true },
         ...(["registration", "insurance", "service", "discount",
           "licence"] as const).map((k) => ({ id: k, label: KIND_WORD[k],
           match: (r: Reminder) => r.kind === k }))]}
       columns={[
-        { key: "k", label: "Reminder", render: (r) => KIND_WORD[r.kind] },
-        { key: "t", label: "What", render: (r) => r.title },
-        { key: "d", label: "Date", render: (r) => dayWord(r.dueOn) },
-        { key: "s", label: "State", render: (r) => (
+        { key: "k", label: tr("swFleetIt.flColReminder"),
+          render: (r) => KIND_WORD[r.kind] },
+        { key: "t", label: tr("swFleetIt.flColWhat"), render: (r) => r.title },
+        { key: "d", label: tr("swFleetIt.flColDate"),
+          render: (r) => dayWord(r.dueOn) },
+        { key: "s", label: tr("swFleetIt.flColState"), render: (r) => (
           <StatusPill tone={r.daysLeft < 0 ? "stop" : "warn"}>{r.daysLeft <
-            0 ? "Past" : r.daysLeft === 0 ? "Today"
-              : `${r.daysLeft} days`}</StatusPill>) }]}
-      empty="Nothing is due." />
+            0 ? tr("swFleetIt.flPast") : r.daysLeft === 0 ?
+            tr("swFleetIt.flToday") : tr("swFleetIt.flDaysLeft", {
+              n: r.daysLeft })}</StatusPill>) }]}
+      empty={tr("swFleetIt.flEmptyRem")} />
   );
 }

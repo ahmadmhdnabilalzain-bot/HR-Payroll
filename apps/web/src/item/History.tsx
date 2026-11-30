@@ -15,17 +15,16 @@ import s from "./item.module.css";
  */
 export function History(p: { m: ItemModel }) {
   const { state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const mask = useMaskText();
   const src = useReportsSource();
   const rows = trailOf(p.m, src.auditWith(state.auditAdded).rows);
   const facts = datedFacts(p.m);
   return (
     <aside className={s.history} aria-labelledby="item-history">
-      <h2 id="item-history" className={s.h2}>History</h2>
+      <h2 id="item-history" className={s.h2}>{t("swMisc.itemHistory")}</h2>
       {rows.length === 0 ? (
-        <p className={s.quiet}>Nobody has acted on this yet. Each step you
-          take here is written down with your name.</p>
+        <p className={s.quiet}>{t("swMisc.itemNoHistory")}</p>
       ) : (
         <ol className={s.trail}>
           {rows.map((r) => (
@@ -40,7 +39,7 @@ export function History(p: { m: ItemModel }) {
       )}
       {facts.length > 0 && (
         <>
-          <h3 className={s.h3}>From the record</h3>
+          <h3 className={s.h3}>{t("swMisc.itemFromRecord")}</h3>
           <ol className={s.trail}>
             {facts.map((f) => (
               <li key={`${f.label}-${f.iso ?? ""}`}>

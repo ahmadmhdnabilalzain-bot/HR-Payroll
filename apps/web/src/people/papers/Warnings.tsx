@@ -1,4 +1,6 @@
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import b from "../../ui/button.module.css";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
 import { History, type HistoryItem } from "./History";
@@ -15,39 +17,41 @@ const LIST = hrefOf("people", "papers", "warnings");
 /** P47: warnings and disciplinary records (records only). */
 export function Warnings() {
   const p = usePapers();
+  const { t } = useLocale();
   const rows = warningRows(p.data, p.state);
   return (
-    <FilterList title="Warnings"
-      lede="Disciplinary records. They record what happened; no
-        deduction or penalty is worked out here."
+    <FilterList title={t("swRequests.warnTitle")}
+      lede={t("swRequests.warnLede")}
       rows={rows} rowKey={(w) => w.id}
       searchText={(w) => `${w.level} ${p.nameOf(w.employeeId)}`}
       rowHref={(w) => hrefOf("people", "papers", "warnings", w.id)}
       segments={[
-        { id: "draft", label: "Drafts", match: (w) => w.status === "draft" },
-        { id: "all", label: "All", match: () => true },
+        { id: "draft", label: t("swRequests.warnSegDrafts"),
+          match: (w) => w.status === "draft" },
+        { id: "all", label: t("swRequests.segAll"), match: () => true },
       ]}
       columns={[
-        { key: "l", label: "Warning", render: (w) => (
+        { key: "l", label: t("swRequests.warnColWarning"), render: (w) => (
           <Stack main={w.level} sub={p.nameOf(w.employeeId)} />) },
-        { key: "r", label: "Reason", render: (w) => w.reason },
-        { key: "s", label: "Status", render: (w) => {
+        { key: "r", label: t("swRequests.colReason"),
+          render: (w) => w.reason },
+        { key: "s", label: t("swRequests.colStatus"), render: (w) => {
           const [word, tone] = WARNING_STATUS[w.status];
           return <Status word={word} tone={tone} />;
         } },
       ]}
-      empty="No drafts. A warning starts from what attendance shows." />
+      empty={t("swRequests.warnEmpty")} />
   );
 }
 
-function historyOf(p: Papers, w: WarningRow): HistoryItem[] {
-  const out: HistoryItem[] = [{ text: `Prepared by ${p.nameOf(w.issuedById)}`,
-    tone: "info" }];
+function historyOf(p: Papers, w: WarningRow, t: T): HistoryItem[] {
+  const out: HistoryItem[] = [{ text: t("swRequests.warnHistPrepared",
+    { name: p.nameOf(w.issuedById) }), tone: "info" }];
   if (w.step !== null) {
     const [word, tone] = WARNING_STATUS[w.status];
     out.push({ text: p.byLine(VERB[w.status] ?? word, w.step), tone });
   } else if (w.status === "closed") {
-    out.push({ text: "Given and closed", tone: "quiet" });
+    out.push({ text: t("swRequests.warnHistGiven"), tone: "quiet" });
   }
   return out;
 }
@@ -55,9 +59,11 @@ function historyOf(p: Papers, w: WarningRow): HistoryItem[] {
 /** One warning: the reason, the evidence, then issue or discard. */
 export function WarningRecord(props: { id: string }) {
   const p = usePapers();
+  const { t } = useLocale();
   const w = warningRows(p.data, p.state).find((x) => x.id === props.id);
   if (w === undefined) {
-    return <NotFound what="warning" back="Warnings" href={LIST} />;
+    return <NotFound what="warning" back={t("swRequests.warnTitle")}
+      href={LIST} />;
   }
   const [word] = WARNING_STATUS[w.status];
   const act = (status: string, msg: string): void =>
@@ -65,39 +71,45 @@ export function WarningRecord(props: { id: string }) {
   const actions = w.status === "draft" ? (
     <>
       <button type="button" className={`${b.btn} ${b.primary}`}
-        onClick={() => act("issued", "Warning issued.")}>
-        Issue warning</button>
+        onClick={() => act("issued", t("swRequests.warnIssuedMsg"))}>
+        {t("swRequests.warnIssue")}</button>
       <button type="button" className={`${b.btn} ${b.quiet}`}
-        onClick={() => act("discarded", "Draft discarded.")}>
-        Discard draft</button>
+        onClick={() => act("discarded",
+          t("swRequests.warnDiscardedMsg"))}>
+        {t("swRequests.warnDiscard")}</button>
     </>
   ) : w.step !== null ? (
     <button type="button" className={`${b.btn} ${b.secondary}`}
       onClick={() => p.dispatch({ type: "paper-undo", id: w.id })}>
-      Back to draft</button>
+      {t("swRequests.warnBackDraft")}</button>
   ) : undefined;
   return (
-    <RecordTabs title={w.level} back={{ label: "Warnings", href: LIST }}
+    <RecordTabs title={w.level}
+      back={{ label: t("swRequests.warnTitle"), href: LIST }}
       lede={`${p.nameOf(w.employeeId)}, ${p.roleOf(w.employeeId)}`}
-      stats={[{ label: "Status", value: word },
-        { label: "Prepared by", value: p.nameOf(w.issuedById) },
-        { label: "Days recorded", value: String(w.evidence.length) }]}
+      stats={[{ label: t("swRequests.colStatus"), value: word },
+        { label: t("swRequests.wordPrepBy"),
+          value: p.nameOf(w.issuedById) },
+        { label: t("swRequests.warnDaysRecorded"),
+          value: String(w.evidence.length) }]}
       actions={actions}
       tabs={[
-        { id: "reason", label: "Reason", render: () => (
+        { id: "reason", label: t("swRequests.colReason"), render: () => (
           <div className={s.block}>
             <p>{w.reason}</p>
             <KeyValues items={[
-              { label: "Person", value: <a className={s.link}
+              { label: t("swRequests.colPerson"),
+                value: <a className={s.link}
                 href={hrefOf("people", w.employeeId)}>
                 {p.nameOf(w.employeeId)}</a> },
-              { label: "Dates", value: w.evidence.map((e) => p.when(e))
-                .join(", ") },
-              { label: "Deduction", value: w.deductionNote },
+              { label: t("swRequests.warnKvDates"), value: w.evidence
+                .map((e) => p.when(e)).join(", ") },
+              { label: t("swRequests.warnKvDeduction"),
+                value: w.deductionNote },
             ]} />
           </div>) },
-        { id: "history", label: "History",
-          render: () => <History items={historyOf(p, w)} /> },
+        { id: "history", label: t("swRequests.tabHistory"),
+          render: () => <History items={historyOf(p, w, t)} /> },
         signTab(`warning:${w.id}`),
       ]} />
   );

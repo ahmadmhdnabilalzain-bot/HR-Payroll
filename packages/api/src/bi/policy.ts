@@ -1,15 +1,16 @@
 import type { ReqCtx } from "../http/context";
+import { allowedFor } from "./allow";
 import type { TokenPolicy } from "./handlers";
 
 interface Role { role: string }
 
 /**
  * The creator's seat, read from the key's own record and membership.
- * The dataset allow-list is held outside this module (it needs a
- * stored column); until it is wired the answer is none: default deny.
+ * The dataset allow-list is the key's rows in bi_dataset_allow (migration
+ * 2094); no rows means none: default deny.
  */
 export function dbPolicy(allowed: (ctx: ReqCtx) => Promise<readonly string[]>
-  = async () => []): TokenPolicy {
+  = allowedFor): TokenPolicy {
   return { allowed,
     async creatorRole(ctx) {
       const [r] = await ctx.tx.query<Role>(

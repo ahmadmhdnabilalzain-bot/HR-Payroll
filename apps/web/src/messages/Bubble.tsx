@@ -5,9 +5,11 @@ import type {
   Conversation,
 } from "../demo/data/messages-types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
 import { entityTag, nameOf, spansEntities } from "./cross";
 import { meOf, receiptOf, refHref, seenBy, timeOf } from "./model";
+import { RECEIPT_KEY } from "./words";
 import m from "./messages.module.css";
 
 /**
@@ -19,6 +21,7 @@ import m from "./messages.module.css";
 export function Bubble(p: { msg: ChatMessage; conv: Conversation;
   mask(t: string): string; replyOf: ChatMessage | null;
   showName: boolean; last: boolean; onReply(): void }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const me = meOf(data, state);
   const x = p.msg;
@@ -29,10 +32,10 @@ export function Bubble(p: { msg: ChatMessage; conv: Conversation;
   const group = p.conv.kind !== "direct";
   const receipt = ((): string | null => {
     if (!mine || !p.last) return null;
-    if (!group) return receiptOf(data, state, x);
+    if (!group) return t(RECEIPT_KEY[receiptOf(data, state, x)]);
     const v = seenBy(data, state, x);
-    return v.seen === 0 ? receiptOf(data, state, x)
-      : `Seen by ${String(v.seen)} of ${String(v.of)}`;
+    return v.seen === 0 ? t(RECEIPT_KEY[receiptOf(data, state, x)])
+      : t("swRecon.msgSeenBy", { seen: v.seen, of: v.of });
   })();
   return (
     <div className={m.msg} data-mine={mine}>
@@ -45,7 +48,7 @@ export function Bubble(p: { msg: ChatMessage; conv: Conversation;
         {p.replyOf !== null && (
           <p className={m.quote}>
             <span className={m.quoteWho}>
-              {p.replyOf.fromId === me ? "You"
+              {p.replyOf.fromId === me ? t("swRecon.msgYou")
                 : nameOf(data, p.replyOf.fromId)}
             </span>
             <span className={m.quoteText}>{p.mask(p.replyOf.text)}</span>
@@ -57,14 +60,15 @@ export function Bubble(p: { msg: ChatMessage; conv: Conversation;
       </div>
       <span className={m.meta}>
         <span className="visually-hidden">
-          {mine ? "You" : from}{", "}
+          {mine ? t("swRecon.msgYou") : from}{", "}
         </span>
         <time dateTime={x.at}>{timeOf(x.at)}</time>
         {receipt !== null && <span className={m.receipt}>{receipt}</span>}
         <button type="button" className={m.replyBtn} onClick={p.onReply}
-          aria-label={`Reply to ${mine ? "your message" : from}`}>
+          aria-label={t("swRecon.msgReplyTo", { who: mine
+            ? t("swRecon.msgYourMessage") : from })}>
           <Icon name="reply" size={14} />
-          <span aria-hidden="true">Reply</span>
+          <span aria-hidden="true">{t("swRecon.msgReply")}</span>
         </button>
       </span>
     </div>
@@ -73,11 +77,12 @@ export function Bubble(p: { msg: ChatMessage; conv: Conversation;
 
 /** Sample attachments: a name and a size; nothing is stored. */
 export function Files(p: { files: ChatFile[]; mask(t: string): string }) {
+  const { t } = useLocale();
   return (
-    <ul className={m.files} aria-label="Attachments">
+    <ul className={m.files} aria-label={t("swRecon.msgAttachments")}>
       {p.files.map((f) => (
         <li key={f.name} className={m.file}
-          title="A sample file: nothing is stored in the demo">
+          title={t("swRecon.msgSampleFile")}>
           <Icon name={f.type === "Image" ? "eye" : "file"} />
           <span className={m.fileName}>{p.mask(f.name)}</span>
           <span className={m.fileSize}>{f.sizeText}</span>
@@ -90,9 +95,10 @@ export function Files(p: { files: ChatFile[]; mask(t: string): string }) {
 /** Links to a request, task, payslip line or document. Only what the
  * viewer may open is a link; the rest is a plain chip. */
 export function Refs(p: { refs: ChatRef[]; mask(t: string): string }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   return (
-    <ul className={m.refs} aria-label="Linked items">
+    <ul className={m.refs} aria-label={t("swRecon.msgLinkedItems")}>
       {p.refs.map((r) => {
         const href = refHref(data, state, r);
         const label = p.mask(r.label);

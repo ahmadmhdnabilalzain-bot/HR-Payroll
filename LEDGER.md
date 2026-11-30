@@ -6267,3 +6267,22 @@ docs/verification/reports-builder-2026-11-30.md.
   Map: docs/specs/module-wiring-map.md; proof: docs/verification/
   ports-wiring-2026-11-30.md. Purchase journals join the ledger hook; no
   double posting of received stock.
+### 24dz. Owner rulings, 30 Nov 2026 evening: WPS and bank transfer, El Nilein logo, 'bank' wording
+- WPS and bank transfer are TWO flows (corrected the same evening; an earlier
+  version of this entry wrongly merged them). WPS is the SALARY route: the
+  salary file goes to the bank's WPS integration (the SIF file, the bank's
+  result lines, the 'Demo channel' in the demo). A BANK TRANSFER is the
+  separate flow for normal payments: suppliers, other payments, refunds.
+  Salary is never presented as an ordinary transfer, and ordinary payments
+  never as WPS. The old open question 24ba ('WPS file or transfer') is
+  closed with this.
+- El Nilein logo (24u): no logo image. The client name stays as TEXT. Closed.
+- Hospitality and logistics sector profiles (UAE-012): sector presets
+  (configuration data), built in task 19 (build-people-core).
+- 'Bank' wording: controller decision (technical, not a business choice):
+  the master repo's English screens say 'the company' wherever the client is
+  not a bank; 'the bank' stays in the demo's sample text and in places that
+  mean the client's bank (salary file, bank account). 'Central bank' is
+  removed from the request panel for every client.
+- Working rule from the owner: decide technical and domain questions from
+  UAE rules and standards first; ask the owner only about business choices.

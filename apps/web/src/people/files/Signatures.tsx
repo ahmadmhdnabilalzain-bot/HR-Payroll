@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { OpenDocument } from "../../docs/OpenDocument";
 import { useDemo } from "../../demo/state";
@@ -66,6 +67,7 @@ export function Signatures(p: { rest: string[] }) {
 }
 
 function SignRecord(p: { row: EsignRow }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const { row } = p;
   const trail = trailOf(data, state, row);
@@ -76,7 +78,7 @@ function SignRecord(p: { row: EsignRow }) {
         { label: E.signers, value: String(row.doc.signers.length) },
         { label: E.about, value: row.doc.subjectName }]}
       tabs={[
-        { id: "sign", label: "Signing", render: () => (
+        { id: "sign", label: t("swPeopleRest.filesSigning"), render: () => (
           <div className={s.page}>
             <p className={s.note}>{data.esign.note}</p>
             <SignBlock docId={row.doc.id} heading={false} />

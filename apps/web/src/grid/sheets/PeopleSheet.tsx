@@ -24,7 +24,7 @@ const ON_KEY = "on";
  * nothing moves until then). Everything else is read only.
  */
 export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
-  const { lang } = useLocale();
+  const { lang, t: tr } = useLocale();
   const { data, state, dispatch, source } = useDemo();
   const hr = state.role === "hr";
   const issued = useFileIssued();
@@ -40,33 +40,35 @@ export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
   const today = data.moves.asOf;
 
   const cols: GridCol<Person>[] = [
-    { key: "number", label: "Number", min: 90, grow: 0.6,
+    { key: "number", label: tr("swMisc.pplColNumber"), min: 90, grow: 0.6,
       text: (x) => x.number },
-    { key: "name", label: "Name", min: 170, grow: 1.4,
+    { key: "name", label: tr("swMisc.pplColName"), min: 170, grow: 1.4,
       text: (x) => x.name[lang] },
-    { key: "role", label: "Role", text: (x) => x.role[lang] },
-    { key: "department", label: "Department",
+    { key: "role", label: tr("swMisc.pplColRole"), text: (x) => x.role[lang] },
+    { key: "department", label: tr("swMisc.pplColDepartment"),
       text: (x) => x.department[lang] },
-    { key: "branch", label: "Place", text: (x) => x.branch[lang] },
-    { key: DEPT_KEY, label: "Move to department",
+    { key: "branch", label: tr("swMisc.pplColPlace"), text: (x) =>
+      x.branch[lang] },
+    { key: DEPT_KEY, label: tr("swMisc.pplColMove"),
       text: () => "", editable: movable,
       show: (x, t) => t !== "" ? t : movable(x) ? "" : waiting.has(x.id)
-        ? "Transfer waiting" : "",
+        ? tr("swMisc.pplTransferWaiting") : "",
       check: (_x, t) => depts.some((d) => d.toLowerCase() ===
-        t.trim().toLowerCase()) ? null : { message: "That is not a " +
-        "department on the list.", ...fixOf(suggestName(t, depts)) } },
-    { key: ON_KEY, label: "Starts on", text: () => "", editable: movable,
+        t.trim().toLowerCase()) ? null : { message: tr("swMisc.pplNotDept"),
+        ...fixOf(suggestName(t, depts)) } },
+    { key: ON_KEY, label: tr("swMisc.pplColStarts"), text: () => "", editable:
+      movable,
       check: (_x, t) => !isIsoDate(t.trim())
-        ? { message: "Write the date as year-month-day, like 2026-11-01.",
+        ? { message: tr("swMisc.pplDateFormat"),
           ...fixOf(suggestDate(t)) }
-        : t.trim() <= today ? { message: "A move must start after " +
-          `${today}.` } : null },
-    ...(noPay ? [] : [{ key: IBAN_KEY, label: "Bank account (IBAN)",
+        : t.trim() <= today ? { message: tr("swMisc.pplMoveAfter", { date: today
+          }) } : null },
+    ...(noPay ? [] : [{ key: IBAN_KEY, label: tr("swMisc.pplColIban"),
       min: 210, grow: 1.4, sensitive: true,
       text: (x: Person) => missing.has(x.id) ? "" : x.ibanMasked ?? "",
       editable: (x: Person) => hr && !issued && missing.has(x.id),
       show: (x: Person, t: string) => t !== "" ? t : missing.has(x.id)
-        ? "Missing: type it here" : "",
+        ? tr("swMisc.pplMissing") : "",
       check: (x: Person, t: string) => ibanProblem(source, state, lang,
         x.id, t) } satisfies GridCol<Person>]),
   ];
@@ -78,8 +80,9 @@ export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
       const dept = cs.some((c) => c.colKey === DEPT_KEY);
       const on = cs.some((c) => c.colKey === ON_KEY);
       const name = p.rows.find((x) => x.id === id)?.name[lang] ?? id;
-      return dept === on ? [] : [dept ? `Add a start date for ${name}'s ` +
-        "transfer." : `Add the new department for ${name}'s transfer.`];
+      return dept === on ? [] : [tr(dept ? "swMisc.pplAddDate" :
+        "swMisc.pplAddDept",
+        { name })];
     });
   };
 
@@ -119,13 +122,12 @@ export function PeopleSheet(p: { rows: Person[]; back: ReactNode }) {
   };
 
   return (
-    <SheetPage title="People, as a spreadsheet"
-      lede="Edit in place, then save once. Bank accounts and transfers are
-        the fields an action can change today; every other cell is read
-        only."
+    <SheetPage title={tr("swMisc.pplTitle")}
+      lede={tr("swMisc.pplLede")}
       back={p.back}>
       {issued && hr && !noPay && <IssuedNote />}
-      <EditableGrid label="People" rows={p.rows} rowId={(x) => x.id}
+      <EditableGrid label={tr("swMisc.pplLabel")} rows={p.rows} rowId={(x) =>
+        x.id}
         rowName={(x) => x.name[lang]} cols={cols} masked={hidden}
         readOnly={state.readOnly} checkAll={checkAll} onSave={onSave}
         toolbar={<DensityButton />} />

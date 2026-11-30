@@ -35,7 +35,6 @@ import { PrintPdf, type PdfCell, type PdfDoc } from "../pdf";
 import { DownloadDoc } from "../ui/DownloadDoc";
 import { explainSections } from "../pdf/explain";
 import { explainWords } from "../pdf/words";
-import { salaryFile } from "../tenant/say";
 import { SettleDocPanel } from "../exitdocs/Panel";
 import { GratuityRows } from "../settle-difc/Lines";
 import { useDifc } from "../settle-difc/use";
@@ -52,13 +51,16 @@ function useSent(employeeId: string): PayRequest | undefined {
 }
 
 function SentDecision(p: { x: SettlementView }) {
+  const { t } = useLocale();
   return <RequestRow r={useSent(p.x.employeeId) ?? null}
-    what="Settlement" />;
+    what={t("swPay.setNounCap")} />;
 }
 
 function SentStatus(p: { x: SettlementView }) {
+  const { t } = useLocale();
   const sent = useSent(p.x.employeeId);
-  return sent === undefined ? <Status tone="check">To send</Status>
+  return sent === undefined
+    ? <Status tone="check">{t("swPay.setToSend")}</Status>
     : <RequestStatus r={sent} />;
 }
 
@@ -69,42 +71,41 @@ const WITH_DUES = SETTLEMENT_WITH_DUES;
 /** R31: final settlements for people leaving, paid outside the run. */
 export function Settlements() {
   const pay = usePay();
+  const { t } = useLocale();
   const { state } = useDemo();
   const total = (x: SettlementView) =>
     settlementTotal(x.total, state, x.employeeId);
   return (
-    <FilterList title="Final settlements"
-      lede={"Gratuity and unused leave for people leaving, worked out " +
-        "here; notice pay and other dues are added by HR on the " +
-        "settlement. A settlement is paid on its own, outside the pay " +
-        `run and the ${salaryFile()}.`}
+    <FilterList title={t("swPay.setTitle")} lede={t("swPay.setLede")}
       rows={pay.settlements} rowKey={(x) => x.employeeId}
       searchText={(x) => x.name}
       rowHref={(x) => hrefOf("pay-run", "settlements", x.employeeId)}
       avatar={(x) => ({ id: x.employeeId, name: x.name })}
       rowActions={(x) => <SentDecision x={x} />}
       columns={[
-        { key: "who", label: "Person", render: (x) => x.name },
-        { key: "last", label: "Last day", render: (x) => x.lastDay },
-        { key: "due", label: "Pay by", render: (x) => x.due },
+        { key: "who", label: t("swPay.shPerson"), render: (x) => x.name },
+        { key: "last", label: t("swPay.setLastDay"),
+          render: (x) => x.lastDay },
+        { key: "due", label: t("swPay.setPayBy"), render: (x) => x.due },
         { key: "tot", label: SO_FAR, end: true, render: (x) =>
           <Money value={total(x)} size="sm" /> },
-        { key: "what", label: "What is in it", render: (x) =>
+        { key: "what", label: t("swPay.setWhatIn"), render: (x) =>
           state.otherDues[x.employeeId] === undefined ? SETTLEMENT_NOTE
-            : "Other dues added by HR" },
-        { key: "st", label: "Status", render: (x) => <SentStatus x={x} /> },
+            : t("swPay.setDuesByHr") },
+        { key: "st", label: t("swPay.shStatus"),
+          render: (x) => <SentStatus x={x} /> },
       ]}
-      empty={"Nobody is leaving. A settlement appears here when an " +
-        "end of employment is recorded on a profile."} />
+      empty={t("swPay.setEmpty")} />
   );
 }
 
 export function SettlementRecord(p: { id: string }) {
   const pay = usePay();
+  const { t } = useLocale();
   const x = pay.settlements.find((y) => y.employeeId === p.id);
   if (x === undefined) {
-    return <NotFound what="settlement" back={{ label: "Final settlements",
-      href: LIST }} />;
+    return <NotFound what={t("swPay.setNoun")}
+      back={{ label: t("swPay.setTitle"), href: LIST }} />;
   }
   return <Statement x={x} />;
 }
@@ -134,102 +135,103 @@ function Statement(p: { x: SettlementView }) {
         previous: null });
     } else dispatch({ type: "dues-set", employeeId: x.employeeId,
       dues: next });
-    toast.show(next === null ? "Other dues taken off the settlement"
-      : "Other dues added to the settlement", () => previous === null
+    toast.show(next === null ? t("swPay.setToastOff")
+      : t("swPay.setToastOn"), () => previous === null
       ? dispatch({ type: "dues-undo", employeeId: x.employeeId,
         previous: null })
       : dispatch({ type: "dues-set", employeeId: x.employeeId,
         dues: previous }));
   };
   const how = dz.view.kind === "difc" ? dz.say("gratuity")
-    : "How the gratuity is worked out";
+    : t("swPay.setPdfHow");
   const statement = (): PdfDoc => ({ kind: "statement",
-    title: `Final settlement statement: ${x.name}`,
-    subtitle: `Last working day ${x.lastDay}. Pay by ${x.due}. ` +
-      `Paid on its own, outside the ${salaryFile()}.`,
+    title: t("swPay.setPdfTitle", { name: x.name }),
+    subtitle: t("swPay.setPdfSub", { lastDay: x.lastDay, due: x.due }),
     sections: [{ kvs: [
       ...(dz.view.kind === "difc" ? dz.pdfKvs() : [
-        ["End-of-service gratuity", { fils: x.gratuity }] as Kv]),
-      [`Unused annual leave (${x.unusedLeave}, at basic salary)`,
+        [t("swPay.setGratuity"), { fils: x.gratuity }] as Kv]),
+      [t("swPay.setPdfLeave", { leave: x.unusedLeave }),
         { fils: x.leavePay }],
-      ...(dues === undefined ? [] : [[`Other dues: ${
-        dues.reason}`, { fils: dues.amount }] as Kv]),
+      ...(dues === undefined ? [] : [[t("swPay.setPdfDues",
+        { reason: dues.reason }), { fils: dues.amount }] as Kv]),
       ...x.notComputed.filter((n) => dues === undefined ||
         !/other dues/i.test(n)).map((n): Kv => [n.charAt(0)
-        .toUpperCase() + n.slice(1), "Not worked out"]),
+        .toUpperCase() + n.slice(1), t("swPay.setNotWorked")]),
       [settlementLabel(state, x.employeeId), { fils: total }]],
     paragraphs: [dues === undefined ? SETTLEMENT_NOTE
-      : "Other dues added by HR are in the total.",
+      : t("swPay.setDuesInTotal"),
     ...(dz.view.kind === "difc" ? [dz.say("dewsHint")] : [])] },
     ...(ex === undefined ? [] : [{ heading: how },
       ...explainSections(ex, explainWords(t))])] });
   return (
     <>
       <RecordTabs title={x.name}
-        lede={`Final settlement, last day ${x.lastDay}. ` +
-          (dues === undefined ? SETTLEMENT_NOTE
-            : "Other dues added by HR are in the total.")}
-        back={{ label: "Final settlements", href: LIST }}
+        lede={t("swPay.setLede2", { lastDay: x.lastDay,
+          note: dues === undefined ? SETTLEMENT_NOTE
+            : t("swPay.setDuesInTotal") })}
+        back={{ label: t("swPay.setTitle"), href: LIST }}
         tab={tab} onTab={setTab}
         actions={(
           <>
             <PrintPdf doc={statement} />
-            <DownloadDoc menu={false} label="Download statement PDF"
+            <DownloadDoc menu={false} label={t("swPay.setDownload")}
               doc={statement} />
             {isHr && sent === undefined && (
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => setDuesOpen(true)}>
-                {dues === undefined ? "Add other dues"
-                  : "Change other dues"}</button>
+                {t(dues === undefined ? "swPay.setAddDues"
+                  : "swPay.setChangeDues")}</button>
             )}
             {sent === undefined && (
               <button type="button" className={`${b.btn} ${b.primary}`}
-                onClick={() => setOpen(true)}>Send for a decision</button>
+                onClick={() => setOpen(true)}>
+                {t("swPay.shSendDecision")}</button>
             )}
           </>
         )}
         stats={[
           { label: dues === undefined ? SO_FAR : WITH_DUES, value: (
             <Money value={total} size="lg" />) },
-          { label: "Gratuity", value: (
+          { label: t("swPay.setGratuityShort"), value: (
             <Explainable explanation={ex}>
               <Money value={gratuity} size="lg" />
             </Explainable>) },
-          { label: "Unused leave", value: (
+          { label: t("swPay.setUnusedLeave"), value: (
             <Money value={x.leavePay} size="lg" />) },
         ]}
         tabs={[
-          { id: "statement", label: "Statement", render: () => (
+          { id: "statement", label: t("swPay.setStatement"), render: () => (
             <div className={s.stack}>
-              <ul className={s.list} aria-label="Statement">
+              <ul className={s.list} aria-label={t("swPay.setStatement")}>
                 <GratuityRows d={dz}>
                 <li className={s.row}>
-                  <span className={s.rowText}>End-of-service gratuity
-                    <small>Worked out from service and last basic</small>
+                  <span className={s.rowText}>{t("swPay.setGratuity")}
+                    <small>{t("swPay.setGratuityHow")}</small>
                   </span>
                   <span className={s.rowEnd}>
                     <Money value={x.gratuity} size="sm" /></span>
                 </li>
                 </GratuityRows>
                 <li className={s.row}>
-                  <span className={s.rowText}>Unused annual leave
-                    <small>{x.unusedLeave}, at basic salary</small>
+                  <span className={s.rowText}>{t("swPay.setUnusedAnnual")}
+                    <small>{t("swPay.setAtBasic", { leave: x.unusedLeave })}
+                    </small>
                   </span>
                   <span className={s.rowEnd}>
                     <Money value={x.leavePay} size="sm" /></span>
                 </li>
                 {dues !== undefined && (
                   <li className={s.row}>
-                    <span className={s.rowText}>Other dues
-                      <small>{`${dues.reason}. Added by ` +
-                        `${data.employee(dues.by).name.en}`}</small>
+                    <span className={s.rowText}>{t("swPay.setOtherDues")}
+                      <small>{t("swPay.setAddedBy", { reason: dues.reason,
+                        name: data.employee(dues.by).name.en })}</small>
                     </span>
                     <span className={s.rowEnd}>
                       <Money value={dues.amount} size="sm" />
                       {isHr && sent === undefined && (
                         <button type="button" className={`${b.btn} ` +
                           b.quiet} onClick={() => setDues(null)}>
-                          Remove</button>
+                          {t("swPay.setRemove")}</button>
                       )}
                     </span>
                   </li>
@@ -239,12 +241,11 @@ function Statement(p: { x: SettlementView }) {
                   <li key={n} className={s.row}>
                     <span className={s.rowText}>
                       {n.charAt(0).toUpperCase() + n.slice(1)}
-                      <small>{isHr ? "To add by hand before paying: " +
-                        "use Add other dues" : "HR adds it by hand " +
-                        "before paying"}</small>
+                      <small>{t(isHr ? "swPay.setByHandHr"
+                        : "swPay.setByHandOther")}</small>
                     </span>
                     <span className={`${s.rowEnd} ${s.muted}`}>
-                      Not worked out</span>
+                      {t("swPay.setNotWorked")}</span>
                   </li>
                 ))}
                 <li className={s.row}>
@@ -254,32 +255,31 @@ function Statement(p: { x: SettlementView }) {
                     <Money value={total} size="md" /></span>
                 </li>
               </ul>
-              <p className={s.note}>Pay by{" "}
+              <p className={s.note}>{t("swPay.setPayByLead")}{" "}
                 <Explainable explanation={x.dueExplanation}>{x.due}
-                </Explainable>. Paid on its own, outside the salary
-                file.</p>
+                </Explainable>{t("swPay.setPayByTail")}</p>
             </div>
           ) },
-          { id: "dates", label: "Dates", render: () => (
+          { id: "dates", label: t("swPay.setDates"), render: () => (
             <KeyValues items={[
-              { label: "Last working day", value: x.lastDay },
-              { label: "Pay by", value: (
+              { label: t("swPay.setLastWorking"), value: x.lastDay },
+              { label: t("swPay.setPayBy"), value: (
                 <Explainable explanation={x.dueExplanation}>{x.due}
                 </Explainable>) },
-              { label: "Unused leave", value: x.unusedLeave },
-              { label: "Status", value: <SentStatus x={x} /> },
+              { label: t("swPay.setUnusedLeave"), value: x.unusedLeave },
+              { label: t("swPay.shStatus"), value: <SentStatus x={x} /> },
             ]} />) },
           ...(sent === undefined ? [] : [{ id: "decision",
-            label: "Decision", render: () => (
-              <RequestPanel r={sent} what="Settlement" />) }]),
+            label: t("swPay.shDecision"), render: () => (
+              <RequestPanel r={sent} what={t("swPay.setNounCap")} />) }]),
           { id: "settle-doc", label: t("exitdoc.tab"), render: () => (
             <SettleDocPanel settlement={x} />) },
           signTab(`settle:${x.employeeId}`),
         ]} />
       {open && (
-        <ApprovalForm open title="Send the settlement for a decision"
+        <ApprovalForm open title={t("swPay.setSendTitle")}
           maker={mc.maker} checker={mc.checker}
-          submitLabel="Send for a decision" onClose={() => setOpen(false)}
+          submitLabel={t("swPay.shSendDecision")} onClose={() => setOpen(false)}
           onSubmit={(v) => {
             dispatch({ type: "pay-request", draft: { kind: "settlement",
               employeeId: x.employeeId, amount: total, months: null,
@@ -288,40 +288,39 @@ function Statement(p: { x: SettlementView }) {
               makerId: mc.makerId, checkerId: mc.checkerId } });
             const id = `pay-new-${state.nextPay}`;
             setTab("decision");
-            toast.show(`Sent to ${data.employee(mc.checkerId).name.en} ` +
-              "to decide", () => dispatch({ type: "pay-withdraw", id }));
+            toast.show(t("swPay.revSent",
+              { name: data.employee(mc.checkerId).name.en }),
+            () => dispatch({ type: "pay-withdraw", id }));
             return null;
           }}
           fields={[
-            { key: "note", label: "Note for the decision", kind: "textarea",
-              help: "Notice pay and deductions are not worked out yet; " +
-                "say how they will be settled." },
+            { key: "note", label: t("swPay.setNote"), kind: "textarea",
+              help: t("swPay.setNoteHelp") },
           ]} />
       )}
       {duesOpen && (
-        <ApprovalForm open title="Other dues on the settlement"
+        <ApprovalForm open title={t("swPay.setDuesTitle")}
           maker={mc.maker} checker={mc.checker}
-          submitLabel={dues === undefined ? "Add to the settlement"
-            : "Save other dues"} onClose={() => setDuesOpen(false)}
+          submitLabel={t(dues === undefined ? "swPay.setDuesAdd"
+            : "swPay.setDuesSave")} onClose={() => setDuesOpen(false)}
           onSubmit={(v) => {
             let amount: bigint;
             try { amount = parseAmountInput(v["amount"] ?? ""); } catch {
-              return "Enter the amount in AED, for example 4500.00.";
+              return t("swPay.setEnterAmount");
             }
-            if (amount === 0n) return "Enter an amount above zero.";
+            if (amount === 0n) return t("swPay.setAboveZero");
             const reason = (v["reason"] ?? "").trim();
-            if (reason === "") return "Say what the dues are for.";
+            if (reason === "") return t("swPay.setSayFor");
             setDues({ amount: fils(amount), reason, by: mc.makerId });
             return null;
           }}
           fields={[
-            { key: "amount", label: "Amount (AED)", kind: "text",
+            { key: "amount", label: t("swPay.loanAmountAed"), kind: "text",
               required: true, initial: dues === undefined ? ""
                 : `${dues.amount / 100n}.` +
                   String(dues.amount % 100n).padStart(2, "0"),
-              help: "Notice pay, other money owed or a bonus due. It is " +
-                "added to the settlement total everywhere it is shown." },
-            { key: "reason", label: "What it is for", kind: "textarea",
+              help: t("swPay.setDuesHelp") },
+            { key: "reason", label: t("swPay.setWhatFor"), kind: "textarea",
               required: true, initial: dues?.reason ?? "" },
           ]} />
       )}

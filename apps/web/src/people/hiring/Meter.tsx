@@ -1,4 +1,5 @@
 import type { Fils } from "@payroll/engine";
+import { useLocale } from "../../i18n/LocaleProvider";
 import h from "./hiring.module.css";
 
 const pct = (a: bigint, of: bigint): number =>
@@ -14,14 +15,18 @@ const word = (n: number): string => `${Math.round(n)}%`;
  */
 export function BudgetMeter(p: { firstYear: Fils; committed: Fils;
   offered: Fils; size?: "sm" | "md"; label?: string }) {
+  const { t } = useLocale();
   const spent = p.committed + p.offered;
   const whole = spent > p.firstYear ? spent : p.firstYear;
   const c = pct(p.committed, whole);
   const o = pct(p.offered, whole);
   const over = spent > p.firstYear;
   const left = over ? 0 : Math.max(0, 100 - c - o);
-  const text = `${p.label ?? "Budget"}: committed ${word(c)}, offered ` +
-    `${word(o)}, ${over ? "over budget" : `left ${word(left)}`}`;
+  const tail = over ? t("swHiring.meterOver")
+    : t("swHiring.meterLeft", { rest: word(left) });
+  const text = t("swHiring.meterAria", {
+    label: p.label ?? t("swHiring.meterBudget"),
+    c: word(c), o: word(o), tail });
   return (
     <span className={h.meter} data-size={p.size ?? "sm"} role="img"
       aria-label={text} data-over={over}>
@@ -35,11 +40,12 @@ export function BudgetMeter(p: { firstYear: Fils; committed: Fils;
 
 /** The three words beside a large meter: a key, not colour alone. */
 export function MeterKey() {
+  const { t } = useLocale();
   return (
     <span className={h.meterKey} aria-hidden="true">
-      <span><i data-k="c" />Committed</span>
-      <span><i data-k="o" />Offered</span>
-      <span><i data-k="l" />Left</span>
+      <span><i data-k="c" />{t("swHiring.budCommitted")}</span>
+      <span><i data-k="o" />{t("swHiring.budOffered")}</span>
+      <span><i data-k="l" />{t("swHiring.budLeft")}</span>
     </span>
   );
 }

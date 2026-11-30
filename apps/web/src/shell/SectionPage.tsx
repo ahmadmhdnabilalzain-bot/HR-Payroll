@@ -49,11 +49,11 @@ export function SectionPage(p: ViewProps) {
       ))}
       {id === undefined && !words.includes("me") && (
         <div className={s.block}>
-          <h2 className={s.word}>Messages</h2>
+          <h2 className={s.word}>{t("swMisc.shellMessages")}</h2>
           <ul className={l.areas}>
             <li>
               <a className={l.area} data-area="" href={hrefOf("messages")}>
-                <span className={l.label}>Messages</span>
+                <span className={l.label}>{t("swMisc.shellMessages")}</span>
               </a>
             </li>
           </ul>

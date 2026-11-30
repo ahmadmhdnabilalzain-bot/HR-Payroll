@@ -1,4 +1,5 @@
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
@@ -9,14 +10,14 @@ import t from "../ui/templates/templates.module.css";
  * lands here, never on a blank page.
  */
 export function NotOn(p: { title: string }) {
+  const { t: tr } = useLocale();
   return (
     <div className={t.page}>
-      <PageHead title={`${p.title} is not on for your company`}
-        lede={"HR switches modules on in Setup. Nothing here has been " +
-          "deleted."} />
+      <PageHead title={tr("swMisc.tenantNotOn", { title: p.title })}
+        lede={tr("swMisc.tenantNotOnLede")} />
       <p>
         <a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-          Go to Home</a>
+          {tr("swMisc.tenantGoHome")}</a>
       </p>
     </div>
   );

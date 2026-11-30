@@ -1,13 +1,17 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { checkClash, type ClashKind } from "./clash";
 import { clashRulesOf } from "./source";
 import { Basis, ClashNotes, Page, Strip, useOps } from "./ui";
 import s from "./ops.module.css";
 
-const KINDS: readonly { id: ClashKind; label: string }[] = [
-  { id: "meeting", label: "Meeting" }, { id: "shift", label: "Shift" },
-  { id: "deadline", label: "Deadline" }, { id: "drill", label: "Drill" }];
+const KINDS: readonly { id: ClashKind; label: MessageKey }[] = [
+  { id: "meeting", label: "swIntelOps.clashKindMeeting" },
+  { id: "shift", label: "swIntelOps.clashKindShift" },
+  { id: "deadline", label: "swIntelOps.clashKindDeadline" },
+  { id: "drill", label: "swIntelOps.clashKindDrill" }];
 
 /**
  * `#/intel/clash`: try a date, a time and the people, and see what the
@@ -16,6 +20,7 @@ const KINDS: readonly { id: ClashKind; label: string }[] = [
  */
 export function ClashPage() {
   const c = useOps();
+  const { t } = useLocale();
   const rules = clashRulesOf(c);
   const [kind, setKind] = useState<ClashKind>("meeting");
   const [date, setDate] = useState("");
@@ -27,36 +32,43 @@ export function ClashPage() {
   const warnings = date === "" ? [] : checkClash({ date,
     start: start || undefined, end: end || undefined, kind, who }, rules);
   const r = rules.ramadan;
+  const setupWord = t("swIntelOps.clashSetup");
+  const [basisA, basisB] = t("swIntelOps.clashBasis",
+    { setup: "\u0001" }).split("\u0001");
   return (
-    <Page id="intel-clash" title="Calendar check"
-      lede="Before you set a meeting, a shift or a deadline, see whether it
-        meets a public holiday, Ramadan hours, the Friday prayer window or
-        booked leave.">
-      <Strip items={[["Holiday dates entered", rules.holidays.length],
-        ["Ramadan dates", r === null ? "none" : `${r.from} to ${r.to}`],
-        ["Friday prayer window", rules.prayer.on && rules.prayer.start !== ""
-          ? `${rules.prayer.start} to ${rules.prayer.end}` : "not set"]]} />
+    <Page id="intel-clash" title={t("swIntelOps.clashTitle")}
+      lede={t("swIntelOps.clashLede")}>
+      <Strip items={[[t("swIntelOps.clashStripHolidays"),
+        rules.holidays.length],
+      [t("swIntelOps.ramadanDates"), r === null
+        ? t("swIntelOps.clashNone") : t("swIntelOps.cmnRange",
+          { from: r.from, to: r.to })],
+      [t("swIntelOps.prayerWindow"), rules.prayer.on &&
+        rules.prayer.start !== "" ? t("swIntelOps.cmnRange",
+          { from: rules.prayer.start, to: rules.prayer.end })
+        : t("swIntelOps.clashNotSet")]]} />
       <section className={s.section} aria-labelledby="clash-try">
-        <h2 className={s.h2} id="clash-try">Try a date</h2>
+        <h2 className={s.h2} id="clash-try">{t("swIntelOps.clashTry")}</h2>
         <div className={s.row}>
-          <label className={s.field}><span>What is it</span>
+          <label className={s.field}><span>{t("swIntelOps.clashWhat")}</span>
             <select className={s.input} value={kind}
               onChange={(e) => setKind(e.target.value as ClashKind)}>
               {KINDS.map((k) => (
-                <option key={k.id} value={k.id}>{k.label}</option>))}
+                <option key={k.id} value={k.id}>{t(k.label)}</option>))}
             </select></label>
-          <label className={s.field}><span>Date</span>
+          <label className={s.field}><span>{t("swIntelOps.cmnDate")}</span>
             <input type="date" className={s.input} value={date}
               onChange={(e) => setDate(e.target.value)} /></label>
-          <label className={s.field}><span>Starts</span>
+          <label className={s.field}><span>{t("swIntelOps.clashStarts")}</span>
             <input type="time" className={s.input} value={start}
               onChange={(e) => setStart(e.target.value)} /></label>
-          <label className={s.field}><span>Ends</span>
+          <label className={s.field}><span>{t("swIntelOps.clashEnds")}</span>
             <input type="time" className={s.input} value={end}
               onChange={(e) => setEnd(e.target.value)} /></label>
         </div>
         <fieldset className={s.group}>
-          <legend className={s.groupTitle}>People involved</legend>
+          <legend className={s.groupTitle}>
+            {t("swIntelOps.clashPeople")}</legend>
           <ul className={s.names}>
             {people.slice(0, 12).map((p) => (
               <li key={p.id}>
@@ -69,18 +81,15 @@ export function ClashPage() {
               </li>))}
           </ul>
         </fieldset>
-        {date === "" ? <p className={s.muted}>Pick a date to check it.</p>
+        {date === "" ? <p className={s.muted}>{t("swIntelOps.clashPick")}</p>
           : warnings.length === 0 ? (
-            <p role="status">Nothing in the company's calendar clashes with
-              this date. That is only what has been entered: the check does
-              not guess.</p>)
+            <p role="status">{t("swIntelOps.clashNothing")}</p>)
             : <ClashNotes warnings={warnings} name={c.name} />}
       </section>
-      <Basis>Read from: the holiday dates, Ramadan dates and prayer window
-        your company entered in{" "}
-        {c.viewer.role === "hr" ? <a href={hrefOf("intel", "ops-settings")}>
-          Setup</a> : "Setup"}, and booked leave in Time off. No foreign
-        calendar and no profile of anyone is used.</Basis>
+      <Basis>{c.viewer.role === "hr" ? (
+        <>{basisA}<a href={hrefOf("intel", "ops-settings")}>{setupWord}</a>
+          {basisB}</>)
+        : t("swIntelOps.clashBasis", { setup: setupWord })}</Basis>
     </Page>
   );
 }

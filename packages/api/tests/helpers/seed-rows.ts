@@ -8,6 +8,7 @@ import { seedTenantConfigRows } from "./seed-rows-tenant";
 import { seedAccrualRows } from "./seed-rows-accrual";
 import { seedLedgerRows } from "./seed-rows-ledger";
 import { seedPaymentRows } from "./seed-rows-payments";
+import { seedMessagingRows } from "./seed-rows-messaging";
 import { seedMonitorRows } from "./seed-rows-monitor";
 import { seedCrmRows } from "./seed-rows-crm";
 
@@ -169,6 +170,7 @@ async function seedOne(admin: Db, s: SeedCompany): Promise<void> {
   await seedPaymentRows(admin, c, s.userId);
   await seedMonitorRows(admin, c, s.userId);
   await seedCrmRows(admin, c, s.userId);
+  await seedMessagingRows(admin, c, rowId(c, "f1"), s.userId);
 }
 
 /**

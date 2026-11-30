@@ -40,3 +40,12 @@ test("the PostgreSQL job runs the named files and asserts they ran", () => {
   assert.match(ci, /scripts\/pg-test-files\.json/);
   assert.match(ci, /assert-tests-ran\.mjs[^\n]*\n?[^\n]*--require-files/);
 });
+
+test("the audit, SAST and browser smoke jobs exist", () => {
+  for (const job of ["audit", "sast", "browser-smoke"]) {
+    assert.match(ci, new RegExp(`^  ${job}:`, "m"), `no ${job} job`);
+  }
+  assert.match(ci, /playwright test e2e\/smoke\.spec\.ts/);
+  assert.match(ci, /--workers=1 --trace off/);
+  assert.match(ci, /node scripts\/code-gate\.mjs/);
+});

@@ -24,6 +24,7 @@ import {
 import type { Go } from "./PayRun";
 import s from "./RunBar.module.css";
 import { SignAnyway } from "./SignAnyway";
+import { useSecondStep } from "../second-step/useSecondStep";
 import { useDecide } from "./useDecide";
 
 const STATE_WORD: Record<StepState, "payrun.stateDone" | "payrun.stateNow" |
@@ -108,6 +109,7 @@ function Continue(p: { go: Go; next: StepId }) {
 export function ApproveAction(p: { go: Go; acked?: boolean }) {
   const { data, state } = useDemo();
   const { decide } = useDecide();
+  const second = useSecondStep("pay-run-sign-off");
   const [ask, setAsk] = useState(false);
   // Checks not marked reviewed: the same list the card counts.
   const checks = openIssues(data, state).filter((i) => !isBlocking(i));
@@ -123,11 +125,12 @@ export function ApproveAction(p: { go: Go; acked?: boolean }) {
     <>
       <ApproveState go={p.go} acked={p.acked ?? true} ask={() => {
         if (checks.length > 0) setAsk(true);
-        else decide("approve");
+        else second.gate(() => decide("approve"));
       }} anyChecks={checks.length > 0} />
       <SignAnyway open={ask} checks={checks} onClose={() => setAsk(false)}
-        onSign={() => after(() => decide("approve"))}
+        onSign={() => after(() => second.gate(() => decide("approve")))}
         onReview={() => after(() => p.go("fix"))} />
+      {second.dialog}
     </>
   );
 }

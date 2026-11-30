@@ -2599,6 +2599,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance in pay
 Deduct the minutes short
+Deduction basis
 Deductions
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -2613,6 +2614,7 @@ HR sees the day flagged and the person can explain it. No pay figure reads it. T
 Hide amounts
 Home
 Inbox
+Mid-month salary change
 Minutes short a day that cost nothing. A company setting.
 MubinFlow demo: fictional data
 No day below or above the standard in the counted days.
@@ -2910,6 +2912,117 @@ Work from home
 [aria-label] Notifications, 13 unread
 [aria-label] Open another page
 [aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/dedbasis
+, HR manager
+0.00
+29
+3
+4,950.00
+7
+AED
+AED 0.00
+AED 4,950.00
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance in pay
+Ayesha Siddiqui
+Basic salary
+Change in net pay
+Corrections and recoveries
+Current: a fixed sum as asked
+Current: a fixed sum as asked; the Article 25 limit reads the earned wage
+Deduction basis
+Deductions
+Deductions in the October 2026 run
+End of service
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+FK
+Fatima Al Ketbi
+Fines and penalties
+Fold the rail
+Gross pay
+Hide amounts
+Home
+How this is worked out: Deduction basis
+Inbox
+Loan instalments
+Mid-month salary change
+MubinFlow demo: fictional data
+Net pay before this deduction
+Net pay of these people, today
+Net pay of these people, under the policy
+No one has this kind of deduction in the October 2026 run.
+No version saved yet: every deduction keeps its current basis.
+Operations
+Other deductions
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Person
+Reports
+Rule change preview
+Salary advances
+Salary file settings
+Save policy
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stays as it is · Loan repayment LN-2041
+Taken from
+These figures show what the policy above would take if you save it.
+Today
+Under the policy
+What each kind of deduction is taken from: the basic salary, the gross pay or the net pay before that deduction. Until this company's policy says otherwise, a deduction stays the fixed sum asked.
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Corrections and recoveries: Taken from
+[aria-label] Display and language
+[aria-label] Fines and penalties: Taken from
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Loan instalments: Taken from
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Other deductions: Taken from
+[aria-label] Salary advances: Taken from
 [aria-label] Sections
 [aria-label] العربية - Switch to Arabic (right to left)
 [title] All pages
@@ -3314,6 +3427,7 @@ Salary hold
 Sales commission
 Save the draft
 Search people and actions
+Selective payments
 Setup
 Signed in as
 Signed off
@@ -6415,6 +6529,7 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -6507,6 +6622,7 @@ Change these on the Absences page
 Count an unjustified absence as unpaid
 Cut-off day for entries that affect pay
 Days of pay for each unjustified absent day
+Deduction basis
 Deductions
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -6521,6 +6637,7 @@ Hold
 Home
 Inbox
 Less than the half-day minimum is an absence. Time between a half day and the standard day is flagged for HR, never turned into a deduction by a guess. Ramadan hours come from the rule pack.
+Mid-month salary change
 MubinFlow demo: fictional data
 No version saved yet. The defaults apply: hold, no cut-off day, and no pay effect from flags.
 None: after the pay is worked out
@@ -8927,6 +9044,7 @@ Sign-off
 Signed in as
 Skip to the page
 Source (the bank's document and date)
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -9073,6 +9191,7 @@ Show dismissed too
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -9248,6 +9367,7 @@ Sales lines of Latifa Al Hammadi
 Sales lines of Omar Farouk
 Sales lines of Rafiq Hossain
 Search people and actions
+Selective payments
 Setup
 Signed in as
 Skip to the page
@@ -9381,6 +9501,7 @@ Salary hold
 Sales commission
 Sara Haddad
 Search people and actions
+Selective payments
 Setup
 Shamma Al Zaabi
 Signed in as
@@ -9506,6 +9627,7 @@ Salary hold
 Sales commission
 Save the rate
 Search people and actions
+Selective payments
 Settle into an expense draft
 Setup
 Signed in as
@@ -9839,6 +9961,7 @@ Banks are excluded under Ministerial Resolution 340 of 2026, Art 4(10) (read in 
 Changes
 Commission hold-back
 Current: none chosen.
+Deduction basis
 Deductions
 Dependants' renewal starts this many days early
 Does not apply
@@ -9856,6 +9979,7 @@ Hide amounts
 Home
 Inbox
 Method
+Mid-month salary change
 MubinFlow demo: fictional data
 Newest last. Take one back and the earlier value returns.
 Nights away
@@ -13413,6 +13537,7 @@ Check against FTA Decision 17 case: phone-internet
 Check against FTA Decision 17 case: transport
 Client entertainment 6510 Entertainment (non-staff) Not decided Required Claim Design choice, confirm with the accountant
 Client gifts 6520 Gifts to non-staff Not decided Required Claim Design choice, confirm with the accountant
+Deduction basis
 Deductions
 End of service
 Every category in use has an entry.
@@ -13432,6 +13557,7 @@ Inbox
 Meals 6640 Meals and subsistence Not decided Required Claim Design choice, confirm with the accountant
 Medical costs paid by staff 5330 Medical, paid by staff Not decided Required Claim Design choice, confirm with the accountant
 Memberships and licences 6540 Memberships and licences Not decided Required Claim Design choice, confirm with the accountant
+Mid-month salary change
 Mileage, own vehicle 6260 Mileage allowance No VAT line Not needed Claim Design choice, confirm with the accountant
 Mobile, data and internet
 MubinFlow demo: fictional data
@@ -13887,6 +14013,129 @@ You: That copy is clear, thank you. We have started the renewal; no need to visi
 [title] Hide amounts
 [title] Messages
 [title] New message
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/midmonth
+, HR manager
+29
+3
+7
+A change dated inside the run month
+A new salary that starts inside the pay month. By this company's policy it is a flag, or the month is split by days between the old and the new pay.
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Attendance in pay
+Ayesha Siddiqui
+Choose a person
+Deduction basis
+Deductions
+Effective date
+Emily Carter
+End of service
+Enter a salary change
+Enter the change
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expense accounts
+FK
+Fatima Al Ketbi
+Flag only
+Fold the rail
+Grace Wanjiru
+HR sees the change listed here. No pay figure reads it. This is the default.
+Hamdan Al Dhaheri
+Hessa Al Mheiri
+Hide amounts
+Home
+Inbox
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Lina Khoury
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Mid-month salary change
+Moza Al Kaabi
+MubinFlow demo: fictional data
+New allowances a month, added, in dirhams
+New monthly basic, in dirhams
+Nimal Perera
+No salary change is dated inside this month.
+No version saved yet: a change is a flag only.
+Noora Al Shamsi
+Omar Farouk
+Once the General manager signs it off, the payslip of that month is worked out again: the days before the date at the old basic and allowances, the days from the date at the new.
+Operations
+Pay
+Pay calendar
+Pay elements
+Pay exclusions
+Pay groups
+Pay intelligence settings
+Pay settings
+People
+Person
+Priya Nair
+Pro-rate by days
+Rafiq Hossain
+Rashid Al Falasi
+Reason
+Reports
+Rule change preview
+Saeed Al Mazrouei
+Salary changes inside October 2026
+Salary file settings
+Sara Haddad
+Save policy
+Search people and actions
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Vikram Rao
+Youssef Adel
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Search people and actions
@@ -14623,6 +14872,7 @@ for payroll costs and month-end accruals
 250.00
 3 days of unpaid leave
 31
+31 people checked, one by one.
 4,950.00
 44,600.00
 5,787.10
@@ -14657,6 +14907,7 @@ Ayesha Siddiqui
 Back to Home
 Check
 Clock
+Computed from stored records
 Continue to Fix
 Credit and risk
 Decisions made since the run was prepared. They are paid or taken in the November 2026 run; this month's figures do not change.
@@ -14681,6 +14932,7 @@ How this is worked out: Gross pay, whole run
 How this is worked out: Net pay
 How this is worked out: Net pay, whole run
 How this is worked out: People paid this month
+How this was checked
 In the file: IBAN typo
 JR
 JW
@@ -14700,6 +14952,7 @@ Left part-way: paid to 15 October 2026
 Loan repayments started
 MS
 Maria Santos
+Matches the server figures: net
 MubinFlow demo: fictional data
 Net pay
 New basic salary; Back pay for September
@@ -14740,6 +14993,7 @@ Vikram Rao
 What changed since September
 What this month pays
 [aria-label] All pages
+[aria-label] Computed from stored records
 [aria-label] Continue to Fix
 [aria-label] Display and language
 [aria-label] Hide amounts
@@ -15879,6 +16133,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Skip to the page
 Status
@@ -19330,6 +19585,7 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -19599,6 +19855,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Skip to the page
 Try a change to how people are paid and see October worked out again for the people it reaches. A sandbox: nothing here changes the October run, a payslip or the salary file.
@@ -19797,6 +20054,7 @@ Search people and actions
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -19906,6 +20164,7 @@ September 2026
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Status
 Supplier bills
 Supplier payments
@@ -20002,6 +20261,7 @@ Search people and actions
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -20081,6 +20341,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 September 2026
 Signed in as
 Skip to the page
@@ -20163,6 +20424,7 @@ Salary hold
 Salary revisions
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Skip to the page
 Status
@@ -20243,6 +20505,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Signed off earlier
 Skip to the page
@@ -20327,6 +20590,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Skip to the page
 Speeding, company car
@@ -20409,6 +20673,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Skip to the page
 [aria-label] 1 October 2026: show these
@@ -20609,6 +20874,7 @@ Ayesha Siddiqui
 Back to Home
 Branches, monthly
 Changes
+Deduction basis
 Deductions
 Emily Carter
 End of service
@@ -20626,6 +20892,7 @@ Kavya Iyer
 Last working day
 Maria Santos
 Mariam Al Suwaidi
+Mid-month salary change
 Moza Al Kaabi
 MubinFlow demo: fictional data
 No changes yet.
@@ -20680,6 +20947,7 @@ Computed by the payroll from agreed hours
 Contract
 Contract, prorated by the payroll
 Conveyance
+Deduction basis
 Deductions
 Each line a payslip can carry: how it is set, and where it goes in the salary file.
 Earnings
@@ -20695,6 +20963,7 @@ Hide amounts
 Housing
 Housing allowance
 Loan instalment
+Mid-month salary change
 MubinFlow demo: fictional data
 No changes yet.
 Not computed
@@ -20796,6 +21065,7 @@ Search people and actions
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Stop
 Stop: 2 without a usable payment account.
 Supplier bills
@@ -20918,6 +21188,7 @@ Shamma Al Zaabi, Operations
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -21028,6 +21299,7 @@ Shamma Al Zaabi AE86 9990 0000 0000 0000 019 AED 15,000.00 27 October 2026 Pay
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -21190,6 +21462,7 @@ Sales commission
 Sara Haddad
 Search
 Search people and actions
+Selective payments
 Shamma Al Zaabi
 Signed in as
 Skip to the page
@@ -21948,6 +22221,7 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Statement check
 Supplier bills
 Supplier payments
@@ -22088,6 +22362,7 @@ Sign-off
 Signed in as
 Signed-off supplier invoices from Documents read. A bill started from one is a draft: you check it, code it and send it.
 Skip to the page
+Start a run
 Statement check
 Supplier bills
 Supplier payments
@@ -22204,6 +22479,7 @@ Sign-off
 Signed in as
 Signed off
 Skip to the page
+Start a run
 Statement check
 Supplier bills
 Supplier payments
@@ -22317,6 +22593,7 @@ Setup
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Statement check
 Statement lines not explained
 Supplier bills
@@ -22595,6 +22872,7 @@ Search people and actions
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -31669,6 +31947,7 @@ September 2026
 Sign-off
 Signed in as
 Skip to the page
+Start a run
 Supplier bills
 Supplier payments
 Supplier performance
@@ -36343,6 +36622,98 @@ Skip to the page
 [title] Search people and actions
 العربية
 ⌘K
+## #/runkey
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bank reconciliation
+Bonus runs
+Branch pay
+Checks before pay
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+File check
+Finance check
+Fold the rail
+Hide amounts
+Hiring checks
+Home
+Inbox
+MubinFlow demo: fictional data
+No run started from this page yet.
+November 2026
+October 2026
+Off-cycle
+One run for each month. Ask twice, or press twice, and you still get one run.
+Operations
+Other payments
+Past runs
+Pay
+Pay month
+Pay run
+People
+Recurring charges
+Repeats absorbed so far: 0
+Reports
+Request key: mubinflow-demo:2026-11:0 The same key goes with every retry, so a retry cannot make a second run.
+Runs started here
+Salary file
+Salary file list
+Search people and actions
+Setup
+Sign-off
+Signed in as
+Skip to the page
+Start a pay run
+Start a run
+Start the November 2026 run
+Supplier bills
+Supplier payments
+Supplier statement check
+Suppliers
+What-if
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/pay-run/commission
 , HR manager
 , Manager
@@ -36430,6 +36801,7 @@ Revisions
 Salary hold
 Sales commission
 Search people and actions
+Selective payments
 Signed in as
 Skip to the page
 Statements for October 2026, paid by tier against each salesperson's monthly target, less any clawback on a cancelled sale, with the November salary run. HR prepares them and the General manager signs them off.
@@ -36462,6 +36834,136 @@ To pay
 −
 −AED 60.00
 −AED 90.00
+⌘K
+## #/selpay
+, HR manager
+0.00
+29
+3
+7
+908,430.94
+A person with no account number, or on a salary hold, stays held out whole, as before.
+AED
+AED 0.00
+AED 908,430.94
+Aisha Al Marri
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Arjun Menon
+Ask, search or run a command
+Ayesha Siddiqui
+Bonus pool drafts
+Business travel
+Carried into the next run
+Choose a person
+Commission hold-back
+Compensation slider
+Corrections
+Deductions
+Emily Carter
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Expenses
+FK
+Fatima Al Ketbi
+Fines
+Fold the rail
+Grace Wanjiru
+HR sets a split and it applies at once. This is the default.
+HR sets a split and the General manager signs it off before the file pays only the part now.
+Hamdan Al Dhaheri
+Held for later
+Hessa Al Mheiri
+Hide amounts
+Home
+Inbox
+James Whitfield
+Jose Reyes
+Juma Al Zaabi
+Karim Saade
+Kavya Iyer
+Khalid Al Nuaimi
+Latifa Al Hammadi
+Leave advances
+Lina Khoury
+Loan requests
+Majid Al Ketbi
+Maria Santos
+Mariam Al Suwaidi
+Moza Al Kaabi
+MubinFlow demo: fictional data
+Nimal Perera
+No pay is split. Choose a person above to pay part now.
+No version saved yet: one person sets a split.
+Noora Al Shamsi
+Nothing is carried yet.
+Omar Farouk
+One person
+Operations
+Pay
+Pay before joining
+Pay part of a person's net now and hold the rest until you release it. The payment file pays only the part now. A salary hold still keeps a whole salary back.
+Pay-structure sandbox
+People
+Person
+Rafiq Hossain
+Rashid Al Falasi
+Reports
+Revisions
+Saeed Al Mazrouei
+Salary hold
+Sales commission
+Sara Haddad
+Save setting
+Search people and actions
+Selective payments
+Setup
+Shamma Al Zaabi
+Signed in as
+Skip to the page
+Split a person's pay
+Split payments in the October 2026 run
+The file pays only the part now for people with a split. Released amounts join the next run's payment file as a carried amount, on top of the usual pay. This page lists them.
+The payment file pays
+Two people
+Vikram Rao
+Who signs off a split
+Youssef Adel
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
 ⌘K
 ## #/setup/access/users
 , HR manager
@@ -38408,6 +38910,7 @@ Change to the run's net pay
 Copy link
 Dear Vikram,
 Decision
+Deduction basis
 Deductions
 Download
 Download PDF
@@ -38430,6 +38933,7 @@ If you have a question, reply to this note or ask HR.
 Inbox
 Jose Reyes
 Jose Reyes Operations 6 hours by day AED 12,450.00 AED 12,460.00 +AED 10.00
+Mid-month salary change
 Monthly pay
 MubinFlow demo: fictional data
 No source. A what-if written to show how a rule change is checked before it applies. The rule set in force keeps 25% and 50%.
@@ -39131,6 +39635,7 @@ Changes
 Counted from
 Counting service
 Days of unpaid leave do not count as service. From the law
+Deduction basis
 Deductions
 Due after
 Due within
@@ -39158,6 +39663,7 @@ Inbox
 Last day counts
 Last working day
 Limit measured on
+Mid-month salary change
 Most it can be
 MubinFlow demo: fictional data
 Notice and probation
@@ -39268,6 +39774,7 @@ Attendance in pay
 Changes
 Court-ordered debt
 Damage
+Deduction basis
 Deductions
 Deductions come off in a set order; a loan comes last. Our working rule
 Deductions rules
@@ -39286,6 +39793,7 @@ Limit rounded
 Limits, as a share of the wage
 Limits, in days of wage a month
 Loan needs written agreement
+Mid-month salary change
 Monthly pay: version 2022-02-02 in force
 MubinFlow demo: fictional data
 Operations
@@ -39394,6 +39902,7 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask, search or run a command
 Attendance in pay
 Cut-off for changes, 22 Oct
+Deduction basis
 Deductions
 End of service
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -39407,6 +39916,7 @@ Hide amounts
 Home
 Inbox
 M
+Mid-month salary change
 MubinFlow demo: fictional data
 Next
 October 2026
@@ -39496,6 +40006,7 @@ Bank routing code
 Changes
 Check digits
 Checks before download
+Deduction basis
 Deductions
 Employer
 End of service
@@ -39513,6 +40024,7 @@ IBAN
 Inbox
 Looked up in a bundled table
 Made from the pay run; downloaded on the Pay step.
+Mid-month salary change
 MubinFlow demo: fictional data
 No changes yet.
 Operations
@@ -40362,6 +40874,7 @@ All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 Attendance in pay
+Deduction basis
 Deductions
 End of service
 End-of-service gratuity
@@ -40388,6 +40901,7 @@ Latifa Al Hammadi, Relationship officer
 Left the company on 15 Oct 2026; the final settlement is paid outside the pay run and the salary file.
 Majid Al Ketbi, Credit analyst
 Mariam Al Suwaidi, Branch manager
+Mid-month salary change
 Moza Al Kaabi, Teller
 MubinFlow demo: fictional data
 No IBAN on file: this salary cannot go in the salary file until the bank details are entered.
@@ -41279,6 +41793,7 @@ Sign-off
 Signed in as
 Signed off by Mariam Al Suwaidi
 Skip to the page
+Start a run
 Step Planned date Head office Khalidiya branch Al Ain branch
 Supplier bills
 Supplier payments

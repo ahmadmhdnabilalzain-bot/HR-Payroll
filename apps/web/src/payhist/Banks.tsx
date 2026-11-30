@@ -1,3 +1,4 @@
+import { PageHead } from "../ui/templates";
 import { checkSwift } from "@payroll/engine";
 import { useState } from "react";
 import { useToast } from "../ui/Toast";
@@ -25,7 +26,7 @@ export function BanksPage(p: { o: Hist }) {
   const rows = rowsOf(o);
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{o.say("bank.title")}</h1>
+      <PageHead title={o.say("bank.title")} />
       <p className={s.honest}>{o.say("bank.honest")}</p>
       <p role="status">{o.say("bank.sum", bankSummary(rows))}</p>
       <div className={s.scroll}>
@@ -100,7 +101,7 @@ export function BankRecordPage(p: { o: Hist; id: string }) {
   if (e === undefined) {
     return (
       <div className={s.wrap}>
-        <h1 className={s.h1}>{o.say("bank.notFound")}</h1>
+        <PageHead title={o.say("bank.notFound")} />
         <p><a href="#/payhist/banks">{o.say("bank.back")}</a></p>
       </div>
     );
@@ -117,8 +118,7 @@ export function BankRecordPage(p: { o: Hist; id: string }) {
   ];
   return (
     <div className={s.wrap}>
-      <h1 className={s.h1}>{o.say("bank.record", { name: o.name(e.id) })}
-      </h1>
+      <PageHead title={o.say("bank.record", { name: o.name(e.id) })} />
       <dl className={s.where}>
         {kv.map(([k, v]) => <div key={k}><dt>{k}</dt>
           <dd dir="ltr">{v}</dd></div>)}

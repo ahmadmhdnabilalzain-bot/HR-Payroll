@@ -12,6 +12,9 @@ set -eu
 BASE="${1:-http://127.0.0.1:8787}/v1"
 JSON="content-type: application/json"
 STAMP="$(date +%s)$$"
+# Random, because the password policy refuses a password that repeats
+# the e-mail address.
+SMOKE_PW="$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')"
 
 fail() {
   echo "smoke: FAIL $1" >&2
@@ -31,7 +34,7 @@ echo "smoke: health ok"
 signup="$(curl -fsS -X POST "$BASE/signup" -H "$JSON" -d "{
   \"companyName\": \"Smoke Test Co $STAMP\",
   \"email\": \"smoke-$STAMP@example.test\",
-  \"password\": \"smoke-test-passphrase-$STAMP\",
+  \"password\": \"$SMOKE_PW\",
   \"displayName\": \"Smoke Tester\"}")" || fail "signup (SIGNUP_ENABLED=1?)"
 token="$(field "$signup" o.token)"
 company="$(field "$signup" o.memberships[0].companyId)"

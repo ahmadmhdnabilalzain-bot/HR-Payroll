@@ -12,18 +12,21 @@ import { PAY_FIX_ROUTES } from "./routes-pay-fix";
 import { PAYMENT_ROUTES } from "./routes-payment";
 import { PAY_RECORD_ROUTES } from "./routes-pay-records";
 import { LEDGER_ROUTES } from "./routes-ledger";
+import { MESSAGING_ROUTES, PRIVACY_ROUTES } from "./routes-messaging";
 import { MONITOR_ROUTES } from "./routes-monitor";
 import { MONTH_END_ROUTES } from "./routes-month-end";
 import { PAYABLES_ROUTES } from "./routes-payables";
 import { PEOPLE_ROUTES } from "./routes-people";
 import { PURCHASE_ROUTES } from "./routes-purchase";
 import { TENANT_ROUTES } from "./routes-tenant";
+import { STAFFING_ROUTES } from "./routes-staffing";
 import { LEAVE_ATTENDANCE_ROUTES, TIME_ROUTES } from "./routes-time";
 import { TIME_DEVICE_ROUTES } from "./routes-time-devices";
 
 export type { Auth, Method, RouteDef } from "./route-def";
 export { CHANNEL_ROUTES } from "./routes-channels";
 export { HEALTH_PROBES, MONITOR_ROUTES } from "./routes-monitor";
+export { MESSAGING_ROUTES, PRIVACY_ROUTES };
 export { BI_ROUTES };
 export { CRM_ROUTES };
 export { PURCHASE_ROUTES } from "./routes-purchase";
@@ -61,8 +64,11 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   PAYMENT_ROUTES,
   TENANT_ROUTES,
   MONITOR_ROUTES,
+  MESSAGING_ROUTES,
+  PRIVACY_ROUTES,
   BI_ROUTES,
   CRM_ROUTES,
+  STAFFING_ROUTES,
   PURCHASE_ROUTES,
   CHANNEL_ROUTES,
 ];

@@ -239,6 +239,9 @@ export const errors = {
   TEMPLATE_NOT_PUBLISHED: "This template has no published version yet.",
   FILE_TOO_LARGE: "The file is larger than 10 MB.",
   FILE_TYPE_NOT_ALLOWED: "Only PDF, PNG and JPEG files can be uploaded.",
+  FILE_REJECTED_SCAN: "This file was refused and was not stored.",
+  FILE_SCAN_UNAVAILABLE: "The file could not be checked. Try again " +
+    "later.",
   MALFORMED_PLACEHOLDER: "A placeholder in the template is not written " +
     "correctly.",
   UNKNOWN_MERGE_FIELD: "The template uses a field that does not exist.",
@@ -367,4 +370,13 @@ export const errors = {
     "rule.",
   MONITOR_RULES_CHANGED: "The alert rules changed since you opened " +
     "them. Reload and try again.",
+  MESSAGING_PHONE_INVALID: "That phone number is not valid.",
+  MESSAGING_NO_EMPLOYEE: "You have no employee record to opt in with.",
+  MESSAGING_NOT_OPTED_IN: "This person has not opted in on their phone.",
+  MESSAGING_KIND_OFF: "The company has switched that notice off.",
+  MESSAGING_PARAMS: "This notice needs a month or dates to be sent.",
+  MESSAGING_SETTINGS_CHANGED: "The settings changed since you opened " +
+    "them. Reload and try again.",
+  PRIVACY_REMOVAL_OFF: "Removal on request is off in the company policy.",
+  PRIVACY_REMOVAL_DECIDED: "This request already has a decision.",
 } satisfies EnNamespace;

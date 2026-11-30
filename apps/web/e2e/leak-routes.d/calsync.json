@@ -1,0 +1,49 @@
+{
+ "hr": [
+  "#/calsync",
+  "#/calsync/mine"
+ ],
+ "gm": [
+  "#/calsync",
+  "#/calsync/mine"
+ ],
+ "manager": [
+  "#/calsync/mine"
+ ],
+ "employee": [
+  "#/calsync/mine"
+ ],
+ "finance_officer": [
+  "#/calsync/mine"
+ ],
+ "accountant": [
+  "#/calsync/mine"
+ ],
+ "pro_coordinator": [
+  "#/calsync/mine"
+ ],
+ "office_admin": [
+  "#/calsync/mine"
+ ],
+ "compliance_officer": [
+  "#/calsync/mine"
+ ],
+ "fleet_manager": [
+  "#/calsync/mine"
+ ],
+ "recruiter": [
+  "#/calsync/mine"
+ ],
+ "branch_manager": [
+  "#/calsync/mine"
+ ],
+ "auditor_readonly": [
+  "#/calsync/mine"
+ ],
+ "sales_manager": [
+  "#/calsync/mine"
+ ],
+ "sales_rep": [
+  "#/calsync/mine"
+ ]
+}

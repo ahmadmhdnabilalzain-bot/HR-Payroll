@@ -224,6 +224,8 @@ export const errors: ArOf<typeof en> = {
   TEMPLATE_NOT_PUBLISHED: "لا يوجد إصدار منشور لهذا القالب بعد.",
   FILE_TOO_LARGE: "حجم الملف أكبر من 10 ميغابايت.",
   FILE_TYPE_NOT_ALLOWED: "يمكن رفع ملفات PDF وPNG وJPEG فقط.",
+  FILE_REJECTED_SCAN: "تم رفض هذا الملف ولم يُحفظ.",
+  FILE_SCAN_UNAVAILABLE: "تعذّر فحص الملف. حاول مرة أخرى لاحقاً.",
   MALFORMED_PLACEHOLDER: "أحد الحقول في القالب مكتوب بشكل غير صحيح.",
   UNKNOWN_MERGE_FIELD: "يستخدم القالب حقلاً غير موجود.",
   MERGE_VALUE_MISSING: "بعض البيانات التي تحتاجها الرسالة ناقصة.",
@@ -336,4 +338,13 @@ export const errors: ArOf<typeof en> = {
   MONITOR_RULES_INVALID: "قواعد التنبيه هذه غير صالحة. راجع كل قاعدة.",
   MONITOR_RULES_CHANGED: "تغيّرت قواعد التنبيه منذ فتحتها. أعد التحميل " +
     "وحاول مرة أخرى.",
+  MESSAGING_PHONE_INVALID: "رقم الهاتف هذا غير صالح.",
+  MESSAGING_NO_EMPLOYEE: "ليس لديك سجل موظف للاشتراك به.",
+  MESSAGING_NOT_OPTED_IN: "لم يشترك هذا الشخص من هاتفه.",
+  MESSAGING_KIND_OFF: "أوقفت الشركة هذا الإشعار.",
+  MESSAGING_PARAMS: "يحتاج هذا الإشعار إلى شهر أو تواريخ ليُرسل.",
+  MESSAGING_SETTINGS_CHANGED: "تغيّرت الإعدادات منذ فتحتها. أعد " +
+    "التحميل وحاول مرة أخرى.",
+  PRIVACY_REMOVAL_OFF: "الحذف عند الطلب متوقف في سياسة الشركة.",
+  PRIVACY_REMOVAL_DECIDED: "صدر قرار في هذا الطلب بالفعل.",
 };

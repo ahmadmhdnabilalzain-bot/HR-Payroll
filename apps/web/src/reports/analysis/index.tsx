@@ -1,5 +1,6 @@
 import { Suspense, type ComponentType } from "react";
 import type { ViewProps } from "../../views";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { AnalysisBuilder } from "./Analysis";
 import { Elements } from "./Elements";
 import { Journal } from "./Journal";
@@ -9,9 +10,10 @@ import s from "../../pay/gate/gate.module.css";
 /** Loads the extras chunk behind one quiet line, then the screen. */
 const wrap = (V: ComponentType): ComponentType<ViewProps> => {
   function Extras() {
+    const { t } = useLocale();
     return (
       <Suspense fallback={<div className={s.page}>
-        <p className={s.muted}>Working it out…</p></div>}>
+        <p className={s.muted}>{t("swReports.workingOut")}</p></div>}>
         <V />
       </Suspense>
     );

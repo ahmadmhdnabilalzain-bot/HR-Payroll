@@ -146,7 +146,7 @@ describe("order and settings pages", () => {
     fireEvent.change(screen.getByLabelText("A net amount to try"),
       { target: { value: "6000" } });
     expect(r0.container.textContent).toContain(
-      "Signed off by: Department head, Finance officer.");
+      "Signed off by: Department head, General manager.");
   });
 
   for (const role of ["manager", "it"] as const) {

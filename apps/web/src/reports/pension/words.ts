@@ -67,6 +67,22 @@ export const EN = {
     "these figures.",
   "d.dueLine": "Each month's contribution is due by the 21st of the " +
     "next month, as we read it.",
+  "g.title": "GCC nationals: home-country scheme",
+  "g.person": "Person",
+  "g.home": "Home country",
+  "g.status": "Status",
+  "g.employee": "Employee share",
+  "g.employer": "Employer pays",
+  "g.homeNone": "Not recorded",
+  "g.computed": "Computed, as we read it",
+  "g.notComputed": "Not computed",
+  "g.total": "GCC totals, computed rows only ({n})",
+  "g.note": "Kept apart from the UAE national figures above and not " +
+    "added to them. As we read it, from the GPSSA's GCC nationals " +
+    "page and Cabinet Resolution 64 of 2024 (Art 2). No authority " +
+    "has checked these figures.",
+  "g.skipped": "{n} not computed: listed with the reason, never as " +
+    "zero and left out of the GCC totals.",
 } as const;
 
 export type WordKey = keyof typeof EN;
@@ -131,6 +147,23 @@ export const AR: Record<WordKey, string> = {
     "66 (7) و(8) و(17)، كما نفهمه. لم تراجع أي جهة هذه الأرقام.",
   "d.dueLine": "تستحق مساهمة كل شهر بحلول اليوم 21 من الشهر التالي، " +
     "كما نفهمه.",
+  // NEEDS NATIVE REVIEW
+  "g.title": "مواطنو دول الخليج: نظام البلد الأصلي",
+  "g.person": "الشخص",
+  "g.home": "البلد الأصلي",
+  "g.status": "الحالة",
+  "g.employee": "حصة الموظف",
+  "g.employer": "يدفع صاحب العمل",
+  "g.homeNone": "غير مسجل",
+  "g.computed": "محسوب، كما نفهمه",
+  "g.notComputed": "غير محسوب",
+  "g.total": "مجاميع دول الخليج، الصفوف المحسوبة فقط ({n})",
+  "g.note": "منفصلة عن أرقام المواطنين الإماراتيين أعلاه وغير مضافة " +
+    "إليها. كما نفهمه، من صفحة مواطني دول الخليج لدى الهيئة وقرار " +
+    "مجلس الوزراء 64 لسنة 2024 (المادة 2). لم تراجع أي جهة هذه " +
+    "الأرقام.",
+  "g.skipped": "{n} غير محسوب: مذكور مع السبب، لا كصفر، ومستبعد من " +
+    "مجاميع دول الخليج.",
 };
 
 function fill(text: string, v: Vars): string {

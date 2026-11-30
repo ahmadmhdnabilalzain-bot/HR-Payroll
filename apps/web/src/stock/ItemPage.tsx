@@ -1,12 +1,14 @@
-import { Explainable } from "../components/explain";
+import { Explainable, type Explanation } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import b from "../ui/button.module.css";
 import { Amt, crumb, Method, Page, Tabs } from "./Bits";
-import { avgExplanation, qtyExplanation, valueExplanation } from "./explain";
+import { avgExplanation, qtyExplanation, totalExplanation,
+  valueExplanation } from "./explain";
 import { MoveList } from "./Movements";
 import { avgCost } from "./rules";
 import type { Stock } from "./useStock";
-import { positionOf } from "./world";
+import { freeQty, inTransit, positionOf, valuationByPlace }
+  from "./world";
 import s from "./stock.module.css";
 
 /** `#/stock/items/<id>`: one item, its quantity and cost, and every
@@ -24,6 +26,13 @@ export function ItemPage(p: { st: Stock; id: string }) {
   const low = item.reorder > 0 && pos.qty <= item.reorder;
   const named = { ...item, name: st.nameOf(item) };
   const unit = st.unitOf(item.unit);
+  const where = valuationByPlace(w, st.today)
+    .filter((r) => r.item.id === item.id);
+  const moving = inTransit(w, item.id);
+  const movingQty = moving.reduce((n, x) => n + x.qty, 0);
+  const movingVal = moving.reduce((n, x) => n + x.value, 0);
+  const at = (e: Explanation, id: string): Explanation =>
+    ({ ...e, id: `${e.id}:${id}` });
   const go = (kind: string): string => hrefOf("stock", "movements", "new",
     item.id, kind);
   return (
@@ -73,7 +82,52 @@ export function ItemPage(p: { st: Stock; id: string }) {
         <a className={`${b.btn} ${b.quiet}`}
           href={hrefOf("stock", "items", item.id, "edit")}>
           {say("item.edit")}</a>
+        <a className={`${b.btn} ${b.secondary}`} href={hrefOf("stock",
+          "transfers", "new", item.id)}>{say("loc.xfer")}</a>
       </div>}
+      <h2 className={s.h2}>{say("loc.whereTitle")}</h2>
+      <div className={s.scroll}>
+        <table className={s.table}>
+          <thead><tr>
+            <th>{say("loc.col.place")}</th><th className={s.num}>
+              {say("loc.col.qty")}</th><th className={s.num}>
+              {say("loc.col.avg")}</th><th className={s.num}>
+              {say("loc.col.value")}</th><th className={s.num}>
+              {say("loc.col.reserved")}</th><th className={s.num}>
+              {say("loc.col.free")}</th></tr></thead>
+          <tbody>
+            {where.map((r) => {
+              const here = moves.filter((m) => m.locId === r.place.id);
+              return (
+                <tr key={r.place.id}>
+                  <td><a href={hrefOf("stock", "locations", r.place.id)}>
+                    {r.place.code}</a> {st.lang === "ar" &&
+                    r.place.nameAr !== "" ? r.place.nameAr : r.place.name}
+                  </td>
+                  <td className={s.num}><Explainable explanation={at(
+                    qtyExplanation(say, named, here), r.place.id)}>
+                    {st.num(r.qty)}</Explainable></td>
+                  <td className={s.num}><Explainable explanation={at(
+                    avgExplanation(say, named, here), r.place.id)}>
+                    <Amt n={r.avg} /></Explainable></td>
+                  <td className={s.num}><Explainable explanation={at(
+                    valueExplanation(say, named, here), r.place.id)}>
+                    <Amt n={r.value} /></Explainable></td>
+                  <td className={s.num}>{st.num(r.reserved)}</td>
+                  <td className={s.num}>{st.num(freeQty(w, item.id,
+                    st.today, r.place.id))}</td>
+                </tr>);
+            })}
+          </tbody>
+        </table></div>
+      {moving.length > 0 && <p className={s.note}>
+        {say("loc.transit", { n: st.num(movingQty), unit })}{" "}
+        <Explainable explanation={{ ...totalExplanation(say, moving.map(
+          (x) => ({ item: named, value: x.value }))),
+        id: `stock-transit:${item.id}` }}><Amt n={movingVal} />
+        </Explainable>{" "}
+        {moving.map((x) => <a key={x.id} className={s.link} href={hrefOf(
+          "stock", "transfers", x.id)}>{x.id.toUpperCase()} </a>)}</p>}
       <h2 className={s.h2}>{say("item.history")}</h2>
       <MoveList st={st} moves={moves} showItem={false} />
     </Page>

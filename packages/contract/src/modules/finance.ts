@@ -3,6 +3,7 @@ import { SubjectType } from "../approval-subjects";
 import { ApprovalTier } from "../approvals";
 import { ChartTemplateId, LedgerMode } from "../ledger-chart";
 import { FINANCE_GRANTS } from "../ledger-grants";
+import { extCodeSchema } from "../ext-code";
 import { Money, text } from "../primitives";
 
 /**
@@ -39,7 +40,7 @@ export const FinanceEntitySettings = z.strictObject({
   apportionmentMethod: Key.nullable(),
   /** Account code to target to the client's own GL code (blank ok). */
   extMap: z.record(AccountCodeText,
-    z.record(Key, z.string().max(40))),
+    z.record(Key, extCodeSchema)),
 });
 export type FinanceEntitySettings = z.infer<typeof FinanceEntitySettings>;
 

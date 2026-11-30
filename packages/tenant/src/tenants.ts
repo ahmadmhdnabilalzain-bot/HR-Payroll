@@ -1,5 +1,6 @@
 import { BASE } from "../layers/base";
 import { SECTORS } from "../layers/sectors";
+import { SUB_PROFILES_LAYERS } from "../layers/subprofiles";
 import { ELNILEIN } from "../packs/elnilein";
 import { MIRSAL } from "../packs/mirsal";
 import { NAJMA } from "../packs/najma";
@@ -13,6 +14,7 @@ import { resolveLayers, type Resolution } from "./resolve";
 export const LAYERS: Readonly<Record<string, LayerInput>> = {
   "base@1": BASE,
   ...SECTORS,
+  ...SUB_PROFILES_LAYERS,
 };
 
 /** The packs the demo bundles, by tenant id (`?tenant=` in the demo). */

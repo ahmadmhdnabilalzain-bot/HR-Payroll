@@ -3,14 +3,17 @@ import { useDemo } from "../../demo/state";
 import { areaHref } from "../dash/itemSeam";
 import { Icon } from "../../ui/Icon";
 import { MINUS } from "../../i18n/format";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { Money } from "../../ui/Money";
 import { ReportPage, Waterfall, type Cell } from "../../ui/templates";
-import { percent, plural, useMoney, useReportCrumbs } from "../fmt";
+import { percent, useMoney, useReportCrumbs } from "../fmt";
 import { useReportsSource } from "../load";
 import p from "../Pick.module.css";
 
 function Stepper(p2: { prev: string | null;
   next: string | null; label: string }) {
+  const { t } = useLocale();
   const link = (to: string | null, dir: "start" | "end", name: string) => {
     const icon = (
       <span className={dir === "start" ? p.flip : p.same}>
@@ -22,10 +25,10 @@ function Stepper(p2: { prev: string | null;
         href={hrefOf("reports", "variance", to)}>{icon}</a>;
   };
   return (
-    <nav className={p.strip} aria-label="Month to compare">
-      {link(p2.prev, "start", "Earlier month")}
+    <nav className={p.strip} aria-label={t("swReports.vrCompare")}>
+      {link(p2.prev, "start", t("swReports.vrEarlier"))}
       <span className={p.label} aria-live="polite">{p2.label}</span>
-      {link(p2.next, "end", "Later month")}
+      {link(p2.next, "end", t("swReports.vrLater"))}
     </nav>
   );
 }
@@ -34,6 +37,7 @@ export function Variance(props: { rest: string[] }) {
   const src = useReportsSource();
   const crumbs = useReportCrumbs();
   const { m, signed } = useMoney();
+  const { t } = useLocale();
   const keys = src.months.map((x) => x.month);
   const asked = keys.indexOf(props.rest[1] ?? "");
   const at = asked > 0 ? asked : keys.length - 1;
@@ -58,39 +62,43 @@ export function Variance(props: { rest: string[] }) {
         ? undefined : area) ?? personHref(d.people[0]);
   };
   return (
-    <ReportPage crumbs={crumbs} title="Variance against last month"
+    <ReportPage crumbs={crumbs} title={t("swReports.vrTitle")}
       period=""
-      meta={<Stepper label={`${v.monthLabel} against ${v.againstLabel}`}
+      meta={<Stepper label={t("swReports.vrStepper",
+        { month: v.monthLabel, against: v.againstLabel })}
         prev={at > 1 ? keys[at - 1]! : null}
         next={at < keys.length - 1 ? keys[at + 1]! : null} />}
-      figure={{ label: `Change in gross, ${percent(v.grossChange,
-        v.grossBefore)}`, value: (
+      figure={{ label: t("swReports.vrFigure",
+        { pct: percent(v.grossChange, v.grossBefore) }), value: (
         <Money value={v.grossChange} signed tween={false} />),
       explanation: v.explanation, swap: v.month }}
       explain={(r, c) => c !== 2 ? undefined
         : r < v.drivers.length ? v.driverExplain[v.drivers[r]!.key]
           : v.explanation}
-      chart={<Waterfall label={`Gross pay, ${
-        v.againstLabel} to ${v.monthLabel}, by cause`} steps={[
-        { label: `${short(v.againstLabel)} gross`, kind: "total",
+      chart={<Waterfall label={t("swReports.vrChart",
+        { from: v.againstLabel, to: v.monthLabel })} steps={[
+        { label: t("swReports.vrGross", { month: short(v.againstLabel) }),
+          kind: "total",
           value: v.grossBefore },
         ...v.drivers.map((d) => ({ label: d.label, kind: "change" as const,
           value: d.amount })),
-        { label: `${short(v.monthLabel)} gross`, kind: "total",
+        { label: t("swReports.vrGross", { month: short(v.monthLabel) }),
+          kind: "total",
           value: v.grossNow }]} />}
-      columns={[{ label: "Cause" }, { label: "Who" },
-        { label: "Change in gross", end: true }]}
+      columns={[{ label: t("swReports.vrColCause") },
+        { label: t("swReports.shWho") },
+        { label: t("swReports.vrChange"), end: true }]}
       rows={rows} rowHref={rowHref}
-      total={["Change in gross", headcountText(v.headcountChange),
+      total={[t("swReports.vrChange"), headcountText(v.headcountChange, t),
         { fils: v.grossChange, signed: true }]}
       csvName={`variance-${v.month}-against-${v.against}.csv`}
-      note={`${m(v.grossBefore)} became ${m(v.grossNow)}. Net pay ` +
-        `changed by ${signed(v.netChange)}. The causes are read from ` +
-        "each person's record and add up to the change."} />
+      note={t("swReports.vrNote", { before: m(v.grossBefore),
+        now: m(v.grossNow), net: signed(v.netChange) })} />
   );
 }
 
-function headcountText(n: number): string {
-  if (n === 0) return "Same number of people";
-  return `${n > 0 ? "+" : MINUS}${plural(Math.abs(n), "person", "people")}`;
+function headcountText(n: number, t: T): string {
+  if (n === 0) return t("swReports.vrSame");
+  return `${n > 0 ? "+" : MINUS}${t("swReports.otPeople",
+    { count: Math.abs(n) })}`;
 }

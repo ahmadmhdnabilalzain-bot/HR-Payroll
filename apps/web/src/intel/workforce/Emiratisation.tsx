@@ -2,6 +2,7 @@ import { formatAed } from "@payroll/engine";
 import { useMemo, useState } from "react";
 import { ExplainLink } from "../../components/explain";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { Money } from "../../ui/Money";
@@ -26,7 +27,7 @@ import { buildModel } from "../../emirati/position";
 import { RulePosition } from "../../emirati/RuleView";
 import { useEmirati } from "../../emirati/useEmirati";
 import { useWords } from "../../emirati/words";
-import { Closed, Strip, BASIS } from "./parts";
+import { Closed, Strip } from "./parts";
 import { Nav } from "./Nav";
 import { Proposals } from "./Proposals";
 import { useIntel } from "./useIntel";
@@ -40,6 +41,7 @@ import s from "./intel.module.css";
  */
 export function Emiratisation() {
   const { state } = useDemo();
+  const { t } = useLocale();
   const say = useWords();
   const { seed, asOf, settings, who, run, actor } = useIntel();
   const [hireN, setHireN] = useState(1);
@@ -69,107 +71,113 @@ export function Emiratisation() {
   if (!state.intel.flags["intel.emiratisation"]) return <Closed off />;
   if (!isOffice(who)) return <Closed off={false} />;
   const word = settings.countingRule === "skilled-only"
-    ? "Skilled posts only" : "All staff";
+    ? t("swIntelGov.emSkilledOnly") : t("swIntelGov.emAllStaff");
   const doc = () => emiratiDoc({ target: settings.targetBps === null
-    ? "not entered" : bpsText(settings.targetBps),
+    ? t("swIntelGov.emNotEntered") : bpsText(settings.targetBps),
   source: settings.targetSource, rule: word,
-  regime: settings.regime === "MOHRE_50" ? "MoHRE (50 or more staff)"
-    : "CBUAE sector target", sector: settings.regime === "CBUAE_SECTOR" },
+  regime: settings.regime === "MOHRE_50" ? t("swIntelGov.emMohre")
+    : t("swIntelGov.emCbuae"), sector: settings.regime === "CBUAE_SECTOR" },
   now, isNeeds(scen) ? null : scen, opts, asOf, ruleDoc);
   const contrib = !isNeeds(now) ? contribution(now, settings, asOf) : null;
   return (
     <section className={s.page} aria-labelledby="em-h">
-      <PageHead id="em-h" title="Emiratisation optimiser"
-        lede={"The Emirati share against your target, the gap in posts and " +
-          "what one hire or one departure changes. It never suggests " +
-          "counting fewer people."}
+      <PageHead id="em-h" title={t("swIntelGov.emTitle")}
+        lede={t("swIntelGov.emLede")}
         actions={<DownloadDoc doc={doc} filename="emiratisation" />} />
       <Nav current="emiratisation" />
-      <p className={s.note}>{BASIS}{settings.regime === "CBUAE_SECTOR" &&
-        " The target is a sector target, not a legal quota for this " +
-        "company."}</p>
+      <p className={s.note}>{t("swIntelGov.wfBasis")}
+        {settings.regime === "CBUAE_SECTOR" &&
+          ` ${t("swIntelGov.emSectorNote")}`}</p>
       <RulePosition />
       {isNeeds(now) ? (
         <div className={s.warn} role="alert">
           {now.reasons.map((r) => <p key={r}>{r}</p>)}
           <p><a className={`${b.btn} ${b.secondary}`}
-            href="#/intel/settings">Open the settings</a></p>
+            href="#/intel/settings">
+            {t("swIntelGov.emOpenSettings")}</a></p>
         </div>) : (<>
-        <Strip items={[["Counted", now.base],
-          ["Emirati nationals", now.nationals],
-          ["Share", <ExplainLink key="e" explanation={explainShare(now,
+        <Strip items={[[t("swIntelGov.emCounted"), now.base],
+          [t("swIntelGov.emNationals"), now.nationals],
+          [t("swIntelGov.emShare"), <ExplainLink key="e"
+            explanation={explainShare(now,
             settings, "now")}>{bpsText(now.shareBps)}</ExplainLink>],
-          [settings.regime === "CBUAE_SECTOR" ? "Sector figure" : "Target",
-            bpsText(settings.targetBps ?? 0)],
-          ["Gap in posts", <Fig key="g" id="gap-posts" say={say}
+          [settings.regime === "CBUAE_SECTOR" ? t("swIntelGov.emSectorFigure")
+            : t("swIntelGov.emTarget"), bpsText(settings.targetBps ?? 0)],
+          [t("swIntelGov.emGap"), <Fig key="g" id="gap-posts" say={say}
             keys={["emirati.band50.requiredRounding"]}>{now.gap}</Fig>]]} />
         <p className={s.muted}>{say("round.note")}</p>
-        <p className={s.muted}>Counting rule: {word}. Target source:{" "}
-          {settings.targetSource}</p>
+        <p className={s.muted}>{t("swIntelGov.emRuleLine", { rule: word,
+          source: settings.targetSource })}</p>
         {contrib !== null && (
-          <p className={s.note} data-contribution="">Indicative
-            contribution: <Money value={contrib.monthly} size="sm" /> a
-            month. {contrib.label}{" "}
+          <p className={s.note} data-contribution="">
+            {t("swIntelGov.emContribution")}{" "}
+            <Money value={contrib.monthly} size="sm" />{" "}
+            {t("swIntelGov.emAMonth")} {contrib.label}{" "}
             <RuleFlag say={say} keys={[
               "emirati.contribution.monthlyPerPostFils",
               "emirati.contribution.formula"]} /></p>)}
         <div className={s.card}>
-          <h2 className={s.h2}>Try a change</h2>
+          <h2 className={s.h2}>{t("swIntelGov.emTry")}</h2>
           <div className={s.row}>
-            <label className={s.field}><span>Hires</span>
+            <label className={s.field}><span>{t("swIntelGov.emHires")}</span>
               <input className={s.input} type="number" min={0} max={50}
                 value={hireN} onChange={(e) =>
                   setHireN(Math.max(0, Number(e.target.value) || 0))} />
             </label>
             <label className={s.check}><input type="checkbox" checked={hireEm}
-              onChange={(e) => setHireEm(e.target.checked)} />Hires are
-              Emirati nationals</label>
+              onChange={(e) => setHireEm(e.target.checked)} />
+              {t("swIntelGov.emHiresNat")}</label>
           </div>
           <div className={s.row}>
-            <label className={s.field}><span>Someone leaves</span>
+            <label className={s.field}><span>{t("swIntelGov.emLeaves")}</span>
               <select className={s.input} value={leaver}
                 onChange={(e) => setLeaver(e.target.value)}>
-                <option value="">No one</option>
+                <option value="">{t("swIntelGov.emNoOne")}</option>
                 {seed.people.map((p) => <option key={p.id} value={p.id}>
-                  {p.name}{p.uaeNational ? " (Emirati)" : ""}</option>)}
+                  {p.name}{p.uaeNational ? ` ${t("swIntelGov.emEmirati")}`
+                    : ""}</option>)}
               </select></label>
-            <label className={s.field}><span>A role stops counting as
-              skilled</span>
+            <label className={s.field}><span>
+              {t("swIntelGov.emReclass")}</span>
               <select className={s.input} value={reclass}
                 onChange={(e) => setReclass(e.target.value)}>
-                <option value="">No role</option>
+                <option value="">{t("swIntelGov.emNoRole")}</option>
                 {seed.people.filter((p) => p.skilled).map((p) =>
                   <option key={p.id} value={p.id}>{p.jobTitle}, {p.name}
                   </option>)}
               </select></label>
           </div>
           {!isNeeds(scen) && (<>
-            <Strip items={[["Share after", bpsText(scen.after.shareBps)],
-              ["Gap after", scen.after.gap],
-              ["Headcount change", scen.headcountDelta]]} />
+            <Strip items={[[t("swIntelGov.emShareAfter"),
+              bpsText(scen.after.shareBps)],
+            [t("swIntelGov.emGapAfter"), scen.after.gap],
+            [t("swIntelGov.emHeadcount"), scen.headcountDelta]]} />
             {scen.warnings.map((w) => <p key={w} className={s.warn}
               role="alert">{w}</p>)}
           </>)}
         </div>
         <div className={s.section}>
-          <h2 className={s.h2}>Options to reach the target</h2>
+          <h2 className={s.h2}>{t("swIntelGov.emOptionsHead")}</h2>
           {isNeeds(opts) ? null : opts.length === 0 ? (
-            <p className={s.muted}>The target is met, so there is nothing
-              to propose. Only options that add Emirati posts are ever
-              listed.</p>) : (
+            <p className={s.muted}>{t("swIntelGov.emMet")}</p>) : (
             <div className={s.tableWrap}>
               <table className={s.table}>
-                <caption className="visually-hidden">Options</caption>
-                <thead><tr><th scope="col">Hire at</th>
-                  <th scope="col" className={s.num}>Emirati hires</th>
-                  <th scope="col" className={s.num}>Monthly basic pay</th>
-                  <th scope="col" className={s.num}>First year</th>
+                <caption className="visually-hidden">
+                  {t("swIntelGov.emOptions")}</caption>
+                <thead><tr><th scope="col">{t("swIntelGov.emHireAt")}</th>
+                  <th scope="col" className={s.num}>
+                    {t("swIntelGov.emColHires")}</th>
+                  <th scope="col" className={s.num}>
+                    {t("swIntelGov.emColBasic")}</th>
+                  <th scope="col" className={s.num}>
+                    {t("swIntelGov.emColYear")}</th>
                   <th scope="col"><span className="visually-hidden">
-                    Action</span></th></tr></thead>
+                    {t("swIntelGov.emColAction")}</span></th></tr></thead>
                 <tbody>
                   {opts.map((o) => (
                     <tr key={o.grade}>
-                      <td>Grade {o.grade}, starting pay</td>
+                      <td>{t("swIntelGov.emGradeStart",
+                        { grade: o.grade })}</td>
                       <td className={s.num}>{o.posts}</td>
                       <td className={s.num}><Money value={o.monthly}
                         size="sm" /></td>
@@ -186,16 +194,14 @@ export function Emiratisation() {
                               settings.targetBps ?? 0))} posts). First ` +
                             `year ${formatAed(o.firstYear)}.`,
                           monthlyFils: o.monthly },
-                        "Saved as a proposal for the General manager.")}>
-                        Save as proposal</button></td>
+                        t("swIntelGov.emSaveToast"))}>
+                        {t("swIntelGov.saveAsProposal")}</button></td>
                     </tr>))}
                 </tbody>
               </table>
             </div>)}
           {settings.permitFeeFils === null && (
-            <p className={s.muted}>Work-permit class and fee tables were not
-              found in the text read, so no fee is included. Enter one with
-              its source in the settings to include it.</p>)}
+            <p className={s.muted}>{t("swIntelGov.emNoFee")}</p>)}
         </div>
         <Proposals kind="emiratisation" />
       </>)}

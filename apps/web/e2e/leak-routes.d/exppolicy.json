@@ -1,0 +1,47 @@
+{
+ "hr": [
+  "#/exppolicy/setup",
+  "#/exppolicy/breaches",
+  "#/exppolicy/reports"
+ ],
+ "gm": [
+  "#/exppolicy/setup",
+  "#/exppolicy/breaches",
+  "#/exppolicy/reports"
+ ],
+ "employee": [
+  "#/exppolicy/mine"
+ ],
+ "finance_officer": [
+  "#/exppolicy/breaches",
+  "#/exppolicy/reports",
+  "#/exppolicy/mine"
+ ],
+ "accountant": [
+  "#/exppolicy/mine"
+ ],
+ "pro_coordinator": [
+  "#/exppolicy/mine"
+ ],
+ "office_admin": [
+  "#/exppolicy/mine"
+ ],
+ "compliance_officer": [
+  "#/exppolicy/mine"
+ ],
+ "fleet_manager": [
+  "#/exppolicy/mine"
+ ],
+ "recruiter": [
+  "#/exppolicy/mine"
+ ],
+ "auditor_readonly": [
+  "#/exppolicy/mine"
+ ],
+ "sales_manager": [
+  "#/exppolicy/mine"
+ ],
+ "sales_rep": [
+  "#/exppolicy/mine"
+ ]
+}

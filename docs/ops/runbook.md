@@ -132,14 +132,113 @@ to the URLs when the database is across a network.
 
 The tables FORCE row-level security, so `pg_dump` as the owner fails
 ("query would be affected by row-level security policy"). Back up as
-`payroll_backup`:
+`payroll_backup`. Two scripts do it, both from a host that has the
+PostgreSQL 16 client tools and a route to the database:
+
+- `deploy/backup.sh`: one `pg_dump` (custom format) as `payroll_backup`
+  into a directory you name, `payroll-<UTC stamp>.dump` plus a
+  `.sha256` file; prints the size and the sha256. It refuses a
+  destination inside this repository, any role but `payroll_backup`
+  and a missing `VERIFY_DATABASE_URL` (exit 2). `--keep N` removes all
+  but the newest N of its own dumps afterwards.
+- `deploy/restore-test.sh`: restores the newest dump (`--dir`) or a
+  named one (`--dump`) into a scratch database, compares the row count
+  of every public table with the source, runs
+  `deploy/verify-audit-chain.ts` (the API's own `verifyChain`) on the
+  copy, prints PASS or FAIL and drops the scratch database. Exit 0
+  PASS, 1 FAIL, 2 setup error (nothing restored).
+
+They read only variable names the kit already has:
+`VERIFY_DATABASE_URL` (the `payroll_backup` login, as the verify tool
+uses) and, for the restore test, `POSTGRES_PASSWORD` (the superuser
+`postgres` on the same host and port; restoring rows into FORCE RLS
+tables needs one). The database service of `docker-compose.yml` is
+not published to the host. Either publish it on loopback in an
+override file for the backup host (`ports: ["127.0.0.1:5432:5432"]`)
+or run the scripts from a container on the `payroll_default` network;
+both are **untested** here.
 
 ```bash
 set -a; . deploy/.env; set +a
-$DC exec -T -e PGPASSWORD="$PAYROLL_BACKUP_PASSWORD" db \
-  pg_dump -h 127.0.0.1 -U payroll_backup -d payroll --format=custom \
-  > "payroll-$(date -u +%Y%m%dT%H%M%SZ).dump"
+export VERIFY_DATABASE_URL="postgres://payroll_backup:\
+$PAYROLL_BACKUP_PASSWORD@127.0.0.1:5432/payroll"
+deploy/backup.sh --dest /srv/payroll-backups --keep 30
+deploy/restore-test.sh --dir /srv/payroll-backups
 ```
+
+### 4.1 Tested here, and not tested here
+
+Tested on 2026-11-30, in a sandbox, against a throwaway PostgreSQL 16.15
+server (no Docker daemon was available): `init-roles.sql`, all
+migrations as `payroll_owner`, `deploy/serve.ts` as `payroll_runtime`
+(three fictional companies created by `deploy/smoke-test.sh` and two
+probe sign-ups), then:
+
+```text
+backup: wrote /tmp/plt015-bk/payroll-20261130T144448Z.dump (807099 bytes)
+backup: sha256 134001cde4988c27c5cf271120bf0a7529549eb5b35f5cd0d959f6...
+restore-test: sha256 matches (134001cde4988c27c5cf271120bf0a7529549eb...)
+restore-test: restoring payroll-20261130T144448Z.dump into payroll_re...
+restore-test: row counts match for 166 tables
+{"event":"audit_chain","companyId":"56bbc711-...","ok":true,"checked":2,...}
+{"event":"audit_chain_done","companies":3,"broken":0}
+restore-test: PASS
+restore-test: scratch database payroll_restore_test_... dropped
+```
+
+A second run after one more sign-up on the source ended `FAIL row
+counts differ (writes since the dump also cause this)` with exit 1,
+and the scratch database was still dropped. `--keep 2` kept the two
+newest of three dumps. `deploy/backup-scripts.test.mjs` covers the
+argument handling and refusals without a database (`pnpm ops:test`),
+and `packages/api/tests/backup-restore.test.ts` proves, on the
+embedded database, that a restored copy keeps every table count and
+every audit chain, and that an edited or deleted row is caught.
+
+Not tested here: the Docker image build and the compose stack (the CI
+`docker` job is the check); the scripts against a database inside
+compose; a dump of a production-sized database (time and size); a
+restore into a different PostgreSQL minor version; restoring with
+`payroll_runtime` running against the copy; `shellcheck` (not
+installed; the scripts use `set -euo pipefail` and quote every
+expansion).
+
+### 4.2 Schedule (the client's scheduler runs it)
+
+The product has no scheduler for backups and does not claim one. Put
+`deploy/backup.sh --dest ... --keep ...` in the client's cron or
+systemd timer: at least daily, and before every upgrade (section 9).
+Run `deploy/restore-test.sh` monthly, after any change to the backup
+setup and after a PostgreSQL upgrade, **right after a fresh backup**
+so the counts compare cleanly. Alert on a non-zero exit code and on a
+dump much smaller than the last one.
+
+### 4.3 What the client's IT must do (deployment only)
+
+- **Off-site copy.** Choose where copies go (a bucket, another site,
+  tape) and copy each dump and its `.sha256` there. The scripts write
+  to one local directory only. Keep the off-site location in a
+  different failure domain from the database host.
+- **Retention.** Decide it (a suggestion: 30 daily and 12 monthly).
+  `--keep N` prunes the local directory only; pruning off-site copies
+  is the client's policy and tooling.
+- **Encryption at rest.** The dump holds the sealed fields as cipher
+  text but names, e-mails, job titles, IBAN last four digits, SIF
+  totals, password hashes and the audit log in clear. Encrypt it before
+  it leaves the host (for example `age` or `gpg` to a recipient key
+  held offline), and keep the dump directory at mode 0700 (the script
+  sets umask 077). Not automated here.
+- **Who holds the master key.** The dump cannot be read without
+  `PAYROLL_MASTER_KEY` and cannot be restored usefully without it.
+  Name two people who hold copies, apart from the dumps (section 5;
+  `docs/ops/tenant-isolation-and-keys.md`). Do the restore test once
+  with the stored key, not the key in the running environment.
+- **Receipt files** live in the `receipts` volume, not in the dump:
+  copy that volume with every dump (see below).
+- **The dump carries no roles.** A restore onto a new server needs
+  `init-roles.sql` first (the restore test checks the roles exist).
+
+### 4.4 Older notes and the by-hand steps
 
 - Schedule it (cron or a systemd timer) at least daily and before every
   upgrade. Keep 30 daily and 12 monthly copies off the host.
@@ -159,7 +258,7 @@ $DC exec -T -e PGPASSWORD="$PAYROLL_BACKUP_PASSWORD" db \
   /out/receipts.tgz .`, **untested**); a database restored without it
   lists receipts whose files are gone.
 
-### Restore test (monthly, and after any backup change)
+#### Restore test by hand (compose)
 
 Restores into a scratch database next to the live one, then checks row
 counts and every audit chain. As the `postgres` superuser, because
@@ -220,6 +319,17 @@ is the first 8 hex digits of SHA-256 of the master key.
 - The key lives in the API container's environment. Anyone who can run
   `docker inspect` or read `deploy/.env` on the host can read it: limit
   host access accordingly.
+- **Where the key comes from.** Compose reads `PAYROLL_MASTER_KEY` from
+  `deploy/.env` (`${PAYROLL_MASTER_KEY:?}`: compose stops without it),
+  passes it to the `migrate` and `api` services, and every container
+  command runs `deploy/check-env.mjs` first. The API itself also
+  refuses to start without a 32-byte base64 key, and in production
+  without a random-looking one (`packages/api/src/config.ts`). A
+  `PAYROLL_MASTER_KEY_PREVIOUS` list is checked the same way (32 bytes
+  each, no repeats). A secret manager that injects the variable at
+  start is the better source than a file on disk; the kit does not
+  provide one. Isolation of tenants and the key hierarchy are described
+  in `docs/ops/tenant-isolation-and-keys.md`.
 - **Which key is this?** Compare the fingerprint of a key with what the
   database was sealed with:
 
@@ -494,3 +604,8 @@ into a new volume; plan it as its own change.
   (about 570 MB). A compile or bundle step would shrink it.
 - No rate limiting, WAF, email verification, KMS, key rotation or
   external pen test: see `docs/ops/security-checklist.md`.
+
+## 11. Script index
+
+Runnable, dry-run-by-default scripts for monitoring and key rotation
+are in `scripts/ops/`; see `docs/ops/ops-scripts.md`.

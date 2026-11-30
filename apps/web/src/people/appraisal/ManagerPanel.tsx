@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import {
   apprDraft,
@@ -17,17 +18,20 @@ import s from "./appraisal.module.css";
 /** The suggested rating and where it comes from, as a small card. */
 export function SuggestCard(p: { basis: readonly string[];
   rating: number | null; onUse?: (() => void) | undefined }) {
+  const { t } = useLocale();
   return (
     <div className={s.suggest} data-suggest="">
-      <strong>{p.rating === null ? "No suggested rating yet"
-        : `Suggested rating: ${ratingWords(p.rating)}`}</strong>
+      <strong>{p.rating === null ? t("swPeopleRest.mgrNoSuggested")
+        : t("swPeopleRest.mgrSuggested",
+          { rating: ratingWords(p.rating) })}</strong>
       <ul className={s.basis}>
         {p.basis.map((x) => <li key={x}>{x}</li>)}
       </ul>
       {p.onUse !== undefined && p.rating !== null && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={p.onUse}>Use {p.rating}</button>
+            onClick={p.onUse}>{t("swPeopleRest.mgrUse",
+              { rating: p.rating })}</button>
         </div>)}
     </div>
   );
@@ -40,6 +44,7 @@ export function SuggestCard(p: { basis: readonly string[];
  * their at-risk goals. The manager edits both and decides the rating.
  */
 export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
+  const { t } = useLocale();
   const { data, dispatch } = useDemo();
   const toast = useToast();
   const { r } = p;
@@ -66,8 +71,8 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
         onUse={editable ? () => set({ rating: live.rating }) : undefined} />
       <div className={s.compRow}>
         <div className={s.pair}>
-          <span className={s.pairLabel}>Self review</span>
-          <span className={s.pairLabel}>Your rating</span>
+          <span className={s.pairLabel}>{t("swPeopleRest.mgrSelfReview")}</span>
+          <span className={s.pairLabel}>{t("swPeopleRest.mgrYourRating")}</span>
         </div>
       </div>
       {r.template.competencies.map((c) => (
@@ -82,7 +87,8 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
             </div>
             <div className={s.pairCell}>
               {editable
-                ? <RatingPicker label={`${c.title}, your rating`}
+                ? <RatingPicker label={t("swPeopleRest.mgrCompRating",
+                  { title: c.title })}
                   value={shown.ratings[c.id]}
                   onChange={(n) => set({ ratings: { ...form.ratings,
                     [c.id]: n } })} />
@@ -92,31 +98,33 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
         </div>
       ))}
       <div className={s.field}>
-        <span className="label">What the person wrote</span>
+        <span className="label">{t("swPeopleRest.mgrWhatWrote")}</span>
         <p style={{ whiteSpace: "pre-line" }}>
-          {r.selfForm.achievements || "Nothing yet."}</p>
+          {r.selfForm.achievements || t("swPeopleRest.mgrNothingYet")}</p>
       </div>
       <div className={s.field}>
-        <span className="label">Overall rating</span>
+        <span className="label">{t("swPeopleRest.mgrOverall")}</span>
         {editable
-          ? <RatingPicker label="Overall rating" value={form.rating}
+          ? <RatingPicker label={t("swPeopleRest.mgrOverall")}
+            value={form.rating}
             onChange={(n) => set({ rating: n })} />
           : <span>{ratingWords(shown.rating)}</span>}
       </div>
       <div className={s.field}>
-        <label htmlFor="mc">Comment for {r.name} (shared with them
-          after calibration)</label>
+        <label htmlFor="mc">{t("swPeopleRest.mgrCommentFor",
+          { name: r.name })}</label>
         <textarea id="mc" value={shown.comment} disabled={!editable}
           onChange={(e) => set({ comment: e.target.value })} />
         {editable && (
           <div className={s.actions}>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => set({ comment: apprDraft(r.name, r.goals,
-                pace).text })}>Draft from their goals</button>
+                pace).text })}>{t("swPeopleRest.mgrDraftFromGoals")}</button>
           </div>)}
       </div>
       <div className={s.field}>
-        <label htmlFor="mn">Private notes (never shown to {r.name})</label>
+        <label htmlFor="mn">{t("swPeopleRest.mgrPrivateNotes",
+          { name: r.name })}</label>
         <textarea id="mn" value={shown.notes} disabled={!editable}
           onChange={(e) => set({ notes: e.target.value })} />
       </div>
@@ -125,19 +133,18 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => {
               dispatch({ type: "appr-mgr-save", reviewId: r.id, form });
-              toast.show("Draft saved.");
-            }}>Save draft</button>
+              toast.show(t("swPeopleRest.mgrDraftSaved"));
+            }}>{t("swPeopleRest.mgrSaveDraft")}</button>
           <button type="button" className={`${b.btn} ${b.primary}`}
             disabled={!complete} onClick={() => {
               dispatch({ type: "appr-mgr-send", reviewId: r.id, form,
                 on: day });
-              toast.show("Sent to calibration.", () => dispatch({
+              toast.show(t("swPeopleRest.mgrSentCal"), () => dispatch({
                 type: "appr-mgr-reopen", reviewId: r.id, form }));
-            }}>Send to calibration</button>
+            }}>{t("swPeopleRest.mgrSendCal")}</button>
         </div>)}
       {editable && !complete &&
-        <p className={s.muted}>Choose a rating and write a comment to send.
-        </p>}
+        <p className={s.muted}>{t("swPeopleRest.mgrChooseRating")}</p>}
       {r.managerSent && may.ok && p.canEdit && (
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -145,7 +152,7 @@ export function ManagerPanel(p: { r: ReviewView; canEdit: boolean }) {
               dispatch({ type: "appr-mgr-reopen", reviewId: r.id,
                 form: r.managerForm });
               setForm(r.managerForm);
-            }}>Take back to change</button>
+            }}>{t("swPeopleRest.mgrTakeBack")}</button>
         </div>)}
       {!may.ok && p.canEdit && <p className={s.muted}>{may.why}</p>}
     </div>

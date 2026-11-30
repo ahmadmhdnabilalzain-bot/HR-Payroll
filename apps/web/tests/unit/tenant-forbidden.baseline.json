@@ -2,10 +2,30 @@
  "catalogue": {
   "zarqan": [],
   "najma": [
-   "en:home.routingNote"
+   "en:home.routingNote",
+   "en:swIntelPay.hubJobWps",
+   "en:swIntelPay.pageWps",
+   "en:swIntelPay.wpsBankCodes",
+   "en:swIntelPay.wpsSource",
+   "en:swIntelGov.wsUseBank",
+   "en:swShifts.bpStepBranch",
+   "en:swShifts.bpCalNote",
+   "en:swShifts.ptNoEdit",
+   "en:swShifts.sfNoAccess",
+   "en:swOkrOps.okrDepsLede"
   ],
   "mirsal": [
-   "en:home.routingNote"
+   "en:home.routingNote",
+   "en:swIntelPay.hubJobWps",
+   "en:swIntelPay.pageWps",
+   "en:swIntelPay.wpsBankCodes",
+   "en:swIntelPay.wpsSource",
+   "en:swIntelGov.wsUseBank",
+   "en:swShifts.bpStepBranch",
+   "en:swShifts.bpCalNote",
+   "en:swShifts.ptNoEdit",
+   "en:swShifts.sfNoAccess",
+   "en:swOkrOps.okrDepsLede"
   ],
   "elnilein": []
  },

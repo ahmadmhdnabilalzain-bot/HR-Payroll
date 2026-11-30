@@ -209,7 +209,9 @@ function leadConvert(c: Cx, a: A<"crm-lead-convert">): boolean {
     on: a.on });
   d.opps = put(d.opps, { id: oppId, name: oppName, companyId, contactId,
     leadId: l.id, offerType: l.offerType, stage, value: a.value,
-    closeBy: a.closeBy, owner: l.owner, on: a.on, values: l.values,
+    closeBy: a.closeBy, owner: l.owner, on: a.on,
+    values: Object.fromEntries(Object.entries(l.values).filter(([k]) =>
+      c.tpl.fields.some((f) => f.key === k && f.appliesTo !== "lead"))),
     note: l.note, lostReason: "", closedOn: null, termMonths: null,
     renewsOppId: null });
   d.leads = put(d.leads, { ...l, state: "converted", companyId,

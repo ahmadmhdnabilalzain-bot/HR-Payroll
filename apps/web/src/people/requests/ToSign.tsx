@@ -1,4 +1,5 @@
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { FilterList } from "../../ui/templates";
 import { Stack, Status } from "../papers/Status";
 import { ChainDecision, chainLine, signsNext } from "./chain";
@@ -19,35 +20,35 @@ export function toSign(p: ReturnType<typeof useRequests>): AccessRow[] {
  */
 export function AccessToSign() {
   const p = useRequests();
+  const { t } = useLocale();
   const rows = toSign(p);
   return (
-    <FilterList title="Access requests to sign"
-      lede={"Requests for access or a role change. The person's line " +
-        "manager signs first, then HR, then IT sets the role up. You sign " +
-        "only your own step; each step is in the audit trail."}
+    <FilterList title={t("swRequests.tsTitle")}
+      lede={t("swRequests.tsLede")}
       rows={rows} rowKey={(r) => r.id}
       searchText={(r) => `${r.roleLabel} ${p.nameOf(r.employeeId)}`}
       avatar={(r) => ({ id: r.employeeId, name: p.nameOf(r.employeeId) })}
       rowActions={(r) => <ChainDecision p={p} r={r} />}
       segments={[
-        { id: "todo", label: "To sign", match: (r) =>
+        { id: "todo", label: t("swRequests.tsSegToSign"), match: (r) =>
           signsNext(p, r.chain) },
-        { id: "all", label: "All", match: () => true },
+        { id: "all", label: t("swRequests.segAll"), match: () => true },
       ]}
       columns={[
-        { key: "t", label: "Person", render: (r) => (
+        { key: "t", label: t("swRequests.colPerson"), render: (r) => (
           <Stack main={p.nameOf(r.employeeId)}
             sub={p.roleOf(r.employeeId)} />) },
-        { key: "o", label: "Asked for", render: (r) => r.roleLabel },
-        { key: "w", label: "Why", render: (r) => r.reason },
-        { key: "s", label: "Status", render: (r) => {
+        { key: "o", label: t("swRequests.tsColAsked"),
+          render: (r) => r.roleLabel },
+        { key: "w", label: t("swRequests.colWhy"),
+          render: (r) => r.reason },
+        { key: "s", label: t("swRequests.colStatus"), render: (r) => {
           const [word, tone] = ACCESS_STATUS[r.status];
           return <Stack main={<Status word={word} tone={tone} />}
             sub={r.chain === null ? "" : chainLine(p, r.chain)} />;
         } },
       ]}
-      empty={"Nothing to sign. Requests for access arrive here when it " +
-        "is your step."} />
+      empty={t("swRequests.tsEmpty")} />
   );
 }
 

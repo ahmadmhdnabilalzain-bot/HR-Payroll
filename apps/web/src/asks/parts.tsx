@@ -5,6 +5,7 @@ import type {
   ChainStep,
   Letterhead,
 } from "../demo/data/signing-types";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { useMaskText } from "../ui/mask";
@@ -47,6 +48,7 @@ export interface LetterDoc {
  */
 export function LetterView(p: { doc: LetterDoc; fresh?: string | null }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const d = p.doc;
   const r = data.signing.record(d.employeeId);
   const values = data.signing.values(r, { ...(d.choices.purpose ===
@@ -55,7 +57,7 @@ export function LetterView(p: { doc: LetterDoc; fresh?: string | null }) {
   const pay = maySeePay(data, state.role, d.employeeId);
   const salary: ReactNode = !d.showsPay ? null : pay
     ? <Money value={r.monthlySalary} tween={false} />
-    : <span className={s.masked}>not shown to you</span>;
+    : <span className={s.masked}>{t("swMisc.asksNotShownLower")}</span>;
   const company = d.letterhead === "plain" ? data.companyName.en
     : `${data.companyName.en} · ${words().hq}, ${tenantConfig().identity
       .emirate}`;
@@ -63,16 +65,17 @@ export function LetterView(p: { doc: LetterDoc; fresh?: string | null }) {
     const m = d.signed.find((x) => x.order === c.order);
     return m === undefined ? (
       <span key={c.order} className={s.muted}>
-        {d.draft ? "To be signed by" : "Waiting for"} {c.name}, {c.title}
+        {t(d.draft ? "swMisc.asksToBeSignedBy" : "swMisc.asksWaitingFor",
+          { name: c.name, title: c.title })}
       </span>
     ) : (
-      <SignStamp key={c.order} label="Signed off" name={m.name}
+      <SignStamp key={c.order} label={t("swMisc.asksSignedOff")} name={m.name}
         role={m.title} when={longDate(m.on)}
         fresh={p.fresh === `${m.askId}:${m.order}`} />
     );
   });
   return (
-    <Paper label="Letter" company={company} title={d.name}
+    <Paper label={t("swMisc.asksLetter")} company={company} title={d.name}
       reference={d.reference} date={longDate(d.on)}
       sign={<span className={s.stamps}>{sign}</span>}>
       <p>{d.addressee}</p>
@@ -91,10 +94,11 @@ export type StepState = "done" | "now" | "todo" | "stop";
 /** The chain as a stepper: who, as what, if away who, and when. */
 export function ChainSteps(p: { chain: ChainStep[]; signed?: AskMark[];
   current?: number | null; stopped?: AskMark | null; label?: string }) {
+  const { t } = useLocale();
   const signed = p.signed ?? [];
   const mask = useMaskText();
   return (
-    <ol className={s.steps} aria-label={p.label ?? "Who signs"}>
+    <ol className={s.steps} aria-label={p.label ?? t("swMisc.asksWhoSigns")}>
       {p.chain.map((c) => {
         const m = signed.find((x) => x.order === c.order);
         const stop = p.stopped?.order === c.order ? p.stopped : null;
@@ -107,18 +111,21 @@ export function ChainSteps(p: { chain: ChainStep[]; signed?: AskMark[];
               <span className={s.stepName}>{c.name}</span>
               <span className={s.muted}>{c.roleText}
                 {c.condition === null ? "" : `, ${mask(c.condition)}`}
-                {" · "}about {c.turnaroundDays} working{" "}
-                {c.turnaroundDays === 1 ? "day" : "days"}</span>
+                {" · "}{t("swMisc.asksAboutDays",
+                  { count: c.turnaroundDays })}</span>
               {c.standIn !== null && (
                 <span className={s.muted}>{c.standIn}</span>)}
               {c.delegateName !== null && (
-                <span className={s.muted}>If away, goes to{" "}
-                  {c.delegateName}</span>)}
-              <span>{m !== undefined ? `Signed off, ${longDate(m.on)}`
-                : stop !== null ? `${stop.verdict === "returned"
-                  ? "Returned" : "Declined"}, ${longDate(stop.on)}` +
+                <span className={s.muted}>{t("swMisc.asksIfAway",
+                  { name: c.delegateName })}</span>)}
+              <span>{m !== undefined ? t("swMisc.asksSignedOffOn",
+                { date: longDate(m.on) })
+                : stop !== null ? t(stop.verdict === "returned"
+                  ? "swMisc.asksReturnedOn" : "swMisc.asksDeclinedOn",
+                { date: longDate(stop.on) }) +
                   (stop.comment === null ? "" : `: ${stop.comment}`)
-                  : state === "now" ? "Waiting now" : "Next"}</span>
+                  : state === "now" ? t("swMisc.asksWaitingNow")
+                    : t("swMisc.asksNext")}</span>
             </span>
           </li>
         );

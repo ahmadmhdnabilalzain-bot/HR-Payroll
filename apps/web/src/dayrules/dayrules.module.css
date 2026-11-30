@@ -1,0 +1,154 @@
+/* Day and overtime policy (task 20): ink, paper, grey. A class is a
+ * word and a weight, never colour alone. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 560px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select {
+  min-block-size: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.choice {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  min-block-size: 44px;
+}
+
+.choice[data-on="true"] {
+  border-color: var(--color-text);
+}
+
+.panel {
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.panelTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  margin-block: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.client {
+  margin-block: var(--space-2);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
+  text-align: start;
+}
+
+.cls {
+  font-weight: 700;
+}
+
+.cls[data-cls="absence"] {
+  text-decoration: underline;
+}
+
+.facts {
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.hist {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.trace {
+  margin: var(--space-2) 0 0;
+  padding-inline-start: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.wall {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-5) 0;
+}
+
+@media (max-width: 640px) {
+  .frame {
+    padding-block: var(--space-4);
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+}
