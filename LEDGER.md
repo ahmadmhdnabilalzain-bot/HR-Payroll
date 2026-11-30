@@ -5762,3 +5762,26 @@ already handles, or that make this a full ERP, are marked for the owner.
   "compliant"; the honest answer to "are you certified?" stays "not yet;
   we offer the controls walk-through and the client's own security
   review" until a certificate exists.
+
+### 24dc. Owner rulings on the open questions (30 Nov 2026)
+- AI MEETING ASSISTANT (24bh): COMMITTED for handover. Everything the
+  competitors have is possible to build and will be built.
+- SOCIAL MEDIA INSIGHTS: COMMITTED for handover.
+- WELLBEING CHALLENGES: EXCLUDED. They are benefit partnerships with
+  entertainment and similar providers, not software.
+- PRIVACY REMOVAL against "data is never deleted" (24ak, 24cy): a CLIENT
+  POLICY SETTING. If the client wants a person's data removal on request,
+  the product offers it; if the client does not, it is off. Build both
+  behind a per-client setting (default as the client's policy states);
+  every removal is recorded in the audit trail.
+- GIVING MODULE (Zoho Payroll, source: zoho.com/blog/payroll/giving.html,
+  retrieved 30 Nov 2026): employee charitable giving through payroll. HR
+  creates a giving campaign (name, purpose, whether it qualifies for any tax
+  exemption), employees choose an amount, and the donation is deducted from
+  pay and reported (an "Employee Donations" deduction report). Mostly
+  an India and US feature. For the UAE it becomes "Giving campaigns":
+  voluntary donations from pay (for example a Ramadan campaign), with a
+  deduction line, a campaign report and a record. COMMITTED for handover
+  as a small feature; no tax-exemption claim.
+- Still open: MOHRE/PRO filing and salary cards (flagged out of scope in
+  24cw: the client's PRO and bank handle them), website insights.
