@@ -75,7 +75,8 @@ export const GRANTS: readonly Grant[] = [
       "intel.decisions",
       // The pay run's Finance check (totals only), the ledger, supplier
       // payables and Other payments (LEDGER 24bf).
-      "pay.check", "otherpay.list", "hirepol.check", "leaveadv.list",
+      "pay.check", "pay.runcorr", "otherpay.list", "hirepol.check",
+      "leaveadv.list",
       // Group view (24cx): rates, entity ledgers and recharges; never a
       // person's payslip, so not entities.pay.
       "entities.rates", "entities.ledger", "entities.recharges",
@@ -226,7 +227,6 @@ export const grantOf = (id: GrantId): Grant =>
  */
 export const PERSON_PAY: readonly string[] = [
   "pay.run", "pay.approve", "pay.file", "pay.runs", "pay.offcycle",
-  "pay.runcorr",
   "pay.corrections", "pay.revisions", "pay.deductions", "pay.settlements",
   "pay.gate", "pay.what-if", "pay.advice", "pay.hold", "pay.bonus",
   "pay.commission", "pay.prior", "pay.exit", "pay.sandbox", "pay.myslip",
