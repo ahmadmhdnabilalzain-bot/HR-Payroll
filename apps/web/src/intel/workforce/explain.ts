@@ -20,7 +20,7 @@ import type { IntelSettings } from "./types";
  * rule's status as the engine reports it, and what it leaves out.
  */
 
-const SCOPE = "UAE mainland rules as read in this repo's research notes";
+const SCOPE = "UAE mainland rules, as read for this demo company";
 
 export const personInputs = (p: WfPerson, asOf: string): ExplainInput[] => [
   { label: "Joined", value: text(dayText(p.joiningDate)),
@@ -106,7 +106,7 @@ export function explainGap(r: EquityRow, analysed: number): Explanation {
       from: "The method" }],
     rules: [{ text: "No group under five people is shown. A gap is a " +
       "question to ask, not a finding.", status: "convention",
-    statusLabel: "Our convention", citation: "Product rule, LEDGER 24h" }],
+    statusLabel: "Our convention", citation: "Product rule" }],
     steps: [{ text: "Pay is basic pay as a share of the middle of the " +
       "grade band" }, { text: "A least-squares fit on the covariates plus " +
       "a group marker gives the gap left at equal tenure and rating" },
