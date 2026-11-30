@@ -31,6 +31,7 @@ export const GROUPS: readonly Group[] = [
   g("pay", "changes", "Changes", "التغييرات"),
   g("pay", "owed", "Owed and leaving", "المستحقات والمغادرة"),
   g("pay", "controls", "Pay controls", "ضوابط الرواتب"),
+  g("pay", "sales", "Sales", "المبيعات"),
   g("pay", "recurring", "Recurring pay", "الأجر الدوري"),
   g("pay", "imports", "Imports and history", "الاستيراد والسجل"),
   g("reports", "pay", "Pay reports", "تقارير الرواتب"),

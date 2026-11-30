@@ -1,0 +1,43 @@
+{
+ "hr": [
+  "#/people/papers/gov-letters",
+  "#/people/papers/waiting"
+ ],
+ "gm": [
+  "#/people/papers/gov-letters",
+  "#/people/papers/waiting"
+ ],
+ "manager": [
+  "#/people/papers/expiring"
+ ],
+ "employee": [
+  "#/people/papers/expiring"
+ ],
+ "it": [
+  "#/people/papers/expiring"
+ ],
+ "finance_officer": [
+  "#/people/papers/expiring"
+ ],
+ "accountant": [
+  "#/people/papers/expiring"
+ ],
+ "pro_coordinator": [
+  "#/people/papers/gov-letters"
+ ],
+ "office_admin": [
+  "#/people/papers/gov-letters"
+ ],
+ "fleet_manager": [
+  "#/people/papers/expiring"
+ ],
+ "recruiter": [
+  "#/people/papers/expiring"
+ ],
+ "branch_manager": [
+  "#/people/papers/expiring"
+ ],
+ "auditor_readonly": [
+  "#/people/papers/expiring"
+ ]
+}

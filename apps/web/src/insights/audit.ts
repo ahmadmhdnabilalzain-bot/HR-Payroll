@@ -20,7 +20,8 @@ export function insightsAudit(a: InsAction, c: AuditCtx)
       subject("Insights import"),
       `${who} imported ${kind} insights from the company account ` +
         `${e.owner.trim()}: ${e.origin === "demo" ? "the demo source"
-          : `a CSV file, ${e.rows.length} rows`}.`);
+          : `a CSV file, ${e.rows.length} rows accepted and ` +
+            `${e.rejected ?? 0} rejected`}.`);
     case "clear": return make("setup.insights-cleared", "setup",
       subject("Insights import"),
       `${who} cleared the ${kind} insights data.`);

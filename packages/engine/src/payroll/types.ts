@@ -1,6 +1,7 @@
 import type { WpsRoute } from "../deadlines/wps-route";
 import type { WorkerClass } from "../gratuity";
 import type { Fils } from "../money";
+import type { DeductionBasis } from "./deduction-basis";
 import type { GpssaRegime } from "./params";
 
 export type AllowanceKind =
@@ -22,10 +23,12 @@ export interface RestDayWork { date: string;
   kind: "rest-day" | "holiday"; compensation: "pay" | "day-off" }
 export type DeductionKind =
   "overpayment" | "violation" | "damage" | "court-debt" | "scheme";
+/** `basis` (PAY-032): what the company takes it from; recorded on the
+ * line, optional so no existing request changes. */
 export interface DeductionRequest { ref: string; kind: DeductionKind;
-  amount: Fils; consentOnFile: boolean }
+  amount: Fils; consentOnFile: boolean; basis?: DeductionBasis }
 export interface LoanInstalment { ref: string; instalment: Fils;
-  balance: Fils; consentOnFile: boolean }
+  balance: Fils; consentOnFile: boolean; basis?: DeductionBasis }
 /**
  * The GPSSA employee share uses ref "gpssa". `arrears` is employee share
  * deferred in earlier months (Ruling 17), 0 when none.
@@ -53,7 +56,9 @@ export type EarningKind = "basic" | AllowanceKind | "overtime" |
   "rest-day" | "holiday" | "leave-encashment";
 export type DeductionLineKind = "gpssa" | DeductionKind | "loan";
 export interface PayslipLine<K extends string = string> {
-  traceId: string; kind: K; label: string; amount: Fils }
+  traceId: string; kind: K; label: string; amount: Fils;
+  /** Deduction lines only, when the company set a basis. */
+  takenFrom?: DeductionBasis }
 export interface DeferredDeduction { ref: string;
   kind: DeductionLineKind; requested: Fils; taken: Fils;
   deferred: Fils; reason: "kind-cap" | "overall-cap" }

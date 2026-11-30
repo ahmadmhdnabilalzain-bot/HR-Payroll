@@ -1,0 +1,27 @@
+{
+ "hr": [
+  "#/people/safety/insurance",
+  "#/people/safety/incidents",
+  "#/people/safety/iloe",
+  "#/people/safety/policies",
+  "#/reports/safety-incidents"
+ ],
+ "gm": [
+  "#/people/safety/insurance",
+  "#/people/safety/incidents",
+  "#/people/safety/iloe",
+  "#/people/safety/policies",
+  "#/reports/safety-incidents"
+ ],
+ "pro_coordinator": [
+  "#/people/safety/insurance"
+ ],
+ "office_admin": [
+  "#/people/safety/insurance"
+ ],
+ "compliance_officer": [
+  "#/people/safety/incidents",
+  "#/people/safety/policies",
+  "#/reports/safety-incidents"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "hr": [
+  "#/partleave/mine",
+  "#/partleave/signoff",
+  "#/partleave/book",
+  "#/partleave/setup"
+ ],
+ "gm": [
+  "#/partleave/mine",
+  "#/partleave/signoff",
+  "#/partleave/setup"
+ ],
+ "manager": [
+  "#/partleave/mine",
+  "#/partleave/signoff"
+ ],
+ "employee": [
+  "#/partleave/mine"
+ ],
+ "finance_officer": [
+  "#/partleave/mine"
+ ],
+ "accountant": [
+  "#/partleave/mine"
+ ],
+ "pro_coordinator": [
+  "#/partleave/mine"
+ ],
+ "office_admin": [
+  "#/partleave/mine"
+ ],
+ "compliance_officer": [
+  "#/partleave/mine"
+ ],
+ "fleet_manager": [
+  "#/partleave/mine"
+ ],
+ "recruiter": [
+  "#/partleave/mine"
+ ],
+ "branch_manager": [
+  "#/partleave/mine",
+  "#/partleave/signoff"
+ ],
+ "auditor_readonly": [
+  "#/partleave/mine"
+ ]
+}

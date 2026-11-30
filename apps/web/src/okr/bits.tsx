@@ -1,16 +1,18 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { okrHref } from "./parts";
 import { useOkr } from "./store";
 import s from "./okr.module.css";
 
 /** The cycles as links: the open ones first, then the closed ones. */
 export function CycleBar(p: { current: string; to?: (id: string) => string }) {
+  const { t } = useLocale();
   const { view } = useOkr();
   const href = p.to ?? ((id: string) => okrHref("cycle", id));
   const order = [...view.cycles].sort((a, b) =>
     (a.state === "open" ? 0 : 1) - (b.state === "open" ? 0 : 1) ||
     b.start.localeCompare(a.start));
   return (
-    <nav aria-label="Cycles">
+    <nav aria-label={t("swOkrOps.okrCyclesAria")}>
       <ul className={s.cycles}>
         {order.map((c) => (
           <li key={c.id}>
@@ -18,7 +20,8 @@ export function CycleBar(p: { current: string; to?: (id: string) => string }) {
               aria-current={c.id === p.current ? "page" : undefined}>
               {c.label}
               <span className={s.meta} style={{ color: "inherit" }}>
-                {c.state === "open" ? "open" : "closed"}</span>
+                {c.state === "open" ? t("swOkrOps.okrCycleOpen")
+                  : t("swOkrOps.okrCycleClosed")}</span>
             </a>
           </li>
         ))}

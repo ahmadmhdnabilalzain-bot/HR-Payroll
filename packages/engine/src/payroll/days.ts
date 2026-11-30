@@ -4,6 +4,7 @@ import { requireParam, selectPack } from "../rules/select";
 import { traceRule, type TraceBuilder } from "../trace";
 import type { TraceRule } from "../trace-types";
 import type { PayrollParams } from "./params";
+import { sickProbationFlag } from "./review-flags";
 import type {
   AbsenceKind,
   PayslipFlag,
@@ -184,7 +185,18 @@ export function accountDays(input: PayslipInput, w: PayWindow,
   const halfPayDays = (sick?.halfPay ?? 0) + (maternity?.halfPay ?? 0);
   const halves = halfDays(t, p, { employedDays, unpaidDays, halfPayDays,
     daysInMonth: w.daysInMonth });
+  if (sick !== null && sick.probation > 0) {
+    t.add({ id: "leave.sick-probation",
+      label: "Sick days in probation are unpaid",
+      formula: "sick days on or before the probation end date are " +
+        "unpaid and not counted towards the paid sick days",
+      inputs: { days: String(sick.probation),
+        probationEnd: input.employee.probationEndDate ?? "none",
+        paidInProbation: String(p.sickPaidInProbation.v) },
+      result: String(sick.probation), rules: [p.sickPaidInProbation.rule] });
+  }
   const flags = [
+    ...sickProbationFlag(sick, input.employee.probationEndDate),
     ...overMax("SICK_LEAVE_OVER_MAX", "sick leave", sick, p.sickMaxDays.v),
     ...overMax("MATERNITY_LEAVE_OVER_MAX", "maternity leave", maternity,
       p.maternityFullPayDays.v + p.maternityHalfPayDays.v +

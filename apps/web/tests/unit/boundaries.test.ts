@@ -22,7 +22,7 @@ describe("boundaries", () => {
   });
 
   it("no-other-workspace-imports", () => {
-    const ok = new RegExp("^@payroll/(engine|wps|contract|" +
+    const ok = new RegExp("^@payroll/(engine(/crm)?|wps|contract|ai|" +
       "demo-data(/[a-z0-9-]+)?|tenant|time-client/(clock|agent)|" +
       // The attendance device adapters (pure, src/devices only).
       "time-client/devices)$");
@@ -152,11 +152,16 @@ describe("boundaries", () => {
       "src/intel/pay/data.ts",
       "src/labour/data.ts",
       // Pension and DEWS outcomes (LEDGER 24cx), the subpath only.
+      "src/pension/GccRecords.tsx",
       "src/pension/model.ts",
       "src/pension/state.ts",
       // DIFC leaver settlement lines, the same subpath.
       "src/settle-difc/model.ts",
       "src/workflow/asks-hook.ts",
+      "src/payfx/dedbasis.ts",
+      "src/payfx/midmonth.ts",
+      "src/payfx/selpay-file.ts",
+      "src/payrun/serverResult.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

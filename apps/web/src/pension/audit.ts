@@ -19,6 +19,11 @@ export function pensionAudit(): AuditDef {
         "people", { kind: "pension-record", id: "pension-record",
           label: "A pension record" }, `${c.who} changed a pension ` +
         "record.");
+      case "homeCountry": return c.make(
+        "people.pension-home-country-recorded", "people", {
+          kind: "pension-record", id: "pension-record",
+          label: "A pension record" }, `${c.who} changed a pension ` +
+        "record.");
     }
   });
 }

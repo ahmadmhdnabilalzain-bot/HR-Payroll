@@ -3,13 +3,12 @@ import { useState } from "react";
 import { useRunApproval } from "../../demo/actions";
 import { useDemo } from "../../demo/state";
 import { useRunDetail } from "../../demo/useRunDetail";
-import { formatDate, formatMonth, formatNumber } from "../../i18n/format";
+import { formatDate, formatMonth } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { ReportPage, type Cell } from "../../ui/templates";
 import { useReportCrumbs } from "../fmt";
 import { ReportEmpty, ReportFilter } from "../ReportFilter";
-import { payrollBank, salaryFile } from "../../tenant/say";
 
 type Show = "all" | "ready" | "waiting";
 
@@ -40,37 +39,34 @@ export function Files() {
     (k === "ready") === x.ready).length;
   return (
     <ReportPage crumbs={crumbs} title={t("reports.filesTitle")}
-      period={`Every ${salaryFile()} made for ${payrollBank()}: who is in ` +
-        "it, the amount, the date and where it stands."}
-      figure={{ label: `Total in the ${salaryFile()}s`,
+      period={t("swReports.fiPeriod")}
+      figure={{ label: t("swReports.fiFigure"),
         value: <Money value={total} tween={false} /> }}
       meta={(
-        <ReportFilter<Show> label="Show files" value={show} onChange={setShow}
+        <ReportFilter<Show> label={t("swReports.fiShow")} value={show}
+          onChange={setShow}
           shown={rows.length} total={all.length} options={[
-            { id: "all", label: "All", count: count("all") },
-            { id: "ready", label: "Ready to upload",
+            { id: "all", label: t("swReports.shAll"),
+              count: count("all") },
+            { id: "ready", label: t("swReports.fiReady"),
               count: count("ready") },
-            { id: "waiting", label: "Waiting for sign-off",
+            { id: "waiting", label: t("swReports.fiWaiting"),
               count: count("waiting") }]} />
       )}
       chart={rows.length > 0 ? undefined : (
         <ReportEmpty text={show === "ready"
-          ? "No file is ready to upload yet. The file is ready once " +
-            "the pay run is signed off."
-          : "No file is waiting for sign-off: every file is signed " +
-            "off."} />
+          ? t("swReports.fiNoneReady") : t("swReports.fiNoneWaiting")} />
       )}
       columns={[{ label: t("reports.colFile") },
         { label: t("reports.colMonth") },
         { label: t("reports.colPeople"), end: true },
         { label: t("reports.colTotal"), end: true },
-        { label: "Held out", end: true },
+        { label: t("swReports.fiHeldOut"), end: true },
         { label: t("reports.colDated") },
         { label: t("reports.colStatus") }]}
       rows={cells}
-      note={`${t("reports.filesNote")}${held === 0 ? "" : ` ${formatNumber(
-        held, lang)} ${held === 1 ? "person is" : "people are"} held out ` +
-        "of the file; the pay run says why."}`}
+      note={`${t("reports.filesNote")}${held === 0 ? "" : ` ${t(
+        "swReports.fiHeldNote", { count: held })}`}`}
       csvName={`${company}-files-${d.month}.csv`} />
   );
 }

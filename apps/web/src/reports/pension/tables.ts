@@ -3,6 +3,8 @@ import { formatDate, formatMonth } from "../../i18n/format";
 import type { Lang } from "../../i18n/types";
 import type { PensionRow, PensionView } from "../../pension/model";
 import type { Cell } from "../../lib/csv";
+import { gccName } from "../../emirati/data";
+import type { PdfSection } from "../../pdf/types";
 import { sayIn, type Say } from "./words";
 
 /**
@@ -148,4 +150,55 @@ export function dewsTable(v: PensionView, lang: Lang,
       money(fils(base)), money(v.totals.dews), "", ""],
     figure: v.totals.dews, skipped, computed: v.totals.dewsComputed,
     note };
+}
+
+export function gccColumns(say: Say): Col[] {
+  return [{ label: say("g.person") }, { label: say("g.home") },
+    { label: say("g.status") },
+    { label: say("g.employee"), end: true, money: true },
+    { label: say("g.employer"), end: true, money: true }];
+}
+
+/**
+ * GCC nationals' home-scheme lines: a section of its own, never merged
+ * into the UAE national table or its totals. `off` also when the
+ * setting is on but no GCC national is on the run (nothing to list).
+ */
+export function gccTable(v: PensionView, lang: Lang): Table {
+  const say = sayIn(lang);
+  const columns = gccColumns(say);
+  const people = v.rows.filter((r) => r.gccNational);
+  if (!v.settings.computePension || people.length === 0) {
+    return empty(v, lang, columns, "");
+  }
+  const dash: Cell[] = ["-", "-"];
+  const rows = people.map((r): Cell[] => {
+    const head: Cell[] = [name(r, lang), r.homeCountry === null
+      ? say("g.homeNone") : gccName(r.homeCountry, lang)];
+    const g = r.gcc;
+    if (g.status === "computed") {
+      return [...head, say("g.computed"), money(g.result.employee),
+        money(g.result.employer)];
+    }
+    return [...head, g.status === "not-computed" ? g.reason[lang]
+      : say("g.notComputed"), ...dash];
+  });
+  const t = v.totals;
+  const skipped = people.length - t.gccComputed;
+  const note = [say("g.note"),
+    ...(skipped > 0 ? [say("g.skipped", { n: skipped })] : [])].join(" ");
+  return { off: false, period: period(v, lang), columns, rows,
+    total: [say("g.total", { n: t.gccComputed }), "", "",
+      money(t.gccEmployee), money(t.gccEmployer)],
+    figure: t.gccEmployer, skipped, computed: t.gccComputed, note };
+}
+
+/** The GCC section as extra PDF sections (none when there are no rows). */
+export function gccPdfSections(t: Table, lang: Lang): PdfSection[] {
+  if (t.off) return [];
+  return [{ heading: sayIn(lang)("g.title"),
+    table: { columns: t.columns.map((c) => c.label), rows: t.rows,
+      align: t.columns.map((c) => (c.end === true ? "end" : "start")),
+      total: t.total, money: [3, 4] } },
+  { paragraphs: [t.note] }];
 }

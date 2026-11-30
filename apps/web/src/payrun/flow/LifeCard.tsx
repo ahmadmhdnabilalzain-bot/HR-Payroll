@@ -196,7 +196,9 @@ export function LifeCard() {
               setWhy("");
             }}>{say("res.add")}</button>
           <label className={s.field}>{say("res.paste")}
-            <textarea value={paste} dir="ltr" placeholder="12, returned, ..."
+            <textarea value={paste} dir="ltr"
+              // i18n-ok: example of the pasted file lines, not wording
+              placeholder="12, returned, ..."
               onChange={(e) => setPaste(e.target.value)} /></label>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             disabled={paste.trim() === ""} onClick={() => {

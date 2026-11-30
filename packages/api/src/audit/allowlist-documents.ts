@@ -39,6 +39,8 @@ export const DOCUMENT_AUDIT_CHECKS: Record<string, Check> = {
   letterId: uuid,
   versionId: uuid,
   mime: oneOf(AllowedMime.options),
+  // The label of a configured upload scanner (never a file name).
+  scanner: (v) => typeof v === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(v),
   type: oneOf(DocumentType.options),
   // `kind` (letter kind) is checked by Plan 8's HR list as a plain word.
   lang: oneOf(Lang.options),

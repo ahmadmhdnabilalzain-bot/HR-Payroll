@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
 import type { ViewProps } from "../../views";
 import { Hub } from "./Hub";
 import { NotAvailable } from "./parts";
@@ -43,8 +44,9 @@ const Settings = lazy(() => import("./Settings")
  */
 export function IntelPayView(p: ViewProps) {
   const [page, id] = p.rest;
+  const { t } = useLocale();
   return (
-    <Suspense fallback={<p role="status">Loading</p>}>
+    <Suspense fallback={<p role="status">{t("swIntelPay.loading")}</p>}>
       {pageOf(page, id)}
     </Suspense>
   );

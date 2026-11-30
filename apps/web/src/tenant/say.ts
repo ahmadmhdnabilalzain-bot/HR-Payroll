@@ -31,3 +31,9 @@ export const Regulator = (): string => {
   const r = regulator();
   return r.charAt(0).toUpperCase() + r.slice(1);
 };
+
+/** The same word for a screen in `lang` (Arabic keeps its own words). */
+export const regulatorIn = (lang: "en" | "ar"): string =>
+  lang === "en" ? regulator()
+    : tenantConfig().sector.profile === "sme" ? "الجهة المنظِّمة"
+      : "المصرف المركزي";

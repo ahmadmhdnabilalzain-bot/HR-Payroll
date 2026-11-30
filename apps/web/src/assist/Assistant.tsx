@@ -4,16 +4,20 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { amountsHidden } from "../ui/mask";
 import { PageHead } from "../ui/templates";
 import type { Ctx } from "./answer-types";
 import { Result } from "./Result";
 import { suggestions } from "./match";
-import { respond, type Outcome } from "./respond";
+import { askAssistant } from "./ai/ask";
+import type { AssistantTurn } from "./ai/contract";
 import { useSay } from "./words";
 import s from "./assist.module.css";
 
-const refOf = (o: Outcome): string => o.kind === "answer" ? o.rule.id
-  : o.kind === "denied" ? `denied:${o.rule.id}` : "none";
+const refOf = (p: AssistantTurn["response"]["path"]): string =>
+  p.kind === "rules" ? p.ruleId : p.kind === "denied"
+    ? `denied:${p.ruleId}` : p.kind === "guard" ? `guard:${p.code}`
+      : "none";
 
 /**
  * The Assistant page: a question box, the questions the role may ask as
@@ -27,18 +31,28 @@ export function Assistant(p: { question: string }) {
   const { lang } = useLocale();
   const say = useSay();
   const [text, setText] = useState(p.question);
-  const [shown, setShown] = useState<Outcome | null>(null);
+  const [shown, setShown] = useState<AssistantTurn | null>(null);
   const done = useRef<string | null>(null);
+  const latest = useRef(0);
   const out = useRef<HTMLDivElement>(null);
   const me = personFor(data, state.role);
   const ctx = useMemo<Ctx>(() => ({ d: data, s: state, role: state.role,
     lang, me }), [data, state, lang, me]);
   const ask = (q: string): void => {
-    const o = respond(q, ctx);
-    setShown(o);
-    dispatch({ type: "assist-log", entry: { kind: "ask", ref: refOf(o),
-      by: me, on: data.people.asOf } });
-    queueMicrotask(() => out.current?.focus());
+    const n = ++latest.current;
+    void askAssistant(q, ctx, { settings: state.aiSettings,
+      requestId: `q-${state.assistLog.length + 1}`, on: data.people.asOf,
+      hideAmounts: amountsHidden(state) })
+      .then((turn) => {
+        if (n !== latest.current) return;
+        const r = turn.response;
+        setShown(turn);
+        dispatch({ type: "assist-log", entry: { kind: "ask",
+          ref: refOf(r.path), by: me, on: data.people.asOf,
+          provider: r.provider.label.en, path: r.path.kind,
+          masked: r.guard.masked, removed: r.guard.redactionTotal } });
+        queueMicrotask(() => out.current?.focus());
+      });
   };
   useEffect(() => {
     if (p.question === "" || done.current === p.question) return;
@@ -51,6 +65,7 @@ export function Assistant(p: { question: string }) {
   return (
     <div className={s.page}>
       <PageHead title={say("a.title")} lede={say("a.lede")} />
+      <p className={s.demo} data-testid="assist-demo">{say("ai.demo")}</p>
       <p className={s.how}><strong>{say("a.how.head")}.</strong>{" "}
         {say("a.how.text")}{" "}
         <a href={hrefOf("assist", "rules")}>{say("a.rulesLink")}</a></p>
@@ -80,7 +95,7 @@ export function Assistant(p: { question: string }) {
       </section>
       <div ref={out} tabIndex={-1} role="status" aria-live="polite"
         className={s.page}>
-        {shown !== null && <Result outcome={shown} ctx={ctx}
+        {shown !== null && <Result turn={shown} ctx={ctx}
           onAsk={(q) => {
             setText(q);
             ask(q);

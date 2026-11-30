@@ -37,5 +37,11 @@
  ],
  "auditor_readonly": [
   "#/exitdoc"
+ ],
+ "sales_manager": [
+  "#/exitdoc"
+ ],
+ "sales_rep": [
+  "#/exitdoc"
  ]
 }

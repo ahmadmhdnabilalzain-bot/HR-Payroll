@@ -1,4 +1,5 @@
 import type { ScheduleRowData } from "../demo/data/time-types";
+import type { MessageKey } from "../i18n/t";
 
 /**
  * Interview slots from the people's own schedules: a slot is offered
@@ -45,6 +46,13 @@ export const DAY_WORD: Record<DayState, string> = { free: "Working",
   rest: "Rest day", leave: "On leave", holiday: "Public holiday",
   "other-shift": "On a late or night shift",
   "no-schedule": "No schedule yet" };
+
+/** The same words as catalogue keys, for the screens. */
+export const DAY_KEY: Record<DayState, MessageKey> = {
+  free: "swRecruiting.dayFree", rest: "swRecruiting.dayRest",
+  leave: "swRecruiting.dayLeave", holiday: "swRecruiting.dayHoliday",
+  "other-shift": "swRecruiting.dayOtherShift",
+  "no-schedule": "swRecruiting.dayNoSchedule" };
 
 const overlaps = (aStart: number, aLen: number, bStart: number,
   bLen: number): boolean => aStart < bStart + bLen &&

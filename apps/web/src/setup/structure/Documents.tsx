@@ -5,24 +5,26 @@ import type { StructureData } from "./data";
 
 /** S02: which papers are tracked, and when a reminder goes out. */
 export function Documents(p: { d: StructureData }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { d } = p;
   const day = (iso: string): string => formatDate(iso, lang);
   return (
-    <SettingsPage title="Document types and reminders"
-      lede="The papers kept for each person, and how early a reminder
-        is raised before one ends."
+    <SettingsPage title={t("swSetup.dcTitle")}
+      lede={t("swSetup.dcLede")}
       groups={[
-        { title: "Document types", items: d.docTypes.map((t) => ({
-          key: t.id, label: t.label, value: t.display.reminders,
-          help: `${t.appliesTo}. ${t.display.onFile}` +
-            (t.expiringSoon > 0 ? `; ${t.expiringSoon} ending soon`
-              : "") })) },
-        { title: "Reminders coming up", items: d.docsSoon.map((x) => ({
-          key: x.id, label: `${x.who}, ${x.label}`,
-          value: `Ends ${day(x.expiresOn)}`,
-          help: "Reminders on " + x.reminders.map(day).join(" and ") +
-            (x.reminders[1]! <= d.asOf ? ". Both are already due."
+        { title: t("swSetup.dcTypes"), items: d.docTypes.map((ty) => ({
+          key: ty.id, label: ty.label, value: ty.display.reminders,
+          help: t("swSetup.dcHelp", { applies: ty.appliesTo,
+            onFile: ty.display.onFile }) +
+            (ty.expiringSoon > 0 ? t("swSetup.dcEnding",
+              { count: ty.expiringSoon }) : "") })) },
+        { title: t("swSetup.dcComing"), items: d.docsSoon.map((x) => ({
+          key: x.id,
+          label: t("swSetup.dcWhoLabel", { who: x.who, label: x.label }),
+          value: t("swSetup.dcEnds", { date: day(x.expiresOn) }),
+          help: t("swSetup.dcRemindersOn", { dates: x.reminders.map(day)
+            .join(t("swSetup.dcAnd")) }) +
+            (x.reminders[1]! <= d.asOf ? t("swSetup.dcBothDue")
               : "") })) }]}
       log={[]} />
   );

@@ -29,7 +29,7 @@ const run = (s: StockState, ...as: StockAction[]): StockState =>
 
 const fields = (code: string, over: Partial<ItemFields> = {}): ItemFields =>
   ({ code, name: `Item ${code}`, nameAr: "", unit: "each", reorder: 5,
-    note: "", ...over });
+    note: "", ...over, max: over.max ?? 0 });
 const add = (code: string, over: Partial<ItemFields> = {}): StockAction =>
   ({ type: "stk-item-add", fields: fields(code, over), by: A, on: DAY });
 const inn = (itemId: string, qty: number, unitCost: number, date = DAY):

@@ -1,0 +1,16 @@
+{
+ "hr": [
+  "#/staffing",
+  "#/staffing/setup"
+ ],
+ "gm": [
+  "#/staffing",
+  "#/staffing/setup"
+ ],
+ "manager": [
+  "#/staffing"
+ ],
+ "branch_manager": [
+  "#/staffing"
+ ]
+}

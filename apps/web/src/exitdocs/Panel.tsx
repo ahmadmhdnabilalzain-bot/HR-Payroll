@@ -141,7 +141,7 @@ export function SettleDocPanel(q: { settlement: SettlementView }) {
         <>
           <SignBox doc={live} name={x.name} />
           <div>
-            <DownloadPdf label="Download PDF" menu={false}
+            <DownloadPdf label={t("swMisc.exitDownloadPdf")} menu={false}
               doc={() => settlementDocPdf(data, live, lang)} />
           </div>
         </>)}

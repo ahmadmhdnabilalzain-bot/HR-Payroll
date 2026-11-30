@@ -16,6 +16,7 @@ import { withSessionPeople } from "./people-overlay";
 import { loadStory, usePersistStory } from "./persist";
 import { lazyRecord } from "../kernel/lazy";
 import { withHolds } from "../payfx/hold";
+import { withSplits } from "../payfx/selpay";
 import { registry } from "../kernel/registry";
 import { seedHistory } from "./history-seed";
 /** manager and employee: the team view and the self view; it: the IT
@@ -209,14 +210,15 @@ export function DemoProvider(p: { source: DemoSource;
     (s0) => signedInAtLoad(loadStory(seedHistory({ ...s0 },
       p.source.at({}), reduce)), p.source));
   usePersistStory(state);
-  const { newHires, decided, reqSteps, reqMade, salaryHolds,
+  const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
-  const data = useMemo(() => withHolds(withMe(withSessionPeople(
-    p.source.at(state.ibans), { newHires, decided, reqSteps, reqMade,
-      resignations, resignMarks, resignChanges, newEndings }),
-  state.meId, state.role === "manager"), { salaryHolds }),
+  const data = useMemo(() => withSplits(withHolds(withMe(
+    withSessionPeople(p.source.at(state.ibans),
+      { newHires, decided, reqSteps, reqMade, resignations, resignMarks,
+        resignChanges, newEndings }),
+    state.meId, state.role === "manager"), { salaryHolds }), { selPay }),
   [p.source, state.ibans, state.meId, state.role, newHires, decided,
-    reqSteps, reqMade, salaryHolds, resignations, resignMarks,
+    reqSteps, reqMade, salaryHolds, selPay, resignations, resignMarks,
     resignChanges, newEndings]);
   const latest = useRef({ state, data });
   latest.current = { state, data };

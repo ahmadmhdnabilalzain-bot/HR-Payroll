@@ -2,6 +2,7 @@
 // yet confirmed by a native speaker (the advisor method convention).
 import { useCallback } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
+import { WORDS_AI } from "./ai/words-ai";
 import type { Pair } from "./rule-types";
 
 /**
@@ -35,10 +36,10 @@ export const WORDS = {
   "a.records": ["Records used", "السجلات المستخدمة"],
   "a.noRecords": ["No record is listed for this answer.",
     "لا يوجد سجل مدرج لهذا الجواب."],
-  "a.why": ["Why this answer", "لماذا هذا الجواب"],
+  "a.why": ["Rules used", "القواعد المستخدمة"],
   "a.more": ["and {count} more", "و{count} غيرها"],
   // Explain drawer.
-  "d.title": ["Why this answer", "لماذا هذا الجواب"],
+  "d.title": ["Rules used", "القواعد المستخدمة"],
   "d.lede": ["Rule {id}, step by step.", "القاعدة {id}، خطوة بخطوة."],
   "d.rule": ["The rule that matched", "القاعدة التي طابقت"],
   "d.reads": ["What it reads", "ما تقرؤه"],
@@ -168,6 +169,7 @@ export const WORDS = {
     "scores them against each report's phrases.",
   "مُررت كلماتك إلى باحث التقارير الذي يقيّمها مقابل عبارات كل تقرير."],
   "s.rule": ["Matched rule {id}.", "طابقت القاعدة {id}."],
+  ...WORDS_AI,
 } as const satisfies Record<string, Pair>;
 
 export type WordKey = keyof typeof WORDS;

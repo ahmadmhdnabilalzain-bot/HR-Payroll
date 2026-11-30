@@ -19,6 +19,8 @@ export interface Facts {
   owner: string;
   demo: boolean;
   lang: Lang;
+  /** False for a seat without the spend right: no spend column. */
+  spend?: boolean;
 }
 
 const n = (v: number, lang: Lang): string => formatNumber(v, lang);
@@ -57,6 +59,26 @@ export function websiteDoc(c: WebCalc, f: Facts): PdfDoc {
 export function socialDoc(c: SocCalc, f: Facts): PdfDoc {
   const { lang } = f;
   const plat = (k: string): string => say(lang, `p.${k}` as WordKey);
+  const doc = socialDocFull(c, f, plat);
+  return f.spend === false ? withoutSpend(doc) : doc;
+}
+
+/** The same report with the last (spend) column of the first table cut. */
+function withoutSpend(doc: PdfDoc): PdfDoc {
+  const sections = doc.sections.map((sec, i) => {
+    if (i !== 0 || sec.table === undefined) return sec;
+    const { table } = sec;
+    const { money: _m, total, ...rest } = table;
+    return { ...sec, table: { ...rest, columns: table.columns.slice(0, 6),
+      rows: table.rows.map((r) => r.slice(0, 6)),
+      ...(total === undefined ? {} : { total: total.slice(0, 6) }) } };
+  });
+  return { ...doc, sections };
+}
+
+function socialDocFull(c: SocCalc, f: Facts,
+  plat: (k: string) => string): PdfDoc {
+  const { lang } = f;
   return { kind: "report", lang, landscape: true,
     title: t(lang, "d.titleSoc"), subtitle: t(lang, "d.rule"),
     meta: [...meta(f, c.from, c.to, c.rows),

@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
 import { DateClash } from "../intel/ops/DateClash";
 import { nextTaskId, type TaskLink } from "../demo/tasks-state";
@@ -31,6 +32,7 @@ export function taskHref(role: string, id: string): string {
 
 /** Mark done or reopen, with undo in the toast. */
 export function DoneButton(p: { task: TaskView }) {
+  const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = personFor(data, state.role);
@@ -40,21 +42,22 @@ export function DoneButton(p: { task: TaskView }) {
     return here ? (
       <button type="button" className={`${b.btn} ${b.quiet} ${s.btn}`}
         onClick={() => dispatch({ type: "task-reopen", id: p.task.id })}>
-        Reopen</button>
+        {tr("swOkrOps.opsTaskReopen")}</button>
     ) : null;
   }
   return (
     <button type="button" className={`${b.btn} ${b.secondary} ${s.btn}`}
       onClick={() => {
         dispatch({ type: "task-mark-done", id: p.task.id, by: me, on });
-        toast.show(`Marked done: ${p.task.title}`, () =>
+        toast.show(tr("swOkrOps.opsTaskMarked", { title: p.task.title }), () =>
           dispatch({ type: "task-reopen", id: p.task.id }));
-      }}>Mark done</button>
+      }}>{tr("swOkrOps.opsMarkDone")}</button>
   );
 }
 
 /** One task: status, due date, who gave it, its goal, and comments. */
 export function TaskDetail(p: { task: TaskView }) {
+  const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const who = useWho();
   const t = useTimeData();
@@ -66,24 +69,27 @@ export function TaskDetail(p: { task: TaskView }) {
   const goal = linkHref(seatOf(state), x.linkedTo);
   const goalTitle = data.team.goals().find((g) =>
     g.id === x.linkedTo?.id)?.title;
-  const words = linkWords(x.linkedTo) ?? (goalTitle === undefined ? null
-    : `Goal: ${goalTitle}`);
+  const words = linkWords(x.linkedTo, tr) ?? (goalTitle === undefined
+    ? null : tr("swOkrOps.opsGoal", { title: goalTitle }));
   return (
     <div className={s.drawer}>
       <p className={`${s.itemEnd} ${s.start}`}>
         <PhaseStatus phase={x.phase} />
-        <span className={s.muted}>{deadlineText(x, t.asOf, who.lang)}
+        <span className={s.muted}>{deadlineText(x, t.asOf, who.lang, tr)}
         </span>
       </p>
-      <p className={s.muted}>For {who.name(x.assigneeId)}. Given by{" "}
-        {who.name(x.assignerId)}, {who.jobOf(x.assignerId)}.</p>
+      <p className={s.muted}>{tr("swOkrOps.opsTaskGoalOf", {
+        name: who.name(x.assigneeId), by: who.name(x.assignerId),
+        job: who.jobOf(x.assignerId) })}</p>
       {words !== null && (goal === null ? <p>{words}</p>
         : <p><a className={s.link} href={goal}>{words}</a></p>)}
       {x.note !== "" && <p>{x.note}</p>}
       <div className={s.actions}><DoneButton task={x} /></div>
       <section className={s.section} aria-labelledby={`${id}-c`}>
-        <h3 id={`${id}-c`} className={s.h2}>Comments</h3>
-        {notes.length === 0 ? <p className={s.muted}>No comments yet.</p>
+        <h3 id={`${id}-c`} className={s.h2}>
+          {tr("swOkrOps.opsTaskComments")}</h3>
+        {notes.length === 0 ? <p className={s.muted}>
+          {tr("swOkrOps.opsTaskNoComments")}</p>
           : (
             <ul className={s.thread}>
               {notes.map((c) => (
@@ -100,12 +106,12 @@ export function TaskDetail(p: { task: TaskView }) {
             on: data.people.asOf, text: text.trim() });
           setText("");
         }}>
-          <label htmlFor={`${id}-t`}>Add a comment</label>
+          <label htmlFor={`${id}-t`}>{tr("swOkrOps.opsTaskAddComment")}</label>
           <textarea id={`${id}-t`} rows={2} value={text}
             onChange={(e) => setText(e.target.value)} />
           <div className={s.actions}>
             <button type="submit" className={`${b.btn} ${b.secondary} ` +
-              s.btn}>Comment</button>
+              s.btn}>{tr("swOkrOps.opsTaskComment")}</button>
           </div>
         </form>
       </section>
@@ -132,6 +138,7 @@ export function TaskSheet(p: { id: string | undefined; back: string;
 /** A person's day: status, shift, tasks (each opens), next deadline. */
 export function PersonSheet(p: { row: PersonToday | undefined;
   back: string; onAssign(id: string): void }) {
+  const { t: tr } = useLocale();
   const who = useWho();
   const t = useTimeData();
   const { state } = useDemo();
@@ -145,12 +152,13 @@ export function PersonSheet(p: { row: PersonToday | undefined;
           <p className={`${s.itemEnd} ${s.start}`}>
             <PresenceStatus presence={r.presence} />
             {r.clockIn !== null && <span className={s.muted}>
-              In at {r.clockIn}</span>}
+              {tr("swOkrOps.opsTaskInAt", { time: r.clockIn })}</span>}
             {r.shift !== null && <span className={s.muted}>
-              {shiftWords(r.shift)}</span>}
+              {shiftWords(r.shift, tr)}</span>}
           </p>
-          <p><strong>Next deadline:</strong>{" "}
-            {r.next === null ? "Nothing open" : `${r.next.title}, ` +
+          <p><strong>{tr("swOkrOps.opsTaskNext")}</strong>{" "}
+            {r.next === null ? tr("swOkrOps.opsTaskNothingOpen")
+              : `${r.next.title}, ` +
               dueOf(r.next, t.asOf).toLowerCase()}</p>
           <ul className={s.list}>
             {r.tasks.map((x) => (
@@ -169,7 +177,7 @@ export function PersonSheet(p: { row: PersonToday | undefined;
             <div className={s.actions}>
               <button type="button" className={`${b.btn} ${b.primary} ` +
                 s.btn} onClick={() => p.onAssign(r.id)}>
-                Give a task</button>
+                {tr("swOkrOps.opsGiveTask")}</button>
             </div>
           )}
         </div>
@@ -187,6 +195,7 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
   /** Prefilled title, link and a callback (the item pages). */
   title?: string | undefined; linkedTo?: TaskLink | null;
   onGiven?(taskId: string, to: string, title: string): void }) {
+  const { t: tr } = useLocale();
   const { data, state, dispatch } = useDemo();
   const who = useWho();
   const toast = useToast();
@@ -217,8 +226,8 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
   const goals = data.team.goals().filter((g) => g.kind === "department" &&
     g.departmentId === dept);
   const send = (): void => {
-    if (title.trim() === "") return setError("Write what the task is.");
-    if (due < asOf) return setError("Pick today or a later day.");
+    if (title.trim() === "") return setError(tr("swOkrOps.opsTaskWriteWhat"));
+    if (due < asOf) return setError(tr("swOkrOps.opsTaskPickDay"));
     const g = goals.find((x) => x.id === goal);
     const id = nextTaskId(state);
     dispatch({ type: "task-assign", draft: { title: title.trim(),
@@ -228,46 +237,46 @@ export function AssignSheet(p: { open: boolean; onClose(): void;
       createdBy: me, createdOn: asOf, note: note.trim() } });
     p.onGiven?.(id, to, title.trim());
     p.onClose();
-    toast.show(`Task given to ${who.name(to)}. It is on their To do.`,
+    toast.show(tr("swOkrOps.opsTaskGiven", { name: who.name(to) }),
       () => dispatch({ type: "task-unassign", id }));
   };
   return (
-    <Sheet open={p.open} title="Give a task" onClose={p.onClose}>
+    <Sheet open={p.open} title={tr("swOkrOps.opsGiveTask")}
+      onClose={p.onClose}>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
         send();
       }}>
-        <label htmlFor={ids.to}>For</label>
+        <label htmlFor={ids.to}>{tr("swOkrOps.opsFor")}</label>
         <select id={ids.to} value={to} onChange={(e) =>
           setTo(e.target.value)}>
           {choices.map((id) => <option key={id} value={id}>
             {who.name(id)}, {who.jobOf(id)}</option>)}
         </select>
-        <label htmlFor={ids.title}>Task</label>
+        <label htmlFor={ids.title}>{tr("swOkrOps.opsTask")}</label>
         <input id={ids.title} value={title} maxLength={120}
           onChange={(e) => setTitle(e.target.value)} />
-        <label htmlFor={ids.due}>Due</label>
+        <label htmlFor={ids.due}>{tr("swOkrOps.opsDue")}</label>
         <input id={ids.due} type="date" value={due} min={asOf}
           onChange={(e) => setDue(e.target.value)} />
         <DateClash date={due} kind="deadline" who={[to]} />
-        <label htmlFor={ids.goal}>Goal it serves</label>
+        <label htmlFor={ids.goal}>{tr("swOkrOps.opsTaskGoalServes")}</label>
         <select id={ids.goal} value={goal} onChange={(e) =>
           setGoal(e.target.value)}>
-          <option value="">None</option>
+          <option value="">{tr("swOkrOps.opsTaskNone")}</option>
           {goals.map((g) => <option key={g.id} value={g.id}>{g.title}
           </option>)}
         </select>
-        <label htmlFor={ids.note}>Note</label>
+        <label htmlFor={ids.note}>{tr("swOkrOps.opsTaskNote")}</label>
         <textarea id={ids.note} rows={2} value={note}
           onChange={(e) => setNote(e.target.value)} />
         {error !== null && <p className={s.muted} role="alert">{error}</p>}
-        <p className={s.muted}>They see it on Home under To do, and get a
-          notification. Nothing is emailed.</p>
+        <p className={s.muted}>{tr("swOkrOps.opsTaskSeeIt")}</p>
         <div className={s.actions}>
           <button type="submit" className={`${b.btn} ${b.primary} ${s.btn}`}>
-            Give the task</button>
+            {tr("swOkrOps.opsTaskGive")}</button>
           <button type="button" className={`${b.btn} ${b.quiet} ${s.btn}`}
-            onClick={p.onClose}>Cancel</button>
+            onClick={p.onClose}>{tr("swOkrOps.opsCancel")}</button>
         </div>
       </form>
     </Sheet>

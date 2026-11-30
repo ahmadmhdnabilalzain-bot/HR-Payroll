@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { addDays } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
 import { nextTaskId } from "../../demo/tasks-state";
@@ -21,6 +22,7 @@ const KINDS = ["grade", "pay", "development", "probation"] as const;
  * touches pay, grade or the bonus and commission data.
  */
 export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const me = useMe();
@@ -62,11 +64,9 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
   return (
     <div className={s.stack}>
       <p>{W.proposalsLede}</p>
-      {!live && <p className={s.muted}>This cycle is closed: its proposals
-        were handled when it was signed off.</p>}
-      {live && !ready && <p className={s.muted}>Ratings can still move
-        until they are locked, so a task can be made once HR has locked
-        them.</p>}
+      {!live && <p className={s.muted}>{t("swPeopleRest.outClosed")}</p>}
+      {live && !ready && <p className={s.muted}>{t(
+        "swPeopleRest.outRatingsMove")}</p>}
       {live && list.length === 0 && <p>{W.noProposals}</p>}
       {KINDS.map((k) => {
         const mine = list.filter((x) => x.proposal.kind === k);
@@ -107,7 +107,7 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
                         <button type="button"
                           className={`${b.btn} ${b.quiet}`}
                           onClick={() => undo(x.key, rec.taskId)}>
-                          Undo</button>
+                          {t("swPeopleRest.outUndo")}</button>
                       </span>)}
                   </li>);
               })}

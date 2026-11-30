@@ -4,6 +4,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { sessionExits } from "../../resign/exits";
 import { LeaverTab, settlementHref } from "../../resign/Leaving";
+import { useLife } from "../../resign/life-words";
 import { acceptedRows } from "../../resign/model";
 import { useDemo } from "../../demo/state";
 import { itemsNow } from "../../people/moves/view";
@@ -31,53 +32,56 @@ const LIST = hrefOf("pay-run", "more", "exit");
  */
 export function ExitList() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const seeded = usePayMore().exits;
   const exits = [...seeded, ...sessionExits(data, state, seeded)];
   return (
-    <FilterList title="People leaving"
-      lede={"One flow from resignation to the final payment, with the " +
-        "dates and checks that matter."}
+    <FilterList title={t("swPay.exitTitle")} lede={t("swPay.exitLede")}
       rows={exits} rowKey={(x) => x.employeeId}
       searchText={(x) => x.name}
       rowHref={(x) => hrefOf("pay-run", "more", "exit", x.employeeId)}
       columns={[
-        { key: "who", label: "Person", render: (x) => x.name },
-        { key: "last", label: "Last day", render: (x) => x.lastDay },
-        { key: "chk", label: "To check", end: true, render: (x) =>
-          `${x.flags.filter((f) => f.word === "Check").length} to check` },
+        { key: "who", label: t("swPay.shPerson"), render: (x) => x.name },
+        { key: "last", label: t("swPay.setLastDay"),
+          render: (x) => x.lastDay },
+        { key: "chk", label: t("swPay.exitToCheck"), end: true, render: (x) =>
+          t("swPay.exitNToCheck", { count:
+            x.flags.filter((f) => f.word === "Check").length }) },
       ]}
-      empty={"Nobody is leaving. A flow appears here when an end of " +
-        "employment is recorded on a profile."} />
+      empty={t("swPay.exitEmpty")} />
   );
 }
 
 /** One person's exit: steps, flags and the settlement. */
 export function ExitRecord(p: { id: string }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const seeded = usePayMore().exits;
   const flow = [...seeded, ...sessionExits(data, state, seeded)]
     .find((x) => x.employeeId === p.id);
   if (flow === undefined) {
-    return <NotFound what="exit flow" back={{ label: "People leaving",
-      href: LIST }} />;
+    return <NotFound what={t("swPay.exitNoun")}
+      back={{ label: t("swPay.exitTitle"), href: LIST }} />;
   }
   return <Flow flow={flow} />;
 }
 
 function Flags(p: { flow: Flow }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const l = data.moves.leavers().find((x) => x.employeeId ===
     p.flow.employeeId);
   const open = l === undefined ? [] : itemsNow(l.id, l.items, state)
     .filter((x) => x.state !== "done");
   return (
-    <ul className={s.list} aria-label="Legal and pay flags">
+    <ul className={s.list} aria-label={t("swPay.exitFlags")}>
       {open.length > 0 && (
         <li className={s.row}>
-          <span className={s.rowText}>Steps still open
+          <span className={s.rowText}>{t("swPay.exitStepsOpen")}
             <small>{open.map((x) => x.item.label).join("; ")}</small>
           </span>
-          <span className={s.rowEnd}><Status tone="check">Check</Status>
+          <span className={s.rowEnd}>
+            <Status tone="check">{t("swPay.exitCheck")}</Status>
           </span>
         </li>
       )}
@@ -85,11 +89,12 @@ function Flags(p: { flow: Flow }) {
         <li key={f.id} className={s.row}>
           <span className={s.rowText}>{f.title}
             <small>{f.text}</small>
-            {f.basis !== null && <small>Our reading: {f.basis}</small>}
+            {f.basis !== null && <small>{t("swPay.exitReading",
+              { basis: f.basis })}</small>}
           </span>
           <span className={s.rowEnd}>
             <Status tone={f.word === "Check" ? "check" : "neutral"}>
-              {f.word}</Status>
+              {f.word === "Check" ? t("swPay.exitCheck") : f.word}</Status>
           </span>
         </li>
       ))}
@@ -109,38 +114,43 @@ function Flow(p: { flow: Flow }) {
   const mine = onRecord ? undefined : acceptedRows(data, state)
     .find((x) => x.employeeId === f.employeeId);
   const { t } = useLocale();
+  const life = useLife();
   const dz = useDifc(f.employeeId);
   return (
     <RecordTabs title={f.name} lede={`${f.jobText}. ${f.noticeText}.`}
-      back={{ label: "People leaving", href: LIST }} tab={tab} onTab={setTab}
+      back={{ label: t("swPay.exitTitle"), href: LIST }} tab={tab}
+      onTab={setTab}
       actions={onRecord ? (
         <a className={`${b.btn} ${b.primary}`}
           href={hrefOf("pay-run", "settlements", f.employeeId)}>
-          Open the settlement
+          {t("swPay.exitOpenSettlement")}
         </a>
       ) : mine === undefined ? undefined : (
         <a className={`${b.btn} ${b.primary}`} href={settlementHref(mine)}>
-          Open the settlement figure
+          {life.openSettlement}
         </a>
       )}
       stats={[
-        { label: "Last day", value: f.lastDay },
-        { label: "Pay by", value: f.payBy },
+        { label: t("swPay.setLastDay"), value: f.lastDay },
+        { label: t("swPay.setPayBy"), value: f.payBy },
         { label: settlementLabel(state, f.employeeId),
           value: settlement === undefined
-          ? "Not worked out" : <Money value={dz.total(settlementTotal(
-            settlement.total, state, f.employeeId))} size="lg" /> },
+          ? t("swPay.setNotWorked") : <Money value={dz.total(
+            settlementTotal(settlement.total, state, f.employeeId))}
+            size="lg" /> },
       ]}
       tabs={[
-        { id: "steps", label: "Steps", render: () => l === undefined
+        { id: "steps", label: t("swPay.revSteps"), render: () => l === undefined
           ? mine === undefined
             ? <p className={s.muted}>{t("resign.noSteps")}</p>
             : <LeaverTab row={mine} />
           : <Checklist listId={l.id} items={l.items} subject={f.name} /> },
-        { id: "flags", label: "To check", render: () => <><Flags flow={f} />
-          <DifcPanel employeeId={f.employeeId} /></> },
+        { id: "flags", label: t("swPay.exitToCheck"),
+          render: () => <><Flags flow={f} />
+            <DifcPanel employeeId={f.employeeId} /></> },
         ...(l === undefined ? [] : [{ id: "settlement",
-          label: "Settlement", render: () => <Settlement leaver={l} /> }]),
+          label: t("swPay.setNounCap"),
+          render: () => <Settlement leaver={l} /> }]),
         ...(settlement === undefined ? [] : [{ id: "settle-doc",
           label: t("exitdoc.tab"), render: () => (
             <SettleDocPanel settlement={settlement} />) }]),

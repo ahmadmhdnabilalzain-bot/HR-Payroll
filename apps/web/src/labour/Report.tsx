@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { ReportPage } from "../ui/templates";
 import { useLabour } from "./act";
 import { crewsOf, tradesOf } from "./model";
@@ -8,6 +9,7 @@ import { crewsOf, tradesOf } from "./model";
  * trades only one person holds. HR and the General manager only.
  */
 export function Report() {
+  const { t } = useLocale();
   const { src, today } = useLabour();
   const crews = crewsOf(src);
   const single = tradesOf(src).filter((r) => r.people.length === 1)
@@ -16,17 +18,20 @@ export function Report() {
     st: "expired" | "ending"): number => c.members.flatMap((m) =>
     m.papers).filter((p) => p.state === st).length;
   return (
-    <ReportPage title="Crews report" period={`As of ${today}`}
-      columns={[{ label: "Crew" }, { label: "Site" },
-        { label: "People", end: true }, { label: "Papers ended", end: true },
-        { label: "Papers ending", end: true },
-        { label: "Not booked", end: true }]}
+    <ReportPage title={t("swRecon.reportTitle")}
+      period={t("swRecon.reportAsOf", { date: today })}
+      columns={[{ label: t("swRecon.labCrew") },
+        { label: t("swRecon.reportSite") },
+        { label: t("swRecon.labPeople"), end: true },
+        { label: t("swRecon.reportEnded"), end: true },
+        { label: t("swRecon.reportEnding"), end: true },
+        { label: t("swRecon.reportNotBooked"), end: true }]}
       rows={crews.map((c) => [c.name, c.site, c.members.length,
         count(c, "expired"), count(c, "ending"), c.toBook.length])}
       note={single.length === 0
-        ? "Every trade with a person is held by more than one."
-        : `Held by one person only: ${single.join(", ")}.`}
+        ? t("swRecon.reportAllCovered")
+        : t("swRecon.reportSingle", { list: single.join(", ") })}
       csvName="crews-report"
-      crumbs={[{ label: "Site crews", href: "#/labour/crews" }]} />
+      crumbs={[{ label: t("swRecon.crewsTitle"), href: "#/labour/crews" }]} />
   );
 }

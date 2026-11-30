@@ -1,4 +1,5 @@
 import type { LetterLine } from "../../demo/data/moves-types";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { Paper, PaperLine } from "../../ui/templates";
 
@@ -10,6 +11,7 @@ import { Paper, PaperLine } from "../../ui/templates";
  * the data in order: company, title, date, then the body.
  */
 export function Letter(p: { lines: LetterLine[] }) {
+  const { t } = useLocale();
   const text = (l: LetterLine | undefined): string =>
     l !== undefined && l.kind === "text" ? l.text : "";
   const [company, title, date, ...rest] = p.lines;
@@ -19,8 +21,9 @@ export function Letter(p: { lines: LetterLine[] }) {
   const body = signed ? rest.slice(0, -1) : rest;
   const totalAt = body.reduce((n, l, i) => l.kind === "pay" ? i : n, -1);
   return (
-    <Paper label="Offer letter" company={text(company)} title={text(title)}
-      date={text(date)} sign={signed ? text(last) : undefined}>
+    <Paper label={t("swHiring.ltLabel")} company={text(company)}
+      title={text(title)} date={text(date)}
+      sign={signed ? text(last) : undefined}>
       {body.map((l, i) => l.kind === "pay" ? (
         <PaperLine key={i} label={l.label} total={i === totalAt}
           value={<Money value={l.fils} size="md" tween={false} />} />

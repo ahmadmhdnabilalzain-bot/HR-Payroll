@@ -1,3 +1,4 @@
+import { stripPhoto } from "../../photo-privacy/strip";
 import { useState, type DragEvent } from "react";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
@@ -74,7 +75,9 @@ function Take(p: { open: boolean; onClose(): void }) {
   const drop = (e: DragEvent<HTMLLabelElement>): void => {
     e.preventDefault();
     setOver(false);
-    setFile(e.dataTransfer.files[0] ?? null);
+    const f = e.dataTransfer.files[0];
+    if (f === undefined) setFile(null);
+    else void stripPhoto(f).then(setFile);
   };
   return (
     <SheetForm open={p.open} title={V.sheetTitle} submitLabel={V.save}
@@ -111,7 +114,11 @@ function Take(p: { open: boolean; onClose(): void }) {
             sizeText(file.size)}`}</span>
           <input type="file" accept="application/pdf,image/*"
             aria-label={V.fileLabel}
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f === undefined) setFile(null);
+              else void stripPhoto(f).then(setFile);
+            }} />
         </span>
       </Field>
       <Field label={V.personLabel}>

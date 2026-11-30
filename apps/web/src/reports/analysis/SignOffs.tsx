@@ -13,31 +13,36 @@ import { ReportPage } from "../../ui/templates";
 export function SignOffs() {
   const x = useExtras();
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const today = formatDate(data.payCalendar().asOf, lang);
   const live = (r: SignOffRow): SignOffRow => {
     const v = r.inboxId === null ? undefined : state.decided[r.inboxId];
     if (v === undefined) return r;
     return { ...r, outcome: v === "approve" ? "signed-off" : "declined",
-      outcomeText: `${v === "approve" ? "Signed off" : "Declined"} in ` +
-        "this visit", decidedOn: today, tookText: "Same day" };
+      outcomeText: v === "approve" ? t("swReports.soSignedOffVisit")
+        : t("swReports.soDeclinedVisit"), decidedOn: today,
+      tookText: t("swReports.soSameDay") };
   };
   const rows = x.signOffs.map(live);
   const waiting = rows.filter((r) => r.outcome === "waiting").length;
   return (
-    <ReportPage title="Sign-off report"
-      period="January to October 2026, newest first"
-      figure={{ label: "Waiting for a decision", value: String(waiting) }}
-      columns={[{ label: "Item" }, { label: "Kind" }, { label: "Asked by" },
-        { label: "Asked" }, { label: "Decided by" }, { label: "Decided" },
-        { label: "Outcome" }, { label: "Took" }]}
+    <ReportPage title={t("swReports.soTitle")}
+      period={t("swReports.soPeriod")}
+      figure={{ label: t("swReports.soFigure"), value: String(waiting) }}
+      columns={[{ label: t("swReports.soColItem") },
+        { label: t("swReports.soColKind") },
+        { label: t("swReports.soColAskedBy") },
+        { label: t("swReports.soColAsked") },
+        { label: t("swReports.soColDecidedBy") },
+        { label: t("swReports.soColDecided") },
+        { label: t("swReports.soColOutcome") },
+        { label: t("swReports.soColTook") }]}
       rows={rows.map((r) => [state.hideAmounts ? r.subject.replace(
         /AED [\d,.]+/g, "AED ••••••") : r.subject, r.kindText, r.askedBy,
-        r.askedOn, r.outcome === "waiting" ? `Waiting for ${r.decider}`
+        r.askedOn, r.outcome === "waiting"
+          ? t("swReports.soWaitingFor", { decider: r.decider })
           : r.decider, r.decidedOn, r.outcomeText, r.tookText])}
       csvName="sign-off-report-2026.csv"
-      note={"Read from the audit trail. The person who asks never decides " +
-        "their own item. Sign-offs here are internal decisions, not a " +
-        "decision by any authority."} />
+      note={t("swReports.soNote")} />
   );
 }

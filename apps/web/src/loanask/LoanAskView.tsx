@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonGroup } from "../ui/Skeleton";
 import { Suspense } from "react";
 import type { ViewProps } from "../kernel/ui";
 import { Outside } from "../shell/Outside";
@@ -12,7 +13,11 @@ export function LoanAskView(p: ViewProps) {
   if (b !== undefined) return <Outside missing />;
   if (a === undefined) return <LoanList />;
   if (a === "new") {
-    return <Suspense fallback={null}><LoanForm /></Suspense>;
+    return (
+      <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
+        <LoanForm />
+      </Suspense>
+    );
   }
   return <LoanRecord id={a} />;
 }

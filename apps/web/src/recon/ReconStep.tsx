@@ -1,5 +1,6 @@
 import { seatOf } from "../nav/seats";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
 import { RowLink } from "../ui/RowLink";
 import { Status } from "../pay/parts";
@@ -14,6 +15,7 @@ import { payrollBank, salaryFile } from "../tenant/say";
  * decision".
  */
 export function ReconStep() {
+  const { t } = useLocale();
   const { state } = useDemo();
   const r = useRecon(CURRENT);
   if (!maySee(seatOf(state))) return null;
@@ -21,9 +23,9 @@ export function ReconStep() {
     <RowLink href={periodHref(CURRENT)} className={s.card}>
       <span className={s.cardHead}>
         <span className={s.itemMain}>
-          <span className={s.h2}>Next: bank reconciliation</span>
-          <span className={s.itemSub}>Check {payrollBank()} statement against
-            what the {salaryFile()} said.</span>
+          <span className={s.h2}>{t("swRecon.stepNext")}</span>
+          <span className={s.itemSub}>{t("swRecon.stepCheck",
+            { bank: payrollBank(), file: salaryFile() })}</span>
         </span>
         <Status tone={r.status === "signed" ? "done" : "neutral"}>
           {statusWord(r.status, r.result.counts.open)}</Status>

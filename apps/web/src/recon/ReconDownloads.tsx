@@ -32,6 +32,7 @@ export function useDocInput(period: ReconPeriod): DocInput {
  * DownloadData when it lands.
  */
 export function ReconDownloads(p: { period: ReconPeriod }) {
+  const { t } = useLocale();
   const input = useDocInput(p.period);
   const r = useRecon(p.period);
   const hidden = amountsHidden(r.state);
@@ -43,8 +44,8 @@ export function ReconDownloads(p: { period: ReconPeriod }) {
     <>
       <DownloadPdf doc={() => reconDoc(input)} filename={`${name}.pdf`}
         menu={false} />
-      <MoreMenu items={[{ label: "Download CSV", onSelect: download,
-        disabled: hidden, hint: "Show amounts to download" }]} />
+      <MoreMenu items={[{ label: t("swRecon.dlCsv"), onSelect: download,
+        disabled: hidden, hint: t("swRecon.dlHint") }]} />
     </>
   );
 }

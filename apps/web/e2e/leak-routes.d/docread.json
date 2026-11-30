@@ -40,5 +40,11 @@
  ],
  "auditor_readonly": [
   "#/docread"
+ ],
+ "sales_manager": [
+  "#/docread"
+ ],
+ "sales_rep": [
+  "#/docread"
  ]
 }

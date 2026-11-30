@@ -1,17 +1,19 @@
 import { useState } from "react";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
-import { STAGE_LABEL } from "../cand";
+import { STAGE_KEY } from "../cand";
 import { nameOf, type CandView } from "../log";
 import { reqByKey } from "../reqs";
 import type { Decision, MessageKind } from "../../demo/recruiting-state";
-import { draftMessage, MESSAGE_WORD, notSent } from "../words";
+import { draftMessage, MESSAGE_KEY, notSentText } from "../words";
 import { useRec } from "../useRec";
 import s from "../recruiting.module.css";
 
-const VERDICT: Record<Decision, string> = { shortlist: "Shortlist",
-  offer: "Go to an offer", decline: "Decline", hold: "Hold" };
+const VERDICT: Record<Decision, MessageKey> = {
+  shortlist: "swRecruiting.decShortlist", offer: "swRecruiting.decOffer",
+  decline: "swRecruiting.decDecline", hold: "swRecruiting.decHold" };
 
 const MESSAGE_OF: Record<Decision, MessageKind | null> = {
   shortlist: null, offer: null, decline: "decline", hold: "hold" };
@@ -25,7 +27,7 @@ const MESSAGE_OF: Record<Decision, MessageKind | null> = {
 export function CandidateDecision(p: { c: CandView }) {
   const rec = useRec();
   const { data, state } = rec;
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { c } = p;
   const req = reqByKey(data, state, c.requisitionId);
   const [verdict, setVerdict] = useState<Decision>("shortlist");
@@ -61,72 +63,72 @@ export function CandidateDecision(p: { c: CandView }) {
       items.push({ op: { kind: "pool", candId: c.id, on: true,
         consent: "The candidate agreed to be kept in the talent pool." } });
     }
-    rec.many(items, `${VERDICT[verdict]} recorded.${kind === null ? ""
-      : " The message is prepared, not sent."}`);
+    rec.many(items, t(kind === null ? "swRecruiting.decRecorded"
+      : "swRecruiting.decRecordedMsg", { verdict: t(VERDICT[verdict]) }));
     setReason("");
   };
   return (
     <div className={s.panel}>
-      <p className={s.note}>A person decides. The scores help, they do not
-        decide, and nothing here moves or rejects anyone by itself.</p>
-      {closed ? <p className={s.quiet}>This candidate is {
-        STAGE_LABEL[c.stageNow].toLowerCase()}. Earlier decisions are
-        below.</p> : (
+      <p className={s.note}>{t("swRecruiting.decPersonDecides")}</p>
+      {closed ? <p className={s.quiet}>{t("swRecruiting.decClosed", {
+        stage: t(STAGE_KEY[c.stageNow]).toLowerCase() })}</p> : (
         <form className={s.group} onSubmit={(e) => { e.preventDefault();
           record(); }}>
-          <label className={s.field}>Decision
+          <label className={s.field}>{t("swRecruiting.decDecision")}
             <select value={verdict} onChange={(e) => { setVerdict(
               e.target.value as Decision); setReason(""); }}>
               {(Object.keys(VERDICT) as Decision[]).filter((v) =>
                 v !== "offer" || c.stageNow === "interview" ||
                 c.stageNow === "offer").map((v) => (
-                <option key={v} value={v}>{VERDICT[v]}</option>))}
+                <option key={v} value={v}>{t(VERDICT[v])}</option>))}
             </select></label>
-          <label className={s.field}>Reason
+          <label className={s.field}>{t("swRecruiting.decReason")}
             <select value={reason} onChange={(e) =>
               setReason(e.target.value)}>
-              <option value="">Choose</option>
+              <option value="">{t("swRecruiting.decChoose")}</option>
               {reasons.map((r) => <option key={r}>{r}</option>)}
             </select></label>
           {verdict === "decline" && (
             <label><input type="checkbox" checked={pool}
-              onChange={(e) => setPool(e.target.checked)} /> They agreed
-              to be kept in the talent pool</label>
+              onChange={(e) => setPool(e.target.checked)} /> {t(
+              "swRecruiting.decPoolAgreed")}</label>
           )}
           {draft !== "" && (
             <div className={s.group}>
-              <h3 className={s.h3}>Message for the candidate</h3>
+              <h3 className={s.h3}>{t("swRecruiting.decMessageFor")}</h3>
               <div className={s.draft}>{draft}</div>
-              <p className={s.quiet}>{notSent()}</p>
+              <p className={s.quiet}>{notSentText(t)}</p>
             </div>
           )}
           {verdict === "offer" && (
-            <p className={s.quiet}>The offer itself is prepared on the
-              Offer tab, with the pay checked against the grade.</p>
+            <p className={s.quiet}>{t("swRecruiting.decOfferNote")}</p>
           )}
           <div className={s.row}>
             <button type="submit" className={`${b.btn} ${b.primary}`}
-              disabled={reason === ""}>Record the decision</button>
+              disabled={reason === ""}>{t("swRecruiting.decRecord")}</button>
           </div>
         </form>
       )}
       <div className={s.group}>
-        <h3 className={s.h3}>Decisions</h3>
-        {c.decisions.length === 0 ? <p className={s.quiet}>None yet.</p>
+        <h3 className={s.h3}>{t("swRecruiting.decDecisions")}</h3>
+        {c.decisions.length === 0 ? <p className={s.quiet}>{t(
+          "swRecruiting.decNone")}</p>
           : <ul className={s.chain}>{c.decisions.map((x) => (
-            <li key={x.seq}><strong>{VERDICT[x.verdict]}</strong>
+            <li key={x.seq}><strong>{t(VERDICT[x.verdict])}</strong>
               <span>{x.reason}</span><span className={s.quiet}>{nameOf(
                 data, x.by)}, {formatDate(x.on, lang)}</span></li>
           ))}</ul>}
       </div>
       <div className={s.group}>
-        <h3 className={s.h3}>Messages prepared for the candidate</h3>
-        {c.messages.length === 0 ? <p className={s.quiet}>None yet.</p>
+        <h3 className={s.h3}>{t("swRecruiting.decMessages")}</h3>
+        {c.messages.length === 0 ? <p className={s.quiet}>{t(
+          "swRecruiting.decNone")}</p>
           : c.messages.map((m) => (
             <div key={m.seq} className={s.group}>
-              <p><strong>{MESSAGE_WORD[m.message]}</strong>{" "}
-                <span className={s.quiet}>{formatDate(m.on, lang)}.
-                  Prepared, not sent.</span></p>
+              <p><strong>{t(MESSAGE_KEY[m.message])}</strong>{" "}
+                <span className={s.quiet}>{t(
+                  "swRecruiting.decPreparedNotSent", {
+                    date: formatDate(m.on, lang) })}</span></p>
               <div className={s.draft}>{m.text}</div>
             </div>
           ))}
