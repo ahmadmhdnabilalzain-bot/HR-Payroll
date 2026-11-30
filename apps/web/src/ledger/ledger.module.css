@@ -210,4 +210,10 @@
   .item {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* A long status wraps instead of widening the page. */
+  .item > span:last-child {
+    white-space: normal;
+    min-inline-size: 0;
+  }
 }
