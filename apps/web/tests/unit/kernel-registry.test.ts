@@ -87,10 +87,12 @@ const ADDED = {
     ...FLOW_AREAS, ...GEX_AREAS, ...REQ_AREAS, "time.warnings",
     "me.warnings",
     // The leaver's own settlement page (24cl).
-    "me.settlement-doc"],
+    "me.settlement-doc",
+    // The workflow builder (24cv, gap 18).
+    "setup.workflows"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc"],
+    "warnings", "exitdoc", "workflow"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -135,7 +137,9 @@ const ADDED = {
     "warn-issue", "warn-grieve", "warn-answer", "warn-revoke",
     "warn-settings",
     // The settlement settings and a person's contract notice (24cl).
-    "exit-policy-set", "exit-notice-set"],
+    "exit-policy-set", "exit-notice-set",
+    // The workflow builder (24cv, gap 18).
+    "wf-save", "wf-switch"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -146,8 +150,9 @@ const ADDED = {
     "absenceSettings", "absenceSeq", "payables", "runFlow", "otherPay",
     "payPolicy", "shortNotes", "emirati", "gexLog", "nextGex",
     "settleDocs", "nextSettleDoc", "hirePol", "leaveAdv", "warnCases",
-    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides"],
-  slices: 16,
+    "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
+    "wfChains", "wfLog", "nextWf"],
+  slices: 17,
 };
 
 /**
@@ -296,7 +301,8 @@ describe("the registry equals today's lists", () => {
         "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
         "pay", "payables",
         "payrun", "people-expiry",
-        "people-more", "people-requests", "resign", "timeoff", "warnings"]);
+        "people-more", "people-requests", "resign", "timeoff", "warnings",
+        "workflow"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
       .toEqual(["messages"]);
     expect(r.tailNotes().map((n) => n.id)).toEqual(["pro"]);

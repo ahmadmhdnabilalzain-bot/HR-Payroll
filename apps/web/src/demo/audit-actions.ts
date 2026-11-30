@@ -10,6 +10,7 @@ import type { Action, DemoState } from "./state";
 import { personFor } from "./time-off";
 import { registry } from "../kernel/registry";
 import { isPayApproval } from "../payfx/decisions";
+import { markNote, routeNote } from "../workflow/audit";
 
 /**
  * The audit trail entry an action in the demo adds (or null). Pure:
@@ -593,7 +594,8 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
         return make("people.request-sent", "people", { kind: "request",
           id: x.templateId, label: `Expense claim, ${nameOf(x.employeeId)}` },
         `${who} sent an expense claim for ${nameOf(x.employeeId)}; it ` +
-          `goes to ${x.chain.map((c) => c.name).join(", then ")}.`);
+          `goes to ${x.chain.map((c) => c.name).join(", then ")}.` +
+          routeNote(x.wf));
       }
       if (x.type.startsWith("it-")) {
         return make("time.it-request-sent", "time", { kind: "request",
@@ -615,7 +617,8 @@ function askAudit(a: Action, s: DemoState, make: Make, who: string,
         withdrawn: "withdrew" }[m.verdict];
       return make(`people.request-${m.verdict}`, "people",
         subj(m.askId), `${who} ${verb} step ${m.order} of a ` +
-        `request${pay(m.askId)}${m.comment === null ? ""
+        `request${pay(m.askId)}${markNote(ask(m.askId)?.wf)}${
+          m.comment === null ? ""
           : `: ${m.comment}`}.`);
     }
     case "ask-unmark": return make("people.request-step-undone", "people",
