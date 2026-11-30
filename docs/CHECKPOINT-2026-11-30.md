@@ -28,6 +28,16 @@ Each build session wrote docs/verification/<task>-checkpoint-2026-11-30.md
 with DONE, REMAINING and the exact next step. To resume a reclaimed
 session, start a new session from that branch and give it that file.
 
+## Resume rule (owner, 30 Nov): TWO SESSIONS AT A TIME
+The owner's usage limit burns fast. Resume a PAIR, wait until both have
+finished or checkpointed, merge and gate their branches, then start the
+next pair. Pairs, in order: (1) build-ui-home + build-ui-longtail;
+(2) build-arabic-sweep + build-payroll-depth; (3) build-time-extras +
+build-pro-transaction; (4) build-finance-a + build-finance-b;
+(5) build-entities + build-meetings; (6) build-people-extras +
+build-hiring-workflow; (7) build-platform + build-pension-dews. The mobile
+app (complete) merges after pair 2. The film resumes only on 'film go'.
+
 ## Merge order (controller)
 1. UI first: build-ui-home, build-ui-longtail (largest file footprint).
 2. build-arabic-sweep (strings), then build-mobile-app (new workspace).
