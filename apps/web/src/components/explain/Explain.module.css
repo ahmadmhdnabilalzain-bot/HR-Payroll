@@ -15,6 +15,16 @@
   transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
+/* Touch: the figure is a 44 px target; the margin keeps the row's
+ * height as it was. */
+@media (pointer: coarse), (max-width: 760px) {
+  .trigger {
+    align-items: center;
+    min-block-size: 44px;
+    margin-block: -8px;
+  }
+}
+
 .trigger[data-worked="true"] {
   border-block-end-color: var(--color-border);
 }

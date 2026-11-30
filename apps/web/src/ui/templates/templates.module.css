@@ -63,6 +63,7 @@
   display: inline-flex;
   align-items: center;
   min-block-size: 44px;
+  min-inline-size: 44px;
   color: var(--color-text-muted);
   text-decoration: none;
 }
