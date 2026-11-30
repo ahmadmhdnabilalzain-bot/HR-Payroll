@@ -54,8 +54,9 @@ test("removal-on-chain-anonymises", async ({ page }) => {
   await clean(page);
 
   await page.goto("/#/setup/privacy/register");
+  // A column head: hidden in the phone's card layout, so attached.
   await expect(page.getByText("If removal is asked").first())
-    .toBeVisible();
+    .toBeAttached();
 
   await as(page, /^HR manager/);
   await page.goto("/#/setup/privacy/requests/dsr-003");
@@ -80,6 +81,7 @@ test("removal-on-chain-anonymises", async ({ page }) => {
   await clean(page);
 
   await page.goto("/#/setup/privacy/requests");
+  await page.getByRole("button", { name: /^Answered/ }).click();
   await expect(page.getByText("Removed: Former employee 0014").first())
     .toBeVisible();
 
