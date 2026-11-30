@@ -34,3 +34,7 @@ If no local voice is good enough, say so once. Fix is a human recording from the
 
 ## Machine
 One render at a time under the media lock. Until the Render link is delivered, film work stays at script, audio and the 30 s cut.
+
+## Owner decisions (30 Nov)
+- Voice: owner chose am_fenrir (American male, Kokoro) from the four samples, as the working voice. Kept as a separate stem; replace with a human recording or hosted voice if the owner supplies one.
+- Owner does not review script or intermediates; the advisor gates each step. Owner sees only the finished, advisor-passed film.
