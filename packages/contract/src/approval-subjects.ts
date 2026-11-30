@@ -22,7 +22,7 @@ export type ChainMode = z.infer<typeof ChainMode>;
 export interface SubjectRegistration {
   type: SubjectType;
   /** The module that owns the type. */
-  module: "expenses" | "finance";
+  module: "expenses" | "finance" | "hiring";
   chainMode: ChainMode;
   /** True: the subject has a claimant employee (never approves). */
   needsClaimant: boolean;
@@ -62,9 +62,21 @@ export const FINANCE_SUBJECTS: readonly SubjectRegistration[] = [
   finance("tax-decision", "no-amount", true, "approve"),
 ];
 
+/**
+ * Hiring requisitions: the subject type is reserved here. The chain
+ * (HR alone, HR then the General Manager, or HR, Finance, then the
+ * General Manager) is the request's own, fixed when it is raised, so
+ * the spine's tenant chain is locked and a change is refused.
+ */
+export const HIRING_SUBJECTS: readonly SubjectRegistration[] = [
+  { type: "requisition", module: "hiring", chainMode: "no-amount",
+    needsClaimant: false, mfaToDecide: false, chainLocked: true,
+    whoSigns: { browserRow: "requisition" } },
+];
+
 /** Every module's list; a new module appends its own list here. */
 export const SUBJECT_REGISTRY: readonly SubjectRegistration[] = [
-  ...EXPENSE_SUBJECTS, ...FINANCE_SUBJECTS];
+  ...EXPENSE_SUBJECTS, ...FINANCE_SUBJECTS, ...HIRING_SUBJECTS];
 
 const FALLBACK: Omit<SubjectRegistration, "type"> = {
   module: "expenses", chainMode: "amount", needsClaimant: true,

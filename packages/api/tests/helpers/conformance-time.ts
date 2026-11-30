@@ -97,7 +97,7 @@ async function correctionFlow(f: TimeFlowCtx) {
   const { hit, owner, emp, c } = f;
   const ask = (d: string) => hit("createCorrectionRequest", emp, c, {}, {
     date: d, clockIn: `${d}T05:00:00.000Z`, clockOut: `${d}T13:00:00.000Z`,
-    reason: "Forgot to clock in" });
+    reason: "Forgot to log arrival" });
   // Past days (the conformance clock is 2026-03-01).
   const a = await ask("2026-02-23");
   await hit("approveCorrectionRequest", owner, c, { id: a.body.id });

@@ -86,6 +86,11 @@ export async function seedHrRows(admin: Db, c: string, user: string,
        'experience-certificate', 'not-configured', $4)`,
     [rowId(c, "7d"), c, rowId(c, "7c"), AT]);
   await admin.query(
+    `INSERT INTO exit_settlement_signatures (id, company_id, exit_id,
+       outcome, method, settlement_version, recorded_by, recorded_at)
+     VALUES ($1, $2, $3, 'signed', 'paper', 1, $4, $5)`,
+    [rowId(c, "ee"), c, rowId(c, "7c"), user, AT]);
+  await admin.query(
     `INSERT INTO goals (id, company_id, employee_id, title, status,
        created_by, created_at) VALUES ($1, $2, $3, 'Seed goal', 'active',
        $4, $5)`, [rowId(c, "7e"), c, emp, user, AT]);

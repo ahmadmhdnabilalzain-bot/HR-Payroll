@@ -24,7 +24,8 @@ export function registerHiringRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "listRequisitions", listRequisitions);
   register(app, deps, "createRequisition", createRequisition);
   register(app, deps, "getRequisition", async (ctx: IdCtx) =>
-    toRequisition(await visibleRequisition(ctx)));
+    toRequisition(await visibleRequisition(ctx),
+      ctx.tenant!.role === "owner" || ctx.tenant!.role === "hr"));
   register(app, deps, "decideRequisition", decideRequisition);
   register(app, deps, "closeRequisition", closeRequisition);
   register(app, deps, "listCandidates", listCandidates);

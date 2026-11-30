@@ -47,6 +47,26 @@ const batch = {
   note: "A proposal only: nothing is paid from here.",
 };
 
+const ageingBuckets = [
+  { bucket: "not-due", amount: "1050.00", bills: 1 },
+  { bucket: "1-30", amount: "0.00", bills: 0 },
+  { bucket: "31-60", amount: "0.00", bills: 0 },
+  { bucket: "61-90", amount: "0.00", bills: 0 },
+  { bucket: "over-90", amount: "0.00", bills: 0 },
+  { bucket: "no-due-date", amount: "0.00", bills: 0 },
+];
+
+const thresholdSettings = { entityId: ENT, windowMonths: 12,
+  bankLetter: "1000.00", highTotal: "500.00", smallInvoice: "100.00",
+  version: 1, updatedAt: AT };
+
+const readiness = { entityId: ENT, scope: "in", revenue: "1000000.00",
+  providerAppointedOn: null, note: null, version: 1, updatedAt: AT,
+  flag: { status: "flag-only", label: "Flag only, not computed here",
+    band: "unknown", appointBy: null, goLive: null, asOf: "2026-11-30" },
+  statement: "A record of what a person entered. It says nothing " +
+    "about any authority." };
+
 /** One valid example per slice B response schema. */
 export const PAYABLES_EXAMPLES: Record<string, unknown> = {
   SupplierView: supplier,
@@ -59,4 +79,20 @@ export const PAYABLES_EXAMPLES: Record<string, unknown> = {
   BillList: { items: [bill] },
   PaymentBatchView: batch,
   PaymentBatchList: { items: [batch] },
+  PayablesAgeingView: { entityId: ENT, asOf: "2026-11-30",
+    currency: "AED", basis: "Booked bills, stored gross totals.",
+    rows: [{ supplierId: SUP, supplierName: "Example Software LLC",
+      buckets: ageingBuckets, total: "1050.00" }],
+    totals: ageingBuckets, total: "1050.00" },
+  ThresholdSettingsView: thresholdSettings,
+  ThresholdTestView: { entityId: ENT, asOf: "2026-11-30", computed: true,
+    reason: null, settings: thresholdSettings,
+    rows: [{ supplierId: SUP, supplierName: "Example Software LLC",
+      total: "1050.00", bills: 1, bankLetterOnFile: false,
+      flags: ["bank-letter-needed", "high-total"] }],
+    note: "Example thresholds, entered by a person." },
+  FieldReviewList: { billId: ID, items: [{ fieldKey: "total",
+    outcome: "confirmed", note: null, reviewedBy: ID, reviewedAt: AT }],
+  unconfirmed: [] },
+  EinvoiceReadinessView: readiness,
 };

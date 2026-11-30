@@ -12,6 +12,7 @@ import type { Db } from "../db/db";
 import { logAction } from "../ledger/actions";
 import type { Stamp } from "../ledger/grants";
 import { assertGrant, type Principal } from "../ledger/principal";
+import { assertSupplierIban } from "./iban";
 
 export type SupplierIn = z.infer<typeof SupplierCreate>;
 export type VerificationIn = z.infer<typeof VerificationCreate>;
@@ -155,6 +156,7 @@ export async function requestBankChange(tx: Db, key: CompanyKey,
   p: Principal, s: Stamp, supplierId: string, bank: BankDetail | null,
   reason: string): Promise<string> {
   assertGrant(p, "prepare");
+  assertSupplierIban(bank);
   const sup = await loadSupplier(tx, p.companyId, supplierId, true);
   if (sup.entity_id !== p.entityId) {
     throw new CodedError("ENTITY_MISMATCH", "Wrong entity for this caller");

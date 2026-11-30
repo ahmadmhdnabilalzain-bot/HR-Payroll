@@ -99,6 +99,12 @@ const UNGUARDED: Record<string, string> = {
   declineMonthEnd: "a decline moves no money",
   prepareExpenseSchedule: "a preparation",
   decideExpenseSchedule: "the decision goes through the approvals step-up",
+  setExpenseGroupAccount: "a mapping, audited, needs manage-coa; no money",
+  putSupplierThresholdSettings: "a company setting, audited; no money",
+  putBillFieldReview: "an append-only review mark, audited; no money",
+  recordExitSettlementSignature: "records a signed document; no money",
+  undoExitSettlementSignature: "undoes a record; no money moves",
+  recordProPayment: "records that a payment was made; moves no money",
 };
 
 const MONEY = new RegExp("bank|salary|payment|pay-run|sif|payables|" +

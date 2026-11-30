@@ -13,6 +13,7 @@ import { useException } from "./lock-exceptions";
 import {
   planMonthEnd,
   payloadOfItem,
+  reasonLine,
   viewOf,
   type MonthEndInput,
   type Plan,
@@ -69,7 +70,7 @@ async function loadRun(tx: Db, p: Principal, id: string): Promise<RunRow> {
 function refuseIfBlocked(plan: Plan): void {
   if (plan.blocked.length > 0) {
     throw new CodedError("MONTH_END_BLOCKED",
-      "The month end cannot go on", { reasons: plan.blocked.join("; ") });
+      "The month end cannot go on", { reasons: reasonLine(plan.blocked) });
   }
 }
 

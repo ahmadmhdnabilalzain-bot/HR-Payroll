@@ -29,6 +29,7 @@ import {
   type Principal,
 } from "../ledger/principal";
 import { assertReader, principalFor } from "../ledger/route-access";
+import { registerLedgerExpenseRoutes } from "./ledger-expense";
 import { registerLedgerReportRoutes } from "./ledger-reports";
 import {
   listRuleVersions,
@@ -200,6 +201,7 @@ async function exceptionPage(tx: Db, p: Principal, q: { after?: string;
 export function registerLedgerRoutes(app: App, deps: AppDeps,
   handlers: SubjectHandlers): void {
   registerLedgerReportRoutes(app, deps);
+  registerLedgerExpenseRoutes(app, deps);
   register(app, deps, "listJournals", (ctx: ReqCtx<unknown, Q & {
     period?: string; after?: string; limit?: number }>) =>
     guarded(async () => {

@@ -43,7 +43,7 @@ export function renderNotice(f: NoticeFacts): string {
     : "HR and the owner see daily totals.";
   const text = `Work-from-home tracking notice (version ${f.version})
 
-${f.companyName} asks to record the following while you are clocked in
+${f.companyName} asks to record the following while your attendance is logged
 for remote work, and only then:
 ${items(f)}
 

@@ -6722,3 +6722,15 @@ docs/verification/ux-residuals-2026-11-30.md.
   with plain readings and explain drawers, a page per platform; the CSV import
   is the small 'Add data by file' alternative. The future Marketing module is
   not part of this.
+
+### 24dx. Built: API for people and books (task 33, 30 Nov 2026)
+Branch claude/build-api-people-ledger. Exit settlement on the exact leave
+share with 6 to 12 months derived and a server visa-cancellation lock;
+exit policy settings; warnings API with the day-justification store;
+expense claims posting to the API ledger with per-group accounts and chart
+top-up; hiring requisition extras and a one-step chain; payables ageing,
+IBAN check, threshold test, field reviews; month-end reason codes and race
+tests; e-invoicing readiness storage; server PRO share portal; API notice
+wording. Deduction cap stays asked for (conflicting texts); no figure
+moved. Details, decisions and open items:
+docs/verification/api-people-ledger-2026-11-30.md.

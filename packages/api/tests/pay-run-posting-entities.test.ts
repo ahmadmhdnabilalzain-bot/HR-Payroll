@@ -33,7 +33,7 @@ describe("a pay run and the ledger entity it posts to", () => {
     ctx.deps.db.query<T>(q, p);
   const draft = async () => {
     const r = await postRun(ctx, s.hr, s, `ent-${++n}`,
-      { period: { year: 2027, month: n }, entries: [] });
+      { period: { year: 2026, month: n }, entries: [] });
     expect(r.status, r.text).toBe(201);
     return r.body.id as string;
   };
@@ -91,7 +91,7 @@ describe("a pay run and the ledger entity it posts to", () => {
       await entity(2);
       const id = await draft();
       const no = await as(owner2, "POST", `/v1/pay-runs/${id}/approve`);
-      expect(no.body.error.code).toBe("PAYROLL_ENTITY_AMBIGUOUS");
+      expect(no.body.error.code).toBe("LEDGER_ENTITY_REQUIRED");
       expect(no.status).toBe(409);
       expect((await sql<{ status: string }>(
         "SELECT status FROM pay_runs WHERE id = $1", [id]))[0]!.status)

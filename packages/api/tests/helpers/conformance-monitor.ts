@@ -1,3 +1,4 @@
+import { withTenant } from "../../src/db/tenant";
 import { scrubReport } from "@payroll/monitor";
 import { join, mfaToken, type Hitter } from "./api-flow";
 import type { makeApp } from "./test-app";
@@ -12,9 +13,11 @@ type Ctx = Awaited<ReturnType<typeof makeApp>>;
 export async function itSeat(ctx: Ctx, hit: Hitter, owner: string,
   c: string, email = "it@example.com"): Promise<string> {
   const j = await join(hit, owner, c, email, "manager");
-  await ctx.deps.db.query(
-    "UPDATE memberships SET role = 'it' WHERE company_id = $1 AND " +
-    "user_id = $2", [c, j.body.user.id]);
+  // Through the tenant seat: the real-PostgreSQL runtime role sees no
+  // table outside it.
+  await withTenant(ctx.deps.db, { companyId: c, userId: null }, (tx) =>
+    tx.query("UPDATE memberships SET role = 'it' WHERE company_id = $1 " +
+      "AND user_id = $2", [c, j.body.user.id]));
   return mfaToken(ctx, hit, j.body.token, email);
 }
 

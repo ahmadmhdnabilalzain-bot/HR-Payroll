@@ -141,3 +141,26 @@ test("the General Manager sets the chain and the post line; HR edits a "
   await go(page, "#/hirepol");
   await expect(page.getByText("Hiring setup")).toHaveCount(0);
 });
+
+test("the one-step chain: HR alone signs a request off", async (
+  { page }, info) => {
+  test.skip(info.project.name !== "desktop", "one walk, desktop size");
+  test.setTimeout(120_000);
+  await page.goto("/");
+  await asRole(page, "General manager");
+  await go(page, "#/hirepol");
+  await expect(page.getByLabel("The chain").locator("option")).toHaveCount(3);
+  await page.getByLabel("The chain").selectOption("hr-only");
+  await expect(page.getByText(/changed who signs off a request/))
+    .toBeVisible();
+  await asRole(page, "Team manager");
+  await go(page, "#/people/hiring/requests/new");
+  await expect(page.getByText(/HR reviews it and signs it off alone/)
+    .first()).toBeVisible();
+  await page.getByRole("button", { name: "Send for sign-off" }).click();
+  await asRole(page, "HR manager");
+  await go(page, "#/people/hiring/requests/hreq-new-1");
+  await expect(page.getByText(/signs it off\./).first()).toBeVisible();
+  await page.getByRole("button", { name: "Sign off" }).first().click();
+  await expect(page.getByText("Signed off").first()).toBeVisible();
+});

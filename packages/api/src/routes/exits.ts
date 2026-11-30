@@ -10,6 +10,7 @@ import {
 } from "../exits/exits";
 import { generateDocuments } from "../exits/hooks";
 import { revokeAccess } from "../exits/revoke";
+import { registerExitPolicyRoutes } from "./exit-policy";
 
 export function registerExitRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "createExit", createExit);
@@ -21,4 +22,5 @@ export function registerExitRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "generateExitDocuments", generateDocuments);
   register(app, deps, "revokeExitAccess", revokeAccess);
   register(app, deps, "closeExit", closeExit);
+  registerExitPolicyRoutes(app, deps);
 }

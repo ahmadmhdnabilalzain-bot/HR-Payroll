@@ -54,17 +54,39 @@ export function exitFixtures(ctx: Ctx, s: Seeded) {
     notTheLeaver?: string[]) => by(who, "POST",
     `/v1/exits/${exitId}/revoke-access`,
     notTheLeaver === undefined ? {} : { notTheLeaver });
-  const settle = (exitId: string) => must(by(s.hr, "POST",
-    `/v1/exits/${exitId}/settlement`,
-    { unusedLeaveDays: 3, serviceUnpaidLeaveDays: 0 }));
+  /**
+   * Computes the settlement, records the leaver's paper signature (the
+   * server holds the visa cancellation step until it exists) and
+   * finishes any cancellation step that is still open.
+   */
+  async function settle(exitId: string) {
+    const r = await must(by(s.hr, "POST", `/v1/exits/${exitId}/settlement`,
+      { unusedLeaveDays: 3, serviceUnpaidLeaveDays: 0 }));
+    await must(by(s.hr, "POST",
+      `/v1/exits/${exitId}/settlement-signature`,
+      { outcome: "signed", method: "paper" }));
+    const t = await must(by(s.hr, "GET",
+      `/v1/tasks?flowType=exit&flowId=${exitId}`));
+    for (const task of t.items) {
+      if (/visa/i.test(task.title) && task.status !== "done") {
+        await must(by(s.hr, "PATCH", `/v1/tasks/${task.id}`,
+          { status: "done" }));
+      }
+    }
+    return r;
+  }
   /** Marks every open task of the exit done (as hr). */
   async function clearTasks(exitId: string): Promise<void> {
     const t = await must(by(s.hr, "GET",
       `/v1/tasks?flowType=exit&flowId=${exitId}`));
     for (const task of t.items) {
       if (task.status === "done" || task.status === "cancelled") continue;
-      await must(by(s.hr, "PATCH", `/v1/tasks/${task.id}`,
-        { status: "done" }));
+      const r = await by(s.hr, "PATCH", `/v1/tasks/${task.id}`,
+        { status: "done" });
+      // The visa cancellation waits for a signed settlement.
+      if (r.status === 409 &&
+        r.body.error.code === "SETTLEMENT_NOT_SIGNED") continue;
+      if (r.status !== 200) throw new Error(`${r.status} ${r.text}`);
     }
   }
   return { by, must, staff, withLogin, approvedExit, settle, clearTasks,

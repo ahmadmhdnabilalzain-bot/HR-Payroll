@@ -226,7 +226,8 @@ const own = <T>(enter: Enter, fn: (tx: Db) => Promise<T>) =>
  * "reset" (password reset requests) is also capped per hour, with the
  * signup number.
  */
-export type Gate = "auth" | "signup" | "sso-start" | "reset";
+export type Gate = "auth" | "signup" | "sso-start" | "reset" |
+  "pro-link";
 
 /**
  * The cheap check that runs before any password hash. Counts the
