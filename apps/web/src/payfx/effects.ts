@@ -3,6 +3,7 @@ import { askRows } from "../asks/model";
 import { hrefOf } from "../demo/route";
 import type { DemoState } from "../demo/state";
 import { effectsOf } from "../leaveadv/model";
+import { effectsOf as loanEffectsOf } from "../loanask/model";
 import type { NextRun } from "./engine";
 
 /**
@@ -31,6 +32,10 @@ export interface FxItem {
   principal: Fils | null;
   /** Where the record lives. */
   href: string;
+  /** The day the entry was made, which the cut-off day reads (24bk).
+   * Absent or null: it follows its own schedule (a leave advance's
+   * first month) and always joins the next run. */
+  madeOn?: string | null;
 }
 
 export interface FxContext {
@@ -44,7 +49,8 @@ export interface FxContext {
 }
 
 type Src = Pick<DemoState, "catAsks" | "askMarks" | "payRequests" |
-  "decided" | "fineDecisions" | "leaveAdv">;
+  "decided" | "fineDecisions" | "leaveAdv"> &
+  Partial<Pick<DemoState, "loanAsk">>;
 
 /** Every decided effect, in the order it was decided in the store. */
 export function fxItems(s: Src, c: FxContext): FxItem[] {
@@ -55,7 +61,7 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
     out.push({ id: a.id, kind: "claim", employeeId: a.employeeId,
       label: `Expense claim: ${a.claim.kind}`, amount: a.claim.amount,
       direction: "pay", wage: false, months: null, principal: null,
-      href: hrefOf("pay-run", "expenses") });
+      href: hrefOf("pay-run", "expenses"), madeOn: a.sentOn });
   }
   for (const r of s.payRequests) {
     if (r.withdrawn || s.decided[r.approvalId] !== "approve") continue;
@@ -63,7 +69,8 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
       out.push({ id: r.id, kind: "correction", employeeId: r.employeeId,
         label: `Pay correction: ${r.month ?? ""}`, amount: r.amount,
         direction: "pay", wage: true, months: null, principal: null,
-        href: hrefOf("pay-run", "corrections", r.id) });
+        href: hrefOf("pay-run", "corrections", r.id),
+        madeOn: r.requestedOn });
     } else if (r.kind === "loan" || r.kind === "advance") {
       const months = r.months ?? 1;
       out.push({ id: r.id, kind: r.kind, employeeId: r.employeeId,
@@ -71,7 +78,9 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
           : "Salary advance repayment",
         amount: mulDiv(r.amount, 1n, BigInt(months), "HALF_UP"),
         direction: "take", wage: false, months, principal: r.amount,
-        href: hrefOf("pay-run", "loans", r.id) });
+        href: hrefOf("pay-run", "loans", r.id),
+        // A first deduction month named on the request is its schedule.
+        madeOn: r.month === null ? r.requestedOn : null });
     }
   }
   // A leave salary advance signed off (24cf): recovered like an advance,
@@ -82,12 +91,20 @@ export function fxItems(s: Src, c: FxContext): FxItem[] {
       direction: "take", wage: false, months: a.months,
       principal: a.principal, href: hrefOf("leaveadv", a.id) });
   }
+  // A loan asked for from the portal and signed off (24da row 30).
+  for (const a of loanEffectsOf(s.loanAsk?.items ?? [], c.nextMonthKey)) {
+    out.push({ id: a.id, kind: "loan", employeeId: a.employeeId,
+      label: "Loan repayment", amount: a.instalment, direction: "take",
+      wage: false, months: a.months, principal: a.principal,
+      href: hrefOf("loanask", a.id) });
+  }
   for (const f of c.fines) {
-    if (s.fineDecisions[f.id]?.choice !== "recover") continue;
+    const fd = s.fineDecisions[f.id];
+    if (fd?.choice !== "recover") continue;
     out.push({ id: f.id, kind: "fine", employeeId: f.employeeId,
       label: `Traffic fine: ${f.offence}`, amount: f.amount,
       direction: "take", wage: false, months: null, principal: null,
-      href: hrefOf("pay-run", "fines", f.id) });
+      href: hrefOf("pay-run", "fines", f.id), madeOn: fd.on });
   }
   // A signed-off bonus run is NOT carried here: a second payment is an
   // Other payment, "Not a payroll" (LEDGER 24ba), listed and paid in

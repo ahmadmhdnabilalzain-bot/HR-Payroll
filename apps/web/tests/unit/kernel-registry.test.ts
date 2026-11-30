@@ -91,10 +91,22 @@ const ADDED = {
     // Security and platform (task 24).
     "setup.second-step", "setup.photo-privacy", "setup.residency",
     "setup.config-versions", "setup.chat-cards", "setup.notify-email",
-    "me.notify-email", "me.demo-mailbox", "setup.security-review"],
+    "me.notify-email", "me.demo-mailbox", "setup.security-review",
+    // Recurring and unit pay, contributions by days worked (24da).
+    "payelements.list", "payelements.contributions",
+    // Gratuity liability and its accrual posting (24da rows 24, 25).
+    "gratacc.report",
+    // Loans asked for from the portal (24da row 30).
+    "me.loan-ask", "loanask.list",
+    // Bulk settlements, resettlement, salary history, SWIFT (24da).
+    "pay.bulk-settle", "pay.resettle", "pay.salary-history",
+    "pay.bank-records",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "setup.attendance-pay", "time.duty-resumption"],
   sections: ["commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
-    "warnings", "exitdoc",
+    "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
+    "payhist", "attpay", "resume",
     "second-step", "photo-privacy", "residency", "config-versions",
     "notify-cards", "notify-email", "security-review"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
@@ -147,7 +159,21 @@ const ADDED = {
     "photo-stripped", "res-set", "res-propose", "res-book", "res-decline",
     "res-withdraw", "notify-email-setting", "notify-email-pref",
     "notify-email-test", "notify-email-batch", "notify-email-settle",
-    "ncards-setting", "ncards-test", "ncards-decision", "ncards-settle"],
+    "ncards-setting", "ncards-test", "ncards-decision", "ncards-settle",
+    // Recurring and unit pay elements and their switches (24da).
+    "pel-create", "pel-change", "pel-end", "pel-setting",
+    // Gratuity accrual posting setting (24da row 24).
+    "ga-setting",
+    // Loans asked for from the portal (24da row 30).
+    "lr-send", "lr-sign", "lr-decline", "lr-undo", "lr-withdraw",
+    "lr-paid", "lr-policy",
+    // Bulk settlements and resettlement runs, salary history and SWIFT
+    // codes (24da rows 26, 27 and 37).
+    "bx-book", "bx-unbook", "bx-pay", "bx-pay-undo", "bx-run",
+    "bx-run-sign", "bx-run-decline", "bx-run-paid", "bx-run-undo",
+    "ph-store", "ph-unstore", "ph-swift",
+    // Attendance in pay and back from long leave (payroll depth D).
+    "attpay-policy", "resume-confirm", "resume-undo", "resume-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -161,8 +187,11 @@ const ADDED = {
     "warnSettings", "warnSeq", "exitPolicy", "noticeOverrides",
     "secondStepConfig", "secondStepLog", "secondStepChanges",
     "secondStepClock", "nextSecondStep", "photoLog", "residency",
-    "notifyEmail", "notifyCards"],
-  slices: 21,
+    "notifyEmail", "notifyCards",
+    "payElements", "gratAcc", "loanAsk", "bulkExit", "payHist",
+    // Payroll depth D.
+    "attPay", "resumes", "resumePolicy"],
+  slices: 28,
 };
 
 /**
@@ -308,8 +337,8 @@ describe("the registry equals today's lists", () => {
       .toEqual(["hiring", "asks", "it", "shifts", "tasks-assigned",
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
-        "absence", "gexport", "hrflags", "leaveadv", "ledger", "otherpay",
-        "pay", "payables",
+        "absence", "gexport", "hrflags", "leaveadv", "ledger", "loanask",
+        "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -318,7 +347,7 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
         "people-more", "resign", "warnings"]);
   });
 

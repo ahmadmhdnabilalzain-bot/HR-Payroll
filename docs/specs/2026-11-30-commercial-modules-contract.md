@@ -1,5 +1,12 @@
 # Commercial modules contract: CRM and sales, purchase, inventory, finance wiring
 
+> SUPERSEDED IN PART by LEDGER 24dm (owner ruling, 30 Nov 2026): this repo is
+> the MASTER with every module built and ON. There are no packs, editions or
+> module switches. A client copy is made by duplicating the repository and
+> deleting what the client did not buy (scripts/remove-module.mjs). Rule 8,
+> section 3 and sections 4 and 5 below are replaced by section 6. Rules 1 to
+> 7, 9 and 10 stand and are what make deletion safe.
+
 Status: binding for tasks 16 to 18 of docs/BUILD-BRIEFS.md (LEDGER 24dk).
 Owner intent (30 Nov 2026): MubinFlow is sold module by module, as Zoho and
 Odoo are. A client may take HR and payroll only, or add finance, CRM and
@@ -129,3 +136,26 @@ that is later removed stays in the store and is not shown, never deleted;
 (d) the sample company runs edition ONE with the new commercial groups
 switched off by default (so goldens do not move); the sales demo can switch
 them on.
+
+## 6. The master and the client copy (replaces rule 8 and sections 3 to 5)
+- The master has everything built and visible, demonstrated on the Zarqan
+  Demo Bank sample data. New modules are simply ON. To keep the headline
+  figures and goldens still, new modules use their own pages and nav area,
+  and their seeds post nothing to the default story's ledger or pay run
+  (wording-only golden changes, regenerated with figure proof).
+- Per client: duplicate the master, then delete the groups not bought, with
+  the removal kit (scripts/remove-module.mjs, docs/ops/new-client-fork.md),
+  then adjust, brand and customise. No packs, editions or switches in the
+  master. The existing packages/tenant stays as it is (the kernel and the
+  gate walks use it); stripping it is a separate later job.
+- Company POLICY settings from earlier rulings (Compute pension, DIFC
+  employer, Group view, early-leaving penalty ...) are not packaging and
+  stay.
+- What is deleted together (documentation, not code): HR; Payroll (needs
+  HR); Finance (the core; nothing imports it back); Sales = CRM and sales
+  invoicing as ONE group; Inventory; Procurement (needs Finance payables).
+- The removal proof: a test runs the removal kit on a temporary copy for
+  each group and for all optional groups removed; the copy must typecheck,
+  pass the unit tests and its trial balance must balance. Rules 1 to 4
+  (one-way dependency, masters on the finance side, ports with a fallback,
+  postings through the hook) are the reason that works.
