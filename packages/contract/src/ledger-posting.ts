@@ -204,7 +204,9 @@ export const RULE_TERMS = ["earnings.basic", "earnings.housing-transport",
   "accrual.actuarial-up", "accrual.actuarial-down", "accrual.payroll",
   "schedule.software", "schedule.medical-insurance",
   "schedule.vehicle-insurance", "schedule.government-fees",
-  "schedule.professional-fees", "schedule.total"] as const;
+  "schedule.professional-fees", "schedule.total",
+  // The paid-file clearing steps (migration 2041).
+  "release.owed", "release.cleared", "release.cash"] as const;
 
 /**
  * The events a rule may be proposed for: the engine's posting events
@@ -214,7 +216,7 @@ export const RULE_TERMS = ["earnings.basic", "earnings.housing-transport",
 export const RULE_EVENTS = ["pay-run", "final-settlement", "bill",
   "bill-credit-note", "accrual-run",
   "accrual-adjustment", "payroll-accrual", "prepayment-release",
-  "expense-accrual"] as const;
+  "expense-accrual", "salary-file-release", "statement-match"] as const;
 
 /** `coded` is a bill rule line: the account comes with the bill line. */
 export const RuleLineWire = z.object({

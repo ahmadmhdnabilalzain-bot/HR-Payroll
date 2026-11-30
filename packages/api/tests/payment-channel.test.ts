@@ -42,7 +42,7 @@ describe("payment channel", () => {
     as(w, who, "POST", `/v1/pay-runs/${id}/payment`, body);
 
   beforeAll(async () => {
-    w = await world("payment");
+    w = await world("payment", undefined, "2026-08-01T08:00:00.000Z");
     await as(w, owner(), "PATCH", "/v1/company", { wps: WPS });
   }, 120_000);
 

@@ -60,6 +60,12 @@ const REVIEWED: Record<string, string> = {
   // The file was downloaded in this visit (a display hint): that the
   // file is issued is the store's (runFlow.file), kept with the story.
   "src/payrun/PayStep.tsx": "download time, display only",
+  // The Arabic PDF writer: the fonts loaded once from bundled data, and
+  // the active typesetter for the one file being built (set and cleared
+  // inside one synchronous build). Neither reads the story.
+  "src/pdf/engine/arabic/fonts.ts": "font cache, loaded once",
+  "src/pdf/engine/arabic/registry.ts": "font cache, set once",
+  "src/pdf/engine/layout.ts": "typesetter for one synchronous build",
   // A memo keyed by the data and the log it read.
   "src/okr/store.ts": "memo keyed by what it reads",
 };
