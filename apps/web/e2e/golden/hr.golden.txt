@@ -2667,6 +2667,107 @@ Work from home
 [title] Search people and actions
 العربية
 ⌘K
+## #/setup/connectors
+, HR manager
+29
+3
+7
+API keys
+Account mapping
+Accounting
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Chat messages
+Client mapping or starter
+Connector
+Decisions by message
+Direction
+Dynamics
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Hide amounts
+Home
+Import layout modelled on the product's published import format; not certified or endorsed by the vendor. Product names are plain labels.
+Inbox
+Journals out; suppliers and customers in
+Last run
+Message delivery log
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+No run
+Not run yet
+Odoo
+Operations
+Oracle
+Pay
+People
+QuickBooks
+Reports
+SAP
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Status
+Tally
+Webhooks
+Write the journals in the file layout of an accounting or business system, and check a supplier or customer file in that layout. Each connector makes and reads files; nothing is sent to any system and the books are not changed.
+Xero
+Zoho Books
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Named connectors
+[aria-label] Notifications, 13 unread
+[aria-label] Open Dynamics
+[aria-label] Open Odoo
+[aria-label] Open Oracle
+[aria-label] Open QuickBooks
+[aria-label] Open SAP
+[aria-label] Open Tally
+[aria-label] Open Xero
+[aria-label] Open Zoho Books
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/desk/access
 , HR manager
 1
@@ -3117,6 +3218,7 @@ I need a salary certificate
 Inbox
 Leave advance
 Leave or letter?
+Message notices
 MubinFlow demo: fictional data
 Operations
 Paste a request
@@ -3834,6 +3936,7 @@ Home
 Inbox
 Leave advance
 Leave or letter?
+Message notices
 MubinFlow demo: fictional data
 Operations
 Paste a request
@@ -4106,6 +4209,7 @@ Home
 Inbox
 Leave advance
 Leave or letter?
+Message notices
 MubinFlow demo: fictional data
 Operations
 Paste a request
@@ -4948,6 +5052,7 @@ Home
 Inbox
 Leave advance
 Leave or letter?
+Message notices
 MubinFlow demo: fictional data
 No settlement document has been issued for you.
 Operations
@@ -6059,6 +6164,244 @@ What changes pay
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Search people and actions
+العربية
+⌘K
+## #/insights/website
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Go to Import
+Hide amounts
+Home
+How many people visited the company's website, where they came from and which pages they read. Totals only, never a person.
+Import insights data
+Inbox
+MubinFlow demo: fictional data
+No data yet. Import a CSV file or use the demo source.
+Operations
+Pay
+People
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Social media insights
+Website insights
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/insights/social
+, HR manager
+29
+3
+7
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Followers, posts, reach and engagement on the company's own accounts, each platform and the best posts.
+Go to Import
+Hide amounts
+Home
+Import insights data
+Inbox
+MubinFlow demo: fictional data
+No data yet. Import a CSV file or use the demo source.
+Operations
+Pay
+People
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Social media insights
+Website insights
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/insights/import
+, HR manager
+29
+3
+7
+A company-owned account (a company page or site)
+A person's private account or personal profile
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Bring in figures from the company's own accounts with a CSV file, or look around with the demo source. Nothing is fetched from any network.
+Check the file (dry run)
+Choose a CSV file
+Company account that owns these figures
+Company-owned accounts only. These figures come from accounts the company owns. We never read a person's private profile, never follow a person, and add no cookie or tracking code to any site.
+Demo source
+Download a sample Social media CSV
+Download a sample Website CSV
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fictional figures for eight weeks, so you can see the dashboards. They are labelled as demo data everywhere.
+Fold the rail
+Hide amounts
+Home
+Import 0 rows
+Import a CSV file
+Import insights data
+Inbox
+MubinFlow demo: fictional data
+Needed columns: date, platform, posts, reach, engagements
+Needed columns: date, source, page, visits, unique_visitors
+Nothing has been imported or taken yet.
+Operations
+Optional columns: device, country
+Optional columns: followers, post, spend_aed
+Or paste the CSV text
+Pay
+People
+Reports
+Saved imports and reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Social media
+Social media insights
+The first row names the columns, in any order. One line is one day. Dates are 2026-11-02. Numbers are whole. A file with any problem imports nothing.
+The id or name the company gives its own page or site, for example company-careers-site.
+The two layouts
+Use demo data for Social media
+Use demo data for Website
+Website
+Website insights
+What the file holds
+Whose account is it
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Demo source
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] Import a CSV file
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Saved imports and reports
+[aria-label] Sections
+[aria-label] The two layouts
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+platform is one of linkedin, instagram, tiktok, snapchat, x, other. engagements may not be above reach. spend_aed is an amount in dirhams.
+source is one of direct, search, social, email, referral, other. unique_visitors may not be above visits.
 العربية
 ⌘K
 ## #/intel/fraud
@@ -12227,6 +12570,7 @@ Leave advance
 Leave or letter?
 Leave salary advance: this company's limits
 Leave salary in advance
+Message notices
 Most months to recover it over
 Most to ask for, AED (0 for no limit)
 Most to ask for, percent of one month's basic
@@ -13147,6 +13491,279 @@ You: That copy is clear, thank you. We have started the renewal; no need to visi
 [title] Notifications, 13 unread
 [title] Open another page
 [title] Search people and actions
+العربية
+⌘K
+## #/messaging/setup
+, HR manager
+29
+3
+7
+A notice goes out only when its type is on here and the person has turned notices on. Messages never carry an amount.
+A real messaging app is not connected. Choosing it makes every message stop with a clear reason until a connection is built.
+API keys
+Accounting
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Channel
+Chat messages
+Decisions by message
+Demo channel: nothing is sent to anyone
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+HR cannot turn a phone on for anyone. Each person does it themselves, and can turn it off at any time.
+Hide amounts
+Home
+Inbox
+Leave booked
+Leave declined
+Message delivery log
+Messaging app (not connected)
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+Nobody has turned notices on yet. Each person does it on their own page, Message notices.
+Notice types
+Open the delivery log
+Operations
+Pay
+Payslip ready
+People
+Pick someone who turned notices on and a kind. The message is queued in the delivery log. Nothing is sent to anyone.
+Reports
+Salaries sent for payment
+Save
+Search people and actions
+Send a test notice
+Send payroll notices and a locked payslip link to a phone, only to people who turned it on for themselves.
+Setup
+Signed in as
+Skip to the page
+The Demo channel shows what a message would look like and where it would stand. No phone is reached and no company is contacted. Phone numbers must be demo numbers.
+Webhooks
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Channel
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Send a test notice
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/messaging/log
+, HR manager
+29
+3
+7
+API keys
+Accounting
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Calendar feeds
+Chat messages
+Consent record
+Decisions by message
+Delivery log
+Demo channel: nothing is sent to anyone
+ERP connection
+Email in
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+Fold the rail
+Hide amounts
+Home
+Inbox
+Message delivery log
+Messaging channel
+MubinFlow demo: fictional data
+Named connectors
+No message has been sent.
+Nobody has started.
+Operations
+Pay
+People
+Read delivery status
+Reports
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+This page shows no pay. Hide amounts changes nothing here.
+Webhooks
+Who turned notices on or off for their own phone, and when. HR can read it and cannot change it.
+Who was sent what kind of message, and where it stands. The log holds no payslip, no amount and no password.
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Consent record
+[aria-label] Delivery log
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/messaging
+, HR manager
+29
+3
+7
+A demo file name. It is not a web address and opens nothing.
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for my payslip
+Ask for your payslip and see the message as it would arrive on your phone.
+Ask, search or run a command
+Demo channel: nothing is sent to anyone
+Demo numbers only: +971 50 000 0000 to +971 50 000 9999.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FK
+Fatima Al Ketbi
+Fictional demo data. Rules as we read them.
+File
+Find a screen
+Fold the rail
+Get payroll notices and a locked payslip link on your own phone. It is your choice: only you can turn it on, and you can turn it off at any time.
+Hello Fatima Al Ketbi. Your payslip for 2026-10 is ready. File: demo-file:payslip-2026-10-MSG-0001.pdf. It is locked with a password you can work out yourself: the day and month of your birth as four digits, then the last four digits of this phone number.
+Hide amounts
+Home
+I agree to receive payroll notices and payslip links on this phone. I can turn this off at any time.
+Inbox
+Leave advance
+Leave or letter?
+Message notices
+MubinFlow demo: fictional data
+Off. You have not turned it on.
+Only you can turn this on. HR cannot do it for you.
+Operations
+Paste a request
+Pay
+Payslip bot
+Payslip bot (demo)
+People
+Policy answers
+Raise a concern
+Reports
+Request something
+Resignation
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Status
+The file's password
+The message never carries an amount.
+The password is not shown here and is not kept in any log. You work it out yourself: the day and month of your birth as four digits, then the last four digits of this phone number.
+Turn notices on first to ask the bot.
+Turn on
+Your phone number
+Your settlement document
+[aria-label] 29 waiting
+[aria-label] 3 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] How it would arrive
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 13 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Payslip bot (demo)
+[aria-label] Sections
+[aria-label] Status
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 13 unread
+[title] Open another page
+[title] Search people and actions
+demo-file:payslip-2026-10-MSG-0001.pdf
 العربية
 ⌘K
 ## #/people
@@ -15508,7 +16125,10 @@ Inbox
 Large expense claims
 Leave
 Leave: Rafiq Hossain asks for leave from 16 Nov 2026 to 20 Nov 2026. Reply YES to book or NO to decline. Built from a request on this page.
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
+Named connectors
 No changes yet.
 Not sent
 Nothing is connected yet. No message is sent or received. Let a manager answer a request from their phone.
@@ -15614,7 +16234,10 @@ Hide amounts
 Home
 Inbox
 Link holders
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
+Named connectors
 No changes yet.
 Nothing is connected yet. No feed is published. Show leave, holidays and dates in a phone or desktop calendar.
 Off
@@ -15715,7 +16338,10 @@ Leave request
 Matched on the sender and the dates.
 Medical certificate
 Medical certificate from Kavya Iyer
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
+Named connectors
 No changes yet.
 Nothing is connected yet. No message is sent or received. Send a letter or certificate to one address and it lands on the right record.
 Off
@@ -30217,6 +30843,7 @@ Ask, search or run a command
 Audit trail
 Bank reconciliation statement
 Branch reports
+Bring in figures from the company's own accounts with a CSV file, or use the demo source.
 Chart of accounts
 Cost and budget
 Cost by department
@@ -30234,6 +30861,7 @@ Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
 Fold the rail
+Followers, posts, reach and engagement on the company's own social accounts.
 Governance settings
 Gratuity liability
 Group payroll, headcount, leave or overtime your own way.
@@ -30252,7 +30880,9 @@ How many safety incidents were logged each month, and how serious were they?
 How much gratuity is the company carrying, by department?
 IT dashboard
 IT requests report
+Import insights data
 Inbox
+Insights
 Inspection pack
 Is access, the connections and the audit chain in order?
 Journal export
@@ -30293,9 +30923,12 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Social media insights
 The accounts the books use, payroll accounts marked.
 Trial balance
 Variance
+Visits, visitors, sources and top pages of the company's own website.
+Website insights
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
 What does HR need to look at today?
@@ -30358,11 +30991,13 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Bring in figures from the company's own accounts with a CSV file, or use the demo source.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
+[title] Followers, posts, reach and engagement on the company's own social accounts.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
 [title] Hide amounts
@@ -30382,6 +31017,7 @@ Workforce ESG report
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] Visits, visitors, sources and top pages of the company's own website.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -32175,6 +32811,7 @@ Ask, search or run a command
 Audit trail
 Bank reconciliation statement
 Branch reports
+Bring in figures from the company's own accounts with a CSV file, or use the demo source.
 Chart of accounts
 Cost and budget
 Cost by department
@@ -32193,6 +32830,7 @@ Fictional demo data. Rules as we read them.
 Finance links
 Fleet report
 Fold the rail
+Followers, posts, reach and engagement on the company's own social accounts.
 Governance settings
 Gratuity liability
 Group payroll, headcount, leave or overtime your own way.
@@ -32211,7 +32849,9 @@ How many safety incidents were logged each month, and how serious were they?
 How much gratuity is the company carrying, by department?
 IT dashboard
 IT requests report
+Import insights data
 Inbox
+Insights
 Inspection pack
 Is access, the connections and the audit chain in order?
 Journal export
@@ -32251,9 +32891,12 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Social media insights
 The accounts the books use, payroll accounts marked.
 Trial balance
 Variance
+Visits, visitors, sources and top pages of the company's own website.
+Website insights
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
 What does HR need to look at today?
@@ -32316,11 +32959,13 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Bring in figures from the company's own accounts with a CSV file, or use the demo source.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
 [title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 [title] Fold the rail
+[title] Followers, posts, reach and engagement on the company's own social accounts.
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
 [title] Hide amounts
@@ -32340,6 +32985,7 @@ Workforce ESG report
 [title] Ready reports to open, with the view you saved.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] Visits, visitors, sources and top pages of the company's own website.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -33531,6 +34177,7 @@ Inbox
 Khalid Al Nuaimi decides.
 Leave advance
 Leave or letter?
+Message notices
 MubinFlow demo: fictional data
 No resignations to show. Anyone on the staff list can send one.
 Nothing here yet
@@ -34504,8 +35151,11 @@ Inbox
 Key
 Keys let other software read data. Each one is read only and is always shown masked.
 Last used
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
 Name
+Named connectors
 Operations
 Pay
 Payroll export (read only)
@@ -34593,8 +35243,11 @@ In this list
 Inbox
 Last at
 Last delivery
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
 Name
+Named connectors
 New starter added
 New starter, to the IT service desk
 Operations
@@ -34909,7 +35562,10 @@ Fold the rail
 Hide amounts
 Home
 Inbox
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
+Named connectors
 No live connector is switched on. Journal export is available. Connectors are added per client when they name their system.
 Open Accounting
 Open Journal export
@@ -35046,7 +35702,10 @@ Fold the rail
 Hide amounts
 Home
 Inbox
+Message delivery log
+Messaging channel
 MubinFlow demo: fictional data
+Named connectors
 No change has been signed off yet.
 No chart has been imported yet.
 Open Journal export
@@ -35162,8 +35821,11 @@ Home
 Inbox
 Leave request: Noora Al Shamsi
 Leave request: Rafiq Hossain
+Message delivery log
 Messages in chat
+Messaging channel
 MubinFlow demo: fictional data
+Named connectors
 No changes yet.
 Nothing is connected. No message is sent. Tell the person who must decide, in a chat channel.
 October pay run is ready to sign off
