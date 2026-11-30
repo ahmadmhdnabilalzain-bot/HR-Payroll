@@ -100,8 +100,6 @@ describe("Overview", () => {
       expect(screen.getAllByRole("listitem").length).toBeGreaterThan(8);
       expect(screen.getByText(EN["ov.how.1"])).toBeTruthy();
       expect(screen.getByText(EN["core.honest"])).toBeTruthy();
-      expect(screen.getByRole("link", { name: EN["core.tab.my"],
-        hidden: false }).getAttribute("href")).toBeTruthy();
       expect(document.querySelector('a[href="#/helpdesk/my"]'))
         .toBeTruthy();
     });

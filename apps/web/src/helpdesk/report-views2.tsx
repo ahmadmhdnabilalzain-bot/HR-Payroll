@@ -94,7 +94,6 @@ export function buildSat(desk: Desk, f: Filter): Built {
           <BarRow key={i} label={score(i + 1)} n={x.length} max={max}
             fig={x.length} />))}</ul>
       </section>
-      </section>
       <section aria-label={lows.title} className={s.block}>
         <h2 className={h.h2}>{lows.title}</h2>
         {low.length === 0 ? <p className={h.empty}>{say("rep.sat.lowNone")}
