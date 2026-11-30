@@ -1,0 +1,573 @@
+{
+ "group": "finance",
+ "needs": [],
+ "delete": [
+  "apps/web/src/ledger",
+  "apps/web/src/payables",
+  "apps/web/src/recon",
+  "apps/web/src/setup/erp",
+  "apps/web/src/gexport",
+  "apps/web/src/demo/data/recon.ts",
+  "apps/web/src/demo/data/recon-types.ts",
+  "apps/web/src/demo/recon-audit.ts",
+  "apps/web/src/demo/recon-state.ts",
+  "apps/web/src/nav/areas/erp.ts",
+  "apps/web/src/nav/areas/recon.ts",
+  "apps/web/src/otherpay/events.ts",
+  "apps/web/e2e/ledger.spec.ts",
+  "apps/web/e2e/ledger-export.spec.ts",
+  "apps/web/e2e/payables.spec.ts",
+  "apps/web/e2e/recon.spec.ts",
+  "apps/web/e2e/sandbox-ledger.spec.ts",
+  "apps/web/e2e/setup-erp.spec.ts",
+  "apps/web/e2e/leak-routes.d/ledger.json",
+  "apps/web/e2e/leak-routes.d/payables.json",
+  "apps/web/e2e/leak-routes.d/recon.json",
+  "apps/web/e2e/leak-routes.d/setup-erp.json",
+  "apps/web/e2e/leak-routes.d/gexport.json",
+  "apps/web/tests/unit/erp-it-mask.test.ts",
+  "apps/web/tests/unit/otherpay-rules.test.ts",
+  "apps/web/e2e/pay-chain.spec.ts",
+  "apps/web/tests/unit/kernel-registry.test.ts"
+ ],
+ "strip": [
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "pattern": "^import[^;]*ClaimAccount[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/asks/AskRecord.tsx",
+   "pattern": "\\s*<ClaimAccount[\\s\\S]*?/>"
+  },
+  {
+   "file": "apps/web/src/pay/Expenses.tsx",
+   "pattern": "^import[^;]*ClaimAccount[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/pay/Expenses.tsx",
+   "pattern": "\\s*<ClaimAccount[\\s\\S]*?/>"
+  },
+  {
+   "file": "apps/web/src/pay/PayArea.tsx",
+   "pattern": "^import[^;]*recon/Recon[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/pay/PayArea.tsx",
+   "pattern": "^ *case \"recon\": return <Recon rest=\\{rest\\} />;\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/PayStep.tsx",
+   "pattern": "^import[^;]*ReconStep[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/PayStep.tsx",
+   "pattern": "^import[^;]*LedgerPaid[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/PayStep.tsx",
+   "pattern": "^ *<LedgerPaid />\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/PayStep.tsx",
+   "pattern": "^ *<ReconStep />\\n"
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "pattern": "^import[^;]*RECON_BLURBS[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/reports/catalogue.ts",
+   "pattern": "^ *\\.\\.\\.RECON_BLURBS,\\n"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "pattern": "^import[^;]*payablesRecords[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/shell/records.ts",
+   "pattern": "^ *out\\.push\\(\\.\\.\\.payablesRecords\\(d, s\\)\\);\\n"
+  },
+  {
+   "file": "apps/web/src/setup/Setup.tsx",
+   "pattern": "^import[^;]*SetupErp[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/setup/Setup.tsx",
+   "pattern": "^ *if \\(p\\.rest\\[0\\] === \"erp\"\\)[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/src/demo/data/adapter.ts",
+   "pattern": "^import \\{ adaptRecon \\} from \"./recon\";\\n"
+  },
+  {
+   "file": "apps/web/src/demo/data/adapter.ts",
+   "pattern": "^ *recon: adaptRecon\\(c\\),\\n"
+  },
+  {
+   "file": "apps/web/src/demo/data/types.ts",
+   "pattern": "^import type \\{ ReconData \\}[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/src/demo/data/types.ts",
+   "pattern": "^ */\\*\\* Bank reconciliation: [^\\n]*\\n *recon: ReconData;\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/flow/close.ts",
+   "pattern": "^import[^;]*recon/model[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "pattern": "^import[^;]*recon/model[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "pattern": "^/\\*\\* The bank recon[\\s\\S]*?null \\};\\n\\}\\n\\n"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "pattern": "^ *const signed = c\\.s\\.recon[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/src/otherpay/OtherPage.tsx",
+   "pattern": "\\s*\\{o\\.names && \\(st === \"signed-off\"[\\s\\S]*?</p>\\)\\}"
+  },
+  {
+   "file": "apps/web/scripts/e2e-shards.mjs",
+   "pattern": "^ *shard\\(\"ledger\", \"quick\"[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/e2e/seats.spec.ts",
+   "pattern": "^test\\(\"a finance officer prep[\\s\\S]*?\\n  \\}\\);\\n\\n"
+  },
+  {
+   "file": "apps/web/e2e/blank-allow.ts",
+   "pattern": "^ *\\{ key: \"#/payables/bills[\\s\\S]*?\\},\\n"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/ledger[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/payables[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/setup/erp[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "pattern": "^\\s*\"#/pay-run/recon[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/ledger[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/payables[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/setup/erp[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "pattern": "^\\s*\"#/pay-run/recon[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/ledger[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/payables[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/setup/erp[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "pattern": "^\\s*\"#/pay-run/recon[^\"]*\",\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "pattern": "^## #/ledger[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "pattern": "^## #/payables[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "pattern": "^## #/setup/erp[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/hr.golden.txt",
+   "pattern": "^## #/pay-run/recon[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "pattern": "^## #/ledger[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "pattern": "^## #/payables[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "pattern": "^## #/setup/erp[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/e2e/golden/gm.golden.txt",
+   "pattern": "^## #/pay-run/recon[^\\n]*\\n[\\s\\S]*?(?=^## #/)",
+   "optional": true
+  },
+  {
+   "file": "apps/web/tests/unit/tenant-say.test.ts",
+   "pattern": "^import[^;]*recon/model[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/tenant-say.test.ts",
+   "pattern": "^  it\\(\"the reconciliation says[\\s\\S]*?\\n  \\}\\);\\n\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/flow-render.test.tsx",
+   "pattern": "^import[^;]*LedgerView[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/flow-render.test.tsx",
+   "pattern": "^import[^;]*PayablesView[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/flow-render.test.tsx",
+   "pattern": "^describe\\(\"the finance seats[\\s\\S]*?\\n\\}\\);\\n\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/runflow-rules.test.ts",
+   "pattern": "^import[^;]*buildLedger[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/runflow-rules.test.ts",
+   "pattern": "^import[^;]*payLinesOf[^;]*;\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/runflow-rules.test.ts",
+   "pattern": "^describe\\(\"the books follow[\\s\\S]*?\\n\\}\\);\\n\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/runflow-rules.test.ts",
+   "pattern": "^ *const l = buildLedger.*\\n.*l\\.journals.*\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/runflow-rules.test.ts",
+   "pattern": "^ *expect\\(buildLedger[\\s\\S]*?\"PR-0001\"\\]\\);\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "pattern": "^ *\"src/demo/data/recon[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/boundaries.test.ts",
+   "pattern": "^ *\"src/setup/erp/source.ts\",\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/module-state.test.ts",
+   "pattern": "^ *\"src/setup/erp/load.ts\"[^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/flow/LifeCard.tsx",
+   "pattern": "^ *\\{row\\(\"rec\"[\\s\\S]*?reconciledNo\"\\)\\)\\}\\n"
+  },
+  {
+   "file": "apps/web/src/payrun/flow/LifeCard.tsx",
+   "pattern": "^ *\\{reconciled === false[\\s\\S]*?</a>\\)\\}\\n"
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"pay\\.recon\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"reports\\.recon\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"setup\\.gl\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"setup\\.erp\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"ledger\\.[a-z-]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "\"payables\\.[a-z]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": "^ +\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/seats.ts",
+   "pattern": " +$",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "\"pay\\.recon\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "\"reports\\.recon\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "\"setup\\.gl\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "\"setup\\.erp\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "\"ledger\\.[a-z-]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "\"payables\\.[a-z]+\",? ?",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": "^ +\\n",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/nav/phone.ts",
+   "pattern": " +$",
+   "optional": true
+  },
+  {
+   "file": "apps/web/src/setup/home/summary.ts",
+   "pattern": "^  \"setup\\.(erp|gl|teams)\": [^\\n]*\\n"
+  },
+  {
+   "file": "apps/web/src/setup/home/summary.ts",
+   "pattern": "^  \"ledger\\.[a-z-]+\": [^\\n]*\\n"
+  }
+ ],
+ "edits": [
+  {
+   "file": "apps/web/src/pay/PayArea.tsx",
+   "find": "\"commission\",\n  \"recon\"]",
+   "replace": "\"commission\"]"
+  },
+  {
+   "file": "apps/web/src/home/payStage.ts",
+   "find": "\"runFlow\" | \"ledgerLog\"",
+   "replace": "\"runFlow\""
+  },
+  {
+   "file": "apps/web/src/home/payStage.ts",
+   "find": "s.ledgerLog.some((e) => e.kind === \"paid\") ||\n    ",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/src/payrun/flow/close.ts",
+   "regex": true,
+   "find": "ledgerPaid: s\\.ledgerLog[\\s\\S]*?CURRENT\\),",
+   "replace": "ledgerPaid: true,"
+  },
+  {
+   "file": "apps/web/src/payrun/flow/close.ts",
+   "regex": true,
+   "find": "reconciled: s\\.recon[^,]*,",
+   "replace": "reconciled: true,"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "find": "[reconTile(c), claimsTile(c),\n      closeTile",
+   "replace": "[claimsTile(c), closeTile"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "find": "return [reconTile(c), claimsTile(c)];",
+   "replace": "return [claimsTile(c)];"
+  },
+  {
+   "file": "apps/web/src/home/seat/model.ts",
+   "find": "    [\"Bank reconciliation signed off\", signed]] as const;",
+   "replace": "  ] as const;"
+  },
+  {
+   "file": "apps/web/src/otherpay/OtherForm.tsx",
+   "find": "import { CURRENT } from \"../recon/model\";",
+   "replace": "const CURRENT = \"2026-10\";"
+  },
+  {
+   "file": "apps/web/src/otherpay/OtherForm.tsx",
+   "find": "import { plainAmt } from \"../payables/util\";",
+   "replace": "const plainAmt = (n: number) => (n / 100).toFixed(2);"
+  },
+  {
+   "file": "apps/web/scripts/e2e-shards.mjs",
+   "find": "\"money-roll\", \"recon\", \"variable-pay\"",
+   "replace": "\"money-roll\", \"variable-pay\""
+  },
+  {
+   "file": "apps/web/scripts/e2e-shards.mjs",
+   "find": "\"pdf\", \"sandbox-ledger\", \"rule-change\"",
+   "replace": "\"pdf\", \"rule-change\""
+  },
+  {
+   "file": "apps/web/scripts/e2e-shards.mjs",
+   "find": "\"checks-wp\", \"pay-chain\",",
+   "replace": "\"checks-wp\","
+  },
+  {
+   "file": "apps/web/scripts/e2e-shards.mjs",
+   "find": "\"setup-access\", \"setup-erp\",",
+   "replace": "\"setup-access\","
+  },
+  {
+   "file": "apps/web/scripts/e2e-shards.mjs",
+   "find": "spec(\"payables\", \"red-flags\")",
+   "replace": "spec(\"red-flags\")"
+  },
+  {
+   "file": "apps/web/e2e/seats.spec.ts",
+   "find": "\"Finance officer\", /Bank reconciliation/]",
+   "replace": "\"Finance officer\", /Expense claims/]"
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/ledger[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/payables[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/setup/erp[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/mirsal.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/pay-run/recon[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/ledger[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/payables[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/setup/erp[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/najma.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/pay-run/recon[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/ledger[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/payables[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/setup/erp[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/e2e/leak-routes.t/elnilein.json",
+   "regex": true,
+   "optional": true,
+   "find": ",\\n\\s*\"#/pay-run/recon[^\"]*\"(?=\\n\\s*\\])",
+   "replace": ""
+  },
+  {
+   "file": "apps/web/tests/unit/arabic-shell.test.tsx",
+   "find": "\"#/ledger/trial\"",
+   "replace": "\"#/reports/cost\""
+  },
+  {
+   "file": "apps/web/src/payrun/flow/LifeCard.tsx",
+   "find": "const { reconciled, others }",
+   "replace": "const { others }"
+  }
+ ]
+}

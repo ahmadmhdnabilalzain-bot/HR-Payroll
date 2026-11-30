@@ -62,8 +62,9 @@ function walk(dir, acc = []) {
   return acc;
 }
 
-const REL = new RegExp('(?:from\\s+|import\\s*\\(\\s*|import\\s+)' +
-  '"(\\.{1,2}/[^"]*)"', "g");
+// Real import lines only (a quoted import inside a string is ignored).
+const REL = new RegExp('^\\s*(?:import|export)\\b[^;"\']*?from\\s+' +
+  '"(\\.{1,2}/[^"]*)"|^\\s*import\\s+"(\\.{1,2}/[^"]*)"', "gm");
 const EXTS = ["", ".ts", ".tsx", ".js", ".mjs", ".json", ".css",
   "/index.ts", "/index.tsx"];
 const resolves = (from, spec) => EXTS.some((x) =>
@@ -83,7 +84,7 @@ function pruneBroken(base, plan) {
       if (!f.endsWith(".ts") && !f.endsWith(".tsx")) continue;
       const src = readFileSync(f, "utf8");
       for (const m of src.matchAll(REL)) {
-        if (!resolves(f, m[1])) { gone.push(f); break; }
+        if (!resolves(f, m[1] ?? m[2])) { gone.push(f); break; }
       }
     }
   }

@@ -1,0 +1,1115 @@
+{
+  "group": "payroll",
+  "needs": [
+    "hr"
+  ],
+  "delete": [
+    "apps/web/src/pay",
+    "apps/web/src/payrun",
+    "apps/web/src/payfx",
+    "apps/web/src/otherpay",
+    "apps/web/src/commissions",
+    "apps/web/src/intel/pay",
+    "apps/web/src/leaveadv",
+    "apps/web/src/exitdocs",
+    "apps/web/src/recon",
+    "apps/web/src/netchange",
+    "apps/web/src/regulated-roles",
+    "apps/web/src/me/MyCommission.tsx",
+    "apps/web/src/me/MyPayslips.tsx",
+    "apps/web/src/demo/bonus-state.ts",
+    "apps/web/src/demo/commission-state.ts",
+    "apps/web/src/demo/intel-pay-state.ts",
+    "apps/web/src/demo/recon-state.ts",
+    "apps/web/src/demo/recon-audit.ts",
+    "apps/web/src/demo/sandbox-state.ts",
+    "apps/web/src/demo/useRunDetail.ts",
+    "apps/web/src/demo/data/pay.ts",
+    "apps/web/src/demo/data/run-detail.ts",
+    "apps/web/src/demo/data/run-explain.ts",
+    "apps/web/src/demo/data/run-figures.ts",
+    "apps/web/src/demo/data/run-load.ts",
+    "apps/web/src/demo/data/run-rules.ts",
+    "apps/web/src/demo/data/run-types.ts",
+    "apps/web/src/demo/data/payroll-extras.ts",
+    "apps/web/src/demo/data/payroll-extras-load.ts",
+    "apps/web/src/demo/data/payroll-extras-types.ts",
+    "apps/web/src/demo/data/recon.ts",
+    "apps/web/src/demo/data/recon-types.ts",
+    "apps/web/src/demo/data/sandbox.ts",
+    "apps/web/src/nav/areas/pay.ts",
+    "apps/web/src/nav/areas/pay-variable.ts",
+    "apps/web/src/nav/areas/recon.ts",
+    "apps/web/src/nav/areas/payroll-extras.ts",
+    "apps/web/src/nav/areas/intel-pay.ts",
+    "apps/web/src/home/NetTrend.tsx",
+    "apps/web/src/home/StatusLead.tsx",
+    "apps/web/src/home/PaySpine.tsx",
+    "apps/web/src/home/PayRunHero.tsx",
+    "apps/web/src/home/MakeUp.tsx",
+    "apps/web/src/home/StepTracker.tsx",
+    "apps/web/src/home/payStage.ts",
+    "apps/web/src/people/Payslip.tsx",
+    "apps/web/src/people/moves/Settlement.tsx",
+    "apps/web/src/absence/PayImpact.tsx",
+    "apps/web/src/absence/impact.ts",
+    "apps/web/src/demo/data/recon.ts",
+    "apps/web/src/home/HeroBar.tsx",
+    "apps/web/src/home/HeroBar.module.css",
+    "apps/web/src/home/Departments.tsx",
+    "apps/web/src/home/Departments.module.css",
+    "apps/web/src/resign/exits.ts",
+    "apps/web/src/setup/migration",
+    "apps/web/src/setup/rule-change",
+    "apps/web/src/nav/areas/rule-change.ts",
+    "apps/web/src/demo/data/rule-change.ts",
+    "apps/web/src/grid/sheets/RunSheet.tsx",
+    "apps/web/src/people/PastPayslip.tsx",
+    "apps/web/src/people/Payslip.module.css",
+    "apps/web/src/people/payslip-pdf.ts",
+    "apps/web/src/ledger/PaidCard.tsx",
+    "apps/web/src/reports/analysis",
+    "apps/web/src/reports/screens/Dashboards.tsx",
+    "apps/web/src/reports/screens/Files.tsx",
+    "apps/web/src/reports/screens/Trend.tsx",
+    "apps/web/src/reports/screens/Variance.tsx",
+    "apps/web/src/reports/screens/Overtime.tsx"
+  ],
+  "strip": [
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "pattern": "^import \\{ withHolds \\} from \"../payfx/hold\";\\n"
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "pattern": "^const EDITS_THE_RUN[^;]*;\\n"
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "pattern": "^  if \\(EDITS_THE_RUN[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "pattern": "^ +if [(]a[.]verdict === .approve. && s[.]runFlow.*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^import \\{ bonusIdFor \\}[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^import type \\{ SandboxDraftSpec \\}[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^import \\{ isPayApproval \\}[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^ +case .salary-hold.:[^]*?(?=^ +case .plan-signoff.)"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^ +case .bonus-new.:[^]*?commission[(]a, make, who[)];\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^ +case .sandbox-save.:[^]*?(?=^ +case .ref-mark.)"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^const SANDBOX = [\\s\\S]*?(?=^type HiringAct)"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^/[*][*] Bonus runs[^]*?(?=^/[*][*] A signature on an)"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^const PAY_WORD[\\s\\S]*?settlement\" \\};\\n\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^  const pay = s[.]payRequests[^]*?.Pay request. };\\n  }\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-actions.ts",
+      "pattern": "^  if [(]item !== undefined && isPayApproval[^]*?\\n  }\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-gaps.ts",
+      "pattern": "^  // Pay -+\\n  .dues-set.:[^]*?(?=^  // People: rec)"
+    },
+    {
+      "file": "apps/web/src/demo/audit-gaps.ts",
+      "pattern": "^function prior\\([\\s\\S]*?\\n}\\n\\n"
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "pattern": "^import [{]\\n  BONUS_AP,[^]*?payfx/decisions\";\\n"
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "pattern": "^  if .a.id.startsWith.BONUS_AP.. [{]\\n.*\\n  }\\n"
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "pattern": "^  if .a.id.startsWith.BONUS_AP.*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "pattern": "^  if [(]isPayApproval.*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/actions.ts",
+      "pattern": "^import [{] runView [}].*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/prefetch.ts",
+      "pattern": "^import [{] loadRunSource [}].*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/data/adapter.ts",
+      "pattern": "^import [{] adaptRecon [}].*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/data/adapter.ts",
+      "pattern": "^ +recon: adaptRecon.*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/data/types.ts",
+      "pattern": "^import type [{] ReconData [}].*\\n"
+    },
+    {
+      "file": "apps/web/src/demo/data/types.ts",
+      "pattern": "^ +/[*][*] Bank reconciliation.*\\n +recon: ReconData;\\n"
+    },
+    {
+      "file": "apps/web/src/nav/areas/core.ts",
+      "pattern": "^  . id: .pay[.](run|approve|file|myslip).[^]*?(?=^  . id:)"
+    },
+    {
+      "file": "apps/web/src/nav/registry.ts",
+      "pattern": "^  \"pay-run\": \"pay.run\", "
+    },
+    {
+      "file": "apps/web/src/nav/areas/sandbox.ts",
+      "pattern": "^  [{] id: \"pay.sandbox\"[^]*?(?=^  [{] id: \"people)"
+    },
+    {
+      "file": "apps/web/src/nav/areas/sweep-pay.ts",
+      "pattern": "^  [{] id: \"pay[.](prior|exit|loans)\"[^]*?(?=^  [{] id:)"
+    },
+    {
+      "file": "apps/web/src/nav/areas/sweep-pay.ts",
+      "pattern": "^  [{] id: \"reports[.]loans\"[^]*?(?=^  [{] id:)"
+    },
+    {
+      "file": "apps/web/src/nav/areas/sweep-pay.ts",
+      "pattern": "^const more = [^]*?\\n\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import [{] HeroBar [}] from [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import [{] MakeUp [}] from [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import [{] NetTrend [}] from [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import [{] PayRunHero [}] from [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import [{] Departments [}] from [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import [{] usePaySpine [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^import nt from [^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^  const steps = usePaySpine[(][)];\\n.*\\n.*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^      <HeroBar />\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^      [{]/[*] A role switch[^]*?<PayRunHero.*\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^      <section className=[{]s[.]spine[}][^]*?</section>\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^      [{]phone && [(]\\n +<Suspense fall[^]*?\\n +[)][}]\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^            <MakeUp />\\n"
+    },
+    {
+      "file": "apps/web/src/home/HomeHr.tsx",
+      "pattern": "^          <Departments />\\n"
+    },
+    {
+      "file": "apps/web/src/home/Kpis.tsx",
+      "pattern": "^ +<Tile href=.*kpiHeld[^]*?line=[{]null[}] />\\n"
+    },
+    {
+      "file": "apps/web/src/home/Kpis.tsx",
+      "pattern": "^import [{] usePay [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/PeopleStrip.tsx",
+      "pattern": "^import [{] useRunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/IbanForm.tsx",
+      "pattern": "^import [{] IssuedNote[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/board/tiles.ts",
+      "pattern": "^import [{] payStage [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/shell/CompanyStatus.tsx",
+      "pattern": "^import [{] payStage, type PayStage [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/shell/actions/ActionHost.tsx",
+      "pattern": "^import [{] useRunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/home/seat/model.ts",
+      "pattern": "^import [{] CURRENT[^\\n]*recon/model\";\\n"
+    },
+    {
+      "file": "apps/web/src/home/seat/model.ts",
+      "pattern": "^/[*][*] The bank reconciliation[^]*?(?=^/[*][*] Expense)"
+    },
+    {
+      "file": "apps/web/src/home/seat/model.ts",
+      "pattern": "^/[*][*] The month-end steps[^]*?\\n}\\n\\n?"
+    },
+    {
+      "file": "apps/web/src/setup/Setup.tsx",
+      "pattern": "^import [{] SetupMigration [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/Setup.tsx",
+      "pattern": "^import [{] SetupRuleChange [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/Setup.tsx",
+      "pattern": "^  if [(]p[.]rest.0. === \"migration\".*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/Setup.tsx",
+      "pattern": "^  if [(]p[.]rest.0. === \"rule-change\".*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+      "pattern": "^import [{] AdvPolicyPanel [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+      "pattern": "^import [{] ChainSetting [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+      "pattern": "^ +<ChainSetting />\\n"
+    },
+    {
+      "file": "apps/web/src/setup/signing/WhoSigns.tsx",
+      "pattern": "^ +<AdvPolicyPanel />\\n"
+    },
+    {
+      "file": "apps/web/src/people/People.tsx",
+      "pattern": "^import [{] PastPayslip [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/People.tsx",
+      "pattern": "^import [{] Payslip [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/me/Me.tsx",
+      "pattern": "^import [{] MyPayslips [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "pattern": "^import [{] plainOnly [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "pattern": "^import [{] lastFour [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/attention.ts",
+      "pattern": "^import [{] heldOutIds [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/moves/Checklist.tsx",
+      "pattern": "^import [{] lockedBy [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/moves/Leavers.tsx",
+      "pattern": "^import [{] Settlement [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/people/moves/Leavers.tsx",
+      "pattern": "^ +[{] id: .settlement.[^]*?[)] [}],\\n"
+    },
+    {
+      "file": "apps/web/src/emirati/changes.ts",
+      "pattern": "^  for [(]const r of s[.]payRequests[)] [{]\\n[^]*?\\n  }\\n"
+    },
+    {
+      "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+      "pattern": "^import [{] IssuedNote[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+      "pattern": "^ +[{]issued && hr && !noPay && <IssuedNote />[}]\\n"
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "pattern": "^import [{] loadRunSource [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "pattern": "^import [{] loadPayFx [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import type [{] ExtrasSource [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] useExtras [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] requestState[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] usePay [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import type [{] PayView [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] CURRENT, resolutionsOf [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] otherPostings [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import [{] runApprovalId [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^/[*][*] The statement.s say on the pay file[^]*?\\n}\\n\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^/[*][*] The payroll journal report.s lines[^]*?\\n}\\n\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^/[*][*] Everything the ledger reads[^]*?supplier.*\\n}\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^  PayLineIn,\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^  type ReconIn,\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] useRunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] ANALYSIS_SCREENS [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] Dashboard[^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] Files [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] Overtime [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] Trend [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^import [{] Variance [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^  [.][.][.]ANALYSIS_SCREENS,\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^  files: [{] view: Files [}],\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^  .dashboard-(hr|exec).: [{][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "pattern": "^  const d = useRunDetail[(][)];\\n"
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "pattern": "^import type [{] RunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "pattern": "^  d: RunDetail;\\n"
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "pattern": "^  files: \"reports[.]\\w+\",\\n"
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "pattern": "^function (summary|nationality|files)[^]*?\\n}\\n\\n"
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "pattern": "^ +explain: [(]r, c[)] => c === 2[^]*?undefined,\\n"
+    },
+    {
+      "file": "apps/web/src/reports/catalogue.ts",
+      "pattern": "^import [{] ANALYSIS_BLURBS [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/catalogue.ts",
+      "pattern": "^import [{] RECON_BLURBS [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/catalogue.ts",
+      "pattern": "^  [.][.][.]ANALYSIS_BLURBS,\\n"
+    },
+    {
+      "file": "apps/web/src/reports/catalogue.ts",
+      "pattern": "^  [.][.][.]RECON_BLURBS,\\n"
+    },
+    {
+      "file": "apps/web/src/reports/more/Board.tsx",
+      "pattern": "^import [{] useRunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/more/Brief.tsx",
+      "pattern": "^import [{] useRunDetail [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/reports/cost/source.ts",
+      "pattern": "^import [{] rulesOf [}][^\\n]*\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/notes.ts",
+      "pattern": "^  const paid = s[.]ledgerLog[^]*?\\n  }\\n"
+    },
+    {
+      "file": "apps/web/src/demo/audit-gaps.ts",
+      "pattern": "^  \"rule-change-step\"[^]*?(?=^  // Files)"
+    }
+  ],
+  "edits": [
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "find": "  const file = s[.]runFlow[.]file;\n.*file[.]run.*\n",
+      "replace": "  return false;\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "find": ", reqMade, salaryHolds } = state;",
+      "replace": ", reqMade } = state;"
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "find": "useMemo(() => withHolds(withMe(",
+      "replace": "useMemo(() => withMe("
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "find": "\"manager\"), { salaryHolds }),",
+      "replace": "\"manager\"),"
+    },
+    {
+      "file": "apps/web/src/demo/state.tsx",
+      "find": "reqMade, salaryHolds]);",
+      "replace": "reqMade]);"
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "find": ", ...payApprovals(d, s)];",
+      "replace": "];"
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "find": "case .expense.: return a[.]subjectId === undefined\n.*\n.*;\n",
+      "replace": "case \"expense\": return hrefOf(\"home\");\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/actions.ts",
+      "find": "runView[(]data, state[)][.]financeWaiting",
+      "replace": "false",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/audit-coverage.ts",
+      "find": "\"(salary|bonus|commission|sandbox)-[a-z]+\": true,? ?",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/figures.ts",
+      "find": "Pick<DemoState,[ \n]+.otherDues.>",
+      "replace": "unknown",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/figures.ts",
+      "find": "undefined : s[.]otherDues[[]employeeId];",
+      "replace": "undefined : undefined as { amount: Fils } | undefined;",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/figures.ts",
+      "find": "employeeId !== null && s[.]otherDues.*\n.*;\n",
+      "replace": "SETTLEMENT_SO_FAR;\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/prefetch.ts",
+      "find": "loadReportsSource,\n[^]*?[)]\\];",
+      "replace": "loadReportsSource];",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/demo/approvals.ts",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/Columns.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/IssueList.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/IssueRow.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/Kpis.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/inbox/Notifications.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/inbox/model.ts",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/home/seat/model.ts",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/hrflags/Panel.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/ledger/claims.ts",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/me/MyHelp.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/people/papers/Requests.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/reports/dash/itemSeam.ts",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/reports/planning/Compensation.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/item/resolve-pay.ts",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true,
+      "optional": true
+    },
+    {
+      "file": "apps/web/src/App.tsx",
+      "find": "shown === \"pay-run\" && allowed",
+      "replace": "false"
+    },
+    {
+      "file": "apps/web/src/shell/CommandPalette.tsx",
+      "find": "VIEWS[\"pay-run\"] !== undefined",
+      "replace": "false"
+    },
+    {
+      "file": "apps/web/src/shell/actions/core.ts",
+      "find": "sees(c, { section: \"pay-run\", rest: [] })",
+      "replace": "false"
+    },
+    {
+      "file": "apps/web/src/shell/actions/core.ts",
+      "find": "c.go(\"pay-run\", step)",
+      "replace": "c.go(\"home\")"
+    },
+    {
+      "file": "apps/web/src/home/Kpis.tsx",
+      "find": "const { runs } = usePay.*\n.*map.*\n",
+      "replace": "const series: number[] = [];\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/home/PeopleStrip.tsx",
+      "find": "const { scope } = useRunDetail();",
+      "replace": "const scope = \"\";"
+    },
+    {
+      "file": "apps/web/src/home/IbanForm.tsx",
+      "find": "const issued = useFileIssued();",
+      "replace": "const issued = false;"
+    },
+    {
+      "file": "apps/web/src/home/IbanForm.tsx",
+      "find": "if (issued) return <IssuedNote />;",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/src/home/inbox/model.ts",
+      "find": "pay: \"pay-run\", ",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/src/home/board/tiles.ts",
+      "find": "payStage[(]c[.]s[)]",
+      "replace": "\"signed\"",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/shell/CompanyStatus.tsx",
+      "find": "payStage[(]state[)]",
+      "replace": "\"signed\" as const",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/shell/actions/ActionHost.tsx",
+      "find": "const d = useRunDetail[(][)];\n.*explain.*;\n",
+      "replace": "const ex = undefined;\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/home/seat/model.ts",
+      "find": "[[]reconTile[(]c[)], claimsTile[(]c[)],\n.*payrunTile.*\\x5d",
+      "replace": "[claimsTile(c)]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/home/seat/model.ts",
+      "find": "[[]reconTile[(]c[)], claimsTile[(]c[)]\\x5d",
+      "replace": "[claimsTile(c)]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/shell/CompanyStatus.tsx",
+      "find": "stage: PayStage",
+      "replace": "stage: string"
+    },
+    {
+      "file": "apps/web/src/people/People.tsx",
+      "find": "  if [(]sub === .payslip. && month[^]*?view=[{]sub[}] />;\n",
+      "replace": "  return <Profile id={who} view={sub} />;\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/me/Me.tsx",
+      "find": "default: return <MyPayslips />;",
+      "replace": "default: return <MyProfile />;"
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "find": "{lastFour(x.ibanMasked) ?? x.ibanMasked}",
+      "replace": "{x.ibanMasked}"
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "find": "mask[(]plainOnly[(]n[.]reason[[]lang[\\]][)][)]",
+      "replace": "mask(n.reason[lang])",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "find": "const hold = state[.]salaryHolds.*\n.*;\n",
+      "replace": "const hold = undefined as { reason: string } | undefined;\n",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "find": "openable[(]seatOf[(]state[)], \"pay-run\", \"fix\"[)]",
+      "replace": "undefined",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "find": "openable[(]state[.]role, \"pay-run\", \"fix\"[)]",
+      "replace": "undefined",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/Profile.tsx",
+      "find": "hrefOf[(]\"pay-run\"[^)]*[)]",
+      "replace": "hrefOf(\"home\")",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/attention.ts",
+      "find": ", ...heldOutIds[(]d, s[)]\\x5d",
+      "replace": "]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/attention.ts",
+      "find": "\"resolved\" [|] \"salaryHolds\"",
+      "replace": "\"resolved\"",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/moves/Checklist.tsx",
+      "find": ": lockedBy[(]key, state, leaver[.]employeeId[)];",
+      "replace": ": null;",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/people/papers/model.ts",
+      "find": "\\x5b\"pay-run\", \"fix\"\\x5d",
+      "replace": "[\"home\"]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/grid/sheets/PeopleSheet.tsx",
+      "find": "const issued = useFileIssued();",
+      "replace": "const issued = false;"
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "find": ", loadRunSource[(][)],\n +loadPayFx[(][)]",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "rejectedFils, seatOfSession",
+      "replace": "seatOfSession"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "\"../payrun/flow/model\"",
+      "replace": "\"../signoff/helpers\""
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "export const RUN = CURRENT;",
+      "replace": "export const RUN = \"2026-10\";"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "const x = useExtras[(][)];\n  const pay = usePay[(][)];\n  ",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "sourcesOf(d, s, x, pay)",
+      "replace": "sourcesOf(d, s)"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "[d, s, x, pay]",
+      "replace": "[d, s]"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "^/[*][*] The ledger for the signed-in person",
+      "replace": "/** Everything the ledger reads. No payroll is behind\n@@1.1",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.1",
+      "replace": " * it: pay journals need the Payroll group. */\n@@1.2"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.2",
+      "replace": "export function sourcesOf(d: DemoData, s: DemoState)\n@@1.3"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.3",
+      "replace": "  : Sources {\n@@1.4"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.4",
+      "replace": "  const heads = new Map(d.departments().map((e) =>\n@@1.5"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.5",
+      "replace": "    [e.name.en, e.headcount]));\n@@1.6"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.6",
+      "replace": "  return { today: d.payCalendar().asOf,\n@@1.7"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.7",
+      "replace": "    mode: modeOf(), run: RUN, runSigned: false,\n@@1.8"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.8",
+      "replace": "    payLines: null, headcounts: heads,\n@@1.9"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.9",
+      "replace": "    settlements: [], claims: claimsOf(d, s, null),\n@@1.10"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.10",
+      "replace": "    recon: { loaded: false, signed: false,\n@@1.11"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.11",
+      "replace": "      file: null },\n@@1.12"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.12",
+      "replace": "    log: s.ledgerLog,\n@@1.13"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.13",
+      "replace": "    supplier: supplierPostings(s.payables,\n@@1.14"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.14",
+      "replace": "      modeOf()) };\n@@1.15"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.15",
+      "replace": "}\n@@1.16"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.16",
+      "replace": "\n@@1.17"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "@@1.17",
+      "replace": "/** The ledger for the signed-in person\n@@1.18"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "find": "\n@@1.18",
+      "replace": ""
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "find": "trend: .*\n +overtime: [{] view: Overtime [}], ",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "find": "return [{] d, data,",
+      "replace": "return { data,",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/Reports.tsx",
+      "find": "env[.]d[.]month",
+      "replace": "env.data.headline().runMonth",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "find": "\"summary\" [|] \"departments\"[^;]*\"files\"",
+      "replace": "\"departments\" | \"documents\"",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "find": "\"summary\", \"departments\",[^;]*\"files\"\\x5d",
+      "replace": "\"departments\", \"documents\"]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "find": "(summary|nationality): \"reports[.]\\w+\", ",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/defs.ts",
+      "find": "  summary, departments, nationality, documents, files,",
+      "replace": "  departments, documents,"
+    },
+    {
+      "file": "apps/web/src/reports/more/Board.tsx",
+      "find": "const { scope } = useRunDetail();",
+      "replace": "const scope = \"\";"
+    },
+    {
+      "file": "apps/web/src/reports/more/Brief.tsx",
+      "find": "const detail = useRunDetail[(][)];\n +const { scope } = detail;",
+      "replace": "const scope = \"\";",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/more/Brief.tsx",
+      "find": "detail[.]explain[^ ]*held.\\x5d",
+      "replace": "undefined",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/more/Brief.tsx",
+      "find": "state[.]otherDues[^ ]* !== undefined",
+      "replace": "false",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/more/rows.ts",
+      "find": "dues: Pick<DemoState, \"otherDues\">;",
+      "replace": "dues: unknown;"
+    },
+    {
+      "file": "apps/web/src/reports/more/rows.ts",
+      "find": "x[.]dues[.]otherDues[^ ]* !== undefined",
+      "replace": "false",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/reports/cost/source.ts",
+      "find": "rules: rulesOf[(]\\x5byears, t1, t2, cap, total\\x5d[)],",
+      "replace": "rules: [],",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/claims.ts",
+      "find": "import type { ExpenseView } from \"../pay/types\";",
+      "replace": "type ExpenseView = { id: string; vat: bigint };"
+    },
+    {
+      "file": "apps/web/src/item/resolve-people.ts",
+      "find": "hrefOf[(]\"regulated-roles\", \"register\"[)]",
+      "replace": "hrefOf(\"people\")",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/item/resolve-people.ts",
+      "find": "role [?] [{] kind: .regrole.*\n +: ",
+      "replace": "",
+      "regex": true
+    }
+  ]
+}
