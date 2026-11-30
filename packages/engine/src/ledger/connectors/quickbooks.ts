@@ -5,8 +5,8 @@ import type { Target } from "./types";
 /**
  * QuickBooks Online: journal entry import (a journal number on every
  * line, month/day/year, separate debit and credit columns, the account
- * by its name) and its vendor and customer lists. A mapper only: not
- * certified or endorsed.
+ * by its name) and its vendor and customer lists. A mapper only: no
+ * endorsement is implied.
  */
 const HEAD = ["*JournalNo", "*JournalDate", "*AccountName", "*Debits",
   "*Credits", "Description", "Name", "Currency", "Location", "Class"];
