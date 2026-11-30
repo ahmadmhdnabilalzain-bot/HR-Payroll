@@ -66,11 +66,25 @@ async function notBlank(page: Page, hash: string): Promise<void> {
   expect(n, hash).toBeGreaterThan(60);
 }
 
-/** No sideways scroll at this size. */
+/** No sideways scroll at this size (names the widest offenders). */
 async function fits(page: Page, hash: string): Promise<void> {
-  const wide = await page.evaluate(() => ({
-    doc: document.documentElement.scrollWidth, win: window.innerWidth }));
-  expect(wide.doc, hash).toBeLessThanOrEqual(wide.win + 1);
+  const wide = await page.evaluate(() => {
+    const win = window.innerWidth;
+    const clipped = (e: Element): boolean => {
+      for (let n = e.parentElement; n !== null; n = n.parentElement) {
+        if (getComputedStyle(n).overflowX !== "visible") return true;
+      }
+      return false;
+    };
+    const over = [...document.querySelectorAll("body *")].filter((e) =>
+      e.getBoundingClientRect().right > win + 1 && !clipped(e) &&
+      e.children.length === 0).slice(0, 6).map((e) =>
+      `${e.tagName}.${String(e.getAttribute("class") ?? "").slice(0, 30)}:${
+        (e.textContent ?? "").slice(0, 24)}`);
+    return { doc: document.documentElement.scrollWidth, win, over };
+  });
+  expect(wide.doc, `${hash} ${wide.over.join(" ")}`)
+    .toBeLessThanOrEqual(wide.win + 1);
 }
 
 const DEAD = /not found|does not exist|is not here|this page is for/i;
