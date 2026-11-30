@@ -2,7 +2,7 @@ import { billPeriod, daysBetween } from "@payroll/engine";
 import type { DemoState } from "../demo/state";
 import { invoiceOf } from "./ports";
 import type { Bill, Contract, Fils, SubsState } from "./model";
-import { totalsOf } from "./vat";
+import { vatOf as totalsOf } from "./vat";
 
 /**
  * Pure data behind the billing, statement and renewal screens: what each

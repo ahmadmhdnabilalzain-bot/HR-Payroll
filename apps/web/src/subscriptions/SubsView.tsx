@@ -15,6 +15,7 @@ import s from "./subscriptions.module.css";
 export function SubsView(p: ViewProps) {
   const subs = useSubs();
   const [a, b] = p.rest;
+  const opt = b === undefined ? {} : { id: b };
   if (!subs.allowed) {
     return <Page title={subs.say("na.title")}>
       <p className={s.muted}>{subs.say("na.body")}</p></Page>;
@@ -25,8 +26,8 @@ export function SubsView(p: ViewProps) {
       : <ContractPage subs={subs} id={b} />;
   }
   if (a === "billing") return <Billing subs={subs} />;
-  if (a === "renewals") return <Renewals subs={subs} id={b} />;
+  if (a === "renewals") return <Renewals subs={subs} {...opt} />;
   if (a === "plans") return <Plans subs={subs} />;
-  if (a === "statements") return <Statements subs={subs} id={b} />;
+  if (a === "statements") return <Statements subs={subs} {...opt} />;
   return <Overview subs={subs} />;
 }
