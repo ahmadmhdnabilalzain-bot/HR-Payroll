@@ -64,7 +64,7 @@ describe("cost of hire pages", () => {
       for (const a of screen.getAllByRole("link")) {
         expect(a.getAttribute("href") ?? "").toMatch(/^#\//);
       }
-      expect(screen.getByText(/No hourly cost set/)).toBeTruthy();
+      expect(screen.getByText(/Hourly cost not set/)).toBeTruthy();
       expect(probe().startsWith("0|null||")).toBe(true);
     });
 
@@ -181,7 +181,7 @@ describe("candidate data retention", () => {
       page("hr", ["retention"]);
       await screen.findByRole("heading", { level: 1,
         name: "Candidate data retention" });
-      expect(screen.getAllByText(/No retention period set: choose one/)
+      expect(screen.getAllByText(/Retention period not set: choose one/)
         .length).toBeGreaterThan(0);
       expect(screen.getByText(/Nothing is due while no period is set/))
         .toBeTruthy();

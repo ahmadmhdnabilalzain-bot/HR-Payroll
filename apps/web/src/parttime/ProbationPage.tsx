@@ -2,7 +2,7 @@ import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import h from "../people/hiring/hiring.module.css";
 import b from "../ui/button.module.css";
-import { PageHead } from "../ui/templates";
+import { Empty, PageHead } from "../ui/templates";
 import tp from "../ui/templates/templates.module.css";
 import { Explain, ExplainButton, Guard, SubNav } from "./Bits";
 import {
@@ -203,7 +203,7 @@ export function ProbationPage() {
         <section className={h.group} aria-labelledby="pt-log">
           <h2 id="pt-log" className={h.section}>{say("logTitle")}</h2>
           {pt.probations.length === 0
-            ? <p className={`${h.wide} ${h.quiet}`}>{say("logNone")}</p>
+            ? <Empty compact title={say("logNone")} />
             : (
               <ul className={`${h.wide} ${h.rows}`}
                 aria-label={say("logTitle")}>

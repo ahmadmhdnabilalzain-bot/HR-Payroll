@@ -6,7 +6,7 @@ import { Explainable } from "../components/explain/Explain";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { useToast } from "../ui/Toast";
 import { explainCount } from "./explain";
 import { countByKind, listed, readGaps } from "./gaps";
@@ -119,8 +119,8 @@ export function Missing() {
               onClick={() => remind(rows)}>{say("remindAll")}</button>
           </div>)}
         {rows.length === 0 ? (
-          <p className={s.muted} data-testid="dg-none">
-            {say("listNone")}</p>
+          <div data-testid="dg-none">
+            <Empty compact title={say("listNone")} /></div>
         ) : (
           <ul className={s.list} data-testid="dg-list">
             {rows.map((g) => {
@@ -190,8 +190,8 @@ export function Missing() {
       <div className={s.block}>
         <h2 className={s.h2}>{say("waivedTitle")}</h2>
         {waived.length === 0 ? (
-          <p className={s.muted} data-testid="dg-waived-none">
-            {say("waivedNone")}</p>
+          <div data-testid="dg-waived-none">
+            <Empty compact title={say("waivedNone")} /></div>
         ) : (
           <ul className={s.list} data-testid="dg-waived">
             {waived.map((w) => (
@@ -216,8 +216,8 @@ export function Missing() {
       <div className={s.block}>
         <h2 className={s.h2}>{say("logTitle")}</h2>
         {state.dgReminders.length === 0 ? (
-          <p className={s.muted} data-testid="dg-log-none">
-            {say("logNone")}</p>
+          <div data-testid="dg-log-none">
+            <Empty compact title={say("logNone")} /></div>
         ) : (
           <ul className={s.list} data-testid="dg-log">
             {[...state.dgReminders].reverse().map((m) => (

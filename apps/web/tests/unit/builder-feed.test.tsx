@@ -62,7 +62,7 @@ describe("link to BI tools page", () => {
     await screen.findByRole("heading", { name: "Link to BI tools" });
     const text = container.textContent ?? "";
     expect(text).toContain("read only");
-    expect(text).toContain("No vendor connector is claimed");
+    expect(text).toContain("Vendor connectors: none is claimed");
     expect(text).toContain("<your-host>");
   });
 

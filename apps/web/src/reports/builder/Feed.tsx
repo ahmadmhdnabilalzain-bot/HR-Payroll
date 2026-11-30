@@ -5,7 +5,7 @@ import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { downloadText } from "../../lib/download";
 import { useMakerChecker } from "../../demo/makerChecker";
-import { PageHead } from "../../ui/templates";
+import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { useToast } from "../../ui/Toast";
 import { datasetsFor } from "./datasets";
@@ -159,7 +159,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
               onClick={() => setFresh(null)}>{w("secretClose")}</button>
           </div>
         </div>)}
-      {tokens.length === 0 ? <p className={s.note}>{w("tokensNone")}</p> : (
+      {tokens.length === 0 ? <Empty compact title={w("tokensNone")} /> : (
         <div className={s.scroll} tabIndex={0}>
           <table className={s.table}>
             <thead><tr>

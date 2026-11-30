@@ -251,7 +251,7 @@ export const EN = {
   "set.reminders": "Reminders reach the owner's To do and bell for " +
     "contracts made in this company's own record. The sample register " +
     "shows its dates on its pages only.",
-  "set.save": "Save", "set.saved": "Saved.",
+  "set.save": "Save settings", "set.saved": "Saved.",
   // Why a step was refused
   "why.title": "Give a title (up to 120 letters).",
   "why.party": "Name both parties.", "why.owner": "Choose an owner.",

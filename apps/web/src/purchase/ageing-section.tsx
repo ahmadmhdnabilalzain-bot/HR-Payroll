@@ -12,6 +12,7 @@ import {
 } from "./ageing-rows";
 import { ageColumns, waitingText } from "./perf-table";
 import type { RepCtx } from "./report-ctx";
+import b from "../ui/button.module.css";
 import r from "./purchase-rep.module.css";
 import s from "../payables/payables.module.css";
 
@@ -79,7 +80,8 @@ function Shown(p: { c: RepCtx; sort: AgeSort;
           <tbody>{g.rows.map((x) => (
             <Fragment key={x.supplierId}>
               <tr>
-                <td><button type="button" className={r.open}
+                <td><button type="button"
+                  className={`${b.btn} ${b.quiet} ${r.open}`}
                   aria-expanded={open === x.supplierId}
                   onClick={() => setOpen(open === x.supplierId ? null
                     : x.supplierId)}>{x.name}</button></td>

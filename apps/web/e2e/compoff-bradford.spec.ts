@@ -134,7 +134,8 @@ test("Bradford: off by default, on by HR, the rule and a flag list",
     // Two sick days make one spell: 1 x 1 x 2 = 2. Set the band at 2.
     await page.getByLabel("From").fill("2026-10-20");
     await page.getByLabel("Until").fill("2026-10-21");
-    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await page.getByRole("button", { name: "Save this record",
+      exact: true }).click();
     await go(page, "#/absence/bradford");
     await page.getByLabel("Show the Bradford score").check();
     await page.getByLabel(/Trigger bands/).fill("abc");

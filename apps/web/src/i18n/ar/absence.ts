@@ -21,6 +21,7 @@ export const absence: ArOf<typeof en> = {
   personLede: "الأرصدة والسجلات والمستندات.",
   open: "فتح",
   save: "حفظ",
+  saveRecord: "حفظ هذا السجل",
   saved: "تم التسجيل لـ {name}.",
   savedSick: "سُجّل كإجازة مرضية لـ {name}. المستند مطلوب.",
   keptOpen: "غياب {name} ما زال مفتوحًا.",

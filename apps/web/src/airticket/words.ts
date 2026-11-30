@@ -96,7 +96,7 @@ export const WORDS = {
   band: p("Band {n}", "الفئة {n}"),
   save: p("Save a new version", "احفظ نسخة جديدة"),
   saved: p("Saved as version {n}.", "حُفظت كنسخة {n}."),
-  noVersion: p("No version saved yet.", "لم تُحفظ أي نسخة بعد."),
+  noVersion: p("Version not saved yet.", "لم تُحفظ أي نسخة بعد."),
   version: p("Version {n}, saved on {on}.", "النسخة {n}، حُفظت في {on}."),
   personSet: p("One person's own terms", "شروط شخص بعينه"),
   personSetLede: p("Use this where a contract differs from the default.",

@@ -4,7 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { payApprovals, payApprovalHref } from "../payfx/decisions";
 import { KIND_WORD } from "../payfx/notices";
 import { Money } from "../ui/Money";
-import { PageFoot, PageHead } from "../ui/templates";
+import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { RowLink } from "../ui/RowLink";
 import { dayMonth, whoIs } from "./derive";
 import s from "./pay.module.css";
@@ -30,8 +30,8 @@ export function GmList() {
         <h2 id="gm-req" className={s.sectionTitle}>
           {t("payfx.gmRequests")}</h2>
         {waiting.length === 0 ? (
-          <p className={s.note} data-testid="gm-requests-none">
-            {t("payfx.gmRequestsNone")}</p>
+          <div data-testid="gm-requests-none">
+            <Empty compact title={t("payfx.gmRequestsNone")} /></div>
         ) : (
           <ul className={s.list} data-testid="gm-requests">
             {waiting.map((a) => (
@@ -52,8 +52,8 @@ export function GmList() {
         <h2 id="gm-notes" className={s.sectionTitle}>
           {t("payfx.gmNotices")}</h2>
         {notes.length === 0 ? (
-          <p className={s.note} data-testid="gm-notes-none">
-            {t("payfx.gmNoticesNone")}</p>
+          <div data-testid="gm-notes-none">
+            <Empty compact title={t("payfx.gmNoticesNone")} /></div>
         ) : (
           <ul className={s.list} data-testid="gm-notes">
             {notes.map((n) => (
