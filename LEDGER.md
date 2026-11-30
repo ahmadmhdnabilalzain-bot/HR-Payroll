@@ -5526,3 +5526,24 @@ Order for any open question: (1) the UAE rules and standards (primary
 sources, quoted); (2) the advisor; (3) only if neither answers, ask the
 owner. The owner decides business matters; technical and rules questions
 are not sent to the owner while a source or the advisor can settle them.
+
+### 24cq. UI direction: a hybrid of three concepts (owner, 30 Nov)
+
+The owner wants a major upgrade of navigation, browsing, buttons, UI and
+visuals, and chose a hybrid taking the best of each concept (docs/design/
+concepts A, B, C, built 30 Nov):
+- From A (Editorial ledger): ink typography, hairline rules, one decisive
+  action per screen, the button system, the section index sheet with
+  pinned, recent and saved views, the folio line.
+- From B (Command console): a short collapsible left rail (at most 7
+  entries per role, icons when folded, hidden on phone), tabs for open
+  records, list-and-record split with a history / "why this number"
+  drawer, the command surface with a preview of the answer, compact and
+  comfortable density. This departs from the earlier "no long side menu"
+  rule: accepted as a short rail (advisor-checked reading of "take the
+  best of each"); the owner can overrule.
+- From C (Guided workspace): the five-step pay-run spine with a word under
+  each step, the "where am I" page header (breadcrumb, title, state,
+  next action), the phone everyday-jobs grid, one unmistakable next step.
+Mock-ups used "Approve" and "bank": the product keeps "sign off" and the
+client's own words (24ci, 24cc rules).
