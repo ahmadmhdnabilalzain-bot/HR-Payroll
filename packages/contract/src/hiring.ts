@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { Email, Id, listOf, Name, Timestamp } from "./primitives";
+import {
+  replacementNamed,
+  RequisitionExtras,
+  RequisitionExtrasView,
+} from "./requisition-extras";
 
 /** Shared by requisitions, offers and exits (one approval rule). */
 export const Decision = z.object({
@@ -20,7 +25,8 @@ export const RequisitionCreate = z.object({
   hiringManagerUserId: Id.optional(),
   headcount: z.number().int().min(1).max(50),
   reason: z.string().max(2000).optional(),
-});
+}).extend(RequisitionExtras.shape).refine(replacementNamed, {
+  path: ["replacesName"], message: "A replacement names who it replaces" });
 export type RequisitionCreate = z.infer<typeof RequisitionCreate>;
 
 export const Requisition = z.object({
@@ -38,7 +44,7 @@ export const Requisition = z.object({
   decidedAt: Timestamp.nullable(),
   decisionNote: z.string().nullable(),
   createdAt: Timestamp,
-});
+}).extend(RequisitionExtrasView.shape);
 export type Requisition = z.infer<typeof Requisition>;
 
 export const RequisitionClose = z.object({

@@ -216,7 +216,8 @@ export const RULE_TERMS = ["earnings.basic", "earnings.housing-transport",
 export const RULE_EVENTS = ["pay-run", "final-settlement", "bill",
   "bill-credit-note", "accrual-run",
   "accrual-adjustment", "payroll-accrual", "prepayment-release",
-  "expense-accrual", "salary-file-release", "statement-match"] as const;
+  "expense-accrual", "salary-file-release", "statement-match",
+  "expense-claim", "expense-paid"] as const;
 
 /** `coded` is a bill rule line: the account comes with the bill line. */
 export const RuleLineWire = z.object({

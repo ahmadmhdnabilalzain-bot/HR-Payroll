@@ -9,8 +9,11 @@ import { hiringTile } from "../../src/home/board/tiles";
 import { extrasOf, formOf } from "../../src/hirepol/form";
 import { toCheck } from "../../src/hirepol/work";
 import {
+  HIRE_CHAIN_IDS,
   NATIONALITIES,
   NATIONALITY_ANY,
+  needsFinance,
+  seatsOf,
   STARTERS,
   libraryOf,
   packageTotal,
@@ -220,6 +223,32 @@ describe("the client's chain", () => {
     expect(financeHolds(atGm, s.hirePol)).toBe(false);
     expect(actsFor(atGm, "gm", gm, false).find((a) => a.primary)?.id)
       .toBe("signoff");
+  });
+
+  it("offers the one-step chain: HR alone signs it off", () => {
+    expect(HIRE_CHAIN_IDS).toEqual(["hr-finance-gm", "hr-gm", "hr-only"]);
+    expect(seatsOf("hr-only")).toEqual(["hr"]);
+    expect(needsFinance("hr-only")).toBe(false);
+    const s0 = go(as("gm"), chain(gm, "hr-only"));
+    expect(s0.hirePol.chain).toBe("hr-only");
+    expect(go(as("hr"), chain(hr, "hr-only")).hirePol.chain)
+      .toBe("hr-gm");
+    const s = raise(s0, extras({ chain: "hr-only" }));
+    expect(whyNotExtras(extras({ chain: "hr-only" }))).toBeNull();
+    const r = requestsNow(d, s).find((q) => q.session)!;
+    const acts = actsFor(r, "hr", hr, financeHolds(r, s.hirePol));
+    const main = acts.find((a) => a.primary);
+    expect(main).toMatchObject({ id: "signoff", to: "open" });
+    expect(acts.some((a) => a.to === "with-gm")).toBe(false);
+    expect(waitsFor("with-hr", "hr-only", false)).toBe("hr");
+    expect(waitsFor("with-gm", "hr-only", false)).toBe("gm");
+    // The signed-off date comes from HR's step, not a General Manager's.
+    const signed = go(s, { type: "hiring-step", step: { requestId: r.id,
+      to: "open", from: "with-hr", note: "", by: hr, role: "hr", on: ON,
+      req: null } });
+    const after = requestsNow(d, signed).find((q) => q.session)!;
+    expect(after.status).toBe("open");
+    expect(after.signedOffIso).toBe(ON);
   });
 
   it("holds the GM's sign-off until Finance checks", () => {

@@ -29,6 +29,7 @@ import {
   updateBill,
 } from "../payables/bills";
 import { billFromReading, billFromXml } from "../payables/intake";
+import { registerPayablesGapRoutes } from "./payables-gaps";
 import {
   assertReader,
   co,
@@ -203,4 +204,5 @@ export function registerPayablesRoutes(app: App, deps: AppDeps,
     return batchView(ctx.tx, co(ctx), await loadBatch(ctx.tx, co(ctx),
       id));
   }));
+  registerPayablesGapRoutes(app, deps);
 }

@@ -1,3 +1,4 @@
+import type { ReturnedLine } from "@payroll/demo-data/run-seed";
 import type {
   BankStatement,
   ExpectedItem,
@@ -22,6 +23,7 @@ import type {
  */
 export type {
   BankStatement,
+  ReturnedLine,
   ExpectedItem,
   LearnedRule,
   LineClass,
@@ -44,6 +46,8 @@ export interface ReconData {
   files(): StatementFile[];
   statement(p: ReconPeriod): BankStatement;
   expected(p: ReconPeriod): ExpectedItem[];
+  /** The sample list of lines the bank gave back (run-seed.ts). */
+  returned(p: ReconPeriod): ReturnedLine[];
   /** Matches one period; `run` holds the choices made so far. */
   reconcile(p: ReconPeriod, run: ReconRun): ReconResult;
   canSignOff(r: ReconResult): boolean;

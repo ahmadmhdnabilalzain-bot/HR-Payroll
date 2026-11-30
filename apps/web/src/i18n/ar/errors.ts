@@ -2,6 +2,8 @@
 // native speaker.
 import type { errors as en } from "../en/errors";
 import type { ArOf } from "../types";
+import { gapErrors } from "./errors-gaps";
+import { task33Errors } from "./errors-task33";
 import { timeErrors } from "./errors-time";
 
 export const errors: ArOf<typeof en> = {
@@ -150,6 +152,8 @@ export const errors: ArOf<typeof en> = {
   EXCLUDED_CLAIM_INVALID: "لا يمكن استبعاد إلا المطالبات المتفق عليها التي " +
     "تنتظر الدفع من المسير.",
   ...timeErrors,
+  ...gapErrors,
+  ...task33Errors,
   // Plan 8 (hiring, onboarding, tasks, exits, goals).
   TASK_TRANSITION: "لا يمكن نقل هذه المهمة إلى تلك الحالة.",
   REQUISITION_NOT_OPEN: "طلب التوظيف هذا غير مفتوح.",
@@ -338,6 +342,21 @@ export const errors: ArOf<typeof en> = {
   MONITOR_RULES_INVALID: "قواعد التنبيه هذه غير صالحة. راجع كل قاعدة.",
   MONITOR_RULES_CHANGED: "تغيّرت قواعد التنبيه منذ فتحتها. أعد التحميل " +
     "وحاول مرة أخرى.",
+  WARNING_NOT_BOOKED: "لم يعد هذا الإشعار بانتظار قرار.",
+  WARNING_NOT_ISSUED: "تحتاج هذه الخطوة إلى خطاب محفوظ في الملف.",
+  WARNING_STATEMENT_REQUIRED: "سجّل أقوال الشخص قبل حفظ الخطاب.",
+  WARNING_EVIDENCE_USED: "أحد هذه التواريخ جزء من إشعار سابق لهذا " +
+    "الشخص.",
+  WARNING_GRIEVANCE_EXISTS: "قُدّم تظلّم ضد هذا الخطاب من قبل.",
+  WARNING_GRIEVANCE_NOT_OPEN: "لا يوجد تظلّم بانتظار الرد.",
+  WARNING_SETTINGS_CHANGED: "تغيّرت قواعد الإنذار منذ فتحتها. أعد " +
+    "التحميل وحاول مرة أخرى.",
+  WARNING_NO_SUGGESTION: "لا تقترح القواعد خطابًا لهذا الشخص الآن.",
+  WARNING_SANCTION_OVER_LIMIT: "عدد الأيام أعلى من الحد الذي فُحص " +
+    "مقابله.",
+  WARNING_SETTINGS_INVALID: "قواعد الإنذار هذه غير صالحة. راجع كل قاعدة.",
+  JUSTIFICATION_EXISTS: "لهذا اليوم سبب مسجّل من قبل.",
+  JUSTIFICATION_DECIDED: "تم البتّ في هذا السبب من قبل.",
   MESSAGING_PHONE_INVALID: "رقم الهاتف هذا غير صالح.",
   MESSAGING_NO_EMPLOYEE: "ليس لديك سجل موظف للاشتراك به.",
   MESSAGING_NOT_OPTED_IN: "لم يشترك هذا الشخص من هاتفه.",

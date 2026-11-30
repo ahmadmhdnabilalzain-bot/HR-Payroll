@@ -1,0 +1,78 @@
+import { IdParams } from "./primitives";
+import { ALL_ROLES, ten, type RouteDef } from "./route-def";
+import {
+  DayJustification,
+  DayJustificationCreate,
+  DayJustificationDecision,
+  DayJustificationList,
+  DayJustificationQuery,
+  WarningCase,
+  WarningCaseCreate,
+  WarningCaseList,
+  WarningCaseQuery,
+  WarningLetterEdit,
+  WarningRevokeInput,
+  WarningSanctionInput,
+  WarningSettings,
+  WarningSettingsPut,
+  WarningStatementInput,
+  WarningSuggestionList,
+  WarningSuggestionQuery,
+  WarningTextInput,
+} from "./warnings";
+
+const one = { params: IdParams };
+/** HR acts; the owner (General manager) reads and acts only on a case
+ * about HR itself (the handler checks). IT and managers read nothing. */
+const HR_SEATS = ["owner", "hr"] as const;
+const READERS = ["owner", "hr", "employee"] as const;
+
+/** Warnings from attendance (24ce) and day justifications (24bl). */
+export const WARNING_ROUTES: readonly RouteDef[] = [
+  ten(HR_SEATS, { id: "getWarningSettings", method: "GET",
+    path: "/v1/warning-settings", response: WarningSettings }),
+  ten(["hr"], { id: "putWarningSettings", method: "PUT",
+    path: "/v1/warning-settings", body: WarningSettingsPut,
+    response: WarningSettings }),
+  ten(HR_SEATS, { id: "listWarningSuggestions", method: "GET",
+    path: "/v1/warning-suggestions", query: WarningSuggestionQuery,
+    response: WarningSuggestionList }),
+  ten(READERS, { id: "listWarningCases", method: "GET",
+    path: "/v1/warning-cases", query: WarningCaseQuery,
+    response: WarningCaseList }),
+  ten(HR_SEATS, { id: "createWarningCase", method: "POST",
+    path: "/v1/warning-cases", body: WarningCaseCreate,
+    response: WarningCase, status: 201 }),
+  ten(READERS, { id: "getWarningCase", method: "GET",
+    path: "/v1/warning-cases/{id}", ...one, response: WarningCase }),
+  ten(READERS, { id: "recordWarningStatement", method: "POST",
+    path: "/v1/warning-cases/{id}/statement", ...one,
+    body: WarningStatementInput, response: WarningCase, status: 201 }),
+  ten(HR_SEATS, { id: "editWarningLetter", method: "PUT",
+    path: "/v1/warning-cases/{id}/letter", ...one,
+    body: WarningLetterEdit, response: WarningCase }),
+  ten(HR_SEATS, { id: "setWarningSanction", method: "PUT",
+    path: "/v1/warning-cases/{id}/sanction", ...one,
+    body: WarningSanctionInput, response: WarningCase }),
+  ten(HR_SEATS, { id: "issueWarningCase", method: "POST",
+    path: "/v1/warning-cases/{id}/issue", ...one,
+    response: WarningCase }),
+  ten(READERS, { id: "fileWarningGrievance", method: "POST",
+    path: "/v1/warning-cases/{id}/grievance", ...one,
+    body: WarningTextInput, response: WarningCase, status: 201 }),
+  ten(HR_SEATS, { id: "answerWarningGrievance", method: "POST",
+    path: "/v1/warning-cases/{id}/answer", ...one,
+    body: WarningTextInput, response: WarningCase, status: 201 }),
+  ten(HR_SEATS, { id: "revokeWarningCase", method: "POST",
+    path: "/v1/warning-cases/{id}/revoke", ...one,
+    body: WarningRevokeInput, response: WarningCase }),
+  ten(ALL_ROLES, { id: "listDayJustifications", method: "GET",
+    path: "/v1/day-justifications", query: DayJustificationQuery,
+    response: DayJustificationList }),
+  ten(ALL_ROLES, { id: "submitDayJustification", method: "POST",
+    path: "/v1/day-justifications", body: DayJustificationCreate,
+    response: DayJustification, status: 201 }),
+  ten(["hr"], { id: "decideDayJustification", method: "POST",
+    path: "/v1/day-justifications/{id}/decision", ...one,
+    body: DayJustificationDecision, response: DayJustification }),
+];

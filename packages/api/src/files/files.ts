@@ -16,6 +16,7 @@ import {
   isStrictBase64,
 } from "../receipts/base64";
 import { sniffContentType } from "../receipts/sniff";
+import { looksLikeXml } from "./xml-sniff";
 import { nameForType, safeFileName } from "./names";
 import { runScan, type UploadScanner } from "./scan";
 import { checkFileQuota } from "./quota";
@@ -104,8 +105,9 @@ async function scanBeforeStore(ctx: FileCtx, name: string, mime: string,
  * then stores the encrypted bytes under `<companyId>/files/<fileId>`.
  */
 export async function storeFile(ctx: FileCtx, name: string,
-  upload: Uint8Array): Promise<FileRef> {
-  const mime = sniffContentType(upload);
+  upload: Uint8Array, allowXml = false): Promise<FileRef> {
+  const mime = sniffContentType(upload) ??
+    (allowXml && looksLikeXml(upload) ? "application/xml" : null);
   if (mime === null) throw new ApiError("FILE_TYPE_NOT_ALLOWED");
   await scanBeforeStore(ctx, name, mime, upload);
   // Photo metadata (GPS, device, time) is not stored; the size and
@@ -133,7 +135,8 @@ export async function uploadFile(ctx: ReqCtx<FileUpload>)
   : Promise<FileRef> {
   const bytes = decodeUpload(ctx.body.contentBase64);
   await checkFileQuota(ctx);
-  const ref = await storeFile(ctx, ctx.body.name, bytes);
+  const ref = await storeFile(ctx, ctx.body.name, bytes,
+    ctx.body.purpose === "payables");
   await appendAudit(ctx.tx, { companyId: ctx.tenant!.companyId,
     at: ref.uploadedAt, actorUserId: ctx.user!.id,
     action: "file.uploaded", entityType: "file", entityId: ref.id,
@@ -151,10 +154,12 @@ export async function uploadFile(ctx: ReqCtx<FileUpload>)
 export async function claimFile(ctx: FileCtx, fileId: string,
   attachTo: string): Promise<FileRef> {
   const c = ctx.tenant!.companyId;
+  // An XML file belongs to a bill only: nothing else serves it back.
   const [row] = await ctx.tx.query<FileRow>(
     `UPDATE files SET attached_to = $3 WHERE company_id = $1 AND id = $2
-       AND attached_to IS NULL AND uploaded_by = $4 RETURNING *`,
-    [c, fileId, attachTo, ctx.user!.id]);
+       AND attached_to IS NULL AND uploaded_by = $4
+       AND (mime <> 'application/xml' OR $3 LIKE 'bill:%')
+     RETURNING *`, [c, fileId, attachTo, ctx.user!.id]);
   if (row !== undefined) return toFileRef(row);
   const seen = await ctx.tx.query(
     "SELECT 1 FROM files WHERE company_id = $1 AND id = $2", [c, fileId]);

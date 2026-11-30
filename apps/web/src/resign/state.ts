@@ -1,6 +1,7 @@
 import {
   endingChain,
   markAllowed,
+  progressOf,
   type ResignMark,
   type Step,
 } from "./flow";
@@ -36,9 +37,30 @@ export interface Resignation {
   chain: Step[];
 }
 
+/**
+ * An agreed change to the notice of a resignation (or of an ending HR
+ * recorded): a shorter notice, or a different day notice starts.
+ * Append only, the latest of a target wins, an undo takes the last one
+ * off. `agreedBy` is the person who agreed it for the company.
+ */
+export interface NoticeChange {
+  id: string;
+  target: string;
+  kind: "shorter" | "start";
+  /** ISO, the day notice starts from. */
+  noticeFrom: string;
+  /** ISO, the agreed last working day. */
+  lastDay: string;
+  agreedBy: string;
+  by: string;
+  on: string;
+  note: string;
+}
+
 export interface ResignSlice {
   resignations: Resignation[];
   resignMarks: ResignMark[];
+  resignChanges: NoticeChange[];
   /** Counter for ids and seq: made in the reducer (StrictMode safe). */
   nextResign: number;
 }
@@ -48,10 +70,12 @@ export type ResignDraft = Omit<Resignation, "id" | "reference">;
 export type ResignAction =
   | { type: "resign-new"; draft: ResignDraft }
   | { type: "resign-mark"; mark: Omit<ResignMark, "seq"> }
-  | { type: "resign-unmark"; target: string };
+  | { type: "resign-unmark"; target: string }
+  | { type: "resign-change"; change: Omit<NoticeChange, "id"> }
+  | { type: "resign-change-undo"; target: string };
 
 export const RESIGN_INITIAL: ResignSlice = { resignations: [],
-  resignMarks: [], nextResign: 1 };
+  resignMarks: [], resignChanges: [], nextResign: 1 };
 
 /** "RES-2026-0001" from the counter (the year is the demo's own). */
 export const referenceOf = (sentOn: string, n: number): string =>
@@ -68,6 +92,16 @@ function chainFor(s: DemoState, target: string):
     : { employeeId: e.employeeId, chain: endingChain(e.checkerId) };
 }
 
+/** May a change be recorded now: on a live resignation (waiting or
+ * accepted), a last day not before the notice start. */
+function changeAllowed(s: DemoState, c: Omit<NoticeChange, "id">):
+  boolean {
+  const k = chainFor(s, c.target);
+  if (k === null || c.lastDay < c.noticeFrom) return false;
+  const phase = progressOf(k.chain, s.resignMarks, c.target).phase;
+  return phase === "waiting" || phase === "accepted";
+}
+
 export function reduceResign(s: DemoState, a: ResignAction): DemoState {
   const n = s.nextResign;
   switch (a.type) {
@@ -81,6 +115,16 @@ export function reduceResign(s: DemoState, a: ResignAction): DemoState {
         a.mark)) return s;
       return { ...s, resignMarks: [...s.resignMarks, { ...a.mark, seq: n }],
         nextResign: n + 1 };
+    }
+    case "resign-change":
+      return changeAllowed(s, a.change) ? { ...s, resignChanges: [
+        ...s.resignChanges, { ...a.change, id: `chg-${n}` }],
+      nextResign: n + 1 } : s;
+    case "resign-change-undo": {
+      const last = [...s.resignChanges].reverse().find((c) =>
+        c.target === a.target);
+      return last === undefined ? s : { ...s,
+        resignChanges: s.resignChanges.filter((c) => c !== last) };
     }
     case "resign-unmark": {
       const last = [...s.resignMarks].reverse().find((m) =>

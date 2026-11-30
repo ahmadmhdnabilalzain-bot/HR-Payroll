@@ -1,0 +1,17 @@
+/* The remittance split's own bits; the shared desk classes do the rest. */
+.money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: var(--text-md);
+}
+
+.sample {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money {
+    transition: none;
+  }
+}

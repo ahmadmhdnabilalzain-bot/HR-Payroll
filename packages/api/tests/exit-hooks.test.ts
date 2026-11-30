@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import type { DocumentPort, DocumentRequest } from "../src/ports/documents";
+import { withTenant } from "../src/db/tenant";
 import { exitFixtures } from "./helpers/exit-fixtures";
 import { seedCompany, type Seeded } from "./helpers/seed";
 import { call, makeApp } from "./helpers/test-app";
@@ -71,6 +72,11 @@ describe("document hook (default port)", () => {
   it("close_needs_settlement", async () => {
     const x = await fx.approvedExit(await fx.staff(), "2026-01-15");
     await fx.clearTasks(x.id);
+    // The visa step is locked without a signed settlement: finish it
+    // in the table, to reach the settlement check.
+    await withTenant(ctx.deps.db, { companyId: s.companyId, userId: null },
+      (tx) => tx.query("UPDATE tasks SET status = 'done' WHERE flow_id = $1",
+        [x.id]));
     await fx.must(fx.by(s.hr, "POST", `/v1/exits/${x.id}/revoke-access`, {}));
     const r = await fx.by(s.hr, "POST", `/v1/exits/${x.id}/close`);
     expect(r.status).toBe(409);

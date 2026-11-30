@@ -6624,6 +6624,21 @@ docs/verification/reports-builder-2026-11-30.md.
   golden text with figure proof, headline figures) runs once on the final tree
   before the deploy is even proposed to the owner.
 
+## 24dq. Built: intelligence ideas 24g to 24k (task 35, 30 Nov 2026)
+Branch claude/build-intel-ideas. Thirteen desk modules, each with an explain
+drawer, English and Arabic words, audit lines, seat rules and Hide amounts
+masking: midday-break evidence, residence tracker (declared travel),
+payroll cash-flow forecast, remittance split (port, demo adapter, moves no
+money), calendar focus and meeting cost (grade-band rates), office-space
+optimiser (declared attendance), sales quota balancer, hiring ROI and revenue
+per head, duplicate-work radar and building-systems ports (labelled demo
+adapters), corporate-tax disallowed-expense flags (rules read from the
+official Decree-Law text, unverified ones not built), policy against
+practice, IP-leak offboarding checklist. Skipped: market salary radar (the
+Pay benchmarks module already covers it from the client's own survey) and
+card auto-freeze (no card feature exists). Everything else excluded by the
+24j to 24l rulings stays excluded. No deployment (24dp). Details:
+docs/verification/intel-ideas-2026-11-30.md.
 ## 24dq. Built: provider interface, Demo model, read-only MCP (task 30)
 PLT-011 beyond the rule-based finders, with NO real model call and no
 claim of one. `packages/ai`: provider contract and guard pipeline (per-
@@ -6690,3 +6705,32 @@ docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
 - Process: a master catalogue (docs/catalogue/MASTER-CATALOGUE.md) groups
   the modules into product groups with priorities; sessions then build from
   it in waves.
+### 24dq-ux. Built: UX residuals (task 34, branch claude/build-ux-residuals)
+Finance-step seed, returned-line sample list, item pages for pay-run steps
+and Other payments, 'Not a payroll' on commissions, Arabic letters and
+settlement PDF, neutral regulator wording (`regulatorIn`), new-hire and
+resignation residuals, Art 30(4) companion leave, focus tunnel,
+undo-history drawer, context pill, drag-to-delegate (keyboard equivalent),
+onion profiles, empathetic mode (`#/uxpeople`), leave coverage overlay, live
+letter preview, sample-import empty states, Home sign-off sheet. 'Re-issue
+in the next file' is kept (owner call). Details:
+docs/verification/ux-residuals-2026-11-30.md.
+- Entry rework (owner spec): Social media insights and Website insights are
+  press-a-module hubs: platform cards with one 'Connect your account'
+  button, a consent screen, a labelled Demo connection (sample data, no live
+  call) behind a provider interface for real OAuth later, a main dashboard
+  with plain readings and explain drawers, a page per platform; the CSV import
+  is the small 'Add data by file' alternative. The future Marketing module is
+  not part of this.
+
+### 24dx. Built: API for people and books (task 33, 30 Nov 2026)
+Branch claude/build-api-people-ledger. Exit settlement on the exact leave
+share with 6 to 12 months derived and a server visa-cancellation lock;
+exit policy settings; warnings API with the day-justification store;
+expense claims posting to the API ledger with per-group accounts and chart
+top-up; hiring requisition extras and a one-step chain; payables ageing,
+IBAN check, threshold test, field reviews; month-end reason codes and race
+tests; e-invoicing readiness storage; server PRO share portal; API notice
+wording. Deduction cap stays asked for (conflicting texts); no figure
+moved. Details, decisions and open items:
+docs/verification/api-people-ledger-2026-11-30.md.

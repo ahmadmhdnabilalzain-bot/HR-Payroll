@@ -30,6 +30,7 @@ export const EN = {
   "chain.hr-gm": "HR reviews, then the General Manager signs off",
   "chain.hr-finance-gm": "HR reviews, Finance checks the cost, then the " +
     "General Manager signs off",
+  "chain.hr-only": "HR reviews and signs off alone",
   "log.chain": "{name} changed who signs off a request, {date}.",
   "log.nationality": "{name} changed the nationality line of the post " +
     "draft, {date}.",
@@ -80,6 +81,8 @@ export const EN = {
     "signs off.",
   "form.hint.hr-finance-gm": "HR reviews it first, Finance checks the " +
     "cost, then the General manager signs off.",
+  "form.hint.hr-only": "HR reviews it and signs it off alone.",
+  "form.sent.hr-only": "{title}: sent to HR for sign-off",
   "form.sent.hr-gm": "{title}: sent to HR, then to the General manager " +
     "for sign-off",
   "form.sent.hr-finance-gm": "{title}: sent to HR, then Finance, then " +
@@ -128,6 +131,7 @@ export const AR: Record<keyof typeof EN, string> = {
   "chain.hr-gm": "تراجع الموارد البشرية ثم يوقّع المدير العام",
   "chain.hr-finance-gm": "تراجع الموارد البشرية، وتراجع المالية التكلفة، " +
     "ثم يوقّع المدير العام",
+  "chain.hr-only": "تراجع الموارد البشرية وتوقّع وحدها",
   "log.chain": "غيّر {name} من يوقّع الطلب، {date}.",
   "log.nationality": "غيّر {name} سطر الجنسية في مسودة الإعلان، {date}.",
   "tpl.title": "قوالب الوصف الوظيفي",
@@ -174,6 +178,8 @@ export const AR: Record<keyof typeof EN, string> = {
   "form.hint.hr-gm": "تراجعه الموارد البشرية أولاً ثم يوقّعه المدير العام.",
   "form.hint.hr-finance-gm": "تراجعه الموارد البشرية أولاً، وتراجع " +
     "المالية التكلفة، ثم يوقّعه المدير العام.",
+  "form.hint.hr-only": "تراجعه الموارد البشرية وتوقّعه وحدها.",
+  "form.sent.hr-only": "{title}: أُرسل إلى الموارد البشرية للتوقيع",
   "form.sent.hr-gm": "{title}: أُرسل إلى الموارد البشرية ثم إلى المدير " +
     "العام للتوقيع",
   "form.sent.hr-finance-gm": "{title}: أُرسل إلى الموارد البشرية ثم " +

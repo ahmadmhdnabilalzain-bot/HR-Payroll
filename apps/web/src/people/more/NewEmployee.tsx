@@ -15,6 +15,8 @@ import { Status, whoIs, type Tone } from "../team/common";
 import s from "../team/team.module.css";
 import { dayText } from "../words";
 import { fill, M } from "./words";
+import { HIRE_AR, HIRE_EN } from "./hire-words";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { PackLine } from "../esign/PackLine";
 import { packKeyOf } from "../esign/model";
 
@@ -192,6 +194,8 @@ export function NewEmployee() {
 function HireSheet(p: { start: NewHireStart | null; made: number;
   maker: string; checker: string; onClose(): void }) {
   const { data, dispatch } = useDemo();
+  const { lang } = useLocale();
+  const X = lang === "ar" ? HIRE_AR : HIRE_EN;
   const toast = useToast();
   const o = data.more.options();
   const st = p.start;
@@ -207,6 +211,11 @@ function HireSheet(p: { start: NewHireStart | null; made: number;
       fields={[
         { key: "name", label: W.name, kind: "text", required: true,
           initial: st?.name ?? "" },
+        { key: "gender", label: X.gender, kind: "select", required: true,
+          initial: "", options: [choose, pick("female", X.female),
+            pick("male", X.male)], help: X.genderHelp },
+        { key: "nameAr", label: X.nameAr, kind: "text", initial: "",
+          help: X.nameArHelp },
         { key: "uae", label: W.uae, kind: "select", initial:
           st?.nationality === "AE" ? "yes" : "no", options: [
             pick("no", W.no), pick("yes", W.yes)],
@@ -218,6 +227,8 @@ function HireSheet(p: { start: NewHireStart | null; made: number;
         { key: "job", label: W.job, kind: "select", required: true,
           initial: st?.jobKey ?? "", options: [choose,
             ...o.jobs.map((j) => pick(j.jobKey, j.title))] },
+        { key: "roleAr", label: X.roleAr, kind: "text", initial: "",
+          help: X.roleArHelp },
         { key: "grade", label: W.grade, kind: "select", required: true,
           initial: st === null ? "" : String(st.grade), options: [choose,
             ...o.bands.map((x) => pick(String(x.grade), `${x.grade}`))],
@@ -253,6 +264,9 @@ function HireSheet(p: { start: NewHireStart | null; made: number;
           departmentId: input.departmentId, jobKey: input.jobKey,
           grade: input.grade, location: input.location, basic: input.basic,
           startOn: input.startOn, probationMonths: input.probationMonths,
+          gender: v["gender"] === "female" ? "female" : "male",
+          nameAr: (v["nameAr"] ?? "").trim(),
+          roleAr: (v["roleAr"] ?? "").trim(),
           number: st?.number ?? data.more.nextNumber(p.made),
           makerId: plan.makerId, checkerId: plan.checkerId,
           requestedOn: data.people.asOf } });

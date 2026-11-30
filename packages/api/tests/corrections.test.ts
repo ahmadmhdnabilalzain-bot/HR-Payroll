@@ -13,7 +13,7 @@ describe("attendance corrections", () => {
   const day = (d: string, from: string, to: string | null) => ({
     date: d, clockIn: `${d}T${from}:00.000Z`,
     clockOut: to === null ? null : `${d}T${to}:00.000Z`,
-    reason: "Forgot to clock in" });
+    reason: "Forgot to log arrival" });
   beforeAll(async () => {
     ctx = await makeApp({ start: "2026-03-20T08:00:00.000Z" });
     s = await seedCompany(ctx, "cor");

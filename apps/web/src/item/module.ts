@@ -9,6 +9,7 @@ import {
 } from "./resolve-people";
 import { notification, task } from "./resolve-work";
 import { documentOf } from "./resolve-document";
+import { otherPayment, runStep } from "./resolve-payflow";
 
 declare module "../demo/state" {
   interface SectionMap { item: true }
@@ -28,6 +29,8 @@ declare module "./href" {
   interface ItemKindMap { expense: true }
   interface ItemKindMap { overtime: true }
   interface ItemKindMap { document: true }
+  interface ItemKindMap { "run-step": true }
+  interface ItemKindMap { "other-payment": true }
 }
 
 export default defineModule({
@@ -48,6 +51,8 @@ export default defineModule({
     "expense",
     "overtime",
     "document",
+    "run-step",
+    "other-payment",
   ],
   resolvers: () => ({
     "pay-issue": payIssue,
@@ -64,5 +69,7 @@ export default defineModule({
     expense: approvalKind("expense", "expense"),
     overtime: approvalKind("overtime", "overtime"),
     document: documentOf,
+    "run-step": runStep,
+    "other-payment": otherPayment,
   }),
 });

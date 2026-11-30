@@ -47,14 +47,16 @@ export default defineModule({
   slices: () => [
     slice<ResignAction>({ id: "resign", initial: RESIGN_INITIAL,
       types: { "resign-new": true, "resign-mark": true,
-        "resign-unmark": true },
+        "resign-unmark": true, "resign-change": true,
+        "resign-change-undo": true },
       reduce: reduceResign }),
   ],
   areas: () => [{ group: "resign", areas: AREAS }],
   resolvers: () => ({ resign: resignItem }),
   audit: () => [
     audit<ResignAction>({ "resign-new": true, "resign-mark": true,
-      "resign-unmark": true }, (a, c) =>
+      "resign-unmark": true, "resign-change": true,
+      "resign-change-undo": true }, (a, c) =>
       resignAudit(a, c.s, c.d, c.make, c.who)),
   ],
   notes: () => [

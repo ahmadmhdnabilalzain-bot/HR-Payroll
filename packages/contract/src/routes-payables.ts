@@ -17,6 +17,18 @@ import {
   VerificationCreate,
   VerificationView,
 } from "./ledger-payables";
+import {
+  AgeingQuery,
+  EinvoiceReadinessSet,
+  EinvoiceReadinessView,
+  FieldReviewList,
+  FieldReviewSet,
+  PayablesAgeingView,
+  ThresholdSettingsSet,
+  ThresholdSettingsView,
+  ThresholdTestQuery,
+  ThresholdTestView,
+} from "./ledger-payables-gaps";
 import { EntityQuery } from "./ledger-posting";
 import { IdParams } from "./primitives";
 import { ALL_ROLES, ten, type RouteDef } from "./route-def";
@@ -67,4 +79,31 @@ export const PAYABLES_ROUTES: readonly RouteDef[] = [
   ten(ALL_ROLES, { id: "proposePaymentBatch", method: "POST",
     path: "/v1/payables/payment-batches", body: PaymentBatchCreate,
     response: PaymentBatchView, status: 201 }),
+
+  // Gaps (24aa cuts): ageing, the supplier threshold test, field
+  // reviews, and the e-invoicing readiness switch (slice F storage).
+  ten(ALL_ROLES, { id: "getPayablesAgeing", method: "GET",
+    path: "/v1/payables/ageing", query: AgeingQuery,
+    response: PayablesAgeingView }),
+  ten(ALL_ROLES, { id: "getSupplierThresholdSettings", method: "GET",
+    path: "/v1/payables/threshold-settings", query: EntityQuery,
+    response: ThresholdSettingsView }),
+  ten(ALL_ROLES, { id: "putSupplierThresholdSettings", method: "PUT",
+    path: "/v1/payables/threshold-settings", body: ThresholdSettingsSet,
+    response: ThresholdSettingsView }),
+  ten(ALL_ROLES, { id: "getSupplierThresholdTest", method: "GET",
+    path: "/v1/payables/supplier-threshold-test",
+    query: ThresholdTestQuery, response: ThresholdTestView }),
+  ten(ALL_ROLES, { id: "listBillFieldReviews", method: "GET",
+    path: "/v1/payables/bills/{id}/reviews", ...one,
+    response: FieldReviewList }),
+  ten(ALL_ROLES, { id: "putBillFieldReview", method: "PUT",
+    path: "/v1/payables/bills/{id}/reviews", ...one,
+    body: FieldReviewSet, response: FieldReviewList }),
+  ten(ALL_ROLES, { id: "getEinvoiceReadiness", method: "GET",
+    path: "/v1/einvoicing/readiness", query: EntityQuery,
+    response: EinvoiceReadinessView }),
+  ten(ALL_ROLES, { id: "putEinvoiceReadiness", method: "PUT",
+    path: "/v1/einvoicing/readiness", body: EinvoiceReadinessSet,
+    response: EinvoiceReadinessView }),
 ];

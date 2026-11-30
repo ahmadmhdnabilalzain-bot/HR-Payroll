@@ -7,12 +7,17 @@ import { AccessPage } from "./AccessPage";
 import { AlertsPage } from "./AlertsPage";
 import { AnalysisView } from "./AnalysisView";
 import { ImportPage } from "./ImportPage";
+import { PLATFORMS, type Platform } from "./model";
 import { decodeParams } from "./params";
 import { PrivacyPage } from "./PrivacyPage";
 import { SavedPage } from "./SavedPage";
 import { SchedPage } from "./SchedPage";
 import { can } from "./seats";
+import { ConnectPage } from "./ConnectPage";
+import { PlatformPage } from "./PlatformPage";
+import { SocialHub } from "./SocialHub";
 import { SocialPage } from "./SocialPage";
+import { WebsiteHub } from "./WebsiteHub";
 import { WebsitePage } from "./WebsitePage";
 import { useSay } from "./words";
 
@@ -35,10 +40,21 @@ export function InsightsView(p: ViewProps) {
     : page === "analysis" || page === "saved" || page === "schedules"
       ? any : can(state, "website");
   if (!ok) return <Outside />;
+  /** `social`: the module (no rest), a platform's page, the connect
+   * step, the detailed report, or a saved view's params. */
+  const social = (t?: string, x?: string) =>
+    t === undefined ? <SocialHub />
+      : t === "connect" ? <ConnectPage kind="social" platform={x ?? ""} />
+      : (PLATFORMS as readonly string[]).includes(t)
+        ? <PlatformPage platform={t as Platform} />
+        : <SocialPage params={decodeParams(t === "detail" ? x : t)} />;
+  const website = (t?: string, x?: string) =>
+    t === undefined ? <WebsiteHub />
+      : t === "connect" ? <ConnectPage kind="website" platform="website" />
+      : <WebsitePage params={decodeParams(t === "detail" ? x : t)} />;
   return (
     <Suspense fallback={<Loading label={say("t.hub")} page />}>
-      {page === "social" ? <SocialPage
-        params={decodeParams(tab)} />
+      {page === "social" ? social(tab, params)
         : page === "import" ? <ImportPage />
         : page === "analysis" ? <AnalysisView tab={tab ?? "acquisition"}
           params={decodeParams(params)} />
@@ -47,7 +63,7 @@ export function InsightsView(p: ViewProps) {
         : page === "alerts" ? <AlertsPage />
         : page === "access" ? <AccessPage />
         : page === "privacy" ? <PrivacyPage />
-        : <WebsitePage params={decodeParams(tab)} />}
+        : website(tab, params)}
     </Suspense>
   );
 }

@@ -34,9 +34,9 @@ compliance or product claim is made anywhere in this work.
 
 ## Fixes outside the brief (flag for the owner)
 
-- Accounts 5510 and 5520 were expenses with no CT tag, which failed the
-  chart contract and nine PG files. Set to "deductible", like the other
-  expense accounts. This is a tax classification: please confirm.
+- Accounts 5510 (cost of goods sold) and 5520 (stock written off) were
+  expenses with no CT tag, which failed the chart contract and nine PG
+  files. Set to "deductible", like the other expense accounts.
 - Connector header comments said "not certified"; the wording gate tripped
   on it. Now "no endorsement is implied".
 
@@ -49,3 +49,16 @@ compliance or product claim is made anywhere in this work.
 - api real-PG: pg.integration whole-API flow, "memberships" does not exist
   (also fails with the old helper).
 - privacy-anonymise timing test failed once under load (6 s).
+
+## Decisions taken
+
+- 5510/5520: the controller ruled they ship as 'deductible as we read it',
+  changeable per account by the client's accountant, with no claim of tax
+  compliance. Built: the tag is "deductible" in the chart template. The
+  database already lets a company update ct_tag on its own accounts
+  (column grant in migration 1801), so the stored value can be changed.
+  NOT built: a route, contract and screen for a per-account Deductible
+  yes/no setting, and an account note. Conservative default taken: keep
+  "deductible" and list the setting as a follow-up task. The reading is
+  ours; the accountant decides.
+- Merged origin/claude/integration-wave8 (clean) on 30 Nov 2026.

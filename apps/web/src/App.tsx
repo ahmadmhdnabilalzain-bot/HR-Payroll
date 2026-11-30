@@ -29,6 +29,7 @@ import { markOpeningSeen, opensAtFirstLoad, useWelcome }
   from "./welcome/route";
 import s from "./App.module.css";
 import { seatOf } from "./nav/seats";
+import { UxShell } from "./ux/shell/UxShell";
 
 /** The opening's chunk did not load: go straight to the product. */
 function NoOpening(p: { onDone: (() => void) | undefined }) {
@@ -175,6 +176,7 @@ export function App() {
         <IndicatorBar />
         <AgentBar />
         <TopBar route={route} onSearch={open} />
+        <UxShell route={route} />
         <LongSessionNotice />
         <div className={s.frame}>
           {/* The pay run is a focus page: rail and tabs fold away. */}
