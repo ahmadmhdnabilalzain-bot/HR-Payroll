@@ -83,7 +83,7 @@ Full route sweep (every route, hr/gm/manager/employee/it): "chromium 1440x900" a
 | `#/notify-cards` | iPhone 15 | 403px wide in 393px | header._head_7x55n_17 403px: Chat cards Open Announce decis |
 | `#/insights/import` | iPhone SE (3rd gen) | 387px wide in 375px | label. 387px: Choose a CSV file |
 
-Nine of these are the shared PageHeader strip (`header._head_7x55n_*`): one fix clears them.
+12 of these 20 routes are the shared PageHeader strip (`header._head_7x55n_*`): one fix clears them.
 
 ## Performance: home route, first usable page (a heading and text in main), Chromium
 Budget: 4 s. Network profiles are DevTools-style (CDP) with the text assets compressed like Render.
