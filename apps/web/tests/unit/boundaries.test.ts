@@ -141,6 +141,7 @@ describe("boundaries", () => {
       "src/tenant/workforce.ts",
       "src/commissions/source.ts",
       "src/regulated-roles/source.ts",
+      "src/reports/builder/clock.ts",
       "src/desk/data.ts",
       "src/intel/pay/data.ts",
       "src/labour/data.ts",

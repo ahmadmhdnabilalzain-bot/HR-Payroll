@@ -10,6 +10,7 @@ import { securityHeaders } from "./http/security-headers";
 import { registerAuthRoutes } from "./routes/auth";
 import { registerRecoveryRoutes } from "./routes/auth-recovery";
 import { registerCompanyRoutes } from "./routes/company";
+import { registerBiRoutes } from "./routes/bi";
 import { registerTenantRoutes } from "./routes/tenant";
 import { registerDepartmentRoutes } from "./routes/departments";
 import { registerEmployeeRoutes } from "./routes/employees";
@@ -96,6 +97,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerMonitorRoutes(app, deps);
   registerExpenseApp(app, deps, opts);
   registerDocumentApp(app, deps);
+  registerBiRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   return app;

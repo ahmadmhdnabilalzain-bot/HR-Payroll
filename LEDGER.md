@@ -6219,3 +6219,12 @@ once an answer exists (differencing risk). Employees can open the course
 catalogue and paths (self-enrol). Details and test counts:
 docs/verification/people-extras-2026-11-30.md. Open: the controller's
 e2e shard list (session-reminder in two shards, waiting-count in none).
+
+## 24dn. Built: report builder, BI feed, statutory layouts (task 23)
+Branch claude/build-reports-builder. REP-018, REP-020, REP-021 built and
+ON in the master (ruling 24dm): `#/reports/builder`, `#/reports/feed`,
+`#/reports/statutory`. Dataset registry is an array other folders extend with
+`report-datasets.ts`; masking holds per seat (IT sees no pay, Hide amounts
+masks screens, CSV, Excel, PDF and feeds). Goldens: lines added only,
+headline figures unchanged. Details and the list of registrations to remove:
+docs/verification/reports-builder-2026-11-30.md.

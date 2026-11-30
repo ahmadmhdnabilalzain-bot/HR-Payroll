@@ -26,6 +26,7 @@ const quick = [
     "fix1-consistency", "fix4",
     "action-first", "session-reminder", "arabic-rtl", "entities-chat")),
   shard("pay", "quick", 20, spec("payrun", "pay", "payroll-extras",
+    "report-builder",
     "money-roll", "recon", "variable-pay", "expense-chain", "cost-wp12",
     "pdf", "sandbox-ledger", "rule-change", "checks-wp", "pay-chain",
     "leave-advance", "pay-elements", "payroll-depth-b",

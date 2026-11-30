@@ -1,3 +1,4 @@
+import { BI_EXAMPLES } from "./examples-bi";
 import { CHANNEL_EXAMPLES } from "./examples-channels";
 import { DOCUMENT_EXAMPLES } from "./examples-documents";
 import { HR_EXAMPLES } from "./examples-hr";
@@ -35,4 +36,5 @@ export const EXAMPLES: Readonly<Record<string, unknown>> = {
   ...TENANT_EXAMPLES,
   ...DEVICE_EXAMPLES,
   ...MONITOR_EXAMPLES,
+  ...BI_EXAMPLES,
 };

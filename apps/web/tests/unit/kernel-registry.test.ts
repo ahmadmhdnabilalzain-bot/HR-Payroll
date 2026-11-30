@@ -173,7 +173,9 @@ const ADDED = {
     "assist.scan", "assist.scan-requests",
     // 360 feedback and the nine-box.
     "people.review360", "people.ninebox", "me.feedback-requests",
-    "me.360-result"],
+    "me.360-result",
+    // The report builder, BI feed and statutory layouts (REP-018/20/21).
+    "reports.builder", "reports.feed", "reports.statutory"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -307,7 +309,10 @@ const ADDED = {
     "learn-log", "learn-unlog", "engage-survey", "engage-answer",
     "engage-kudo", "engage-hide", "engage-unhide", "sched-add",
     "sched-pause", "sched-resume", "sched-delete", "sched-run",
-    "assist-log", "r360-log", "r360-unlog"],
+    "assist-log", "r360-log", "r360-unlog",
+    // The report builder (REP-018).
+    "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
+    "rb-token-add", "rb-token-revoke", "rb-export"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -342,8 +347,9 @@ const ADDED = {
     "mmTemplates", "mmBatches", "mmSeq",
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
-    "nextR360"],
-  slices: 53,
+    "nextR360",
+    "rbuilder"],
+  slices: 54,
 };
 
 /**

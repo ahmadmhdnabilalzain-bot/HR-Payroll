@@ -3,6 +3,8 @@ import type { OpsSlice } from "../demo/intel-ops-state";
 import type { Role } from "../demo/state";
 import { GROUP_AREA_IDS } from "../entities/areaIds";
 import { hiddenAreaIds } from "../intel/ops/ops-modules";
+import { builderHiddenIds } from "../reports/builder/gate-on";
+import type { BuilderSlice } from "../reports/builder/types";
 
 /**
  * SEATS (LEDGER 24m, daily-work map section 3). The registry keeps five
@@ -259,9 +261,11 @@ export const asSeat = (v: Viewer): Seat =>
 /** The seat of the signed-in state. */
 export function seatOf(s: { role: Role; seatGrants: readonly GrantId[];
   readOnly: boolean; ops?: OpsSlice["ops"];
-  entities?: { groupView: boolean } }): Seat {
+  entities?: { groupView: boolean };
+  rbuilder?: BuilderSlice["rbuilder"] }): Seat {
   const hidden = [
     ...(s.ops === undefined ? [] : hiddenAreaIds(s.ops.settings)),
+    ...builderHiddenIds(s),
     // The group's areas exist only while Group view is on.
     ...(s.entities?.groupView === true ? [] : GROUP_AREA_IDS)];
   return { role: s.role, grants: s.seatGrants,

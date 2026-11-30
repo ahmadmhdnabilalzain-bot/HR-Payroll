@@ -6,6 +6,7 @@ import { MORE_BLURBS } from "./more";
 import { PENSION_BLURBS } from "./pension";
 import { PLANNING_BLURBS } from "./planning";
 import { ANALYSIS_BLURBS } from "./analysis";
+import { BUILDER_BLURBS } from "./builder/blurbs";
 import { ASK_BLURBS } from "./ask/blurbs";
 import { RECON_BLURBS } from "../nav/areas/recon";
 import { SHIFTS_BLURBS } from "../nav/areas/shifts";
@@ -20,6 +21,7 @@ export const BLURB: Readonly<Record<string, string>> = {
   ...PENSION_BLURBS,
   ...INSPECTION_BLURBS,
   ...ANALYSIS_BLURBS,
+  ...BUILDER_BLURBS,
   ...ASK_BLURBS,
   ...RECON_BLURBS,
   ...SHIFTS_BLURBS,
