@@ -5,6 +5,7 @@ import { useSwitchRole } from "../demo/actions";
 import { personOf } from "../demo/derive";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey, T } from "../i18n/t";
 import { Icon } from "../ui/Icon";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
@@ -26,9 +27,9 @@ export function Status(p: { tone: Tone; children: ReactNode }) {
   );
 }
 
-export const REQUEST_WORD: Record<RequestState, string> = {
-  waiting: "Waiting", agreed: "Signed off", declined: "Declined",
-  withdrawn: "Withdrawn",
+export const REQUEST_WORD: Record<RequestState, MessageKey> = {
+  waiting: "swPay.partsWaiting", agreed: "swPay.partsSignedOff",
+  declined: "swPay.partsDeclined", withdrawn: "swPay.partsWithdrawn",
 };
 
 export const REQUEST_TONE: Record<RequestState, Tone> = {
@@ -37,28 +38,34 @@ export const REQUEST_TONE: Record<RequestState, Tone> = {
 };
 
 export function RequestStatus(p: { r: PayRequest }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const st = requestState(state, p.r);
-  return <Status tone={REQUEST_TONE[st]}>{REQUEST_WORD[st]}</Status>;
+  return <Status tone={REQUEST_TONE[st]}>{t(REQUEST_WORD[st])}</Status>;
 }
 
 /** Pay records are for HR and the General manager only. */
 export function NotFound(p: { what: string; back: { label: string;
   href: string } }) {
+  const { t } = useLocale();
   return (
     <div className={s.page}>
-      <PageHead title={`No such ${p.what}`} back={p.back}
-        lede={`This ${p.what} was not found. Go back to the list ` +
-          "to pick another."} />
+      <PageHead title={t("swPay.partsNoSuch", { what: p.what })}
+        back={p.back} lede={t("swPay.partsNotFound", { what: p.what })} />
     </div>
   );
 }
 
-export const Loading = () => <Skeleton label="Loading pay records" />;
+export const Loading = () => {
+  const { t } = useLocale();
+  return <Skeleton label={t("swPay.partsLoading")} />;
+};
 
 /** "Signed off by Khalid Al Nuaimi, General manager, 27 October". */
-function decidedLine(st: RequestState, who: string, date: string): string {
-  return `${st === "agreed" ? "Signed off" : "Declined"} by ${who}, ${date}`;
+function decidedLine(t: T, st: RequestState, who: string,
+  date: string): string {
+  return t(st === "agreed" ? "swPay.partsSignedOffBy"
+    : "swPay.partsDeclinedBy", { who, date });
 }
 
 /**
@@ -67,7 +74,7 @@ function decidedLine(st: RequestState, who: string, date: string): string {
  * as the GM, or withdraw while it waits. Every step can be undone.
  */
 export function RequestPanel(p: { r: PayRequest; what: string }) {
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const switchRole = useSwitchRole();
@@ -79,18 +86,19 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
   const checker = whoIs(data, p.r.checkerId);
   const decide = (v: "approve" | "decline"): void => {
     dispatch({ type: "decide", id: p.r.approvalId, verdict: v });
-    toast.show(v === "approve" ? `${p.what} signed off` : `${p.what} declined`,
+    toast.show(t(v === "approve" ? "swPay.partsToastSignedOff"
+      : "swPay.partsToastDeclined", { what: p.what }),
       () => dispatch({ type: "undecide", id: p.r.approvalId }));
   };
   return (
-    <section className={s.section} aria-label="Decision">
+    <section className={s.section} aria-label={t("swPay.partsDecision")}>
       <ol className={s.chain}>
         <li className={s.chainItem} data-state="done">
           <span className={s.node} aria-hidden="true">
             <Icon name="check" size={14} />
           </span>
           <div>
-            <p className={s.chainLabel}>Prepared</p>
+            <p className={s.chainLabel}>{t("swPay.partsPrepared")}</p>
             <p className={s.chainWho}>{whoIs(data, p.r.makerId)}</p>
             <p className={s.chainLabel}>
               {dayMonth(p.r.requestedOn, lang)}</p>
@@ -103,11 +111,12 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
               : st === "declined" ? <Icon name="x" size={14} /> : null}
           </span>
           <div>
-            <p className={s.chainLabel}>Decision</p>
+            <p className={s.chainLabel}>{t("swPay.partsDecision")}</p>
             <p className={s.chainWho}>
-              {st === "waiting" ? `Waiting for ${checker}`
-                : st === "withdrawn" ? "Withdrawn before a decision"
-                  : decidedLine(st, checker, today)}
+              {st === "waiting"
+                ? t("swPay.partsWaitingFor", { who: checker })
+                : st === "withdrawn" ? t("swPay.partsWithdrawnBefore")
+                  : decidedLine(t, st, checker, today)}
             </p>
           </div>
         </li>
@@ -115,17 +124,19 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
       <GoesIntoLine />
       {st === "waiting" && isChecker && (
         <div className={s.decide}>
-          <p>You decide this request. It can be undone for a few
-            seconds.</p>
+          <p>{t("swPay.partsYouDecide")}</p>
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => decide("approve")}>Sign off</button>
+            onClick={() => decide("approve")}>
+            {t("swPay.partsSignOff")}</button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => decide("decline")}>Decline</button>
+            onClick={() => decide("decline")}>
+            {t("swPay.partsDecline")}</button>
         </div>
       )}
       {st === "waiting" && !isChecker && (
         <div className={s.decide}>
-          <p>{`Only ${data.employee(p.r.checkerId).name.en} can decide.`}</p>
+          <p>{t("swPay.partsOnlyDecides",
+            { name: data.employee(p.r.checkerId).name.en })}</p>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => switchRole(gmDecides ? "gm" : "hr")}>
             {switchLabel(data, gmDecides ? "gm" : "hr")}
@@ -134,18 +145,19 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
             <button type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => {
                 dispatch({ type: "pay-withdraw", id: p.r.id });
-                toast.show(`${p.what} withdrawn`, () =>
-                  dispatch({ type: "pay-restore", id: p.r.id }));
-              }}>Withdraw</button>
+                toast.show(t("swPay.partsToastWithdrawn", { what: p.what }),
+                  () => dispatch({ type: "pay-restore", id: p.r.id }));
+              }}>{t("swPay.partsWithdraw")}</button>
           )}
         </div>
       )}
       {st !== "waiting" && st !== "withdrawn" && isChecker && (
         <div className={s.decide}>
-          <p>Changed your mind? The decision can be taken back.</p>
+          <p>{t("swPay.partsChangedMind")}</p>
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => dispatch({ type: "undecide",
-              id: p.r.approvalId })}>Take back decision</button>
+              id: p.r.approvalId })}>
+            {t("swPay.partsTakeBackDecision")}</button>
         </div>
       )}
     </section>
@@ -159,6 +171,7 @@ export function RequestPanel(p: { r: PayRequest; what: string }) {
  * date; the toast offers undo.
  */
 export function RequestRow(p: { r: PayRequest | null; what: string }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const r = p.r;
@@ -168,14 +181,15 @@ export function RequestRow(p: { r: PayRequest | null; what: string }) {
   const mine = personOf(data, state.role) === r.checkerId;
   const decide = (v: "approve" | "decline") => (): void => {
     dispatch({ type: "decide", id: r.approvalId, verdict: v });
-    toast.show(v === "approve" ? `${p.what} signed off` : `${p.what} declined`,
+    toast.show(t(v === "approve" ? "swPay.partsToastSignedOff"
+      : "swPay.partsToastDeclined", { what: p.what }),
       () => dispatch({ type: "undecide", id: r.approvalId }));
   };
   return (
     <RowDecision open={st === "waiting"} mine={mine}
       waitingFor={data.employee(r.checkerId).name.en}
-      yes={{ label: "Sign off", run: decide("approve") }}
-      no={{ label: "Decline", run: decide("decline") }}
+      yes={{ label: t("swPay.partsSignOff"), run: decide("approve") }}
+      no={{ label: t("swPay.partsDecline"), run: decide("decline") }}
       undo={mine ? () => dispatch({ type: "undecide",
         id: r.approvalId }) : undefined} />
   );

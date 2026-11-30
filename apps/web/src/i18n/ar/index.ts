@@ -33,7 +33,39 @@ import { welcome } from "./welcome";
 import { wfh } from "./wfh";
 import { devices } from "./devices";
 
+
+import { swIntelPay } from "./swIntelPay";
+import { swIntelPeople } from "./swIntelPeople";
+import { swIntelOps } from "./swIntelOps";
+import { swIntelGov } from "./swIntelGov";
+import { swHiring } from "./swHiring";
+import { swRequests } from "./swRequests";
+import { swPeopleRest } from "./swPeopleRest";
+import { swRecruiting } from "./swRecruiting";
+import { swSetup } from "./swSetup";
+import { swPay } from "./swPay";
+import { swReports } from "./swReports";
+import { swDesk } from "./swDesk";
+import { swShifts } from "./swShifts";
+import { swFleetIt } from "./swFleetIt";
+import { swOkrOps } from "./swOkrOps";
+import { swProMeDocs } from "./swProMeDocs";
+import { swRecon } from "./swRecon";
+import { swMisc } from "./swMisc";
+import { swW2A } from "./swW2A";
+import { swW2B } from "./swW2B";
+import { swW2C } from "./swW2C";
+import { swW2D } from "./swW2D";
+import { swW2E } from "./swW2E";
+import { swW2F } from "./swW2F";
+import { swW2G } from "./swW2G";
+import { swW3A } from "./swW3A";
+
 export const ar: ArOf<EnCatalog> = { absence, billing, common, errors, shell,
   home, people, timeoff, explain, payrun, payfx, reports, tpl, inbox, me,
   welcome, resign, flags, exitdoc, warnings, kit, nav, rot,
-  wfh, devices, attpay, resume, postings, mailmerge, learning };
+  wfh, devices, attpay, resume, postings, mailmerge, learning,
+  swIntelPay, swIntelPeople, swIntelOps, swIntelGov, swHiring, swRequests,
+  swPeopleRest, swRecruiting, swSetup, swPay, swReports, swDesk, swShifts,
+  swFleetIt, swOkrOps, swProMeDocs, swRecon, swMisc, swW2A, swW2B, swW2C,
+  swW2D, swW2E, swW2F, swW2G, swW3A };

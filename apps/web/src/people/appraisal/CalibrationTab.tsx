@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { apprMay } from "../../demo/data/appraisal-rules";
 import { hrefOf } from "../../demo/route";
@@ -23,6 +24,7 @@ type By = "all" | "department" | "grade";
  */
 export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const toast = useToast();
   const me = useMe();
   const [by, setBy] = useState<By>("all");
@@ -61,24 +63,27 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
   return (
     <div className={s.stack}>
       {c.stage === "draft" || c.stage === "self" || c.stage === "manager"
-        ? <p className={s.muted}>{W.noCal} {rated.length} ratings so far.
-        </p> : null}
+        ? <p className={s.muted}>{W.noCal} {t("swPeopleRest.calRatingsSoFar",
+          { n: rated.length })}</p> : null}
       <section className={s.block} aria-label={W.spread}>
         <h2 className={s.blockTitle}>{W.spread}</h2>
-        <div className={s.actions} role="group" aria-label="Group by">
+        <div className={s.actions} role="group"
+          aria-label={t("swPeopleRest.calGroupBy")}>
           {(["all", "department", "grade"] as const).map((k) => (
             <button key={k} type="button" aria-pressed={by === k}
               className={`${b.btn} ${by === k ? b.primary : b.secondary}`}
               onClick={() => setBy(k)}>{W.by[k]}</button>))}
         </div>
-        <p className={s.muted}>The bar is now; the line is the target.</p>
+        <p className={s.muted}>{t("swPeopleRest.calBarNote")}</p>
         <div className={s.spreadGroups}>
           {groups.map((g) => (
             <div key={g.key} className={s.block}>
               <strong>{g.label}, {fill(W.people, { n: g.count })}</strong>
-              <SpreadChart rows={g.rows} label={`Ratings, ${g.label}`} />
+              <SpreadChart rows={g.rows}
+                label={t("swPeopleRest.calRatingsChart",
+                { group: g.label })} />
             </div>))}
-          {groups.length === 0 && <p>No ratings yet.</p>}
+          {groups.length === 0 && <p>{t("swPeopleRest.calNoRatings")}</p>}
         </div>
       </section>
       <section className={s.block} aria-label={W.flags}>
@@ -89,7 +94,8 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
               <li key={r.id} className={s.row}>
                 <a className={s.rowMain}
                   href={hrefOf("people", "appraisal", r.id)}>
-                  {r.name}, rated {r.finalRating}
+                  {t("swPeopleRest.calRatedLine", { name: r.name,
+                    rating: r.finalRating ?? "" })}
                   {flagsOn(r.id).map((f) => (
                     <small key={f.kind} className={s.flag}>
                       {W.flagKind[f.kind]}. {f.text}</small>))}
@@ -101,16 +107,19 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
               </li>))}
           </ul>)}
       </section>
-      <section className={s.block} aria-label="Ratings">
-        <h2 className={s.blockTitle}>Ratings</h2>
+      <section className={s.block}
+        aria-label={t("swPeopleRest.calRatingsTitle")}>
+        <h2 className={s.blockTitle}>{t("swPeopleRest.calRatingsTitle")}</h2>
         <ul className={s.rows}>
           {rated.map((r) => (
             <li key={r.id} className={s.row}>
               <a className={s.rowMain}
                 href={hrefOf("people", "appraisal", r.id)}>
                 {r.name}
-                <small>{r.departmentText}, {r.managerName}. Suggested {
-                  r.suggestion.rating ?? "none"}.</small></a>
+                <small>{t("swPeopleRest.calSuggestedLine", {
+                  dept: r.departmentText, manager: r.managerName,
+                  rating: r.suggestion.rating
+                    ?? t("swPeopleRest.calSuggestedNone") })}</small></a>
               <span className={s.actions}>
                 <span>{ratingWords(r.finalRating)}</span>
                 {mayMove && (
@@ -120,12 +129,14 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
                       setReason(""); }}>{W.move}</button>)}
               </span>
             </li>))}
-          {rated.length === 0 && <li className={s.row}>No ratings yet.</li>}
+          {rated.length === 0 && <li className={s.row}>{t(
+            "swPeopleRest.calNoRatings")}</li>}
         </ul>
       </section>
       {moves.length > 0 && (
-        <section className={s.block} aria-label="Moves">
-          <h2 className={s.blockTitle}>Moves</h2>
+        <section className={s.block}
+          aria-label={t("swPeopleRest.calMovesTitle")}>
+          <h2 className={s.blockTitle}>{t("swPeopleRest.calMovesTitle")}</h2>
           <ul className={s.rows}>
             {moves.map((m) => (
               <li key={m.id} className={s.row}>
@@ -133,8 +144,9 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
                   {nameOf(rows.find((r) => r.id === m.reviewId)
                     ?.employeeId ?? "")}: {fill(W.moveWas,
                     { from: m.from, to: m.to })}
-                  <small>{m.reason} By {nameOf(m.byId)}, {shortDay(m.on)}.
-                  </small></span>
+                  <small>{t("swPeopleRest.calMoveNote", { reason: m.reason,
+                    name: nameOf(m.byId),
+                    date: shortDay(m.on) })}</small></span>
                 {mayMove && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => dispatch({ type: "appr-move-undo",
@@ -142,8 +154,8 @@ export function CalibrationTab(p: { c: CycleView; rows: ReviewView[] }) {
               </li>))}
           </ul>
         </section>)}
-      <section className={s.block} aria-label="Lock and sign-off">
-        <h2 className={s.blockTitle}>Lock and sign-off</h2>
+      <section className={s.block} aria-label={t("swPeopleRest.calLockTitle")}>
+        <h2 className={s.blockTitle}>{t("swPeopleRest.calLockTitle")}</h2>
         {c.locked && !c.closed && <p>{W.lockLede}</p>}
         {signed !== undefined && <p>{fill(W.signedBy, { name:
           nameOf(signed.byId), date: shortDay(signed.on) })}</p>}

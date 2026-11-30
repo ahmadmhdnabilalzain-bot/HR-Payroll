@@ -4,6 +4,8 @@ import {
   type Lattice as LatticeData,
 } from "../data";
 import { useState } from "react";
+import { useLocale } from "../../../i18n/LocaleProvider";
+import type { T } from "../../../i18n/t";
 import type { PdfDoc } from "../../../pdf/types";
 import { DownloadDoc } from "../../../ui/DownloadDoc";
 import { Money } from "../../../ui/Money";
@@ -25,6 +27,7 @@ export function LatticePage() {
 
 function Body() {
   const ip = useIp();
+  const { t } = useLocale();
   const { c, viewer } = ip;
   const office = viewer.role === "hr" || viewer.role === "gm";
   const manager = viewer.role === "manager";
@@ -37,78 +40,82 @@ function Body() {
   const money = office || id === viewer.me;
   return (
     <section className={s.page} aria-labelledby="ip-lat">
-      <PageHead id="ip-lat" title="Career lattice"
-        state={l === null ? { word: "Nobody to show" }
-          : { word: `Now ${l.current.code}` }}
-        lede={office ? "Any person's next two grades and what the roles " +
-          "there ask for." : manager ? "Your team's next grades and the " +
-          "skills they ask for, without any pay." : "Your next two " +
-          "grades and what the roles there ask for."}
+      <PageHead id="ip-lat" title={t("swIntelPay.pageLattice")}
+        state={l === null ? { word: t("swW2E.latNobody") }
+          : { word: t("swW2E.latStateNow", { code: l.current.code }) }}
+        lede={t(office ? "swIntelPay.latLedeOffice" : manager
+          ? "swIntelPay.latLedeManager" : "swIntelPay.latLedeSelf")}
         actions={l === null ? null : <DownloadDoc filename="career-lattice"
-          doc={() => latticeDoc(l, ip.name(l.employeeId), money)} />} />
+          doc={() => latticeDoc(t, l, ip.name(l.employeeId),
+            money)} />} />
       {office || manager ? (
         <div className={s.field}>
-          <label htmlFor="ip-lat-who">{manager ? "Team member" : "Person"}
-          </label>
+          <label htmlFor="ip-lat-who">{t(manager ? "swIntelPay.latTeamMember"
+            : "swIntelPay.latPerson")}</label>
           <select id="ip-lat-who" className={s.select} value={pick}
             onChange={(e) => setPick(e.target.value)}>
             {team.map((e) => <option key={e.id} value={e.id}>{e.fullName}
             </option>)}
           </select>
         </div>) : null}
-      {l === null ? <Empty compact title="No one to show"
-        why="People you may see appear here." />
+      {l === null ? <Empty compact title={t("swW2E.latEmptyTitle")}
+        why={t("swW2E.latEmptyWhy")} />
         : <View l={l} money={money} />}
       {money ? null : <p className={s.note}>{LATTICE_NO_PAY}</p>}
-      <Basis>A promotion is not promised: this is a map of what the
-        company's own roles ask for.</Basis>
+      <Basis>{t("swIntelPay.latBasis")}</Basis>
     </section>
   );
 }
 
 function View(p: { l: LatticeData; money: boolean }) {
   const day = useDay();
+  const { t } = useLocale();
   const { l } = p;
   return (
     <>
       <ul className={s.strip}>
         <li className={s.stat}><span className={s.statValue}>{
           l.current.code}</span><span className={s.statLabel}>
-          Now: {l.current.levelName}</span></li>
+          {t("swIntelPay.latNow", { level: l.current.levelName })}</span></li>
         {l.next.map((n, i) => (
           <li key={n.step.code} className={s.stat}>
             <span className={s.statValue}>{n.step.code}</span>
-            <span className={s.statLabel}>{i === 0 ? "Next" : "After that"}:
-              {" "}{n.step.levelName}{n.step.newLevel ? " (new level)"
-                : " (a step in the same level)"}</span>
+            <span className={s.statLabel}>{t(i === 0
+              ? n.step.newLevel ? "swIntelPay.latNextNew"
+                : "swIntelPay.latNextSame"
+              : n.step.newLevel ? "swIntelPay.latAfterNew"
+                : "swIntelPay.latAfterSame",
+            { level: n.step.levelName })}</span>
           </li>))}
       </ul>
-      {l.next.length === 0 ? <p className={s.note}>This is the top of the
-        ladder.</p> : null}
+      {l.next.length === 0 ? <p className={s.note}>
+        {t("swIntelPay.latTop")}</p> : null}
       <ul className={s.cards}>
         {l.next.map((n) => (
           <li key={n.step.code} className={s.card}>
             <div className={s.cardHead}>
-              <h2 className={s.cardTitle}>Grade {n.step.code}</h2>
+              <h2 className={s.cardTitle}>
+                {t("swIntelPay.latGrade", { code: n.step.code })}</h2>
               {n.basicFloor === null ? null : (
-                <Chip>Band starts at <Money value={n.basicFloor}
+                <Chip>{t("swIntelPay.latBandStarts")} <Money
+                  value={n.basicFloor}
                   size="sm" /></Chip>)}
             </div>
-            {!n.step.newLevel ? <p className={s.muted}>The same level as
-              now: no new skills are asked, only more time and results in
-              the role.</p> : n.roles.length === 0 ? <p className={s.muted}>
-              No role at this grade in the person's department.</p> : (
+            {!n.step.newLevel ? <p className={s.muted}>
+              {t("swIntelPay.latSameLevel")}</p>
+              : n.roles.length === 0 ? <p className={s.muted}>
+                {t("swIntelPay.latNoRole")}</p> : (
               <>
-                <p className={s.muted}>Roles here: {n.roles.map((r) =>
-                  r.title).join(", ")}.</p>
-                <h3 className={s.cardTitle}>What is asked that the current
-                  role does not list</h3>
+                <p className={s.muted}>{t("swIntelPay.latRoles", {
+                  titles: n.roles.map((r) => r.title).join(", ") })}</p>
+                <h3 className={s.cardTitle}>
+                  {t("swIntelPay.latNewAsks")}</h3>
                 <ul className={s.list}>
-                  {n.newAsks.map((t) => <li key={t} className={s.item}>
-                    {t}</li>)}
+                  {n.newAsks.map((ask) => <li key={ask} className={s.item}>
+                    {ask}</li>)}
                 </ul>
-                <h3 className={s.cardTitle}>Competencies at this level
-                </h3>
+                <h3 className={s.cardTitle}>
+                  {t("swIntelPay.latCompetencies")}</h3>
                 <ul className={s.list}>
                   {n.newCompetencies.map((k) => (
                     <li key={k.title} className={s.item}>
@@ -119,27 +126,34 @@ function View(p: { l: LatticeData; money: boolean }) {
           </li>))}
       </ul>
       {!p.money ? null : (
-        <Section id="ip-lat-g" title="End-of-service estimate"
-          lede="From the labour-law formula, run by the engine.">
+        <Section id="ip-lat-g" title={t("swIntelPay.latEosTitle")}
+          lede={t("swIntelPay.latEosLede")}>
           <div className={s.tableWrap}>
             <table className={s.table}>
-              <caption className="visually-hidden">Estimate</caption>
-              <thead><tr><th scope="col">After</th><th scope="col">On</th>
-                <th scope="col" className={s.num}>At the current basic</th>
+              <caption className="visually-hidden">
+                {t("swIntelPay.latEstimate")}</caption>
+              <thead><tr>
+                <th scope="col">{t("swIntelPay.latColAfter")}</th>
+                <th scope="col">{t("swIntelPay.latColOn")}</th>
+                <th scope="col" className={s.num}>
+                  {t("swIntelPay.latColCurrent")}</th>
                 {l.projections.some((x) => x.atNextBasic !== null) ? (
-                  <th scope="col" className={s.num}>If the basic were the
-                    next grade's lowest</th>) : null}
-                <th scope="col">Note</th></tr></thead>
+                  <th scope="col" className={s.num}>
+                    {t("swIntelPay.latColNext")}</th>) : null}
+                <th scope="col">{t("swIntelPay.latColNote")}</th></tr></thead>
               <tbody>
                 {l.projections.map((x) => (
                   <tr key={x.years}>
-                    <td>{x.years} years</td><td>{day(x.date)}</td>
+                    <td>{t("swIntelPay.latYears", { count: x.years })}</td>
+                    <td>{day(x.date)}</td>
                     <td className={s.num}>{x.atCurrentBasic === null
-                      ? "Not applicable" : <Money value={x.atCurrentBasic}
+                      ? t("swIntelPay.latNotApplicable") : <Money
+                        value={x.atCurrentBasic}
                         size="sm" />}</td>
                     {l.projections.some((y) => y.atNextBasic !== null) ? (
-                      <td className={s.num}>{x.atNextBasic === null ? "None"
-                        : <Money value={x.atNextBasic} size="sm" />}</td>)
+                      <td className={s.num}>{x.atNextBasic === null
+                        ? t("swIntelPay.latNone") : <Money value={x.atNextBasic}
+                          size="sm" />}</td>)
                       : null}
                     <td>{x.note}</td>
                   </tr>))}
@@ -155,17 +169,24 @@ function View(p: { l: LatticeData; money: boolean }) {
   );
 }
 
-function latticeDoc(l: LatticeData, name: string, money: boolean): PdfDoc {
-  return { kind: "report", title: "Career lattice", subtitle: name,
+function latticeDoc(t: T, l: LatticeData, name: string,
+  money: boolean): PdfDoc {
+  return { kind: "report", title: t("swIntelPay.pageLattice"),
+    subtitle: name,
     sections: [
-      { heading: "Grades", table: { columns: ["Step", "Level", "New asks"],
-        rows: [[`${l.current.code} (now)`, l.current.levelName, "-"],
+      { heading: t("swIntelPay.latGrades"), table: {
+        columns: [t("swIntelPay.latColStep"), t("swIntelPay.latColLevel"),
+          t("swIntelPay.latColAsks")],
+        rows: [[t("swIntelPay.latCodeNow", { code: l.current.code }),
+          l.current.levelName, "-"],
           ...l.next.map((n) => [n.step.code, n.step.levelName,
-            n.newAsks.join("; ") || "No new asks"])] } },
-      ...(!money ? [] : [{ heading: "End-of-service estimate",
-        table: { columns: ["After", "On", "At the current basic"],
-          rows: l.projections.map((x) => [`${String(x.years)} years`,
+            n.newAsks.join("; ") || t("swIntelPay.latNoAsks")])] } },
+      ...(!money ? [] : [{ heading: t("swIntelPay.latEosTitle"),
+        table: { columns: [t("swIntelPay.latColAfter"),
+          t("swIntelPay.latColOn"), t("swIntelPay.latColCurrent")],
+          rows: l.projections.map((x) => [
+            t("swIntelPay.latYears", { count: x.years }),
             x.date, x.atCurrentBasic === null ? x.note
               : { fils: x.atCurrentBasic }]) } },
-      { heading: "Basis", paragraphs: l.assumptions }])] };
+      { heading: t("swIntelPay.basis"), paragraphs: l.assumptions }])] };
 }

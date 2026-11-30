@@ -5,6 +5,7 @@ import { nextOpsId } from "../../demo/intel-ops-state";
 import { useDemo } from "../../demo/state";
 import { nextTaskId } from "../../demo/tasks-state";
 import { hrefOf } from "../../demo/route";
+import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { PageHead, type HeaderState } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -96,10 +97,11 @@ export function Page(p: { id: string; title: string; lede: string;
   state?: HeaderState | undefined;
   back?: { label: string; href: string };
   actions?: ReactNode; children: ReactNode }) {
+  const { t } = useLocale();
   return (
     <section className={s.page} aria-labelledby={p.id}>
       <PageHead id={p.id} title={p.title} lede={p.lede}
-        state={p.state} back={p.back ?? { label: "Insight and operations",
+        state={p.state} back={p.back ?? { label: t("swIntelOps.insightTitle"),
           href: hrefOf("intel") }} actions={p.actions} />
       {p.children}
     </section>
@@ -108,25 +110,30 @@ export function Page(p: { id: string; title: string; lede: string;
 
 /** A page that does not exist or that this person may not open. */
 export function NotAvailable() {
+  const { t } = useLocale();
   return (
-    <Page id="intel-na" title="Not available"
-      lede="It may have been removed, or it is not yours to open."
-      back={{ label: "Home", href: hrefOf("home") }}>
+    <Page id="intel-na" title={t("swIntelOps.uiNotAvailable")}
+      lede={t("swIntelOps.uiNaLede")}
+      back={{ label: t("swIntelOps.homeLabel"), href: hrefOf("home") }}>
       <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
-        Go to Home</a></p>
+        {t("swIntelOps.uiGoHome")}</a></p>
     </Page>
   );
 }
 
 /** The route of a module the company has not switched on. */
 export function NotOn(p: { title: string; why: string; canSwitch: boolean }) {
+  const { t } = useLocale();
   return (
-    <Page id="intel-off" title={`${p.title} is not on for your company`}
-      lede={p.why} back={{ label: "Home", href: hrefOf("home") }}>
+    <Page id="intel-off"
+      title={t("swIntelOps.uiNotOnTitle", { title: p.title })}
+      lede={p.why}
+      back={{ label: t("swIntelOps.homeLabel"), href: hrefOf("home") }}>
       {p.canSwitch ? (
         <p><a className={`${b.btn} ${b.secondary}`}
-          href={hrefOf("intel", "ops-settings")}>Open the switches</a></p>
-      ) : <p className={s.muted}>HR switches modules on in Setup.</p>}
+          href={hrefOf("intel", "ops-settings")}>
+          {t("swIntelOps.uiOpenSwitches")}</a></p>
+      ) : <p className={s.muted}>{t("swIntelOps.uiHrSwitches")}</p>}
     </Page>
   );
 }
@@ -151,10 +158,11 @@ export function Basis(p: { children: ReactNode }) {
 /** The clash checker's warnings, with where each fact comes from. */
 export function ClashNotes(p: { warnings: readonly ClashWarning[];
   name: (id: string) => string }) {
+  const { t } = useLocale();
   if (p.warnings.length === 0) return null;
   return (
     <div role="status">
-      <ul className={s.list} aria-label="Calendar warnings">
+      <ul className={s.list} aria-label={t("swIntelOps.uiCalendarWarnings")}>
         {p.warnings.map((w) => (
           <li key={w.rule} className={s.warn}>
             <p>{w.words}</p>

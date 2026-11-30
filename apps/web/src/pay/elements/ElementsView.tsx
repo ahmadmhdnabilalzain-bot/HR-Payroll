@@ -1,3 +1,4 @@
+import { Skeleton, SkeletonGroup } from "../../ui/Skeleton";
 import { Suspense } from "react";
 import { fils, type Fils } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
@@ -119,7 +120,10 @@ function List(p: { o: El }) {
       <p className={s.honest}>{o.say("list.lede")}</p>
       <Switch o={o} which="useInNextRun" label="set.use"
         offText={o.say("set.useOff")}
-        onText={<Suspense fallback={null}><NextMonth o={o} /></Suspense>} />
+        onText={(
+          <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
+            <NextMonth o={o} />
+          </Suspense>)} />
       <p className={s.actions}>
         {o.canEdit && (
           <a className={`${b.btn} ${b.primary}`}
@@ -135,7 +139,7 @@ function List(p: { o: El }) {
           </ul>)}
       <h2 className={s.h2}>{o.say("set.title")}</h2>
       {on ? (
-        <Suspense fallback={<p className={s.muted}>…</p>}>
+        <Suspense fallback={<SkeletonGroup><Skeleton /></SkeletonGroup>}>
           <NextRun o={o} />
         </Suspense>
       ) : <p className={s.muted}>{o.say("next.off")}</p>}

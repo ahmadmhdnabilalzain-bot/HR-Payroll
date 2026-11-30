@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useExtras } from "../../demo/data/payroll-extras-load";
 import { Money } from "../../ui/Money";
 import { ReportPage } from "../../ui/templates";
@@ -15,26 +16,31 @@ export function ParallelRun() {
   const x = useExtras();
   const { state } = useDemo();
   const { m, signed } = useMoney();
+  const { t } = useLocale();
   const [id, setId] = useState(x.samples[0]!.id);
   const sample = x.samples.find((y) => y.id === id) ?? x.samples[0]!;
   const r = useMemo(() => x.compare(sample.text), [x, sample]);
   const rows = r.rows.map((y) => [y.name,
-    y.ours === null ? "Not in our run" : m(y.ours),
-    y.theirs === null ? "Not read" : m(y.theirs),
+    y.ours === null ? t("swSetup.parNotOurs") : m(y.ours),
+    y.theirs === null ? t("swSetup.parNotRead") : m(y.theirs),
     y.difference === null || y.difference === 0n ? ""
       : signed(y.difference), y.statusText, y.causeText]);
   return (
-    <ReportPage title="Parallel run: October"
-      period={`Our run against your current system. ${r.summaryText}`}
-      figure={{ label: "Net pay, ours", value: (
+    <ReportPage title={t("swSetup.parTitle")}
+      period={t("swSetup.parPeriod", { summary: r.summaryText })}
+      figure={{ label: t("swSetup.parNetOurs"), value: (
         <Money value={r.oursTotal} size="lg" tween={false} />) }}
-      columns={[{ label: "Person" }, { label: "Ours", end: true },
-        { label: "Old system", end: true },
-        { label: "Difference", end: true }, { label: "Result" },
-        { label: "Likely cause" }]}
+      columns={[{ label: t("swSetup.shPerson") },
+        { label: t("swSetup.parColOurs"), end: true },
+        { label: t("swSetup.parColOld"), end: true },
+        { label: t("swSetup.parColDiff"), end: true },
+        { label: t("swSetup.shResult") },
+        { label: t("swSetup.parColCause") }]}
       meta={(
-        <div className={s.controls} role="group" aria-label="Old system file">
-          <div className={s.segments} role="group" aria-label="Sample file">
+        <div className={s.controls} role="group"
+          aria-label={t("swSetup.parFileGroup")}>
+          <div className={s.segments} role="group"
+            aria-label={t("swSetup.parSampleGroup")}>
             {x.samples.map((y) => (
               <button key={y.id} type="button" className={s.segment}
                 aria-pressed={y.id === sample.id} onClick={() => setId(y.id)}>
@@ -43,16 +49,15 @@ export function ParallelRun() {
           </div>
           {!state.hideAmounts && (
             <details className={s.details}>
-              <summary>Show the file, {sample.fileName}</summary>
+              <summary>{t("swSetup.parShowFile",
+                { name: sample.fileName })}</summary>
               <pre className={s.file}>{sample.text}</pre>
             </details>
           )}
         </div>
       )}
       rows={rows} csvName={`parallel-run-${sample.id}-2026-10.csv`}
-      note={`${sample.note} Old system total ${m(r.theirsTotal)}. Each ` +
-        "likely cause is the difference we get when we run " +
-        "the person's month on the old system's assumption, as set up in " +
-        "this sample. Nothing is imported."} />
+      note={t("swSetup.parNote", { note: sample.note,
+        total: m(r.theirsTotal) })} />
   );
 }

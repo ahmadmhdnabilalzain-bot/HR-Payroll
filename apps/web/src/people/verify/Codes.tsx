@@ -1,3 +1,4 @@
+import type { T } from "../../i18n/t";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -126,25 +127,27 @@ export function CodeRecord(props: { id: string }) {
           </div>) },
         { id: "details", label: V.details, render: () => (
           <KeyValues items={[
-            { label: "Person", value: <a href={hrefOf("people",
+            { label: t("swPeopleRest.waitColPerson"),
+              value: <a href={hrefOf("people",
               l.employeeId)}>{nameOf(l.employeeId)}</a> },
-            { label: "Issued by", value: l.issuedBy },
+            { label: t("swPeopleRest.verIssuedBy"), value: l.issuedBy },
             { label: V.code, value: l.code },
           ]} />) },
         { id: "history", label: V.history, render: () => (
-          <History items={historyOf(l, lang, nameOf, roleOf)} />) },
+          <History items={historyOf(l, lang, nameOf, roleOf, t)} />) },
       ]} />
   );
 }
 
 function historyOf(l: CodeRow, lang: "en" | "ar",
-  nameOf: (id: string) => string, roleOf: (id: string) => string)
-  : HistoryItem[] {
-  const out: HistoryItem[] = [{ text: "Issued with this code",
+  nameOf: (id: string) => string, roleOf: (id: string) => string,
+  t: T): HistoryItem[] {
+  const out: HistoryItem[] = [{ text: t("swPeopleRest.verIssuedWith"),
     when: whenOf(l.issuedOn.iso, lang), tone: "ok" }];
   if (l.status === "withdrawn") {
-    out.push({ text: l.step === null ? "Code withdrawn"
-      : `Code withdrawn by ${nameOf(l.step.by)}, ${roleOf(l.step.by)}`,
+    out.push({ text: l.step === null ? t("swPeopleRest.verCodeWithdrawn")
+      : t("swPeopleRest.verCodeWithdrawnBy", { name: nameOf(l.step.by),
+        role: roleOf(l.step.by) }),
     when: l.withdrawnOn === null ? "" : whenOf(l.withdrawnOn.iso, lang),
     tone: "quiet" });
   }

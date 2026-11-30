@@ -1,32 +1,32 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { T } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { Sheet, StatusPill } from "../ui/templates";
 import t from "../ui/templates/templates.module.css";
 import { useFleetActions, useWorld } from "./actions";
 import { FINE_TEXT, fineById, type FineView } from "./model";
-import { COUNSEL_FLAG, dayWord, momentWord, TONE } from "./words";
+import { dayWord, momentWord, TONE } from "./words";
 import s from "../asks/asks.module.css";
 
-const who = (id: string | null, name: (i: string) => string): string =>
-  id === null ? "nobody" : name(id);
+const who = (id: string | null, name: (i: string) => string,
+  tr: T): string => id === null ? tr("swFleetIt.fnNobody") : name(id);
 
 /** How the driver was found, in a sentence the driver can check. */
 export function foundWords(f: FineView, plate: string,
-  name: (id: string) => string): string {
-  if (f.how === "picked") return "Picked by HR: no one held the car at " +
-    "that time.";
+  name: (id: string) => string, tr: T): string {
+  if (f.how === "picked") return tr("swFleetIt.fnPicked");
   if (f.how === "none" || f.assignment === null) {
-    return "No driver on record: the car was not given to anyone at " +
-      `${momentWord(f.fine.at)} (between holders, in the workshop or not ` +
-      "assigned yet).";
+    return tr("swFleetIt.fnNoDriver", { when: momentWord(f.fine.at) });
   }
   const a = f.assignment;
-  return `Found by the system: ${name(a.employeeId)} held ${plate} from ${
-    momentWord(a.from)} ${a.to === null ? "until now"
-      : `to ${momentWord(a.to)}`}, which covers ${momentWord(f.fine.at)}.`;
+  const v = { name: name(a.employeeId), plate, from: momentWord(a.from),
+    at: momentWord(f.fine.at), to: a.to === null ? "" : momentWord(a.to) };
+  return tr(a.to === null ? "swFleetIt.fnFoundNow" : "swFleetIt.fnFoundTo",
+    v);
 }
 
 /**
@@ -38,6 +38,7 @@ export function foundWords(f: FineView, plate: string,
  */
 export function FineActions(p: { id: string }) {
   const { data, state } = useDemo();
+  const { t: tr } = useLocale();
   const act = useFleetActions();
   const w = useWorld();
   const f = fineById(w, p.id);
@@ -64,131 +65,137 @@ export function FineActions(p: { id: string }) {
   return (
     <div className={s.form}>
       <dl className={s.facts}>
-        <div className={s.factRow}><dt>Amount</dt>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnAmount")}</dt>
           <dd><Money value={f.fine.amount} size="sm" /></dd></div>
-        <div className={s.factRow}><dt>Black points</dt>
-          <dd>{f.fine.points} (as printed on the notice)</dd></div>
-        <div className={s.factRow}><dt>Due</dt>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnBlackPoints")}</dt>
+          <dd>{tr("swFleetIt.fnPointsPrinted", { points: f.fine.points })}
+          </dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnDue")}</dt>
           <dd>{dayWord(f.fine.dueOn)}</dd></div>
-        <div className={s.factRow}><dt>Early-payment window</dt>
-          <dd>{f.fine.discountEndsOn === null ? "None on the notice"
-            : `Ends ${dayWord(f.fine.discountEndsOn)} (as printed)`}</dd>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnEarlyWindow")}</dt>
+          <dd>{f.fine.discountEndsOn === null ?
+            tr("swFleetIt.fnNoneNotice") : tr("swFleetIt.fnEndsPrinted", {
+              date: dayWord(f.fine.discountEndsOn) })}</dd>
         </div>
-        <div className={s.factRow}><dt>Driver</dt>
-          <dd>{who(f.driverId, name)}</dd></div>
-        <div className={s.factRow}><dt>How it was found</dt>
-          <dd>{foundWords(f, plate, name)}</dd></div>
-        <div className={s.factRow}><dt>Driver told</dt>
-          <dd>{f.notifiedOn === null ? "Not yet: no driver"
-            : `In the app on ${dayWord(f.notifiedOn)}${f.acknowledgedOn ===
-              null ? "" : `; seen on ${dayWord(f.acknowledgedOn)}`}`}</dd>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnDriver")}</dt>
+          <dd>{who(f.driverId, name, tr)}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnHowFound")}</dt>
+          <dd>{foundWords(f, plate, name, tr)}</dd></div>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnDriverTold")}</dt>
+          <dd>{f.notifiedOn === null ? tr("swFleetIt.fnNotYet")
+            : f.acknowledgedOn === null ? tr("swFleetIt.fnToldApp", {
+              date: dayWord(f.notifiedOn) }) : tr("swFleetIt.fnToldSeen", {
+              date: dayWord(f.notifiedOn),
+              seen: dayWord(f.acknowledgedOn) })}</dd>
         </div>
-        <div className={s.factRow}><dt>Status</dt>
+        <div className={s.factRow}><dt>{tr("swFleetIt.fnStatus")}</dt>
           <dd><StatusPill tone={TONE[f.status]}>{FINE_TEXT[f.status]}
           </StatusPill></dd></div>
       </dl>
       {f.payable !== null && f.payable.state !== "declined" && (
         <p>{f.payable.state === "waiting"
-          ? `Payment by the company: waiting for the General manager's ` +
-            `sign-off. Asked by ${name(f.payable.maker)}.`
-          : `Payment by the company signed off by ${name(
-            f.payable.signer ?? "")} on ${dayWord(f.payable.signedOn ??
-            "")}. Finance pays it; nothing is paid by this page.`}</p>)}
+          ? tr("swFleetIt.fnPayWaiting", { name: name(f.payable.maker) })
+          : tr("swFleetIt.fnPaySigned", { name: name(f.payable.signer ??
+            ""), date: dayWord(f.payable.signedOn ?? "") })}</p>)}
       {f.payable?.state === "declined" && (
-        <p className={s.muted}>The payment was declined by {name(
-          f.payable.signer ?? "")}.</p>)}
+        <p className={s.muted}>{tr("swFleetIt.fnPayDeclined", { name: name(
+          f.payable.signer ?? "") })}</p>)}
       {f.recovery !== null && f.recovery.state !== "declined" && (
         <>
           <p>{f.recovery.state === "waiting"
-            ? "Recovery from the employee: a proposal, waiting for the " +
-              `General manager's sign-off. Proposed by ${name(
-                f.recovery.maker)}.`
+            ? tr("swFleetIt.fnRecWaiting", { name: name(f.recovery.maker) })
             : f.recovery.state === "signed"
-              ? `Recovery proposal signed off by ${name(f.recovery.signer ??
-                "")}. HR books it in the deductions flow if counsel ` +
-                "allows it; this page deducts nothing."
-              : "Recorded as recovered. No pay data was changed here."}</p>
-          <p className={s.warn}>{COUNSEL_FLAG}</p>
+              ? tr("swFleetIt.fnRecSigned", { name: name(f.recovery.signer ??
+                "") })
+              : tr("swFleetIt.fnRecRecovered")}</p>
+          <p className={s.warn}>{tr("swFleetIt.fnCounsel")}</p>
         </>)}
       {f.recovery?.state === "declined" && (
-        <p className={s.muted}>The recovery proposal was declined.</p>)}
+        <p className={s.muted}>{tr("swFleetIt.fnRecDeclined")}</p>)}
       {f.dispute !== null && (
-        <p>Disputed by {name(f.dispute.by)} on {dayWord(f.dispute.on)}:{" "}
-          {f.dispute.note}. HR has a task.{" "}
-          <a href={hrefOf("me", "tasks")}>Open tasks</a></p>)}
+        <p>{tr("swFleetIt.fnDisputed", { name: name(f.dispute.by),
+          date: dayWord(f.dispute.on), note: f.dispute.note })}{" "}
+          <a href={hrefOf("me", "tasks")}>{tr("swFleetIt.fnOpenTasks")}</a>
+        </p>)}
       <div className={s.actions}>
         {mine && open && f.acknowledgedOn === null && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => act.log({ kind: "ack", fineId: f.id },
-              "Noted. HR can see you have seen it.")}>
-            I have seen this fine</button>)}
+              tr("swFleetIt.fnSeenToast"))}>
+            {tr("swFleetIt.fnSeen")}</button>)}
         {role === "hr" && open && f.how === "none" && (
           <>
-            <label className={t.field}>Driver
+            <label className={t.field}>{tr("swFleetIt.fnDriver")}
               <select value={pick} onChange={(e) => setPick(e.target.value)}>
-                <option value="">Pick a person</option>
+                <option value="">{tr("swFleetIt.fnPickPerson")}</option>
                 {data.people.people().map((x) => (
                   <option key={x.id} value={x.id}>{x.name.en}</option>))}
               </select></label>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               disabled={pick === ""} onClick={() => act.log({
                 kind: "driver", fineId: f.id, employeeId: pick },
-              "Driver set. They are told in the app.")}>
-              Use this driver</button>
+              tr("swFleetIt.fnDriverSet"))}>
+              {tr("swFleetIt.fnUseDriver")}</button>
           </>)}
         {role === "hr" && free && (
           <>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => act.log({ kind: "pay", fineId: f.id },
-                "Payment asked for. It waits for a sign-off.")}>
-              Pay by company</button>
+                tr("swFleetIt.fnPayAsked"))}>
+              {tr("swFleetIt.fnPayByCompany")}</button>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               disabled={f.driverId === null} onClick={() => act.log({
                 kind: "recover", fineId: f.id },
-              "Recovery proposed. Nothing is deducted.")}>
-              Propose recovery from the employee</button>
+              tr("swFleetIt.fnRecProposed"))}>
+              {tr("swFleetIt.fnProposeRec")}</button>
           </>)}
         {role === "hr" && f.payable?.state === "waiting" &&
           f.payable.maker === me && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => back("pay")}>Take the payment back</button>)}
+            onClick={() => back("pay")}>
+            {tr("swFleetIt.fnTakePayBack")}</button>)}
         {role === "hr" && f.recovery?.state === "waiting" &&
           f.recovery.maker === me && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => back("recover")}>Take the proposal back</button>)}
+            onClick={() => back("recover")}>
+            {tr("swFleetIt.fnTakePropBack")}</button>)}
         {role === "hr" && f.recovery?.state === "signed" && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => act.log({ kind: "recovered", fineId: f.id },
-              "Recorded as recovered.")}>Record as recovered</button>)}
+              tr("swFleetIt.fnRecordedToast"))}>
+            {tr("swFleetIt.fnRecordRecovered")}</button>)}
         {role === "gm" && f.waiting !== null && f.driverId !== me && (
           <>
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => act.log({ kind: "sign", fineId: f.id,
                 of: f.waiting === "payable" ? "payable" : "recovery",
-                verdict: "sign" }, "Signed off.")}>Sign off</button>
+                verdict: "sign" }, tr("swFleetIt.fnSignedToast"))}>
+              {tr("swFleetIt.fnSignOff")}</button>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => act.log({ kind: "sign", fineId: f.id,
                 of: f.waiting === "payable" ? "payable" : "recovery",
-                verdict: "decline" }, "Declined.")}>Decline</button>
+                verdict: "decline" }, tr("swFleetIt.fnDeclinedToast"))}>
+              {tr("swFleetIt.fnDecline")}</button>
           </>)}
         {role === "gm" && f.waiting !== null && f.driverId === me && (
-          <span className={s.muted}>This fine is yours: someone else
-            signs it off.</span>)}
+          <span className={s.muted}>{tr("swFleetIt.fnYours")}</span>)}
         {(mine || role === "hr") && open && f.dispute === null &&
           f.payable?.state !== "signed" && f.recovery?.state !== "signed" &&
           f.recovery?.state !== "recovered" && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={() => setSheet(true)}>Dispute this fine</button>)}
+            onClick={() => setSheet(true)}>
+            {tr("swFleetIt.fnDispute")}</button>)}
         {role === "hr" && open && (f.payable?.state === "signed" ||
           f.recovery?.state === "recovered" || f.dispute !== null) && (
           <button type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => act.log({ kind: "close", fineId: f.id },
-              "Fine closed.")}>Close the fine</button>)}
+              tr("swFleetIt.fnClosedToast"))}>
+            {tr("swFleetIt.fnCloseFine")}</button>)}
       </div>
       <Sheet open={sheet} onClose={() => setSheet(false)}
-        title="Dispute this fine">
+        title={tr("swFleetIt.fnDispute")}>
         <div className={s.form}>
-          <label className={t.field}>Why it is wrong
+          <label className={t.field}>{tr("swFleetIt.fnWhyWrong")}
             <textarea rows={3} value={text} onChange={(e) =>
               setText(e.target.value)} /></label>
           <div className={s.actions}>
@@ -197,9 +204,10 @@ export function FineActions(p: { id: string }) {
                 act.dispute(f, text.trim());
                 setSheet(false);
                 setText("");
-              }}>Send the dispute</button>
+              }}>{tr("swFleetIt.fnSendDispute")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => setSheet(false)}>Cancel</button>
+              onClick={() => setSheet(false)}>
+              {tr("swFleetIt.fnCancel")}</button>
           </div>
         </div>
       </Sheet>

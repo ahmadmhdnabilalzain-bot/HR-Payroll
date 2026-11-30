@@ -3,6 +3,7 @@ import { ExplainPanel } from "../../components/explain";
 import { useClockActions } from "../../clock/useClock";
 import { useRunDetail } from "../../demo/useRunDetail";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { ShareWithPro } from "../../pro/ShareWithPro";
 import { expiryFeed } from "../../people/expiry/model";
 import b from "../../ui/button.module.css";
@@ -87,6 +88,7 @@ function Confirm(p: { offer: Offer }) {
   useEffect(() => {
     if (!shown) clearHost();
   }, [shown]);
+  const { t } = useLocale();
   const go = (): void => {
     const out = p.offer.run();
     if (out !== undefined) toast.show(out.message, out.undo);
@@ -104,9 +106,9 @@ function Confirm(p: { offer: Offer }) {
             {p.offer.preview}</p>
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={done}>Cancel</button>
+              onClick={done}>{t("swMisc.actCancel")}</button>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              autoFocus onClick={go}>Confirm</button>
+              autoFocus onClick={go}>{t("swMisc.actConfirm")}</button>
           </div>
         </div>
       )}

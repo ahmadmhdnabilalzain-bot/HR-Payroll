@@ -1,13 +1,15 @@
 import type { HiringCandidate } from "../../demo/data/moves-types";
+import { useLocale } from "../../i18n/LocaleProvider";
 import s from "./moves.module.css";
 
 /** A candidate's interviews: date, result, who sat on the panel. */
 export function Interviews(p: { list: HiringCandidate["interviews"] }) {
+  const { t } = useLocale();
   if (p.list.length === 0) {
-    return <p className={s.quiet}>No interviews yet.</p>;
+    return <p className={s.quiet}>{t("swHiring.intNone")}</p>;
   }
   return (
-    <ul className={s.group} aria-label="Interviews">
+    <ul className={s.group} aria-label={t("swHiring.intAria")}>
       {p.list.map((i) => (
         <li key={i.date.iso}>
           <div className={s.item}>

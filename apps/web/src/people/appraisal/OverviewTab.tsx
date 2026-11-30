@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import {
   APPR_STAGES,
@@ -25,12 +26,15 @@ const DATE_OF: Record<ApprStageId, keyof ApprStageDates> = {
   self: "selfDue", manager: "managerDue", calibration: "calibrationDue",
   signoff: "signoffDue", shared: "sharedOn" };
 
-const LATE_WORD = { self: "self review", manager: "manager review",
-  calibration: "calibration", signoff: "sign-off" } as const;
+const LATE_WORD = { self: "swPeopleRest.ovLateSelf",
+  manager: "swPeopleRest.ovLateManager",
+  calibration: "swPeopleRest.ovLateCalibration",
+  signoff: "swPeopleRest.ovLateSignoff" } as const;
 
 /** Stages, progress, who is late and the reminder rule. */
 export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
   late: ApprLate[] }) {
+  const { t } = useLocale();
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const [preview, setPreview] = useState("");
@@ -47,9 +51,10 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
     ...(["selfDue", "managerDue", "calibrationDue"] as const).map((k):
     [string, string] => {
       const iso = addDays(dates[k], 1);
-      return [iso, `${shortDay(iso)}, the day after ${
-        k === "selfDue" ? "self reviews" : k === "managerDue"
-          ? "manager reviews" : "calibration"} are due`];
+      return [iso, t("swPeopleRest.ovDayAfter", { date: shortDay(iso),
+        what: t(k === "selfDue" ? "swPeopleRest.ovDueSelf"
+          : k === "managerDue" ? "swPeopleRest.ovDueManager"
+            : "swPeopleRest.ovDueCalibration") })];
     })];
   const firstSelf = rows.filter((r) => !r.selfSent);
   const due = dates.selfDue >= day && firstSelf.length > 0;
@@ -65,8 +70,8 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
   };
   return (
     <div className={s.stack}>
-      <section className={s.block} aria-label="Stages">
-        <h2 className={s.blockTitle}>Stages</h2>
+      <section className={s.block} aria-label={t("swPeopleRest.ovStages")}>
+        <h2 className={s.blockTitle}>{t("swPeopleRest.ovStages")}</h2>
         <ol className={s.steps}>
           {APPR_STAGES.map((st, i) => {
             const d = dates[DATE_OF[st.id]];
@@ -95,7 +100,7 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
         <p className={s.muted}>{scopeText(data, c.spec)}.</p>
       </section>
       <section className={s.block} aria-label={W.late}>
-        <h2 className={s.blockTitle}>Who is late</h2>
+        <h2 className={s.blockTitle}>{t("swPeopleRest.ovWhoLate")}</h2>
         <div className={s.field}>
           <label htmlFor="pv">{W.preview}</label>
           <select id="pv" value={preview}
@@ -107,8 +112,9 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
         </div>
         {late.length === 0 ? (
           <p>{W.lateNone}{due ? ` ${fill(W.nextDue, { n: firstSelf.length,
-            date: shortDay(dates.selfDue), days: `${daysBetween(day,
-              dates.selfDue)} days` })}` : ""}</p>
+            date: shortDay(dates.selfDue), days: t("swPeopleRest.ovDays",
+              { count: daysBetween(day,
+              dates.selfDue) }) })}` : ""}</p>
         ) : (
           <ul className={s.rows}>
             {late.map((l) => (
@@ -117,10 +123,10 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
                 <a className={s.rowMain} href={l.reviewId === null
                   ? growthHref("appraisals", c.spec.id, "calibration")
                   : hrefOf("people", "appraisal", l.reviewId)}>
-                  {nameOf(l.ownerId)}: {LATE_WORD[l.kind]}
-                  <small>{l.daysLate} {l.daysLate === 1 ? "day" : "days"}{" "}
-                    late, was due {shortDay(l.dueOn)}. Goes to {
-                    nameOf(l.escalateTo)} next.</small>
+                  {nameOf(l.ownerId)}: {t(LATE_WORD[l.kind])}
+                  <small>{t("swPeopleRest.ovLateLine", { count: l.daysLate,
+                    date: shortDay(l.dueOn),
+                    name: nameOf(l.escalateTo) })}</small>
                 </a>
               </li>))}
           </ul>)}

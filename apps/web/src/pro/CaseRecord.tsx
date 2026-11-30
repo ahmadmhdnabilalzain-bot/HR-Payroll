@@ -130,6 +130,7 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
   const say = sayIn(useLocale().lang);
   const toast = useToast();
   const mask = useMaskText();
+  const { t } = useLocale();
   const [reason, setReason] = useState("");
   const q = p.q;
   const decide = (outcome: "signed-off" | "declined"): void => {
@@ -151,7 +152,7 @@ function QuoteRow(p: { q: QuoteView; hr: boolean }) {
         <Facts items={data.pro.feeKinds.map((k): [string, React.ReactNode] =>
           [data.pro.feeWord[k], <Money key={k} value={q.fees[k]} />])
           .concat([[say("cr.covers"), mask(q.description)],
-            ["Valid until", dayText(q.validUntil, "en")],
+            [t("swProMeDocs.proValidUntil"), dayText(q.validUntil, "en")],
             [say("cr.file"), `${q.fileName} (${q.fileSize})`]])} />
         {q.flags.map((f) => <p key={f} className={s.flag}>{f}</p>)}
         {q.decision === null && p.hr && (
@@ -195,7 +196,7 @@ export function CaseRecord(p: { id: string }) {
   const hr = isHr(seatOf(state));
   const fin = mayView(seatOfState(state));
   if (c === undefined || c.row === undefined) {
-    return <NotFound what="case" back="PRO cases" href={caseHref()} />;
+    return <NotFound what="case" back={say("cr.cases")} href={caseHref()} />;
   }
   const pkg = buildPackage(data, c.row, { ref: c.case.ref,
     note: c.case.note, deadline: c.case.deadline });

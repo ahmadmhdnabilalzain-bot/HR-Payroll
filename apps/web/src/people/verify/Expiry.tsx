@@ -9,7 +9,7 @@ import { leftWord, V } from "./words";
 /** P54: every dated paper, scans taken in here included. */
 export function Expiry() {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const rows = expiryRows(data, state, lang);
   const nameOf = (id: string): string =>
     data.people.person(id)?.name[lang] ?? id;
@@ -20,9 +20,9 @@ export function Expiry() {
       rowHref={(r) => hrefOf("people", "files", "documents", r.employeeId)}
       segments={[
         { id: "all", label: V.segAll, match: () => true },
-        { id: "soon", label: "Within 90 days",
+        { id: "soon", label: t("swPeopleRest.verWithin90"),
           match: (r) => r.daysLeft <= 90 },
-        { id: "taken", label: "Taken in", match: (r) =>
+        { id: "taken", label: t("swPeopleRest.verTakenIn"), match: (r) =>
           r.via === "Taken in" },
       ]}
       columns={[

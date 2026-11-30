@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
 import b from "../../ui/button.module.css";
@@ -15,50 +16,50 @@ import { buildTable, examplesOf } from "./model";
  * only (no pay) and changes nothing.
  */
 export function Table(_p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDeskLite();
   const [text, setText] = useState("");
   const built = buildTable(c, text);
   const rows = rowsOf(built, c.asOf);
   return (
-    <Page id="table" title="Build a staff table"
-      state={built.understood ? { word: `${String(rows.length)} ${rows.length
-        === 1 ? "person" : "people"}` } : text.trim() === ""
-        ? { word: "Ready" } : { word: "No filter found",
+    <Page id="table" title={t("swDesk.tableTitle")}
+      state={built.understood ? { word: t("swW2F.tablePeopleN",
+        { count: String(rows.length) }) } : text.trim() === ""
+        ? { word: t("swW2F.tableReady") } : { word: t("swW2F.tableNoFilter"),
           tone: "warning" }}
-      lede="Say which people you want, in a sentence. The page builds the
-        table and shows the filters it used.">
+      lede={t("swDesk.tableLede")}>
       <form className={s.form} onSubmit={(e) => e.preventDefault()}>
-        <label className={s.field}>Which people?
+        <label className={s.field}>{t("swDesk.tableField")}
           <input className={s.input} type="search" value={text}
             maxLength={160} onChange={(e) => setText(e.target.value)} />
         </label>
-        <div className={s.actions} aria-label="Examples">
+        <div className={s.actions} aria-label={t("swDesk.tableExamples")}>
           {examplesOf(c).map((x) => (
             <button key={x} type="button" className={`${b.btn} ${b.quiet}`}
               onClick={() => setText(x)}>{x}</button>))}
         </div>
       </form>
       {text.trim() !== "" && !built.understood && (
-        <p className={s.warn} role="status">I found no filter in those
-          words. Name a department, a job word, a status such as
-          probation, or a date such as "joined after 1 July 2026".</p>)}
+        <p className={s.warn} role="status">{t("swDesk.tableNoFilter",
+          { example: "joined after 1 July 2026" })}</p>)}
       {built.understood && (
         <>
-          <section className={s.section} aria-label="Filters used">
-            <h2 className={s.h2}>Filters used</h2>
+          <section className={s.section} aria-label={t("swDesk.tableFilters")}>
+            <h2 className={s.h2}>{t("swDesk.tableFilters")}</h2>
             <ul className={s.names}>
               {built.filters.map((f) => <li key={f}><Pill>{f}</Pill></li>)}
             </ul>
             {built.unread.length > 0 && (
-              <p className={s.meta}>Not read: {built.unread.join(", ")}.
-                </p>)}
+              <p className={s.meta}>{t("swDesk.tableUnread",
+                { words: built.unread.join(", ") })}</p>)}
           </section>
-          <Strip items={[["People", built.people.length]]} />
+          <Strip items={[[t("swDesk.tableStatPeople"),
+            built.people.length]]} />
           {built.people.length === 0 ? (
-            <p className={s.muted}>Nobody matches those filters.</p>
+            <p className={s.muted}>{t("swDesk.tableNobody")}</p>
           ) : (
             <div className={s.tableWrap}>
-              <table className={s.table} aria-label="Staff table">
+              <table className={s.table} aria-label={t("swDesk.tableLabel")}>
                 <thead><tr>{COLUMNS.map((x) => <th key={x}>{x}</th>)}
                 </tr></thead>
                 <tbody>
@@ -77,11 +78,7 @@ export function Table(_p: { rest: string[] }) {
               doc={() => tableDoc(built, text, c.asOf)} />
           </div>
         </>)}
-      <Basis>Read from: the staff list (names, staff numbers,
-        departments, roles, status, joining dates, who each person reports
-        to). Every word that became a filter is shown above; a word that
-        did not is listed as not read. No pay is read, and nothing you
-        type is kept.</Basis>
+      <Basis>{t("swDesk.tableBasis")}</Basis>
     </Page>
   );
 }

@@ -1,5 +1,6 @@
 import { hrefOf } from "../demo/route";
 import { useOptionalDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { canSee } from "../demo/time-off";
 import { Avatar } from "./Avatar";
 import s from "./GradeChip.module.css";
@@ -14,6 +15,7 @@ import s from "./GradeChip.module.css";
 export function GradeChip(p: { id: string | null | undefined;
   className?: string | undefined }) {
   const demo = useOptionalDemo();
+  const { t } = useLocale();
   if (demo === null || p.id === null || p.id === undefined ||
     p.id === "") return null;
   const g = demo.data.grades.of(p.id);
@@ -21,7 +23,7 @@ export function GradeChip(p: { id: string | null | undefined;
   return (
     <span className={`${s.chip} ${p.className ?? ""}`} title={g.text}
       data-grade={g.code}>
-      <span className="visually-hidden">{" Grade "}</span>
+      <span className="visually-hidden">{` ${t("swMisc.uiGrade")} `}</span>
       {g.code}
       <span className="visually-hidden">, {g.levelName}</span>
     </span>
@@ -43,6 +45,7 @@ export function personHref(allowed: boolean, id: string): string {
 export function ReportsToLine(p: { id: string | null | undefined;
   className?: string | undefined; links?: boolean }) {
   const demo = useOptionalDemo();
+  const { t } = useLocale();
   if (demo === null || p.id === null || p.id === undefined ||
     p.id === "") return null;
   const { data, state } = demo;
@@ -53,7 +56,7 @@ export function ReportsToLine(p: { id: string | null | undefined;
     : <a href={personHref(canSee(data, state, id), id)}>{name}</a>;
   return (
     <p className={`${s.line} ${p.className ?? ""}`} data-reports-to="">
-      <span>Reports to</span>{" "}
+      <span>{t("swMisc.uiReportsTo")}</span>{" "}
       {r.manager === null ? <span>{r.managerText}</span> : (
         <span>
           {who(r.manager.employeeId, r.manager.name)}
@@ -64,7 +67,7 @@ export function ReportsToLine(p: { id: string | null | undefined;
       {r.dotted !== null && " "}
       {r.dotted !== null && (
         <span data-dotted="">
-          {"· Dotted line to "}
+          {`· ${t("swMisc.uiDotted")} `}
           {who(r.dotted.employeeId, r.dotted.name)}
           <GradeChip id={r.dotted.employeeId} />
           {` for ${r.dotted.for}`}

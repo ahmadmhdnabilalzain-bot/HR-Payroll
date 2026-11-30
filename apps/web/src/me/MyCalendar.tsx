@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../demo/route";
+import { useLocale } from "../i18n/LocaleProvider";
 import { mayOpen } from "../nav/registry";
 import { requestRows, visibleIds } from "../demo/time-off";
 import { leaveHref } from "../timeoff/leaveHref";
@@ -25,6 +26,7 @@ const shift = (ym: string, step: number): string => {
  */
 export function MyCalendar() {
   const p = useRequests();
+  const { t } = useLocale();
   const [month, setMonth] = useState(p.data.requests.asOf.slice(0, 7));
   const me = p.me;
   const manager = p.state.role === "manager";
@@ -41,13 +43,17 @@ export function MyCalendar() {
   const to = (section: Parameters<typeof hrefOf>[0], ...rest: string[])
     : string | undefined => mayOpen(p.state.role, { section, rest } as
     Parameters<typeof mayOpen>[1]) ? hrefOf(section, ...rest) : undefined;
+  const leaveLabel = (typeId: string, waiting: boolean): string => {
+    const name = types.find((x) => x.id === typeId)?.name[p.lang] ??
+      t("swProMeDocs.meCalLeave");
+    return waiting ? t("swProMeDocs.meCalLeaveWaiting", { name }) : name;
+  };
   const events: CalEvent[] = [
     ...leave.map((r): CalEvent => ({ rowId: r.employeeId,
       href: leaveHref(p.data, p.state, r.employeeId),
       start: r.startDate, end: r.endDate,
       tone: r.state === "booked" ? "booked" : "waiting",
-      label: `${types.find((t) => t.id === r.leaveTypeId)?.name[p.lang] ??
-        "Leave"}${r.state === "waiting" ? ", waiting" : ""}` })),
+      label: leaveLabel(r.leaveTypeId, r.state === "waiting") })),
     ...marks.filter((m) => m.kind === "holiday").map((m): CalEvent => ({
       rowId: "company", start: m.from, end: m.to, tone: "holiday",
       label: m.label, href: to("me", "policies") })),
@@ -57,7 +63,8 @@ export function MyCalendar() {
     ...marks.filter((m) => m.kind === "training" &&
       m.employeeId !== null && who.includes(m.employeeId))
       .map((m): CalEvent => ({ rowId: m.employeeId ?? "", start: m.from,
-        end: m.to, tone: "shift", label: `Training: ${m.label}`,
+        end: m.to, tone: "shift",
+        label: t("swProMeDocs.meCalTraining", { label: m.label }),
         href: to("people", "talent", "training") })),
     ...feedEntries(p.state.meetings.items, me, month, p.lang).map(
       (f): CalEvent => ({ rowId: me, start: f.day, end: f.day,
@@ -68,25 +75,27 @@ export function MyCalendar() {
     e.start <= `${month}-31`).sort((a, c) =>
     a.start.localeCompare(c.start));
   return (
-    <MonthCalendar title="My calendar"
-      lede={manager ? "Your leave and your team's, public holidays, " +
-        "payday and training. Holiday dates are expected dates."
-        : "Your leave, public holidays, payday and training. Holiday " +
-          "dates are expected dates."}
+    <MonthCalendar title={t("swProMeDocs.meCalTitle")}
+      lede={manager ? t("swProMeDocs.meCalLedeManager")
+        : t("swProMeDocs.meCalLede")}
       month={month} monthLabel={`${MONTHS[Number(m) - 1] ?? ""} ${y ?? ""}`}
-      rows={[...who.map((id) => ({ id, label: id === me ? "Me"
-        : p.nameOf(id) })), { id: "company", label: "Holidays" },
-      { id: "pay", label: "Pay dates" }]}
+      rows={[...who.map((id) => ({ id, label: id === me
+        ? t("swProMeDocs.meCalMe") : p.nameOf(id) })),
+      { id: "company", label: t("swProMeDocs.meCalHolidays") },
+      { id: "pay", label: t("swProMeDocs.meCalPayDates") }]}
       events={events} agenda={false}
-      legend={{ booked: "Leave, booked", waiting: "Leave, waiting",
-        holiday: "Public holiday", shift: "Pay date or training" }}
+      legend={{ booked: t("swProMeDocs.meCalLegendBooked"),
+        waiting: t("swProMeDocs.meCalLegendWaiting"),
+        holiday: t("swProMeDocs.meCalLegendHoliday"),
+        shift: t("swProMeDocs.meCalLegendShift") }}
       onMonth={(step) => setMonth(shift(month, step))}>
-      {list.length === 0 ? <p>Nothing is planned this month.</p> : (
+      {list.length === 0 ? <p>{t("swProMeDocs.meCalNothing")}</p> : (
         <History items={list.map((e) => ({ text: e.rowId === me ||
           e.rowId === "company" || e.rowId === "pay" ? e.label
           : `${p.nameOf(e.rowId)}: ${e.label}`,
         when: e.start === e.end ? p.when(e.start)
-          : `${p.when(e.start)} to ${p.when(e.end)}`,
+          : t("swProMeDocs.meCalRange", { from: p.when(e.start),
+          to: p.when(e.end) }),
         tone: e.tone === "booked" ? "ok" : e.tone === "waiting" ? "warn"
           : "info", href: e.href }))} />
       )}

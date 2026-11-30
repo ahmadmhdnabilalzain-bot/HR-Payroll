@@ -1,3 +1,4 @@
+import { useLocale } from "../i18n/LocaleProvider";
 import { useState } from "react";
 import { trailArrow } from "../i18n/arrow";
 import type { Person } from "../demo/data/people-types";
@@ -156,11 +157,13 @@ export function Kpis(q: { person: Person }) {
 /** The Requests view of the profile: the person's leave requests as
  * the viewer may see them, with the usual decide and withdraw. */
 export function PersonRequests(q: { person: Person }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const rows = requestRows(data, state).filter((r) =>
     r.employeeId === q.person.id);
   return (
-    <RequestList title="Leave requests" rows={rows}
-      empty={`No leave requests from ${q.person.name.en} yet.`} />
+    <RequestList title={t("swPeopleRest.reportingLeaveRequests")} rows={rows}
+      empty={t("swPeopleRest.reportingNoLeaveRequests",
+        { name: q.person.name.en })} />
   );
 }

@@ -1,20 +1,22 @@
 import { sheetOfCsv } from "../../lib/exportData";
 import type { Sheet } from "../../lib/xlsx";
-import { plural } from "../../reports/fmt";
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { amountsHidden, maskCsvColumns, useMaskText }
   from "../../ui/mask";
 import { DownloadData } from "../../ui/DownloadData";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { useToast } from "../../ui/Toast";
 import { FilterList } from "../../ui/templates";
 import type { AccessData } from "./data";
 import { Status, type Tone } from "./ui";
 import s from "./access.module.css";
 
-const COLUMN: Record<string, string> = { number: "Employee number",
-  email: "E-mail", department: "Department", leaving: "Leaving date",
-  basic: "Basic salary", iban: "IBAN" };
+const COLUMN: Record<string, MessageKey> = {
+  number: "swSetup.importColNumber", email: "swSetup.importColEmail",
+  department: "swSetup.importColDepartment",
+  leaving: "swSetup.importColLeaving", basic: "swSetup.importColBasic" };
 
 /** S37: a file from the old system, checked row by row. */
 export function Import(p: { d: AccessData }) {
@@ -22,6 +24,12 @@ export function Import(p: { d: AccessData }) {
   const toast = useToast();
   const { state } = useDemo();
   const mask = useMaskText();
+  const { t } = useLocale();
+  /** A column name for the "To look at" cell; IBAN stays Latin. */
+  const colName = (c: string): string => {
+    const k = COLUMN[c];
+    return k === undefined ? c.toUpperCase() === "IBAN" ? "IBAN" : c : t(k);
+  };
   // The IT manager sees no one's pay: the sample's salary and IBAN
   // columns are masked in the file it downloads.
   const fileText = amountsHidden(state) ? maskCsvColumns(sample.text,
@@ -31,48 +39,54 @@ export function Import(p: { d: AccessData }) {
   const fixes = sample.rows.filter((r) => r.problems.length > 0);
   return (
     <div>
-      <FilterList title="Data import" lede={`${sample.summaryText}`}
+      <FilterList title={t("swSetup.importTitle")}
+        lede={`${sample.summaryText}`}
         rows={sample.rows} rowKey={(r) => String(r.line)}
         searchText={(r) => `${r.values.name} ${r.values.number}`}
-        segments={[{ id: "all", label: "All", match: () => true },
-          { id: "ready", label: "Ready", match: (r) => r.status === "ready" },
-          { id: "warning", label: "To review",
+        segments={[{ id: "all", label: t("swSetup.shAll"), match: () => true },
+          { id: "ready", label: t("swSetup.importSegReady"),
+            match: (r) => r.status === "ready" },
+          { id: "warning", label: t("swSetup.importSegReview"),
             match: (r) => r.status === "warning" },
-          { id: "error", label: "To fix",
+          { id: "error", label: t("swSetup.importSegFix"),
             match: (r) => r.status === "error" }]}
         actions={(
           <>
-            <DownloadData label="Download the sample file"
+            <DownloadData label={t("swSetup.importDownload")}
               filename={sample.fileName}
               source={() => [sheetOfCsv("Import sample", fileText)]} />
             <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
-              onClick={() => toast.show("Nothing imported. " +
-                `${plural(sample.summary.ready, "ready row would",
-                  "ready rows would")} be added; ${plural(
-                  sample.summary.errors, "row needs", "rows need")} a ` +
-                "fix first.")}>
-              Import the ready rows</button>
+              onClick={() => toast.show(t("swSetup.importToast", {
+                ready: t("swSetup.importReadyWould",
+                  { count: sample.summary.ready }),
+                fix: t("swSetup.importNeedFix",
+                  { count: sample.summary.errors }) }))}>
+              {t("swSetup.importReadyRows")}</button>
           </>
         )}
-        columns={[{ key: "n", label: "Person",
+        columns={[{ key: "n", label: t("swSetup.shPerson"),
           render: (r) => `${r.values.name}` },
-        { key: "l", label: "Line", render: (r) => `Line ${r.line}` },
-        { key: "s", label: "Result", render: (r) => (
+        { key: "l", label: t("swSetup.importColLine"),
+          render: (r) => t("swSetup.importLineN", { line: r.line }) },
+        { key: "s", label: t("swSetup.shResult"), render: (r) => (
           <Status tone={tone(r.status)}>{r.statusText}</Status>) },
-        { key: "w", label: "To look at", render: (r) => r.problems.length === 0
-          ? "Nothing" : r.problems.map((x) => COLUMN[x.column] ?? x.column)
-            .join(", ") }]}
-        empty="No rows match." />
+        { key: "w", label: t("swSetup.importColLook"),
+          render: (r) => r.problems.length === 0
+            ? t("swSetup.importNothing")
+            : r.problems.map((x) => colName(x.column)).join(", ") }]}
+        empty={t("swSetup.importEmpty")} />
       <div className={s.below}>
-        <h2 className={s.blockTitle}>What we found</h2>
+        <h2 className={s.blockTitle}>{t("swSetup.importFound")}</h2>
         <ul className={s.panel}>
           {fixes.map((r) => (
             <li key={r.line} className={s.item}>
               <span className={s.itemMain}>
-                <span>{r.values.name}, line {r.line}</span>
+                <span>{t("swSetup.importNameLine",
+                  { name: r.values.name ?? "", line: r.line })}</span>
                 {r.problems.map((x) => (
                   <small key={x.column} className={s.wrap}>
-                    {x.severity === "error" ? "Fix: " : "Check: "}
+                    {x.severity === "error" ? t("swSetup.importFixLabel")
+                      : t("swSetup.importCheckLabel")}
                     {mask(x.message)} <span className={s.fix}>
                       {mask(x.fix)}</span>
                   </small>
@@ -96,44 +110,47 @@ export function Location(p: { d: AccessData }) {
   const { d } = p;
   const L = d.location;
   const { state } = useDemo();
+  const { t } = useLocale();
   const facts: Fact[] = [
-    { id: "demo", topic: "This site", text: L.statements[0]!.text,
+    { id: "demo", topic: t("swSetup.locTopicSite"), text: L.statements[0]!.text,
       tone: "none" },
-    { id: "where", topic: "Where it runs", text: L.statements[1]!.text,
+    { id: "where", topic: t("swSetup.locTopicWhere"),
+      text: L.statements[1]!.text,
       tone: "none" },
-    { id: "live", topic: "A live account", text: L.statements[2]!.text,
+    { id: "live", topic: t("swSetup.locTopicLive"), text: L.statements[2]!.text,
       tone: "none" },
-    { id: "claims", topic: "What we do not claim",
+    { id: "claims", topic: t("swSetup.locTopicClaims"),
       text: L.statements[3]!.text, tone: "none" },
-    { id: "roles", topic: "Role limits",
+    { id: "roles", topic: t("swSetup.locTopicRoles"),
       text: L.statements[4]!.text, tone: "none" },
-    { id: "export-users", topic: "People with access",
-      text: `${d.users.length} users and their roles, as a spreadsheet file.`,
+    { id: "export-users", topic: t("swSetup.locTopicPeople"),
+      text: t("swSetup.locPeopleText", { count: d.users.length }),
       tone: "ok", download: { name: "people-with-access.csv",
+        // i18n-ok: sheet name and header of the exported file
         sheets: () => [{ name: "People with access", header: ["Name",
           "E-mail", "Job", "Role", "Second step", "Last sign-in"],
         rows: d.usersCsvRows }] } },
-    { id: "export-sample", topic: "Import sample",
-      text: `The ${d.sample.rows.length}-row file the import screen checks.`,
+    { id: "export-sample", topic: t("swSetup.locTopicSample"),
+      text: t("swSetup.locSampleText", { count: d.sample.rows.length }),
       tone: "ok", download: { name: d.sample.fileName,
         sheets: () => [sheetOfCsv("Import sample", amountsHidden(state)
           ? maskCsvColumns(d.sample.text, ["Basic salary (AED)", "IBAN"])
           : d.sample.text)] } },
-    { id: "backup", topic: "Backup", text: "Not set up yet: entries " +
-      "stay in this browser tab only.", tone: "none" },
+    { id: "backup", topic: t("swSetup.locTopicBackup"),
+      text: t("swSetup.locBackupText"), tone: "none" },
   ];
   return (
-    <FilterList title="Data location and export"
-      lede={`This copy is hosted in ${L.region}; the hosting region ` +
-        "for a live service is not decided."}
+    <FilterList title={t("swSetup.locTitle")}
+      lede={t("swSetup.locLede", { region: L.region })}
       rows={facts} rowKey={(f) => f.id}
-      columns={[{ key: "t", label: "Topic", render: (f) => f.topic },
-        { key: "x", label: "What we can say", render: (f) => (
+      columns={[{ key: "t", label: t("swSetup.locColTopic"),
+        render: (f) => f.topic },
+        { key: "x", label: t("swSetup.locColSay"), render: (f) => (
           <span className={s.wrap}>{f.text}</span>) },
         { key: "a", label: "", end: true, render: (f) =>
           f.download === undefined ? null : (
             <DownloadData filename={f.download.name}
               source={f.download.sheets} />) }]}
-      empty="Nothing to show." />
+      empty={t("swSetup.locEmpty")} />
   );
 }

@@ -27,6 +27,7 @@ export function CareersView(p: ViewProps) {
           aria-label={t("postings.langLabel")}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-pressed={lang === "en"} lang="en"
+            // i18n-ok: a language is named in its own language
             onClick={() => setLang("en")}>English</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
             aria-pressed={lang === "ar"} lang="ar"
