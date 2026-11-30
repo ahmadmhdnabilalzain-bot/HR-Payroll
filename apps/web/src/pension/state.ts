@@ -20,24 +20,47 @@ export interface PensionSettingVersion extends PensionSettings {
 
 export interface CohortEntry { cohort: GpssaRegime; by: string; on: string }
 
+/** The five GCC home schemes (ISO alpha-2). */
+export type HomeCountry = "BH" | "OM" | "SA" | "KW" | "QA";
+
+export const HOME_COUNTRIES: readonly HomeCountry[] = ["BH", "OM", "SA",
+  "KW", "QA"];
+
+export const isHomeCountry = (c: string | null): c is HomeCountry =>
+  c !== null && (HOME_COUNTRIES as readonly string[]).includes(c);
+
+export interface HomeEntry { country: HomeCountry; by: string; on: string }
+
 export interface PensionState {
   settings: PensionSettingVersion[];
   /** Person id to the cohort HR recorded. */
   cohort: Record<string, CohortEntry>;
+  /**
+   * Person id to the home country HR recorded for a GCC national.
+   * Optional: a story kept before this field existed has none.
+   */
+  homeCountry?: Record<string, HomeEntry>;
 }
 
 export interface PensionSlice { pension: PensionState }
 
 export const PENSION_INITIAL: PensionSlice = { pension: { settings: [],
-  cohort: {} } };
+  cohort: {}, homeCountry: {} } };
 
 export type PensionOp =
   | { op: "setting"; by: string; on: string; computePension: boolean;
     difcEmployer: boolean }
   | { op: "cohort"; personId: string; cohort: GpssaRegime | null;
+    by: string; on: string }
+  | { op: "homeCountry"; personId: string; country: HomeCountry | null;
     by: string; on: string };
 
 export type PensionAction = { type: "pension" } & PensionOp;
+
+/** The home countries HR recorded (empty for an older kept story). */
+const NO_HOMES: Record<string, HomeEntry> = {};
+export const homeCountriesOf = (s: PensionSlice):
+  Record<string, HomeEntry> => s.pension.homeCountry ?? NO_HOMES;
 
 /** The settings in force (both off until HR turns one on). */
 export const pensionSettingsOf = (s: PensionSlice): PensionSettings => {
@@ -58,6 +81,12 @@ export function reducePension<S extends PensionSlice>(s: S,
       const { [a.personId]: _gone, ...rest } = p.cohort;
       return { ...s, pension: { ...p, cohort: a.cohort === null ? rest
         : { ...rest, [a.personId]: { cohort: a.cohort, by: a.by,
+          on: a.on } } } };
+    }
+    case "homeCountry": {
+      const { [a.personId]: _gone, ...rest } = homeCountriesOf(s);
+      return { ...s, pension: { ...p, homeCountry: a.country === null
+        ? rest : { ...rest, [a.personId]: { country: a.country, by: a.by,
           on: a.on } } } };
     }
   }

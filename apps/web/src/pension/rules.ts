@@ -2,6 +2,7 @@ import {
   DEWS_PACKS,
   fils,
   formatAed,
+  GCC_PACKS,
   GPSSA_PACKS,
   type RuleParam,
   type TraceLine,
@@ -38,11 +39,29 @@ const BY_END: readonly [RegExp, Sentence][] = [
   [/^dewsBasicFloorBps$/, { key: "r.dewsFloor", v: pct }],
   [/^dewsDailyDivisor$/, { key: "r.dewsDivisor", v: String }],
   [/^dewsDueDay$/, { key: "r.dewsDue", v: String }],
+  // The GCC home schemes' rows, keyed like `OM.employerBps`.
+  [/\.employerBps$/, { key: "r.gccEmployer", v: pct }],
+  [/\.employeeBps$/, { key: "r.gccEmployee", v: pct }],
+  [/\.employeeExtraBps$/, { key: "r.gccExtra", v: pct }],
+  [/^employerShareCapBps$/, { key: "r.gccCap", v: pct }],
+  [/\.from$/, { key: "r.gccFrom" }],
+  [/^dueDay$/, { key: "r.gccDue", v: String }],
 ];
+
+/** How a home scheme's salary base reads, by the pack's own value. */
+const BASIS: Record<string, WordKey> = { "total-wage": "gb.total",
+  "basic+fixed-allowance": "gb.fixed",
+  "basic+housing+commission": "gb.housing",
+  "all-allowances-capped-kd": "gb.kw",
+  "basic+social+housing-capped-qr": "gb.qa" };
 
 function sentence(r: TraceRule, say: Say): string | null {
   if (/LastMonth$/.test(r.key)) {
     return say(r.value === "full-month" ? "r.lastFull" : "r.lastNone");
+  }
+  if (/\.basis$/.test(r.key)) {
+    const k = BASIS[r.value];
+    return k === undefined ? null : say("r.gccBasis", { v: say(k) });
   }
   const hit = BY_END.find(([re]) => re.test(r.key))?.[1];
   if (hit === undefined) return null;
@@ -50,7 +69,7 @@ function sentence(r: TraceRule, say: Say): string | null {
 }
 
 function paramOf(key: string): RuleParam | undefined {
-  for (const p of [...GPSSA_PACKS, ...DEWS_PACKS]) {
+  for (const p of [...GPSSA_PACKS, ...DEWS_PACKS, ...GCC_PACKS]) {
     if (Object.hasOwn(p.params, key)) return p.params[key];
   }
   return undefined;

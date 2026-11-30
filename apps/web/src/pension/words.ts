@@ -112,6 +112,72 @@ export const EN = {
   "r.dewsFloor": "The Monthly Basic Wage is at least {v} of the wage.",
   "r.dewsDivisor": "A day's basic is the yearly basic divided by {v}.",
   "r.dewsDue": "Payment is due by day {v} of the next month.",
+  "gcc.title": "GCC nationals: home-country scheme",
+  "gcc.lede": "A GCC national stays in the home country's scheme, and " +
+    "the employer pays that scheme's share up to the UAE national " +
+    "rate. The home country is what HR records here, otherwise the " +
+    "person's nationality. These lines sit beside the run: its own " +
+    "figures do not change.",
+  "gcc.off": "Compute pension is off, so nothing is computed. HR or " +
+    "the general manager can turn it on in Pay settings.",
+  "gcc.none": "No GCC national on this payroll run. The worked " +
+    "example below shows how the rules read.",
+  "gcc.asRead": "As we read it, from the GPSSA's GCC nationals page " +
+    "and Cabinet Resolution 64 of 2024 (Art 2). No authority has " +
+    "checked these figures.",
+  "gcc.person": "Person",
+  "gcc.site": "Site",
+  "gcc.home": "Home country",
+  "gcc.homeFor": "Home country: {name}",
+  "gcc.homeNone": "Not recorded",
+  "gcc.status": "Status",
+  "gcc.employee": "Employee share",
+  "gcc.employer": "Employer pays",
+  "gcc.totals": "Computed rows",
+  "gcc.due": "Due by {date}.",
+  "gcc.exTitle": "Worked example, not a person on your payroll",
+  "gcc.exLede": "Choose a home country and a monthly wage to see how " +
+    "the rules read. The basic is taken as the whole wage, with no " +
+    "allowances, in the run's month.",
+  "gcc.exCountry": "Worked example: home country",
+  "gcc.exWage": "Worked example: monthly wage (AED)",
+  "gcc.exCountryLabel": "Home country",
+  "gcc.exWageLabel": "Monthly wage (AED)",
+  "gcc.exSubject": "Worked example",
+  "gcc.exPick": "Choose a home country to see the result.",
+  "gcc.exBad": "Enter a monthly wage above zero.",
+  "gcc.stays": "What stays Not computed, and why",
+  "gcc.staysLede": "Checked for each home country with a sample " +
+    "wage and no allowances.",
+  "gcc.staysOk": "Computed, as we read it.",
+  "gcc.sources": "Sources, as we read it",
+  "slip.gccEmployee": "GCC home scheme (employee share)",
+  "slip.gccEmployer": "GCC home scheme (employer contribution)",
+  "ex.gccEmployee": "The employee pays {pct} of the contribution " +
+    "salary: the home scheme's own share, plus any part of the home " +
+    "employer share above the UAE cap.",
+  "ex.gccEmployer": "The employer pays {pct} of the contribution " +
+    "salary: the lesser of the home employer share and the UAE cap.",
+  "ex.gccScope": "GCC home-scheme rules, as we read them",
+  "ex.gccFrom": "Employee record",
+  "step.gccWage": "Basic and allowances",
+  "r.gccEmployer": "The home scheme's employer share is {v} of the " +
+    "contribution salary.",
+  "r.gccEmployee": "The home scheme's employee share is {v} of the " +
+    "contribution salary.",
+  "r.gccExtra": "The employee bears {v} above the UAE cap.",
+  "r.gccCap": "The UAE caps the employer's share at {v}; the " +
+    "employee bears the difference.",
+  "r.gccBasis": "The contribution salary is the home scheme's base: " +
+    "{v}.",
+  "r.gccFrom": "This home-scheme row applies from {v}.",
+  "r.gccDue": "Payment is due by day {v} of the next month.",
+  "gb.total": "the total wage",
+  "gb.fixed": "basic plus fixed allowance",
+  "gb.housing": "basic plus housing allowance plus any commission",
+  "gb.kw": "all allowances, within a Kuwaiti dinar ceiling",
+  "gb.qa": "basic plus social and housing allowance, within a " +
+    "Qatari riyal ceiling",
 };
 
 export type WordKey = keyof typeof EN;
@@ -217,6 +283,68 @@ export const AR: Record<WordKey, string> = {
   "r.dewsFloor": "لا يقل الراتب الأساسي الشهري عن {v} من الراتب.",
   "r.dewsDivisor": "أساسي اليوم هو أساسي السنة مقسومًا على {v}.",
   "r.dewsDue": "يستحق الدفع بحلول اليوم {v} من الشهر التالي.",
+  "gcc.title": "المواطنون الخليجيون: نظام بلدهم الأصلي",
+  "gcc.lede": "يبقى المواطن الخليجي في نظام بلده الأصلي، ويدفع صاحب " +
+    "العمل حصة ذلك النظام حتى نسبة المواطن الإماراتي. البلد الأصلي هو " +
+    "ما تسجله الموارد البشرية هنا، وإلا جنسية الشخص. هذه البنود بجانب " +
+    "الكشف ولا تغيّر أرقامه.",
+  "gcc.off": "احتساب المعاش مغلق، فلا يُحتسب شيء. يمكن للموارد " +
+    "البشرية أو المدير العام فتحه في إعدادات الرواتب.",
+  "gcc.none": "لا مواطن خليجي في كشف الرواتب هذا. يوضح المثال أدناه " +
+    "كيف نفهم القواعد.",
+  "gcc.asRead": "كما نفهمه من صفحة الهيئة للمواطنين الخليجيين وقرار " +
+    "مجلس الوزراء 64 لسنة 2024 (المادة 2). لم تتحقق أي جهة من هذه " +
+    "الأرقام.",
+  "gcc.person": "الشخص",
+  "gcc.site": "الموقع",
+  "gcc.home": "البلد الأصلي",
+  "gcc.homeFor": "البلد الأصلي: {name}",
+  "gcc.homeNone": "غير مسجَّل",
+  "gcc.status": "الحالة",
+  "gcc.employee": "حصة الموظف",
+  "gcc.employer": "يدفع صاحب العمل",
+  "gcc.totals": "الصفوف المحسوبة",
+  "gcc.due": "تستحق بحلول {date}.",
+  "gcc.exTitle": "مثال توضيحي، وليس شخصًا في كشف رواتبك",
+  "gcc.exLede": "اختر بلدًا أصليًا وراتبًا شهريًا لترى كيف نفهم " +
+    "القواعد. يُعدّ الأساسي كل الراتب بلا بدلات، في شهر الكشف.",
+  "gcc.exCountry": "مثال توضيحي: البلد الأصلي",
+  "gcc.exWage": "مثال توضيحي: الراتب الشهري (درهم)",
+  "gcc.exCountryLabel": "البلد الأصلي",
+  "gcc.exWageLabel": "الراتب الشهري (درهم)",
+  "gcc.exSubject": "مثال توضيحي",
+  "gcc.exPick": "اختر بلدًا أصليًا لترى النتيجة.",
+  "gcc.exBad": "أدخل راتبًا شهريًا أكبر من صفر.",
+  "gcc.stays": "ما يبقى «غير محسوب» ولماذا",
+  "gcc.staysLede": "فُحص لكل بلد أصلي براتب نموذجي بلا بدلات.",
+  "gcc.staysOk": "محسوب، كما نفهمه.",
+  "gcc.sources": "المصادر، كما نفهمها",
+  "slip.gccEmployee": "نظام البلد الخليجي (حصة الموظف)",
+  "slip.gccEmployer": "نظام البلد الخليجي (مساهمة صاحب العمل)",
+  "ex.gccEmployee": "يدفع الموظف {pct} من راتب حساب الاشتراك: حصته في " +
+    "نظام بلده، مع أي جزء من حصة صاحب العمل الأصلية يزيد على سقف " +
+    "الإمارات.",
+  "ex.gccEmployer": "يدفع صاحب العمل {pct} من راتب حساب الاشتراك: الأقل " +
+    "بين حصته في نظام البلد الأصلي وسقف الإمارات.",
+  "ex.gccScope": "قواعد أنظمة دول الخليج الأصلية، كما نفهمها",
+  "ex.gccFrom": "سجل الموظف",
+  "step.gccWage": "الأساسي والبدلات",
+  "r.gccEmployer": "حصة صاحب العمل في النظام الأصلي {v} من راتب حساب " +
+    "الاشتراك.",
+  "r.gccEmployee": "حصة الموظف في النظام الأصلي {v} من راتب حساب " +
+    "الاشتراك.",
+  "r.gccExtra": "يتحمل الموظف {v} فوق سقف الإمارات.",
+  "r.gccCap": "تحدد الإمارات حصة صاحب العمل بـ {v}؛ ويتحمل الموظف " +
+    "الفرق.",
+  "r.gccBasis": "راتب حساب الاشتراك هو أساس النظام الأصلي: {v}.",
+  "r.gccFrom": "يسري هذا الصف من النظام الأصلي من {v}.",
+  "r.gccDue": "يستحق الدفع بحلول اليوم {v} من الشهر التالي.",
+  "gb.total": "إجمالي الراتب",
+  "gb.fixed": "الأساسي مع البدل الثابت",
+  "gb.housing": "الأساسي مع بدل السكن وأي عمولة",
+  "gb.kw": "كل البدلات، ضمن سقف بالدينار الكويتي",
+  "gb.qa": "الأساسي مع البدل الاجتماعي وبدل السكن، ضمن سقف بالريال " +
+    "القطري",
 };
 
 function fill(text: string, v: Vars): string {
