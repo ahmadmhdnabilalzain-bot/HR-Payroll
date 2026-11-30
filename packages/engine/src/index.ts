@@ -38,6 +38,7 @@ export * from "./payroll/not-computed";
 export * from "./payroll/payslip";
 export * from "./payroll/misconduct-sick";
 export * from "./payroll/review-flags";
+export * from "./labour-rules";
 export * from "./payroll/run-payslip";
 export * from "./payroll/preview";
 export * from "./payroll/elements";
