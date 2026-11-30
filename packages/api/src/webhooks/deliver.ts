@@ -12,7 +12,8 @@ import {
   PAUSE_AFTER_FAILED_DELIVERIES,
   webhookSignature,
 } from "./sign";
-import { checkWebhookUrl, isPublicAddress } from "./url-guard";
+import { vetHost } from "./dns-guard";
+import { checkWebhookUrl } from "./url-guard";
 
 const LEASE_MS = 60_000;
 interface Job { id: string; url: string; endpointId: string;
@@ -65,15 +66,13 @@ async function send(deps: HandlerDeps, j: Job): Promise<Result> {
     ({ code, error, ms: Math.max(0, deps.now().getTime() - t0) });
   const u = checkWebhookUrl(j.url);
   if (!u.ok) return done(null, "URL_NOT_ALLOWED");
-  const addrs = await deps.channels.resolveHost(u.host);
-  if (addrs.length === 0 || !addrs.every(isPublicAddress)) {
-    return done(null, "HOST_NOT_PUBLIC");
-  }
+  const vetted = await vetHost(u.host, deps.channels.resolveHost);
+  if (!vetted.ok) return done(null, vetted.code);
   const ts = Math.floor(deps.now().getTime() / 1000);
   let r: HttpResponse;
   try {
     r = await deps.channels.http.send({ method: "POST", url: j.url,
-      timeoutMs: 10_000, pinAddress: addrs[0]!, body: j.body, headers: {
+      timeoutMs: 10_000, pinAddress: vetted.address, body: j.body, headers: {
         "content-type": "application/json",
         "user-agent": "payroll-webhooks/1", "x-webhook-id": j.eventId,
         "x-webhook-timestamp": String(ts), "x-webhook-signature":
