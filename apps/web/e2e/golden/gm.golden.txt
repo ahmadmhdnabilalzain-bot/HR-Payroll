@@ -2578,6 +2578,977 @@ Visa or embassy letter
 [title] Search people and actions
 العربية
 ⌘K
+## #/assets/register
+, General manager
+1,755.00
+14
+142,855.00
+15,593.09
+18,455.00
+2
+24,600.00
+31
+4
+43,905.87
+7
+7,800.00
+72,373.44
+9,227.60
+92,000.00
+98,949.13
+AED
+AED 1,755.00
+AED 142,855.00
+AED 15,593.09
+AED 18,455.00
+AED 24,600.00
+AED 43,905.87
+AED 7,800.00
+AED 72,373.44
+AED 9,227.60
+AED 92,000.00
+AED 98,949.13
+Accumulated depreciation
+Add an asset
+Aged receivables
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Assets held
+Budget against actual
+Budget sign-off
+Budgets
+Categories
+Chart of accounts
+Computer equipment, acquired 10 February 2025, brought forward
+Computer equipment, acquired 15 March 2024, brought forward
+Cost
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Disposed
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FA-0001
+FA-0002
+FA-0003
+FA-0004
+Fixed assets
+Fold the rail
+Fully depreciated
+Furniture and fittings, acquired 1 September 2023, brought forward
+Gratuity liability
+Head office car park, pool
+Head office, General manager
+Head office, finance and HR
+Head office, second floor
+Hide amounts
+Home
+How this is worked out: Accumulated depreciation
+How this is worked out: Cost
+How this is worked out: Net book value
+In use
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Laptop, general manager
+Laptops, finance and HR team (5)
+Low stock
+MubinFlow demo: fictional data
+Net book value
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Pool car, white sedan
+Posting matrix
+Quotes
+Register
+Report
+Reports
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Straight line, monthly. Each month charges (cost less residual value) divided by the life in months, in whole fils, rounded down. Rounding rule, final-month remainder: the last month takes what is left, so the total depreciation equals cost less residual value exactly. Depreciation starts in the month of acquisition (a full month, whatever the day). A disposal month carries a full month too; nothing is charged after the life ends or after the month of disposal.
+Trial balance
+Vehicles, acquired 1 June 2025, brought forward
+What the company owns: laptops, vehicles, furniture. Adding an asset posts its cost; each month's run posts depreciation; a disposal posts the gain or loss. Nothing is ever deleted.
+Workstations and meeting table
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Fixed assets
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Show
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/assets/categories
+, General manager
+14
+2
+31
+4
+7
+A change affects assets added afterwards. It never touches an asset already in the register, or a run already made.
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask for a change
+Ask for the change
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+Categories
+Category
+Category Cost and accumulated accounts Life in months Residual value, percent of cost Setting
+Changes so far
+Chart of accounts
+Computer equipment
+Computer equipment 1210: Computer equipment, cost; 1215: Computer equipment, accumulated depreciation 36 10% Default
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Furniture and fittings
+Furniture and fittings 1230: Furniture and fittings, cost; 1235: Furniture and fittings, accumulated depreciation 96 5% Default
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Life in months
+Low stock
+MubinFlow demo: fictional data
+No change yet.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Quotes
+Reason
+Register
+Report
+Reports
+Residual value, percent of cost
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Straight line, monthly. Each month charges (cost less residual value) divided by the life in months, in whole fils, rounded down. Rounding rule, final-month remainder: the last month takes what is left, so the total depreciation equals cost less residual value exactly. Depreciation starts in the month of acquisition (a full month, whatever the day). A disposal month carries a full month too; nothing is charged after the life ends or after the month of disposal.
+The useful life and residual percentage each category starts with. Straight line, monthly, for all of them.
+Trial balance
+Vehicles
+Vehicles 1220: Vehicles, cost; 1225: Vehicles, accumulated depreciation 60 20% Default
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Fixed assets
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/assets/run
+, General manager
+14
+2
+2,126.46
+31
+4
+4 assets
+7
+AED
+AED 2,126.46
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+Categories
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every run
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Depreciation for 2026-10
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+No run yet.
+Not run
+October 2026
+One journal a month: debit 6130 Depreciation, credit each category's accumulated depreciation. Months run in order, each once. A second person signs the run off before it posts.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Quotes
+Register
+Report
+Reports
+Run October 2026
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Straight line, monthly. Each month charges (cost less residual value) divided by the life in months, in whole fils, rounded down. Rounding rule, final-month remainder: the last month takes what is left, so the total depreciation equals cost less residual value exactly. Depreciation starts in the month of acquisition (a full month, whatever the day). A disposal month carries a full month too; nothing is charged after the life ends or after the month of disposal.
+Trial balance
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Fixed assets
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/assets/report
+, General manager
+0.00
+1 month(s) of depreciation are worked out but not yet run:
+1,755.00
+10,982.60
+14
+142,855.00
+15,272.40
+15,593.09
+18,455.00
+19,626.56
+2
+2,126.46
+24,600.00
+26,255.00
+31
+4
+43,905.87
+6,045.00
+7
+7,800.00
+72,373.44
+9,006.91
+9,227.40
+9,227.60
+92,000.00
+98,949.13
+AED
+AED 0.00
+AED 1,755.00
+AED 10,982.60
+AED 142,855.00
+AED 15,272.40
+AED 15,593.09
+AED 18,455.00
+AED 19,626.56
+AED 2,126.46
+AED 24,600.00
+AED 26,255.00
+AED 43,905.87
+AED 6,045.00
+AED 7,800.00
+AED 72,373.44
+AED 9,006.91
+AED 9,227.40
+AED 9,227.60
+AED 92,000.00
+AED 98,949.13
+Aged receivables
+Agreement with the ledger
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As at 27 October 2026
+Ask, search or run a command
+Asset categories
+Asset register report
+Brought-forward assets are from before the ledger started: their cost and opening depreciation are shown apart. The rest of the register equals the trial balance for the cost and accumulated depreciation accounts.
+Budget against actual
+Budget sign-off
+Budgets
+By asset
+Categories
+Category Cost Accumulated depreciation Net book value Of which brought forward
+Category Cost Brought-forward cost Cost in the ledger Accumulated depreciation Of which brought forward Depreciation in the ledger
+Chart of accounts
+Computer equipment
+Copy link
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Disposals
+Download
+Download PDF
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+FA-0001 Laptop, general manager Computer equipment
+FA-0002 Laptops, finance and HR team (5) Computer equipment
+FA-0003 Pool car, white sedan Vehicles
+FA-0004 Workstations and meeting table Furniture and fittings
+Fictional demo data. Rules as we read them.
+Fixed asset register
+Fixed assets
+Fold the rail
+Furniture and fittings
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Accumulated depreciation
+How this is worked out: Cost
+How this is worked out: Net book value
+In use
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+No asset has been disposed of.
+Operations
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Quotes
+Register
+Report
+Reports
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Straight line, monthly. Each month charges (cost less residual value) divided by the life in months, in whole fils, rounded down. Rounding rule, final-month remainder: the last month takes what is left, so the total depreciation equals cost less residual value exactly. Depreciation starts in the month of acquisition (a full month, whatever the day). A disposal month carries a full month too; nothing is charged after the life ends or after the month of disposal.
+Straight line, monthly. Figures are as posted: months not yet run are not in them. Figures with a dotted line open how they are worked out.
+Tag Description Category Cost Accumulated depreciation Net book value Status
+Tag Disposal date Method Cost Accumulated depreciation Proceeds Gain or loss
+Total
+Total – –
+Trial balance
+Vehicles
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Fixed asset register
+[aria-label] Fixed assets
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+–
+⌘K
+## #/budgets/plan
+, General manager
+14
+2
+2026
+2027
+31
+4
+7
+8,308,800.00
+A budget for a financial year is a grid of cost centre, account and twelve months. A signed-off budget is read only; a change is a new version.
+AED
+AED 8,308,800.00
+Against actual
+Aged receivables
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget 2026, version 1
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Declined
+Depreciation run
+Draft
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Financial year
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Prepared by Juma Al Zaabi, 5 January 2026.
+Quotes
+Reports
+Sales invoices
+Search people and actions
+Setup
+Sign-off and rules
+Signed in as
+Signed off
+Skip to the page
+Start a new version
+Stock items
+Stock movements
+Stock valuation
+Superseded
+This is the company budget. The hiring budget in Hiring is a separate thing and is not changed here.
+Trial balance
+Waiting for sign-off
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Budgets
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Show budgets
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/budgets/actual
++
++AED 1,162,000.00
++AED 116,200.00
++AED 24,000.00
++AED 240,000.00
++AED 30,300.00
++AED 303,000.00
++AED 32,500.00
++AED 325,000.00
++AED 33,400.00
++AED 334,000.00
++AED 4,524,000.00
++AED 5,724,000.00
++AED 53,000.00
++AED 530,000.00
++AED 572,400.00
++AED 65,000.00
++AED 650,000.00
++AED 87,500.00
++AED 875,000.00
++AED 98,000.00
++AED 980,000.00
+, General manager
+0
+0.00
+1,144,800.00
+1,162,000.00
+100.0% Favourable
+106,000.00
+116,200.00
+130,000.00
+14
+175,000.00
+196,000.00
+2
+232,400.00
+24,000.00
+240,000.00
+30,300.00
+303,000.00
+31
+32,500.00
+325,000.00
+33,400.00
+334,000.00
+4
+4,524,000.00
+48,000.00
+5,724,000.00
+53,000.00
+530,000.00
+572,400.00
+60,600.00
+65,000.00
+650,000.00
+66,800.00
+7
+87,500.00
+875,000.00
+98,000.00
+980,000.00
+A line needs a reason when something is posted to it and its variance this month or to date is over 10 percent and over the minimum amount. Set both under Sign-off and rules.
+A positive variance is favourable. For an expense it is the budget minus the actual (spent less than planned); for income it is the actual minus the budget (earned more than planned). A negative variance is adverse. The percentage is the variance over the budget. Full-year forecast = the actual from January to this month plus the budget for the months still to come. Actuals are what the ledger holds: expense is debit minus credit, income is credit minus debit. Figures with a dotted line open how they are worked out.
+AED
+AED 0.00
+AED 1,144,800.00
+AED 1,162,000.00
+AED 106,000.00
+AED 130,000.00
+AED 175,000.00
+AED 196,000.00
+AED 232,400.00
+AED 240,000.00
+AED 303,000.00
+AED 325,000.00
+AED 334,000.00
+AED 48,000.00
+AED 5,724,000.00
+AED 530,000.00
+AED 60,600.00
+AED 65,000.00
+AED 650,000.00
+AED 66,800.00
+AED 875,000.00
+AED 980,000.00
+Against actual
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As at 27 October 2026, budget 2026 version 1, year to date
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Company
+Company total
+Compliance
+Copy link
+Corporate banking
+Cost and budget
+Cost centre Budget to date Actual to date Variance to date Variance % Reading Variance this month Full-year forecast Reasons
+Credit and risk
+Customer receipts
+Customers
+Data room
+Depreciation run
+Download
+Download PDF
+Every line over the threshold has a reason for this month.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Executive office
+Expenses
+Fictional demo data. Rules as we read them.
+Finance
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Actual to date
+How this is worked out: Budget to date
+How this is worked out: Full-year forecast
+How this is worked out: Variance this month
+How this is worked out: Variance to date
+Human resources
+Inbox
+Income
+Information technology
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Quotes
+Reason missing: 0
+Reports
+Retail and branches
+Sales invoices
+Search people and actions
+Setup
+Sign-off and rules
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Trial balance
+Variance to date
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Budget against actual
+[aria-label] Budgets
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Show
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/budgets/approval
+, General manager
+14
+2
+31
+4
+7
+A line needs a reason when its variance is over both numbers below, this month or to date.
+A second person signs a reason off before it counts
+Against actual
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budget sign-off and rules
+Budgets
+Budgets waiting for you
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Least difference that needs a reason
+Low stock
+MubinFlow demo: fictional data
+No budget waits for your sign-off.
+No reason waits for your sign-off.
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Percent of the budget (1 to 100)
+Periods and close
+Posting matrix
+Quotes
+Reasons waiting for you
+Reports
+Sales invoices
+Save the rules
+Search people and actions
+Setup
+Sign-off and rules
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Trial balance
+Variance rules
+What waits for you to sign off, and the rules that decide when a variance needs a reason.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Budgets
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/time-off/clock-log
 , General manager
 14
@@ -5634,19 +6605,29 @@ Traffic fines report
 31
 4
 7
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Byte order mark, so Excel reads the file as UTF-8
 Chart of accounts
 Checksum row above the header: record count and the total debits and credits
 Cost and budget
+Customer receipts
+Customers
 Data room
+Depreciation run
 Download CSV
 Download Excel
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Export log
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 From
 Generic journal lines
@@ -5660,6 +6641,7 @@ Journals
 KN
 Khalid Al Nuaimi
 Layout
+Low stock
 MubinFlow demo: fictional data
 No journal is posted in these dates.
 Nothing has been exported yet.
@@ -5672,11 +6654,16 @@ Payroll journal
 People
 Periods and close
 Posting matrix
+Quotes
 Reports
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 Take a period's posted journals as a file for the client's own records and auditors. Exporting reads the books and changes nothing.
 To
 Trial balance
@@ -10037,19 +11024,28 @@ A line about it
 AED
 AED 1,793,441.10
 Add to the room
+Aged receivables
 All pages
 Anti-bribery policy
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it.
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Code of conduct
 Contracts
 Cost and budget
+Customer receipts
+Customers
 Data room
 Demo day: 27 Oct 2026.
 Demo: expires at once
 Demo: move the day on by 3 days
+Depreciation run
 Documents
 Documents for an investor, an auditor or the board, shared by a link that expires. Every open is logged and every page says who it was shared with.
 Download
@@ -10064,6 +11060,7 @@ Finance officer, 14 Aug 2026, lease-head-office.pdf
 Finance officer, 2 Sep 2026, msa-payments-platform.pdf
 Finance officer, 20 Sep 2026, lti-grants-vesting.pdf
 Finance officer, 27 Oct 2026, gratuity-liability.pdf
+Fixed assets
 Fold the rail
 Grants and vesting
 Gratuity liability
@@ -10082,6 +11079,7 @@ Lasts
 Links
 Links in use
 Long-term incentive: grant and vesting record
+Low stock
 Make a link
 Make the link
 Master services agreement, payments platform
@@ -10100,12 +11098,17 @@ People and pay
 Periods and close
 Policies
 Posting matrix
+Quotes
 Reports
+Sales invoices
 Search people and actions
 Section
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 The company's usual lifetime (72 hours)
 Title
 Trial balance
@@ -11843,13 +12846,22 @@ Your settlement document
 31
 4
 7
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Copy link
 Cost and budget
+Customer receipts
+Customers
 Data room
+Depreciation run
 Download
 Download PDF
 Each row is a line of the posting matrix and where it stands now.
@@ -11857,6 +12869,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Expense claim signed off
 Expense claims repaid with the salary file
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -11869,6 +12882,7 @@ Journals posted
 KN
 Khalid Al Nuaimi
 Leaver settlement signed off
+Low stock
 MubinFlow demo: fictional data
 Nothing is posted yet. The pay run posts the moment the General manager signs it off.
 Operations
@@ -11881,13 +12895,18 @@ Periods and close
 Posted so far
 Posting matrix
 Print
+Quotes
 Reports
 Salary file marked as paid
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
 Statement line matched
+Stock items
+Stock movements
+Stock valuation
 Trial balance
 Waits for HR to mark the salary file as paid
 Waits for a leaver's settlement to be signed off
@@ -11948,6 +12967,10 @@ What posts next
 1215 Computer equipment, accumulated depreciation Asset Cr Normal – Depreciation to date.
 1220 Vehicles, cost Asset Dr Normal – Company cars at cost.
 1225 Vehicles, accumulated depreciation Asset Cr Normal – Depreciation to date.
+1230 Furniture and fittings, cost Asset Dr Normal – Capitalised furniture and fittings.
+1235 Furniture and fittings, accumulated depreciation Asset Cr Normal – Depreciation to date.
+1310 Trade receivables Asset Dr Normal – Sales invoices not yet paid by the customer.
+1320 Inventory Asset Dr Normal – Stock held, at cost.
 14
 1415 Input VAT, held pending Asset Dr Tax – VAT on a document, held until a person decides.
 2
@@ -11961,9 +12984,11 @@ What posts next
 2210 Gratuity provision Liability Cr Pay, restricted – End-of-service gratuity set aside.
 2220 Leave provision Liability Cr Pay, restricted – Unused leave set aside.
 2230 Air-ticket provision Liability Cr Pay, restricted – Air tickets set aside.
+2310 Output VAT Liability Cr Tax – VAT charged on sales.
 2410 Intercompany payable Liability Cr Normal – Owed to a group company.
 31
 4
+4010 Sales Income Cr Normal – Sales invoiced, before VAT.
 4910 Gain on disposal of assets Income Cr Normal – Gain when an asset is sold.
 5010 Salaries Expense Dr Pay, restricted Payroll account Basic pay, by department.
 5020 Housing and transport Expense Dr Pay, restricted Payroll account Housing and transport allowances.
@@ -11979,6 +13004,8 @@ What posts next
 5410 Visa and ID costs Expense Dr Normal – Visas and cards.
 5420 Recruitment Expense Dr Normal – Agency and advert costs.
 5430 Training Expense Dr Normal – Courses and fees.
+5510 Cost of goods sold Expense Dr Normal – Cost of the stock sold.
+5520 Stock written off Expense Dr Normal – Stock lost, damaged or counted short.
 6110 Computer equipment expensed Expense Dr Normal – Small computer purchases written off.
 6120 Software Expense Dr Normal – Subscriptions and licences.
 6130 Depreciation Expense Dr Normal – Month-end depreciation.
@@ -11989,7 +13016,6 @@ What posts next
 6240 Vehicle insurance Expense Dr Normal – Cover for company cars.
 6250 Parking Expense Dr Normal – Parking on business trips.
 6260 Mileage allowance Expense Dr Normal – Mileage in a person's own vehicle, at the company rate.
-63 accounts
 6310 Account charges Expense Dr Normal – Charges taken from the account.
 6410 Government and PRO fees Expense Dr Normal – Fees at cost.
 6420 Professional and agent fees Expense Dr Normal – Agents and advisers.
@@ -12008,18 +13034,29 @@ What posts next
 6690 Other claims, for review Expense Dr Normal – A claim with no account chosen: held for review.
 6990 Exchange differences Expense Dr Normal – Currency gains and losses.
 7
+71 accounts
 Account Type Normal side Class Payroll account Holds
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Copy link
 Cost and budget
+Customer receipts
+Customers
 Data room
+Depreciation run
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -12029,6 +13066,7 @@ Journal export
 Journals
 KN
 Khalid Al Nuaimi
+Low stock
 MubinFlow demo: fictional data
 Open in this ledger
 Operations
@@ -12039,11 +13077,16 @@ People
 Periods and close
 Posting matrix
 Print
+Quotes
 Reports
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 The accounts the books use. Payroll accounts are marked; each opens its lines, and each line opens its journal.
 Trial balance
 [aria-label] 14 waiting
@@ -12098,19 +13141,29 @@ Trial balance
 AED
 AED 0.00
 Account Debit Credit Balance Side
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Copy link
 Cost and budget
+Customer receipts
+Customers
 Data room
 Debits equal credits, exactly
+Depreciation run
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Everything posted, to the demo's today
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -12120,6 +13173,7 @@ Journal export
 Journals
 KN
 Khalid Al Nuaimi
+Low stock
 MubinFlow demo: fictional data
 Nothing is posted yet, so there is nothing to add up. Sign off the pay run and the accounts fill in.
 Operations
@@ -12130,11 +13184,16 @@ People
 Periods and close
 Posting matrix
 Print
+Quotes
 Reports
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 Trial balance
 [aria-label] 14 waiting
 [aria-label] 2 waiting
@@ -12185,11 +13244,17 @@ Trial balance
 4
 7
 A claim posts to the account its category names on the Expense accounts screen in Setup. The VAT shown on the receipt is held in the pending VAT account until a person decides; when none is entered, none is posted. A claim is repaid with the salary file, outside the file.
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
 Automatic, when the statement matches
 BM statement-match v1
+Budget against actual
+Budget sign-off
+Budgets
 Cash is the settlement control account: the client's own ledger holds the cash.
 Chart of accounts
 Cost and budget
@@ -12204,7 +13269,10 @@ Cr 2115 Net pay held net pay held out of the file
 Cr 2130 Reimbursements payable the claim in full
 Cr 2140 Social security payable social security
 Cr 2150 Other deductions payable other deductions
+Customer receipts
+Customers
 Data room
+Depreciation run
 Dr 1090 Payments released, not yet cleared net pay in the salary file
 Dr 1415 Input VAT, held pending VAT shown on the receipt, held until a person decides
 Dr 2110 Salaries payable, pay file net pay in the salary file
@@ -12225,6 +13293,7 @@ Every person, number and amount here is invented. Your entries are kept in this 
 Expense claim signed off
 Expense claims repaid with the salary file
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 HR marks it
@@ -12236,6 +13305,7 @@ Journals
 KN
 Khalid Al Nuaimi
 Leaver settlement signed off
+Low stock
 Manual journals and reversals are posted by hand and are not in this table: see Journals.
 MubinFlow demo: fictional data
 Operations
@@ -12249,13 +13319,18 @@ Payroll journal
 People
 Periods and close
 Posting matrix
+Quotes
 Reports
 Salary file marked as paid
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
 Statement line matched
+Stock items
+Stock movements
+Stock valuation
 The General manager signs off
 Trial balance
 Waits for HR to mark the salary file as paid
@@ -12312,18 +13387,28 @@ Which event posts which accounts. The demo makes its journals from this table, s
 4
 7
 A month is open, soft-closed or closed. Moving one needs a reason and a second person to sign it off. A closed month stays closed; a late event posts to the next open month, tagged with the month it belongs to.
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
 August 2026
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Closed
 Closed for good
 Cost and budget
+Customer receipts
+Customers
 Data room
 December 2026
+Depreciation run
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -12333,6 +13418,7 @@ Journal export
 Journals
 KN
 Khalid Al Nuaimi
+Low stock
 Month locks
 MubinFlow demo: fictional data
 Nothing has been asked yet. September and earlier are closed; October is open until someone asks to close it.
@@ -12346,12 +13432,17 @@ Payroll journal
 People
 Periods and close
 Posting matrix
+Quotes
 Reports
+Sales invoices
 Search people and actions
 September 2026
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 Trial balance
 What was decided
 [aria-label] 14 waiting
@@ -20068,18 +21159,28 @@ Variance
 A view of the month's pay for the finance team, worked out from the October run totals. It is not an accounting entry: nothing is posted, and account codes are for your accountant to map. Employer costs are not in it. Figures with a dotted line open how they are worked out.
 AED
 AED 938,680.94
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Copy link
 Cost and budget
+Customer receipts
+Customers
 Data room
 Debits and credits balance, exactly
+Depreciation run
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -20092,6 +21193,7 @@ Journals
 KN
 Khalid Al Nuaimi
 Line Department Debit Credit
+Low stock
 MubinFlow demo: fictional data
 Net pay held out of the salary file Whole company – AED 25,300.00
 Net pay to the salary file Whole company – AED 908,430.94
@@ -20104,6 +21206,7 @@ People
 Periods and close
 Posting matrix
 Print
+Quotes
 Reports
 Salary cost: Back pay on basic salary Corporate banking AED 1,000.00 –
 Salary cost: Basic salary Compliance AED 35,750.00 –
@@ -20143,10 +21246,14 @@ Salary cost: Transport allowance Human resources AED 4,200.00 –
 Salary cost: Transport allowance Information technology AED 4,500.00 –
 Salary cost: Transport allowance Operations AED 6,100.00 –
 Salary cost: Transport allowance Retail and branches AED 9,606.46 –
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 Taken from pay: Loan instalment Whole company – AED 4,950.00
 Total – AED 938,680.94
 Trial balance
@@ -29993,6 +31100,7 @@ Why they fit
 4
 7
 A period's posted journals as a file for the client's own records and auditors.
+Aged receivables
 All pages
 All reports
 Analysis and trail
@@ -30004,24 +31112,37 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask for a report
 Ask for reports
 Ask, search or run a command
+Asset categories
+Asset register report
 Audit trail
 Bank reconciliation statement
 Board report
 Branch reports
+Budget against actual
+Budget sign-off
+Budgets
+Budgets and variance reasons waiting for a second person.
 Chart of accounts
 Cost and budget
 Cost by department
+Cost, accumulated depreciation and net book value.
+Customer receipts
+Customers
 Data room
+Depreciation run
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
+Draft, sign off and issue invoices; void with a credit note.
 Emiratisation optimiser
 Employer cost
 Error-remedy record
 Every account with its debits and credits, which balance.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every stock in, out and adjustment, with its journal.
 Executive dashboard
 Fictional demo data. Rules as we read them.
 Finance links
+Fixed assets
 Fleet report
 Fold the rail
 Governance settings
@@ -30046,6 +31167,7 @@ IT requests report
 Inbox
 Inspection pack
 Is access, the connections and the audit chain in order?
+Items at or below their reorder level, and how many to order.
 Journal export
 Journals
 KN
@@ -30053,6 +31175,8 @@ Khalid Al Nuaimi
 Law watch
 Leave and absence
 Loans report
+Low stock
+Money received against invoices, checked on the statement.
 MubinFlow demo: fictional data
 Nationalities
 OKR report
@@ -30073,12 +31197,17 @@ People and dashboards
 Periods and close
 Posting matrix
 Process and rules
+Quantity, average cost and value of stock as at today.
+Quotes
+Quotes sent, accepted or declined, and turned into invoices.
 Ready reports to open, with the view you saved.
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
+Run each month's depreciation; a second person signs off.
 Safety incidents report
 Salary file register
+Sales invoices
 Say what you want to see in plain words; the report that matches opens with its filter set. Or pick one from the list.
 Search people and actions
 Setup
@@ -30086,10 +31215,16 @@ Show report
 Sign-off report
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 The accounts the books use, payroll accounts marked.
+The company budget by cost centre and account.
 Trial balance
+Useful life and residual percentage by category.
 Variance
 What are the period's figures for the board?
+What customers owe, by how long it is past due.
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
 What does HR need to look at today?
@@ -30100,6 +31235,9 @@ What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
 What share of staff are Emirati nationals, and what would one hire or leaver change?
+What the company keeps in stock, with quantity and cost.
+What the company owns, with its depreciation.
+What was budgeted, what the ledger holds, and why they differ.
 What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
@@ -30118,6 +31256,7 @@ Who has a loan or advance, and what is still owed?
 Who has taken or is waiting on leave, and how much is left?
 Who joined and who left, and how fast do people leave?
 Who signed off what, and when, and what still waits?
+Who the company sells to, their terms and statements.
 Whose visa, Emirates ID or passport expires next?
 Why did gross pay change, and who or what caused it?
 Workforce ESG report
@@ -30154,10 +31293,14 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Budgets and variance reasons waiting for a second person.
+[title] Cost, accumulated depreciation and net book value.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
+[title] Draft, sign off and issue invoices; void with a credit note.
 [title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Every stock in, out and adjustment, with its journal.
 [title] Fold the rail
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
@@ -30172,14 +31315,22 @@ Workforce ESG report
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
 [title] Is access, the connections and the audit chain in order?
+[title] Items at or below their reorder level, and how many to order.
 [title] Messages
+[title] Money received against invoices, checked on the statement.
 [title] Notifications, 14 unread
 [title] Open another page
 [title] Open, soft-closed and closed months, and who signs a close.
+[title] Quantity, average cost and value of stock as at today.
+[title] Quotes sent, accepted or declined, and turned into invoices.
 [title] Ready reports to open, with the view you saved.
+[title] Run each month's depreciation; a second person signs off.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] The company budget by cost centre and account.
+[title] Useful life and residual percentage by category.
 [title] What are the period's figures for the board?
+[title] What customers owe, by how long it is past due.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -30190,6 +31341,9 @@ Workforce ESG report
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
 [title] What share of staff are Emirati nationals, and what would one hire or leaver change?
+[title] What the company keeps in stock, with quantity and cost.
+[title] What the company owns, with its depreciation.
+[title] What was budgeted, what the ledger holds, and why they differ.
 [title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
 [title] Where do approvals wait, by department and kind?
@@ -30208,6 +31362,7 @@ Workforce ESG report
 [title] Who has taken or is waiting on leave, and how much is left?
 [title] Who joined and who left, and how fast do people leave?
 [title] Who signed off what, and when, and what still waits?
+[title] Who the company sells to, their terms and statements.
 [title] Whose visa, Emirates ID or passport expires next?
 [title] Why did gross pay change, and who or what caused it?
 budget for executive office
@@ -30715,11 +31870,17 @@ Youssef Adel
 7
 AED
 AED 1,793,441.10
+Aged receivables
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 As if each person left on 27 Oct 2026, with basic salary as in the October pay run. Unpaid leave is counted as 0 days. Labour Law gratuity only: leave pay, notice pay and other dues are not in it. James Whitfield has left; the gratuity is in the final settlement and not in this total. Figures with a dotted line open how they are worked out.
 As of 27 Oct 2026
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Company's accrued liability estimate
 Compliance
@@ -30727,14 +31888,18 @@ Copy link
 Corporate banking
 Cost and budget
 Credit and risk
+Customer receipts
+Customers
 Data room
 Department People counted Not counted Provision
+Depreciation run
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Executive office
 Fictional demo data. Rules as we read them.
 Finance
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -30748,6 +31913,7 @@ Journal export
 Journals
 KN
 Khalid Al Nuaimi
+Low stock
 MubinFlow demo: fictional data
 Operations
 Pay
@@ -30757,12 +31923,17 @@ People
 Periods and close
 Posting matrix
 Print
+Quotes
 Reports
 Retail and branches
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 Total
 Trial balance
 [aria-label] 14 waiting
@@ -31800,10 +32971,16 @@ Workforce planning
 AED
 AED 9,509,429.79
 Actual pay, January to October
+Aged receivables
 All departments
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Compliance
 Compliance AED 624,600.00 AED 520,500.00 AED 526,500.00 AED 6,000.00 over AED 633,600.00 (estimate) AED 9,000.00 over
@@ -31813,8 +32990,11 @@ Corporate banking AED 2,686,200.00 AED 2,238,500.00 AED 2,218,358.07 AED 20,141.
 Cost and budget
 Credit and risk
 Credit and risk AED 1,270,800.00 AED 1,059,000.00 AED 1,059,000.00 On budget AED 1,304,550.00 (estimate) AED 33,750.00 over
+Customer receipts
+Customers
 Data room
 Department Budget, year Budget to October Actual to October Over or under Year end Year end against budget
+Depreciation run
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
@@ -31823,6 +33003,7 @@ Executive office AED 1,342,800.00 AED 1,119,000.00 AED 1,119,000.00 On budget AE
 Fictional demo data. Rules as we read them.
 Finance
 Finance AED 904,800.00 AED 754,000.00 AED 754,000.00 On budget AED 904,800.00 (estimate) On budget
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -31836,6 +33017,7 @@ Journal export
 Journals
 KN
 Khalid Al Nuaimi
+Low stock
 MubinFlow demo: fictional data
 Operations
 Operations AED 1,104,000.00 AED 920,000.00 AED 919,879.43 AED 120.57 under AED 1,103,879.43 (estimate) AED 120.57 under
@@ -31846,13 +33028,18 @@ People
 Periods and close
 Posting matrix
 Print
+Quotes
 Reports
 Retail and branches
 Retail and branches AED 1,689,000.00 AED 1,407,500.00 AED 1,411,399.32 AED 3,899.32 over AED 1,706,699.32 (estimate) AED 17,699.32 over
+Sales invoices
 Search people and actions
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 The 2026 budget is the January payroll, kept for twelve months: what the year's starting staff cost in the payroll. Growth seats opened during the year are not in it, so they show as over budget. January to October are the payroll's own runs, worked out again from today's pay and joining dates. November and December are estimates. They work the payroll out again for everyone employed in the month: the leaver is out, the October hire has a full month, accepted offers start on their joining dates, and October's back pay, overtime and unpaid leave do not repeat. No overtime or unpaid leave is assumed, and the 2027 increases start on 1 Jan 2027, after both months.
 Trial balance
 Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 under AED 11,379,979.79 (estimate) AED 42,820.21 under
@@ -31908,21 +33095,31 @@ Whole company AED 11,422,800.00 AED 9,519,000.00 AED 9,509,429.79 AED 9,570.21 u
 7
 AED
 AED 11,379,979.79
+Aged receivables
 All pages
 Apr 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
+Asset categories
+Asset register report
 Aug 2026 Actual, paid AED 951,900.00 AED 953,441.67 AED 1,541.67 over –
+Budget against actual
+Budget sign-off
+Budgets
 Chart of accounts
 Copy link
 Cost and budget
+Customer receipts
+Customers
 Data room
 Dec 2026 Estimate AED 951,900.00 AED 940,900.00 AED 11,000.00 under Accepted offers start +AED 11,250.00 (Faisal Chaudhry from 16 Nov 2026)
+Depreciation run
 Download
 Download PDF
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
 Feb 2026 Actual, paid AED 951,900.00 AED 951,192.86 AED 707.14 under –
 Fictional demo data. Rules as we read them.
+Fixed assets
 Fold the rail
 Gratuity liability
 Hide amounts
@@ -31935,6 +33132,7 @@ Jul 2026 Actual, paid AED 951,900.00 AED 953,068.49 AED 1,168.49 over –
 Jun 2026 Actual, paid AED 951,900.00 AED 951,983.33 AED 83.33 over –
 KN
 Khalid Al Nuaimi
+Low stock
 Mar 2026 Actual, paid AED 951,900.00 AED 951,962.50 AED 62.50 over –
 May 2026 Actual, paid AED 951,900.00 AED 951,900.00 On budget –
 Month State Plan Actual or estimate Over or under Known changes
@@ -31951,12 +33149,17 @@ Periods and close
 Plan against actual, 2026
 Posting matrix
 Print
+Quotes
 Reports
+Sales invoices
 Search people and actions
 Sep 2026 Actual, paid AED 951,900.00 AED 953,400.00 AED 1,500.00 over –
 Setup
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 Trial balance
 Year end, estimate (AED 42,820.21 under against the plan)
 [aria-label] 14 waiting
@@ -32008,6 +33211,7 @@ Year end, estimate (AED 42,820.21 under against the plan)
 4
 7
 A period's posted journals as a file for the client's own records and auditors.
+Aged receivables
 All pages
 All reports
 Analysis and trail
@@ -32019,25 +33223,38 @@ Arabic text is checked by an automated method and has not been reviewed by a nat
 Ask for a report
 Ask for reports
 Ask, search or run a command
+Asset categories
+Asset register report
 Audit trail
 Bank reconciliation statement
 Board report
 Branch reports
+Budget against actual
+Budget sign-off
+Budgets
+Budgets and variance reasons waiting for a second person.
 Chart of accounts
 Cost and budget
 Cost by department
+Cost, accumulated depreciation and net book value.
+Customer receipts
+Customers
 Data room
+Depreciation run
 Did the bank pay what the payroll said, and what is left to explain?
 Document expiry
+Draft, sign off and issue invoices; void with a credit note.
 Each report comes straight from this month's data. Download it as a spreadsheet or print it.
 Emiratisation optimiser
 Employer cost
 Error-remedy record
 Every account with its debits and credits, which balance.
 Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every stock in, out and adjustment, with its journal.
 Executive dashboard
 Fictional demo data. Rules as we read them.
 Finance links
+Fixed assets
 Fleet report
 Fold the rail
 Governance settings
@@ -32062,6 +33279,7 @@ IT requests report
 Inbox
 Inspection pack
 Is access, the connections and the audit chain in order?
+Items at or below their reorder level, and how many to order.
 Journal export
 Journals
 KN
@@ -32069,6 +33287,8 @@ Khalid Al Nuaimi
 Law watch
 Leave and absence
 Loans report
+Low stock
+Money received against invoices, checked on the statement.
 MubinFlow demo: fictional data
 Nationalities
 OKR report
@@ -32089,22 +33309,33 @@ People and dashboards
 Periods and close
 Posting matrix
 Process and rules
+Quantity, average cost and value of stock as at today.
+Quotes
+Quotes sent, accepted or declined, and turned into invoices.
 Ready reports to open, with the view you saved.
 Report templates
 Reports
 Reports are found by matching your words to the list below. Nothing is written for you.
+Run each month's depreciation; a second person signs off.
 Safety incidents report
 Salary file register
+Sales invoices
 Search people and actions
 Setup
 Show report
 Sign-off report
 Signed in as
 Skip to the page
+Stock items
+Stock movements
+Stock valuation
 The accounts the books use, payroll accounts marked.
+The company budget by cost centre and account.
 Trial balance
+Useful life and residual percentage by category.
 Variance
 What are the period's figures for the board?
+What customers owe, by how long it is past due.
 What did each pay element come to, against last month?
 What do the company cars and their fines cost, and who is driving what?
 What does HR need to look at today?
@@ -32115,6 +33346,9 @@ What evidence can we hand an inspector for a month?
 What is this month's pay, and how does it compare with last month?
 What needs the owner this week, in one page?
 What share of staff are Emirati nationals, and what would one hire or leaver change?
+What the company keeps in stock, with quantity and cost.
+What the company owns, with its depreciation.
+What was budgeted, what the ledger holds, and why they differ.
 What was posted to the books, and what waits to be.
 What will November and December cost, against the plan?
 Where do approvals wait, by department and kind?
@@ -32133,6 +33367,7 @@ Who has a loan or advance, and what is still owed?
 Who has taken or is waiting on leave, and how much is left?
 Who joined and who left, and how fast do people leave?
 Who signed off what, and when, and what still waits?
+Who the company sells to, their terms and statements.
 Whose visa, Emirates ID or passport expires next?
 Why did gross pay change, and who or what caused it?
 Workforce ESG report
@@ -32169,10 +33404,14 @@ Workforce ESG report
 [title] All pages in Reports
 [title] All pages in Setup
 [title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Budgets and variance reasons waiting for a second person.
+[title] Cost, accumulated depreciation and net book value.
 [title] Did the bank pay what the payroll said, and what is left to explain?
 [title] Display and language
+[title] Draft, sign off and issue invoices; void with a credit note.
 [title] Every account with its debits and credits, which balance.
 [title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Every stock in, out and adjustment, with its journal.
 [title] Fold the rail
 [title] Group payroll, headcount, leave or overtime your own way.
 [title] Has a law or rule behind a policy changed?
@@ -32187,14 +33426,22 @@ Workforce ESG report
 [title] How many safety incidents were logged each month, and how serious were they?
 [title] How much gratuity is the company carrying, by department?
 [title] Is access, the connections and the audit chain in order?
+[title] Items at or below their reorder level, and how many to order.
 [title] Messages
+[title] Money received against invoices, checked on the statement.
 [title] Notifications, 14 unread
 [title] Open another page
 [title] Open, soft-closed and closed months, and who signs a close.
+[title] Quantity, average cost and value of stock as at today.
+[title] Quotes sent, accepted or declined, and turned into invoices.
 [title] Ready reports to open, with the view you saved.
+[title] Run each month's depreciation; a second person signs off.
 [title] Search people and actions
 [title] The accounts the books use, payroll accounts marked.
+[title] The company budget by cost centre and account.
+[title] Useful life and residual percentage by category.
 [title] What are the period's figures for the board?
+[title] What customers owe, by how long it is past due.
 [title] What did each pay element come to, against last month?
 [title] What do the company cars and their fines cost, and who is driving what?
 [title] What does HR need to look at today?
@@ -32205,6 +33452,9 @@ Workforce ESG report
 [title] What is this month's pay, and how does it compare with last month?
 [title] What needs the owner this week, in one page?
 [title] What share of staff are Emirati nationals, and what would one hire or leaver change?
+[title] What the company keeps in stock, with quantity and cost.
+[title] What the company owns, with its depreciation.
+[title] What was budgeted, what the ledger holds, and why they differ.
 [title] What was posted to the books, and what waits to be.
 [title] What will November and December cost, against the plan?
 [title] Where do approvals wait, by department and kind?
@@ -32223,6 +33473,7 @@ Workforce ESG report
 [title] Who has taken or is waiting on leave, and how much is left?
 [title] Who joined and who left, and how fast do people leave?
 [title] Who signed off what, and when, and what still waits?
+[title] Who the company sells to, their terms and statements.
 [title] Whose visa, Emirates ID or passport expires next?
 [title] Why did gross pay change, and who or what caused it?
 budget for executive office
@@ -33832,6 +35083,587 @@ To pay
 −
 −AED 60.00
 −AED 90.00
+⌘K
+## #/sales/customers
+, General manager
+0 open invoice(s)
+0.00
+1 open invoice(s)
+14
+14 days
+14,175.00
+18,200.00
+2
+30 days
+31
+4
+45 days
+7
+AED
+AED 0.00
+AED 14,175.00
+AED 18,200.00
+Add a customer
+Aged receivables
+Al Manara Logistics LLC
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Bayt Al Hikma Schools
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoices
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+No TRN given
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Qamar Retail Trading
+Quotes
+Receipts
+Reports
+Sahra Hospitality Group
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+TRN 1003 4567 8900 003
+TRN 1004 5678 9100 003
+TRN 1005 6789 1200 003
+Trial balance
+Who the company sells to, their payment terms, and what each one owes.
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sales invoicing
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/sales/quotes
+, General manager
+13,125.00
+14
+2
+2 September 2026
+31
+4
+4 August 2026
+7
+8,400.00
+A quote is a draft until you mark it sent; then record the customer's answer. An accepted quote becomes a draft invoice once.
+AED
+AED 13,125.00
+AED 8,400.00
+Accepted
+Aged receivables
+Al Manara Logistics LLC
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Declined
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoices
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+QT-0001
+QT-0002
+Qamar Retail Trading
+Quotes
+Receipts
+Reports
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Trial balance
+Write a quote
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sales invoicing
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/sales/invoices
+, General manager
+13,125.00
+14
+14,175.00
+2
+28,200.00
+31
+4
+7
+7,350.00
+AED
+AED 13,125.00
+AED 14,175.00
+AED 28,200.00
+AED 7,350.00
+Aged receivables
+Al Manara Logistics LLC
+All
+All pages
+An invoice is a draft with no number until a second person signs it off: then it is issued, numbered in its series and booked. A voided invoice keeps its number; a credit note reverses it.
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Bayt Al Hikma Schools
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Dated 10 August 2026, due 9 September 2026
+Dated 15 September 2026, due 29 September 2026
+Dated 20 September 2026, due 20 October 2026
+Dated 25 August 2026, due 24 September 2026
+Depreciation run
+Draft
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+INV-0001
+INV-0002
+INV-0003
+INV-0004
+Inbox
+Invoices
+Issued
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+Operations
+Overview
+Paid
+Part-paid
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Quotes
+Receipts
+Reports
+Sahra Hospitality Group
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Trial balance
+Void
+Waiting
+Write an invoice
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sales invoicing
+[aria-label] Sections
+[aria-label] Show
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/sales/receipts
+, General manager
+10,000.00
+13,125.00
+14
+2
+28 September 2026, Cheque, reference CHQ-004417
+31
+4
+5 September 2026, Transfer, reference ALM-55021
+7
+AED
+AED 10,000.00
+AED 13,125.00
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Invoices
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+Money received, each against the invoices it pays. A receipt can never take more than an invoice still owes.
+MubinFlow demo: fictional data
+Not yet on the statement
+On the statement
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Quotes
+RC-0001
+RC-0002
+Receipts
+Receipts statement check
+Record a receipt
+Reports
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Trial balance
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sales invoicing
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/sales/aging
+, General manager
+0.00
+14
+14,175.00
+18,200.00
+2
+31
+32,375.00
+4
+7
+AED
+AED 0.00
+AED 14,175.00
+AED 18,200.00
+AED 32,375.00
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As at 27 October 2026
+Ask, search or run a command
+Asset categories
+Asset register report
+Bayt Al Hikma Schools
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Copy link
+Cost and budget
+Customer Current 1 to 30 days 31 to 60 days 61 to 90 days Over 90 days Total
+Customer receipts
+Customers
+Data room
+Days past each invoice's due date. Open invoices from before the ledger's window are listed as opening history. Figures with a dotted line open how they are worked out.
+Depreciation run
+Download
+Download PDF
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Aged receivables
+Inbox
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+MubinFlow demo: fictional data
+Operations
+Owed by customers
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Quotes
+Reports
+Sahra Hospitality Group
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Total
+Trial balance
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] Aged receivables
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
 ⌘K
 ## #/setup/access/users
 , General manager
@@ -38764,6 +40596,526 @@ Variance
 −
 −AED 19,325.52
 −AED 6,130.64
+⌘K
+## #/stock/items
+, General manager
+1,680.00
+12 Each on hand
+120 Litre on hand
+14
+2
+3,720.00
+31
+35 Each on hand
+4
+5,100.00
+60 Box on hand
+600 Metre on hand
+7
+780.00
+840.00
+A4 copy paper, box of five reams
+AED
+AED 1,680.00
+AED 3,720.00
+AED 5,100.00
+AED 780.00
+AED 840.00
+Add an item
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+CBL-C6
+CLN-FL
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Each item has a unique code, a unit of measure and a reorder level. Quantity and cost come from its movements.
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Floor cleaner
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Items
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+Movements
+MubinFlow demo: fictional data
+Network cable, Cat6
+Operations
+Overview
+PAP-A4
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Printer toner, black
+Quotes
+Reports
+Safety vest, high visibility
+Sales invoices
+Search by code or name
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+TON-K1
+Trial balance
+VST-HV
+Valuation
+Valuation method: weighted average cost. The average cost is recalculated on every stock in, stock out leaves at the current average, and any half fil is rounded up to the next whole fil (round half up).
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Stock
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/stock/movements
++12 Each
++120 Litre
++35 Each
++60 Box
++600 Metre
+, General manager
+1,680.00
+14
+2
+3,720.00
+30 September 2026, MOV-S1
+30 September 2026, MOV-S2
+30 September 2026, MOV-S3
+30 September 2026, MOV-S4
+30 September 2026, MOV-S5
+31
+4
+5,100.00
+7
+780.00
+840.00
+AED
+AED 1,680.00
+AED 3,720.00
+AED 5,100.00
+AED 780.00
+AED 840.00
+Adjust
+Aged receivables
+All
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+CBL-C6 Network cable, Cat6
+CLN-FL Floor cleaner
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Every stock in, out and adjustment, newest first, with the journal each one posted to the books.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+History, before the books
+Home
+In
+Inbox
+Items
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+Movements
+MubinFlow demo: fictional data
+Opening count
+Operations
+Out
+Overview
+PAP-A4 A4 copy paper, box of five reams
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Quotes
+Record a movement
+Reports
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock in is booked as goods received: debit Inventory, credit Accrued expenses. The supplier bill is matched to it later. Opening counts from before the books posted nothing.
+Stock in, opening count
+Stock items
+Stock movements
+Stock valuation
+TON-K1 Printer toner, black
+Taken back
+Trial balance
+VST-HV Safety vest, high visibility
+Valuation
+Valuation method: weighted average cost. The average cost is recalculated on every stock in, stock out leaves at the current average, and any half fil is rounded up to the next whole fil (round half up).
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Filter movements
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Stock
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/stock/low
+, General manager
+14
+2
+31
+4
+7
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Asset categories
+Asset register report
+Budget against actual
+Budget sign-off
+Budgets
+Chart of accounts
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+Inbox
+Items
+Items at or below their reorder level.
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Low stock
+Movements
+MubinFlow demo: fictional data
+Nothing is low.
+Operations
+Overview
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Quotes
+Reports
+Rule: to reach twice the reorder level, order two times the level less what is on hand. An item with no level set is never listed.
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock items
+Stock movements
+Stock valuation
+Trial balance
+Valuation
+Valuation method: weighted average cost. The average cost is recalculated on every stock in, stock out leaves at the current average, and any half fil is rounded up to the next whole fil (round half up).
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Stock
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
+## #/stock/valuation
+, General manager
+0.00
+1,680.00
+12
+12,120.00
+120
+14
+2
+2.80
+24.00
+3,720.00
+31
+310.00
+35
+4
+5,100.00
+6.50
+60
+600
+7
+780.00
+840.00
+85.00
+AED
+AED 0.00
+AED 1,680.00
+AED 12,120.00
+AED 2.80
+AED 24.00
+AED 3,720.00
+AED 310.00
+AED 5,100.00
+AED 6.50
+AED 780.00
+AED 840.00
+AED 85.00
+Aged receivables
+All pages
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+As at 27 October 2026
+Ask, search or run a command
+Asset categories
+Asset register report
+Balance of 1320 Inventory in the books
+Budget against actual
+Budget sign-off
+Budgets
+CBL-C6 Network cable, Cat6 Metre
+CLN-FL Floor cleaner Litre
+Chart of accounts
+Copy link
+Cost and budget
+Customer receipts
+Customers
+Data room
+Depreciation run
+Download
+Download PDF
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fictional demo data. Rules as we read them.
+Fixed assets
+Fold the rail
+Gratuity liability
+Hide amounts
+Home
+How this is worked out: Average cost
+How this is worked out: Quantity on hand
+How this is worked out: Value of stock
+How this is worked out: Value on hand
+Inbox
+Item Unit Quantity Average cost Value
+Items
+Journal export
+Journals
+KN
+Khalid Al Nuaimi
+Less opening balance, not in the books yet
+Low stock
+Movements
+MubinFlow demo: fictional data
+Operations
+Overview
+PAP-A4 A4 copy paper, box of five reams Box
+Pay
+Payroll forecast
+Payroll journal
+People
+Periods and close
+Posting matrix
+Print
+Quotes
+Reports
+Sales invoices
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Stock is shown at cost. The seeded opening items are history from before the books: their value is in this report and is the whole difference to the 1320 balance (opening balance, not in the books yet). Figures with a dotted line open how they are worked out.
+Stock items
+Stock movements
+Stock the books should hold
+Stock valuation
+TON-K1 Printer toner, black Each
+The two agree.
+Trial balance
+VST-HV Safety vest, high visibility Each
+Valuation
+Valuation method: weighted average cost. The average cost is recalculated on every stock in, stock out leaves at the current average, and any half fil is rounded up to the next whole fil (round half up).
+Value of stock
+Value of stock – – –
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Download as
+[aria-label] From this report to the books
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] Stock
+[aria-label] Stock valuation
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+−
+−AED 12,120.00
 ⌘K
 ## #/time-off/more/comp-off
 , General manager
