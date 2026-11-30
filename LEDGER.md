@@ -5577,3 +5577,16 @@ quiet progress mark, success is a short settle, not confetti.
   not named `hr-payroll-*` (section 14).
 - No GitHub deploy workflow: the repository secret for the Render key is
   not set in this repository, and the connector makes it unnecessary.
+
+### 24ct. Phones are verified by machine, not by the owner (owner, 30 Nov)
+
+The app must look and work perfectly on any phone from 2022 on: iPhone 14
+and above, Samsung S22 and above. The owner does not open a phone to check;
+Claude proves it: a device matrix (iPhone 14 to 17 on WebKit, the Safari
+engine; Galaxy S22 to S24 and Pixel on Chromium; portrait and landscape;
+every role and key route) checking no sideways scroll, nothing cut off,
+44 px tap targets, 16 px form inputs, safe areas, no console errors,
+Arabic layout and no hover-only function, with screenshots looked at.
+Limit stated honestly: this machine has no iOS or Android simulator or real
+devices; WebKit and Chromium device emulation are the closest proxies, and
+a real-device pass is still worth doing once.
