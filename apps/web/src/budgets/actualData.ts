@@ -31,8 +31,12 @@ export function cellsOf(r: RowData, bud: Bud): Cell[] {
   if (r.masked) return [r.name, "", "", "", "", "", "", "",
     say("act.restricted")];
   const f = r.fig;
+  /* Nothing posted yet: a variance of 100 percent "in favour" would
+   * read as thrift, so the row says the ledger holds nothing. */
+  const unposted = f.actualYtd === 0 && f.budgetYtd !== 0;
   return [r.name, m(f.budgetYtd), m(f.actualYtd), sm(f.varYtd),
-    pctText(f.bpsYtd), say(`rd.${f.reading}`), sm(f.varMtd),
+    unposted ? "" : pctText(f.bpsYtd),
+    say(unposted ? "rd.unposted" : `rd.${f.reading}`), sm(f.varMtd),
     m(f.forecast), r.last];
 }
 

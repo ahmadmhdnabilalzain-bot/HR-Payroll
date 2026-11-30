@@ -16,6 +16,7 @@ export const AR: Record<WordKey, string> = {
   "bs.declined": "مرفوضة",
   "rd.favourable": "لصالح الشركة", "rd.adverse": "ضد الشركة",
   "rd.level": "ضمن الميزانية",
+  "rd.unposted": "لا قيود مرحّلة بعد",
   "rs.given": "مقدَّم", "rs.waiting": "بانتظار التوقيع",
   "rs.declined": "مرفوض",
   "kind.expense": "مصروف", "kind.income": "إيراد",

@@ -267,3 +267,13 @@
   gap: var(--space-2);
   align-items: baseline;
 }
+
+/* Touch and phone width: a link on its own line is a 44 px target. */
+@media (pointer: coarse), (max-width: 760px) {
+  .wrap > p > a,
+  .muted > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}

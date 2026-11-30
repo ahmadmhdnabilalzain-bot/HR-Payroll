@@ -280,3 +280,13 @@
 .textarea {
   min-block-size: 160px;
 }
+
+/* Touch and phone width: a link in a table is a 44 px target. */
+@media (pointer: coarse), (max-width: 760px) {
+  .table td a,
+  .wrap > p > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
