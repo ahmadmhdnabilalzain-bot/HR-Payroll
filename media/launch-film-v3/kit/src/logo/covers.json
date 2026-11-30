@@ -20,7 +20,7 @@
  {
   "id": "reel1-B",
   "tall": true,
-  "ground": "paper",
+  "ground": "ink",
   "label": "HR and Payroll",
   "hook": [
    "Two people.",
@@ -56,7 +56,7 @@
  {
   "id": "reel2-B",
   "tall": true,
-  "ground": "paper",
+  "ground": "ink",
   "label": "CRM and Sales",
   "hook": [
    "Your pipeline,",
@@ -86,7 +86,7 @@
  {
   "id": "reel3-B",
   "tall": true,
-  "ground": "paper",
+  "ground": "ink",
   "label": "Purchase and Inventory",
   "hook": [
    "Where did",
@@ -122,7 +122,7 @@
  {
   "id": "reel4-B",
   "tall": true,
-  "ground": "paper",
+  "ground": "ink",
   "label": "Finance and Bookkeeping",
   "hook": [
    "Every",
@@ -151,7 +151,7 @@
  {
   "id": "reel5-B",
   "tall": true,
-  "ground": "paper",
+  "ground": "ink",
   "label": "Hiring and Talent",
   "hook": [
    "The hire",
@@ -188,7 +188,7 @@
  {
   "id": "reel6-B",
   "tall": true,
-  "ground": "paper",
+  "ground": "ink",
   "label": "Insights and Reports",
   "hook": [
    "Build the",
@@ -248,7 +248,7 @@
  {
   "id": "overview-B-wide",
   "tall": false,
-  "ground": "paper",
+  "ground": "ink",
   "label": "The platform",
   "hook": [
    "Run the",
@@ -277,7 +277,7 @@
  {
   "id": "bankfilm-B-wide",
   "tall": false,
-  "ground": "paper",
+  "ground": "ink",
   "label": "For the board",
   "hook": [
    "Every figure,",

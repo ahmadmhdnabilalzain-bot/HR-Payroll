@@ -1752,8 +1752,8 @@
   },
   {
    "id": "v20",
-   "scene": "arabic",
-   "text": "In Arabic and English. On a desktop, and on a phone.",
+   "scene": "devices",
+   "text": "On a desktop, and on a phone.",
    "start": 162.81,
    "end": 165.904,
    "words": [
@@ -1763,7 +1763,7 @@
      "e": 162.98
     },
     {
-     "w": "Arabic",
+     "w": "Devices",
      "s": 162.98,
      "e": 163.42
     },

@@ -18,8 +18,7 @@ import { Main, MAIN_FRAMES, Reels, REELS_FRAMES, ReelFilm, REELS } from "./main/
 // Fonts: IBM Plex Sans, three weights, loaded once; the render waits for them (no fallback-font flicker).
 const handle = delayRender("IBM Plex Sans");
 Promise.all(
-  [...[400, 500, 600].map((w) => loadFont({ family: "IBM Plex Sans", url: staticFile(`IBMPlexSans-${w}.ttf`), weight: String(w) })),
-   ...[400, 500].map((w) => loadFont({ family: "IBM Plex Sans Arabic", url: staticFile(`IBMPlexSansArabic-${w}.woff2`), weight: String(w) }))],
+  [400, 500, 600].map((w) => loadFont({ family: "IBM Plex Sans", url: staticFile(`IBMPlexSans-${w}.ttf`), weight: String(w) })),
 )
   .then(() => continueRender(handle))
   .catch((e) => {
@@ -30,12 +29,10 @@ Promise.all(
 export const Root: React.FC = () => (
   <>
     {(["A", "B", "C"] as const).map((d) => <Composition key={d} id={`Logo${d}`} component={LogoDir} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ dir: d }} />)}
-    <Composition id="StingEnWide" component={Sting} durationInFrames={STING} fps={30} width={1920} height={1080} defaultProps={{ lang: "en", bug: false, cta: false, audio: true }} />
-    <Composition id="StingEnTall" component={Sting} durationInFrames={STING} fps={30} width={1080} height={1920} defaultProps={{ lang: "en", bug: false, cta: false, audio: true }} />
-    <Composition id="StingArWide" component={Sting} durationInFrames={STING} fps={30} width={1920} height={1080} defaultProps={{ lang: "ar", bug: false, cta: false, audio: true }} />
-    <Composition id="StingArTall" component={Sting} durationInFrames={STING} fps={30} width={1080} height={1920} defaultProps={{ lang: "ar", bug: false, cta: false, audio: true }} />
-    <Composition id="StingBugWide" component={Sting} durationInFrames={BUG} fps={30} width={1920} height={1080} defaultProps={{ lang: "en", bug: true, cta: false, audio: true }} />
-    <Composition id="StingBugTall" component={Sting} durationInFrames={BUG} fps={30} width={1080} height={1920} defaultProps={{ lang: "en", bug: true, cta: false, audio: true }} />
+    <Composition id="StingEnWide" component={Sting} durationInFrames={STING} fps={30} width={1920} height={1080} defaultProps={{ bug: false, cta: false, audio: true }} />
+    <Composition id="StingEnTall" component={Sting} durationInFrames={STING} fps={30} width={1080} height={1920} defaultProps={{ bug: false, cta: false, audio: true }} />
+    <Composition id="StingBugWide" component={Sting} durationInFrames={BUG} fps={30} width={1920} height={1080} defaultProps={{ bug: true, cta: false, audio: true }} />
+    <Composition id="StingBugTall" component={Sting} durationInFrames={BUG} fps={30} width={1080} height={1920} defaultProps={{ bug: true, cta: false, audio: true }} />
     {(COVERS as any[]).map((c) => <Composition key={c.id} id={`Cover-${c.id}`} component={Cover as any} durationInFrames={1} fps={30} width={c.tall ? 1080 : 1920} height={c.tall ? 1920 : 1080} defaultProps={c} />)}
     <Composition id="Look2" component={Look2} durationInFrames={LOOK2_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ audio: true }} />
     <Composition id="Fast" component={Fast} durationInFrames={FAST_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ audio: true }} />

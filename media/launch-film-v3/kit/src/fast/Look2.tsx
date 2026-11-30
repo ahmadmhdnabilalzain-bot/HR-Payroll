@@ -50,7 +50,7 @@ const SHOTS: Sh[] = [
   [s(W("k4") - 0.45), "iris", (len) => <Shot file="F05c_take1" from={8} len={len} whip={0} ox={30} oy={40} z0={1.02} z1={1.1} dark={0.3}><div style={{ position: "absolute", left: 0, top: 0 }}><Words line="k4" y={780} size={92} x={130} hot="days" t0={W("k4") - 0.45} /></div></Shot>],
   [s(W("k5") - 0.5), "scale", () => <Counter line="k5" t0={W("k5") - 0.5} />],
   [s(W("k6") - 0.4), "focus", () => <Wordmark len={2.4} />],
-  [s(W("k7") - 0.5), "right", () => <Fly t0={W("k7") - 0.5} list={[["People", "x-people", [216, 96, 1224, 765]], ["Payroll", "home", [216, 96, 1224, 765]], ["Finance", "L10-journal-pr", [216, 96, 1224, 765]], ["Controls", "x-audit", [216, 96, 1224, 765]], ["العربية", "x-home-ar", [0, 96, 1224, 765]]]} stops={[W("k7", "people") + 0.25, W("k7", "payroll") + 0.3, W("k7", "finance") + 0.3, W("k7", "controls") + 0.3, W("k8", "arabic") + 0.3]} gridAt={999} arAt={W("k8")} />],
+  [s(W("k7") - 0.5), "right", () => <Fly t0={W("k7") - 0.5} list={[["People", "x-people", [216, 96, 1224, 765]], ["Payroll", "home", [216, 96, 1224, 765]], ["Finance", "L10-journal-pr", [216, 96, 1224, 765]], ["Controls", "x-audit", [216, 96, 1224, 765]]]} stops={[W("k7", "people") + 0.25, W("k7", "payroll") + 0.3, W("k7", "finance") + 0.3, W("k7", "controls") + 0.3]} gridAt={999} />],
   [s(W("k9") - 0.5), "push", (len) => <PlaneShot src="x-people" kicker="People" head={["One record", "for every", "employee."]} bg="F10b_take2" bgFrom={20} side={1} len={len} />],
   [s(W("k10") - 0.5), "up", (len) => <PlaneShot src="person-aisha" kicker="Contracts · Documents · Visas" head={["In one place.", "Flagged before", "they expire."]} side={-1} len={len} later={{ src: "x-exec", at: W("k10", "flagged") - W("k10") + 0.5, region: [240, 760, 900, 150] }} />],
   [s(W("k11") - 0.5), "left", (len) => <PlaneShot src="w8-recruit-board" region={[255, 300, 760, 440]} kicker="Hiring" head={["Stage by stage.", "Against", "a budget."]} bg="F10a_take1" bgFrom={20} side={1} len={len} later={{ src: "x-hiring-budget", at: W("k11", "against") - W("k11") + 0.5, region: [240, 520, 1000, 330] }} />],
@@ -60,7 +60,7 @@ export const Look2: React.FC<{ audio?: boolean }> = ({ audio = true }) => (
     <DirCtx.Provider value="f30i">
       <AbsoluteFill style={{ backgroundColor: C.deep }}>
         <WhipDefs />
-        <Preload caps={["home", "x-people", "L10-journal-pr", "x-audit", "x-home-ar", "person-aisha", "x-exec", "w8-recruit-board", "x-hiring-budget"]} />
+        <Preload caps={["home", "x-people", "L10-journal-pr", "x-audit", "person-aisha", "x-exec", "w8-recruit-board", "x-hiring-budget"]} />
         {SHOTS.map(([a, fx, el], i) => { const b = (i + 1 < SHOTS.length ? SHOTS[i + 1][0] + N : LOOK2_FRAMES); return <Sequence key={i} from={a} durationInFrames={b - a}><FX type={fx}>{el(b - a)}</FX></Sequence>; })}
         {audio ? (<><Audio src={staticFile("main/vo_look2.wav")} /><Audio src={staticFile("main/music.wav")} volume={(f) => 0.7 * Math.min(1, f / 10) * Math.min(1, (LOOK2_FRAMES - f) / 30)} /></>) : null}
       </AbsoluteFill>

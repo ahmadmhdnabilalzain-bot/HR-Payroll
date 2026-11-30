@@ -179,9 +179,9 @@
   },
   {
    "id": "v20",
-   "scene": "arabic",
-   "text": "In Arabic and English. On a desktop, and on a phone.",
-   "say": "In Arabic and English. On a desktop, and on a phone.",
+   "scene": "devices",
+   "text": "On a desktop, and on a phone.",
+   "say": "On a desktop, and on a phone.",
    "pre": 0.7
   },
   {

@@ -59,8 +59,8 @@ One switch hides every amount. The IT role never sees pay at all.
 ## uae
 Emiratisation is counted, with what one hire would change. Pension for UAE nationals says, plainly, Not computed.
 
-## arabic
-In Arabic and English. On a desktop, and on a phone.
+## devices
+ On a desktop, and on a phone.
 
 ## close
 MubinFlow.

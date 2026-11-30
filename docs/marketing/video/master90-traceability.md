@@ -29,7 +29,7 @@ judged in a still and is checked at the animatic). **Gap** (not in the film yet;
 | Headline figures as in the app | Net 933,730.94 (07, 22, 28, 29, 37); gross 938,680.94 (36); file 908,430.94 with 25,300.00 held (07, 23); minus 19,669.06 against September (07) | Met |
 | "Sign off", never "approved" | "Sign-off recorded", "Signed off by", "Released by" (25 to 27). "Accepted" appears only for the PRO quotation (18, 20, 21), which the screens guide allows | Met |
 | No AI-generated video for interface, numbers or legal text | None used; captures and Blender only | Met |
-| Arabic version, labelled not natively reviewed | | Not started (after the English master) |
+|, labelled not natively reviewed | | Not started (after the English master) |
 | 4K master, 9:16 and 1:1 versions, subtitles, clean version | | Not started (after approval of the 1080p proof) |
 
 ## Scene 01, The world of business (0:00 to 0:06)

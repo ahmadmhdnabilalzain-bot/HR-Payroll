@@ -88,7 +88,6 @@ capture script performs it.
 | 26 | Executive dashboard and variance | Executive dashboard; variance report | Full |
 | 27 | Assistant that names its rule | Assistant: "Each answer names the rule it followed" | Full |
 | 28 | Audit trail | Audit trail: "Check the chain" | Full |
-| + | Arabic and English | The same screen switched to Arabic | To capture; layout to be checked by eye |
 | + | Amounts hidden by role | "Hide amounts" on the top bar | To capture |
 
 Left out because the demo cannot show them: entities (group view is off), settlement document (none issued),
@@ -125,7 +124,7 @@ element. F = footage with the product in it; K = kinetic type; P = screens as pl
 | 0:06 to 0:12 | What is behind it | F: the desk from behind, real screens on both monitors; six labels leave the screens and scatter into the room: Hours. Leave. Visas. Bank details. Loans. Sign-offs. | Behind that promise: hours, leave, visas, bank details, loans, sign-offs. Each in a different place. |
 | 0:12 to 0:16 | The question | F: the manager in profile, the pay figure on the screen beside him; K: Why is it this number? C: 933,730.94 rolls and locks | And one question nobody can answer quickly: why is it this number? |
 | 0:16 to 0:18 | The name | The wordmark on the three-note mark, drawn in 12 frames | This is MubinFlow. |
-| 0:18 to 0:26 | Everything, at speed | P: the camera flies through eight real screens in depth, a label on each: People. Pay. Sign-off. Books. Suppliers. Pipeline. Reports. Assistant. | Your people, your pay, your finance and your controls. One place. In Arabic and English. Every figure explained. |
+| 0:18 to 0:26 | Everything, at speed | P: the camera flies through eight real screens in depth, a label on each: People. Pay. Sign-off. Books. Suppliers. Pipeline. Reports. Assistant. | Your people, your pay, your finance and your controls. One place. Every figure explained. |
 | 0:26 to 0:40 | People | F: welcome, team at a table, with planes beside each person. P: employee record; leave; documents expiring; hiring pipeline; objectives; learning | It starts with people. One record for each. Leave, documents and visas tracked before they expire. Hiring stage by stage. Objectives and learning from the first day. |
 | 0:40 to 1:05 | Payday | F: calendar wall with the pay calendar plane. C: the figure. P: two missing bank details, fixed; payroll checks; the answer with its reasons; cash-flow cover; signature and second name; the salary file leaves | Then payday. One figure. Before anyone signs, what is missing is found, and what needs a second look is shown: two people paid to one account. Why is it this number? The answer is on the page: who left, who joined, what changed. The cash to cover it is checked. One signs off, another releases. And where your bank's channel is connected, the salary file is sent over it. |
 | 1:05 to 1:20 | When someone leaves | F: papers squared up, match cut to the settlement. P: settlement 191,702.27 coming apart into its parts; labour-rule reminders; access review with seven systems still open | When someone leaves, the settlement shows its working, line by line. The reminders the labour rules call for are raised. And every system they could open is listed until it is closed. |
@@ -189,7 +188,7 @@ footage subject that goes with the line.
 | Customer service | Complaints and requests, SLA timers, escalation, internal service desk | A service desk, a headset | From `claude/build-helpdesk` once in the release line |
 | Contracts | Register, renewals and notice reminders, sign-off | A contract being signed | From `claude/build-contracts-pos` once in the release line |
 | Insight | Executive dashboard, variance, report builder, intelligence desk, assistant with "Rules used" | A boardroom, a wall display | Ready |
-| Control | Access by role, masked amounts, audit chain, Arabic and English | A door reader; a screen switching language | Ready |
+| Control | Access by role, masked amounts, audit chain | A door reader; a screen switching language | Ready |
 
 Footage that exists covers about half of these subjects. The rest is added to the single retake list in
 `footage-retakes.md` (section "Subjects by module").
@@ -217,7 +216,7 @@ contracts where built and filled. Lists below are the starting lists to verify a
 | 5 Hiring and Talent | Requisitions · job posts · candidates · interviews · offers · onboarding · probation · learning · performance cycles · KPI |
 | 6 Insights and Reports | Dashboards · report builder · intelligence desk · ask your data · "Rules used" · access and masking · security |
 
-The first 20 to 30 s of reel 1 is sent early. Each reel has a caption in English and Arabic and five hashtags
+The first 20 to 30 s of reel 1 is sent early.
 in `docs/marketing/video/posts/`.
 
 ## E. New video: the platform overview
@@ -229,7 +228,7 @@ short feature lines under it, its real screen behind. Fast and rhythmic; feature
 ## F. Logo reveal
 
 A reusable sting of 4 to 6 s that ends every video, and a 1.5 s bug. 3D with real light and depth, ink, paper
-and grey with the one warm accent, sound designed to the frame (impact, rise, resolve), English and Arabic,
+
 16:9 and 9:16. Spelling from `src/brand.ts`. Three directions are shown as stills in `logo-reveal.md`, one is
 chosen with a critique, then rendered.
 

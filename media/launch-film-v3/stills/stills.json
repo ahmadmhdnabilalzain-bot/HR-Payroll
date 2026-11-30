@@ -835,8 +835,8 @@
   "frame": 4893,
   "start": 162.7,
   "len": 0.6,
-  "say": "In Arabic",
-  "scene": "Arabic and English",
+  "say": "On a phone",
+  "scene": "Desktop and phone",
   "kind": "ui"
  },
  {
@@ -846,7 +846,7 @@
   "start": 163.3,
   "len": 0.7666666666666667,
   "say": "and English.",
-  "scene": "Arabic and English",
+  "scene": "Desktop and phone",
   "kind": "ui"
  },
  {

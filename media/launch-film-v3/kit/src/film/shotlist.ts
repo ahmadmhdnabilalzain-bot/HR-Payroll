@@ -28,7 +28,7 @@ const LEDG = { idx: 11, kick: "Ledger" };
 const REP = { idx: 12, kick: "Reports", tone: "paper" as const };
 const PRIV = { idx: 13, kick: "Privacy" };
 const UAE = { idx: 14, kick: "The UAE workforce" };
-const ARAB = { idx: 15, kick: "Arabic and English" };
+const DEVS = { idx: 15, kick: "Desktop and phone" };
 
 export const SHOTS: Shot[] = [
   /* ---- cold open: ten silent seconds, the old way, one word per beat */
@@ -148,9 +148,9 @@ export const SHOTS: Shot[] = [
   ui(["v19", 9, -0.12], "pension", [830, 520, 1230], { ...UAE, tr: "blur", b: [830, 500, 1180] }),
   ui(["v19", 13, -0.12], "pension", [830, 600, 1230], { ...UAE, tr: "blur", hl: { x: 1000, y: 470, w: 170, h: 420, t: 0.2 } }),
 
-  /* ---- Arabic and English, desktop and phone */
-  ui(["v20", 0, -0.12], "ar-payrun", [1050, 330, 780], { ...ARAB, tr: "whip", b: [1000, 360, 720] }),
-  ui(["v20", 2, -0.12], "payrun-review", [330, 330, 780], { ...ARAB, tr: "blur", b: [380, 360, 720] }),
+  /* ---- Desktop and phone, desktop and phone */
+  ui(["v20", 0, -0.12], "ar-payrun", [1050, 330, 780], { ...DEVS, tr: "whip", b: [1000, 360, 720] }),
+  ui(["v20", 2, -0.12], "payrun-review", [330, 330, 780], { ...DEVS, tr: "blur", b: [380, 360, 720] }),
   { k: "hero", at: ["v20", 4, -0.12], src: "home", kind: "browser", idx: 15, tr: "blur" } as HeroShot,
   { k: "hero", at: ["v20", 8, -0.12], src: "phone-home", kind: "phone", idx: 15, tr: "blur" } as HeroShot,
 

@@ -2,8 +2,8 @@
 
 30 Nov 2026. The current reveal (the wordmark fading up over a thin line) is plain. The owner asked for a
 signature reveal: a reusable sting of 4 to 6 seconds that ends every video, a 1.5 second bug, real light and
-depth, ink, paper and grey with the one warm accent, sound designed to the frame, English and Arabic, 16:9 and
-9:16. The spelling and the rule that the Latin wordmark is kept in Arabic come from `apps/web/src/brand.ts`.
+
+9:16.ts`.
 
 These are stills of each direction at its resolved frame. Nothing is animated yet.
 
@@ -40,8 +40,7 @@ Specification for the build:
 | 2.0 to 3.2 | Light sweep crosses the letters; reflection settles; second and third notes | |
 | 3.2 to 5.0 | Brand line fades up; "Book a meeting with us." where the video calls for it; the line cools to a hairline | |
 | Sound | Rise (air and a soft reversed tone) into the impact; the existing three-note mark; a low resolve | The impact and one note |
-| Versions | English; Arabic (Latin wordmark kept, brand line and call to action in Arabic, right to left); 16:9 and 9:16 | Same |
+| Versions | 16:9 and 9:16 | Same |
 | Made with | Blender for the floor, light and reflection (real depth of field and motion blur), Remotion for type and timing | |
 
-Open point for the owner: the Arabic brand line needs his wording or a native reviewer's; I will draft it and
 mark it as a draft.

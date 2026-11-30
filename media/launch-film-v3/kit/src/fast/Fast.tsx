@@ -140,7 +140,7 @@ const FLY: [string, string, Region][] = [
   ["Suppliers", "w8-payables", [216, 96, 1224, 765]], ["Pipeline", "w8-crm-pipeline", [216, 96, 1224, 765]], ["Reports", "w8-rep-builder", [216, 96, 1224, 765]], ["Assistant", "w8-assist", [216, 96, 1224, 765]],
 ];
 const STOPS = [17.25, 17.8, 18.32, 18.86, 19.42, 19.98, 20.56, 21.2];   // film time the camera reaches each plane
-export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stops?: number[]; gridAt?: number; arAt?: number }> = ({ t0, list = FLY, stops = STOPS, gridAt = 21.75, arAt }) => {
+export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stops?: number[]; gridAt?: number }> = ({ t0, list = FLY, stops = STOPS, gridAt = 21.75 }) => {
   const FLY_ = list, STOPS_ = stops;
   const t = useT() + t0;
   const D = 1700, P = 1150;
@@ -176,7 +176,6 @@ export const Fly: React.FC<{ t0: number; list?: [string, string, Region][]; stop
         );
       }) : null}
       {gridAt < 900 ? <div style={{ position: "absolute", left: 0, right: 0, top: 800, opacity: grid }}><Words line="o9_2" y={0} size={110} center hot="explained" t0={t0} /></div> : null}
-      {(() => { const ar = arAt ?? wordAt("o9_1", "in"); return <div style={{ position: "absolute", left: 0, right: 0, top: 56, textAlign: "center", fontFamily: FONT, fontSize: 40, fontWeight: 500, color: C.g3, letterSpacing: 1, opacity: p(t, ar - 0.05, 0.4) * (1 - gout) }}>العربية · English</div>; })()}
       <div style={{ position: "absolute", right: 110, bottom: 40, fontFamily: FONT, fontSize: 22, color: C.g7 }}>Sample data · Zarqan Demo Bank</div>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 78% 78% at 50% 50%, rgba(0,0,0,0) 58%, rgba(4,6,9,0.5) 100%)" }} />
       <Grain />
@@ -291,7 +290,6 @@ const BODY: Sh[] = [
   [at("p6_3"), pl({ src: "w8-assist", region: [205, 300, 800, 430], kicker: "Assistant", head: ["Each answer", "names its", "rule."], side: -1 })],
   [at("p6_4"), pl({ src: "x-audit", kicker: "Audit trail", head: ["Every change", "leaves a trail."], side: 1 })],
   [at("p6_5"), pl({ src: "x-exec-hide", region: [240, 250, 1180, 260], kicker: "Access by role", head: ["Each person", "sees only", "their own."], side: -1 })],
-  [at("p6_5", "allows") + 14, pl({ src: "x-home-ar", region: [0, 96, 1224, 765], kicker: "العربية · English", head: ["Arabic", "and English."], side: 1 })],
   [at("p7_0") - 40, foot("F31a_take2", 75, undefined, 0, { whip: -1 })],
   [at("p7_0") - 2, (len) => <Shot file="F31b_take1" from={50} len={len}><div style={{ position: "absolute", left: 0, top: 0 }}><Words line="p7_0" y={420} size={120} x={130} hot="keeping" t0={(at("p7_0") - 2) / F30} /></div></Shot>],
   [at("p7_1") - 8, (len) => <Wordmark end len={(len / F30) * 1.25} />],

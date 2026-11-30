@@ -12,7 +12,7 @@ with payday as the launch. The countdown to the 28th is the film's clock.
 2. 0:20-0:45 reveal: music drop, wordmark, product as hero object in device frames.
 3. 0:45-2:10 the machine: each module a station on one moving line, 6-8 s each, own signature animation.
 4. 2:10-2:50 launch: countdown, checks, sign-off, silence; the salary file goes out and 933,730.94 lands.
-5. 2:50-3:15 proof: audit chain, a figure showing its source, Arabic flip, phone, Hide amounts.
+5.
 6. 3:15-3:30 close: one line, wordmark, silence.
 
 ## Rules

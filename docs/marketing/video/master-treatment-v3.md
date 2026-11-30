@@ -145,7 +145,7 @@ as a separate stem so a recorded human voice can replace it (recommended for the
 | 06 | And the person who signs it asks: why is it this number? |
 | 08 | This is MubinFlow. |
 | 08 | Your people, their time, their pay and your books, in one place. |
-| 09 | Built for organisations in the UAE, in Arabic and English. |
+| 09 | Built for organisations in the UAE. |
 | 10 | It starts with people. |
 | 10 | One record for each person, and everyone looking at the same picture. |
 | 12 | A visa is about to expire. |
@@ -171,8 +171,7 @@ Word count: 259 words in 30 lines, with music-only stretches at 0:39 to 0:49 and
 Every line was checked against strategy section 8: the product *checks, prepares, sends*; nothing is said to be
 approved, accepted or compliant; the bank sentence keeps its condition and says the *file is sent*, not that
 anyone is paid; nothing is promised as always or guaranteed; no price, no date, no named customer or vendor.
-Words avoided on purpose: reference, ledger, posting, module, workflow, integration, dashboard, API. Arabic is
-not mentioned in the voice until the Arabic has been reviewed by a native speaker.
+Words avoided on purpose: reference, ledger, posting, module, workflow, integration, dashboard, API.
 
 ## (d) Look frames
 
@@ -271,7 +270,7 @@ result:
   itself, using the product's real explanation (lower than September by AED 19,669.06: one person left, one
   joined, one loan), and the manager is on screen before it and signs after it.
 - **The manager stays in the film**: beats 05, 09, 19, 21, 27 and 30.
-- **The feature list in the middle is cut**: the meeting-and-tasks beat, the tax line and the Arabic line are
+
   gone; the visa section is 17 s, not 23. The film is 3:07, not 3:34, and the product is named at 0:49.
 - **Risky or absolute lines rewritten**: "the salaries go out" is now "the salary file is sent"; "On the day
   you promised" is "Ready for the day you promised"; "No one pays alone", "finds what is missing", "Fixed in
@@ -361,7 +360,7 @@ this film after it is approved (beats 01, 04 to 08, 15 to 24, 32, 33), not built
 The first audience is a bank's board and executives. Changes made before the first assembled cut, so there is
 one version to judge and not two:
 
-- Beat 09 voice: "Built for organisations in the UAE, in Arabic and English." (was "Designed for UAE businesses.")
+- Beat 09 voice: "Built for organisations in the UAE." (was "Designed for UAE businesses.")
 - Beat 17 now holds two real screens in turn: what is missing is found first, then the product's own Payroll
   checks page ("Two people are paid to one account", "A bank account changed shortly before pay day"). Voice:
   "And for what needs a second look: two people paid to one account." Beat 18: "Caught before payday, not after."

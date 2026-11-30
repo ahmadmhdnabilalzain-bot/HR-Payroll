@@ -92,8 +92,8 @@
     },
     {
      "id": "b3",
-     "text": "Built for organisations in the UAE, in Arabic and English.",
-     "say": "Built for organisations in the U A E, in Arabic and English.",
+     "text": "Built for organisations in the UAE.",
+     "say": "Built for organisations in the U A E.",
      "gap": 0.4
     }
    ]

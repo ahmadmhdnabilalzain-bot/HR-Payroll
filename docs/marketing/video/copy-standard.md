@@ -73,6 +73,6 @@ written so the line can be swapped without re-cutting.
 
 ## 6. Captions and hashtags (reels)
 
-Two or three lines in the same voice, English then Arabic. The first line states what the viewer will see; the
+ The first line states what the viewer will see; the
 second states the result for the company; the third, if used, invites a meeting. Five hashtags: the product,
 the function, the audience, the region, the format. No emoji. Files in `docs/marketing/video/posts/`.
