@@ -36,9 +36,13 @@ export function Catalogue() {
       `${t.name} ${t.summary}`.toLowerCase().includes(want)));
   const mine = askRows(state).filter((a) => a.employeeId === me);
   const it = new Map(itRows(data, state).map((r) => [r.id, r]));
+  const open = mine.filter((a) => a.progress.state === "waiting" ||
+    a.progress.state === "returned").length;
   return (
     <div className={`${s.page} ${s.frame}`}>
       <PageHead title="Request something"
+        state={open > 0 ? { word: `${String(open)} open`, tone: "warning" }
+          : { word: mine.length === 0 ? "None sent" : "All settled" }}
         lede={"Letters and requests. Your details are already filled in; " +
           "you choose what it is for. Each one goes to the people who " +
           "sign it, in order."} />
