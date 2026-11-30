@@ -60,23 +60,45 @@ export function countByConfig(records) {
   return [...rows.values()];
 }
 
-/** The most repeated offenders: the same check, element and route. */
+/**
+ * The most repeated offenders: the same check and element, counted per
+ * page (config, seat and route), with the routes and seats it hits.
+ */
 export function worst(records, n = 15) {
   const by = new Map();
   for (const r of records) {
     for (const f of failuresOf(r)) {
-      const key = `${f.check}|${f.sel}|${r.route}`;
-      const e = by.get(key) ?? { check: f.check, sel: f.sel, route: r.route,
-        hits: 0, devices: new Set(), roles: new Set(), box: f.box,
-        detail: f.detail };
+      const key = `${f.check}|${f.sel}`;
+      const e = by.get(key) ?? { check: f.check, sel: f.sel,
+        hits: 0, devices: new Set(), roles: new Set(), routes: new Set(),
+        box: f.box, detail: f.detail };
       e.hits++;
       e.devices.add(configOf(r));
       e.roles.add(r.role);
+      e.routes.add(r.route);
       by.set(key, e);
     }
   }
   return [...by.values()].sort((a, b) => b.hits - a.hits).slice(0, n)
-    .map((e) => ({ ...e, devices: e.devices.size, roles: [...e.roles] }));
+    .map((e) => ({ ...e, devices: e.devices.size, roles: [...e.roles],
+      routes: [...e.routes] }));
+}
+
+/** Sideways scrollers that hide controls, by element, for review. */
+export function scrollerList(records) {
+  const by = new Map();
+  for (const r of records.filter((x) => x.status === "ok")) {
+    for (const s of r.m.scrollers ?? []) {
+      const e = by.get(s.sel) ?? { sel: s.sel, first: s.first, pages: 0,
+        configs: new Set(), hidden: 0 };
+      e.pages++;
+      e.hidden = Math.max(e.hidden, s.hidden);
+      e.configs.add(configOf(r));
+      by.set(s.sel, e);
+    }
+  }
+  return [...by.values()].sort((a, b) => b.pages - a.pages)
+    .map((e) => ({ ...e, configs: [...e.configs] }));
 }
 
 /** Routes a seat could not be measured on, with the reason. */
@@ -115,7 +137,8 @@ export function buildReport({ records, statics, sameAs, chosen, minutes }) {
   const hoverNone = [...new Set(records.map((r) =>
     `${r.device}:${String(r.m.media.hoverNone)}`))];
   const json = { totalFailures: total, minutes, chosen, sameAs, rows,
-    worst: top, statics: { viewportFit: statics.viewportFit,
+    worst: top, scrollers: scrollerList(records),
+    statics: { viewportFit: statics.viewportFit,
       hoverReveals: statics.hover.reveals.length,
       mouseHandlers: statics.hover.handlers.length },
     bars: [...bars.values()], palette, blocked, media, hoverNone,
@@ -156,9 +179,16 @@ function markdown(j, statics, rows, top) {
     L.push(`- ${rep}: also ${list.join(", ")}`);
   }
   L.push("", "## The 15 worst offenders", "");
-  top.forEach((e, i) => L.push(`${i + 1}. [${e.check}] ${e.sel} on ` +
-    `${e.route}: ${e.hits} hits, ${e.devices} configs, seats ` +
-    `${e.roles.join("/")}${e.detail ? `, ${e.detail}` : ""}`));
+  top.forEach((e, i) => L.push(`${i + 1}. [${e.check}] ${e.sel}: ` +
+    `${e.hits} pages, ${e.devices} configs, ${e.routes.length} routes ` +
+    `(${e.routes.slice(0, 4).join(", ")}), seats ${e.roles.join("/")}` +
+    `${e.detail ? `, ${e.detail}` : ""}`));
+  L.push("", "## Sideways scrollers that hide controls (review)", "");
+  for (const s of j.scrollers.slice(0, 25)) {
+    L.push(`- ${s.sel}: hides up to ${s.hidden} controls (first: ` +
+      `${s.first}) on ${s.pages} pages, ${s.configs.length} configs: ` +
+      `${s.configs.slice(0, 4).join(", ")}`);
+  }
   L.push("", "## Taps that were blocked or fell back to the keyboard", "");
   for (const b of j.blocked) L.push(`- ${b}`);
   L.push("", "## Fixed bottom bars and the safe-area inset", "");

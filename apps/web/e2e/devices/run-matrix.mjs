@@ -35,9 +35,24 @@ const settle = (page) => page.evaluate(() => new Promise((done) => {
   requestAnimationFrame(tick);
 }));
 
+const shell = (l) => readFileSync(new URL(
+  `../../src/i18n/${l}/shell.ts`, import.meta.url), "utf8");
+const word = (src, k) => new RegExp(`\\b${k}:\\s*"([^"]*)"`).exec(src)?.[1];
+
+/** The headings of the shell's "not for you" and "no such page" pages. */
+export const OUTSIDE = ["en", "ar"].flatMap((l) => {
+  const src = shell(l);
+  return ["outsideTitle", "missingTitle"].map((k) => word(src, k))
+    .concat((word(src, "outsideFor") ?? "").split("{who}")[0].trim())
+    .filter((w) => w !== undefined && w !== "");
+});
+
 /** Why a route was not measured, or null when the page is the route. */
 export function notMeasured(want, st) {
   if (st.boot) return "boot-fallback shown";
+  if (OUTSIDE.some((w) => st.h1.startsWith(w))) {
+    return `guard page: "${st.h1}"`;
+  }
   const path = (h) => h.replace(/[?].*$/, "").replace(/\/$/, "");
   if (path(st.hash) !== path(want)) return `redirected to ${st.hash}`;
   if (st.h1 === "" && st.textLength < 40) return "page is blank";

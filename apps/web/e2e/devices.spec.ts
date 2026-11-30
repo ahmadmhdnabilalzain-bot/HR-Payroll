@@ -41,7 +41,8 @@ const BAD = `<!doctype html><meta name=viewport content="width=device-width">
 <label id=lab style="display:inline-block;width:48px;height:48px">
  <input type=checkbox style="width:16px;height:16px"></label>
 <p>See <a href="#" id=prose>the policy</a> for details of the rules.</p>
-<div class=scroller><div></div></div>
+<div class=scroller><div>
+<button id=hid style="margin-left:800px">h</button></div></div>
 <input class=small id=small value=a><input class=fine id=fine value=b>
 <div class=clip id=clip>AED 1,234,567.00</div>
 <div id=plain>AED 1,234.00</div>
@@ -90,6 +91,7 @@ test("the checks flag a broken page and pass the sound parts", async () => {
   const font = m.inputFont.map((t: { sel: string }) => t.sel).join("|");
   expect(font).toContain("input#small");
   expect(font).not.toContain("input#fine");
+  expect(m.scrollers[0].first).toContain("button#hid");
   expect(m.bars.map((b: { ok: boolean }) => b.ok)).toEqual([false]);
   const money = m.amounts.map((a: { sel: string; why: string }) =>
     `${a.sel}:${a.why}`).join("|");

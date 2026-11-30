@@ -64,7 +64,8 @@ export function plan(flags) {
       const key = shapeKey(d, orientation);
       const rep = seen.get(key);
       if (rep !== undefined && flags.all !== true) {
-        (sameAs[rep.name] ??= []).push(d.name);
+        const list = (sameAs[rep.name] ??= []);
+        if (!list.includes(d.name)) list.push(d.name);
         continue;
       }
       seen.set(key, d);

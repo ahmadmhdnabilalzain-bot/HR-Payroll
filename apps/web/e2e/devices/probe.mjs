@@ -250,6 +250,24 @@ export function probe(limits) {
     }
   }
 
+  // sideways scrollers that hide a control beyond their edge (listed for
+  // review: a chip rail is fine, a header that hides the menu is not)
+  const scrollers = [];
+  for (const el of all) {
+    const cs = getComputedStyle(el);
+    if (!/auto|scroll/.test(cs.overflowX)
+      || el.scrollWidth <= el.clientWidth + 1 || !shown(el)) continue;
+    const ar = el.getBoundingClientRect();
+    const hidden = Array.from(el.querySelectorAll(interactive)).filter((c) => {
+      const r = c.getBoundingClientRect();
+      return r.width > 1 && (r.right > ar.right + 1 || r.left < ar.left - 1);
+    });
+    if (hidden.length > 0) {
+      scrollers.push({ sel: sel(el), hidden: hidden.length,
+        first: sel(hidden[0]) });
+    }
+  }
+
   // page state: what is on screen, so a guard redirect is not measured
   const h1 = document.querySelector("main h1, h1");
   const boot = document.getElementById("boot-fallback");
@@ -268,5 +286,6 @@ export function probe(limits) {
   return { iw, ih, hscroll, cutoff: cap(cutoff, 12), tap: cap(tapView, 40),
     tapPage: cap(tapPage, 80), tapCount: tapView.length,
     tapPageCount: tapPage.length, inputFont: cap(inputFont, 12),
-    bars, amounts: cap(amounts, 12), state, media };
+    bars, amounts: cap(amounts, 12), scrollers: cap(scrollers, 8), state,
+    media };
 }

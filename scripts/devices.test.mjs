@@ -71,6 +71,8 @@ test("a redirected or blank page is not measured as the route", () => {
   assert.equal(notMeasured("#/people", ok), null);
   assert.match(notMeasured("#/pay-run/review", ok), /redirected/);
   assert.match(notMeasured("#/people", { ...ok, boot: true }), /boot/);
+  assert.match(notMeasured("#/people", { ...ok,
+    h1: "This page is for HR" }), /guard page/);
   assert.match(notMeasured("#/people", { ...ok, h1: "", textLength: 3 }),
     /blank/);
 });
