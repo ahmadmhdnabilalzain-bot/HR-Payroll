@@ -110,5 +110,19 @@
   "#/me/help",
   "#/me/hr-requests",
   "#/me/access-request"
+ ],
+ "service_manager": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
+ ],
+ "service_agent": [
+  "#/me/change-details",
+  "#/me/calendar",
+  "#/me/help",
+  "#/me/hr-requests",
+  "#/me/access-request"
  ]
 }

@@ -194,5 +194,25 @@
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
   "#/pro/c1-92d3ku"
+ ],
+ "service_manager": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
+ ],
+ "service_agent": [
+  "#/",
+  "#/people/emp-001",
+  "#/people/emp-001/payslip",
+  "#/people/emp-002",
+  "#/people/emp-002/payslip",
+  "#/people/emp-003",
+  "#/people/emp-003/payslip",
+  "#/people/appraisal/apr-cyc-2026-q4-emp-007"
  ]
 }

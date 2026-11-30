@@ -6831,3 +6831,13 @@ Details: docs/verification/contracts-pos-2026-11-30.md.
   connections, weekly schedules, three shared saved views and two example
   alert rules already in place, data dated up to 25 Oct 2026 (before the demo
   day), labelled demo; goldens changed for the Insights routes only.
+### 24ec. Built: customer service and helpdesk (gap 4, 30 Nov 2026)
+Branch claude/build-helpdesk. Module `helpdesk`: tickets from e-mail in,
+web form and manual entry (Demo channels), queues and assignment, SLA
+clocks (first response, resolution) with warnings, escalation chain and
+canned replies, internal notes, help articles suggested on a new ticket,
+satisfaction after closing, hand-off to a task or a site visit, reports
+(backlog, SLA met, first response, satisfaction, workload), and the staff
+variant 'My requests' on the same engine. Grants service_manager and
+service_agent; customer e-mail masked for read-only seats. Details,
+decisions and what remains: docs/verification/helpdesk-2026-11-30.md.

@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/exitdoc"
+ ],
+ "service_manager": [
+  "#/exitdoc"
+ ],
+ "service_agent": [
+  "#/exitdoc"
  ]
 }

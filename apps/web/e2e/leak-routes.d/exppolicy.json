@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/exppolicy/mine"
+ ],
+ "service_manager": [
+  "#/exppolicy/mine"
+ ],
+ "service_agent": [
+  "#/exppolicy/mine"
  ]
 }

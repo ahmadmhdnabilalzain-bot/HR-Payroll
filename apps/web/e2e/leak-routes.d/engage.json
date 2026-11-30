@@ -81,5 +81,15 @@
   "#/engage/wall",
   "#/engage/mine",
   "#/engage/give"
+ ],
+ "service_manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "service_agent": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
  ]
 }

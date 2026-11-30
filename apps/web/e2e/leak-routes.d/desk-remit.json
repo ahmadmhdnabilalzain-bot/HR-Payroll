@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/desk/remit"
+ ],
+ "service_manager": [
+  "#/desk/remit"
+ ],
+ "service_agent": [
+  "#/desk/remit"
  ]
 }

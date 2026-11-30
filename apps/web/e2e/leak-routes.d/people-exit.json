@@ -67,5 +67,11 @@
  ],
  "sales_rep": [
   "#/time-off/more/encash"
+ ],
+ "service_manager": [
+  "#/time-off/more/encash"
+ ],
+ "service_agent": [
+  "#/time-off/more/encash"
  ]
 }

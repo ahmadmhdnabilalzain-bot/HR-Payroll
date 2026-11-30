@@ -75,5 +75,15 @@
   "#/assist/ask",
   "#/assist/rules",
   "#/assist/scan"
+ ],
+ "service_manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "service_agent": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
  ]
 }

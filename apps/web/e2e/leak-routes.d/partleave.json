@@ -50,5 +50,11 @@
  ],
  "sales_rep": [
   "#/partleave/mine"
+ ],
+ "service_manager": [
+  "#/partleave/mine"
+ ],
+ "service_agent": [
+  "#/partleave/mine"
  ]
 }

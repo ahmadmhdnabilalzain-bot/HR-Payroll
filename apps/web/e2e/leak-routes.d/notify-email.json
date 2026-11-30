@@ -65,5 +65,13 @@
  "sales_rep": [
   "#/notify-email/mine",
   "#/notify-email/mailbox"
+ ],
+ "service_manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "service_agent": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
  ]
 }

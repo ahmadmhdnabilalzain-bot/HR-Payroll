@@ -119,5 +119,19 @@
   "#/okr/checkins",
   "#/okr/departments",
   "#/okr/tree"
+ ],
+ "service_manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "service_agent": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
  ]
 }

@@ -59,5 +59,11 @@
  ],
  "sales_rep": [
   "#/people/verify/check"
+ ],
+ "service_manager": [
+  "#/people/verify/check"
+ ],
+ "service_agent": [
+  "#/people/verify/check"
  ]
 }

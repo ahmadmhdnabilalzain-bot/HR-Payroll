@@ -85,5 +85,15 @@
   "#/learning/catalogue",
   "#/learning/paths",
   "#/learning/mine"
+ ],
+ "service_manager": [
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/mine"
+ ],
+ "service_agent": [
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/mine"
  ]
 }

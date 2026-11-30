@@ -161,5 +161,19 @@
   "#/me/expenses",
   "#/me/timecard",
   "#/me/kpis"
+ ],
+ "service_manager": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "service_agent": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
  ]
 }

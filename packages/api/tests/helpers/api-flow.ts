@@ -7,6 +7,8 @@ import { base32Decode, totpCode } from "../../src/auth/totp";
 import { channelFlow } from "./api-flow-channels";
 import { crmFlow } from "./conformance-crm";
 import { setCrmModule } from "./crm-world";
+import { helpdeskFlow } from "./conformance-helpdesk";
+import { setHelpdeskModule } from "./helpdesk-world";
 import { documentFlow } from "./api-flow-documents";
 import { fileLifeFlow } from "./api-flow-file-life";
 import { expenseReports, expensesFlow } from "./conformance-expenses";
@@ -127,6 +129,8 @@ export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
   await biFlow(hit, { owner, c });
   await setCrmModule(ctx, c, su.body.user.id, true);
   await crmFlow(hit, owner, owner2, o2.body.user.id, c);
+  await setHelpdeskModule(ctx, c, su.body.user.id, true);
+  await helpdeskFlow(hit, owner, su.body.user.id, c);
   await messagingFlow(ctx, hit, { owner, c });
   await hit("listAuditEvents", owner, c, {}, undefined,
     { query: "?limit=10" });

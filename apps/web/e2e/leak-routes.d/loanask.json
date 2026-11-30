@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/loanask"
+ ],
+ "service_manager": [
+  "#/loanask"
+ ],
+ "service_agent": [
+  "#/loanask"
  ]
 }

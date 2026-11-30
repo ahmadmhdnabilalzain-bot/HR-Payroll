@@ -51,5 +51,11 @@
  ],
  "sales_rep": [
   "#/billing/mine"
+ ],
+ "service_manager": [
+  "#/billing/mine"
+ ],
+ "service_agent": [
+  "#/billing/mine"
  ]
 }

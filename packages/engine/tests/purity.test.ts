@@ -166,10 +166,11 @@ describe("pure core", () => {
 describe("package exports", () => {
   const pkg = JSON.parse(readFileSync(join(SRC, "..", "package.json"),
     "utf8")) as { name: string; exports: Record<string, string> };
-  it("maps . to the pure barrel, ./shell to the shell, ./crm to crm", () => {
+  it("maps . to the barrel, ./shell, ./crm and ./helpdesk", () => {
     expect(pkg.name).toBe("@payroll/engine");
     expect(pkg.exports).toEqual({ ".": "./src/index.ts",
-      "./shell": "./src/shell.ts", "./crm": "./src/crm/index.ts" });
+      "./shell": "./src/shell.ts", "./crm": "./src/crm/index.ts",
+      "./helpdesk": "./src/helpdesk/index.ts" });
     for (const target of Object.values(pkg.exports)) {
       expect(() => readFileSync(join(SRC, "..", target))).not.toThrow();
     }
@@ -185,6 +186,15 @@ describe("package exports", () => {
 
 describe("crm entry point", () => {
   const { files, bare } = reach(join(SRC, "crm", "index.ts"));
+  it("is pure core: no bare import and no shell file", () => {
+    expect(files.size).toBeGreaterThan(1);
+    expect([...bare]).toEqual([]);
+    for (const f of files) expect(isCore(f), f).toBe(true);
+  });
+});
+
+describe("helpdesk entry point", () => {
+  const { files, bare } = reach(join(SRC, "helpdesk", "index.ts"));
   it("is pure core: no bare import and no shell file", () => {
     expect(files.size).toBeGreaterThan(1);
     expect([...bare]).toEqual([]);

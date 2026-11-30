@@ -1,0 +1,79 @@
+/* Ticket screens: only what helpdesk.module.css does not have. */
+.tap {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+.stack {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+.clocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.clock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: start;
+  font-size: var(--text-sm);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+.who {
+  font-weight: 600;
+}
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.score button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--color-divider-strong);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.score button[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.ok {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.sub {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+.picks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.cell {
+  min-inline-size: 140px;
+}
+.wide {
+  min-inline-size: 640px;
+}

@@ -4,6 +4,7 @@ import { WARNING_ROUTES } from "./routes-warnings";
 import { ACCOUNT_ROUTES } from "./routes-account";
 import { CHANNEL_ROUTES } from "./routes-channels";
 import { CRM_ROUTES } from "./routes-crm";
+import { HELPDESK_ROUTES } from "./routes-helpdesk";
 import { DOCUMENT_ROUTES } from "./routes-documents";
 import { EXPENSE_ROUTES } from "./routes-expenses";
 import { FILE_LIFE_ROUTES } from "./routes-file-life";
@@ -40,6 +41,7 @@ export { OTHER_PAY_ROUTES };
 export { PAY_CORRECTION_ROUTES };
 export { FILE_LIFE_ROUTES };
 export { CRM_ROUTES };
+export { HELPDESK_ROUTES };
 export { PURCHASE_ROUTES } from "./routes-purchase";
 export { DOCUMENT_ROUTES, HR_ROUTES, LEDGER_ROUTES, MONTH_END_ROUTES,
   PAYABLES_ROUTES, PAYMENT_ROUTES, PAY_CHAIN_ROUTES, PAY_FIX_ROUTES,
@@ -86,6 +88,7 @@ export const ROUTE_GROUPS: readonly (readonly RouteDef[])[] = [
   WARNING_ROUTES,
   PRO_ROUTES,
   CRM_ROUTES,
+  HELPDESK_ROUTES,
   STAFFING_ROUTES,
   PURCHASE_ROUTES,
   CHANNEL_ROUTES,
