@@ -9,6 +9,7 @@ import { candViews, intViews, isClosed, nameOf, reminders } from "./log";
 import { offerViews, OFFER_WORD } from "./offers";
 import { screenHref } from "./nav";
 import { reqViews } from "./reqs";
+import { AtsLinks } from "./ats/HubLinks";
 import { hiringCount } from "./tasks";
 import s from "./recruiting.module.css";
 
@@ -103,6 +104,7 @@ export function Hub() {
         {hr && <li><a href={screenHref("pool")}>Talent pool</a></li>}
         {(hr || gm) && <li><a href={screenHref("reports")}>Reports and
           analytics</a></li>}
+        <AtsLinks office={hr || gm} />
       </ul>
     </section>
   );

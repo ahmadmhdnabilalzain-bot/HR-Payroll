@@ -29569,6 +29569,7 @@ Hiring requests
 Hiring: 4 waiting for you
 Home
 Inbox
+Interview slots and links
 Interviews
 Interviews booked
 MubinFlow demo: fictional data
@@ -29582,6 +29583,8 @@ Operations
 Pay
 People
 Pipeline board
+Rank candidates
+Read a CV
 Recruiting
 Recruiting offers
 Recruiting reports

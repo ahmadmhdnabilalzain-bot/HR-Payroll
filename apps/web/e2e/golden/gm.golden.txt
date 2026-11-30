@@ -29356,6 +29356,7 @@ Hiring requests
 Hiring: 0 waiting for you
 Home
 Inbox
+Interview slots and links
 Interviews
 Interviews booked
 KN
@@ -29370,6 +29371,8 @@ Operations
 Pay
 People
 Pipeline board
+Rank candidates
+Read a CV
 Recruiting
 Recruiting offers
 Recruiting reports

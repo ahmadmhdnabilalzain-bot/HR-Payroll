@@ -13,6 +13,7 @@ import type {
   RecSetting,
 } from "../demo/recruiting-state";
 import type { DemoState } from "../demo/state";
+import { linkOf } from "./meeting";
 import { defaultPost, type ReqView } from "./reqs";
 
 /**
@@ -126,6 +127,8 @@ export interface IntView extends Omit<RecInterview, "status"> {
   cards: CardView[];
   /** Panel members whose scorecard is not in. */
   missing: string[];
+  /** The video-meeting link a person typed, or "" (see meeting.ts). */
+  meetingLink: string;
 }
 
 export function intViews(d: DemoData, s: S): IntView[] {
@@ -172,7 +175,8 @@ export function intViews(d: DemoData, s: S): IntView[] {
       : !held ? "booked" as const
         : missing.length === 0 ? "done" as const : "held" as const;
     return { ...iv, iso, time, status, seeded: !iv.id.startsWith("rint-"),
-      rescheduled, heldOn, cards: have, missing };
+      rescheduled, heldOn, cards: have, missing,
+      meetingLink: linkOf(live, iv.id) };
   });
 }
 

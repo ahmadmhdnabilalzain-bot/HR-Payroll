@@ -1,6 +1,9 @@
 import { useDemo } from "../demo/state";
 import { Outside } from "../shell/Outside";
 import { mayRecruit, mayRefer } from "./access";
+import { CvReader } from "./ats/CvReader";
+import { Ranking } from "./ats/Ranking";
+import { Slots } from "./ats/Slots";
 import { Board } from "./Board";
 import { Hub } from "./Hub";
 import { Interviews, Offers, Requisitions } from "./Lists";
@@ -31,6 +34,9 @@ export function Recruiting(p: { rest: string[] }) {
     case "offers": return office ? <Offers /> : <Outside />;
     case "pool": return role === "hr" ? <Pool /> : <Outside />;
     case "reports": return office ? <Reports /> : <Outside />;
+    case "cv": return office ? <CvReader /> : <Outside />;
+    case "ranking": return <Ranking reqKey={id} />;
+    case "slots": return <Slots />;
     default: return <Outside missing />;
   }
 }
