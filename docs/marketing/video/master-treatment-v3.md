@@ -223,9 +223,16 @@ the choices below still need one viewing in motion for hands and faces before th
    lit, no monitors; warm desk lamp, city lights out of focus through the window; slow push-in; 6 seconds;
    no text readable on the page."
 
-For the final picture every chosen shot is generated again at 1080p or 4K with the same prompt and seed
-(the prompts and job numbers are in `manifest.json`); enlarging 720p to 4K will look soft beside the
-graphics. One business point: the people in these clips are computer-generated. YouTube asks uploaders to
+**Resolution (owner's decision, 30 Nov): the 720p clips are the final source; no regeneration at a higher
+size is planned.** The footage layers are enlarged inside the 4K timeline (Lanczos), lightly sharpened, and
+given the film's grain and grade so they sit with the 4K graphics. I tested this on three shots (F01, F05a,
+F24a) and looked at them at full 4K size: faces and the skyline hold as a soft, shallow-focus film picture;
+dark flat areas (a jacket, a night sky) show some blockiness from the clips' compression, which the grain
+hides at normal viewing size and at 1080p. No shot looked soft enough to need a retake for sharpness alone.
+The letterbox and the dark grade both help. Sharpening must stay gentle: a strong setting draws bright
+edges round hands.
+
+One business point: the people in these clips are computer-generated. YouTube asks uploaders to
 label realistic generated footage, and a buyer who notices an unreal face in a sales film may trust the
 film less. That is the reason for keeping faces small, brief or turned away, and it is an argument for
 licensing real footage for the three or four shots where a face is clearly seen (F10a, F24a, F27).
@@ -250,7 +257,7 @@ and effects as separate stems.
 1. **Approval of this treatment**, or changes to the story, the beat sheet or any voice line.
 2. **Footage.** Received: 38 generated clips; all eleven footage beats are covered (section above). Still
    needed: the three regenerations listed there (one manager throughout, the passport, the reading shot),
-   then the chosen shots again at 1080p or 4K. Decide whether the shots with clear faces are licensed real
+   at the same 720p. Decide whether the shots with clear faces are licensed real
    footage instead. From this machine one request to a stock site was refused (HTTP 403), so I cannot fetch
    stock clips here.
 3. **Generated footage with people** is now in use by the owner's choice (the first plan allowed it only
