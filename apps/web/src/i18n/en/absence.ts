@@ -29,6 +29,7 @@ export const absence = {
   actUnauth: "Record as unauthorised absence",
   actKeep: "Keep open",
   startCall: "Start call",
+  scheduleMeeting: "Schedule a meeting",
   sickNote: "The days count as sick leave when the medical report " +
     "arrives. Until then the record shows Proof awaited.",
   noShowReason: "Did not turn up and told nobody.",

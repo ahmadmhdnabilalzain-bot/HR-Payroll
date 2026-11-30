@@ -41,7 +41,7 @@ const quick = [
     "planning-wp25", "fleet", "compoff-bradford",
     "wfh-agent", "punch-devices", "devices", "billing",
     // Attendance in pay and back from long leave (payroll depth D).
-    "attendance-pay")),
+    "attendance-pay", "meetings")),
   shard("intel", "quick", 25, spec("intel-governance-seats",
     "intel-governance", "intel-ops", "intel-pay", "intel-people",
     "intel-workforce", "emirati")),

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { hrefOf } from "../../demo/route";
+import { ScheduleOneOne } from "../../meetings/ScheduleOneOne";
 import b from "../../ui/button.module.css";
 import { mayAct } from "./access";
 import { checkClash } from "./clash";
@@ -49,6 +50,7 @@ export function OneOnOnePage(p: { id?: string }) {
                   <a className={`${b.btn} ${b.secondary}`}
                     href={hrefOf("intel", "one-on-one", r.id)}>
                     Prepare the brief</a>
+                  <ScheduleOneOne personId={r.id} />
                 </li>);
             })}
           </ul>

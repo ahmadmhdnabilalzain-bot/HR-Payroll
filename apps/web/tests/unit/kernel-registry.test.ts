@@ -106,13 +106,14 @@ const ADDED = {
     // Attendance devices (IT's panel only).
     "time.devices", "time.device-punches",
     // Project billing (build-time-extras, slice e).
-    "time.billing", "time.billing-drafts", "me.project-hours"],
+    "time.billing", "time.billing-drafts", "me.project-hours",
+    "ops.meetings"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
     "warnings", "exitdoc", "payelements", "gratacc", "loanask", "bulkexit",
     "payhist", "attpay", "resume", "compoff", "wfh-agent", "devices",
-    "billing"],
+    "billing", "meetings"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -186,7 +187,11 @@ const ADDED = {
     "bill-hand", "bill-withdraw",
     "pro-fin-decide",
     "pro-fin-undecide", "pro-handoff", "pro-pay", "pro-unpay",
-    "pro-unhandoff"],
+    "pro-unhandoff",
+    "meeting-create", "meeting-reply", "meeting-reply-undo",
+    "meeting-take-time", "meeting-cancel", "meeting-minutes",
+    "meeting-task-edit", "meeting-task-accept", "meeting-task-skip",
+    "meeting-task-undo"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -205,8 +210,9 @@ const ADDED = {
     "compOff", "wfhAgent",
     "punchDevices", "devicePunches", "deviceSeq",
     "billLogs", "billSigned", "billDrafts", "billSeq",
-    "proFinance", "proHandoffs", "proPayments", "proRenewed"],
-  slices: 26,
+    "proFinance", "proHandoffs", "proPayments", "proRenewed",
+    "meetings"],
+  slices: 27,
 };
 
 /**
@@ -353,7 +359,7 @@ describe("the registry equals today's lists", () => {
         "tasks-swap", "appraisal", "fleet", "recruiting", "okr",
         // Added with 24aq, 24aw, 24ax and 24bb, after the legacy ones, by id.
         "absence", "devices", "gexport", "hrflags", "leaveadv", "ledger",
-        "loanask", "otherpay", "pay", "payables",
+        "loanask", "meetings", "otherpay", "pay", "payables",
         "payrun", "people-expiry",
         "people-more", "people-requests", "resign", "timeoff", "warnings"]);
     expect(r.notes().filter((n) => n.place === "lead").map((n) => n.id))
@@ -362,7 +368,8 @@ describe("the registry equals today's lists", () => {
     expect(r.tasks().map((t) => t.id))
       .toEqual(["hiring", "asks", "recruiting", "absence", "emirati",
         "exitdocs", "gexport", "hirepol", "hrflags", "leaveadv", "ledger",
-        "loanask", "otherpay", "pay", "payables", "payrun", "people-expiry",
+        "loanask", "meetings", "otherpay", "pay", "payables", "payrun",
+        "people-expiry",
         "people-more", "resign", "warnings"]);
   });
 

@@ -3,6 +3,7 @@ import { loadTimeSource } from "../../demo/data/time-load";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate, formatDayMonth } from "../../i18n/format";
+import { WeekMeetings } from "../../meetings/WeekMeetings";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { RowChevron, RowLink } from "../../ui/RowLink";
@@ -94,6 +95,7 @@ function Mine() {
         w.tasks.length], ["Done", w.done], ["Open", w.open]]} />
       <p role="status" className={s.meta}>{summaryWords(w)}</p>
       <DaysTable w={w} />
+      <WeekMeetings monday={monday} me={me} />
       <div className={s.actions}>
         {sent === null && approver !== null && !c.viewer.readOnly && (
           <button type="button" className={`${b.btn} ${b.primary}`}

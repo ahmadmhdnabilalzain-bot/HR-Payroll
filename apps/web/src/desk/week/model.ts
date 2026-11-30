@@ -1,5 +1,6 @@
 import type { DayRow } from "../../demo/data/time-types";
 import type { TaskView } from "../../ops/model";
+import { attendees, meetsOn, type Meeting } from "../../meetings/model";
 import { addDaysIso, isOffice, type DeskCtx, type Viewer } from "../ctx";
 import { entriesOf, type DeskEntry, type DeskSlice } from "../log";
 import { IDEA } from "./id";
@@ -136,4 +137,19 @@ export function sentTo(c: DeskCtx, s: DeskSlice): DeskEntry[] {
     return k !== null && k.employeeId !== c.viewer.me &&
       mayRead(c, k.employeeId);
   }).reverse();
+}
+
+/** A meeting on a day of the week. */
+export interface WeekMeeting { date: string; meeting: Meeting }
+
+/** The meetings a person is in, Monday to Friday of the week, and the
+ * minutes saved for any meeting they are in. */
+export function meetingsWeek(items: readonly Meeting[], me: string,
+  monday: string): { days: WeekMeeting[]; saved: Meeting[] } {
+  const mine = items.filter((m) => attendees(m).includes(me));
+  const days = [0, 1, 2, 3, 4].map((i) => addDaysIso(monday, i))
+    .flatMap((date) => mine.filter((m) => meetsOn(m, date))
+      .sort((a, b) => a.time.localeCompare(b.time))
+      .map((meeting) => ({ date, meeting })));
+  return { days, saved: mine.filter((m) => m.minutes !== null) };
 }

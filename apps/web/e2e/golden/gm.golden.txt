@@ -4602,6 +4602,7 @@ Vendors
 16 h 00 min clocked over 2 days. 3 tasks were due: 0 done, 3 open, 1 late.
 2
 26 Oct to 1 Nov
+28 Oct, 10:00
 3
 30
 31
@@ -4636,17 +4637,22 @@ KN
 Khalid Al Nuaimi
 Late
 Later week
+Meetings
+Meetings and minutes
 Mon 26 Oct 07:53 to 16:53, 8 h 00 min Sign off the October pay run (late)
 MubinFlow demo: fictional data
 My tasks
 My week
+No minutes saved yet
 Open
 Operations
 Pay
+Payroll cut-off review
 People
 Read from: the time you clocked and the tasks given to you. You choose whether to send a week; only you, the person who decides your requests, and HR or the General manager can open one you sent. It is never used to rank or score anyone.
 Reports
 Sat 31 Oct weekend None None
+Saved minutes
 Search people and actions
 Send this week to Fatima Al Ketbi
 Setup
@@ -4679,6 +4685,7 @@ Wed 28 Oct None None
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
+[aria-label] Meetings and minutes
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Notifications, 14 unread
@@ -5397,6 +5404,7 @@ Insurance ends
 Jose Reyes
 KN
 Khalid Al Nuaimi
+Meetings
 MubinFlow demo: fictional data
 My tasks
 My week
@@ -5508,6 +5516,7 @@ Inbox
 Invoice with a wrong total
 KN
 Khalid Al Nuaimi
+Meetings
 MubinFlow demo: fictional data
 My tasks
 My week
@@ -5636,6 +5645,7 @@ Insurance: Abu Dhabi 5 22046, Orbit Cargo van
 KN
 Khalid Al Nuaimi
 Made by the system from the dates and the notices: papers that end, services, early-payment windows and driving licences.
+Meetings
 MubinFlow demo: fictional data
 My tasks
 My week
@@ -7770,6 +7780,7 @@ Reports
 Role review prompts
 Roll-call
 Sara Haddad
+Schedule this one-to-one
 Search people and actions
 Setup
 Signed in as
@@ -11634,6 +11645,7 @@ Inbox
 KN
 Khalid Al Nuaimi
 Layla Mansour
+Meetings
 MubinFlow demo: fictional data
 My tasks
 My week
@@ -11789,6 +11801,7 @@ Keyra wireless set
 Khalid Al Nuaimi
 Kind
 Laptop
+Meetings
 Monitor
 MubinFlow demo: fictional data
 My tasks
@@ -11929,6 +11942,7 @@ Lina Khoury
 Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
+Meetings
 Model
 Moza Al Kaabi
 MubinFlow demo: fictional data
@@ -13252,6 +13266,101 @@ Your question
 [title] Search people and actions
 العربية
 ⌘K
+## #/meetings
+, General manager
+1 of 1 accepted
+1 of 2 accepted
+14
+2
+27 October 2026, 09:00 to 09:30
+27 October 2026, 14:00 to 14:30
+28 October 2026, 10:00 to 10:45
+31
+4
+4 of 4 accepted
+7
+All pages
+Announcements
+Arabic text is checked by an automated method and has not been reviewed by a native speaker
+Ask, search or run a command
+Attendance today
+Company cars
+Equipment records
+Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+Fleet reminders
+Fold the rail
+Hide amounts
+Home
+IT requests
+IT stock
+Inbox
+KN
+Khalid Al Nuaimi
+Meetings
+MubinFlow demo: fictional data
+My tasks
+My week
+One-to-one
+One-to-one: Arjun and Jose
+Operations
+Organised by Arjun Menon
+Organised by Fatima Al Ketbi
+Pay
+Payroll cut-off review
+People
+Reports
+Schedule a meeting
+Schedule a meeting, see who is free and answer invites. The call is held in your company's own tool; the meeting only keeps its link.
+Search people and actions
+Setup
+Signed in as
+Skip to the page
+Tasks
+Team today
+Today
+Traffic fines
+Upcoming
+Weekly team stand-up
+Your reply: Accepted
+[aria-label] 14 waiting
+[aria-label] 2 waiting
+[aria-label] 31 waiting
+[aria-label] 4 waiting
+[aria-label] 7 waiting
+[aria-label] All pages
+[aria-label] All pages in Operations
+[aria-label] All pages in Pay
+[aria-label] All pages in People
+[aria-label] All pages in Reports
+[aria-label] All pages in Setup
+[aria-label] Display and language
+[aria-label] Hide amounts
+[aria-label] In this group
+[aria-label] Loading
+[aria-label] Messages
+[aria-label] MubinFlow
+[aria-label] Notifications, 14 unread
+[aria-label] Open another page
+[aria-label] Open pages
+[aria-label] Sections
+[aria-label] العربية - Switch to Arabic (right to left)
+[title] All pages
+[title] All pages in Operations
+[title] All pages in Pay
+[title] All pages in People
+[title] All pages in Reports
+[title] All pages in Setup
+[title] Arabic text is checked by an automated method and has not been reviewed by a native speaker
+[title] Display and language
+[title] Every person, number and amount here is invented. Your entries are kept in this browser tab only.
+[title] Fold the rail
+[title] Hide amounts
+[title] Messages
+[title] Notifications, 14 unread
+[title] Open another page
+[title] Search people and actions
+العربية
+⌘K
 ## #/messages
 , General manager
 08:00
@@ -13812,6 +13921,7 @@ Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
 Medical appointment
+Meetings this month
 Moza Al Kaabi
 MubinFlow demo: fictional data
 Nimal Perera
@@ -13869,6 +13979,7 @@ Youssef Adel
 [aria-label] Hide amounts
 [aria-label] In this group
 [aria-label] Loading
+[aria-label] Meetings this month
 [aria-label] Messages
 [aria-label] MubinFlow
 [aria-label] Next month
@@ -17859,6 +17970,7 @@ Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
 Match the punch
+Meetings
 Missing punch: A badge no one owns
 Moza Al Kaabi
 MubinFlow demo: fictional data
@@ -18082,6 +18194,7 @@ MS
 Majid Al Ketbi
 Maria Santos
 Mariam Al Suwaidi
+Meetings
 Moza Al Kaabi
 MubinFlow demo: fictional data
 My tasks
@@ -18329,6 +18442,7 @@ Maria Santos
 Mariam Al Suwaidi
 Match returned transfers
 Meet the two largest clients
+Meetings
 Moza Al Kaabi
 MubinFlow demo: fictional data
 My tasks
@@ -18595,6 +18709,7 @@ Kavya Iyer joined on 5 Oct 2026 as a teller at the Al Ain branch. Please say hel
 Khalid Al Nuaimi
 Khalid Al Nuaimi, 14 Oct 2026
 Khalid Al Nuaimi, 20 Oct 2026
+Meetings
 MubinFlow demo: fictional data
 My tasks
 My week
