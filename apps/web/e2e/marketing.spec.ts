@@ -41,7 +41,7 @@ test("a test capture is attributed and reaches CRM", async ({ page }) => {
   await page.goto("/");
   await go(page, "#/marketing/forms/form-s1");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.getByLabel("Name", { exact: true }).fill("Test Visitor");
+  await page.getByLabel("Name *").fill("Test Visitor");
   await page.getByLabel("E-mail address").fill("visitor@test.example");
   await page.getByLabel("utm_campaign").fill("business-welcome");
   await page.getByRole("button", { name: "Submit as a visitor" }).click();
