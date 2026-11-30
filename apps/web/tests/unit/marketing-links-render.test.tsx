@@ -59,7 +59,7 @@ const LEAK = /\b(lnk|core)\.[A-Za-z]{2,}/;
 const typeIn = (label: string | RegExp, v: string): void => {
   fireEvent.change(screen.getByLabelText(label), { target: { value: v } });
 };
-const BASE = "https://www.zarqan-demo.example/offers";
+const BASE = "https://www.demo-bank.example/offers";
 
 describe("Marketing links", () => {
   it("lists tracked links with the demo words", async () => {

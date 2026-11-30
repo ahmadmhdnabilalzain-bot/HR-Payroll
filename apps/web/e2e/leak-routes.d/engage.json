@@ -81,5 +81,15 @@
   "#/engage/wall",
   "#/engage/mine",
   "#/engage/give"
+ ],
+ "marketing_manager": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
+ ],
+ "marketing_exec": [
+  "#/engage/wall",
+  "#/engage/mine",
+  "#/engage/give"
  ]
 }

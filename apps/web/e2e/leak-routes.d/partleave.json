@@ -50,5 +50,11 @@
  ],
  "sales_rep": [
   "#/partleave/mine"
+ ],
+ "marketing_manager": [
+  "#/partleave/mine"
+ ],
+ "marketing_exec": [
+  "#/partleave/mine"
  ]
 }

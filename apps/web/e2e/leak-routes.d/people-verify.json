@@ -59,5 +59,11 @@
  ],
  "sales_rep": [
   "#/people/verify/check"
+ ],
+ "marketing_manager": [
+  "#/people/verify/check"
+ ],
+ "marketing_exec": [
+  "#/people/verify/check"
  ]
 }

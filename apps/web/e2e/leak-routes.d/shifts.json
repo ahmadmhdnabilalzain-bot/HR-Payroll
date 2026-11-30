@@ -55,5 +55,11 @@
  ],
  "sales_rep": [
   "#/me/shifts"
+ ],
+ "marketing_manager": [
+  "#/me/shifts"
+ ],
+ "marketing_exec": [
+  "#/me/shifts"
  ]
 }

@@ -64,5 +64,13 @@
  "sales_rep": [
   "#/review360/requests",
   "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "marketing_manager": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
+ ],
+ "marketing_exec": [
+  "#/review360/requests",
+  "#/review360/subject/r360-q4-2026/emp-017"
  ]
 }

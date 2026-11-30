@@ -161,5 +161,19 @@
   "#/me/expenses",
   "#/me/timecard",
   "#/me/kpis"
+ ],
+ "marketing_manager": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
+ ],
+ "marketing_exec": [
+  "#/time-off",
+  "#/people/emp-017/payslip",
+  "#/me/expenses",
+  "#/me/timecard",
+  "#/me/kpis"
  ]
 }

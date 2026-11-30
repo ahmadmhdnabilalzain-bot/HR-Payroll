@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/people/papers/expiring"
+ ],
+ "marketing_manager": [
+  "#/people/papers/expiring"
+ ],
+ "marketing_exec": [
+  "#/people/papers/expiring"
  ]
 }

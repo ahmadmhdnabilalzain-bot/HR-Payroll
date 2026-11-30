@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/exitdoc"
+ ],
+ "marketing_manager": [
+  "#/exitdoc"
+ ],
+ "marketing_exec": [
+  "#/exitdoc"
  ]
 }

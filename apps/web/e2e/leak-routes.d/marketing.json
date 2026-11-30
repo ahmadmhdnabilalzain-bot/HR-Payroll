@@ -1,0 +1,50 @@
+{
+ "hr": [
+  "#/marketing",
+  "#/marketing/campaigns",
+  "#/marketing/audiences",
+  "#/marketing/templates",
+  "#/marketing/forms",
+  "#/marketing/links",
+  "#/marketing/leads",
+  "#/marketing/events",
+  "#/marketing/calendar",
+  "#/marketing/performance"
+ ],
+ "gm": [
+  "#/marketing",
+  "#/marketing/campaigns",
+  "#/marketing/audiences",
+  "#/marketing/templates",
+  "#/marketing/forms",
+  "#/marketing/links",
+  "#/marketing/leads",
+  "#/marketing/events",
+  "#/marketing/calendar",
+  "#/marketing/performance"
+ ],
+ "marketing_manager": [
+  "#/marketing",
+  "#/marketing/campaigns",
+  "#/marketing/audiences",
+  "#/marketing/templates",
+  "#/marketing/forms",
+  "#/marketing/links",
+  "#/marketing/leads",
+  "#/marketing/events",
+  "#/marketing/calendar",
+  "#/marketing/performance"
+ ],
+ "marketing_exec": [
+  "#/marketing",
+  "#/marketing/campaigns",
+  "#/marketing/audiences",
+  "#/marketing/templates",
+  "#/marketing/forms",
+  "#/marketing/links",
+  "#/marketing/leads",
+  "#/marketing/events",
+  "#/marketing/calendar",
+  "#/marketing/performance"
+ ]
+}

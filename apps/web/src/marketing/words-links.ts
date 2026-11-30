@@ -30,7 +30,7 @@ export const EN_LINK = {
   "lnk.b.label": "Label",
   "lnk.b.base": "Base address",
   "lnk.b.baseHint": "https only, for example " +
-    "https://www.zarqan-demo.example/offers",
+    "https://www.demo-bank.example/offers",
   "lnk.b.campaignOf": "Campaign it belongs to",
   "lnk.b.campaignFill": "Filling the fields below from the campaign.",
   "lnk.b.source": "Source (utm_source)",
@@ -113,7 +113,7 @@ export const AR_LINK: Record<keyof typeof EN_LINK, string> = {
   "lnk.b.label": "التسمية",
   "lnk.b.base": "العنوان الأساسي",
   "lnk.b.baseHint": "https فقط، مثل " +
-    "https://www.zarqan-demo.example/offers",
+    "https://www.demo-bank.example/offers",
   "lnk.b.campaignOf": "الحملة التي ينتمي إليها",
   "lnk.b.campaignFill": "تُملأ الحقول أدناه من الحملة.",
   "lnk.b.source": "المصدر (utm_source)",

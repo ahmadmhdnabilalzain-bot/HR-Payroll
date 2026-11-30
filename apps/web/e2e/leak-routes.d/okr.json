@@ -119,5 +119,19 @@
   "#/okr/checkins",
   "#/okr/departments",
   "#/okr/tree"
+ ],
+ "marketing_manager": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
+ ],
+ "marketing_exec": [
+  "#/okr/company",
+  "#/okr/me",
+  "#/okr/checkins",
+  "#/okr/departments",
+  "#/okr/tree"
  ]
 }

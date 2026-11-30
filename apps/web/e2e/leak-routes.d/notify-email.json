@@ -65,5 +65,13 @@
  "sales_rep": [
   "#/notify-email/mine",
   "#/notify-email/mailbox"
+ ],
+ "marketing_manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "marketing_exec": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
  ]
 }

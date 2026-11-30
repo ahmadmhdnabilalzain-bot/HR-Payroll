@@ -100,5 +100,15 @@
   "#/intel/pulse",
   "#/intel/knowledge",
   "#/intel/report"
+ ],
+ "marketing_manager": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
+ ],
+ "marketing_exec": [
+  "#/intel/pulse",
+  "#/intel/knowledge",
+  "#/intel/report"
  ]
 }

@@ -89,7 +89,9 @@ const REPO = resolve(import.meta.dirname, "..", "..", "..", "..");
 const OWN_NAME = /(^|[-_.])crm([-_.]|$)/i;
 /** The module's own files: a folder or a file named for it. */
 const ownedPath = (rel: string): boolean =>
-  rel.split("/").some((seg) => OWN_NAME.test(seg));
+  rel.split("/").some((seg) => OWN_NAME.test(seg) ||
+    // Marketing reads CRM through its own port; it goes with its folder.
+    /(^|[-_.])marketing([-_.]|$)/i.test(seg));
 
 /** What a real registration looks like: a path, an id, an identifier or
  * a quoted module name. The bare word "CRM" in a CV or a sentence, or

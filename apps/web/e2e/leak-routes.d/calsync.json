@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/calsync/mine"
+ ],
+ "marketing_manager": [
+  "#/calsync/mine"
+ ],
+ "marketing_exec": [
+  "#/calsync/mine"
  ]
 }

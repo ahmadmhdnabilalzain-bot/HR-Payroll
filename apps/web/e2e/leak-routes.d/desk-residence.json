@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/desk/residence"
+ ],
+ "marketing_manager": [
+  "#/desk/residence"
+ ],
+ "marketing_exec": [
+  "#/desk/residence"
  ]
 }

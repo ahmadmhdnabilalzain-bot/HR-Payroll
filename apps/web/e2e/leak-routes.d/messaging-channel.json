@@ -50,5 +50,11 @@
  ],
  "sales_rep": [
   "#/messaging"
+ ],
+ "marketing_manager": [
+  "#/messaging"
+ ],
+ "marketing_exec": [
+  "#/messaging"
  ]
 }

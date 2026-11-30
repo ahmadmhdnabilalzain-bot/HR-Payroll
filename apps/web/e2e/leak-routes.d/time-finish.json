@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/me/report-incident"
+ ],
+ "marketing_manager": [
+  "#/me/report-incident"
+ ],
+ "marketing_exec": [
+  "#/me/report-incident"
  ]
 }

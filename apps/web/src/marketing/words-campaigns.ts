@@ -61,7 +61,7 @@ export const EN_CAMP = {
   "cmp.l.utmHint": "Left empty, we use: {value}",
   "cmp.l.landing": "Landing address",
   "cmp.l.landingHint": "A demo address that starts with https://, for " +
-    "example https://www.zarqan-demo.example/offer",
+    "example https://www.demo-bank.example/offer",
   "cmp.l.note": "Note",
   "cmp.social.noAudience": "A social post has no audience: it goes to " +
     "the account, not to people on a list.",
@@ -76,7 +76,7 @@ export const EN_CAMP = {
   "cmp.aud.demo": "This is a count only. Nothing is sent.",
   "cmp.err.name": "Give the campaign a name.",
   "cmp.err.landing": "The landing address must start with https:// and " +
-    "name a site, for example https://www.zarqan-demo.example/offer",
+    "name a site, for example https://www.demo-bank.example/offer",
   "cmp.err.title": "Fix these before saving:",
   "cmp.ready.title": "Ready for sign-off?",
   "cmp.ready.ok": "Everything needed is filled in.",
@@ -320,7 +320,7 @@ export const AR_CAMP: Record<keyof typeof EN_CAMP, string> = {
   "cmp.l.utmHint": "إن تُرك فارغاً نستخدم: {value}",
   "cmp.l.landing": "عنوان الصفحة المقصودة",
   "cmp.l.landingHint": "عنوان تجريبي يبدأ بـ https://، مثل " +
-    "https://www.zarqan-demo.example/offer",
+    "https://www.demo-bank.example/offer",
   "cmp.l.note": "ملاحظة",
   "cmp.social.noAudience": "المنشور الاجتماعي بلا جمهور: يذهب إلى " +
     "الحساب، لا إلى أشخاص في قائمة.",
@@ -335,7 +335,7 @@ export const AR_CAMP: Record<keyof typeof EN_CAMP, string> = {
   "cmp.aud.demo": "هذا عدّ فقط. لا يُرسل شيء.",
   "cmp.err.name": "أعطوا الحملة اسماً.",
   "cmp.err.landing": "يجب أن يبدأ عنوان الصفحة بـ https:// ويسمّي موقعاً، " +
-    "مثل https://www.zarqan-demo.example/offer",
+    "مثل https://www.demo-bank.example/offer",
   "cmp.err.title": "صحّحوا هذا قبل الحفظ:",
   "cmp.ready.title": "هل هي جاهزة للتوقيع؟",
   "cmp.ready.ok": "كل ما يلزم مملوء.",

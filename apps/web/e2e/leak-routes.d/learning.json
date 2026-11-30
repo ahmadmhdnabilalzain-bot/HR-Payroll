@@ -85,5 +85,15 @@
   "#/learning/catalogue",
   "#/learning/paths",
   "#/learning/mine"
+ ],
+ "marketing_manager": [
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/mine"
+ ],
+ "marketing_exec": [
+  "#/learning/catalogue",
+  "#/learning/paths",
+  "#/learning/mine"
  ]
 }

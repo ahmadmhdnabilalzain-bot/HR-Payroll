@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/exppolicy/mine"
+ ],
+ "marketing_manager": [
+  "#/exppolicy/mine"
+ ],
+ "marketing_exec": [
+  "#/exppolicy/mine"
  ]
 }

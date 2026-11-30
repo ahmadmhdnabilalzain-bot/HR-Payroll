@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/loanask"
+ ],
+ "marketing_manager": [
+  "#/loanask"
+ ],
+ "marketing_exec": [
+  "#/loanask"
  ]
 }

@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/desk/focus"
+ ],
+ "marketing_manager": [
+  "#/desk/focus"
+ ],
+ "marketing_exec": [
+  "#/desk/focus"
  ]
 }

@@ -80,5 +80,15 @@
   "#/intranet",
   "#/intranet/pages",
   "#/intranet/directory"
+ ],
+ "marketing_manager": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
+ ],
+ "marketing_exec": [
+  "#/intranet",
+  "#/intranet/pages",
+  "#/intranet/directory"
  ]
 }

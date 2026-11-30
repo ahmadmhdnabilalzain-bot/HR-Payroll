@@ -49,5 +49,11 @@
  ],
  "sales_rep": [
   "#/pterms/person/emp-017"
+ ],
+ "marketing_manager": [
+  "#/pterms/person/emp-017"
+ ],
+ "marketing_exec": [
+  "#/pterms/person/emp-017"
  ]
 }

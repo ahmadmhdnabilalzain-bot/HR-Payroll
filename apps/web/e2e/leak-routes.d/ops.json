@@ -95,5 +95,15 @@
   "#/me/tasks",
   "#/home/notices",
   "#/me/schedule"
+ ],
+ "marketing_manager": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
+ ],
+ "marketing_exec": [
+  "#/me/tasks",
+  "#/home/notices",
+  "#/me/schedule"
  ]
 }

@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/leaveadv"
+ ],
+ "marketing_manager": [
+  "#/leaveadv"
+ ],
+ "marketing_exec": [
+  "#/leaveadv"
  ]
 }

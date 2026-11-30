@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/docgaps/mine"
+ ],
+ "marketing_manager": [
+  "#/docgaps/mine"
+ ],
+ "marketing_exec": [
+  "#/docgaps/mine"
  ]
 }

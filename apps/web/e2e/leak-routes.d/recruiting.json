@@ -59,5 +59,11 @@
  ],
  "sales_rep": [
   "#/people/recruiting/referrals"
+ ],
+ "marketing_manager": [
+  "#/people/recruiting/referrals"
+ ],
+ "marketing_exec": [
+  "#/people/recruiting/referrals"
  ]
 }

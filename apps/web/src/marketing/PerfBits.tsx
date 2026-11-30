@@ -20,7 +20,7 @@ export const num = (n: number): string => String(n);
 /** The working behind one performance figure. */
 export function explain(m: Mkt, live: readonly Live[], id: string,
   title: string, rule: WordKey, result: ExplainValue,
-  steps: ExplainStep[], left: string[] = []): Explanation {
+  steps: ExplainStep[], gaps: string[] = []): Explanation {
   const { say } = m;
   const wk = weekStarts(m.today);
   const cite = say("prf.ex.cite");
@@ -35,7 +35,7 @@ export function explain(m: Mkt, live: readonly Live[], id: string,
       text(say("prf.conn.on")), from: cite }))],
     rules: [{ text: say(rule), status: "convention", statusLabel: null,
       citation: cite }],
-    steps, notComputed: [say("prf.ex.left"), ...left],
+    steps, notComputed: [say("prf.ex.left"), ...gaps],
     scope: say("prf.ex.scope"),
   };
 }

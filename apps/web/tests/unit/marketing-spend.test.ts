@@ -41,7 +41,7 @@ describe("counters and replay", () => {
     let s = host(EXEC);
     for (const n of ["a", "b", "c"]) {
       s = go(s, { type: "mkt-campaign-save", ...base,
-        campaign: campIn({ name: n }) });
+        campaign: campIn({ name: n, utmCampaign: n }) });
     }
     s = go(as(MGR, s), { type: "mkt-person-add", ...base,
       person: personIn("P", "p@x.example") });

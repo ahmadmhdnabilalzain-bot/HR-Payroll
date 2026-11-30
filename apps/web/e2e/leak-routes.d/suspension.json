@@ -45,5 +45,11 @@
  ],
  "sales_rep": [
   "#/suspension/person/emp-017"
+ ],
+ "marketing_manager": [
+  "#/suspension/person/emp-017"
+ ],
+ "marketing_exec": [
+  "#/suspension/person/emp-017"
  ]
 }

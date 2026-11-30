@@ -65,5 +65,13 @@
  "sales_rep": [
   "#/people/esign/link",
   "#/me/sign"
+ ],
+ "marketing_manager": [
+  "#/people/esign/link",
+  "#/me/sign"
+ ],
+ "marketing_exec": [
+  "#/people/esign/link",
+  "#/me/sign"
  ]
 }

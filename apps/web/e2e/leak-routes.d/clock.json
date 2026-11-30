@@ -58,5 +58,13 @@
  "sales_rep": [
   "#/me/clock",
   "#/me/attendance"
+ ],
+ "marketing_manager": [
+  "#/me/clock",
+  "#/me/attendance"
+ ],
+ "marketing_exec": [
+  "#/me/clock",
+  "#/me/attendance"
  ]
 }

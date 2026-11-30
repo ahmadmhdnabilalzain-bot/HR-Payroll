@@ -46,5 +46,11 @@
  ],
  "sales_rep": [
   "#/desk/paste"
+ ],
+ "marketing_manager": [
+  "#/desk/paste"
+ ],
+ "marketing_exec": [
+  "#/desk/paste"
  ]
 }

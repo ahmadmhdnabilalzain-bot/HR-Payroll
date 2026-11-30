@@ -89,5 +89,19 @@
   "#/me/leave",
   "#/me/profile",
   "#/me/requests"
+ ],
+ "marketing_manager": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
+ ],
+ "marketing_exec": [
+  "#/me/payslips",
+  "#/me/documents",
+  "#/me/leave",
+  "#/me/profile",
+  "#/me/requests"
  ]
 }

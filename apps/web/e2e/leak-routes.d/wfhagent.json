@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/wfh-agent/me"
+ ],
+ "marketing_manager": [
+  "#/wfh-agent/me"
+ ],
+ "marketing_exec": [
+  "#/wfh-agent/me"
  ]
 }

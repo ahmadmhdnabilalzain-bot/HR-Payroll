@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/compoff"
+ ],
+ "marketing_manager": [
+  "#/compoff"
+ ],
+ "marketing_exec": [
+  "#/compoff"
  ]
 }

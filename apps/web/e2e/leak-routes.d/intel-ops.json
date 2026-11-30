@@ -112,5 +112,17 @@
   "#/intel/one-on-one",
   "#/intel/ppe",
   "#/intel/roll-call"
+ ],
+ "marketing_manager": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "marketing_exec": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
  ]
 }

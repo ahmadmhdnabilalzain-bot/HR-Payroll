@@ -43,5 +43,11 @@
  ],
  "sales_rep": [
   "#/desk/landing"
+ ],
+ "marketing_manager": [
+  "#/desk/landing"
+ ],
+ "marketing_exec": [
+  "#/desk/landing"
  ]
 }

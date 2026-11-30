@@ -36,7 +36,7 @@ function consentCounts(m: Mkt): { ok: number; out: number } {
 
 function explainOf(m: Mkt, id: string, title: string, summary: string,
   result: Explanation["result"]["value"], steps: Explanation["steps"],
-  left: string[]): Explanation {
+  gaps: string[]): Explanation {
   const { say } = m;
   return { id, title, subject: say("core.tab.home"), summary,
     result: { label: title, value: result },
@@ -44,7 +44,7 @@ function explainOf(m: Mkt, id: string, title: string, summary: string,
       from: say("ovw.ex.from") }],
     rules: [{ text: say("ovw.ex.rule"), status: "convention",
       statusLabel: null, citation: say("ovw.ex.from") }],
-    steps, notComputed: left, scope: say("ovw.ex.scope") };
+    steps, notComputed: gaps, scope: say("ovw.ex.scope") };
 }
 
 function funnelText(m: Mkt, f: Funnel): string {

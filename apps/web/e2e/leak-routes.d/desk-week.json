@@ -46,5 +46,11 @@
  ],
  "sales_rep": [
   "#/desk/week"
+ ],
+ "marketing_manager": [
+  "#/desk/week"
+ ],
+ "marketing_exec": [
+  "#/desk/week"
  ]
 }

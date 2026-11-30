@@ -51,5 +51,11 @@
  ],
  "sales_rep": [
   "#/absence/person/emp-017"
+ ],
+ "marketing_manager": [
+  "#/absence/person/emp-017"
+ ],
+ "marketing_exec": [
+  "#/absence/person/emp-017"
  ]
 }

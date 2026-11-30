@@ -53,5 +53,11 @@
  ],
  "sales_rep": [
   "#/airticket/my"
+ ],
+ "marketing_manager": [
+  "#/airticket/my"
+ ],
+ "marketing_exec": [
+  "#/airticket/my"
  ]
 }

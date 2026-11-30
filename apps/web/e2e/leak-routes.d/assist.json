@@ -75,5 +75,15 @@
   "#/assist/ask",
   "#/assist/rules",
   "#/assist/scan"
+ ],
+ "marketing_manager": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
+ ],
+ "marketing_exec": [
+  "#/assist/ask",
+  "#/assist/rules",
+  "#/assist/scan"
  ]
 }

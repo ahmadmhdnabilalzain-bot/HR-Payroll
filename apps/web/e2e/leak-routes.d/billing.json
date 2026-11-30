@@ -47,5 +47,11 @@
  ],
  "sales_rep": [
   "#/billing/mine"
+ ],
+ "marketing_manager": [
+  "#/billing/mine"
+ ],
+ "marketing_exec": [
+  "#/billing/mine"
  ]
 }
