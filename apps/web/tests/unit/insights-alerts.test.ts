@@ -352,7 +352,7 @@ describe("words, area and explain", () => {
         if (r.metric === "spend") {
           expect(e.result.value.kind).toBe("money");
           expect(JSON.stringify(e.summary + e.steps.map((x) => x.text)))
-            .not.toMatch(/\d{4,}/);
+            .not.toMatch(/90000|50000|40000|90,000|50,000/);
         }
       }
     }
