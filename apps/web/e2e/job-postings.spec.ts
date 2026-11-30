@@ -114,7 +114,7 @@ test("HR posts, closes and reposts; the match invites with a reason",
       .toBeVisible();
     await expect(page.getByText(/^Invited on /)).toBeVisible();
 
-    await asRole(page, /IT manager/);
+    await asRole(page, "IT manager");
     await go(page, "#/people/recruiting/postings");
     await expect(page.getByText("Post Relationship manager"))
       .toHaveCount(0);
