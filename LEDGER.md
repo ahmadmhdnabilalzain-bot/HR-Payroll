@@ -5560,3 +5560,20 @@ shows, without movement), no motion that hides a figure or delays an action,
 loading shown within 100 ms with a layout-true skeleton or a thin progress
 line, a button that is working shows its working word (Signing off...) and a
 quiet progress mark, success is a short settle, not confetti.
+
+### 24cs. Render deploy path and the owner's go-ahead (owner, 30 Nov)
+
+- The owner authorised deploying the demo to Render after the UI upgrade
+  and a full client-style walkthrough, without asking per step, and wants
+  the link. Deploy route: the Render connector (MCP). Service
+  `hr-payroll-demo-site-223y` (`srv-dc3urhajnfac73avp20g`, static site,
+  workspace `tea-dbt39oek1f9s73ann1g0`), Blueprint `hr-payroll`
+  (`exs-dc3urcui0phs738l6ol0`), autoSync off, currently on branch
+  `claude/quirky-wozniak-b7xkvr`. To ship this branch: put the live
+  Blueprint in `render.yaml` here, `update_blueprint` to this branch,
+  `plan_blueprint`, check the plan changes only `hr-payroll-demo-site`
+  (nothing named `manar-erp*`, nothing created or deleted, cost 0),
+  `approve_blueprint`, watch the deploy, smoke test. Never touch anything
+  not named `hr-payroll-*` (section 14).
+- No GitHub deploy workflow: the repository secret for the Render key is
+  not set in this repository, and the connector makes it unnecessary.
