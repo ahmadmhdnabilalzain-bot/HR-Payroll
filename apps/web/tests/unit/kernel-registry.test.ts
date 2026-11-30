@@ -175,7 +175,10 @@ const ADDED = {
     "people.review360", "people.ninebox", "me.feedback-requests",
     "me.360-result",
     // The report builder, BI feed and statutory layouts (REP-018/20/21).
-    "reports.builder", "reports.feed", "reports.statutory"],
+    "reports.builder", "reports.feed", "reports.statutory",
+    // Payroll depth 2 (task 25).
+    "setup.mid-month-change", "setup.deduction-basis", "pay.start-run",
+    "pay.selective-payments"],
   sections: [
     "commissions", "regulated-roles", "labour", "ledger", "resign",
     "absence", "payables", "otherpay", "paypolicy", "hirepol", "leaveadv",
@@ -185,7 +188,7 @@ const ADDED = {
     "bankchan", "taxreturns", "einvoice",
     "insights", "messaging", "monitor", "entities", "benchmarks", "careers",
     "workflow", "accountant", "mailmerge", "learning", "engage", "schedule",
-    "assist", "review360"],
+    "assist", "review360", "midmonth", "dedbasis", "runkey", "selpay"],
   itemKinds: ["agent-statement", "regulated-role", "labour", "resign",
     "absence", "shortfall", "warning", "learning"],
   fixKinds: ["commissions", "regrole", "resign", "absence", "shortfall",
@@ -312,7 +315,12 @@ const ADDED = {
     "assist-log", "r360-log", "r360-unlog",
     // The report builder (REP-018).
     "rb-set", "rb-view-save", "rb-view-remove", "rb-view-share",
-    "rb-token-add", "rb-token-revoke", "rb-export"],
+    "rb-token-add", "rb-token-revoke", "rb-export",
+    // Payroll depth 2 (task 25).
+    "midmonth-policy", "midmonth-add", "midmonth-signoff",
+    "dedbasis-policy", "runkey-create", "runkey-void",
+    "runkey-sign-off", "selpay-split", "selpay-signoff",
+    "selpay-release", "selpay-undo", "selpay-policy"],
   /** Audit lines written for actions that had none (24ap). */
   audits: ["pay-request", "pay-withdraw", "pay-restore", "fine-decide",
     "fine-undo"],
@@ -348,8 +356,9 @@ const ADDED = {
     "learnLog", "nextLearn", "engage", "schedAdded", "schedMarks",
     "schedRuns", "schedSeq", "assistLog", "nextAssist", "r360Log",
     "nextR360",
-    "rbuilder"],
-  slices: 54,
+    "rbuilder",
+    "midPolicy", "midChanges", "dedBasis", "runKey", "selPay"],
+  slices: 59,
 };
 
 /**

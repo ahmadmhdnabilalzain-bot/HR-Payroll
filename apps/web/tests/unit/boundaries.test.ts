@@ -151,6 +151,10 @@ describe("boundaries", () => {
       // DIFC leaver settlement lines, the same subpath.
       "src/settle-difc/model.ts",
       "src/workflow/asks-hook.ts",
+      "src/payfx/dedbasis.ts",
+      "src/payfx/midmonth.ts",
+      "src/payfx/selpay-file.ts",
+      "src/payrun/serverResult.ts",
     ];
     expect([...filesImporting(/^@payroll\/demo-data/)].sort())
       .toEqual([...allowed].sort());

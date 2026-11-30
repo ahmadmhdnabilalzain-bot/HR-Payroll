@@ -50,6 +50,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.deductions": "Caps on what pay can be reduced by",
   "setup.pay-policy": "Payment account policy and the cut-off day",
   "setup.attendance-pay": "Whether short and extra hours change pay",
+  "setup.mid-month-change": "Pay split across an old and a new salary",
+  "setup.deduction-basis": "What each kind of deduction is taken from",
   "setup.calendar": (c) => `Payday ${formatDayMonth(
     c.data.payCalendar().payday, "en")}`,
   "setup.wps": "Salary file format and bank",
