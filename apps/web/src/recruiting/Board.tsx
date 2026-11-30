@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { CandidateStage } from "../demo/data/moves-types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import b from "../ui/button.module.css";
 import { PageHead, Sheet } from "../ui/templates";
 import { rightsFor } from "./access";
-import { candScore, FORWARD, STAGE_LABEL, stageAge } from "./cand";
+import { candScore, FORWARD, STAGE_KEY, stageAge } from "./cand";
 import { candViews, isClosed, type CandView } from "./log";
 import { hubHref, screenHref } from "./nav";
 import { AddCandidate } from "./panels/AddCandidate";
@@ -25,6 +26,7 @@ const COLS: CandidateStage[] = ["applied", "screening", "interview",
  * itself and "Not taken forward" opens the decision with its reason.
  */
 export function Board(p: { reqKey?: string | undefined }) {
+  const { t } = useLocale();
   const rec = useRec();
   const { data, state } = rec;
   const [byScore, setByScore] = useState(false);
@@ -47,7 +49,7 @@ export function Board(p: { reqKey?: string | undefined }) {
       reason: "Moved on by the recruiter", couple: { key, set: { value: to,
         from: c.stageNow, by: rec.me, role: rec.role, on: rec.on },
       before: state.moveSteps[key] ?? null } },
-    `${c.name}: ${STAGE_LABEL[to]}.`);
+    `${c.name}: ${t(STAGE_KEY[to])}.`);
   };
   const drop = (to: CandidateStage, id: string): void => {
     const c = all.find((x) => x.id === id);
@@ -60,28 +62,26 @@ export function Board(p: { reqKey?: string | undefined }) {
     p.reqKey);
   return (
     <section className={s.page} aria-labelledby="board-h">
-      <PageHead id="board-h" title={chosen === null ? "Pipeline"
-        : `Pipeline: ${chosen.title}`}
-      lede="Candidates by stage. Each stage has an owner and a target in
-        days. A person moves everyone; nothing moves or rejects anyone
-        by itself."
-      back={{ label: "Recruiting", href: hubHref() }}
+      <PageHead id="board-h" title={chosen === null
+        ? t("swRecruiting.boardTitle")
+        : t("swRecruiting.boardTitleFor", { title: chosen.title })}
+      lede={t("swRecruiting.boardLede")}
+      back={{ label: t("swRecruiting.boardBack"), href: hubHref() }}
       actions={hr ? <button type="button" className={`${b.btn} ${b.primary}`}
-        onClick={() => setAdding(true)}>Add a candidate</button> : null} />
+        onClick={() => setAdding(true)}>{t("swRecruiting.boardAdd")}
+      </button> : null} />
       <div className={s.row}>
         {chosen !== null && <a className={`${b.btn} ${b.quiet}`}
-          href={screenHref("board")}>All positions</a>}
+          href={screenHref("board")}>{t(
+            "swRecruiting.boardAllPositions")}</a>}
         {sees && (
           <label><input type="checkbox" checked={byScore} onChange={(e) =>
-            setByScore(e.target.checked)} /> Order by weighted score</label>
+            setByScore(e.target.checked)} /> {t(
+            "swRecruiting.boardOrderByScore")}</label>
         )}
       </div>
       {byScore && (
-        <p className={s.note}>Ordered by weighted score, highest first:
-          the average of the scorecards filed, each a weighted mean of
-          ratings from 1 to 5 using the role's weights, shown on each
-          candidate. People without a scorecard come last. It is
-          arithmetic on ratings people entered. A person decides.</p>
+        <p className={s.note}>{t("swRecruiting.boardScoreNote")}</p>
       )}
       <div className={s.board}>
         {COLS.map((stage) => {
@@ -98,28 +98,30 @@ export function Board(p: { reqKey?: string | undefined }) {
               <div className={s.colHead}><span>{rule.label}</span>
                 <span>{here.length}</span></div>
               <span className={s.colMeta}>{rule.ownerText}{rule.days > 0
-                ? `, target ${rule.days} days` : ""}</span>
+                ? t("swRecruiting.boardTarget", { days: rule.days })
+                : ""}</span>
               {here.map((c) => (
                 <Card key={c.id} c={c} byScore={byScore} sees={sees}
                   hr={hr} onMove={move} />))}
-              {here.length === 0 && <span className={s.quiet}>Nobody
-                here.</span>}
+              {here.length === 0 && <span className={s.quiet}>{t(
+                "swRecruiting.boardNobody")}</span>}
             </div>
           );
         })}
       </div>
       {closed.length > 0 && (
         <div className={s.group}>
-          <h2 className={s.h3}>Closed, {closed.length}</h2>
+          <h2 className={s.h3}>{t("swRecruiting.boardClosed",
+            { n: closed.length })}</h2>
           <ul className={s.chain}>
             {closed.map((c) => (
               <li key={c.id}><a href={itemHref("rec-candidate", c.id)}>
-                {c.name}</a><span className={s.quiet}>{STAGE_LABEL[
-                c.stageNow]}</span></li>))}
+                {c.name}</a><span className={s.quiet}>{t(STAGE_KEY[
+                c.stageNow])}</span></li>))}
           </ul>
         </div>
       )}
-      <Sheet open={adding} title="Add a candidate"
+      <Sheet open={adding} title={t("swRecruiting.boardAdd")}
         onClose={() => setAdding(false)}>
         <AddCandidate {...(p.reqKey === undefined ? {}
           : { reqKey: p.reqKey })} onDone={() => setAdding(false)} />
@@ -131,6 +133,7 @@ export function Board(p: { reqKey?: string | undefined }) {
 function Card(p: { c: CandView; byScore: boolean; sees: boolean;
   hr: boolean; onMove(c: CandView, to: CandidateStage): void }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const { c } = p;
   const age = stageAge(data, c);
   const next = FORWARD[c.stageNow];
@@ -142,24 +145,26 @@ function Card(p: { c: CandView; byScore: boolean; sees: boolean;
       <a className={s.cardName} href={itemHref("rec-candidate", c.id)}>
         {c.name}</a>
       <span className={s.quiet}>{req?.title ?? ""}{c.source === "Referral"
-        ? ", referral" : ""}</span>
+        ? t("swRecruiting.boardReferral") : ""}</span>
       {c.stageNow !== "hired" && (
-        <span className={age.late ? s.late : s.quiet}>{age.days} day{
-          age.days === 1 ? "" : "s"} in stage{age.late ? ", late" : ""}
-        </span>)}
+        <span className={age.late ? s.late : s.quiet}>{t(age.late
+          ? "swRecruiting.boardInStageLate" : "swRecruiting.boardInStage",
+        { count: age.days })}</span>)}
       {score !== null && (p.byScore || score.score !== null) && (
-        <span className={s.quiet}>Score {scoreText(score)} from {
-          score.cards} scorecard{score.cards === 1 ? "" : "s"}</span>)}
+        <span className={s.quiet}>{t("swRecruiting.boardScore", {
+          score: scoreText(score), count: score.cards })}</span>)}
       {p.hr && !isClosed(c) && (
         <div className={s.row}>
           {next !== undefined && (
             <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => p.onMove(c, next)}>Move to {
-                STAGE_LABEL[next]}<span className="visually-hidden">,
+              onClick={() => p.onMove(c, next)}>{t(
+                "swRecruiting.boardMoveTo", { stage: t(STAGE_KEY[next]) })}
+              <span className="visually-hidden">,
                 {" "}{c.name}</span></button>)}
           {c.stageNow === "interview" && (
             <a className={`${b.btn} ${b.secondary}`} href={itemHref(
-              "rec-candidate", c.id)}>Offer or decide</a>)}
+              "rec-candidate", c.id)}>{t(
+              "swRecruiting.boardOfferOrDecide")}</a>)}
         </div>
       )}
     </div>

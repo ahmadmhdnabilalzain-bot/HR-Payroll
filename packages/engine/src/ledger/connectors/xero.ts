@@ -6,7 +6,7 @@ import type { Target } from "./types";
  * Xero: manual journal import (one signed amount per line, debits
  * positive and credits negative, the date as day/month/year) and its
  * contact import. A mapper only: the layout is modelled on the
- * product's published import format, not certified or endorsed.
+ * product's published import format, no endorsement is implied.
  */
 const HEAD = ["*Narration", "*Date", "Description", "*AccountCode",
   "*TaxRate", "*Amount", "TrackingName1", "TrackingOption1"];

@@ -6,7 +6,7 @@ import type { Target } from "./types";
  * Odoo: journal entry import (the entry's number, date, reference and
  * journal on its first line only, then its items by account code) and
  * its partner import with a supplier or customer rank. A mapper only:
- * not certified or endorsed.
+ * no endorsement is implied.
  */
 const HEAD = ["Number", "Date", "Reference", "Journal",
   "Journal Items/Account", "Journal Items/Label", "Journal Items/Debit",

@@ -324,3 +324,12 @@ pnpm --filter @payroll/web exec vitest run --maxWorkers=1 \
 - The web demo currently makes no network calls; turning the DSN on
   makes it call the monitor host. Decide that per client.
 - Names in free text: see the known limit in section 2.
+
+## 13. Runnable scripts (added 2026-11-30)
+
+Sections 4 to 8 are now scripts under `scripts/ops/` and a compose file
+under `deploy/ops/`: install, per-client projects, uptime checks, key
+rotation and preflight. All are dry-run by default and were checked
+for syntax and dry-run output only; none was run against a server. The
+project API paths are left for you to copy from the installed version.
+Source maps: the web build emits none today. See `docs/ops/ops-scripts.md`.

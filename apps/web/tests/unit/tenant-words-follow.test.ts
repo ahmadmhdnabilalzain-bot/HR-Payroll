@@ -46,11 +46,17 @@ const text = (v: unknown): string => typeof v === "string" ? v
 /** Catalogue keys that keep a literal "salary file" (see above). */
 const LEFT_SALARY_FILE_EN = [
   "home.signedOffNote", "home.statusFile", "payrun.fileHeadline",
-  "reports.filesBlurb", "reports.filesTitle", "welcome.s5Body",
+  "reports.filesBlurb", "reports.filesTitle", "swIntelPay.hubJobWps",
+  "swPay.setPayByTail", "swProMeDocs.helpRunS3", "swReports.ipLede",
+  "welcome.s5Body",
 ];
 /** The one catalogue key that keeps "the bank" for the payroll bank:
  * its Arabic is a different sentence that names the demo bank. */
-const LEFT_THE_BANK_EN = ["home.routingNote"];
+const LEFT_THE_BANK_EN = [
+  "home.routingNote", "swIntelGov.wsUseBank", "swIntelPay.hubJobWps",
+  "swIntelPay.pageWps", "swIntelPay.wpsBankCodes", "swIntelPay.wpsSource",
+  "swOkrOps.okrDepsLede",
+];
 
 afterEach(() => setTenantConfig(null));
 

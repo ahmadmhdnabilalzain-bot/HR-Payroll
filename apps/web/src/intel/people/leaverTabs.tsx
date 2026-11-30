@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { createT, type T } from "../../i18n/t";
 import type { RecordTab } from "../../ui/templates";
 import { ClearanceStat, ExitPanel } from "./Exit";
 import { LeaverKnowledge } from "./Knowledge";
@@ -12,16 +14,26 @@ import { intelStore } from "./state";
  */
 export function intelDueValue(id: string, due: string): ReactNode {
   return intelStore.get().settings.flags["exit.regulated"]
-    ? <>{due}<br /><small>Clearance: <ClearanceStat id={id} /></small></>
+    ? <>{due}<br /><ClearanceLine id={id} /></>
     : due;
 }
 
-export function intelLeaverTabs(id: string): RecordTab[] {
+function ClearanceLine(p: { id: string }) {
+  const { t } = useLocale();
+  return <small>{t("swIntelPeople.tabsClearance")} <ClearanceStat id={p.id} />
+  </small>;
+}
+
+/** `t` defaults to English for a caller that has none to hand. */
+export function intelLeaverTabs(id: string,
+  t: T = createT("en")): RecordTab[] {
   const f = intelStore.get().settings.flags;
   return [
-    ...(f["exit.regulated"] ? [{ id: "exit-steps", label: "Exit steps",
+    ...(f["exit.regulated"] ? [{ id: "exit-steps",
+      label: t("swIntelPeople.tabsExitSteps"),
       render: () => <ExitPanel id={id} /> }] : []),
-    ...(f["exit.knowledge"] ? [{ id: "knowledge", label: "Knowledge",
+    ...(f["exit.knowledge"] ? [{ id: "knowledge",
+      label: t("swIntelPeople.tabsKnowledge"),
       render: () => <LeaverKnowledge id={id} /> }] : []),
   ];
 }

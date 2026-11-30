@@ -67,7 +67,8 @@ export function MyDocuments() {
             {x.daysLeft <= CHECK_DAYS ? t("me.docCheck") : t("me.docValid")}
           </span>) }]}
       rowActions={(x) => isDocKind(x.kind) ? <OpenDocument kind={x.kind}
-        subject={x.id} variant="button">Open</OpenDocument> : null}
+        subject={x.id} variant="button">
+          {t("swProMeDocs.meOpen")}</OpenDocument> : null}
       empty={t("me.documentsEmpty")} />
   );
 }

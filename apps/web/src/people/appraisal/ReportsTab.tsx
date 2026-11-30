@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { apprRatingText, type ApprLate } from "../../demo/data/appraisal-rules";
 import type { Cell } from "../../lib/csv";
 import { DownloadPdf, type PdfDoc } from "../../pdf";
@@ -45,6 +46,7 @@ export function reportsOf(c: CycleView, rows: readonly ReviewView[],
 
 /** The cycle reports as one letterhead PDF. */
 export function reportsPdf(c: CycleView, list: readonly Report[]): PdfDoc {
+  // i18n-ok: PDFs stay English (pdf-plan.md)
   return { kind: "report", title: "Appraisal reports",
     subtitle: c.spec.name, sections: list.map((r) => ({
       heading: r.title, table: { columns: r.columns, rows: r.rows } })) };
@@ -53,6 +55,7 @@ export function reportsPdf(c: CycleView, list: readonly Report[]): PdfDoc {
 /** Cycle progress, rating distribution and completion by department. */
 export function ReportsTab(p: { c: CycleView; rows: ReviewView[];
   late: ApprLate[] }) {
+  const { t } = useLocale();
   const list = reportsOf(p.c, p.rows, p.late);
   const file = (r: Report, f: ExportFormat): void => downloadRows(
     `${p.c.spec.id}-${r.id}`, [r.columns, ...r.rows], f);
@@ -61,7 +64,7 @@ export function ReportsTab(p: { c: CycleView; rows: ReviewView[];
       <div className={s.actions}>
         <DownloadPdf doc={() => reportsPdf(p.c, list)}
           filename={`appraisal-reports-${p.c.spec.id}.pdf`}
-          label="Download all three as PDF" />
+          label={t("swPeopleRest.reportsDownloadAll")} />
       </div>
       {list.map((r) => (
         <section key={r.id} className={s.block} aria-label={r.title}>

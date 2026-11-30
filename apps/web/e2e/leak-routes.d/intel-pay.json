@@ -91,5 +91,19 @@
   "#/intel-pay/lattice",
   "#/intel-pay/dependants",
   "#/intel-pay/travel"
+ ],
+ "sales_manager": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
+ ],
+ "sales_rep": [
+  "#/intel-pay/holdback",
+  "#/intel-pay/slider",
+  "#/intel-pay/lattice",
+  "#/intel-pay/dependants",
+  "#/intel-pay/travel"
  ]
 }

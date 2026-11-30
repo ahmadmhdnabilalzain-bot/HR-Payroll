@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { createT, type MessageKey } from "../../i18n/t";
 import { WHISTLE_CATEGORIES, WHISTLE_DEMO_NOTICE } from "./data";
 import b from "../../ui/button.module.css";
 import { DownloadDoc } from "../../ui/DownloadDoc";
@@ -12,11 +14,22 @@ import { useIntel, type Intel } from "./useIntel";
 import { whistlePort, whistleStore, type Case, type Level, type Speaker }
   from "./whistle";
 
-const WORD: Record<Speaker, string> = { reporter: "Reporter", hr: "HR",
-  reviewer: "Independent reviewer", gm: "General manager",
-  chair: "Chairman" };
-const LEVEL: Record<Level, string> = { reviewer: "Reviewer",
-  gm: "General manager", chair: "Chairman" };
+const WORD: Record<Speaker, MessageKey> = {
+  reporter: "swIntelPeople.concernsWordReporter",
+  hr: "swIntelPeople.concernsWordHr",
+  reviewer: "swIntelPeople.concernsWordReviewer",
+  gm: "swIntelPeople.concernsWordGm",
+  chair: "swIntelPeople.concernsWordChair" };
+const LEVEL: Record<Level, MessageKey> = {
+  reviewer: "swIntelPeople.concernsLevelReviewer",
+  gm: "swIntelPeople.concernsLevelGm",
+  chair: "swIntelPeople.concernsLevelChair" };
+const STATUS: Record<Case["status"], MessageKey> = {
+  new: "swIntelPeople.concernsMarkNew",
+  open: "swIntelPeople.concernsMarkOpen",
+  closed: "swIntelPeople.concernsMarkClosed" };
+/** Audit entries are kept in English whatever the screen language. */
+const EN = createT("en");
 const catWord = (id: string): string =>
   WHISTLE_CATEGORIES.find((c) => c.id === id)?.label ?? id;
 
@@ -29,6 +42,7 @@ const catWord = (id: string): string =>
  */
 export function ConcernsPage(p: { id?: string | undefined }) {
   const i = useIntel();
+  const { t } = useLocale();
   const state = useStore(whistleStore);
   const grant = i.is.settings.reviewerGrant;
   if (!i.is.settings.flags.whistle || i.viewer.role === "it") {
@@ -45,26 +59,34 @@ export function ConcernsPage(p: { id?: string | undefined }) {
   }
   const nNew = mine.filter((c) => c.status === "new").length;
   const nOpen = mine.filter((c) => c.status === "open").length;
+  const where = t("swIntelPeople.concernsWhereBody").split("{link}");
   return (
     <section className={s.page} aria-labelledby="cn-h">
-      <PageHead id="cn-h" title="Concerns"
-        state={nNew > 0 ? { word: `${String(nNew)} new`, tone: "warning" }
-          : nOpen > 0 ? { word: `${String(nOpen)} open` }
-            : { word: "All closed", tone: "success" }}
-        lede={"Raised by anyone through the concerns page. HR and the " +
-          "independent reviewer answer here; the reporter is never shown."}
-        back={{ label: "People", href: "#/s/people" }} />
+      <PageHead id="cn-h" title={t("swIntelPeople.concernsTitle")}
+        state={nNew > 0 ? { word: t("swW2A.concernsStateNew", { n: nNew }),
+          tone: "warning" }
+          : nOpen > 0 ? { word: t("swW2A.concernsStateOpen", { n: nOpen }) }
+            : { word: t("swW2A.concernsStateAllClosed"), tone: "success" }}
+        lede={t("swIntelPeople.concernsLede")}
+        back={{ label: t("swIntelPeople.concernsBackPeople"),
+          href: "#/s/people" }} />
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
-      <Strip items={[["Cases", mine.length],
-        ["New", mine.filter((c) => c.status === "new").length],
-        ["Open", mine.filter((c) => c.status === "open").length],
-        ["Closed", mine.filter((c) => c.status === "closed").length]]} />
+      <Strip items={[[t("swIntelPeople.concernsStatCases"), mine.length],
+        [t("swIntelPeople.concernsStatusNew"), nNew],
+        [t("swIntelPeople.concernsStatusOpen"), nOpen],
+        [t("swIntelPeople.concernsStatusClosed"),
+          mine.filter((c) => c.status === "closed").length]]} />
       <div className={s.tableWrap}>
         <table className={s.table}>
-          <caption className="visually-hidden">Concern cases</caption>
-          <thead><tr><th scope="col">Case</th><th scope="col">About</th>
-            <th scope="col">Opened</th><th scope="col">Status</th>
-            <th scope="col">With</th></tr></thead>
+          <caption className="visually-hidden">
+            {t("swIntelPeople.concernsCaption")}</caption>
+          <thead><tr>
+            <th scope="col">{t("swIntelPeople.concernsColCase")}</th>
+            <th scope="col">{t("swIntelPeople.concernsColAbout")}</th>
+            <th scope="col">{t("swIntelPeople.concernsColOpened")}</th>
+            <th scope="col">{t("swIntelPeople.concernsColStatus")}</th>
+            <th scope="col">{t("swIntelPeople.concernsColWith")}</th>
+          </tr></thead>
           <tbody>
             {mine.map((c) => (
               <tr key={c.id}>
@@ -73,18 +95,20 @@ export function ConcernsPage(p: { id?: string | undefined }) {
                 <td>{catWord(c.category)}</td>
                 <td>{dayText(c.createdOn)}</td>
                 <td><Mark state={c.status === "closed" ? "done"
-                  : c.status === "new" ? "warn" : "open"}>{c.status}</Mark>
+                  : c.status === "new" ? "warn" : "open"}>
+                  {t(STATUS[c.status])}</Mark>
                 </td>
-                <td>{LEVEL[c.level]}</td>
+                <td>{t(LEVEL[c.level])}</td>
               </tr>))}
           </tbody>
         </table>
       </div>
-      {mine.length === 0 && <Empty compact title="No cases"
-        why="A case shows here once someone raises a concern." />}
-      <Notice title="Where reporters go">They use the page
-        {" "}<a className={s.link} href={ihref("report")}>Raise a concern
-        </a>, outside this app. It asks nothing about them.</Notice>
+      {mine.length === 0 && <Empty compact
+        title={t("swW2A.concernsEmptyTitle")}
+        why={t("swW2A.concernsEmptyWhy")} />}
+      <Notice title={t("swIntelPeople.concernsWhereTitle")}>
+        {where[0]}<a className={s.link} href={ihref("report")}>
+        {t("swIntelPeople.concernsWhereLink")}</a>{where[1]}</Notice>
     </section>
   );
 }
@@ -94,29 +118,34 @@ const NEXT: Record<Level, Level | null> = { reviewer: "gm", gm: "chair",
 
 function CasePage(p: { i: Intel; c: Case }) {
   const { i, c } = p;
+  const { t } = useLocale();
   const as = speakerOf(i.viewer, i.is.settings.reviewerGrant);
   const [text, setText] = useState("");
   const next = NEXT[c.level];
   const act = (code: string, phrase: string,
     run: () => Promise<boolean>): void => {
     void run().then(() => i.audit(`people.concern-${code}`,
-      "A concern case", `The ${as === null ? "responder" : WORD[as]} ` +
+      "A concern case", `The ${as === null ? "responder" : EN(WORD[as])} ` +
       `${phrase} a concern case.`));
   };
   return (
     <section className={s.page} aria-labelledby="cs-h">
-      <PageHead id="cs-h" title={`Case ${c.id}`}
-        lede={`${catWord(c.category)}, opened ${dayText(c.createdOn)}. ` +
-          `With the ${LEVEL[c.level].toLowerCase()}.`}
-        back={{ label: "Concerns", href: ihref("concerns") }}
+      <PageHead id="cs-h" title={t("swIntelPeople.concernsCaseTitle",
+          { id: c.id })}
+        lede={t("swIntelPeople.concernsCaseLede", {
+          category: catWord(c.category), date: dayText(c.createdOn),
+          level: t(LEVEL[c.level]).toLowerCase() })}
+        back={{ label: t("swIntelPeople.concernsTitle"),
+          href: ihref("concerns") }}
         actions={<DownloadDoc doc={() => concernDoc(c)}
           filename={`concern-${c.id}`} />} />
       <p className={s.banner} role="note">{WHISTLE_DEMO_NOTICE}</p>
-      <ul className={s.thread} aria-label="The thread">
+      <ul className={s.thread} aria-label={t("swIntelPeople.concernsThread")}>
         {c.thread.map((m, n) => (
           <li key={n} className={`${s.msg} ${m.from === "reporter"
             ? s.msgYou : ""}`}>
-            <span className={s.who}>{WORD[m.from]}, {dayText(m.on)}</span>
+            <span className={s.who}>{t("swIntelPeople.concernsWho", {
+              who: t(WORD[m.from]), date: dayText(m.on) })}</span>
             <span>{m.text}</span>
           </li>))}
       </ul>
@@ -128,23 +157,26 @@ function CasePage(p: { i: Intel; c: Case }) {
             text.trim(), as, i.today));
           setText("");
         }}>
-          <label className={s.field}>Your reply
+          <label className={s.field}>
+            {t("swIntelPeople.concernsYourReply")}
             <textarea className={`${s.input} ${s.area}`} value={text}
               onChange={(e) => setText(e.target.value)} /></label>
           <div className={s.row}>
             <button type="submit" className={`${b.btn} ${b.primary}`}
-              disabled={text.trim() === ""}>Reply</button>
+              disabled={text.trim() === ""}>
+              {t("swIntelPeople.concernsReply")}</button>
             {next !== null && <button type="button"
               className={`${b.btn} ${b.secondary}`}
               onClick={() => act("passed-up", "passed up", () =>
                 whistlePort.escalate(c.id, next, i.today, as))}>
-              Pass to the {LEVEL[next].toLowerCase()}</button>}
+              {t("swIntelPeople.concernsPass",
+                { level: t(LEVEL[next]).toLowerCase() })}</button>}
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => act("closed", "closed", () =>
-                whistlePort.close(c.id, i.today, as))}>Close the case</button>
+                whistlePort.close(c.id, i.today, as))}>
+              {t("swIntelPeople.concernsClose")}</button>
           </div>
-          <p className={s.muted}>If the report names someone on this
-            path, pass it up to the next level.</p>
+          <p className={s.muted}>{t("swIntelPeople.concernsPassHelp")}</p>
         </form>)}
     </section>
   );

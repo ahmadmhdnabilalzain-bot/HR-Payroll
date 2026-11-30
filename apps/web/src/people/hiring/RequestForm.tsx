@@ -6,6 +6,7 @@ import { nextRequestId, type HiringDraft } from "../../demo/hiring-state";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../../ui/Icon";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
@@ -61,6 +62,7 @@ export function RequestForm(p: { budgetId: string | null }) {
   const asOf = data.hiring.asOf;
   const saved = state.hiringDrafts[me];
   const say = useWords();
+  const { t } = useLocale();
   const pol = state.hirePol;
   const lib = libraryOf(data, pol);
   const rolesIn = (d: string) => {
@@ -191,9 +193,9 @@ export function RequestForm(p: { budgetId: string | null }) {
     const found = data.hiring.check(draft);
     if (!x.ok) found.push(say(`why.${x.why}`));
     if (reason === "replacement" && replaces.trim() === "") {
-      found.push("Say who the person replaces.");
+      found.push(t("swHiring.rfProblemWho"));
     }
-    if (draft.stages.length === 0) found.push("Keep at least one stage.");
+    if (draft.stages.length === 0) found.push(t("swHiring.rfProblemStage"));
     setProblems(found);
     if (found.length > 0) return;
     const id = nextRequestId(state);
@@ -224,83 +226,88 @@ export function RequestForm(p: { budgetId: string | null }) {
 
   return (
     <div className={tp.page}>
-      <PageHead title="Request a hire"
-        back={{ label: "Hiring requests", href: hrefOf("people", "hiring",
-          "requests") }}
-        lede={(pol.chain === "hr-gm" ? "HR reviews it first, then the " +
-          "General manager signs off the budget." : say(
-            `form.hint.${pol.chain}`)) + " Every question stays on the " +
-          "request, not in email."} />
+      <PageHead title={t("swHiring.gRequestHire")}
+        back={{ label: t("swHiring.gReqsTitle"), href: hrefOf("people",
+          "hiring", "requests") }}
+        lede={(pol.chain === "hr-gm" ? t("swHiring.rfLedeHrGm") : say(
+          `form.hint.${pol.chain}`)) + " " + t("swHiring.rfLedeTail")} />
       {fromDraft && saved !== undefined && (
         <p className={h.draftNote}>
-          <span>{`Your draft, saved ${data.hiring.dateText(saved.on)}. ` +
-            "Only you can see it."}</span>
+          <span>{t("swHiring.rfDraftNote",
+            { date: data.hiring.dateText(saved.on) })}</span>
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={discard}>Discard the draft</button>
+            onClick={discard}>
+            {t("swHiring.rfDiscard")}</button>
         </p>
       )}
       <div className={h.formLayout}>
-        <form className={h.form} noValidate aria-label="Request a hire"
+        <form className={h.form} noValidate
+          aria-label={t("swHiring.gRequestHire")}
           id="hire-form"
           onSubmit={(e) => {
             e.preventDefault();
             submit();
           }}>
           <section className={h.group} aria-labelledby="hf-g1">
-            <h2 id="hf-g1" className={h.section}>Role</h2>
+            <h2 id="hf-g1" className={h.section}>
+              {t("swHiring.gRole")}</h2>
             <div className={`${h.field} ${h.wide}`}>
-              <span>Position</span>
-              <Picker label="Position" value={budgetId ?? ""}
+              <span>{t("swHiring.gPosition")}</span>
+              <Picker label={t("swHiring.gPosition")}
+                value={budgetId ?? ""}
                 onChange={choosePosition}
-                options={[{ value: "", label: "A new position (needs a " +
-                  "budget)" }, ...free.map((x) => ({ value: x.id,
-                  label: `Budgeted: ${x.title}, ${x.departmentText}` }))]} />
-              <small>{locked ? "The budget is already signed off."
-                : "The General manager signs off the budget with the " +
-                  "request."}</small>
+                options={[{ value: "", label: t("swHiring.rfNewPosition") },
+                  ...free.map((x) => ({ value: x.id,
+                    label: t("swHiring.rfBudgetedOpt", { title: x.title,
+                      department: x.departmentText }) }))]} />
+              <small>{locked ? t("swHiring.rfLocked")
+                : t("swHiring.rfNotLocked")}</small>
             </div>
             <div className={h.field}>
-              <span>Department</span>
-              <Picker label="Department" value={dept}
+              <span>{t("swHiring.gDepartment")}</span>
+              <Picker label={t("swHiring.gDepartment")} value={dept}
                 disabled={locked || manager} onChange={setDepartment}
                 options={depts.map((d) => ({ value: d.id,
                   label: d.text }))} />
             </div>
             <div className={h.field}>
-              <span>Role</span>
-              <Picker label="Role" value={jobKey} disabled={locked}
+              <span>{t("swHiring.gRole")}</span>
+              <Picker label={t("swHiring.gRole")} value={jobKey}
+                disabled={locked}
                 onChange={(k) => setRole(k)}
                 options={rolesIn(dept).map((r) => ({ value: r.jobKey,
                   label: r.title }))} />
             </div>
             <div className={h.field}>
-              <span>Grade</span>
-              <Picker label="Grade" value={String(grade)} disabled={locked}
+              <span>{t("swHiring.gGrade")}</span>
+              <Picker label={t("swHiring.gGrade")} value={String(grade)}
+                disabled={locked}
                 onChange={(g) => setGrade(Number(g))}
                 options={grades.map((g) => ({ value: String(g),
-                  label: `Grade ${g}` }))} />
-              <small>Basic pay band: <Money value={band.min} size="sm"
-                tween={false} /> to <Money value={band.max} size="sm"
-                tween={false} /></small>
+                  label: t("swHiring.gGradeN", { grade: g }) }))} />
+              <small>{t("swHiring.rfBandLabel")} <Money value={band.min}
+                size="sm" tween={false} /> {t("swHiring.gTo")} <Money
+                value={band.max} size="sm" tween={false} /></small>
             </div>
             <div className={h.field}>
-              <span>How many people</span>
-              <Picker label="How many people" value={String(headcount)}
+              <span>{t("swHiring.rfHowMany")}</span>
+              <Picker label={t("swHiring.rfHowMany")}
+                value={String(headcount)}
                 onChange={(n) => setHeadcount(Number(n))}
                 options={HEADS.map((n) => ({ value: String(n),
-                  label: n === 1 ? "1 person" : `${n} people` }))} />
+                  label: t("swHiring.gPeople", { count: n }) }))} />
             </div>
             <div className={h.field}>
-              <span>Reason</span>
-              <Picker label="Reason" value={reason}
+              <span>{t("swHiring.gReason")}</span>
+              <Picker label={t("swHiring.gReason")} value={reason}
                 onChange={(v) => setReason(v as "new" | "replacement")}
-                options={[{ value: "new", label: "A new role" },
+                options={[{ value: "new", label: t("swHiring.gNewRole") },
                   { value: "replacement",
-                    label: "Replaces someone who left" }]} />
+                    label: t("swHiring.gReplaces") }]} />
             </div>
             {reason === "replacement" && (
               <label className={h.field}>
-                <span>Who it replaces</span>
+                <span>{t("swHiring.rfWhoReplaces")}</span>
                 <input value={replaces}
                   onChange={(e) => setReplaces(e.target.value)} />
               </label>
@@ -311,27 +318,28 @@ export function RequestForm(p: { budgetId: string | null }) {
             onTemplate={pickEntry} />
 
           <section className={h.group} aria-labelledby="hf-g2">
-            <h2 id="hf-g2" className={h.section}>Timing</h2>
+            <h2 id="hf-g2" className={h.section}>
+              {t("swHiring.rfSecTiming")}</h2>
             <div className={h.field}>
-              <span>Target start date</span>
-              <DateField label="Target start date" value={start}
+              <span>{t("swHiring.rfTargetStart")}</span>
+              <DateField label={t("swHiring.rfTargetStart")}
+                value={start}
                 min={data.hiring.addDays(asOf, 1)}
                 max={data.hiring.lastStart} today={asOf}
                 onChange={setStart} describedBy="hf-start" />
-              <small id="hf-start">{`The first day at work. Today is ` +
-                `${data.hiring.dateText(asOf)}.`}</small>
+              <small id="hf-start">{t("swHiring.rfStartHint",
+                { date: data.hiring.dateText(asOf) })}</small>
             </div>
             <label className={h.field}>
-              <span>Days to find someone</span>
+              <span>{t("swHiring.gDaysToFind")}</span>
               <input type="number" inputMode="numeric" min={14} max={120}
                 value={ttf} onChange={(e) => setTtf(e.target.value)} />
-              <small>{soon ? "The start comes before this time ends; HR " +
-                "may ask to move it." : "From the General manager's " +
-                "sign-off to an offer."}</small>
+              <small>{soon ? t("swHiring.rfSoon")
+                : t("swHiring.rfNotSoon")}</small>
             </label>
             <div className={h.field}>
-              <span>Urgency</span>
-              <Picker label="Urgency" value={urgency}
+              <span>{t("swHiring.gUrgency")}</span>
+              <Picker label={t("swHiring.gUrgency")} value={urgency}
                 onChange={(u) => setUrgency(u as Urgency)}
                 options={(["normal", "high", "urgent"] as const).map((u) =>
                   ({ value: u, label: data.hiring.urgencyText[u] }))} />
@@ -339,15 +347,15 @@ export function RequestForm(p: { budgetId: string | null }) {
           </section>
 
           <section className={h.group} aria-labelledby="hf-g3">
-            <h2 id="hf-g3" className={h.section}>Job description</h2>
+            <h2 id="hf-g3" className={h.section}>
+              {t("swHiring.gJobDescription")}</h2>
             <div className={`${h.field} ${h.wide}`}>
               <textarea value={jd} rows={12} aria-labelledby="hf-g3"
                 aria-describedby="hf-jd" onChange={(e) => {
                   setJd(e.target.value);
                   setJdOwn(true);
                 }} />
-              <small id="hf-jd">Starts from the template for the role; edit
-                freely.</small>
+              <small id="hf-jd">{t("swHiring.rfJdHint")}</small>
             </div>
             <div className={`${h.actions} ${h.wide}`}>
               <button type="button" className={`${b.btn} ${b.secondary}`}
@@ -359,28 +367,30 @@ export function RequestForm(p: { budgetId: string | null }) {
                   setJdOwn(false);
                 }}>
                 <Icon name="undo" size={16} />
-                Use the template</button>
+                {t("swHiring.rfUseTemplate")}</button>
             </div>
           </section>
 
           <section className={h.group} aria-labelledby="hf-g4">
-            <h2 id="hf-g4" className={h.section}>Criteria</h2>
+            <h2 id="hf-g4" className={h.section}>
+              {t("swHiring.gCriteria")}</h2>
             <label className={h.field}>
-              <span>Must have</span>
+              <span>{t("swHiring.gMust")}</span>
               <textarea value={must}
                 onChange={(e) => setMust(e.target.value)} />
-              <small>One per line.</small>
+              <small>{t("swHiring.rfOnePerLine")}</small>
             </label>
             <label className={h.field}>
-              <span>Nice to have</span>
+              <span>{t("swHiring.gNice")}</span>
               <textarea value={nice}
                 onChange={(e) => setNice(e.target.value)} />
-              <small>One per line.</small>
+              <small>{t("swHiring.rfOnePerLine")}</small>
             </label>
           </section>
 
           <section className={h.group} aria-labelledby="hf-g5">
-            <h2 id="hf-g5" className={h.section}>Interview stages</h2>
+            <h2 id="hf-g5" className={h.section}>
+              {t("swHiring.gStages")}</h2>
             <ol className={`${h.stages} ${h.wide}`}>
               {stages.map((x, i) => (
                 <li key={i} className={h.stage}>
@@ -388,16 +398,17 @@ export function RequestForm(p: { budgetId: string | null }) {
                     {i + 1}</span>
                   <label className={h.stageField}>
                     <span className="visually-hidden">
-                      {`Stage ${i + 1}`}</span>
+                      {t("swHiring.rfStageN", { n: i + 1 })}</span>
                     <input value={x.name} onChange={(e) =>
                       setStages(stages.map((y, j) => j === i
                         ? { ...y, name: e.target.value } : y))} />
-                    <small>{`Panel: ${x.panel.map((q) => q.name)
-                      .join(", ")}`}</small>
+                    <small>{t("swHiring.rfPanel", { names: x.panel
+                      .map((q) => q.name).join(", ") })}</small>
                   </label>
                   <button type="button" className={h.remove}
                     disabled={stages.length === 1}
-                    aria-label={`Remove stage ${i + 1}`}
+                    aria-label={t("swHiring.rfRemoveStage",
+                      { n: i + 1 })}
                     onClick={() =>
                       setStages(stages.filter((_, j) => j !== i))}>
                     <Icon name="x" size={16} /></button>
@@ -407,9 +418,9 @@ export function RequestForm(p: { budgetId: string | null }) {
             <div className={`${h.actions} ${h.wide}`}>
               <button type="button" className={`${b.btn} ${b.secondary}`}
                 onClick={() => setStages([...stages, {
-                  name: "Another round",
+                  name: t("swHiring.rfAnotherRound"),
                   panel: data.hiring.stages(boss)[1]!.panel }])}>
-                Add a stage</button>
+                {t("swHiring.rfAddStage")}</button>
             </div>
           </section>
 
@@ -420,22 +431,24 @@ export function RequestForm(p: { budgetId: string | null }) {
         <CostSummary cost={cost} title={role.title} staff={staff}
           locked={locked} />
       </div>
-      <div className={h.bar} role="group" aria-label="Request actions">
+      <div className={h.bar} role="group" aria-label={t("swHiring.rfActions")}>
         <p className={h.barText}>
-          <span className={h.barCost}>First-year cost <Money
+          <span className={h.barCost}>{t("swHiring.gFirstYearCost")} <Money
             value={cost.firstYear} size="sm" />
-          {cost.leftAfter < 0n && (staff || locked) && <strong>, over
-            budget</strong>}</span>
+          {cost.leftAfter < 0n && (staff || locked) && (
+            <strong>{t("swHiring.rfBarOver")}</strong>)}</span>
           <span className={h.barHint} data-saved={savedNow}
-            role="status">{savedNow ? "Draft saved. Only you can see it."
+            role="status">{savedNow ? t("swHiring.rfDraftSaved")
               : say(`form.hint.${pol.chain}`)}
           </span>
         </p>
         <div className={h.barActions}>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={saveDraft}>Save draft</button>
+            onClick={saveDraft}>
+            {t("swHiring.rfSaveDraft")}</button>
           <button type="submit" form="hire-form"
-            className={`${b.btn} ${b.primary}`}>Send for sign-off</button>
+            className={`${b.btn} ${b.primary}`}>
+            {t("swHiring.rfSendSign")}</button>
         </div>
       </div>
     </div>
@@ -451,41 +464,42 @@ export function RequestForm(p: { budgetId: string | null }) {
 function CostSummary(p: { cost: HireCost; title: string; staff: boolean;
   locked: boolean }) {
   const { data } = useDemo();
+  const { t } = useLocale();
   const c = p.cost;
   const ex = data.hiring.explain;
   const over = c.leftAfter < 0n;
   const showLeft = p.staff || c.position !== null;
-  const leftLabel = c.position !== null ? "Budget left for the position"
-    : "Left unspent today";
+  const leftLabel = c.position !== null ? t("swHiring.rfLeftPos")
+    : t("swHiring.gLeftUnspent");
   const gap = <Money value={(over ? -c.leftAfter : c.leftAfter) as Fils}
     size="sm" tween={false} />;
+  const around = (msg: string) => {
+    const [pre = "", post = ""] = msg.split("{gap}");
+    return <>{pre}{gap}{post}</>;
+  };
   const verdict = c.position !== null
-    ? over ? <>Over budget by {gap}. Lower the headcount, or ask the
-      General manager to change the budget.</>
-      : <>Within budget: {gap} left after this hire.</>
-    : !p.staff ? <>A new position: the General manager signs off this
-      first-year cost as its budget.</>
-      : over ? <>More than is left unspent today, by {gap}. A new
-        position brings its own budget once the General manager signs
-        it off.</>
-        : <>{gap} less than is left unspent today. A new position brings
-          its own budget once it is signed off.</>;
+    ? over ? around(t("swHiring.rfVerdictOver"))
+      : around(t("swHiring.rfVerdictWithin"))
+    : !p.staff ? t("swHiring.rfVerdictNewPos")
+      : over ? around(t("swHiring.rfVerdictMore"))
+        : around(t("swHiring.rfVerdictLess"));
   return (
     <aside className={h.summary} aria-labelledby="hf-sum">
-      <h2 id="hf-sum" className={h.summaryTitle}>Cost summary</h2>
-      <p className={h.summaryLede}>{`${p.title}, grade ${c.cost.grade}, ` +
-        `${c.headcount === 1 ? "1 person" : `${c.headcount} people`}, ` +
-        `from ${c.cost.startText}`}</p>
+      <h2 id="hf-sum" className={h.summaryTitle}>
+        {t("swHiring.rfSumTitle")}</h2>
+      <p className={h.summaryLede}>{t("swHiring.rfSumLede", {
+        title: p.title, grade: c.cost.grade, start: c.cost.startText,
+        people: t("swHiring.gPeople", { count: c.headcount }) })}</p>
       <dl className={h.summaryFigures}>
         <div>
-          <dt>A full month, each</dt>
+          <dt>{t("swHiring.rfSumMonth")}</dt>
           <dd><Explainable explanation={ex.monthly(`ask:${p.title}`,
             p.title, c.cost)}>
             <Money value={c.cost.monthly} size="sm" />
           </Explainable></dd>
         </div>
         <div>
-          <dt>First-year cost</dt>
+          <dt>{t("swHiring.gFirstYearCost")}</dt>
           <dd><Explainable explanation={ex.hire(`ask:${p.title}`, p.title,
             c.cost, c.headcount)}>
             <Money value={c.firstYear} size="md" />
@@ -499,13 +513,14 @@ function CostSummary(p: { cost: HireCost; title: string; staff: boolean;
         )}
         {showLeft && (
           <div>
-            <dt>{c.position !== null ? "Left after this hire"
-              : "Unspent less this cost"}</dt>
+            <dt>{c.position !== null ? t("swHiring.gLeftAfter")
+              : t("swHiring.gUnspentLess")}</dt>
             <dd><Explainable explanation={ex.after(`ask:${p.title}`,
               p.title, { leftLabel, leftNow: c.leftNow,
-                lessLabel: "First-year cost", less: c.firstYear,
-        ...(c.position === null ? { heading: "Unspent less this cost",
-          result: "Unspent less this cost" } : {}) })}>
+                lessLabel: t("swHiring.gFirstYearCost"),
+                less: c.firstYear,
+        ...(c.position === null ? { heading: t("swHiring.gUnspentLess"),
+          result: t("swHiring.gUnspentLess") } : {}) })}>
               <Money value={c.leftAfter} size="sm" />
             </Explainable></dd>
           </div>
@@ -516,9 +531,8 @@ function CostSummary(p: { cost: HireCost; title: string; staff: boolean;
         {over && showLeft && <Icon name="alert" size={16} />}
         <span>{verdict}</span>
       </p>
-      <p className={h.quiet}>{p.locked ? "Costed at the foot of the " +
-        "grade, as the budget rows are." : "Costed at the foot of the " +
-        "grade. Visa, medical, insurance and gratuity are not included."}
+      <p className={h.quiet}>{p.locked ? t("swHiring.rfCostedLocked")
+        : t("swHiring.rfCostedFree")}
       </p>
     </aside>
   );

@@ -1,3 +1,4 @@
+import { stripPhoto } from "../photo-privacy/strip";
 import { useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
@@ -81,7 +82,11 @@ export function AddProof(p: { record: AbsenceRecord; open: boolean;
       <Field label={t("absence.proofFile")}
         help={t("absence.proofHelp", { mb: MAX_BYTES / 1048576 })}>
         <input type="file" accept="application/pdf,image/*"
-          onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f === undefined) setFile(null);
+            else void stripPhoto(f).then(setFile);
+          }} />
       </Field>
       {behalf && (
         <Field label={t("absence.receivedOn")}>

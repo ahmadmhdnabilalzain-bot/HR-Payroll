@@ -26,6 +26,7 @@ import type { LineRef } from "../me/ask/line";
 import { dayText, lineLabel } from "./words";
 import p from "./page.module.css";
 import { NextSlipNote } from "../payfx/NextRun";
+import { SplitSlipNote } from "../selpay/SlipNote";
 import s from "./Payslip.module.css";
 import dp from "../ui/depth.module.css";
 import { LinkItem } from "../ui/RowLink";
@@ -106,6 +107,7 @@ export function Payslip(q: { id: string }) {
             <Aside slip={slip} />
           </div>
           <NextSlipNote employeeId={slip.employeeId} />
+          <SplitSlipNote employeeId={slip.employeeId} />
         </AskProvider>
       )}
       <Footnote />
@@ -129,6 +131,13 @@ function pensionPdf(row: ReturnType<typeof usePensionRow>,
   if (d.status === "computed") {
     kvs.push([say("slip.dews"), { fils: d.result.amount }],
       [say("slip.due", { date: dayText(d.result.dueBy, lang) }), ""]);
+  }
+  const g = row.gcc;
+  if (g.status === "computed") {
+    kvs.push([say("slip.gccEmployee"), { fils: g.result.employee }],
+      [say("slip.gccEmployer"), { fils: g.result.employer }]);
+  } else if (g.status === "not-computed") {
+    kvs.push([say("slip.gccEmployee"), g.reason[lang]]);
   }
   return kvs.length === 0 ? undefined
     : { heading: say("slip.title"), kvs };

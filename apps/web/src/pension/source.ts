@@ -16,7 +16,8 @@ export function runPeopleOf(c: DemoCompany): RunPerson[] {
     if (e === undefined) continue;
     out.push({ employeeId: e.id, name: { en: e.fullName,
       ar: e.fullNameAr ?? e.fullName }, site: e.location,
-    national: e.workerClass === "uae-national", input: s.input,
+    national: e.workerClass === "uae-national",
+    gccNational: e.workerClass === "gcc-national", input: s.input,
     payslip: s.payslip });
   }
   return out;

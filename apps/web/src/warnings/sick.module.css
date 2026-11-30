@@ -1,0 +1,58 @@
+/* ER case, sick leave: ink, paper and grey only. Type and space tokens. */
+.opt {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--text-md);
+}
+
+.opt input {
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+}
+
+.hint {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.box {
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+
+.sum {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  cursor: pointer;
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.sum:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.body p {
+  margin: 0;
+}
+
+.tag {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

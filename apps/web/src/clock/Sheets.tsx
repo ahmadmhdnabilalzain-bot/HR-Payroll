@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ClockKind, Gap, Geofence } from "@payroll/time-client/clock";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { Sheet } from "../ui/templates";
 import { captureOnce, type Captured } from "./flow";
@@ -14,6 +16,7 @@ import s from "./clock.module.css";
 export function NoticeSheet(p: { open: boolean; employeeId: string;
   onDone(agreed: boolean): void; onClose(): void }) {
   const { data, state, dispatch } = useDemo();
+  const { t } = useLocale();
   const set = state.clockSetting;
   const lines = data.clock.notice(set.retentionDays ??
     data.clock.defaultRetentionDays, set.mode);
@@ -23,19 +26,22 @@ export function NoticeSheet(p: { open: boolean; employeeId: string;
     p.onDone(agreed);
   };
   return (
-    <Sheet open={p.open} title="Before you log attendance" onClose={p.onClose}>
+    <Sheet open={p.open} title={t("swMisc.clockNoticeTitle")}
+      onClose={p.onClose}>
       <div className={s.stack}>
         {lines.map((l) => <p key={l} className={s.muted}>{l}</p>)}
-        <p className={s.note}>{data.clock.noticeReview} Questions for
-          counsel: {data.clock.questions.join(" ")}</p>
+        <p className={s.note}>{t("swMisc.clockQuestions", {
+          review: data.clock.noticeReview,
+          questions: data.clock.questions.join(" ") })}</p>
         <div className={s.row}>
           <button type="button" className={`${b.btn} ${b.primary} ${s.tall}`}
-            onClick={() => answer(true)}>Agree and continue</button>
+            onClick={() => answer(true)}>
+            {t("swMisc.clockAgree")}</button>
           {set.mode !== "off" && (
             <button type="button"
               className={`${b.btn} ${b.secondary} ${s.tall}`}
               onClick={() => answer(false)}>
-              Continue without the photo</button>)}
+              {t("swMisc.clockWithoutPhoto")}</button>)}
         </div>
       </div>
     </Sheet>
@@ -44,9 +50,10 @@ export function NoticeSheet(p: { open: boolean; employeeId: string;
 
 export interface Taken { captured: Captured; time: string }
 
-const WORD: Record<ClockKind, string> = { in: "Log arrival",
-  out: "Log departure", "break-start": "Start break",
-  "break-end": "End break" };
+const WORD: Record<ClockKind, MessageKey> = {
+  in: "swMisc.clockWordIn", out: "swMisc.clockWordOut",
+  "break-start": "swMisc.clockWordBreakStart",
+  "break-end": "swMisc.clockWordBreakEnd" };
 
 /** Where the fix put the person, in the words the screen uses. */
 export function placeWords(g: Geofence): string {
@@ -66,6 +73,7 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
     captured: Captured; time: string; awayReason: string | null;
     gapReason: string | null }): void }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rules = captureRules(state, p.employeeId);
   const wantsCamera = rules.photo(p.kind);
   const cam = useRef<CameraSession | null>(null);
@@ -118,30 +126,28 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   const ready = taken !== null && (!needAway || away !== "") &&
     (!needGap || gap !== "");
   return (
-    <Sheet open title={WORD[p.kind]} onClose={p.onClose}>
+    <Sheet open title={t(WORD[p.kind])} onClose={p.onClose}>
       <div className={s.stack}>
-        <p className={s.muted}>Time on the photo: {time}.{" "}
-          {online ? "The demo clock is used here; the real product uses " +
-            "the server's time." : "No signal: this is the device's " +
-            "time until it is sent."}</p>
+        <p className={s.muted}>{t(online ? "swMisc.clockPhotoTimeDemo"
+          : "swMisc.clockPhotoTimeNoSignal", { time })}</p>
         {wantsCamera && taken === null && (
           <>
             {live && <video ref={video} className={s.video} autoPlay muted
-              playsInline aria-label="Live camera" />}
+              playsInline aria-label={t("swMisc.clockLiveCamera")} />}
             {!live && cameraGap === null && <p className={s.muted}
-              role="status">Opening the camera.</p>}
+              role="status">{t("swMisc.clockOpeningCamera")}</p>}
             {cameraGap !== null && <p className={s.note} role="status">
-              {cameraGap === "camera-refused"
-                ? "The camera was not allowed." : "No camera was found."}
-              {" "}You can still log attendance: choose why below.</p>}
+              {t(cameraGap === "camera-refused"
+                ? "swMisc.clockCameraRefused" : "swMisc.clockNoCamera")}
+              {" "}{t("swMisc.clockStillLog")}</p>}
           </>)}
         {still !== null && <img className={s.shot} src={still}
-          alt="The photo just taken, with the time and site on it" />}
+          alt={t("swMisc.clockPhotoAlt")} />}
         {taken !== null && (
           <p className={s.note} role="status">{placeWords(taken.geo)}.{" "}
-            {taken.photoRef !== null ? "Photo taken." : "No photo."}</p>)}
-        <p className={s.muted}>The photo is a record that a person
-          reviews. It does not prove who you are.</p>
+            {taken.photoRef !== null ? t("swMisc.clockPhotoTaken")
+              : t("swMisc.clockNoPhoto")}</p>)}
+        <p className={s.muted}>{t("swMisc.clockPhotoRecord")}</p>
         {taken === null ? (
           <div className={s.row}>
             <button type="button" disabled={busy ||
@@ -149,23 +155,24 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
             className={`${b.btn} ${b.primary} ${s.tall}`}
             onClick={() => void take()}>
               {wantsCamera && cameraGap === null
-                ? `Take photo and ${WORD[p.kind].toLowerCase()}`
-                : WORD[p.kind]}</button>
+                ? t("swMisc.clockTakePhotoAnd",
+                  { action: t(WORD[p.kind]).toLowerCase() })
+                : t(WORD[p.kind])}</button>
           </div>) : (
           <>
             {needAway && (
-              <label className={s.field}>Away from site: add a reason
+              <label className={s.field}>{t("swMisc.clockAwayReason")}
                 <select value={away} onChange={(e) =>
                   setAway(e.target.value)}>
-                  <option value="">Choose a reason</option>
+                  <option value="">{t("swMisc.clockChooseReason")}</option>
                   {data.clock.awayReasons.map((r) => (
                     <option key={r.id} value={r.id}>{r.label}</option>))}
                 </select></label>)}
             {needGap && (
-              <label className={s.field}>No photo or place: add a reason
+              <label className={s.field}>{t("swMisc.clockGapReason")}
                 <select value={gap} onChange={(e) =>
                   setGap(e.target.value)}>
-                  <option value="">Choose a reason</option>
+                  <option value="">{t("swMisc.clockChooseReason")}</option>
                   {data.clock.gapReasons.map((r) => (
                     <option key={r.id} value={r.id}>{r.label}</option>))}
                 </select></label>)}
@@ -175,7 +182,8 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
                 onClick={() => p.onRecord({ captured: taken, time,
                   awayReason: needAway ? away : null,
                   gapReason: needGap ? gap : null })}>
-                Confirm: {WORD[p.kind].toLowerCase()}</button>
+                {t("swMisc.clockConfirmAction",
+                  { action: t(WORD[p.kind]).toLowerCase() })}</button>
             </div>
           </>)}
       </div>

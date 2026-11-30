@@ -1,5 +1,6 @@
 import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import { FilterList } from "../../ui/templates";
 import type { AccessData } from "./data";
@@ -13,6 +14,7 @@ export function Review(p: { d: AccessData }) {
   const { state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const outside = useExternalUsers();
   const people = [...d.users, ...outside];
   const kept = (id: string): boolean => state.accessKept[id] !== undefined;
@@ -24,57 +26,64 @@ export function Review(p: { d: AccessData }) {
   };
   const signOff = (): void => {
     dispatch({ type: "access-signoff", stamp: actor.stamp() });
-    toast.show("Review signed off.",
+    toast.show(t("swSetup.revToast"),
       () => dispatch({ type: "access-unsign" }));
   };
   const lede = signed !== null
-    ? `Signed off by ${stampText(signed)}. Last time: ${d.review.text}`
-    : `Look at each person's role, then sign off${actor.isGm ? "" :
-      " (the General manager signs off)"}. ${d.review.text}`;
+    ? t("swSetup.revLedeSigned", { stamp: stampText(signed),
+      last: d.review.text })
+    : t("swSetup.revLedeOpen", { last: d.review.text,
+      gm: actor.isGm ? "" : t("swSetup.revGmSigns") });
   return (
-    <FilterList title="Access review" lede={lede} rows={people}
+    <FilterList title={t("swSetup.revTitle")} lede={lede} rows={people}
       rowKey={(u) => u.id} searchText={(u) => `${u.name} ${u.rolesText}`}
-      segments={[{ id: "todo", label: "To check", match: (u) => !kept(u.id) },
-        { id: "done", label: "Kept", match: (u) => kept(u.id) }]}
+      segments={[{ id: "todo", label: t("swSetup.revSegCheck"),
+        match: (u) => !kept(u.id) },
+        { id: "done", label: t("swSetup.shKept"), match: (u) => kept(u.id) }]}
       actions={signed !== null ? (
         <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
           onClick={() => dispatch({ type: "access-unsign" })}>
-          Reopen the review</button>
+          {t("swSetup.revReopen")}</button>
       ) : (
         <>
           {todo.length > 0 && (
             <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
               onClick={() => keep(todo.map((u) => u.id),
-                `Kept access for ${todo.length} people.`)}>
-              Keep everyone's access</button>
+                t("swSetup.revKeptMany", { count: todo.length }))}>
+              {t("swSetup.revKeepAll")}</button>
           )}
           <button type="button" className={`${b.btn} ${b.primary} ${s.tap}`}
             disabled={todo.length > 0 || !actor.isGm}
             title={actor.isGm ? undefined
-              : "Only the General manager signs off the review."}
-            onClick={signOff}>Sign off the review</button>
+              : t("swSetup.revOnlyGm")}
+            onClick={signOff}>{t("swSetup.revSignOff")}</button>
         </>
       )}
-      columns={[{ key: "n", label: "Person", render: (u) => u.name },
-        { key: "r", label: "Role", render: (u) => u.rolesText },
-        { key: "l", label: "Last sign-in", render: (u) => u.lastSignInText },
-        { key: "k", label: "Decision", end: true, render: (u) => {
+      columns={[{ key: "n", label: t("swSetup.shPerson"),
+          render: (u) => u.name },
+        { key: "r", label: t("swSetup.shRole"),
+          render: (u) => u.rolesText },
+        { key: "l", label: t("swSetup.shLastSignIn"),
+          render: (u) => u.lastSignInText },
+        { key: "k", label: t("swSetup.shDecision"), end: true, render: (u) => {
           const k = state.accessKept[u.id];
           return k === undefined ? (
             <button type="button" className={`${b.btn} ${b.secondary} ${s.tap}`}
-              onClick={() => keep([u.id], `Kept access for ${u.name}.`)}>
-              Keep access</button>
+              onClick={() => keep([u.id],
+                t("swSetup.revKeptOne", { name: u.name }))}>
+              {t("swSetup.revKeepOne")}</button>
           ) : (
             <span className={s.itemEnd}>
-              <Status tone="ok">Kept by {k.by}, {k.on}</Status>
+              <Status tone="ok">{t("swSetup.revKeptBy",
+                { by: k.by, on: k.on })}</Status>
               <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
                 onClick={() => dispatch({ type: "access-unkeep",
-                  ids: [u.id] })}>Undo</button>
+                  ids: [u.id] })}>{t("swSetup.shUndo")}</button>
             </span>
           );
         } }]}
       empty={todo.length === 0
-        ? "Everyone's access is kept. Sign off the review."
-        : "No one here."} />
+        ? t("swSetup.revAllKept")
+        : t("swSetup.revNoOne")} />
   );
 }

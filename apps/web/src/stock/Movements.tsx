@@ -7,7 +7,7 @@ import { useLedger } from "../ledger/sources";
 import { Amt, Method, Page, Tabs, WhyLine } from "./Bits";
 import type { Item, Movement } from "./model";
 import { planMove } from "./plan";
-import { isSeed, itemOf, voidOf } from "./world";
+import { isSeed, itemOf, placeOf, voidOf } from "./world";
 import type { Stock } from "./useStock";
 import s from "./stock.module.css";
 import type { WordKey } from "./words";
@@ -72,7 +72,8 @@ export function MoveList(p: { st: Stock; moves: readonly Movement[];
         const j = api.ledger.byId.get(`auto:stock:mov:${m.id}`);
         const back = voidOf(w, m.id);
         const canVoid = st.canWork && !isSeed(m.id) && m.kind !== "void" &&
-          back === undefined;
+          m.xfer === null && back === undefined;
+        const at = placeOf(w, m.locId)?.code ?? m.locId;
         const href = item === undefined ? undefined
           : hrefOf("stock", "items", item.id);
         const rowHref = p.showItem ? href : undefined;
@@ -84,6 +85,10 @@ export function MoveList(p: { st: Stock; moves: readonly Movement[];
                 day: st.day(m.date), id: idWord(m) })}</span>
               {p.showItem && item !== undefined && (
                 <a href={href}>{item.code} {st.nameOf(item)}</a>)}
+              <span className={s.muted}>{say("loc.at", { place: at })}
+              </span>
+              {m.po !== null && <span>{say("loc.po", { no: m.po.no })}
+              </span>}
               {m.ref !== "" && <span>{m.ref}</span>}
               {m.note !== "" && <span>{m.note}</span>}
               {m.voids !== null && <span className={s.muted}>
@@ -99,8 +104,11 @@ export function MoveList(p: { st: Stock; moves: readonly Movement[];
               {j !== undefined ? (
                 <a className={s.link} href={hrefOf("ledger", "journals",
                   j.id)}>{say("mv.journal", { n: j.number })}</a>
-              ) : <span className={s.muted}>{isSeed(m.id)
-                ? say("mv.history") : say("mv.noJournal")}</span>}
+              ) : m.xfer !== null ? <a className={s.link} href={hrefOf(
+                "stock", "transfers", m.xfer)}>{say("loc.xferLink", {
+                id: m.xfer.toUpperCase() })}</a>
+                : <span className={s.muted}>{isSeed(m.id)
+                  ? say("mv.history") : say("mv.noJournal")}</span>}
             </div>
             {canVoid && <div className={s.rowActions}>
               <VoidBox st={st} m={m} /></div>}
@@ -110,14 +118,15 @@ export function MoveList(p: { st: Stock; moves: readonly Movement[];
   );
 }
 
-const FILTERS = ["all", "in", "out", "adjust", "void"] as const;
+const FILTERS = ["all", "in", "out", "adjust", "void", "xfer"] as const;
 
 /** `#/stock/movements`: every movement, with its journal. */
 export function MovementsPage(p: { st: Stock }) {
   const { st } = p;
   const { say, w } = st;
   const [f, setF] = useState<(typeof FILTERS)[number]>("all");
-  const rows = w.moves.filter((m) => f === "all" || m.kind === f);
+  const rows = w.moves.filter((m) => f === "all" || (f === "xfer"
+    ? m.xfer !== null : m.kind === f));
   return (
     <Page title={say("mv.title")}>
       <Tabs at="movements" say={say} />
@@ -132,7 +141,8 @@ export function MovementsPage(p: { st: Stock }) {
         {FILTERS.map((k) => (
           <button key={k} type="button" aria-pressed={f === k}
             className={`${b.btn} ${f === k ? b.primary : b.quiet}`}
-            onClick={() => setF(k)}>{say(`mf.${k}` as WordKey)}</button>))}
+            onClick={() => setF(k)}>{say(k === "xfer" ? "loc.mfXfer"
+              : `mf.${k}` as WordKey)}</button>))}
       </div>
       <MoveList st={st} moves={rows} showItem />
     </Page>

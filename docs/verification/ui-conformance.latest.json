@@ -93,6 +93,90 @@
   "threw": null
  },
  {
+  "key": "#/attpay",
+  "hash": "#/attpay",
+  "seat": "hr",
+  "rank": 0,
+  "module": "attpay",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet: both are flags onl\"",
+    "\"No day below or above the standard in th\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/bulkexit",
+  "hash": "#/bulkexit",
+  "seat": "hr",
+  "rank": 0,
+  "module": "bulkexit",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No batch has been booked yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/bulkexit/resettle",
+  "hash": "#/bulkexit/resettle",
+  "seat": "hr",
+  "rank": 0,
+  "module": "bulkexit",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"Nobody has a balance due. A leaver appea\"",
+    "\"No resettlement run has been made.\"",
+    "\"No payment at exit has been recorded yet\""
+   ]
+  },
+  "threw": null
+ },
+ {
   "key": "#/desk/access",
   "hash": "#/desk/access",
   "seat": "hr",
@@ -649,6 +733,29 @@
   "threw": null
  },
  {
+  "key": "#/gratacc",
+  "hash": "#/gratacc",
+  "seat": "hr",
+  "rank": 0,
+  "module": "gratacc",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/hirepol",
   "hash": "#/hirepol",
   "seat": "hr",
@@ -729,11 +836,11 @@
   "module": "intel-pay",
   "area": "Reports",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -741,23 +848,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -844,12 +935,17 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No one holds the car now. a month.\"",
+    "\"Nobody holds it\""
+   ]
+  },
   "threw": null
  },
  {
@@ -890,12 +986,20 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
-   "numerals": true,
+   "numerals": false,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"No proposal yet.\""
+   ],
+   "numerals": [
+    "\"step of AED 200 a month\"",
+    "\"step of AED 500 a month\""
+   ]
+  },
   "threw": null
  },
  {
@@ -936,12 +1040,16 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": false,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "empty": [
+    "\"Nothing changes until you pick a fix. A \""
+   ]
+  },
   "threw": null
  },
  {
@@ -2083,6 +2191,33 @@
    "sidetab": true
   },
   "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/loanask",
+  "hash": "#/loanask",
+  "seat": "hr",
+  "rank": 0,
+  "module": "loanask",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No loan has been asked for from the port\""
+   ]
+  },
   "threw": null
  },
  {
@@ -3260,6 +3395,102 @@
   "threw": null
  },
  {
+  "key": "#/payelements",
+  "hash": "#/payelements",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-elements",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payelements/contributions",
+  "hash": "#/payelements/contributions",
+  "seat": "hr",
+  "rank": 0,
+  "module": "pay-elements",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/payhist",
+  "hash": "#/payhist",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payhist",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No salary history has been imported yet.\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/payhist/banks",
+  "hash": "#/payhist/banks",
+  "seat": "hr",
+  "rank": 0,
+  "module": "payhist",
+  "area": "Pay",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
   "key": "#/paypolicy",
   "hash": "#/paypolicy",
   "seat": "hr",
@@ -3974,11 +4205,11 @@
   "module": "pay-sandbox",
   "area": "Pay",
   "checks": {
-   "head": false,
-   "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -3986,23 +4217,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "head": [
-    "no shared head"
-   ],
-   "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5010,7 +5225,7 @@
    "head": true,
    "crumbs": true,
    "state": true,
-   "primary": false,
+   "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
@@ -5019,11 +5234,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "primary": [
-    "2 primary"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5169,7 +5380,7 @@
    "head": true,
    "crumbs": true,
    "state": true,
-   "primary": false,
+   "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
@@ -5179,9 +5390,6 @@
    "sidetab": true
   },
   "detail": {
-   "primary": [
-    "2 primary"
-   ],
    "numerals": [
     "\"AED 250.00\""
    ]
@@ -5545,7 +5753,7 @@
    "head": true,
    "crumbs": true,
    "state": true,
-   "primary": false,
+   "primary": true,
    "title": true,
    "rows": true,
    "flat": true,
@@ -5554,11 +5762,7 @@
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "primary": [
-    "2 primary"
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -5902,6 +6106,34 @@
   "detail": {
    "buttons": [
     "one-word primary \"Resign\""
+   ]
+  },
+  "threw": null
+ },
+ {
+  "key": "#/resume",
+  "hash": "#/resume",
+  "seat": "hr",
+  "rank": 0,
+  "module": "resume",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": false,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {
+   "empty": [
+    "\"No version saved yet.\"",
+    "\"No one is on long leave or back from it.\""
    ]
   },
   "threw": null
@@ -7768,11 +8000,11 @@
   "module": "absence",
   "area": "Time and attendance",
   "checks": {
-   "head": false,
+   "head": true,
    "crumbs": false,
-   "state": false,
-   "primary": false,
-   "title": false,
+   "state": true,
+   "primary": true,
+   "title": true,
    "rows": true,
    "flat": true,
    "empty": null,
@@ -7781,20 +8013,8 @@
    "sidetab": true
   },
   "detail": {
-   "head": [
-    "no shared head"
-   ],
    "crumbs": [
-    "no shared head"
-   ],
-   "state": [
-    "no shared head"
-   ],
-   "primary": [
-    "no shared head"
-   ],
-   "title": [
-    "no shared head"
+    "no breadcrumb links"
    ]
   },
   "threw": null

@@ -103,4 +103,8 @@ async function seedWebhooks(admin: Db, c: string, user: string) {
        created_at) VALUES ($1, $2, $3, 'seed', $4, '{}', 10, 'revoked',
        'h', $4, $5)`,
     [rowId(c, "a9"), c, c.replace(/-/g, "").slice(-16), user, AT]);
+  await admin.query(
+    `INSERT INTO bi_dataset_allow (company_id, api_key_id, dataset_id,
+       created_at, created_by) VALUES ($1, $2, 'people', $3, $4)`,
+    [c, rowId(c, "a9"), AT, user]);
 }

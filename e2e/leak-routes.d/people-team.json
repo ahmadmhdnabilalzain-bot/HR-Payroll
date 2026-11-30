@@ -1,0 +1,101 @@
+{
+ "hr": [
+  "#/people/team/overview",
+  "#/people/team/positions",
+  "#/people/team/sites",
+  "#/people/team/cost-centres",
+  "#/people/growth/appraisals",
+  "#/people/growth/goals",
+  "#/people/growth/performance",
+  "#/people/growth/probation",
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/setup/structure/grades"
+ ],
+ "gm": [
+  "#/people/team/overview",
+  "#/people/team/positions",
+  "#/people/team/sites",
+  "#/people/team/cost-centres",
+  "#/people/growth/appraisals",
+  "#/people/growth/goals",
+  "#/people/growth/performance",
+  "#/people/growth/probation",
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/setup/structure/grades"
+ ],
+ "manager": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-016",
+  "#/me/policies"
+ ],
+ "employee": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "it": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/setup/structure/grades"
+ ],
+ "finance_officer": [
+  "#/people/team/cost-centres",
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "accountant": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "pro_coordinator": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "office_admin": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "compliance_officer": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "fleet_manager": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "recruiter": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ],
+ "branch_manager": [
+  "#/people/growth/goals",
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-016",
+  "#/me/policies"
+ ],
+ "auditor_readonly": [
+  "#/people/team/org",
+  "#/people/team/grades",
+  "#/people/team/org/emp-017",
+  "#/me/policies"
+ ]
+}

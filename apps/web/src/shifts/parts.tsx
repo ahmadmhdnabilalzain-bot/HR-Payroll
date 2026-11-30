@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import type { ShiftCell } from "../demo/data/shifts-types";
 import type { DemoData } from "../demo/data/types";
 import { useDemo } from "../demo/state";
+import { useLocale } from "../i18n/LocaleProvider";
+import type { MessageKey } from "../i18n/t";
 import b from "../ui/button.module.css";
 import { PageHead, StatusPill } from "../ui/templates";
 import { isPublished, type Scope, type ShiftsView } from "./model";
@@ -23,10 +25,16 @@ export function weekText(d: DemoData, monday: string): string {
   return `${a} to ${z}`;
 }
 
+const TAB_KEY: Record<Tab, MessageKey> = { roster: "swShifts.paTabRoster",
+  coverage: "swShifts.paTabCoverage", open: "swShifts.paTabOpen",
+  patterns: "swShifts.paTabPatterns", pay: "swShifts.paTabPay",
+  reports: "swShifts.paTabReports" };
+
 /** Tabs, then the page; a branch and week picker where it needs one. */
 export function Frame(p: { where: Where; scope: Scope; title: string;
   lede: string; actions?: ReactNode; pick?: "week" | "branch" | "none";
   children: ReactNode }) {
+  const { t } = useLocale();
   const { data } = useDemo();
   const w = p.where;
   const tabs = TABS.filter(([id]) => id !== "pay" || p.scope.sawCost ||
@@ -35,11 +43,11 @@ export function Frame(p: { where: Where; scope: Scope; title: string;
     <section className={`${tpl.page} ${s.page}`} aria-labelledby="shifts-h">
       <PageHead id="shifts-h" title={p.title} lede={p.lede}
         actions={p.actions} />
-      <nav aria-label="Shifts"><ul className={s.tabs}>
-        {tabs.map(([id, word]) => (
+      <nav aria-label={t("swShifts.paShiftsAria")}><ul className={s.tabs}>
+        {tabs.map(([id]) => (
           <li key={id}><a className={s.tab} href={shiftsHref(id, w.branchId,
             w.monday)} aria-current={id === w.tab ? "page" : undefined}>
-            {word}</a></li>
+            {t(TAB_KEY[id])}</a></li>
         ))}
       </ul></nav>
       {p.pick !== "none" && (
@@ -54,9 +62,10 @@ export function Frame(p: { where: Where; scope: Scope; title: string;
 }
 
 function BranchPick(p: { where: Where; scope: Scope }) {
+  const { t } = useLocale();
   const { data } = useDemo();
   return (
-    <nav aria-label="Branch"><ul className={s.tabs}>
+    <nav aria-label={t("swShifts.paBranchAria")}><ul className={s.tabs}>
       {p.scope.branchIds.map((id) => (
         <li key={id}><a className={s.tab} href={shiftsHref(p.where.tab, id,
           p.where.monday)} aria-current={id === p.where.branchId ? "page"
@@ -67,6 +76,7 @@ function BranchPick(p: { where: Where; scope: Scope }) {
 }
 
 function WeekPick(p: { where: Where; d: DemoData }) {
+  const { t } = useLocale();
   const { state } = useDemo();
   const prev = nextMonday(p.d, p.where.monday, -1);
   const next = nextMonday(p.d, p.where.monday, 1);
@@ -79,11 +89,12 @@ function WeekPick(p: { where: Where; d: DemoData }) {
   const pub = isPublishedIn(state.shifts, p.d, w.branchId, w.monday);
   return (
     <div className={s.row}>
-      {link(prev, "Previous week")}
+      {link(prev, t("swShifts.paPrev"))}
       <strong>{weekText(p.d, w.monday)}</strong>
-      {link(next, "Next week")}
+      {link(next, t("swShifts.paNext"))}
       <StatusPill tone={pub ? "ok" : "warn"} pill>
-        {pub ? "Published" : "Draft"}</StatusPill>
+        {pub ? t("swShifts.paPublished") : t("swShifts.paDraft")}
+      </StatusPill>
     </div>
   );
 }
@@ -95,26 +106,30 @@ function isPublishedIn(sh: ShiftsViewState, d: DemoData, branchId: string,
 }
 type ShiftsViewState = ShiftsView["s"];
 
-const KIND_WORD: Record<ShiftCell["kind"], string> = { shift: "", off: "Off",
-  rest: "Rest day", leave: "Leave", holiday: "Public holiday",
-  away: "Cannot work" };
+const KIND_WORD: Record<ShiftCell["kind"], MessageKey | null> = {
+  shift: null, off: "swShifts.paOff", rest: "swShifts.paRest",
+  leave: "swShifts.paLeave", holiday: "swShifts.paHoliday",
+  away: "swShifts.paAway" };
 
 /** One day of one person: what they are on, in words. */
 export function CellFace(p: { d: DemoData; cell: ShiftCell;
   here?: string }) {
+  const { t } = useLocale();
   const c = p.cell;
   if (c.kind !== "shift" || c.shiftId === null) {
-    const word = c.kind === "holiday" ? c.holiday ?? "Public holiday"
-      : c.kind === "leave" && c.pending ? "Leave, waiting"
-        : KIND_WORD[c.kind];
+    const key = c.kind === "leave" && c.pending ? "swShifts.paLeaveWait"
+      : KIND_WORD[c.kind];
+    const word = c.kind === "holiday" ? c.holiday ?? t("swShifts.paHoliday")
+      : key === null ? "" : t(key);
     return <span>{word}</span>;
   }
   const def = p.d.shifts.shifts.find((x) => x.id === c.shiftId)!;
   const away = p.here !== undefined && c.branchId !== p.here;
   return (
     <>
-      <span>{def.label}{c.ramadan ? ", Ramadan hours" : ""}{away
-        ? `, at ${p.d.shifts.branch(c.branchId).name}` : ""}</span>
+      <span>{def.label}{c.ramadan ? t("swShifts.paRamadan") : ""}{away
+        ? t("swShifts.paAt", { branch: p.d.shifts.branch(c.branchId).name })
+        : ""}</span>
       <span className={s.cellHours}>{p.d.shifts.lib.hours(def, c.ramadan,
         c.date)}</span>
     </>

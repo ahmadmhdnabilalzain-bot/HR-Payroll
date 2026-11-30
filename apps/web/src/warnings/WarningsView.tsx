@@ -7,6 +7,7 @@ import { CasePage } from "./CasePage";
 import { WarningsList } from "./List";
 import { PersonWarnings } from "./Person";
 import { WarningSettings } from "./Settings";
+import { SickList, SickRaise } from "./SickRaise";
 import { SuggestPage } from "./Suggest";
 import s from "./warnings.module.css";
 
@@ -16,6 +17,8 @@ import s from "./warnings.module.css";
  *   #/warnings                  HR's list: suggestions and cases
  *   #/warnings/settings         this client's rules, ladder, wording
  *   #/warnings/suggest/<id>     one suggestion (`<person>:<rule>`)
+ *   #/warnings/sick             sick absences: raise an ER case
+ *   #/warnings/sick/<key>       raise a case on one sick absence
  *   #/warnings/person/<id>      the history on a person's file
  *   #/warnings/<case id>        one case
  *
@@ -43,6 +46,10 @@ export function WarningsView(p: ViewProps) {
   if (page === "settings") return <WarningSettings />;
   if (page === "suggest" && id !== undefined) {
     return <SuggestPage key={id} id={id} />;
+  }
+  if (page === "sick") {
+    return id === undefined ? <SickList /> : <SickRaise key={id}
+      source={id} />;
   }
   if (page === "person" && id !== undefined) {
     return <PersonWarnings key={id} employeeId={id} />;

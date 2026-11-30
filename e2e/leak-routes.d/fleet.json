@@ -1,0 +1,51 @@
+{
+ "hr": [
+  "#/fleet/vehicles",
+  "#/fleet/fines",
+  "#/fleet/reminders",
+  "#/fleet/report"
+ ],
+ "gm": [
+  "#/fleet/vehicles",
+  "#/fleet/fines",
+  "#/fleet/reminders",
+  "#/fleet/report"
+ ],
+ "manager": [
+  "#/fleet/vehicles",
+  "#/fleet/fines",
+  "#/fleet/mine"
+ ],
+ "employee": [
+  "#/fleet/mine"
+ ],
+ "finance_officer": [
+  "#/fleet/mine"
+ ],
+ "accountant": [
+  "#/fleet/mine"
+ ],
+ "pro_coordinator": [
+  "#/fleet/mine"
+ ],
+ "office_admin": [
+  "#/fleet/mine"
+ ],
+ "compliance_officer": [
+  "#/fleet/mine"
+ ],
+ "fleet_manager": [
+  "#/fleet/mine"
+ ],
+ "recruiter": [
+  "#/fleet/mine"
+ ],
+ "branch_manager": [
+  "#/fleet/vehicles",
+  "#/fleet/fines",
+  "#/fleet/mine"
+ ],
+ "auditor_readonly": [
+  "#/fleet/mine"
+ ]
+}

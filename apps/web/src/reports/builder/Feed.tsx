@@ -24,8 +24,9 @@ type Wf = ReturnType<typeof useWF>;
 
 /** The page: the contract in words, tokens, and a demo feed. */
 export function FeedPage() {
+  const w = useWF();
   return (
-    <BuilderGate title="Link to BI tools">
+    <BuilderGate title={w("title")}>
       <FeedBody />
     </BuilderGate>
   );

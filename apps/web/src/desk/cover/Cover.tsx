@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
@@ -20,6 +21,7 @@ import { absencesOf, IDEA, visibleAbsences, type Absence, type CoverTask }
  * HR everyone; IT and employees none.
  */
 export function Cover(p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDesk();
   const { state } = useDemo();
   const all = visibleAbsences(c, absencesOf(c, state));
@@ -27,35 +29,31 @@ export function Cover(p: { rest: string[] }) {
   const shown = key === undefined ? all : all.filter((a) => a.key === key);
   const day = (iso: string): string => formatDate(iso, "en");
   return (
-    <Page id="cover" title="Cover while away"
-      state={{ word: all.length === 0 ? "No one away"
-        : `${String(all.length)} away` }}
-      lede="Who is away now or in the next month, what they leave open,
-        and who could hold each task. You book it; nothing moves by
-        itself."
-      {...(key === undefined ? {} : { back: { label: "Cover while away",
+    <Page id="cover" title={t("swDesk.coverTitle")}
+      state={{ word: all.length === 0 ? t("swW2F.coverNoOne")
+        : t("swW2F.coverAwayN", { count: String(all.length) }) }}
+      lede={t("swDesk.coverLede")}
+      {...(key === undefined ? {} : { back: { label:
+        t("swDesk.coverTitle"),
         href: hrefOf("desk", "cover") } })}>
-      <Strip items={[["Away now or soon", all.length],
-        ["Tasks needing cover", all.reduce((n, a) => n + a.open, 0)],
-        ["Cover booked", all.reduce((n, a) => n + a.tasks.filter((t) =>
+      <Strip items={[[t("swDesk.coverStatAway"), all.length],
+        [t("swDesk.coverStatTasks"), all.reduce((n, a) => n + a.open, 0)],
+        [t("swDesk.coverBooked"), all.reduce((n, a) => n + a.tasks.filter((t) =>
           t.bookedTaskId !== null).length, 0)]]} />
       {shown.length === 0 ? (
-        <p className={s.muted}>No one in your view is away in the next
-          month with open work.</p>
+        <p className={s.muted}>{t("swDesk.coverEmpty")}</p>
       ) : (
-        <ul className={s.list} aria-label="Absences">
+        <ul className={s.list} aria-label={t("swDesk.coverAbsences")}>
           {shown.map((a) => <Card key={a.key} a={a} c={c} day={day} />)}
         </ul>)}
-      <Basis>Read from: booked leave and leave waiting for a decision,
-        open tasks, departments and roles. A colleague is proposed only
-        if they are in for the whole span; no message or document is
-        read, and no person is scored.</Basis>
+      <Basis>{t("swDesk.coverBasis")}</Basis>
     </Page>
   );
 }
 
 function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
   const { a, c } = p;
+  const { t } = useLocale();
   const act = useDo();
   const can = !c.viewer.readOnly && a.state === "booked";
   const todo = a.tasks.filter((t) => t.backupId !== null &&
@@ -67,8 +65,7 @@ function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
         `${p.day(a.from)} to ${p.day(a.to)}. ${t.task.note}`.trim() },
     f: { idea: IDEA, kind: "cover-book", ref: a.key,
       data: { sourceId: t.task.id } } })),
-  `Cover booked for ${String(todo.length)} ${todo.length === 1
-    ? "task" : "tasks"}.`);
+  t("swDesk.coverToastBooked", { count: todo.length }));
   return (
     <li className={s.card}>
       <div className={s.cardHead}>
@@ -76,18 +73,20 @@ function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
           <a href={itemHref("desk", deskItemId("cover", a.key))}>
             {c.name(a.employeeId)}</a></h2>
         <Pill strong={a.state === "booked"}>
-          {a.state === "booked" ? "Leave booked"
-            : "Leave waiting for a decision"}</Pill>
+          {a.state === "booked" ? t("swDesk.coverPillBooked")
+            : t("swDesk.coverPillWaiting")}</Pill>
       </div>
-      <p className={s.meta}>Away {p.day(a.from)} to {p.day(a.to)}, back{" "}
-        {p.day(a.backOn)}. {a.tasks.length === 0 ? "No open tasks."
-          : `${String(a.tasks.length)} open ${a.tasks.length === 1
-            ? "task" : "tasks"}.`}</p>
+      <p className={s.meta}>{t("swDesk.coverAwayLine", { from: p.day(a.from),
+        to: p.day(a.to), back: p.day(a.backOn) })}{" "}
+        {a.tasks.length === 0 ? t("swDesk.coverNoTasks")
+          : t("swDesk.coverOpenTasks", { count: a.tasks.length })}</p>
       {a.tasks.length > 0 && (
         <div className={s.tableWrap}>
           <table className={s.table}>
-            <thead><tr><th>Task</th><th>Due</th><th>Proposed cover</th>
-              <th>Status</th></tr></thead>
+            <thead><tr><th>{t("swDesk.coverColTask")}</th>
+              <th>{t("swDesk.coverColDue")}</th>
+              <th>{t("swDesk.coverColProposed")}</th>
+              <th>{t("swDesk.coverColStatus")}</th></tr></thead>
             <tbody>
               {a.tasks.map((t) => <TaskRow key={t.task.id} t={t} a={a}
                 c={c} day={p.day} />)}
@@ -98,11 +97,10 @@ function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
         {can && todo.length > 0 && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={book}>
-            Book cover for {todo.length} {todo.length === 1 ? "task"
-              : "tasks"}</button>)}
+            {t("swDesk.coverBookBtn", { count: todo.length })}
+          </button>)}
         {a.state === "waiting" && (
-          <span className={s.meta}>Cover can be booked once the leave is
-            decided.</span>)}
+          <span className={s.meta}>{t("swDesk.coverWaitNote")}</span>)}
         <DownloadDoc filename={`cover-brief-${a.key}`}
           doc={() => briefDoc(c, a)} />
       </div>
@@ -113,27 +111,30 @@ function Card(p: { a: Absence; c: DeskCtx; day(iso: string): string }) {
 function TaskRow(p: { t: CoverTask; a: Absence; c: DeskCtx;
   day(iso: string): string }) {
   const act = useDo();
-  const { t, a, c } = p;
-  const status = t.bookedTaskId !== null ? "Cover booked"
-    : t.waived ? "Declined" : t.backupId === null ? "No one free"
-      : "Proposed";
-  const can = !c.viewer.readOnly && t.bookedTaskId === null &&
-    !t.waived;
+  const { t: row, a, c } = p;
+  const { t } = useLocale();
+  const status = row.bookedTaskId !== null ? t("swDesk.coverBooked")
+    : row.waived ? t("swDesk.coverStatusDeclined")
+      : row.backupId === null ? t("swDesk.coverStatusNone")
+        : t("swDesk.coverStatusProposed");
+  const can = !c.viewer.readOnly && row.bookedTaskId === null &&
+    !row.waived;
   return (
     <tr>
-      <td>{t.task.title}</td>
-      <td>{p.day(t.task.dueDate)}
-        <span className={s.meta}> {t.when === "before"
-          ? "Before they go" : "While away"}</span></td>
-      <td>{t.backupId === null ? "Nobody is free"
-        : c.name(t.backupId)}
-      <span className={s.meta}> {t.basis}</span></td>
+      <td>{row.task.title}</td>
+      <td>{p.day(row.task.dueDate)}
+        <span className={s.meta}> {row.when === "before"
+          ? t("swDesk.coverWhenBefore") : t("swDesk.coverWhenAway")}</span></td>
+      <td>{row.backupId === null ? t("swDesk.coverNobody")
+        : c.name(row.backupId)}
+      <span className={s.meta}> {row.basis}</span></td>
       <td>{status}
         {can && (
           <button type="button" className={`${b.btn} ${b.quiet}`}
             onClick={() => act.log({ idea: IDEA, kind: "cover-waive",
-              ref: a.key, data: { sourceId: t.task.id } },
-            "Cover declined for this task.")}>Decline</button>)}</td>
+              ref: a.key, data: { sourceId: row.task.id } },
+            t("swDesk.coverToastDeclined"))}>
+            {t("swDesk.coverDeclineBtn")}</button>)}</td>
     </tr>
   );
 }

@@ -3,6 +3,7 @@ import type { TraceLine } from "../trace-types";
 import {
   LTR_ISOLATE,
   MESSAGES,
+  INPUT_WORDS,
   MONEY_IDS,
   STATUS_WORDS,
   UNTRANSLATED,
@@ -10,13 +11,16 @@ import {
   type Lang,
 } from "./catalog";
 
+/** Arabic lists use the Arabic comma. */
+const LIST_SEPARATOR: Record<Lang, string> = { en: ", ", ar: "، " };
+
 function statusList(line: TraceLine, lang: Lang): string {
   const words = STATUS_WORDS[lang];
   // A caller's override is shown as such, never as the pack's status.
   const seen = [...new Set(line.rules.map((r) =>
     r.overridden ? "overridden" : r.status))];
   if (seen.length === 0) return words["none"] ?? "";
-  return seen.map((s) => words[s] ?? s).join(", ");
+  return seen.map((s) => words[s] ?? s).join(LIST_SEPARATOR[lang]);
 }
 
 const YEARS_PATTERN = /^(\d+) years and (\d+) days$/;
@@ -60,7 +64,9 @@ function explainLine(line: TraceLine, lang: Lang): string {
     (all, name: string) => {
       if (name === "result") return resultText(line, lang);
       if (name === "rules") return rules;
-      return line.inputs[name.slice(3)] ?? all;
+      const raw = line.inputs[name.slice(3)];
+      if (raw === undefined) return all;
+      return INPUT_WORDS[lang][raw] ?? raw;
     });
 }
 

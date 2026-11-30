@@ -47,6 +47,7 @@ export const ROLE_WORD: Record<Role, string> = { hr: "HR manager",
 export function SheetForm(p: { open: boolean; title: string;
   submitLabel: string; onClose(): void; onSubmit(): string | null;
   children: ReactNode; note?: string }) {
+  const { t: tr } = useLocale();
   const [error, setError] = useState<string | null>(null);
   const was = useRef(p.open);
   useEffect(() => {
@@ -69,7 +70,7 @@ export function SheetForm(p: { open: boolean; title: string;
           <button type="submit" className={`${b.btn} ${b.primary}`}>
             {p.submitLabel}</button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={p.onClose}>Cancel</button>
+            onClick={p.onClose}>{tr("swPeopleRest.cancel")}</button>
         </div>
       </form>
     </Sheet>

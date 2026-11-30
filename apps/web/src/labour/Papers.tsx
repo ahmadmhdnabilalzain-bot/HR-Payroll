@@ -1,11 +1,12 @@
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
+import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
 import { useAct, useLabour } from "./act";
 import { papersDoc } from "./docs";
-import { crewsFor, daysWord, PAPER_WORD, type Paper, type PaperState }
-  from "./model";
+import { crewsFor, type Paper, type PaperState } from "./model";
+import { daysWordT, paperWord } from "./words";
 
 const TONE: Record<PaperState, StatusTone> = {
   expired: "stop", ending: "warn", valid: "ok",
@@ -28,6 +29,7 @@ interface Row {
  * checked with an authority.
  */
 export function Papers() {
+  const { t } = useLocale();
   const { src, viewer, today } = useLabour();
   const act = useAct();
   const order: Record<PaperState, number> = { expired: 0, ending: 1,
@@ -41,40 +43,40 @@ export function Papers() {
   const is = (st: PaperState) => (r: Row): boolean =>
     r.paper.state === st;
   return (
-    <FilterList<Row> title="Crew papers"
-      lede={"The papers on file for the people in the crews, with their " +
-        "end dates. Book a renewal as a task for HR; close it when the " +
-        "renewed paper is on file."}
+    <FilterList<Row> title={t("swRecon.papersTitle")}
+      lede={t("swRecon.papersLede")}
       rows={rows} rowKey={(r) => r.key}
       searchText={(r) => `${r.name} ${r.crew} ${r.paper.kind}`}
       rowHref={(r) => hrefOf("labour", "crews", r.crewId)}
       avatar={(r) => ({ id: r.personId, name: r.name })}
       segments={[
-        { id: "all", label: "All", match: () => true },
-        { id: "ended", label: PAPER_WORD.expired, match: is("expired") },
-        { id: "ending", label: PAPER_WORD.ending, match: is("ending") },
-        { id: "valid", label: PAPER_WORD.valid, match: is("valid") },
+        { id: "all", label: t("swRecon.papersAll"), match: () => true },
+        { id: "ended", label: paperWord("expired", t), match: is("expired") },
+        { id: "ending", label: paperWord("ending", t), match: is("ending") },
+        { id: "valid", label: paperWord("valid", t), match: is("valid") },
       ]}
       columns={[
-        { key: "person", label: "Person", render: (r) => (
+        { key: "person", label: t("swRecon.labPerson"), render: (r) => (
           <span>{r.name}<small>{r.crew}</small></span>) },
-        { key: "paper", label: "Paper", render: (r) => r.paper.kind },
-        { key: "end", label: "Ends on", render: (r) =>
+        { key: "paper", label: t("swRecon.labPaper"),
+          render: (r) => r.paper.kind },
+        { key: "end", label: t("swRecon.labEndsOn"), render: (r) =>
           formatDate(r.paper.expiresOn, "en") },
-        { key: "state", label: "State", render: (r) => (
+        { key: "state", label: t("swRecon.labState"), render: (r) => (
           <span><StatusPill tone={TONE[r.paper.state]}>
-            {PAPER_WORD[r.paper.state]}</StatusPill>{" "}
-          <small>{daysWord(r.paper.daysLeft)}</small></span>) },
-        { key: "renew", label: "Renewal", render: (r) =>
+            {paperWord(r.paper.state, t)}</StatusPill>{" "}
+          <small>{daysWordT(r.paper.daysLeft, t)}</small></span>) },
+        { key: "renew", label: t("swRecon.papersRenewal"), render: (r) =>
           r.paper.state === "valid" ? "" : r.paper.taskId !== null
-            ? "Booked as a task" : "Not booked" },
+            ? t("swRecon.papersBooked") : t("swRecon.papersNotBooked") },
       ]}
       rowActions={(r) => r.paper.state === "valid"
         || r.paper.taskId !== null ? null : (
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={() => act.book([{ ...r.paper, name: r.name }],
-            "Renewal booked as a task.")}>Book the renewal</button>)}
+            t("swRecon.labBookedToast", { count: 1 }))}>
+          {t("swRecon.labBookBtn", { count: 1 })}</button>)}
       pdf={(shown) => papersDoc(shown, today)}
-      empty="No papers are on file for the people in the crews." />
+      empty={t("swRecon.papersEmpty")} />
   );
 }

@@ -4,6 +4,8 @@ import type { BudgetStatus, PositionCost } from "../../demo/data/hiring-types";
 import { nextAskId } from "../../demo/hiring-state";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import { Money } from "../../ui/Money";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
@@ -37,9 +39,9 @@ export const BUDGET_TONE: Record<BudgetStatus, Tone> = { budgeted: "neutral",
 const PILL: Record<BudgetStatus, StatusTone> = { budgeted: "neutral",
   open: "warn", "in-hiring": "warn", filled: "neutral" };
 
-const signWord = (r: BudgetRow): string => r.pending !== null
-  ? "Change waiting" : r.budgetState === "waiting" ? "Waiting"
-    : "Signed off";
+const signWord = (r: BudgetRow, t: T): string => r.pending !== null
+  ? t("swHiring.budSignChange") : r.budgetState === "waiting"
+    ? t("swHiring.budSignWaiting") : t("swHiring.budSignDone");
 
 const budgetHref = (id: string): string =>
   hrefOf("people", "hiring", "budget", id);
@@ -47,11 +49,12 @@ const budgetHref = (id: string): string =>
 /** P20, renamed: positions management has budgeted, with spend. */
 export function BudgetList() {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const rows = budgetRows(data, state);
   const [dept, setDept] = useState("all");
   const [adding, setAdding] = useState(false);
   const shown = rows.filter((r) => dept === "all" || r.departmentId === dept);
-  const t = data.hiring.totals(shown);
+  const tot = data.hiring.totals(shown);
   const ex = data.hiring.explain;
   const line = (f: (r: BudgetRow) => bigint) => shown.map((r) => ({
     title: `${r.title}, ${r.departmentText}`,
@@ -63,72 +66,82 @@ export function BudgetList() {
     r.status === id });
   return (
     <>
-      <FilterList title="Hiring budget" rows={shown}
-        lede={"Positions the General manager has budgeted, by " +
-          "department, and what is spent against each."}
+      <FilterList title={t("swHiring.budTitle")} rows={shown}
+        lede={t("swHiring.budLede")}
         rowKey={(r) => r.id}
         rowHref={(r) => budgetHref(r.id)}
         searchText={(r) => `${r.title} ${r.departmentText} ${r.ownerName}`}
         filters={(
-          <Picker label="Department" value={dept} onChange={setDept}
-            options={[{ value: "all", label: "All departments" },
+          <Picker label={t("swHiring.gDepartment")} value={dept}
+            onChange={setDept}
+            options={[{ value: "all",
+              label: t("swHiring.budAllDepartments") },
               ...depts.map((d) => ({ value: d.id, label: d.text }))]} />
         )}
         summary={[]}
         meta={(
           <div className={h.stack}>
-          <dl className={h.figures} aria-label="Budget and spend">
-            <div><dt>First-year budget</dt><dd>
-              <Explainable explanation={ex.total("First-year budget",
+          <dl className={h.figures} aria-label={t("swHiring.budFiguresLabel")}>
+            <div><dt>{t("swHiring.budFirstYearBudget")}</dt><dd>
+              <Explainable explanation={ex.total(
+                t("swHiring.budFirstYearBudget"),
                 line((r) => r.cost.firstYear))}>
-                <Money value={t.firstYear} size="md" tween={false} />
+                <Money value={tot.firstYear} size="md" tween={false} />
               </Explainable></dd></div>
-            <div><dt>Committed</dt><dd>
-              <Explainable explanation={ex.total("Committed",
+            <div><dt>{t("swHiring.budCommitted")}</dt><dd>
+              <Explainable explanation={ex.total(
+                t("swHiring.budCommitted"),
                 line((r) => r.committed?.amount ?? 0n))}>
-                <Money value={t.committed} size="md" tween={false} />
+                <Money value={tot.committed} size="md" tween={false} />
               </Explainable></dd></div>
-            <div><dt>Offered</dt><dd>
-              <Explainable explanation={ex.total("Offered",
+            <div><dt>{t("swHiring.budOffered")}</dt><dd>
+              <Explainable explanation={ex.total(
+                t("swHiring.budOffered"),
                 line((r) => r.offered?.amount ?? 0n))}>
-                <Money value={t.offered} size="md" tween={false} />
+                <Money value={tot.offered} size="md" tween={false} />
               </Explainable></dd></div>
-            <div><dt>Left</dt><dd>
-              <Explainable explanation={ex.total("Left",
+            <div><dt>{t("swHiring.budLeft")}</dt><dd>
+              <Explainable explanation={ex.total(
+                t("swHiring.budLeft"),
                 line((r) => r.left))}>
-                <Money value={t.left} size="md" tween={false} />
+                <Money value={tot.left} size="md" tween={false} />
               </Explainable></dd></div>
           </dl>
           <div className={h.meterBlock}>
-            <BudgetMeter size="md" label="All positions shown"
-              firstYear={t.firstYear} committed={t.committed}
-              offered={t.offered} />
+            <BudgetMeter size="md" label={t("swHiring.budAllShown")}
+              firstYear={tot.firstYear} committed={tot.committed}
+              offered={tot.offered} />
             <MeterKey />
           </div>
           <details className={h.basis}>
-            <summary>How the budget is worked out</summary>
+            <summary>{t("swHiring.budBasis")}</summary>
             <p className={h.quiet}>{data.hiring.budgetBasis}</p>
           </details>
           </div>
         )}
-        segments={[{ id: "all", label: "All", match: () => true },
+        segments={[{ id: "all", label: t("swHiring.gAll"),
+          match: () => true },
           st("budgeted"), st("open"), st("in-hiring"), st("filled")]}
         columns={[
-          { key: "p", label: "Position", render: (r) => r.title },
-          { key: "d", label: "Department", render: (r) => r.departmentText },
-          { key: "o", label: "Owner", render: (r) => r.ownerName },
-          { key: "s", label: "Status", render: (r) => (
+          { key: "p", label: t("swHiring.gPosition"), render: (r) => r.title },
+          { key: "d", label: t("swHiring.gDepartment"),
+            render: (r) => r.departmentText },
+          { key: "o", label: t("swHiring.budColOwner"),
+            render: (r) => r.ownerName },
+          { key: "s", label: t("swHiring.gStatus"), render: (r) => (
             <Dot tone={BUDGET_TONE[r.status]}>
               {data.hiring.budgetStatusText[r.status]}</Dot>
           ) },
-          { key: "g", label: "Sign-off", render: signWord },
-          { key: "y", label: "First year", end: true, render: (r) => (
+          { key: "g", label: t("swHiring.budColSignOff"),
+            render: (r) => signWord(r, t) },
+          { key: "y", label: t("swHiring.gFirstYear"), end: true,
+            render: (r) => (
             <Money value={r.cost.firstYear} size="sm" tween={false} />
           ) },
-          { key: "l", label: "Left", end: true, render: (r) => (
+          { key: "l", label: t("swHiring.budLeft"), end: true, render: (r) => (
             <Money value={r.left} size="sm" tween={false} />
           ) },
-          { key: "m", label: "Spend", render: (r) => (
+          { key: "m", label: t("swHiring.budColSpend"), render: (r) => (
             <span className={h.meterCell}><BudgetMeter
               label={r.title} firstYear={r.cost.firstYear}
               committed={(r.committed?.amount ?? 0n) as BudgetRow["left"]}
@@ -137,27 +150,31 @@ export function BudgetList() {
           ) }]}
         actions={state.role === "gm" ? (
           <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setAdding(true)}>Add a position</button>
+            onClick={() => setAdding(true)}>
+            {t("swHiring.budAddPosition")}</button>
         ) : undefined}
         pdf={(list): PdfDoc => {
           const sum = data.hiring.totals(list);
-          return { kind: "report", title: "Hiring budget", landscape: true,
-            subtitle: "Positions the General manager has budgeted, by " +
-              "department, and what is spent against each.",
-            sections: [{ kvs: [["First-year budget", { fils: sum.firstYear }],
-              ["Committed", { fils: sum.committed }],
-              ["Offered", { fils: sum.offered }],
-              ["Left", { fils: sum.left }]],
+          return { kind: "report", title: t("swHiring.budTitle"),
+            landscape: true, subtitle: t("swHiring.budLede"),
+            sections: [{ kvs: [[t("swHiring.budFirstYearBudget"),
+              { fils: sum.firstYear }],
+              [t("swHiring.budCommitted"), { fils: sum.committed }],
+              [t("swHiring.budOffered"), { fils: sum.offered }],
+              [t("swHiring.budLeft"), { fils: sum.left }]],
             paragraphs: [data.hiring.budgetBasis] },
-            { table: { columns: ["Position", "Department", "Owner", "Status",
-              "First year", "Left"], rows: list.map((r) => [r.title,
+            { table: { columns: [t("swHiring.gPosition"),
+              t("swHiring.gDepartment"), t("swHiring.budColOwner"),
+              t("swHiring.gStatus"), t("swHiring.gFirstYear"),
+              t("swHiring.budLeft")], rows: list.map((r) => [r.title,
               r.departmentText, r.ownerName,
               data.hiring.budgetStatusText[r.status],
               { fils: r.cost.firstYear }, { fils: r.left }]),
-            total: ["Total", "", "", "", { fils: sum.firstYear },
+            total: [t("swHiring.budTotal"), "", "", "",
+              { fils: sum.firstYear },
               { fils: sum.left }] } }] };
         }}
-        empty="No positions here. Choose another department or status." />
+        empty={t("swHiring.budEmpty")} />
       <AddPosition open={adding} onClose={() => setAdding(false)} />
     </>
   );
@@ -166,42 +183,48 @@ export function BudgetList() {
 /** The engine's month and year for a budget, as two small tables. */
 export function CostTables(p: { cost: PositionCost; title: string }) {
   const c = p.cost;
+  const { t } = useLocale();
   return (
     <div className={h.stack}>
       <div className={h.tableWrap} tabIndex={0} role="region"
-        aria-label="A full month">
+        aria-label={t("swHiring.gMonthFull")}>
         <table className={h.table}>
-          <caption>{`A full month for ${p.title}, ` +
-            `grade ${c.grade}`}</caption>
-          <thead><tr><th scope="col">Part of pay</th>
-            <th scope="col" data-end="true">A month</th></tr></thead>
+          <caption>{t("swHiring.budMonthCaption",
+            { title: p.title, grade: c.grade })}</caption>
+          <thead><tr><th scope="col">{t("swHiring.budPartOfPay")}</th>
+            <th scope="col" data-end="true">
+            {t("swHiring.budAMonth")}</th></tr></thead>
           <tbody>
             {c.parts.map((x) => (
               <tr key={x.code}><th scope="row">{x.label}</th>
                 <td data-end="true"><Money value={x.monthly} size="sm"
                   tween={false} /></td></tr>
             ))}
-            <tr className={h.total}><th scope="row">Gross pay</th>
+            <tr className={h.total}><th scope="row">
+              {t("swHiring.gGrossPay")}</th>
               <td data-end="true"><Money value={c.monthly} size="sm"
                 tween={false} /></td></tr>
           </tbody>
         </table>
       </div>
       <div className={h.tableWrap} tabIndex={0} role="region"
-        aria-label="First year by month">
+        aria-label={t("swHiring.budYearRegion")}>
         <table className={h.table}>
-          <caption>{`Twelve payroll months from ${c.startText}`}</caption>
-          <thead><tr><th scope="col">Month</th>
-            <th scope="col" data-end="true">Gross pay</th></tr></thead>
+          <caption>{t("swHiring.budYearCaption",
+            { start: c.startText })}</caption>
+          <thead><tr><th scope="col">{t("swHiring.budMonth")}</th>
+            <th scope="col" data-end="true">
+            {t("swHiring.gGrossPay")}</th></tr></thead>
           <tbody>
             {c.months.map((m) => (
               <tr key={m.month}>
-                <th scope="row">{m.part ? `${m.label}, part month`
-                  : m.label}</th>
+                <th scope="row">{m.part ? t("swHiring.budPartMonth",
+                  { label: m.label }) : m.label}</th>
                 <td data-end="true"><Money value={m.gross} size="sm"
                   tween={false} /></td></tr>
             ))}
-            <tr className={h.total}><th scope="row">First year</th>
+            <tr className={h.total}><th scope="row">
+              {t("swHiring.gFirstYear")}</th>
               <td data-end="true"><Money value={c.firstYear} size="sm"
                 tween={false} /></td></tr>
           </tbody>
@@ -216,6 +239,7 @@ export function BudgetRecord(p: { id: string }) {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const rows = budgetRows(data, state);
   const r = rows.find((x) => x.id === p.id);
   const [asking, setAsking] = useState(false);
@@ -236,28 +260,29 @@ export function BudgetRecord(p: { id: string }) {
     if (ask === null) return;
     dispatch({ type: "budget-decide", decision: { askId: ask.id, verdict,
       note: why, by: actor.id, role: actor.role, on: actor.on } });
-    toast.show(`${r.title}: budget change ${verdict === "signed-off"
-      ? "signed off" : "declined"}`, () =>
+    toast.show(t(verdict === "signed-off" ? "swHiring.budToastSigned"
+      : "swHiring.budToastDeclined", { title: r.title }), () =>
       dispatch({ type: "budget-undecide", askId: ask.id }));
   };
   const req = reqs.find((x) => x.id === r.requestId);
   const history = [
     ...(r.signedOff === null ? [] : [{ when: r.signedOff.on.display,
-      what: `Budget signed off by ${r.signedOff.name}` }]),
+      what: t("swHiring.budHistSigned", { name: r.signedOff.name }) }]),
     ...asksNow(data, state).filter((a) => a.budgetId === r.id)
-      .flatMap((a) => [{ when: a.onText, what: `${a.byName} asked to ` +
-        `move the budget to ${data.hiring.stepText(a.grade, a.steps)
-          .toLowerCase()}` }, ...(a.decision === null ? [] : [{
+      .flatMap((a) => [{ when: a.onText,
+        what: t("swHiring.budHistAsked", { name: a.byName,
+          to: data.hiring.stepText(a.grade, a.steps).toLowerCase() }) },
+      ...(a.decision === null ? [] : [{
         when: data.hiring.dateText(a.decision.on),
-        what: `${data.people.person(a.decision.by)?.name.en ?? ""} ` +
-          (a.decision.verdict === "signed-off" ? "signed off the change"
-            : "declined the change") }])])];
+        what: t(a.decision.verdict === "signed-off"
+          ? "swHiring.budHistSignedChange"
+          : "swHiring.budHistDeclinedChange", { name: data.people
+          .person(a.decision.by)?.name.en ?? "" }) }])])];
   const nextText: string | undefined = ask !== null
-    ? `${ask.byName} asked on ${ask.onText} to move the budget to ` +
-      `${data.hiring.stepText(ask.grade, ask.steps).toLowerCase()}. ` +
-      "The General manager signs it off or declines it."
-    : r.budgetState === "waiting" ? "The budget waits for the General " +
-      "manager's sign-off on the hiring request." : undefined;
+    ? t("swHiring.budNextAsked", { name: ask.byName, on: ask.onText,
+      to: data.hiring.stepText(ask.grade, ask.steps).toLowerCase() })
+    : r.budgetState === "waiting" ? t("swHiring.budNextWaiting")
+      : undefined;
   const staff = state.role === "hr" || state.role === "gm";
   const hasActs = (state.role === "gm" && ask !== null) ||
     (staff && ask === null) || mineAsk || free;
@@ -267,9 +292,10 @@ export function BudgetRecord(p: { id: string }) {
         <>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => decide("signed-off", "")}>
-            Sign off the change</button>
+            {t("swHiring.budBtnSignChange")}</button>
           <button type="button" className={`${b.btn} ${b.secondary}`}
-            onClick={() => setDeclining(true)}>Decline</button>
+            onClick={() => setDeclining(true)}>
+            {t("swHiring.gDecline")}</button>
         </>
       )}
       {state.role === "gm" && ask === null && decidedHere !== undefined && (
@@ -278,21 +304,23 @@ export function BudgetRecord(p: { id: string }) {
             state.budgetAsks.some((x) => x.id === decidedHere.id)
             ? { type: "budget-ask-undo", id: decidedHere.id }
             : { type: "budget-undecide", askId: decidedHere.id })}>
-          Undo</button>
+          {t("swHiring.gUndo")}</button>
       )}
       {(state.role === "hr" || state.role === "gm") && ask === null && (
         <button type="button" className={`${b.btn} ${b.secondary}`}
-          onClick={() => setAsking(true)}>{state.role === "gm"
-            ? "Change the budget" : "Ask for a budget change"}</button>
+          onClick={() => setAsking(true)}>{t(state.role === "gm"
+            ? "swHiring.budBtnChange" : "swHiring.budBtnAsk")}</button>
       )}
       {mineAsk && (
         <button type="button" className={`${b.btn} ${b.quiet}`}
           onClick={() => dispatch({ type: "budget-ask-undo",
-            id: ask.id })}>Take back the ask</button>
+            id: ask.id })}>
+            {t("swHiring.budBtnTakeBack")}</button>
       )}
       {free && (
         <a className={`${b.btn} ${b.secondary}`} href={hrefOf("people",
-          "hiring", "requests", "new", r.id)}>Request a hire</a>
+          "hiring", "requests", "new", r.id)}>
+          {t("swHiring.gRequestHire")}</a>
       )}
     </div>
   );
@@ -300,20 +328,20 @@ export function BudgetRecord(p: { id: string }) {
     <>
       <RecordTabs title={r.title}
         lede={`${r.departmentText}, ${r.locationText}`}
-        back={{ label: "Hiring budget", href: hrefOf("people", "hiring",
-          "budget") }}
+        back={{ label: t("swHiring.budTitle"),
+          href: hrefOf("people", "hiring", "budget") }}
         status={{ word: data.hiring.budgetStatusText[r.status],
           tone: PILL[r.status] }}
-        stats={ask !== null ? askStats(r, rowAfterAsk(data, r, ask)) : [
-          { label: "A full month", value: (
+        stats={ask !== null ? askStats(r, rowAfterAsk(data, r, ask), t) : [
+          { label: t("swHiring.gMonthFull"), value: (
             <Explainable explanation={ex.monthly(r.id, r.title, r.cost)}>
               <Money value={r.cost.monthly} tween={false} />
             </Explainable>) },
-          { label: "First-year budget", value: (
+          { label: t("swHiring.budFirstYearBudget"), value: (
             <Explainable explanation={ex.firstYear(r.id, r.title, r.cost)}>
               <Money value={r.cost.firstYear} tween={false} />
             </Explainable>) },
-          { label: "Left", value: (
+          { label: t("swHiring.budLeft"), value: (
             <Explainable explanation={ex.left(r.id, r.title, {
               firstYear: r.cost.firstYear, committed: r.committed,
               offered: r.offered })}>
@@ -323,7 +351,7 @@ export function BudgetRecord(p: { id: string }) {
         actions={hasActs ? actions : undefined}
         history={history}
         tabs={[
-          { id: "budget", label: "Budget", render: () => (
+          { id: "budget", label: t("swHiring.budTabBudget"), render: () => (
             <div className={h.stack}>
               <div className={h.meterBlock}>
                 <BudgetMeter size="md" label={r.title}
@@ -335,34 +363,35 @@ export function BudgetRecord(p: { id: string }) {
                 <MeterKey />
               </div>
               <KeyValues items={[
-                { label: "Department", value: r.departmentText },
-                { label: "Owner", value: r.ownerName },
-                { label: "Budgeted at", value: r.gradeText },
-                { label: "Start", value: r.start.display },
-                { label: "Sign-off", value: r.signedOff === null
-                  ? "Waiting for the General manager"
+                { label: t("swHiring.gDepartment"), value: r.departmentText },
+                { label: t("swHiring.budColOwner"), value: r.ownerName },
+                { label: t("swHiring.budKvBudgetedAt"), value: r.gradeText },
+                { label: t("swHiring.gStart"), value: r.start.display },
+                { label: t("swHiring.budColSignOff"),
+                  value: r.signedOff === null ? t("swHiring.budKvWaitingGm")
                   : `${r.signedOff.name}, ${r.signedOff.on.display}` },
-                { label: "Committed", value: r.committed === null
-                  ? "Nothing yet" : <>{`${r.committed.label}, ` +
+                { label: t("swHiring.budCommitted"),
+                  value: r.committed === null
+                  ? t("swHiring.budKvNothing") : <>{`${r.committed.label}, ` +
                     `${r.committed.who}: `}<Money
                     value={r.committed.amount} size="sm" tween={false} /></> },
-                { label: "Offered", value: r.offered === null
-                  ? "Nothing yet" : <>{`${r.offered.label}, ` +
+                { label: t("swHiring.budOffered"), value: r.offered === null
+                  ? t("swHiring.budKvNothing") : <>{`${r.offered.label}, ` +
                     `${r.offered.who}: `}<Money
                     value={r.offered.amount} size="sm" tween={false} /></> },
-                { label: "Hiring request", value: req === undefined
-                  ? "None yet" : <a className={h.link}
+                { label: t("swHiring.budKvRequest"), value: req === undefined
+                  ? t("swHiring.budKvNoneYet") : <a className={h.link}
                     href={requestHref(req.id)}>{`${req.number}, ` +
                     data.hiring.statusText[req.status].toLowerCase()}</a> },
               ]} />
               <p className={h.quiet}>{r.note}</p>
             </div>
           ) },
-          { id: "months", label: "Pay by month", render: () => (
+          { id: "months", label: t("swHiring.budTabMonths"), render: () => (
             <CostTables cost={r.cost} title={r.title} />
           ) }]} />
       <AskChange row={r} open={asking} onClose={() => setAsking(false)} />
-      <Sheet open={declining} title="Decline the budget change"
+      <Sheet open={declining} title={t("swHiring.budDeclineTitle")}
         onClose={() => setDeclining(false)}>
         <form className={h.stack} onSubmit={(e) => {
           e.preventDefault();
@@ -372,13 +401,13 @@ export function BudgetRecord(p: { id: string }) {
           setDeclining(false);
         }}>
           <label className={h.field}>
-            <span>Why (HR sees this)</span>
+            <span>{t("swHiring.budWhyHr")}</span>
             <textarea value={note} required
               onChange={(e) => setNote(e.target.value)} />
           </label>
           <div className={h.actions}>
             <button type="submit" className={`${b.btn} ${b.primary}`}>
-              Decline</button>
+              {t("swHiring.gDecline")}</button>
           </div>
         </form>
       </Sheet>
@@ -391,17 +420,17 @@ export function BudgetRecord(p: { id: string }) {
  * year asked, and what would be left once it is signed off, each with
  * its working, so the decision is made with the cost in view.
  */
-function askStats(r: BudgetRow, after: BudgetRow) {
+function askStats(r: BudgetRow, after: BudgetRow, t: T) {
   return [
-    { label: "First-year budget now", value: (
+    { label: t("swHiring.budStatNow"), value: (
       <ExplainHere k={r.id} row={r} kind="year">
         <Money value={r.cost.firstYear} tween={false} />
       </ExplainHere>) },
-    { label: "First year if signed off", value: (
+    { label: t("swHiring.budStatIfSigned"), value: (
       <ExplainHere k={`${r.id}:ask`} row={after} kind="year">
         <Money value={after.cost.firstYear} tween={false} />
       </ExplainHere>) },
-    { label: "Left if signed off", value: (
+    { label: t("swHiring.budStatLeftIfSigned"), value: (
       <ExplainHere k={`${r.id}:ask`} row={after} kind="left">
         <Money value={after.left} tween={false} />
       </ExplainHere>) }];
@@ -425,6 +454,7 @@ function AskChange(p: { row: BudgetRow; open: boolean; onClose(): void }) {
   const { data, state, dispatch } = useDemo();
   const actor = useActor();
   const toast = useToast();
+  const { t } = useLocale();
   const role = data.hiring.roles().find((x) => x.jobKey === p.row.jobKey);
   const [grade, setGrade] = useState(p.row.grade);
   const [steps, setSteps] = useState(Math.min(p.row.steps + 1,
@@ -437,17 +467,17 @@ function AskChange(p: { row: BudgetRow; open: boolean; onClose(): void }) {
   const lo = Math.min(role?.gradeMin ?? p.row.grade, p.row.grade);
   const hi = Math.max(role?.gradeMax ?? p.row.grade, p.row.grade);
   return (
-    <Sheet open={p.open} title={gm ? "Change the budget"
-      : "Ask for a budget change"} onClose={p.onClose}>
+    <Sheet open={p.open} title={t(gm ? "swHiring.budBtnChange"
+      : "swHiring.budBtnAsk")} onClose={p.onClose}>
       <form className={h.stack} onSubmit={(e) => {
         e.preventDefault();
         if (grade === p.row.grade && steps === p.row.steps) {
-          setProblem("Choose a grade or step that differs from today's.");
+          setProblem(t("swHiring.budProblemSame"));
           return;
         }
         if (why.trim() === "") {
-          setProblem(gm ? "Say why, for HR and the trail."
-            : "Say why, so the General manager can decide.");
+          setProblem(t(gm ? "swHiring.budProblemWhyGm"
+            : "swHiring.budProblemWhyHr"));
           return;
         }
         const id = nextAskId(state);
@@ -456,24 +486,25 @@ function AskChange(p: { row: BudgetRow; open: boolean; onClose(): void }) {
           jobKey: p.row.jobKey, departmentId: p.row.departmentId,
           startIso: p.row.startIso, by: actor.id, role: actor.role,
           on: actor.on } });
-        toast.show(gm ? `${p.row.title}: budget changed and signed off`
-          : `${p.row.title}: budget change sent to the General manager`,
+        toast.show(t(gm ? "swHiring.budToastChanged"
+          : "swHiring.budToastAsked", { title: p.row.title }),
         () => dispatch({ type: "budget-ask-undo", id }));
         setWhy("");
         setProblem("");
         p.onClose();
       }}>
         <label className={h.field}>
-          <span>Grade</span>
+          <span>{t("swHiring.gGrade")}</span>
           <select value={grade} onChange={(e) =>
             setGrade(Number(e.target.value))}>
             {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((g) => (
-              <option key={g} value={g}>{`Grade ${g}`}</option>
+              <option key={g} value={g}>{t("swHiring.gGradeN",
+                { grade: g })}</option>
             ))}
           </select>
         </label>
         <label className={h.field}>
-          <span>Steps above the foot of the band</span>
+          <span>{t("swHiring.budSteps")}</span>
           <select value={steps} onChange={(e) =>
             setSteps(Number(e.target.value))}>
             {Array.from({ length: data.hiring.maxSteps + 1 }, (_, i) => i)
@@ -481,20 +512,20 @@ function AskChange(p: { row: BudgetRow; open: boolean; onClose(): void }) {
           </select>
         </label>
         <dl className={h.figures}>
-          <div><dt>First year now</dt><dd><Money
+          <div><dt>{t("swHiring.budFirstYearNow")}</dt><dd><Money
             value={p.row.cost.firstYear} size="sm" tween={false} /></dd></div>
-          <div><dt>First year asked</dt><dd><Money value={cost.firstYear}
-            size="sm" tween={false} /></dd></div>
+          <div><dt>{t("swHiring.budFirstYearAsked")}</dt><dd><Money
+            value={cost.firstYear} size="sm" tween={false} /></dd></div>
         </dl>
         <label className={h.field}>
-          <span>Why</span>
+          <span>{t("swHiring.budWhy")}</span>
           <textarea value={why} onChange={(e) => setWhy(e.target.value)} />
         </label>
         {problem !== "" && <p className={h.problems} role="alert">
           {problem}</p>}
         <div className={h.actions}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            {gm ? "Change and sign off" : "Send to the General manager"}
+            {gm ? t("swHiring.budBtnChangeSign") : t("swHiring.gSendGm")}
           </button>
         </div>
       </form>
@@ -508,6 +539,7 @@ function AddPosition(p: { open: boolean; onClose(): void }) {
   const actor = useActor();
   const toast = useToast();
   const depts = data.hiring.departments();
+  const { t } = useLocale();
   const [dept, setDept] = useState(depts[0]!.id);
   const roles = data.hiring.roles().filter((r) =>
     r.departmentIds.includes(dept));
@@ -527,12 +559,13 @@ function AddPosition(p: { open: boolean; onClose(): void }) {
     [data, g, steps, start, ok]);
   if (state.role !== "gm") return null;
   return (
-    <Sheet open={p.open} title="Add a budgeted position" onClose={p.onClose}>
+    <Sheet open={p.open} title={t("swHiring.budAddTitle")}
+      onClose={p.onClose}>
       <form className={h.stack} onSubmit={(e) => {
         e.preventDefault();
         if (role === undefined || !ok) {
-          setProblem(`Choose a role and a start after ` +
-            `${data.hiring.dateText(data.hiring.asOf)}.`);
+          setProblem(t("swHiring.budAddProblem",
+            { date: data.hiring.dateText(data.hiring.asOf) }));
           return;
         }
         const id = nextAskId(state);
@@ -541,13 +574,13 @@ function AddPosition(p: { open: boolean; onClose(): void }) {
             ? "Added by the General manager." : why.trim(),
           jobKey: role.jobKey, departmentId: dept, startIso: start,
           by: actor.id, role: actor.role, on: actor.on } });
-        toast.show(`${role.title}: budget added and signed off`, () =>
+        toast.show(t("swHiring.budToastAdded", { title: role.title }), () =>
           dispatch({ type: "budget-ask-undo", id }));
         setProblem("");
         p.onClose();
       }}>
         <label className={h.field}>
-          <span>Department</span>
+          <span>{t("swHiring.gDepartment")}</span>
           <select value={dept} onChange={(e) => {
             setDept(e.target.value);
             const first = data.hiring.roles().find((r) =>
@@ -560,7 +593,7 @@ function AddPosition(p: { open: boolean; onClose(): void }) {
           </select>
         </label>
         <label className={h.field}>
-          <span>Role</span>
+          <span>{t("swHiring.gRole")}</span>
           <select value={role?.jobKey ?? ""} onChange={(e) => {
             setJobKey(e.target.value);
             setGrade(roles.find((r) => r.jobKey === e.target.value)
@@ -571,15 +604,16 @@ function AddPosition(p: { open: boolean; onClose(): void }) {
           </select>
         </label>
         <label className={h.field}>
-          <span>Grade</span>
+          <span>{t("swHiring.gGrade")}</span>
           <select value={g} onChange={(e) => setGrade(Number(e.target.value))}>
             {role !== undefined && Array.from({ length: role.gradeMax -
               role.gradeMin + 1 }, (_, i) => role.gradeMin + i).map((x) => (
-              <option key={x} value={x}>{`Grade ${x}`}</option>))}
+              <option key={x} value={x}>{t("swHiring.gGradeN",
+                { grade: x })}</option>))}
           </select>
         </label>
         <label className={h.field}>
-          <span>Steps above the foot of the band</span>
+          <span>{t("swHiring.budSteps")}</span>
           <select value={steps} onChange={(e) =>
             setSteps(Number(e.target.value))}>
             {Array.from({ length: data.hiring.maxSteps + 1 }, (_, i) => i)
@@ -587,28 +621,28 @@ function AddPosition(p: { open: boolean; onClose(): void }) {
           </select>
         </label>
         <label className={h.field}>
-          <span>Start</span>
+          <span>{t("swHiring.gStart")}</span>
           <input type="date" value={start} min={data.hiring.asOf}
             max={data.hiring.lastStart}
             onChange={(e) => setStart(e.target.value)} />
         </label>
         {cost !== null && (
           <dl className={h.figures}>
-            <div><dt>A full month</dt><dd><Money value={cost.monthly}
-              size="sm" tween={false} /></dd></div>
-            <div><dt>First year</dt><dd><Money value={cost.firstYear}
-              size="sm" tween={false} /></dd></div>
+            <div><dt>{t("swHiring.gMonthFull")}</dt><dd><Money
+              value={cost.monthly} size="sm" tween={false} /></dd></div>
+            <div><dt>{t("swHiring.gFirstYear")}</dt><dd><Money
+              value={cost.firstYear} size="sm" tween={false} /></dd></div>
           </dl>
         )}
         <label className={h.field}>
-          <span>Why this position</span>
+          <span>{t("swHiring.budWhyPosition")}</span>
           <textarea value={why} onChange={(e) => setWhy(e.target.value)} />
         </label>
         {problem !== "" && <p className={h.problems} role="alert">
           {problem}</p>}
         <div className={h.actions}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Add and sign off</button>
+            {t("swHiring.budBtnAddSign")}</button>
         </div>
       </form>
     </Sheet>

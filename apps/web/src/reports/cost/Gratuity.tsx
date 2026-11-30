@@ -1,4 +1,5 @@
 import { Explainable } from "../../components/explain";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import { FilterList } from "../../ui/templates";
 import type { PdfDoc } from "../../pdf";
@@ -13,16 +14,18 @@ const COUNTED = (r: Row): boolean => r.amount !== null;
 /** R33: gratuity per person as of the demo day, and the company total. */
 export function GratuityProvisionScreen() {
   const src = useCostSource();
+  const { t } = useLocale();
   const g = src.gratuity;
   return (
     <>
-      <FilterList title="Gratuity provision"
+      <FilterList title={t("swReports.gpTitle")}
         lede={g.display.counts}
         meta={(
-          <section className={s.summary} aria-label="Company total">
+          <section className={s.summary}
+            aria-label={t("swReports.gpTotalAria")}>
             <div className={tpl.figure}>
-              <span>
-                Company's accrued liability estimate, {src.asOfText}</span>
+              <span>{t("swReports.gpEstimateAsOf",
+                { asOf: src.asOfText })}</span>
               <strong>
                 <Explainable explanation={src.totalExplain}>
                   <Money value={g.total} size="lg" />
@@ -32,8 +35,7 @@ export function GratuityProvisionScreen() {
             <p className={s.basis}>{g.basis}</p>
             {g.settlement.map((x) => (
               <p key={x.employeeId} className={s.basis}>
-                {x.name} has left. The gratuity is in the final settlement
-                and not in this total.
+                {t("swReports.gpLeft", { name: x.name })}
               </p>
             ))}
           </section>
@@ -41,19 +43,23 @@ export function GratuityProvisionScreen() {
         rows={g.rows} rowKey={(r) => r.employeeId}
         searchText={(r) => `${r.name} ${r.departmentText} ${r.jobText}`}
         segments={[
-          { id: "all", label: "Everyone", match: () => true },
-          { id: "counted", label: "Counted", match: COUNTED },
-          { id: "not-eligible", label: "Not yet eligible",
+          { id: "all", label: t("swReports.gpSegEveryone"),
+            match: () => true },
+          { id: "counted", label: t("swReports.gpSegCounted"),
+            match: COUNTED },
+          { id: "not-eligible", label: t("swReports.gpSegNotEligible"),
             match: (r) => r.outcome === "not-eligible" },
-          { id: "national", label: "UAE nationals",
+          { id: "national", label: t("swReports.gpSegNational"),
             match: (r) => r.outcome === "not-applicable" },
         ]}
         columns={[
-          { key: "who", label: "Person", render: (r) => r.name },
-          { key: "dept", label: "Department",
+          { key: "who", label: t("swReports.shPerson"), render: (r) => r.name },
+          { key: "dept", label: t("swReports.shDepartment"),
             render: (r) => r.departmentText },
-          { key: "svc", label: "Service", render: (r) => r.display.service },
-          { key: "amt", label: "Provision", end: true, render: (r) =>
+          { key: "svc", label: t("swReports.gpColService"),
+            render: (r) => r.display.service },
+          { key: "amt", label: t("swReports.gpColProvision"), end: true,
+            render: (r) =>
             r.amount === null
               ? <span className={s.muted}>{r.display.amount}</span>
               : (
@@ -62,15 +68,18 @@ export function GratuityProvisionScreen() {
                 </Explainable>) },
         ]}
         pdf={(shown): PdfDoc => ({ kind: "report",
-          title: "Gratuity provision", subtitle: g.display.counts,
-          sections: [{ kvs: [[`Company's accrued liability estimate, ${
-            src.asOfText}`, { fils: g.total }]], paragraphs: [g.basis] },
-          { table: { columns: ["Person", "Department", "Service",
-            "Provision"], rows: shown.map((r) => [r.name, r.departmentText,
+          title: t("swReports.gpTitle"), subtitle: g.display.counts,
+          sections: [{ kvs: [[t("swReports.gpEstimateAsOf",
+            { asOf: src.asOfText }), { fils: g.total }]],
+          paragraphs: [g.basis] },
+          { table: { columns: [t("swReports.shPerson"),
+            t("swReports.shDepartment"), t("swReports.gpColService"),
+            t("swReports.gpColProvision")],
+            rows: shown.map((r) => [r.name, r.departmentText,
             r.display.service, r.amount === null ? r.display.amount
               : { fils: r.amount }]), align: ["start", "start", "start",
             "end"] } }] })}
-        empty="Nobody matches. Clear the search to see everyone." />
+        empty={t("swReports.gpEmpty")} />
     </>
   );
 }

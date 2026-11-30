@@ -3,6 +3,8 @@ import { UnexplainedPanel } from "../absence/Unexplained";
 import { FlagPanel } from "../hrflags/Panel";
 import { useClockOverlay } from "../clock/overlay";
 import { hrefOf } from "../demo/route";
+import type { MessageKey } from "../i18n/t";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
 import { itemHref } from "../item/href";
 import { dayText } from "../people/words";
@@ -22,9 +24,10 @@ import { seatOf } from "../nav/seats";
 
 const ORDER: Presence[] = ["present", "late", "absent", "leave", "remote",
   "not-yet"];
-const EXC: Record<ExceptionKind, string> = { late: "Late",
-  absent: "Absent", missing: "Missing punch", overtime: "Overtime",
-  away: "Away from site", gap: "No photo or place" };
+const EXC: Record<ExceptionKind, MessageKey> = {
+  late: "swOkrOps.opsExcLate", absent: "swOkrOps.opsExcAbsent",
+  missing: "swOkrOps.opsExcMissing", overtime: "swOkrOps.opsExcOvertime",
+  away: "swOkrOps.opsExcAway", gap: "swOkrOps.opsExcGap" };
 
 /** Teams in the people list's order, with their people. */
 export function byTeam<T extends { id: string }>(rows: T[],
@@ -41,6 +44,7 @@ export function byTeam<T extends { id: string }>(rows: T[],
  * is decided. From the clocks; no pay is shown.
  */
 export function AttendanceToday() {
+  const { t: tr } = useLocale();
   const t = useTimeData();
   const who = useWho();
   const { data, state } = useDemo();
@@ -60,12 +64,12 @@ export function AttendanceToday() {
   const n = (p: Presence) => rows.filter((r) => r.presence === p).length;
   return (
     <div className={tpl.page}>
-      <PageHead title="Attendance today"
-        lede={`${dayText(t.asOf, who.lang)}. ${n("present") + n("late")} ` +
-          `of ${rows.length} in, from the readers and phones. Working ` +
-          "from home is on Fridays under the sample rule."} />
-      <Strip label="Today's counts" items={ORDER.map((p) => ({
-        label: PRESENCE[p][0] === "In" ? "Present" : PRESENCE[p][0],
+      <PageHead title={tr("swOkrOps.opsAttTitle")}
+        lede={tr("swOkrOps.opsAttLede", { day: dayText(t.asOf, who.lang),
+          n: n("present") + n("late"), total: rows.length })} />
+      <Strip label={tr("swOkrOps.opsAttCounts")} items={ORDER.map((p) => ({
+        label: p === "present" ? tr("swOkrOps.opsPresCountPresent")
+          : tr(PRESENCE[p][0]),
         value: n(p), tone: p === "absent" && n(p) > 0 ? "stop" as const
           : p === "late" && n(p) > 0 ? "warn" as const : undefined,
         pressed: only === p,
@@ -73,21 +77,24 @@ export function AttendanceToday() {
       <FlagPanel kinds={["unjustified", "below-standard"]} />
       <UnexplainedPanel />
       <div className={s.filters}>
-        <label>Team
+        <label>{tr("swOkrOps.opsAttTeam")}
           <select value={dept} onChange={(e) => setDept(e.target.value)}>
-            <option value="all">All teams</option>
+            <option value="all">{tr("swOkrOps.opsAttAllTeams")}</option>
             {depts.map((d) => <option key={d.id} value={d.id}>
               {d.name[who.lang]}</option>)}
           </select>
         </label>
         {only !== null && (
           <button type="button" className={`${s.btn} ${s.link}`}
-            onClick={() => setOnly(null)}>Show everyone</button>
+            onClick={() => setOnly(null)}>
+            {tr("swOkrOps.opsAttShowAll")}</button>
         )}
       </div>
       <section className={s.section} aria-labelledby="exc-title">
-        <h2 id="exc-title" className={s.h2}>Exceptions</h2>
-        {exc.length === 0 ? <p className={s.muted}>Nothing to look at.</p>
+        <h2 id="exc-title" className={s.h2}>
+          {tr("swOkrOps.opsAttExceptions")}</h2>
+        {exc.length === 0 ? <p className={s.muted}>
+          {tr("swOkrOps.opsAttNothing")}</p>
           : (
             <ul className={s.list}>
               {exc.map((x) => {
@@ -96,20 +103,23 @@ export function AttendanceToday() {
                   : hrefIfOpen(seatOf(state), "time-off", ...x.page);
                 const to = href ?? (x.employeeId === null ? undefined
                   : hrefOf("people", x.employeeId));
-                const name = x.employeeId === null ? "A badge no one owns"
-                  : who.name(x.employeeId);
+                const name = x.employeeId === null
+                  ? tr("swOkrOps.opsAttNoOwner") : who.name(x.employeeId);
                 return (
                   <LinkItem key={x.id} className={s.item} href={to}
                     {...(to === undefined ? { "data-static": "" } : {})}>
                     <span className={s.itemMain}>
-                      <strong>{EXC[x.kind]}: {name}</strong>
+                      <strong>{tr("swOkrOps.opsAttExcLine",
+                        { kind: tr(EXC[x.kind]), name })}</strong>
                       <span className={s.muted}>{x.detail}</span>
                     </span>
                     {href !== null && (
                       <span className={s.itemEnd}>
                         <a className={s.link} href={href}>
-                          {x.kind === "overtime" ? "Decide" : x.kind ===
-                            "missing" ? "Match the punch" : "Open the record"}
+                          {x.kind === "overtime" ? tr("swOkrOps.opsAttDecide")
+                            : x.kind === "missing"
+                              ? tr("swOkrOps.opsAttMatch")
+                              : tr("swOkrOps.opsAttOpenRecord")}
                         </a>
                       </span>
                     )}
@@ -120,9 +130,9 @@ export function AttendanceToday() {
           )}
       </section>
       <section className={s.section} aria-labelledby="teams-title">
-        <h2 id="teams-title" className={s.h2}>By team</h2>
+        <h2 id="teams-title" className={s.h2}>{tr("swOkrOps.opsAttByTeam")}</h2>
         {shown.length === 0 ? (
-          <p className={s.muted}>No one to show. Pick another count.</p>
+          <p className={s.muted}>{tr("swOkrOps.opsAttNoOne")}</p>
         ) : (
           <div className={s.teams}>
             {byTeam(shown, deptOf).map(([team, people]) => (

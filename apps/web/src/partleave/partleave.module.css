@@ -1,0 +1,129 @@
+/* Part-day leave (LEA-020): ink, paper, grey. A status is a word and
+ * a dot, never colour alone. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 460px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  min-block-size: 44px;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.nav a[aria-current="page"] {
+  border: 2px solid var(--color-text);
+  font-weight: 700;
+}
+
+.panel {
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.panelTitle {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  font-size: var(--text-sm);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.note {
+  margin-block: var(--space-2);
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.choice {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  min-block-size: 44px;
+}
+
+.choice[data-on="true"] {
+  border-color: var(--color-text);
+}
+
+.refuse {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .frame {
+    padding-block-start: var(--space-4);
+  }
+}

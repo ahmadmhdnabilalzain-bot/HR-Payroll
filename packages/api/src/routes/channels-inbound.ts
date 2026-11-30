@@ -11,6 +11,7 @@ import {
   acceptItem,
   dismissItem,
   downloadAttachment,
+  openResignation,
 } from "../inbound/review";
 
 export function registerInboundRoutes(app: App, deps: AppDeps): void {
@@ -23,5 +24,6 @@ export function registerInboundRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "getInboundItem", getItem);
   register(app, deps, "downloadInboundAttachment", downloadAttachment);
   register(app, deps, "acceptInboundItem", acceptItem);
+  register(app, deps, "openInboundResignation", openResignation);
   register(app, deps, "dismissInboundItem", dismissItem);
 }

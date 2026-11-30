@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 import type { ViewProps } from "../views";
 import { MySchedule, MyTasks } from "../ops/Mine";
 import { Loading } from "../ui/templates";
@@ -27,6 +28,7 @@ import { MyShifts } from "../shifts/MyShifts";
  * person the current role stands for, never anyone else.
  */
 export function Me(p: ViewProps) {
+  const { t } = useLocale();
   if (MORE_PAGES.includes(p.rest[0] ?? "")) return <MeMore {...p} />;
   switch (p.rest[0]) {
     case "documents": return <MyDocuments />;
@@ -47,10 +49,11 @@ export function Me(p: ViewProps) {
     case "report-incident": return <ReportIncident />;
     case "team-reviews": return <TeamReviews />;
     case "schedule": return (
-      <Suspense fallback={<Loading label="Loading" />}><MySchedule />
+      <Suspense fallback={<Loading label={t("swProMeDocs.meLoading")} />}>
+        <MySchedule />
       </Suspense>);
     case "tasks": return (
-      <Suspense fallback={<Loading label="Loading" />}>
+      <Suspense fallback={<Loading label={t("swProMeDocs.meLoading")} />}>
         <MyTasks rest={p.rest} /></Suspense>);
     default: return <MyPayslips />;
   }

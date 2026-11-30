@@ -47,5 +47,11 @@
  ],
  "auditor_readonly": [
   "#/fleet/mine"
+ ],
+ "sales_manager": [
+  "#/fleet/mine"
+ ],
+ "sales_rep": [
+  "#/fleet/mine"
  ]
 }

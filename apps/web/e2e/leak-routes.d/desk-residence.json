@@ -37,5 +37,11 @@
  ],
  "auditor_readonly": [
   "#/desk/residence"
+ ],
+ "sales_manager": [
+  "#/desk/residence"
+ ],
+ "sales_rep": [
+  "#/desk/residence"
  ]
 }

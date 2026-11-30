@@ -100,5 +100,17 @@
   "#/intel/one-on-one",
   "#/intel/ppe",
   "#/intel/roll-call"
+ ],
+ "sales_manager": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
+ ],
+ "sales_rep": [
+  "#/intel/skills",
+  "#/intel/one-on-one",
+  "#/intel/ppe",
+  "#/intel/roll-call"
  ]
 }

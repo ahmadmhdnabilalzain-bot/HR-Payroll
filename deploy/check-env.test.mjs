@@ -164,3 +164,29 @@ test("production needs TRUST_PROXY_HOPS; any value is 0 to 3", () => {
     assert.deepEqual(checkEnv(env, target), []);
   }
 });
+
+test("PAYROLL_MASTER_KEY_PREVIOUS: good list passes, bad refused", () => {
+  const env = goodApi();
+  env.PAYROLL_MASTER_KEY_PREVIOUS = `${key()}, ${key()}`;
+  assert.deepEqual(checkEnv(env, "api"), []);
+  env.PAYROLL_MASTER_KEY_PREVIOUS = "not-a-key";
+  assert.ok(checkEnv(env, "api").some((p) =>
+    /PAYROLL_MASTER_KEY_PREVIOUS must be 32 bytes/.test(p)));
+  env.PAYROLL_MASTER_KEY_PREVIOUS = env.PAYROLL_MASTER_KEY;
+  assert.ok(checkEnv(env, "api").some((p) =>
+    /PAYROLL_MASTER_KEY_PREVIOUS repeats/.test(p)));
+});
+
+test("a missing master key is refused for every target", () => {
+  for (const target of ["api", "migrate", "serve"]) {
+    const env = goodApi();
+    if (target === "serve") delete env.MIGRATE_DATABASE_URL;
+    delete env.PAYROLL_MASTER_KEY;
+    assert.ok(checkEnv(env, target).some((p) =>
+      /PAYROLL_MASTER_KEY is required/.test(p)), target);
+  }
+  const env = goodCompose();
+  delete env.PAYROLL_MASTER_KEY;
+  assert.ok(checkEnv(env, "compose").some((p) =>
+    /PAYROLL_MASTER_KEY is required/.test(p)));
+});

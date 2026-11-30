@@ -98,6 +98,26 @@ describe("explainTrace", () => {
     expect(ar).toMatch(/0 .* 1/);
     expect(ar).not.toMatch(/[a-z]{3,}/);
   });
+  it("not eligible: the line names the end-date and 29 February rules", () => {
+    const t = settle({ joiningDate: "2023-06-01" });
+    const en = explainTrace(t, "en").split("\n")[2] ?? "";
+    expect(en).toContain("end-date rule (last day counted)");
+    expect(en).toContain("29 February rule (moves to the last day of " +
+      "February)");
+    expect(en).toContain("convention");
+    const ar = explainTrace(t, "ar").split("\n")[2] ?? "";
+    expect(ar).toContain("يحتسب يوم الانتهاء");
+    expect(ar).toContain("آخر يوم من فبراير");
+    expect(ar).not.toMatch(/[a-z]{3,}/);
+  });
+  it("arabic status lists use the Arabic comma, english a plain one", () => {
+    const t = settle({ joiningDate: "2023-06-01" });
+    const ar = explainTrace(t, "ar").split("\n")[2] ?? "";
+    expect(ar).toMatch(/\(رسمي، اختيار النظام\)|\(اختيار النظام، رسمي\)/);
+    expect(ar).not.toMatch(/\([^)]*,[^)]*\)\.$/);
+    expect(explainTrace(t, "en").split("\n")[2]).toMatch(
+      /\((official, convention|convention, official)\)\.$/);
+  });
   it("the total line names what it leaves out", () => {
     const en = explainTrace(settle(), "en");
     expect(en).toContain("Computed total (excludes notice pay, " +

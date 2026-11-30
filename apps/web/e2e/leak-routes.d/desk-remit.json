@@ -37,5 +37,11 @@
  ],
  "auditor_readonly": [
   "#/desk/remit"
+ ],
+ "sales_manager": [
+  "#/desk/remit"
+ ],
+ "sales_rep": [
+  "#/desk/remit"
  ]
 }

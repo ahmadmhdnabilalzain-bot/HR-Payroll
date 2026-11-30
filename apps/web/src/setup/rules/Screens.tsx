@@ -20,11 +20,12 @@ import { RuleRecord } from "./RuleRecord";
 import { RuleSettings, type PageSpec } from "./RuleSettings";
 
 function Missing() {
+  const { t } = useLocale();
   return (
     <div className={s.page}>
-      <PageHead title="Not found"
-        lede="There is no setup page at that address."
-        back={{ label: "Rules and sources",
+      <PageHead title={t("swSetup.missTitle")}
+        lede={t("swSetup.missLede")}
+        back={{ label: t("swSetup.shRules"),
           href: hrefOf("setup", "rules", "packs") }} />
     </div>
   );

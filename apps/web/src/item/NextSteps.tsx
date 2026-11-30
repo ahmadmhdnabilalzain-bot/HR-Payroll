@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { useDemo } from "../demo/state";
 import { personFor, visibleIds } from "../demo/time-off";
+import { useLocale } from "../i18n/LocaleProvider";
 import { AssignSheet } from "../ops/TaskParts";
 import b from "../ui/button.module.css";
 import { Sheet } from "../ui/templates";
@@ -20,6 +21,7 @@ import s from "./item.module.css";
 export function NextSteps(p: { m: ItemModel }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
+  const { t } = useLocale();
   const [open, setOpen] = useState<StepKind | "assign" | null>(null);
   const m = p.m;
   const kinds = stepsFor(data, state, m);
@@ -31,28 +33,29 @@ export function NextSteps(p: { m: ItemModel }) {
   if (kinds.length === 0 && !canAssign) return null;
   const send = (kind: StepKind, to: string | null, text: string): void => {
     for (const a of sendStep(data, state, m, kind, to, text)) dispatch(a);
-    toast.show(kind === "note" ? "Note added to the history."
-      : `Sent to ${nameOf(data, to)}. They see it in Messages.`);
+    toast.show(kind === "note" ? t("swMisc.itemNoteAdded")
+      : t("swMisc.itemSentTo", { name: nameOf(data, to) }));
   };
   return (
     <section className={s.block} aria-labelledby="item-next">
-      <h2 id="item-next" className={s.h2}>What next</h2>
+      <h2 id="item-next" className={s.h2}>{t("swMisc.itemWhatNext")}</h2>
       {sug !== null && (
         <div className={s.suggest}>
           <p>
-            {sug.stake === "informed" ? `${jobOf(data, sug.to)} is ` +
-              "handling this. " : ""}
-            Suggested: remind {nameOf(data, sug.to)}. The message is
-            written; one tap sends it.
+            {sug.stake === "informed" ? `${t("swMisc.itemJobHandling",
+              { job: jobOf(data, sug.to) })} ` : ""}
+            {t("swMisc.itemSuggested", { name: nameOf(data, sug.to) })}
           </p>
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => send("remind", sug.to, sug.draft.text)}>
-            Remind {nameOf(data, sug.to)}</button>
+            {t("swMisc.itemRemind", { name: nameOf(data, sug.to) })}
+          </button>
         </div>
       )}
       <div className={s.row}>
         {canAssign && <button type="button" className={`${b.btn} ` +
-          b.secondary} onClick={() => setOpen("assign")}>Assign</button>}
+          b.secondary} onClick={() => setOpen("assign")}>
+          {t("swMisc.itemAssign")}</button>}
         {kinds.map((k) => (
           <button key={k} type="button" className={`${b.btn} ${b.secondary}`}
             onClick={() => setOpen(k)}>{STEP_WORD[k].button}</button>
@@ -79,6 +82,7 @@ export function NextSteps(p: { m: ItemModel }) {
 function Compose(p: { m: ItemModel; kind: StepKind; onClose(): void;
   onSend(k: StepKind, to: string | null, text: string): void }) {
   const { data, state } = useDemo();
+  const { t } = useLocale();
   const draft = draftFor(data, state, p.m, p.kind);
   const [to, setTo] = useState(draft.to[0] ?? "");
   const [text, setText] = useState(draft.text);
@@ -86,7 +90,8 @@ function Compose(p: { m: ItemModel; kind: StepKind; onClose(): void;
   const note = p.kind === "note";
   const ok = text.trim() !== "" && (note || to !== "");
   return (
-    <Sheet open title={note ? "Add a note" : STEP_WORD[p.kind].button}
+    <Sheet open title={note ? t("swMisc.itemAddNote") :
+      STEP_WORD[p.kind].button}
       onClose={p.onClose}>
       <form className={s.form} onSubmit={(e) => {
         e.preventDefault();
@@ -104,19 +109,18 @@ function Compose(p: { m: ItemModel; kind: StepKind; onClose(): void;
             </select>
           </>
         )}
-        <label htmlFor={id.text}>{note ? "Note" : "Message"}</label>
+        <label htmlFor={id.text}>{note ? t("swMisc.itemNote") :
+          t("swMisc.itemMessage")}</label>
         <textarea id={id.text} rows={4} value={text}
           onChange={(e) => setText(e.target.value)} />
-        <p className={s.quiet}>{note
-          ? "The note is kept in this item's history with your name."
-          : "Written for you from what the system knows; change it if you " +
-            "like. It goes to their Messages and is kept in the history."}
+        <p className={s.quiet}>{note ? t("swMisc.itemNoteKept") :
+          t("swMisc.itemDraftNote")}
         </p>
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}
             disabled={!ok}>{STEP_WORD[p.kind].send}</button>
           <button type="button" className={`${b.btn} ${b.quiet}`}
-            onClick={p.onClose}>Cancel</button>
+            onClick={p.onClose}>{t("swMisc.itemCancel")}</button>
         </div>
       </form>
     </Sheet>

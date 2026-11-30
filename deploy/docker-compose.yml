@@ -90,7 +90,11 @@ x-api-env: &api-env
 
 services:
   db:
-    image: postgres:16-bookworm
+    # Pinned by digest: the multi-arch index of postgres:16-bookworm,
+    # read from the registry 2026-11-30 (docs/ops/ci-hardening.md has
+    # the command). CI uses the same digest.
+    image: "postgres:16-bookworm@sha256:\
+      cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37"
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres

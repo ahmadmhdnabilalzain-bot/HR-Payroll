@@ -15,6 +15,10 @@ const oneOf = (values: readonly string[]): Check => (v) =>
 const listOf = (values: readonly string[]): Check => (v) =>
   Array.isArray(v) && v.every(oneOf(values));
 
+/** BI dataset ids (REP-020): lower-case words, never row data. */
+const datasetIds: Check = (v) => Array.isArray(v) && v.length <= 60 &&
+  v.every((x) => typeof x === "string" && /^[a-z][a-z0-9-]{0,39}$/.test(x));
+
 export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   consentVersion: isInt,
   via: oneOf(["app", "whatsapp-stop", "replaced"]),
@@ -25,7 +29,10 @@ export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   keptCount: isInt,
   receiptCount: isInt,
   flags: listOf(["SENDER_UNVERIFIED", "ATTACHMENT_SKIPPED"]),
-  as: oneOf(["receipt", "claim-draft"]),
+  as: oneOf(["receipt", "claim-draft", "resignation-request"]),
+  exitId: (v) => typeof v === "string" && UUID_RE.test(v),
+  statedLastWorkingDay: (v) => v === null ||
+    (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)),
   dismissReason: oneOf(["spam", "duplicate", "not-relevant", "other"]),
   scope: oneOf(["my", "team", "company-deadlines"]),
   provider: oneOf(["google", "microsoft"]),
@@ -35,6 +42,9 @@ export const CHANNEL_AUDIT_CHECKS: Record<string, Check> = {
   pausedReason: oneOf(["manual", "failing", "gone"]),
   graceHours: isInt,
   scopes: listOf(["employees:read", "employees:write", "leave:read",
-    "leave:write", "attendance:read", "payroll:read", "expenses:read"]),
+    "leave:write", "attendance:read", "payroll:read", "expenses:read",
+    "bi:read", "bi:pay"]),
+  datasetsBefore: datasetIds,
+  datasetsAfter: datasetIds,
   rateLimitPerMinute: isInt,
 };

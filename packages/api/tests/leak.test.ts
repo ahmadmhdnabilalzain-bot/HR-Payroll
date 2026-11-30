@@ -1,5 +1,6 @@
 import {
   API_KEY_SCOPES,
+  CRM_ROUTES,
   DOCUMENT_ROUTES,
   LEDGER_ROUTES,
   MONTH_END_ROUTES,
@@ -87,6 +88,11 @@ const ID_KIND: Record<string, Kind> = {
   // refused (403) before the fingerprint is read.
   listErrorGroups: null, getErrorGroup: null, getAlertRules: null,
   getUptime: null,
+  // Messaging channel and removal on request: no pay, own record only.
+  getMessagingOptIn: null, getMessagingSettings: null,
+  listMessagingLog: null, getPrivacyRemovalSettings: null,
+  listDevicePunches: null,
+  listPrivacyRemovals: null,
   getChannelSettings: null, listNotifications: null,
   getNotificationPrefs: null, listNotificationDeliveries: null,
   listNotificationTemplates: null, getMyChannels: null,
@@ -94,7 +100,8 @@ const ID_KIND: Record<string, Kind> = {
   getInboundItem: "inboundItem", downloadInboundAttachment: "inboundItem",
   listCalendarFeeds: null, getSsoSettings: null,
   listWebhookEndpoints: null, listWebhookDeliveries: null,
-  listApiKeys: null,
+  listApiKeys: null, listBiDatasets: null, getBiFeed: "biDataset",
+  getBiAllowList: "apiKey",
   getPayTerms: "employee", listPayDeductions: null, getPayrollPolicy: null,
   getPayRunChain: null,
   getPaymentChannel: null, getPayment: "payRun",
@@ -148,6 +155,7 @@ function expected(r: RouteDef, role: Role, t: Target | null): number {
  * ledger routes theirs (ledger-routes.test.ts: grants, not roles).
  */
 const DOC_IDS = new Set([...DOCUMENT_ROUTES, ...LEDGER_ROUTES,
+  ...CRM_ROUTES,
   ...PAYABLES_ROUTES, ...MONTH_END_ROUTES, ...TENANT_ROUTES]
   .map((r) => r.id));
 const getRoutes = ROUTES.filter((r) => r.method === "GET" &&
@@ -164,6 +172,7 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
   let exp: Awaited<ReturnType<typeof seedExpenses>>;
   let sheets = {} as Record<Target, string>;
   let leaveTypeId = "";
+  let apiKeyId = "";
   beforeAll(async () => {
     ctx = await makeApp();
     s = await seedCompany(ctx, "leak");
@@ -189,6 +198,8 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     leaveTypeId = (await call(ctx.app, s.hr.token, s.companyId, "POST",
       "/v1/leave-types", { name: "Type A", paid: true, annualDays: 30 }))
       .body.id;
+    apiKeyId = (await call(ctx.app, s.owner.token, s.companyId, "POST",
+      "/v1/api-keys", { name: "Leak", scopes: ["bi:read"] })).body.key.id;
     hr = await seedHr(ctx, s);
     for (const t of TARGETS) {
       await call(ctx.app, s.hr.token, s.companyId, "PUT",
@@ -208,13 +219,15 @@ describe("no sensitive value leaks to a viewer who may not see it", () => {
     : kind === "receipt" ? TARGETS.map((t) => [t, exp.receipts[t]])
     : kind === "timesheet" ? TARGETS.map((t) => [t, sheets[t]])
     : kind === "leaveType" ? [[null, leaveTypeId]]
+    : kind === "biDataset" ? [[null, "headcount"]]
+    : kind === "apiKey" ? [[null, apiKeyId]]
     : kind !== null ? [[null, hrIdFor(kind, hr)]] : [[null, null]];
   /** `employeeQuery` routes take the id as `?employeeId=`. */
   const path = (r: RouteDef, id: string | null) =>
     ID_KIND[r.id] === "employeeQuery"
       ? `${r.path}?from=2026-03-01&to=2026-03-01&employeeId=${id}`
       : (id === null ? r.path : r.path.replace("{id}", id)
-        .replace("{index}", "0")) +
+        .replace("{index}", "0").replace("{dataset}", "headcount")) +
         (r.id === "expensePayouts" ? `?payRunId=${runId}`
           : QUERY[r.id] ?? "");
 

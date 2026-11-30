@@ -5,8 +5,8 @@ import type { Target } from "./types";
 /**
  * Zoho Books: manual journal import (year-month-day, one row per line
  * with the journal's number and notes, separate debit and credit
- * columns) and its contact import. A mapper only: not certified or
- * endorsed.
+ * columns) and its contact import. A mapper only: no endorsement is
+ * implied.
  */
 const HEAD = ["Journal Date", "Journal Number", "Reference Number", "Notes",
   "Journal Type", "Currency", "Account", "Description", "Contact Name",

@@ -1,5 +1,10 @@
 import type { InboundEmail } from "../channels/ports";
-import { consumeRate, rateExceeded } from "../channels/rate";
+import {
+  consumeRate,
+  countSurvivesFailure,
+  rateExceeded,
+  type CountedUse,
+} from "../channels/rate";
 import { markSeen } from "../channels/seen";
 import type { Db } from "../db/db";
 import type { HandlerDeps } from "../deps";
@@ -32,7 +37,8 @@ async function activeEmployees(tx: Db, companyId: string, today: string) {
 
 /** Steps 1 to 6 of the intake, inside the company's transaction. */
 async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
-  e: InboundEmail, onFailure: OnFailure): Promise<void> {
+  e: InboundEmail, onFailure: OnFailure,
+  note: (u: CountedUse) => void): Promise<void> {
   const now = deps.now();
   const c = { tx, deps, companyId };
   // Dubai midnight: the window is shifted by +04:00.
@@ -43,6 +49,8 @@ async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
     // it was hit; later messages write nothing at all.
     const first = await consumeRate(tx, companyId, "inbound-over", "all",
       1, 86400, day);
+    note({ scope: "inbound-over", key: "all", limit: 1, windowSec: 86400,
+      at: day });
     if (first.allowed && await markSeen(tx, companyId, "email",
       e.messageId, now)) await rejectItem(c, e, "RATE_LIMITED");
     return;
@@ -53,6 +61,8 @@ async function intakeTx(tx: Db, deps: HandlerDeps, companyId: string,
   }
   await consumeRate(tx, companyId, "inbound", "all", DAILY_LIMIT, 86400,
     day);
+  note({ scope: "inbound", key: "all", limit: DAILY_LIMIT,
+    windowSec: 86400, at: day });
   const verdict = senderAuthDecision(e.auth, domainOf(e.from));
   if (verdict === "reject") return rejectItem(c, e, "SENDER_AUTH_FAILED");
   const settings = (await inboundBody(tx, companyId)).body;
@@ -88,11 +98,15 @@ export async function intakeEmail(ctx: ReqCtx): Promise<{ ok: true }> {
   const e = parseBody(ctx);
   const box = parseMailboxHash(e.mailboxHash);
   if (box === null) throw new ApiError("INBOUND_REFUSED");
-  await ctx.enter({ companyId: box.companyId, userId: null }, async (tx) => {
+  // A failure after the count (say a blob that cannot be stored) rolls
+  // the transaction back; the counts are then written again on their
+  // own, so failing messages still use up the day's allowance.
+  await countSurvivesFailure(ctx.enter, { companyId: box.companyId,
+    userId: null }, async (tx, note) => {
     if (!(await mailboxMatches(tx, box.companyId, box.secret))) {
       throw new ApiError("INBOUND_REFUSED");
     }
-    await intakeTx(tx, ctx.deps, box.companyId, e, ctx.onFailure);
+    await intakeTx(tx, ctx.deps, box.companyId, e, ctx.onFailure, note);
   });
   return { ok: true };
 }

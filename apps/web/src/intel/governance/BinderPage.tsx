@@ -31,6 +31,7 @@ import s from "./gov.module.css";
  * download is in the access log, which cannot be taken back.
  */
 export function BinderPage(p: { person?: string | undefined }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const v = viewerOf(data, state);
   const g = gate(v, "binder");
@@ -44,12 +45,11 @@ export function BinderPage(p: { person?: string | undefined }) {
   const mine = p.person === undefined ? null
     : openCase(state, p.person, v.me);
   return (
-    <GovPage id="binder-h" title="Case binder"
-      state={mine === null ? { word: "Closed" } : { word: "Case open" }}
-      lede="One person's records for a case, in one file with a contents
-        page, a code and an access log. It opens for a case with a reason,
-        never for browsing."
-      back={{ label: "Governance", href: govHref() }}>
+    <GovPage id="binder-h" title={t("swIntelGov.binderTitle")}
+      state={mine === null ? { word: t("swW2B.binderClosed") }
+        : { word: t("swW2B.binderCaseOpen") }}
+      lede={t("swIntelGov.binderLede")}
+      back={{ label: t("swIntelGov.govName"), href: govHref() }}>
       {p.person === undefined || mine === null
         ? <OpenCase person={p.person} /> : <Dossier person={p.person}
           caseSeq={mine.seq} />}
@@ -59,6 +59,7 @@ export function BinderPage(p: { person?: string | undefined }) {
 }
 
 function OpenCase(p: { person: string | undefined }) {
+  const { t } = useLocale();
   const { data, state } = useDemo();
   const run = useGovDo();
   const id = useId();
@@ -68,49 +69,47 @@ function OpenCase(p: { person: string | undefined }) {
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const open = (): void => {
-    const why = who === "" ? "Pick the person the case is about."
+    const why = who === "" ? t("swIntelGov.binderPickPerson")
       : reasonProblem(reason, note);
     setErr(why);
     if (why !== null || !canAct(v, "binder")) return;
     run({ kind: "binder-open", employeeId: who, reasonId: reason,
-      note: note.trim() }, "Case opened. The reason is in the access log.",
+      note: note.trim() }, t("swIntelGov.binderOpenToast"),
     false);
     location.hash = govHref("binder", who);
   };
   return (
-    <Block id="binder-open" title="Open a case">
-      <p className={s.muted}>The person's records stay closed until a
-        reason is recorded. The reason and who opened the case are written
-        to the access log.</p>
-      <form className={s.form} aria-label="Open a case"
+    <Block id="binder-open" title={t("swIntelGov.binderOpenCase")}>
+      <p className={s.muted}>{t("swIntelGov.binderClosed")}</p>
+      <form className={s.form} aria-label={t("swIntelGov.binderOpenCase")}
         onSubmit={(e) => { e.preventDefault(); open(); }}>
         <label className={s.field} htmlFor={`${id}-p`}>
-          <span>Who is the case about</span>
+          <span>{t("swIntelGov.binderWho")}</span>
           <select id={`${id}-p`} className={s.input} value={who}
             onChange={(e) => setWho(e.target.value)}>
-            <option value="">Choose a person</option>
+            <option value="">{t("swIntelGov.choosePerson")}</option>
             {data.employees().map((e) => <option key={e.id} value={e.id}>
               {e.name.en}</option>)}
           </select>
         </label>
         <label className={s.field} htmlFor={`${id}-r`}>
-          <span>Reason</span>
+          <span>{t("swIntelGov.reason")}</span>
           <select id={`${id}-r`} className={s.input} value={reason}
             onChange={(e) => setReason(e.target.value)}>
-            <option value="">Choose a reason</option>
+            <option value="">{t("swIntelGov.binderChooseReason")}</option>
             {BINDER_REASONS.map((r) => <option key={r.id} value={r.id}>
               {r.label}</option>)}
           </select>
         </label>
         <label className={s.field} htmlFor={`${id}-n`}>
-          <span>A line on the case</span>
+          <span>{t("swIntelGov.binderLine")}</span>
           <textarea id={`${id}-n`} className={`${s.input} ${s.area}`}
             value={note} onChange={(e) => setNote(e.target.value)} />
         </label>
         {err !== null && <p className={s.error} role="alert">{err}</p>}
         <div className={s.row}>
           <button type="submit" className={`${b.btn} ${b.primary}`}>
-            Open the case</button>
+            {t("swIntelGov.binderOpenBtn")}</button>
         </div>
       </form>
     </Block>
@@ -134,7 +133,7 @@ function useDoc(person: string): BinderDoc {
 
 function Dossier(p: { person: string; caseSeq: number }) {
   const { data, state } = useDemo();
-  const { lang } = useLocale();
+  const { lang, t } = useLocale();
   const run = useGovDo();
   const mask = useMaskText();
   const v = viewerOf(data, state);
@@ -145,66 +144,76 @@ function Dossier(p: { person: string; caseSeq: number }) {
   const name = data.employee(p.person).name.en;
   const nameOf = (id: string): string => data.employee(id).name.en;
   const reason = log.find((e) => e.seq === p.caseSeq);
-  const pdf = (): PdfDoc => ({ kind: "report", title: "Case binder",
-    subtitle: `${doc.employeeName}. Compiled ${doc.compiledOn}.`,
+  const stepWord = (k: string): string => k === "binder-open"
+    ? t("swIntelGov.binderCaseOpened") : k === "binder-compile"
+      ? t("swIntelGov.binderCompiled") : t("swIntelGov.binderDownloaded");
+  const pdf = (): PdfDoc => ({ kind: "report",
+    title: t("swIntelGov.binderTitle"),
+    subtitle: t("swIntelGov.binderPdfSub", { who: doc.employeeName,
+      on: doc.compiledOn }),
     reference: doc.code,
-    meta: [["Verification code", doc.code], ["Content hash",
-      doc.hash], ["Compiled on", doc.compiledOn]],
+    meta: [[t("swIntelGov.binderVerifCode"), doc.code],
+      [t("swIntelGov.binderHashLabel"), doc.hash],
+      [t("swIntelGov.binderCompiledOn"), doc.compiledOn]],
     sections: [
-      { heading: "Contents", table: { columns: ["No.", "Section"],
+      { heading: t("swIntelGov.binderContents"), table: {
+        columns: [t("swIntelGov.binderColNo"), t("swIntelGov.binderColSec")],
         rows: [...doc.sections.map((x, i) => [String(i + 1), x.title]),
-          [String(doc.sections.length + 1), "Access log"],
-          [String(doc.sections.length + 2), "Verification"]] } },
+          [String(doc.sections.length + 1), t("swIntelGov.binderAccessLog")],
+          [String(doc.sections.length + 2),
+            t("swIntelGov.binderVerification")]] } },
       ...doc.sections.map((x, i) => ({ heading: `${i + 1}. ${x.title}`,
         paragraphs: x.paragraphs, ...(x.table === undefined ? {}
           : { table: x.table }) })),
-      { heading: `${doc.sections.length + 1}. Access log`,
-        table: { columns: ["When", "Who", "Step"], rows: log.map((e) =>
-          [e.on, nameOf(e.by), e.kind === "binder-open" ? "Case opened"
-            : e.kind === "binder-compile" ? "Compiled" : "Downloaded"]) } },
-      { heading: `${doc.sections.length + 2}. Verification`,
-        paragraphs: [`Code ${doc.code}. The hash covers the canonical ` +
-          "content before any amounts are hidden, so a copy with hidden " +
-          "amounts carries the same code.", BINDER_DISCLAIMER] }] });
+      { heading: `${doc.sections.length + 1}. ${
+        t("swIntelGov.binderAccessLog")}`,
+        table: { columns: [t("swIntelGov.binderColWhen"),
+          t("swIntelGov.binderColWho"), t("swIntelGov.binderColStep")],
+        rows: log.map((e) => [e.on, nameOf(e.by), stepWord(e.kind)]) } },
+      { heading: `${doc.sections.length + 2}. ${
+        t("swIntelGov.binderVerification")}`,
+        paragraphs: [t("swIntelGov.binderPdfHash", { code: doc.code }),
+          BINDER_DISCLAIMER] }] });
   return (
     <>
-      <Block id="dossier-case" title={`Case: ${name}`}>
-        <p className={s.muted}>Opened for: {BINDER_REASONS.find((r) =>
-          r.id === (reason?.kind === "binder-open" ? reason.reasonId : ""))
-          ?.label}.</p>
+      <Block id="dossier-case" title={t("swIntelGov.binderCaseOf", { name })}>
+        <p className={s.muted}>{t("swIntelGov.binderOpenedFor", {
+          what: BINDER_REASONS.find((r) => r.id === (reason?.kind ===
+            "binder-open" ? reason.reasonId : ""))?.label ?? "" })}</p>
         {!compiled ? (
           <div className={s.row}>
             <button type="button" className={`${b.btn} ${b.primary}`}
               disabled={!canAct(v, "binder")}
               onClick={() => run({ kind: "binder-compile",
                 employeeId: p.person, code: doc.code },
-              "Binder compiled.", false)}>Compile the binder</button>
+              t("swIntelGov.binderCompileToast"), false)}>
+              {t("swIntelGov.binderCompile")}</button>
           </div>
         ) : (
           <div className={s.row}>
             <DownloadPdf doc={pdf} filename={`case-binder-${doc.code}.pdf`}
-              label="Download the PDF" onRun={() => run({
+              label={t("swIntelGov.binderDownload")} onRun={() => run({
                 kind: "binder-download", employeeId: p.person,
-                code: doc.code }, "Download logged.", false)} />
+                code: doc.code }, t("swIntelGov.binderDlToast"), false)} />
           </div>
         )}
         <p className={s.note}>{BINDER_DISCLAIMER}</p>
       </Block>
       {compiled && (
         <>
-          <Block id="dossier-id" title="Verification">
-            <p>Code <strong>{doc.code}</strong>. Content hash{" "}
+          <Block id="dossier-id" title={t("swIntelGov.binderVerification")}>
+            <p>{t("swIntelGov.binderCodeWord")} <strong>{doc.code}</strong>.
+              {" "}{t("swIntelGov.binderHashLabel")}{" "}
               <span className={s.mono}>{doc.hash.slice(0, 16)}</span>
-              {" ..."} The hash covers the content before amounts are
-              hidden; a copy with hidden amounts carries the same code.</p>
+              {" ... "}{t("swIntelGov.binderHashNote")}</p>
             <ol className={s.steps}>
               {doc.sections.map((x) => <li key={x.id}>{x.title}</li>)}
             </ol>
           </Block>
           {doc.sections.map((x) => (
             <Block key={x.id} id={`sec-${x.id}`} title={x.title}>
-              {x.paragraphs.map((t) => <p key={t} className={s.muted}>
-                {mask(t)}</p>)}
+              {x.paragraphs.map((para) => <p key={para} className={s.muted}>
+                {mask(para)}</p>)}
               {x.table !== undefined && (
                 <div className={s.scroll}>
                   <table className={s.table}>
@@ -223,13 +232,12 @@ function Dossier(p: { person: string; caseSeq: number }) {
           ))}
         </>
       )}
-      <Block id="dossier-log" title="Access log">
+      <Block id="dossier-log" title={t("swIntelGov.binderAccessLog")}>
         <ul className={s.list}>
           {log.map((e) => (
             <li key={e.seq} className={s.card}>
-              <span>{e.kind === "binder-open" ? "Case opened"
-                : e.kind === "binder-compile" ? "Compiled" : "Downloaded"}
-                {" by "}{nameOf(e.by)}{" on "}{formatDate(e.on, lang)}</span>
+              <span>{t("swIntelGov.binderLogLine", { what: stepWord(e.kind),
+                who: nameOf(e.by), date: formatDate(e.on, lang) })}</span>
               {e.kind === "binder-open" && <span className={s.muted}>
                 {e.note}</span>}
             </li>))}

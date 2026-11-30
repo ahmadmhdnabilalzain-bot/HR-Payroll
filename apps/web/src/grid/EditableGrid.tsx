@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Fix } from "../autofix/types";
 import b from "../ui/button.module.css";
+import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";
 import {
   apply,
@@ -95,6 +96,7 @@ export function EditableGrid<R>(p: {
   toolbar?: ReactNode;
 }) {
   const toast = useToast();
+  const { t: tr } = useLocale();
   const uid = useId();
   const root = useRef<HTMLDivElement>(null);
   const [hist, setHist] = useState(EMPTY);
@@ -326,8 +328,7 @@ export function EditableGrid<R>(p: {
   const save = (): void => {
     if (problems.length > 0) {
       const first = problems[0]!;
-      say(`${problems.length} ${problems.length === 1 ? "cell needs"
-        : "cells need"} fixing before saving.`);
+      say(tr("swMisc.gridFixBeforeSave", { count: problems.length }));
       jump(first.i, first.j);
       return;
     }
@@ -348,7 +349,7 @@ export function EditableGrid<R>(p: {
     toast.show(out.message, out.undo);
   };
 
-  const count1 = `${count} ${count === 1 ? "change" : "changes"}, not saved`;
+  const count1 = tr("swMisc.gridChangesNotSaved", { count });
   const tracks = `44px ${p.cols.map((c) =>
     `minmax(${c.min ?? 130}px, ${c.grow ?? 1}fr)`).join(" ")}`;
   const minWidth = 44 + p.cols.reduce((n, c) => n + (c.min ?? 130), 0);
@@ -359,9 +360,7 @@ export function EditableGrid<R>(p: {
       {p.toolbar !== undefined && <div className={s.toolbar}>
         {p.toolbar}</div>}
       <p className={s.help} id={`${uid}-help`}>
-        Arrow keys move, Enter edits, Tab and Enter commit and move, Escape
-        cancels. Copy and paste tab-separated text, Ctrl+D fills down,
-        Ctrl+Z undoes. Nothing is saved until you press Save.
+        {tr("swMisc.gridHelp")}
       </p>
       <div role="grid" aria-label={p.label} aria-rowcount={pageRows + 1}
         aria-colcount={nCols + 1} aria-multiselectable="true"
@@ -378,7 +377,8 @@ export function EditableGrid<R>(p: {
         }}>
         <div role="row" className={`${s.row} ${s.head}`} aria-rowindex={1}>
           <span role="columnheader" className={s.num} aria-colindex={1}>
-            <span className="visually-hidden">Row</span></span>
+            <span className="visually-hidden">
+              {tr("swMisc.gridRow")}</span></span>
           {p.cols.map((c, j) => (
             <span key={c.key} role="columnheader" aria-colindex={j + 2}
               className={s.th} data-end={c.end === true || undefined}>
@@ -441,7 +441,7 @@ export function EditableGrid<R>(p: {
                       <>
                         {mask ? HIDDEN : (c.show?.(row, shown) ?? shown)}
                         {changed && <span className="visually-hidden">
-                          {" "}(changed, not saved)</span>}
+                          {" "}{tr("swMisc.gridChangedNotSaved")}</span>}
                         {bad.has(key) && <span className={s.mark}
                           aria-hidden="true">!</span>}
                       </>
@@ -452,16 +452,16 @@ export function EditableGrid<R>(p: {
             </div>
           );
         })}
-        {nRows === 0 && <p className={s.empty}>Nothing to show.</p>}
+        {nRows === 0 && <p className={s.empty}>{tr("swMisc.gridNothing")}</p>}
       </div>
       <p className="visually-hidden" role="status" aria-live="polite">
         {note}</p>
       {note !== "" && <p className={s.note} aria-hidden="true">{note}</p>}
       {problems.length > 0 && (
-        <section className={s.problems} aria-label="Cells that need fixing">
+        <section className={s.problems}
+          aria-label={tr("swMisc.gridCellsNeedFixing")}>
           <h2 className={s.problemsTitle}>
-            {problems.length} {problems.length === 1 ? "cell needs"
-              : "cells need"} fixing</h2>
+            {tr("swMisc.gridCountNeedFixing", { count: problems.length })}</h2>
           <ul>
             {problems.map((x) => (
               <li key={x.k}>
@@ -475,29 +475,33 @@ export function EditableGrid<R>(p: {
                   </span>
                 )}
                 <button type="button" className={`${b.btn} ${b.quiet}`}
-                  onClick={() => jump(x.i, x.j)}>Go to cell</button>
+                  onClick={() => jump(x.i, x.j)}>
+                  {tr("swMisc.gridGoToCell")}</button>
               </li>
             ))}
           </ul>
         </section>
       )}
       {count > 0 && (
-        <div className={s.bar} role="region" aria-label="Unsaved changes">
+        <div className={s.bar} role="region"
+          aria-label={tr("swMisc.gridUnsaved")}>
           <span className={s.barText}>{count1}</span>
           <span className={s.barActions}>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               disabled={hist.past.length === 0}
-              onClick={() => setHist(undo(hist))}>Undo</button>
+              onClick={() => setHist(undo(hist))}>
+              {tr("swMisc.gridUndo")}</button>
             <button type="button" className={`${b.btn} ${b.quiet}`}
               disabled={hist.future.length === 0}
-              onClick={() => setHist(redo(hist))}>Redo</button>
+              onClick={() => setHist(redo(hist))}>
+              {tr("swMisc.gridRedo")}</button>
             <button type="button" className={`${b.btn} ${b.secondary}`}
               onClick={() => {
                 setHist(discard());
-                say("Discarded. Nothing was saved.");
-              }}>Discard</button>
+                say(tr("swMisc.gridDiscarded"));
+              }}>{tr("swMisc.gridDiscard")}</button>
             <button type="button" className={`${b.btn} ${b.primary}`}
-              onClick={save}>Save</button>
+              onClick={save}>{tr("swMisc.gridSave")}</button>
           </span>
         </div>
       )}

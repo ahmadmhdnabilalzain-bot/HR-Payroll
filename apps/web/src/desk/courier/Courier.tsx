@@ -1,3 +1,4 @@
+import { useLocale } from "../../i18n/LocaleProvider";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
@@ -22,6 +23,7 @@ import { PAPER_STEPS } from "../data";
  * one step. The letter's contents never appear here.
  */
 export function Courier(p: { rest: string[] }) {
+  const { t } = useLocale();
   const c = useDesk();
   const { state } = useDemo();
   const act = useDo();
@@ -32,64 +34,67 @@ export function Courier(p: { rest: string[] }) {
   const day = (iso: string): string => formatDate(iso, "en");
   const sendAll = (): void => act.logMany(ready.map((j) => ({ idea: IDEA,
     kind: "paper-step", ref: j.id, data: { step: "sent" } })),
-  `${String(ready.length)} ${ready.length === 1 ? "item" : "items"} ` +
-    "marked sent.");
+  t("swDesk.courierToastSent", { count: ready.length }));
   const bookRun = (): void => {
     act.book({ title: `Courier run: ${String(ready.length)} ` +
       `${ready.length === 1 ? "original" : "originals"}`,
     assigneeId: personFor(c.d, "hr"), dueDate: addDaysIso(c.asOf, 1),
     note: ready.map((j) => `${j.title} to ${j.destination}`).join("; ") },
     { idea: IDEA, kind: "run-book", ref: "run" },
-    "Courier run booked as a task.");
+    t("swDesk.courierToastRun"));
   };
   const late = jobs.filter((j) => j.state === "late").length;
   return (
-    <Page id="courier" title="Paper letters"
-      state={late > 0 ? { word: `${String(late)} late`, tone: "danger" }
-        : ready.length > 0 ? { word: `${String(ready.length)} ready` }
-          : { word: "Up to date", tone: "success" }}
-      lede="Letters that go out as signed originals: from ready to
-        delivered, one step at a time, with a run sheet for whoever
-        carries them."
-      {...(id === undefined ? {} : { back: { label: "Paper letters",
+    <Page id="courier" title={t("swDesk.courierTitle")}
+      state={late > 0 ? { word: t("swW2F.courierLateN",
+        { count: String(late) }), tone: "danger" }
+        : ready.length > 0 ? { word: t("swW2F.courierReadyN",
+          { count: String(ready.length) }) }
+          : { word: t("swW2F.courierUpToDate"), tone: "success" }}
+      lede={t("swDesk.courierLede")}
+      {...(id === undefined ? {} : { back: { label:
+        t("swDesk.courierTitle"),
         href: hrefOf("desk", "courier") } })}
       actions={<DownloadDoc filename="paper-letters"
         doc={() => queueDoc(c, jobs)} />}>
-      <Strip items={[["In the queue", jobs.filter((j) =>
+      <Strip items={[[t("swDesk.courierStatQueue"), jobs.filter((j) =>
         j.state !== "delivered").length],
-      ["Late", jobs.filter((j) => j.state === "late").length],
-      ["Ready for a courier", ready.length]]} />
+      [t("swDesk.courierStatLate"), jobs.filter((j) =>
+        j.state === "late").length],
+      [t("swDesk.courierStatReady"), ready.length]]} />
       {id === undefined && ready.length > 0 && (
-        <section className={s.card} aria-label="Ready for a courier">
-          <h2 className={s.cardTitle}>Ready for a courier</h2>
-          <p className={s.meta}>{String(ready.length)}{" "}
-            {ready.length === 1 ? "original is" : "originals are"} printed,
-            signed and stamped.</p>
+        <section className={s.card} aria-label={t("swDesk.courierStatReady")}>
+          <h2 className={s.cardTitle}>{t("swDesk.courierStatReady")}</h2>
+          <p className={s.meta}>{t("swDesk.courierReadyNote",
+            { count: ready.length })}</p>
           <div className={s.actions}>
             {!c.viewer.readOnly && (
               <>
                 <button type="button" className={`${b.btn} ${b.primary}`}
-                  onClick={sendAll}>Mark all as sent</button>
+                  onClick={sendAll}>
+                  {t("swDesk.courierMarkAll")}</button>
                 <button type="button" className={`${b.btn} ${b.secondary}`}
-                  onClick={bookRun}>Book the courier run</button>
+                  onClick={bookRun}>
+                  {t("swDesk.courierBookRun")}</button>
               </>)}
             <DownloadDoc filename="paper-run-sheet"
               doc={() => runSheetDoc(c, ready)} />
           </div>
         </section>)}
-      {shown.length === 0 ? <p className={s.muted}>Nothing to send.</p> : (
-        <ul className={s.list} aria-label="Paper letters">
+      {shown.length === 0 ? (
+        <p className={s.muted}>{t("swDesk.courierEmpty")}</p>
+      ) : (
+        <ul className={s.list} aria-label={t("swDesk.courierTitle")}>
           {shown.map((j) => <Card key={j.id} j={j} day={day} />)}
         </ul>)}
-      <Basis>Read from: signed letters of the kinds the company sends
-        on paper, and its own list of other originals. The step marks are
-        what people recorded; nothing is sent or posted by this page.</Basis>
+      <Basis>{t("swDesk.courierBasis")}</Basis>
     </Page>
   );
 }
 
 function Card(p: { j: Job; day(iso: string): string }) {
   const { j } = p;
+  const { t } = useLocale();
   const c = useDesk();
   const act = useDo();
   const entry = stepEntry(j);
@@ -100,13 +105,15 @@ function Card(p: { j: Job; day(iso: string): string }) {
           <a href={itemHref("desk", deskItemId("courier", j.id))}>
             {j.title}</a></h2>
         <Pill strong={j.state === "late"}>{j.state === "delivered"
-          ? "Delivered" : j.state === "late" ? "Late" : "In the queue"}
+          ? t("swDesk.courierDelivered") : j.state === "late"
+            ? t("swDesk.courierStatLate") : t("swDesk.courierStatQueue")}
         </Pill>
       </div>
-      <p className={s.meta}>For {c.name(j.employeeId)}. Goes to{" "}
-        {j.destination}; signed in ink by {j.signer}; due {p.day(j.dueOn)};{" "}
-        {j.by === "hand" ? "by hand" : "by courier"}.</p>
-      <ol className={s.names} aria-label="Steps">
+      <p className={s.meta}>{t(j.by === "hand" ? "swDesk.courierMetaHand"
+        : "swDesk.courierMetaCourier", { name: c.name(j.employeeId),
+        dest: j.destination, signer: j.signer,
+        due: p.day(j.dueOn) })}</p>
+      <ol className={s.names} aria-label={t("swDesk.courierSteps")}>
         {PAPER_STEPS.map((x) => {
           const hit = j.done.find((d) => d.step === x.id);
           return (

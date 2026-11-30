@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { fils, type Fils } from "@payroll/engine";
+import { useLocale } from "../../i18n/LocaleProvider";
 import { Money } from "../../ui/Money";
 import v from "./variable.module.css";
 
@@ -28,9 +29,10 @@ export function NameLink(p: { href: string; children: ReactNode }) {
 
 /** A clawback lowers pay: the word, then a minus sign and the amount. */
 export function Clawback(p: { amount: Fils; word?: boolean }) {
+  const { t } = useLocale();
   return (
     <span className={v.negative}>
-      {p.word !== false && <span>Clawback</span>}
+      {p.word !== false && <span>{t("swPay.comClawback")}</span>}
       <Money value={fils(-p.amount)} size="sm" signed />
     </span>
   );

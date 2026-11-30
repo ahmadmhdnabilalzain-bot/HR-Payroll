@@ -120,6 +120,7 @@ function Sheet(p: { section: SectionId }) {
               <kbd>↑</kbd><kbd>↓</kbd>{t("shell.keyMove")}{" "}
               <kbd>↵</kbd>{t("shell.keyOpen")}{" "}
               <kbd>P</kbd>{t("nav.indexKeys")}{" "}
+              {/* i18n-ok: keycap legend */}
               <kbd>Esc</kbd>{t("shell.keyClose")}
             </p>
           </div>

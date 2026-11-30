@@ -5928,6 +5928,33 @@ days, with several accounts).
   mcp-for-blender added. The setup script is .claude-setup/claude-setup.sh
   (packs: core, coding, security, design, motion, 3d, media, tools...).
 
+### 24dz. Owner rulings, 30 Nov 2026 evening: WPS and bank transfer, El Nilein logo, 'bank' wording
+- WPS and bank transfer are TWO flows (corrected the same evening; an earlier
+  version of this entry wrongly merged them). WPS is the SALARY route: the
+  salary file goes to the bank's WPS integration (the SIF file, the bank's
+  result lines, the 'Demo channel' in the demo). A BANK TRANSFER is the
+  separate flow for normal payments: suppliers, other payments, refunds.
+  Salary is never presented as an ordinary transfer, and ordinary payments
+  never as WPS. The old open question 24ba ('WPS file or transfer') is
+  closed with this.
+- El Nilein logo (24u): no logo image. The client name stays as TEXT. Closed.
+- Hospitality and logistics sector profiles (UAE-012): sector presets
+  (configuration data), built in task 19 (build-people-core).
+- 'Bank' wording: controller decision (technical, not a business choice):
+  the master repo's English screens say 'the company' wherever the client is
+  not a bank; 'the bank' stays in the demo's sample text and in places that
+  mean the client's bank (salary file, bank account). 'Central bank' is
+  removed from the request panel for every client.
+- Working rule from the owner: decide technical and domain questions from
+  UAE rules and standards first; ask the owner only about business choices.
+### 24dz. Built: Arabic sweep (30 Nov 2026, branch claude/build-arabic-sweep)
+- Every hard-coded English string found by scripts/find-hardcoded-english.mjs
+  is now in the en and ar catalogues (0 hits; a unit test keeps it at zero).
+  English wording is unchanged. Glossary and a native-review pack (9,851
+  texts, 395 risky terms) are in docs/arabic. RTL e2e passes on desktop and
+  phone. Detail: docs/verification/build-arabic-sweep-2026-11-30.md.
+
+
 ### 24dk. Built: payroll depth, items 1 to 8 (30 Nov 2026)
 - Built on claude/build-payroll-depth: gratuity accrual and liability
   report, loan self-request, recurring/unit/formula pay elements,
@@ -6109,6 +6136,22 @@ request types to wire into the workflow builder.
   tonight only if gated by 21:30 Dubai, otherwise they ship in the next
   deploy.
 
+## 24cw. Built: UI long-tail pass, concept D (30 Nov 2026)
+
+- Audit: `scripts/ui-conformance.mjs` walks 342 routed screens against
+  11 rules. Before: 0 of 342 conformed (`ui-conformance-before.md`).
+  After this pass: see `ui-conformance-after.md`.
+- The page head says one state word everywhere (default "Open"); OKR
+  heads say theirs. Hairline borders replace inset shadows and 2 to 3 px
+  side rules in CSS; shadow cards gone from the list, calendar and
+  chart cards. Home and Messages carry a Home crumb.
+- Ratchet: baseline 98 to 93 screens, every entry with a reason. The
+  rest are data lines that begin "No", amounts inside prose, one-word
+  filter chips and lazy pages; each is listed in the baseline.
+- Golden text regenerated for wording only, figures proven unchanged
+  (`golden-regeneration-2026-11-30.md`).
+- Not done: Arabic for the Intel module strings; the 360 and 768 walk.
+
 ### 24dm. Owner ruling: master repo, no packs; clients by duplicate and delete (30 Nov 2026)
 - The tenant, pack and edition idea does NOT apply. This repository is the
   MASTER with every feature built and on. For each client the owner
@@ -6257,3 +6300,47 @@ Pay benchmarks module already covers it from the client's own survey) and
 card auto-freeze (no card feature exists). Everything else excluded by the
 24j to 24l rulings stays excluded. No deployment (24dp). Details:
 docs/verification/intel-ideas-2026-11-30.md.
+## 24dq. Built: provider interface, Demo model, read-only MCP (task 30)
+PLT-011 beyond the rule-based finders, with NO real model call and no
+claim of one. `packages/ai`: provider contract and guard pipeline (per-
+client switch ON, redaction before any provider call, output masking,
+IT sees no pay, one audit line per question without the words). A
+labelled 'Demo model' answers offline from the existing rule table; the
+Assistant's drawer is 'Rules used' and shows which path answered and
+which guards ran. `packages/mcp`: read-only MCP server (5 tools) with
+seat and Hide amounts rules and a test block per seat. Render's filtered
+install excludes mcp and includes only the dependency-free ai package
+(proved on a fresh checkout). Guide for adding a real provider:
+docs/guides/adding-a-real-provider.md. Details and tests:
+docs/verification/ai-mcp-2026-11-30.md. Headline figures untouched.
+### 24dq. Built: deeper website and social insights (task 31, 30 Nov 2026)
+- Five analysis pages (visitor sources, campaigns, hiring funnel, pages and
+  posts, compare two periods) with explain drawers; a CSV import with a
+  rejection report and an optional skip-the-bad-rows mode; a source registry
+  with scheduled imports from a labelled Demo source (nothing runs by itself);
+  saved views and report PDFs on the letterhead; alert rules to the in-app
+  inbox only; a per-seat permission matrix (GM edits; IT never) and a privacy
+  page. Company-owned accounts only, no live platform call, no partnership
+  claim. Master repo: everything on; headline figures untouched. Details:
+  docs/verification/insights-deep-2026-11-30.md.
+
+### 24ea. Owner direction: insights entry, and the future MARKETING module (30 Nov 2026)
+- Social media insights and website insights stay SIMPLE: a module the client
+  presses; inside, a list of platforms (Instagram, Facebook, X, TikTok,
+  Snapchat, YouTube, LinkedIn), each with ONE 'Connect your account' button
+  (the client connects his own account; in the demo a labelled 'Demo
+  connection' behind a provider interface), plus a MAIN DASHBOARD that totals
+  all connected platforms (most active platform, engagement, growth, best post
+  and time) in plain words with explain drawers. Website insights the same
+  way with 'Connect your website'. Company-owned accounts only; no scraping.
+  Sent to build-insights-deep (task 31).
+- LATER, NOT BUILT NOW (not on the owner's priority list): a MARKETING module
+  family, called 'Social media and digital marketing', ONE group with three
+  categories: (1) digital social media; (2) digital marketing, including SEO
+  and the like; (3) the equivalent of SEO for AI agents and AI search (how
+  AI assistants and agents find, read and cite a company: often called
+  generative or answer engine optimisation). To be specified and built after
+  the current wave; sold as one group in client copies (24dm).
+- Process change (controller): remaining build sessions merge the newest
+  integration wave into their own branch and fix their own conflicts BEFORE
+  reporting done, so the controller's merges are clean and fast.
