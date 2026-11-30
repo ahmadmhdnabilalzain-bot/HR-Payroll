@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { hrefOf, type Route } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
+import { bizOfRoute, isBiz } from "../nav/biz";
 import { openIndex } from "../nav/indexStore";
 import { useNavPrefs } from "../nav/navPrefs";
 import { railCount, railFor, railOf, railRoute, type RailEntry,
@@ -29,7 +30,7 @@ export function Rail(p: { route: Route }) {
   const c = { data, state };
   const entries = railFor(seat);
   const word = wordOfRoute(seat, p.route, c);
-  const here = railOf(entries, word, p.route);
+  const here = railOf(entries, word, p.route, bizOfRoute(seat, p.route, c));
   const list = useRef<HTMLUListElement>(null);
   const [stop, setStop] = useState<RailId | null>(null);
   const tabStop = stop ?? here ?? entries[0]?.id ?? null;
@@ -100,7 +101,8 @@ export function Rail(p: { route: Route }) {
       <div className={s.foot}>
         <button type="button" className={s.footBtn}
           title={t("nav.allPages")} aria-haspopup="dialog"
-          onClick={() => openIndex(first(word))}>
+          onClick={() => openIndex(here !== null && isBiz(here) ? here
+            : first(word))}>
           <Glyph name="grid" />
           <span className={s.text}>{t("nav.allPages")}</span>
         </button>
@@ -150,7 +152,7 @@ function Row(p: { e: RailEntry; current: boolean; tabbable: boolean;
           tabIndex={-1} aria-haspopup="dialog"
           aria-label={t("nav.indexOf", { section: label })}
           title={t("nav.indexOf", { section: label })}
-          onClick={() => openIndex(p.e.section)}>
+          onClick={() => openIndex(p.e.index)}>
           <Glyph name="list" size={16} />
         </button>
       )}

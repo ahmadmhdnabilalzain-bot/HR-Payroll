@@ -13,7 +13,7 @@ import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { useTheme } from "../theme/ThemeProvider";
-import { navigate } from "../demo/route";
+import { hrefOf, navigate } from "../demo/route";
 import { interpret } from "../reports/ask/interpret";
 import { useAskContext } from "../reports/ask/useAsk";
 import { VIEWS } from "../views";
@@ -24,7 +24,8 @@ import { Icon } from "../ui/Icon";
 import { useMaskText } from "../ui/mask";
 import { Money } from "../ui/Money";
 import { useModal } from "../ui/presence";
-import { commands, ranked, type Command, type Group } from "./commands";
+import { commands, namesPage, ranked, type Command, type Group }
+  from "./commands";
 import { OPEN_COMMAND, type CommandMode } from "./commandBus";
 import { groupsFor, scopeOf, type Scope } from "./scope";
 import { lastInputWasKey } from "./openedBy";
@@ -153,10 +154,10 @@ function Palette(p: { onClose(): void; mode: CommandMode;
       ? "" : `, ${asked.filterText}`}`,
     hint: t(WORD.reports), keywords: "",
     ...(asked.note === "" ? {} : { detail: asked.note }),
-    href: `#/reports/${asked.rest.map(encodeURIComponent).join("/")}`,
+    href: hrefOf(asked.section, ...asked.rest),
     source: asked.target.label,
     ...(fig === null ? {} : { figure: fig }),
-    run: () => navigate("reports", ...asked.rest) }];
+    run: () => navigate(asked.section, ...asked.rest) }];
   const act = usePaletteActions(text);
   const recent: Command[] = nav.recent.filter((r) => text.trim() === "" ||
     r.label.toLowerCase().includes(text.trim().toLowerCase()))
@@ -169,7 +170,8 @@ function Palette(p: { onClose(): void; mode: CommandMode;
       .filter((c) => c.group === "actions")],
     people: ranked(all, text).filter((c) => c.group === "people"),
     go: ranked(all, text).filter((c) => c.group === "go"), recent };
-  const order = groupsFor(scope, text, act.commands.length > 0);
+  const named = namesPage(byGroup.go, text);
+  const order = groupsFor(scope, text, act.commands.length > 0, named);
   const ordered = order.flatMap((g) => byGroup[g]);
   const shown = ordered;
   const cur = shown[at];

@@ -1,9 +1,11 @@
 import { hrefOf } from "../demo/route";
 import type { Lang } from "../i18n/types";
+import { bizAreas, bizDef, bizFor, isBiz } from "./biz";
 import { areasFor, countOf, panelOf, routeOf, WORD_ORDER } from "./registry";
 import type { Viewer } from "./seats";
 import { shortOf } from "./short";
-import type { Area, NavCtx, SectionId } from "./types";
+import type { Area, BizId, IndexId, NavCtx, SectionId } from "./types";
+import type { T } from "../i18n/t";
 
 /**
  * The data behind the section index sheet ("All pages"): for one
@@ -30,6 +32,12 @@ export function indexSections(who: Viewer): SectionId[] {
   return WORD_ORDER.filter((s) => areasFor(who, s).length > 0);
 }
 
+/** The pills of the index sheet: the sections, then the businesses
+ * (Finance, Sales, Purchase, Stock) this seat has pages in. */
+export function indexPills(who: Viewer): IndexId[] {
+  return [...indexSections(who), ...bizFor(who)];
+}
+
 const rowOf = (a: Area, c: NavCtx, lang: Lang): IndexRow => {
   const r = routeOf(a, c);
   return { area: a, label: shortOf(a, lang), count: countOf(a, c),
@@ -43,9 +51,24 @@ const matches = (row: IndexRow, q: string): boolean => {
   return q.split(/\s+/).every((w) => hay.toLowerCase().includes(w));
 };
 
-export function indexGroups(who: Viewer, section: SectionId, c: NavCtx,
-  lang: Lang, more: string, query = ""): IndexGroup[] {
+/** A business's groups: its pages, linked where they live. */
+function bizGroups(who: Viewer, id: BizId,
+  c: NavCtx, lang: Lang, t: T): IndexGroup[] {
+  const list = bizAreas(who, id);
+  return bizDef(id).groups.map((g) => ({ id: g.id, label: t(g.label),
+    rows: list.filter((a) => g.has(a)).map((a) => rowOf(a, c, lang)) }))
+    .filter((g) => g.rows.length > 0);
+}
+
+export function indexGroups(who: Viewer, section: IndexId, c: NavCtx,
+  lang: Lang, more: string, query = "", t?: T): IndexGroup[] {
   const q = query.trim().toLowerCase();
+  if (isBiz(section)) {
+    if (t === undefined) return [];
+    return bizGroups(who, section, c, lang, t).map((g) => ({ ...g,
+      rows: g.rows.filter((r) => matches(r, q)) }))
+      .filter((g) => g.rows.length > 0);
+  }
   const placed = new Set<string>();
   const groups: IndexGroup[] = panelOf(who, section).map((g) => {
     g.areas.forEach((a) => placed.add(a.id));

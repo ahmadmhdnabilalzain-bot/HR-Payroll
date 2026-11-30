@@ -1,15 +1,15 @@
 import { useSyncExternalStore } from "react";
-import type { SectionId } from "./types";
+import type { IndexId } from "./types";
 
 /**
  * Which section's index sheet is open ("All pages"), or none. A tiny
  * store so the rail, the top bar, the palette and the phone's More tab
  * can all open the one sheet the shell mounts.
  */
-let open: SectionId | null = null;
+let open: IndexId | null = null;
 const subs = new Set<() => void>();
 
-export function openIndex(section: SectionId | null): void {
+export function openIndex(section: IndexId | null): void {
   if (open === section) return;
   open = section;
   subs.forEach((f) => f());
@@ -17,7 +17,7 @@ export function openIndex(section: SectionId | null): void {
 
 export const closeIndex = (): void => openIndex(null);
 
-export function useIndexOpen(): SectionId | null {
+export function useIndexOpen(): IndexId | null {
   return useSyncExternalStore((f) => {
     subs.add(f);
     return () => {

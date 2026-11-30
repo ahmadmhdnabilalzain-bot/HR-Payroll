@@ -32,7 +32,7 @@ export function AskBox(p: { autoFocus?: boolean;
       : t("swReports.askOpenedWith", { name: a.target.label,
         filter: a.filterText });
     toast.show(a.note === "" ? head : `${head} ${a.note}`);
-    navigate("reports", ...a.rest);
+    navigate(a.section, ...a.rest);
   };
   return (
     <section className={s.box} aria-labelledby="ask-report-title">
