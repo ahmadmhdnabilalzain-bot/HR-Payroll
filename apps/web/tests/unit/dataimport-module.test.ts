@@ -132,7 +132,7 @@ describe("Arabic parity of every string", () => {
   it("Arabic text is Arabic (identifiers aside)", () => {
     const same = Object.entries(WORDS).filter(([, v]) => v.en === v.ar)
       .map(([k]) => k);
-    expect(same.sort()).toEqual(["pastedName", "settingId"]);
+    expect(same.sort()).toEqual(["extraId", "pastedName", "settingId"]);
     expect(say("ar", "committed", { no: 4 })).toContain("4");
   });
 });

@@ -15,7 +15,7 @@ export const controls = {
   rulePayRun: "Prepares and signs off a pay run",
   ruleSalaryPay: "Sees salaries and signs off the run",
   ruleAccessPay: "Manages access and signs off the run",
-  ruleFileApprove: "Sends the salary file and signs off the run",
+  ruleFileApprove: "Sends the {salaryFile} and signs off the run",
   ruleOther: "Two duties kept apart",
   reasonNever: "Has never signed in",
   reasonStale: "No sign-in for {days} days",

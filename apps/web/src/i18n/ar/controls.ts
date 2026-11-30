@@ -17,7 +17,7 @@ export const controls: ArOf<typeof en> = {
   rulePayRun: "يُعدّ كشف الرواتب ويوقّع عليه",
   ruleSalaryPay: "يرى الرواتب ويوقّع على الدورة",
   ruleAccessPay: "يدير الصلاحيات ويوقّع على الدورة",
-  ruleFileApprove: "يرسل ملف الرواتب ويوقّع على الدورة",
+  ruleFileApprove: "يرسل {salaryFile} ويوقّع على الدورة",
   ruleOther: "مهمتان يجب الفصل بينهما",
   reasonNever: "لم يسجّل الدخول قط",
   reasonStale: "لا تسجيل دخول منذ {days} يومًا",

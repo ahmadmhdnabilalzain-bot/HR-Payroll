@@ -174,7 +174,7 @@ describe("the General manager", () => {
   });
   it("the settings page saves a version", async () => {
     page("gm", ["settings"]);
-    fireEvent.click(await screen.findByRole("checkbox"));
+    fireEvent.click((await screen.findAllByRole("checkbox"))[0]!);
     fireEvent.click(screen.getByRole("button", { name: "Save setting" }));
     expect(await screen.findByText("Version in force: 1")).toBeTruthy();
   });
