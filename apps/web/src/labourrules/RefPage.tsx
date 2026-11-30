@@ -217,7 +217,7 @@ function NotComputedList() {
   const emi = keys.filter(isEmiKey);
   const other = keys.filter((k) => !isEmiKey(k));
   const row = (k: string) => (
-    <li key={k} className={s.card}>
+    <li key={k} className={s.card} data-static="">
       <NotComputed lead={labelOf(o, k)} why={reasonOf(o, k)} />
     </li>);
   return (

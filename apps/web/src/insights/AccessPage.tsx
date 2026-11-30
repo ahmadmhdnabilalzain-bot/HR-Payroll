@@ -111,7 +111,8 @@ export function AccessPage() {
         <p className={l["note"]}>{say("se.depNote")}</p>
         <p className={l["note"]}>{say("se.roNote")}</p>
       </section>
-      <section className={l["card"]} aria-label={say("se.log.h")}>
+      <section className={l["card"]} aria-label={say("se.log.h")}
+        data-static="">
         <h2 className={l["h2"]}>{say("se.log.h")}</h2>
         {state.insSeats.length === 0 ? (
           <Empty compact title={say("se.log.none")} />) : (

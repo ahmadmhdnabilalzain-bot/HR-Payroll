@@ -184,7 +184,8 @@ export function SchedPage() {
         {note !== null && (
           <p className={l["note"]} role="status">{note}</p>)}
       </section>
-      <section className={l["card"]} aria-label={say("sc.histH")}>
+      <section className={l["card"]} aria-label={say("sc.histH")}
+        data-static="">
         <h2 className={l["h2"]}>{say("sc.histH")}</h2>
         {log.length === 0 ? <Empty compact title={say("sc.histNone")} /> : (
           <div className={c["scroll"]} role="region" tabIndex={0}

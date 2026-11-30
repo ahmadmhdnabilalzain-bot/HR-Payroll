@@ -5,7 +5,7 @@ import { poAudit } from "../../src/purchase/audit-po";
 import { rollOf } from "../../src/purchase/derive";
 import {
   DEFAULT_SETTINGS,
-  PURCHASE_INITIAL,
+  PURCHASE_EMPTY,
   type Invoice,
   type PurchaseState,
   type Receipt,
@@ -51,8 +51,8 @@ const saveA = (over: Partial<OrderInput> = {}, by = MAKER): PoAction =>
   ({ type: "pur-po-save", order: input(over), by, on: DAY });
 
 /** Two tiers: up to 5,000.00 the department head; above, head and GM. */
-const TWO: PurchaseState = { ...PURCHASE_INITIAL, settings: {
-  ...PURCHASE_INITIAL.settings, routes: [{ costCentre: "*", tiers: [
+const TWO: PurchaseState = { ...PURCHASE_EMPTY, settings: {
+  ...PURCHASE_EMPTY.settings, routes: [{ costCentre: "*", tiers: [
     { upToFils: 500_000, steps: ["department-head"] },
     { upToFils: null, steps: ["department-head", "gm"] }] }] } };
 

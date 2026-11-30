@@ -151,7 +151,8 @@ export function FxTab() {
   return (
     <>
       {api.canAct && api.s.role !== "it" && <FxForm />}
-      <section className={s.card} aria-label={say("list.title")}>
+      <section className={s.card} aria-label={say("list.title")}
+        {...(w.fx.length === 0 ? { "data-static": "" } : {})}>
         <h2 className={s.h2}>{say("list.title")}</h2>
         {w.fx.length === 0 ? <Empty compact title={say("list.none")} /> : (
           <ul className={s.list}>

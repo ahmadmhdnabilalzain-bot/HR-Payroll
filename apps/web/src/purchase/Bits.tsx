@@ -5,6 +5,7 @@ import { useDemo } from "../demo/state";
 import { Money } from "../ui/Money";
 import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import s from "../payables/payables.module.css";
+import pc from "./purchase.module.css";
 import type { Fils } from "./model";
 import type { Pur } from "./usePur";
 import type { Say, WordKey } from "./words";
@@ -52,8 +53,8 @@ const TABS: [WordKey, string[]][] = [
 /** The pages of Purchase, one row; the current one is marked. */
 export function Tabs(p: { at: string; say: Say }) {
   return (
-    <nav aria-label={p.say("tab.label")}>
-      <ul className={s.tabs}>
+    <nav aria-label={p.say("tab.label")} className={pc.nav}>
+      <ul className={`${s.tabs} ${pc.tabs}`}>
         {TABS.map(([k, rest]) => (
           <li key={k}>
             <a href={hrefOf("purchase", ...rest)}

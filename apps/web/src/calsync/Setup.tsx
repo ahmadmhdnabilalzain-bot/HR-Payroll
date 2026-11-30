@@ -131,7 +131,8 @@ export function CalsyncSetup() {
                 }}>{w("conn.disconnect", { who: name(k) })}</button>))}
           </div>
           {(["google", "outlook"] as const).map((k) => (
-            <div key={k} className={s.card} data-off="true">
+            // Needs the client's own account to connect: information only.
+            <div key={k} className={s.card} data-off="true" data-static="">
               <strong>{w(`conn.${k}`)}</strong>
               <span>{w("conn.notConnected")}</span>
             </div>))}

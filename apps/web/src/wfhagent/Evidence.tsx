@@ -25,7 +25,8 @@ export function Evidence(p: { rows: readonly EvidenceRow[]; who: string;
   const { t, lang } = useLocale();
   const min = (n: number) => t("wfh.minutes", { count: n });
   return (
-    <section className={s.card} aria-labelledby="wfh-ev">
+    // A container: each day inside carries its own "why" link.
+    <section className={s.card} aria-labelledby="wfh-ev" data-static="">
       <h2 id="wfh-ev" className={s.title}>{t("wfh.evidenceTitle")}</h2>
       <p className={s.muted}>{t("wfh.flagsNote")}</p>
       {p.rows.length === 0 ? <p className={s.text}>
