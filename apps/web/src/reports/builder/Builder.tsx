@@ -185,6 +185,7 @@ function Inner(p: {
               onRun={() => p.audit(ds.id, "pdf")}
               doc={() => resultPdfDoc(result, title, lang)} />
           </>)} />
+      <Labelled label={w("controls")}>
       <div className={s.grid}>
         <Card as="section" labelledBy="rb-source" className={s.span4}>
         <div className={s.group} role="group" aria-label={w("source")}
@@ -342,6 +343,7 @@ function Inner(p: {
         </div>
         </Card>
       </div>
+      </Labelled>
       <Labelled label={w("result")}><Card as="section" labelledBy="rb-result">
         <SectionHeader id="rb-result" level={2} title={w("result")} />
         {hide && (
