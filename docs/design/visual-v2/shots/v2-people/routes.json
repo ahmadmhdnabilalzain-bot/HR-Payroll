@@ -1,0 +1,758 @@
+[
+  {
+    "id": "people.everyone",
+    "hash": "#/people",
+    "label": "Everyone",
+    "broken": false
+  },
+  {
+    "id": "people.expiring",
+    "hash": "#/people/papers/expiring",
+    "label": "Documents expiring",
+    "broken": false
+  },
+  {
+    "id": "people.overview",
+    "hash": "#/people/team/overview",
+    "label": "Overview",
+    "broken": false
+  },
+  {
+    "id": "people.positions",
+    "hash": "#/people/team/positions",
+    "label": "Positions",
+    "broken": false
+  },
+  {
+    "id": "people.sites",
+    "hash": "#/people/team/sites",
+    "label": "Sites",
+    "broken": false
+  },
+  {
+    "id": "people.centres",
+    "hash": "#/people/team/cost-centres",
+    "label": "Cost centres",
+    "broken": false
+  },
+  {
+    "id": "people.appraisals",
+    "hash": "#/people/growth/appraisals",
+    "label": "Appraisals",
+    "broken": false
+  },
+  {
+    "id": "people.goals",
+    "hash": "#/people/growth/goals",
+    "label": "Goals",
+    "broken": false
+  },
+  {
+    "id": "people.performance",
+    "hash": "#/people/growth/performance",
+    "label": "Performance",
+    "broken": false
+  },
+  {
+    "id": "people.probation",
+    "hash": "#/people/growth/probation",
+    "label": "Probation",
+    "broken": false
+  },
+  {
+    "id": "people.org",
+    "hash": "#/people/team/org",
+    "label": "Org chart",
+    "broken": false
+  },
+  {
+    "id": "people.grades",
+    "hash": "#/people/team/grades",
+    "label": "Company grades",
+    "broken": false
+  },
+  {
+    "id": "people.requisitions",
+    "hash": "#/people/moves/requisitions",
+    "label": "Open positions",
+    "broken": false
+  },
+  {
+    "id": "people.board",
+    "hash": "#/people/moves/board",
+    "label": "Candidates",
+    "broken": false
+  },
+  {
+    "id": "people.offers",
+    "hash": "#/people/moves/offers",
+    "label": "Offers",
+    "broken": false
+  },
+  {
+    "id": "people.vacancies",
+    "hash": "#/people/moves/vacancies",
+    "label": "Advertised jobs",
+    "broken": false
+  },
+  {
+    "id": "people.joiners",
+    "hash": "#/people/moves/joiners",
+    "label": "Joiners",
+    "broken": false
+  },
+  {
+    "id": "people.leavers",
+    "hash": "#/people/moves/leavers",
+    "label": "Leavers",
+    "broken": false
+  },
+  {
+    "id": "people.transfers",
+    "hash": "#/people/moves/transfers",
+    "label": "Transfers",
+    "broken": false
+  },
+  {
+    "id": "people.end",
+    "hash": "#/people/moves/end",
+    "label": "Resignations",
+    "broken": false
+  },
+  {
+    "id": "people.staff-requests",
+    "hash": "#/people/papers/requests",
+    "label": "Staff requests",
+    "broken": false
+  },
+  {
+    "id": "people.letters",
+    "hash": "#/people/papers/letters",
+    "label": "Letters",
+    "broken": false
+  },
+  {
+    "id": "people.visas",
+    "hash": "#/people/papers/visas",
+    "label": "Visas",
+    "broken": false
+  },
+  {
+    "id": "people.warnings",
+    "hash": "#/people/papers/warnings",
+    "label": "Warnings",
+    "broken": false
+  },
+  {
+    "id": "people.compliance",
+    "hash": "#/people/papers/compliance",
+    "label": "Checks and dates",
+    "broken": false
+  },
+  {
+    "id": "people.calendar",
+    "hash": "#/people/papers/calendar",
+    "label": "Due dates",
+    "broken": false
+  },
+  {
+    "id": "people.emiratisation",
+    "hash": "#/people/papers/emiratisation",
+    "label": "Emiratisation",
+    "broken": false
+  },
+  {
+    "id": "people.pension",
+    "hash": "#/people/papers/pension",
+    "label": "Pension",
+    "broken": false
+  },
+  {
+    "id": "people.skills",
+    "hash": "#/people/talent/skills",
+    "label": "Skills",
+    "broken": false
+  },
+  {
+    "id": "people.training",
+    "hash": "#/people/talent/training",
+    "label": "Training and learning",
+    "broken": false
+  },
+  {
+    "id": "people.surveys",
+    "hash": "#/people/talent/surveys",
+    "label": "Engagement surveys",
+    "broken": false
+  },
+  {
+    "id": "people.insurance",
+    "hash": "#/people/safety/insurance",
+    "label": "Health insurance",
+    "broken": false
+  },
+  {
+    "id": "people.incidents",
+    "hash": "#/people/safety/incidents",
+    "label": "Safety incidents",
+    "broken": false
+  },
+  {
+    "id": "people.iloe",
+    "hash": "#/people/safety/iloe",
+    "label": "ILOE insurance",
+    "broken": false
+  },
+  {
+    "id": "people.policies",
+    "hash": "#/people/safety/policies",
+    "label": "Policies",
+    "broken": false
+  },
+  {
+    "id": "people.profile-changes",
+    "hash": "#/people/requests/changes",
+    "label": "Profile changes",
+    "broken": false
+  },
+  {
+    "id": "people.travel",
+    "hash": "#/people/requests/travel",
+    "label": "Travel and tickets",
+    "broken": false
+  },
+  {
+    "id": "people.helpdesk",
+    "hash": "#/people/requests/helpdesk",
+    "label": "HR help desk",
+    "broken": false
+  },
+  {
+    "id": "people.exit",
+    "hash": "#/people/exit",
+    "label": "Exit interviews",
+    "broken": false
+  },
+  {
+    "id": "people.signatures",
+    "hash": "#/people/files/signatures",
+    "label": "E-signatures",
+    "broken": false
+  },
+  {
+    "id": "people.documents",
+    "hash": "#/people/files/documents",
+    "label": "Document library",
+    "broken": false
+  },
+  {
+    "id": "people.comp-plan",
+    "hash": "#/reports/comp-plan",
+    "label": "Compensation planning",
+    "broken": false
+  },
+  {
+    "id": "people.workforce-plan",
+    "hash": "#/reports/workforce-plan",
+    "label": "Workforce planning",
+    "broken": false
+  },
+  {
+    "id": "people.new-employee",
+    "hash": "#/people/more/new",
+    "label": "New employee",
+    "broken": false
+  },
+  {
+    "id": "people.letter-codes",
+    "hash": "#/people/verify/letters",
+    "label": "Verifiable letters",
+    "broken": false
+  },
+  {
+    "id": "people.letter-check",
+    "hash": "#/people/verify/check",
+    "label": "Check a letter",
+    "broken": false
+  },
+  {
+    "id": "people.doc-intake",
+    "hash": "#/people/verify/intake",
+    "label": "Document intake",
+    "broken": false
+  },
+  {
+    "id": "people.doc-expiry",
+    "hash": "#/people/verify/expiry",
+    "label": "Expiry list",
+    "broken": false
+  },
+  {
+    "id": "people.signing-profiles",
+    "hash": "#/people/esign/profiles",
+    "label": "Signing profiles",
+    "broken": false
+  },
+  {
+    "id": "people.signing-links",
+    "hash": "#/people/esign/links",
+    "label": "Signing links",
+    "broken": false
+  },
+  {
+    "id": "people.signing-link",
+    "hash": "#/people/esign/link",
+    "label": "Send to sign",
+    "broken": false
+  },
+  {
+    "id": "people.referrals",
+    "hash": "#/people/moves/referrals",
+    "label": "Referrals and agencies",
+    "broken": false
+  },
+  {
+    "id": "people.hiring-budget",
+    "hash": "#/people/hiring/budget",
+    "label": "Hiring budget",
+    "broken": false
+  },
+  {
+    "id": "people.hiring-requests",
+    "hash": "#/people/hiring/requests",
+    "label": "Hiring requests",
+    "broken": false
+  },
+  {
+    "id": "people.gov-letters",
+    "hash": "#/people/papers/gov-letters",
+    "label": "Government letters",
+    "broken": false
+  },
+  {
+    "id": "people.waiting-hr",
+    "hash": "#/people/papers/waiting",
+    "label": "Waiting on HR",
+    "broken": false
+  },
+  {
+    "id": "people.pro-cases",
+    "hash": "#/people/papers/pro",
+    "label": "PRO cases",
+    "broken": false
+  },
+  {
+    "id": "people.calibration",
+    "hash": "#/people/growth/appraisals/cyc-2026/calibration",
+    "label": "Calibration and sign-off",
+    "broken": false
+  },
+  {
+    "id": "people.documents-all",
+    "hash": "#/doc",
+    "label": "Documents",
+    "broken": false
+  },
+  {
+    "id": "people.recruiting",
+    "hash": "#/people/recruiting",
+    "label": "Recruiting",
+    "broken": false
+  },
+  {
+    "id": "people.rec-board",
+    "hash": "#/people/recruiting/board",
+    "label": "Pipeline board",
+    "broken": false
+  },
+  {
+    "id": "people.rec-interviews",
+    "hash": "#/people/recruiting/interviews",
+    "label": "Interviews",
+    "broken": false
+  },
+  {
+    "id": "people.rec-offers",
+    "hash": "#/people/recruiting/offers",
+    "label": "Recruiting offers",
+    "broken": false
+  },
+  {
+    "id": "people.rec-reports",
+    "hash": "#/people/recruiting/reports",
+    "label": "Recruiting reports",
+    "broken": false
+  },
+  {
+    "id": "people.docread",
+    "hash": "#/docread",
+    "label": "Documents read",
+    "broken": false
+  },
+  {
+    "id": "intel.whatif",
+    "hash": "#/intel/whatif",
+    "label": "Labour-law what-if",
+    "broken": false
+  },
+  {
+    "id": "intel.org-merge",
+    "hash": "#/intel/merge",
+    "label": "Structure sandbox",
+    "broken": false
+  },
+  {
+    "id": "intel.emiratisation",
+    "hash": "#/intel/emiratisation",
+    "label": "Emiratisation optimiser",
+    "broken": false
+  },
+  {
+    "id": "intel.pay-equity",
+    "hash": "#/intel/equity",
+    "label": "Pay equity",
+    "broken": false
+  },
+  {
+    "id": "intel.settings",
+    "hash": "#/intel/settings",
+    "label": "Workforce intelligence",
+    "broken": false
+  },
+  {
+    "id": "intel.fraud",
+    "hash": "#/intel/fraud",
+    "label": "Payroll checks",
+    "broken": false
+  },
+  {
+    "id": "intel.passport",
+    "hash": "#/intel/passport",
+    "label": "Site passport",
+    "broken": false
+  },
+  {
+    "id": "intel.binder",
+    "hash": "#/intel/binder",
+    "label": "Case binder",
+    "broken": false
+  },
+  {
+    "id": "intel.stepup",
+    "hash": "#/intel/step-up",
+    "label": "Step-up sign-off",
+    "broken": false
+  },
+  {
+    "id": "intel.latency",
+    "hash": "#/intel/latency",
+    "label": "Sign-off speed",
+    "broken": false
+  },
+  {
+    "id": "intel.routing",
+    "hash": "#/intel/routing",
+    "label": "Sign-off routing",
+    "broken": false
+  },
+  {
+    "id": "intel.law",
+    "hash": "#/intel/law",
+    "label": "Law watch",
+    "broken": false
+  },
+  {
+    "id": "intel.gov-settings",
+    "hash": "#/intel/governance-settings",
+    "label": "Governance settings",
+    "broken": false
+  },
+  {
+    "id": "intel.exit",
+    "hash": "#/intel/exit",
+    "label": "Regulated exits",
+    "broken": false
+  },
+  {
+    "id": "intel.knowledge",
+    "hash": "#/intel/knowledge",
+    "label": "Leaver knowledge",
+    "broken": false
+  },
+  {
+    "id": "intel.survey",
+    "hash": "#/intel/survey",
+    "label": "Exit follow-up survey",
+    "broken": false
+  },
+  {
+    "id": "intel.alumni",
+    "hash": "#/intel/alumni",
+    "label": "Alumni",
+    "broken": false
+  },
+  {
+    "id": "intel.decisions",
+    "hash": "#/intel/decisions",
+    "label": "Decision log",
+    "broken": false
+  },
+  {
+    "id": "intel.retention",
+    "hash": "#/intel/retention",
+    "label": "Retention prompts",
+    "broken": false
+  },
+  {
+    "id": "intel.pulse",
+    "hash": "#/intel/pulse",
+    "label": "Weekly pulse",
+    "broken": false
+  },
+  {
+    "id": "intel.concerns",
+    "hash": "#/intel/concerns",
+    "label": "Concerns",
+    "broken": false
+  },
+  {
+    "id": "intel.room",
+    "hash": "#/intel/room",
+    "label": "Data room",
+    "broken": false
+  },
+  {
+    "id": "intel.esg",
+    "hash": "#/intel/esg",
+    "label": "Workforce ESG report",
+    "broken": false
+  },
+  {
+    "id": "intel.culture-settings",
+    "hash": "#/intel/culture-settings",
+    "label": "Culture modules",
+    "broken": false
+  },
+  {
+    "id": "intel.bus-factor",
+    "hash": "#/intel/bus-factor",
+    "label": "Bus-factor",
+    "broken": false
+  },
+  {
+    "id": "intel.skills",
+    "hash": "#/intel/skills",
+    "label": "Skills and gigs",
+    "broken": false
+  },
+  {
+    "id": "intel.ramp",
+    "hash": "#/intel/ramp",
+    "label": "New-hire progress",
+    "broken": false
+  },
+  {
+    "id": "intel.one-on-one",
+    "hash": "#/intel/one-on-one",
+    "label": "1-on-1 brief",
+    "broken": false
+  },
+  {
+    "id": "intel.role-creep",
+    "hash": "#/intel/role-creep",
+    "label": "Role review prompts",
+    "broken": false
+  },
+  {
+    "id": "intel.contractors",
+    "hash": "#/intel/contractors",
+    "label": "Contractor signals",
+    "broken": false
+  },
+  {
+    "id": "intel.clash",
+    "hash": "#/intel/clash",
+    "label": "Calendar check",
+    "broken": false
+  },
+  {
+    "id": "intel.housing",
+    "hash": "#/intel/housing",
+    "label": "Housing and beds",
+    "broken": false
+  },
+  {
+    "id": "intel.ppe",
+    "hash": "#/intel/ppe",
+    "label": "Kit and uniform",
+    "broken": false
+  },
+  {
+    "id": "intel.roll-call",
+    "hash": "#/intel/roll-call",
+    "label": "Roll-call",
+    "broken": false
+  },
+  {
+    "id": "intel.ops-settings",
+    "hash": "#/intel/ops-settings",
+    "label": "Insight and operations",
+    "broken": false
+  },
+  {
+    "id": "ip.liability",
+    "hash": "#/intel-pay/liability",
+    "label": "Liability ticker",
+    "broken": false
+  },
+  {
+    "id": "ip.wps",
+    "hash": "#/intel-pay/wps",
+    "label": "File check",
+    "broken": false
+  },
+  {
+    "id": "ip.recurring",
+    "hash": "#/intel-pay/recurring",
+    "label": "Recurring charges",
+    "broken": false
+  },
+  {
+    "id": "ip.holdback",
+    "hash": "#/intel-pay/holdback",
+    "label": "Commission hold-back",
+    "broken": false
+  },
+  {
+    "id": "ip.slider",
+    "hash": "#/intel-pay/slider",
+    "label": "Compensation slider",
+    "broken": false
+  },
+  {
+    "id": "ip.travel",
+    "hash": "#/intel-pay/travel",
+    "label": "Business travel",
+    "broken": false
+  },
+  {
+    "id": "ip.dependants",
+    "hash": "#/intel-pay/dependants",
+    "label": "Dependants",
+    "broken": false
+  },
+  {
+    "id": "ip.lattice",
+    "hash": "#/intel-pay/lattice",
+    "label": "Career lattice",
+    "broken": false
+  },
+  {
+    "id": "ip.settings",
+    "hash": "#/intel-pay/settings",
+    "label": "Pay intelligence settings",
+    "broken": false
+  },
+  {
+    "id": "people.docgaps",
+    "hash": "#/docgaps",
+    "label": "Missing documents",
+    "broken": false
+  },
+  {
+    "id": "people.hire-cost",
+    "hash": "#/hirecost",
+    "label": "Hiring costs",
+    "broken": false
+  },
+  {
+    "id": "people.hire-emirati",
+    "hash": "#/hirecost/emirati",
+    "label": "Emiratisation plan",
+    "broken": false
+  },
+  {
+    "id": "people.net-manage",
+    "hash": "#/intranet/manage",
+    "label": "News and pages",
+    "broken": false
+  },
+  {
+    "id": "people.labour-hire",
+    "hash": "#/labourrules/hire",
+    "label": "Hire reminders",
+    "broken": false
+  },
+  {
+    "id": "people.labour-exit",
+    "hash": "#/labourrules/exit",
+    "label": "Leavers and dues",
+    "broken": false
+  },
+  {
+    "id": "people.labour-notice",
+    "hash": "#/labourrules/notice",
+    "label": "Notice and leave",
+    "broken": false
+  },
+  {
+    "id": "people.letter-library",
+    "hash": "#/mailmerge",
+    "label": "Letter library",
+    "broken": false
+  },
+  {
+    "id": "people.letter-batches",
+    "hash": "#/mailmerge/batches",
+    "label": "Letter batches",
+    "broken": false
+  },
+  {
+    "id": "people.part-time",
+    "hash": "#/parttime",
+    "label": "Part-time workers",
+    "broken": false
+  },
+  {
+    "id": "people.probation-check",
+    "hash": "#/parttime/probation",
+    "label": "Probation check",
+    "broken": false
+  },
+  {
+    "id": "people.terms",
+    "hash": "#/pterms/people",
+    "label": "Terms and categories",
+    "broken": false
+  },
+  {
+    "id": "people.rec-postings",
+    "hash": "#/people/recruiting/postings",
+    "label": "Job postings",
+    "broken": false
+  },
+  {
+    "id": "people.rec-pool-match",
+    "hash": "#/people/recruiting/pool-match",
+    "label": "Pool and alumni",
+    "broken": false
+  },
+  {
+    "id": "people.review360",
+    "hash": "#/review360",
+    "label": "360 feedback",
+    "broken": false
+  },
+  {
+    "id": "people.ninebox",
+    "hash": "#/people/growth/appraisals/cyc-2026/nine-box",
+    "label": "Nine-box",
+    "broken": false
+  },
+  {
+    "id": "people.suspension",
+    "hash": "#/suspension",
+    "label": "Suspension",
+    "broken": false
+  }
+]
