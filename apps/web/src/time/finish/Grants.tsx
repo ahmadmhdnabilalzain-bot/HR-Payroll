@@ -2,12 +2,15 @@ import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { dayText } from "../../people/words";
-import { Status, Stack } from "../../people/papers/Status";
+import { Stack } from "../../people/papers/Status";
 import type { Tone } from "../../people/papers/words";
 import s from "../../people/team/team.module.css";
 import b from "../../ui/button.module.css";
+import { Card, StatusChip } from "../../ui/kit";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
+import { kitTone } from "../more/kitTone";
+import mo from "../more/MoreV2.module.css";
 import { F, fill } from "./words";
 
 const W = F.grants;
@@ -82,8 +85,10 @@ export function Grants() {
       aria-label={`${label}: ${who}`} onClick={go}>{label}</button>);
   return (
     <>
+      <Card pad="none" className={mo.card}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => `${r.name} ${r.reason}`}
+        avatar={(r) => ({ id: r.name, name: r.name })}
         segments={[
           { id: "all", label: W.all, match: () => true },
           { id: "wait", label: W.waiting, match: (r) => r.now === "waiting" },
@@ -96,7 +101,7 @@ export function Grants() {
           { key: "w", label: W.why, render: (r) => (
             <Stack main={r.reason} sub={r.by} />) },
           { key: "s", label: W.status, render: (r) => (
-            <Status word={word(r)} tone={TONE[r.now]} />) },
+            <StatusChip tone={kitTone(TONE[r.now])}>{word(r)}</StatusChip>) },
           { key: "x", label: "", end: true, render: (r) => {
             if (r.approvalId === null) return null;
             if (r.now === "waiting") {
@@ -119,9 +124,10 @@ export function Grants() {
         actions={state.role !== "hr" ? undefined : (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpen(true)}>{W.add}</button>)} />
-      <section className={s.after}>
-        <p className={s.note}>{data.finish.grantNote}</p>
-      </section>
+      </Card>
+      <Card pad="md" className={mo.card}>
+        <p className={`${s.note} ${mo.foot}`}>{data.finish.grantNote}</p>
+      </Card>
       <ApprovalForm key={state.nextFinish} open={open} title={W.form}
         maker={nameOf(hrId)} checker={nameOf(gmId)}
         submitLabel={W.submit} onClose={() => setOpen(false)}

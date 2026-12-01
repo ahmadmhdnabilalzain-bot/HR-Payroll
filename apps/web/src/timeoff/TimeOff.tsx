@@ -78,9 +78,10 @@ function Balances(q: { id: string }) {
             : whole ? t("timeoff.annualLeft", dayVars(rolled, lang))
               : t("timeoff.annualLeft", dayCountVars(bal.availableDays,
                 lang))}
-          sub={bal === null ? undefined : (bal.basis ?? t("timeoff.annualMade", {
-            accrued: d(bal.accruedHalves), taken: d(bal.takenHalves),
-            pending: d(bal.pendingHalves) }))} />
+          sub={bal === null ? undefined : (bal.basis ??
+            t("timeoff.annualMade", {
+              accrued: d(bal.accruedHalves), taken: d(bal.takenHalves),
+              pending: d(bal.pendingHalves) }))} />
         <StatTile href={href} icon={ShieldCheck} label={t("timeoff.sick")}
           value={t("timeoff.sickUsed", dayVars(sick, lang))}
           sub={t("timeoff.sickNote")} />

@@ -57,6 +57,7 @@ export function LeaveFor() {
         actions={(
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => setOpen(true)}>{W.button}</button>)} />
+      </Card>
       <ApprovalForm key={state.nextRequest} open={open} title={W.title}
         maker={names.name(hr)} checker={W.manager}
         submitLabel={W.submit} onClose={() => setOpen(false)}
