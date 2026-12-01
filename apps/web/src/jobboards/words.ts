@@ -50,7 +50,7 @@ export const CONN = {
 } as const;
 
 /** Every line on the job-board screens. Placeholders in {braces} are the
- * same in both languages. Nothing here says "approved". */
+ * same in both languages. Steps are signed off, booked or declined. */
 export const W = {
   title: { en: "Job boards (Demo connectors)",
     ar: "لوحات الوظائف (موصلات تجريبية)" },

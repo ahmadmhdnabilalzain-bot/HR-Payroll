@@ -122,9 +122,9 @@ export function reportRows(log: readonly JbEntry[],
   : ReportRow[] {
   return CONNECTORS.map((c): ReportRow => {
     const views = reqKeys.map((k) => statusOf(log, k, c.id));
-    const costed = views.filter((v) => v.cost !== null);
-    const cost = costed.reduce((sum, v) => sum + (v.cost ?? fils(0n)),
-      fils(0n));
+    const costed = views.flatMap((v) => v.cost === null ? [] : [v]);
+    const total = costed.reduce<bigint>((sum, v) => sum +
+      BigInt(v.cost ?? 0), 0n);
     const costedApps = costed.reduce((n, v) => n + v.received, 0);
     const applications = views.reduce((n, v) => n + v.received, 0);
     const src = sourceOf(c);
@@ -134,9 +134,9 @@ export function reportRows(log: readonly JbEntry[],
       applications,
       onPipeline: candidates.filter((x) => x.source === src &&
         !x.closed && reqKeys.includes(x.requisitionId)).length,
-      cost, costed: costed.length,
+      cost: fils(total), costed: costed.length,
       perApplication: costedApps === 0 ? null
-        : fils(cost / BigInt(costedApps)),
+        : fils(total / BigInt(costedApps)),
     };
   });
 }
