@@ -7,21 +7,23 @@ import { Outside } from "../../shell/Outside";
 import { TalentGate } from "../switch/Gate";
 import { DevList } from "./List";
 import { PlanPage } from "./PlanPage";
+import { seatMayOpen } from "./model";
 import { W } from "./words";
 import { useLocale } from "../../i18n/LocaleProvider";
 
 /**
  * `#/talent-devplan/...`: list (default), person/<id>. HR, the General
- * manager, the line manager and the employee; IT has none of it. The
- * shell lets a typed path through, so the role is checked here, then the
- * switch (TalentGate, which shows the "not on" page while it is off). An
- * employee with the list opened goes straight to their own plan.
+ * manager, the line manager and the employee; IT and read-only seats have
+ * none of it. The shell lets a typed path through, so the switch is
+ * checked first (TalentGate shows the "not on" page while it is off),
+ * then the seat. An employee with the list opened goes straight to their
+ * own plan.
  */
 export function DevplanView(p: ViewProps) {
   const { data, state } = useDemo();
   const { lang } = useLocale();
   const [page, id] = p.rest;
-  const allowed = state.role !== "it";
+  const allowed = seatMayOpen(state);
   const on = state.talentOn.devplan;
   const me = state.meId ?? personFor(data, state.role);
   useEffect(() => {
@@ -30,10 +32,9 @@ export function DevplanView(p: ViewProps) {
       navigate("talent-devplan", "person", me);
     }
   }, [page, allowed, on, state.role, me]);
-  if (!allowed) return <Outside />;
   return (
     <TalentGate id="devplan" title={W.gateTitle[lang]}>
-      {(() => {
+      {!allowed ? <Outside /> : (() => {
         switch (page) {
           case undefined:
           case "list": return <DevList />;

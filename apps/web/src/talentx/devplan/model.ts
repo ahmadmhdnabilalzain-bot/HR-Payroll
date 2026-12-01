@@ -136,6 +136,12 @@ export function stageOf(p: Plan): Stage {
   return "draft";
 }
 
+/** A seat may open the plan pages at all: not IT, and not a read-only
+ * seat (the chairman's board, the auditor), which lists no plan area. */
+export function seatMayOpen(s: { role: Role; readOnly: boolean }): boolean {
+  return s.role !== "it" && s.readOnly !== true;
+}
+
 /** Only HR and the General manager see every plan; a line manager sees
  * their own reports' plans; an employee sees their own; IT sees none. */
 export function canSeePlan(w: Who, personId: string): boolean {

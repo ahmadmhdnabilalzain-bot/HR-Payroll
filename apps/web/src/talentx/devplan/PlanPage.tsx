@@ -14,13 +14,13 @@ import s from "./devplan.module.css";
 
 /**
  * `#/talent-devplan/person/<id>`: one plan. Who may open it is checked
- * here (HR, the General manager, the line manager, the employee); IT
- * and anyone else get the "not for you" page.
+ * here (HR, the General manager, the line manager, the employee); IT,
+ * read-only seats and anyone else get the "not for you" page.
  */
 export function PlanPage(p: { id: string }) {
   const o = useDev();
   const { say } = o;
-  if (o.state.role === "it" || !o.seeHere(p.id)) return <Outside />;
+  if (!o.seatOk || !o.seeHere(p.id)) return <Outside />;
   const plan = planOf(o.view, p.id);
   const name = o.data.people.person(p.id) === null ? p.id : o.name(p.id);
   if (plan === undefined) {

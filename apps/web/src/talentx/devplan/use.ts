@@ -4,8 +4,9 @@ import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
-import { canEditPlan, canSeePlan, canSign, refusal, undoRefusal,
-  type Payload, type Signer, type View, type Who } from "./model";
+import { canEditPlan, canSeePlan, canSign, refusal, seatMayOpen,
+  undoRefusal, type Payload, type Signer, type View, type Who }
+  from "./model";
 import { devView } from "./state";
 import { useSay, type WKey } from "./words";
 
@@ -34,6 +35,7 @@ export function useDev() {
     skills.find((s) => s.id === id)?.name ?? id;
   const stamp = { by: me, role: state.role, on: data.people.asOf };
   const people = data.people.people().filter((p) => p.status !== "left");
+  const seatOk = seatMayOpen(state);
   const seeHere = (personId: string): boolean =>
     canSeePlan(whoFor(personId), personId);
   const editHere = (personId: string): boolean =>
@@ -66,7 +68,7 @@ export function useDev() {
     toast.show(say("undoneToast"));
   };
   return { data, state, lang, say, toast, view, me, day, name, roleOf,
-    skills, skillName, people, seeHere, editHere, signHere, whoFor,
+    skills, skillName, people, seatOk, seeHere, editHere, signHere, whoFor,
     act, undo, stamp, stageWord: (stage: string): string =>
       say(`st_${stage.replace(/-/g, "_")}` as WKey) };
 }
