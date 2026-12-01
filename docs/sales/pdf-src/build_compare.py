@@ -6,12 +6,6 @@ def page(n,body):
     return f'<section class="page pg{n}"><div class="top"><span>MubinFlow compared with Keka</span><span>MubinFlow demonstration, 1 December 2026</span></div>{body}<div class="foot"><span>Keka: public pages and help centre, read 1 December 2026 (page 5). MubinFlow figures: fictional demonstration company.</span><span>Page {n} of 5</span></div></section>'
 P1="""<h1>MubinFlow compared with Keka</h1>
 <p class="sub">One platform for a UAE bank's people, pay, service desk and books, with the controls a bank's risk team tests, each shown on screen.</p>
-<h2>What a bank needs from an HR and payroll platform</h2>
-<ul>
-<li>A pay run that <b>cannot be released</b> while one person cannot be paid, and that no single person releases alone.</li>
-<li>Controls an auditor can <b>test</b>: separation of duties, a fresh code on money routes, a trail that shows tampering.</li>
-<li>HR, permits, the service desk and the books on <b>one record</b>, with access limited by role.</li>
-</ul>
 <h2>Where the demonstration shows more</h2>
 <table><tr><th style="width:4%">#</th><th style="width:25%">Difference</th><th style="width:36%">MubinFlow: what you see, with numbers</th><th>Keka: what its pages describe</th></tr>
 <tr><td>1</td><td class="f">Breadth: books and purchasing inside the platform</td><td>Books and purchasing open inside the same product: trial balance AED 1,222,095.94 over 26 accounts; requisition to matched bill.</td><td>Product areas listed: HR records, payroll, hiring, time and attendance, performance and project operations [K1], and a helpdesk [K6]. Accounting is by integration [K2, K12].</td></tr>
@@ -19,6 +13,10 @@ P1="""<h1>MubinFlow compared with Keka</h1>
 <tr><td>3</td><td class="f">Permits as PRO cases with an outside firm</td><td>8 PRO cases, 2 waiting on HR; a PRO coordinator seat with its own Home (18 documents needing action).</td><td>Visa tracking, cancellation workflows and alerts [K10]; expiry tracking [K1].</td></tr>
 <tr><td>4</td><td class="f">Customer and staff tickets on one desk</td><td>Queues: Customer service, Digital banking support, IT help, HR help; 11 open tickets; first response 79% (11 of 14) within limit.</td><td>HR, IT, Finance and Admin queries, with SLAs and escalation [K6].</td></tr><tr><td>5</td><td class="f">A fresh code before a money action the bank chooses</td><td>"Second step": the bank chooses which actions ask for a code again, including pay run sign-off and bank detail change. The code in the demonstration is a labelled test code; what you see is the choice and the prompt.</td><td>A second step when logging in, by text message or email [K14]; employee bank verification, whose status returns to Not Initiated when bank details change [K15].</td></tr>
 </table>
+<h2>What each product opens on: the difference is what the first screen is for</h2>
+<table class="panel"><tr><td style="width:62%"><img src="home-hr.jpg" alt="MubinFlow Home as the HR manager"><div class="cap"><b>MubinFlow Home</b>, HR manager, demonstration company: the month's net pay (AED 933,730.94 to 31 people), "2 bank details are missing, pay is held", AED 25,300.00 held out, "4 waiting for you" and the October pay run at step 2 of 5.</div></td>
+<td class="kk"><div class="cap"><b>Keka dashboard</b>, as described on its help page "Using the dashboard" [K24], read 1 December 2026. Quick Access widgets: web clock-in and clock-out, inbox tasks, the next holiday, who is on leave or working remotely, leave balances and quick links. A Wall for announcements, posts, polls, praise, birthdays and work anniversaries. Admins arrange the widgets.<br><br>The Keka description is the page's own; no Keka screenshot is reproduced. Keka's first screen is a workspace and wall; MubinFlow's is the month's pay, the decisions waiting and the controls.</div></td></tr></table>
+
 """
 P1=P1.replace('K22','K22')
 P2="<h2>Breadth, and a tamper-evident audit chain</h2>"+tbl([
@@ -67,9 +65,10 @@ P5="""<h2>The proposal: a pilot on your own structure</h2>
 <tr><td>K20</td><td>help.keka.com: Navigating the Partial Salary Hold Feature</td><td>Search excerpt</td></tr>
 <tr><td>K21</td><td>keka.com/us/pricing (opportunities, sales pipeline reports)</td><td>Search excerpt, a US page</td></tr>
 <tr><td>K22</td><td>help.keka.com: Processing a Full and Final (F&amp;F) Settlement</td><td>Search excerpt</td></tr>
-<tr><td>K23</td><td>help.keka.com: Overview, Roles &amp; Permissions</td><td>Opened</td></tr></table>
+<tr><td>K23</td><td>help.keka.com: Overview, Roles &amp; Permissions</td><td>Opened</td></tr>
+<tr><td>K24</td><td>help.keka.com: Using the dashboard Widgets, Posts, and Interaction</td><td>Opened</td></tr></table>
 <p class="small">Keka statements are Keka's own public statements, quoted or closely paraphrased; its product was not used and its pages can change. Where a row says a capability "did not appear in searches", the searches were run on keka.com and help.keka.com on 1 December 2026 and a vendor can be asked to show it. MubinFlow statements describe what the demonstration shows on its fictional company. No prices are compared.</p>"""
 pages=[P1,P2,P3,P4,P5]
-doc='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>MubinFlow compared with Keka</title><link rel="stylesheet" href="style.css"><style>html{font-size:11.4pt} th{font-size:10pt} table.src td{padding:0.5mm 1.5mm;font-size:8.8pt} .pg3{font-size:12pt} .pg4{font-size:13.2pt} .pg5{font-size:13.2pt}</style></head><body>'+''.join(page(i+1,p) for i,p in enumerate(pages))+'</body></html>'
+doc='<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>MubinFlow compared with Keka</title><link rel="stylesheet" href="style.css"><style>html{font-size:10.4pt} th{font-size:10pt} table.src td{padding:0.5mm 1.5mm;font-size:8.8pt} .pg3{font-size:12pt} table.panel td{vertical-align:top;padding:1.5mm} table.panel img{width:100%;border:0.3mm solid #ccc} .cap{font-size:8.6pt;margin-top:1mm} .pg1{font-size:9.8pt} .pg1 table.panel img{width:100%} .pg2{font-size:11.6pt} .pg4{font-size:13.2pt} .pg5{font-size:13.2pt}</style></head><body>'+''.join(page(i+1,p) for i,p in enumerate(pages))+'</body></html>'
 open('/home/user/HR-Payroll/docs/sales/pdf-src/compare.html','w').write(doc)
 print('ok')
