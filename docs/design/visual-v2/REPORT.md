@@ -273,3 +273,109 @@ outline ring, which is not a shadow). After the merge: typecheck pass,
 shard verify pass, unit suite 593 of 593 files, 7176 passed, 1 skipped,
 0 failed. The e2e counts above were run before the merge; the merge
 changed no e2e expectation.
+
+## Round 7 (controller: items 1 to 4; sub-agents on Haiku, medium)
+
+Item 1, kit accessible names: DONE (c7f9938). `ui/kit/Card.tsx` takes
+`ariaLabel` and `labelledBy` on its root (the link when `href` is set);
+`StatTile` passes both to its container. Unit test
+`tests/unit/kit-card-names.test.tsx` (5 tests). README roll-out checklist
+has the line "keep every existing accessible name". There is no separate
+"list card" component; the list pattern is a `Card`.
+
+Item 2, phone sideways scroll: DONE for 360, 375 and 390 px, EN and AR.
+Document scrollWidth before, then after (probe on Home, profile, list,
+record and stepper):
+- 360 px: EN 380 to 360, AR 387 to 360.
+- 375 px: EN 380 to 375, AR 387 to 375.
+- 390 px: EN and AR unchanged at 390 (already fitting).
+Causes and fixes: the top-bar brand could not shrink, so the row
+overflowed by 24 px in RTL and the tools cluster ran past 375 px
+(`shell/TopBar.module.css`: on phones the brand may shrink; wordmark
+max-inline-size 100%). Home rest grid (`home/HomeHr.module.css`) and the
+inbox column (`home/inbox/inbox.module.css`) used a 320 px minimum that
+overflowed a phone once "All priorities" was open; now min(0)/min()
+minimums. Visible change to note: the phone wordmark is smaller (about
+68 px at 375, was 92 px). No wording or figure changed.
+Proof: new spec `e2e/phone-no-sideways.spec.ts` (24 tests: Home,
+profile, list, record, stepper, Home with disclosure open; 375 and 390
+px; EN and AR), in shard `phone-sideways`. Run: exit 0, 24 passed.
+
+Item 3, flat shadow: the live ui-conformance HR seat now passes
+(desktop, exit 0, 5 of 5 seats). Changes: the kit Card's elevated
+variant has a hairline (`--card-line`) and no resting shadow
+(`ui/kit/kit.module.css`); the shared empty state has no shadow
+(`ui/templates/templates.module.css`); Spine now marker and Timeline node
+ring use outlines (same look); Avatar rings use outlines
+(`ui/Avatar.module.css`); the profile face ring is a border, the current
+tab is a rule, and the history card loses its shadow
+(`people/Profile.module.css`). Rule, checklist, baseline and e2e spec
+unchanged; no baseline entry added.
+NOT DONE: the committed `docs/verification/ui-conformance.latest.json`
+was not regenerated, so it still lists flat failures on screens the
+live spec allows through the baseline. Remaining resting shadow or
+gradient sources, from the flat agent's probe of seven screens (HR
+seat, 1440 x 900; total 66 to 64 elements): `home/*.module.css`
+(PayRunHero :57, :104, :113; NetTrend :11; HomeHr :24, :50; List :11;
+Facts :10; board Board :141, :146; clock.module.css :189), and screen
+CSS: shifts.module.css :217, timeoff.module.css :50,
+talent.module.css :140, time.module.css :186, :194 (gradients),
+gate.module.css :277. `home/*` and `clock/*` were outside this round's
+allowed files.
+
+Item 4, accessibility in the people shard: no axe rule failure was
+reproduced on this branch. Baseline (before fixes): desktop 174 passed,
+1 failed (ux-people-ideas "five facts first", profile "Net pay" layer,
+not an axe test); phone 99 passed, 13 failed (12 sideways-scroll, 1
+recruiting test that also runs axe first on each screen). Final runs on
+the fixed build: people desktop exit 0, people phone exit 0. The
+recruiting axe check passed on the first screen before it stopped on the
+sideways check in the baseline run; the final run covers every screen.
+No contrast, duplicate-landmark or icon-button-name change was needed.
+
+Gates (exit codes; the code under test is the commit noted):
+- Unit suite, merged branch e5307f1: 593 of 593 files; 7176 passed,
+  1 skipped, 0 failed; exit 0.
+- `pnpm -r typecheck`: exit 0 (on e5307f1, and on b5398f6 before merge).
+- `pnpm lines`: exit 0.
+- e2e ui-conformance (desktop): exit 0, 5 passed (on e5307f1).
+- e2e people desktop: exit 0; people phone: exit 0 (on b5398f6).
+- e2e core desktop (incl. arabic-rtl desktop): 112 passed, 1 failed,
+  1 skipped. The failure is session-reminder "Escape stays signed in";
+  the same spec passed alone twice (exit 0 each run). Known flake.
+- e2e core phone (incl. arabic-rtl phone): exit 0 (before the avatar
+  and profile edits; those were visual only).
+- e2e nodead-home: exit 0. e2e leak-bank-hidden: exit 0.
+- e2e golden (hr and gm): exit 1, the text diff only, not edited, no
+  allow entry. Added lines (both roles): "Work" and "Z". Removed lines:
+  none. Caveat: the spec prints at most 20 diff lines, so "Money" and
+  "Company" were not in the printed output and are not confirmed by this
+  run. Expected added per the brief: "Work", "Money", "Company", "Z".
+- Preview servers used: 4612 (own port, this checkout's dist). The 4613
+  and 4614 servers used by sub-agents were stopped.
+
+Merge: another session pushed round-6 commits to this branch while this
+round ran (78496a0, 1658cfd, dd9aac8, 96ec96f). Merged with `git merge`,
+not rebased and not force-pushed. One conflict, in
+`people/Profile.module.css` (face ring and current-tab rule): kept the
+other session's version, which is equivalent. Merge commit e5307f1.
+
+Open or not done:
+- Item 4 has no reproduced failure to fix; the report above is the full
+  list checked.
+- Flat sources listed above that sit in `home/*`, `clock/*` and screen
+  CSS are not fixed.
+- Cross-session request (controller addition, not part of this brief):
+  StatTile flat variant, dl/dt/dd via an `as` option, a header action slot
+  on Card and StatTile. NOT done; needs a decision on whether it is in
+  scope for this branch.
+- Stray file `/vitest1.log` at the filesystem root, created by a
+  sub-agent's mistaken redirect. Its removal was blocked by a safety
+  check; delete it with `rm /vitest1.log`.
+- Pushing: a plain `git push` was rejected twice as non-fast-forward
+  although the remote tip was an ancestor. `git push origin
+  HEAD:refs/heads/claude/visual-v2-foundation` succeeded each time. GitHub
+  printed "This repository moved" pointing at MubinFlow.git; confirm the
+  branch is where you expect it.
+- Ran the unit suite once in parallel with one Playwright run; rule
+  breach for a worker, noted.
