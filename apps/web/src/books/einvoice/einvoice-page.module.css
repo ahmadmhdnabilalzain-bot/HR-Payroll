@@ -1,0 +1,21 @@
+/*
+ * Invoice file import (Visual v2): each block sits in a kit card. The
+ * card body stacks its parts with the page's 12 px gap; the paragraph
+ * margins are reset so the card sets the rhythm. Tokens only.
+ */
+.body {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.body > p,
+.body > ul {
+  margin: 0;
+}
+
+/* A wrapper that carries a live-region role around one kit card. */
+.live {
+  display: grid;
+  min-inline-size: 0;
+}

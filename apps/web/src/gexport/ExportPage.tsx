@@ -143,7 +143,8 @@ export function ExportPage() {
                   onChange={() => setLayout(k)} />
                 <span className={x.choiceText}>
                   <span>{say(layoutWord(k))}</span>
-                  <span className={l.note}>{say(`x.help.${k}` as WordKey)}</span>
+                  <span className={l.note}>
+                    {say(`x.help.${k}` as WordKey)}</span>
                 </span>
               </label>))}
           </fieldset>
