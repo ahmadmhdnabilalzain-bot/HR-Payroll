@@ -5,7 +5,7 @@ import type { Area } from "../nav/types";
  * The Bank channel page, under Pay: choose a demo file layout, send the
  * salary file or a supplier batch over the Demo channel, read the
  * result lines and see each line matched. HR and the General Manager
- * only: the IT manager sees no pay. Not a decision in the approvals
+ * only: the IT manager sees no pay. Not a decision in the sign-off
  * inbox, so "Waiting for a decision" never moves.
  */
 export const AREAS: readonly Area[] = [

@@ -42,6 +42,10 @@ const AREAS: readonly Area[] = [
  */
 export default defineModule({
   id: "acct-split",
+  title: "Pay to several accounts",
+  // No sector switches it on: the Modules setting (or ?on=acct-split for
+  // a demo visit) is the only way in. Off in the default demo run.
+  sectors: [],
   sections: ["acct-split", "acct-split-me"],
   slices: () => [
     slice<AcctSplitAction>({ id: "acct-split", initial: ACCT_SPLIT_INITIAL,

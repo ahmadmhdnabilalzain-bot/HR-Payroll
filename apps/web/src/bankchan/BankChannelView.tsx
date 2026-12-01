@@ -30,6 +30,8 @@ import {
 } from "./match";
 import { mayUse, sendOf } from "./state";
 import { StatusPage } from "./status/StatusPage";
+import { enabled, moduleTitle } from "../tenant/modules";
+import { NotOn } from "../tenant/NotOn";
 import { ResultSummary, StatusTable } from "./StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "../payables/payables.module.css";
@@ -43,10 +45,16 @@ const TABS: [WordKey, string[]][] = [["tab.salary", []],
   ["tab.supplier", ["supplier"]], ["tab.status", ["status"]],
   ["tab.layouts", ["layouts"]]];
 
+/** The status tab belongs to the bank-status module: off means no tab. */
+const STATUS_MODULE = "bank-status";
+const tabsOn = (k: string): boolean => k !== "tab.status" ||
+  enabled(STATUS_MODULE);
+
 function Tabs(p: { at: string; say: Say }) {
+  const shown = TABS.filter(([k]) => tabsOn(k));
   return (
     <nav aria-label={p.say("tab.label")}>
-      <ul className={s.tabs}>{TABS.map(([k, rest]) => (
+      <ul className={s.tabs}>{shown.map(([k, rest]) => (
         <li key={k}><a href={hrefOf("bankchan", ...rest)}
           aria-current={(rest[0] ?? "") === p.at ? "page" : undefined}>
           {p.say(k)}</a></li>))}
@@ -289,6 +297,9 @@ export function BankChannelView(p: ViewProps) {
   if (!mayUse(state)) {
     return <div className={s.wrap}><PageHead title={say("na.title")} />
     <p className={s.muted}>{say("na.body")}</p></div>;
+  }
+  if (a === "status" && !enabled(STATUS_MODULE)) {
+    return <NotOn title={moduleTitle(STATUS_MODULE)} />;
   }
   const at = a === "supplier" || a === "layouts" || a === "status" ? a
     : "";

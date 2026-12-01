@@ -4,7 +4,8 @@ import { useLocale } from "../i18n/LocaleProvider";
  * Every word on the Bank channel page and its per-line status view, in
  * English and Arabic. The page sends only through the Demo channel: it
  * says so on every screen, names no institution and claims nothing on
- * any institution's behalf. Decisions are never "approved".
+ * any institution's behalf. Decisions are worded as sign off, book or
+ * decline.
  */
 // NEEDS NATIVE REVIEW: the Arabic below is authored by Claude and
 // checked by the advisor method, not native reviewed.

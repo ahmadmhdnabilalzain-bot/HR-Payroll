@@ -32,8 +32,7 @@ export const EN = {
   "notDue": "Not due, as we read it",
   "notComputed": "Not computed",
   "reviewNote": "DIFC employer: gratuity is for service before 1 " +
-    "February 2020 only; later service sits in the DEWS plan, as we " +
-    "read DIFC Employment Law Art 66.",
+    "February 2020 only; later service sits in the DEWS plan.",
   "rulesNote": "Later service sits in the DEWS plan, not paid by the " +
     "employer as gratuity.",
   "summaryGratuity": "Gratuity for {days} days of service before 1 " +
@@ -42,8 +41,7 @@ export const EN = {
   "summaryDews": "The employer's DEWS contribution for the final month, " +
     "due by {date}, as we read Art 19 and 66.",
   "stepDays": "Days of service before 1 February 2020",
-  "stepBasic": "Annual basic wage (at least half the annual wage, " +
-    "Art 66(3)(a))",
+  "stepBasic": "Annual basic wage (at least half the monthly wage)",
   "stepCap": "Cap: twice the annual wage",
   "stepBase": "Monthly basic wage for DEWS",
   "stepDue": "Due by",
@@ -93,7 +91,7 @@ export const AR: Record<WordKey, string> = {
   "notDue": "غير مستحقة، كما نفهم",
   "notComputed": "غير محسوب",
   "reviewNote": "صاحب عمل في DIFC: المكافأة عن الخدمة قبل 1 فبراير " +
-    "2020 فقط، والخدمة اللاحقة في خطة DEWS، كما نقرأ المادة 66 من القانون.",
+    "2020 فقط، والخدمة اللاحقة في خطة DEWS.",
   "rulesNote": "الخدمة اللاحقة في خطة DEWS ولا يدفعها صاحب العمل " +
     "كمكافأة.",
   "summaryGratuity": "مكافأة عن {days} يوماً من الخدمة قبل 1 فبراير " +
@@ -101,8 +99,7 @@ export const AR: Record<WordKey, string> = {
   "summaryDews": "مساهمة صاحب العمل في DEWS عن الشهر الأخير، تستحق بحلول " +
     "{date}، كما نفهم المادتين 19 و66.",
   "stepDays": "أيام الخدمة قبل 1 فبراير 2020",
-  "stepBasic": "الأجر الأساسي السنوي (لا يقل عن نصف الأجر السنوي، " +
-    "المادة 66(3)(أ))",
+  "stepBasic": "الأجر الأساسي السنوي (لا يقل عن نصف الأجر الشهري)",
   "stepCap": "الحد الأقصى: ضعف الأجر السنوي",
   "stepBase": "الأجر الأساسي الشهري لـ DEWS",
   "stepDue": "تستحق بحلول",
