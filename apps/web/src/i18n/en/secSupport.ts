@@ -23,6 +23,7 @@ export const secSupport = {
   windowNote: "A seat runs at most 30 days.",
   payNever: "Pay is never open to support, whatever is ticked.",
   grantSubmit: "Grant seat",
+  demoEngineer: "Demo Support Engineer",
   cancel: "Cancel",
   errScope: "Tick at least one scope.",
   errWindow: "The end must be after the start, and within 30 days.",

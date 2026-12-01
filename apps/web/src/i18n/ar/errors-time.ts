@@ -50,6 +50,7 @@ export const timeErrors: Record<keyof typeof en, string> = {
   CATEGORY_NOT_COLLECTED: "الشركة لا تجمع الفئات.",
   LOCATION_NOT_COLLECTED: "الشركة لا تجمع الموقع.",
   DEVICE_PUNCH_NOT_AWAITING: "هذه البصمة طُوبقت أو رُفضت من قبل.",
+  PUNCH_OUTSIDE_EMPLOYMENT: "هذه البصمة تقع خارج تواريخ توظيف الموظف.",
   READER_DEVICE_EXISTS: "جهاز قراءة بهذا الرمز مسجل من قبل.",
   READER_DEVICE_INACTIVE: "جهاز القراءة هذا غير نشط. فعّله قبل المزامنة.",
   READER_RUN_NOT_RETRYABLE: "لا يُعاد إلا تشغيل فاشل لم تُعد محاولته.",

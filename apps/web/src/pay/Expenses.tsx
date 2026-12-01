@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { adHocSubject } from "../docs/href";
 import { OpenDocument } from "../docs/OpenDocument";
 import { switchLabel } from "../demo/sign-in";
+import { canSwitchSeatInPage } from "../shell/sign-in-policy";
 import { useSwitchRole } from "../demo/actions";
 import type { Approval } from "../demo/data/types";
 import { mayDecide } from "../demo/approvals";
@@ -201,7 +202,8 @@ function ClaimPage(p: { x: ExpenseView }) {
             <div className={s.decide}>
               <p>{t("swPay.expOnlyDecides",
                 { name: data.employee(a.checkerId).name.en })}</p>
-              {a.checkerId === data.runPeople().checkerId && (
+              {a.checkerId === data.runPeople().checkerId &&
+                canSwitchSeatInPage(state) && (
                 <button type="button" className={`${b.btn} ${b.secondary}`}
                   onClick={() => switchRole("gm")}>
                   {switchLabel(data, "gm")}</button>

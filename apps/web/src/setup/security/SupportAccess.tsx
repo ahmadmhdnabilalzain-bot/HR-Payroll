@@ -81,8 +81,7 @@ const addDays = (day: string, n: number): string =>
   UTC_DAY.format(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000);
 
 /** The demo vendor engineer who holds a granted seat (fictional). */
-const DEMO_SUPPORT = { name: "Demo Support Engineer",
-  email: "support.demo@example.com" } as const;
+const DEMO_SUPPORT_EMAIL = "support.demo@example.com";
 
 function GrantSheet(p: { now: number; asOf: string; t: T; open: boolean;
   onGrant(req: { scopes: SupportScope[]; fromIso: string; toIso: string;
@@ -105,7 +104,7 @@ function GrantSheet(p: { now: number; asOf: string; t: T; open: boolean;
     // seat is held by this person; the server checks the holder).
     const req = { scopes, fromIso: `${from}T00:00:00+04:00`,
       toIso: `${addDays(to, 1)}T00:00:00+04:00`, reason: reason.trim(),
-      supportName: DEMO_SUPPORT.name, supportEmail: DEMO_SUPPORT.email };
+      supportName: p.t("demoEngineer"), supportEmail: DEMO_SUPPORT_EMAIL };
     // The same rules the reducer applies, checked first so the form can
     // say what is wrong.
     const check = grantSeat({ ...req, id: "check", grantedBy: "check" },

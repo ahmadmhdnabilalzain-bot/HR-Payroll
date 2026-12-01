@@ -43,9 +43,9 @@ test("HR: sign-in networks: on, outside refused, lock-out blocked",
     /* A sign-in from an address outside the list is refused. */
     await page.getByRole("switch", { name: "Show a sign-in from outside " +
       "the list" }).click();
-    await expect(page.getByText("This address is not on the list IT has " +
+    await expect(page.getByText("because it is not on the list IT has " +
       "set.")).toBeVisible();
-    await expect(page.getByText("This address would be let in."))
+    await expect(page.getByText("the server would let this address in."))
       .toHaveCount(0);
 
     /* A list that drops HR's own address (10.20.0.15) cannot be saved:

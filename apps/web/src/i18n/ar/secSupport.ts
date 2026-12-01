@@ -27,6 +27,7 @@ export const secSupport: ArOf<typeof en> = {
   windowNote: "مدة المقعد 30 يوما كحد أقصى.",
   payNever: "لا يفتح الدعم صفحات الرواتب أبدا، مهما حُدد.",
   grantSubmit: "منح المقعد",
+  demoEngineer: "مهندس دعم تجريبي",
   cancel: "إلغاء",
   errScope: "حدد نطاقا واحدا على الأقل.",
   errWindow: "يجب أن يأتي الانتهاء بعد البداية، وفي غضون 30 يوما.",

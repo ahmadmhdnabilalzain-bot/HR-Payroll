@@ -68,8 +68,7 @@ export function Reports(p: ViewProps) {
   if (screen !== undefined) {
     return (
       <Suspense fallback={loading}>
-        <Guard gmOnly={screen.gmOnly === true}
-          itOk={screen.itOk === true}
+        <Guard gmOnly={screen.gmOnly === true} itOk={screen.itOk === true}
           supportOk={screen.supportOk === true}>
           <screen.view rest={p.rest} />
         </Guard>

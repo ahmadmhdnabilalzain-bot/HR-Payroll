@@ -32,6 +32,7 @@ import { registry } from "../kernel/registry";
 import { seedHistory } from "./history-seed";
 import { seedTime } from "./time-seed";
 import { seedPro } from "./pro-seed";
+import { seedUaePass } from "../shell/uaepass-state";
 /** manager and employee: the team view and the self view; it: the IT
  * manager (access, connections, the audit chain; no company pay). */
 export type Role = "hr" | "gm" | "manager" | "employee" | "it";
@@ -248,8 +249,8 @@ export function DemoProvider(p: { source: DemoSource;
   const [state, rawDispatch] = useReducer(reduce, INITIAL,
     (s0) => {
       const d = p.source.at({});
-      const seeded = seedPro(seedTime(seedHistory({ ...s0 }, d, reduce),
-        d, reduce), d, reduce);
+      const seeded = seedUaePass(seedPro(seedTime(seedHistory({ ...s0 },
+        d, reduce), d, reduce), d, reduce), d.people.personas().employeeId);
       return signedInAtLoad(loadStory(seeded), p.source);
     });
   usePersistStory(state);

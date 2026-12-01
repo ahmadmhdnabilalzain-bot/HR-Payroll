@@ -1,4 +1,5 @@
 import { switchLabel } from "../demo/sign-in";
+import { canSwitchSeatInPage } from "../shell/sign-in-policy";
 import { useRunApproval, useSwitchRole } from "../demo/actions";
 import { hrefOf } from "../demo/route";
 import { runApprovalId } from "../demo/derive";
@@ -162,7 +163,7 @@ export function ApproveStep(p: { go: Go }) {
                     p.go("fix");
                   }}>{t("payrun.goFix")}</a>
               )}
-              {!blocked && !a.isChecker && (
+              {!blocked && !a.isChecker && canSwitchSeatInPage(state) && (
                 <button type="button"
                   className={`${b.btn} ${b.secondary} ${s.act}`}
                   onClick={() => switchRole("gm")}>
