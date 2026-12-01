@@ -142,7 +142,8 @@ export function VatPage(p: { t: Tax }) {
       <Portal t={t} v={v} edit={edit} />
       <Boxes t={t} v={v} period={period} />
       <Notes t={t} v={v} />
-      <SignOff t={t} ret="vat" sign={sign} ready={vatReady(v)} />
+      <SignOff t={t} ret="vat" sign={sign} ready={vatReady(v)}
+        revenue={0} />
       <p className={s.honest}>{say("filing.note")}</p>
       <div className={s.actions}>
         <TaxPdf t={t} ret="vat" name={`vat-return-${v.period.start}`}

@@ -85,6 +85,7 @@ export const AR2: Readonly<Record<string, string>> = {
   "act.adj.remove": "احذف",
   "adj.note": "السبب",
   "adj.source": "مصدر الرقم",
+  // NEEDS NATIVE REVIEW: the provision block below is a draft.
   "ct.prov.title": "مخصص ضريبة الشركات",
   "ct.prov.lede": "ضريبة الشركات بعد الإعفاء حتى اليوم، تُقترح قيدًا واحدًا. " +
     "يوقّعه شخص ثانٍ، ويُرحَّل مرة واحدة، وتسري عليه قفل الفترة " +
@@ -106,6 +107,22 @@ export const AR2: Readonly<Record<string, string>> = {
   "ct.sum.prov": "المخصص هو ضريبة الشركات بعد الإعفاء، يُقترح على الدفاتر " +
     "قيدًا يدويًا واحدًا.",
   "ct.closed": "هذا الشهر في الدفاتر مقفل: السجل للقراءة فقط.",
+  // NEEDS NATIVE REVIEW: the Arabic below is a draft.
+  "ct.reg.title": "سجل المبيعات حتى اليوم (غير مرحَّل إلى الدفاتر)",
+  "ct.reg.step": "صافي المبيعات في السجل، من {from} إلى {to}",
+  "ct.reg.rows": "صفوف السجل",
+  "ct.reg.rowsN": "{n} صفًا",
+  "ct.reg.diff": "الفرق عن إيرادات الدفاتر",
+  "ct.reg.diffA": "سجل المبيعات حتى اليوم",
+  "ct.reg.diffB": "ينقص: الإيرادات المرحَّلة إلى الدفاتر",
+  "ct.reg.diffC": "الفرق",
+  "ct.sum.reg": "قائمة صفوف رسوم. صفوفها ليست قيودًا، " +
+    "لذلك تُعرض للمقارنة فقط.",
+  "ct.sum.regdiff": "قد يختلف السجل عن الدفاتر حتى يُرحَّل السجل؛ الفرق غير " +
+    "مُدرج " +
+    "في أي قيد.",
+  "from.register": "سجل المبيعات",
+
   "toast.adj": "أُضيف التعديل.",
   "sbr.title": "إعفاء الأعمال الصغيرة",
   "sbr.lede": "اختيار يحتاج إلى إجابتين. آخر فترة للإعفاء غير موثقة " +

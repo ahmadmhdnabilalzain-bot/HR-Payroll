@@ -48,7 +48,8 @@ export type TaxAction =
     amount: number; effect: Effect } & At)
   | ({ type: "tax-adj-remove"; id: string } & At)
   | ({ type: "tax-sbr"; sbr: Sbr } & At)
-  | ({ type: "tax-step"; ret: RetKind } & At)
+  /** `revenue`: the ledger's revenue to date in fils, for the CT gate. */
+  | ({ type: "tax-step"; ret: RetKind; revenue?: number } & At)
   | ({ type: "tax-undo"; ret: RetKind } & At)
   | ({ type: "tax-decline"; ret: RetKind; reason: string } & At)
   | ({ type: "tax-pdf"; ret: RetKind; lang: "en" | "ar" } & At);
@@ -77,10 +78,11 @@ const mayWork = (s: Host): boolean => {
   return seat === "hr" || seat === "finance";
 };
 
-function readyOf(s: Host, ret: RetKind, asOf: string): boolean {
+function readyOf(s: Host, ret: RetKind, asOf: string,
+  revenue: number): boolean {
   return ret === "vat" ? vatReady(vatView(s.payables, s.taxReturns, asOf,
     s))
-    : ctReadyFor(s.taxReturns, asOf);
+    : ctReadyFor(s.taxReturns, asOf, BigInt(revenue));
 }
 
 function claim<S extends Host>(s: S, a: Extract<TaxAction,
@@ -164,9 +166,11 @@ function chainStep<S extends Host>(s: S, a: TaxAction): S {
   const save = (signs: typeof r.signs, declined = r.declined): S =>
     put(s, { signs: { ...t.signs, [key]: { signs, declined } } });
   if (a.type === "tax-step") {
+    // A corporate tax step must say the ledger's revenue (fils).
+    if (a.ret === "ct" && !isFils(a.revenue)) return s;
     const n = r.signs.findIndex((x) => x === null);
-    if (whyNotStep(r.signs, a.by, seat,
-      n !== 0 || readyOf(s, a.ret, a.asOf)) !== null) return s;
+    if (whyNotStep(r.signs, a.by, seat, n !== 0 ||
+      readyOf(s, a.ret, a.asOf, a.revenue ?? 0)) !== null) return s;
     return save(r.signs.map((x, i) => i === n ? { by: a.by, on: a.on }
       : x), n === 0 ? null : r.declined);
   }

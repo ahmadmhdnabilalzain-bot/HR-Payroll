@@ -149,7 +149,8 @@ export function CtPage(p: { t: Tax }) {
       <SbrForm t={t} v={v} edit={edit} />
       <Notes t={t} v={v} />
       <SignOff t={t} ret="ct" sign={sign}
-        ready={ctReadyFor(state.taxReturns, t.asOf)} />
+        ready={ctReadyFor(state.taxReturns, t.asOf, v.revenue)}
+        revenue={Number(v.revenue)} />
       <p className={s.honest}>{say("filing.note")}</p>
       <div className={s.actions}>
         <TaxPdf t={t} ret="ct" name={`corporate-tax-${v.period.start}`}

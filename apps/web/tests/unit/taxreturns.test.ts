@@ -18,6 +18,7 @@ import { lineExplain, type Ctx } from "../../src/taxreturns/explain-vat";
 import { vatLines } from "../../src/taxreturns/lines";
 import {
   ctPeriodOf,
+  keyOf,
   signOf,
   stageOf,
   vatPeriodOf,
@@ -189,11 +190,32 @@ describe("the corporate tax workings", () => {
     const v = ctView(j, s.taxReturns, AS_OF);
     expect(v.result.sbr.status).toBe("condition-not-met");
     expect(v.result.sbr.reasons).toContain("REVENUE_OVER_THRESHOLD");
-    // Known limitation: the sign-off gate reads the relief answers only
-    // (no ledger in the reducer), so with the end date unsourced it stays
-    // not ready here even though the screen shows a number. Controller
-    // decision pending; see docs/verification/s2-tax-ledger-2026-12-01.md.
-    expect(ctReadyFor(s.taxReturns, AS_OF)).toBe(false);
+    // The relief does not apply above the threshold, so its unsourced end
+    // date does not block the return: the gate is ready at this revenue.
+    expect(ctReadyFor(s.taxReturns, AS_OF, v.revenue)).toBe(true);
+    const stepped = go(s, hr, { type: "tax-step", ret: "ct",
+      revenue: Number(v.revenue) });
+    expect(signOf(stepped.taxReturns, v.key).signs[0]).not.toBeNull();
+  });
+
+  it("small business relief: under the threshold with prior periods open",
+    () => {
+      const j = posted([["2026-10-05", "1010", "4010", 1_000_000n]]);
+      let s = asHr();
+      s = go(s, hr, { type: "tax-sbr", sbr: { elected: true,
+        priorWithin: null, freeZoneOrMne: false } });
+      const v = ctView(j, s.taxReturns, AS_OF);
+      expect(v.result.sbr.status).toBe("not-assessed");
+      expect(ctReadyFor(s.taxReturns, AS_OF, v.revenue)).toBe(false);
+      const refused = go(s, hr, { type: "tax-step", ret: "ct",
+        revenue: Number(v.revenue) });
+      expect(signOf(refused.taxReturns, v.key).signs[0]).toBeNull();
+    });
+
+  it("a corporate tax step without the ledger's revenue is refused", () => {
+    const s = go(asHr(), hr, { type: "tax-step", ret: "ct" });
+    expect(signOf(s.taxReturns, keyOf("ct", ctPeriodOf(AS_OF).start))
+      .signs[0]).toBeNull();
   });
 
   it("adds and removes an adjustment, only while it is open", () => {

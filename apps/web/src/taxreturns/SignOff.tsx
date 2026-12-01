@@ -35,7 +35,7 @@ function rowsOf(t: Tax, r: RetSign): ChainRow[] {
 }
 
 export function SignOff(p: { t: Tax; ret: RetKind; sign: RetSign;
-  ready: boolean }) {
+  ready: boolean; revenue: number }) {
   const { t, ret, sign: r } = p;
   const { say } = t;
   const toast = useToast();
@@ -58,7 +58,7 @@ export function SignOff(p: { t: Tax; ret: RetKind; sign: RetSign;
         {step !== null && why === null && (
           <button type="button" className={`${b.btn} ${b.primary}`}
             onClick={() => {
-              t.act({ type: "tax-step", ret });
+              t.act({ type: "tax-step", ret, revenue: p.revenue });
               toast.show(say(`toast.${step}`));
             }}>{say(`act.${step}`)}</button>)}
         {mayUndo && (

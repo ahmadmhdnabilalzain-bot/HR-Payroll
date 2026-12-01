@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
+import { readFileSync } from "node:fs";
 
 /**
  * The journal export (LEDGER 24bx), one walk. A pay run is signed off so
@@ -41,7 +42,12 @@ test("export the posted journals, the summary layout ties too, Hide " +
 
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download CSV" }).click();
-  expect((await download).suggestedFilename()).toMatch(/\.csv$/);
+  const first = await download;
+  expect(first.suggestedFilename()).toMatch(/\.csv$/);
+  // PR-0001 is in the file with its posted total (the headline figure).
+  const csv = readFileSync(await first.path(), "utf8");
+  expect(csv).toMatch(/PR-0001/);
+  expect(csv).toMatch(/938,?680\.94/);
   await expect(page.getByText(/Exported .*The books were not changed/))
     .toBeVisible();
   await expect(page.getByText("Nothing has been exported yet."))

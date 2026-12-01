@@ -110,6 +110,20 @@ export const EN2: Readonly<Record<string, string>> = {
   "ct.sum.prov": "The provision is the tax after relief, proposed to the " +
     "ledger as one manual journal.",
   "ct.closed": "This ledger month is closed: the register is read only.",
+  "ct.reg.title": "Sales register, to date (not posted to the ledger)",
+  "ct.reg.step": "Net sales in the register, {from} to {to}",
+  "ct.reg.rows": "Rows in the register",
+  "ct.reg.rowsN": "{n} rows",
+  "ct.reg.diff": "Difference to the ledger's income",
+  "ct.reg.diffA": "Sales register, to date",
+  "ct.reg.diffB": "Less: income posted to the ledger",
+  "ct.reg.diffC": "Difference",
+  "ct.sum.reg": "A list of fee-income rows. Its rows are not journals, " +
+    "so it is shown for comparison only.",
+  "ct.sum.regdiff": "The register and the ledger can differ until the " +
+    "register is posted; the difference is not booked anywhere.",
+  "from.register": "Sales register",
+
   "toast.adj": "The adjustment is added.",
   "sbr.title": "Small business relief",
   "sbr.lede": "An election, with two answers it needs. The relief's last " +

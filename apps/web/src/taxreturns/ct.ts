@@ -6,6 +6,7 @@ import {
   type VatPeriod,
 } from "@payroll/engine";
 import { ACCOUNTS, type LedgerAccount } from "../ledger/accounts";
+import { netSales } from "./sales";
 import type { Journal } from "../ledger/derive";
 import {
   ctPeriodOf,
@@ -23,9 +24,9 @@ import {
  * and loss lines), the adjustments a person added, the small business
  * relief answers, then the engine's computeCorporateTax. The year is
  * open, so every figure is "to date"; nothing is estimated for the
- * months to come. The reducer has no ledger, so its readiness gate
- * reads the relief answers alone (`ctReadyFor`), the same test the
- * screen uses.
+ * months to come. The reducer has no ledger: the sign-off step carries
+ * the ledger's revenue to date, and the same test (`ctReadyFor`) runs
+ * in the reducer and on the screen.
  */
 export interface AcctSum {
   code: string;
@@ -45,6 +46,9 @@ export interface CtView {
   expenseTotal: bigint;
   profit: bigint;
   revenue: bigint;
+  /** The sales register's net fee income to date: not posted to the
+   * ledger, shown beside the ledger tie for comparison only. */
+  register: bigint;
   adjs: CtAdj[];
   sbr: Sbr;
   payRunPosted: boolean;
@@ -109,11 +113,12 @@ export function ctView(journals: readonly Journal[], t: TaxState,
   const expenseTotal = total(expenses);
   const profit = incomeTotal - expenseTotal;
   const revenue = incomeTotal;
+  const register = BigInt(netSales(period.start, asOf));
   const adjs = adjsOf(t, key);
   const sbr = sbrOf(t, key);
   const r = compute(period, profit, revenue, adjs, sbr);
   return { key, period, asOf, income, expenses, incomeTotal,
-    expenseTotal, profit, revenue, adjs, sbr,
+    expenseTotal, profit, revenue, register, adjs, sbr,
     payRunPosted: journals.some((j) => j.source === "pay-run"),
     result: r.value, trace: r.trace };
 }
@@ -121,14 +126,16 @@ export function ctView(journals: readonly Journal[], t: TaxState,
 /**
  * Whether the return can be sent for review: the relief must not be
  * "not assessed" (a missing answer or the relief's unsourced last
- * period). Only the relief answers decide it: the revenue test can turn
- * an unassessed relief into a number, but never the reverse, so the
- * reducer's gate and the screen's gate read the same thing.
+ * period) at the revenue the ledger shows to date. Revenue over the
+ * threshold means the relief does not apply, so the answers no longer
+ * block the return. The reducer has no ledger, so the screen passes the
+ * same revenue (`CtView.revenue`) with the sign-off step.
  */
-export function ctReadyFor(t: TaxState, asOf: string): boolean {
+export function ctReadyFor(t: TaxState, asOf: string,
+  revenue: bigint): boolean {
   const period = ctPeriodOf(asOf);
   const key = keyOf("ct", period.start);
-  const r = compute(period, 0n, 0n, adjsOf(t, key), sbrOf(t, key));
+  const r = compute(period, 0n, revenue, adjsOf(t, key), sbrOf(t, key));
   return r.value.taxAfterRelief !== null;
 }
 

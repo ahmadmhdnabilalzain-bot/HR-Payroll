@@ -8,6 +8,7 @@ import {
 } from "../components/explain/types";
 import { traceOf, type AcctSum, type CtView } from "./ct";
 import { CT_EXPENSE, CT_PAYABLE, type Provision } from "./provision";
+import { salesIn } from "./sales";
 import type { Ctx } from "./explain-vat";
 import { ncWords } from "./explain-vat";
 import { rulesOf } from "./rules";
@@ -141,6 +142,27 @@ function reliefLines(v: CtView, c: Ctx): CtLine[] {
   ];
 }
 
+/** The sales register beside the ledger tie: its total, and the
+ * difference to the ledger's income. Comparison only, never booked. */
+function registerLines(v: CtView, c: Ctx): CtLine[] {
+  const rows = salesIn(v.period.start, v.asOf).length;
+  const reg = line(v, c, "reg", c.say("ct.reg.title"), B(v.register),
+    [{ text: c.say("ct.reg.step", { from: c.day(v.period.start),
+      to: c.day(v.asOf) }), value: money(B(v.register)) }], null,
+    { status: "computed" });
+  reg.ex.inputs = [{ label: c.say("ct.reg.rows"),
+    value: count(rows, c.say("ct.reg.rowsN", { n: rows })),
+    from: c.say("from.register") }];
+  const diff = v.register - v.incomeTotal;
+  return [reg, line(v, c, "regdiff", c.say("ct.reg.diff"), B(diff), [
+    { text: c.say("ct.reg.diffA"), value: money(B(v.register)),
+      op: "add" },
+    { text: c.say("ct.reg.diffB"), value: money(B(v.incomeTotal)),
+      op: "less" },
+    { text: c.say("ct.reg.diffC"), value: money(B(diff)), op: "total" },
+  ], null, { status: "computed" })];
+}
+
 /** Every row of the corporate tax workings, in order. */
 export function ctLines(v: CtView, c: Ctx, prov: Provision):
   CtLine[] {
@@ -150,6 +172,7 @@ export function ctLines(v: CtView, c: Ctx, prov: Provision):
     ...v.expenses.map((a) => acctLine(v, a, "expense", c)),
     line(v, c, "profit", c.say("ct.profit"), B(v.profit),
       profitSteps(v, c), null, { status: "total" }),
+    ...registerLines(v, c),
     ...v.adjs.map((a) => line(v, c, `adj:${a.id}`, a.label,
       B(BigInt(a.amount)), [{ text: c.say(`ct.adj.${a.effect}`, {
         name: c.who(a.by), date: c.day(a.on) }) }, { text: a.note },
@@ -169,7 +192,8 @@ export function ctLines(v: CtView, c: Ctx, prov: Provision):
       [{ text: c.say("ct.beforeStep") }], "ct.main-band",
       { status: "total" }),
     ...reliefLines(v, c),
-    provisionLine(v, c, prov),
+    // Not available in this book: no amount and no account name shown.
+    ...(prov.kind === "not-available" ? [] : [provisionLine(v, c, prov)]),
     line(v, c, "due", c.say("ct.due"), null,
       [{ text: c.say("ct.dueStep", { date: c.day(v.period.end) }) }],
       "ct.due-date", { words: c.day(r.dueDate) }),
