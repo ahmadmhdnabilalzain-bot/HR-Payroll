@@ -23,7 +23,7 @@ import {
   type Presence,
 } from "./model";
 import { hrefIfOpen, PRESENCE } from "./parts";
-import { PresenceChip, Tiles } from "./TaskParts";
+import { PresenceChip, Tiles } from "./PresenceParts";
 import s from "./ops.module.css";
 import a from "./AttendanceToday.module.css";
 import { seatOf } from "../nav/seats";
