@@ -57,6 +57,7 @@ const quick = [
   q("payables", 20), q("einvoice", 15), q("crm", 15), q("helpdesk", 15),
   q("warnings", 15), q("contracts", 15), q("pos", 15),
   q("security-platform", 25), q("people-core", 25),
+  q("hire-extras", 25),
   q("golden", 25, { project: "desktop" }),
   // The phone matrix's known-answer checks and a smoke walk; the whole
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
