@@ -8,6 +8,24 @@ const LOCALE: Record<Lang, string> = {
   ar: "ar-AE-u-ca-gregory-nu-latn",
 };
 
+const DTF = new Map<string, Intl.DateTimeFormat>();
+
+/**
+ * `new Intl.DateTimeFormat`, built once per locale and options: the
+ * constructor costs about a millisecond (more on a slow phone), and a
+ * page of dates builds the same few hundreds of times.
+ */
+export function dtf(locale: string, o: Intl.DateTimeFormatOptions):
+  Intl.DateTimeFormat {
+  const key = `${locale}|${JSON.stringify(o)}`;
+  let f = DTF.get(key);
+  if (f === undefined) {
+    f = new Intl.DateTimeFormat(locale, o);
+    DTF.set(key, f);
+  }
+  return f;
+}
+
 /** The typographic minus (U+2212): every negative amount on screen. */
 export const MINUS = "\u2212";
 
@@ -58,7 +76,7 @@ function civil(iso: string): Date {
 
 /** A civil date (`YYYY-MM-DD`) as "26 November 2026"; no zone shift. */
 export function formatDate(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  return dtf(LOCALE[lang], {
     timeZone: "UTC",
     day: "numeric",
     month: "long",
@@ -68,35 +86,35 @@ export function formatDate(iso: string, lang: Lang): string {
 
 /** "26 Nov": day and short month, for dense rows. */
 export function formatDayMonth(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  return dtf(LOCALE[lang], {
     timeZone: "UTC", day: "numeric", month: "short",
   }).format(civil(iso));
 }
 
 /** "Monday 23 November": the weekday too, for the page date. */
 export function formatLongDay(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  return dtf(LOCALE[lang], {
     timeZone: "UTC", weekday: "long", day: "numeric", month: "long",
   }).format(civil(iso));
 }
 
 /** The month's name alone, "October", for running text. */
 export function formatMonthName(ym: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  return dtf(LOCALE[lang], {
     timeZone: "UTC", month: "long",
   }).format(civil(`${ym}-01`));
 }
 
 /** A pay month (`YYYY-MM`) as "November 2026". */
 export function formatMonth(ym: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  return dtf(LOCALE[lang], {
     timeZone: "UTC", month: "long", year: "numeric",
   }).format(civil(`${ym}-01`));
 }
 
 /** A timestamp's clock time in Dubai, `HH:MM`, 24-hour. */
 export function formatTime(isoTimestamp: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], {
+  return dtf(LOCALE[lang], {
     timeZone: DUBAI,
     hour: "2-digit",
     minute: "2-digit",
