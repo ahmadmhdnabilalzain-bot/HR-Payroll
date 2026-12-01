@@ -94,7 +94,8 @@ function Notes(p: { t: Tax; v: VatView }) {
   return (
     <>
       {r.warnings.length > 0 && (
-        <Card as="section" labelledBy="vat-warn" pad="md" className={tp.half}>
+        <Card as="section" labelledBy="vat-warn" pad="md"
+          informational className={tp.half}>
           <SectionHeader id="vat-warn" title={say("warn.title")} />
           <ul className={tp.list}>{r.warnings.map((w, i) => (
             <li key={i} data-warning={w.code}>{say(`warn.${w.code}`,

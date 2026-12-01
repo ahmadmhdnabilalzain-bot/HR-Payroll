@@ -163,7 +163,7 @@ export function PeriodsPage() {
           href: hrefOf("ledger", "journals") }]} />
       <div className={ps.grid}>
         <Card as="section" labelledBy="periods-title" pad="md"
-          ariaLabel={say("p.period")}
+          container ariaLabel={say("p.period")}
           className={ps.wide}>
           <SectionHeader id="periods-title" title={say("p.period")} />
           <div className={ps.body}>

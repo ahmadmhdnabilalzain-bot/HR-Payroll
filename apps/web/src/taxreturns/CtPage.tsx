@@ -64,7 +64,8 @@ function Notes(p: { t: Tax; v: CtView }) {
     ...(p.v.payRunPosted ? [] : [say("ct.warn.payRun")])];
   return (
     <>
-      <Card as="section" labelledBy="ct-warn" pad="md" className={tp.half}>
+      <Card as="section" labelledBy="ct-warn" pad="md"
+        informational className={tp.half}>
         <SectionHeader id="ct-warn" title={say("warn.title")} />
         <ul className={tp.list}>{warn.map((x) => <li key={x}>{x}</li>)}
         </ul>
