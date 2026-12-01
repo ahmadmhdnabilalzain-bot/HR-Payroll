@@ -75,22 +75,22 @@ export function Reports() {
           filename="recruiting-report" />} />
       <p className={s.note}>{t("swRecruiting.repAllNote")}</p>
       <div className={s.kpis}>
-        <Card pad="md"><div className={rp.figure}>
+        <Card pad="md" informational><div className={rp.figure}>
           <span className={s.kpiNum}>{a.avgDays === null
             ? t("swRecruiting.repNoneYet") : t(
               "swRecruiting.repDaysValue", { n: a.avgDays })}</span>{t(
             "swRecruiting.repAvgHire", { count: a.hires.length })}
         </div></Card>
-        <Card pad="md"><div className={rp.figure}>
+        <Card pad="md" informational><div className={rp.figure}>
           <span className={s.kpiNum}>{a.offers.rate === null
             ? t("swRecruiting.repNoneYet") : `${a.offers.rate}%`}</span>
           {t("swRecruiting.repOffersAccepted")}
         </div></Card>
-        <Card pad="md"><div className={rp.figure}>
+        <Card pad="md" informational><div className={rp.figure}>
           <span className={s.kpiNum}>{a.open}</span>
           {t("swRecruiting.hubInPipeline")}
         </div></Card>
-        <Card pad="md"><div className={rp.figure}>
+        <Card pad="md" informational><div className={rp.figure}>
           <span className={s.kpiNum}>{a.offers.waiting}</span>
           {t("swRecruiting.repOffersWaiting")}
         </div></Card>

@@ -149,8 +149,7 @@ export function ExpenseMapPage() {
           </li>
         </ul>
       </Card>
-      <div data-static="">
-      <Card as="section" pad="md" className={m.body}
+      <Card as="section" pad="md" className={m.body} informational
         ariaLabel={say("em.unmapped.title")}>
         <SectionHeader title={say("em.unmapped.title")} />
         {own.length === 0 ? (
@@ -179,7 +178,6 @@ export function ExpenseMapPage() {
           </ul>
         )}
       </Card>
-      </div>
       {open !== null && env.canAct && (
         <MapChangeForm key={open} code={open} env={env}
           name={open === FALLBACK ? say("em.fallback.title")

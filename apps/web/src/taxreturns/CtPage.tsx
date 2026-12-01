@@ -102,17 +102,17 @@ export function CtPage(p: { t: Tax }) {
           <p className={tp.lede}>
             {say("ct.lede", { date: t.day(v.asOf) })}</p>
         </Card>
-        <StatTile className={tp.stat} icon={CalendarDays}
+        <StatTile flat className={tp.stat} icon={CalendarDays}
           label={say("f.period")} value={period} />
-        <StatTile className={tp.stat} icon={CalendarCheck}
+        <StatTile flat className={tp.stat} icon={CalendarCheck}
           label={say("f.due")} value={t.day(v.result.dueDate)} />
-        <StatTile className={tp.stat} icon={ShieldCheck}
+        <StatTile flat className={tp.stat} icon={ShieldCheck}
           label={say("f.stage")} value={<Chip state={stage}>
             {say(`stage.${stage}`)}</Chip>} />
-        <StatTile className={tp.stat} icon={Banknote}
+        <StatTile flat className={tp.stat} icon={Banknote}
           label={say("ct.after")} value={<Fig value={v.result.taxAfterRelief}
             ex={after.ex} size="md" none={say("st.not-assessed")} />} />
-        <StatTile className={tp.stat} icon={Receipt}
+        <StatTile flat className={tp.stat} icon={Receipt}
           label={say("ct.taxable")} value={<Fig
             value={v.result.taxableIncome} ex={taxable.ex} />} />
         <Lines t={t} lines={lines} />

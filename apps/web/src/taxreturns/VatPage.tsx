@@ -132,18 +132,18 @@ export function VatPage(p: { t: Tax }) {
         <Card variant="flat" pad="md" className={tp.full}>
           <p className={tp.lede}>{say("vat.lede")}</p>
         </Card>
-        <StatTile className={tp.stat} icon={CalendarDays}
+        <StatTile flat className={tp.stat} icon={CalendarDays}
           label={say("f.period")} value={period} />
-        <StatTile className={tp.stat} icon={CalendarCheck}
+        <StatTile flat className={tp.stat} icon={CalendarCheck}
           label={say("f.due")} value={<Explainable
             explanation={dueExplain(v, t.ctx(period))}>
             {t.day(v.due.dueDate)}</Explainable>} />
-        <StatTile className={tp.stat} icon={ShieldCheck}
+        <StatTile flat className={tp.stat} icon={ShieldCheck}
           label={say("f.stage")} value={<span className={tp.chips}>
             <Chip state={stage}>{say(`stage.${stage}`)}</Chip>{" "}
             <Chip state={r.status}>{say(`vst.${r.status}`)}</Chip>
           </span>} />
-        <StatTile className={tp.stat} icon={Banknote}
+        <StatTile flat className={tp.stat} icon={Banknote}
           label={say("f.payable")} value={<Fig value={r.box14} size="md"
             none={say("vst.incomplete")}
             ex={lineExplain(v, b14, t.ctx(period))} />} />

@@ -66,6 +66,7 @@ export function Hub() {
             href={screenHref("offers")} />
         )}
         <Card as="section" labelledBy="rec-wait" pad="md"
+          informational={rems.length + offers.length + fresh.length === 0}
           className={h.wide}>
           <SectionHeader id="rec-wait"
             title={t("swRecruiting.hubWaitingTitle")} />
@@ -107,7 +108,7 @@ export function Hub() {
           )}
         </Card>
         <Card as="section" labelledBy="rec-open" pad="md"
-          className={h.narrow}>
+          informational={reqs.length === 0} className={h.narrow}>
           <SectionHeader id="rec-open"
             title={t("swRecruiting.hubOpenPositions")} />
           {reqs.length === 0 ? <p className={s.quiet}>{t(

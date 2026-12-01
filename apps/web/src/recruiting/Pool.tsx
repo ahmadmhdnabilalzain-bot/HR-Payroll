@@ -160,7 +160,8 @@ export function Referrals() {
           </form>
         </Card>
       )}
-      <Card as="section" labelledBy="ref-list" pad="md">
+      <Card as="section" labelledBy="ref-list" pad="md"
+        informational={shown.length === 0}>
         <SectionHeader id="ref-list" title={role === "hr" || role === "gm"
           ? t("swRecruiting.refAll") : t("swRecruiting.refYours")} />
         {shown.length === 0 ? <p className={s.quiet}>{t(

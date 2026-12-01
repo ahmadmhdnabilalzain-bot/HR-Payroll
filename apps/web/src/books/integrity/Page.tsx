@@ -112,9 +112,8 @@ function Body() {
               {say("schedule.next", { date: date(due.nextDue) })}</p>}
             <p className={s.note}>{say("schedule.demo")}</p>
           </Card>
-          <div data-static="">
           <Card as="section" ariaLabel={say("history.title")} pad="md"
-            className={ip.body}>
+            informational className={ip.body}>
             <SectionHeader title={say("history.title")} />
             {runs.length === 0
               ? <Empty compact title={say("history.none")} /> : (
@@ -128,7 +127,6 @@ function Body() {
               </ul>
             )}
           </Card>
-          </div>
         </>
       )}
       columns={[{ label: say("col.check") }, { label: say("col.result") },
@@ -154,9 +152,8 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
   links: readonly Link[]; say: Say; num: (id: string) => string }) {
   const { r, links, say, num } = p;
   return (
-    <div data-static={r.findings.length === 0 ? "" : undefined}>
     <Card as="section" ariaLabel={say("findings.title")} pad="md"
-      className={ip.body}>
+      informational={r.findings.length === 0} className={ip.body}>
       <SectionHeader title={say("findings.title")} />
       {r.findings.length === 0
         ? <Empty compact title={say("findings.none")} /> : (
@@ -181,7 +178,6 @@ function Findings(p: { r: ReturnType<typeof runIntegrity>;
         </ul>
       )}
     </Card>
-    </div>
   );
 }
 

@@ -178,7 +178,7 @@ export function PeriodsPage() {
             </div>)}
         </Card>
         <Card as="section" labelledBy="history-title" pad="md"
-          ariaLabel={say("p.history")}
+          informational ariaLabel={say("p.history")}
           className={ps.side}>
           <SectionHeader id="history-title" title={say("p.history")} />
           <div className={ps.body}>
