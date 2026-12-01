@@ -95,6 +95,7 @@ export function BoardPackScreen() {
       rows={boardRows(board, figures(data, state), m).map((x, i) =>
         board.rows[i]?.live === "issues-open"
           ? [x[0]!, x[1]!, phrase(b)] : x)}
-      csvName="board-pack-2026-10.csv" note={board.note} />
+      csvName="board-pack-2026-10.csv" note={board.note}
+      framed />
   );
 }

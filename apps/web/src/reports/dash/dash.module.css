@@ -9,65 +9,46 @@
 
 /* ---- Tiles ------------------------------------------------------- */
 
+/* Twelve columns: four tiles in a row on desktop, two by two from
+ * 899 px down, and the money tiles full width on phone. */
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The entrance is in Tiles.tsx (listEnter.ts): movement only, a tile
+ * is never shown faded. */
+.tile {
+  grid-column: span 6;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .tile {
+    grid-column: span 3;
+  }
+}
+
 @media (max-width: 560px) {
   .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
   }
 
   .tile[data-money="true"] {
     grid-column: 1 / -1;
   }
-
-  .tileIn {
-    padding: 16px;
-  }
 }
 
-/* The entrance is in Tiles.tsx (listEnter.ts): movement only, a tile
- * is never shown faded. */
-.tile {
-  min-inline-size: 0;
-}
-
-.tileIn {
+/* The tile's body: its context line, change and artwork. */
+.tileBody {
   display: grid;
-  grid-template-rows: auto auto auto 1fr;
+  inline-size: 100%;
   gap: var(--space-1);
-  block-size: 100%;
-  padding: 20px 20px 16px;
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-a.tileIn {
-  transition: background var(--dur-fast) var(--ease-out);
-}
-
-@media (hover: hover) {
-  a.tileIn:hover {
-    background: var(--color-surface-2);
-  }
-}
-
-a.tileIn:active {
-  background: var(--color-surface-2);
-}
-
-a.tileIn:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  min-inline-size: 0;
 }
 
 .tileLabel {
@@ -230,52 +211,51 @@ a.tileIn:focus-visible {
 
 /* ---- Panels ------------------------------------------------------ */
 
+/* Twelve columns: two panels side by side from 900 px, one column on
+ * phone; a wide panel always takes the whole row. */
 .panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
 }
 
 .panel {
+  grid-column: 1 / -1;
+  block-size: 100%;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .panels > .panel:not(.wide) {
+    grid-column: span 6;
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.panelBody {
   display: grid;
   align-content: start;
   gap: var(--space-4);
   min-inline-size: 0;
-  padding: var(--space-5);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
 }
 
-.panel[data-href] {
+.panelBody[data-href] {
   cursor: pointer;
 }
 
 @media (hover: hover) {
-  .panel[data-href]:has(> .panelHead:hover) .panelLink {
+  .panelBody[data-href]:has(> .panelHead:hover) .panelLink {
     text-decoration-color: currentColor;
   }
 }
 
+/* The panel's title row is the kit SectionHeader; this class is the
+ * hook for the title's hover underline (see .panelBody above). */
 .panelHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-}
-
-.panelTitle {
-  margin: 0;
-  font-size: 17px;
-  line-height: 22px;
-  font-weight: 600;
-}
-
-.panelNote {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  line-height: 18px;
+  min-inline-size: 0;
 }
 
 /* ---- Trend chart ------------------------------------------------- */
@@ -747,6 +727,10 @@ a.tileIn:focus-visible {
   border-block-start: 1px solid var(--color-divider);
   color: inherit;
   text-decoration: none;
+}
+
+.item[data-person] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
 .items > li:first-child > .item {

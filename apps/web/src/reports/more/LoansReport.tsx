@@ -32,6 +32,6 @@ export function LoansReportScreen() {
       note={t("swReports.lrNote", {
         active: t("swReports.lrActive", { count: r.active }),
         repaid: t("swReports.lrRepaid", { count: r.repaid }),
-        note: r.note })} />
+        note: r.note })} framed />
   );
 }

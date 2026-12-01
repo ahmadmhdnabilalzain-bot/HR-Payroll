@@ -9,6 +9,7 @@ import b from "../../ui/button.module.css";
 import { DownloadPdf, type PdfDoc } from "../../pdf";
 import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useEntrance, useListFlip } from "../../ui/templates/listEnter";
 import m from "../../ui/templates/motion.module.css";
 import tp from "../../ui/templates/templates.module.css";
@@ -106,7 +107,7 @@ export function TemplatesScreen() {
           const filter = filterOf(c.id, c.filter);
           const id = `tpl-${c.id}`;
           return (
-            <li key={c.id} className={s.card}>
+            <Card as="li" key={c.id} className={s.card}>
               <h2>{c.title}</h2>
               <p>{c.asks}</p>
               {c.filter !== "none" && (
@@ -132,12 +133,13 @@ export function TemplatesScreen() {
                   onClick={() => save(c.id)}>
                   {t("swReports.tmSave")}</button>
               </div>
-            </li>
+            </Card>
           );
         })}
       </ul>
       <div className={s.wrap}>
-        <h2 className={s.h2}>{t("swReports.tmMyViews")}</h2>
+        <Card>
+        <SectionHeader level={2} title={t("swReports.tmMyViews")} />
         <div className={m.host} ref={viewsHost}>
         {views.length === 0 ? (
           <p className={s.basis}>{t("swReports.tmNoViews")}</p>
@@ -158,9 +160,12 @@ export function TemplatesScreen() {
           </ul>
         )}
         </div>
-        <p className={s.basis}>
-          {t("swReports.tmFoot")}
-        </p>
+        <div className={s.foot}>
+          <p className={s.basis}>
+            {t("swReports.tmFoot")}
+          </p>
+        </div>
+        </Card>
       </div>
     </div>
   );

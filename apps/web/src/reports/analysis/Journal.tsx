@@ -57,7 +57,7 @@ export function Journal() {
           : deptHrefByName(data.departments(), l.department))
           ?? hrefOf("reports", "summary");
       }}
-      note={j.note} />
+      note={j.note} framed />
     <NextJournal />
     </>
   );

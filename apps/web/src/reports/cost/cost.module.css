@@ -15,6 +15,12 @@
   font-weight: 500;
 }
 
+/* The notes card under the figure, on the page grid. */
+.notes {
+  display: grid;
+  gap: var(--space-2);
+}
+
 .basis {
   max-inline-size: 72ch;
   color: var(--color-text-muted);

@@ -2387,3 +2387,42 @@ li + li > .row::before {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Visual v2, Reports (ReportPage `framed`): the figure's StatTile, the
+ * table card with a sticky header that scrolls inside the card, and the
+ * card footer that holds the note and the sources line. */
+.framedFigure {
+  display: grid;
+}
+
+.framedCard {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+}
+
+.framedScroll {
+  max-block-size: min(68vh, 640px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
+}
+
+.framedScroll th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.framedFoot {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-block-start: 1px solid var(--color-hairline);
+}
+
+.framedSources {
+  grid-column: auto;
+  padding-block-start: 0;
+  border-block-start: 0;
+}
