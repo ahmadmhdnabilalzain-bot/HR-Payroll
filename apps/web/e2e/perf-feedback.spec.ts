@@ -8,6 +8,13 @@ const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
+const REFUSED = /This page is (for |outside)/;
+
+async function seat(page: Page, label: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name: label }).click();
+}
+
 async function setSwitch(page: Page, on: boolean): Promise<void> {
   await go(page, "#/perf-extras");
   const row = page.locator('[data-feature="feedback"]');
@@ -72,6 +79,44 @@ test("HR opens the concerns page, which is empty", async ({ page }) => {
     name: "Feedback concerns" })).toBeVisible();
   await expect(page.getByText("No concerns filed.")).toBeVisible();
 });
+
+test("a concern about a feedback entry reaches HR's concerns page",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    await go(page, "#/perf-feedback/give");
+    await page.locator("form select").first().selectOption({ index: 1 });
+    await page.getByLabel("Praise", { exact: true }).check();
+    await page.getByLabel("Your words")
+      .fill("Shared the handover notes early.");
+    await page.getByRole("button", { name: "Send feedback", exact: true })
+      .click();
+    await expect(page).toHaveURL(/#\/perf-feedback$/);
+    await page.getByRole("link", { name: "Report a concern", exact: true })
+      .first().click();
+    await expect(page).toHaveURL(/#\/perf-feedback\/report\/entry\/[^/]+$/);
+    await page.getByLabel("What is the concern?")
+      .fill("The praise was meant to pressure a colleague.");
+    await page.getByRole("button", { name: "Send to HR", exact: true })
+      .click();
+    await expect(page.getByText(
+      "Sent to HR. The person named will not be told.")).toBeVisible();
+    await go(page, "#/perf-feedback/concerns");
+    await expect(page.getByText(
+      "The praise was meant to pressure a colleague.")).toBeVisible();
+  });
+
+test("an employee and a team manager are refused HR's concerns page",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    for (const label of [/Employee/, /Team manager/]) {
+      await seat(page, label);
+      await go(page, "#/perf-feedback/concerns");
+      await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+        .toBeVisible();
+    }
+  });
 
 test("off: the feedback pages show the not-on wall", async ({ page }) => {
   await page.goto("/");

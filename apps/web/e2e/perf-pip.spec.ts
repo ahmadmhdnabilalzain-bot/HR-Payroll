@@ -25,6 +25,19 @@ async function setSwitch(page: Page, on: boolean): Promise<void> {
 const planRow = (page: Page, name: string) =>
   page.locator("[data-href]", { hasText: name }).first();
 
+const REFUSED = /This page is (for |outside)/;
+
+async function seat(page: Page, label: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name: label }).click();
+}
+
+/** The id of a plan, read from its row (`data-href` ends in the id). */
+async function planId(page: Page, name: string): Promise<string> {
+  const href = await planRow(page, name).getAttribute("data-href");
+  return (href ?? "").split("/").pop() ?? "";
+}
+
 /** HR opens a plan for the employee at `index` of the form's list. */
 async function openPlan(page: Page, index: number): Promise<string> {
   await page.getByRole("button", { name: "Open a plan", exact: true })
@@ -88,6 +101,39 @@ test("off: the plans page shows the not-on wall", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 }))
     .toContainText("Performance improvement plans");
 });
+
+test("off: a plan's page shows the not-on wall, then keeps its data",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    await go(page, "#/perf-pip");
+    const name = await openPlan(page, 1);
+    const id = await planId(page, name);
+    expect(id).not.toBe("");
+    await setSwitch(page, false);
+    await go(page, `#/perf-pip/${id}`);
+    await expect(page.getByRole("heading", { level: 1 }))
+      .toContainText("is not on for your company");
+    await expect(page.getByText("Missed the sales target")).toHaveCount(0);
+    await setSwitch(page, true);
+    await go(page, `#/perf-pip/${id}`);
+    await expect(page.getByRole("heading", { level: 1, name }))
+      .toBeVisible();
+    await expect(page.getByText("Missed the sales target for two quarters."))
+      .toBeVisible();
+  });
+
+test("an employee and the IT seat are refused the plans list",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    for (const label of [/Employee/, /IT manager/]) {
+      await seat(page, label);
+      await go(page, "#/perf-pip");
+      await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+        .toBeVisible();
+    }
+  });
 
 test("off: improvement plans are not in the people navigation",
   async ({ page }) => {

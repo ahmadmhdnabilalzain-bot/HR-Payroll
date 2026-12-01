@@ -8,6 +8,13 @@ const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
+const REFUSED = /This page is (for |outside)/;
+
+async function seat(page: Page, label: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name: label }).click();
+}
+
 async function setSwitch(page: Page, on: boolean): Promise<void> {
   await go(page, "#/perf-extras");
   const row = page.locator('[data-feature="values"]');
@@ -64,6 +71,32 @@ test("HR opens the values report", async ({ page }) => {
   await go(page, "#/perf-values/report");
   await expect(page.getByRole("heading", { level: 1,
     name: "Values report" })).toBeVisible();
+});
+
+test("a manager and an employee are refused the manage page",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    await seat(page, /Team manager/);
+    await go(page, "#/perf-values/manage");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+    await seat(page, /Employee/);
+    await go(page, "#/perf-values/manage");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+    await go(page, "#/perf-values/report");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+  });
+
+test("the IT seat is refused the values list", async ({ page }) => {
+  await page.goto("/");
+  await setSwitch(page, true);
+  await seat(page, /IT manager/);
+  await go(page, "#/perf-values");
+  await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+    .toBeVisible();
 });
 
 test("off: the values page shows the not-on wall", async ({ page }) => {

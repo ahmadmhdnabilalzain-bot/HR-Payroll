@@ -8,6 +8,13 @@ const go = async (page: Page, hash: string): Promise<void> => {
   await page.evaluate((h) => { location.hash = h; }, hash);
 };
 
+const REFUSED = /This page is (for |outside)/;
+
+async function seat(page: Page, label: RegExp): Promise<void> {
+  await page.getByRole("button", { name: /Signed in as/ }).click();
+  await page.getByRole("menuitemradio", { name: label }).click();
+}
+
 async function setSwitch(page: Page, on: boolean): Promise<void> {
   await go(page, "#/perf-extras");
   const row = page.locator('[data-feature="competency"]');
@@ -53,6 +60,56 @@ test("HR reads the gaps by competency and by person", async ({ page }) => {
   await expect(page.getByText(/How far each person is from/).first())
     .toBeVisible();
 });
+
+test("HR adds a competency with four levels", async ({ page }) => {
+  await page.goto("/");
+  await setSwitch(page, true);
+  await go(page, "#/perf-competency/new");
+  await page.getByLabel("Name in English", { exact: true })
+    .fill("Planning");
+  await page.getByLabel("Name in Arabic", { exact: true })
+    .fill("التخطيط");
+  await page.getByLabel("Description in English", { exact: true })
+    .fill("Plans work ahead of time.");
+  await page.getByLabel("Description in Arabic", { exact: true })
+    .fill("يخطط للعمل مسبقًا.");
+  for (const n of [1, 2, 3, 4]) {
+    await page.getByLabel(`Level ${n} label in English`, { exact: true })
+      .fill(`Level ${n} English`);
+    await page.getByLabel(`Level ${n} label in Arabic`, { exact: true })
+      .fill(`المستوى ${n}`);
+    await page.getByLabel(`Level ${n} behaviours in English, one per line`,
+      { exact: true }).fill(`Behaviour ${n} in English`);
+    await page.getByLabel(`Level ${n} behaviours in Arabic, one per line`,
+      { exact: true }).fill(`سلوك ${n} بالعربية`);
+  }
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page).toHaveURL(/#\/perf-competency$/);
+  await expect(page.getByText("Planning").first()).toBeVisible();
+});
+
+test("a manager reads the gaps; an employee, an IT seat are refused",
+  async ({ page }) => {
+    await page.goto("/");
+    await setSwitch(page, true);
+    await seat(page, /Team manager/);
+    await go(page, "#/perf-competency/gaps");
+    await expect(page.getByText("By person").first()).toBeVisible();
+    await go(page, "#/perf-competency/new");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+    await seat(page, /Employee/);
+    await go(page, "#/perf-competency/gaps");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+    await go(page, "#/perf-competency/new");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+    await seat(page, /IT manager/);
+    await go(page, "#/perf-competency");
+    await expect(page.getByRole("heading", { level: 1, name: REFUSED }))
+      .toBeVisible();
+  });
 
 test("off: the framework shows the not-on wall", async ({ page }) => {
   await page.goto("/");
