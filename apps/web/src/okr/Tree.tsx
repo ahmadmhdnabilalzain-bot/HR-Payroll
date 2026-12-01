@@ -23,17 +23,20 @@ export function Tree(p: { cycleId?: string | undefined }) {
     (p.cycleId === undefined || o.cycleId === p.cycleId ||
       view.kids(o.id).length > 0));
   return (
-    <section aria-labelledby="tree-h">
+    <section className={s.page} aria-labelledby="tree-h">
       <PageHead id="tree-h"
         state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
         title={t("swOkrOps.okrAlignmentTree")}
         lede={t("swOkrOps.okrTreeLede")}
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
-      {p.cycleId !== undefined && <CycleBar current={p.cycleId}
-        to={(id) => okrHref("tree", id)} />}
+      {p.cycleId !== undefined && (
+        <Card pad="sm">
+          <CycleBar current={p.cycleId}
+            to={(id) => okrHref("tree", id)} />
+        </Card>)}
       <ul className={`${s.tree} ${s.rootList}`}>
         {roots.map((o) => (
-          <Card as="li" key={o.id} pad="md">
+          <Card as="li" key={o.id} pad="md" className={s.rootCard}>
             <Node o={o} depth={0} />
           </Card>))}
       </ul>
@@ -51,19 +54,23 @@ function Node(p: { o: Obj; depth: number }) {
   const o = p.o;
   return (
     <div className={s.node}>
-      <div className={s.nodeRow}>
-        <Avatar id={o.ownerId} name={name(o.ownerId)} size={24} />
-        <span className={s.title}><a href={objHref(o.id)}>{o.title}</a>
-        </span>
-        <StatusChip tone={KR_TONE[o.status]}>{t(WORD_KEY[o.status])}
-        </StatusChip>
-        <span className={s.meta}>{t(LEVEL_KEY[o.level])}, {name(o.ownerId)}
-          , {view.cycle(o.cycleId)?.label}</span>
-        <span className={`${s.meta} tabular`}>{kids.length > 0
-          ? t("swOkrOps.okrTreeOwnAligned", { pct: pctText(o.progress),
-            rolled: pctText(o.rolled) })
-          : t("swOkrOps.okrTreeOwn", { pct: pctText(o.progress) })}</span>
-      </div>
+      <Card as="div" variant={p.depth === 0 ? "flat" : "tinted"}
+        tone="neutral" pad="sm" className={s.nodeCard}>
+        <div className={s.nodeRow}>
+          <Avatar id={o.ownerId} name={name(o.ownerId)}
+            size={p.depth === 0 ? 32 : 24} />
+          <span className={s.title}><a href={objHref(o.id)}>{o.title}</a>
+          </span>
+          <StatusChip tone={KR_TONE[o.status]}>{t(WORD_KEY[o.status])}
+          </StatusChip>
+          <span className={s.meta}>{t(LEVEL_KEY[o.level])}, {name(o.ownerId)}
+            , {view.cycle(o.cycleId)?.label}</span>
+          <span className={`${s.meta} tabular`}>{kids.length > 0
+            ? t("swOkrOps.okrTreeOwnAligned", { pct: pctText(o.progress),
+              rolled: pctText(o.rolled) })
+            : t("swOkrOps.okrTreeOwn", { pct: pctText(o.progress) })}</span>
+        </div>
+      </Card>
       {kids.length > 0 && (
         <ul>
           {kids.map((k) => <li key={k.id}>

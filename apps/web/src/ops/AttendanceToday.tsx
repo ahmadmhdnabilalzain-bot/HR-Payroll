@@ -25,7 +25,6 @@ import {
 import { hrefIfOpen, PRESENCE } from "./parts";
 import { PresenceChip, Tiles } from "./TaskParts";
 import s from "./ops.module.css";
-import k from "./TaskParts.module.css";
 import a from "./AttendanceToday.module.css";
 import { seatOf } from "../nav/seats";
 
@@ -84,14 +83,14 @@ export function AttendanceToday() {
           : p === "late" && n(p) > 0 ? "warn" as const : undefined,
         pressed: only === p,
         onClick: () => setOnly(only === p ? null : p) }))} />
-      <div className={k.grid}>
-        <Card as="section" pad="md" className={k.half}>
+      <div className={a.grid}>
+        <Card as="section" pad="md" className={a.half}>
           <FlagPanel kinds={["unjustified", "below-standard"]} />
         </Card>
-        <Card as="section" pad="md" className={k.half}>
+        <Card as="section" pad="md" className={a.half}>
           <UnexplainedPanel />
         </Card>
-        <Card pad="sm" className={k.cols}>
+        <Card pad="sm" className={a.cols}>
           <div className={a.filters}>
             <label>{tr("swOkrOps.opsAttTeam")}
               <select value={dept} onChange={(e) =>
@@ -108,14 +107,14 @@ export function AttendanceToday() {
             )}
           </div>
         </Card>
-        <Card as="section" pad="md" className={k.cols}
+        <Card as="section" pad="md" className={a.cols}
           labelledBy="exc-title">
           <SectionHeader level={2} id="exc-title"
             title={tr("swOkrOps.opsAttExceptions")} />
-          {exc.length === 0 ? <p className={k.muted}>
+          {exc.length === 0 ? <p className={a.muted}>
             {tr("swOkrOps.opsAttNothing")}</p>
             : (
-              <ul className={k.rows}>
+              <ul className={a.rows}>
                 {exc.map((x) => {
                   const href = x.item !== undefined
                     ? itemHref("clock-alert", x.item)
@@ -125,19 +124,19 @@ export function AttendanceToday() {
                   const name = x.employeeId === null
                     ? tr("swOkrOps.opsAttNoOwner") : who.name(x.employeeId);
                   return (
-                    <LinkItem key={x.id} className={k.row} href={to}
+                    <LinkItem key={x.id} className={a.row} href={to}
                       {...(to === undefined ? { "data-static": "" } : {})}>
-                      <span className={k.rowMain}>
+                      <span className={a.rowMain}>
                         {x.employeeId !== null && (
                           <Avatar id={x.employeeId} name={name} size={32} />)}
-                        <span className={k.rowText}>
+                        <span className={a.rowText}>
                           <strong>{tr("swOkrOps.opsAttExcLine",
                             { kind: tr(EXC[x.kind]), name })}</strong>
-                          <span className={k.muted}>{x.detail}</span>
+                          <span className={a.muted}>{x.detail}</span>
                         </span>
                       </span>
                       {href !== null && (
-                        <span className={k.rowEnd}>
+                        <span className={a.rowEnd}>
                           <a className={s.link} href={href}>
                             {x.kind === "overtime"
                               ? tr("swOkrOps.opsAttDecide")
@@ -155,30 +154,30 @@ export function AttendanceToday() {
         </Card>
       </div>
       <section aria-labelledby="teams-title" className={a.stack}>
-        <h2 id="teams-title" className={a.heading}>
-          {tr("swOkrOps.opsAttByTeam")}</h2>
+        <SectionHeader level={2} id="teams-title"
+          title={tr("swOkrOps.opsAttByTeam")} />
         {shown.length === 0 ? (
-          <p className={k.muted}>{tr("swOkrOps.opsAttNoOne")}</p>
+          <p className={a.muted}>{tr("swOkrOps.opsAttNoOne")}</p>
         ) : (
           <div className={a.teams}>
             {byTeam(shown, deptOf).map(([team, people]) => (
               <Card key={team} pad="md">
                 <SectionHeader level={3} title={team}
                   count={people.length} />
-                <ul className={k.rows}>
+                <ul className={a.rows}>
                   {people.map((r) => (
-                    <LinkItem key={r.id} className={k.row}
+                    <LinkItem key={r.id} className={a.row}
                       href={hrefOf("people", r.id)}>
-                      <span className={k.rowMain}>
+                      <span className={a.rowMain}>
                         <Avatar id={r.id} name={who.name(r.id)} size={32} />
-                        <span className={k.rowName}>
+                        <span className={a.rowName}>
                           <a href={hrefOf("people", r.id)}>
                             {who.name(r.id)}</a>
                         </span>
                       </span>
-                      <span className={k.rowEnd}>
+                      <span className={a.rowEnd}>
                         {r.clockIn !== null && (
-                          <span className={k.muted}>{r.clockIn}</span>)}
+                          <span className={a.muted}>{r.clockIn}</span>)}
                         <PresenceChip presence={r.presence} />
                       </span>
                     </LinkItem>

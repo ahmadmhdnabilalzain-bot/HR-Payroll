@@ -9,7 +9,7 @@ import { KrBar, KrItem, KrStatusChip } from "./Overview";
 import { atRisk } from "./select";
 import { useOkr } from "./store";
 import { weightedMean } from "./math";
-import s from "./Overview.module.css";
+import s from "./Dashboard.module.css";
 
 /**
  * `#/okr/dashboard`: for the General manager, the chairman (read only)

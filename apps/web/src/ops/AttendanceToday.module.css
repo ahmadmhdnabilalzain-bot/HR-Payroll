@@ -29,13 +29,92 @@
   gap: var(--space-5);
 }
 
-.heading {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
 .stack {
   display: grid;
   gap: var(--space-5);
+}
+
+/* The 12-column grid: cards stack on a phone, halves from 900 px. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.cols {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.half {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .half {
+    grid-column: span 6;
+  }
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* List-card rows: 44 px, hairline between, the name and its end. */
+.rows {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 200px;
+  min-inline-size: 0;
+}
+
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.rowName a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-divider-strong);
+  text-underline-offset: 3px;
+}
+
+.rowEnd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
 }

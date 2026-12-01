@@ -9,7 +9,7 @@ import { personFor } from "../demo/time-off";
 import { useWho } from "../time/shared";
 import b from "../ui/button.module.css";
 import { Avatar } from "../ui/Avatar";
-import { Card, SectionHeader } from "../ui/kit";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { PageHead, Sheet } from "../ui/templates";
 import { VAULT } from "./ports";
 import { mayOpenPhoto, todayOf } from "./model";
@@ -128,7 +128,9 @@ export function ClockLog() {
                 <span>{who.name(e.employeeId)}: {t(KIND[e.kind])}{" "}
                   {hhmmOf(e.minute)}{e.placeName !== null
                     ? `, at ${e.placeName}` : ""}
-                {hr && flag(e) !== "" ? ` (${flag(e)})` : ""}</span>
+                  {hr && flag(e) !== "" && (
+                    <>{" "}<StatusChip tone="attention">
+                      {`(${flag(e)})`}</StatusChip></>)}</span>
                 {may && e.photoRef !== null && (
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => void open(e)}>
