@@ -56,7 +56,7 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  * existing rules, so no other page's access moves.
  */
 const NEW_FEATURE_SECTIONS: readonly string[] = ["projects", "forecast",
-  "demo-connectors"];
+  "feature-switches", "demo-connectors"];
 
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",

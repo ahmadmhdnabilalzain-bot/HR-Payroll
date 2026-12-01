@@ -37,10 +37,14 @@ const area = (id: string) => {
   return a!;
 };
 
-/** Each surface: its hash, its section, and the area that names it. */
+/**
+ * Each surface: its hash, its section, and the area that names it.
+ * `#/paypolicy` is not listed: it is an existing page that IT already
+ * opens; the rate table on it is hidden from non-HR seats by
+ * PensionSettingsBlock (returns null), which is not a URL guard.
+ */
 const SURFACES: [string, string, string][] = [
   ["#/feature-switches", "feature-switches", "setup.feature-switches"],
-  ["#/paypolicy", "paypolicy", "setup.pay-policy"],
   ["#/reports/pension-contributions", "reports",
     "reports.pension-contributions"],
 ];
@@ -83,7 +87,6 @@ describe("pension extras: the areas that name them refuse IT by role", () => {
   });
   it("the Setup switch is noIt, so IT is refused by role", () => {
     expect(area("setup.feature-switches").noIt).toBe(true);
-    expect(area("setup.pay-policy").noIt).toBe(true);
   });
 });
 
