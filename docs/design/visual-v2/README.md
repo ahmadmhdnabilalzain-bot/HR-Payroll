@@ -102,6 +102,9 @@ control expected". Use `<StatTile flat>` for a headline figure that only
 informs: a hairline with no shadow, no hover or press styling, no focus
 stop and no link or button role, with the label and value as `dt` and
 `dd`. Leave both off for any tile or card that links or opens a sheet.
+Use `container` on a `Card` that is not a control itself but holds real
+ones (such as a list of links with a withdraw button): it sets
+`data-static-self`, so the card is not tested and its contents are.
 
 ## Roll-out checklist (any page)
 

@@ -21,6 +21,11 @@ type Pad = "none" | "sm" | "md" | "lg";
  *   in it is pressable. It sets `data-static`, which the dead-click
  *   check reads as "no control expected". Leave it off for any card
  *   that opens something.
+ * - `container` marks a card that is not itself a control but holds
+ *   real ones (rows that are links, a withdraw button). It sets
+ *   `data-static-self`: the card is not tested, its contents are. If
+ *   `informational` is also set, `informational` wins and `container`
+ *   is ignored.
  */
 export function Card(p: {
   children: ReactNode;
@@ -33,14 +38,18 @@ export function Card(p: {
   labelledBy?: string | undefined;
   /** Information only: no control is expected inside (data-static). */
   informational?: boolean | undefined;
+  /** Not a control itself, but holds real ones (data-static-self). */
+  container?: boolean | undefined;
   className?: string | undefined;
   /** The place in a row of cards, for the staggered entrance. */
   rise?: number | undefined }) {
   const cls = [s.card, s.tone, p.rise !== undefined ? s.rise : "",
     p.className ?? ""].join(" ");
+  const info = p.informational === true;
   const data = { "data-variant": p.variant ?? "elevated",
     "data-tone": p.tone ?? "neutral", "data-pad": p.pad ?? "md",
-    "data-static": p.informational === true ? "" : undefined };
+    "data-static": info ? "" : undefined,
+    "data-static-self": p.container === true && !info ? "" : undefined };
   const style = p.rise === undefined ? undefined
     : { "--i": p.rise } as React.CSSProperties;
   if (p.href !== undefined) {
