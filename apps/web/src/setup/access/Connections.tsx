@@ -113,7 +113,7 @@ export function Hooks(p: { d: AccessData }) {
 }
 
 const EVENT: Record<string, MessageKey> = {
-  "payrun.signed-off": "swSetup.hookEvPayrun",
+  "payrun.approved": "swSetup.hookEvPayrun",
   "employee.created": "swSetup.hookEvEmployee",
 };
 const eventText = (id: string, t: T): string => {

@@ -1,12 +1,14 @@
 import { Guide, PageHead } from "../../ui/templates";
-import { useLocale } from "../../i18n/LocaleProvider";
-import b from "../../ui/button.module.css";
 import { Banner, useEmailView } from "./common";
-import { demoMailbox, linkOf } from "./channel";
+import { demoMailbox } from "./channel";
 import { COPY } from "./copy";
 import { prefOf } from "./state";
 import { isEssential, unsubscribeOffered, type EmailKind }
   from "./templates";
+import { linkOf } from "./channel";
+import { useLocale } from "../../i18n/LocaleProvider";
+import b from "../../ui/button.module.css";
+import { noticesOn } from "../gate";
 import s from "./email.module.css";
 
 const channel = demoMailbox();
@@ -14,17 +16,18 @@ const channel = demoMailbox();
 /**
  * `#/notify-email/mailbox`: delivered mail drawn from the template as
  * it would arrive. HR and the General manager see the whole box; every
- * other seat sees only its own. A notice that went inside a digest shows
- * only through the digest mail.
+ * other seat sees only its own.
  */
 export function Mailbox() {
   const v = useEmailView();
-  const { ne, lang, t, me, state, dispatch, by } = v;
+  const { ne, lang, t, me, state } = v;
+  const { dispatch, by } = v;
   const { t: tl } = useLocale();
+  const notices = noticesOn();
+  const pref = prefOf(ne, me);
   const all = state.role === "hr" || state.role === "gm";
   const rows = ne.log.filter((e) => e.state === "delivered" &&
-    e.reason !== "in-digest" && (all || e.employeeId === me));
-  const pref = prefOf(ne, me);
+    (all || e.employeeId === me) && e.reason !== "in-digest");
   return (
     <div className={s.page}>
       <PageHead title={t("mailTitle")} lede={t("mailLede")} />
@@ -39,8 +42,6 @@ export function Mailbox() {
             if (!r.ok) return null;
             const L = e.language;
             const own = e.employeeId === me;
-            // The digest has no company switch or opt-in: the guards
-            // below (DIGEST_KIND) keep it out of the per-kind controls.
             const kind = e.kind as EmailKind;
             const req = isEssential(kind);
             const off = own && pref.optIn[kind] === false;
@@ -51,6 +52,7 @@ export function Mailbox() {
                   <span dir="ltr">{e.to}</span></p>
                 <p className={s.subject}>{r.prepared.subject[L]}</p>
                 <p className={s.body}>{r.prepared.body[L]}</p>
+                {notices && (<>
                 <p className={s.muted}>
                   <a href={linkOf(e.kind, e.params)}>
                     {tl("noticesDemo.openLink")}</a></p>
@@ -72,6 +74,7 @@ export function Mailbox() {
                     ))}
                   </p>
                 )}
+                </>)}
               </li>
             );
           })}

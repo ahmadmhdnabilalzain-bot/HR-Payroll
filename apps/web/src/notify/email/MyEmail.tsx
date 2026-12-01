@@ -3,16 +3,18 @@ import { PageHead } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
-import { noticesOn } from "../gate";
 import { ADDRESS_SHAPE } from "./channel";
 import { Banner, Block, useEmailView } from "./common";
 import { KIND_NAME } from "./copy";
-import { inAppOn, prefOf, quietOk, type PrefChange } from "./state";
-import { EMAIL_KINDS, isEssential, type EmailKind } from "./templates";
+import { prefOf, quietOk, type PrefChange } from "./state";
+import { EMAIL_KINDS } from "./templates";
+import { inAppOn } from "./state";
+import { isEssential, type EmailKind } from "./templates";
 import { DIGEST_AT } from "./quiet";
+import { noticesOn } from "../gate";
 import s from "./email.module.css";
 
-/** `#/notify-email/mine`: address, channels, digest, language, quiet. */
+/** `#/notify-email/mine`: my address, kinds, language, quiet hours. */
 export function MyEmail() {
   const v = useEmailView();
   const toast = useToast();
@@ -56,6 +58,16 @@ export function MyEmail() {
                 params: { name: v.person?.name[pref.language] ?? "" },
                 day: v.day, at: "10:00" } })}>{t("sendMine")}</button>
         </div>
+      </Block>
+      <Block title={t("myKinds")}>
+        {EMAIL_KINDS.filter((k) => k !== "test-notice").map((k) => (
+          <label key={k} className={s.check}>
+            <input type="checkbox" checked={pref.optIn[k] === true}
+              onChange={(e) => set({ t: "opt", kind: k,
+                on: e.target.checked })} />
+            <span>{KIND_NAME[k][lang]}</span>
+          </label>
+        ))}
       </Block>
       {notices && (
       <Block title={tl("noticesDemo.matrixTitle")}>
@@ -127,7 +139,7 @@ export function MyEmail() {
       </Block>
       <Block title={t("quiet")}>
         <p className={s.muted}>{t("quietHelp")}</p>
-        <p className={s.muted}>{tl("noticesDemo.heldRule")}</p>
+        {notices && <p className={s.muted}>{tl("noticesDemo.heldRule")}</p>}
         <label className={s.check}>
           <input type="checkbox" checked={q.enabled} onChange={(e) => {
             const nq = { ...q, enabled: e.target.checked };

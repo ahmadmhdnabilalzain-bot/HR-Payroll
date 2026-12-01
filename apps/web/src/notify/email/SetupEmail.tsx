@@ -8,10 +8,11 @@ import { noticesOn } from "../gate";
 import { ADDRESS_SHAPE } from "./channel";
 import { Banner, Block, StateWord, useEmailView } from "./common";
 import { COPY, KIND_NAME, reasonText } from "./copy";
-import { DIGEST_AT, HHMM, nextDay } from "./quiet";
+import { HHMM, nextDay } from "./quiet";
 import type { SendItem } from "./state";
-import { EMAIL_KINDS, fill, isEssential, TEMPLATES, type EmailKind }
-  from "./templates";
+import { EMAIL_KINDS, fill, TEMPLATES, type EmailKind } from "./templates";
+import { isEssential } from "./templates";
+import { DIGEST_AT } from "./quiet";
 import s from "./email.module.css";
 
 /** `#/notify-email/settings`: the company switch, kinds, log. */
@@ -24,7 +25,6 @@ export function SetupEmail() {
   const [to, setTo] = useState("");
   const [at, setAt] = useState("10:00");
   const [err, setErr] = useState<string | null>(null);
-  const [ch, setCh] = useState<"all" | "email" | "chat">("all");
   const chat = chatStatus();
   const notices = noticesOn();
   const address = to.trim() === "" ? v.myAddress : to.trim();
@@ -62,7 +62,6 @@ export function SetupEmail() {
   };
   const tpl = (k: EmailKind) => TEMPLATES[k];
   const heldCount = ne.log.filter((e) => e.state === "queued").length;
-  const shown = ch === "chat" ? [] : ne.log;
   return (
     <div className={s.page}>
       <PageHead title={t("setupTitle")} lede={t("setupLede") +
@@ -97,8 +96,8 @@ export function SetupEmail() {
       <Block title={t("kinds")}>
         {EMAIL_KINDS.map((k) => (
           <label key={k} className={s.check}>
-            <input type="checkbox" checked={isEssential(k) ||
-              ne.kinds[k]} disabled={!canEdit || isEssential(k)}
+            <input type="checkbox" checked={ne.kinds[k]}
+              disabled={!canEdit}
               onChange={(e) => dispatch({ type: "notify-email-setting",
                 by, change: { t: "kind", kind: k,
                   on: e.target.checked } })} />
@@ -157,16 +156,7 @@ export function SetupEmail() {
         </div>
       </Block>
       <Block title={t("log")}>
-        <label className={s.field}>{tl("noticesDemo.logChannel")}
-          <select value={ch} onChange={(e) => setCh(e.target.value ===
-            "chat" ? "chat" : e.target.value === "email" ? "email"
-              : "all")}>
-            <option value="all">{tl("noticesDemo.chAll")}</option>
-            <option value="email">{tl("noticesDemo.chEmailOnly")}</option>
-            <option value="chat">{tl("noticesDemo.chChatOnly")}</option>
-          </select></label>
-        {shown.length === 0 ? <Empty compact title={ch === "chat"
-          ? tl("noticesDemo.chatEmpty") : t("logEmpty")} /> : (
+        {ne.log.length === 0 ? <Empty compact title={t("logEmpty")} /> : (
           <div className={s.tableWrap} tabIndex={0} role="region"
             aria-label={t("log")}>
             <table className={s.table}>
@@ -176,18 +166,15 @@ export function SetupEmail() {
                 <th scope="col">{t("colTo")}</th>
                 <th scope="col">{t("colState")}</th>
                 <th scope="col">{t("colReason")}</th>
-                <th scope="col">{t("colKeys")}</th>
-                <th scope="col">{tl("noticesDemo.logChannel")}</th>
-              </tr></thead>
-              <tbody>{shown.map((e) => (
+                <th scope="col">{t("colKeys")}</th></tr></thead>
+              <tbody>{ne.log.map((e) => (
                 <tr key={e.seq}><td>{e.reference}</td>
                   <td>{KIND_NAME[e.kind][lang]}</td>
                   <td dir="ltr">{e.to}</td>
                   <td><StateWord state={e.state} /></td>
                   <td>{e.reason === "" ? "" : reasonText(lang, e.reason)}
                   </td>
-                  <td dir="ltr">{e.paramKeys.join(", ")}</td>
-                  <td>{tl("noticesDemo.chEmailOnly")}</td></tr>
+                  <td dir="ltr">{e.paramKeys.join(", ")}</td></tr>
               ))}</tbody>
             </table>
           </div>
