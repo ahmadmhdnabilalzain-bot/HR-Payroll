@@ -23,14 +23,12 @@ declare module "../demo/state" {
  * status page of progress, hours used against the plan and overdue
  * tasks. Actual hours come from the billing module's entries, through
  * the billing project each project is linked to. It owns the section
- * `#/projects`. OFF by default (`sectors: []`: no sector turns it on);
- * `?on=projects` switches it on for a visit. It records and shows
- * hours; it posts and pays nothing.
+ * `#/projects`. OFF by default: its Setup switch (feature-switch) turns
+ * it on. It records and shows hours; it posts and pays nothing.
  */
 export default defineModule({
   id: "projects",
   title: "Project management",
-  sectors: [],
   sections: ["projects"],
   slices: () => [
     slice<ProjectsAction>({ id: "projects", initial: PROJECTS_INITIAL,

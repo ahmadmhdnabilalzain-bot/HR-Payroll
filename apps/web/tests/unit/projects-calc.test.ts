@@ -28,7 +28,7 @@ const as = (over: Partial<Assignment> = {}): Assignment => ({ id: "a",
   to: "2026-11-01", ...over });
 
 const day = (date: string, shiftMinutes: number | null, workday = true,
-  leave = false) => ({ date, shiftMinutes, workday, leave });
+  leaveHalves = 0) => ({ date, shiftMinutes, workday, leaveHalves });
 
 describe("dates", () => {
   it("steps across months and finds the Monday", () => {
@@ -46,7 +46,7 @@ describe("capacity", () => {
   it("is the shift hours less the leave signed off", () => {
     const week = weekCapacity([
       day("2026-11-02", 480), day("2026-11-03", 480),
-      day("2026-11-04", 480, true, true), day("2026-11-05", 600),
+      day("2026-11-04", 480, true, 2), day("2026-11-05", 600),
       day("2026-11-06", 480), day("2026-11-07", 0, false),
       day("2026-11-08", 0, false)]);
     expect(week.scheduled).toBe(2520);
@@ -60,7 +60,7 @@ describe("capacity", () => {
   });
 
   it("takes no leave off a day with no shift", () => {
-    const d = dayCapacity(day("2026-11-07", 0, false, true));
+    const d = dayCapacity(day("2026-11-07", 0, false, 2));
     expect(d).toEqual({ date: "2026-11-07", scheduled: 0, leave: 0,
       capacity: 0 });
   });

@@ -7,7 +7,8 @@ import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, reduce, type DemoState } from "../../src/demo/state";
 import { contractProblems } from "../../src/components/explain/types";
 import { registry } from "../../src/kernel/registry";
-import { tenantConfig, withOn } from "../../src/tenant/tenant";
+import { featureAreaOn } from "../../src/feature-switch/mirror";
+import { tenantConfig } from "../../src/tenant/tenant";
 import { PROJECTS as BILLING } from "../../src/billing/seed";
 import { AREAS } from "../../src/projects/areas";
 import { hoursExplain, overdueExplain, plannedExplain, progressExplain,
@@ -35,13 +36,13 @@ function run(s: DemoState, a: Parameters<typeof reduce>[1]): DemoState {
 const last = (s: DemoState): string => s.auditAdded.at(-1)?.summary ?? "";
 
 describe("the module is off until switched on", () => {
-  it("has no sector, so only ?on=projects turns it on", () => {
+  it("has no sector, so the tenant leaves it on and the Setup switch " +
+    "decides", () => {
     const m = registry().modules.find((x) => x.id === "projects");
-    expect(m?.sectors).toEqual([]);
+    expect(m?.sectors).toBeUndefined();
     const base = tenantConfig();
-    expect(enabledIn(base, "projects", registry().modules)).toBe(false);
-    expect(enabledIn(withOn(base, "?on=projects"), "projects",
-      registry().modules)).toBe(true);
+    expect(enabledIn(base, "projects", registry().modules)).toBe(true);
+    expect(featureAreaOn("time.projects")).toBe(false);
   });
 
   it("gives its areas to HR, the General manager and managers only", () => {

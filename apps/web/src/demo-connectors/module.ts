@@ -22,14 +22,13 @@ declare module "../demo/state" {
  * fictional issues and project tasks in step both ways. Each has a field
  * mapping (read only, a row can be switched off), a run button and an
  * append-only run log. Nothing is sent outside the app, and no vendor is
- * named or claimed to endorse it. OFF by default (`sectors: []`); switch
- * it on with `?on=demo-connectors`. The existing module `connectors`
+ * named or claimed to endorse it. OFF by default: its Setup switch
+ * (feature-switch) turns it on. The existing module `connectors`
  * (Named connectors) is a different module and is not touched.
  */
 export default defineModule({
   id: "demo-connectors",
   title: "Demo connectors",
-  sectors: [],
   requires: ["crm", "tasks"],
   sections: ["demo-connectors"],
   slices: () => [

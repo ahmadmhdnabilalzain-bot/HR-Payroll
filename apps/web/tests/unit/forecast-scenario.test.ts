@@ -13,6 +13,7 @@ import {
   chanceFor,
   hoursPercent,
   lastActualMonth,
+  MONTHS_SHOWN,
   monthsFrom,
   pipeline,
   SCENARIOS,
@@ -56,9 +57,15 @@ const HOURS: BillEntry[] = [
   e("5", "a", "2026-10-13", 60, false)];
 
 describe("months", () => {
-  it("starts at the demo month and runs six months", () => {
-    expect(MONTHS).toEqual(["2026-10", "2026-11", "2026-12", "2027-01",
-      "2027-02", "2027-03"]);
+  it("starts at the demo month and runs twelve months", () => {
+    expect(MONTHS).toHaveLength(12);
+    expect(MONTHS[0]).toBe("2026-10");
+    expect(MONTHS[11]).toBe("2027-09");
+    expect(MONTHS_SHOWN).toBe(12);
+  });
+  it("rolls from the demo's date, not the real clock", () => {
+    expect(monthsFrom("2027-01-15")[0]).toBe("2027-01");
+    expect(monthsFrom("2027-01-15")).toHaveLength(MONTHS_SHOWN);
   });
 });
 
@@ -88,7 +95,7 @@ describe("pipeline", () => {
     opp("o3", "won", 900_000, "2026-11-05"),
     opp("o4", "lost", 800_000, "2026-11-06"),
     opp("o5", "new", 70_000, "2026-08-15"),
-    opp("o6", "mid", 10_000, "2027-09-01"),
+    opp("o6", "mid", 10_000, "2027-11-01"),
     opp("o7", "ghost", 10_000, "2026-11-09")];
 
   it("never counts a won, a lost or an unknown-stage opportunity", () => {
@@ -117,6 +124,12 @@ describe("pipeline", () => {
     const p = pipeline(opps, STAGES, "expected", MONTHS);
     expect(p.lines.map((l) => l.id)).not.toContain("o6");
     expect(p.beyond).toBe(1);
+  });
+  it("counts a close in the twelfth month, not beyond", () => {
+    const p = pipeline([opp("o8", "mid", 20_000, "2027-09-20")], STAGES,
+      "expected", MONTHS);
+    expect(p.lines).toMatchObject([{ id: "o8", month: "2027-09" }]);
+    expect(p.beyond).toBe(0);
   });
   it("best >= expected >= worst for every opportunity", () => {
     const by = (v: "best" | "expected" | "worst") =>

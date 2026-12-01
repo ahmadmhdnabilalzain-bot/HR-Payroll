@@ -30,8 +30,9 @@ export const EN = {
   "fc.hoursLogged": "From hours logged",
   "fc.hoursForecast": "From forecast hours",
   "fc.overdue": "Includes {n} overdue in the pipeline",
-  "fc.beyond": "{n} open opportunities are expected after {month} and " +
-    "are not shown.",
+  // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+  "fc.beyond": "Beyond the horizon: {n} open opportunities close after " +
+    "{month}, so they are not in these months.",
   "fc.unpriced": "{h} h of people with no rate are not priced.",
   "fc.noPipeline": "No open opportunity is expected this month.",
   "fc.rulesTitle": "How each view is worked out",
@@ -90,8 +91,9 @@ export const EN = {
   "fc.ex.partBill": "Project hours",
   "fc.ex.total": "Total",
   "fc.ex.left.won": "Won and lost opportunities are not counted.",
-  "fc.ex.left.beyond": "{n} open opportunities expected after {month} " +
-    "are not in this table.",
+  // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+  "fc.ex.left.beyond": "Beyond the horizon: {n} open opportunities close " +
+    "after {month}, not in these months.",
   "fc.ex.left.unpriced": "{h} h of people with no rate are not " +
     "priced.",
   "fc.ex.left.tax": "No tax, discount or invoice is applied.",
@@ -123,7 +125,9 @@ export const AR: Record<WordKey, string> = {
   "fc.hoursLogged": "من الساعات المسجلة",
   "fc.hoursForecast": "من ساعات متوقعة",
   "fc.overdue": "يشمل {n} متأخرة في خط المبيعات",
-  "fc.beyond": "{n} فرص مفتوحة متوقعة بعد {month} وهي غير معروضة.",
+  // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+  "fc.beyond": "خارج الأفق: {n} فرص مفتوحة تُغلق بعد {month}، فلا تدخل " +
+    "في هذه الأشهر.",
   "fc.unpriced": "{h} ساعة لأشخاص بلا سعر غير مسعّرة.",
   "fc.noPipeline": "لا توجد فرصة مفتوحة متوقعة هذا الشهر.",
   "fc.rulesTitle": "كيف يُحسب كل عرض",
@@ -181,8 +185,9 @@ export const AR: Record<WordKey, string> = {
   "fc.ex.partBill": "ساعات المشاريع",
   "fc.ex.total": "الإجمالي",
   "fc.ex.left.won": "الفرص الرابحة والخاسرة غير محتسبة.",
-  "fc.ex.left.beyond": "{n} فرص مفتوحة متوقعة بعد {month} ليست في " +
-    "هذا الجدول.",
+  // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
+  "fc.ex.left.beyond": "خارج الأفق: {n} فرص مفتوحة تُغلق بعد {month}، " +
+    "وليست في هذه الأشهر.",
   "fc.ex.left.unpriced": "{h} ساعة لأشخاص بلا سعر غير مسعّرة.",
   "fc.ex.left.tax": "لا تُطبق ضريبة ولا خصم ولا فاتورة.",
   "fc.ex.left.none": "لا شيء محتسب لهذا الجزء.",

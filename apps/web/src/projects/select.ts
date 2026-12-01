@@ -6,9 +6,9 @@ import { entriesOf } from "../billing/select";
 import { CLIENTS } from "../billing/seed";
 import type { BillClient } from "../billing/types";
 import { requestRows } from "../demo/time-off";
-import { activeIn, covers, DAY_MIN, fitOf, hoursAgainstPlan, overdueOf,
-  progressOf, weekCapacity, weekDays, weeksFrom, type DayIn, type Fit,
-  type WeekCap } from "./calc";
+import { activeIn, covers, DAY_MIN, fitOf, hoursAgainstPlan, leaveHalvesOn,
+  overdueOf, progressOf, weekCapacity, weekDays, weeksFrom, type DayIn,
+  type Fit, type WeekCap } from "./calc";
 import { ASSIGNMENTS, PHASES, PROJECTS, TASKS } from "./seed";
 import { standing } from "./state";
 import type { Assignment, HourEntry, Phase, PlanTask, Project }
@@ -96,8 +96,7 @@ export function rosterOf(d: DemoData): Rows {
 export function capacityFrom(d: DemoData, s: DemoState, rows: Rows,
   personId: string, monday: string): { cap: WeekCap; waiting: number } {
   const mine = requestRows(d, s).filter((r) => r.employeeId === personId);
-  const booked = mine.filter((r) => r.state === "booked").map((r) => ({
-    start: r.startDate, end: r.endDate }));
+  const booked = mine.filter((r) => r.state === "booked");
   const waiting = mine.filter((r) => r.state === "waiting").map((r) => ({
     start: r.startDate, end: r.endDate }));
   const row = rows.find((r) => r.employeeId === personId);
@@ -113,7 +112,9 @@ export function capacityFrom(d: DemoData, s: DemoState, rows: Rows,
         ? d.shifts.lib.netMinutes(def, cell.ramadan, date)
         : cell.kind === "leave" && workday ? DAY_MIN : 0;
     }
-    return { date, shiftMinutes, workday, leave: covers(booked, date) };
+    const leaveHalves = booked.reduce((n, r) =>
+      n + leaveHalvesOn(r, date), 0);
+    return { date, shiftMinutes, workday, leaveHalves };
   });
   const waits = weekDays(monday).filter((x) => covers(waiting, x) &&
     d.shifts.isWorkDay(x)).length;

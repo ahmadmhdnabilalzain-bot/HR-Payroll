@@ -1,3 +1,4 @@
+import { countLeaveHalves } from "@payroll/engine";
 import { daysInMonth, isoOf, shiftMonth, weekdayOf } from "../billing/dates";
 import type { Assignment, HourEntry, Phase, PlanTask } from "./types";
 
@@ -59,18 +60,37 @@ export interface DayIn {
   shiftMinutes: number | null;
   /** A working day of the company (Monday to Friday, not a holiday). */
   workday: boolean;
-  /** Leave signed off covers the day. */
-  leave: boolean;
+  /** Leave signed off on the day, in half-days: 0, 1 (a half day) or
+   * 2 (a full day). Two requests on one day never take more than 2. */
+  leaveHalves: number;
+}
+
+/**
+ * Half-days of one booked leave request that fall on `date`, by the
+ * engine's own count (`countLeaveHalves`, the rule the rest of the app
+ * uses). A one-day request of one half is a half day; any other request
+ * counts each of its days in full.
+ */
+export function leaveHalvesOn(r: { startDate: string; endDate: string;
+  halves: number }, date: string): number {
+  if (date < r.startDate || date > r.endDate) return 0;
+  const part = r.startDate === r.endDate && r.halves === 1 ? "am" : "full";
+  const count = countLeaveHalves({ start: r.startDate, end: r.endDate,
+    startPart: part, endPart: part }, "calendar",
+  { restDates: new Set(), holidayDates: new Set() });
+  return count.dates.find((x) => x.date === date)?.halves ?? 0;
 }
 
 export interface DayCap { date: string; scheduled: number; leave: number;
   capacity: number }
 
 /** One day: the shift (or a standard day when there is no roster) less
- * the leave booked on it. A day off the roster has no leave to take. */
+ * the leave booked on it, a half day taking half the shift. A day off
+ * the roster has no leave to take. */
 export function dayCapacity(i: DayIn): DayCap {
   const scheduled = i.shiftMinutes ?? (i.workday ? DAY_MIN : 0);
-  const leave = i.leave ? scheduled : 0;
+  const halves = Math.min(2, Math.max(0, i.leaveHalves));
+  const leave = Math.round(scheduled * halves / 2);
   return { date: i.date, scheduled, leave, capacity: scheduled - leave };
 }
 

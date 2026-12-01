@@ -16,8 +16,9 @@ import type { BillEntry, BillProject, PersonInfo } from "../billing/types";
 export type Scenario = "best" | "expected" | "worst";
 export const SCENARIOS: readonly Scenario[] = ["best", "expected", "worst"];
 
-/** The current demo month and the five after it. */
-export const MONTHS_SHOWN = 6;
+/** The demo month and the eleven after it: twelve months, rolling from
+ * the demo's date (never the real clock). */
+export const MONTHS_SHOWN = 12;
 /** Best: a stage's chance is raised by this many points, capped. */
 export const BEST_LIFT_POINTS = 15;
 /** A chance is never above this (percent). */

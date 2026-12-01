@@ -89,9 +89,9 @@ describe("the Demo connectors' rules", () => {
     expect(AREAS[0]?.route).toEqual({ section: "demo-connectors" });
   });
 
-  it("is off by default and needs the switch", () => {
-    expect(text("module.ts")).toMatch(/sectors: \[\]/);
-    expect(text("module.ts")).toMatch(/\?on=demo-connectors/);
+  it("has no sector gate: the Setup switch decides", () => {
+    expect(text("module.ts")).not.toMatch(/sectors: \[\]/);
+    expect(text("module.ts")).toMatch(/feature-switch/);
   });
 
   it("types sizes only from the tokens and hovers only on hover devices",

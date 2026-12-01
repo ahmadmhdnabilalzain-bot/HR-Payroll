@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Revenue forecast: off unless switched on (`?on=forecast`), clearly a
- * forecast, three views, six months, the working behind each figure.
+ * forecast, three views, twelve months, the working behind each figure.
  */
 test("the forecast page is labelled, switches view, shows the working",
   async ({ page }) => {
@@ -11,7 +11,7 @@ test("the forecast page is labelled, switches view, shows the working",
       name: "Revenue forecast" })).toBeVisible();
     await expect(page.getByText(/not booked revenue, not a sale/).first())
       .toBeVisible();
-    await expect(page.getByTestId("fc-row")).toHaveCount(6);
+    await expect(page.getByTestId("fc-row")).toHaveCount(12);
     await page.getByRole("radio", { name: "Best" }).click();
     await expect(page.getByRole("radio", { name: "Best" }))
       .toHaveAttribute("aria-checked", "true");

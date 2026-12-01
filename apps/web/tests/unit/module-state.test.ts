@@ -21,6 +21,8 @@ const CENTRAL: Record<string, string> = {
   "src/setup/rules/data.ts": "built once from the rule packs",
   "src/setup/structure/useStructure.ts": "loader cache",
   "src/kernel/registry.ts": "the module registry, built once",
+  "src/feature-switch/mirror.ts": "switch mirror, written by the switch " +
+    "reducer (as talentx mirror.ts)",
   "src/kernel/ui.ts": "the module screens, built once",
   "src/demo/prefetch.ts": "a started flag for chunk prefetch",
   // The tenant is read from the address when the page loads; changing

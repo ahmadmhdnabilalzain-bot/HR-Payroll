@@ -381,6 +381,7 @@
   "#/exppolicy/setup",
   "#/exppolicy/breaches",
   "#/exppolicy/reports",
+  "#/feature-switches",
   "#/ledger/export",
   "#/gratacc",
   "#/helpdesk",
@@ -557,6 +558,8 @@
   "#/people/growth/appraisals/cyc-2026-q4/outcomes",
   "#/people/growth/appraisals/cyc-2026-q4/reports",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "gm": [
@@ -936,6 +939,7 @@
   "#/exppolicy/setup",
   "#/exppolicy/breaches",
   "#/exppolicy/reports",
+  "#/feature-switches",
   "#/ledger/export",
   "#/gratacc",
   "#/helpdesk",
@@ -1111,6 +1115,8 @@
   "#/people/growth/appraisals/cyc-2026-q4/outcomes",
   "#/people/growth/appraisals/cyc-2026-q4/reports",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "manager": [
@@ -1300,6 +1306,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "employee": [
@@ -1413,6 +1421,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "it": [
@@ -1550,6 +1560,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "finance_officer": [
@@ -1743,6 +1755,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "accountant": [
@@ -1909,6 +1923,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "pro_coordinator": [
@@ -2031,6 +2047,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "office_admin": [
@@ -2154,6 +2172,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "compliance_officer": [
@@ -2283,6 +2303,8 @@
   "#/people/emp-003/payslip",
   "#/reports/inspection/room",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "fleet_manager": [
@@ -2398,6 +2420,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "recruiter": [
@@ -2515,6 +2539,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "branch_manager": [
@@ -2707,6 +2733,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "auditor_readonly": [
@@ -2824,6 +2852,8 @@
   "#/people/emp-003/payslip",
   "#/reports/inspection/room",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "sales_manager": [
@@ -2947,6 +2977,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "sales_rep": [
@@ -3069,6 +3101,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "service_manager": [
@@ -3187,6 +3221,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "service_agent": [
@@ -3305,6 +3341,8 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ]
 }
