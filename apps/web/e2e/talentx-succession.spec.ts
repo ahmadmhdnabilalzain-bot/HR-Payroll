@@ -39,8 +39,7 @@ async function switchExtOn(page: Page): Promise<void> {
 }
 
 test("HR switches it on, then walks the critical roles, a role and the report",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await switchExtOn(page);
     await go(page, "#/talent-succession/map");
     await expect(page.getByRole("heading", { level: 1,
@@ -69,8 +68,7 @@ test("HR switches it on, then walks the critical roles, a role and the report",
   });
 
 test("a successor is named with an action and a due date, then undone",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await switchExtOn(page);
     await go(page, "#/talent-succession/role/finance-manager");
     const form = page.locator("section[aria-labelledby=sx-nom]");
@@ -83,8 +81,7 @@ test("a successor is named with an action and a due date, then undone",
   });
 
 test("a pool takes a member, shows its review date and the person view",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await switchExtOn(page);
     await go(page, "#/talent-succession/pools");
     await page.getByRole("link", { name: "Future branch managers" }).click();
@@ -99,18 +96,14 @@ test("a pool takes a member, shows its review date and the person view",
     await expect(page.getByText("Branch manager").first()).toBeVisible();
   });
 
-test("a requisition shows the talent pool suggestions", async ({ page },
-  info) => {
-  test.skip(info.project.name === "phone", "role menu is an avatar");
+test("a requisition shows the talent pool suggestions", async ({ page }) => {
   await switchExtOn(page);
   await go(page, "#/item/rec-requisition/req-002");
   await expect(page.getByRole("heading", { name:
     "Suggested from talent pools" })).toBeVisible();
 });
 
-test("manager, IT and employee are kept out, by link too", async ({ page },
-  info) => {
-  test.skip(info.project.name === "phone", "role menu is an avatar");
+test("manager, IT and employee are kept out, by link too", async ({ page }) => {
   await switchOn(page);
   for (const role of [/Team manager/, /IT manager/, /Employee/,
     /Finance officer/]) {
@@ -132,8 +125,7 @@ test("the pages render in Arabic with no pay on them", async ({ page }) => {
 });
 
 test("with the switch off the pages are not on, and the map is empty",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-extras");
     await page.locator("[data-feature=succession]")
@@ -145,8 +137,7 @@ test("with the switch off the pages are not on, and the map is empty",
   });
 
 test("with the extras off the succession pages keep their pre-branch text",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await switchOn(page);
     await go(page, "#/talent-succession/map");
     await expect(page.getByText("Critical roles").first()).toBeVisible();

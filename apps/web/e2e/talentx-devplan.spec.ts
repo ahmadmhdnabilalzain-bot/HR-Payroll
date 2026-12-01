@@ -15,8 +15,7 @@ const go = async (page: Page, hash: string): Promise<void> => {
 };
 
 test("HR switches the extra on and walks the list and a plan",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-extras");
     const row = page.locator('[data-feature="devplan"]');
@@ -35,8 +34,7 @@ test("HR switches the extra on and walks the list and a plan",
       .toBeVisible();
   });
 
-test("HR records a check-in on a signed plan", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", "role menu is an avatar");
+test("HR records a check-in on a signed plan", async ({ page }) => {
   await page.goto("/");
   await go(page, "#/talent-extras");
   await page.locator('[data-feature="devplan"]')
@@ -50,8 +48,7 @@ test("HR records a check-in on a signed plan", async ({ page }, info) => {
 });
 
 test("the employee signs their own plan and downloads the PDF",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-extras");
     await page.locator('[data-feature="devplan"]')
@@ -69,8 +66,7 @@ test("the employee signs their own plan and downloads the PDF",
   });
 
 test("a manager and an employee are kept out of other plans",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-extras");
     await page.locator('[data-feature="devplan"]')
