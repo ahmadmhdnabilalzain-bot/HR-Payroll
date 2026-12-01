@@ -116,8 +116,7 @@ export function Rail(p: { route: Route }) {
             <Fragment key={e.id}>
               {nav.folded === false && (i === 0 ||
                 groupOf(entries[i - 1]) !== groupOf(e)) && (
-                <li className={s.group} role="presentation"
-                  data-group={groupOf(e)}>
+                <li className={s.group} data-group={groupOf(e)}>
                   {t(GROUP_LABEL[groupOf(e)])}
                 </li>
               )}
