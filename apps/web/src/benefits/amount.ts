@@ -1,4 +1,5 @@
-import { fils, parseAed, type Fils } from "@payroll/engine";
+import { fils, type Fils } from "@payroll/engine";
+import { parseAmountInput } from "../i18n/amount-input";
 
 /**
  * The only place a stored amount becomes a Fils for the screen. Every
@@ -13,7 +14,7 @@ export function parseAmount(text: string): number | null {
   const t = text.trim();
   if (t === "") return 0;
   try {
-    return Number(parseAed(t));
+    return Number(parseAmountInput(t));
   } catch {
     return null;
   }
