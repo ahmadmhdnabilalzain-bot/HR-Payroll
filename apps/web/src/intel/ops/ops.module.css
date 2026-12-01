@@ -230,3 +230,9 @@ select.input {
   padding: 0;
   list-style: none;
 }
+
+/* A list card's children stack, as the old li.card did (grid). */
+.stack {
+  display: grid;
+  gap: var(--space-3);
+}
