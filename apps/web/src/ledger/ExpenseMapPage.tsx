@@ -105,6 +105,7 @@ export function ExpenseMapPage() {
           : { word: say("state.upToDate"), tone: "success" }} />
       <section className={s.card} aria-label={say("em.title")}>
         <p className={s.note}>{say("em.vatNote")}</p>
+        <div className={s.tableWrap}>
         <table className={s.table}>
           <thead>
             <tr>
@@ -126,6 +127,7 @@ export function ExpenseMapPage() {
             ))}
           </tbody>
         </table>
+        </div>
         {!env.canAct && <p className={s.note}>{say("em.readOnly")}</p>}
       </section>
       <ClaimsToLedger env={env} />

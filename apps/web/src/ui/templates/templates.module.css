@@ -749,6 +749,8 @@ a.row:focus-visible {
 .aside {
   display: grid;
   grid-area: side;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: var(--space-4);
   padding: var(--space-5);
   border-radius: var(--radius-panel);
@@ -757,8 +759,17 @@ a.row:focus-visible {
 
 .asideFigures {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  min-inline-size: 0;
   margin: 0;
+}
+
+.asideFigures > div,
+.asideFigures dt,
+.asideFigures dd {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .asideFigures dt {
@@ -777,6 +788,7 @@ a.row:focus-visible {
 
 .asideBlock {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding-block-start: var(--space-4);
   border-block-start: 1px solid var(--color-hairline);

@@ -65,6 +65,7 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
         {say("ctl.groups", { n: formatNumber(cats, lang),
           m: formatNumber(accts, lang) })}</p>
       {rows.length === 0 ? <p className={s.note}>{say("ctl.none")}</p> : (
+        <div className={s.tableWrap}>
         <table className={s.table}>
           <thead>
             <tr>
@@ -103,6 +104,7 @@ export function ClaimsToLedger(p: { env: MapEnv }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   );
