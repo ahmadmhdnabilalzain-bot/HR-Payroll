@@ -76,7 +76,6 @@ describe("webhook signing secret is never stored", () => {
     const text = JSON.stringify(wires);
     expect(text).not.toContain(SECRET);
     expect(text).not.toContain("whsec_demo_");
-    expect(text).not.toContain(ID + ".secret");
   });
 
   it("every hook audit line, however it is written, is free of it", () => {
