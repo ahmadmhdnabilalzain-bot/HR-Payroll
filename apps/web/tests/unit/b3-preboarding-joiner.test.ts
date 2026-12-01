@@ -17,6 +17,8 @@ import {
 } from "../../src/preboarding/model";
 import { demoHash } from "../../src/preboarding/token";
 import { PRE_INITIAL, reducePre } from "../../src/preboarding/state";
+import { FEATURE_OFF, type FeatureOn }
+  from "../../src/feature-switch/mirror";
 
 const TODAY = "2026-12-01";
 const START = "2026-12-15";
@@ -38,7 +40,7 @@ const PERSONAL: PersonalDetails = {
   ibanLast4: ibanLast4(FULL_IBAN),
 };
 
-const ON = [{ version: 1, by: "hr-1", on: TODAY, enabled: true }];
+const ON: FeatureOn = { ...FEATURE_OFF, preboarding: true };
 
 function packFor(token: string, over: Partial<PrePack> = {}): PrePack {
   return { ...newPack({ id: "pp-1", joinerId: "join-001", startDate: START,
@@ -60,51 +62,50 @@ const CTX = { joinerName: "Test Joiner",
 
 describe("joiner link: the token check", () => {
   it("the valid token opens the pack", () => {
-    const pack = openJoinerPack({ preSettings: ON, prePacks: [packFor(TOKEN)] },
+    const pack = openJoinerPack({ featureOn: ON, prePacks: [packFor(TOKEN)] },
       TOKEN, TODAY);
     expect(pack?.id).toBe("pp-1");
   });
 
   it("a wrong token refuses", () => {
-    expect(openJoinerPack({ preSettings: ON, prePacks: [packFor(TOKEN)] },
+    expect(openJoinerPack({ featureOn: ON, prePacks: [packFor(TOKEN)] },
       "pre_wrong", TODAY)).toBeNull();
   });
 
   it("an empty token refuses", () => {
-    expect(openJoinerPack({ preSettings: ON, prePacks: [packFor(TOKEN)] },
+    expect(openJoinerPack({ featureOn: ON, prePacks: [packFor(TOKEN)] },
       "  ", TODAY)).toBeNull();
   });
 
   it("a stopped (revoked) link refuses", () => {
     const packs = [packFor(TOKEN, { revoked: true })];
-    const s = { preSettings: ON, prePacks: packs };
+    const s = { featureOn: ON, prePacks: packs };
     expect(openJoinerPack(s, TOKEN, TODAY)).toBeNull();
   });
 
   it("an expired link refuses after the expiry date", () => {
-    const s = { preSettings: ON, prePacks: [packFor(TOKEN)] };
+    const s = { featureOn: ON, prePacks: [packFor(TOKEN)] };
     expect(openJoinerPack(s, TOKEN, START)).not.toBeNull();
     expect(openJoinerPack(s, TOKEN, "2026-12-16")).toBeNull();
   });
 
   it("the link refuses while the pre-boarding switch is off", () => {
-    const off = [...ON, { version: 2, by: "hr-1", on: TODAY,
-      enabled: false }];
-    expect(openJoinerPack({ preSettings: off, prePacks: [packFor(TOKEN)] },
+    expect(openJoinerPack({ featureOn: { ...ON, preboarding: false },
+      prePacks: [packFor(TOKEN)] },
       TOKEN, TODAY)).toBeNull();
-    expect(openJoinerPack({ preSettings: [], prePacks: [packFor(TOKEN)] },
-      TOKEN, TODAY)).toBeNull();
+    expect(openJoinerPack({ featureOn: FEATURE_OFF,
+      prePacks: [packFor(TOKEN)] }, TOKEN, TODAY)).toBeNull();
   });
 
   it("every refusal gives the same result, so no detail leaks", () => {
     const cases = [
-      openJoinerPack({ preSettings: ON, prePacks: [packFor(TOKEN)] },
+      openJoinerPack({ featureOn: ON, prePacks: [packFor(TOKEN)] },
         "pre_wrong", TODAY),
-      openJoinerPack({ preSettings: ON, prePacks: [packFor(TOKEN,
+      openJoinerPack({ featureOn: ON, prePacks: [packFor(TOKEN,
         { revoked: true })] }, TOKEN, TODAY),
-      openJoinerPack({ preSettings: ON, prePacks: [packFor(TOKEN)] },
+      openJoinerPack({ featureOn: ON, prePacks: [packFor(TOKEN)] },
         TOKEN, "2026-12-16"),
-      openJoinerPack({ preSettings: [], prePacks: [packFor(TOKEN)] },
+      openJoinerPack({ featureOn: FEATURE_OFF, prePacks: [packFor(TOKEN)] },
         TOKEN, TODAY),
     ];
     expect(cases.every((c) => c === null)).toBe(true);

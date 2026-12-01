@@ -1,5 +1,5 @@
 import type { ViewProps } from "../views";
-import { B3Gate } from "../b3/Gate";
+import { FeatureGate } from "../feature-switch/Gate";
 import { Board } from "./Board";
 import { Joiner } from "./Joiner";
 
@@ -9,5 +9,5 @@ import { Joiner } from "./Joiner";
  * switch is on: a typed route shows "not on". */
 export function PreboardingView({ rest }: ViewProps) {
   if (rest[0] === "join") return <Joiner token={rest[1] ?? ""} />;
-  return <B3Gate feature="preboarding"><Board /></B3Gate>;
+  return <FeatureGate feature="preboarding"><Board /></FeatureGate>;
 }

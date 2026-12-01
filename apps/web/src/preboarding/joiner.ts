@@ -2,6 +2,7 @@ import type { DemoData } from "../demo/data/types";
 import { demoHash } from "./token";
 import { linkLive, type PackTemplate, type PrePack, templateFor }
   from "./model";
+import type { FeatureOnSlice } from "../feature-switch/mirror";
 import { preEnabled, type PreSlice } from "./state";
 
 /** The one template the demo uses for a joiner's pack. */
@@ -15,7 +16,7 @@ export function standardTemplate(): PackTemplate {
  * refusal without saying which check failed. Uses the demo's date only.
  */
 export function openJoinerPack(
-  s: Pick<PreSlice, "preSettings" | "prePacks">,
+  s: Pick<PreSlice, "prePacks"> & FeatureOnSlice,
   token: string,
   today: string,
 ): PrePack | null {

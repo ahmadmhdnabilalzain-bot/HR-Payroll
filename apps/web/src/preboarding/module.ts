@@ -20,10 +20,11 @@ declare module "../demo/state" {
  */
 export default defineModule({
   id: "preboarding",
+  title: "Pre-boarding",
   sections: ["preboarding"],
   slices: () => [
     slice<PreAction>({ id: "preboarding", initial: PRE_INITIAL,
-      types: { "pre-settings": true, "pre-start": true,
+      types: { "pre-start": true,
         "pre-upload": true, "pre-verify": true, "pre-reject": true,
         "pre-personal": true, "pre-sign": true, "pre-remind": true,
         "pre-revoke": true, "pre-dayone": true },

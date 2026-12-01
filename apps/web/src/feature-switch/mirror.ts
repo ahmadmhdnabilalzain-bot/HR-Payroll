@@ -1,21 +1,32 @@
 /**
- * The three optional features that the Setup switches turn on: the
- * project management module, the revenue forecast and the demo
- * connectors. The navigation registry and the section views have no
- * state in hand (they take only a role or a section name), so the switch
- * slice writes the current switches here whenever they change, and
- * `featureAreaOn` and `featureSectionOn` read them. Writing the same
- * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
+ * The optional features that the Setup switches turn on: the project
+ * management module, the revenue forecast, the demo connectors, and the
+ * three B3 features (pre-boarding, the candidate portal and benefits and
+ * perks). This is the one switch mechanism: the feature switch reducer
+ * (state.ts) is the only place a switch changes, and its log with undo
+ * is the only history. The navigation registry and the section views
+ * have no state in hand (they take only a role or a section name), so
+ * the switch slice writes the current switches here whenever they
+ * change, and `featureAreaOn`, `featureSectionOn` and `featureOn` read
+ * them. Writing the same value twice is harmless (as talentx/switch/
+ * mirror.ts). OFF by default.
  */
-export type FeatureId = "projects" | "forecast" | "demo-connectors";
+export type FeatureId = "projects" | "forecast" | "demo-connectors"
+  | "preboarding" | "candidate" | "benefits";
 
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
-  "demo-connectors"];
+  "demo-connectors", "preboarding", "candidate", "benefits"];
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
+/** Any state that carries the feature switches. */
+export interface FeatureOnSlice {
+  featureOn: FeatureOn;
+}
+
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
-  "demo-connectors": false };
+  "demo-connectors": false, preboarding: false, candidate: false,
+  benefits: false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
@@ -36,6 +47,9 @@ const PREFIX: readonly [string, FeatureId][] = [
   ["projects", "projects"],
   ["pay.forecast", "forecast"],
   ["demo-connectors", "demo-connectors"],
+  ["preboarding", "preboarding"],
+  ["candidate", "candidate"],
+  ["benefits", "benefits"],
 ];
 
 /** The sections each feature owns (their module.ts). */
@@ -43,6 +57,9 @@ const SECTION_OF = new Map<string, FeatureId>([
   ["projects", "projects"],
   ["forecast", "forecast"],
   ["demo-connectors", "demo-connectors"],
+  ["preboarding", "preboarding"],
+  ["candidate", "candidate"],
+  ["benefits", "benefits"],
 ]);
 
 /** The feature an area belongs to, or null when no feature owns it. */

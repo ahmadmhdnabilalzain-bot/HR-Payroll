@@ -10,7 +10,7 @@ export const pick = (p: Pair, lang: Lang): string => p[lang];
 export const fill = (text: string, v: Record<string, string>): string =>
   text.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
 
-/** The three features, in the order the page lists them. */
+/** The six features, in the order the page lists them. */
 export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
   projects: {
     title: { en: "Project management", ar: "إدارة المشاريع" },
@@ -27,6 +27,23 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
     ar: "توقع للقراءة فقط حسب الشهر من خط المبيعات وساعات المشاريع: " +
       "الأفضل والمتوقع والأسوأ." },
   },
+  preboarding: {
+    title: { en: "Pre-boarding", ar: "ما قبل الالتحاق" },
+    what: { en: "Joiners upload papers and fill in details before day one.",
+      ar: "ينشر المنضمون الأوراق ويملؤون البيانات قبل اليوم الأول." },
+  },
+  candidate: {
+    title: { en: "Candidate portal", ar: "بوابة المرشح" },
+    what: { en: "Candidates see their status, interview times and offers " +
+      "through a private link.",
+    ar: "يرى المرشحون حالتهم ومواعيد المقابلات والعروض عبر رابط خاص." },
+  },
+  benefits: {
+    title: { en: "Benefits and perks", ar: "المزايا والمنافع" },
+    what: { en: "A catalogue of benefits, who is eligible, and a company " +
+      "report.",
+    ar: "كتالوج المزايا والمؤهلين لها وتقرير الشركة." },
+  },
   "demo-connectors": {
     title: { en: "Demo connectors", ar: "الموصّلات التجريبية" },
     what: { en: "Two labelled demo connectors with fictional data: a sales " +
@@ -40,7 +57,7 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
 export const W = {
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
-    "connectors setup",
+    "connectors pre-boarding candidate portal benefits perks setup",
   ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات" },
   lede: { en: "Each feature is off until HR or the General manager " +
     "switches it on. Switching one off hides its pages and keeps " +

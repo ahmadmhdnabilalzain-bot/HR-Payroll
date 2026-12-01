@@ -8,13 +8,6 @@ import {
   type OfferDecision,
   uploadRequested,
 } from "./model";
-import {
-  CAND_SWITCH_INITIAL,
-  candEnabled,
-  type CandSwitchAction,
-  type CandSwitchSlice,
-  reduceCandSwitch,
-} from "./switch";
 
 /** One candidate's private link. Only the token's hash is stored. */
 export interface CandLink {
@@ -29,7 +22,7 @@ export interface CandLink {
   record: CandidateRecord;
 }
 
-export interface CandSlice extends CandSwitchSlice {
+export interface CandSlice {
   candLinks: CandLink[];
 }
 
@@ -45,10 +38,9 @@ export type CandLinkAction =
     on: string }
   | { type: "cand-offer"; id: string; decision: OfferDecision; on: string };
 
-export type CandAction = CandSwitchAction | CandLinkAction;
+export type CandAction = CandLinkAction;
 
-export const CAND_INITIAL: CandSlice = { ...CAND_SWITCH_INITIAL,
-  candLinks: [] };
+export const CAND_INITIAL: CandSlice = { candLinks: [] };
 
 /** Statuses the candidate has settled; HR's sync does not undo them. */
 const SETTLED: readonly CandStatus[] = ["hired", "declined", "withdrawn"];
@@ -60,7 +52,6 @@ const SETTLED: readonly CandStatus[] = ["hired", "declined", "withdrawn"];
  */
 export function reduceCand<S extends CandSlice>(s: S,
   a: CandAction): S {
-  if (a.type === "cand-settings") return reduceCandSwitch(s, a);
   const upd = (id: string, f: (r: CandidateRecord) => CandidateRecord): S =>
     ({ ...s, candLinks: s.candLinks.map((l) => l.id === id
       ? { ...l, record: f(l.record) } : l) });

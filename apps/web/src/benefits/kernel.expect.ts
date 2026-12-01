@@ -8,11 +8,11 @@ export default {
     "benefits",
   ],
   reducers: [
-    "ben-settings", "ben-item-add", "ben-item-edit", "ben-item-end",
+    "ben-item-add", "ben-item-edit", "ben-item-end",
     "ben-request", "ben-decide", "ben-end-record",
   ],
   stateKeys: [
-    "benSettings", "benItems", "benRecords",
+    "benItems", "benRecords",
   ],
   slices: 1,
 };

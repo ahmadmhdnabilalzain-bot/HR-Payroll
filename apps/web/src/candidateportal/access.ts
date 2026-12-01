@@ -1,5 +1,6 @@
 import { demoHash } from "../preboarding/token";
 import { type CandSlice, type CandLink } from "./state";
+import type { FeatureOnSlice } from "../feature-switch/mirror";
 import { candEnabled } from "./switch";
 
 /**
@@ -8,7 +9,7 @@ import { candEnabled } from "./switch";
  * refusal without saying which check failed. Uses the demo's date only.
  */
 export function openCandLink(
-  s: Pick<CandSlice, "candSettings" | "candLinks">,
+  s: Pick<CandSlice, "candLinks"> & FeatureOnSlice,
   token: string,
   today: string,
 ): CandLink | null {

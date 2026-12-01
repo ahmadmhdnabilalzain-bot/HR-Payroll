@@ -6,8 +6,8 @@ import { joinerName } from "./joiner";
  * One audit line per pre-boarding action. Lines name the joiner and the
  * action only: never personal details, file names, reasons or notes.
  */
-const TYPES: Record<PreAction["type"], true> = { "pre-settings": true,
-  "pre-start": true, "pre-upload": true, "pre-verify": true,
+const TYPES: Record<PreAction["type"], true> = { "pre-start": true,
+  "pre-upload": true, "pre-verify": true,
   "pre-reject": true, "pre-personal": true, "pre-sign": true,
   "pre-remind": true, "pre-revoke": true, "pre-dayone": true };
 
@@ -27,9 +27,6 @@ export const preboardingAudit = (): AuditDef => audit<PreAction>(TYPES,
           label: joinerName(c.d, x.joinerId), personId: x.joinerId };
     };
     switch (a.type) {
-      case "pre-settings": return c.make("preboarding.settings", "setup",
-        { kind: "setting", id: "preboarding", label: "Pre-boarding" },
-        `${c.who} switched pre-boarding ${a.enabled ? "on" : "off"}.`);
       case "pre-start": return c.make("preboarding.started", "people",
         { kind: "employee", id: a.joinerId,
           label: joinerName(c.d, a.joinerId), personId: a.joinerId },

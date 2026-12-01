@@ -52,8 +52,9 @@ function Switch({ on }: { on: boolean }) {
   const { data, state, dispatch } = useDemo();
   const toast = useToast();
   const flip = (): void => {
-    dispatch({ type: "pre-settings", by: personFor(data, state.role),
-      on: data.people.asOf, enabled: !on });
+    dispatch({ type: "feature-switch", feature: "preboarding", on: !on,
+      by: personFor(data, state.role), role: state.role,
+      at: data.people.asOf });
     toast.show(w("saved"));
   };
   return (

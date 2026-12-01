@@ -11,6 +11,8 @@ import {
 } from "../../src/candidateportal/model";
 import { newCandToken } from "../../src/candidateportal/token";
 import type { CandLink, CandSlice } from "../../src/candidateportal/state";
+import { FEATURE_OFF, type FeatureOnSlice }
+  from "../../src/feature-switch/mirror";
 import { reduceCand, CAND_INITIAL } from "../../src/candidateportal/state";
 import { CAND_WORDS, candText } from "../../src/candidateportal/words";
 import { demoHash } from "../../src/preboarding/token";
@@ -41,9 +43,10 @@ function link(over: Partial<CandLink> = {}): CandLink {
     record: record(), ...over };
 }
 
-function slice(over: Partial<CandSlice> = {}): CandSlice {
-  return { ...CAND_INITIAL, candSettings: [{ version: 1, by: "HR",
-    on: TODAY, enabled: true }], candLinks: [link()], ...over };
+function slice(over: Partial<CandSlice & FeatureOnSlice> = {})
+  : CandSlice & FeatureOnSlice {
+  return { ...CAND_INITIAL, featureOn: { ...FEATURE_OFF, candidate: true },
+    candLinks: [link()], ...over };
 }
 
 describe("candidate portal: the token check", () => {
@@ -58,9 +61,9 @@ describe("candidate portal: the token check", () => {
         TODAY),
       openCandLink(slice({ candLinks: [link({ expiresOn: "2026-11-30" })] }),
         TOKEN, TODAY),
-      openCandLink(slice({ candSettings: [] }), TOKEN, TODAY),
-      openCandLink(slice({ candSettings: [{ version: 2, by: "HR", on: TODAY,
-        enabled: false }] }), TOKEN, TODAY),
+      openCandLink(slice({ featureOn: FEATURE_OFF }), TOKEN, TODAY),
+      openCandLink(slice({ featureOn: { ...FEATURE_OFF, benefits: true } }),
+        TOKEN, TODAY),
     ];
     for (const r of refused) expect(r).toBe(null);
   });

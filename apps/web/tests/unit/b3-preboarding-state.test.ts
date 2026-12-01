@@ -5,6 +5,9 @@ import {
   reducePre,
 } from "../../src/preboarding/state";
 import { type PrePack, templateFor } from "../../src/preboarding/model";
+import { FEATURE_OFF } from "../../src/feature-switch/mirror";
+import { FEATURE_SWITCH_INITIAL, reduceFeatureSwitch }
+  from "../../src/feature-switch/state";
 
 /** The first pack of a slice; fails the test clearly when there is none. */
 function first(s: { prePacks: readonly PrePack[] }): PrePack {
@@ -21,15 +24,17 @@ const START = {
 };
 
 describe("pre-boarding state", () => {
-  it("is off until HR saves a version that switches it on", () => {
-    expect(preEnabled(PRE_INITIAL)).toBe(false);
-    const on = reducePre(PRE_INITIAL, { type: "pre-settings", by: "hr-1",
-      on: "2026-12-01", enabled: true });
+  it("is off until HR switches the pre-boarding feature on", () => {
+    expect(preEnabled({ featureOn: FEATURE_OFF })).toBe(false);
+    const on = reduceFeatureSwitch(FEATURE_SWITCH_INITIAL, { type:
+      "feature-switch", feature: "preboarding", on: true, by: "hr-1",
+      role: "hr", at: "2026-12-01" });
     expect(preEnabled(on)).toBe(true);
-    const off = reducePre(on, { type: "pre-settings", by: "hr-1",
-      on: "2026-12-02", enabled: false });
+    const off = reduceFeatureSwitch(on, { type: "feature-switch",
+      feature: "preboarding", on: false, by: "hr-1", role: "hr",
+      at: "2026-12-02" });
     expect(preEnabled(off)).toBe(false);
-    expect(off.preSettings.map((v) => v.version)).toEqual([1, 2]);
+    expect(reducePre(PRE_INITIAL, START).prePacks).toHaveLength(1);
   });
 
   it("starts one pack per joiner and keeps only the hash", () => {

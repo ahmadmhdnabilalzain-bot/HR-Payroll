@@ -10,15 +10,9 @@ import {
   requestBenefit,
   type BenefitRecord,
 } from "./model";
-import {
-  BEN_SWITCH_INITIAL,
-  type BenSwitchAction,
-  type BenSwitchSlice,
-  reduceBenSwitch,
-} from "./switch";
-
-/** The benefits slice: the switch, the catalogue and the records. */
-export interface BenSlice extends BenSwitchSlice {
+/** The benefits slice: the catalogue and the records. Its switch is the
+ * feature switch (feature-switch/state.ts). */
+export interface BenSlice {
   benItems: CatalogueEntry[];
   benRecords: BenefitRecord[];
 }
@@ -40,14 +34,13 @@ export type BenWriteAction =
   | { type: "ben-end-record"; recordId: string; benefitName: string;
     personName: string; by: string; on: string };
 
-export type BenAction = BenSwitchAction | BenWriteAction;
+export type BenAction = BenWriteAction;
 
-export const BEN_INITIAL: BenSlice = { ...BEN_SWITCH_INITIAL,
-  benItems: [], benRecords: [] };
+export const BEN_INITIAL: BenSlice = { benItems: [], benRecords: [] };
 
 /** Every action type this slice takes. */
 export const BEN_TYPES: Record<BenAction["type"], true> = {
-  "ben-settings": true, "ben-item-add": true, "ben-item-edit": true,
+  "ben-item-add": true, "ben-item-edit": true,
   "ben-item-end": true, "ben-request": true, "ben-decide": true,
   "ben-end-record": true,
 };
@@ -64,7 +57,6 @@ function setRecord<S extends BenSlice>(s: S, id: string,
  * caller passes every date; nothing here reads a clock.
  */
 export function reduceBen<S extends BenSlice>(s: S, a: BenAction): S {
-  if (a.type === "ben-settings") return reduceBenSwitch(s, a);
   try {
     switch (a.type) {
       case "ben-item-add": {

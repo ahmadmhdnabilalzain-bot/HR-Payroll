@@ -8,7 +8,6 @@ import {
   type BenAction,
   type BenSlice,
 } from "./state";
-import { benSwitchAudit } from "./switch";
 
 declare module "../demo/state" {
   interface DemoState extends BenSlice {}
@@ -19,11 +18,12 @@ declare module "../demo/state" {
 /** Benefits and perks (B3-B3, B3-P3). Off by default; records only. */
 export default defineModule({
   id: "benefits",
+  title: "Benefits and perks",
   sections: ["benefits"],
   slices: () => [
     slice<BenAction>({ id: "benefits", initial: BEN_INITIAL,
       types: BEN_TYPES, reduce: reduceBen }),
   ],
   areas: () => [{ group: "people", areas: AREAS }],
-  audit: () => [benSwitchAudit(), benWriteAudit()],
+  audit: () => [benWriteAudit()],
 });
