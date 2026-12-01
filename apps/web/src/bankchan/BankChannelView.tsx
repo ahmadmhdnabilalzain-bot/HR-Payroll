@@ -35,6 +35,7 @@ import { NotOn } from "../tenant/NotOn";
 import { ResultSummary, StatusTable } from "./StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "../payables/payables.module.css";
+import { featureOn } from "../feature-switch/mirror";
 
 /**
  * `#/bankchan/...`: the bank channel under Pay. The salary file (sent
@@ -47,8 +48,11 @@ const TABS: [WordKey, string[]][] = [["tab.salary", []],
 
 /** The status tab belongs to the bank-status module: off means no tab. */
 const STATUS_MODULE = "bank-status";
+/** The status tab needs its module and the "bank-direct" Setup switch. */
+const statusOn = (): boolean => enabled(STATUS_MODULE) &&
+  featureOn("bank-direct");
 const tabsOn = (k: string): boolean => k !== "tab.status" ||
-  enabled(STATUS_MODULE);
+  statusOn();
 
 function Tabs(p: { at: string; say: Say }) {
   const shown = TABS.filter(([k]) => tabsOn(k));
@@ -298,7 +302,7 @@ export function BankChannelView(p: ViewProps) {
     return <div className={s.wrap}><PageHead title={say("na.title")} />
     <p className={s.muted}>{say("na.body")}</p></div>;
   }
-  if (a === "status" && !enabled(STATUS_MODULE)) {
+  if (a === "status" && !statusOn()) {
     return <NotOn title={moduleTitle(STATUS_MODULE)} />;
   }
   const at = a === "supplier" || a === "layouts" || a === "status" ? a

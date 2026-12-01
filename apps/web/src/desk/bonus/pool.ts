@@ -10,6 +10,7 @@ import { entriesOf, type DeskEntry, type DeskSlice } from "../log";
 import { IDEA } from "./id";
 import { type BasicOf, signerOf } from "./model";
 import { ratingOf } from "./ratings";
+import { featureOn } from "../../feature-switch/mirror";
 
 /**
  * Bonus pool drafts: one pool per period, split over envelopes (a
@@ -33,7 +34,8 @@ export const POOL_SETTING = "poolDrafts";
 
 /** Whether this company has the pool drafts on. Off by default. */
 export const poolDraftsOn = (): boolean =>
-  tenantConfig().modules[IDEA]?.settings[POOL_SETTING] === true;
+  tenantConfig().modules[IDEA]?.settings[POOL_SETTING] === true &&
+  featureOn("bonus-pool");
 
 /** An AED amount a person typed, exact (no float): "1234.5" is 123450
  * fils. Blank reads as zero, as the field always did. A minus sign is

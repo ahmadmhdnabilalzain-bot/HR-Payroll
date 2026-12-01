@@ -19,6 +19,7 @@ import { problemOf, wordOf } from "./words";
 import { Empty } from "../ui/templates/Empty";
 import { enabled, moduleTitle } from "../tenant/modules";
 import { NotOn } from "../tenant/NotOn";
+import { featureOn } from "../feature-switch/mirror";
 
 const MODULE = "acct-split";
 /** The module's own "not on" page when the company has it off. */
@@ -32,14 +33,14 @@ const notOn = () => <NotOn title={moduleTitle(MODULE)} />;
  */
 export function AcctSplitHr(_p: ViewProps) {
   const { state } = useDemo();
-  if (!enabled(MODULE)) return notOn();
+  if (!enabled(MODULE) || !featureOn("acct-split")) return notOn();
   if (state.role === "hr" || state.role === "gm") return <Hr />;
   return <Outside />;
 }
 
 export function AcctSplitEmployee(_p: ViewProps) {
   const { state } = useDemo();
-  if (!enabled(MODULE)) return notOn();
+  if (!enabled(MODULE) || !featureOn("acct-split")) return notOn();
   if (state.role === "employee") return <Employee />;
   return <Outside />;
 }

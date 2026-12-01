@@ -35,6 +35,36 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair }> = {
     ar: "موصّلان تجريبيان موسومان ببيانات وهمية: نظام مبيعات ومتتبّع " +
       "مسائل، ولكل منهما سجل تشغيل. لا يخرج شيء من التطبيق." },
   },
+  "acct-split": {
+    title: { en: "Pay to several accounts", ar: "الراتب على عدة حسابات" },
+    what: { en: "An employee asks to split net pay between accounts; HR " +
+      "signs off the split and a second person signs off bank changes. " +
+      "Demo data only.",
+    ar: "يطلب الموظف تقسيم صافي الراتب بين حسابات؛ وتعتمد الموارد البشرية " +
+      "التقسيم ويعتمد شخص ثانٍ تغييرات البنك. بيانات تجريبية فقط." },
+  },
+  "bank-direct": {
+    title: { en: "Direct bank payment status",
+      ar: "حالة الدفع البنكي المباشر" },
+    what: { en: "The payment status tab of the bank channel, with a Demo " +
+      "connector. Nothing is sent to a real bank.",
+    ar: "تبويب حالة الدفع في قناة الدفع البنكية، مع موصّل تجريبي. لا يُرسل " +
+      "شيء إلى بنك حقيقي." },
+  },
+  dews: {
+    title: { en: "DIFC savings scheme (DEWS)", ar: "نظام الادخار (DEWS)" },
+    what: { en: "The DIFC employer setting for the savings scheme on the pay " +
+      "run. Off, the pay run is unchanged.",
+    ar: "إعداد صاحب العمل في مركز دبي المالي العالمي لنظام الادخار في " +
+      "مسير الرواتب. متوقف، يبقى مسير الرواتب كما هو." },
+  },
+  "bonus-pool": {
+    title: { en: "Bonus pool drafts", ar: "مسودات مجمع المكافآت" },
+    what: { en: "Draft bonus pools on the bonus page, for the sign-off " +
+      "trail. Nothing is paid from a draft.",
+    ar: "مسودات مجمع المكافآت في صفحة المكافآت، لسجل الاعتماد. لا يُدفع " +
+      "شيء من المسودة." },
+  },
 };
 
 export const W = {

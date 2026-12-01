@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  type FeatureId,
   featureAreaOn,
   featureSectionOn,
   mirrorFeatures,
@@ -57,8 +58,7 @@ describe("feature switches: the mirror", () => {
   it("matches the state after each flip, and writing twice is harmless",
     () => {
       let s = FEATURE_SWITCH_INITIAL;
-      const flipTo = (feature: "projects" | "forecast" | "demo-connectors",
-        on: boolean) => {
+      const flipTo = (feature: FeatureId, on: boolean) => {
         s = reduceFeatureSwitch(s, { type: "feature-switch", feature, on,
           by: "emp-001", role: "hr", at: "2026-12-01" });
         expect(featureAreaOn(areaOf[feature])).toBe(s.featureOn[feature]);
@@ -73,7 +73,7 @@ describe("feature switches: the mirror", () => {
       expect(featureAreaOn("time.projects")).toBe(true);
       expect(featureAreaOn("pay.forecast")).toBe(false);
       flipTo("demo-connectors", true);
-      expect(s.featureOn).toEqual({ projects: true, forecast: false,
+      expect(s.featureOn).toEqual({ ...FEATURE_OFF, projects: true,
         "demo-connectors": true });
     });
 

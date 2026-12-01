@@ -7,15 +7,19 @@
  * `featureAreaOn` and `featureSectionOn` read them. Writing the same
  * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
  */
-export type FeatureId = "projects" | "forecast" | "demo-connectors";
+export type FeatureId = "projects" | "forecast" | "demo-connectors" |
+  "acct-split" | "bank-direct" | "dews" | "bonus-pool";
 
+/** The pay extras (acct-split, bank-direct, dews, bonus-pool) are listed
+ * after the three original features; each is off by default. */
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
-  "demo-connectors"];
+  "demo-connectors", "acct-split", "bank-direct", "dews", "bonus-pool"];
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
-  "demo-connectors": false };
+  "demo-connectors": false, "acct-split": false, "bank-direct": false,
+  dews: false, "bonus-pool": false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
@@ -29,6 +33,8 @@ const AREA_OF = new Map<string, FeatureId>([
   ["time.project-resources", "projects"],
   ["pay.forecast", "forecast"],
   ["setup.demo-connectors", "demo-connectors"],
+  ["pay.acct-split", "acct-split"],
+  ["me.acct-split", "acct-split"],
 ]);
 
 /** Area ids that start with a feature's name, for areas added later. */
@@ -43,6 +49,8 @@ const SECTION_OF = new Map<string, FeatureId>([
   ["projects", "projects"],
   ["forecast", "forecast"],
   ["demo-connectors", "demo-connectors"],
+  ["acct-split", "acct-split"],
+  ["acct-split-me", "acct-split"],
 ]);
 
 /** The feature an area belongs to, or null when no feature owns it. */

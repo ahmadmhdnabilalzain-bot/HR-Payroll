@@ -3,6 +3,7 @@ import {
   PENSION_OFF,
   type PensionSettings,
 } from "@payroll/demo-data/pension-lines";
+import { featureOn } from "../feature-switch/mirror";
 
 /**
  * Pension and DEWS settings and records (LEDGER 24cx). Two company
@@ -65,8 +66,9 @@ export const homeCountriesOf = (s: PensionSlice):
 /** The settings in force (both off until HR turns one on). */
 export const pensionSettingsOf = (s: PensionSlice): PensionSettings => {
   const v = s.pension.settings.at(-1);
+  // DIFC employer also needs the "dews" Setup switch (off by default).
   return v === undefined ? PENSION_OFF : { computePension:
-    v.computePension, difcEmployer: v.difcEmployer };
+    v.computePension, difcEmployer: v.difcEmployer && featureOn("dews") };
 };
 
 export function reducePension<S extends PensionSlice>(s: S,

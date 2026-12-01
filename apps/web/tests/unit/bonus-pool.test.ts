@@ -4,6 +4,7 @@ import { basicOfCompany } from "../../src/desk/bonus/basic";
 import { IDEA } from "../../src/desk/bonus/id";
 import { handOver, handoffOf, poolDraftsOf, poolDraftsOn,
   type PoolDraft } from "../../src/desk/bonus/pool";
+import { FEATURE_OFF, mirrorFeatures } from "../../src/feature-switch/mirror";
 import { setTenantConfig, tenantConfig } from "../../src/tenant/tenant";
 import { ctx, log, start } from "../helpers/desk";
 
@@ -173,8 +174,11 @@ describe("the company setting", () => {
       setTenantConfig({ ...base, modules: { ...base.modules,
         [IDEA]: { enabled: true, flags: {},
           settings: { poolDrafts: true } } } });
+      expect(poolDraftsOn()).toBe(false);
+      mirrorFeatures({ ...FEATURE_OFF, "bonus-pool": true });
       expect(poolDraftsOn()).toBe(true);
     } finally {
+      mirrorFeatures(FEATURE_OFF);
       setTenantConfig(null);
     }
     expect(poolDraftsOn()).toBe(false);
