@@ -39,6 +39,15 @@ function guarded(section: string, View: ComponentType<ViewProps>)
   return Guarded;
 }
 
+/**
+ * The page a refused deep link shows for a section, when its module gives
+ * one (kernel/ui.ts `refusals`); undefined means the shared page.
+ */
+export function refusalOf(section: Section)
+  : ComponentType<ViewProps> | undefined {
+  return ui().refusals()[section];
+}
+
 export const VIEWS: Partial<Record<Section, ComponentType<ViewProps>>> =
   lazyRecord(() => Object.fromEntries(Object.entries(ui().views())
     .map(([k, v]) => [k, guarded(k, v)])));
