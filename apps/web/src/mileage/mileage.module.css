@@ -1,0 +1,80 @@
+/* Mileage setup and claim: ink, paper, grey. A warning is a word and a
+ * border, never colour alone. */
+.frame {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.warn {
+  margin: 0;
+  padding: var(--space-3);
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select {
+  min-block-size: 44px;
+  padding: 0 var(--space-2);
+}
+
+.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.error {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.hist {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.flag {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-text);
+  border-radius: 12px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.total {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--text-sm);
+}

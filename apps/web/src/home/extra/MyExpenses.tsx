@@ -18,6 +18,7 @@ import { useToast } from "../../ui/Toast";
 import { ApprovalForm, FilterList } from "../../ui/templates";
 import { fill, X } from "./words";
 import { customRoute, customRouteText } from "../../workflow/asks-hook";
+import { MileageClaimButton } from "../../mileage";
 
 const W = X.claim;
 
@@ -109,8 +110,11 @@ export function MyExpenses() {
         ]}
         rowHref={(r) => r.href ?? undefined}
         actions={(
-          <button type="button" className={`${b.btn} ${b.primary} ${s.tall}`}
-            onClick={() => setOpen(true)}>{W.add}</button>)}
+          <>
+            <MileageClaimButton />
+            <button type="button" className={`${b.btn} ${b.primary} ${s.tall}`}
+              onClick={() => setOpen(true)}>{W.add}</button>
+          </>)}
         columns={[
           { key: "c", label: W.title, render: (r) => (
             <span className={s.name}>

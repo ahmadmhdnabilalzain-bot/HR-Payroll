@@ -93,6 +93,7 @@ export * from "./staffing";
 export * from "./partleave";
 export * from "./calsync";
 export * from "./exppolicy";
+export * from "./mileage";
 export * from "./airticket";
 export * from "./bulk";
 export * from "./messaging";
