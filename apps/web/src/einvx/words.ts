@@ -59,6 +59,193 @@ export const WORDS = {
     // NEEDS NATIVE REVIEW
     "سجل الرسائل (إضافة فقط)",
   ],
+  // The screen (einvx/EinvxView.tsx). The Arabic is authored by Claude.
+  title: [
+    "E-invoicing exchange",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "تبادل الفواتير الإلكترونية",
+  ],
+  lede: [
+    "Outgoing invoices and the message log. Demo only: nothing leaves " +
+      "the demo.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الفواتير الصادرة وسجل الرسائل. عرض توضيحي فقط: لا يغادر شيء العرض.",
+  ],
+  connector: [
+    "Demo connector",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "موصل تجريبي",
+  ],
+  outbox: [
+    "Outgoing invoices",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الفواتير الصادرة",
+  ],
+  logNav: [
+    "Message log",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "سجل الرسائل",
+  ],
+  send: [
+    "Send",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "إرسال",
+  ],
+  resend: [
+    "Send again",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "إعادة الإرسال",
+  ],
+  check: [
+    "Check again",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "إعادة التحقق",
+  ],
+  prepared: [
+    "Prepared, not sent",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "مُعدّة ولم تُرسل",
+  ],
+  sent: [
+    "Sent, waiting for a reply",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "أُرسلت وتنتظر الرد",
+  ],
+  statusLabel: [
+    "Status",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الحالة",
+  ],
+  total: [
+    "Total",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الإجمالي",
+  ],
+  buyer: [
+    "Buyer",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "المشتري",
+  ],
+  invoice: [
+    "Invoice",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الفاتورة",
+  ],
+  when: [
+    "When",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الوقت",
+  ],
+  by: [
+    "By",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "بواسطة",
+  ],
+  outboxEmpty: [
+    "No invoices to send.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "لا توجد فواتير للإرسال.",
+  ],
+  logEmpty: [
+    "No messages yet.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "لا توجد رسائل بعد.",
+  ],
+  resendHint: [
+    "Only a rejected invoice can be sent again. A sent one cannot.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "لا تُعاد إلا الفاتورة المرفوضة. الفاتورة المُرسلة لا تُعاد.",
+  ],
+  readOnly: [
+    "Read only for you.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "للقراءة فقط بالنسبة لك.",
+  ],
+  outside: [
+    "This page is open to HR and the General manager only.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "هذه الصفحة مفتوحة للموارد البشرية والمدير العام فقط.",
+  ],
+  notRejected: [
+    "Only a rejected invoice can be sent again.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "لا تُعاد إلا الفاتورة المرفوضة.",
+  ],
+  notSent: [
+    "This invoice has not been sent yet.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "لم تُرسل هذه الفاتورة بعد.",
+  ],
+  refusedGeneric: [
+    "Refused by the Demo connector.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "رفضه الموصل التجريبي.",
+  ],
+  reasonTrnFormat: [
+    "The buyer's tax number has the wrong format.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الرقم الضريبي للمشتري بصيغة غير صحيحة.",
+  ],
+  reasonTrnMissing: [
+    "The buyer's tax number is missing.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "الرقم الضريبي للمشتري مفقود.",
+  ],
+  reasonLineNet: [
+    "A line has a net amount of zero or less.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "أحد البنود صافيه صفر أو أقل.",
+  ],
+  reasonWhole: [
+    "An amount is not a whole number of fils.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "أحد المبالغ ليس عددًا صحيحًا من الفلس.",
+  ],
+  reasonNotQueued: [
+    "This message is no longer waiting, so it cannot be checked again.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "هذه الرسالة لم تعد في الانتظار، لذلك لا يمكن التحقق منها مجددًا.",
+  ],
+  reasonUnknownRef: [
+    "No message has this reference.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "لا توجد رسالة بهذا المرجع.",
+  ],
+  reasonOther: [
+    "Reason not listed here.",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "السبب غير مدرج هنا.",
+  ],
+  kindSend: [
+    "Sent",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "أُرسلت",
+  ],
+  kindResend: [
+    "Sent again",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "أُعيد إرسالها",
+  ],
+  kindStatus: [
+    "Status checked",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "تم التحقق من الحالة",
+  ],
+  kindRetry: [
+    "Checked again",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "أُعيد التحقق",
+  ],
+  kindRefusal: [
+    "Refused",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "مرفوضة",
+  ],
+  kindOther: [
+    "Message",
+    // NEEDS NATIVE REVIEW: the Arabic wording is authored by Claude.
+    "رسالة",
+  ],
 } as const;
 
 export type WordKey = keyof typeof WORDS;

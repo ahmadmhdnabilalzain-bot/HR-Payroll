@@ -71,14 +71,15 @@ export type PollState =
 
 export type SendResult =
   | { outcome: "queued"; ref: string }
-  | { outcome: "duplicate" | "not-ready" | "switch-off";
+  | { outcome: "duplicate" | "not-ready" | "not-rejected" | "switch-off";
     reasons: readonly string[] };
 
 export type StatusResult =
   | PollState
   | { state: "refused"; reasons: readonly string[] };
 
-export type EventKind = "send" | "status" | "receive" | "retry" | "refusal";
+export type EventKind = "send" | "resend" | "status" | "receive" | "retry" |
+  "refusal";
 
 /** One line of the message log. The log is only ever appended to. */
 export interface MessageEvent {
@@ -88,4 +89,6 @@ export interface MessageEvent {
   invoiceNumber?: string;
   outcome: string;
   reasons: readonly string[];
+  /** Who asked for it (an employee id), when the screen knows. */
+  by?: string;
 }

@@ -83,8 +83,8 @@ function record(store: DemoStore, e: MessageEvent): void {
 }
 
 function refuseSend(store: DemoStore, at: string,
-  outcome: "duplicate" | "not-ready", reasons: readonly string[],
-  invoiceNumber: string): SendResult {
+  outcome: "duplicate" | "not-ready" | "not-rejected",
+  reasons: readonly string[], invoiceNumber: string): SendResult {
   record(store, eventOf({ at, kind: "refusal", outcome, reasons,
     invoiceNumber }));
   return { outcome, reasons };
@@ -126,6 +126,37 @@ function poll(store: DemoStore, rec: DemoRecord, at: string,
     reasons: res.state === "rejected" ? res.reasons : [], ref: rec.ref,
     invoiceNumber: rec.invoiceNumber }));
   return res;
+}
+
+/**
+ * Sends an invoice again, and only one the demo has rejected. A new ref
+ * is handed out; the rejected ref stays in the log. An invoice that is
+ * queued or accepted is refused: a sent invoice is never re-sent.
+ */
+export function resend(store: DemoStore, env: Envelope): SendResult {
+  const { invoice: inv, at } = env;
+  if (isOff(store.cfg)) return { outcome: "switch-off",
+    reasons: ["switch-off"] };
+  const ref = store.sent.get(inv.number);
+  const rec = ref === undefined ? undefined : store.refs.get(ref);
+  if (rec === undefined) {
+    return refuseSend(store, at, "not-rejected", ["not-sent"], inv.number);
+  }
+  if (rec.last.state !== "rejected") {
+    return refuseSend(store, at, "not-rejected", ["not-rejected"],
+      inv.number);
+  }
+  const why = readyReasons(inv);
+  if (why.length > 0) return refuseSend(store, at, "not-ready", why,
+    inv.number);
+  store.seq += 1;
+  const next = refFor(store.seq);
+  store.sent.set(inv.number, next);
+  store.refs.set(next, { ref: next, invoiceNumber: inv.number, polls: 0,
+    last: { state: "queued" } });
+  record(store, eventOf({ at, kind: "resend", outcome: "queued", reasons: [],
+    ref: next, invoiceNumber: inv.number }));
+  return { outcome: "queued", ref: next };
 }
 
 function status(store: DemoStore, ref: string, at: string): StatusResult {
