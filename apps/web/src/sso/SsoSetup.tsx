@@ -24,7 +24,7 @@ import s from "./sso.module.css";
  */
 export function SsoSetup() {
   const { state } = useDemo();
-  if (false && !ssoPageOpen(seatOf(state))) return <Outside />;
+  if (!ssoPageOpen(seatOf(state))) return <Outside />;
   return <SsoPage />;
 }
 
