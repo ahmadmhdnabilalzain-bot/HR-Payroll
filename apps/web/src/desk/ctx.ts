@@ -21,15 +21,22 @@ export interface Viewer {
   grants: readonly GrantId[];
   /** Direct reports of the viewer (a manager's team). */
   reports: ReadonlySet<string>;
+  /** True for a support sign-in. It is given the role "hr" to open
+   * the shell, so a rule that reads only the role would admit it:
+   * pages that name people check this flag as well. */
+  support?: boolean;
 }
 
 export const isOffice = (v: Viewer): boolean =>
   v.role === "hr" || v.role === "gm";
 
 export function viewerOf(d: DemoData, s: Pick<DemoState, "role" |
-  "readOnly" | "seatGrants" | "meId">): Viewer {
+  "readOnly" | "seatGrants" | "meId"> & { supportId?: string | null }):
+  Viewer {
   const me = s.meId ?? personFor(d, s.role);
+  const support = typeof s.supportId === "string" && s.supportId !== "";
   return { role: s.role, me, readOnly: s.readOnly,
+    ...(support ? { support: true } : {}),
     grants: seatOf({ role: s.role, seatGrants: s.seatGrants,
       readOnly: s.readOnly }).grants,
     reports: new Set(d.people.people().filter((p) => p.approverId === me)

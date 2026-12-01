@@ -9,7 +9,7 @@ import { DownloadDoc } from "../ui/DownloadDoc";
 import { FilterList } from "../ui/templates";
 import { useAct, useLabour } from "./act";
 import { crewsDoc, crewDoc, LABOUR_BASIS } from "./docs";
-import { crewsFor, type Crew, type Member } from "./model";
+import { crewsFor, mayMoveCrew, type Crew, type Member } from "./model";
 import { daysWordT, papersEndedWord, paperWord } from "./words";
 import s from "./labour.module.css";
 
@@ -66,7 +66,7 @@ export function CrewCard(p: { id: string }) {
   if (x === undefined) return <NotAvailable />;
   const day = (iso: string): string => formatDate(iso, "en");
   const others = all.filter((y) => y.id !== x.id);
-  const mayMove = viewer.role !== "manager";
+  const mayMove = mayMoveCrew(viewer);
   const named = x.toBook.map((paper) => ({ ...paper, name:
     x.members.find((m) => m.personId === paper.personId)?.name ?? "" }));
   return (
