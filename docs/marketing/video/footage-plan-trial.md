@@ -1,6 +1,7 @@
 # Footage still to generate before the trial ends (3 Dec 2026, 14:50 UTC)
 
-1 Dec 2026, 02:15 UTC. Prompts are in `footage-retakes.md`. Costs are quotes from the generation service for
+1 Dec 2026, 02:15 UTC. **Scope (owner, 1 Dec): the bank main film and the six general reels. The platform
+overview is out of scope for now; no footage or time is spent on it.** Prompts are in `footage-retakes.md`. Costs are quotes from the generation service for
 Seedance 2.5, 720p, 16:9, no audio: **5 s = 35 credits, 6 s = 42, 7 s = 49** (7 credits a second). The cheaper
 options quoted: Seedance 2.5 Flash 6 s = 30; Seedance 2.5 at 480p 6 s = 18 (too soft for a 1080p film).
 
@@ -14,16 +15,16 @@ the order below; otherwise the list waits for his decision on credits. Nothing i
 | Order | Clip | Seconds | Credits | Unlocks |
 |---|---|---|---|---|
 | 0 | Manager reference still (one image) | – | image, small | every "(manager)" clip below |
-| 1 | S01 monitor over the shoulder | 6 | 42 | product inside a scene: bank film, overview, all six reels |
+| 1 | S01 monitor over the shoulder | 6 | 42 | product inside a scene: bank film and all six reels |
 | 2 | S02 laptop on a desk | 6 | 42 | same; the most reusable screen shot |
 | 3 | S04 phone held to camera | 6 | 42 | same; essential for the 9:16 reels |
-| 4 | S07 two colleagues at a monitor | 6 | 42 | bank film, overview, CRM and finance reels |
+| 4 | S07 two colleagues at a monitor | 6 | 42 | bank film, CRM and finance reels |
 | 5 | R05a manager at desk, monitors off | 6 | 42 | bank film opening (replaces a shot with a meaningless screen) |
 | 6 | R05b manager on a call | 6 | 42 | bank film opening |
 | 7 | R05c manager reads one page | 6 | 42 | bank film opening (replaces the "map on a monitor" shot) |
 | 8 | R31a manager leaves in the evening | 7 | 49 | bank film ending |
-| 9 | R31b skyline at dusk | 7 | 49 | bank film ending, overview ending |
-| 10 | S03 meeting-room display | 6 | 42 | insights reel, overview |
+| 9 | R31b skyline at dusk | 7 | 49 | bank film ending |
+| 10 | S03 meeting-room display | 6 | 42 | insights reel |
 | 11 | S08 finance desk, two monitors | 6 | 42 | finance reel, bank film finance section |
 | 12 | S05 tablet from above | 6 | 42 | purchase and hiring reels |
 | 13 | S06 manager with tablet at window | 6 | 42 | bank film sign-off moment |
@@ -40,7 +41,7 @@ Totals, one take each: rows 1–9 (the minimum that changes what the films can s
 
 ## What does not need the trial
 
-Screens, motion graphics, voice, sound and the mix use no generated footage. The overview and the six reels
+Screens, motion graphics, voice, sound and the mix use no generated footage. The six reels
 can be finished with the 22 clips already on the branch (15 of 19 chosen clips crop well to 9:16). The clips
 above make the films better; only the bank film's opening depends on them (rows 5–7) to lose its two weakest
 shots.
