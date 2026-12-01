@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Visual v2 proof shots for the books and hiring area.
  *   node docs/design/visual-v2/shoot-books.mjs <before|after> --base=URL
- * Desktop 1440x900 DPR 2 (light EN, dark EN, light AR) and phone 390x844
- * DPR 2 (light EN). Output: docs/design/visual-v2/shots/v2-books-hiring/.
+ * Desktop 1440x900 DPR 2 (light EN) and phone 390x844 DPR 2 (light EN)
+ * for every page below; the Journals page also gets dark EN and light AR.
+ * Output: docs/design/visual-v2/shots/v2-books-hiring/.
  */
 import { createRequire } from "node:module";
 import { mkdirSync, statSync } from "node:fs";
@@ -20,12 +21,28 @@ const base = (argv.find((a) => a.startsWith("--base=")) ??
 const out = join(here, "shots", "v2-books-hiring");
 mkdirSync(out, { recursive: true });
 
+/* name, role, hash */
+const PAGES = [
+  ["journals", "hr", "#/ledger/journals"],
+  ["periods", "hr", "#/ledger/periods"],
+  ["recurring", "hr", "#/books/recurring"],
+  ["close", "hr", "#/books/close"],
+  ["vat", "hr", "#/taxreturns/vat"],
+  ["ct", "hr", "#/taxreturns/ct"],
+  ["feed", "hr", "#/ledger/feed"],
+  ["recruiting", "hr", "#/people/recruiting"],
+  ["board", "hr", "#/people/recruiting/board"],
+  ["inbox", "hr", "#/home/tasks"],
+];
 /* name, role, hash, size, theme, language */
-const SHOTS = [
-  ["journals", "hr", "#/ledger/journals", "desk", "light", "en"],
+const EXTRA = [
   ["journals", "hr", "#/ledger/journals", "desk", "dark", "en"],
   ["journals", "hr", "#/ledger/journals", "desk", "light", "ar"],
-  ["journals", "hr", "#/ledger/journals", "phone", "light", "en"],
+];
+const SHOTS = [
+  ...PAGES.flatMap(([n, r, h]) => [
+    [n, r, h, "desk", "light", "en"], [n, r, h, "phone", "light", "en"]]),
+  ...EXTRA,
 ];
 const DESK = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 };
 const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
@@ -46,7 +63,7 @@ for (const [name, role, hash, size, theme, lang] of SHOTS) {
   await page.goto(`${base}/${hash}`);
   await page.waitForTimeout(1500);
   const file = join(out, `${id}.jpg`);
-  await page.screenshot({ path: file, type: "jpeg", quality: 80 });
+  await page.screenshot({ path: file, type: "jpeg", quality: 72 });
   console.log(file, Math.round(statSync(file).size / 1024), "KB");
   await ctx.close();
 }
