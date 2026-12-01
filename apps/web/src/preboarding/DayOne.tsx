@@ -20,10 +20,22 @@ export function PreDayOne({ joinerId }: { joinerId: string }) {
   if (!preEnabled(state) || pack === undefined) return null;
   const tpl = standardTemplate();
   if (pack.dayOne !== null) {
-    return <p className={s.muted}>
-      {w("dayOneDone", { on: pack.dayOne.on })}</p>;
+    const done = pack.dayOne.record;
+    return (
+      <section className={s.frame}>
+        <h2>{w("dayOne")}</h2>
+        <p className={s.muted}>{w("dayOneDone", { on: pack.dayOne.on })}</p>
+        <p className={s.muted}>{w("daySummary", { name: done.legalName,
+          start: done.employeeFrom,
+          papers: Object.keys(done.documentIds).length,
+          signs: done.signedDocIds.length })}</p>
+        <p className={s.muted}>{w("why", { what: w("whyDayOne") })}</p>
+      </section>
+    );
   }
-  if (!progressOf(pack, tpl).complete) return null;
+  if (!progressOf(pack, tpl).complete) {
+    return <p className={s.muted}>{w("dayOneNotYet")}</p>;
+  }
   const rec = dayOneRecord(pack, tpl);
   return (
     <section className={s.frame}>
@@ -31,6 +43,7 @@ export function PreDayOne({ joinerId }: { joinerId: string }) {
       <p className={s.muted}>{w("daySummary", { name: rec.legalName,
         start: rec.employeeFrom, papers: Object.keys(rec.documentIds).length,
         signs: rec.signedDocIds.length })}</p>
+      <p className={s.muted}>{w("why", { what: w("whyDayOne") })}</p>
       <p className={s.muted}>{w("dayOneCopy")}</p>
       <div className={s.row}>
         <Button variant="primary" disabled={state.readOnly}

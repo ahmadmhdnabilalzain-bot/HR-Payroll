@@ -6,6 +6,7 @@ import {
   type PersonalDetails,
   type PrePack,
   createDayOne,
+  linkLive,
   newPack,
   rejectDoc,
   remind,
@@ -54,7 +55,19 @@ export const packId = (n: number): string => `pp-${n}`;
 export const preEnabled = (s: FeatureOnSlice): boolean =>
   s.featureOn.preboarding;
 
+/** Who may open the HR board: HR and the General manager. Matches the
+ * area roles in areas.ts, so the route guard and the view agree. */
 export const PRE_ROLES: readonly Role[] = ["hr", "gm"];
+
+export const seesPreboarding = (role: Role): boolean =>
+  PRE_ROLES.includes(role);
+
+/** A joiner's paper, personal details, signature or a reminder counts
+ * only while the link works (not stopped, not past its date). */
+function live(p: PrePack, on: string): PrePack {
+  if (!linkLive(p, on)) throw new Error("link not live");
+  return p;
+}
 
 /**
  * Applies one action. A rejected step (an invalid transition) returns
@@ -76,17 +89,18 @@ export function reducePre<S extends PreSlice>(s: S, a: PreAction): S {
           preNext: s.preNext + 1 };
       }
       case "pre-upload":
-        return upd(a.id, (p) => uploadDoc(p, a.kind, a.fileName, a.on));
+        return upd(a.id, (p) => uploadDoc(live(p, a.on), a.kind,
+          a.fileName, a.on));
       case "pre-verify":
         return upd(a.id, (p) => verifyDoc(p, a.kind, a.by, a.on));
       case "pre-reject":
         return upd(a.id, (p) => rejectDoc(p, a.kind, a.by, a.on, a.reason));
       case "pre-personal":
-        return upd(a.id, (p) => savePersonal(p, a.details));
+        return upd(a.id, (p) => savePersonal(live(p, a.on), a.details));
       case "pre-sign":
-        return upd(a.id, (p) => signDoc(p, a.docId));
+        return upd(a.id, (p) => signDoc(live(p, a.on), a.docId));
       case "pre-remind":
-        return upd(a.id, (p) => remind(p, a.by, a.on, a.note));
+        return upd(a.id, (p) => remind(live(p, a.on), a.by, a.on, a.note));
       case "pre-revoke":
         return upd(a.id, (p) => ({ ...p, revoked: true }));
       case "pre-dayone":

@@ -55,6 +55,7 @@ function JoinerPage({ id, view }: { id: string; view: JoinerView }) {
           of: view.progress.required })} · {w("signs",
           { done: view.signedDocIds.length, of: view.signDocIds.length })}
       </p>
+      <p className={s.muted}>{w("why", { what: w("whyJoiner") })}</p>
       <section className={s.frame}>
         <h2>{w("docsTitle")}</h2>
         <p className={s.muted}>{w("docsLede")}</p>
@@ -153,6 +154,7 @@ function PersonalForm({ id, personal }: { id: string;
   const submit = (e: FormEvent) => {
     e.preventDefault();
     let details: PersonalDetails;
+    // The IBAN is read here; only its last four digits leave this form.
     try { details = detailsOf(form); } catch {
       setErr(w("ibanInvalid")); return;
     }
@@ -180,6 +182,8 @@ function PersonalForm({ id, personal }: { id: string;
             disabled={state.readOnly}>{w("saveDetails")}</Button>
         </div>
       </form>
+      {personal !== null && <p className={s.muted}>
+        {w("ibanSaved", { last4: personal.ibanLast4 })}</p>}
       {err !== null && <p role="alert">{err}</p>}
     </section>
   );

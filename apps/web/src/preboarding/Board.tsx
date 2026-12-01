@@ -7,31 +7,25 @@ import { PageHead } from "../ui/templates";
 import {
   type DocKind,
   type PrePack,
+  linkLive,
   progressOf,
   requiredKinds,
   templateFor,
 } from "./model";
 import { preEnabled } from "./state";
 import { joinerName } from "./joiner";
-import { kindWord } from "./labels";
+import { kindWord, stateWord } from "./labels";
 import { demoHash, newToken } from "./token";
 import { useW } from "./words";
 import s from "./board.module.css";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** `#/preboarding/board`. HR and the general manager only. */
+/** `#/preboarding/board`. HR and the general manager only: View refuses
+ * every other seat before this renders. */
 export function Board() {
   const w = useW();
   const { state } = useDemo();
-  if (state.role !== "hr" && state.role !== "gm") {
-    return (
-      <div className={s.frame}>
-        <PageHead title={w("title")} />
-        <p className={s.muted}>{w("outside")}</p>
-      </div>
-    );
-  }
   const on = preEnabled(state);
   return (
     <div className={s.frame}>
@@ -159,18 +153,37 @@ function PackRow({ pack }: { pack: PrePack }) {
   const name = joinerName(data, pack.joinerId);
   const by = personFor(data, state.role);
   const on = data.people.asOf;
+  const live = linkLive(pack, on);
+  const figures = [
+    { text: w("progress", { done: pr.done, of: pr.required }),
+      why: w("whyProgress", { of: pr.required }) },
+    { text: w("signs", { done: pr.signsDone, of: pr.signsTotal }),
+      why: w("whySigns", { of: pr.signsTotal }) },
+    { text: `${w("personal")}: ${w(pack.personal !== null
+      ? "personalDone" : "personalMissing")}`, why: w("whyDetails") },
+    { text: w("reminded", { n: pack.reminders.length }),
+      why: w("whyReminders") },
+  ];
   return (
     <li className={s.item}>
       <h3>{name}</h3>
-      <p className={s.muted}>{w("progress", { done: pr.done,
-        of: pr.required })} · {w("signs", { done: pr.signsDone,
-        of: pr.signsTotal })}</p>
+      <ul className={s.list}>
+        {figures.map((f) => (
+          <li key={f.text}>
+            <span>{f.text}</span>{" "}
+            <span className={s.muted}>{w("why", { what: f.why })}</span>
+          </li>
+        ))}
+      </ul>
+      {pack.revoked && <p className={s.muted}>{w("revoked")}</p>}
+      {!pack.revoked && !live && <p className={s.muted}>
+        {w("linkExpired", { on: pack.expiresOn })}</p>}
       <ul className={s.list}>
         {requiredKinds(tpl).map((k) => {
           const d = pack.docs[k];
           return (
             <li key={k} className={s.row}>
-              <span>{kindWord(w, k)}: {d.state}</span>
+              <span>{kindWord(w, k)}: {stateWord(w, d.state)}</span>
               {d.state === "uploaded" && (
                 <>
                   <button type="button" className={`${b.btn} ${b.small}`}
@@ -186,12 +199,18 @@ function PackRow({ pack }: { pack: PrePack }) {
         })}
       </ul>
       <div className={s.row}>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => dispatch({ type: "pre-remind", id: pack.id,
-            by, on, note: w("remindNote") })}>{w("remind")}</button>
-        <button type="button" className={`${b.btn} ${b.quiet}`}
-          onClick={() => dispatch({ type: "pre-revoke", id: pack.id, by,
-            on })}>{w("revoke")}</button>
+        {live && (
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            disabled={state.readOnly}
+            onClick={() => dispatch({ type: "pre-remind", id: pack.id,
+              by, on, note: w("remindNote") })}>{w("remind")}</button>
+        )}
+        {!pack.revoked && (
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            disabled={state.readOnly}
+            onClick={() => dispatch({ type: "pre-revoke", id: pack.id, by,
+              on })}>{w("revoke")}</button>
+        )}
       </div>
       <p className={s.muted}>{w("dayOneNotYet")}</p>
     </li>
