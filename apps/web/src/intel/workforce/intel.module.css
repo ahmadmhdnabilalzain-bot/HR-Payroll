@@ -130,6 +130,8 @@
   display: grid;
   gap: var(--space-3);
   min-inline-size: 0;
+  /* WebKit lets a long select label spill past its own box. */
+  overflow-x: clip;
 }
 
 .form fieldset {
@@ -150,6 +152,8 @@
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   gap: var(--space-1);
   font-size: var(--text-sm);
 }
@@ -158,6 +162,7 @@
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: 44px;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
