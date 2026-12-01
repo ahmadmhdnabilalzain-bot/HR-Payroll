@@ -1,6 +1,6 @@
 /*
  * The tab strip (concept D): text tabs on a hairline, the current one
- * carries a 2 px ink rule underneath. A new tab's width grows in over
+ * carries a 2 px accent rule underneath. A new tab's width grows in over
  * --dur-tab (200 ms) and a closed one's shrinks away over the same;
  * reduced motion skips both (durations are 0.01 ms). The close mark
  * shows on the current tab, and on hover or focus of the others.
@@ -28,7 +28,7 @@
 }
 
 .tab[data-active="true"] {
-  border-block-end-color: var(--color-text);
+  border-block-end-color: var(--color-accent);
   color: var(--color-text);
 }
 

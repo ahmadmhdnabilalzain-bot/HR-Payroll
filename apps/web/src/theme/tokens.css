@@ -1,45 +1,105 @@
 /*
  * Design tokens: the only place colours are written. Every pair must
- * keep passing tests/unit/tokens.test.ts. Ink only, no accent hue (the
- * owner's choice C): actions and current state are near-black ink in
- * light and near-white in dark. Colour is for state only and sparingly
- * (red stops pay, amber is a check, muted green is done), always with
- * a word. Avatars are neutral grey and warm-grey tints with ink text.
+ * keep passing tests/unit/tokens.test.ts, scripts/contrast.ts and
+ * scripts/palette-check.mjs (repo root).
+ *
+ * Visual v2 (owner's ruling, 1 Dec 2026, LEDGER 29): an ink-and-paper
+ * base plus ONE brand accent (viridian, a deep green with a little
+ * blue in it), four status colours and a chart palette.
+ * - The accent is for the active nav item, the primary button, links
+ *   on hover, the focus ring, the selected tab and the key chart
+ *   series. It is never body text.
+ * - Status (positive, attention, critical, info) always comes with a
+ *   word or an icon, never colour alone. Each has a text colour, a
+ *   line (border) and a tint (surface).
+ * - Charts take --color-chart-1 to 6 in that fixed order, and the
+ *   sequential ramp for magnitude.
+ * - Surfaces: canvas (the page), surface (a card), surface-2 (an
+ *   inset), raised (a menu). Light themes lift with --elev-1 to 3;
+ *   dark themes lift with a lighter surface and a hairline.
  * Light and dark are designed as equals.
  */
 :root {
-  --color-bg: #f6f6f4;
+  /* The viridian ramp. Themes pick their steps from it below. */
+  --color-viridian-50: #eef6f3;
+  --color-viridian-100: #d6ebe3;
+  --color-viridian-200: #aedaca;
+  --color-viridian-300: #7cc2aa;
+  --color-viridian-400: #46a487;
+  --color-viridian-500: #1c876d;
+  --color-viridian-600: #0b6b57;
+  --color-viridian-700: #095446;
+  --color-viridian-800: #083f36;
+  --color-viridian-900: #062b25;
+
+  --color-bg: #f4f6f8;
   --color-surface: #ffffff;
-  --color-surface-2: #efefec;
+  --color-surface-2: #eef1f4;
+  --color-raised: #ffffff;
+  --color-canvas: var(--color-bg);
+  --color-surface-1: var(--color-surface);
   --color-border: #7c818a;
-  --color-divider: #e3e3df;
-  --color-divider-strong: #cfd0cc;
-  --color-text: #15171a;
+  --color-divider: #e6e9ed;
+  --color-divider-strong: #d0d5db;
+  --color-text: #14181e;
+  --color-ink: #10151c;
   --color-brand: #10151c;
   --color-text-muted: #5b6068;
   --color-text-faint: #626770;
-  --color-accent: #10151c;
-  --color-accent-hover: #2b323c;
-  --color-accent-press: #000000;
-  --color-accent-soft: #ebecee;
+  --color-accent: #0b6b57;
+  --color-accent-hover: #095446;
+  --color-accent-press: #083f36;
+  --color-accent-soft: #e6f3ee;
+  --color-accent-tint: #d6ebe3;
+  --color-accent-line: #9fd0bf;
+  --color-accent-text: #0b6b57;
   --color-on-accent: #ffffff;
   --color-trace: #3b414a;
+  /* Status: text, line, tint. The older names below them are kept
+   * for the screens not yet moved; a test holds the pairs equal. */
+  --color-positive: #226b2f;
+  --color-positive-line: #a3cfa8;
+  --color-positive-tint: #e8f3e6;
+  --color-attention: #8a5300;
+  --color-attention-line: #e6c27a;
+  --color-attention-tint: #fdf1dc;
+  --color-critical: #b42318;
+  --color-critical-line: #eba59d;
+  --color-critical-tint: #fceceb;
+  --color-info: #1f5fa8;
+  --color-info-line: #a3c2e6;
+  --color-info-tint: #e8f0fa;
   --color-danger: #b42318;
-  --color-danger-soft: #fbe9e7;
+  --color-danger-soft: #fceceb;
   --color-warning: #8a5300;
   --color-warning-bg: #fdf1dc;
-  --color-success: #2d6a4f;
-  --color-success-soft: #e7efea;
-  --color-info: #5b6068;
-  --color-focus: #10151c;
-  --color-ribbon: #15171a;
-  --color-on-ribbon: #f6f6f4;
-  --color-scrim: #15171a;
-  --color-bar-1: #10151c;
+  --color-success: #226b2f;
+  --color-success-soft: #e8f3e6;
+  --color-focus: #0b6b57;
+  --color-ribbon: #10151c;
+  --color-on-ribbon: #f4f6f8;
+  --color-scrim: #10151c;
+  --color-bar-1: #0b6b57;
   --color-bar-2: #5b6068;
   --color-bar-3: #a3a7ad;
   --color-bar-4: #d5d7da;
-  --color-shadow: #15171a;
+  --color-shadow: #10151c;
+  /* Charts: six categorical colours in a fixed order (never cycled,
+   * never reordered) and a five-step sequential ramp, light to dark.
+   * scripts/palette-check.mjs holds their separation and contrast. */
+  --color-chart-1: #0b6b57;
+  --color-chart-2: #c07d0a;
+  --color-chart-3: #2f6db5;
+  --color-chart-4: #c9583f;
+  --color-chart-5: #2b3a4f;
+  --color-chart-6: #848e9d;
+  --color-chart-seq-1: #aedaca;
+  --color-chart-seq-2: #7cc2aa;
+  --color-chart-seq-3: #46a487;
+  --color-chart-seq-4: #1c876d;
+  --color-chart-seq-5: #095446;
+  --color-chart-grid: #e6e9ed;
+  --color-chart-axis: #626770;
   /* The opening (#/welcome): the brand's ink and paper with the light
    * greys, the same in both themes (it is one composed frame). */
   --color-cine-ink: #10151c;
@@ -49,9 +109,9 @@
   --color-cine-grey-300: #c9ccd1;
   --color-cine-grey-500: #868c95;
   --color-cine-grey-700: #5b6068;
-  /* One cool grey family (under 4 degrees of chroma): secondary
-   * surfaces, secondary and meta text (700 is 4.5:1 on 100), hairlines,
-   * the comparison series in charts, secondary buttons, disabled. */
+  /* One cool grey family: secondary surfaces, secondary and meta text
+   * (700 is 4.5:1 on 100), hairlines, the comparison series in
+   * charts, secondary buttons, disabled. */
   --color-grey-100: #f1f2f4;
   --color-grey-200: #e4e6e9;
   --color-grey-300: #c9ccd1;
@@ -64,24 +124,25 @@
   --color-button-secondary-hover: var(--color-grey-300);
   --color-disabled-bg: var(--color-grey-200);
   --color-disabled-text: #767c85;
-  --color-avatar-1: #ecebe7;
-  --color-avatar-2: #e4e6e9;
-  --color-avatar-3: #ebe6df;
-  --color-avatar-4: #e0e0dc;
-  --color-avatar-5: #e8e3dc;
-  --color-avatar-6: #dde0e3;
-  --color-avatar-7: #e6e2d9;
-  /* Preview only (?avatars=colour): a restrained colour set for the
-   * owner to compare with the neutral tints; ink text on every one. */
-  --color-avatar-c1: #f3dcdc;
-  --color-avatar-c2: #f3e2cb;
-  --color-avatar-c3: #ede6c2;
-  --color-avatar-c4: #d8e8d6;
-  --color-avatar-c5: #d6e2f0;
-  --color-avatar-c6: #e1dcf2;
-  --color-avatar-c7: #eedbe8;
-  --color-avatar-c8: #e0e5d3;
-  --color-avatar-8: #e2e2e2;
+  /* Avatars: eight tints from the palette families, each with its own
+   * deep ink for the initials (the person's id picks one, always the
+   * same). Ink text (--color-text) also reads on every tint. */
+  --color-avatar-1: #d6ebe3;
+  --color-avatar-2: #f6e6c6;
+  --color-avatar-3: #dbe7f6;
+  --color-avatar-4: #f8dfd8;
+  --color-avatar-5: #e1e6ec;
+  --color-avatar-6: #ece6dc;
+  --color-avatar-7: #d5e9ee;
+  --color-avatar-8: #e6ecd2;
+  --color-avatar-ink-1: #095446;
+  --color-avatar-ink-2: #6f4500;
+  --color-avatar-ink-3: #1f4f8a;
+  --color-avatar-ink-4: #8a3220;
+  --color-avatar-ink-5: #2b3a4f;
+  --color-avatar-ink-6: #4f4636;
+  --color-avatar-ink-7: #1d5566;
+  --color-avatar-ink-8: #46561a;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -112,8 +173,12 @@
   /* The currency and fils beside a figure (Money in a figure). */
   --text-figure-unit: 22px;
 
+  /* Radius: a control 8, a panel 12, a card 14 (a large card 16), a
+   * sheet 20 and the pill. */
   --radius-control: 8px;
   --radius-panel: 12px;
+  --radius-card: 14px;
+  --radius-card-lg: 16px;
   --radius-lg: 20px;
 
   /* One grid everywhere: 1200 px, 12 columns, 24 px gutters. */
@@ -150,8 +215,21 @@
   --rule-w: 2px;
   --focus-w: 2px;
   --focus-gap: 2px;
-  /* Elevation by tone, never by shadow: a raised layer is a step up
-   * the surface scale. */
+  /* Elevation (Visual v2): three soft layered shadows on the tinted
+   * canvas. The dark themes redefine them as a hairline ring on a
+   * lighter surface: a black shadow on a dark page shows nothing.
+   * --card-line is the faint edge every card carries. */
+  --elev-1: 0 1px 1px color-mix(in srgb, var(--color-shadow) 4%,
+      transparent),
+    0 1px 3px color-mix(in srgb, var(--color-shadow) 6%, transparent);
+  --elev-2: 0 1px 2px color-mix(in srgb, var(--color-shadow) 5%,
+      transparent),
+    0 6px 16px color-mix(in srgb, var(--color-shadow) 8%, transparent);
+  --elev-3: 0 2px 4px color-mix(in srgb, var(--color-shadow) 6%,
+      transparent),
+    0 16px 40px color-mix(in srgb, var(--color-shadow) 14%, transparent);
+  --card-line: color-mix(in srgb, var(--color-shadow) 7%, transparent);
+  /* Tone steps (concept D names, still read by older screens). */
   --tone-0: var(--color-bg);
   --tone-1: var(--color-surface);
   --tone: var(--color-surface-2);
@@ -166,44 +244,76 @@
   color-scheme: light;
 }
 
+/* Ink: the dark theme sits on the brand ink. Cards are a lighter
+ * surface with a hairline, not a shadow; the accent and the status
+ * colours take lighter steps so they read on the dark page. */
 :root[data-theme="dark"] {
-  --color-bg: #0b0b0c;
-  --color-surface: #1c1c1e;
-  --color-surface-2: #26262a;
-  --color-border: #6b717a;
-  --color-divider: #25282d;
-  --color-divider-strong: #33373d;
-  --color-text: #ecedee;
+  --color-bg: #0e1217;
+  --color-surface: #171c24;
+  --color-surface-2: #1f2630;
+  --color-raised: #232b36;
+  --color-border: #7a818b;
+  --color-divider: #232a34;
+  --color-divider-strong: #343d49;
+  --color-text: #eceef1;
+  --color-ink: #f4f6f8;
   --color-brand: #f4f6f8;
-  --color-text-muted: #a2a7ae;
-  --color-text-faint: #8d939b;
-  --color-accent: #f4f6f8;
-  --color-accent-hover: #ffffff;
-  --color-accent-press: #ffffff;
-  --color-accent-soft: #2c2e32;
-  --color-on-accent: #10151c;
+  --color-text-muted: #a5abb3;
+  --color-text-faint: #9299a2;
+  --color-accent: #4fbfa3;
+  --color-accent-hover: #6dceb4;
+  --color-accent-press: #3fae93;
+  --color-accent-soft: #12302a;
+  --color-accent-tint: #173d35;
+  --color-accent-line: #2a6b5c;
+  --color-accent-text: #5cc7ab;
+  --color-on-accent: #06231d;
   --color-trace: #c9ccd1;
+  --color-positive: #7fcf8a;
+  --color-positive-line: #2f5c36;
+  --color-positive-tint: #15261a;
+  --color-attention: #f0bd5e;
+  --color-attention-line: #6b5220;
+  --color-attention-tint: #2b2210;
+  --color-critical: #ff8a7a;
+  --color-critical-line: #7a342b;
+  --color-critical-tint: #2e1816;
+  --color-info: #7fb2ee;
+  --color-info-line: #2c4e7a;
+  --color-info-tint: #142235;
   --color-danger: #ff8a7a;
-  --color-danger-soft: #2e1a18;
+  --color-danger-soft: #2e1816;
   --color-warning: #f0bd5e;
-  --color-warning-bg: #2e2412;
-  --color-success: #7fbf9c;
-  --color-success-soft: #1a2620;
-  --color-info: #a2a7ae;
-  --color-focus: #f4f6f8;
-  --color-ribbon: #1c1c1e;
-  --color-on-ribbon: #a1a1a6;
+  --color-warning-bg: #2b2210;
+  --color-success: #7fcf8a;
+  --color-success-soft: #15261a;
+  --color-focus: #4fbfa3;
+  --color-ribbon: #171c24;
+  --color-on-ribbon: #a5abb3;
   --color-scrim: #000000;
-  --color-bar-1: #f4f6f8;
+  --color-bar-1: #4fbfa3;
   --color-bar-2: #a2a7ae;
   --color-bar-3: #6b717a;
   --color-bar-4: #3a3e44;
   --color-shadow: #000000;
-  --color-grey-100: #1f2124;
-  --color-grey-200: #2a2d31;
-  --color-grey-300: #3d4147;
-  --color-grey-500: #7f858e;
-  --color-grey-700: #a8adb4;
+  --color-chart-1: #4fbfa3;
+  --color-chart-2: #e3a63b;
+  --color-chart-3: #6fa5e6;
+  --color-chart-4: #e07b62;
+  --color-chart-5: #e6ebf2;
+  --color-chart-6: #8792a2;
+  --color-chart-seq-1: #1e5a4c;
+  --color-chart-seq-2: #1c876d;
+  --color-chart-seq-3: #46a487;
+  --color-chart-seq-4: #7cc2aa;
+  --color-chart-seq-5: #aedaca;
+  --color-chart-grid: #232a34;
+  --color-chart-axis: #9299a2;
+  --color-grey-100: #1b2028;
+  --color-grey-200: #272e38;
+  --color-grey-300: #3b434f;
+  --color-grey-500: #7f8792;
+  --color-grey-700: #a8aeb6;
   --color-surface-secondary: var(--color-grey-100);
   --color-hairline: var(--color-grey-200);
   --color-chart-compare: var(--color-grey-500);
@@ -211,66 +321,94 @@
   --color-button-secondary-hover: var(--color-grey-300);
   --color-disabled-bg: var(--color-grey-200);
   --color-disabled-text: var(--color-grey-500);
-  --color-avatar-1: #2e2e30;
-  --color-avatar-2: #2a2e33;
-  --color-avatar-3: #35312c;
-  --color-avatar-4: #303030;
-  --color-avatar-5: #38332d;
-  --color-avatar-6: #2b2f33;
-  --color-avatar-7: #343029;
-  --color-avatar-c1: #4a2f31;
-  --color-avatar-c2: #4a3a28;
-  --color-avatar-c3: #45402a;
-  --color-avatar-c4: #2f4232;
-  --color-avatar-c5: #2c3a4a;
-  --color-avatar-c6: #3a3450;
-  --color-avatar-c7: #47324a;
-  --color-avatar-c8: #3a4130;
-  --color-avatar-8: #333335;
+  --color-avatar-1: #173d35;
+  --color-avatar-2: #40321a;
+  --color-avatar-3: #1c304a;
+  --color-avatar-4: #46261f;
+  --color-avatar-5: #2a323d;
+  --color-avatar-6: #37322a;
+  --color-avatar-7: #183640;
+  --color-avatar-8: #2f3719;
+  --color-avatar-ink-1: #8fd9c3;
+  --color-avatar-ink-2: #efc477;
+  --color-avatar-ink-3: #9cc3f2;
+  --color-avatar-ink-4: #f2a593;
+  --color-avatar-ink-5: #c3ccd8;
+  --color-avatar-ink-6: #d4c9b5;
+  --color-avatar-ink-7: #8fcfdf;
+  --color-avatar-ink-8: #c3d48a;
+  --elev-1: 0 0 0 1px var(--color-hairline);
+  --elev-2: 0 0 0 1px var(--color-divider-strong);
+  --elev-3: 0 0 0 1px var(--color-divider-strong),
+    0 16px 40px color-mix(in srgb, var(--color-shadow) 50%, transparent);
+  --card-line: var(--color-hairline);
   color-scheme: dark;
 }
 
 /* Sunlit: a high-contrast light theme for bright rooms and phones
  * outdoors. Pure white and black, heavier rules and a thicker focus
- * ring; state colours are the deepest that still read as themselves.
- * Starts from the light values above; only what differs is here. */
+ * ring; the accent and state colours are the deepest that still read
+ * as themselves. Starts from the light values above; only what
+ * differs is here. */
 :root[data-theme="sunlit"] {
   --color-bg: #ffffff;
   --color-surface: #ffffff;
   --color-surface-2: #f0f0f0;
+  --color-raised: #ffffff;
   --color-border: #5f5f5f;
   --color-divider: #c4c4c4;
   --color-divider-strong: #8a8a8a;
   --color-text: #000000;
+  --color-ink: #000000;
   --color-brand: #000000;
   --color-text-muted: #333333;
   --color-text-faint: #404040;
-  --color-accent: #000000;
-  --color-accent-hover: #2b2b2b;
-  --color-accent-press: #000000;
-  --color-accent-soft: #e6e6e6;
+  --color-accent: #075443;
+  --color-accent-hover: #083f36;
+  --color-accent-press: #062b25;
+  --color-accent-soft: #e0f0ea;
+  --color-accent-tint: #c8e4d9;
+  --color-accent-line: #46a487;
+  --color-accent-text: #075443;
   --color-on-accent: #ffffff;
   --color-trace: #1c1c1c;
+  --color-positive: #17521f;
+  --color-positive-line: #5c9a64;
+  --color-positive-tint: #dcebe0;
+  --color-attention: #6b4000;
+  --color-attention-line: #b98a2e;
+  --color-attention-tint: #fbeccb;
+  --color-critical: #9b1c12;
+  --color-critical-line: #cf6b60;
+  --color-critical-tint: #fbe3e0;
+  --color-info: #164a87;
+  --color-info-line: #6592c8;
+  --color-info-tint: #dfeaf8;
   --color-danger: #9b1c12;
   --color-danger-soft: #fbe3e0;
   --color-warning: #6b4000;
   --color-warning-bg: #fbeccb;
-  --color-success: #1f5039;
-  --color-success-soft: #dcebe3;
-  --color-info: #333333;
-  --color-focus: #000000;
+  --color-success: #17521f;
+  --color-success-soft: #dcebe0;
+  --color-focus: #075443;
   --color-ribbon: #000000;
   --color-on-ribbon: #ffffff;
   --color-scrim: #000000;
-  --color-bar-1: #000000;
+  --color-bar-1: #075443;
   --color-bar-2: #3a3a3a;
   --color-bar-3: #7a7a7a;
   --color-bar-4: #c4c4c4;
+  --color-shadow: #000000;
+  --color-chart-grid: #c4c4c4;
+  --color-chart-axis: #404040;
   --color-grey-100: #f0f0f0;
   --color-grey-200: #e0e0e0;
   --color-grey-300: #bdbdbd;
   --color-grey-500: #737373;
   --color-grey-700: #333333;
+  --elev-1: 0 0 0 2px var(--color-divider);
+  --elev-2: 0 0 0 2px var(--color-divider-strong);
+  --card-line: var(--color-divider);
   --rule-w: 3px;
   --focus-w: 3px;
   --hw: 2px;
@@ -281,37 +419,66 @@
  * Every value is written out because it replaces the light set. */
 :root[data-theme="oled"] {
   --color-bg: #000000;
-  --color-surface: #0d0d0d;
-  --color-surface-2: #1a1a1a;
+  --color-surface: #0d0f12;
+  --color-surface-2: #181b20;
+  --color-raised: #1c2026;
   --color-border: #7a7a7a;
-  --color-divider: #232323;
-  --color-divider-strong: #353535;
+  --color-divider: #23262b;
+  --color-divider-strong: #363a41;
   --color-text: #ffffff;
+  --color-ink: #ffffff;
   --color-brand: #ffffff;
   --color-text-muted: #c4c4c4;
   --color-text-faint: #9c9c9c;
-  --color-accent: #ffffff;
-  --color-accent-hover: #d4d4d4;
-  --color-accent-press: #ffffff;
-  --color-accent-soft: #262626;
-  --color-on-accent: #000000;
+  --color-accent: #4fbfa3;
+  --color-accent-hover: #6dceb4;
+  --color-accent-press: #3fae93;
+  --color-accent-soft: #0c2620;
+  --color-accent-tint: #12342d;
+  --color-accent-line: #2a6b5c;
+  --color-accent-text: #5cc7ab;
+  --color-on-accent: #06231d;
   --color-trace: #d0d0d0;
+  --color-positive: #7fcf8a;
+  --color-positive-line: #2f5c36;
+  --color-positive-tint: #102015;
+  --color-attention: #f0bd5e;
+  --color-attention-line: #6b5220;
+  --color-attention-tint: #2a200e;
+  --color-critical: #ff8a7a;
+  --color-critical-line: #7a342b;
+  --color-critical-tint: #2a1512;
+  --color-info: #7fb2ee;
+  --color-info-line: #2c4e7a;
+  --color-info-tint: #0f1c2e;
   --color-danger: #ff8a7a;
   --color-danger-soft: #2a1512;
   --color-warning: #f0bd5e;
   --color-warning-bg: #2a200e;
-  --color-success: #7fbf9c;
-  --color-success-soft: #14221b;
-  --color-info: #c4c4c4;
-  --color-focus: #ffffff;
-  --color-ribbon: #0d0d0d;
+  --color-success: #7fcf8a;
+  --color-success-soft: #102015;
+  --color-focus: #4fbfa3;
+  --color-ribbon: #0d0f12;
   --color-on-ribbon: #a8a8a8;
   --color-scrim: #000000;
-  --color-bar-1: #ffffff;
+  --color-bar-1: #4fbfa3;
   --color-bar-2: #a8a8a8;
   --color-bar-3: #6a6a6a;
   --color-bar-4: #333333;
   --color-shadow: #000000;
+  --color-chart-1: #4fbfa3;
+  --color-chart-2: #e3a63b;
+  --color-chart-3: #6fa5e6;
+  --color-chart-4: #e07b62;
+  --color-chart-5: #e6ebf2;
+  --color-chart-6: #8792a2;
+  --color-chart-seq-1: #1e5a4c;
+  --color-chart-seq-2: #1c876d;
+  --color-chart-seq-3: #46a487;
+  --color-chart-seq-4: #7cc2aa;
+  --color-chart-seq-5: #aedaca;
+  --color-chart-grid: #23262b;
+  --color-chart-axis: #9c9c9c;
   --color-grey-100: #141414;
   --color-grey-200: #1f1f1f;
   --color-grey-300: #333333;
@@ -324,22 +491,26 @@
   --color-button-secondary-hover: var(--color-grey-300);
   --color-disabled-bg: var(--color-grey-200);
   --color-disabled-text: var(--color-grey-500);
-  --color-avatar-1: #262626;
-  --color-avatar-2: #232629;
-  --color-avatar-3: #2c2a26;
-  --color-avatar-4: #272727;
-  --color-avatar-5: #2e2b27;
-  --color-avatar-6: #24272a;
-  --color-avatar-7: #2b2823;
-  --color-avatar-8: #2a2a2b;
-  --color-avatar-c1: #4a2f31;
-  --color-avatar-c2: #4a3a28;
-  --color-avatar-c3: #45402a;
-  --color-avatar-c4: #2f4232;
-  --color-avatar-c5: #2c3a4a;
-  --color-avatar-c6: #3a3450;
-  --color-avatar-c7: #47324a;
-  --color-avatar-c8: #3a4130;
+  --color-avatar-1: #12342d;
+  --color-avatar-2: #382b15;
+  --color-avatar-3: #172a42;
+  --color-avatar-4: #3e211b;
+  --color-avatar-5: #252c36;
+  --color-avatar-6: #302b24;
+  --color-avatar-7: #142f38;
+  --color-avatar-8: #283015;
+  --color-avatar-ink-1: #8fd9c3;
+  --color-avatar-ink-2: #efc477;
+  --color-avatar-ink-3: #9cc3f2;
+  --color-avatar-ink-4: #f2a593;
+  --color-avatar-ink-5: #c3ccd8;
+  --color-avatar-ink-6: #d4c9b5;
+  --color-avatar-ink-7: #8fcfdf;
+  --color-avatar-ink-8: #c3d48a;
+  --elev-1: 0 0 0 1px var(--color-divider);
+  --elev-2: 0 0 0 1px var(--color-divider-strong);
+  --elev-3: 0 0 0 1px var(--color-divider-strong);
+  --card-line: var(--color-divider);
   color-scheme: dark;
 }
 

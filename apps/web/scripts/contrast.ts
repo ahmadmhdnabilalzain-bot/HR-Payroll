@@ -82,6 +82,35 @@ const SURFACES = ["bg", "surface", "surface-2"];
 const on = (role: string, fg: string, bgs: string[], need: 3 | 4.5)
   : Pair[] => bgs.map((bg) => ({ role, fg, bg, need }));
 
+const V2 = [...SURFACES, "raised"];
+const STATUS = ["positive", "attention", "critical", "info"];
+const EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];
+
+/** Visual v2 (LEDGER 29): the accent as text, each status word on
+ * every surface and on its own tint, body text on every tint, the
+ * avatar initials on their tint and the six chart colours. */
+const V2_PAIRS: Pair[] = [
+  ...on("accent as text (link, selected)", "accent-text",
+    [...V2, "accent-soft", "accent-tint"], T),
+  ...on("body text on a menu and the accent tints", "text",
+    ["raised", "accent-tint"], T),
+  ...on("muted text on a menu and the accent tint", "text-muted",
+    ["raised", "accent-soft"], T),
+  ...STATUS.flatMap((st) => [
+    ...on(`${st} word`, st, [...V2, `${st}-tint`], T),
+    ...on(`body text on the ${st} tint`, "text", [`${st}-tint`], T),
+    ...on(`muted text on the ${st} tint`, "text-muted",
+      [`${st}-tint`], T),
+  ]),
+  ...EIGHT.flatMap((n) => [
+    ...on(`avatar ${n} initials`, `avatar-ink-${n}`, [`avatar-${n}`], T),
+    ...on(`ink text on avatar ${n}`, "text", [`avatar-${n}`], T),
+  ]),
+  ...[1, 2, 3, 4, 5, 6].flatMap((n) =>
+    on(`chart colour ${n}`, `chart-${n}`, ["surface", "bg"], U)),
+  ...on("chart axis words", "chart-axis", ["surface", "bg"], T),
+];
+
 /** Every text and surface pair the screens use, by token name. */
 export const PAIRS: Pair[] = [
   ...on("body text", "text", [...SURFACES, "grey-100", "grey-200",
@@ -104,6 +133,7 @@ export const PAIRS: Pair[] = [
   ...on("ink fill (button, active)", "accent", SURFACES, U),
   ...on("chart series 1", "bar-1", ["surface"], U),
   ...on("chart comparison grey", "chart-compare", ["surface"], U),
+  ...V2_PAIRS,
 ];
 
 export function check(css: string): Result[] {

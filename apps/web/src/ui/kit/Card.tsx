@@ -1,0 +1,45 @@
+import type { ReactNode } from "react";
+import s from "./kit.module.css";
+import type { KitTone } from "./tone";
+
+type Pad = "none" | "sm" | "md" | "lg";
+
+/**
+ * A card (Visual v2): a white surface lifted off the tinted canvas by
+ * a soft shadow (a hairline ring in the dark themes).
+ * - `variant` "elevated" (the default), "flat" (a hairline only, for a
+ *   card inside a card) or "tinted" (a tone's tint and line: a notice,
+ *   a record entry).
+ * - `tone` picks the tint of a tinted card.
+ * - `href` makes the whole card one link; it lifts on hover.
+ * - `as` picks the element ("section" with `labelledBy` for a titled
+ *   block, "li" inside a list).
+ */
+export function Card(p: { children: ReactNode;
+  variant?: "elevated" | "flat" | "tinted" | undefined; tone?: KitTone | undefined; pad?: Pad | undefined;
+  as?: "div" | "section" | "article" | "li" | undefined; href?: string | undefined;
+  labelledBy?: string | undefined; className?: string | undefined;
+  /** The place in a row of cards, for the staggered entrance. */
+  rise?: number | undefined }) {
+  const cls = [s.card, s.tone, p.rise !== undefined ? s.rise : "",
+    p.className ?? ""].join(" ");
+  const data = { "data-variant": p.variant ?? "elevated",
+    "data-tone": p.tone ?? "neutral", "data-pad": p.pad ?? "md" };
+  const style = p.rise === undefined ? undefined
+    : { "--i": p.rise } as React.CSSProperties;
+  if (p.href !== undefined) {
+    return (
+      <a className={cls} href={p.href} data-link="" {...data}
+        style={style} aria-labelledby={p.labelledBy}>
+        {p.children}
+      </a>
+    );
+  }
+  const Tag = p.as ?? "div";
+  return (
+    <Tag className={cls} {...data} style={style}
+      aria-labelledby={p.labelledBy}>
+      {p.children}
+    </Tag>
+  );
+}
