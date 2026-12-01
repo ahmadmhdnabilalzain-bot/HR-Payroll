@@ -24,8 +24,8 @@ import {
 } from "../security/sign-in-code-store";
 import {
   gateCodeCheck,
+  alertUserSend,
   gateCodeSend,
-  holdUserSend,
 } from "../http/auth-throttle";
 import { DemoSmsConnector, type SmsConnector } from "../security/sms-connector";
 import {
@@ -170,11 +170,8 @@ async function sendCode(ctx: ReqCtx<SmsCodeSendRequest>) {
   const user = await ctx.enter({ companyId: null, userId: null },
     (tx) => findUser(tx, body));
   if (user === null) return decoyAnswer(deps, deps.newId());
-  // Counted under the person's id, after the lookup. Held sends get the
-  // refusal answer, the same as an unknown account.
-  if (await holdUserSend(ctx.enter, deps, user.id)) {
-    return decoyAnswer(deps, deps.newId());
-  }
+  // Counted and alerted on under the person's id; nothing is held here.
+  await alertUserSend(ctx.enter, deps, user.id);
   const memberships = await ctx.enter({ companyId: null,
     userId: user.id }, (tx) => membershipsOf(tx, user.id));
   if (memberships.length !== 1) return decoyAnswer(deps, deps.newId());

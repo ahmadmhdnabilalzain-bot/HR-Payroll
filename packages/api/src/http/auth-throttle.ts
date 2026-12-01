@@ -35,10 +35,11 @@ export interface AuthLimits {
   /** Sign-in code sends per (account text, address) per hour. */
   codeSendPerPairPerHour: number;
   /**
-   * Sign-in code texts per account per hour, from any address. Past it
-   * no text is sent and the answer is the decoy, never a 429.
+   * Sign-in code sends per account per hour, from any address. Counted
+   * and alerted on only: it never stops a send, because a limit that
+   * any stranger can reach would let them lock a real user out.
    */
-  codeSendPerAccountPerHour: number;
+  codeSendAlertPerAccountPerHour: number;
   /** Sign-in code checks per address per hour (right or wrong). */
   codeCheckPerIpPerHour: number;
   /** Attempts per (account, address) before a delay starts. */
@@ -59,7 +60,7 @@ export const PRODUCTION_AUTH_LIMITS: AuthLimits = {
   signupPerIpPerHour: 10,
   codeSendPerIpPerHour: 10,
   codeSendPerPairPerHour: 3,
-  codeSendPerAccountPerHour: 5,
+  codeSendAlertPerAccountPerHour: 5,
   codeCheckPerIpPerHour: 30,
   freeAttempts: 5,
   baseDelayMs: 60_000,
@@ -292,21 +293,18 @@ export async function gateCodeSend(enter: Enter, deps: HandlerDeps,
 }
 
 /**
- * A sign-in code send for one account, once it is known, counted under
- * the person's id (so id and email share one count) and from any address.
- * Over it, no text is sent and the caller gets the refusal answer, which
- * is the decoy an unknown account gets too. Nothing is refused with a
- * 429, so a stranger cannot make a real user's sends fail.
- * Returns true when no text may be sent.
+ * Counts a sign-in code send for one account (under the person's id, so
+ * id and email share one count) and logs an alert once it is over the
+ * alert level. It never stops a send: a cap that any caller can reach
+ * would let a stranger lock a real user out of their codes.
  */
-export async function holdUserSend(enter: Enter, deps: HandlerDeps,
-  userId: string): Promise<boolean> {
+export async function alertUserSend(enter: Enter, deps: HandlerDeps,
+  userId: string): Promise<void> {
   const now = deps.now().getTime();
   const over = await own(enter, (tx) => windowHit(tx, deps,
     "code-send-user", "user", userId, now, HOUR,
-    limitsOf(deps).codeSendPerAccountPerHour));
-  if (over !== null) deps.log({ event: "auth.code-held", scope: "user" });
-  return over !== null;
+    limitsOf(deps).codeSendAlertPerAccountPerHour, true));
+  if (over !== null) deps.log({ event: "auth.code-send-alert", scope: "user" });
 }
 
 /**

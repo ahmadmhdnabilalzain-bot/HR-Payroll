@@ -57,11 +57,11 @@ describe("sending a code: per address and account text", () => {
   });
 });
 
-describe("sending a code: a held account is never a 429", () => {
-  it("past the account cap no text leaves, from any address, and the " +
-    "answer is the decoy 200 shape", async () => {
+describe("sending a code: many addresses cannot stop a real user", () => {
+  it("past the alert level sends still go out, from any address, and " +
+    "the answer is the sent shape", async () => {
     const ctx = await makeApp({ trustProxyHops: 1,
-      authLimits: { codeSendPerAccountPerHour: 2 } });
+      authLimits: { codeSendAlertPerAccountPerHour: 2 } });
     const s = await seedCompany(ctx, "held-co");
     const it = await member(ctx, s.owner, s.companyId,
       "it.held@example.com", "manager");
@@ -79,17 +79,17 @@ describe("sending a code: a held account is never a 429", () => {
     ctx.clock.advance(31_000);
     await ask(ctx, "192.0.2.52", known);
     ctx.clock.advance(31_000);
-    const held = await ask(ctx, "192.0.2.53", known);
-    expect(held.status, held.text).toBe(200);
-    expect(Object.keys(held.body).sort()).toEqual(ANSWER);
+    const third = await ask(ctx, "192.0.2.53", known);
+    expect(third.status, third.text).toBe(200);
+    expect(Object.keys(third.body).sort()).toEqual(ANSWER);
     expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
-      .toHaveLength(2);
+      .toHaveLength(3);
   });
 
   it("a known and an unknown account get the same answer shape once " +
     "held", async () => {
       const ctx = await makeApp({ trustProxyHops: 1,
-        authLimits: { codeSendPerAccountPerHour: 1 } });
+        authLimits: { codeSendAlertPerAccountPerHour: 1 } });
       const s = await seedCompany(ctx, "limit-shape-co");
       const known = { userId: s.owner.userId };
       const unknown = { email: "nobody-limit@example.com" };
@@ -105,10 +105,9 @@ describe("sending a code: a held account is never a 429", () => {
       }
     });
 
-  it("one person's id and email share one count, so typing both does " +
-    "not double the cap", async () => {
+  it("one person's id and email share one alert count", async () => {
     const ctx = await makeApp({ trustProxyHops: 1,
-      authLimits: { codeSendPerAccountPerHour: 1 } });
+      authLimits: { codeSendAlertPerAccountPerHour: 1 } });
     const s = await seedCompany(ctx, "both-forms-co");
     const it = await member(ctx, s.owner, s.companyId,
       "it.forms@example.com", "manager");
@@ -121,10 +120,11 @@ describe("sending a code: a held account is never a 429", () => {
     await call(ctx.app, it.token, s.companyId, "PUT",
       `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
     await ask(ctx, "192.0.2.61", { userId: s.owner.userId });
+    ctx.clock.advance(31_000);
     const byEmail = await ask(ctx, "192.0.2.62", { email: s.owner.email });
     expect(byEmail.status).toBe(200);
     expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
-      .toHaveLength(1);
+      .toHaveLength(2);
   });
 });
 
