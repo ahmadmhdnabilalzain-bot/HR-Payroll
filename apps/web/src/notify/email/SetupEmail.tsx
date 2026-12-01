@@ -3,10 +3,11 @@ import { Empty, PageHead } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
 import b from "../../ui/button.module.css";
+import { chatStatus } from "../chat-hook";
 import { ADDRESS_SHAPE } from "./channel";
 import { Banner, Block, StateWord, useEmailView } from "./common";
 import { COPY, KIND_NAME, reasonText } from "./copy";
-import { HHMM, nextDay } from "./quiet";
+import { DIGEST_AT, HHMM, nextDay } from "./quiet";
 import type { SendItem } from "./state";
 import { EMAIL_KINDS, fill, TEMPLATES, type EmailKind } from "./templates";
 import s from "./email.module.css";
@@ -21,6 +22,8 @@ export function SetupEmail() {
   const [to, setTo] = useState("");
   const [at, setAt] = useState("10:00");
   const [err, setErr] = useState<string | null>(null);
+  const [ch, setCh] = useState<"all" | "email" | "chat">("all");
+  const chat = chatStatus();
   const address = to.trim() === "" ? v.myAddress : to.trim();
   const name = v.person?.name[pl] ?? "";
   const test = () => {
@@ -56,6 +59,7 @@ export function SetupEmail() {
   };
   const tpl = (k: EmailKind) => TEMPLATES[k];
   const heldCount = ne.log.filter((e) => e.state === "queued").length;
+  const shown = ch === "chat" ? [] : ne.log;
   return (
     <div className={s.page}>
       <PageHead title={t("setupTitle")} lede={t("setupLede") +
@@ -73,6 +77,17 @@ export function SetupEmail() {
         </label>
         <p className={s.muted}>{ne.enabled ? t("switchOn")
           : t("switchOff")}</p>
+      </Block>
+      <Block title={tl("noticesDemo.channelsTitle")}>
+        <ul className={s.mails}>
+          <li className={s.muted}>{tl("noticesDemo.chInApp")}</li>
+          <li className={s.muted}>{tl("noticesDemo.chEmail")}</li>
+          {chat.state === "not-connected" && (
+            <li className={s.muted}>{tl("noticesDemo.chChat")}{" "}
+              ({tl("noticesDemo.demoTag")})</li>)}
+          <li className={s.muted}>{tl("noticesDemo.chDigest", {
+            time: DIGEST_AT })}</li>
+        </ul>
       </Block>
       <Block title={t("kinds")}>
         {EMAIL_KINDS.map((k) => (
@@ -137,7 +152,16 @@ export function SetupEmail() {
         </div>
       </Block>
       <Block title={t("log")}>
-        {ne.log.length === 0 ? <Empty compact title={t("logEmpty")} /> : (
+        <label className={s.field}>{tl("noticesDemo.logChannel")}
+          <select value={ch} onChange={(e) => setCh(e.target.value ===
+            "chat" ? "chat" : e.target.value === "email" ? "email"
+              : "all")}>
+            <option value="all">{tl("noticesDemo.chAll")}</option>
+            <option value="email">{tl("noticesDemo.chEmailOnly")}</option>
+            <option value="chat">{tl("noticesDemo.chChatOnly")}</option>
+          </select></label>
+        {shown.length === 0 ? <Empty compact title={ch === "chat"
+          ? tl("noticesDemo.chatEmpty") : t("logEmpty")} /> : (
           <div className={s.tableWrap} tabIndex={0} role="region"
             aria-label={t("log")}>
             <table className={s.table}>
@@ -147,15 +171,18 @@ export function SetupEmail() {
                 <th scope="col">{t("colTo")}</th>
                 <th scope="col">{t("colState")}</th>
                 <th scope="col">{t("colReason")}</th>
-                <th scope="col">{t("colKeys")}</th></tr></thead>
-              <tbody>{ne.log.map((e) => (
+                <th scope="col">{t("colKeys")}</th>
+                <th scope="col">{tl("noticesDemo.logChannel")}</th>
+              </tr></thead>
+              <tbody>{shown.map((e) => (
                 <tr key={e.seq}><td>{e.reference}</td>
                   <td>{KIND_NAME[e.kind][lang]}</td>
                   <td dir="ltr">{e.to}</td>
                   <td><StateWord state={e.state} /></td>
                   <td>{e.reason === "" ? "" : reasonText(lang, e.reason)}
                   </td>
-                  <td dir="ltr">{e.paramKeys.join(", ")}</td></tr>
+                  <td dir="ltr">{e.paramKeys.join(", ")}</td>
+                  <td>{tl("noticesDemo.chEmailOnly")}</td></tr>
               ))}</tbody>
             </table>
           </div>

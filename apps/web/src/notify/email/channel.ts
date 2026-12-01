@@ -8,6 +8,8 @@ import type {
   SendRecord,
 } from "../port";
 import {
+  DEFAULT_LINK,
+  DIGEST_KIND,
   EMAIL_KINDS,
   fill,
   looksLikeMoney,
@@ -19,6 +21,10 @@ import {
 export const DEMO_LABEL = "Demo mailbox";
 export const UNREACHABLE_SUFFIX = "@demo-unreachable.example";
 export const ADDRESS_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** The link a mail's footer and mailbox row point back to. */
+export const linkOf = (kind: EmailKind, params: Readonly<Record<string,
+  string>>): string => params.link ?? DEFAULT_LINK[kind];
 
 export const referenceOf = (seq: number): string =>
   `EML-${String(seq).padStart(4, "0")}`;
@@ -36,7 +42,8 @@ export function demoMailbox(): MessagingChannel {
         labelKey: DEMO_LABEL, helpKey: "Nothing is sent to a real address." };
     },
     prepare(i: MessageIntent): PrepareResult {
-      if (!(EMAIL_KINDS as readonly string[]).includes(i.kind)) {
+      const known: readonly string[] = [...EMAIL_KINDS, DIGEST_KIND];
+      if (!known.includes(i.kind)) {
         return { ok: false, code: "unknown-kind" };
       }
       const t = TEMPLATES[i.kind as EmailKind];

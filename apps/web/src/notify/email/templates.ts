@@ -12,7 +12,8 @@ export type EmailKind =
   | "leave-declined"
   | "decision-request"
   | "expiring-papers"
-  | "test-notice";
+  | "test-notice"
+  | "daily-digest";
 
 export interface Copy {
   subject: string;
@@ -32,6 +33,33 @@ export interface EmailTemplate {
 export const EMAIL_KINDS: readonly EmailKind[] = ["payslip-ready",
   "leave-booked", "leave-declined", "decision-request",
   "expiring-papers", "test-notice"];
+
+/**
+ * The digest mail: one message that counts a person's held notices. It
+ * is not a company kind, so it has no switch of its own.
+ */
+export const DIGEST_KIND = "daily-digest" as const;
+
+/**
+ * Required notices need the person's action. They cannot be switched
+ * off by the person, and quiet hours and the digest never hold them.
+ */
+export const ESSENTIAL_KINDS: readonly EmailKind[] = ["decision-request",
+  "expiring-papers"];
+
+export const isEssential = (k: EmailKind): boolean =>
+  ESSENTIAL_KINDS.includes(k);
+
+/** The hash route each mail links back to, when it has no `link`. */
+export const DEFAULT_LINK: Readonly<Record<EmailKind, string>> = {
+  "payslip-ready": "#/me/payslips",
+  "leave-booked": "#/time-off",
+  "leave-declined": "#/time-off",
+  "decision-request": "#/time-off",
+  "expiring-papers": "#/notify-email/mine",
+  "test-notice": "#/notify-email/mine",
+  "daily-digest": "#/notify-email/mailbox",
+};
 
 export const TEMPLATES: Readonly<Record<EmailKind, EmailTemplate>> = {
   "payslip-ready": {
@@ -97,6 +125,17 @@ export const TEMPLATES: Readonly<Record<EmailKind, EmailTemplate>> = {
       body: "مرحباً {name}،\n\nهذه رسالة تجريبية. لم يُرسل شيء إلى " +
         "عنوان حقيقي." },
     sample: { name: "Layla" },
+  },
+  "daily-digest": {
+    kind: "daily-digest", params: ["name", "count", "link"],
+    en: { subject: "Your notices for today",
+      body: "Hello {name},\n\n{count} notices were collected for you " +
+        "today. Open your mailbox here: {link}\n\nNo figures are " +
+        "written in this message." },
+    ar: { subject: "إشعاراتك لهذا اليوم",
+      body: "مرحباً {name}،\n\nجُمعت لك {count} إشعارات اليوم. افتح " +
+        "صندوق بريدك من هنا: {link}\n\nلا تُكتب أي أرقام في هذه الرسالة." },
+    sample: { name: "Layla", count: "3", link: "#/notify-email/mailbox" },
   },
 };
 

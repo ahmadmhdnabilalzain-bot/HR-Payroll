@@ -26,6 +26,9 @@ export const AREAS: readonly Area[] = [
   area("setup.signin", "access", "Sign-in", "ST",
     ["access", "sign-in"], "S23 sign-in second step sso mfa two factor " +
       "password"),
+  area("setup.sso", "access", "Single sign-on", "ST",
+    ["access", "sso"], "S23 sso single sign on company account identity " +
+      "provider demo"),
   area("setup.review", "access", "Access review", "LF",
     ["access", "review"], "S24 recertify audit sign off"),
   area("setup.keys", "connections", "API keys", "LF",

@@ -1,4 +1,7 @@
+import { hrefOf } from "../../demo/route";
+import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
 import { SettingsPage } from "../../ui/templates";
 import type { AccessData } from "./data";
 
@@ -44,6 +47,10 @@ export function SignIn(p: { d: AccessData }) {
   const { d } = p;
   const { t } = useLocale();
   const without = d.users.filter((u) => u.mfaText !== "On");
+  const { state } = useDemo();
+  const set = state.sso.setting;
+  const ssoKey: MessageKey = !set.on ? "sso.stateOff"
+    : set.require ? "sso.stateRequired" : "sso.stateDemo";
   return (
     <SettingsPage title={t("swSetup.signinTitle")}
       lede={t("swSetup.signinLede")}
@@ -59,8 +66,9 @@ export function SignIn(p: { d: AccessData }) {
               names: without.map((u) => u.name).join(", ") }) }] },
       { title: t("swSetup.signinSso"), items: [{ key: "sso",
         label: t("swSetup.signinCompany"),
-        value: t("swSetup.signinNotSet"),
-        help: d.settings.ssoText }] }]}
+        value: t(ssoKey),
+        help: d.settings.ssoText,
+        href: hrefOf("setup", "access", "sso") }] }]}
       log={[]} />
   );
 }

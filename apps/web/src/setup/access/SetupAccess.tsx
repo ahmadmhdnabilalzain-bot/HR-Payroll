@@ -1,23 +1,30 @@
-import { navigate } from "../../demo/route";
+import { hrefOf, navigate } from "../../demo/route";
+import { useDemo } from "../../demo/state";
 import type { ViewProps } from "../../views";
 import { Hooks, HookRecord, Keys } from "./Connections";
+import { HookAdd } from "./HookAdd";
+import { HookEvents } from "./HookEvents";
 import { Import, Location } from "./Data";
 import { Review } from "./Review";
 import { ApprovalRules, Separation, SignIn } from "./Rules";
+import { SsoSetup } from "../../sso/SsoSetup";
 import { Loading } from "./ui";
+import { withAdded } from "./hookList";
 import { useAccess } from "./useAccess";
 import { PermissionRecord, RoleRecord, RolesList, UserRecord, UsersList,
   WhoList, NotFound } from "./Users";
-import { hrefOf } from "../../demo/route";
 
 /**
  * The Setup screens for access, connections and data (WP9). Routes:
  * `#/setup/access/...`, `#/setup/connections/...`, `#/setup/data/...`.
  */
 export function SetupAccess(p: ViewProps) {
-  const d = useAccess();
+  const access = useAccess();
+  const { state } = useDemo();
   const [group = "", page = "", id, tab = ""] = p.rest;
-  if (d === null) return <Loading />;
+  if (access === null) return <Loading />;
+  // Endpoints added in this demo sit beside the seeded ones.
+  const d = withAdded(access, state.hooksAdded);
   const onTab = (t: string): void => navigate("setup", group, page,
     id ?? "", t);
   switch (`${group}/${page}`) {
@@ -33,9 +40,12 @@ export function SetupAccess(p: ViewProps) {
     case "access/rules": return <ApprovalRules d={d} />;
     case "access/separation": return <Separation d={d} />;
     case "access/sign-in": return <SignIn d={d} />;
+    case "access/sso": return <SsoSetup />;
     case "access/review": return <Review d={d} />;
     case "connections/keys": return <Keys d={d} />;
+    case "connections/events": return <HookEvents d={d} />;
     case "connections/hooks":
+      if (id === "new") return <HookAdd d={d} />;
       return id === undefined ? <Hooks d={d} />
         : <HookRecord d={d} id={id} tab={tab} onTab={onTab} />;
     case "data/import": return <Import d={d} />;

@@ -1,0 +1,146 @@
+import { useState } from "react";
+import { navigate } from "../../demo/route";
+import { useDemo } from "../../demo/state";
+import { personFor } from "../../demo/time-off";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { MessageKey } from "../../i18n/t";
+import b from "../../ui/button.module.css";
+import { useToast } from "../../ui/Toast";
+import type { AccessData } from "./data";
+import { EVENT_INFO } from "./hookEvents";
+import { demoSecretFor, maskSecret } from "./hookSign";
+import { HOOK_LIMIT } from "./hookList";
+import { urlProblem, type UrlProblem } from "./hookUrl";
+import { useActor } from "./ui";
+import s from "./access.module.css";
+
+const BTN = `${b.btn} ${b.primary} ${s.tap}`;
+const BTN2 = `${b.btn} ${b.secondary} ${s.tap}`;
+const MAX_EVENTS = 6;
+
+const URL_KEY: Record<UrlProblem, MessageKey> = {
+  notUrl: "webhookDemo.errNotUrl", notHttps: "webhookDemo.errNotHttps",
+  local: "webhookDemo.errLocal", private: "webhookDemo.errPrivate",
+};
+
+interface Pending { id: string; name: string; url: string;
+  events: string[]; secret: string }
+
+/**
+ * The add-endpoint flow. The secret appears once, in the panel below
+ * the form; confirming it adds the endpoint, and from then on only the
+ * masked form exists. Nothing is sent to the address.
+ */
+export function HookAdd(p: { d: AccessData }) {
+  const { t } = useLocale();
+  const { data, state, dispatch } = useDemo();
+  const actor = useActor();
+  const toast = useToast();
+  const [name, setName] = useState(() => t("webhookDemo.nameDefault",
+    { n: p.d.hooks.length + 1 }));
+  const [url, setUrl] = useState("");
+  const [events, setEvents] = useState<string[]>([]);
+  const [error, setError] = useState<MessageKey | null>(null);
+  const [pending, setPending] = useState<Pending | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const full = p.d.hooks.length >= HOOK_LIMIT;
+
+  const submit = (): void => {
+    const problem = urlProblem(url);
+    if (problem !== null) { setError(URL_KEY[problem]); return; }
+    if (events.length === 0) { setError("webhookDemo.errEventsMin"); return; }
+    if (events.length > MAX_EVENTS) {
+      setError("webhookDemo.errEventsMax"); return;
+    }
+    const id = `hook-n${p.d.hooks.length + 1}`;
+    const secret = demoSecretFor(id);
+    setError(null);
+    dispatch({ type: "hook-secret-shown", id, stamp: actor.stamp() });
+    setPending({ id, name: name.trim(), url: url.trim(), events, secret });
+  };
+
+  const confirm = (pd: Pending): void => {
+    dispatch({ type: "hook-add", hook: { id: pd.id, name: pd.name,
+      url: pd.url, events: pd.events, secretMasked: maskSecret(pd.secret),
+      byId: personFor(data, state.role), stamp: actor.stamp() } });
+    toast.show(t("webhookDemo.addAdded"));
+    setPending(null);
+    navigate("setup", "connections", "hooks", pd.id);
+  };
+
+  const copy = (secret: string): void => {
+    try {
+      void navigator.clipboard.writeText(secret).then(() => setCopied(true),
+        () => setCopied(false));
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  if (pending !== null) {
+    return (
+      <section className={s.panel}>
+        <h2 className={s.blockTitle}>{t("webhookDemo.secretTitle")}</h2>
+        <p className={s.sub}>{t("webhookDemo.secretOnce")}</p>
+        <p className={s.mono} dir="ltr">{pending.secret}</p>
+        <button type="button" className={BTN2}
+          onClick={() => copy(pending.secret)}>
+          {copied ? t("webhookDemo.secretCopied")
+            : t("webhookDemo.secretCopy")}
+        </button>
+        <label className={s.item}>
+          <input type="checkbox" checked={saved}
+            onChange={(e) => setSaved(e.target.checked)} />
+          <span>{t("webhookDemo.secretSaved")}</span>
+        </label>
+        <button type="button" className={BTN} disabled={!saved}
+          onClick={() => confirm(pending)}>
+          {t("webhookDemo.secretDone")}
+        </button>
+      </section>
+    );
+  }
+
+  if (full) return <p className={s.sub}>{t("webhookDemo.addFull")}</p>;
+
+  return (
+    <form className={s.panel} onSubmit={(e) => { e.preventDefault();
+      submit(); }}>
+      <h2 className={s.blockTitle}>{t("webhookDemo.addTitle")}</h2>
+      <p className={s.sub}>{t("webhookDemo.addLede")}</p>
+      <label className={s.item}>
+        <span>{t("webhookDemo.addName")}</span>
+        <input type="text" value={name}
+          onChange={(e) => setName(e.target.value)} />
+      </label>
+      <label className={s.item}>
+        <span>{t("webhookDemo.addUrl")}</span>
+        <input type="url" dir="ltr" value={url}
+          onChange={(e) => setUrl(e.target.value)} />
+      </label>
+      <p className={s.sub}>{t("webhookDemo.addUrlRule")}</p>
+      <fieldset className={s.item}>
+        <legend>{t("webhookDemo.addEvents")}</legend>
+        <p className={s.sub}>{t("webhookDemo.addEventsRule")}</p>
+        {EVENT_INFO.filter((e) => e.type !== "ping").map((e) => {
+          const on = events.includes(e.type);
+          const off = !on && events.length >= MAX_EVENTS;
+          return (
+            <label key={e.type} className={s.item}>
+              <input type="checkbox" checked={on} disabled={off}
+                onChange={(ev) => setEvents(ev.target.checked
+                  ? [...events, e.type]
+                  : events.filter((x) => x !== e.type))} />
+              <span>{t(e.name)}</span>
+            </label>
+          );
+        })}
+      </fieldset>
+      {error !== null && <p role="alert">{t(error)}</p>}
+      <button type="submit" className={BTN}>
+        {t("webhookDemo.addSubmit")}
+      </button>
+    </form>
+  );
+}
