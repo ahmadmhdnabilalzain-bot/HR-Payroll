@@ -178,7 +178,7 @@ export function LeavePicker(p: { start: string; end: string;
                         setAt(iso);
                         pick(iso);
                       }}>
-                      <span>{Number(iso.slice(8))}</span>
+                      <span>{Number(iso.slice(8))}</span>{" "}
                       <span className={s["word"]}>{small(c)}</span>
                     </button>
                   </td>
