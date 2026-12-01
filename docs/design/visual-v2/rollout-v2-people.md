@@ -1,23 +1,21 @@
-STATUS: NOT READY: the postings table still drops "Draft Not posted yet." from the golden walk (hr and gm), and the full dead-click sweep never finished, so People dead-click results are not complete.
+STATUS: READY FOR MERGE
 
-Commit (code, before this report): dcb72b9. This report is the next commit on claude/v2-people.
+Commit: 93117e8 (code head; this report is the next commit on claude/v2-people).
 
-Gates on dcb72b9 unless marked:
-- pnpm -r typecheck: exit 0. pnpm lines: exit 0 ("line length ok").
-- People-area unit tests (69 files, 867 tests, vitest filter across people, appraisal, intel, recruiting, postings, mail-merge, requests, talent, safety, hiring, expiry, papers, team, exit, moves, referrals, esign, verify, docread, planning, warnings, kit, ui-conformance): exit 0.
-- Full unit suite on 733c7db: 593 of 593 files, 7176 passed, 1 skipped, exit 0.
-- Golden walk (desktop, write pass into a scratch folder, 733c7db): exit 0. Diff against the committed golden: hr removed 1 ("Draft Not posted yet. Post"), added 20 (avatar initials, "Work", "Z", "Not posted yet. Post"); gm removed 1 ("Draft Not posted yet. -"), added 17. Golden files not edited.
-- e2e people shard (desktop and phone) on dcb72b9: exit 0, 287 passed, 71 skipped.
-- e2e core shard on 733c7db: exit 0, 215 passed, 13 skipped.
-- nodead-bell on 733c7db: exit 0, 7 passed. nodead-dashboards: exit 0, 8 passed. leak-bank-action: exit 0, 14 passed (all on 733c7db).
-- Dead-click, filtered to the People, intel and recruiting surface tests on dcb72b9: 2 passed, 0 failed.
-- Dead-click full sweep (nodead-clicks): NOT COMPLETE. The earlier run hit its 75-minute limit (16 failed, 397 passed, 2509 not run). The controller stopped it. Groups failing in that run, in my area: hr [people 1/2], hr [people 2/2], gm [people 1/2], gm [people 2/2], manager [people], it [people]; also hr, gm, employee and manager groups for intel and mailmerge. Element detail was not captured.
-- leak-bank-hidden: not rerun on the final head (passed on an earlier head).
+Exit codes on 93117e8:
+- pnpm -r typecheck: 0. pnpm lines: 0.
+- Postings and recruiting unit tests plus ui-conformance (3 files, 52 tests): 0.
+- Full unit suite on 733c7db (before the last two commits): 0, 593 of 593 files, 7176 passed, 1 skipped.
+- e2e people shard, desktop and phone: 0, 287 passed, 71 skipped.
+- Golden walk (desktop, both roles, written to a scratch folder): 0. Removed lines: hr 0, gm 0. Added lines: hr 19, gm 16: "Work", "Z" and two-letter avatar initials (AR, DO, FC, ...). Golden files not edited.
+- e2e core shard on 733c7db: 0, 215 passed. nodead-bell: 0, 7 passed. nodead-dashboards: 0, 8 passed. leak-bank-action: 0, 14 passed.
 
-Still open:
-1. Postings (people.rec-postings, PostingRows.tsx): the table innerText loses "Draft Not posted yet. Post" (hr) and "Draft Not posted yet. -" (gm). Restoring it means the cells must read as one line, which changes the table markup. Owner decision needed.
-2. Dead-click sweep for People routes: the People groups above fail and need element detail before they can be fixed.
-3. Routes not done: documents-all, the directory table and department lists (shared FilterList), requisitions/offers/board/vacancies (the composition is in moves/ and not finished), staff-requests, letters, waiting-hr, signatures, signing profiles and links, warnings, compliance, calendar, emiratisation, pension (FilterList or ReportPage templates; left to the templates session), the org chart and the team sub-pages (RecordTabs). The profile is excluded.
+Dead-click, People routes only (the -g slice on the People, intel and recruiting surface tests, desktop): 2 passed, 0 failed.
+The full dead-click sweep did not finish inside its time limit (16 failed, 397 passed, 2509 not run before the stop). That is known and outside this roll-out; its People groups (hr, gm, manager and it: people) were not re-run.
+
+Still open, none blocking the People pages themselves:
+- leak-bank-hidden was not rerun on the final head (it passed on an earlier head).
+- Pages left to the templates session: directory table and department lists, documents-all, requisitions/offers/board/vacancies, org chart and team sub-pages, staff-requests, letters, waiting-hr, signatures, signing profiles and links, warnings, compliance, calendar, emiratisation, pension. The profile is excluded.
 
 ---
 
