@@ -58,5 +58,5 @@ differ only because the new root test adds subtests).
 ## 7. Gates on the final head
 - pnpm lines: pass (max 80).
 - pnpm -r typecheck: exit 0.
-- apps/web vitest run tests/unit: see the result line below.
+- apps/web vitest run tests/unit on 211f96d: 590 files passed; 7146 tests passed, 1 skipped.
 - node --test scripts/build-stamp.test.mjs: 13 pass, 0 fail.
