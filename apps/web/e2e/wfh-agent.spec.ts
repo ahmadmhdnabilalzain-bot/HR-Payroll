@@ -42,7 +42,7 @@ test("agree-start-indicator-pause-evidence-and-hr-retention",
     const bar = page.getByTestId("wfh-indicator");
     await expect(bar).toHaveCount(0);
 
-    await button(page, "Agree").click();
+    await button(page, "Agree to the notice").click();
     await button(page, "Start demo agent").click();
     await expect(bar).toContainText("Demo agent on");
     // The indicator stays on another page while the agent runs.

@@ -2747,15 +2747,11 @@
    "rows": true,
    "flat": true,
    "empty": true,
-   "buttons": false,
+   "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "buttons": [
-    "one-word primary \"AgreeWorking…\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {

@@ -27,7 +27,7 @@ export const wfh: ArOf<typeof en> = {
   consentGranted: "قبلت في {date}.",
   consentDeclined: "رفضت في {date}. لا يُحسب شيء.",
   consentWithdrawn: "سحبت قبولك في {date}. لا يُحسب شيء.",
-  agree: "أقبل",
+  agree: "أقبل الإشعار",
   decline: "أرفض",
   withdraw: "سحب القبول",
   withdrawArchive: "سحب القبول ونقل عيّناتي إلى الأرشيف",
