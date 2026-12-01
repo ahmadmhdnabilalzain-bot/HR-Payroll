@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
+import { mirrorFin, resetFin } from "../../src/finswitch/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -32,6 +33,25 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  */
 const TENANT_DIR = resolve(process.cwd(), "e2e/leak-routes.t");
 const TENANTS = ["najma", "mirsal", "elnilein"] as const;
+/** The routes that open only with the finance switches on
+ * (`leak-routes.on/finance-switch.json`). */
+const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.on");
+/** The pages those switches open; the seats that may open them are the
+ * ones that may open the switch's own page (HR and the GM). */
+const FIN_PAGES = ["#/filedrop", "#/einvx", "#/setup/connectors"];
+
+/** The finance pages a seat opens only once the three switches are on:
+ * the switched-off walk is taken first, so only the new routes count. */
+function finOnRoutes(seat: Seat): string[] {
+  const off = new Set(routesOf(seat).map(([h]) => h));
+  mirrorFin({ connectors: true, filedrop: true, einvx: true });
+  try {
+    return routesOf(seat).map(([h]) => h).filter((h) => !off.has(h) &&
+      FIN_PAGES.some((p) => h === p || h.startsWith(p + "/")));
+  } finally {
+    resetFin();
+  }
+}
 
 /** `routesOf` for each seat while another tenant is set. */
 function routesFor(tenant: (typeof TENANTS)[number]):
@@ -132,6 +152,29 @@ describe("the route list the leak scan walks", () => {
       for (const [m, p] of Object.entries(parts)) {
         expect(JSON.parse(readFileSync(resolve(DIR, `${m}.json`), "utf8")))
           .toEqual(p);
+      }
+    });
+
+  it("the switched-on list is up to date (LEAK_ROUTES_WRITE=1 rewrites it)",
+    () => {
+      const onNow: Record<string, string[]> = {};
+      for (const x of SEATS) {
+        const rs = finOnRoutes(x.seat);
+        if (rs.length > 0) onNow[x.name] = rs;
+      }
+      const file = resolve(ON_DIR, "finance-switch.json");
+      if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+        mkdirSync(ON_DIR, { recursive: true });
+        for (const f of readdirSync(ON_DIR)) rmSync(resolve(ON_DIR, f));
+        writeFileSync(file, JSON.stringify(onNow, null, 1) + "\n");
+      }
+      expect(readdirSync(ON_DIR).sort()).toEqual(["finance-switch.json"]);
+      expect(JSON.parse(readFileSync(file, "utf8"))).toEqual(onNow);
+      // Only the seats that may open the switches' own page (HR, GM).
+      for (const seat of Object.keys(onNow)) {
+        const base = SEATS.find((x) => x.name === seat)!.seat.role;
+        expect([seat, ["hr", "gm"].includes(base)])
+          .toEqual([seat, true]);
       }
     });
 

@@ -13,6 +13,10 @@ const DIR = join(import.meta.dirname, "leak-routes.d");
 /** The other tenants' full lists, one file each (the unit test writes
  * them). */
 const TENANT_DIR = join(import.meta.dirname, "leak-routes.t");
+/** The routes that open only with a finance switch on (`leak-routes.on`,
+ * written by the unit test). Kept apart from the default list, so the
+ * switched-off scan and the golden text never move. */
+const ON_DIR = join(import.meta.dirname, "leak-routes.on");
 
 export type LeakRoutes = Record<string, string[]>;
 
@@ -20,6 +24,21 @@ export type LeakRoutes = Record<string, string[]>;
  * The routes to walk: the default tenant's (the golden text reads the
  * same list), or, given a tenant id, that tenant's own list.
  */
+/** The routes that open once the finance switches are on (HR and the
+ * General manager switch them on in the page before the walk). */
+export function leakRoutesOn(): LeakRoutes {
+  const out: LeakRoutes = {};
+  for (const f of readdirSync(ON_DIR).filter((f) => f.endsWith(".json"))
+    .sort()) {
+    const part = JSON.parse(readFileSync(join(ON_DIR, f), "utf8")) as
+      LeakRoutes;
+    for (const [seat, routes] of Object.entries(part)) {
+      out[seat] = [...(out[seat] ?? []), ...routes];
+    }
+  }
+  return out;
+}
+
 export function leakRoutes(tenant: string | null = null): LeakRoutes {
   if (tenant !== null) {
     return JSON.parse(readFileSync(join(TENANT_DIR, `${tenant}.json`),

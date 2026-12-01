@@ -1,7 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
-import { leakRoutes } from "./leak-routes";
+import { leakRoutes, leakRoutesOn } from "./leak-routes";
 
 const routes = leakRoutes();
 const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
@@ -132,17 +132,32 @@ const startAt = (tenant: Tenant | null): string =>
 const tag = (tenant: Tenant | null): string =>
   tenant === null ? "" : `.${tenant}`;
 
-async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
-  : Promise<void> {
+/** The finance switches, each switched on in the page by HR or the GM
+ * (the same click as the b7 specs), before the switched-on walk. */
+async function finSwitchesOn(page: Page): Promise<void> {
+  for (const f of ["connectors", "filedrop", "einvx"]) {
+    await page.evaluate((h) => { location.hash = h; },
+      `#/fin-switch/${f}`);
+    await page.locator(`[data-feature="${f}"]`)
+      .getByRole("button", { name: "Switch on" }).click();
+  }
+}
+
+async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null,
+  finOn = false): Promise<void> {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
   await pickRole(page, role);
+  if (finOn) await finSwitchesOn(page);
   const bad: string[] = [];
-  const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+  const at = (tenant === null ? role : `${tenant} ${role}`) +
+    (finOn ? " finance on" : "");
+  const name = tag(tenant) + (finOn ? ".on" : "");
+  const list = finOn ? leakRoutesOn() : tenantRoutes(tenant);
+  for (const hash of list[role] ?? []) {
     if (process.env["LEAK_OUT"]) appendFileSync(
-      `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
+      `${process.env["LEAK_OUT"]}${name}.prog`,
       `${Date.now()} ${role} ${hash}\n`);
     await page.evaluate((h) => { location.hash = h; }, hash);
     await page.waitForTimeout(120);
@@ -168,7 +183,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   }
   const all = [...new Set(bad)];
   const out = process.env["LEAK_OUT"];
-  if (out !== undefined) appendFileSync(`${out}${tag(tenant)}.${role}.txt`,
+  if (out !== undefined) appendFileSync(`${out}${name}.${role}.txt`,
     all.join("\n") + "\n");
   expect(all).toEqual([]);
 }
@@ -179,6 +194,16 @@ for (const role of ROLES) {
     test.setTimeout(600_000);
     await hiddenWalk(page, role, null);
   });
+}
+
+// The finance pages, with the three switches on (HR and the GM only).
+for (const role of ["hr", "gm"] as const) {
+  test(`no amount shows while hidden, finance switches on: ${role}`,
+    async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop", "1440 x 900 only");
+      test.setTimeout(600_000);
+      await hiddenWalk(page, role, null, true);
+    });
 }
 
 for (const tenant of TENANTS) {
