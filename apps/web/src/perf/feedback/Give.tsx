@@ -4,6 +4,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Empty, PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { Button } from "../../ui/Button";
+import { useToast } from "../../ui/Toast";
 import { goalsOf, nameOf, valuesOf, viewerOf } from "./common";
 import css from "./feedback.module.css";
 import { fill, pick, W } from "./words";
@@ -19,6 +20,7 @@ type Who = "private" | "manager";
 export function Give(p: { replyTo: number | null }) {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
+  const toast = useToast();
   const me = viewerOf(state, data);
   const [to, setTo] = useState("");
   const [kind, setKind] = useState<Kind>("praise");
@@ -52,6 +54,7 @@ export function Give(p: { replyTo: number | null }) {
     } else {
       dispatch({ type: "fb-give", to: target, ...common });
     }
+    toast.show(pick(W.sent, lang));
     location.hash = "#/perf-feedback";
   };
   return (

@@ -2,6 +2,7 @@ import { type FormEvent, useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Button } from "../../ui/Button";
+import { useToast } from "../../ui/Toast";
 import { PageHead } from "../../ui/templates";
 import t from "../../ui/templates/templates.module.css";
 import { viewerOf } from "./common";
@@ -13,6 +14,7 @@ import { pick, W } from "./words";
 export function Ask() {
   const { data, state, dispatch } = useDemo();
   const { lang } = useLocale();
+  const toast = useToast();
   const me = viewerOf(state, data);
   const [picked, setPicked] = useState<string[]>([]);
   const [question, setQuestion] = useState("");
@@ -26,6 +28,7 @@ export function Ask() {
     if (question.trim() === "") return setError(pick(W.needQ, lang));
     dispatch({ type: "fb-request", by: me.id, askedIds: picked,
       question, at: data.people.asOf });
+    toast.show(pick(W.askSent, lang));
     location.hash = "#/perf-feedback";
   };
   return (
