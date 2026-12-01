@@ -1,6 +1,5 @@
 import type { ViewProps } from "../kernel/ui";
 import { Outside } from "../shell/Outside";
-import { SwitchedGate } from "../switched/Gate";
 import { LogPage } from "./LogPage";
 import { RunPage } from "./RunPage";
 import { SetupPage } from "./SetupPage";
@@ -14,9 +13,7 @@ export function DirView(p: ViewProps) {
   const [a, b] = p.rest;
   if (b !== undefined) return <Outside missing />;
   if (a === undefined || a === "setup") return <SetupPage />;
-  if (a === "run") return <SwitchedGate feature="directory-sync">
-    <RunPage /></SwitchedGate>;
-  if (a === "log") return <SwitchedGate feature="directory-sync">
-    <LogPage /></SwitchedGate>;
+  if (a === "run") return <RunPage />;
+  if (a === "log") return <LogPage />;
   return <Outside missing />;
 }

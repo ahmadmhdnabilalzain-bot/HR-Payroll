@@ -1,6 +1,5 @@
 import type { ViewProps } from "../kernel/ui";
 import { Outside } from "../shell/Outside";
-import { SwitchedGate } from "../switched/Gate";
 import { SendPage } from "./SendPage";
 import { SetupPage } from "./SetupPage";
 import { StatusPage } from "./StatusPage";
@@ -15,10 +14,8 @@ export function EsignProviderView(p: ViewProps) {
   const [a, b] = p.rest;
   if (b !== undefined && a !== "status") return <Outside missing />;
   if (a === "setup") return <SetupPage />;
-  if (a === "send") return <SwitchedGate feature="esign-provider">
-    <SendPage /></SwitchedGate>;
-  if (a === "status") return <SwitchedGate feature="esign-provider">
-    {b === undefined ? <StatusPage /> : <StatusPanel docId={b} />}
-  </SwitchedGate>;
+  if (a === "send") return <SendPage />;
+  if (a === "status") return b === undefined ? <StatusPage /> :
+    <StatusPanel docId={b} />;
   return <Outside missing />;
 }

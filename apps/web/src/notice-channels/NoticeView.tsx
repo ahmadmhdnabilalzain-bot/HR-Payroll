@@ -1,6 +1,5 @@
 import type { ViewProps } from "../kernel/ui";
 import { Outside } from "../shell/Outside";
-import { SwitchedGate } from "../switched/Gate";
 import { LogPage } from "./LogPage";
 import { MyPage } from "./MyPage";
 import { SetupPage } from "./SetupPage";
@@ -14,9 +13,7 @@ export function NoticeView(p: ViewProps) {
   const [a, b] = p.rest;
   if (b !== undefined) return <Outside missing />;
   if (a === "setup") return <SetupPage />;
-  if (a === undefined) return <SwitchedGate feature="notice-channels">
-    <MyPage /></SwitchedGate>;
-  if (a === "log") return <SwitchedGate feature="notice-channels">
-    <LogPage /></SwitchedGate>;
+  if (a === undefined) return <MyPage />;
+  if (a === "log") return <LogPage />;
   return <Outside missing />;
 }

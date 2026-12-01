@@ -23,7 +23,7 @@ export type { ViewProps };
 function guarded(section: string, View: ComponentType<ViewProps>)
   : ComponentType<ViewProps> {
   function Guarded(p: ViewProps) {
-    if (sectionOn(section) && featureSectionOn(section))
+    if (sectionOn(section) && featureSectionOn(section, p.rest))
       return <View {...p} />;
     const m = registry().ownerOf("section", section) ?? section;
     return <NotOn title={moduleTitle(m)} />;
