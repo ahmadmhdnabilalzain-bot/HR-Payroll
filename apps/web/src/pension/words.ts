@@ -186,6 +186,7 @@ export type WordKey = keyof typeof EN;
 export type Vars = Record<string, string | number>;
 export type Say = (k: WordKey, v?: Vars) => string;
 
+// NEEDS NATIVE REVIEW: the Arabic block below (authored by Claude).
 export const AR: Record<WordKey, string> = {
   "set.title": "المعاش وخطة ديوز",
   "set.lede": "الإعدادان مغلقان حتى تفتح الموارد البشرية أو المدير العام " +

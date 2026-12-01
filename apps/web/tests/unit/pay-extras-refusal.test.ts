@@ -123,3 +123,37 @@ describe("pay extras: the bonus pool on the bonus page", () => {
     }
   });
 });
+
+describe("pay extras: #/reports/dews-statement (HR and GM)", () => {
+  const r = route("reports", "dews-statement");
+
+  it("admits the HR and General manager seats", () => {
+    expect(verdicts(named(["hr", "gm"]), r)).toEqual([
+      ["hr", true], ["gm", true]]);
+  });
+
+  it("refuses the IT, manager and employee seats by URL", () => {
+    expect(verdicts(named(["it", "manager", "employee"]), r)).toEqual([
+      ["it", false], ["manager", false], ["employee", false]]);
+  });
+
+  it("refuses the read-only chairman and read-only HR or GM", () => {
+    expect(verdicts([["chairman", CHAIRMAN], ["hr-ro", readOnlyHr],
+      ["gm-ro", readOnlyGm]], r)).toEqual([
+      ["chairman", false], ["hr-ro", false], ["gm-ro", false]]);
+  });
+
+  it("refuses an employee who holds the finance officer grant", () => {
+    const fo: Seat = { role: "employee", grants: ["finance_officer"] };
+    expect(mayOpen(fo, r)).toBe(false);
+  });
+});
+
+describe("pay extras: #/acct-split-me, read-only HR and GM", () => {
+  const r = route("acct-split-me");
+
+  it("refuses the read-only HR and read-only General manager by URL", () => {
+    expect(verdicts([["hr-ro", readOnlyHr], ["gm-ro", readOnlyGm]], r))
+      .toEqual([["hr-ro", false], ["gm-ro", false]]);
+  });
+});

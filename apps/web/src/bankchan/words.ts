@@ -152,6 +152,7 @@ export type WordKey = keyof typeof EN;
 export type Vars = Record<string, string | number>;
 export type Say = (k: WordKey, v?: Vars) => string;
 
+// NEEDS NATIVE REVIEW: the Arabic block below (authored by Claude).
 export const AR: Record<WordKey, string> = {
   title: "قناة الدفع البنكية",
   intro: "أرسل ملف الرواتب أو دفعة مدفوعات الموردين عبر قناة متصلة، " +

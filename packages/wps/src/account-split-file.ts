@@ -107,7 +107,7 @@ function toLines(emp: SifEmployee, shares: readonly SplitAccountLine[])
   const sum = shares.reduce((s, x) => s + x.amount, 0n);
   if (sum !== net || shares.some((x) => x.amount <= 0n)) {
     throw new EngineError("SPLIT_SUM_MISMATCH",
-      "The account lines must add up to the net pay, each above nothing",
+      "The account lines must add up to the net pay, each above zero",
       { value: String(sum), net: String(net) });
   }
   return shares.map((x): SifEmployee => {

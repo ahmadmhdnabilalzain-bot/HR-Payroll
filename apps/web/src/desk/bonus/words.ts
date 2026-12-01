@@ -92,6 +92,7 @@ export const EN: Record<string, string> = {
     "equals the envelope.",
 };
 
+// NEEDS NATIVE REVIEW: the Arabic block below (authored by Claude).
 export const AR: Record<string, string> = {
   "p.head": "مسودات مجمع المكافآت حسب الفترة",
   "p.lede": "وزّع مجمعاً واحداً على الإدارات أو الدرجات، ثم عدّل داخل كل " +
