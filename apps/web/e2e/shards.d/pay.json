@@ -7,5 +7,6 @@
     "setup-wps-route",
     "leaver-pay-depth", "recon-payables", "pay-corrections"
   ],
-  "intel": ["pension-dews", "pension-gcc", "pay-benchmarks"]
+  "intel": ["pension-dews", "pension-gcc", "pension-journal",
+    "pension-leak", "pay-benchmarks"]
 }
