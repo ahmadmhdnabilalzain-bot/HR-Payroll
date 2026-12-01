@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
@@ -83,34 +83,42 @@ function WhyButton(p: { say: Say; what: string; onOpen(): void }) {
   );
 }
 
+type Fig = (typeof FIGS)[number];
 const FIGS = ["avg", "peak", "kwh", "per"] as const;
 
+/** A figure with its own "Why this figure" beside it, as the strip's. */
+function Cell(p: { r: ZoneRow; fig: Fig; say: Say; onWhy(w: Why): void;
+  children: ReactNode }) {
+  const { r, fig, say } = p;
+  return (
+    <td>{p.children} <WhyButton say={say}
+      what={`${r.zone.label}, ${say(`bld.fig.${fig}`)}`}
+      onOpen={() => p.onWhy({ kind: "zone", zone: r.zone.id, fig })} /></td>
+  );
+}
+
 function ZoneTable(p: { pic: Picture; say: Say; onWhy(w: Why): void }) {
-  const { say } = p;
+  const { say, onWhy } = p;
   return (
     <div className={s.tableWrap}>
       <table className={s.table} aria-label={say("bld.tableLabel")}>
         <thead><tr><th>{say("bld.col.zone")}</th>
           <th>{say("bld.col.avg")}</th><th>{say("bld.col.peak")}</th>
           <th>{say("bld.col.kwh")}</th><th>{say("bld.col.per")}</th>
-          <th>{say("bld.col.why")}</th></tr></thead>
+        </tr></thead>
         <tbody>
           {p.pic.rows.map((r) => (
             <tr key={r.zone.id}>
               <td>{r.zone.label}</td>
-              <td>{tenths(r.avgTenths)}</td><td>{r.peak}</td>
-              <td>{r.kwh}</td>
-              <td>{r.perOccTenths === null ? "-"
-                : tenths(r.perOccTenths)}</td>
-              <td>
-                <span className={s.actions}>
-                  {FIGS.map((f) => (
-                    <WhyButton key={f} say={say}
-                      what={`${r.zone.label}, ${say(`bld.fig.${f}`)}`}
-                      onOpen={() => p.onWhy({ kind: "zone",
-                        zone: r.zone.id, fig: f })} />))}
-                </span>
-              </td>
+              <Cell r={r} fig="avg" say={say} onWhy={onWhy}>
+                {tenths(r.avgTenths)}</Cell>
+              <Cell r={r} fig="peak" say={say} onWhy={onWhy}>
+                {r.peak}</Cell>
+              <Cell r={r} fig="kwh" say={say} onWhy={onWhy}>
+                {r.kwh}</Cell>
+              <Cell r={r} fig="per" say={say} onWhy={onWhy}>
+                {r.perOccTenths === null ? "-"
+                  : tenths(r.perOccTenths)}</Cell>
             </tr>))}
         </tbody>
       </table>
