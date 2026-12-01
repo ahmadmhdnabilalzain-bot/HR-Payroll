@@ -101,6 +101,17 @@ export function LeavePicker(p: { start: string; end: string;
   const small = (c: DayCover): string => c.state === "rest"
     ? say("pick.rest") : c.state === "short" ? say("pick.short")
       : c.off === 0 ? "" : say("pick.offShort", { n: c.off });
+  /* The name starts with what the cell shows ("16, 1 off"), so what
+   * is seen is in the name; then the date and the full words. */
+  const cellName = (iso: string, c: DayCover, edge: boolean): string => {
+    const seen = [String(Number(iso.slice(8))), small(c)]
+      .filter((x) => x !== "").join(", ");
+    const state = [word(c) === small(c) ? "" : word(c),
+      edge ? say(iso === p.start ? "pick.first" : "pick.last") : ""]
+      .filter((x) => x !== "").join(", ");
+    return `${seen}, ${state === "" ? dayText(iso, lang)
+      : say("pick.cell", { date: dayText(iso, lang), state })}`;
+  };
   const head = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(lang === "ar" ? "ar-AE" : "en-GB",
       { weekday: "short", timeZone: "UTC" })
@@ -159,10 +170,7 @@ export function LeavePicker(p: { start: string; end: string;
                       data-state={c.state} data-in={on}
                       data-day={iso}
                       aria-pressed={edge}
-                      aria-label={say("pick.cell", { date: dayText(iso, lang),
-                        state: [word(c), edge ? say(iso === p.start
-                          ? "pick.first" : "pick.last") : ""]
-                          .filter((x) => x !== "").join(", ") })}
+                      aria-label={cellName(iso, c, edge)}
                       onFocus={() => setAt(iso)}
                       onKeyDown={(e) => key(e, iso)}
                       onClick={() => {
@@ -170,7 +178,7 @@ export function LeavePicker(p: { start: string; end: string;
                         setAt(iso);
                         pick(iso);
                       }}>
-                      <span>{Number(iso.slice(8))}</span>
+                      <span>{Number(iso.slice(8))}</span>{" "}
                       <span className={s["word"]}>{small(c)}</span>
                     </button>
                   </td>
