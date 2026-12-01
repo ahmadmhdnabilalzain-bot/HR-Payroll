@@ -1,12 +1,14 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
+import { Avatar, Card, StatusChip } from "../ui/kit";
 import { CycleBar } from "./bits";
 import type { Obj } from "./model";
-import { LEVEL_KEY, objHref, okrHref, StatusMark, useName }
+import { LEVEL_KEY, objHref, okrHref, useName, WORD_KEY }
   from "./parts";
+import { KR_TONE } from "./Overview";
 import { pctText, shortDay } from "./fmt";
 import { useOkr } from "./store";
-import s from "./okr.module.css";
+import s from "./Tree.module.css";
 
 /**
  * `#/okr/tree`: the alignment tree. Company objectives at the top, the
@@ -21,7 +23,7 @@ export function Tree(p: { cycleId?: string | undefined }) {
     (p.cycleId === undefined || o.cycleId === p.cycleId ||
       view.kids(o.id).length > 0));
   return (
-    <section className={s.page} aria-labelledby="tree-h">
+    <section aria-labelledby="tree-h">
       <PageHead id="tree-h"
         state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
         title={t("swOkrOps.okrAlignmentTree")}
@@ -29,11 +31,14 @@ export function Tree(p: { cycleId?: string | undefined }) {
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
       {p.cycleId !== undefined && <CycleBar current={p.cycleId}
         to={(id) => okrHref("tree", id)} />}
-      <ul className={s.tree}>
-        {roots.map((o) => <Node key={o.id} o={o} depth={0} />)}
+      <ul className={`${s.tree} ${s.rootList}`}>
+        {roots.map((o) => (
+          <Card as="li" key={o.id} pad="md">
+            <Node o={o} depth={0} />
+          </Card>))}
       </ul>
-      {roots.length === 0 && <p className={s.muted}>
-        {t("swOkrOps.okrTreeNone")}</p>}
+      {roots.length === 0 && <Card pad="md"><p className={s.muted}>
+        {t("swOkrOps.okrTreeNone")}</p></Card>}
     </section>
   );
 }
@@ -45,10 +50,13 @@ function Node(p: { o: Obj; depth: number }) {
   const kids = p.depth > 6 ? [] : view.kids(p.o.id);
   const o = p.o;
   return (
-    <li className={s.node}>
+    <div className={s.node}>
       <div className={s.nodeRow}>
-        <a href={objHref(o.id)}>{o.title}</a>
-        <StatusMark status={o.status} />
+        <Avatar id={o.ownerId} name={name(o.ownerId)} size={24} />
+        <span className={s.title}><a href={objHref(o.id)}>{o.title}</a>
+        </span>
+        <StatusChip tone={KR_TONE[o.status]}>{t(WORD_KEY[o.status])}
+        </StatusChip>
         <span className={s.meta}>{t(LEVEL_KEY[o.level])}, {name(o.ownerId)}
           , {view.cycle(o.cycleId)?.label}</span>
         <span className={`${s.meta} tabular`}>{kids.length > 0
@@ -58,8 +66,9 @@ function Node(p: { o: Obj; depth: number }) {
       </div>
       {kids.length > 0 && (
         <ul>
-          {kids.map((k) => <Node key={k.id} o={k} depth={p.depth + 1} />)}
+          {kids.map((k) => <li key={k.id}>
+            <Node o={k} depth={p.depth + 1} /></li>)}
         </ul>)}
-    </li>
+    </div>
   );
 }

@@ -7,9 +7,10 @@ import { useDemo } from "../demo/state";
 import { nextSwapId } from "../demo/tasks-state";
 import { dayText, rangeText } from "../people/words";
 import b from "../ui/button.module.css";
-import { FilterList, PageHead, Sheet, StatusPill } from "../ui/templates";
+import { FilterList, PageHead, Sheet } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
 import { useToast } from "../ui/Toast";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useTimeData, useWho } from "../time/shared";
 import {
   mondayOf,
@@ -21,16 +22,16 @@ import {
 } from "./model";
 import {
   deadlineText,
-  dueOf,
   hrefIfOpen,
   ItemLink,
-  PhaseStatus,
   ShiftPill,
   shiftWords,
 } from "./parts";
 import { swapLine } from "./Schedules";
-import { DoneButton, TaskSheet } from "./TaskParts";
+import { DoneButton, PhaseChip, TaskSheet } from "./TaskParts";
 import s from "./ops.module.css";
+import k from "./TaskParts.module.css";
+import m from "./Mine.module.css";
 
 /** Ask to swap a shift with a colleague: it goes to your manager. */
 function SwapSheet(p: { cell: ScheduleCellRow | null; onClose(): void }) {
@@ -133,88 +134,94 @@ export function MySchedule() {
             ? { word: tr("swOkrOps.opsPublished"), tone: "success" }
             : { word: tr("swOkrOps.opsDraft") }}
         lede={tr("swOkrOps.opsMineLede", { name: who.name(who.me) })} />
-      {row === undefined ? <p className={s.muted}>
-        {tr("swOkrOps.opsMineNoSchedule")}</p> : weeks.map((w) => (
-        <section key={w.id} className={s.section}
-          aria-labelledby={`${w.id}-t`}>
-          <h2 id={`${w.id}-t`} className={`${s.h2} ${s.itemEnd} ${s.start}`}>
-            {tr(w.from === from ? "swOkrOps.opsMineThisWeek"
-              : "swOkrOps.opsMineNextWeek",
-            { range: rangeText(w.from, w.to, who.lang) })}
-            {weekPublished(w, state) ? <StatusPill tone="ok">
-              {tr("swOkrOps.opsPublished")}</StatusPill>
-              : <StatusPill tone="warn">{tr("swOkrOps.opsDraft")}
-              </StatusPill>}
-          </h2>
-          <ul className={s.list}>
-            {row.cells.filter((c) => c.date >= w.from && c.date <= w.to)
-              .map((c) => {
-                const can = swappable(c, t.asOf);
-                const body = (
-                  <>
-                    <span className={s.itemMain}>
-                      <strong>{c.date === t.asOf
-                        ? tr("swOkrOps.opsMineToday",
-                          { day: dayText(c.date, who.lang) })
-                        : dayText(c.date, who.lang)}</strong>
-                      <span className={s.muted}>{shiftWords(c, tr)}</span>
+      {row === undefined ? <p className={k.muted}>
+        {tr("swOkrOps.opsMineNoSchedule")}</p> : (
+        <div className={k.grid}>
+          {weeks.map((w) => (
+            <Card key={w.id} as="section" pad="md" className={k.half}
+              labelledBy={`${w.id}-t`}>
+              <SectionHeader level={2} id={`${w.id}-t`}
+                title={tr(w.from === from ? "swOkrOps.opsMineThisWeek"
+                  : "swOkrOps.opsMineNextWeek",
+                { range: rangeText(w.from, w.to, who.lang) })}
+                count={weekPublished(w, state)
+                  ? <StatusChip tone="positive">
+                    {tr("swOkrOps.opsPublished")}</StatusChip>
+                  : <StatusChip tone="attention">
+                    {tr("swOkrOps.opsDraft")}</StatusChip>} />
+              <ul className={k.rows}>
+                {row.cells.filter((c) => c.date >= w.from && c.date <= w.to)
+                  .map((c) => {
+                    const can = swappable(c, t.asOf);
+                    const body = (
+                      <>
+                        <span className={k.rowText}>
+                          <strong>{c.date === t.asOf
+                            ? tr("swOkrOps.opsMineToday",
+                              { day: dayText(c.date, who.lang) })
+                            : dayText(c.date, who.lang)}</strong>
+                          <span className={k.muted}>{shiftWords(c, tr)}</span>
+                        </span>
+                        <span className={k.rowEnd}><ShiftPill cell={c} />
+                        </span>
+                      </>
+                    );
+                    // A day that cannot be swapped opens My calendar.
+                    return can ? (
+                      <li key={c.date} className={`${k.row} ${m.day}`}
+                        data-today={c.date === t.asOf}>
+                        <button type="button" data-row="day"
+                          className={k.rowBtn}
+                          aria-label={tr("swOkrOps.opsMineAskAria", {
+                            day: dayText(c.date, who.lang),
+                            shift: shiftWords(c, tr) })}
+                          onClick={() => setAsk(c)}>{body}</button>
+                      </li>
+                    ) : (
+                      <LinkItem key={c.date} className={`${k.row} ${m.day}`}
+                        href={cal} data-today={c.date === t.asOf}>{body}
+                      </LinkItem>
+                    );
+                  })}
+              </ul>
+            </Card>
+          ))}
+          <Card as="section" pad="md" className={k.full}
+            labelledBy="my-swaps">
+            <SectionHeader level={2} id="my-swaps"
+              title={tr("swOkrOps.opsMineSwaps")} />
+            {mine.length === 0 ? <p className={k.muted}>
+              {tr("swOkrOps.opsMineNone")}</p> : (
+              <ul className={k.rows}>
+                {mine.map((x) => (
+                  <LinkItem key={x.id} className={k.row} href={cal}>
+                    <span className={k.rowText}>
+                      <strong>{swapLine(x, who.name, dayText(x.date,
+                        who.lang), tr)}</strong>
+                      <span className={k.muted}>
+                        {tr("swOkrOps.opsMineDecides",
+                          { name: who.name(x.deciderId) })}</span>
                     </span>
-                    <span className={s.itemEnd}><ShiftPill cell={c} />
+                    <span className={k.rowEnd}>
+                      <StatusChip tone={x.state === "waiting" ? "attention"
+                        : x.state === "accepted" ? "positive" : "neutral"}>
+                        {tr(x.state === "waiting" ? "swOkrOps.opsSwapWaiting"
+                          : x.state === "accepted" ? "swOkrOps.opsSwapAgreed"
+                            : "swOkrOps.opsSwapDeclined")}</StatusChip>
+                      {x.isNew && x.state === "waiting" && (
+                        <button type="button" className={`${b.btn} ${b.quiet} `
+                          + s.btn} onClick={() => dispatch({
+                          type: "swap-ask-undo", id: x.id })}>
+                          {tr("swOkrOps.opsMineWithdraw")}</button>
+                      )}
                     </span>
-                  </>
-                );
-                // A day that cannot be swapped opens My calendar.
-                return can ? (
-                  <li key={c.date} data-today={c.date === t.asOf}>
-                    <button type="button" data-row="day"
-                      className={`${s.item} ${s.itemBtn}`}
-                      aria-label={tr("swOkrOps.opsMineAskAria", {
-                        day: dayText(c.date, who.lang),
-                        shift: shiftWords(c, tr) })}
-                      onClick={() => setAsk(c)}>{body}</button>
-                  </li>
-                ) : (
-                  <LinkItem key={c.date} className={s.item}
-                    href={cal} data-today={c.date === t.asOf}>{body}
                   </LinkItem>
-                );
-              })}
-          </ul>
-        </section>
-      ))}
-      <section className={s.section} aria-labelledby="my-swaps">
-        <h2 id="my-swaps" className={s.h2}>
-          {tr("swOkrOps.opsMineSwaps")}</h2>
-        {mine.length === 0 ? <p className={s.muted}>
-          {tr("swOkrOps.opsMineNone")}</p> : (
-          <ul className={s.list}>
-            {mine.map((x) => (
-              <LinkItem key={x.id} className={s.item} href={cal}>
-                <span className={s.itemMain}>
-                  <strong>{swapLine(x, who.name, dayText(x.date,
-                    who.lang), tr)}</strong>
-                  <span className={s.muted}>
-                    {tr("swOkrOps.opsMineDecides",
-                      { name: who.name(x.deciderId) })}</span>
-                </span>
-                <span className={s.itemEnd}>
-                  <StatusPill tone={x.state === "waiting" ? "warn"
-                    : x.state === "accepted" ? "ok" : "neutral"}>
-                    {tr(x.state === "waiting" ? "swOkrOps.opsSwapWaiting"
-                      : x.state === "accepted" ? "swOkrOps.opsSwapAgreed"
-                        : "swOkrOps.opsSwapDeclined")}</StatusPill>
-                  {x.isNew && x.state === "waiting" && (
-                    <button type="button" className={`${b.btn} ${b.quiet} `
-                      + s.btn} onClick={() => dispatch({
-                      type: "swap-ask-undo", id: x.id })}>
-                      {tr("swOkrOps.opsMineWithdraw")}</button>
-                  )}
-                </span>
-              </LinkItem>
-            ))}
-          </ul>
-        )}
-      </section>
+                ))}
+              </ul>
+            )}
+          </Card>
+        </div>
+      )}
       <SwapSheet cell={ask} onClose={() => setAsk(null)} />
     </div>
   );
@@ -249,7 +256,7 @@ export function MyTasks(p: { rest: string[] }) {
             <ItemLink type="task" id={x.id}
               href={hrefOf("me", "tasks", x.id)}>{x.title}</ItemLink>) },
           { key: "s", label: tr("swOkrOps.opsStatus"), render: (x) => (
-            <PhaseStatus phase={x.phase} />) },
+            <PhaseChip phase={x.phase} />) },
           { key: "d", label: tr("swOkrOps.opsDeadline"), render: (x) =>
             deadlineText(x, t.asOf, who.lang, tr) },
           { key: "g", label: tr("swOkrOps.opsGivenBy"), render: (x) =>

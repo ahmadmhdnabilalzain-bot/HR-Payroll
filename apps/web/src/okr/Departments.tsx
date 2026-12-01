@@ -1,13 +1,16 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
-import { Strip } from "./bits";
+import { Avatar, Card, StatTile } from "../ui/kit";
+import { CalendarCheck, ListChecks, Target, TriangleAlert }
+  from "../ui/kit/icons";
+import { weightedMean } from "./math";
 import { NotAvailable } from "./NotAvailable";
-import { Bar, ObjectiveCard, okrHref, useName } from "./parts";
+import { okrHref, useName } from "./parts";
+import { KrBar, ObjCard } from "./Overview";
 import { atRisk, inDepartment, tally } from "./select";
 import { useOkr } from "./store";
-import { weightedMean } from "./math";
-import s from "./okr.module.css";
+import s from "./Overview.module.css";
 
 /** `#/okr/departments`: every department, how far along it is. */
 export function Departments() {
@@ -21,24 +24,29 @@ export function Departments() {
         title={t("swOkrOps.okrDepsTitle")}
         lede={t("swOkrOps.okrDepsLede")}
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
-      <ul className={s.list}>
+      <ul className={s.grid}>
         {d.departments().map((dep) => {
           const objs = inDepartment(view, dep.id).filter((o) =>
             o.level === "department");
           const krs = objs.flatMap((o) => o.krs);
+          const headId = d.okr.heads[dep.id] ?? "";
           return (
-            <li key={dep.id} className={s.card}>
-              <div className={s.cardHead}>
-                <h2 className={s.cardTitle}>
-                  <a href={okrHref("department", dep.id)}>{dep.name.en}</a>
-                </h2>
-                <span className={s.meta}>{t("swOkrOps.okrDepsMeta", {
-                  head: name(d.okr.heads[dep.id] ?? ""), objs: objs.length,
-                  risk: atRisk(krs).length })}</span>
+            <Card as="li" key={dep.id} pad="md" className={s.half}>
+              <div className={s.objHead}>
+                {headId !== "" && (
+                  <Avatar id={headId} name={name(headId)} size={40} />)}
+                <div className={s.rowBody}>
+                  <h2 className={s.rowTitle}>
+                    <a href={okrHref("department", dep.id)}>{dep.name.en}</a>
+                  </h2>
+                  <p className={s.meta}>{t("swOkrOps.okrDepsMeta", {
+                    head: name(headId), objs: objs.length,
+                    risk: atRisk(krs).length })}</p>
+                </div>
               </div>
-              <Bar progress={weightedMean(objs.map((o) => ({
+              <KrBar progress={weightedMean(objs.map((o) => ({
                 value: o.progress, weight: 1 })))} label={dep.name.en} />
-            </li>);
+            </Card>);
         })}
       </ul>
     </section>
@@ -62,16 +70,27 @@ export function Department(p: { id: string }) {
         actions={viewer.readOnly ? undefined : (
           <a className={`${b.btn} ${b.secondary}`}
             href={okrHref("new")}>{t("swOkrOps.okrNewObjective")}</a>)} />
-      <Strip items={[[t("swOkrOps.okrObjectives"), tl.objectives],
-        [t("swOkrOps.okrKeyResults"), tl.krs],
-        [t("swOkrOps.okrAtRisk"), tl.atRisk],
-        [t("swOkrOps.okrCheckInsDue"), tl.due]]} />
+      <ul className={s.grid}>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrObjectives")}
+            value={tl.objectives} icon={Target} /></li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrKeyResults")}
+            value={tl.krs} icon={ListChecks} /></li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrAtRisk")}
+            value={tl.atRisk} icon={TriangleAlert} tone="attention" /></li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrCheckInsDue")}
+            value={tl.due} icon={CalendarCheck} /></li>
+      </ul>
       <ul className={s.list}>
-        {objs.map((o) => <ObjectiveCard key={o.id} o={o}
+        {objs.map((o) => <ObjCard key={o.id} o={o}
           compact={o.level === "personal"} />)}
       </ul>
-      {objs.length === 0 && <p className={s.muted}>
-        {t("swOkrOps.okrDepEmpty")}</p>}
+      {objs.length === 0 && (
+        <Card pad="md"><p className={s.muted}>
+          {t("swOkrOps.okrDepEmpty")}</p></Card>)}
     </section>
   );
 }

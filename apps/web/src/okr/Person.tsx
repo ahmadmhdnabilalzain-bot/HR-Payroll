@@ -1,12 +1,15 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
 import { PageHead } from "../ui/templates";
-import { Strip } from "./bits";
+import { Card, StatTile } from "../ui/kit";
+import { CalendarCheck, ListChecks, Target, TriangleAlert }
+  from "../ui/kit/icons";
 import { NotAvailable } from "./NotAvailable";
-import { ObjectiveCard, okrHref } from "./parts";
+import { okrHref } from "./parts";
+import { ObjCard } from "./Overview";
 import { atRisk, ownedBy, tally } from "./select";
 import { useOkr } from "./store";
-import s from "./okr.module.css";
+import s from "./Overview.module.css";
 
 /**
  * `#/okr/me` and `#/okr/person/<id>`: a person's objectives. Their own
@@ -38,16 +41,28 @@ export function Person(p: { id: string | "me" }) {
         actions={mine && !viewer.readOnly ? (
           <a className={`${b.btn} ${b.primary}`} href={okrHref("new")}>
             {tr("swOkrOps.okrPerDraft")}</a>) : undefined} />
-      <Strip items={[[tr("swOkrOps.okrObjectives"), t.objectives],
-        [tr("swOkrOps.okrKeyResults"), t.krs],
-        [tr("swOkrOps.okrAtRisk"), atRisk(krs).length],
-        [tr("swOkrOps.okrCheckInsDue"), t.due]]} />
+      <ul className={s.grid}>
+        <li className={s.tile}>
+          <StatTile label={tr("swOkrOps.okrObjectives")}
+            value={t.objectives} icon={Target} /></li>
+        <li className={s.tile}>
+          <StatTile label={tr("swOkrOps.okrKeyResults")}
+            value={t.krs} icon={ListChecks} /></li>
+        <li className={s.tile}>
+          <StatTile label={tr("swOkrOps.okrAtRisk")}
+            value={atRisk(krs).length} icon={TriangleAlert}
+            tone="attention" /></li>
+        <li className={s.tile}>
+          <StatTile label={tr("swOkrOps.okrCheckInsDue")}
+            value={t.due} icon={CalendarCheck} /></li>
+      </ul>
       {objs.length === 0 ? (
-        <p className={s.muted}>{mine ? tr("swOkrOps.okrPerNone")
-          : tr("swOkrOps.okrPerHidden")}</p>
+        <Card pad="md"><p className={s.muted}>{mine
+          ? tr("swOkrOps.okrPerNone") : tr("swOkrOps.okrPerHidden")}</p>
+        </Card>
       ) : (
         <ul className={s.list}>
-          {objs.map((o) => <ObjectiveCard key={o.id} o={o} />)}
+          {objs.map((o) => <ObjCard key={o.id} o={o} />)}
         </ul>)}
     </section>
   );

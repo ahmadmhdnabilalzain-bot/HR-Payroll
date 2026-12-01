@@ -1,11 +1,13 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
-import { Strip } from "./bits";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { ListChecks, Users } from "../ui/kit/icons";
 import { canNudge } from "./access";
-import { KrRow, okrHref } from "./parts";
+import { okrHref } from "./parts";
+import { KrItem } from "./Overview";
 import { atRisk, needing } from "./select";
 import { useOkr } from "./store";
-import s from "./okr.module.css";
+import s from "./Overview.module.css";
 
 /**
  * `#/okr/checkins`: the weekly nudge. What of mine is due a check-in
@@ -30,25 +32,33 @@ export function CheckIns() {
         title={t("swOkrOps.okrCisTitle")}
         lede={t("swOkrOps.okrCisLede", { asOf })}
         back={{ label: t("swOkrOps.okrObjectives"), href: okrHref() }} />
-      <Strip items={[[t("swOkrOps.okrCisMineToDo"), due.length],
-        [t("swOkrOps.okrCisTeamRisk"), team.length]]} />
-      <section className={s.section} aria-labelledby="ci-mine">
-        <h2 id="ci-mine" className={s.h2}>{t("swOkrOps.okrCisMine")}</h2>
+      <ul className={s.grid}>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrCisMineToDo")}
+            value={due.length} icon={ListChecks} /></li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrCisTeamRisk")}
+            value={team.length} icon={Users} tone="attention" /></li>
+      </ul>
+      <Card as="section" labelledBy="ci-mine" pad="md">
+        <SectionHeader level={2} id="ci-mine"
+          title={t("swOkrOps.okrCisMine")} />
         {due.length === 0 ? <p className={s.muted}>
           {t("swOkrOps.okrCisNone")}</p> : (
-          <ul className={s.krs}>
-            {due.map((k) => <KrRow key={k.id} k={k}
+          <ul className={s.rows}>
+            {due.map((k) => <KrItem key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
           </ul>)}
-      </section>
+      </Card>
       {team.length > 0 && (
-        <section className={s.section} aria-labelledby="ci-team">
-          <h2 id="ci-team" className={s.h2}>{t("swOkrOps.okrCisSlipping")}</h2>
-          <ul className={s.krs}>
-            {team.map((k) => <KrRow key={k.id} k={k}
+        <Card as="section" labelledBy="ci-team" pad="md">
+          <SectionHeader level={2} id="ci-team"
+            title={t("swOkrOps.okrCisSlipping")} />
+          <ul className={s.rows}>
+            {team.map((k) => <KrItem key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
           </ul>
-        </section>)}
+        </Card>)}
     </section>
   );
 }

@@ -8,10 +8,13 @@ import type { MessageKey } from "../i18n/t";
 import { personFor } from "../demo/time-off";
 import { useWho } from "../time/shared";
 import b from "../ui/button.module.css";
+import { Avatar } from "../ui/Avatar";
+import { Card, SectionHeader } from "../ui/kit";
 import { PageHead, Sheet } from "../ui/templates";
 import { VAULT } from "./ports";
 import { mayOpenPhoto, todayOf } from "./model";
 import s from "./clock.module.css";
+import v from "./ClockLog.module.css";
 
 const MODES: [CaptureMode, MessageKey][] = [["off", "swMisc.clockModeOff"],
   ["photo", "swMisc.clockModePhoto"],
@@ -44,9 +47,9 @@ function Settings() {
       retentionDays: days === "" ? null : Number(days) } });
   };
   return (
-    <section className={s.card} aria-labelledby="clk-set">
-      <h2 id="clk-set" className={s.title}>{t("swMisc.clockCaptureTitle")}
-      </h2>
+    <Card as="section" labelledBy="clk-set" pad="md" className={v.settings}>
+      <SectionHeader level={2} id="clk-set"
+        title={t("swMisc.clockCaptureTitle")} />
       <p className={s.muted}>{t("swMisc.clockCaptureNote")}</p>
       <label className={s.field}>{t("swMisc.clockCapture")}
         <select value={mode} onChange={(e) =>
@@ -72,7 +75,7 @@ function Settings() {
         <button type="button" className={`${b.btn} ${b.primary}`}
           onClick={save}>{t("swMisc.clockSaveSetting")}</button>
       </div>
-    </section>
+    </Card>
   );
 }
 
@@ -110,14 +113,18 @@ export function ClockLog() {
     <div className={s.page}>
       <PageHead title={t("swMisc.clockLogTitle")}
         lede={t("swMisc.clockLogLede")} />
+      <div className={v.cols}>
       {hr && <Settings />}
-      <section className={s.stack} aria-labelledby="clk-rows">
-        <h2 id="clk-rows" className={s.title}>{t("swMisc.clockToday")}</h2>
+      <Card as="section" labelledBy="clk-rows" pad="md"
+        className={v.events}>
+        <SectionHeader level={2} id="clk-rows" title={t("swMisc.clockToday")} />
         {rows.length === 0 ? <p className={s.muted}>
           {t("swMisc.clockNoEvents")}</p> : (
-          <ul className={s.events}>
+          <ul className={`${s.events} ${v.list}`}>
             {rows.map((e) => (
-              <li key={e.id}>
+              <li key={e.id} className={v.row}>
+                <Avatar id={e.employeeId} name={who.name(e.employeeId)}
+                  size={32} />
                 <span>{who.name(e.employeeId)}: {t(KIND[e.kind])}{" "}
                   {hhmmOf(e.minute)}{e.placeName !== null
                     ? `, at ${e.placeName}` : ""}
@@ -129,7 +136,8 @@ export function ClockLog() {
               </li>))}
           </ul>)}
         {!may && <p className={s.muted}>{t("swMisc.clockPhotosHrOnly")}</p>}
-      </section>
+      </Card>
+      </div>
       <Sheet open={shown !== null} title={t("swMisc.clockPhotoTitle")}
         onClose={() => setShown(null)}>
         {shown !== null && (

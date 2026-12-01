@@ -9,8 +9,10 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { FilterList, PageHead, StatusPill } from "../ui/templates";
 import tpl from "../ui/templates/templates.module.css";
+import { Card, SectionHeader } from "../ui/kit";
 import { Status, useTimeData, useWho } from "./shared";
 import s from "./time.module.css";
+import r from "./Roster.module.css";
 import { Footnote } from "../components/explain";
 
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
@@ -81,6 +83,7 @@ export function Roster() {
             </li>
           </ul>
         )} />
+      <Card pad="none" className={r.gridCard}>
       <div className={s.gridScroll} tabIndex={0} role="region"
         aria-label={tr("swShifts.trAria")}>
         <table className={s.grid}>
@@ -154,10 +157,11 @@ export function Roster() {
           </tbody>
         </table>
       </div>
-      <section className={s.block} aria-labelledby="shifts-title">
-        <h2 id="shifts-title" className={s.sectionTitle}>
-          {tr("swShifts.trShifts")}</h2>
-        <ul className={s.shiftGrid}>
+      </Card>
+      <Card as="section" labelledBy="shifts-title" pad="md" className={s.block}>
+        <SectionHeader level={2} id="shifts-title"
+          title={tr("swShifts.trShifts")} />
+        <ul className={r.shifts}>
           {t.shifts.map((x) => (
             <LinkItem key={x.id} className={s.shiftCard}
               href={plan} label={`${x.label}, ${x.hours}`}>
@@ -169,7 +173,7 @@ export function Roster() {
             </LinkItem>
           ))}
         </ul>
-      </section>
+      </Card>
       <Footnote />
     </div>
   );

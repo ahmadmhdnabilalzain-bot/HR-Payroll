@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { Fils } from "@payroll/engine";
 import { Explainable } from "../components/explain";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { Banknote, CircleAlert, Clock, ShieldCheck } from "../ui/kit/icons";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -21,6 +23,7 @@ import { CellFace, Frame, weekText } from "./parts";
 import { AutoPanel, EditCell } from "./RosterTools";
 import type { Where } from "./route";
 import s from "./shifts.module.css";
+import css from "./Roster.module.css";
 
 /**
  * The branch roster for a week: people down the side, Monday to Sunday
@@ -96,23 +99,29 @@ export function Roster(p: { where: Where; scope: Scope }) {
           )}
         </>
       )}>
-      <dl className={s.strip}>
-        <div><dd>{gaps.length}</dd><dt>{t("swShifts.roGaps")}</dt></div>
-        <div><dd>{overHours}</dd><dt>{t("swShifts.roOverHrs")}</dt></div>
-        <div><dd>{warns.length}</dd><dt>{t("swShifts.roChecks")}</dt></div>
-        <div><dd><Explainable explanation={extraExplanation(
+      <div className={css.stats}>
+        <StatTile label={t("swShifts.roGaps")} value={gaps.length}
+          icon={CircleAlert} />
+        <StatTile label={t("swShifts.roOverHrs")} value={overHours}
+          icon={Clock} />
+        <StatTile label={t("swShifts.roChecks")} value={warns.length}
+          icon={ShieldCheck} />
+        <StatTile label={t("swShifts.roExtraDt")} icon={Banknote}
+          value={<Explainable explanation={extraExplanation(
           `shifts:extra:${branchId}:${monday}`,
           t("swShifts.roExtraTitle"), `${d.shifts.branch(branchId).name}, ` +
           weekText(d, monday), extras)}>
           <Money value={extraTotal} size="md" tween={false} />
-        </Explainable></dd><dt>{t("swShifts.roExtraDt")}</dt></div>
-      </dl>
+        </Explainable>} />
+      </div>
       {auto && <AutoPanel v={v} branchId={branchId} monday={monday}
         onClose={() => setAuto(false)} />}
       {edit !== null && <EditCell {...edit} branchId={branchId}
         monday={monday} onClose={() => setEdit(null)} />}
-      <div className={s.scroll} role="region" tabIndex={0}
-        aria-label={t("swShifts.roAria")}>
+      <div className={css.grid}>
+      <Card pad="md" className={css.full}>
+      <div className={`${s.scroll} ${css.gridScroll}`} role="region"
+        tabIndex={0} aria-label={t("swShifts.roAria")}>
         <table className={s.grid}>
           <thead><tr><th scope="col">{t("swShifts.roColPerson")}</th>
             {week.map((x) => (
@@ -148,32 +157,34 @@ export function Roster(p: { where: Where; scope: Scope }) {
           </tbody>
         </table>
       </div>
-      <p className={s.muted}>{t("swShifts.roLegend")}</p>
-      <section className={s.section} aria-labelledby="warn-h">
-        <h2 className={s.h2} id="warn-h">{t("swShifts.roChecksHead")}</h2>
-        {warns.length === 0 ? <p className={s.muted}>{t(
+      <p className={css.legend}>{t("swShifts.roLegend")}</p>
+      </Card>
+      <Card as="section" className={css.half} labelledBy="warn-h">
+        <SectionHeader level={2} id="warn-h"
+          title={t("swShifts.roChecksHead")} />
+        {warns.length === 0 ? <p className={css.legend}>{t(
           "swShifts.roChecksNone")}</p> : (
-          <ul className={s.list}>
+          <ul className={css.rows}>
             {warns.map((w) => (
-              <li key={w.id} className={s.item}>
+              <li key={w.id} className={css.row}>
                 <a className={s.link} href={itemHref("shift-warning",
                   w.id)}>{w.text}</a>
-                <span className={s.source}>{w.rule === null ? w.basis
+                <span className={css.source}>{w.rule === null ? w.basis
                   : `${w.basis}: ${w.rule.id}, ${w.rule.note}, ` +
                     w.rule.status}</span>
               </li>
             ))}
           </ul>
         )}
-      </section>
+      </Card>
       {state.shifts.log.some((c) => c.branchId === branchId &&
         week.includes(c.date)) && (
-        <section className={s.section} aria-labelledby="chg-h">
-          <h2 className={s.h2} id="chg-h">{t("swShifts.roChgHead")}</h2>
-          <ul className={s.list}>
+        <Card as="section" className={css.half} labelledBy="chg-h">
+          <SectionHeader level={2} id="chg-h" title={t("swShifts.roChgHead")} />
+          <ul className={css.rows}>
             {state.shifts.log.filter((c) => c.branchId === branchId &&
               week.includes(c.date)).map((c) => (
-              <li key={c.id} className={s.item}>
+              <li key={c.id} className={css.row}>
                 {t("swShifts.roChgLine", { name: d.shifts.people.find(
                   (x) => x.id === c.employeeId)?.name ?? "",
                 day: d.shifts.lib.dayWord(c.date),
@@ -183,14 +194,15 @@ export function Roster(p: { where: Where; scope: Scope }) {
                 to: c.to === null ? t("swShifts.roOff")
                   : d.shifts.shifts.find((x) => x.id === c.to)?.label
                     ?? "" })}{" "}
-                <span className={s.source}>{c.afterPublish ? (c.told
+                <span className={css.source}>{c.afterPublish ? (c.told
                   ? t("swShifts.roAfterTold") : t("swShifts.roAfterNot"))
                   : t("swShifts.roBefore")}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       )}
+      </div>
     </Frame>
   );
 }
