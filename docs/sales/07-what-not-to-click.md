@@ -119,3 +119,11 @@ Searched keka.com and help.keka.com again; the PDF now keeps only six difference
 - **Dropped from PDF 2 because Keka describes the same:** hiring budget per position, settlement working, explained pay changes, compare-old-payroll, comp-off and shifts, Payroll Depth and Time Extras items, executive "ask for a report" (Keka has an AI assistant), data location, attendance hardware, pension. Those stay in PDF 1 as MubinFlow features without comparison.
 - **Counts used:** 111 `module.ts` modules in the stage-1 tree; 440 of 484 addresses opened in testing (the rest are employee-, manager- or IT-only or not in stage 1).
 - **Doc-based, not seen on a screen:** the optional GA-0001 gratuity accrual journal switch and the loan chain (HR, Finance, General manager) come from docs/verification (payroll-depth-b); the screens say a company sets the chain and the limit.
+
+## Keka re-read, 1 Dec 2026 (salesman only)
+
+- Opened live: audit logs (who, when, old and new values, filters, Excel export, role-restricted) [K13]; login two-factor by text message or email [K14]; bank verification status resets to Not Initiated on change [K15]; roles and permissions: predefined and custom roles with chosen permissions [K23].
+- Keka has custom roles, so the "outside auditor seat" row was dropped. Do not claim Keka lacks a read-only role. Ask who can set it to end on a date.
+- Keka's support-operations log (K16) is a history of support interactions on the portal; it is not used in the PDF.
+- The test code on "Second step" is a labelled test code: say so first.
+- Walked on 2b4b40dc1: "Check the chain" reads "all 61 entries fit" for both the General manager and the IT manager after the October sign-off.
