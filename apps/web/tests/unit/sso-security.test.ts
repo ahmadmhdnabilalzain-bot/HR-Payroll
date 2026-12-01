@@ -1,16 +1,22 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { createElement } from "react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { As, source } from "../helpers/show";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { mayOpen, roleAllows } from "../../src/nav/registry";
 import { DemoProvider, type Role } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
-import { FEATURE_OFF, mirrorFeatures, resetFeatures,
-  type FeatureOn } from "../../src/feature-switch/mirror";
-import { SSO_FEATURE } from "../../src/sso/gate";
 import { SsoSetup } from "../../src/sso/SsoSetup";
 import { ToastProvider } from "../../src/ui/Toast";
+
+/** The Setup switch's value, read by the gate. The real switch state is
+ * the feature-switch worker's; here the test sets the value directly. */
+const sw = vi.hoisted(() => ({ on: true }));
+vi.mock("../../src/feature-switch/mirror", async (orig) => {
+  const m = await orig<typeof import("../../src/feature-switch/mirror")>();
+  return { ...m, featureOn: (id: string) => id === "sso" ? sw.on
+    : m.featureOn(id as never) };
+});
 
 /** The Single sign-on page (C4): HR and the General manager only. Every
  * other seat is refused BY URL (the shell's guard) and by the page itself
@@ -23,16 +29,12 @@ const ALL_SEATS: readonly Role[] = ["hr", "gm", "manager", "employee", "it"];
 const OPEN_SEATS: readonly Role[] = ["hr", "gm"];
 const REFUSED_SEATS = ALL_SEATS.filter((r) => !OPEN_SEATS.includes(r));
 
-const switchOn = (on: boolean): FeatureOn =>
-  ({ ...FEATURE_OFF, [SSO_FEATURE]: on }) as FeatureOn;
-
 beforeEach(() => {
   history.replaceState(null, "", "#/setup/access/sso");
-  mirrorFeatures(switchOn(true));
+  sw.on = true;
 });
 afterEach(() => {
   cleanup();
-  resetFeatures();
   history.replaceState(null, "", location.pathname);
 });
 
@@ -69,21 +71,21 @@ describe("single sign-on page: refused by URL (shell guard)", () => {
 describe("single sign-on page: refused by the page itself", () => {
   it.each(OPEN_SEATS)("the %s seat sees the settings and the log", (r) => {
     page(r);
-    expect(screen.queryByText("Sign-in log")).not.toBeNull();
-    expect(screen.queryByText("Test sign-in")).not.toBeNull();
+    expect(screen.queryByRole("heading", { name: "Sign-in log" })).not.toBeNull();
+    expect(screen.queryByRole("heading", { name: "Test sign-in" })).not.toBeNull();
   });
 
   it.each(REFUSED_SEATS)("the %s seat sees no settings and no log", (r) => {
     page(r);
-    expect(screen.queryByText("Sign-in log")).toBeNull();
-    expect(screen.queryByText("Test sign-in")).toBeNull();
-    expect(screen.queryByText("Identity provider")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Sign-in log" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Test sign-in" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Identity provider" })).toBeNull();
   });
 
   it("with the Setup switch off, even HR is refused the page", () => {
-    mirrorFeatures(switchOn(false));
+    sw.on = false;
     page("hr");
-    expect(screen.queryByText("Sign-in log")).toBeNull();
-    expect(screen.queryByText("Test sign-in")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Sign-in log" })).toBeNull();
+    expect(screen.queryByRole("heading", { name: "Test sign-in" })).toBeNull();
   });
 });

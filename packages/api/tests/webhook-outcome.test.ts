@@ -18,8 +18,9 @@ describe("pay run webhook outcome", () => {
     () => {
       const ok = WebhookEvent.safeParse({ id: "evt_" +
         "00000000-0000-4000-8000-00000000000a", type: "pay-run.signed-off",
-      createdAt: "2026-12-01T09:00:00Z", companyId: "cmp-1",
-      data: { entityType: "pay-run", entityId: "run-1",
+      createdAt: "2026-12-01T09:00:00Z", companyId: "00000000-0000-4000-8000-0000000000c1",
+      data: { entityType: "pay-run",
+        entityId: "00000000-0000-4000-8000-0000000000b1",
         outcome: "signed-off" } });
       expect(ok.success).toBe(true);
     });
