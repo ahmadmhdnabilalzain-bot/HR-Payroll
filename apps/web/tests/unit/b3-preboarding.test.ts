@@ -86,7 +86,8 @@ describe("pre-boarding: documents and progress", () => {
     const rej = rejectDoc(up, "passport", "hr", TODAY, "Blurred scan");
     const pr = progressOf(rej, tpl);
     expect(pr.open).toContainEqual({ kind: "passport", why: "rejected" });
-    expect(joinerView(rej, tpl).docs[0].reason).toBe("Blurred scan");
+    const shown = joinerView(rej, tpl).docs.find((d) => d.kind === "passport");
+    expect(shown?.reason).toBe("Blurred scan");
   });
 
   it("an uploaded but unverified paper counts as to-verify", () => {
