@@ -12,6 +12,13 @@ Progress files live in `apps/web/e2e-progress/` (git-ignored).
 |---|---|---|---|---|---|
 | leak-bank-hidden (desktop) | 14 | 0 | 0 | 9.6 min | PASS |
 | no amount shows while hidden: hr (alone) | 1 | 0 | 0 | 2.0 min | PASS (did not crash) |
+| leak-bank-action (desktop) | 14 | 0 | 0 | 8.8 min | PASS |
+| core | 215 | 0 | 13 | 10.1 min | PASS |
+| reports | 85 | 0 | 3 | 7.5 min | PASS |
+
+Source ids: leak shards `b27cea33` (HEAD before the report commit); core and
+reports `837f58b0` (HEAD after the report commit, which changed only docs).
+The runner rebuilt dist/ for the new HEAD; the product code is identical.
 
 ## Shard details
 
