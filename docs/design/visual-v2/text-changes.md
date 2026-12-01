@@ -14,6 +14,10 @@ regenerates it); the golden diff is listed under "Golden".
 | Home (phone) | quick-action tiles under the hero for HR: Fix, Decisions, People, Pay run, Reports, Inbox (existing labels, moved) | existing | existing | - |
 | Home | "Pay day mode" line moved into the Fix card header (wording unchanged) | moved | moved | - |
 | Home | status pills Fix, Open, Decide now coloured (wording unchanged) | - | - | - |
+| Profile (every tab) | new left card title "Contact" (the work email and Emirates ID card) | Contact | جهة الاتصال | AR NEEDS NATIVE REVIEW |
+| Profile (every tab) | left cards "Job and grade" and "Documents and expiries" reuse the tab labels (existing words) | (existing) | (existing) | - |
+| Profile, Job tab | Employment no longer repeats Joined, Grade, Work email, Emirates ID (now in the left cards; same words) | removed here, shown on the left | removed here, shown on the left | - |
+| Profile, Timeline (History) | the history is a dated timeline; words unchanged | - | - | - |
 
 ## Golden
 The rail group labels are visible on desktop pages the golden walk reads,
