@@ -1,5 +1,11 @@
 {
  "hr": [
   "#/time-off/work-sites"
+ ],
+ "manager": [
+  "#/time-off/geofence-review"
+ ],
+ "branch_manager": [
+  "#/time-off/geofence-review"
  ]
 }

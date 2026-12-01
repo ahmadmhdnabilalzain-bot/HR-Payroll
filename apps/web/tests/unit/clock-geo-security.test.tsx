@@ -152,3 +152,24 @@ describe("every seat's attendance-log refusal, by URL (table)", () => {
       await screen.findByRole("heading", { name: swMisc.clockLogTitle });
     });
 });
+
+describe("outside clock-in review is refused by URL to non-manager seats",
+  () => {
+    const REVIEW = ["geofence-review"];
+    const refused = [
+      ...["hr", "gm", "it", "employee"].map((r) => base(r as Role)),
+      ...GRANTS.filter((g) => g.baseRole !== "manager").map(grantSeat),
+    ];
+    for (const seat of refused) {
+      it(`#/time-off/geofence-review refuses ${seat.name}`, async () => {
+        const { container } = show(REVIEW, seat);
+        await screen.findByRole("heading", { name: W.outside });
+        expect(container.textContent).not.toContain(geofence.reviewTitle);
+      });
+    }
+
+    it("#/time-off/geofence-review opens for manager (control)", async () => {
+      await show(REVIEW, base("manager"));
+      await screen.findByRole("heading", { name: geofence.reviewTitle });
+    });
+  });

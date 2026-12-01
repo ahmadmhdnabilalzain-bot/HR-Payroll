@@ -32,6 +32,7 @@ const AREA_OF = new Map<string, FeatureId>([
   ["pay.forecast", "forecast"],
   ["setup.demo-connectors", "demo-connectors"],
   ["time.work-sites", "geofence"],
+  ["time.geofence-review", "geofence"],
 ]);
 
 /** Area ids that start with a feature's name, for areas added later. */

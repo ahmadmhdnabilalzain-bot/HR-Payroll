@@ -69,6 +69,12 @@ export const geofence: ArOf<typeof en> = {
   shiftsAll: "كل الورديات",
   shiftsDay: "الوردية النهارية",
   shiftsLate: "الورديات المتأخرة والليلية",
+  reviewTitle: "حضور خارج الموقع للمراجعة",
+  reviewLede: "تسجيلات حضور خارج موقع عمل لفريقك اليوم. تُسجَّل كل واحدة " +
+    "وتُعلَّم. حدّد مناسب، أو استفسر.",
+  reviewNone: "لا يوجد حضور خارج الموقع للمراجعة اليوم.",
+  looksRight: "مناسب",
+  query: "استفسار",
 };
 
 declare module "../types" {

@@ -4,7 +4,7 @@
  * change. Read by kernel-registry.test.ts.
  */
 export default {
-  areas: ["time.work-sites"],
+  areas: ["time.work-sites", "time.geofence-review"],
   reducers: ["geo-refuse", "geo-review", "geo-demo-fix",
     "geo-override"],
   stateKeys: ["clockGeo"],

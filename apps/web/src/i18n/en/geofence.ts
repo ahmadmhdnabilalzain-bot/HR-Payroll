@@ -70,6 +70,12 @@ export const geofence = {
   shiftsAll: "all shifts",
   shiftsDay: "day shift",
   shiftsLate: "late and night shifts",
+  reviewTitle: "Outside clock-ins to review",
+  reviewLede: "Clock-ins outside a work site for your team today. Each is " +
+    "recorded and flagged. Mark it Looks right, or Query it.",
+  reviewNone: "No outside clock-ins to review today.",
+  looksRight: "Looks right",
+  query: "Query",
 } as const satisfies EnNamespace;
 
 declare module "../types" {

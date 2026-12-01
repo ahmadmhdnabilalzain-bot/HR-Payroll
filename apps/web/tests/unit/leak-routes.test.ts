@@ -239,7 +239,8 @@ describe("the route list the leak scan walks", () => {
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
           const m = h.startsWith("#/talent-devplan") ? "talentx-devplan"
-            : h.startsWith("#/time-off/work-sites") ? "geofence"
+            : h.startsWith("#/time-off/work-sites") ||
+              h.startsWith("#/time-off/geofence-review") ? "geofence"
             : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }

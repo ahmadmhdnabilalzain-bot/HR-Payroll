@@ -1,5 +1,5 @@
 // NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
-import { HR_ONLY, TEAM } from "../../time/routes";
+import { HR_ONLY, MANAGER_ONLY, TEAM } from "../../time/routes";
 import type { Area } from "../types";
 
 const STAFF = ["manager", "employee"] as const;
@@ -32,4 +32,10 @@ export const AREAS: readonly Area[] = [
     route: { section: "time-off", rest: ["work-sites"] },
     keywords: "work sites geofence site area radius rule outside demo " +
       "location clock" },
+  { id: "time.geofence-review", section: "time", group: "attendance",
+    label: { en: "Outside clock-ins", ar: "حضور خارج الموقع" },
+    status: "live", archetype: "custom", roles: MANAGER_ONLY,
+    route: { section: "time-off", rest: ["geofence-review"] },
+    keywords: "geofence review outside clock-in looks right query team " +
+      "manager" },
 ];
