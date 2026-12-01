@@ -14,7 +14,7 @@ export function Liability() {
   const total = fils(rows.reduce((n, r) => n + r.liability, 0n));
   const most = rows.reduce((m, r) => r.liability > m ? r.liability : m, 0n);
   return (
-    <Card pad="none" className={mo.card}>
+    <Card pad="none" className={mo.scroll}>
     <ReportPage title={W.title} period={W.period}
       figure={{ label: W.figure, value: <Money value={total} size="lg" /> }}
       columns={[{ label: W.person }, { label: W.job },
@@ -36,7 +36,7 @@ export function Wfh() {
   const rows = data.files.clock.wfh();
   const over = rows.filter((r) => r.over).length;
   return (
-    <Card pad="none" className={mo.card}>
+    <Card pad="none" className={mo.scroll}>
     <ReportPage title={W.title} period={W.period}
       figure={{ label: W.figure, value: String(over) }}
       columns={[{ label: W.person }, { label: W.job },

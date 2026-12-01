@@ -58,7 +58,7 @@ export function Corrections() {
         : l.now === "declined" ? [W.declined, "plain"] : [W.waiting, "open"];
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={`${W.lede} ${W.hint}`} rows={lines}
         rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
         avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}

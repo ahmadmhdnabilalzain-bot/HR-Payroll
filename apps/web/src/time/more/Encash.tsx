@@ -50,7 +50,7 @@ export function Encash(p: { rest: string[] }) {
     Number(r.values["halves"]));
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => names.name(r.employeeId)}
         rowHref={(r) => hrefOf("time-off", "more", "encash", r.id)}
@@ -153,7 +153,7 @@ function EncashRecord(p: { row: AskRow }) {
   const mayUndo = last !== undefined && last.role !== null &&
     last.by === me.id;
   return (
-    <Card pad="none" className={mo.card}>
+    <Card pad="none" className={mo.scroll}>
     <RecordTabs title={names.name(row.employeeId)}
       lede={names.title(row.employeeId)}
       back={{ label: W.back, href: LIST }}

@@ -33,7 +33,7 @@ export function Phone() {
   ];
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
         <FilterList title={W.title} lede={`${W.lede} ${
           data.files.clock.geofenceNote}`} rows={lines} rowKey={(l) => l.id}
         searchText={(l) => names.name(l.employeeId)}
@@ -157,7 +157,7 @@ export function Kiosk() {
   const lines = state.clocks.filter((c) => c.via === "kiosk");
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
         <FilterList title={W.title} lede={W.lede} rows={lines}
           rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
           avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}

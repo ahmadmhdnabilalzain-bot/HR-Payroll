@@ -85,7 +85,7 @@ export function Grants() {
       aria-label={`${label}: ${who}`} onClick={go}>{label}</button>);
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => `${r.name} ${r.reason}`}
         avatar={(r) => ({ id: r.name, name: r.name })}

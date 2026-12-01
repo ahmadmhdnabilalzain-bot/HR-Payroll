@@ -27,7 +27,7 @@ export function CompOff() {
     r.employeeId === b.employeeId && r.status === "expiring");
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(b) => b.employeeId}
         searchText={(b) => `${b.name} ${b.title} ${listOf(b)}`}

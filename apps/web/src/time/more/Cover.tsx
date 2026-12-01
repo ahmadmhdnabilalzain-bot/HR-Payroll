@@ -40,7 +40,7 @@ export function Cover() {
   const ids = [...new Set(events.map((e) => e.rowId))];
   return (
     <>
-      <Card pad="none" className={mo.card}>
+      <Card pad="none" className={mo.scroll}>
         <MonthCalendar title={W.title}
           lede={`${W.lede} ${data.files.cover.note}`}
           month="2026-11" monthLabel={W.month}
