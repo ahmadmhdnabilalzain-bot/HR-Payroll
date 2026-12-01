@@ -13,6 +13,7 @@ import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Money } from "../../ui/Money";
+import { Card, SectionHeader } from "../../ui/kit";
 import { useToast } from "../../ui/Toast";
 import type { PdfDoc } from "../../pdf";
 import { ApprovalForm, FilterList, type FormValues } from "../../ui/templates";
@@ -189,11 +190,12 @@ export function CompensationScreen() {
         actions={<>{primary}<SheetToggle on={false}
           onChange={setSheet} /></>} />
       <div className={s.wrap}>
+        <Card as="section" pad="md" labelledBy="cp-pools">
+        <SectionHeader level={3} id="cp-pools" title={t(
+          "swReports.cpPoolsCaption", { step: money(m.step) })} />
         <div className={s.scroll} tabIndex={0} role="region"
           aria-label={t("swReports.cpPools")}>
         <table className={s.pools}>
-          <caption className={s.basis}>{t("swReports.cpPoolsCaption",
-            { step: money(m.step) })}</caption>
           <thead>
             <tr>
               <th scope="col">{t("swReports.shDepartment")}</th>
@@ -227,6 +229,7 @@ export function CompensationScreen() {
           </tbody>
         </table>
         </div>
+        </Card>
         <p className={s.basis}>{maskText(m.basis)}</p>
         {m.left.map((l) => (
           <p key={l.name} className={s.basis}>

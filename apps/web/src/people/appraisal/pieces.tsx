@@ -7,17 +7,21 @@ import s from "./appraisal.module.css";
 
 /**
  * A titled block as a kit card (Visual v2): the title row, then the
- * body. The title names the section (aria-labelledby).
+ * body. The title names the section (aria-labelledby). The wrapper
+ * section carries the accessible name `label` (default: the title);
+ * the kit Card takes no aria-label, so the name sits on the wrapper.
  */
-export function Panel(p: { title: string; children: ReactNode;
-  className?: string | undefined }) {
+export function Panel(p: { title: string; label?: string | undefined;
+  children: ReactNode; className?: string | undefined }) {
   const id = useId();
   return (
-    <Card as="section" labelledBy={id} pad="md"
-      className={p.className}>
-      <SectionHeader level={2} id={id} title={p.title} />
-      <div className={s.block}>{p.children}</div>
-    </Card>
+    <section aria-label={p.label ?? p.title}>
+      <Card as="section" labelledBy={id} pad="md"
+        className={p.className}>
+        <SectionHeader level={2} id={id} title={p.title} />
+        <div className={s.block}>{p.children}</div>
+      </Card>
+    </section>
   );
 }
 

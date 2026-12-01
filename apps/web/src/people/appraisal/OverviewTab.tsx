@@ -98,7 +98,7 @@ export function OverviewTab(p: { c: CycleView; rows: ReviewView[];
           of={prog.eligible} />
         <p className={s.muted}>{scopeText(data, c.spec)}.</p>
       </Panel>
-      <Panel title={t("swPeopleRest.ovWhoLate")}>
+      <Panel title={t("swPeopleRest.ovWhoLate")} label={W.late}>
         <div className={s.field}>
           <label htmlFor="pv">{W.preview}</label>
           <select id="pv" value={preview}

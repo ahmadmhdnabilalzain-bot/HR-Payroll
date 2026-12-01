@@ -73,7 +73,8 @@ export function OutcomesTab(p: { c: CycleView; rows: ReviewView[] }) {
         const mine = list.filter((x) => x.proposal.kind === k);
         if (mine.length === 0) return null;
         return (
-          <Panel key={k} title={`${W.kind[k]}, ${mine.length}`}>
+          <Panel key={k} title={`${W.kind[k]}, ${mine.length}`}
+            label={W.kind[k]}>
             <ul className={s.rows}>
               {mine.map((x) => {
                 const rec = state.apprProposals[x.key];
