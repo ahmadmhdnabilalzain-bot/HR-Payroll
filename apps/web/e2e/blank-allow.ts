@@ -29,7 +29,9 @@ const OWN_PAGE = ["accountant", "auditor_readonly", "branch_manager",
 
 export const ALLOW: readonly Allow[] = [
   // A person's own "ask" lists: clear until the person asks.
-  { key: "#/me/clock", seats: [...OWN_PAGE, "employee"],
+  { key: "#/me/clock",
+    seats: [...OWN_PAGE.filter((s) => s !== "office_admin" &&
+      s !== "branch_manager"), "employee"],
     why: "The clock card for a person who has not logged attendance yet " +
       "today; it fills with the first log." },
   { key: "#/me/report-incident", seats: [...OWN_PAGE, "employee"],
@@ -63,9 +65,6 @@ export const ALLOW: readonly Allow[] = [
     seats: ["hr", "gm", "finance_officer", "accountant"],
     why: "No recurring journal template is saved before the first one " +
       "is made on screen (24dm); the page says so and offers New." },
-  { key: "#/books/payables", seats: ["accountant"],
-    why: "No foreign-currency bill is entered before the first one is " +
-      "made on screen (24dm); an accountant prepares, a second signs." },
   { key: "#/intel/merge", seats: ["hr"],
     why: "Structure sandbox drafts are made by the user; none is saved " +
       "before the first what-if." },
@@ -81,10 +80,6 @@ export const ALLOW: readonly Allow[] = [
   { key: "#/time-off/clock-log", seats: ["branch_manager", "gm", "manager"],
     why: "Today's phone attendance logs in the viewer's scope; they appear " +
       "as people log attendance during the demo." },
-  { key: "#/people/papers/pro",
-    seats: ["gm", "hr", "office_admin", "pro_coordinator"],
-    why: "A PRO case starts when HR shares a paper; none is shared " +
-      "before HR does it." },
   { key: "#/setup/auditor [View log]", seats: ["gm", "hr", "it"],
     why: "No outside auditor has been given access, so the access log " +
       "has no line." },
@@ -124,24 +119,6 @@ export const ALLOW: readonly Allow[] = [
       "branch has none." },
   { key: "#/time-off/overtime/crew", seats: ["branch_manager"],
     why: "Crew overtime is a pay input: the demo adds none." },
-  { key: "#/payables/bills [Waiting]", seats: ["hr", "gm"],
-    why: "Supplier bills waiting for sign-off: every seeded bill is " +
-      "settled, so none waits until someone sends one on screen." },
-  { key: "#/assets/register [Fully depreciated]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
-    why: "No seeded asset is fully depreciated yet, so the filter is " +
-      "clear until the end of an asset's life." },
-  { key: "#/assets/register [Disposed]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
-    why: "No asset is disposed of until someone records a disposal." },
-  { key: "#/sales/invoices [Draft]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
-    why: "Sales invoices in draft: every seeded invoice is issued or " +
-      "voided, so none is a draft until someone writes one on screen." },
-  { key: "#/sales/invoices [Waiting]", seats: ["hr", "gm",
-    "finance_officer", "accountant"],
-    why: "Sales invoices waiting for sign-off: none waits until someone " +
-      "sends one on screen." },
 ];
 
 /** BLANK_NOALLOW=1 ignores the list: the ratchet must then fail (the
