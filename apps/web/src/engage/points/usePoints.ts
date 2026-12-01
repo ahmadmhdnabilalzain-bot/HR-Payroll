@@ -3,7 +3,7 @@ import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
-import type { PointsAction, PointsSlice } from "./state";
+import type { PointsAction } from "./state";
 import type { PointsData } from "./types";
 import { sayPoint, type PointWord, type SayPoint } from "./words";
 
@@ -17,8 +17,8 @@ export function usePoints() {
   const { data: d, state, dispatch } = useDemo();
   const { lang } = useLocale();
   const toast = useToast();
-  const s = state as typeof state & PointsSlice;
-  const pts: PointsData = s.xpoints;
+  const s = state;
+  const pts: PointsData = state.xpoints;
   const say: SayPoint = useMemo(() => sayPoint(lang), [lang]);
   const me = personFor(d, s.role);
   const nameOf = (id: string): string =>
