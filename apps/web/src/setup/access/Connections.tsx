@@ -13,6 +13,7 @@ import { ReceiverPanel, SignedDelivery } from "./HookSigned";
 import { NotFound } from "./Users";
 import { Status, stampText, useActor } from "./ui";
 import s from "./access.module.css";
+import { HOOK_SEATS } from "./hookGate";
 
 const BTN2 = `${b.btn} ${b.secondary} ${s.tap}`;
 const BTNQ = `${b.btn} ${b.quiet} ${s.tap}`;
@@ -143,8 +144,11 @@ export function HookRecord(p: { d: AccessData; id: string; tab: string;
   if (h === undefined) {
     return <NotFound back={hrefOf("setup", "connections", "hooks")} />;
   }
-  // The signed-delivery tab and replay are new: off with the switch.
-  const webhooksOn = featureOn("webhooks");
+  // The signed-delivery tab and replay are new: off with the switch,
+  // and for HR and the General manager only (the IT manager keeps the
+  // endpoint and its deliveries as they were).
+  const webhooksOn = featureOn("webhooks") &&
+    HOOK_SEATS.includes(state.role);
   return (
     <RecordTabs title={h.name}
       lede={h.statusText}

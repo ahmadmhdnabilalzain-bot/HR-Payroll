@@ -2,41 +2,54 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Role } from "../../src/demo/state";
 import { FEATURE_OFF, mirrorFeatures, resetFeatures }
   from "../../src/feature-switch/mirror";
-import { hookRouteAllowed, HOOK_SEATS } from "../../src/setup/access/hookGate";
+import { HOOK_LIST_SEATS, HOOK_SEATS, hookRouteAllowed }
+  from "../../src/setup/access/hookGate";
 import { canAddHook, HOOK_LIMIT } from "../../src/setup/access/hookList";
 
 /**
- * Webhook pages: event types, add endpoint, and the record with its
- * signed-delivery tab and replay. Only HR and the General manager may
- * open them, and the new ones (event types, add) need the Webhooks
- * switch on. Each address is tested per seat, so a seat is refused when
- * it types the URL. SetupAccess.tsx calls hookRouteAllowed before its
- * switch, so removing that call makes these refusals stop applying in
- * the view. The registry (mayOpen) does not refuse IT here, because
- * nav/areas is not ours to change. Review item 5 (C4).
+ * Webhook pages. The new ones (event types, add endpoint, and the
+ * record's signed-delivery tab and replay) are HR and the General
+ * manager only; the event types and add pages also need the Webhooks
+ * switch on. The endpoint list and the endpoint record existed before
+ * C4, and the IT manager had them: they stay open to IT by address (the
+ * same access as before, restored after C4 review item 5 refused IT).
+ * Each address is tested per seat, so a seat is refused when it types
+ * the URL. SetupAccess.tsx calls hookRouteAllowed before its switch.
  */
 const SEATS: Role[] = ["hr", "gm", "manager", "employee", "it"];
 const PAGES: { name: string; rest: string[] }[] = [
   { name: "event types", rest: ["connections", "events"] },
   { name: "add endpoint", rest: ["connections", "hooks", "new"] },
+  { name: "endpoint list", rest: ["connections", "hooks"] },
   { name: "endpoint record", rest: ["connections", "hooks", "hook-001"] },
   { name: "signed-delivery tab", rest: ["connections", "hooks", "hook-001",
     "signed"] },
-  { name: "replay (deliveries tab)", rest: ["connections", "hooks",
-    "hook-001", "deliveries"] },
+  { name: "endpoint deliveries tab (replay is HR and GM only)",
+    rest: ["connections", "hooks", "hook-001", "deliveries"] },
 ];
+
+/** The pages that existed before C4, and the seats that had them. */
+const EXISTING = ["endpoint list", "endpoint record",
+  "endpoint deliveries tab (replay is HR and GM only)"];
 
 describe("webhook pages: refused by URL per seat, switch on", () => {
   beforeEach(() => mirrorFeatures({ ...FEATURE_OFF, webhooks: true }));
   afterEach(() => resetFeatures());
 
-  it("HR and the General manager are the only seats given them", () => {
-    expect(HOOK_SEATS).toEqual(["hr", "gm"]);
-  });
+  it("HR and the General manager are the only seats given the new ones",
+    () => {
+      expect(HOOK_SEATS).toEqual(["hr", "gm"]);
+    });
+
+  it("the IT manager keeps the endpoint list and record, as before C4",
+    () => {
+      expect(HOOK_LIST_SEATS).toEqual(["hr", "gm", "it"]);
+    });
 
   for (const page of PAGES) {
     for (const seat of SEATS) {
-      const allowed = seat === "hr" || seat === "gm";
+      const allowed = EXISTING.includes(page.name)
+        ? HOOK_LIST_SEATS.includes(seat) : HOOK_SEATS.includes(seat);
       it(`${page.name}: ${seat} is ${allowed ? "allowed" : "refused"}`,
         () => {
           expect(hookRouteAllowed(seat, page.rest)).toBe(allowed);

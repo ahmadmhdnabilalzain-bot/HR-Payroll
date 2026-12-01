@@ -24,6 +24,7 @@ import { FeatureRow } from "../feature-switch/FeatureRow";
 import fs from "../feature-switch/switch.module.css";
 import type { DirWhy } from "./rules";
 import { WHY_KEY } from "./why";
+import { featureOn } from "../feature-switch/mirror";
 
 /** The directory groups the Demo connectors hold: one per seat, plus a
  * pilot group that is not mapped to any seat. */
@@ -32,10 +33,12 @@ const GROUP_IDS = [...Object.keys(DIR_DEFAULT_GROUP_SEATS),
 
 /**
  * `#/directory-sync/setup`: the Setup switch (the feature switch, off by
- * default), the two
- * Demo connectors, the attribute mapping, the group-to-seat map and the
- * conflict rules. Nothing here reads a directory or changes a record:
- * the switch and the choices are logged, and a run does the rest.
+ * default). While it is off the page shows the description and the
+ * switch only; once it is on, the two Demo connectors, the attribute
+ * mapping, the group-to-seat map, the conflict rules and the links to
+ * the run and the log appear. Nothing here reads a directory or changes
+ * a record: the switch and the choices are logged, and a run does the
+ * rest.
  */
 export function SetupPage() {
   const o = useDir();
@@ -48,6 +51,7 @@ export function SetupPage() {
     setWhy(step(s));
   };
   const setting = now.setting;
+  const on = featureOn("directory-sync");
   const seatLabel = (id: string): string =>
     seatLabelOf(id);
   const setAttr = (a: DirAttribute, v: string): void => setMap({ ...map,
@@ -71,6 +75,7 @@ export function SetupPage() {
         <p className={l.note}>{tk("directorySync.demoNote")}</p>
         {!edit && <p className={l.note}>{tk("directorySync.readOnly")}</p>}
       </section>
+      {on && (<>
       <section className={l.card} aria-label={tk("directorySync.connectors")}>
         <h2 className={l.h2}>{tk("directorySync.connectors")}</h2>
         <p className={l.note}>{tk("directorySync.connectorsHelp")}</p>
@@ -158,6 +163,7 @@ export function SetupPage() {
             {tk("directorySync.toLog")}</a>
         </div>
       </section>
+      </>)}
       {why !== null && <p className={l.alert} role="alert">
         {tk(WHY_KEY[why])}</p>}
       <PageFoot />
