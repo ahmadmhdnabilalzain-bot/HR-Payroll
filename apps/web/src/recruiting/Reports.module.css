@@ -1,0 +1,11 @@
+/* Recruiting reports: the four figures, then one card a section. */
+.stats {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
