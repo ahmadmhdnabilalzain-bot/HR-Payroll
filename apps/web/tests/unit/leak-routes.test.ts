@@ -26,9 +26,10 @@ const SEATS: { name: string; seat: Seat }[] = [
 /** One file per module (`core.json` for routes no area names). */
 const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
 /**
- * The routes that exist only with a talent switch on, one file per
- * module. The leak scan switches them on before it walks them; the golden
- * text reads only DIR, so these never change the golden walk.
+ * The routes behind the talent switches, one file per module: the
+ * development plans (off by default) and the succession person, role and
+ * pool pages (on by default, kept out of DIR so the golden walk never
+ * changes). The leak scan switches them on before it walks them.
  */
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,

@@ -11,10 +11,11 @@ import { join } from "node:path";
  */
 const DIR = join(import.meta.dirname, "leak-routes.d");
 /**
- * The routes that exist only with a talent switch on (development
- * plans, and the succession person, role and pool pages). The leak scan
- * walks them after it turns those switches on; the golden text does not
- * read them, so the golden walk never changes.
+ * The routes behind the talent switches. The development plans are off
+ * by default; the succession person, role and pool pages are on by
+ * default, but they live here because the golden text reads
+ * leak-routes.d and must not change. The leak scan walks these after it
+ * turns the switches on; the golden text does not read them.
  */
 const ON_DIR = join(import.meta.dirname, "leak-routes.s");
 /** The other tenants' full lists, one file each (the unit test writes
