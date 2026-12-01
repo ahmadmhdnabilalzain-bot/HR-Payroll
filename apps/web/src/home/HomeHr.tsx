@@ -65,7 +65,8 @@ export function HomeHr() {
   return (
     <div className={s.page}>
       <HeroBar />
-      <PageHeader crumbs={[{ label: t("home.crumbHome"),
+      {/* The breadcrumb is a desktop aid: a phone shows the title. */}
+      <PageHeader crumbs={phone ? [] : [{ label: t("home.crumbHome"),
         href: "#/home" }]} title={t("home.today")}
       state={{ word: t("home.waitingState", { count: waiting }),
         tone: "neutral" }} />

@@ -16,9 +16,22 @@ Branch `claude/visual-v2-foundation`. Status per review item.
    about 80 px (not reduced).
 6. Status colour on pills and the held segment: NOT DONE.
 
-## Phone Home
-7-11: NOT DONE. No change to `home/EmployeeHome.tsx`,
-`ui/EverydayTiles.tsx` or the phone top bar.
+## Phone Home (round 2, 844ea93 onward)
+7. Hero as one card: PARTLY. Card-in-card removed; headline first; the
+   stray dot is hidden; the pension caveat sits last. Still open: the
+   "planned pay date" line is not on its own line, and the primary
+   button is above the figure rows, not at the bottom of the card.
+8. Empty gap and breadcrumb: PARTLY. The breadcrumb is hidden on phone
+   (`home/HomeHr.tsx`, `crumbs` empty when phone); the gap above the card
+   is still about 100 px.
+9. Icon tile grid: PARTLY. `ui/EverydayTiles.tsx` is already 2 columns;
+   "Log arrival" is still the docked clock strip at the bottom, now an
+   accent button (`clock/clock.module.css`), not a tile. Moving it into
+   the grid needs the strip hidden on the home, a shell change not made.
+10. 2 by 2 stat tiles and Fix / Decisions cards: NOT DONE.
+11. Phone top bar: PARTLY. The help control is a plain 44 px icon
+   (`ux/shell/ContextPill.module.css`); language and messages are still in
+   the bar, not in the avatar menu.
 
 ## Shell (done this round)
 - Suggested-steps button docked in the top bar (`43bdc6e`):

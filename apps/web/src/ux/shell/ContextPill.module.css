@@ -37,11 +37,16 @@
   text-decoration: none;
 }
 
+/* In the top bar the help button is a plain icon (44 px target, no
+ * ring): the words stay in the tooltip and the aria-label. */
 .fab {
   min-block-size: 44px;
   min-inline-size: 44px;
-  border-radius: 22px;
-  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-muted);
+  padding-inline: 0;
 }
 
 .btn,

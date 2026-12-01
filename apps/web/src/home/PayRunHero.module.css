@@ -366,24 +366,23 @@
     gap: 0;
   }
 
+  /* One card on a phone: the hero card itself. The figure block sits
+   * in it with no surface of its own. */
   .netCard {
     --text-hero: 56px;
-    order: 0;
-    padding: var(--space-5) var(--space-4) var(--space-4);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    /* Lighter on a phone: a hairline and one soft layer. */
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-shadow) 4%, transparent),
-      0 8px 20px -8px color-mix(in srgb, var(--color-shadow) 10%,
-        transparent);
+    order: 1;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
   }
 
-  :global(:is([data-theme="dark"], [data-theme="oled"])) .netCard {
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-text) 7%,
-        transparent),
-      0 0 0 1px color-mix(in srgb, var(--color-text) 7%, transparent);
+  .dot {
+    display: none;
+  }
+
+  .caveat {
+    order: 5;
   }
 
   .netCard .figure {
@@ -391,8 +390,8 @@
   }
 
   .lead > header {
-    order: 1;
-    margin-block-start: var(--space-5);
+    order: 0;
+    margin-block-start: 0;
   }
 
   .slot {
