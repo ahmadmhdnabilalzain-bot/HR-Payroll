@@ -14,7 +14,8 @@ export function Account() {
   const { say, fileOut, refusal } = useCorr();
   return (
     <div data-testid="account-correction">
-    <Card variant="flat" as="section" labelledBy="acct-title" className={f.card}>
+    <Card variant="flat" as="section" labelledBy="acct-title"
+      className={f.card}>
       <SectionHeader id="acct-title" title={say("acct.title")} />
       {fileOut ? (
         <p className={s.why} role="status">

@@ -28,7 +28,8 @@ export function CorrList() {
       {why !== null && (
         <p className={s.why} role="status" data-testid="corr-why">
           {why}</p>)}
-      <Card variant="flat" as="section" labelledBy="corr-list-title" className={f.card}>
+      <Card variant="flat" as="section" labelledBy="corr-list-title"
+        className={f.card}>
       <SectionHeader id="corr-list-title" title={say("list.heading")} />
       {items.length === 0 ? <Empty compact title={say("list.empty")} />
         : (

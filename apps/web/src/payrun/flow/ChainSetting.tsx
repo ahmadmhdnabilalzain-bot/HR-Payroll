@@ -34,7 +34,8 @@ export function ChainSetting() {
     </label>
   );
   return (
-    <Card variant="flat" as="section" labelledBy="chain-set-title" className={f.card}>
+    <Card variant="flat" as="section" labelledBy="chain-set-title"
+      className={f.card}>
       <SectionHeader id="chain-set-title" title={say("setup.title")}
         sub={say("setup.sub")} />
       <div className={s.lifeForm}>
