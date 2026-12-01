@@ -3,7 +3,8 @@ import { personFor } from "../../demo/time-off";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { demoConnector } from "../../candidateportal/connector";
-import { candEnabled } from "../../candidateportal/switch";
+import { mayIssueCandLink } from "../../candidateportal/rights";
+import { rightsFor } from "../access";
 import { newCandToken } from "../../candidateportal/token";
 import type { CandStatus, CandInterview } from "../../candidateportal/model";
 import { CAND_STATUS_KEY, useCandWords } from "../../candidateportal/words";
@@ -22,9 +23,10 @@ const PORTAL: Partial<Record<CandView["stageNow"], CandStatus>> = {
 };
 
 /**
- * "Candidate portal link" on a candidate's record. HR and the general
- * manager only, and only while the candidate portal is on. The token is
- * shown once, in this component's state; the store keeps its hash only.
+ * "Candidate portal link" on a candidate's record. HR only (see
+ * candidateportal/rights.ts), and only while the candidate portal is on.
+ * The token is shown once, in this component's state; the store keeps
+ * its hash only.
  */
 export function PortalLink({ c }: { c: CandView }) {
   const w = useCandWords();
@@ -34,13 +36,13 @@ export function PortalLink({ c }: { c: CandView }) {
   const [err, setErr] = useState<string | null>(null);
   const [shown, setShown] = useState<string | null>(null);
   const [paper, setPaper] = useState("");
-  if (!candEnabled(state)) return null;
-  if (state.role !== "hr" && state.role !== "gm") return null;
-  const by = personFor(data, state.role);
   const asOf = data.people.asOf;
+  if (!mayIssueCandLink(state, rightsFor(data, state, c))) return null;
+  const by = personFor(data, state.role);
   const ro = state.readOnly;
+  // A stopped or expired link is no longer live: HR may issue a new one.
   const live = state.candLinks.find((l) => l.candId === c.id
-    && !l.stopped) ?? null;
+    && !l.stopped && l.expiresOn >= asOf) ?? null;
   const status = PORTAL[c.stageNow];
   const interviews = (): CandInterview[] => intViews(data, state)
     .filter((i) => i.candidateId === c.id && i.status === "booked")

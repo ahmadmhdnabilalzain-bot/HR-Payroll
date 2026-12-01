@@ -132,7 +132,8 @@ const MODULE_SWITCHES = ["acct-split", "bank-status"];
  * setting with one supplier batch sent over the Demo channel, so the
  * status page shows its amounts, and the four performance extras (also
  * switches in the demo state). Idempotent: a switch that is already on
- * is left alone.
+ * is left alone. The three B3 switches (pre-boarding, the candidate portal,
+ * benefits) are turned on from the feature switches page, below.
  */
 async function switchOnFeatures(page: Page): Promise<void> {
   await page.goto(`/?on=${MODULE_SWITCHES.join(",")}`);
@@ -162,6 +163,18 @@ async function switchOnFeatures(page: Page): Promise<void> {
   // The pension extras (the rate table and the journal), on the same
   // Feature switches page. Idempotent, as the row above is.
   await switchPensionExtrasOn(page);
+  // The B3 switches (pre-boarding, the candidate portal, benefits) on the
+  // Feature switches page. Idempotent, as the rows above are.
+  await page.evaluate(() => { location.hash = "#/feature-switches"; });
+  for (const id of ["preboarding", "candidate", "benefits"]) {
+    const row = page.locator(`[data-feature="${id}"]`);
+    await expect(row).toBeVisible();
+    const off = row.getByRole("button", { name: /: Off$/ });
+    if (await off.count()) {
+      await off.click();
+      await expect(row.getByRole("button", { name: /: On$/ })).toBeVisible();
+    }
+  }
   // The four performance extras, on `#/perf-extras` (perf/switches).
   await page.evaluate(() => { location.hash = "#/perf-extras"; });
   for (const id of ["pip", "feedback", "competency", "values"]) {

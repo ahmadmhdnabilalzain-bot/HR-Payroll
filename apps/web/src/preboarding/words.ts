@@ -56,8 +56,6 @@ export const WORDS = {
   dayOneDone: p("Record created on {on}", "أُنشئ السجل في {on}"),
   revoke: p("Stop the link", "إيقاف الرابط"),
   revoked: p("Link stopped", "أُوقف الرابط"),
-  outside: p("Only HR and the general manager can see pre-boarding.",
-    "الموارد البشرية والمدير العام فقط يمكنهما رؤية ما قبل الالتحاق."),
   docKind: p("Paper", "الورقة"),
   kindPassport: p("Passport", "جواز السفر"),
   kindVisa: p("Visa page", "صفحة التأشيرة"),
@@ -68,117 +66,142 @@ export const WORDS = {
   planTitle: p("First-week plan", "خطة الأسبوع الأول"),
   day: p("Day {n}", "اليوم {n}"),
   saved: p("Saved", "تم الحفظ"),
+  why: p("Why this figure: {what}", "لماذا هذا الرقم: {what}"),
+  // NEEDS NATIVE REVIEW
+  whyProgress: p("the papers HR has verified, out of the {of} this joiner " +
+    "needs", "الأوراق التي تحققت منها الموارد البشرية من أصل {of} مطلوبة " +
+    "من هذا المنضم"),
+  // NEEDS NATIVE REVIEW
+  whySigns: p("the documents signed with a typed name, out of {of}",
+    "المستندات الموقّعة بالاسم المكتوب، من أصل {of}"),
+  // NEEDS NATIVE REVIEW
+  whyDetails: p("whether the personal and bank details have been saved",
+    "هل حُفظت البيانات الشخصية والبنكية"),
+  // NEEDS NATIVE REVIEW
+  whyReminders: p("the reminders HR has sent to this joiner",
+    "التذكيرات التي أرسلتها الموارد البشرية إلى هذا المنضم"),
+  // NEEDS NATIVE REVIEW
+  whyJoiner: p("the papers HR has verified, and the documents you have signed",
+    "الأوراق التي تحققت منها الموارد البشرية، والمستندات التي وقّعتها"),
+  // NEEDS NATIVE REVIEW
+  whyDayOne: p("the papers and signed documents on file for this joiner",
+    "الأوراق والمستندات الموقّعة المحفوظة لهذا المنضم"),
+  // NEEDS NATIVE REVIEW
+  ibanSaved: p("Bank account ending in {last4}. Only these digits are kept.",
+    "حساب بنكي ينتهي بـ {last4}. تُحفظ هذه الأرقام فقط."),
+  // NEEDS NATIVE REVIEW
+  linkExpired: p("The link expired on {on}.", "انتهت صلاحية الرابط في {on}."),
   // Joiner page and HR day-one step. Each Arabic line needs native review.
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   linkShownOnce: p("Copy this link now. It is shown once and is not stored.",
     "انسخ هذا الرابط الآن. يُعرض مرة واحدة ولا يُحفظ."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   linkLabel: p("Joiner link", "رابط المنضم"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   refusedTitle: p("This link is not available",
     "هذا الرابط غير متاح"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   refusedBody: p("Check the link you were sent, or ask HR for a new one.",
     "تحقق من الرابط المُرسل إليك، أو اطلب رابطاً جديداً من الموارد البشرية."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   joinWelcome: p("Welcome, {name}", "أهلاً بك، {name}"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   joinStart: p("Your start date is {date}.", "تاريخ مباشرتك هو {date}."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   docsTitle: p("Documents to upload", "الأوراق المطلوب رفعها"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   docsLede: p("Upload a clear copy of each paper. HR checks each one.",
     "ارفع نسخة واضحة من كل ورقة. تتحقق الموارد البشرية من كل واحدة."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   demoNothing: p("Demo: nothing leaves this browser.",
     "عرض تجريبي: لا يغادر شيء هذا المتصفح."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   uploadPaper: p("Upload {paper}", "رفع {paper}"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   uploadedWord: p("Uploaded", "مرفوعة"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   verifiedWord: p("Verified", "تم التحقق"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fileShown: p("File: {file}", "الملف: {file}"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldLegalName: p("Full legal name", "الاسم القانوني الكامل"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldPreferred: p("Preferred name", "الاسم المفضل"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldDob: p("Date of birth (YYYY-MM-DD)", "تاريخ الميلاد (YYYY-MM-DD)"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldMobile: p("Mobile", "الهاتف المحمول"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldEmail: p("Personal email", "البريد الإلكتروني الشخصي"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldAddress: p("Home address", "عنوان السكن"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldEmergencyName: p("Emergency contact name",
     "اسم جهة الاتصال للطوارئ"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldEmergencyPhone: p("Emergency contact phone",
     "هاتف جهة الاتصال للطوارئ"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldBankName: p("Bank name", "اسم البنك"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldAccountHolder: p("Account holder name", "اسم صاحب الحساب"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fieldIban: p("IBAN (only the last four digits are kept)",
     "رقم IBAN (تُحفظ الأرقام الأربعة الأخيرة فقط)"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   saveDetails: p("Save details", "حفظ البيانات"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   fillRequired: p("Fill in every required field.",
     "املأ كل الحقول المطلوبة."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   ibanInvalid: p("Enter a valid IBAN. Its last four characters must be " +
     "digits.", "أدخل رقم IBAN صالحاً. يجب أن تكون آخر أربعة أحرف أرقاماً."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signTitle: p("Sign your documents", "وقّع مستنداتك"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signLede: p("Type your full name as it is in your personal details, " +
     "then sign each document.",
   "اكتب اسمك الكامل كما هو في بياناتك الشخصية، ثم وقّع كل مستند."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signTyped: p("Your full name", "اسمك الكامل"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signButton: p("Sign", "توقيع"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signed: p("Signed", "موقّع"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   notSigned: p("Not yet signed", "لم يُوقَّع بعد"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signNeedsDetails: p("Save your personal details first.",
     "احفظ بياناتك الشخصية أولاً."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   signMismatch: p("The name does not match your personal details.",
     "الاسم لا يطابق بياناتك الشخصية."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   docContract: p("Employment contract", "عقد العمل"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   docConduct: p("Code of conduct", "مدونة السلوك"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   docData: p("Data policy", "سياسة البيانات"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   dayOneTitle: p("Your first day", "يومك الأول"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   startOn: p("Start date: {date}", "تاريخ المباشرة: {date}"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   bringTitle: p("What to bring", "ما يجب إحضاره"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   bringLine: p("The original of each paper you uploaded.",
     "الأصل من كل ورقة رفعتها."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   contactTitle: p("Who to contact", "من تتصل به"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   contactLine: p("{name}, {role}", "{name}، {role}"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   planLine: p("{title}: {where}", "{title}: {where}"),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   daySummary: p("{name} starts {start}. {papers} papers and {signs} " +
     "signed documents are on file.",
   "{name} تبدأ في {start}. لدينا {papers} ورقة و{signs} مستندات موقّعة."),
-  // ar: needs native review
+  // NEEDS NATIVE REVIEW
   dayOneCopy: p("Creating the record copies the personal details and the " +
     "signed documents once. Bank details are not copied.",
   "إنشاء السجل ينسخ البيانات الشخصية والمستندات الموقّعة مرة واحدة. " +

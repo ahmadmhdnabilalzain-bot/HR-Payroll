@@ -4,6 +4,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
 import { Money } from "../ui/Money";
 import { Empty, PageHead } from "../ui/templates";
+import { amountsHidden, MONEY_MASK } from "../ui/mask";
 import { aedInput, filsOf, parseAmount } from "./amount";
 import {
   BENEFIT_TYPES,
@@ -142,6 +143,10 @@ export function CataloguePage() {
 function ItemForm(p: { edit: CatalogueEntry | null; today: string;
   disabled: boolean; onSave(i: CatalogueInput): void; onCancel(): void }) {
   const w = useBenWords();
+  const { state } = useDemo();
+  // While amounts are hidden the value box shows the mask and is locked,
+  // so no figure sits in an input (as ui/AmountInput does).
+  const masked = amountsHidden(state);
   const [f, setF] = useState<Form>(() => formOf(p.edit, p.today));
   const [err, setErr] = useState<ItemProblem | null>(null);
   const set = (k: keyof Form) => (e: ChangeEvent<HTMLInputElement
@@ -179,8 +184,10 @@ function ItemForm(p: { edit: CatalogueEntry | null; today: string;
         <input className={s.input} inputMode="numeric" value={f.max}
           disabled={dis} onChange={set("max")} /></label>
       <label className={s.field}>{w("fValue")}
-        <input className={s.input} inputMode="decimal" value={f.value}
-          disabled={dis} onChange={set("value")} /></label>
+        <input className={s.input} inputMode="decimal"
+          value={masked && f.value !== "" ? MONEY_MASK : f.value}
+          readOnly={masked} disabled={dis} onChange={set("value")} />
+      </label>
       <label className={s.field}>{w("fFreq")}
         <select className={s.input} value={f.freq} disabled={dis}
           onChange={set("freq")}>

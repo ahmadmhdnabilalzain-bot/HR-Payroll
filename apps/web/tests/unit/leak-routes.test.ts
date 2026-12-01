@@ -12,8 +12,8 @@ import { mirrorHireplus, resetHireplus, type HirePlusOn }
   from "../../src/hireplus/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
-import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures }
-  from "../../src/feature-switch/mirror";
+import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures,
+  type FeatureOn } from "../../src/feature-switch/mirror";
 import { mirrorPerf, PERF_IDS, type PerfOn, resetPerf }
   from "../../src/perf/switches/mirror";
 import { mirrorTalent, resetTalent, type TalentOn }
@@ -62,6 +62,11 @@ const isB6Route = (h: string): boolean => B6_SECTIONS.some((x) =>
  * values), all on: the leak scan switches them on before it walks them. */
 const PERF_ALL: PerfOn = Object.fromEntries(
   PERF_IDS.map((id) => [id, true])) as PerfOn;
+/** The B3 feature switches (feature-switch/mirror.ts), on in the same
+ * pass: pre-boarding, the candidate portal and benefits. Their routes
+ * live in leak-routes.s as b3-*.json. */
+const B3_ON: FeatureOn = { ...FEATURE_OFF, preboarding: true,
+  candidate: true, benefits: true };
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -112,8 +117,9 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
     mirrorHireplus(HIRE_ALL_ON);
     mirrorTalent(ALL_ON);
     mirrorB6(B6_ALL_ON);
-    // The B8 switches and the C4 switches (sso, webhooks, notices), all on.
-    mirrorFeatures({ ...FEATURE_OFF, ...Object.fromEntries(
+    // The B3 switches (pre-boarding, candidate portal, benefits), the B8
+    // switches and the C4 switches (sso, webhooks, notices), all on.
+    mirrorFeatures({ ...B3_ON, ...Object.fromEntries(
       B8_FEATURE_IDS.map((f) => [f, true])), sso: true, webhooks: true,
       notices: true });
     mirrorPerf(PERF_ALL);
@@ -184,6 +190,18 @@ function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
       hash("perf-competency", ["assess"]), hash("perf-competency", ["new"]),
       hash("perf-values"), hash("perf-values", ["manage"]),
       hash("perf-values", ["report"]));
+  }
+  if (on) {
+    // Pre-boarding: the joiner's private page and the candidate portal's
+    // link page. Both tokens are well formed but unknown to the store,
+    // so each page refuses (the walk sees the refusal, no figure).
+    extra.push(hash("preboarding", ["join", `pre_${"0".repeat(32)}`]),
+      hash("candidate", [`cand_${"0".repeat(32)}`]));
+    // The candidate record, where HR issues the portal link (PortalLink).
+    const cand = data.recruiting.candidates()[0];
+    if (cand !== undefined) {
+      extra.push(hash("item", ["rec-candidate", cand.id]));
+    }
   }
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
@@ -320,7 +338,12 @@ describe("the route list the leak scan walks", () => {
             : h.startsWith("#/talent-devplan") ? "talentx-devplan"
             : h.startsWith("#/acct-split") || h.startsWith("#/bankchan/status")
               ? "pay-extras"
-            : h.startsWith("#/perf-") ? "perf" : "talentx-succession";
+            : h.startsWith("#/perf-") ? "perf"
+            : h.startsWith("#/preboarding") ? "b3-preboarding"
+            : h.startsWith("#/candidate")
+              || h.startsWith("#/item/rec-candidate") ? "b3-candidate"
+            : h.startsWith("#/benefits") ? "b3-benefits"
+            : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }
       }

@@ -125,6 +125,18 @@ export const CAND_WORDS = {
   // NEEDS NATIVE REVIEW
   hrNoView: p("Rejected candidates have no portal link.",
     "لا يُنشأ رابط بوابة للمرشحين المرفوضين."),
+  // NEEDS NATIVE REVIEW
+  typedName: p("Type your full name to accept",
+    "اكتب اسمك الكامل لقبول العرض"),
+  // NEEDS NATIVE REVIEW
+  withdrawTitle: p("Withdraw your application", "سحب طلبك"),
+  // NEEDS NATIVE REVIEW
+  withdrawLede: p("You may withdraw at any time. A reason is optional.",
+    "يمكنك سحب طلبك في أي وقت. السبب اختياري."),
+  // NEEDS NATIVE REVIEW
+  withdrawReason: p("Reason (optional)", "السبب (اختياري)"),
+  // NEEDS NATIVE REVIEW
+  withdrawDo: p("Withdraw application", "سحب الطلب"),
 } as const;
 
 export type CandWordKey = keyof typeof CAND_WORDS;

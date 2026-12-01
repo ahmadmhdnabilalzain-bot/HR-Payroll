@@ -19,7 +19,7 @@ export default defineModule({
     slice<CandAction>({ id: "candidate", initial: CAND_INITIAL,
       types: { "cand-link": true,
         "cand-sync": true, "cand-stop": true, "cand-ask": true,
-        "cand-upload": true, "cand-offer": true },
+        "cand-upload": true, "cand-offer": true, "cand-withdraw": true },
       reduce: reduceCand }),
   ],
   audit: () => [candLinkAudit()],

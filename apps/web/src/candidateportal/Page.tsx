@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useDemo } from "../demo/state";
@@ -36,6 +37,8 @@ function Portal({ link, today }: { link: CandLink; today: string }) {
   const w = useCandWords();
   const { lang } = useLocale();
   const { state, dispatch } = useDemo();
+  const [name, setName] = useState("");
+  const [reason, setReason] = useState("");
   const v = candidateView(link.record, today);
   const ro = state.readOnly;
   return (
@@ -92,12 +95,29 @@ function Portal({ link, today }: { link: CandLink; today: string }) {
         <section className={s.frame}>
           <h2>{w("offerTitle")}</h2>
           <p>{w("offerLetter")}</p>
+          <label className={s.field}>{w("typedName")}
+            <input value={name} disabled={ro}
+              onChange={(e) => setName(e.target.value)} /></label>
           <div className={s.row}>
             <OfferButton id={link.id} on={today} decision="accept"
-              disabled={ro} />
+              disabled={ro || name.trim() === ""} typedName={name} />
             <OfferButton id={link.id} on={today} decision="decline"
-              disabled={ro} />
+              disabled={ro} typedName="" />
           </div>
+          <p className={s.muted}>{w("demoNothing")}</p>
+        </section>
+      )}
+      {v.canWithdraw && (
+        <section className={s.frame}>
+          <h2>{w("withdrawTitle")}</h2>
+          <p className={s.muted}>{w("withdrawLede")}</p>
+          <label className={s.field}>{w("withdrawReason")}
+            <input value={reason} disabled={ro}
+              onChange={(e) => setReason(e.target.value)} /></label>
+          <button type="button" className={`${b.btn} ${b.danger}`}
+            disabled={ro} onClick={() => dispatch({ type: "cand-withdraw",
+              id: link.id, reason: reason.trim(), on: today })}>
+            {w("withdrawDo")}</button>
           <p className={s.muted}>{w("demoNothing")}</p>
         </section>
       )}
@@ -123,7 +143,7 @@ function Portal({ link, today }: { link: CandLink; today: string }) {
 }
 
 function OfferButton(p: { id: string; on: string; decision: OfferDecision;
-  disabled: boolean }) {
+  disabled: boolean; typedName: string }) {
   const w = useCandWords();
   const { dispatch } = useDemo();
   const accept = p.decision === "accept";
@@ -131,7 +151,7 @@ function OfferButton(p: { id: string; on: string; decision: OfferDecision;
     <button type="button" disabled={p.disabled}
       className={`${b.btn} ${accept ? b.primary : b.secondary}`}
       onClick={() => dispatch({ type: "cand-offer", id: p.id,
-        decision: p.decision, on: p.on })}>
+        decision: p.decision, on: p.on, typedName: p.typedName })}>
       {w(accept ? "accept" : "decline")}
     </button>
   );

@@ -1,0 +1,74 @@
+{
+ "hr": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "gm": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "manager": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "employee": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "it": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "finance_officer": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "accountant": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "pro_coordinator": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "office_admin": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "compliance_officer": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "fleet_manager": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "recruiter": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "branch_manager": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "auditor_readonly": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "sales_manager": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "sales_rep": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "service_manager": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ],
+ "service_agent": [
+  "#/candidate/cand_00000000000000000000000000000000",
+  "#/item/rec-candidate/cand-001"
+ ]
+}

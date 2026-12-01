@@ -1,0 +1,58 @@
+{
+ "hr": [
+  "#/preboarding/board",
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "gm": [
+  "#/preboarding/board",
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "manager": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "employee": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "it": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "finance_officer": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "accountant": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "pro_coordinator": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "office_admin": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "compliance_officer": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "fleet_manager": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "recruiter": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "branch_manager": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "auditor_readonly": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "sales_manager": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "sales_rep": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "service_manager": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ],
+ "service_agent": [
+  "#/preboarding/join/pre_00000000000000000000000000000000"
+ ]
+}

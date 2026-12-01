@@ -80,8 +80,11 @@ export interface ReportRow {
   code: string;
   name: string;
   nameAr: string;
+  /** False for a benefit with no money value: shows "No value". */
+  hasValue: boolean;
   eligible: number;
   requested: number;
+  /** Signed off, or ended inside the year: each one costs the year. */
   signed: number;
   costFils: number;
 }
@@ -103,10 +106,12 @@ export function benefitReport(items: readonly CatalogueEntry[],
       code: i.code,
       name: i.name,
       nameAr: i.nameAr,
+      hasValue: i.costFils > 0,
       eligible: [...grades.values()].filter((g) => isEligible(i, g)).length,
       requested: mine.filter((r) => r.status === "requested").length,
-      signed: mine.filter((r) => r.status === "signed-off" &&
-        r.start <= yEnd && (r.end === null || r.end >= yStart)).length,
+      signed: mine.filter((r) => (r.status === "signed-off" ||
+        r.status === "ended") && r.start <= yEnd &&
+        (r.end === null || r.end >= yStart)).length,
       costFils: cost.rows.find((x) => x.code === i.code)?.costFils ?? 0,
     };
   });

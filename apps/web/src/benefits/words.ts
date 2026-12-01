@@ -112,6 +112,15 @@ export const BEN_WORDS = {
   // NEEDS NATIVE REVIEW
   total: p("Total", "المجموع"),
   // NEEDS NATIVE REVIEW
+  whyFigure: p("Why this figure: each cost is the value of a benefit " +
+    "times the months or years it runs in {year}. Only signed-off and " +
+    "ended benefits count. Each count is the number of people with it. " +
+    "The total is the sum of the rows.",
+  "لماذا هذا الرقم: كل تكلفة هي قيمة الميزة مضروبة في عدد الأشهر أو " +
+    "السنوات التي تسري فيها في {year}. تُحتسب المزايا الموقعة والمنتهية " +
+    "فقط. كل عدد هو عدد الأشخاص الذين لديهم الميزة. المجموع هو مجموع " +
+    "الصفوف."),
+  // NEEDS NATIVE REVIEW
   tabBenefits: p("Benefits", "المزايا"),
   // NEEDS NATIVE REVIEW
   pbTitle: p("Benefits and perks", "المزايا والمنافع"),

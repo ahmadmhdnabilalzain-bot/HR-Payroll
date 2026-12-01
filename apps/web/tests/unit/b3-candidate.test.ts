@@ -140,7 +140,8 @@ describe("candidate portal: offer decisions", () => {
   const offered = record({ status: "offer-made" });
 
   it("accept hires and decline declines, and nothing else", () => {
-    expect(decideOffer(offered, "accept", TODAY).status).toBe("hired");
+    expect(decideOffer(offered, "accept", TODAY, "Test Name").status)
+      .toBe("hired");
     expect(decideOffer(offered, "decline", TODAY).status).toBe("declined");
     expect(() => decideOffer(offered, "approve" as never, TODAY))
       .toThrow("only accept or decline");
