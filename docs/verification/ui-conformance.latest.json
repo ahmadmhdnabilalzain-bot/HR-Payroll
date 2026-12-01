@@ -662,17 +662,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No run yet.\"",
-    "\"No run yet.\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
