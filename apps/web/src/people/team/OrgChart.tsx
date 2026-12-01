@@ -10,7 +10,8 @@ import { PageHead } from "../../ui/templates";
 import { type PdfDoc } from "../../pdf";
 import { DownloadDoc } from "../../ui/DownloadDoc";
 import { profileHref } from "./common";
-import { fill, W } from "./words";
+import { fill } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
 import s from "./org.module.css";
 import { Avatar } from "../../ui/Avatar";
 import { Footnote } from "../../components/explain";
@@ -151,14 +152,15 @@ export function OrgChart(q0: { focus?: string | undefined }) {
   };
   const depts = [...new Set(root.children.map((k) => k.departmentText))];
   const tone = (d: string): number => (depts.indexOf(d) % 4) + 1;
-  const w = W.org;
+  const { t } = useLocale();
   const withKids = [...all.values()].filter((x) =>
     x.node.children.length > 0).map((x) => x.node.employeeId);
   return (
     <div className={s.page}>
-      <PageHead title={w.title} lede={w.lede} actions={(
-        <DownloadDoc doc={(): PdfDoc => ({ kind: "list", title: w.title,
-          subtitle: w.lede, sections: [{ table: { columns: ["Person",
+      <PageHead title={t("team.orgTitle")} lede={t("team.orgLede")} actions={(
+        <DownloadDoc doc={(): PdfDoc => ({ kind: "list",
+          title: t("team.orgTitle"),
+          subtitle: t("team.orgLede"), sections: [{ table: { columns: ["Person",
             "Title", "Department", "Reports to", "Team"],
           rows: [...all.values()].map((x) => [x.node.name, x.node.title,
             x.node.departmentText, x.parent === null ? "\u2013"
@@ -168,23 +170,24 @@ export function OrgChart(q0: { focus?: string | undefined }) {
       <div className={s.tools}>
         <label className={s.search} htmlFor={searchId}>
           <Icon name="search" size={18} />
-          <span className="visually-hidden">{w.find}</span>
+          <span className="visually-hidden">{t("team.orgFind")}</span>
           <input id={searchId} type="search" value={q} autoComplete="off"
-            spellCheck={false} placeholder={w.findHint}
+            spellCheck={false} placeholder={t("team.orgFindHint")}
             onChange={(e) => setQ(e.target.value)} />
         </label>
         <div className={s.expand}>
           <button type="button" className={`${b.btn} ${b.secondary} ${s.tall}`}
-            onClick={() => setOpen(new Set(withKids))}>{w.expandAll}</button>
+            onClick={() => setOpen(new Set(withKids))}>
+            {t("team.orgExpandAll")}</button>
           <button type="button" className={`${b.btn} ${b.quiet} ${s.tall}`}
             onClick={() => setOpen(new Set([root.employeeId]))}>
-            {w.collapseAll}</button>
+            {t("team.orgCollapseAll")}</button>
         </div>
         {all.has(me) && (
           <button type="button" className={`${b.btn} ${b.secondary} ${s.tall}`}
             onClick={findMe} data-find-me="">{G.org.findMe}</button>)}
         <span className={s.count} aria-live="polite">
-          {fill(w.shown, { n: matches, total: all.size })}
+          {t("team.orgShown", { n: matches, total: all.size })}
         </span>
       </div>
       <div className={s.filters} role="group" aria-label={G.org.filters}>
@@ -209,15 +212,15 @@ export function OrgChart(q0: { focus?: string | undefined }) {
       )}
       {keep !== null && matches === 0 ? (
         <div className={s.empty}>
-          <p>{fill(w.none, { q: q.trim() })}</p>
+          <p>{t("team.orgNone", { q: q.trim() })}</p>
           <button type="button" className={s.clear}
             onClick={() => {
               setQ(""); setDept(""); setGrade(""); setPlace("");
-            }}>{w.clear}</button>
+            }}>{t("team.orgClear")}</button>
         </div>
       ) : (
         <div className={s.card} ref={box} onKeyDown={onKey}
-          role="group" aria-label={w.tree}>
+          role="group" aria-label={t("team.orgTree")}>
           <ul className={s.tree}>
             <Branch node={root} depth={0} parentPlace={null} keep={keep}
               hit={hit} isOpen={isOpen} toggle={toggle} tone={tone}
@@ -334,18 +337,18 @@ function Branch(p: BranchProps) {
     keep.has(k.employeeId));
   const expanded = kids.length > 0 && p.isOpen(n.employeeId);
   const list = useRef<HTMLUListElement>(null);
+  const { t } = useLocale();
   useOpening(list, expanded);
   if (keep !== null && !keep.has(n.employeeId)) return null;
   const team = sizeOf(n) - 1;
-  const w = W.org;
   const place = p.parentPlace !== n.locationText ? n.locationText : null;
-  const size = team === 1 ? w.one : fill(w.people, { n: team });
+  const size = t("team.orgPeople", { n: team, count: team });
   const toggle = kids.length > 0 ? (
     <button type="button" className={s.toggle}
       aria-expanded={expanded} aria-controls={`team-${n.employeeId}`}
       disabled={keep !== null}
-      aria-label={`${p.depth <= 1 ? `${size}. ` : ""}${fill(expanded
-        ? w.close : w.open, { name: n.name })}`}
+      aria-label={`${p.depth <= 1 ? `${size}. ` : ""}${t(expanded
+        ? "team.orgClose" : "team.orgOpen", { name: n.name })}`}
       onClick={() => p.toggle(n.employeeId)}>
       {p.depth <= 1 && <span className={s.toggleText}>{size}</span>}
       <Icon name={expanded ? "chevronDown" : "chevronEnd"} size={16} />
@@ -366,7 +369,7 @@ function Branch(p: BranchProps) {
       {p.depth <= 1 && (
         <div className={s.foot}>
           {toggle ?? (team === 0 && p.depth === 1 && (
-            <span className={s.solo}>{W.org.noTeam}</span>))}
+            <span className={s.solo}>{t("team.orgNoTeam")}</span>))}
         </div>
       )}
       {expanded && (

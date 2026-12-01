@@ -3,7 +3,7 @@ import type { CostCentreView } from "../../demo/data/team-types";
 import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import { FilterList } from "../../ui/templates";
-import { W } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
 import s from "./team.module.css";
 
 interface Row {
@@ -22,32 +22,34 @@ interface Row {
 export function CostCentres() {
   const { data } = useDemo();
   const list = data.team.costCentres();
-  const w = W.centres;
+  const { t } = useLocale();
   const rows: Row[] = list.map((x) => ({ key: x.code,
     name: x.departmentText, code: x.code, slips: x.payslips,
     gross: x.monthlyGross.value }));
   const total = fils(list.reduce((n, x) =>
     n + BigInt(x.monthlyGross.value), 0n));
   return (
-    <FilterList title={w.title} lede={w.lede} rows={rows}
+    <FilterList title={t("team.cenTitle")} lede={t("team.cenLede")}
+      rows={rows}
       actions={(
         <span className={s.total}>
-          <span>{w.total}</span> <Money value={total} size="lg" />
+          <span>{t("team.cenTotal")}</span> <Money value={total} size="lg" />
         </span>
       )}
       rowKey={(r) => r.key}
       searchText={(r) => `${r.name} ${r.code}`}
       columns={[
-        { key: "n", label: w.dept, render: (r) => (
+        { key: "n", label: t("team.cenDept"), render: (r) => (
           <span className={s.name}>
             <span>{r.name}</span>
             <span className={s.sub}>{r.code}</span>
           </span>) },
-        { key: "p", label: w.slips, end: true,
-          render: (r) => `${r.slips} payslips` },
-        { key: "g", label: w.gross, end: true,
+        { key: "p", label: t("team.cenSlips"), end: true,
+          render: (r) => t("team.cenSlipCount",
+            { n: r.slips, count: r.slips }) },
+        { key: "g", label: t("team.cenGross"), end: true,
           render: (r) => <Money value={r.gross} size="sm" /> },
       ]}
-      empty={w.empty} />
+      empty={t("team.cenEmpty")} />
   );
 }

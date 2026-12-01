@@ -1,7 +1,7 @@
 import { useDemo } from "../../demo/state";
 import { RecordTabs } from "../../ui/templates";
 import { Progress } from "./common";
-import { fill, W } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
 import s from "./team.module.css";
 
 /**
@@ -14,13 +14,14 @@ export function Sites() {
   const ov = data.team.overview();
   const depts = new Set(sites.flatMap((x) =>
     x.byDepartment.map((d) => d.departmentId)));
-  const w = W.sites;
+  const { t } = useLocale();
   return (
-    <RecordTabs title={w.title}
-      lede={`${w.lede} ${fill(W.overview.asOf, { date: ov.asOf.display })}.`}
-      stats={[{ label: W.overview.figure, value: ov.headcount },
-        { label: w.siteCount, value: sites.length },
-        { label: w.deptCount, value: depts.size }]}
+    <RecordTabs title={t("team.sitesTitle")}
+      lede={`${t("team.sitesLede")} ` +
+        `${t("team.ovAsOf", { date: ov.asOf.display })}.`}
+      stats={[{ label: t("team.ovFigure"), value: ov.headcount },
+        { label: t("team.sitesSiteCount"), value: sites.length },
+        { label: t("team.sitesDeptCount"), value: depts.size }]}
       tabs={sites.map((x) => ({ id: x.location, label: x.locationText,
         render: () => {
           const most = Math.max(1, ...x.byDepartment.map((d) => d.count));

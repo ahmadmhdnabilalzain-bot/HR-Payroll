@@ -69,6 +69,10 @@ const walks = [
   shard("nodead-clicks", "walks", 75, spec("no-dead-clicks")),
   shard("nodead-dashboards", "walks", 20, spec("no-dead-dashboards")),
   shard("nodead-home", "walks", 25, spec("no-dead-home")),
+  // Control overlaps and cut-off controls, one shard per seat (the
+  // spec's titles end "<seat> <size>", so the grep picks one seat).
+  ...["hr", "gm"].map((seat) => shard(`overlap-${seat}`, "walks", 240,
+    spec("overlap"), { grep: `cover: ${seat} `, project: "desktop" })),
   shard("leak-bank-hidden", "walks", 60, spec("leak-scan"),
     { grep: "no amount shows while hidden: [a-z_]+$",
       project: "desktop" }),

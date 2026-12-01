@@ -4,20 +4,22 @@ import { useDemo } from "../../demo/state";
 import { Money } from "../../ui/Money";
 import { FilterList } from "../../ui/templates";
 import { profileHref, Status } from "./common";
-import { fill, W } from "./words";
+import { useLocale } from "../../i18n/LocaleProvider";
+import type { T } from "../../i18n/t";
 import s from "./team.module.css";
 
-const word = (x: StaffPosition): string => x.vacantSince === null
-  ? x.statusText : `${x.statusText} since ${x.vacantSince.display}`;
+const word = (x: StaffPosition, t: T): string => x.vacantSince === null
+  ? x.statusText
+  : `${x.statusText} ${t("team.posSince", { date: x.vacantSince.display })}`;
 
 /** Who sits in a seat, or what is open about it. */
-function whoText(x: StaffPosition): string {
+function whoText(x: StaffPosition, t: T): string {
   if (x.incumbentName !== null) return x.incumbentName;
   if (x.pendingHire !== null) return x.pendingHire;
   if (x.formerIncumbentName !== null) {
-    return `Was ${x.formerIncumbentName}`;
+    return t("team.posWhoWas", { name: x.formerIncumbentName });
   }
-  return "Open";
+  return t("team.posWhoOpen");
 }
 
 /**
@@ -31,43 +33,47 @@ export function Positions() {
     rank(a) - rank(b));
   const seats = data.team.seats();
   const open = seats.reduce((n, d) => n + d.vacant + d.onHold, 0);
-  const w = W.positions;
+  const { t } = useLocale();
   const tone = (x: StaffPosition) => x.status === "filled" ? "ok" as const
     : x.status === "on-hold" ? "plain" as const : "warn" as const;
   return (
-    <FilterList title={w.title}
-      lede={`${w.lede} ${fill("{n} open.", { n: open })}`}
+    <FilterList title={t("team.posTitle")}
+      lede={`${t("team.posLede")} ${t("team.posOpenCount",
+        { n: open, count: open })}`}
       rows={rows} rowKey={(x) => x.id}
       searchText={(x) => `${x.title} ${x.departmentText} ${x.locationText} ` +
-        whoText(x)}
+        whoText(x, t)}
       segments={[
-        { id: "all", label: w.all, match: () => true },
-        { id: "filled", label: w.filled, match: (x) => x.status === "filled" },
-        { id: "vacant", label: w.vacant, match: (x) => x.status === "vacant" },
-        { id: "hold", label: w.hold, match: (x) => x.status === "on-hold" },
+        { id: "all", label: t("team.posAll"), match: () => true },
+        { id: "filled", label: t("team.posFilled"),
+          match: (x) => x.status === "filled" },
+        { id: "vacant", label: t("team.posVacant"),
+          match: (x) => x.status === "vacant" },
+        { id: "hold", label: t("team.posHold"),
+          match: (x) => x.status === "on-hold" },
       ]}
       // A seat nobody holds opens the vacancies, where it is filled.
       rowHref={(x) => x.incumbentId === null
         ? hrefOf("people", "moves", "vacancies")
         : profileHref(x.incumbentId)}
       columns={[
-        { key: "seat", label: w.seat, render: (x) => (
+        { key: "seat", label: t("team.posSeat"), render: (x) => (
           <span className={s.name}>
             <span>{x.title}</span>
             <span className={s.sub}>
               {x.departmentText}, {x.locationText.split(",")[0]}
             </span>
           </span>) },
-        { key: "who", label: w.who, render: whoText },
-        { key: "st", label: w.status,
-          render: (x) => <Status tone={tone(x)}>{word(x)}</Status> },
-        { key: "band", label: w.band, end: true, render: (x) => (
+        { key: "who", label: t("team.posWho"), render: (x) => whoText(x, t) },
+        { key: "st", label: t("team.posStatus"),
+          render: (x) => <Status tone={tone(x)}>{word(x, t)}</Status> },
+        { key: "band", label: t("team.posBand"), end: true, render: (x) => (
           <span>
             <Money value={x.basicMin.value} size="sm" tween={false} />
-            {" to "}
+            {" "}{t("team.posBandTo")}{" "}
             <Money value={x.basicMax.value} size="sm" tween={false} />
           </span>) },
       ]}
-      empty={w.empty} />
+      empty={t("team.posEmpty")} />
   );
 }
