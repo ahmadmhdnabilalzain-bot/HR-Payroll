@@ -15,13 +15,11 @@ export function Panel(p: { title: string; label?: string | undefined;
   children: ReactNode; className?: string | undefined }) {
   const id = useId();
   return (
-    <section aria-label={p.label ?? p.title}>
-      <Card as="section" labelledBy={id} pad="md"
-        className={p.className}>
-        <SectionHeader level={2} id={id} title={p.title} />
-        <div className={s.block}>{p.children}</div>
-      </Card>
-    </section>
+    <Card as="section" ariaLabel={p.label ?? p.title} pad="md"
+      className={p.className}>
+      <SectionHeader level={2} id={id} title={p.title} />
+      <div className={s.block}>{p.children}</div>
+    </Card>
   );
 }
 

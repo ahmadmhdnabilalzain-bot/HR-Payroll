@@ -30,8 +30,7 @@ export function Check(p: { code?: string }) {
   return (
     <div className={v.page}>
       <PageHead title={V.checkTitle} lede={V.checkLede} />
-      <section aria-label={V.checkTitle}>
-      <Card pad="lg">
+      <Card pad="lg" as="section" ariaLabel={V.checkTitle}>
         <form className={v.checkForm} onSubmit={submit} noValidate>
           <label>
             <span>{V.codeLabel}</span>
@@ -61,7 +60,6 @@ export function Check(p: { code?: string }) {
         </div>
         <p className={v.note}>{data.verify.note}</p>
       </Card>
-      </section>
     </div>
   );
 }
