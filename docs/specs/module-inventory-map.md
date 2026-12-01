@@ -68,6 +68,7 @@ owns a state slice.
 | `locationtrail` | locationtrail | - | hr, gm | trail | - | yes |
 | `mileage` | mileage | - | hr, gm | mileage | - | yes |
 | `streaks` | streaks | - | hr, gm | streaks | - | yes |
+| `b6-switches` | b6 | - | hr, gm | b6 | - | - |
 | `dataimport` | dataimport | - | all | dimport | - | yes |
 | `calsync` | calsync | - | all | same | - | yes |
 | `docgaps` | docgaps | - | all | same | - | yes |

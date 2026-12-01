@@ -21,6 +21,7 @@ import {
 } from "../../src/demo/state";
 import { LocaleProvider } from "../../src/i18n/LocaleProvider";
 import { createT } from "../../src/i18n/t";
+import { b6AreaOn, resetB6 } from "../../src/b6/gate";
 import { AREAS } from "../../src/locationtrail/areas";
 import {
   agreedExplain,
@@ -70,7 +71,10 @@ describe("off by default: the untouched story", () => {
     expect(trackingOn(INITIAL.locTrail, ME)).toBe(false);
   });
   it("no area is listed in a panel of the default story", () => {
-    for (const a of AREAS) expect(a.status, a.id).toBe("planned");
+    // The areas are live, but the B6 gate hides them while the switch is
+    // off (nav/registry.ts isReachable), so the default story lists none.
+    resetB6();
+    for (const a of AREAS) expect(b6AreaOn(a.id), a.id).toBe(false);
   });
 });
 

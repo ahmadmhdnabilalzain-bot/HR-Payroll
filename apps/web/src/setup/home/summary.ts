@@ -120,6 +120,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.hire-rules": "Job templates and who signs a hiring request",
   "setup.workflows": "Custom sign-off routes, off until switched on",
   "talentsw.setup": "Switch the talent extras on or off",
+  "b6.switches": "Switch the four time features on or off",
   "payprop.table": "Rating bands and budget pool for pay proposals",
   "verify.settings": "Background check types and how long cases are kept",
   "setup.teams": "Decision messages in Teams",
