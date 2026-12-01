@@ -86,6 +86,8 @@ const walks = [
   shard("leak-bank-xtra", "walks", 60, spec("leak-scan"),
     { grep: "no amount shows while hidden with extras on: [a-z_]+$",
       project: "desktop" }),
+  shard("leak-bank-finance", "walks", 30, spec("leak-scan"),
+    { grep: "finance switches on: [a-z_]+$", project: "desktop" }),
   ...["najma", "mirsal", "elnilein"].map((t) => shard(`leak-${t}`, "walks",
     45, spec("leak-scan"), { grep: `while hidden: ${t},`,
       project: "desktop" })),
