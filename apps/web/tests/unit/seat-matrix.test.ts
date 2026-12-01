@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
-import { allSeatHolders, seatRole } from "../../src/demo/seats";
+import { allSeatHolders, seatHolders, seatRole } from "../../src/demo/seats";
+import {
+  FEATURE_OFF, mirrorFeatures, resetFeatures,
+} from "../../src/feature-switch/mirror";
 import { canSee } from "../../src/demo/time-off";
 import { parseHash } from "../../src/demo/route";
 import { registry } from "../../src/kernel/registry";
@@ -184,18 +187,41 @@ describe("the demo's seat holders", () => {
       // The chairman's board has its own sign-in card (shell/SignIn.tsx)
       // and no roster person, so it is the one demo seat held outside
       // the holders. Every other demo seat must have a holder, or the
-      // role menu never offers it.
-      const board = new Set<GrantId>(["chairman_readonly"]);
-      const held = new Set(holders.flatMap((h) => h.grants));
-      const demo = GRANTS.filter((g) => g.status === "demo");
-      const unheld = demo.filter((g) => !held.has(g.id) && !board.has(g.id))
-        .map((g) => g.id);
-      expect(unheld).toEqual([]);
-      for (const h of holders) {
-        for (const g of h.grants) expect([h.id, g, grantOf(g).status])
-          .toEqual([h.id, g, "demo"]);
+      // role menu never offers it. The sales and service desk seats are
+      // held only while their "sales-seats" switch is on, so it is on here.
+      mirrorFeatures({ ...FEATURE_OFF, "sales-seats": true });
+      try {
+        const all = allSeatHolders();
+        const board = new Set<GrantId>(["chairman_readonly"]);
+        const held = new Set(all.flatMap((h) => h.grants));
+        const demo = GRANTS.filter((g) => g.status === "demo");
+        const unheld = demo.filter((g) => !held.has(g.id) && !board.has(g.id))
+          .map((g) => g.id);
+        expect(unheld).toEqual([]);
+        for (const h of all) {
+          for (const g of h.grants) expect([h.id, g, grantOf(g).status])
+            .toEqual([h.id, g, "demo"]);
+        }
+      } finally {
+        resetFeatures();
       }
     });
+
+  it("the default role menu offers only the default seats", () => {
+    // The sales and service desk seats come with their switch (OFF by
+    // default), so the default menu keeps the ten seats it had before.
+    resetFeatures();
+    const off = Object.keys(seatHolders(d)).sort();
+    expect(off).toHaveLength(10);
+    expect(off).not.toContain("emp-013");
+    mirrorFeatures({ ...FEATURE_OFF, "sales-seats": true });
+    try {
+      expect(Object.keys(seatHolders(d))).toHaveLength(14);
+      expect(seatHolders(d)["emp-013"]).toHaveLength(1);
+    } finally {
+      resetFeatures();
+    }
+  });
 });
 
 /**

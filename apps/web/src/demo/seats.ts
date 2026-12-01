@@ -1,5 +1,6 @@
 import { grantOf, type GrantId } from "../nav/seats";
 import { registry } from "../kernel/registry";
+import { featureOn, type FeatureId } from "../feature-switch/mirror";
 import type { DemoData } from "./data/types";
 import type { Role } from "./state";
 
@@ -18,6 +19,9 @@ export interface SeatHolder {
   id: string;
   job: string;
   grants: readonly GrantId[];
+  /** The Setup switch the seat belongs to. Off: the seat is not offered
+   * at sign-in (the role menu keeps the default seats). */
+  feature?: FeatureId;
 }
 
 export const SEAT_HOLDERS: readonly SeatHolder[] = [
@@ -37,11 +41,14 @@ export const SEAT_HOLDERS: readonly SeatHolder[] = [
   { id: "emp-025", job: "aml-analyst", grants: ["auditor_readonly"] },
 ];
 
-/** Every seat holder: the base list, then each module's (its seats go
- * with its folder). Read at call time: the registry builds on first use. */
+/** Every seat holder on offer: the base list, then each module's (its
+ * seats go with its folder), less the seats whose Setup switch is off.
+ * Read at call time: the registry builds on first use, and the switch
+ * mirror is written on each render. */
 export function allSeatHolders(): readonly SeatHolder[] {
   return [...SEAT_HOLDERS,
-    ...registry().modules.flatMap((m) => m.seats?.() ?? [])];
+    ...registry().modules.flatMap((m) => m.seats?.() ?? [])]
+    .filter((h) => h.feature === undefined || featureOn(h.feature));
 }
 
 /** The seat holders who are on this company's roster, by id. */

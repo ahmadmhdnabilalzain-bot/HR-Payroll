@@ -9,7 +9,9 @@
  * pension journal, shown inline on the pension pages; it owns no area),
  * the four pay extras (acct-split, bank-direct, dews, bonus-pool) and the
  * three B3 features (pre-boarding, the candidate portal, benefits and
- * perks). The navigation registry and the section views have no state in
+ * perks), and the sales and service desk seats (the four seats the CRM
+ * module brings, read by `seatHolders` in demo/seats.ts). The navigation
+ * registry and the section views have no state in
  * hand (they take only a role, an area id or a section name), so the
  * switch slice writes the current switches here whenever they change,
  * and `featureAreaOn`, `featureSectionOn` read them. Writing the same
@@ -19,7 +21,8 @@ export type FeatureId = "projects" | "forecast" | "demo-connectors" |
   "ip-allow-list" | "sign-in-code" | "support-access" | "uae-pass" |
   "sso" | "webhooks" | "notices" | "directory-sync" | "notice-channels" |
   "esign-provider" | "pension-extras" | "acct-split" | "bank-direct" |
-  "dews" | "bonus-pool" | "preboarding" | "candidate" | "benefits";
+  "dews" | "bonus-pool" | "preboarding" | "candidate" | "benefits" |
+  "sales-seats";
 
 /** The features the switch screen lists (`Switches.tsx`). The pay extras
  * (acct-split, bank-direct, dews, bonus-pool) come after the rest; each is
@@ -27,7 +30,8 @@ export type FeatureId = "projects" | "forecast" | "demo-connectors" |
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
   "demo-connectors", "ip-allow-list", "sign-in-code", "support-access",
   "uae-pass", "sso", "webhooks", "notices", "pension-extras", "acct-split",
-  "bank-direct", "dews", "bonus-pool", "preboarding", "candidate", "benefits"];
+  "bank-direct", "dews", "bonus-pool", "sales-seats", "preboarding",
+  "candidate", "benefits"];
 
 /** The three B8 features: each has its own Setup switch (see `Switch.tsx`). */
 export const B8_FEATURE_IDS: readonly FeatureId[] = ["directory-sync",
@@ -46,7 +50,8 @@ export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
   notices: false, "directory-sync": false, "notice-channels": false,
   "esign-provider": false, "pension-extras": false, "acct-split": false,
   "bank-direct": false, dews: false, "bonus-pool": false,
-  preboarding: false, candidate: false, benefits: false };
+  preboarding: false, candidate: false, benefits: false,
+  "sales-seats": false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
