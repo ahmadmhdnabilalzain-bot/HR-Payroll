@@ -241,7 +241,7 @@ async function correctionFlow(ctx: Ctx, hit: Hitter, o: { owner: string;
   await hit("recordOtherPayment", o.owner, o.c, { id: p1.body.id },
     { reference: "CONF-1" });
   await hit("downloadOtherPaymentFile", o.owner, o.c, { id: p1.body.id });
-  await hit("attachOtherPaymentStatementLine", o.owner, o.c,
+  await hit("attachOtherPaymentStatementLine", o.owner2, o.c,
     { id: p1.body.id }, { reference: "CONF-1", date: "2026-03-12",
       amount: "10.00" });
   const p2 = await hit("createOtherPayment", o.owner, o.c, {}, op);
