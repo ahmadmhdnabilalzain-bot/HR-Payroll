@@ -2,8 +2,9 @@ import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { amountsHidden, maskMoney } from "../../ui/mask";
+import { Avatar, Card, SectionHeader } from "../../ui/kit";
 import { inboxNotices } from "./model";
-import s from "./inbox.module.css";
+import s from "./inbox-pages.module.css";
 
 /** Notices for the viewer's place: pinned first, then newest. */
 export function NoticeList(p: { limit: number }) {
@@ -12,21 +13,21 @@ export function NoticeList(p: { limit: number }) {
   const all = inboxNotices(data, state);
   const shown = all.slice(0, p.limit);
   return (
-    <section className={s.panel} aria-labelledby="notices-title">
-      <header className={s.head}>
-        <h2 id="notices-title" className={s.title}>{t("inbox.notices")}</h2>
-        {all.length > shown.length && (
+    <Card as="section" labelledBy="notices-title" pad="md">
+      <SectionHeader id="notices-title" title={t("inbox.notices")}
+        action={all.length > shown.length ? (
           <a className={s.more} href={hrefOf("home", "notices")}>
             {t("inbox.allNotices")}
           </a>
-        )}
-      </header>
+        ) : undefined} />
       {shown.length === 0 ? (
         <p className={s.empty}>{t("inbox.noticesEmpty")}</p>
       ) : (
         <ul className={s.list}>
           {shown.map((n) => (
-            <li key={n.id} className={`${s.row} ${s.linkRow} ${s.stretch}`}>
+            <li key={n.id} className={`${s.row} ${s.rowLink}`}>
+              <Avatar id={n.postedBy.employeeId} name={n.postedBy.name}
+                size={32} />
               {/* The title's link covers the notice: its record. */}
               <div className={s.main}>
                 <a className={`${s.what} ${s.stretched}`}
@@ -43,6 +44,6 @@ export function NoticeList(p: { limit: number }) {
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }
