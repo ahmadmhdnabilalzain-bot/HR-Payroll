@@ -1,4 +1,8 @@
 import { mirrorTalent } from "../talentx/switch/mirror";
+import { mirrorB3 } from "../b3/mirror";
+import { preEnabled } from "../preboarding/state";
+import { candEnabled } from "../candidateportal/switch";
+import { benEnabled } from "../benefits/switch";
 import {
   createContext,
   useContext,
@@ -222,6 +226,8 @@ export function DemoProvider(p: { source: DemoSource;
     });
   usePersistStory(state);
   mirrorTalent(state.talentOn);
+  mirrorB3({ preboarding: preEnabled(state), candidate: candEnabled(state),
+    benefits: benEnabled(state) });
   const { newHires, decided, reqSteps, reqMade, salaryHolds, selPay,
     resignations, resignMarks, resignChanges, newEndings } = state;
   const data = useMemo(() => withSplits(withHolds(withMe(
