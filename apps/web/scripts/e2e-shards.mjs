@@ -62,6 +62,9 @@ const quick = [
   // matrix is `pnpm e2e:devices` (e2e/devices/run.mjs), not a shard.
   q("devices", 10, { project: "desktop" }),
   q("scenarios", 20),
+  // LEDGER b7: the three finance features behind their Setup switches.
+  shard("b7-finance", "quick", 25, spec("b7-finance-switch",
+    "b7-finance-connectors", "b7-finance-filedrop", "b7-finance-einvx")),
 ];
 
 const walks = [
