@@ -11,7 +11,7 @@ import type { Area } from "../nav/types";
 export const AREAS: readonly Area[] = [
   { id: "time.readers", section: "time", group: "attendance",
     label: { en: "Reader sync", ar: "مزامنة أجهزة القراءة" },
-    status: "live", archetype: "LF", roles: ["it"],
+    status: "live", archetype: "LF", roles: ["hr", "gm", "it"],
     route: { section: "readers" },
     keywords: "reader sync live biometric face fingerprint card kiosk " +
       "demo reader connector health cursor" },

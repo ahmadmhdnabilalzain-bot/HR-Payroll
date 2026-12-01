@@ -16,9 +16,9 @@ type Case = { name: string; route: AreaRoute; open: readonly string[] };
 
 const CASES: readonly Case[] = [
   { name: "reader sync register", route: { section: "readers" },
-    open: ["it"] },
+    open: ["hr", "gm", "it"] },
   { name: "reader sync runs", route: { section: "readers", rest: ["runs"] },
-    open: ["it"] },
+    open: ["hr", "gm", "it"] },
   { name: "location trail setup", route: { section: "trail",
     rest: ["setup"] }, open: ["hr", "gm"] },
   { name: "location trail people", route: { section: "trail",

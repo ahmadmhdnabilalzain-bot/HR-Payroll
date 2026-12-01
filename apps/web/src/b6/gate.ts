@@ -31,9 +31,12 @@ const AREA_FEATURE: Readonly<Record<string, B6Id>> = {
   "mileage.setup": "mileage",
 };
 
-/** Route sections that belong to each feature (views are guarded). */
+/**
+ * Route sections whose view answers "not on" while the switch is off.
+ * Readers is not here: its own page shows "switched off" and holds the
+ * switch (IT reaches it by URL only; navigation hides it).
+ */
 const SECTION_FEATURE: Readonly<Record<string, B6Id>> = {
-  readers: "readers",
   trail: "location",
   streaks: "streaks",
   mileage: "mileage",
