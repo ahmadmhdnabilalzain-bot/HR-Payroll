@@ -362,8 +362,14 @@
 /* Phone: sections move to a bottom bar; the top keeps the tools. */
 @media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
   .inner {
-    gap: var(--space-1);
-    padding-inline: var(--space-3);
+    gap: 2px;
+    padding-inline: 6px;
+  }
+
+  /* The brand mark narrows so the five 44 px tools fit a 360 px phone
+   * (the bar measured 36 px too wide with the full wordmark). */
+  .brand {
+    padding-inline-start: 0;
   }
 
   .langBtn {
@@ -411,7 +417,7 @@
 
   .brand :global(.wordmark) {
     block-size: auto;
-    inline-size: 92px;
+    inline-size: 78px;
   }
 
   .search {
