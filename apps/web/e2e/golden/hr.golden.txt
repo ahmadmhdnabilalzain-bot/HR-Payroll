@@ -11190,17 +11190,17 @@ Waiting for sign-off
 3
 4 Why this figure
 7
-A2 Open floor 29.9 53 4556 8.0
+A2 Open floor 29.9 Why this figure 53 Why this figure 4556 Why this figure 8.0 Why this figure
 All pages
 Arabic text is checked by an automated method and has not been reviewed by a native speaker
 Ask, search or run a command
 B3 Project floor
-B3 Project floor 8.1 23 2968 19.3
+B3 Project floor 8.1 Why this figure 23 Why this figure 2968 Why this figure 19.3 Why this figure
 B3 Project floor is used under 30% of its seats on Wednesdays, Thursdays, Fridays: consider closing it that day.
 Book the review
 Building and energy
 C1 Meeting rooms
-C1 Meeting rooms 7.6 15 1430 9.9
+C1 Meeting rooms 7.6 Why this figure 15 Why this figure 1430 Why this figure 9.9 Why this figure
 C1 Meeting rooms is used under 30% of its seats on Fridays: consider closing it that day.
 Case binder
 Corporate tax flags
@@ -11220,7 +11220,7 @@ Hiring return
 Home
 How much each zone is used and what it costs in energy, as counts and kWh. No one is identified.
 Inbox
-L0 Lobby and reception 7.5 13 1234 8.7
+L0 Lobby and reception 7.5 Why this figure 13 Why this figure 1234 Why this figure 8.7 Why this figure
 Leave as it is
 Midday-break evidence
 MubinFlow demo: fictional data
@@ -11247,7 +11247,7 @@ Time abroad
 To look at
 Used under, percent of seats
 Why this figure
-Zone Average occupancy Peak occupancy Energy (kWh) kWh per occupant-day Figures
+Zone Average occupancy Peak occupancy Energy (kWh) kWh per occupant-day
 Zones
 Zones to look at
 [aria-label] 10 waiting
@@ -33369,40 +33369,40 @@ Weekend or public holiday (not counted)
 Who is off
 Your balance
 Youssef Adel
-[aria-label] 1 November: Day off
-[aria-label] 10 November: Nobody else off
+[aria-label] 1, Day off, 1 November
 [aria-label] 10 waiting
-[aria-label] 11 November: Nobody else off
-[aria-label] 12 November: Nobody else off
-[aria-label] 13 November: Nobody else off
-[aria-label] 14 November: Day off
-[aria-label] 15 November: Day off
-[aria-label] 16 November: Nobody else off
-[aria-label] 17 November: Nobody else off
-[aria-label] 18 November: Nobody else off
-[aria-label] 19 November: Nobody else off
-[aria-label] 2 November: Nobody else off, First day
-[aria-label] 20 November: Nobody else off
-[aria-label] 21 November: Day off
-[aria-label] 22 November: Day off
-[aria-label] 23 November: Nobody else off
-[aria-label] 24 November: Nobody else off
-[aria-label] 25 November: Nobody else off
-[aria-label] 26 November: Nobody else off
-[aria-label] 27 November: Nobody else off
-[aria-label] 28 November: Day off
-[aria-label] 29 November: Day off
+[aria-label] 10, 10 November: Nobody else off
+[aria-label] 11, 11 November: Nobody else off
+[aria-label] 12, 12 November: Nobody else off
+[aria-label] 13, 13 November: Nobody else off
+[aria-label] 14, Day off, 14 November
+[aria-label] 15, Day off, 15 November
+[aria-label] 16, 16 November: Nobody else off
+[aria-label] 17, 17 November: Nobody else off
+[aria-label] 18, 18 November: Nobody else off
+[aria-label] 19, 19 November: Nobody else off
+[aria-label] 2, 2 November: Nobody else off, First day
+[aria-label] 20, 20 November: Nobody else off
+[aria-label] 21, Day off, 21 November
+[aria-label] 22, Day off, 22 November
+[aria-label] 23, 23 November: Nobody else off
+[aria-label] 24, 24 November: Nobody else off
+[aria-label] 25, 25 November: Nobody else off
+[aria-label] 26, 26 November: Nobody else off
+[aria-label] 27, 27 November: Nobody else off
+[aria-label] 28, Day off, 28 November
 [aria-label] 29 waiting
-[aria-label] 3 November: Nobody else off
+[aria-label] 29, Day off, 29 November
 [aria-label] 3 waiting
-[aria-label] 30 November: Nobody else off
-[aria-label] 4 November: Nobody else off
-[aria-label] 5 November: Nobody else off
-[aria-label] 6 November: Nobody else off, Last day
-[aria-label] 7 November: Day off
+[aria-label] 3, 3 November: Nobody else off
+[aria-label] 30, 30 November: Nobody else off
+[aria-label] 4, 4 November: Nobody else off
+[aria-label] 5, 5 November: Nobody else off
+[aria-label] 6, 6 November: Nobody else off, Last day
 [aria-label] 7 waiting
-[aria-label] 8 November: Day off
-[aria-label] 9 November: Nobody else off
+[aria-label] 7, Day off, 7 November
+[aria-label] 8, Day off, 8 November
+[aria-label] 9, 9 November: Nobody else off
 [aria-label] All pages
 [aria-label] All pages in Operations
 [aria-label] All pages in Pay
