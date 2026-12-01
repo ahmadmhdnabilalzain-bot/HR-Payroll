@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -46,10 +47,11 @@ export function PriorEmployment() {
         ]}
         columns={[
           { key: "who", label: t("swPay.shPerson"), render: (x) => (
-            <span className={pc.person}>
+            <a className={pc.person}
+              href={hrefOf("people", x.employeeId)}>
               <Avatar id={x.employeeId} name={x.name} size={32} />
               {t("swPay.priorJoinedOn", { name: x.name, joined: x.joined })}
-            </span>) },
+            </a>) },
           { key: "rec", label: t("swPay.priorEarlier"), render: (x) => {
             const r = priorOf(state.priorRecords, x.employeeId);
             return r === undefined ? <span>{t("swPay.priorNone")}</span> : (
