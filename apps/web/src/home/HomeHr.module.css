@@ -120,6 +120,10 @@
 }
 
 @media (max-width: 760px) {
+  .page > header[data-d="head"] {
+    padding-block: 0;
+  }
+
   .page {
     --page-gap: var(--space-5);
     padding: var(--space-4) var(--space-4)

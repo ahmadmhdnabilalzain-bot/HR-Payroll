@@ -73,6 +73,9 @@ export function HomeHr() {
       {/* A role switch starts the hero afresh (the slot keeps no
         height from the form someone else opened). */}
       <PayRunHero key={state.role} mode={mode} />
+      {/* On a phone the everyday jobs sit under the hero, as a 2 by 3
+        grid of tiles. */}
+      {phone && <EverydayTiles />}
       <section className={s.spine} aria-labelledby="spine-title">
         <div className={s.spineHead}>
           <h2 id="spine-title" className={s.spineTitle}>
@@ -92,7 +95,6 @@ export function HomeHr() {
         </Suspense>
       )}
       <Kpis />
-      {phone && <EverydayTiles />}
       <div className={b.board}>
         <div className={b.cols}>
           {columnOrder(mode).map((id) => column(id, openAll, mode))}

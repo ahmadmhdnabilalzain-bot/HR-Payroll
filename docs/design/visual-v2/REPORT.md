@@ -108,4 +108,15 @@ None so far. See `text-changes.md`.
    header (`Priorities` `lead`). Each column already carries its source
    line in the card footer. The line under the four facts ("From staff
    records...") is still outside the cards.
-4-7: in progress, see below.
+4. Phone home: MOSTLY DONE. Primary action at the bottom of the hero
+   card, full width (`home/PayRunHero.module.css`, phone block; the card's
+   parts join the hero grid with display: contents). Top gap trimmed
+   (`home/HomeHr.module.css`). Quick-action tiles now sit under the hero
+   as a 2 by 3 grid; the HR set is Fix, Decisions, People, Pay run, Reports
+   and Inbox (`ui/EverydayTiles.tsx`). DEVIATION: the controller listed
+   "Requests" for HR; the HR seat has no requests section, so the sixth
+   tile is Inbox (home tasks). The docked "Log arrival" strip stays, per
+   the ruling. In the full-page shot the fixed strip and tab bar cover
+   the first tiles; in a real viewport they scroll under them.
+5-7: NOT STARTED (rail labels and company card; profile left column,
+   tabs and timeline; Arabic and dark shots, unit suite, core e2e).

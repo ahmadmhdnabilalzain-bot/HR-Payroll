@@ -385,6 +385,36 @@
     order: 5;
   }
 
+  /* The card's parts join the hero's grid, so the one action sits at
+   * the bottom of the card, full width, after the caveat. */
+  .lead > .netCard,
+  .lead > .netCard > .figureRow {
+    display: contents;
+  }
+
+  .figure {
+    order: 1;
+  }
+
+  .line {
+    order: 2;
+  }
+
+  .netCard > p:last-child {
+    order: 3;
+  }
+
+  .act {
+    order: 6;
+    display: grid;
+  }
+
+  .act button,
+  .act a {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
   .netCard .figure {
     margin-block-start: 0;
   }

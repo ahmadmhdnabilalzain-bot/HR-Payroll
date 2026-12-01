@@ -6,6 +6,10 @@ import { areasFor, routeOf } from "../nav/registry";
 import { seatOf } from "../nav/seats";
 import { openCommand } from "../shell/commandBus";
 import { Glyph, type GlyphName } from "../shell/glyphs";
+import { IconChip } from "./kit/IconChip";
+import {
+  ChartPie, Inbox, Signature, Users, Wallet, Wrench, type LucideIcon,
+} from "./kit/icons";
 import s from "./EverydayTiles.module.css";
 
 interface Tile {
@@ -36,9 +40,42 @@ const TILES: readonly Tile[] = [
  * so no tile is a dead end; Ask opens the command surface ready for a
  * question. The Home workstream places it.
  */
+/** The HR seat's quick actions: the work it has waiting, in six tiles. */
+const HR_TILES: readonly {
+  id: string; label: MessageKey; icon: LucideIcon; href: string;
+}[] = [
+  { id: "fix", label: "home.fixTitle", icon: Wrench,
+    href: hrefOf("pay-run", "fix") },
+  { id: "decisions", label: "home.approvalsTitle", icon: Signature,
+    href: hrefOf("home", "decisions") },
+  { id: "people", label: "shell.navPeople", icon: Users,
+    href: hrefOf("people") },
+  { id: "pay-run", label: "home.kindPayRun", icon: Wallet,
+    href: hrefOf("pay-run") },
+  { id: "reports", label: "shell.navReports", icon: ChartPie,
+    href: hrefOf("reports") },
+  { id: "inbox", label: "nav.inbox", icon: Inbox,
+    href: hrefOf("home", "tasks") },
+];
+
 export function EverydayTiles(p: { className?: string }) {
   const { t } = useLocale();
   const { data, state } = useDemo();
+  if (state.role === "hr") {
+    return (
+      <ul className={`${s.grid} ${p.className ?? ""}`}
+        aria-label={t("nav.tilesLabel")}>
+        {HR_TILES.map((x) => (
+          <li key={x.id} className={s.cell}>
+            <a className={s.tile} href={x.href}>
+              <IconChip icon={x.icon} tone="accent" size={44} />
+              <span>{t(x.label)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   const seat = seatOf(state);
   const reach = areasFor(seat);
   const tiles = TILES.flatMap((x): { x: Tile; href: string | null }[] => {
