@@ -130,6 +130,39 @@ async function switchOnFeatures(page: Page): Promise<void> {
   await expect(row).toContainText("On");
 }
 
+/**
+ * Turns the four B6 time switches on as HR, on their own page (`#/b6`),
+ * the same way as the development plans: readers, location, mileage,
+ * streaks, then the team board (it needs streaks). Each row's button
+ * reads "Turn on" while its switch is off and "Turn off" once on.
+ * Idempotent: a switch that is already on is left alone.
+ */
+async function switchOnB6(page: Page): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/b6"; });
+  for (const id of ["readers", "location", "mileage", "streaks", "board"]) {
+    const row = page.locator(`[data-feature="${id}"]`).first();
+    await expect(row).toBeVisible();
+    const turnOn = row.getByRole("button", { name: "Turn on" }).first();
+    if (!(await turnOn.count())) continue;
+    await turnOn.click();
+    await expect(row.getByRole("button", { name: "Turn off" }).first())
+      .toBeVisible();
+  }
+}
+
+/**
+ * The mileage claim sheet: a dialog on My expenses, shown once the
+ * mileage switch is on. Its figures must honour Hide amounts too.
+ */
+async function mileageSheetLeaks(page: Page, at: string): Promise<string[]> {
+  const claim = page.getByRole("button", { name: "Mileage claim" });
+  if (!(await claim.count())) return [];
+  await claim.first().click({ timeout: 2000 }).catch(() => undefined);
+  const out = await leaks(page, `${at} mileage claim sheet`);
+  await page.keyboard.press("Escape");
+  return out;
+}
+
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
   const who = ROLE_NAME[role] ?? seatMenuName(role);
@@ -169,6 +202,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   if (tenant === null) {
     await pickRole(page, "hr");
     await switchOnFeatures(page);
+    await switchOnB6(page);
     await pickRole(page, role);
   }
   const bad: string[] = [];
@@ -184,6 +218,9 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
     bad.push(...await leaks(page, `${at} ${hash} (hover)`));
     bad.push(...(await openExplains(page))
       .map((l) => `${at} ${hash} ${l}`));
+    if (hash === "#/me/expenses") {
+      bad.push(...await mileageSheetLeaks(page, `${at} ${hash}`));
+    }
   }
   // The search palette: every result it offers for a few queries.
   await page.evaluate(() => { location.hash = "#/"; });
@@ -241,6 +278,7 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   if (tenant === null) {
     await pickRole(page, "hr");
     await switchOnFeatures(page);
+    await switchOnB6(page);
     await pickRole(page, role);
   }
   for (const hash of walkFor(role, tenant)) {

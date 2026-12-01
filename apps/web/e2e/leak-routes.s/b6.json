@@ -1,0 +1,73 @@
+{
+ "hr": [
+  "#/trail/people",
+  "#/trail/setup",
+  "#/trail/me",
+  "#/mileage/setup",
+  "#/readers",
+  "#/streaks/setup",
+  "#/streaks/team",
+  "#/b6"
+ ],
+ "gm": [
+  "#/trail/people",
+  "#/trail/setup",
+  "#/trail/me",
+  "#/mileage/setup",
+  "#/readers",
+  "#/streaks/setup",
+  "#/streaks/team",
+  "#/b6"
+ ],
+ "manager": [
+  "#/trail/me",
+  "#/streaks/team"
+ ],
+ "employee": [
+  "#/trail/me"
+ ],
+ "it": [
+  "#/readers",
+  "#/readers/runs"
+ ],
+ "finance_officer": [
+  "#/trail/me"
+ ],
+ "accountant": [
+  "#/trail/me"
+ ],
+ "pro_coordinator": [
+  "#/trail/me"
+ ],
+ "office_admin": [
+  "#/trail/me"
+ ],
+ "compliance_officer": [
+  "#/trail/me"
+ ],
+ "fleet_manager": [
+  "#/trail/me"
+ ],
+ "recruiter": [
+  "#/trail/me"
+ ],
+ "branch_manager": [
+  "#/trail/me",
+  "#/streaks/team"
+ ],
+ "auditor_readonly": [
+  "#/trail/me"
+ ],
+ "sales_manager": [
+  "#/trail/me"
+ ],
+ "sales_rep": [
+  "#/trail/me"
+ ],
+ "service_manager": [
+  "#/trail/me"
+ ],
+ "service_agent": [
+  "#/trail/me"
+ ]
+}
