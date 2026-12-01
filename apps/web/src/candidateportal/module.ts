@@ -1,15 +1,12 @@
 import { defineModule, slice } from "../kernel/define";
-import {
-  CAND_SWITCH_INITIAL,
-  type CandSwitchAction,
-  type CandSwitchSlice,
-  candSwitchAudit,
-  reduceCandSwitch,
-} from "./switch";
+import { candLinkAudit } from "./audit";
+import { candSwitchAudit } from "./switch";
+import { CAND_INITIAL, type CandAction, type CandSlice,
+  reduceCand } from "./state";
 
 declare module "../demo/state" {
-  interface DemoState extends CandSwitchSlice {}
-  interface ActionMap { candidate: CandSwitchAction }
+  interface DemoState extends CandSlice {}
+  interface ActionMap { candidate: CandAction }
   interface SectionMap { candidate: true }
 }
 
@@ -19,8 +16,11 @@ export default defineModule({
   id: "candidateportal",
   sections: ["candidate"],
   slices: () => [
-    slice<CandSwitchAction>({ id: "candidate", initial: CAND_SWITCH_INITIAL,
-      types: { "cand-settings": true }, reduce: reduceCandSwitch }),
+    slice<CandAction>({ id: "candidate", initial: CAND_INITIAL,
+      types: { "cand-settings": true, "cand-link": true,
+        "cand-sync": true, "cand-stop": true, "cand-ask": true,
+        "cand-upload": true, "cand-offer": true },
+      reduce: reduceCand }),
   ],
-  audit: () => [candSwitchAudit()],
+  audit: () => [candSwitchAudit(), candLinkAudit()],
 });

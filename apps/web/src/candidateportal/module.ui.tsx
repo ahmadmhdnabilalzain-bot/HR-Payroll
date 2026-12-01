@@ -1,7 +1,7 @@
 import { defineUi } from "../kernel/ui";
-import { CandidateLinkView } from "./LinkView";
+import { CandidatePage } from "./Page";
 
 export default defineUi({
   id: "candidateportal",
-  views: () => ({ candidate: CandidateLinkView }),
+  views: () => ({ candidate: CandidatePage }),
 });

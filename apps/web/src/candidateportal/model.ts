@@ -123,3 +123,25 @@ export function askForPaper(
     audit: [...c.audit, { on, by, action: `paper asked: ${req.label}` }],
   };
 }
+
+/** The candidate's answer to an offer. Only these two exist. */
+export type OfferDecision = "accept" | "decline";
+
+export function decideOffer(
+  c: CandidateRecord,
+  decision: OfferDecision,
+  on: string,
+): CandidateRecord {
+  if (decision !== "accept" && decision !== "decline") {
+    throw new Error("only accept or decline");
+  }
+  if (c.status !== "offer-made") throw new Error("no offer to answer");
+  return {
+    ...c,
+    status: decision === "accept" ? "hired" : "declined",
+    audit: [...c.audit, {
+      on, by: "candidate",
+      action: decision === "accept" ? "offer accepted" : "offer declined",
+    }],
+  };
+}
