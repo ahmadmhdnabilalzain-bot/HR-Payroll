@@ -1,8 +1,6 @@
 # B8 directory sync, chat notices and signature providers: closer report
 
-Status: NOT READY: e2e desktop and phone incomplete (directory-sync off-route
-test failed on desktop); switched and leak-bank-hidden shards, blank shards and
-golden hr/gm not run.
+Status: NOT READY: golden hr and gm differ (removed lines must be 0; hr 6 removed and 703 added, gm 6 removed and 727 added, cause not isolated); switched-on and leak-bank-hidden walks, blank shards, and a unit re-run on the latest commits are not done.
 Branch: claude/b8-directory-channels. Last commit: see git log.
 
 ## Features and switches (all OFF by default)
@@ -61,3 +59,14 @@ No golden file was edited.
   esign-provider specs, and all phone runs, have not finished.
 - The \`switched\` shard runner stalled after its build with no Playwright
   process, so the specs were run directly with E2E_BASE_URL on port 4190.
+
+## Session results (latest)
+
+- E2E, desktop and phone, one file at a time: b8-switches 4/4 and 4/4;
+  directory-sync 7/7 and 7/7; notice-channels 7/7 and 7/7; esign-provider 6/6 and 6/6.
+- Engine: the on field is removed from the directory and notice setting types.
+- Golden (committed files untouched; written to a scratch folder): the
+  "unchanged" test only passes in write mode, so the real comparison is the diff:
+  hr removed 6, added 703; gm removed 6, added 727. The brief requires removed 0 and
+  added only the Setup switch rows. Not yet traced to this branch or to the base.
+- Not run: the switched-on leak walk, leak-bank-hidden, blank shards.
