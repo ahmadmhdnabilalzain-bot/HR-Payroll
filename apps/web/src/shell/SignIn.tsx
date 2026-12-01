@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { PRODUCT_NAME } from "../brand";
 import { useSignIn } from "../demo/actions";
 import { seatHolders, seatRole } from "../demo/seats";
@@ -10,6 +10,9 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Avatar } from "../ui/Avatar";
 import { Icon } from "../ui/Icon";
 import { ROLE_KEY, ROLES } from "./RoleMenu";
+import { SmsCodeStep } from "./SmsCodeStep";
+import { useSmsEnabled } from "./sms-settings";
+import { UaePassSignIn } from "./UaePassSignIn";
 import { Wordmark } from "./Wordmark";
 import s from "./SignIn.module.css";
 
@@ -27,9 +30,19 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const { data } = useDemo();
   const signIn = useSignIn();
   const link = useRef(!atHome(location.hash));
-  const pick = (who: SignedIn) => (): void => {
+  // The mobile-code step: only when the company switch is on.
+  const smsOn = useSmsEnabled();
+  const [pending, setPending] = useState<SignedIn | null>(null);
+  const finish = (who: SignedIn): void => {
     signIn(who);
     if (who.readOnly !== true) p.onSignedIn(who.role);
+  };
+  const pick = (who: SignedIn) => (): void => {
+    if (smsOn) {
+      setPending(who);
+      return;
+    }
+    finish(who);
   };
   const card = (id: string, role: Role, who: SignedIn, i: number,
     word?: string) => {
@@ -65,6 +78,17 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const staff = otherStaff(data).filter((id) => !(id in seatHolders(data)));
   const leaving = leaversToSignIn(data);
   const seats = Object.entries(seatHolders(data));
+  if (pending !== null) {
+    const who = pending;
+    return (
+      <main className={s.page}>
+        <div className={s.inner}>
+          <SmsCodeStep onVerified={() => finish(who)}
+            onBack={() => setPending(null)} />
+        </div>
+      </main>
+    );
+  }
   return (
     <main className={s.page}>
       <div className={s.inner}>
@@ -78,6 +102,7 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
           <Icon name="info" size={16} />{t("shell.signInNote")}
           {link.current && <> {t("shell.signInLink")}</>}
         </p>
+        <UaePassSignIn data={data} onSignedIn={p.onSignedIn} />
         <h2 className={s.head}>{t("shell.signInMain")}</h2>
         <ul className={s.list}>
           {ROLES.map((r, i) => card(personaOf(data, r), r,

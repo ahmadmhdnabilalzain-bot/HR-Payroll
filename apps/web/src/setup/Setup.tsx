@@ -6,6 +6,7 @@ import { Outside } from "../shell/Outside";
 import type { ViewProps } from "../views";
 import { AuditorAccess } from "./auditor/AuditorAccess";
 import { SetupAccess } from "./access/SetupAccess";
+import { IpAllowList } from "./security/IpAllowList";
 import { SetupErp } from "./erp";
 import { SetupPro } from "../pro/SetupPro";
 import { SetupPrivacy } from "./privacy/SetupPrivacy";
@@ -16,6 +17,7 @@ import { SetupRuleChange } from "./rule-change";
 import { SetupMigration } from "./migration/SetupMigration";
 import { SetupStructure } from "./structure/SetupStructure";
 import { SetupHome } from "./home/SetupHome";
+import { SmsCodeSetup } from "./security/SmsCodeSetup";
 import { Templates } from "./signing/Templates";
 import { WhoSigns } from "./signing/WhoSigns";
 import { seatOf } from "../nav/seats";
@@ -60,6 +62,10 @@ function SetupArea(p: ViewProps) {
     return <ConnectorsView rest={p.rest.slice(1)} />;
   }
   if (p.rest[0] === "auditor") return <AuditorAccess />;
+  if (p.rest[0] === "security" && p.rest[1] === "ip") {
+    return <IpAllowList />;
+  }
+  if (p.rest[0] === "security") return <SmsCodeSetup />;
   if (p.rest[0] === "pro") return <SetupPro />;
   if (p.rest[0] === "more") return <SetupMore {...p} />;
   if (p.rest[0] === "privacy") return <SetupPrivacy {...p} />;

@@ -7,8 +7,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Button } from "../ui/Button";
 import { uaepassStrings, type UaePassKey } from "./uaepass-strings";
 import {
-  hashEmiratesId, linkPerson, maskedEmiratesId, normaliseEmiratesId,
-  readUaePass, useUaePass, writeUaePass, type UaePassRefusal,
+  hashEmiratesId, linkPerson, normaliseEmiratesId, readUaePass,
+  useUaePass, writeUaePass, type UaePassRefusal,
 } from "./uaepass-state";
 import s from "./UaePassSignIn.module.css";
 
@@ -58,7 +58,7 @@ export function UaePassSignIn(p: { data: DemoData;
   };
   return (
     <section className={s.wrap} aria-label={u.buttonLabel}>
-      <Button variant="secondary" size="l" className={s.button}
+      <Button variant="secondary" size="l"
         aria-expanded={open} onClick={() => setOpen((v) => !v)}>
         {u.buttonLabel}
       </Button>
@@ -94,10 +94,4 @@ export function UaePassSignIn(p: { data: DemoData;
       )}
     </section>
   );
-}
-
-/** The masked form of a valid ID, for a line after linking. */
-export function linkedText(lang: "en" | "ar", digits: string): string {
-  return uaepassStrings[lang].linkedAs
-    .replace("{masked}", maskedEmiratesId(digits));
 }
