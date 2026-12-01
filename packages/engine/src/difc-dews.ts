@@ -64,8 +64,9 @@ export const DEWS_USED_KEYS: readonly string[] = [
 export function unconfirmedUse(pack: RulePack,
   keys: readonly string[]): string | null {
   for (const k of keys) {
-    const r = requireParam(pack, k);
-    if (r.status === "unsourced" || r.value === null) return k;
+    const r = pack.params[k];
+    if (r === undefined || r.status === "unsourced"
+      || r.value === null) return k;
   }
   return null;
 }

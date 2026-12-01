@@ -12,3 +12,4 @@ export * from "./report";
 export * from "./from-payslip";
 export * from "./cbd-payroll";
 export * from "./bank-layouts";
+export * from "./account-split-file";

@@ -129,9 +129,11 @@ describe("Direct bank payment", () => {
   it("HR can switch it on, and the IT seat cannot", () => {
     const on = reduceBankChan(host() as never, { type: "bc-direct",
       value: true, by: "hr", on: DATE });
-    expect(directOn(on.bankChan)).toBe(true);
+    expect(directOn((on as unknown as { bankChan: never }).bankChan))
+      .toBe(true);
     const it = reduceBankChan({ ...host(), role: "it" } as never,
       { type: "bc-direct", value: true, by: "it", on: DATE });
-    expect(directOn(it.bankChan)).toBe(false);
+    expect(directOn((it as unknown as { bankChan: never }).bankChan))
+      .toBe(false);
   });
 });

@@ -178,6 +178,8 @@ export const AR: Record<string, string> = {
 export function useWords(): Say {
   const { lang } = useLocale();
   const dict = lang === "ar" ? AR : EN;
-  return (k, v = {}) => (dict[k] ?? k).replace(/\{(\w+)\}/g, (all, n: string)
-    => v[n] === undefined ? all : String(v[n]));
+  return (k, v = {}) => (dict[k] ?? k).replace(
+    /\{(\w+)\}/g,
+    (all, n: string) => (v[n] === undefined ? all : String(v[n])),
+  );
 }

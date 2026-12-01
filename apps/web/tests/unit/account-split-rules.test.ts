@@ -63,7 +63,7 @@ describe("account split: validation", () => {
 
   it("refuses a fixed amount above the net", () => {
     const over = input({ extras: [{ ...acct("x0", IBAN_SAVE),
-      share: { kind: "fixed", amount: NET + 1n } }] });
+      share: { kind: "fixed", amount: fils(NET + 1n) } }] });
     expect(splitProblems(over, NET).map((p) => p.code))
       .toEqual(["SPLIT_REFUSED"]);
   });
@@ -71,7 +71,7 @@ describe("account split: validation", () => {
   it("refuses a request that the rules do not accept, in the reducer",
     () => {
       const over = input({ extras: [{ ...acct("x0", IBAN_SAVE),
-        share: { kind: "fixed", amount: NET + 1n } }] });
+        share: { kind: "fixed", amount: fils(NET + 1n) } }] });
       const s = reduceAcctSplit({ ...on }, { type: "acct-split-request",
         id: 1, employeeId: "emp-1", input: over, net: NET, by: "emp-1",
         on: "2026-12-01" });
