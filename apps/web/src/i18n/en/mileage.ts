@@ -11,8 +11,8 @@ export const mileage = {
     "changes. On, the form offers a mileage claim.",
   rateLabel: "Rate per kilometre (AED)",
   rateHelp: "Whole fils are kept. Each save is a new version.",
-  rateWarn: "No rate per kilometre is set, so a mileage claim would be " +
-    "worth nothing. Set a rate before switching this on.",
+  rateWarn: "The rate per kilometre is still unset, so a mileage claim " +
+    "would be worth nothing. Set a rate before switching this on.",
   connectorTitle: "Distance connector",
   connectorText: "{label}: a fixed table of {count} fictional places in " +
     "the UAE. Distance is the straight line plus a road factor of 1.2, " +
