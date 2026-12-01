@@ -85,10 +85,11 @@ export function stockPostings(s: DemoState, _mode: Mode): BooksPosting[] {
 
 /**
  * The DEMO OPENING journal of the seeded stock (ledger/books.ts, G2):
- * the opening counts' stored values, Dr 1320 Inventory, Cr 3090 Opening
- * balances (nothing is owed for stock held before the window), one line
- * per item, on the day of the count. With the live movements, 1320 holds
- * the stock valuation's total, to the fil.
+ * the seeded opening value (stock at the places plus the transfer on
+ * its way), Dr 1320 Inventory, Cr 3090 Opening balances (nothing is owed
+ * for stock held before the window), as ONE line on the day of the first
+ * count. With the live movements, 1320 holds the stock valuation's total,
+ * to the fil.
  */
 export function stockOpening(_s: DemoState, _mode: Mode): OpeningPosting[] {
   if (OPENING_VALUE <= 0) return [];
