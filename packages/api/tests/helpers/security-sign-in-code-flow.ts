@@ -1,5 +1,5 @@
 import { withTenant } from "../../src/db/tenant";
-import { issueCode } from "../../src/security/otp";
+import { issueCode, RESEND_WAIT_MS } from "../../src/security/otp";
 import {
   loadSignInChallenges,
   signInHandle,
@@ -49,7 +49,13 @@ export async function securitySignInCodeFlow(ctx: Ctx, hit: Hitter):
   const it = await itSeat(ctx, hit, owner, c, "it-sign-in-flow@example.com");
   const phone = "+971501000201";
   await hit("putSignInPhone", it, c, { id: userId }, { phone });
-  await confirmSignInPhone(ctx, owner, c, phone);
+  // The account holder confirms the number from their own session, through
+  // the recorded calls, so the whole-API walk sees both routes succeed.
+  await confirmOwnPhone(ctx, hit, owner, c, phone);
+  // The confirmation text counts toward the resend wait, as it would for a
+  // person: they wait it out before asking for a sign-in code, or the send
+  // is answered as held and nothing is texted.
+  ctx.clock.advance(RESEND_WAIT_MS + 1_000);
   await hit("getSignInCodeSettings", owner, c);
   await hit("putSignInCodeSettings", it, c, {}, { enabled: false });
   // Refused while the switch is off: nothing is sent.
@@ -60,6 +66,9 @@ export async function securitySignInCodeFlow(ctx: Ctx, hit: Hitter):
   if (code === null) throw new Error("no sign-in text in the outbox");
   await hit("verifySignInCode", null, null, {}, { challengeId:
     sent.body.challengeId, code });
+  // IT clears the number once the person has signed in: the code method
+  // is then off for them until IT proposes a number and they confirm it.
+  await hit("clearSignInPhone", it, c, { id: userId });
 }
 
 /**
@@ -79,6 +88,25 @@ export async function confirmSignInPhone(ctx: Ctx, token: string,
   const done = await call(ctx.app, token, companyId, "POST",
     "/v1/me/sign-in-phone/confirm", { challengeId: asked.body.challengeId,
       code });
+  if (done.status !== 200) {
+    throw new Error(`confirm: ${done.status} ${done.text}`);
+  }
+}
+
+/**
+ * The same confirmation as confirmSignInPhone, through the recorder, so
+ * the calls are counted as happy-path calls for their routes.
+ */
+async function confirmOwnPhone(ctx: Ctx, hit: Hitter, token: string,
+  companyId: string, phone: string): Promise<void> {
+  const asked = await hit("sendSignInPhoneCode", token, companyId);
+  if (asked.status !== 200) {
+    throw new Error(`confirm asked: ${asked.status} ${asked.text}`);
+  }
+  const code = ctx.sms.lastCodeFor(phone);
+  if (code === null) throw new Error("no confirmation text in the outbox");
+  const done = await hit("confirmSignInPhone", token, companyId, {},
+    { challengeId: asked.body.challengeId, code });
   if (done.status !== 200) {
     throw new Error(`confirm: ${done.status} ${done.text}`);
   }
