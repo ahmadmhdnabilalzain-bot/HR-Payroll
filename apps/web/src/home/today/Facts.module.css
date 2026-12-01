@@ -3,6 +3,7 @@
  * Same surface, radius and shadow as the hero card. */
 .wrap {
   display: grid;
+  min-inline-size: 0;
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--card-line);
@@ -22,6 +23,7 @@
 
 .strip {
   display: grid;
+  min-inline-size: 0;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
   margin: 0;

@@ -95,6 +95,14 @@ Still to build (see HANDOFF section 6): `EmptyArt` (export it from
 - TIMELINE: `Timeline` for a dated history (year or date column, rail,
   tinted card with icon and label/value pairs).
 
+**Informational or flat?** Use `informational` on a `Card` (or a flat
+`StatTile`) when the box only shows information and nothing in it opens
+anything: it sets `data-static`, which the dead-click check reads as "no
+control expected". Use `<StatTile flat>` for a headline figure that only
+informs: a hairline with no shadow, no hover or press styling, no focus
+stop and no link or button role, with the label and value as `dt` and
+`dd`. Leave both off for any tile or card that links or opens a sheet.
+
 ## Roll-out checklist (any page)
 
 1. Keep every string and figure. Note any new visible string in
@@ -106,7 +114,9 @@ Still to build (see HANDOFF section 6): `EmptyArt` (export it from
 6. Grid: 12 columns, 24 px gutters (`--space-5`), equal card heights.
 7. Phone: one card per block, the primary action last and full width,
    no breadcrumb, 44 px targets.
-8. Gates: `pnpm lines`, `pnpm -r typecheck`, the unit suite (the
+8. Keep every existing accessible name: a `Card` or `StatTile` that
+   had a name keeps it (`ariaLabel` or `labelledBy`).
+9. Gates: `pnpm lines`, `pnpm -r typecheck`, the unit suite (the
    ui-conformance ratchet may need a line-number update only where the
    same site moved), the CSP check, and the after shots.
 
