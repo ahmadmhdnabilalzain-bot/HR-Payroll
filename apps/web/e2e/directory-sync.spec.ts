@@ -15,7 +15,7 @@ const asRole = async (page: Page, role: RegExp): Promise<void> => {
 };
 /** The switch is the feature switch's row in Setup (`FeatureRow`). */
 const switchBtn = (page: Page) => page.locator(
-  '[data-feature="directory-sync"]').getByRole("button");
+  '[data-feature="directory-sync"] button[aria-pressed]');
 /** The message line of a step (the empty live region is skipped). */
 const flash = (page: Page) => page.getByRole("status")
   .filter({ hasText: /\S/ });
@@ -24,8 +24,8 @@ const flash = (page: Page) => page.getByRole("status")
 async function switchOnAsHr(page: Page): Promise<void> {
   await page.goto("/");
   await go(page, "#/directory-sync/setup");
-  await switchBtn(page).getByRole("button", { name: /: Off$/ }).click();
-  await expect(switchBtn(page)).toHaveText(/^On$/);
+  await switchBtn(page).click();
+  await expect(switchBtn(page)).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("combobox", { name: "Display name" })
     .selectOption({ label: "Name" });
   await page.getByRole("button", { name: "Save mapping" }).click();
@@ -47,13 +47,13 @@ test("off: the run and log routes show the not-on page", async ({ page }) => {
     await expect(h1(page)).toContainText("is not on for your company");
   }
   await go(page, "#/directory-sync/setup");
-  await expect(switchBtn(page)).toHaveText(/^Off$/);
+  await expect(switchBtn(page)).toHaveAttribute("aria-pressed", "false");
 });
 
 test("HR turns the switch on in Setup and sets the mapping",
   async ({ page }) => {
     await switchOnAsHr(page);
-    await expect(switchBtn(page)).toHaveText(/^On$/);
+    await expect(switchBtn(page)).toHaveAttribute("aria-pressed", "true");
     await go(page, "#/directory-sync/log");
     await expect(h1(page)).not.toContainText("is not on for your company");
     await expect(page.getByTestId("dir-log"))

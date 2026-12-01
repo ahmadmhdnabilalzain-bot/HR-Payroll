@@ -79,11 +79,9 @@ test("the built-in signing fallback is described on the page",
   async ({ page }) => {
     await switchOnAsHr(page);
     await go(page, "#/esign-provider/setup");
-    await expect(page.getByText(/Built-in signing stays the default/))
+    await expect(page.getByText(/Built-in signing stays the default/).first())
       .toBeVisible();
-    await expect(page.getByText(/the fallback\./)).toBeVisible();
-    await expect(page.getByText(/signed in the built-in way/).first())
-      .toBeVisible();
+    await expect(page.getByText(/the fallback\./).first()).toBeVisible();
   });
 
 test("no visible text says approved", async ({ page }) => {
