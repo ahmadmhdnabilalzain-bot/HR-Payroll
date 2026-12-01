@@ -103,12 +103,12 @@ test("it-manager-has-the-time-word-and-sees-attendance", async ({ page }) => {
   await page.goto("/");
   await asRole(page, "IT manager");
   await page.evaluate(() => { location.hash = "#/time-off/attendance"; });
-  await expect(page.getByText(/^This page is (for |outside)/))
-    .toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1,
+    name: /^This page is (for |outside)/ })).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.evaluate(() => { location.hash = "#/time-off/overtime"; });
-  await expect(page.getByText(/^This page is (for |outside)/))
-    .toBeVisible();
+  await expect(page.getByRole("heading", { level: 1,
+    name: /^This page is (for |outside)/ })).toBeVisible();
 });
 
 test("switching-role-opens-the-new-home-at-the-top", async ({ page }) => {
@@ -134,7 +134,10 @@ test("hr-home-is-a-priority-board-in-urgency-order", async ({ page }) => {
   const board = page.getByRole("region", { name: "Priorities" });
   const tiles = board.getByRole("list", { name: "Priorities" })
     .getByRole("article");
-  await expect(tiles).toHaveCount(12);
+  /* Twelve priorities plus the Recent recognition tile, which is last. */
+  await expect(tiles).toHaveCount(13);
+  await expect(tiles.last().getByRole("heading"))
+    .toHaveText("Recent recognition");
   await expect(tiles.first().getByRole("heading"))
     .toHaveText("Expiring documents");
   await expect(tiles.first().getByText("Needs action")).toBeVisible();
