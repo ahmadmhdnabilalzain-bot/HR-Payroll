@@ -9,6 +9,7 @@ import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
 import { GROUPS } from "./groups";
 import { asSeat, grantsOpen, type GrantId, type Viewer } from "./seats";
+import { supportPathOpen } from "./support-route-guard";
 import type { Area, AreaRoute, Group, NavCtx, SectionId } from "./types";
 
 /** The bar per role (navigation map, section 1): fixed for a session. */
@@ -28,6 +29,11 @@ const BAR: Record<Role, readonly SectionId[]> = {
  */
 export function roleAllows(a: Area, who: Viewer): boolean {
   const seat = asSeat(who);
+  // A support seat opens only what its route map lists (deny by default).
+  if (seat.support !== undefined) {
+    return typeof a.route !== "function" &&
+      supportPathOpen(seat.support, a.route);
+  }
   // A module the company has switched off leaves no area (24q rule 3).
   if (seat.hidden?.includes(a.id) === true) return false;
   // A read-only seat (the chairman) reaches only what its grants list.
@@ -62,6 +68,9 @@ const UNLISTED: Partial<Record<Section, string>> = {
  * ("my payslip") are left to the view, which checks the person.
  */
 export function mayOpen(role: Viewer, r: AreaRoute): boolean {
+  // A support seat is judged by the support route map alone.
+  const support = asSeat(role).support;
+  if (support !== undefined) return supportPathOpen(support, r);
   const path = keyOf(r);
   let best: Area[] = [];
   let len = 0;
