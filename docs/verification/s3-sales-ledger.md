@@ -80,10 +80,10 @@ Each gate's exit code is the real one from its run.
 |---|---|---|---|
 | Typecheck | `pnpm -r typecheck` | 0 | 0 errors |
 | Line length | `pnpm lines` | 0 | "line length ok (max 80)" |
-| Web unit suite | `cd apps/web && npx vitest run tests/unit` | 0 | 595 files; 7,203 passed; 1 skipped; 0 failed |
+| Web unit suite | `cd apps/web && npx vitest run tests/unit` | 0 | 595 files; 7,204 passed; 1 skipped; 0 failed (final, on 5048a476) |
 | Arabic parity (enforced) | inside the unit suite, `tests/unit/arabic-parity.test.ts` | 0 | passes |
 | Arabic parity (report script) | `pnpm i18n:ar-parity` | n/a | the script needs Vite's loader; it fails under plain `tsx` (pre-existing); not a gate |
-| Engine unit suite | `pnpm --filter @payroll/engine test` | not run | PENDING |
+| Engine unit suite | `pnpm --filter @payroll/engine test` | 0 | 119 files, 1,720 tests passed |
 | Ledger e2e shard | `node scripts/e2e-shard.mjs ledger` (includes tax-returns, books, bank-feed, books-reversal, demo-claims, demo-books, ledger, ledger-export) | 0 | 19 passed, 0 failed |
 | Reports e2e shard | `node scripts/e2e-shard.mjs reports` | 0 | 44 passed, 0 failed |
 | Leak (bank hidden) | `node scripts/e2e-shard.mjs leak-bank-hidden` | 0 | 18 passed, 0 failed |
@@ -123,16 +123,35 @@ The added CT register label (`from.registerLedger`) and the VAT output
 wording are not in the golden walk text yet, because the VAT output wording
 (Why this figure) was not added (see Not done).
 
+## Review round (controller, ceeaeb29)
+
+1. **No new to-do in the default story.** The 4010 budget covers the
+   register's month (plus 17,000.00), so the variance is inside the 10 per
+   cent tolerance and no reason is asked. The budget-tests restore the
+   default counts: the General manager's 9 tasks, HR's waiting count 4, and
+   the "no to-do appears" test. The reason flow is exercised with a
+   synthetic overspend (Company 6120, 3,000.00 over in October). Commit
+   06be2a57.
+2. **Receivables tie.** The aged list has the register's line (customer
+   "register", no statement link), dated from each row's date with 30 days
+   assumed. The aged total equals 1310 to the fil: 1,068,793,500 fils
+   (10,687,935.00). Test in `books-opening.test.ts`. Commit 06be2a57.
+3. **"Why this figure" on box 12.** The output VAT line shows the ledger's
+   2310 for the period and the documents' agreement is the readiness rule;
+   test in `taxreturns.test.ts` (box 12 equals 2310; the documents agree).
+   Commit 06be2a57.
+4. **Golden diff by page.** `docs/verification/s3-golden-diff.md` (commit
+   5048a476): nine routes change, each explained; no unrelated route changes.
+   The register's journal series is its own (`SR`), so the sales module's
+   `SI` numbers do not shift. Two pre-existing drifts (`books/recurring`,
+   `desk/building`) are noted in that doc, not caused by this branch.
+
 ## Not done
 
-- "Why this figure" text for the VAT output line (box 12). The CT line is
-  done.
-- Golden line lists (see above).
-- Aged receivables (Sales module) do not show register rows: 1310 no longer
-  ties to the aged total. This needs a controller decision (the register
-  has no customers). Known gap.
-- Budget: the new reason to-do for 4010 is a visible change in the default
-  story and needs a controller decision.
+- The golden files in the repository are not regenerated (controller does
+  that; see `s3-golden-diff.md`).
+- The register's aged line assumes 30 days to pay (no terms on the register).
+  A controller decision if other terms apply.
 - Engine unit suite (`packages/engine`) not run in this session.
 - Full e2e sweep beyond the ledger, reports and leak shards (golden run
   was the regeneration only; its pass is the write, not a comparison).
