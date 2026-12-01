@@ -1,5 +1,12 @@
 # Footage still to generate before the trial ends (3 Dec 2026, 14:50 UTC)
 
+> **Update, 1 Dec 2026, 02:45 UTC: every row below is DONE.** The owner generated all 24 clips himself (one take
+> each, Seedance 2.5, 720p, no audio): S01–S08, S04v (9:16), R02b, R05a, R05b, R05c, R09, R14a, R19, R24a, R27,
+> R31a, R31b (text-only skyline, no start image), V10b, V17, V27, V31a. They are on branch
+> `claude/footage-retakes` (head `eb241c47a`) in `media/footage/higgsfield/<Id>_take1.mp4` with
+> `manifest-retakes-2026-12-01.json`. None has been conformed, inspected or used yet. The table is kept as the
+> record of what each clip is for.
+
 1 Dec 2026, 02:15 UTC. **Scope (owner, 1 Dec): the bank main film and the six general reels. The platform
 overview is out of scope for now; no footage or time is spent on it.** Prompts are in `footage-retakes.md`. Costs are quotes from the generation service for
 Seedance 2.5, 720p, 16:9, no audio: **5 s = 35 credits, 6 s = 42, 7 s = 49** (7 credits a second). The cheaper
