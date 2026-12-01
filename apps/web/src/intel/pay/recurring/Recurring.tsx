@@ -69,9 +69,10 @@ function List() {
         actions={<DownloadDoc filename="recurring-charges"
           doc={() => recDoc(t, open, ip.c, persons)} />} />
       <Figures items={[
-        { icon: Receipt, label: t("swIntelPay.recOpenFindings"), value: String(open.length) },
-        { icon: HandCoins, label: t("swIntelPay.recAtStake"), value: <Money value={total}
-          size="lg" /> },
+        { icon: Receipt, label: t("swIntelPay.recOpenFindings"),
+          value: String(open.length) },
+        { icon: HandCoins, label: t("swIntelPay.recAtStake"),
+          value: <Money value={total} size="lg" /> },
         { icon: FileText, label: t("swIntelPay.recLinesLooked"),
           value: String(recurringLines(ip.c)
           .length) },

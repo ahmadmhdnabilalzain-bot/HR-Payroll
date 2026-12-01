@@ -69,15 +69,19 @@ function Body() {
                 onClick={() => ip.undo(ruleSeq)} />) : null}
         </div>)}
       <Figures items={[
-        { icon: Clock, label: t("swIntelPay.holdHeldUntil"), value: <Money value={
-          own ? views[0]?.held ?? ZERO : tot.held} size="lg" /> },
-        { icon: CircleDashed, label: t("swIntelPay.holdReady"), value: <Money value={
-          own ? readyOf(views[0]) : tot.ready} size="lg" /> },
-        { icon: BadgeCheck, label: t("swIntelPay.holdReleased"), value: <Money value={
-          own ? views[0]?.released ?? ZERO : tot.released}
-          size="lg" /> },
-        { icon: Banknote, label: t("swIntelPay.holdPayableNow"), value: <Money value={
-          own ? views[0]?.payableNow ?? ZERO : tot.payableNow}
+        { icon: Clock, label: t("swIntelPay.holdHeldUntil"),
+          value: <Money value={own ? views[0]?.held ?? ZERO : tot.held}
+            size="lg" /> },
+        { icon: CircleDashed, label: t("swIntelPay.holdReady"),
+          value: <Money value={own ? readyOf(views[0]) : tot.ready}
+            size="lg" /> },
+        { icon: BadgeCheck, label: t("swIntelPay.holdReleased"),
+          value: <Money
+            value={own ? views[0]?.released ?? ZERO : tot.released}
+            size="lg" /> },
+        { icon: Banknote, label: t("swIntelPay.holdPayableNow"),
+          value: <Money
+            value={own ? views[0]?.payableNow ?? ZERO : tot.payableNow}
           size="lg" /> }]} />
       <Basis>{HOLDBACK_LEGAL}</Basis>
       {views.length === 0 ? (

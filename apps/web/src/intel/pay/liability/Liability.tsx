@@ -58,14 +58,14 @@ function Body() {
           doc={() => liabilityDoc(view, method, ip.name, persons)} />} />
       <MethodBox />
       <Figures items={[
-        { icon: Wallet, label: t("swIntelPay.liabTotalOwed"), value: <Money value={d.total}
-          size="lg" /> },
-        { icon: Landmark, label: t("swIntelPay.liabEos"), value: <Money value={d.gratuityTotal}
-          size="lg" /> },
-        { icon: CalendarDays, label: t("swIntelPay.liabUnusedLeave"), value: <Money
-          value={d.leaveTotal}
-          size="lg" /> },
-        { icon: Users, label: t("swIntelPay.liabPeople"), value: String(d.rows.length) }]} />
+        { icon: Wallet, label: t("swIntelPay.liabTotalOwed"),
+          value: <Money value={d.total} size="lg" /> },
+        { icon: Landmark, label: t("swIntelPay.liabEos"),
+          value: <Money value={d.gratuityTotal} size="lg" /> },
+        { icon: CalendarDays, label: t("swIntelPay.liabUnusedLeave"),
+          value: <Money value={d.leaveTotal} size="lg" /> },
+        { icon: Users, label: t("swIntelPay.liabPeople"),
+          value: String(d.rows.length) }]} />
       <p className={s.row}>
         <Chip title={t("swIntelPay.liabRulePack")}>
           {t("swIntelPay.liabEosSource", { status: view.gratuityStatus })}
