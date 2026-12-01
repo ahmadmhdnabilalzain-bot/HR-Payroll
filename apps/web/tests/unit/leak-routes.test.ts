@@ -3,6 +3,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync }
 import { resolve } from "node:path";
 import { PACKS, resolvePack } from "@payroll/tenant";
 import { describe, expect, it } from "vitest";
+import { GEO_AREA_IDS, mirrorGeo } from "../../src/clock/geo-mirror";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
@@ -47,10 +48,21 @@ function routesFor(tenant: (typeof TENANTS)[number]):
   }
 }
 
+/** Every route a role may open, with the geofence switch as given (off
+ * by default, so the work-sites page is not walked unless `geo` is set). */
+function routesOf(role: Seat, geo = false): [string, string | null][] {
+  mirrorGeo(geo);
+  try {
+    return routesOfNow(role);
+  } finally {
+    mirrorGeo(false);
+  }
+}
+
 /** Every route a role may open: the registry's areas, plus a few
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
-function routesOf(role: Seat): [string, string | null][] {
+function routesOfNow(role: Seat): [string, string | null][] {
   const data = buildDemoData();
   const c = { data, state: { ...INITIAL, role: role.role,
     seatGrants: role.grants } };
@@ -103,8 +115,15 @@ function ownerOfAreas(): Map<string, string> {
 }
 
 describe("the route list the leak scan walks", () => {
-  const pairs = Object.fromEntries(SEATS.map((x) => [x.name,
-    routesOf(x.seat)]));
+  // The geofence pages are walked with their switch on (the `geo` file);
+  // the default walk, with the switch off, leaves them out.
+  const pairs = Object.fromEntries(SEATS.map((x) => {
+    const on = routesOf(x.seat, true).filter(([, a]) =>
+      a !== null && GEO_AREA_IDS.includes(a));
+    const base = routesOf(x.seat);
+    const seen = new Set(base.map(([h]) => h));
+    return [x.name, [...base, ...on.filter(([h]) => !seen.has(h))]];
+  }));
   const now = Object.fromEntries(Object.entries(pairs).map(([k, v]) =>
     [k, v.map(([h]) => h)]));
   const owner = ownerOfAreas();
@@ -183,7 +202,7 @@ describe("the route list the leak scan walks", () => {
       const of = (t: string): Record<string, string[]> => JSON.parse(
         readFileSync(resolve(TENANT_DIR, `${t}.json`), "utf8"));
       expect(of("elnilein")).toEqual(Object.fromEntries(
-        SEATS.map((x) => [x.name, now[x.name]])));
+        SEATS.map((x) => [x.name, routesOf(x.seat).map(([h]) => h)])));
     });
 
   it("each file is a module of the registry, or core", () => {
