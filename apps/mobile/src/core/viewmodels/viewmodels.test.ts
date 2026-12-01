@@ -10,7 +10,10 @@ import {
 
 const today = (over: Partial<TodayView>): TodayView => ({
   date: "2026-11-26", phase: "working", events: [],
-  next: ["break-start", "out"], workedMinutes: 425, ...over,
+  next: ["break-start", "out"], workedMinutes: 425,
+  shift: { id: "sh-hq", label: "Day", start: 480, end: 1080,
+    breakMinutes: 60 },
+  ...over,
 });
 
 describe("clockCard", () => {

@@ -387,6 +387,7 @@
   "#/exppolicy/setup",
   "#/exppolicy/breaches",
   "#/exppolicy/reports",
+  "#/feature-switches",
   "#/ledger/export",
   "#/gratacc",
   "#/helpdesk",
@@ -563,6 +564,8 @@
   "#/people/growth/appraisals/cyc-2026-q4/outcomes",
   "#/people/growth/appraisals/cyc-2026-q4/reports",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "gm": [
@@ -948,6 +951,7 @@
   "#/exppolicy/setup",
   "#/exppolicy/breaches",
   "#/exppolicy/reports",
+  "#/feature-switches",
   "#/ledger/export",
   "#/gratacc",
   "#/helpdesk",
@@ -1123,6 +1127,8 @@
   "#/people/growth/appraisals/cyc-2026-q4/outcomes",
   "#/people/growth/appraisals/cyc-2026-q4/reports",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/forecast",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "manager": [
@@ -1310,6 +1316,7 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "employee": [
@@ -2717,6 +2724,7 @@
   "#/people/emp-003",
   "#/people/emp-003/payslip",
   "#/people/appraisal/apr-cyc-2026-q4-emp-007",
+  "#/projects/pj-credit",
   "#/pro/c1-92d3ku"
  ],
  "auditor_readonly": [

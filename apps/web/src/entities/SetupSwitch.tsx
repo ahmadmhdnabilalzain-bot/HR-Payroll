@@ -4,7 +4,10 @@ import { useDemo } from "../demo/state";
 import { meOf } from "../payrun/flow/view";
 import b from "../ui/button.module.css";
 import { accessOf } from "./access";
+import { ENTITIES } from "./data";
+import { SCOPED_SEATS } from "./state";
 import { useWords } from "./words";
+import { useLocale } from "../i18n/LocaleProvider";
 import s from "./overview.module.css";
 
 /** What turning Group view on adds: label key, then route. */
@@ -29,6 +32,7 @@ export function SetupSwitch() {
   }
   const on = state.entities.groupView;
   const may = accessOf(state).office;
+  const { lang } = useLocale();
   return (
     <section className={s.page}>
       <PageHead title={say("a.sw.title")} />
@@ -48,6 +52,24 @@ export function SetupSwitch() {
         ) : <p className={s.note}>{say("a.sw.readOnly")}</p>}
       </div>
       <p className={s.note}>{say("a.sw.palette")}</p>
+      {on && may && (
+        <fieldset className={s.row}>
+          <legend>{say("a.sw.scopeTitle")}</legend>
+          <p className={s.note}>{say("a.sw.scopeNote")}</p>
+          {SCOPED_SEATS.map((seat) => (
+            <label key={seat}>
+              {say("a.sw.scopeSeat", { seat: say(`a.sw.seat.${seat}`) })}{" "}
+              <select data-testid={`scope-${seat}`}
+                value={state.entities.scopes[seat] ?? ""}
+                onChange={(ev) => dispatch({ type: "ent-scope", seat,
+                  entityId: ev.target.value === "" ? null
+                    : ev.target.value, by: meOf(data, state) })}>
+                <option value="">{say("a.sw.scopeNone")}</option>
+                {ENTITIES.map((e) => (
+                  <option key={e.id} value={e.id}>{e.name[lang]}</option>))}
+              </select>
+            </label>))}
+        </fieldset>)}
       {on ? (
         <nav aria-label={say("a.sw.adds")}>
           <h2>{say("a.sw.adds")}</h2>

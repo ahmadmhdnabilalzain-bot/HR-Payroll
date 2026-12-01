@@ -12,6 +12,7 @@ import { Money } from "../../../ui/Money";
 import { Empty, PageHead } from "../../../ui/templates";
 import { Basis, Chip, Guard, Section, useDay } from "../parts";
 import { useIp } from "../store";
+import { PlanLink } from "../../../talentx/devplan/Link";
 import s from "../ip.module.css";
 
 /**
@@ -58,6 +59,7 @@ function Body() {
             </option>)}
           </select>
         </div>) : null}
+      {id === "" ? null : <PlanLink personId={id} />}
       {l === null ? <Empty compact title={t("swW2E.latEmptyTitle")}
         why={t("swW2E.latEmptyWhy")} />
         : <View l={l} money={money} />}
@@ -104,8 +106,8 @@ function View(p: { l: LatticeData; money: boolean }) {
             </div>
             {!n.step.newLevel ? <p className={s.muted}>
               {t("swIntelPay.latSameLevel")}</p>
-              : n.roles.length === 0 ? <p className={s.muted}>
-                {t("swIntelPay.latNoRole")}</p> : (
+              : n.roles.length === 0 ? <Empty compact
+                title={t("swIntelPay.latNoRole")} /> : (
               <>
                 <p className={s.muted}>{t("swIntelPay.latRoles", {
                   titles: n.roles.map((r) => r.title).join(", ") })}</p>

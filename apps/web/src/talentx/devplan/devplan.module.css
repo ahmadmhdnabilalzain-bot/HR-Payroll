@@ -1,0 +1,37 @@
+/* Development plans: ink, paper and grey only, as the other extras. */
+.page { display: grid;
+  grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.section { display: grid; gap: var(--space-3); }
+.h2 { margin: 0; font-size: var(--text-lg); font-weight: 600; }
+.muted { margin: 0; color: var(--color-text-muted);
+  font-size: var(--text-sm); }
+.list { display: grid; gap: var(--space-3); margin: 0; padding: 0;
+  list-style: none; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3);
+  align-items: center; justify-content: space-between;
+  padding: var(--space-4); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); }
+.item { display: grid; gap: var(--space-1); padding: var(--space-4);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.text { display: grid; gap: var(--space-1); min-inline-size: 0; }
+.head { font-size: var(--text-md); font-weight: 600; }
+.link { min-block-size: 44px; display: inline-flex; align-items: center;
+  color: var(--color-text); font-size: var(--text-md); }
+.pill { display: inline-flex; align-items: center; min-block-size: 24px;
+  padding: 0 var(--space-3); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); font-size: var(--text-sm);
+  font-weight: 600; }
+.draft { border-style: dashed; }
+.waiting { border-style: dotted; }
+.signed { background: var(--color-surface-2); }
+.progress { border-width: 2px; }
+.form { display: grid; gap: var(--space-3); max-inline-size: 520px;
+  padding: var(--space-4); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); }
+.field { display: grid; gap: var(--space-1); font-size: var(--text-sm); }
+.field input, .field select, .field textarea {
+  min-block-size: 44px; padding: 0 var(--space-3);
+  font-size: var(--text-md); color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.field textarea { padding: var(--space-2) var(--space-3); }

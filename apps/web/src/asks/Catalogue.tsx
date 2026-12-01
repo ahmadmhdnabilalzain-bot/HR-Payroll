@@ -6,7 +6,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { itRows, TONE } from "../it/model";
-import { PageFoot, PageHead, StatusPill } from "../ui/templates";
+import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import {
   askHref,
   askRows,
@@ -89,7 +89,7 @@ export function Catalogue() {
         <h2 id="ask-mine"
           className={s.groupTitle}>{tr("swMisc.asksYourRequests")}</h2>
         {mine.length === 0 ? (
-          <p className={s.muted}>{tr("swMisc.asksNothingSent")}</p>
+          <Empty compact title={tr("swMisc.asksNothingSent")} />
         ) : (
           <ul className={s.mine}>
             {mine.map((a) => (
