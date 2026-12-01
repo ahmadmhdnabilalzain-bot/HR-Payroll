@@ -43,7 +43,8 @@ async function listSeats(ctx: Ctx): Promise<SupportSeatList> {
  * random ids; the service refuses it anyway and the refusal is a 400
  * on the id field (no 409 code exists for it yet).
  */
-async function grantSeat(ctx: Ctx<SupportSeatGrant>): Promise<SupportSeat> {
+async function grantSeat(ctx: Ctx<SupportSeatGrant>):
+  Promise<SupportSeat | Refuse> {
   const companyId = ctx.tenant!.companyId;
   const id = ctx.deps.newId();
   const ws = await openSupportWorkspace(ctx.tx, companyId, nowMs(ctx),
@@ -64,7 +65,8 @@ async function grantSeat(ctx: Ctx<SupportSeatGrant>): Promise<SupportSeat> {
   return r.seat;
 }
 
-async function revokeSeat(ctx: Ctx<unknown, Id>): Promise<SupportSeat> {
+async function revokeSeat(ctx: Ctx<unknown, Id>):
+  Promise<SupportSeat | Refuse> {
   const companyId = ctx.tenant!.companyId;
   const ws = await openSupportWorkspace(ctx.tx, companyId, nowMs(ctx),
     true);
