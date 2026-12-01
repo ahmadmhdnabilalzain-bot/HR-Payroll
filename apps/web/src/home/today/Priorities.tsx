@@ -39,7 +39,9 @@ export interface AllLink {
  */
 export function Priorities(p: { id: string; title: string; count: number;
   rows: readonly PriorityRow[]; all?: AllLink | undefined; empty: string;
-  note?: ReactNode; foot?: ReactNode }) {
+  note?: ReactNode; foot?: ReactNode;
+  /** A line under the title (the event mode), inside the card header. */
+  lead?: ReactNode }) {
   const { lang } = useLocale();
   return (
     <section className={s.col} aria-labelledby={p.id}>
@@ -49,6 +51,7 @@ export function Priorities(p: { id: string; title: string; count: number;
           <span className={s.count}>{formatNumber(p.count, lang)}</span>
         </h2>
         {p.all !== undefined && <All all={p.all} />}
+        {p.lead}
       </header>
       {p.rows.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
         <ul className={s.rows}>

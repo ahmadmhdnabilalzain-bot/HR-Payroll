@@ -13,6 +13,7 @@
 
 .head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
@@ -261,4 +262,43 @@
 .verb[data-tone="accent"] {
   background: var(--color-accent-tint);
   color: var(--color-accent-text);
+}
+
+/* The digest as a timeline: a rail line down the start edge and a dot
+ * on each dated line (logical properties, so it mirrors in Arabic). */
+.railList {
+  position: relative;
+}
+
+.railList::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-3);
+  inset-inline-start: 7px;
+  inline-size: 2px;
+  background: var(--color-divider-strong);
+}
+
+.railRow {
+  position: relative;
+  padding-inline-start: var(--space-6);
+}
+
+.railRow::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: 3px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-surface);
+}
+
+/* The event mode under a card title: a full row of its own, so a long
+ * title or "All" link never squeezes it. */
+.lead {
+  flex: 0 0 100%;
+  order: 3;
 }

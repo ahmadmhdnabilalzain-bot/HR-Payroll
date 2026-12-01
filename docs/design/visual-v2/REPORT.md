@@ -98,3 +98,14 @@ None so far. See `text-changes.md`.
   move the crumbs above the band); the left column of identity, reports-to
   and reportees cards; the tabbed main area restyle; the dated timeline
   (kit `Timeline` is still not exported from `kit/index.ts`).
+
+## Round 4 (controller: items 1 to 7, one push each)
+1. Home rows: DONE. Monogram avatar per person and status pills (Fix
+   attention, Open info, Decide accent) in Fix and Decisions
+   (`home/Columns.tsx`, `home/today/Priorities.tsx`, `List.module.css`).
+2. Digest timeline: DONE. Rail line and dots (`home/today/Digest.tsx`).
+3. Sources and mode line: PARTLY. "Pay day mode" moved into the Fix card
+   header (`Priorities` `lead`). Each column already carries its source
+   line in the card footer. The line under the four facts ("From staff
+   records...") is still outside the cards.
+4-7: in progress, see below.

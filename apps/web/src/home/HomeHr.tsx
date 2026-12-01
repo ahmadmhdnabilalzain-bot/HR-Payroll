@@ -94,7 +94,6 @@ export function HomeHr() {
       <Kpis />
       {phone && <EverydayTiles />}
       <div className={b.board}>
-        <ModeLine mode={mode} />
         <div className={b.cols}>
           {columnOrder(mode).map((id) => column(id, openAll, mode))}
         </div>
@@ -131,6 +130,8 @@ function column(id: ColumnId, onAll: () => void,
   if (id === "decide") {
     return <Decisions key={id} onAll={onAll} mode={mode} />;
   }
-  if (id === "fix") return <Fixes key={id} onAll={onAll} />;
+  if (id === "fix") {
+    return <Fixes key={id} onAll={onAll} mode={mode} />;
+  }
   return <TodayDigest key={id} />;
 }

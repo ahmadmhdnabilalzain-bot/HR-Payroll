@@ -16,6 +16,7 @@ import { areaHref } from "./inbox/model";
 import { payStage } from "./payStage";
 import { Digest, type DigestLine } from "./today/Digest";
 import { byMode, daysToPay, type HomeMode } from "./today/mode";
+import { ModeLine } from "./today/ModeLine";
 import { Priorities, TOP, type PriorityRow } from "./today/Priorities";
 import { Provenance } from "./today/Provenance";
 import { waitingRows } from "./waiting";
@@ -72,7 +73,7 @@ export function Decisions(p: { onAll(): void; mode: HomeMode }) {
  * "Fix": what stops or spoils the run, the stopping ones first; the
  * top four, with "All N" opening the rest of Home (the full list).
  */
-export function Fixes(p: { onAll(): void }) {
+export function Fixes(p: { onAll(): void; mode: HomeMode }) {
   const { lang, t } = useLocale();
   const { data, state } = useDemo();
   const list = openIssues(data, state)
@@ -92,6 +93,7 @@ export function Fixes(p: { onAll(): void }) {
   return (
     <Priorities id="fix-title" title={t("home.fixTitle")}
       count={list.length} rows={rows} empty={t("home.fixNone")}
+      lead={<ModeLine mode={p.mode} />}
       all={list.length > TOP ? { label: t("home.fixAll", {
         count: formatNumber(list.length, lang) }),
       href: "#all-priorities", onOpen: p.onAll } : undefined}
