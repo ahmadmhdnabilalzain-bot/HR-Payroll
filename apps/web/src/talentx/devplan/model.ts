@@ -1,4 +1,4 @@
-import { SKILLS } from "@payroll/demo-data/wpd-talent";
+import { PLAN_SKILL_IDS } from "./skills";
 import type { Role } from "../../demo/state";
 
 /**
@@ -208,7 +208,7 @@ export function refusal(v: View, p: Payload, w: Who): string | null {
           : !isDay(p.start) || !isDay(p.due) ? "date"
             : p.due < p.start ? "dates" : null;
     case "skill":
-      return !SKILLS.some((s) => s.id === p.skillId) ? "skill"
+      return !PLAN_SKILL_IDS.includes(p.skillId) ? "skill"
         : plan.skills.some((s) => s.skillId === p.skillId)
           ? "already-skill"
           : !LEVELS.includes(p.level) ? "level" : null;

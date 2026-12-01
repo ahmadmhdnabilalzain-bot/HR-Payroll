@@ -200,6 +200,7 @@ owns a state slice.
 | `setup-wps-route` | setup/wps-route | - | all | - | - | - |
 | `talentx-assess` | talentx/assess | - | all | - | - | - |
 | `talentx-payprop` | talentx/payprop | - | all | - | - | - |
+| `talentx-devplan` | talentx/devplan | - | all | - | - | - |
 | `talentx-succession` | talentx/succession | - | all | - | - | - |
 | `talentx-switch` | talentx/switch | - | all | - | - | - |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
