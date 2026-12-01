@@ -1,7 +1,6 @@
 import type { Fils } from "@payroll/engine";
 import type { Explanation } from "../../components/explain/types";
 import type { Localized } from "./types";
-import type { DayCount } from "@payroll/demo-data";
 
 /**
  * The People and Time off screens' view of the demo company, built in
@@ -170,7 +169,14 @@ export interface AnnualBalance {
   basis: string | null;
 }
 
-export type { DayCount } from "@payroll/demo-data";
+export interface DayCount {
+  /** Whole half-days, from the engine's countLeaveHalves. */
+  halves: number;
+  /** Weekend days inside the span, not counted. */
+  weekendDays: number;
+  /** Sample public holidays on working days, not counted. */
+  holidayDays: number;
+}
 
 /** The people the role switcher stands for, from the data. */
 export interface Personas {

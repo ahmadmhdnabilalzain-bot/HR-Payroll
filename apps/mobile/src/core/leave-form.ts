@@ -1,4 +1,4 @@
-import { countDays } from "@payroll/demo-data";
+import { countDays } from "@payroll/demo-data/leave-days";
 import type { LeaveRequestInput } from "./views";
 
 export type LeaveFormError = "type" | "start" | "end" | "order";

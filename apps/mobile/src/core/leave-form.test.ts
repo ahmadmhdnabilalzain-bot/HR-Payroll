@@ -1,4 +1,4 @@
-import { countDays } from "@payroll/demo-data";
+import { countDays } from "@payroll/demo-data/leave-days";
 import { describe, expect, it } from "vitest";
 import {
   isIsoDate, isOverBalance, requestDays, validateLeave,

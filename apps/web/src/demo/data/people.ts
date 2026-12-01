@@ -6,7 +6,6 @@ import {
 } from "@payroll/engine";
 import {
   ANNUAL_POLICY,
-  countDays,
   DEMO_LABELS,
   explainLine,
   explainPayslipLine,
@@ -21,6 +20,7 @@ import {
 } from "@payroll/demo-data";
 import { people as P_EN } from "../../i18n/en/people";
 import { fillLeave } from "@payroll/demo-data/fill-leave";
+import { countDays } from "@payroll/demo-data/leave-days";
 import { isBankRoster } from "@payroll/demo-data/fill-seats";
 import { feedOf } from "./expiry";
 import { toExplanation } from "./people-explain";

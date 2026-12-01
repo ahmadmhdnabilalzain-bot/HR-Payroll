@@ -1,6 +1,5 @@
-import {
-  AS_OF, countDays, type DemoLeaveRequest,
-} from "@payroll/demo-data";
+import { AS_OF, type DemoLeaveRequest } from "@payroll/demo-data";
+import { countDays } from "@payroll/demo-data/leave-days";
 import { ApiError } from "../api";
 import type {
   LeaveBalanceView, LeaveRequestInput, MyRequestView, RequestStatus,
