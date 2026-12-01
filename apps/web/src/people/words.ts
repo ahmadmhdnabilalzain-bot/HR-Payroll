@@ -3,6 +3,7 @@ import type {
   PayslipLineView,
   Person,
 } from "../demo/data/people-types";
+import { dtf } from "../i18n/format";
 import type { MessageKey, T } from "../i18n/t";
 import type { Lang } from "../i18n/types";
 
@@ -20,7 +21,7 @@ function civil(iso: string): Date {
 
 /** "16 November", with the year only when it is not the demo's year. */
 export function dayText(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC",
+  return dtf(LOCALE[lang], { timeZone: "UTC",
     day: "numeric", month: "long",
     ...(iso.startsWith(DEMO_YEAR) ? {} : { year: "numeric" }) })
     .format(civil(iso));
@@ -29,7 +30,7 @@ export function dayText(iso: string, lang: Lang): string {
 /** "16 to 20 November", "28 October to 3 November", "20 October". */
 export function rangeText(from: string, to: string, lang: Lang): string {
   if (from === to) return dayText(from, lang);
-  const f = new Intl.DateTimeFormat(LOCALE[lang], { timeZone: "UTC",
+  const f = dtf(LOCALE[lang], { timeZone: "UTC",
     day: "numeric", month: "long",
     ...(from.startsWith(DEMO_YEAR) && to.startsWith(DEMO_YEAR) ? {}
       : { year: "numeric" }) });
