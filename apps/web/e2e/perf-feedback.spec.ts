@@ -94,8 +94,13 @@ test("a concern about a feedback entry reaches HR's concerns page",
     expect(employee).not.toBe("");
     await seat(page, /Team manager/);
     await go(page, "#/perf-feedback/give");
+    const options = await page.locator("form select").first()
+      .locator("option").allTextContents();
+    const pick = options.find((o) => o.trim() !== "" &&
+      (employee.includes(o.trim()) || o.trim().includes(employee)));
+    expect(pick, `${employee} among ${options.join("|")}`).toBeDefined();
     await page.locator("form select").first()
-      .selectOption({ label: employee });
+      .selectOption({ label: pick ?? "" });
     await page.getByLabel("Praise", { exact: true }).check();
     await page.getByLabel("Your words")
       .fill("Shared the handover notes early.");
