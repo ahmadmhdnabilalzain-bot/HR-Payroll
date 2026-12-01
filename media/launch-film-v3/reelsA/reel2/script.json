@@ -1,0 +1,101 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 30,
+ "total": 64.0,
+ "speed": 0.9,
+ "title": "MubinFlow - CRM and Sales",
+ "scenes": [
+  {
+   "id": "all",
+   "name": "all",
+   "start": 0,
+   "end": 64.0,
+   "lead": 0.7,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Every sale starts as a conversation.",
+     "gap": 0.42
+    },
+    {
+     "id": "h2",
+     "text": "Then someone has to remember it: who called, what was promised, what it is worth.",
+     "gap": 0.42
+    },
+    {
+     "id": "w",
+     "text": "This is MubinFlow.",
+     "gap": 0.42,
+     "say": "This is Mewbin Flow."
+    },
+    {
+     "id": "a1",
+     "text": "Every lead is recorded, with its source and its owner.",
+     "gap": 0.42
+    },
+    {
+     "id": "a2",
+     "text": "Contacts and companies sit in one place.",
+     "gap": 0.42
+    },
+    {
+     "id": "a3",
+     "text": "Each opportunity carries its stage, its value and its probability.",
+     "gap": 0.42
+    },
+    {
+     "id": "b1",
+     "text": "The open pipeline is one figure. So is the weighted forecast.",
+     "gap": 0.42
+    },
+    {
+     "id": "b2",
+     "text": "The forecast is a figure you can explain, stage by stage.",
+     "gap": 0.42
+    },
+    {
+     "id": "b3",
+     "text": "Calls, meetings and tasks each have an owner and a due date.",
+     "gap": 0.42
+    },
+    {
+     "id": "b4",
+     "text": "Quotations are versioned. Above the limit, a second person signs off.",
+     "gap": 0.42
+    },
+    {
+     "id": "b5",
+     "text": "Renewals are flagged before the term ends.",
+     "gap": 0.42
+    },
+    {
+     "id": "b6",
+     "text": "The weekly questions are already answered: pipeline, forecast, win rate, activity.",
+     "gap": 0.42
+    },
+    {
+     "id": "c1",
+     "text": "Customers carry their payment terms and their open invoices.",
+     "gap": 0.42
+    },
+    {
+     "id": "c2",
+     "text": "And what customers owe is one figure.",
+     "gap": 0.42
+    },
+    {
+     "id": "c3",
+     "text": "From the first conversation to the invoice.",
+     "gap": 0.42
+    },
+    {
+     "id": "end",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "gap": 0.48,
+     "say": "Mewbin Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

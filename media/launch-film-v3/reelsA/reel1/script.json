@@ -1,0 +1,101 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 30,
+ "total": 62.0,
+ "speed": 0.9,
+ "title": "MubinFlow - HR and Payroll",
+ "scenes": [
+  {
+   "id": "all",
+   "name": "all",
+   "start": 0,
+   "end": 62.0,
+   "lead": 0.7,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "Every month, payroll comes down to one figure.",
+     "gap": 0.42
+    },
+    {
+     "id": "h2",
+     "text": "Someone has to stand behind it.",
+     "gap": 0.42
+    },
+    {
+     "id": "w",
+     "text": "This is MubinFlow.",
+     "gap": 0.42,
+     "say": "This is Mewbin Flow."
+    },
+    {
+     "id": "a1",
+     "text": "One record for every employee. Contracts, documents and visas in one place.",
+     "gap": 0.42
+    },
+    {
+     "id": "a2",
+     "text": "Visas and documents are flagged before they expire.",
+     "gap": 0.42
+    },
+    {
+     "id": "a3",
+     "text": "Leave and attendance flow into the pay run.",
+     "gap": 0.42
+    },
+    {
+     "id": "b1",
+     "text": "October. One net figure, for thirty-one people.",
+     "gap": 0.42
+    },
+    {
+     "id": "b2",
+     "text": "Before anyone signs, missing bank details are found and fixed.",
+     "gap": 0.42
+    },
+    {
+     "id": "b3",
+     "text": "Payroll checks flag what needs a second look: a bank account changed before pay day.",
+     "gap": 0.42
+    },
+    {
+     "id": "b4",
+     "text": "Why this number? The working is on the page, line by line: gross pay, less deductions, net pay.",
+     "gap": 0.42
+    },
+    {
+     "id": "b5",
+     "text": "The forecast shows whether the account covers the run.",
+     "gap": 0.42
+    },
+    {
+     "id": "b6",
+     "text": "One person prepares. Finance checks. The general manager signs off.",
+     "gap": 0.42
+    },
+    {
+     "id": "b7",
+     "text": "On sign-off, payroll posts to the ledger.",
+     "gap": 0.42
+    },
+    {
+     "id": "b8",
+     "text": "Where your bank's channel is connected, the salary file is sent.",
+     "gap": 0.42
+    },
+    {
+     "id": "c1",
+     "text": "Employees see their own pay and leave on their phone.",
+     "gap": 0.42
+    },
+    {
+     "id": "end",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "gap": 0.48,
+     "say": "Mewbin Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

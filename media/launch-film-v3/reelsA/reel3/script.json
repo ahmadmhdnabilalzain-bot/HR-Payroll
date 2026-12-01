@@ -1,0 +1,101 @@
+{
+ "voice": "am_fenrir",
+ "lang": "en-us",
+ "fps": 30,
+ "total": 64.0,
+ "speed": 0.9,
+ "title": "MubinFlow - Purchase and Inventory",
+ "scenes": [
+  {
+   "id": "all",
+   "name": "all",
+   "start": 0,
+   "end": 64.0,
+   "lead": 0.7,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "The supplier's bill arrives. Someone has to sign it.",
+     "gap": 0.42
+    },
+    {
+     "id": "h2",
+     "text": "Did we order this? Did it arrive? Is the price right?",
+     "gap": 0.42
+    },
+    {
+     "id": "w",
+     "text": "This is MubinFlow.",
+     "gap": 0.42,
+     "say": "This is Mewbin Flow."
+    },
+    {
+     "id": "a1",
+     "text": "A request to buy starts with a cost centre, and goes to the right people by amount.",
+     "gap": 0.42
+    },
+    {
+     "id": "a2",
+     "text": "The order is signed off, then sent to the supplier.",
+     "gap": 0.42
+    },
+    {
+     "id": "a3",
+     "text": "Goods received are recorded against the order.",
+     "gap": 0.42
+    },
+    {
+     "id": "b1",
+     "text": "The bill is matched three ways: order, goods received, bill.",
+     "gap": 0.42
+    },
+    {
+     "id": "b2",
+     "text": "What does not match is flagged before it is booked.",
+     "gap": 0.42
+    },
+    {
+     "id": "b3",
+     "text": "Open commitments are one figure.",
+     "gap": 0.42
+    },
+    {
+     "id": "b3b",
+     "text": "Late deliveries are counted against the promised date.",
+     "gap": 0.42
+    },
+    {
+     "id": "b4",
+     "text": "Every supplier has a record, and a payment account a second person signs off.",
+     "gap": 0.42
+    },
+    {
+     "id": "c1",
+     "text": "In stock, every item has a code, a unit and a reorder level, and every movement is recorded.",
+     "gap": 0.42
+    },
+    {
+     "id": "c3",
+     "text": "Stock is held by place: warehouse, shelf and bin.",
+     "gap": 0.42
+    },
+    {
+     "id": "c4",
+     "text": "And its value is worked out at average cost.",
+     "gap": 0.42
+    },
+    {
+     "id": "c5",
+     "text": "From request to bill to shelf, nothing is left to memory.",
+     "gap": 0.42
+    },
+    {
+     "id": "end",
+     "text": "MubinFlow. Everything in its place. Everything in flow.",
+     "gap": 0.48,
+     "say": "Mewbin Flow. Everything in its place. Everything in flow."
+    }
+   ]
+  }
+ ]
+}

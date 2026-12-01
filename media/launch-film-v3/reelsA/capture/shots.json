@@ -1,0 +1,23 @@
+[
+ {"name":"r-home","role":"hr","route":""},
+ {"name":"r-home-gm","role":"gm","route":""},
+ {"name":"r-why","role":"hr","route":"","acts":[["click","button","Why this number"]]},
+ {"name":"r-people","role":"hr","route":"#/people/table"},
+ {"name":"r-person","role":"hr","route":"#/people/emp-013"},
+ {"name":"r-docs","role":"hr","route":"#/reports/documents"},
+ {"name":"r-expiring","role":"hr","route":"#/people/papers/expiring"},
+ {"name":"r-timeoff","role":"hr","route":"#/time-off"},
+ {"name":"r-attendance","role":"hr","route":"#/time-off/attendance"},
+ {"name":"r-review","role":"hr","route":"#/pay-run/review"},
+ {"name":"r-fix","role":"hr","route":"#/pay-run/fix"},
+ {"name":"r-check","role":"hr","route":"#/pay-run/check"},
+ {"name":"r-fraud","role":"gm","route":"#/intel/fraud"},
+ {"name":"r-cashflow","role":"gm","route":"#/desk/cashflow"},
+ {"name":"r-approve","role":"gm","route":"#/pay-run/approve"},
+ {"name":"r-pay","role":"hr","route":"#/pay-run/pay"},
+ {"name":"r-journals","role":"gm","route":"#/ledger/journals"},
+ {"name":"r-variance","role":"hr","route":"#/reports/variance"},
+ {"name":"r-payslip","role":"hr","route":"#/people/emp-005/payslip"},
+ {"name":"r-phone-home","role":"employee","route":"","vp":[390,844]},
+ {"name":"r-phone-payslip","role":"employee","route":"#/me/payslip","vp":[390,844]}
+]

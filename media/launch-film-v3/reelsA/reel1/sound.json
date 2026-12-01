@@ -1,0 +1,80 @@
+{
+ "sting": 56.7,
+ "total": 61.7,
+ "music_under": 9.0,
+ "sting_under": 7.0,
+ "effects": [
+  {
+   "t": 3.29,
+   "file": "air-01-short.wav",
+   "under": 12.0,
+   "cut": "h2"
+  },
+  {
+   "t": 5.336,
+   "file": "low-01-soft.wav",
+   "under": 12.0,
+   "cut": "w"
+  },
+  {
+   "t": 6.942,
+   "file": "air-02-swoosh.wav",
+   "under": 12.0,
+   "cut": "a1"
+  },
+  {
+   "t": 12.416,
+   "file": "air-01-short.wav",
+   "under": 12.0,
+   "cut": "a2"
+  },
+  {
+   "t": 18.68,
+   "file": "low-01-soft.wav",
+   "under": 12.0,
+   "cut": "b1"
+  },
+  {
+   "t": 22.056,
+   "file": "air-01-short.wav",
+   "under": 12.0,
+   "cut": "b2"
+  },
+  {
+   "t": 26.383,
+   "file": "air-02-swoosh.wav",
+   "under": 12.0,
+   "cut": "b3"
+  },
+  {
+   "t": 32.281,
+   "file": "air-01-short.wav",
+   "under": 12.0,
+   "cut": "b4"
+  },
+  {
+   "t": 41.834,
+   "file": "air-02-swoosh.wav",
+   "under": 12.0,
+   "cut": "b6"
+  },
+  {
+   "t": 46.762,
+   "file": "low-01-soft.wav",
+   "under": 14.0,
+   "cut": "b7"
+  },
+  {
+   "t": 49.489,
+   "file": "air-01-short.wav",
+   "under": 12.0,
+   "cut": "b8"
+  },
+  {
+   "t": 53.331,
+   "file": "air-02-swoosh.wav",
+   "under": 14.0,
+   "cut": "c1"
+  }
+ ]
+}

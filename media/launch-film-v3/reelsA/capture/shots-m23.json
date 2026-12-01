@@ -1,0 +1,344 @@
+[
+ {
+  "name": "m-crm",
+  "role": "gm",
+  "route": "#/crm",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-leads",
+  "role": "gm",
+  "route": "#/crm/leads",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-contacts",
+  "role": "gm",
+  "route": "#/crm/contacts",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-companies",
+  "role": "gm",
+  "route": "#/crm/companies",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-pipeline",
+  "role": "gm",
+  "route": "#/crm/pipeline",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-activities",
+  "role": "gm",
+  "route": "#/crm/activities",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-quotes",
+  "role": "gm",
+  "route": "#/crm/quotes",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-renewals",
+  "role": "gm",
+  "route": "#/crm/renewals",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-nudges",
+  "role": "gm",
+  "route": "#/crm/nudges",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-reports",
+  "role": "gm",
+  "route": "#/crm/reports",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-crm-reports-forecast",
+  "role": "gm",
+  "route": "#/crm/reports/forecast",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-sales",
+  "role": "gm",
+  "route": "#/sales",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-sales-customers",
+  "role": "gm",
+  "route": "#/sales/customers",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-sales-quotes",
+  "role": "gm",
+  "route": "#/sales/quotes",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-sales-invoices",
+  "role": "gm",
+  "route": "#/sales/invoices",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-sales-receipts",
+  "role": "gm",
+  "route": "#/sales/receipts",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-sales-aging",
+  "role": "gm",
+  "route": "#/sales/aging",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase",
+  "role": "gm",
+  "route": "#/purchase",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-requisitions",
+  "role": "gm",
+  "route": "#/purchase/requisitions",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-rfq",
+  "role": "gm",
+  "route": "#/purchase/rfq",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-orders",
+  "role": "gm",
+  "route": "#/purchase/orders",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-receipts",
+  "role": "gm",
+  "route": "#/purchase/receipts",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-bills",
+  "role": "gm",
+  "route": "#/purchase/bills",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-commitments",
+  "role": "gm",
+  "route": "#/purchase/commitments",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-purchase-performance",
+  "role": "gm",
+  "route": "#/purchase/performance",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-payables",
+  "role": "gm",
+  "route": "#/payables",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-payables-suppliers",
+  "role": "gm",
+  "route": "#/payables/suppliers",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-payables-bills",
+  "role": "gm",
+  "route": "#/payables/bills",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-payables-payments",
+  "role": "gm",
+  "route": "#/payables/payments",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock",
+  "role": "gm",
+  "route": "#/stock",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-items",
+  "role": "gm",
+  "route": "#/stock/items",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-movements",
+  "role": "gm",
+  "route": "#/stock/movements",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-locations",
+  "role": "gm",
+  "route": "#/stock/locations",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-transfers",
+  "role": "gm",
+  "route": "#/stock/transfers",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-low",
+  "role": "gm",
+  "route": "#/stock/low",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-valuation",
+  "role": "gm",
+  "route": "#/stock/valuation",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-by-place",
+  "role": "gm",
+  "route": "#/stock/by-place",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-stock-counts",
+  "role": "gm",
+  "route": "#/stock/counts",
+  "vp": [
+   430,
+   1500
+  ]
+ }
+]

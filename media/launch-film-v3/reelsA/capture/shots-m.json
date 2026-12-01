@@ -1,0 +1,189 @@
+[
+ {
+  "name": "m-home",
+  "role": "hr",
+  "route": "",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-home-gm",
+  "role": "gm",
+  "route": "",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-why",
+  "role": "hr",
+  "route": "",
+  "acts": [
+   [
+    "click",
+    "button",
+    "Why this number"
+   ]
+  ],
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-people",
+  "role": "hr",
+  "route": "#/people/table",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-person",
+  "role": "hr",
+  "route": "#/people/emp-013",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-docs",
+  "role": "hr",
+  "route": "#/reports/documents",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-expiring",
+  "role": "hr",
+  "route": "#/people/papers/expiring",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-timeoff",
+  "role": "hr",
+  "route": "#/time-off",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-attendance",
+  "role": "hr",
+  "route": "#/time-off/attendance",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-review",
+  "role": "hr",
+  "route": "#/pay-run/review",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-fix",
+  "role": "hr",
+  "route": "#/pay-run/fix",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-check",
+  "role": "hr",
+  "route": "#/pay-run/check",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-fraud",
+  "role": "gm",
+  "route": "#/intel/fraud",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-cashflow",
+  "role": "gm",
+  "route": "#/desk/cashflow",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-approve",
+  "role": "gm",
+  "route": "#/pay-run/approve",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-pay",
+  "role": "hr",
+  "route": "#/pay-run/pay",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-journals",
+  "role": "gm",
+  "route": "#/ledger/journals",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-variance",
+  "role": "hr",
+  "route": "#/reports/variance",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-payslip",
+  "role": "hr",
+  "route": "#/people/emp-005/payslip",
+  "vp": [
+   430,
+   1500
+  ]
+ },
+ {
+  "name": "m-me",
+  "role": "employee",
+  "route": "",
+  "vp": [
+   430,
+   1500
+  ]
+ }
+]
