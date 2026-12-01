@@ -194,6 +194,16 @@ describe("give, ask and reply, by URL", () => {
       feedbackPrep());
     expect(text).not.toMatch(NOT_WAITING);
   }, 30_000);
+
+  it("a seat the request was not asked of gets no reply form", async () => {
+    for (const role of ["hr", "gm", "manager"] as const) {
+      const text = await open(role, "#/perf-feedback/reply/2",
+        feedbackPrep());
+      expect(text, role).toMatch(NOT_WAITING);
+      expect(text, role).not.toContain("What should I keep doing?");
+      cleanup();
+    }
+  }, 90_000);
 });
 
 describe("reporting an entry, by URL", () => {

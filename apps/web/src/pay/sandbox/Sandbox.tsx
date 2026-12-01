@@ -1,5 +1,5 @@
+import { monthlyFromOption, monthlyOptionValue } from "./amountPick";
 import { useMemo, useRef } from "react";
-import { fils } from "@payroll/engine";
 import { Explainable } from "../../components/explain";
 import {
   draftDetail,
@@ -155,10 +155,17 @@ export function Sandbox() {
           {draft.kind === "new-allowance" && (
             <label className={s.field}>
               <span>{t("swPay.sbxAmountMonth")}</span>
-              <select value={String(draft.monthly)} onChange={(e) =>
-                pick({ ...draft, monthly: fils(BigInt(e.target.value)) })}>
-                {options.allowances.map((x) => (
-                  <option key={String(x.monthly)} value={String(x.monthly)}>
+              {/* The option value is the list position, never the
+               * amount: the amount is money and must not sit in the DOM
+               * as a value (Hide amounts masks all money). */}
+              <select value={monthlyOptionValue(options.allowances,
+                draft.monthly)} onChange={(e) => {
+                const m = monthlyFromOption(options.allowances,
+                  e.target.value);
+                if (m !== null) pick({ ...draft, monthly: m });
+              }}>
+                {options.allowances.map((x, i) => (
+                  <option key={String(x.monthly)} value={String(i)}>
                     {mask(x.text)}</option>
                 ))}
               </select></label>

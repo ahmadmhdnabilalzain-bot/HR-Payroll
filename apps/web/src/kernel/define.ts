@@ -10,6 +10,7 @@ import type { Tile } from "../home/board/tiles";
 import type { InboxNote } from "../home/inbox/model";
 import type { Resolver } from "../item/types";
 import type { Area } from "../nav/types";
+import type { SeatHolder } from "../demo/seats";
 
 /**
  * The module kernel (tenant-configuration spec 3.6, build step 8 and
@@ -169,6 +170,9 @@ export interface ModuleDef extends ModuleManifest {
   /** Runs once when the registry builds its slices (before the first
    * render): a wiring module sets its ports here. Idempotent. */
   install?: () => void;
+  /** Seat holders this module brings (demo/seats.ts): a module that
+   * goes with its folder takes its seats with it. */
+  seats?: () => readonly SeatHolder[];
 }
 
 export function defineModule<const M extends ModuleDef>(m: M): M {

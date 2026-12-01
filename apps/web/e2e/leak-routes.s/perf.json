@@ -1,0 +1,192 @@
+{
+ "hr": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-feedback/concerns",
+  "#/perf-values",
+  "#/perf-values/report",
+  "#/perf-values/manage",
+  "#/perf-competency",
+  "#/perf-competency/gaps",
+  "#/perf-pip",
+  "#/perf-competency/assess",
+  "#/perf-competency/new"
+ ],
+ "gm": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-values/report",
+  "#/perf-values/manage",
+  "#/perf-competency",
+  "#/perf-competency/gaps",
+  "#/perf-pip",
+  "#/perf-competency/assess",
+  "#/perf-competency/new"
+ ],
+ "manager": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-values/report",
+  "#/perf-competency/assess",
+  "#/perf-competency/gaps",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "employee": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "it": [
+  "#/perf-values/manage",
+  "#/perf-pip",
+  "#/perf-feedback",
+  "#/perf-competency",
+  "#/perf-competency/assess",
+  "#/perf-competency/new",
+  "#/perf-values"
+ ],
+ "finance_officer": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "accountant": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "pro_coordinator": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "office_admin": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "compliance_officer": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "fleet_manager": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "recruiter": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "branch_manager": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-values/report",
+  "#/perf-competency/assess",
+  "#/perf-competency/gaps",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "auditor_readonly": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "sales_manager": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "sales_rep": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "service_manager": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ],
+ "service_agent": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-values",
+  "#/perf-competency/assess",
+  "#/perf-pip",
+  "#/perf-competency",
+  "#/perf-competency/new"
+ ]
+}

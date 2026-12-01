@@ -7,6 +7,11 @@ export interface LeaveRow {
   available: KeyText;
   pending: KeyText | null;
   taken: KeyText;
+  availableDays: number;
+  pendingDays: number;
+  takenDays: number;
+  /** Available over (available + pending + taken), 0 to 1. */
+  share: number;
 }
 
 export interface LeaveCard { rows: LeaveRow[]; totalAvailable: number }
@@ -21,6 +26,7 @@ export function leaveCard(balances: LeaveBalanceView[]): LeaveCard {
       throw new RangeError(`leaveCard: negative balance: ${b.typeId}`);
     }
     total += b.availableDays;
+    const whole = b.availableDays + b.pendingDays + b.takenDays;
     return {
       typeId: b.typeId,
       label: b.label,
@@ -28,6 +34,10 @@ export function leaveCard(balances: LeaveBalanceView[]): LeaveCard {
       pending: b.pendingDays > 0
         ? keyText("leave.pending", { days: days(b.pendingDays) }) : null,
       taken: keyText("leave.taken", { days: days(b.takenDays) }),
+      availableDays: Number(b.availableDays.toFixed(2)),
+      pendingDays: Number(b.pendingDays.toFixed(2)),
+      takenDays: Number(b.takenDays.toFixed(2)),
+      share: whole > 0 ? b.availableDays / whole : 0,
     };
   });
   return { rows, totalAvailable: Number(total.toFixed(2)) };
