@@ -206,3 +206,70 @@ None so far. See `text-changes.md`.
      The profile and Home are not in the failure lists.
    - Not done: the phone sideways-scroll failures and the empty-state
      flat shadow. Both predate this round and need their own items.
+
+## Round 6 (controller review of d1dd7ae: fix the regressions on this branch)
+Stage-1 check (item 4): every failure reported in round 5 PASSES on
+origin/claude/stage1-candidate (phone arabic-rtl 16 of 16, fix4, phone
+people shard 112 passed, ui-conformance 5 of 5). They were regressions
+from this branch's shell and kit, not old faults. Now fixed.
+
+Fixes (on the branch, not in the tests):
+- Phone width (item 1). `theme/base.css`: `.visually-hidden` is
+  `position: fixed` (an absolute 1 px label at the end of the sticky
+  bar stretched the page and shifted the Arabic page 27 px).
+  `shell/TopBar.module.css` (phone): brand mark 78 px, inner padding
+  6 px, gap 2 px, so the five 44 px tools fit a 360 px phone.
+  `home/today/Facts.module.css`: strip and wrap min-width 0.
+  Measured: document width equals the viewport at 360, 375 and 390 px,
+  EN and AR, on Home, profile, people list and pay run.
+- Empty state (item 2). `ui/templates/templates.module.css`:
+  `.emptyState` loses its shadow (a hairline surface, as stage 1).
+- Profile and Timeline (item 2 follow-on, shadow rule). Profile section
+  cards are `variant="flat"`; the Next and History cards lose their
+  shadow; the current tab has a 2 px accent rule (a pseudo-element, not
+  an inset shadow); the monogram ring is a border; the Timeline node
+  loses its ring shadow (`ui/kit/Timeline.module.css`).
+- Tooling: `scripts/check-line-length.mjs` skips `e2e-progress`, the
+  git-ignored log the e2e runner writes (a generated one-line JSON
+  file tripped `pnpm lines`). No test changed.
+- Item 3 (axe in the people shard): no axe rule failed in the final
+  runs. One desktop color-contrast failure (expiry-papers, gov letter)
+  appeared once in an earlier run and did not recur in two later runs
+  (287 passed each time).
+
+Counts (final commit 1658cfd; the golden and unit runs as noted):
+- `pnpm -r typecheck`: pass. `pnpm lines`: pass.
+- CSP check: zero violations.
+- Unit suite (apps/web tests/unit): 592 of 592 files; 7171 passed,
+  1 skipped, 0 failed.
+- e2e core desktop: 112 passed, 1 failed, 1 skipped (earlier run on the
+  same code: 113 passed, 0 failed). The failure is session-reminder
+  "Escape stays signed in" (Hide amounts still on after Escape). It is
+  intermittent and reproduces on stage-1 (its desktop core shard: the
+  same test failed, 112 passed). Not caused by this round.
+- e2e core phone: 101 passed, 1 failed (the same session-reminder test),
+  12 skipped (earlier run: 102 passed, 0 failed; stage-1 phone: 102
+  passed). arabic-rtl phone: all 16 pass.
+- e2e people (desktop and phone): 287 passed, 0 failed, 71 skipped.
+- e2e ui-conformance (desktop): 5 passed, 0 failed.
+- e2e nodead-home: 7 passed, 7 skipped. leak-bank-hidden: 14 passed.
+- e2e golden hr and gm: both fail on the text diff only, which is
+  expected. Added lines (both roles): "Work" and "Z" (the company
+  monogram), 10 walked routes each. Removed lines: none. "Money" and
+  "Company" are already in the golden files (Money 1, Company 26), so
+  they are not new lines. Golden files not edited; no allow entries.
+  The HR golden walk was not stable between two runs (one run also
+  listed sales-target lines as removed, because the walk did not
+  reach that route); the final run shows only the two added lines.
+- Not done: the session-reminder flake (a test race, stage-1 too),
+  and the golden walk's instability. Neither is in this branch's code.
+
+Merge (after the counts above): the branch had three commits from
+another session (b546d18, 4f69095, c7f9938: phone no-sideways spec, kit
+Card and StatTile accessible names, hairline Timeline ring and empty
+state). Merged with `git merge`, not rebased. Conflicts: TopBar (kept
+the 78 px wordmark and their max-inline-size) and Timeline (kept their
+outline ring, which is not a shadow). After the merge: typecheck pass,
+shard verify pass, unit suite 593 of 593 files, 7176 passed, 1 skipped,
+0 failed. The e2e counts above were run before the merge; the merge
+changed no e2e expectation.
