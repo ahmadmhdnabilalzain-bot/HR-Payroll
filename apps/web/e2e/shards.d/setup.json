@@ -1,3 +1,4 @@
 {
-  "setup": ["setup-access", "setup-rules", "setup-structure", "connectors"]
+  "setup": ["setup-access", "setup-rules", "setup-structure", "connectors",
+    "c4-sso", "c4-webhooks"]
 }

@@ -1,6 +1,7 @@
 {
   "security-platform": [
     "second-step", "photo-privacy", "residency", "config-versions",
-    "notify-email", "notify-cards", "security-review"
+    "notify-email", "notify-cards", "security-review",
+    "c4-notices"
   ]
 }
