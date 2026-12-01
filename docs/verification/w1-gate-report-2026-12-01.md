@@ -15,6 +15,30 @@ Progress files live in `apps/web/e2e-progress/` (git-ignored).
 | leak-bank-action (desktop) | 14 | 0 | 0 | 8.8 min | PASS |
 | core | 215 | 0 | 13 | 10.1 min | PASS |
 | reports | 85 | 0 | 3 | 7.5 min | PASS |
+| people | 287 | 0 | 71 | 13.5 min | PASS |
+| intel | 166 | 0 | 40 | 7.0 min | PASS |
+| time | 120 | 4 | 24 | 6.6 min | FAIL: 4 devices.spec.ts tests, WebKit not installed (see section below; rerun pending) |
+| ui-conformance | 5 | 0 | 5 | 4.7 min | PASS |
+| nodead-home | 7 | 0 | 7 | 1.2 min | PASS |
+| nodead-bell | 7 | 0 | 7 | 1.5 min | PASS |
+| nodead-dashboards | 8 | 0 | 8 | 2.3 min | PASS |
+| nodead-clicks quarter 1/4 (desktop) | 366 | 0 | 0 | 67.5 min | PASS (partial: --shard run) |
+| nodead-clicks quarter 2/4 (desktop) | 365 | 0 | 0 | 63.4 min | PASS (partial: --shard run) |
+
+Source ids for the later rows: `837f58b0` (after the first report commit) and
+`b8d599b3` (after the second). Between them only `docs/verification/` changed;
+the runner rebuilt `dist/` each time the HEAD moved.
+
+### time: devices.spec.ts (4 tests)
+
+Tests: `devices.spec.ts:79` "the checks flag a broken page and pass the sound parts",
+`:104` "a bar with the safe-area padding passes", `:109` "a right-to-left page cut off
+on the left is flagged", `:115` "the phone walk measures Home and the palette".
+Project desktop. All four fail in browser launch: `browserType.launch: Executable
+doesn't exist at /opt/pw-browsers/webkit-2359/pw_run.sh`. Classification: environment
+(WebKit not installed), not a product failure. Installing WebKit was not run: the
+sandbox rule forbids `playwright install` here. Verdict: not a gate pass for devices;
+recorded as WebKit not installed. Reruns alone are pending.
 
 Source ids: leak shards `b27cea33` (HEAD before the report commit); core and
 reports `837f58b0` (HEAD after the report commit, which changed only docs).
