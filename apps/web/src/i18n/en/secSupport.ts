@@ -13,7 +13,8 @@ export const secSupport = {
   grantButton: "Grant a seat",
   grantTitle: "Grant support access",
   scopesLabel: "What support may read",
-  scopeReportsRead: "Reports (read only)",
+  scopeReportsRead: "Reports (read only): no ledger report opens yet, " +
+    "until a pay-redacted view exists",
   scopeHelpdeskRead: "Helpdesk tickets (read only)",
   scopeSetupRead: "Setup screens (read only)",
   fromLabel: "Starts",
@@ -66,6 +67,7 @@ export const secSupport = {
   code_NOT_STARTED: "Refused: the seat has not started",
   code_SCOPE_NOT_GRANTED: "Refused: this scope is not on the seat",
   code_ROUTE_NOT_OPEN: "Refused: support has no access to this page",
+  code_NOT_HOLDER: "Refused: this seat is held by another person",
   routeReports: "Reports: audit trail",
   routeHelpdesk: "Helpdesk: ticket list",
   routeSetup: "Setup: company details",

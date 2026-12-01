@@ -38,7 +38,7 @@ const SECURITY: Security[] = [
     roles: ["hr", "gm"] },
   { feature: "support-access", area: "setup.security-support",
     route: { section: "setup", rest: ["security", "support"] },
-    roles: ["hr", "gm"] },
+    roles: ["hr", "it"] },
   { feature: "uae-pass", area: "setup.security-uae-pass",
     route: { section: "setup", rest: ["security", "uae-pass"] },
     roles: ["hr", "gm"] },
@@ -138,7 +138,9 @@ describe("security feature switches: support seats", () => {
   const DAY = 24 * 60 * 60 * 1000;
   const ALL: SupportScope[] = ["reports-read", "helpdesk-read", "setup-read"];
   const seat: SupportSeat = { id: "sup-1", scopes: ALL, fromMs: NOW - DAY,
-    toMs: NOW + DAY, grantedBy: "hr", revokedAt: null, status: "active" };
+    toMs: NOW + DAY, grantedBy: "hr", supportName: "Demo Support",
+    supportEmail: "support.demo@example.com", revokedAt: null,
+    status: "active" };
   const viewer: Viewer = { role: "hr", grants: [],
     support: { seatId: "sup-1", seats: [seat], now: NOW } };
   const mapped: AreaRoute = { section: "helpdesk", rest: ["tickets"] };

@@ -16,9 +16,19 @@ export async function principalFor(ctx: ReqCtx, entityId: string)
     `SELECT 1 FROM ledger_entities WHERE company_id = $1 AND id = $2`,
     [companyId, entityId]);
   if (e === undefined) throw new ApiError("NOT_FOUND");
-  return loadPrincipal(ctx.tx, { companyId, entityId,
+  const p = await loadPrincipal(ctx.tx, { companyId, entityId,
     userId: ctx.user!.id, ...stepUpOf(ctx),
     now: ctx.deps.now().toISOString() });
+  return ctx.supportSeatId === null ? p : withoutPayGrant(p);
+}
+
+/**
+ * Pay is never granted to a request made under a support seat, whatever
+ * the holder's role: the pay grant is taken away before any report reads.
+ */
+export function withoutPayGrant(p: Principal): Principal {
+  const grants = new Set([...p.grants].filter((g) => g !== "view-pay-cost"));
+  return { ...p, grants };
 }
 
 /** Any finance grant on the entity, or an owner: may read its books. */

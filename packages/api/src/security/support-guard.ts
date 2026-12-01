@@ -70,3 +70,26 @@ export function supportMayOpen(seats: readonly SupportSeat[],
   }
   return decide("OPENED");
 }
+
+/**
+ * May the caller, signed in as `holderEmail`, open this route under the
+ * seat? The route's own scope is read from the map, so a request names
+ * only the seat and the route. Everything `supportMayOpen` refuses stays
+ * refused. Then the seat must be held by this identity: a seat that
+ * another person holds opens nothing (NOT_HOLDER). An unlisted or pay
+ * route is refused by `supportMayOpen` before its scope is read.
+ */
+export function supportMayOpenFor(seats: readonly SupportSeat[],
+  seatId: string, holderEmail: string, routeId: string, now: number,
+  routes: SupportRouteMap): SupportDecision {
+  const needed = Object.hasOwn(routes, routeId) ? routes[routeId] : undefined;
+  const scope = needed ?? "reports-read";
+  const decision = supportMayOpen(seats, seatId, scope, routeId, now, routes);
+  if (!decision.allowed) return decision;
+  const seat = seats.find((s) => s.id === seatId);
+  const held = seat !== undefined && seat.supportEmail !== ""
+    && seat.supportEmail === holderEmail.trim().toLowerCase();
+  if (held) return decision;
+  return { allowed: false, reason: "NOT_HOLDER",
+    entry: { ...decision.entry, outcome: "refused", reason: "NOT_HOLDER" } };
+}

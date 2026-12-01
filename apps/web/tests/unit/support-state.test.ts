@@ -26,7 +26,9 @@ const EMPTY: Both = { ...SUPPORT_SEATS_INITIAL, ...SUPPORT_LOG_INITIAL,
 const request = (over: Record<string, unknown> = {}): SupportAction => ({
   type: "support-grant",
   request: { scopes: ["reports-read"], fromIso: "2026-12-01T00:00:00+04:00",
-    toIso: "2026-12-08T00:00:00+04:00", reason: "Export check", ...over },
+    toIso: "2026-12-08T00:00:00+04:00", reason: "Export check",
+    supportName: "Demo Support Engineer",
+    supportEmail: "support.demo@example.com", ...over },
   grantedBy: "HR manager", now: FROM,
 } as SupportAction);
 

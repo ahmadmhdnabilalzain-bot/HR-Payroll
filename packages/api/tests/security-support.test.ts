@@ -22,12 +22,14 @@ const TO = Date.parse("2026-12-08T00:00:00+04:00");
 function request(over: Partial<SeatRequest> = {}): SeatRequest {
   return { id: "sup-1", grantedBy: "HR manager",
     scopes: ["reports-read"], fromIso: "2026-12-01T00:00:00+04:00",
+    supportName: "Demo Support", supportEmail: "support.demo@example.com",
     toIso: "2026-12-08T00:00:00+04:00", reason: "Fix a payslip export",
     ...over };
 }
 
 function seatAt(over: Partial<SupportSeat> = {}): SupportSeat {
   return { id: "sup-1", scopes: ["reports-read"], fromMs: FROM, toMs: TO,
+    supportName: "Demo Support", supportEmail: "support.demo@example.com",
     grantedBy: "HR manager", revokedAt: null, status: "scheduled", ...over };
 }
 
@@ -110,7 +112,13 @@ describe("grant validation", () => {
   it("validates the same rules in the contract schema", () => {
     const ok = SupportSeatGrant.safeParse({ scopes: ["setup-read"],
       fromIso: "2026-12-01T00:00:00+04:00",
-      toIso: "2026-12-02T00:00:00+04:00", reason: "Setup check" });
+      toIso: "2026-12-02T00:00:00+04:00", reason: "Setup check",
+      supportName: "Demo Support", supportEmail: "support.demo@example.com" });
+    expect(SupportSeatGrant.safeParse({ scopes: ["setup-read"],
+      fromIso: "2026-12-01T00:00:00+04:00",
+      toIso: "2026-12-02T00:00:00+04:00", reason: "Setup check",
+      supportName: "Demo Support", supportEmail: "not-an-email" }).success)
+      .toBe(false);
     expect(ok.success).toBe(true);
     const longWindow = SupportSeatGrant.safeParse({ scopes: ["setup-read"],
       fromIso: "2026-12-01T00:00:00+04:00",

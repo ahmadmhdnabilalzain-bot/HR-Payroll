@@ -4,8 +4,8 @@ import {
   type SupportSeat,
   type SupportSeatGrant,
 } from "@payroll/contract";
-import { supportMayOpen, isPayRoute, type SupportDecision,
-  type SupportRouteMap } from "./support-guard";
+import { supportMayOpen, supportMayOpenFor, isPayRoute,
+  type SupportDecision, type SupportRouteMap } from "./support-guard";
 import { grantSeat, revokeSeat, type GrantProblem } from "./support-seat";
 
 /**
@@ -16,7 +16,10 @@ import { grantSeat, revokeSeat, type GrantProblem } from "./support-seat";
  * `appendAudit`, and each attempt to open a route leaves one log entry.
  */
 
-/** Where seats and the access log are kept. */
+/**
+ * Where seats and the access log are kept. The clock is never read
+ * here: `now` is passed in (see support-guard.ts).
+ */
 export interface SupportStore {
   seats(): SupportSeat[];
   putSeat(seat: SupportSeat): void;
@@ -73,7 +76,8 @@ export function grantSupportSeat(store: SupportStore,
   }
   const result = grantSeat({ id: input.id, grantedBy: input.grantedBy,
     scopes: input.scopes, fromIso: input.fromIso, toIso: input.toIso,
-    reason: input.reason }, now);
+    reason: input.reason, supportName: input.supportName,
+    supportEmail: input.supportEmail }, now);
   if (!result.ok) return { ok: false, problem: result.problem };
   store.putSeat(result.seat);
   const audit: SupportAuditRecord = { action: "support.seat-granted",
@@ -116,4 +120,18 @@ function refusePay(seatId: string, scope: SupportScope, routeId: string,
   return { allowed: false, reason: "PAY_NEVER",
     entry: { at: now, seatId, scope, route: routeId,
       outcome: "refused", reason: "PAY_NEVER" } };
+}
+
+/**
+ * One request made under a seat, to a route the seat may open. The
+ * decision is logged, opened or refused, like an attempt. The caller
+ * (the request gate) refuses the request when the decision is refused.
+ */
+export function gateSupportRequest(store: SupportStore, seatId: string,
+  holderEmail: string, routeId: string, now: number,
+  routes: SupportRouteMap): SupportDecision {
+  const decision = supportMayOpenFor(store.seats(), seatId, holderEmail,
+    routeId, now, routes);
+  store.appendLog(decision.entry);
+  return decision;
 }

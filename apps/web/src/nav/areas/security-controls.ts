@@ -24,7 +24,7 @@ export const AREAS: readonly Area[] = [
       "step two factor mfa security" },
   { id: "setup.security-support", section: "setup", group: "access",
     label: { en: "Support access", ar: "وصول الدعم الفني" },
-    status: "live", archetype: "LF", roles: ["hr", "gm", "it"],
+    status: "live", archetype: "LF", roles: ["hr", "it"],
     route: { section: "setup", rest: ["security", "support"] },
     keywords: "S24 support vendor seat grant revoke access log scope " +
       "time-boxed helpdesk reports setup read only pay never security" },

@@ -25,6 +25,11 @@ export const SUPPORT_WORD = "support:";
 export const PERSONA_ROLES: readonly Role[] =
   ["hr", "gm", "it", "manager", "employee"];
 
+/** The role a support seat is stamped with. Employee is the least
+ * privileged base role: every HR, GM and IT allow-list refuses it. A
+ * support seat is told apart by its supportId, never by a role. */
+export const SUPPORT_BASE_ROLE: Role = "employee";
+
 /** Who is signed in: the role, and the person when not the persona. */
 export interface SignedIn {
   role: Role;
@@ -35,8 +40,9 @@ export interface SignedIn {
   readOnly?: boolean;
   /** Seat grants held on top of the role (nav/seats.ts). */
   grants?: readonly GrantId[];
-  /** A support seat's id (security review, B1): the role is HR, and
-   * the route guard judges every path by that seat alone. */
+  /** A support seat's id (security review, B1): the role is the
+   * least-privileged base role (SUPPORT_BASE_ROLE), and the route guard
+   * judges every path by that seat alone. */
   supportId?: string;
 }
 
@@ -83,8 +89,10 @@ export function parseSignedIn(v: string | null,
     // The seat id is not checked here: an unknown seat is refused by the
     // route guard (nav/support-route-guard.ts), never by this reader.
     const supportId = v.slice(SUPPORT_WORD.length);
+    // Never a privileged role (security review, B1): the seat is the
+    // least-privileged base role, and supportId marks it as support.
     return supportId === "" ? null
-      : { role: "hr", meId: null, supportId };
+      : { role: SUPPORT_BASE_ROLE, meId: null, supportId };
   }
   if (v === CHAIRMAN.word) {
     return { role: "gm", meId: null, readOnly: true,

@@ -66,5 +66,6 @@ export function canOpen(s: Seat, target: Target, by: string, me: string)
 }
 
 /** The IT role sees and edits no amounts, whatever the switch says. */
-export const seesAmounts = (s: { role: string; hideAmounts: boolean })
-  : boolean => s.role !== "it" && !s.hideAmounts;
+export const seesAmounts = (s: { role: string; hideAmounts: boolean;
+  supportId?: string | null }): boolean => s.role !== "it" &&
+  !s.hideAmounts && (s.supportId === undefined || s.supportId === null);

@@ -5,8 +5,9 @@ import type {
 } from "../../api/contract";
 // The pure seat rules are the server's own (packages/api), so the demo
 // and the server give the same answer for the same seat and time.
-import { supportMayOpen, type SupportRouteMap }
+import { supportMayOpen }
   from "../../../../../packages/api/src/security/support-guard";
+import { SUPPORT_ROUTE_MAP } from "../../nav/support-route-guard";
 import { grantSeat, revokeSeat, type SeatRequest }
   from "../../../../../packages/api/src/security/support-seat";
 import type { AuditCtx } from "../../kernel/define";
@@ -52,16 +53,6 @@ export type SupportSeatAction =
 export type SupportVisitAction = { type: "support-visit"; seatId: string;
   scope: SupportScope; route: string; now: number };
 
-/**
- * The routes support may open in the demo, each with the one scope that
- * opens it. Any other route stays shut (deny by default).
- */
-export const SUPPORT_ROUTES: SupportRouteMap = {
-  "reports.audit": "reports-read",
-  "helpdesk.tickets": "helpdesk-read",
-  "setup.company": "setup-read",
-};
-
 /** Default: no seats, so the support vendor sees nothing. */
 export const SUPPORT_SEATS_INITIAL: SupportSeatsSlice = {
   supportSeats: [], supportReasons: {},
@@ -99,7 +90,7 @@ export function reduceSupportLog<S extends SupportSeatsSlice &
   // With the feature off, no seat is in force, so the visit is refused.
   const seats = supportOn(s) ? s.supportSeats : [];
   const d = supportMayOpen(seats, a.seatId, a.scope, a.route,
-    a.now, SUPPORT_ROUTES);
+    a.now, SUPPORT_ROUTE_MAP);
   return { ...s, supportLog: [...s.supportLog, d.entry] };
 }
 
@@ -108,7 +99,7 @@ export function visitOpens(s: SupportSeatsSlice & SupportFeatureSlice,
   a: SupportVisitAction): boolean {
   if (!supportOn(s)) return false;
   return supportMayOpen(s.supportSeats, a.seatId, a.scope, a.route, a.now,
-    SUPPORT_ROUTES).allowed;
+    SUPPORT_ROUTE_MAP).allowed;
 }
 
 /**

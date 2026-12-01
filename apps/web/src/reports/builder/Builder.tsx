@@ -1,3 +1,4 @@
+import { amountsHidden } from "../../ui/mask";
 import { useEffect, useMemo, useState } from "react";
 import { loadOvertimeRows } from "./datasets/overtime";
 import type { Fils } from "@payroll/engine";
@@ -165,7 +166,7 @@ function Inner(p: {
     set({ filters: def.filters.map((f, k) => k === i ? { ...f, ...patch }
       : f) });
   const title = ds.label[lang];
-  const hide = ctx.state.hideAmounts || ctx.state.role === "it";
+  const hide = amountsHidden(ctx.state);
   const aggCols = chosen.filter((c) => c.id !== def.groupBy);
   const rowsText = result === null ? "" : result.rowCount === 1
     ? w("rowsOne") : w("rows", { n: result.rowCount });

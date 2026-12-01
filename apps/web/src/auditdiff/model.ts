@@ -48,8 +48,12 @@ export interface Input {
 }
 
 /** Roles that may read these views: no pay for IT, none for the board. */
-export const mayReadDiffs = (role: string, readOnly: boolean): boolean =>
-  !readOnly && role !== "it" && role !== "employee" && role !== "manager";
+/** Only HR and the General manager read the old and new values (bank
+ * accounts, salaries). A support seat never does (security review, B2):
+ * its role is the base employee role, and it holds a support id. */
+export const mayReadDiffs = (role: string, readOnly: boolean,
+  supportId: string | null = null): boolean =>
+  !readOnly && supportId === null && (role === "hr" || role === "gm");
 
 const findAdded = (added: readonly AuditAddition[], action: string,
   subjectId: string): number => added.reduce((at, x, i) =>

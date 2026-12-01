@@ -23,6 +23,8 @@ interface SeatRow {
   from_ms: number | string;
   to_ms: number | string;
   granted_by: string;
+  support_name: string | null;
+  support_email: string | null;
   revoked_at: number | string | null;
 }
 
@@ -46,6 +48,10 @@ function seatOf(row: SeatRow, now: number): SupportSeat {
   const seat = { id: row.id, scopes: scopesOf(row.scopes),
     fromMs: Number(row.from_ms), toMs: Number(row.to_ms),
     grantedBy: row.granted_by,
+    // A seat granted before holders existed has none: no request matches
+    // an empty email, so such a seat opens nothing.
+    supportName: row.support_name ?? "",
+    supportEmail: row.support_email ?? "",
     revokedAt: row.revoked_at === null ? null : Number(row.revoked_at) };
   return { ...seat, status: statusOf(seat, now) };
 }
@@ -54,7 +60,8 @@ function seatOf(row: SeatRow, now: number): SupportSeat {
 export async function loadSupportSeats(tx: Db, companyId: string,
   now: number, lock: boolean): Promise<SupportSeat[]> {
   const rows = await tx.query<SeatRow>(
-    `SELECT id, scopes, from_ms, to_ms, granted_by, revoked_at
+    `SELECT id, scopes, from_ms, to_ms, granted_by, support_name,
+            support_email, revoked_at
        FROM security_support_seats WHERE company_id = $1
       ORDER BY id${lock ? " FOR UPDATE" : ""}`, [companyId]);
   return rows.map((r) => seatOf(r, now));
@@ -117,11 +124,12 @@ export async function openSupportWorkspace(tx: Db, companyId: string,
         if (!known.has(seatId)) {
           await tx.query(
             `INSERT INTO security_support_seats (company_id, id, scopes,
-               from_ms, to_ms, granted_by, reason, revoked_at)
-             VALUES ($1, $2, $3::text[], $4, $5, $6, $7, $8)`,
+               from_ms, to_ms, granted_by, reason, revoked_at,
+               support_name, support_email)
+             VALUES ($1, $2, $3::text[], $4, $5, $6, $7, $8, $9, $10)`,
             [companyId, seat.id, `{${seat.scopes.join(",")}}`, seat.fromMs,
               seat.toMs, seat.grantedBy, reasons.get(seat.id) ?? "",
-              seat.revokedAt]);
+              seat.revokedAt, seat.supportName, seat.supportEmail]);
         } else if (seat.revokedAt !== null) {
           // The first revoke time is kept: only a live seat is set.
           await tx.query(
