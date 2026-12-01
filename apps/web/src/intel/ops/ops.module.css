@@ -51,26 +51,6 @@ select.input {
   list-style: none;
 }
 
-.stat {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-surface);
-}
-
-.statValue {
-  font-size: var(--text-3xl);
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.statLabel {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
 .list {
   display: grid;
   gap: var(--space-3);

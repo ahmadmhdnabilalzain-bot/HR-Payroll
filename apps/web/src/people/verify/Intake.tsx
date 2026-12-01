@@ -6,6 +6,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import { blobKey, dropFile, keepFile } from "../files/blobs";
 import { Field, SheetForm, useActor } from "../files/common";
 import { docGroups, nextVersion, sizeText } from "../files/docs";
@@ -27,35 +28,37 @@ export function Intake() {
     data.people.person(id)?.name[lang] ?? id;
   return (
     <>
-      <FilterList title={V.intakeTitle}
-        lede={`${V.intakeLede} ${data.verify.intakeNote}`}
-        rows={rows} rowKey={(r) => r.id}
-        searchText={(r) => `${r.fileName} ${r.from} ${r.filedTo}`}
-        rowHref={(r: IntakeRow) => r.employeeId === null
-          ? undefined : hrefOf("people", "files", "documents",
-            r.employeeId)}
-        segments={[
-          { id: "all", label: V.segAll, match: () => true },
-          { id: "new", label: V.segNew, match: (r) => r.isNew },
-          { id: "open", label: V.segOpen, match: (r) =>
-            r.employeeId === null },
-        ]}
-        columns={[
-          { key: "f", label: V.file, render: (r) => (
-            <Stack main={r.fileName} sub={r.from} />) },
-          { key: "s", label: V.source, render: (r) => r.source },
-          { key: "r", label: V.received, render: (r) => `${
-            whenOf(r.receivedIso, lang)}${r.time === "" ? ""
-            : `, ${r.time}`}` },
-          { key: "b", label: V.receivedBy,
-            render: (r) => nameOf(r.receivedBy) },
-          { key: "t", label: V.filedTo, render: (r) => r.filedTo },
-        ]}
-        empty={V.intakeEmpty}
-        actions={(
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setSheet(true)}>{V.drop}</button>
-        )} />
+<Card pad="sm">
+        <FilterList title={V.intakeTitle}
+          lede={`${V.intakeLede} ${data.verify.intakeNote}`}
+          rows={rows} rowKey={(r) => r.id}
+          searchText={(r) => `${r.fileName} ${r.from} ${r.filedTo}`}
+          rowHref={(r: IntakeRow) => r.employeeId === null
+            ? undefined : hrefOf("people", "files", "documents",
+              r.employeeId)}
+          segments={[
+            { id: "all", label: V.segAll, match: () => true },
+            { id: "new", label: V.segNew, match: (r) => r.isNew },
+            { id: "open", label: V.segOpen, match: (r) =>
+              r.employeeId === null },
+          ]}
+          columns={[
+            { key: "f", label: V.file, render: (r) => (
+              <Stack main={r.fileName} sub={r.from} />) },
+            { key: "s", label: V.source, render: (r) => r.source },
+            { key: "r", label: V.received, render: (r) => `${
+              whenOf(r.receivedIso, lang)}${r.time === "" ? ""
+              : `, ${r.time}`}` },
+            { key: "b", label: V.receivedBy,
+              render: (r) => nameOf(r.receivedBy) },
+            { key: "t", label: V.filedTo, render: (r) => r.filedTo },
+          ]}
+          empty={V.intakeEmpty}
+          actions={(
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => setSheet(true)}>{V.drop}</button>
+          )} />
+</Card>
       <Take open={sheet} onClose={() => setSheet(false)} />
     </>
   );

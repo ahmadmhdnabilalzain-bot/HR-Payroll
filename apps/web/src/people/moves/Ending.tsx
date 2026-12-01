@@ -28,10 +28,12 @@ export function EndingDetails(p: { end: EmploymentEndView }) {
         <KeyValues items={[
           { label: t("swHiring.endResReceived"),
             value: e.submittedOn.display },
-          { label: t("swHiring.gLastDay"), value: e.lastWorkingDay.display },
+          { label: t("swHiring.gLastDay"),
+            value: e.lastWorkingDay.display },
           { label: t("swHiring.endNotice"), value: e.noticeText },
-          { label: t("swHiring.endAcceptedBy"), value: `${e.acceptedBy.name}, ` +
-            `${by?.role.en ?? ""}, ${e.acceptedBy.on.display}` },
+          { label: t("swHiring.endAcceptedBy"),
+            value: `${e.acceptedBy.name}, ` +
+              `${by?.role.en ?? ""}, ${e.acceptedBy.on.display}` },
           { label: t("swHiring.endReasonGiven"), value: e.reason }]} />
       </Card>
       <SignBlock docId={`resign:${e.employeeId}`} level={2} />

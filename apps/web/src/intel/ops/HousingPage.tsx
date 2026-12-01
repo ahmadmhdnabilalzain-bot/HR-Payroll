@@ -7,6 +7,7 @@ import { MOVE_STEPS, stepBooked, suggestBed, unitRows, waiting,
 import { addDaysIso } from "./source";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 /**
  * `#/intel/housing`: units, beds, who sleeps where, lease and utility
@@ -48,13 +49,13 @@ function Incoming() {
   const can = mayAct(c.viewer);
   if (rows.length === 0) return null;
   return (
-    <section className={s.section} aria-labelledby="hs-in">
-      <h2 className={s.h2} id="hs-in">{t("swIntelOps.hsIncoming")}</h2>
+    <Card as="section" labelledBy="hs-in">
+      <SectionHeader level={2} id="hs-in" title={t("swIntelOps.hsIncoming")} />
       <ul className={s.list}>
         {rows.map((h) => {
           const sg = suggestBed(c, h);
           return (
-            <li key={h.id} className={s.card}>
+            <Card as="li" variant="flat" pad="md" key={h.id}>
               <div className={s.cardHead}>
                 <strong>{h.name}</strong>
                 <span className={s.meta}>{t("swIntelOps.hsStarts", {
@@ -75,10 +76,10 @@ function Incoming() {
                       t("swIntelOps.hsAssigned", { name: h.name }))}>
                       {t("swIntelOps.hsAssignBtn")}</button>)}
                 </>)}
-            </li>);
+            </Card>);
         })}
       </ul>
-    </section>
+    </Card>
   );
 }
 
@@ -88,7 +89,7 @@ function Unit(p: { u: UnitRow }) {
   const { t } = useLocale();
   const lease = c.d.intelOps.units.find((x) => x.id === u.id)!.monthlyLease;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{u.name}</h2>
         <Pill>{t("swIntelOps.hsBedsOpen", { open: String(u.open),
@@ -105,7 +106,7 @@ function Unit(p: { u: UnitRow }) {
       <ul className={s.list}>
         {u.beds.map((bed) => <Bed key={bed.id} bed={bed} />)}
       </ul>
-    </li>
+    </Card>
   );
 }
 

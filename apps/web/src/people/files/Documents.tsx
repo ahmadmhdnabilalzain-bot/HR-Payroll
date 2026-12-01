@@ -6,6 +6,7 @@ import { useDemo } from "../../demo/state";
 import b from "../../ui/button.module.css";
 import { useToast } from "../../ui/Toast";
 import { FilterList, KeyValues, RecordTabs } from "../../ui/templates";
+import { Card } from "../../ui/kit";
 import { kindOfType } from "../../docs/kinds";
 import { OpenHeld } from "../../docs/OpenDocument";
 import { Outside } from "../team/common";
@@ -37,28 +38,31 @@ export function Documents(p: { rest: string[] }) {
   }
   return (
     <>
-      <FilterList title={D.title} lede={`${D.lede} ${data.files.files.note}`}
-        rows={people} rowKey={(r) => r.employeeId}
-        searchText={(r) => names.name(r.employeeId)}
-        rowHref={(r) => hrefOf("people", "files", "documents", r.employeeId)}
-        segments={[
-          { id: "all", label: D.all, match: () => true },
-          { id: "new", label: D.expiring, match: (r) => state.uploads
-            .some((u) => u.employeeId === r.employeeId) },
-        ]}
-        columns={[
-          { key: "p", label: D.person, render: (r) => (
-            <span className={f.stack}><span>{names.name(r.employeeId)}</span>
-              <small>{names.title(r.employeeId)}</small></span>) },
-          { key: "n", label: D.paper, render: (r) =>
-            r.groups.map((g) => g.docType).join(", ") },
-          { key: "v", label: D.version, render: (r) => `${r.groups.reduce(
-            (n, g) => n + g.versions.length, 0)} on file` },
-        ]}
-        empty={D.empty}
-        actions={state.role !== "gm" ? (
-          <button type="button" className={`${b.btn} ${b.primary}`}
-            onClick={() => setSheet(true)}>{D.upload}</button>) : undefined} />
+      <Card pad="sm">
+        <FilterList title={D.title} lede={`${D.lede} ${data.files.files.note}`}
+          rows={people} rowKey={(r) => r.employeeId}
+          searchText={(r) => names.name(r.employeeId)}
+          rowHref={(r) => hrefOf("people", "files", "documents", r.employeeId)}
+          segments={[
+            { id: "all", label: D.all, match: () => true },
+            { id: "new", label: D.expiring, match: (r) => state.uploads
+              .some((u) => u.employeeId === r.employeeId) },
+          ]}
+          columns={[
+            { key: "p", label: D.person, render: (r) => (
+              <span className={f.stack}><span>{names.name(r.employeeId)}</span>
+                <small>{names.title(r.employeeId)}</small></span>) },
+            { key: "n", label: D.paper, render: (r) =>
+              r.groups.map((g) => g.docType).join(", ") },
+            { key: "v", label: D.version, render: (r) => `${r.groups.reduce(
+              (n, g) => n + g.versions.length, 0)} on file` },
+          ]}
+          empty={D.empty}
+          actions={state.role !== "gm" ? (
+            <button type="button" className={`${b.btn} ${b.primary}`}
+              onClick={() => setSheet(true)}>{D.upload}</button>)
+            : undefined} />
+      </Card>
       <Upload open={sheet} employeeId={null} groups={groups}
         onClose={() => setSheet(false)} />
     </>
@@ -149,6 +153,7 @@ function PersonFiles(p: { employeeId: string; groups: DocGroup[] }) {
             {p.groups.length === 0 && <p className={f.hint}>{D.empty}</p>}
             {p.groups.map((g) => (
               <section key={g.key} aria-label={g.docType}>
+              <Card pad="md">
                 <h2 className={f.title}>{g.docType}</h2>
                 {kindOfType(g.docType) !== null && (
                   <OpenHeld employeeId={p.employeeId}
@@ -191,6 +196,7 @@ function PersonFiles(p: { employeeId: string; groups: DocGroup[] }) {
                       </li>);
                   })}
                 </ul>
+              </Card>
               </section>))}
           </div>) }]} />
       <Upload open={sheet} employeeId={p.employeeId} groups={all}

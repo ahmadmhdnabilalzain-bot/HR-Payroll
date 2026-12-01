@@ -16,6 +16,12 @@ import { parseFils, showFils } from "./money";
 import { type Target } from "./types";
 import { useDocread } from "./useDocread";
 import s from "./docread.module.css";
+import { Card, SectionHeader, StatusChip } from "../ui/kit";
+import type { KitTone } from "../ui/kit/tone";
+
+const STATE_TONE: Record<Draft["state"], KitTone> = {
+  draft: "attention", "handed-over": "info", "signed-off": "positive",
+  declined: "neutral" };
 
 const STATE_KEY: Record<Draft["state"], MessageKey> = {
   draft: "swRecon.stateDraft", "handed-over": "swRecon.stateHandedOver",
@@ -95,15 +101,18 @@ export function List(p: { bundle?: string }) {
         </>)}
       {open.length > 0 && (
         <>
-          <h2 className={s.h2}>
-            {t("swRecon.listToCheck", { n: open.length })}</h2>
-          <ul className={s.rows}>
-            {open.map((r) => <ReadingRow key={r.id} r={r}
-              who={name(r.by)} />)}
-          </ul>
+          <Card pad="md">
+            <SectionHeader level={2}
+              title={t("swRecon.listToCheck", { n: open.length })} />
+            <ul className={s.rows}>
+              {open.map((r) => <ReadingRow key={r.id} r={r}
+                who={name(r.by)} />)}
+            </ul>
+          </Card>
         </>)}
-      <h2 className={s.h2}>{t("swRecon.listDrafts",
-        { n: drafts.length })}</h2>
+      <Card pad="md">
+      <SectionHeader level={2} title={t("swRecon.listDrafts",
+        { n: drafts.length })} />
       {drafts.length === 0 && <Empty compact
         title={t("swW2D.listNoDraftsTitle")}
         why={t("swW2D.listNoDraftsWhy")} />}
@@ -137,8 +146,8 @@ export function List(p: { bundle?: string }) {
                     </a></span>)}
                 {d.reason !== "" && <span>{d.reason}</span>}
               </div>
-              <span className={s.status} data-state={d.state}>
-                {t(STATE_KEY[d.state])}</span>
+              <StatusChip tone={STATE_TONE[d.state]}>
+                {t(STATE_KEY[d.state])}</StatusChip>
               <div className={s.rowActions}>
                 {d.state === "draft" && may && (
                   <>
@@ -179,6 +188,7 @@ export function List(p: { bundle?: string }) {
           );
         })}
       </ul>
+      </Card>
     </div>
   );
 }
@@ -206,8 +216,7 @@ function ReadingRow(p: { r: Reading; who: string }) {
             { cls: CLASS_WORD[r.result.docClass] }) : r.result.message,
           target: TARGET_WORD[r.target], who: p.who })}</span>
       </div>
-      <span className={s.status} data-state="review">
-        {t("swRecon.readingCheck")}</span>
+      <StatusChip tone="info">{t("swRecon.readingCheck")}</StatusChip>
       <div className={s.rowActions}>
         <a href={`#/docread/r/${r.id}`}>{t("swRecon.readingReview")}</a>
       </div>

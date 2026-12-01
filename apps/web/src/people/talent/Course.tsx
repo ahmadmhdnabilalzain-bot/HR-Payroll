@@ -32,38 +32,38 @@ export function Course(p: { line: CourseLine | null;
         { id: "people", label: W.people, render: () => (
           people.length === 0 ? <p className={s.note}>{W.noOne}</p> : (
             <Card pad="none">
-            <ul className={s.plain} aria-label={W.people}>
-              {people.map((r) => {
-                const late = r.status === "to-do" && r.dueOn !== null &&
-                  r.dueOn.iso < asOf;
-                const tone = r.status === "done" ? "ok"
-                  : r.status === "scheduled" ? "open"
-                    : late ? "warn" : "plain";
-                const inner = (
-                  <>
-                    <span className={s.who}>
-                      <Avatar id={r.employeeId} name={r.name} size={32} />
-                      <span className={s.main}>
-                        <span>{r.name}</span>
-                        <span className={s.sub}>{r.display.when}</span>
+              <ul className={s.plain} aria-label={W.people}>
+                {people.map((r) => {
+                  const late = r.status === "to-do" && r.dueOn !== null &&
+                    r.dueOn.iso < asOf;
+                  const tone = r.status === "done" ? "ok"
+                    : r.status === "scheduled" ? "open"
+                      : late ? "warn" : "plain";
+                  const inner = (
+                    <>
+                      <span className={s.who}>
+                        <Avatar id={r.employeeId} name={r.name} size={32} />
+                        <span className={s.main}>
+                          <span>{r.name}</span>
+                          <span className={s.sub}>{r.display.when}</span>
+                        </span>
                       </span>
-                    </span>
-                    <span className={s.end}>
-                      <Chip tone={tone}>{r.display.status}</Chip>
-                      {r.nextDueOn !== null && (
-                        <span className={s.sub}>{W.nextDue}{" "}
-                          {r.nextDueOn.display}</span>)}
-                    </span>
-                  </>);
-                return (
-                  <li key={r.id}>
-                    {canSee(data, state, r.employeeId)
-                      ? <a className={s.line}
-                        href={profileHref(r.employeeId)}>{inner}</a>
-                      : <div className={s.line}>{inner}</div>}
-                  </li>);
-              })}
-            </ul>
+                      <span className={s.end}>
+                        <Chip tone={tone}>{r.display.status}</Chip>
+                        {r.nextDueOn !== null && (
+                          <span className={s.sub}>{W.nextDue}{" "}
+                            {r.nextDueOn.display}</span>)}
+                      </span>
+                    </>);
+                  return (
+                    <li key={r.id}>
+                      {canSee(data, state, r.employeeId)
+                        ? <a className={s.line}
+                          href={profileHref(r.employeeId)}>{inner}</a>
+                        : <div className={s.line}>{inner}</div>}
+                    </li>);
+                })}
+              </ul>
             </Card>)) },
         { id: "about", label: W.about, render: () => (
           <KeyValues items={[

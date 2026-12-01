@@ -7,7 +7,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { itemHref } from "../item/href";
 import type { MessageKey } from "../i18n/t";
 import { Money } from "../ui/Money";
-import { FilterList, StatusPill, type StatusTone } from "../ui/templates";
+import { StatusChip, type KitTone } from "../ui/kit";
+import { FilterList } from "../ui/templates";
 import { rightsFor } from "./access";
 import { candViews, intViews, isClosed, nameOf, postOf } from "./log";
 import { offerViews, OFFER_KEY, type OfferState } from "./offers";
@@ -81,8 +82,8 @@ export function Requisitions() {
   );
 }
 
-const IV_TONE: Record<keyof typeof IV_WORD, StatusTone> = { booked: "ok",
-  held: "warn", done: "done", cancelled: "neutral" };
+const IV_TONE: Record<keyof typeof IV_WORD, KitTone> = { booked: "positive",
+  held: "attention", done: "info", cancelled: "neutral" };
 
 /** The interviews the viewer may open. */
 export function Interviews() {
@@ -101,6 +102,7 @@ export function Interviews() {
       back={{ label: t("swRecruiting.listBack"), href: hubHref() }}
       summary={[]} rowKey={(i) => i.id}
       rowHref={(i) => itemHref("rec-interview", i.id)}
+      avatar={(i) => ({ id: i.candidateId, name: who(i.candidateId) })}
       searchText={(i) => `${who(i.candidateId)} ${i.stageName}`}
       segments={[{ id: "up", label: t("swRecruiting.ivSegBooked"),
         match: (i) => i.status === "booked" }, { id: "due",
@@ -121,8 +123,8 @@ export function Interviews() {
             .join(", ") },
         { key: "s", label: t("swRecruiting.listColStatus"), end: true,
           render: (i) => (
-          <StatusPill tone={IV_TONE[i.status]}>{t(IV_WORD[i.status])}
-          </StatusPill>) }]}
+          <StatusChip tone={IV_TONE[i.status]} quiet>{t(
+            IV_WORD[i.status])}</StatusChip>) }]}
       pdf={(shown) => doc(t("swRecruiting.ivListTitle"), [
         t("swRecruiting.listColCandidate"), t("swRecruiting.ivColRound"),
         t("swRecruiting.ivPdfDate"), t("swRecruiting.ivPdfTime"),
@@ -134,9 +136,9 @@ export function Interviews() {
   );
 }
 
-const OFFER_TONE: Record<OfferState, StatusTone> = { signing: "warn",
-  ready: "warn", sent: "neutral", accepted: "ok", declined: "neutral",
-  stopped: "stop" };
+const OFFER_TONE: Record<OfferState, KitTone> = { signing: "attention",
+  ready: "attention", sent: "neutral", accepted: "positive",
+  declined: "neutral", stopped: "critical" };
 
 /** Offers and where each one stands (HR and the General manager). */
 export function Offers() {
@@ -149,6 +151,7 @@ export function Offers() {
       back={{ label: t("swRecruiting.listBack"), href: hubHref() }}
       summary={[]} rowKey={(o) => o.id}
       rowHref={(o) => itemHref("rec-offer", o.id)}
+      avatar={(o) => ({ id: o.id, name: o.candidateName })}
       searchText={(o) => `${o.candidateName} ${o.title} ${o.number}`}
       segments={[{ id: "sign", label: t("swRecruiting.offSegSign"),
         match: (o) => o.state === "signing" || o.state === "ready" },
@@ -168,8 +171,8 @@ export function Offers() {
           render: (o) => (<Money value={o.gross} size="sm" />) },
         { key: "s", label: t("swRecruiting.listColStatus"), end: true,
           render: (o) => (
-          <StatusPill tone={OFFER_TONE[o.state]}>{t(OFFER_KEY[o.state])}
-          </StatusPill>) }]}
+          <StatusChip tone={OFFER_TONE[o.state]} quiet>{t(
+            OFFER_KEY[o.state])}</StatusChip>) }]}
       pdf={(shown) => doc(t("swRecruiting.offListTitle"), [
         t("swRecruiting.listColCandidate"), t("swRecruiting.listColRole"),
         t("swRecruiting.offColLetter"), t("swRecruiting.offColPay"),

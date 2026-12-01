@@ -49,7 +49,8 @@ export function ClashPage() {
           { from: rules.prayer.start, to: rules.prayer.end })
         : t("swIntelOps.clashNotSet")]]} />
       <Card as="section" labelledBy="clash-try">
-        <SectionHeader level={2} id="clash-try" title={t("swIntelOps.clashTry")} />
+        <SectionHeader level={2} id="clash-try"
+          title={t("swIntelOps.clashTry")} />
         <div className={s.row}>
           <label className={s.field}><span>{t("swIntelOps.clashWhat")}</span>
             <select className={s.input} value={kind}

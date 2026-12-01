@@ -7,6 +7,7 @@ import { addDaysIso } from "./source";
 import { Empty } from "../../ui/templates";
 import { Basis, Page, Pill, Strip, useAct, useOps } from "./ui";
 import s from "./ops.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 /**
  * `#/intel/role-creep`: people whose recent work no longer matches
@@ -38,8 +39,9 @@ export function CreepPage() {
             why={t("swW2B.crNoneWhy")} /></li>)}
       </ul>
       {rows.length > prompts.length && (
-        <section className={s.section} aria-labelledby="cr-all">
-          <h2 className={s.h2} id="cr-all">{t("swIntelOps.crBelow")}</h2>
+        <Card as="section" labelledBy="cr-all">
+          <SectionHeader level={2} id="cr-all"
+            title={t("swIntelOps.crBelow")} />
           <p className={s.muted}>{t("swIntelOps.crBelowNote")}</p>
           <ul className={s.list}>
             {rows.filter((r) => !r.prompt).map((r) => (
@@ -51,7 +53,7 @@ export function CreepPage() {
                     all: String(r.items.length) })}</span>
               </li>))}
           </ul>
-        </section>)}
+        </Card>)}
       <Basis>{t("swIntelOps.crBasis")}</Basis>
     </Page>
   );
@@ -66,7 +68,7 @@ function Row(p: { r: Creep }) {
   const can = mayAct(c.viewer);
   const mgr = c.person(r.employeeId)?.approverId ?? c.viewer.me;
   return (
-    <li className={s.card}>
+    <Card as="li" variant="flat" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{c.name(r.employeeId)}</h2>
         <Pill strong>{t("swIntelOps.crPill",
@@ -110,6 +112,6 @@ function Row(p: { r: Creep }) {
               reason: reason.trim() }, t("swIntelOps.cmnPromptDeclined"))}>
             {t("swIntelOps.cmnDecline")}</button>
         </div>)}
-    </li>
+    </Card>
   );
 }
