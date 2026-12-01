@@ -79,6 +79,9 @@ export interface RunRecord {
   credit: string;
   /** True when the file came from the fictional sample journals. */
   sample: boolean;
+  /** The period of a journal file (ISO dates); none for a party file. */
+  from?: string;
+  to?: string;
   ok: boolean;
   problems: LoggedProblem[];
   /** The seq of the failed run this run retries, when it is a retry. */
@@ -214,6 +217,10 @@ export function whyNotRun(r: RunRecord): Why | null {
 
 /** A journal file recorded as sent: a journal run that passed. */
 export const isSent = (r: Run): boolean => r.what === "journal" && r.ok;
+
+/** The demo outbox: every journal file sent, newest first. */
+export const outboxOf = (log: readonly ConnEvent[]): Run[] =>
+  runsOf(log).filter(isSent).reverse();
 
 /** The key a sent journal file is kept under: its connector and hash. */
 export const sentKey = (connectorId: ConnectorId, fileSha256: string)

@@ -16,6 +16,8 @@ export interface ConnApi extends LedgerApi {
    * may not. */
   mayAct: boolean;
   add(step: ConnStep): void;
+  /** Sends a journal file to the demo outbox and logs it. */
+  send(step: ConnStep): void;
 }
 
 /** The ledger plus the connector log, for the signed-in person. */
@@ -29,5 +31,7 @@ export function useConn(): ConnApi {
   return { ...api, conn, client, journals,
     mayAct: (api.s.role === "hr" || api.s.role === "gm") && !api.s.readOnly,
     add: (step) => dispatch({ type: "conn-log",
+      event: { ...step, by: api.me, on: api.today } as ConnDraftEvent }),
+    send: (step) => dispatch({ type: "conn-send",
       event: { ...step, by: api.me, on: api.today } as ConnDraftEvent }) };
 }

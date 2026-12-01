@@ -19,9 +19,10 @@ type RunDraft = Extract<ConnDraftEvent, { kind: "run" }>;
 
 export type ConnAction =
   | { type: "conn-log"; event: ConnDraftEvent }
-  | { type: "conn-retry"; of: number; event: ConnDraftEvent };
+  | { type: "conn-retry"; of: number; event: ConnDraftEvent }
+  | { type: "conn-send"; event: ConnDraftEvent };
 
-export const CONN_ACTIONS = ["conn-log", "conn-retry"] as const;
+export const CONN_ACTIONS = ["conn-log", "conn-retry", "conn-send"] as const;
 
 /** A run that is new: its own rules, then the sent guard. */
 function whyNotNew(log: readonly ConnEvent[], e: RunDraft): Why | null {
@@ -57,9 +58,21 @@ export function whyNotRetry(log: readonly ConnEvent[], of: number,
   return whyNotNew(log, e);
 }
 
+/**
+ * Why a journal file may not be sent to the demo outbox, or null when it
+ * may. Only a passing journal run is sent, once: the sent guard applies.
+ */
+export function whySend(log: readonly ConnEvent[], e: ConnDraftEvent)
+  : Why | null {
+  if (e.kind !== "run" || e.what !== "journal" || !e.ok ||
+    e.retryOf !== undefined) return "bad-run";
+  return whyNotNew(log, e);
+}
+
 const whyNotAction = (log: readonly ConnEvent[], a: ConnAction): Why | null =>
   a.type === "conn-retry" ? whyNotRetry(log, a.of, a.event)
-    : whyNot(log, a.event);
+    : a.type === "conn-send" ? whySend(log, a.event)
+      : whyNot(log, a.event);
 
 const eventOf = (a: ConnAction): ConnDraftEvent =>
   a.type === "conn-retry" ? { ...a.event, retryOf: a.of } as ConnDraftEvent

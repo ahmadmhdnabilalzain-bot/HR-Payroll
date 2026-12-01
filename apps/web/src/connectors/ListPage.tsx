@@ -3,6 +3,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Page } from "../ledger/bits";
 import { RowChevron, RowLink } from "../ui/RowLink";
 import { PageFoot, PageHead } from "../ui/templates";
+import { Outbox } from "./Outbox";
 import { CONNECTORS, lastRun, ownCount, statusOf } from "./model";
 import { useConn } from "./useConn";
 import { useSay, type WordKey } from "./words";
@@ -39,7 +40,8 @@ export function ListPage() {
                   className={s.item}
                   label={say("c.open", { name: c.name })}>
                   <span className={`${s.cell} ${s.name}`}>{c.name}
-                    <span className={s.demoTag}>{say("c.demoTag")}</span>
+                    <span className={s.demoTag}>{say("c.demoConnector")}
+                    </span>
                   </span>
                   <span className={s.cell}>{say(`c.dir.${c.direction}` as
                     WordKey)}</span>
@@ -55,6 +57,7 @@ export function ListPage() {
           })}
         </ul>
       </section>
+      <Outbox />
       <PageFoot />
     </Page>
   );
