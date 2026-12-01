@@ -2154,8 +2154,8 @@
  {
   "key": "#/okr/checkins",
   "hash": "#/okr/checkins",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "hr",
+  "rank": 0,
   "module": "okr",
   "area": "Performance",
   "checks": {
@@ -2177,8 +2177,8 @@
  {
   "key": "#/okr/company",
   "hash": "#/okr/company",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "hr",
+  "rank": 0,
   "module": "okr",
   "area": "Performance",
   "checks": {
@@ -2200,8 +2200,8 @@
  {
   "key": "#/okr/departments",
   "hash": "#/okr/departments",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "hr",
+  "rank": 0,
   "module": "okr",
   "area": "Performance",
   "checks": {
@@ -2223,8 +2223,8 @@
  {
   "key": "#/okr/me",
   "hash": "#/okr/me",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "hr",
+  "rank": 0,
   "module": "okr",
   "area": "Performance",
   "checks": {
@@ -2246,8 +2246,8 @@
  {
   "key": "#/okr/tree",
   "hash": "#/okr/tree",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "hr",
+  "rank": 0,
   "module": "okr",
   "area": "Performance",
   "checks": {
@@ -13929,6 +13929,29 @@
    "rows": true,
    "flat": true,
    "empty": null,
+   "buttons": true,
+   "numerals": true,
+   "sidetab": true
+  },
+  "detail": {},
+  "threw": null
+ },
+ {
+  "key": "#/perf-extras",
+  "hash": "#/perf-extras",
+  "seat": "hr",
+  "rank": 0,
+  "module": "perf-switches",
+  "area": "Other",
+  "checks": {
+   "head": true,
+   "crumbs": true,
+   "state": true,
+   "primary": true,
+   "title": true,
+   "rows": true,
+   "flat": true,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
