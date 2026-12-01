@@ -57,4 +57,3 @@ test("HR publishes one position to one demo board and reads the report",
       name: "Cost per application" })).toBeVisible();
     await clean(page);
   });
-});

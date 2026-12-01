@@ -2,6 +2,9 @@
   "hire-extras": [
     "video-interviews",
     "hire-stages",
-    "job-boards"
+    "job-boards",
+    "candidate-tags",
+    "internal-jobs",
+    "verify-orders"
   ]
 }
