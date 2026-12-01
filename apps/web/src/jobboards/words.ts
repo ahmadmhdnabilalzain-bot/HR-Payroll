@@ -6,6 +6,49 @@ export interface Pair { en: string; ar: string }
 
 export const pick = (p: Pair, lang: Lang): string => p[lang];
 
+const DEMO_RULE: Pair = { en: "Refuses a posting a reader could not act on: " +
+  "no title, no summary, no duties, no closing date, or a closing date " +
+  "that has already passed.",
+ar: "يرفض إعلاناً لا يستطيع القارئ التصرف بناءً عليه: بلا مسمى، أو بلا " +
+  "ملخص، أو بلا مهام، أو بلا تاريخ إغلاق، أو بتاريخ إغلاق مضى." };
+
+/** The four Demo connectors: names exact, each says it is a Demo. */
+export const CONN = {
+  "pro-network": {
+    name: { en: "Professional network (Demo connector)",
+      ar: "شبكة مهنية (موصل تجريبي)" },
+    kind: { en: "A simulated professional network for office and " +
+      "specialist roles.",
+    ar: "شبكة مهنية محاكاة للوظائف المكتبية والمتخصصة." },
+    rule: DEMO_RULE,
+  },
+  "gulf-one": {
+    name: { en: "Gulf job board one (Demo connector)",
+      ar: "لوحة وظائف الخليج الأولى (موصل تجريبي)" },
+    kind: { en: "A simulated regional board for roles across the Gulf.",
+      ar: "لوحة إقليمية محاكاة للوظائف في أنحاء الخليج." },
+    rule: DEMO_RULE,
+  },
+  "gulf-two": {
+    name: { en: "Gulf job board two (Demo connector)",
+      ar: "لوحة وظائف الخليج الثانية (موصل تجريبي)" },
+    kind: { en: "A simulated regional board that needs a longer run " +
+      "before a closing date.",
+    ar: "لوحة إقليمية محاكاة تحتاج مدة أطول قبل تاريخ الإغلاق." },
+    rule: { en: "Refuses a posting whose closing date is less than 7 days " +
+      "away, in addition to the Demo rule.",
+    ar: "يرفض إعلاناً يقل تاريخ إغلاقه عن 7 أيام، إضافة إلى قاعدة العرض " +
+      "التجريبي." },
+  },
+  general: {
+    name: { en: "General job board (Demo connector)",
+      ar: "لوحة الوظائف العامة (موصل تجريبي)" },
+    kind: { en: "A simulated general board for any role.",
+      ar: "لوحة عامة محاكاة لأي وظيفة." },
+    rule: DEMO_RULE,
+  },
+} as const;
+
 /** Every line on the job-board screens. Placeholders in {braces} are the
  * same in both languages. Nothing here says "approved". */
 export const W = {
@@ -25,18 +68,15 @@ export const W = {
   noPositions: { en: "No open positions to post.",
     ar: "لا توجد وظائف مفتوحة للنشر." },
   boardsOf: { en: "On {n} of {total} boards", ar: "على {n} من {total} لوحات" },
-  open: { en: "Open", ar: "فتح" },
   reportLink: { en: "Report by board", ar: "تقرير حسب اللوحة" },
   backBoards: { en: "Job boards", ar: "لوحات الوظائف" },
   notFound: { en: "No open position has that reference.",
     ar: "لا توجد وظيفة مفتوحة بهذا المرجع." },
   fixPost: { en: "Edit the job post", ar: "تعديل الإعلان الوظيفي" },
   chooseHead: { en: "Choose boards", ar: "اختيار اللوحات" },
-  choose: { en: "Publish to {board}", ar: "النشر إلى {board}" },
   publishChosen: { en: "Publish to the chosen boards",
     ar: "النشر إلى اللوحات المختارة" },
   statusHead: { en: "Status on each board", ar: "الحالة على كل لوحة" },
-  publish: { en: "Publish", ar: "نشر" },
   update: { en: "Update", ar: "تحديث" },
   close: { en: "Close", ar: "إغلاق" },
   receive: { en: "Receive demo applications",
@@ -63,10 +103,6 @@ export const W = {
     ar: "الطلبات المستلمة: {n}" },
   onPipeline: { en: "On the pipeline from this board: {n}",
     ar: "على خط التوظيف من هذه اللوحة: {n}" },
-  didPublish: { en: "{role} published to {board}. Nothing was sent outside " +
-    "the demo.", ar: "تم نشر {role} على {board}. لم يُرسل شيء خارج العرض." },
-  didRefuse: { en: "{board} refused {role}: {reason}.",
-    ar: "رفضت {board} {role}: {reason}." },
   didUpdate: { en: "Posting updated on {board}.",
     ar: "تم تحديث الإعلان على {board}." },
   didClose: { en: "Posting closed on {board}.",
@@ -78,8 +114,6 @@ export const W = {
   didCost: { en: "Cost saved for {board}.", ar: "تم حفظ التكلفة لـ {board}." },
   didUndo: { en: "The latest step on {board} was taken back.",
     ar: "تم التراجع عن آخر خطوة على {board}." },
-  undoBlocked: { en: "Nothing to take back on {board}.",
-    ar: "لا شيء للتراجع عنه على {board}." },
   moved: { en: "An applicant has moved on the pipeline, so this cannot be " +
     "taken back.",
   ar: "تقدم أحد المتقدمين في خط التوظيف، لذلك لا يمكن التراجع عن هذا." },
@@ -116,7 +150,6 @@ export const W = {
     "positions with a cost recorded. Rounded down.",
   ar: "التكلفة مقسومة على الطلبات، بالفلس الكامل، للوظائف التي سُجّلت " +
     "لها تكلفة. مع التقريب إلى الأدنى." },
-  closeIt: { en: "Close", ar: "إغلاق" },
 } as const satisfies Record<string, Pair>;
 
 /** A refusal's words, keyed by the reason code. */

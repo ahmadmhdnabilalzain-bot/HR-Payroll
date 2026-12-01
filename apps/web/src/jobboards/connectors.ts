@@ -1,5 +1,6 @@
 import type { JobPost } from "../demo/recruiting-state";
 import { DEMO_BOARD, type FailCode } from "../postings/boards";
+import { CONN, type Pair } from "./words";
 
 /**
  * The job-board connectors: four labelled Demo connectors. Each one is
@@ -14,51 +15,28 @@ export type BuildOutcome = { ok: true; lines: number } |
 
 export interface Connector {
   id: string;
-  name: { en: string; ar: string };
-  kind: { en: string; ar: string };
+  name: Pair;
+  kind: Pair;
   /** What the connector refuses, in words a reader of the page can check. */
-  rule: { en: string; ar: string };
+  rule: Pair;
   /** `week` is the demo's date plus seven days (ISO). */
   build(post: JobPost, today: string, week: string): BuildOutcome;
 }
 
-const DEMO_LINE = { en: "Refuses a posting a reader could not act on: no " +
-  "title, no summary, no duties, no closing date, or a closing date that " +
-  "has already passed.",
-ar: "يرفض إعلاناً لا يستطيع القارئ التصرف بناءً عليه: بلا مسمى، أو بلا " +
-  "ملخص، أو بلا مهام، أو بلا تاريخ إغلاق، أو بتاريخ إغلاق مضى." };
-
 export const CONNECTORS: readonly Connector[] = [
   {
-    id: "pro-network",
-    name: { en: "Professional network (Demo connector)",
-      ar: "شبكة مهنية (موصل تجريبي)" },
-    kind: { en: "A simulated professional network for office and " +
-      "specialist roles.",
-    ar: "شبكة مهنية محاكاة للوظائف المكتبية والمتخصصة." },
-    rule: DEMO_LINE,
+    id: "pro-network", name: CONN["pro-network"].name,
+    kind: CONN["pro-network"].kind, rule: CONN["pro-network"].rule,
     build: (post, today) => DEMO_BOARD.build(post, today),
   },
   {
-    id: "gulf-one",
-    name: { en: "Gulf job board one (Demo connector)",
-      ar: "لوحة وظائف الخليج الأولى (موصل تجريبي)" },
-    kind: { en: "A simulated regional board for roles across the Gulf.",
-      ar: "لوحة إقليمية محاكاة للوظائف في أنحاء الخليج." },
-    rule: DEMO_LINE,
+    id: "gulf-one", name: CONN["gulf-one"].name,
+    kind: CONN["gulf-one"].kind, rule: CONN["gulf-one"].rule,
     build: (post, today) => DEMO_BOARD.build(post, today),
   },
   {
-    id: "gulf-two",
-    name: { en: "Gulf job board two (Demo connector)",
-      ar: "لوحة وظائف الخليج الثانية (موصل تجريبي)" },
-    kind: { en: "A simulated regional board that needs a longer run " +
-      "before a closing date.",
-    ar: "لوحة إقليمية محاكاة تحتاج مدة أطول قبل تاريخ الإغلاق." },
-    rule: { en: "Refuses a posting whose closing date is less than 7 days " +
-      "away, in addition to the Demo rule.",
-    ar: "يرفض إعلاناً يقل تاريخ إغلاقه عن 7 أيام، إضافة إلى قاعدة العرض " +
-      "التجريبي." },
+    id: "gulf-two", name: CONN["gulf-two"].name,
+    kind: CONN["gulf-two"].kind, rule: CONN["gulf-two"].rule,
     build(post, today, week) {
       const base = DEMO_BOARD.build(post, today);
       if (!base.ok) return base;
@@ -67,12 +45,8 @@ export const CONNECTORS: readonly Connector[] = [
     },
   },
   {
-    id: "general",
-    name: { en: "General job board (Demo connector)",
-      ar: "لوحة الوظائف العامة (موصل تجريبي)" },
-    kind: { en: "A simulated general board for any role.",
-      ar: "لوحة عامة محاكاة لأي وظيفة." },
-    rule: DEMO_LINE,
+    id: "general", name: CONN.general.name, kind: CONN.general.kind,
+    rule: CONN.general.rule,
     build: (post, today) => DEMO_BOARD.build(post, today),
   },
 ];

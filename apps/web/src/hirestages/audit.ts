@@ -16,14 +16,14 @@ export function stagesAudit(a: StagesAction, c: AuditCtx)
     return make("people.hirestage-undone", "people", subject(d, e.key),
       `${who} took back a change to a hiring stage set.`);
   }
-  const e = s.stageLog.at(-1);
-  if (e === undefined) return null;
-  const job = subject(d, e.key);
+  // The handler gets the state before the change, so the change is the
+  // action's own operation, not the log's last entry.
+  const job = subject(d, a.key);
   const title = job.label;
   const line = (code: string, text: string): AuditAddition =>
     make(`people.hirestage-${code}`, "people", job,
       `${who} ${text} for ${title}.`);
-  const op = e.op;
+  const op = a.op;
   switch (op.k) {
     case "start": return line("started", "started a custom stage set");
     case "add": return line("added", `added the stage ${op.label.en}`);
@@ -41,7 +41,8 @@ export function stagesAudit(a: StagesAction, c: AuditCtx)
   }
 }
 
-function subject(d: AuditCtx["d"], key: string) {
+function subject(d: AuditCtx["d"], key: string): {
+  kind: string; id: string; label: string } {
   const title = d.hiring.roles().find((r) => r.jobKey === key)?.title ??
     key;
   return { kind: "hiring-stages", id: key, label: title };
