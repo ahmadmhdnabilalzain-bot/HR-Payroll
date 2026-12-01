@@ -21,6 +21,21 @@ const go = async (page: Page, hash: string): Promise<void> => {
     .toBeVisible();
 };
 
+/**
+ * HR turns the feature on at Setup > Feature switches (off by default).
+ * The row's button reads "<title>: Off" until it is switched on.
+ */
+async function switchOn(page: Page, id: string, title: string,
+): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/feature-switches"; });
+  const row = page.locator(`[data-feature="${id}"]`);
+  await expect(row).toBeVisible();
+  const off = row.getByRole("button", { name: `${title}: Off` });
+  if (await off.count()) await off.click();
+  await expect(row.getByRole("button", { name: `${title}: On` }))
+    .toBeVisible();
+}
+
 const MINE = "#/notify-email/mine";
 const MAILBOX = "#/notify-email/mailbox";
 
@@ -28,6 +43,7 @@ const MAILBOX = "#/notify-email/mailbox";
 async function companyOn(page: Page): Promise<void> {
   await page.goto("/");
   await signInAs(page, "hr");
+  await switchOn(page, "notices", "Notices by e-mail and chat");
   await go(page, "#/notify-email/settings");
   await page.getByRole("checkbox", { name: "Send e-mail notifications" })
     .check();
@@ -75,7 +91,7 @@ test("a notice can be unsubscribed from the mailbox footer", async ({
 
 test("the daily digest option is offered on my notifications", async ({
   page }) => {
-  await page.goto("/");
+  await companyOn(page);
   await signInAs(page, "employee");
   await go(page, MINE);
   const digest = page.getByLabel("Digest");
@@ -84,5 +100,32 @@ test("the daily digest option is offered on my notifications", async ({
   await digest.selectOption("daily");
   await expect(page.getByText(/A daily digest puts your held notices/))
     .toBeVisible();
+  await clean(page);
+});
+
+test("the General manager seat can switch e-mail notices on", async ({
+  page }) => {
+  await page.goto("/");
+  await signInAs(page, "hr");
+  await switchOn(page, "notices", "Notices by e-mail and chat");
+  await signInAs(page, "gm");
+  await go(page, "#/notify-email/settings");
+  const box = page.getByRole("checkbox", { name: "Send e-mail notifications" });
+  await expect(box).toBeVisible();
+  await expect(box).not.toBeChecked();
+  await clean(page);
+});
+
+test("the employee seat cannot open the notices settings by URL", async ({
+  page }) => {
+  await page.goto("/");
+  await signInAs(page, "hr");
+  await switchOn(page, "notices", "Notices by e-mail and chat");
+  await signInAs(page, "employee");
+  await page.evaluate((h) => { location.hash = h; },
+    "#/notify-email/settings");
+  await expect(page.locator("main")).toBeVisible();
+  await expect(page.getByRole("checkbox", {
+    name: "Send e-mail notifications" })).toHaveCount(0);
   await clean(page);
 });

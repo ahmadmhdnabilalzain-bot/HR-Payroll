@@ -21,6 +21,21 @@ const go = async (page: Page, hash: string): Promise<void> => {
     .toBeVisible();
 };
 
+/**
+ * HR turns the feature on at Setup > Feature switches (off by default).
+ * The row's button reads "<title>: Off" until it is switched on.
+ */
+async function switchOn(page: Page, id: string, title: string,
+): Promise<void> {
+  await page.evaluate(() => { location.hash = "#/feature-switches"; });
+  const row = page.locator(`[data-feature="${id}"]`);
+  await expect(row).toBeVisible();
+  const off = row.getByRole("button", { name: `${title}: Off` });
+  if (await off.count()) await off.click();
+  await expect(row.getByRole("button", { name: `${title}: On` }))
+    .toBeVisible();
+}
+
 const SSO = "#/setup/access/sso";
 const SIGN_IN = "Sign in with your company account " +
   "(Demo identity provider)";
@@ -36,6 +51,7 @@ test("HR tests single sign-on: each refusal shows its reason", async ({
   test.setTimeout(120000);
   await page.goto("/");
   await signInAs(page, "hr");
+  await switchOn(page, "sso", "Single sign-on");
   await go(page, SSO);
   await page.getByRole("checkbox", { name: "Single sign-on on" }).check();
   await expect(page.getByText(/People can sign in with their company/))
@@ -73,6 +89,7 @@ test("required sign-in: break-glass rule, then a mapped sign-in", async ({
   test.setTimeout(120000);
   await page.goto("/");
   await signInAs(page, "hr");
+  await switchOn(page, "sso", "Single sign-on");
   await go(page, SSO);
   await page.getByRole("checkbox", { name: "Single sign-on on" }).check();
   await page.getByLabel("Break-glass account").selectOption({ index: 1 });
@@ -95,6 +112,8 @@ test("required sign-in: break-glass rule, then a mapped sign-in", async ({
 test("the employee seat cannot open the single sign-on page", async ({
   page }) => {
   await page.goto("/");
+  await signInAs(page, "hr");
+  await switchOn(page, "sso", "Single sign-on");
   await signInAs(page, "employee");
   await page.evaluate((h) => { location.hash = h; }, SSO);
   await expect(page.locator("main")).toBeVisible();
@@ -102,5 +121,32 @@ test("the employee seat cannot open the single sign-on page", async ({
     exact: true })).toHaveCount(0);
   await expect(page.getByRole("checkbox", { name: "Single sign-on on" }))
     .toHaveCount(0);
+  await clean(page);
+});
+
+test("the IT seat is refused the single sign-on page by URL", async ({
+  page }) => {
+  await page.goto("/");
+  await signInAs(page, "hr");
+  await switchOn(page, "sso", "Single sign-on");
+  await signInAs(page, "it");
+  await page.evaluate((h) => { location.hash = h; }, SSO);
+  await expect(page.locator("main")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Single sign-on",
+    exact: true })).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "Single sign-on on" }))
+    .toHaveCount(0);
+  await clean(page);
+});
+
+test("the General manager seat can open the single sign-on page", async ({
+  page }) => {
+  await page.goto("/");
+  await signInAs(page, "hr");
+  await switchOn(page, "sso", "Single sign-on");
+  await signInAs(page, "gm");
+  await go(page, SSO);
+  await expect(page.getByRole("checkbox", { name: "Single sign-on on" }))
+    .toBeVisible();
   await clean(page);
 });

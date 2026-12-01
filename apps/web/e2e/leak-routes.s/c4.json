@@ -1,0 +1,35 @@
+{
+ "hr": [
+  "#/setup/access/sso",
+  "#/setup/connections/events",
+  "#/setup/connections/hooks/new",
+  "#/notify-email/settings",
+  "#/notify-email/mine",
+  "#/notify-email/mailbox",
+  "#/notify-cards"
+ ],
+ "gm": [
+  "#/setup/access/sso",
+  "#/setup/connections/events",
+  "#/setup/connections/hooks/new",
+  "#/notify-email/settings",
+  "#/notify-email/mine",
+  "#/notify-email/mailbox",
+  "#/notify-cards"
+ ],
+ "manager": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "employee": [
+  "#/notify-email/mine",
+  "#/notify-email/mailbox"
+ ],
+ "it": [
+  "#/setup/connections/events",
+  "#/notify-email/settings",
+  "#/notify-email/mine",
+  "#/notify-email/mailbox",
+  "#/notify-cards"
+ ]
+}
