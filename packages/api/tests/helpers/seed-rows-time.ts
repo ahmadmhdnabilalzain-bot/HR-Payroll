@@ -144,4 +144,16 @@ async function seedWfhRows(admin: Db, c: string, emp: string) {
        badge_key, at, direction, status, employee_id, created_by,
        created_at) VALUES ($1, $2, 'NG-HQ-01', '0017', '17', $3, 'in',
        'matched', $4, $4, $3)`, [rowId(c, "9e"), c, AT, emp]);
+  // Reader sync: one registered reader and one ok run on it.
+  await admin.query(
+    `INSERT INTO device_registry (id, company_id, code, site, kind, active,
+       connector, created_by, created_at) VALUES ($1, $2, 'RD-HQ-01',
+       'Head office', 'face', true, 'demo-reader', $3, $4)`,
+    [rowId(c, "b1"), c, emp, AT]);
+  await admin.query(
+    `INSERT INTO device_sync_runs (id, company_id, device_code, connector,
+       status, attempt, retried, until_at, pulled, matched, unmatched,
+       duplicates, errors, started_at, created_by) VALUES ($1, $2,
+       'RD-HQ-01', 'demo-reader', 'ok', 1, false, $3, 0, 0, 0, 0, '[]',
+       $3, $4)`, [rowId(c, "b2"), c, AT, emp]);
 }
