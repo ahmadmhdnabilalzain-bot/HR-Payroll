@@ -45,7 +45,7 @@ const takePhoto = (sheet: Locator) => sheet
 async function geofenceOn(page: Page): Promise<void> {
   await go(page, "#/");
   await roleAs(page, /HR/);
-  await hop(page, "#/setup/structure");
+  await hop(page, "#/setup/structure/devices");
   await page.getByTestId("geo-switch").click();
   await expect(page.getByText("Geofence rules are on.")).toBeVisible();
 }
@@ -121,7 +121,8 @@ test("work-sites-page-is-reachable-by-hr-only", async ({ page }) => {
   await expect(page.getByText("Polygon: none").first()).toBeVisible();
   await roleAs(page, /Employee/);
   await hop(page, "#/time-off/work-sites");
-  await expect(page.getByText(/not open to your role/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "This page is for HR" }))
+    .toBeVisible();
   await expect(page.getByRole("heading", { name: "Work sites and geofence" }))
     .toHaveCount(0);
 });
