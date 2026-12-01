@@ -1,111 +1,110 @@
 # Visual v2 roll-out: Pay (branch claude/v2-pay)
 
-Status: PARTIAL. Composition work is committed in part; gates and the
-after shots are NOT complete. Read "Not done" before using this branch.
+Status: PARTIAL. Composition work is committed. Several gates FAIL or did
+not run to completion. Read "Open failures" before using this branch.
 
 ## Pages
 
-Routes (from nav/areas/pay.ts, pay-variable.ts, intel-pay.ts, sandbox.ts
-and payrun/pay steps): pay-run review, fix, approve, pay, check,
+Routes (nav/areas/pay.ts, pay-variable.ts, intel-pay.ts, sandbox.ts, and
+the pay run steps): pay-run review, fix, approve, pay, check,
 run-corrections; pay areas runs, off-cycle, gm, corrections, revisions,
 expenses, fines, deductions, loans, settlements, groups, elements, more,
 gate, bonus, commission, recon; sandbox (more/sandbox); intel pay wps
 (File check), liability, recurring, holdback.
 
-### Restyled (composition only, committed on the branch)
-- Pay run review (ReviewStep: totals card, changed list card).
-- Pay run pay step and approve step (summary, findings and records cards;
-  StatTiles; records table in a card with sticky header).
-- Pay run fix step (to-fix card).
-- Sign-off (SignMain, SignAnyway), server check, check flow (CheckPage,
-  CloseCard, ChainSetting, DemoChannel, LifeCard) and corrections
-  (CorrList, CorrPage, CorrForm, Account, NoRecall): cards, StatTiles,
-  Avatars on person rows, StatusChip on verdicts, sticky table headers.
-- Payroll gate (Checks, Holds, WhatIf, Advice), pay-structure sandbox
-  (Sandbox), recon (Recon: summary and tie side by side from 900 px).
-- Intel pay: liability, recurring, holdback (Blocks, StatTile figures),
-  File check (Wps source and note cards), Hub page items as cards.
-- Payslips and past runs (PastRuns: Avatars, StatusChip, cards),
-  deductions (Ledger), off-cycle/prior (more/Prior), pay elements
-  (ElementsView, ElementPage, elements.module.css grid and cards).
-- Variable pay: bonus run rows and empty state, bonus record meters and
-  people rows, commission rows and meters (variable/, bonus-parts,
-  Commission, Meters).
-- Loans and settlements statement cards, settlement hold note, fines
-  details, GM list (GmList with two half-width cards), notice form
-  (SendNotice) fields in a card.
+### Restyled (composition only, committed)
+- Pay run review, pay and approve steps, fix step, sign-off, check flow,
+  corrections, release status, row IBAN entry, change notes.
+- Payroll gate, pay-structure sandbox, recon.
+- Intel pay: liability, recurring, holdback, File check, hub items.
+- Payslips and past runs, deductions, pay elements, bonus and commission
+  rows and meters, loans and settlements statements, fines details, GM
+  list, notice form.
+- Pay cards use the kit `flat` variant (hairline, no shadow).
 
-### Not done
+### Not restyled
 - Main list and record shells of Loans, Settlements, Revisions,
-  Corrections, Expenses, Fines, Ledger (deductions), PastRuns headers,
-  Prior table, Rules (PayGroups, PayElements), Exit list and the record
-  tabs. These render through the shared FilterList, RecordTabs,
-  SettingsPage and PageHead templates, which the brief does not let this
-  roll-out edit. They need a template-level change (a card slot, a stat
-  row, a kit list card) before they can be restyled.
-- Revisions, Corrections and Expenses record pages: RecordTabs only.
-- ReleaseStatus, RowIban, Change, Roll (run-step helpers and animation):
-  not restyled.
-- ApproveStep's ruled chain timeline: left as is (the Timeline kit would
-  change its markup).
+  Corrections, Expenses, Fines, Ledger, PastRuns headers, Prior, Rules,
+  Exit, and the record tabs. They use the shared FilterList, RecordTabs,
+  SettingsPage and PageHead templates, which are now the job of the
+  separate templates branch (claude/v2-templates).
+- Roll.tsx: a thin Money wrapper, no change needed.
 - Off-cycle items: no employee id, so no Avatar.
-- Intel: ExceptionPage, PayablesLink, LoadStep, Rules, ReturnedLines,
-  TwoColumn got token and card CSS only, not reviewed visually.
-- Settings.tsx and IntelPayView.tsx: not changed.
-- No 12-column grid on the intel pages (blocks stack).
-- pay.module.css (shared) is not mine: RequestPanel chain and Exit rows
-  still use it.
-- Charts (Donut, Area, Bars, Spark, ProgressRing, Legend): not used.
+- ApproveStep's ruled chain timeline: left as is.
+- Intel ExceptionPage, PayablesLink, LoadStep, Rules, ReturnedLines,
+  TwoColumn: token and card CSS only, not reviewed visually.
 
-## Kit gaps
-- Card has no aria-label, aria-live, form, aside or dl pass-through, and
-  no data-testid passthrough (wrapped in a div where needed).
-- No sticky-header table component inside a Card (done in CSS per page).
-- No card slot or stat row in FilterList, RecordTabs, SettingsPage,
-  PageHead.
-- SectionHeader has no lede slot.
-- StatusChip cannot hold a link.
-- No 12-column grid component (v2Group.module.css and per-page CSS).
-- EmptyArt is not exported from kit/index.ts.
+## Open failures (verified on this branch)
 
-## Gates (verified state)
+1. Dead-click probe (e2e/no-dead-clicks.spec.ts), desktop, hr and gm:
+   - intel-pay: the Settings "Changes" section is a kit Card whose inner
+     empty-state box is the hit point at 20% width. The same test PASSES
+     on the base build (a228b51). Regression from this branch, not yet
+     fixed.
+   - pay-run: hr and gm failed (detail not diagnosed).
+   - payelements+payhist+paypolicy+photo-privacy+pos: hr failed (not
+     diagnosed).
+2. ui-conformance flat-shadow rule (scripts/ui-conformance-probe.mjs):
+   the flat variant fixed most new findings. 18 findings remain that are
+   not on the base list. They are kit `StatTile` elements (box-shadow
+   from --elev-1) on intel-pay holdback, liability, recurring, wps, the
+   pay-run check, what-if and recon, and payelements. The kit cannot be
+   edited here; they need a `flat` StatTile or a className override.
+   The HR checklist test also failed on the base build (1 failed), so
+   part of the ui-conformance failure is pre-existing.
+3. Golden text (e2e/golden-text.spec.ts, hr and gm), against the committed
+   golden files (not edited):
+   - Added, also on base: "Work" and "Z" (rail group label, company
+     monogram from the foundation branch).
+   - Removed, NOT on base (7 lines, hr and gm):
+     - "Ayesha Siddiqui Loan repayments started"
+     - "James Whitfield Left on 15 October, paid to that day"
+     - "Kavya Iyer Joined on 5 October, paid from that day; A sick day in
+       probation is unpaid"
+     - "Maria Santos 3 days of unpaid leave"
+     - "Omar Farouk New basic salary; Back pay for September"
+     - "Vikram Rao 2 hours 30 minutes of overtime, at night"
+     - "Not prepared HR has not prepared them yet."
+   - Not yet located in the source. The words still appear on screen in
+     split lines (probe of the pay run review), so this looks like a line
+     structure change, not reworded text. Needs the controller's review.
+4. Phone shard pay: 4 failures (deduction-basis, entities-fx,
+   report-builder BI feed, server-parity). The same 4 fail on the base
+   build (a228b51), so they are pre-existing.
+
+## Gates (exact counts)
+
 - `pnpm lines`: PASS (line length ok, max 80).
-- `pnpm -r typecheck`: web typecheck PASS (tsc --noEmit exit clean after
-  the flow/CloseCard fix by the sign-off agent). Full workspace typecheck
-  was not re-run as a single pass after the last commit.
-- Full web unit suite (`npx vitest run tests/unit`): PASS, 0 failed.
-  Test Files 592 passed (592); Tests 7171 passed, 1 skipped (7172); exit
-  0. The skip was already present on a228b51 (no `.skip` added on this
-  branch). Earlier duplicate runs were killed (they shared one log and
-  exhausted memory). Narrow runs that
-  passed in agent reports: variable-pay, commissions-label, style-rules,
-  intel-pay, intel-whatif, recon, recon-tie, recon-payables,
-  sandbox-referrals, checks-wp, paycorr-render, flow-render,
-  payfx-cutoff-review, server-parity-view, esign-d5 (16/16). These are
-  agent-reported, not a full-suite result.
-- ui-conformance: NOT RUN.
-- e2e shards (desktop and phone) for Pay: NOT RUN.
-- nodead walk for Pay: NOT RUN.
-- leak-bank-hidden: NOT RUN.
-- Golden hr and gm: NOT RUN (no golden lines recorded; golden files were
-  not edited).
-- Phone 375 px and 1280 px overflow checks: NOT RUN.
-- Arabic and dark theme checks: NOT RUN beyond the shot list.
+- `pnpm -r typecheck` (web): PASS (`tsc --noEmit` clean on the last
+  commit).
+- Full web unit suite: PASS on the commit before the flat-variant change:
+  Test Files 592 passed (592); Tests 7171 passed, 1 skipped (7172); exit 0.
+  The skip was already on a228b51. NOT re-run after the flat-variant
+  change.
+- ui-conformance shard: 2 passed, 3 failed, 5 skipped (desktop; the 3
+  failures are the D template checklist for hr, branch_manager and
+  employee; the base build also fails the hr checklist).
+- e2e pay shard, desktop: 80 passed, 1 skipped, 0 failed (before the
+  flat-variant change).
+- e2e pay shard, phone: 60 passed, 4 failed, 17 skipped (the 4 failures
+  are pre-existing, see above).
+- leak-bank-hidden shard: 14 passed (before the flat-variant change).
+- nodead-clicks shard: TIMED OUT at 75 min. 424 passed, 6 failed, 2,492
+  did not run. The 6 failures are the Pay-area dead clicks above.
+- golden hr and gm: FAIL. Added and removed lines listed above. Golden
+  files not edited.
 
-## Shots
-- Before shots (untouched build a228b51): docs/design/visual-v2/shots/
-  v2-pay/before-*.jpg, 58 files, each under 110 KB. Taken with
-  docs/design/visual-v2/shoot-pay.mjs.
-- After shots: NOT TAKEN. The script exists; the after run is not done.
-
-## Text and figures
-- No visible wording changed in the restyled files (agent reports).
-- Visible order change: intel Strip figures now show the label above the
-  number (StatTile layout).
-- No figure changed; money goes through the existing Money/Amt
-  components.
-- text-changes.md: no entry added for this pass.
+## Screenshots
+- Before (untouched build a228b51): docs/design/visual-v2/shots/v2-pay/
+  before-*.jpg, 58 files, each under 110 KB (shoot-pay.mjs).
+- After: docs/design/visual-v2/shots/v2-pay/after-*.jpg, 58 files, each
+  under 300 KB. Taken before the flat-variant change; the review screen
+  was checked and shows clipped figure tiles (see below).
+- Visual defect, OPEN: the review screen's "What this month pays" tiles
+  clip their change line ("AED 14,719.06 less than S..."). A change-note
+  wrap rule did not fix it; the clipping container is not yet identified.
 
 ## Branch
 - claude/v2-pay, based on claude/visual-v2-foundation (a228b51). Commits
-  are WIP snapshots pushed as work progressed.
+  are WIP snapshots pushed as work progressed; the latest commit is the
+  line-length fix after the flat-variant change.
