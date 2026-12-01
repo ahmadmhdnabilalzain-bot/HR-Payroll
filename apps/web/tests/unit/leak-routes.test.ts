@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
+import { mirrorHireplus, resetHireplus, type HirePlusOn }
+  from "../../src/hireplus/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -23,6 +25,14 @@ const SEATS: { name: string; seat: Seat }[] = [
 ];
 /** One file per module (`core.json` for routes no area names). */
 const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
+/**
+ * The routes behind the six hiring switches, one file per module. They are
+ * kept out of DIR (the golden text reads DIR and the switches are OFF
+ * there). The leak scan turns the switches on before it walks them.
+ */
+const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
+const HIRE_ALL_ON: HirePlusOn = { stages: true, internal: true,
+  boards: true, video: true, tags: true, verifylink: true };
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -50,7 +60,16 @@ function routesFor(tenant: (typeof TENANTS)[number]):
 /** Every route a role may open: the registry's areas, plus a few
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
-function routesOf(role: Seat): [string, string | null][] {
+function routesOf(role: Seat, on = false): [string, string | null][] {
+  if (on) mirrorHireplus(HIRE_ALL_ON);
+  try {
+    return routesOfNow(role);
+  } finally {
+    resetHireplus();
+  }
+}
+
+function routesOfNow(role: Seat): [string, string | null][] {
   const data = buildDemoData();
   const c = { data, state: { ...INITIAL, role: role.role,
     seatGrants: role.grants } };
@@ -133,6 +152,34 @@ describe("the route list the leak scan walks", () => {
         expect(JSON.parse(readFileSync(resolve(DIR, `${m}.json`), "utf8")))
           .toEqual(p);
       }
+    });
+
+  it("the switched-on files hold exactly the routes that need a hiring switch",
+    () => {
+      const parts: Record<string, Record<string, string[]>> = {};
+      for (const x of SEATS) {
+        const base = new Set(now[x.name] ?? []);
+        for (const [h, area] of routesOf(x.seat, true)) {
+          if (base.has(h)) continue;
+          const m = area === null ? "core" : owner.get(area) ?? "core";
+          ((parts[m] ??= {})[x.name] ??= []).push(h);
+        }
+      }
+      if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+        mkdirSync(ON_DIR, { recursive: true });
+        for (const f of readdirSync(ON_DIR)) rmSync(resolve(ON_DIR, f));
+        for (const [m, p] of Object.entries(parts)) {
+          writeFileSync(resolve(ON_DIR, `${m}.json`),
+            JSON.stringify(p, null, 1) + "\n");
+        }
+      }
+      expect(readdirSync(ON_DIR).sort())
+        .toEqual(Object.keys(parts).map((m) => `${m}.json`).sort());
+      for (const [m, p] of Object.entries(parts)) {
+        expect(JSON.parse(readFileSync(resolve(ON_DIR, `${m}.json`),
+          "utf8"))).toEqual(p);
+      }
+      expect(Object.keys(parts)).toContain("hirestages");
     });
 
   it("the files together hold exactly the routes of every seat", () => {
