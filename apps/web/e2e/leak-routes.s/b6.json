@@ -6,7 +6,8 @@
   "#/mileage/setup",
   "#/readers",
   "#/streaks/setup",
-  "#/streaks/team"
+  "#/streaks/team",
+  "#/b6"
  ],
  "gm": [
   "#/trail/people",
@@ -15,7 +16,8 @@
   "#/mileage/setup",
   "#/readers",
   "#/streaks/setup",
-  "#/streaks/team"
+  "#/streaks/team",
+  "#/b6"
  ],
  "manager": [
   "#/trail/me",

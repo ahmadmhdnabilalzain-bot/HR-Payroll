@@ -24,8 +24,11 @@ export type { ViewProps };
 function guarded(section: string, View: ComponentType<ViewProps>)
   : ComponentType<ViewProps> {
   function Guarded(p: ViewProps) {
-    if (sectionOn(section) && b6SectionOn(section) &&
-      featureSectionOn(section)) {
+    if (
+      sectionOn(section) &&
+      b6SectionOn(section) &&
+      featureSectionOn(section)
+    ) {
       return <View {...p} />;
     }
     const m = registry().ownerOf("section", section) ?? section;

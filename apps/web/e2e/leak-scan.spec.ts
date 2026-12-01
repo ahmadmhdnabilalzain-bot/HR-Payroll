@@ -131,44 +131,36 @@ async function switchOnFeatures(page: Page): Promise<void> {
 }
 
 /**
- * Turns the four B6 time switches on as HR, each on its own page (they
- * are off by default; the walk then reads the switched-on routes in
- * e2e/leak-routes.s/b6.json). Idempotent: a switch already on is left.
+ * Turns the four B6 time switches on as HR, on their own page (`#/b6`),
+ * the same way as the development plans: readers, location, mileage,
+ * streaks, then the team board (it needs streaks). Each row's button
+ * reads "Turn on" while its switch is off and "Turn off" once on.
+ * Idempotent: a switch that is already on is left alone.
  */
 async function switchOnB6(page: Page): Promise<void> {
-  // Sign in as HR here: the switches are HR's, whatever seat the walk is on.
-  await pickRole(page, "hr");
-  const go = async (hash: string): Promise<void> => {
-    await page.evaluate((h) => { location.hash = h; }, hash);
-    await page.getByRole("heading", { level: 1 }).first().waitFor();
-  };
-  await go("#/readers");
-  const rs = page.getByRole("button", {
-    name: "Switch on biometric reader sync", exact: true });
-  if (await rs.count()) await rs.click();
-  await go("#/trail/setup");
-  const lt = page.getByRole("button", { name: "Switch on", exact: true });
-  if (await lt.count()) await lt.first().click();
-  await go("#/streaks/setup");
-  for (const name of ["Attendance streaks and badges", "Team leaderboard"]) {
-    const sw = page.getByRole("button", { name, exact: true });
-    if ((await sw.getAttribute("aria-pressed")) !== "true") await sw.click();
+  await page.evaluate(() => { location.hash = "#/b6"; });
+  for (const id of ["readers", "location", "mileage", "streaks", "board"]) {
+    const row = page.locator(`[data-feature="${id}"]`).first();
+    await expect(row).toBeVisible();
+    const turnOn = row.getByRole("button", { name: "Turn on" }).first();
+    if (!(await turnOn.count())) continue;
+    await turnOn.click();
+    await expect(row.getByRole("button", { name: "Turn off" }).first())
+      .toBeVisible();
   }
-  await go("#/mileage/setup");
-  const mc = page.getByLabel("Mileage claims from distance");
-  if (!(await mc.isChecked())) {
-    // A money field is read-only while amounts are hidden: show them to
-    // type the rate. The walk's next sign-in hides them again.
-    const hide = page.getByRole("button", { name: /Hide amounts|Show amounts/ })
-      .first();
-    if ((await hide.getAttribute("aria-pressed")) === "true") {
-      await hide.click();
-    }
-    await page.getByLabel("Rate per kilometre (AED)").fill("0.50");
-    await mc.check();
-    await page.getByRole("button", { name: "Save as a new version" }).click();
-    await expect(page.getByText(/Version \d+, saved/)).toBeVisible();
-  }
+}
+
+/**
+ * The mileage claim sheet: a dialog on My expenses, shown once the
+ * mileage switch is on. Its figures must honour Hide amounts too.
+ */
+async function mileageSheetLeaks(page: Page, at: string): Promise<string[]> {
+  const claim = page.getByRole("button", { name: "Mileage claim" });
+  if (!(await claim.count())) return [];
+  await claim.first().click({ timeout: 2000 }).catch(() => undefined);
+  const out = await leaks(page, `${at} mileage claim sheet`);
+  await page.keyboard.press("Escape");
+  return out;
 }
 
 async function pickRole(page: Page, role: Role): Promise<void> {
@@ -226,6 +218,9 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
     bad.push(...await leaks(page, `${at} ${hash} (hover)`));
     bad.push(...(await openExplains(page))
       .map((l) => `${at} ${hash} ${l}`));
+    if (hash === "#/me/expenses") {
+      bad.push(...await mileageSheetLeaks(page, `${at} ${hash}`));
+    }
   }
   // The search palette: every result it offers for a few queries.
   await page.evaluate(() => { location.hash = "#/"; });
