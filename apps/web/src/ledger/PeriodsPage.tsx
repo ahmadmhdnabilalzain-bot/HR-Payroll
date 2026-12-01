@@ -176,7 +176,7 @@ export function PeriodsPage() {
               <p className={s.note}>{say("p.readOnly")}</p>
             </div>)}
         </Card>
-        <Card as="section" labelledBy="history-title" pad="md"
+        <Card as="article" labelledBy="history-title" pad="md"
           className={ps.side}>
           <SectionHeader id="history-title" title={say("p.history")} />
           <div className={ps.body}>
