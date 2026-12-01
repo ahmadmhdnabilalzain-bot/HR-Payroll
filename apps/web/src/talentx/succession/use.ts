@@ -1,9 +1,14 @@
 import { useMemo } from "react";
+import { cycleViews } from "../../people/appraisal/model";
 import { useDemo } from "../../demo/state";
 import { personFor } from "../../demo/time-off";
 import { formatDate } from "../../i18n/format";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useToast } from "../../ui/Toast";
+import { boxWord } from "../../review360/NineGrid";
+import { gridOf } from "../../review360/ninebox";
+import { nineHref } from "../../review360/store";
+import { useW } from "../../review360/words";
 import { maySucc, refusal, type Payload, type View } from "./model";
 import { succView } from "./state";
 import { useSay } from "./words";
@@ -36,6 +41,23 @@ export function useSucc() {
     return h !== undefined ? data.employee(h).department[lang]
       : profile(jobKey)?.departmentText ?? "";
   };
+  /** The department key (the people data's id), for grouping. */
+  const deptKey = (jobKey: string): string => {
+    const h = profile(jobKey)?.holderIds[0];
+    const p = h === undefined ? null : data.people.person(h);
+    return p?.departmentId ?? profile(jobKey)?.departmentId ?? "";
+  };
+  const { w } = useW();
+  /** The latest nine-box placement of a person, from any cycle. */
+  const nine = (personId: string): { box: string; href: string } | null => {
+    for (const c of [...cycleViews(data, state)].reverse()) {
+      const hit = gridOf(state.r360Log, c.spec.id).placements
+        .find((x) => x.personId === personId);
+      if (hit !== undefined) return { box: boxWord(w, hit.pot, hit.perf),
+        href: nineHref(c.spec.id) };
+    }
+    return null;
+  };
   const ratingWord = (id: string): string => {
     const r = data.appraisal.history(id).at(-1)?.final?.rating;
     return r === undefined || r < 1 || r > 5 ? say("noRating")
@@ -61,8 +83,8 @@ export function useSucc() {
   };
   const tell = (m: string): void => toast.show(m);
   return { data, state, lang, say, tell, view, edit, may, name, day,
-    profile, holders, title, dept, ratingWord, people, act, undo,
-    grade: (id: string): string => data.grades.of(id)?.code ?? "" };
+    profile, holders, title, dept, deptKey, nine, ratingWord, people, act,
+    undo, grade: (id: string): string => data.grades.of(id)?.code ?? "" };
 }
 
 export type SuccApi = ReturnType<typeof useSucc>;

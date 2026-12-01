@@ -25,11 +25,16 @@ const on = (s: TalentSwitchSlice, feature: (typeof TALENT_IDS)[number],
 afterEach(() => resetTalent());
 
 describe("talent extras switches", () => {
-  it("are all on by default (owner ruling 24dm)", () => {
+  it("start on for assess, verify and payprop (owner ruling 24dm), " +
+    "and off for succession and development plans (brief 1 Dec 2026)", () => {
     expect(TALENT_SWITCH_INITIAL.talentOn).toEqual(TALENT_OFF);
-    for (const id of TALENT_IDS) {
+    for (const id of ["assess", "verify", "payprop"] as const) {
       expect(talentAreaOn(`${id}.anything`)).toBe(true);
       expect(talentOn(id)).toBe(true);
+    }
+    for (const id of ["succession", "devplan"] as const) {
+      expect(talentAreaOn(`${id}.anything`)).toBe(false);
+      expect(talentOn(id)).toBe(false);
     }
   });
 

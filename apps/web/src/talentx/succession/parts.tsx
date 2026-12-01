@@ -4,7 +4,7 @@ import { Drawer } from "../../ui/Drawer";
 import { Empty } from "../../ui/templates";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { POINTS, READINESS, strengthOf, type Bench, type Counts,
-  type Payload, type Readiness, type Risk } from "./model";
+  type DeptBench, type Payload, type Readiness, type Risk } from "./model";
 import type { SuccApi } from "./use";
 import { useSay, type Say, type WKey } from "./words";
 import s from "./succession.module.css";
@@ -27,12 +27,12 @@ export function BenchPill(p: { level: Bench }) {
 
 export function Field(p: { label: string; value: string;
   onChange(v: string): void; options?: readonly [string, string][];
-  placeholder?: string }) {
+  placeholder?: string; type?: "date" | undefined }) {
   return (
     <label className={s.field}>
       <span>{p.label}</span>
       {p.options === undefined
-        ? <input value={p.value} placeholder={p.placeholder}
+        ? <input type={p.type} value={p.value} placeholder={p.placeholder}
           onChange={(e) => p.onChange(e.target.value)} />
         : (
           <select value={p.value}
@@ -85,7 +85,26 @@ export function BenchDrawer(p: { open: boolean; onClose(): void;
 const STEP: Record<Payload["kind"], WKey> = { mark: "s_mark",
   edit: "s_edit", unmark: "s_unmark", nominate: "s_nominate",
   ready: "s_ready", withdraw: "s_withdraw", pool: "s_pool",
-  "pool-close": "s_pool_close", add: "s_add", drop: "s_drop" };
+  "pool-close": "s_pool_close", review: "s_review", add: "s_add",
+  drop: "s_drop" };
+
+/** Bench strength by department: one line per department. */
+export function DeptBenchList(p: { rows: readonly DeptBench[] }) {
+  const say = useSay();
+  return (
+    <ul className={s.list} aria-label={say("deptBench")}>
+      {p.rows.map((d) => (
+        <li key={d.key} className={s.row}>
+          <span className={s.text}>
+            <span className={s.head}>{d.label}</span>
+            <span className={s.muted}>{say("deptRow", { n: d.roles,
+              gap: d.gap, thin: d.thin, covered: d.covered,
+              strong: d.strong })}</span>
+          </span>
+        </li>))}
+    </ul>
+  );
+}
 
 /** The latest steps with an undo; the people are not named here. */
 export function Steps(p: { o: SuccApi; limit?: number }): ReactNode {

@@ -6,7 +6,8 @@ import { INITIAL, reduce, type Action, type DemoState, type Role }
 import { registry } from "../../src/kernel/registry";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { areasFor } from "../../src/nav/registry";
-import { resetTalent } from "../../src/talentx/switch/mirror";
+import { mirrorTalent, resetTalent, TALENT_OFF }
+  from "../../src/talentx/switch/mirror";
 import type { Payload, Stamp } from "../../src/talentx/succession/model";
 import { succView } from "../../src/talentx/succession/state";
 import { AREAS } from "../../src/talentx/succession/areas";
@@ -22,15 +23,21 @@ const off = (s: DemoState): DemoState => ({ ...s,
 
 afterEach(() => resetTalent());
 
+/** The module as HR sees it once the switch is on (the seed shows). */
+const ON: DemoState = { ...INITIAL, talentOn: { ...INITIAL.talentOn,
+  succession: true } };
+
 describe("succession reducer", () => {
-  it("is on by default with the seed", () => {
-    expect(INITIAL.talentOn.succession).toBe(true);
-    expect(succView(INITIAL).roles).toHaveLength(3);
+  it("is off by default; the seed shows once the switch is on", () => {
+    expect(INITIAL.talentOn.succession).toBe(false);
+    expect(succView(INITIAL).roles).toHaveLength(0);
+    expect(succView(ON).roles).toHaveLength(3);
   });
   it("does, refuses and undoes", () => {
     const mark: Payload = { kind: "mark", jobKey: "teller",
-      reason: "Many tellers leave", risk: "low" };
-    const s1 = run(INITIAL, mark);
+      reason: "Many tellers leave", risk: "low", impact: "high",
+      impactWhy: "Branches would close their tills" };
+    const s1 = run(ON, mark);
     expect(s1).not.toBe(INITIAL);
     expect(succView(s1).roles).toHaveLength(4);
     expect(run(s1, mark)).toBe(s1);
@@ -44,13 +51,14 @@ describe("succession reducer", () => {
   });
   it("gives employee, manager and IT no rights", () => {
     const mark: Payload = { kind: "mark", jobKey: "teller", reason: "r",
-      risk: "low" };
+      risk: "low", impact: "low", impactWhy: "r" };
     for (const r of ["employee", "manager", "it"] as Role[]) {
-      expect(run(INITIAL, mark, r)).toBe(INITIAL);
+      expect(run(ON, mark, r)).toBe(ON);
     }
-    expect(run(INITIAL, mark, "gm")).not.toBe(INITIAL);
+    expect(run(ON, mark, "gm")).not.toBe(ON);
   });
   it("navigation shows none of it to those roles", () => {
+    mirrorTalent({ ...TALENT_OFF, succession: true });
     const ids = (r: Role) => areasFor(r).filter((a) =>
       a.id.startsWith("succession.")).map((a) => a.id);
     expect(ids("employee")).toEqual([]);
@@ -58,44 +66,48 @@ describe("succession reducer", () => {
     expect(ids("it")).toEqual([]);
     expect(ids("hr")).toHaveLength(3);
     expect(ids("gm")).toHaveLength(3);
+    mirrorTalent({ ...TALENT_OFF });
   });
   it("is empty and refuses while the switch is off", () => {
-    const o = off(INITIAL);
+    const o = off(ON);
     expect(succView(o).roles).toHaveLength(0);
     expect(run(o, { kind: "mark", jobKey: "teller", reason: "r",
-      risk: "low" })).toBe(o);
+      risk: "low", impact: "low", impactWhy: "r" })).toBe(o);
   });
 });
 
 describe("succession audit", () => {
   const kinds: Payload[] = [
-    { kind: "mark", jobKey: "teller", reason: "r", risk: "low" },
-    { kind: "edit", jobKey: "branch-manager", reason: "new", risk: "high" },
+    { kind: "mark", jobKey: "teller", reason: "r", risk: "low",
+      impact: "low", impactWhy: "r" },
+    { kind: "edit", jobKey: "branch-manager", reason: "new", risk: "high",
+      impact: "high", impactWhy: "new" },
     { kind: "unmark", jobKey: "finance-manager", reason: "r" },
     { kind: "nominate", jobKey: "branch-manager", personId: "emp-007",
-      readiness: "now", note: "n" },
+      readiness: "now", note: "n", action: "Shadow", due: "2027-01-31" },
     { kind: "ready", jobKey: "branch-manager", personId: "emp-005",
-      readiness: "now", note: "" },
+      readiness: "now", note: "", action: "Shadow", due: "2027-01-31" },
     { kind: "withdraw", jobKey: "branch-manager", personId: "emp-005",
       reason: "r" },
     { kind: "pool", name: "Tellers to watch", purpose: "" },
     { kind: "pool-close", poolId: "seed-13" },
+    { kind: "review", poolId: "seed-10", due: "2027-01-31" },
     { kind: "add", poolId: "seed-10", personId: "emp-007", reason: "r" },
     { kind: "drop", poolId: "seed-10", personId: "emp-005", reason: "r" },
   ];
   it("writes one line for each action, naming nobody", () => {
     for (const p of kinds) {
       const a = { type: "succ-do", p, stamp: stamp("hr") } as Action;
-      const next = reduce(INITIAL, a);
-      expect(next, p.kind).not.toBe(INITIAL);
-      const line = auditFor(a, INITIAL, d);
+      const next = reduce(ON, a);
+      expect(next, p.kind).not.toBe(ON);
+      const line = auditFor(a, ON, d);
       expect(line, p.kind).not.toBeNull();
       expect(line!.action).toMatch(/^people\.succession-/);
       expect(line!.summary).not.toMatch(/Aisha|Maria|Noora|Ayesha|emp-0/);
     }
   });
   it("writes a line for an undo", () => {
-    const s1 = run(INITIAL, kinds[0]!);
+    const s1 = run(ON, kinds[0]!);
     const a = { type: "succ-undo", id: s1.succEvents[0]!.id,
       stamp: stamp("hr") } as Action;
     expect(auditFor(a, s1, d)!.action).toBe("people.succession-undone");

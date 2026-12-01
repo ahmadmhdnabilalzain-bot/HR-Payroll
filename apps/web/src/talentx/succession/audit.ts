@@ -12,21 +12,25 @@ import type { SuccAction } from "./state";
  */
 const TEXT: Record<Payload["kind"], [string, string]> = {
   mark: ["role-marked", "marked a role as critical"],
-  edit: ["role-edited", "changed the reason or risk of a critical role"],
+  edit: ["role-edited",
+    "changed the reason, risk or impact of a critical role"],
   unmark: ["role-unmarked", "took a role off the critical list"],
   nominate: ["successor-named", "named a successor for a critical role"],
-  ready: ["successor-changed", "changed a successor's readiness"],
+  ready: ["successor-changed",
+    "changed a successor's readiness or development action"],
   withdraw: ["successor-withdrawn",
     "withdrew a successor from a critical role"],
   pool: ["pool-created", "created a talent pool"],
   "pool-close": ["pool-closed", "closed a talent pool"],
+  review: ["pool-reviewed", "set the review date of a talent pool"],
   add: ["pool-member-added", "added a member to a talent pool"],
   drop: ["pool-member-removed", "removed a member from a talent pool"],
 };
 
 const subjectOf = (k: Payload["kind"], id: string)
   : AuditAddition["subject"] => ({ kind: "succession", id, label:
-  k === "pool" || k === "pool-close" || k === "add" || k === "drop"
+  k === "pool" || k === "pool-close" || k === "review" || k === "add" ||
+  k === "drop"
     ? "A talent pool" : "A critical role" });
 
 export function successionAudit(a: SuccAction, c: AuditCtx)
