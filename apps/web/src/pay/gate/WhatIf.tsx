@@ -119,7 +119,7 @@ export function WhatIf() {
     <div className={s.page}>
       <PageHead title={t("swPay.wifTitle")} lede={t("swPay.wifLede")} />
       <NoManualEdits />
-      <Card pad="md">
+      <Card variant="flat" pad="md">
       <form className={s.tryCard} onSubmit={submit} noValidate
         aria-label={t("swPay.wifTry")}>
         <div className={s.fields}>
@@ -156,7 +156,7 @@ export function WhatIf() {
         </div>
       </form>
       </Card>
-      <Card pad="md">
+      <Card variant="flat" pad="md">
       <section className={s.result} aria-live="polite"
         aria-label={t("swPay.wifChanges")}>
         <p className={s.lead}>{changed ? r.asked.join(". ") + "."
@@ -172,7 +172,7 @@ export function WhatIf() {
           </div>
         </div>
         <p className={s.diffLine}>{netLine}</p>
-        <Card pad="none" className={s.tableCard}>
+        <Card variant="flat" pad="none" className={s.tableCard}>
         <Compare title={r.name} rows={[
           { label: t("swPay.shGrossPay"), before: r.before.gross,
             after: r.after.gross },
@@ -182,7 +182,7 @@ export function WhatIf() {
             after: r.after.net },
         ]} />
         </Card>
-        <Card pad="none" className={s.tableCard}>
+        <Card variant="flat" pad="none" className={s.tableCard}>
         <Compare title={t("swPay.wifOctRun")} rows={[
           { label: t("swPay.shGrossPay"), before: r.run.before.gross,
             after: r.run.after.gross },

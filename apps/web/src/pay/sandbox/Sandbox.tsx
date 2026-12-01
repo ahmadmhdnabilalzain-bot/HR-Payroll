@@ -80,7 +80,7 @@ export function Sandbox() {
   const plansHost = useRef<HTMLDivElement>(null);
   useListFlip(plansHost, state.sandboxPlans.map((p) => p.id));
   const plans = (
-    <Card as="section" labelledBy="sb-plans" className={s.plans}>
+    <Card variant="flat" as="section" labelledBy="sb-plans" className={s.plans}>
       <SectionHeader level={2} id="sb-plans"
         title={t("swPay.sbxPlans")} />
       <div className={m.host} ref={plansHost}>
@@ -113,7 +113,7 @@ export function Sandbox() {
   );
 
   const picker = (
-    <Card pad="md">
+    <Card variant="flat" pad="md">
     <form className={s.picker} aria-label={t("swPay.sbxDraftChange")}
       onSubmit={(e) => e.preventDefault()}>
       {draft === null ? (

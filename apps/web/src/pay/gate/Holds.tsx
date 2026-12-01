@@ -59,7 +59,7 @@ export function Holds() {
   return (
     <>
       {issued && <IssuedNote />}
-      <Card pad="none" className={s.tableCard}>
+      <Card variant="flat" pad="none" className={s.tableCard}>
       <FilterList title={t("swPay.holdTitle")} lede={t("swPay.holdLede")}
         rows={d.people} rowKey={(p) => p.id}
         searchText={(p) => `${p.name} ${p.department}`}
@@ -93,7 +93,7 @@ export function Holds() {
         empty={t("swPay.holdEmpty")} />
       </Card>
       {state.salaryHolds.length > 0 && (
-        <Card as="section" labelledBy="held-now">
+        <Card variant="flat" as="section" labelledBy="held-now">
           <SectionHeader level={2} id="held-now"
             title={t("swPay.holdNow")} />
           <ul className={s.list}>

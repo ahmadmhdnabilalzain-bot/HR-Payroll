@@ -72,7 +72,7 @@ export function CorrForm() {
         crumbs={[{ label: say("title"),
           href: hrefOf("pay-run", "run-corrections") }]} />
       <NoRecall />
-      <Card className={f.card}>
+      <Card variant="flat" className={f.card}>
         <label className={s.field}>{say("form.person")}
           <select value={person} onChange={(e) => setPerson(e.target.value)}>
             <option value="">{say("form.choose")}</option>
@@ -112,7 +112,7 @@ export function CorrForm() {
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={add}>{say("form.add")}</button>
       </Card>
-      <Card className={f.card}>
+      <Card variant="flat" className={f.card}>
       <SectionHeader title={say("form.lines")} />
       {lines.length === 0 ? <p className={s.stepSub}>{say("form.noLines")}</p>
         : (
@@ -132,7 +132,7 @@ export function CorrForm() {
           </ul>
         )}
       </Card>
-      <Card className={f.card}>
+      <Card variant="flat" className={f.card}>
       <label className={s.field}>{say("form.reason")}
         <textarea value={reason} maxLength={500}
           onChange={(e) => setReason(e.target.value)} />

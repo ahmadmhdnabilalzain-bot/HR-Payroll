@@ -163,7 +163,7 @@ export function FixStep() {
         </span>
       </div>
 
-      <Card as="section" labelledBy="tofix-title" className={s.blockCard}>
+      <Card variant="flat" as="section" labelledBy="tofix-title" className={s.blockCard}>
         <SectionHeader level={3} id="tofix-title"
           title={t("payrun.fixListTitle")} />
         {/* A fixed row fades where it stood while the rows below slide

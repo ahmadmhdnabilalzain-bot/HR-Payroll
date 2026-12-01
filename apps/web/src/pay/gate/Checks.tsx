@@ -57,7 +57,7 @@ export function Checks() {
         <RedFlag big>{t("flags.checkStop", { n: blocked.length })}</RedFlag>
         <p className={fl.note}>{blocked.join(", ")}. {policy}</p>
       </div>)}
-    <Card pad="none" className={s.tableCard}>
+    <Card variant="flat" pad="none" className={s.tableCard}>
     <FilterList title={t("swPay.chkTitle")}
       lede={stops === 0 ? t("swPay.chkLedeOk")
         : t("swPay.chkLedeStop", { stops, total: checks.length })}

@@ -143,7 +143,7 @@ function FinePage(p: { f: FineView }) {
           value: <Money value={f.amount} size="lg" /> },
       ]}
       tabs={[{ id: "details", label: t("swPay.shDetails"), render: () => (
-        <Card pad="md">
+        <Card variant="flat" pad="md">
         <div className={g.stack}>
           <KeyValues items={[
             { label: t("swPay.shStatus"), value: <FineStatus d={d} /> },

@@ -65,7 +65,7 @@ export function SettlementFx(p: { employeeId: string; total: Fils }) {
       )}
       {fx.lines.length > 0 && (
         <section aria-labelledby="settle-fx" data-testid="leaver-fx">
-          <Card as="div" pad="md">
+          <Card variant="flat" as="div" pad="md">
             <SectionHeader level={3} id="settle-fx"
               title={t("payfx.settleFxHead")} />
             <ul className={g.list}>

@@ -76,7 +76,7 @@ export function ElementPage(p: { o: El; id: string }) {
   return (
     <Page title={`${r.id}: ${r.label}`}>
       <p><a href={hrefOf("payelements")}>{o.say("act.back")}</a></p>
-      <Card pad="md">
+      <Card variant="flat" pad="md">
       <dl className={s.dl}>
         <dt>{o.say("page.person")}</dt><dd>{o.name(r.employeeId)}</dd>
         <dt>{o.say("page.kind")}</dt><dd>{o.say(`kind.${r.kind}`)}</dd>

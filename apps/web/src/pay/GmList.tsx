@@ -40,7 +40,7 @@ export function GmList() {
         </div>
       ) : (
         <div className={g.grid}>
-          <Card as="section" labelledBy="gm-req" className={g.half}>
+          <Card variant="flat" as="section" labelledBy="gm-req" className={g.half}>
             <SectionHeader level={2} id="gm-req"
               title={t("payfx.gmRequests")} />
             {waiting.length === 0 ? (
@@ -69,7 +69,7 @@ export function GmList() {
               </ul>
             )}
           </Card>
-          <Card as="section" labelledBy="gm-notes" className={g.half}>
+          <Card variant="flat" as="section" labelledBy="gm-notes" className={g.half}>
             <SectionHeader level={2} id="gm-notes"
               title={t("payfx.gmNotices")} />
             {notes.length === 0 ? (

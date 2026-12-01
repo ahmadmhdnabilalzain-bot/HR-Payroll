@@ -145,7 +145,7 @@ function MethodBox() {
   const cur = settings.accrualMethod;
   const parsed = /^\d+(\.\d{1,2})?$/.test(fig.trim());
   return (
-    <Card as="section" labelledBy="ip-method">
+    <Card variant="flat" as="section" labelledBy="ip-method">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle} id="ip-method">
           {t("swIntelPay.liabAccrual")}</h2>

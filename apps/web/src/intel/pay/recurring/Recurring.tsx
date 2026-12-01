@@ -82,7 +82,7 @@ function List() {
         {t("swIntelPay.recFinanceSeat")}</p>}
       <ul className={k.cardList}>
         {shown.map((f) => (
-          <Card as="li" key={f.id} pad="md">
+          <Card variant="flat" as="li" key={f.id} pad="md">
             <div className={s.cardHead}>
               <h2 className={s.cardTitle}><a href={ipHref("finding", f.id)}>
                 {f.title}</a></h2>
@@ -175,7 +175,7 @@ function Item(p: { id: string }) {
           {f.steps.map((st) => {
             const done = made.find((e) => e.step === st.id);
             return (
-              <Card as="li" key={st.id} pad="md">
+              <Card variant="flat" as="li" key={st.id} pad="md">
                 <div className={s.cardHead}>
                   <h3 className={s.cardTitle}>{st.label}</h3>
                   {done === undefined ? null

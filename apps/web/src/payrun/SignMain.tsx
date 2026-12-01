@@ -27,7 +27,7 @@ export function SignFigures() {
   const h = data.headline();
   const held = h.headcount - h.sifPeople;
   return (
-    <Card as="section" labelledBy="sign-what" className={s.blockCard}>
+    <Card variant="flat" as="section" labelledBy="sign-what" className={s.blockCard}>
       <SectionHeader id="sign-what" title={t("payrun.signWhat")} />
       <p className={s.eyebrow}>
         {t("payrun.signGoes", { count: h.sifPeople })}
@@ -105,7 +105,7 @@ export function SignChecks() {
   const word: Record<Verdict, string> = { passed: t("payrun.checkPassed"),
     held: t("payrun.checkHeld"), fix: t("payrun.checkFix") };
   return (
-    <Card as="section" labelledBy="sign-checks" className={s.blockCard}>
+    <Card variant="flat" as="section" labelledBy="sign-checks" className={s.blockCard}>
       <SectionHeader id="sign-checks" title={t("payrun.checksTitle")}
         sub={t("payrun.checksClear", { ok: n(clear), all: n(rows.length) })} />
       <ul className={s.rows}>
@@ -141,7 +141,7 @@ export function SignChanges() {
     .sort((a, b) => (b.change < 0n ? -b.change : b.change) >
       (a.change < 0n ? -a.change : a.change) ? 1 : -1);
   return (
-    <Card as="section" labelledBy="sign-changes" className={s.blockCard}>
+    <Card variant="flat" as="section" labelledBy="sign-changes" className={s.blockCard}>
       <SectionHeader id="sign-changes"
         title={t("payrun.changedTitle", { month })}
         action={<a className={s.link} href={hrefOf("pay-run", "review")}>

@@ -31,7 +31,7 @@ export function Hub() {
         lede={t("swIntelPay.hubLede")} />
       <ul className={s.cards}>
         {mine.map(([p, text]) => (
-          <Card key={p} as="li" pad="md">
+          <Card variant="flat" key={p} as="li" pad="md">
             <h2 className={s.cardTitle}><a href={ipHref(p)}>
               {t(PAGE_TITLE[p])}</a></h2>
             <p className={s.muted}>{t(text)}</p>

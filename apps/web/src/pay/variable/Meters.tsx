@@ -34,7 +34,7 @@ export function AttainmentMeter(p: { tiers: readonly Tier[];
     : t("swPay.metSaidBand", { att: p.attainmentText, label: hit.label,
       rate: hit.rateText });
   return (
-    <Card pad="none">
+    <Card variant="flat" pad="none">
       <section className={v.meter} aria-label={t("swPay.metAttain")}>
         <div className={v.meterHead}>
           <span>{t("swPay.metAttain")}</span>
@@ -78,7 +78,7 @@ export function PayoutMeter(p: { selected: bigint; eligible: bigint;
   const f = p.eligible === 0n ? 0
     : Math.min(1, Number(p.selected) / Number(p.eligible));
   return (
-    <Card pad="none">
+    <Card variant="flat" pad="none">
       <section className={v.meter} aria-label={t("swPay.metPayout")}>
         <div className={v.meterHead}>
           <span>{t("swPay.metSelected")}</span>

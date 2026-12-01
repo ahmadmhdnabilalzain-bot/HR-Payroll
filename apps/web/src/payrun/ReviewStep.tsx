@@ -69,7 +69,7 @@ export function ReviewStep() {
       </div>
       <FlagPanel kinds={["no-account", "invalid-account"]}
         title={t("flags.accountPanel")} />
-      <Card className={s.totalsCard}>
+      <Card variant="flat" className={s.totalsCard}>
         <dl className={s.totals}>
         <div className={`${s.total} ${s.totalLead}`}>
           <dt>{t("payrun.net")}</dt>
@@ -106,7 +106,7 @@ export function ReviewStep() {
       </p>
       </Card>
 
-      <Card as="section" labelledBy="changed-title"
+      <Card variant="flat" as="section" labelledBy="changed-title"
         className={s.blockCard}>
         <SectionHeader level={3} id="changed-title"
           title={t("payrun.changedTitle", { month })}

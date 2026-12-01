@@ -147,10 +147,10 @@ export function CorrPage(p: { id: string }) {
         lede={step === null ? "" : say("next", { who: nextWho })} />
       <NoRecall />
       <div className={s.approveGrid}>
-        <Card className={f.card}>
+        <Card variant="flat" className={f.card}>
           <ChainList label={say("page.chain")} rows={rows(api, c)} />
         </Card>
-        <Card as="section" labelledBy="corr-reason" className={f.card}>
+        <Card variant="flat" as="section" labelledBy="corr-reason" className={f.card}>
           <SectionHeader id="corr-reason" title={say("page.reason")} />
           <p>{c.reason}</p>
           <div className={f.figures}>
@@ -197,7 +197,7 @@ export function CorrPage(p: { id: string }) {
       </div>
       {v.seat !== "finance" && (
         <>
-      <Card as="section" labelledBy="corr-lines" className={f.card}>
+      <Card variant="flat" as="section" labelledBy="corr-lines" className={f.card}>
       <SectionHeader id="corr-lines" title={say("page.lines")} />
       <div className={f.tableWrap}>
       <table className={s.table}>
@@ -215,14 +215,14 @@ export function CorrPage(p: { id: string }) {
       </table>
       </div>
       </Card>
-      <Card as="section" labelledBy="corr-fx" className={f.card}>
+      <Card variant="flat" as="section" labelledBy="corr-fx" className={f.card}>
       <SectionHeader id="corr-fx" title={say("fx.title")} />
       <Effects c={c} />
       </Card>
         </>
       )}
       <Account />
-      <Card as="section" labelledBy="corr-audit" className={f.card}>
+      <Card variant="flat" as="section" labelledBy="corr-audit" className={f.card}>
         <SectionHeader id="corr-audit" title={say("audit.title")}
           sub={say("audit.body")} />
         <a className={s.inlineLink} href={hrefOf("reports", "audit")}>

@@ -52,10 +52,10 @@ export function CheckPage() {
         lede={say("check.sub", { month:
           formatMonth(h.runMonth, api.lang) })} />
       <div className={s.approveGrid}>
-        <Card className={f.card}>
+        <Card variant="flat" className={f.card}>
           <ChainList label={say("chain.label")} rows={runRows(api)} />
         </Card>
-        <Card as="section" labelledBy="check-figures"
+        <Card variant="flat" as="section" labelledBy="check-figures"
           className={f.card}>
           <SectionHeader id="check-figures"
             title={say("check.figures")} />

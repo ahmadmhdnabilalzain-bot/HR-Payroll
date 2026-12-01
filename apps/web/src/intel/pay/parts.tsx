@@ -79,7 +79,7 @@ export function useDay(): (iso: string) => string {
 export function Section(p: { id: string; title: string; lede?: string;
   children: ReactNode }) {
   return (
-    <Card as="section" labelledBy={p.id} pad="md">
+    <Card variant="flat" as="section" labelledBy={p.id} pad="md">
       <SectionHeader level={2} id={p.id} title={p.title} />
       {p.lede === undefined ? null : <p className={s.muted}>{p.lede}</p>}
       {p.children}

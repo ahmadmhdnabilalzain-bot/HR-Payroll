@@ -15,7 +15,7 @@ export function Block(p: {
   children: ReactNode;
 }) {
   return (
-    <Card as="section" labelledBy={p.id} pad="md" className={s.block}>
+    <Card variant="flat" as="section" labelledBy={p.id} pad="md" className={s.block}>
       <SectionHeader level={2} id={p.id} title={p.title} />
       {p.lede === undefined ? null : <p className={s.lede}>{p.lede}</p>}
       {p.children}

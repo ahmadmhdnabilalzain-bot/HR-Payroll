@@ -112,7 +112,7 @@ function SourceBox(p: { v: WpsView; act: boolean; pasted: string | null;
   const { t } = useLocale();
   const [text, setText] = useState("");
   return (
-    <Card as="section" labelledBy="ip-wps-src" pad="md">
+    <Card variant="flat" as="section" labelledBy="ip-wps-src" pad="md">
       <SectionHeader level={2} id="ip-wps-src"
         title={t("swIntelPay.wpsChecking")} />
       <p className={s.muted}>{p.pasted !== null

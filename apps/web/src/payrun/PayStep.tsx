@@ -92,7 +92,7 @@ export function PayStep() {
       <LedgerPaid />
       <ReconStep />
 
-      <Card as="section" labelledBy="summary-title" className={s.blockCard}>
+      <Card variant="flat" as="section" labelledBy="summary-title" className={s.blockCard}>
         <SectionHeader level={3} id="summary-title"
           title={t("payrun.summaryTitle")} />
         <div className={s.blockSub}>
@@ -154,7 +154,7 @@ export function PayStep() {
         </dl>
       </Card>
 
-      <Card as="section" labelledBy="findings-title" className={s.blockCard}>
+      <Card variant="flat" as="section" labelledBy="findings-title" className={s.blockCard}>
         <SectionHeader level={3} id="findings-title"
           title={t("payrun.findingsTitle")} />
         <p className={s.blockSub}>{t("payrun.findingsSub")}</p>
@@ -182,7 +182,7 @@ export function PayStep() {
         )}
       </Card>
 
-      <Card as="section" labelledBy="records-title" className={s.blockCard}>
+      <Card variant="flat" as="section" labelledBy="records-title" className={s.blockCard}>
         <SectionHeader level={3} id="records-title"
           title={t("payrun.recordsTitle")} />
         <p className={s.blockSub}>{f.linesNote}</p>

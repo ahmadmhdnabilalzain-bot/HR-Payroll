@@ -163,7 +163,7 @@ function RunPage(p: { r: PastRunView }) {
           r.changes.length === 0 ? (
             <p className={s.muted}>{t("swPay.runNoCompare")}</p>
           ) : (
-            <Card pad="none">
+            <Card variant="flat" pad="none">
               <ul className={s.list} aria-label={t("swPay.runWho")}>
                 {r.changes.map((c) => (
                   <li key={c.employeeId} className={s.row}>
@@ -180,7 +180,7 @@ function RunPage(p: { r: PastRunView }) {
         { id: "payslips",
           label: t("swPay.runPayslipsN", { count: r.slips.length }),
           render: () => (
-            <Card pad="none">
+            <Card variant="flat" pad="none">
               <ul className={s.list} aria-label={t("swPay.runPayslips")}>
                 {r.slips.map((x) => (
                   <SlipRow key={x.employeeId} r={r} x={x} />

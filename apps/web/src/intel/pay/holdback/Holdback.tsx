@@ -107,7 +107,7 @@ function PersonCard(p: { v: HoldBackView; name: string; active: boolean }) {
   const { v } = p;
   const { t } = useLocale();
   return (
-    <Card as="li" pad="md">
+    <Card variant="flat" as="li" pad="md">
       <div className={s.cardHead}>
         <h2 className={s.cardTitle}>{p.name}</h2>
         <span className={s.row}>

@@ -30,7 +30,7 @@ export function Advice() {
   });
   const heldCount = onHold.length;
   return (
-    <Card pad="none" className={s.tableCard}>
+    <Card variant="flat" pad="none" className={s.tableCard}>
     <ReportPage title={t("swPay.advTitle")}
       period={t("swPay.advPeriod", { file: f.fileName, bank: f.bank })}
       figure={{ label: t("swPay.advFigure", { count: f.people }),

@@ -89,7 +89,7 @@ export function BonusRuns() {
       <>
         <div className={s.page}>
           <PageHead title={t("swPay.shBonusRuns")} lede={t("swPay.bonLede")} />
-          <Card pad="none" className={vs.empty}>
+          <Card variant="flat" pad="none" className={vs.empty}>
             <p>{state.role === "hr"
               ? t("swPay.bonNonePrepare", { label: v.bonus.label })
               : t("swPay.bonNoneHr")}

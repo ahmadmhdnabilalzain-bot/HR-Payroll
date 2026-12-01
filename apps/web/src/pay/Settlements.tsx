@@ -210,7 +210,7 @@ function Statement(p: { x: SettlementView }) {
         tabs={[
           { id: "statement", label: t("swPay.setStatement"), render: () => (
             <div className={s.stack}>
-              <Card pad="md">
+              <Card variant="flat" pad="md">
               <ul className={g.list} aria-label={t("swPay.setStatement")}>
                 <GratuityRows d={dz}>
                 <li className={g.row}>

@@ -224,7 +224,7 @@ function LoanPage(p: { loan: LoanView }) {
             <p className={s.muted}>
               {t("swPay.loanNoDeductions", { month: l.firstDeduction })}</p>
           ) : (
-            <Card pad="md">
+            <Card variant="flat" pad="md">
             <ul className={g.list} aria-label={t("swPay.shDeductions")}>
               {l.ledger.map((r) => (
                 <li key={r.month} className={g.row}>
@@ -246,7 +246,7 @@ function LoanPage(p: { loan: LoanView }) {
             </Card>
           ) },
         { id: "schedule", label: t("swPay.loanSchedule"), render: () => (
-          <Card pad="md">
+          <Card variant="flat" pad="md">
           <div className={g.stack}>
             {l.schedule.length === 0 ? (
               <p className={s.muted}>{t("swPay.loanSchedNone")}</p>
@@ -271,7 +271,7 @@ function LoanPage(p: { loan: LoanView }) {
           </Card>
         ) },
         { id: "terms", label: t("swPay.loanTerms"), render: () => (
-          <Card pad="md">
+          <Card variant="flat" pad="md">
           <div className={g.stack}>
             <KeyValues items={[
               { label: t("swPay.shStatus"), value: <Status tone={tone}>{label}
@@ -309,7 +309,7 @@ function RequestPage(p: { r: PayRequest }) {
           <RequestPanel r={r}
             what={t("swPay.loanReqWhat", { what })} />) },
         { id: "details", label: t("swPay.shDetails"), render: () => (
-          <Card pad="md">
+          <Card variant="flat" pad="md">
           <div className={g.stack}>
             <KeyValues items={[
               { label: t("swPay.shStatus"), value: <RequestStatus r={r} /> },
