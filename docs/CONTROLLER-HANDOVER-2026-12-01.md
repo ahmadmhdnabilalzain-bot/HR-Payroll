@@ -35,8 +35,22 @@ at least a month to start.
 - Gating on d2fe5f364 (fresh clone, no stale server): build, CSP check, lines,
   typecheck, hr and gm leak shard 14 of 14, golden 2 of 2, full unit suite
   590 of 590 files (agent run on the same commit).
-- Still NOT done: the blueprint sync (section 3 item 4). The live site does
-  not have the CSP, Permissions-Policy and HSTS headers until it runs.
+- Headers (owner said "sync"): the Render API cannot trigger a blueprint sync
+  (it only lists syncs; the last one was 26 Nov). So the two missing headers
+  were added directly to the demo site with POST /v1/services/
+  srv-dc3urhajnfac73avp20g/headers (ids hdr-dc7chb0m7kps73dus7sg Content-
+  Security-Policy and hdr-dc7chb6k1f9s73dc2b80 Permissions-Policy, path /*,
+  values copied from render.yaml). HSTS from render.yaml (max-age=31536000)
+  was deliberately NOT added: the platform already serves the stronger
+  strict-transport-security: max-age=315360000; includeSubdomains; preload.
+  Verified with curl -I, then the live CSP smoke (hr and gm, 17 routes, 6 PDF
+  downloads, opening film: zero violations), the figure smoke and zero
+  console and HTTP errors, all with the headers enforced.
+- To undo the headers if ever needed: DELETE /v1/services/<srv>/headers/<id>
+  for those two ids (do not use PUT, it replaces the whole list). The blueprint
+  exs-dc3urcui0phs738l6ol0 itself is still not synced and auto-sync is off. If
+  anyone syncs it from the dashboard later, re-check the headers list for
+  duplicates.
 - Rollback target: commit 7744898, deploy dep-dc4ip27f3r2c73bhkt9g.
 - Candidate branch: claude/stage1-candidate (the deployed commit plus the
   handover and ledger updates made after the deploy). Local worktree was /tmp/wt3, branch stage1.
@@ -61,13 +75,8 @@ at least a month to start.
    when you share the live link"). If red: roll back by deploying 7744898
    (Render dashboard or API: create a deploy of that commit) and tell the
    owner plainly.
-4. Blueprint sync (owner approved: "if it doesn't affect manar then sync").
-   Checked read-only: the hr-payroll blueprint exs-dc3urcui0phs738l6ol0 has
-   auto-sync off, is paused, and contains only the demo site. manar-erp is a
-   separate blueprint from another repo. Sync adds the CSP,
-   Permissions-Policy and HSTS headers. Leave auto-sync off. Run a short
-   header smoke after. If red after sync, revert the headers, not the build.
-   Without sync the live site lacks those three headers.
+4. Blueprint sync / headers: DONE on 1 Dec 2026 by adding the headers
+   directly, see section 2 ("Headers"). Nothing left to do here.
 5. Tell the owner the result in short plain text.
 
 ## 4. Binding rules from the owner (do not break)

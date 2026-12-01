@@ -6939,3 +6939,12 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
 - Blueprint sync still not run (owner has not said sync after "just deploy").
 - Lessons and open items are in docs/CONTROLLER-HANDOVER-2026-12-01.md,
   section 7a.
+
+## 28. Headers added to the live site (1 Dec 2026)
+- Owner said sync. The Render API cannot trigger a blueprint sync, so the
+  Content-Security-Policy and Permissions-Policy headers from render.yaml were
+  added to the demo site by API (hdr-dc7chb0m7kps73dus7sg and
+  hdr-dc7chb6k1f9s73dc2b80). HSTS was not added: the platform already serves a
+  stronger one. Live smoke with the headers enforced: zero CSP violations on
+  17 routes for hr and gm, zero console and HTTP errors, headline figures
+  present. The blueprint itself stays unsynced with auto-sync off.
