@@ -122,13 +122,19 @@ describe("the feedback lines name neither giver nor recipient", () => {
     expect(e.subject.personId, what).toBeNull();
   }
 
+  /** The line the dispatcher writes for a real action: read from the
+   * state BEFORE it, and only once the reducer changed that state. */
+  function written(a: Action, before: DemoState): AuditAddition {
+    expect(reduce(before, a), a.type).not.toBe(before);
+    return lineOf(a, before);
+  }
+
   it("a praise line from a giver to a recipient names neither", () => {
     const give: Action = { type: "fb-give", to: recipient,
       kind: "praise", text: "Thorough with the month-end checks",
       valueIds: [], goalId: null, visibility: "private", by: giver,
       at: asOf };
-    const after = reduce(base, give);
-    const e = lineOf(give, after);
+    const e = written(give, base);
     expect(e.summary).toBe("A colleague gave praise to a colleague.");
     noNames(e, "fb-give");
   });
@@ -136,7 +142,7 @@ describe("the feedback lines name neither giver nor recipient", () => {
   it("a request and a reply name nobody", () => {
     const ask: Action = { type: "fb-request", askedIds: [recipient, third],
       question: "What should I keep doing?", by: giver, at: asOf };
-    const q = lineOf(ask, reduce(base, ask));
+    const q = written(ask, base);
     expect(q.summary).toBe("A colleague asked 2 colleague(s) for feedback.");
     noNames(q, "fb-request");
 
@@ -147,7 +153,7 @@ describe("the feedback lines name neither giver nor recipient", () => {
       requestId: s1.perfRequests[0]!.id, kind: "suggestion",
       text: "Share the plan earlier", valueIds: [], goalId: null,
       visibility: "manager", by: recipient, at: asOf };
-    const r = lineOf(reply, reduce(s1, reply));
+    const r = written(reply, s1);
     expect(r.summary).toBe(
       "A colleague replied to a feedback request from a colleague.");
     noNames(r, "fb-reply");
@@ -157,8 +163,22 @@ describe("the feedback lines name neither giver nor recipient", () => {
     const file: Action = { type: "fb-concern",
       about: { kind: "person", personId: recipient },
       text: "Comments feel personal", by: giver, at: asOf };
-    const e = lineOf(file, reduce(base, file));
+    const e = written(file, base);
     expect(e.summary).toBe("A colleague reported a concern about feedback.");
     noNames(e, "fb-concern");
+  });
+
+  it("closing a concern writes one line that names nobody", () => {
+    const file: Action = { type: "fb-concern",
+      about: { kind: "person", personId: recipient },
+      text: "Comments feel personal", by: giver, at: asOf };
+    const s1 = reduce(base, file);
+    const close: Action = { type: "fb-concern-close",
+      id: s1.perfConcerns[0]!.id, note: "Discussed with both",
+      by: ids[3]!, role: "hr", at: asOf };
+    const hr: DemoState = { ...s1, role: "hr", meId: ids[3]! };
+    const e = written(close, hr);
+    expect(e.action).toBe("feedback.concern-closed");
+    noNames(e, "fb-concern-close");
   });
 });
