@@ -56,7 +56,7 @@ const Quad: React.FC<{ t0: number; list: [string, string, Rg, number][] }> = ({ 
           if (e <= 0 || x >= 1) return null;
           const pw = Math.min(1120, (640 * r[2]) / r[3]), ph = (pw * r[3]) / r[2], life = Math.max(0, t - a);
           return (
-            <div key={i} style={{ position: "absolute", left: 1920 - 150 - pw, top: 550 - ph / 2, width: pw, height: ph, transform: `translateX(${-life * 14}px) translateY(${(1 - e) * 1000 - x * 1000}px) translateZ(${life * 20}px) rotateY(${-(10 + (1 - e) * 4 + x * 4)}deg) rotateX(${3.5 - life * 0.4}deg)` }}>   {/* opaque conveyor: one card leaves upward as the next rises, no cross-fade */}
+            <div key={i} style={{ position: "absolute", left: 1920 - 150 - pw, top: 550 - ph / 2, width: pw, height: ph, transform: `translateX(${-life * 30}px) translateY(${(1 - e) * 1000 - x * 1000}px) translateZ(${life * 45}px) rotateY(${-(10 + (1 - e) * 4 + x * 4 - life * 1.6)}deg) rotateX(${3.5 - life * 0.4}deg)` }}>   {/* opaque conveyor: one card leaves upward as the next rises, no cross-fade */}
               <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
                 <div style={{ position: "absolute", inset: 0, ...cropStyle(src, r, pw) }} />
               </div>
@@ -91,7 +91,7 @@ const Bridge: React.FC<{ t0: number }> = ({ t0 }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.12) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + (t - t0) * 0.03})` }} />
-      <div style={{ position: "absolute", left: 330, width: 1260, top: 96, fontFamily: F, color: C.paper, opacity: cap, fontFeatureSettings: '"tnum" 1, "lnum" 1' }}>
+      <div style={{ position: "absolute", left: 330, width: 1260, top: 96, fontFamily: F, color: C.paper, opacity: cap, fontFeatureSettings: '"tnum" 1, "lnum" 1', transform: `translateY(${-(t - t0) * 5}px) scale(${1 + (t - t0) * 0.012})`, transformOrigin: "50% 40%" }}>   {/* always moving: no frame repeats */}
         <div style={{ fontSize: 26, letterSpacing: 5, color: C.warm, fontWeight: 500, marginBottom: 26, opacity: ease(t0 + 0.05) }}>OCTOBER NET PAY · WHY IT MOVED</div>
         {BR.map(([head, note, amt, w, strong], i) => {
           const a = w ? W("k8", w) - 0.08 + (w === "changed" ? sub++ * 0.13 : 0) : t0 + 0.15, k = ease(a);
