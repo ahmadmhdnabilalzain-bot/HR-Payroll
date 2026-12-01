@@ -32,7 +32,9 @@ test("loans-report-and-it-dashboard", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1,
     name: "Loans report" })).toBeVisible();
   await expect(page.getByText("Loan LN-2041")).toBeVisible();
-  await expect(page.getByRole("cell", { name: "Repaid" })).toBeVisible();
+  // Three loans and advances are repaid in the demo; pin the intended row.
+  await expect(page.getByRole("row", { name: /Loan LN-1880/ })
+    .getByRole("cell", { name: "Repaid" })).toBeVisible();
   await page.goto("/");
   await asRole(page, "IT manager");
   await page.evaluate(() => { location.hash = "#/reports/it-dashboard"; });

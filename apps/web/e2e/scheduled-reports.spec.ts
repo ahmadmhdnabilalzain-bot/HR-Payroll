@@ -131,7 +131,9 @@ test("an employee has no schedules; a manager sees only their own",
     await go(page, "#/schedule");
     await expect(page.getByRole("heading", { level: 1,
       name: "Scheduled reports" })).toBeVisible();
-    await expect(page.getByText("No scheduled reports yet.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name:
+      "The list fills when the first report is scheduled" })).toBeVisible();
+    await expect(rows(page)).toHaveCount(0);
     await go(page, "#/schedule/new");
     await expect(page.getByText("Your team and you only.")).toBeVisible();
     await expect(page.getByLabel("General manager")).toHaveCount(0);
