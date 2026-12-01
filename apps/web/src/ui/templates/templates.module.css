@@ -552,10 +552,16 @@ a.row:focus-visible {
 
 /* A row with buttons: the row's link, then the buttons in a column of
  * their own (the same width in the header). */
+/* The actions column is at least 216 px and as wide as its buttons, so
+ * two buttons never spill left under the row link. */
 .actRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 216px;
+  grid-template-columns: minmax(0, 1fr) minmax(216px, max-content);
   align-items: center;
+}
+
+.actRow > .row {
+  min-inline-size: 0;
 }
 
 @media (hover: hover) {
