@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import type { SupportScope, SupportSeat, SupportSeatStatus }
-  from "@payroll/contract";
+  from "../../api/contract";
 import { grantSeat, statusOf, type GrantProblem }
   from "../../../../../packages/api/src/security/support-seat";
 import { useDemo } from "../../demo/state";

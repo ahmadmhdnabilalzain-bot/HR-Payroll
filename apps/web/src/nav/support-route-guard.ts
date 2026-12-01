@@ -1,4 +1,4 @@
-import type { SupportDecisionCode, SupportSeat } from "@payroll/contract";
+import type { SupportDecisionCode, SupportSeat } from "../api/contract";
 import { isPayRoute, supportMayOpen, type SupportRouteMap }
   from "../../../../packages/api/src/security/support-guard";
 import type { AreaRoute } from "./types";

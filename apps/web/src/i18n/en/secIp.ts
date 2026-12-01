@@ -1,8 +1,8 @@
 /** Sign-in network list (Setup, Security). */
 export const secIp = {
   title: "Sign-in networks",
-  lede: "Only let people sign in from the bank's networks. Each " +
-    "range is an address and a size, for example " +
+  lede: "Only let people sign in from the networks on this list. " +
+    "Each range is an address and a size, for example " +
     "10.20.0.0/24.",
   back: "Back to Setup",
   switchLabel: "Only allow sign-in from these networks",

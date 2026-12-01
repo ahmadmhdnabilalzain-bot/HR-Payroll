@@ -2,7 +2,7 @@ import type {
   SupportAccessLogEntry,
   SupportScope,
   SupportSeat,
-} from "@payroll/contract";
+} from "../../api/contract";
 // The pure seat rules are the server's own (packages/api), so the demo
 // and the server give the same answer for the same seat and time.
 import { supportMayOpen, type SupportRouteMap }

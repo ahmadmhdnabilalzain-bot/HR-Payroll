@@ -10,7 +10,7 @@ export const secSignCode = {
   check: "Check code",
   resendIn: "Send a new code in {s} s",
   resend: "Send a new code",
-  wrong: "That code is not right. {left} tries left.",
+  wrong: "That code is not right. {tries} tries left.",
   expired: "This code has expired. Send a new one.",
   locked: "Too many tries. Send a new code to start again.",
   resendSoon: "Wait a moment before sending another code.",

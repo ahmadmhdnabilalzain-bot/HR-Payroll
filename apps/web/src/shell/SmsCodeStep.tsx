@@ -108,7 +108,7 @@ export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
     : st.resendIn > 0 ? say("resendIn", { s: st.resendIn })
       : say("resend");
   const feedback = st.error === null ? "" : st.error === "wrong"
-    ? say("wrong", { left: st.attemptsLeft })
+    ? say("wrong", { tries: st.attemptsLeft })
     : st.error === "expired" ? say("expired")
       : st.error === "locked" ? say("locked")
         : st.error === "resend-soon" ? say("resendSoon")

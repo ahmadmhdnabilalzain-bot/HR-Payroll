@@ -5,8 +5,9 @@ import type { ArOf } from "../types";
 
 export const secIp: ArOf<typeof en> = {
   title: "شبكات تسجيل الدخول",
-  lede: "اسمح بتسجيل الدخول من شبكات البنك فقط. كل نطاق عنوان " +
-    "وحجم، مثل 10.20.0.0/24.",
+  // NEEDS NATIVE REVIEW: mirrors the English lede (no bank word).
+  lede: "اسمح بتسجيل الدخول من الشبكات المدرجة في هذه القائمة فقط. " +
+    "كل نطاق عنوان وحجم، مثل 10.20.0.0/24.",
   back: "العودة إلى الإعداد",
   switchLabel: "السماح بتسجيل الدخول من هذه الشبكات فقط",
   switchOn: "مفعّل",
