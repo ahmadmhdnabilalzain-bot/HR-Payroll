@@ -664,23 +664,20 @@ a.row:focus-visible {
   color: var(--color-text-muted);
 }
 
-/* The same footprint as the filled list: five rows and a header. */
+/* The same footprint as the filled list: five rows and a header. The
+ * state is a card (the kit Card's surface and pad md) with its column
+ * centred in it. */
 .emptyState {
   display: grid;
-  align-content: start;
-  justify-items: start;
+  align-content: center;
+  justify-items: center;
   gap: var(--space-3);
   min-block-size: calc(var(--row-h, 56px) * 5 + 36px);
-  padding: var(--space-6) var(--space-5);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--elev-1);
-}
-
-/* With a drawing the state centres on it, like a quiet poster. */
-.emptyState[data-art] {
-  justify-items: center;
   text-align: center;
 }
 
@@ -721,6 +718,7 @@ a.row:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--space-4);
 }
 
@@ -1571,16 +1569,17 @@ a.row:focus-visible {
   line-height: 18px;
 }
 
-/* The page's one sources line. */
+/* The page's one sources line: 12 px, muted, in the footer strip of
+ * the card it sits in (a hairline above it). */
 .foot {
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-  padding-block-start: var(--space-4);
+  padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--color-hairline);
   color: var(--color-text-muted);
-  font-size: 13px;
+  font-size: var(--text-2xs);
   line-height: 18px;
 }
 
