@@ -5505,16 +5505,12 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": false,
+   "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "empty": [
-    "\"No rate per kilometre is set, so a milea\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
