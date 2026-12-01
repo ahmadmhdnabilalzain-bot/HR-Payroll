@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
+import { mirrorXtra, resetXtra } from "../../src/engage/xtra/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { setTenantConfig } from "../../src/tenant/tenant";
@@ -192,6 +193,47 @@ describe("the route list the leak scan walks", () => {
       expect([f, ids.has(f.replace(/\.json$/, ""))]).toEqual([f, true]);
     }
   });
+});
+
+/** The extras' routes with both Setup switches on, per seat. */
+function xtraRoutesOf(): Record<string, string[]> {
+  mirrorXtra({ polls: true, points: true });
+  try {
+    return Object.fromEntries(SEATS.map((x) => [x.name,
+      routesOf(x.seat).filter(([, area]) => area !== null &&
+        /^(polls|points)\./.test(area)).map(([h]) => h)]));
+  } finally {
+    resetXtra();
+  }
+}
+
+describe("the switch-on route list of the Engagement extras", () => {
+  const now = xtraRoutesOf();
+  const file = resolve(process.cwd(), "e2e/leak-routes.x/xtra.json");
+
+  it("is up to date (LEAK_ROUTES_WRITE=1 rewrites it)", () => {
+    if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+      mkdirSync(resolve(file, ".."), { recursive: true });
+      writeFileSync(file, JSON.stringify(now, null, 1) + "\n");
+    }
+    expect(JSON.parse(readFileSync(file, "utf8"))).toEqual(now);
+  });
+
+  it("is empty while the switches are off, so the default walks never see it",
+    () => {
+      const off = routesOf(SEATS[0]!.seat).filter(([, a]) => a !== null &&
+        /^(polls|points)\./.test(a));
+      expect(off).toEqual([]);
+    });
+
+  it("gives HR the poll builder and the rewards catalogue, no one else",
+    () => {
+      expect(now["hr"]).toContain("#/engage/poll-builder");
+      expect(now["hr"]).toContain("#/engage/rewards");
+      expect(now["employee"]).not.toContain("#/engage/poll-builder");
+      expect(now["employee"]).not.toContain("#/engage/rewards");
+      expect(now["manager"]).not.toContain("#/engage/rewards");
+    });
 });
 
 describe("the shared money finder", () => {

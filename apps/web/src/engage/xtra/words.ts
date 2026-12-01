@@ -23,7 +23,7 @@ export const XTRA_WHAT: Record<XtraId, Pair> = {
     "allowance of points to give, a small rewards catalogue that HR " +
     "keeps, and HR sign-off for every redemption. Points are not money.",
   ar: "شكر علني بين الزملاء مع رصيد شهري من النقاط للعطاء، وكتالوج " +
-    "مكافآت صغير تديره الموارد البشرية، وموافقة الموارد البشرية على كل " +
+    "مكافآت صغير تديره الموارد البشرية، وتوقيع الموارد البشرية على كل " +
     "استبدال. النقاط ليست مالًا." },
 };
 

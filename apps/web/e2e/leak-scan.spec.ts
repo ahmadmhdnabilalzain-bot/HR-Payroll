@@ -1,9 +1,11 @@
 import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
-import { leakRoutes } from "./leak-routes";
+import { leakRoutes, xtraLeakRoutes } from "./leak-routes";
 
 const routes = leakRoutes();
+/** The Engagement extras' routes, walked with their switches on. */
+const xtraRoutes = xtraLeakRoutes();
 const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
   tenant === null ? routes : leakRoutes(tenant);
 
@@ -132,17 +134,39 @@ const startAt = (tenant: Tenant | null): string =>
 const tag = (tenant: Tenant | null): string =>
   tenant === null ? "" : `.${tenant}`;
 
-async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
-  : Promise<void> {
+/**
+ * Turns the two Engagement extras on from Setup, as HR, in this tab (the
+ * switches stay for the tab across a role change). Call it on a loaded
+ * page; the caller picks the walking role afterwards.
+ */
+async function switchExtrasOn(page: Page): Promise<void> {
+  await pickRole(page, "hr");
+  await page.evaluate(() => { location.hash = "#/engage-extras"; });
+  for (const title of ["Polls", "Recognition points and rewards"]) {
+    await page.getByRole("listitem").filter({
+      has: page.getByRole("heading", { name: title, exact: true }),
+    }).getByRole("button", { name: "Switch on" }).click();
+  }
+}
+
+/**
+ * One seat's walk. With `extras` the switches are turned on first and the
+ * walk reads the extras' routes (xtra.json); otherwise the tenant's list.
+ */
+async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null,
+  extras = false): Promise<void> {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
+  if (extras) await switchExtrasOn(page);
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
-  for (const hash of tenantRoutes(tenant)[role] ?? []) {
+  const list = extras ? xtraRoutes : tenantRoutes(tenant);
+  const name = `${tag(tenant)}${extras ? ".xtra" : ""}`;
+  for (const hash of list[role] ?? []) {
     if (process.env["LEAK_OUT"]) appendFileSync(
-      `${process.env["LEAK_OUT"]}${tag(tenant)}.prog`,
+      `${process.env["LEAK_OUT"]}${name}.prog`,
       `${Date.now()} ${role} ${hash}\n`);
     await page.evaluate((h) => { location.hash = h; }, hash);
     await page.waitForTimeout(120);
@@ -168,7 +192,7 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null)
   }
   const all = [...new Set(bad)];
   const out = process.env["LEAK_OUT"];
-  if (out !== undefined) appendFileSync(`${out}${tag(tenant)}.${role}.txt`,
+  if (out !== undefined) appendFileSync(`${out}${name}.${role}.txt`,
     all.join("\n") + "\n");
   expect(all).toEqual([]);
 }
@@ -179,6 +203,16 @@ for (const role of ROLES) {
     test.setTimeout(600_000);
     await hiddenWalk(page, role, null);
   });
+}
+
+for (const role of ROLES) {
+  if (xtraRoutes[role] === undefined) continue;
+  test(`no amount shows while hidden with extras on: ${role}`,
+    async ({ page }, info) => {
+      test.skip(info.project.name !== "desktop", "1440 x 900 only");
+      test.setTimeout(600_000);
+      await hiddenWalk(page, role, null, true);
+    });
 }
 
 for (const tenant of TENANTS) {
