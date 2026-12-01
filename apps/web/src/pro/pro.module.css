@@ -246,13 +246,6 @@
   padding: var(--space-6) var(--page-pad) var(--space-8);
 }
 
-.portalBody h1 {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .section {
   display: grid;
   gap: var(--space-3);
