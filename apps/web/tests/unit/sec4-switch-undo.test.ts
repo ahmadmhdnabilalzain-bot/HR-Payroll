@@ -214,8 +214,8 @@ describe("reader sync (rs-switch): HR or IT only, as the Readers page offers",
       expect(set(true, "manager")).toBe(READER_INITIAL);
     });
 
-    it("the General manager is refused, as the comment says HR or IT", () => {
-      expect(set(true, "gm")).toBe(READER_INITIAL);
+    it("the General manager can switch it, as the b6 page offers", () => {
+      expect(set(true, "gm").readerSync.on).toBe(true);
     });
 
     it("HR can switch reader sync on and off", () => {

@@ -84,7 +84,9 @@ export function reduceReader<S extends ReaderSlice>(s: S,
   a: ReaderAction): S {
   switch (a.type) {
     case "rs-switch":
-      if (a.role !== "hr" && a.role !== "it") return s;
+      // The seats the screens offer it to: the Readers page (HR, IT) and
+      // the b6 switches page (HR, the General manager).
+      if (a.role !== "hr" && a.role !== "gm" && a.role !== "it") return s;
       if (s.readerSync.on === a.on) return s;
       return { ...s, readerSync: { ...s.readerSync, on: a.on } };
     case "rs-run": {
