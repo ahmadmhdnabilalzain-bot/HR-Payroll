@@ -325,6 +325,9 @@ describe("site visits", () => {
 const section = (name: RegExp) => within(
   screen.getByRole("heading", { level: 2, name }).closest("section")!);
 
+/** The unit hint the SLA fields carry in their label. */
+const E = " (for example 90m or 4h)";
+
 describe("setup", () => {
   it("is closed to a seat that cannot manage", () => {
     show("agent", (d) => <SetupPage desk={d} />);
@@ -414,8 +417,8 @@ describe("setup", () => {
     const p = section(/^SLA policies$/);
     fireEvent.click(p.getByRole("button",
       { name: "Edit the policy Standard (working hours)" }));
-    fireEvent.change(p.getByLabelText("Normal: first response (minutes)"),
-      { target: { value: "200" } });
+    fireEvent.change(p.getByLabelText(`Normal: first response${E}`),
+      { target: { value: "3h 20m" } });
     fireEvent.click(p.getByRole("button", { name: "Save policy" }));
     expect(state.policies[0]!.targets.normal).toEqual({ firstMin: 200,
       resolveMin: 960 });
@@ -427,16 +430,16 @@ describe("setup", () => {
     const p = section(/^SLA policies$/);
     fireEvent.click(p.getByRole("button",
       { name: "Edit the policy Standard (working hours)" }));
-    fireEvent.change(p.getByLabelText("High: resolution (minutes)"),
+    fireEvent.change(p.getByLabelText(`High: resolution${E}`),
       { target: { value: "30" } });
     expect(p.getByRole("alert").textContent).toContain(
       "High: the resolution must be at least the first response.");
     fireEvent.click(p.getByRole("button", { name: "Save policy" }));
     expect(acts).toHaveLength(0);
-    fireEvent.change(p.getByLabelText("High: resolution (minutes)"),
+    fireEvent.change(p.getByLabelText(`High: resolution${E}`),
       { target: { value: "abc" } });
     expect(p.getByRole("alert").textContent).toContain(
-      "High: use whole minutes");
+      "High: use a length of time");
   });
 
   it("adds a policy", () => {
