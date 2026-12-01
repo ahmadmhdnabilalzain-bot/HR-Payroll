@@ -13,6 +13,7 @@ import type { Slot } from "../slots";
 import { draftMessage } from "../words";
 import { useRec } from "../useRec";
 import { CandRetention } from "../../hirecost/CandRetention";
+import { CandTagSection } from "../../candtags/CandTagSection";
 import { CandidateDecision } from "./CandidateDecision";
 import { CandidateOffer } from "./CandidateOffer";
 import { SOURCE_KEY } from "./AddCandidate";
@@ -118,6 +119,7 @@ function Profile(p: { c: CandView; rights: Rights }) {
         </dd></>)}
       </dl>
       {c.note !== "" && rights.contact && <p>{c.note}</p>}
+      <CandTagSection c={c} />
       {rights.edit && (c.stageNow === "applied" ||
         c.stageNow === "screening" || c.stageNow === "interview") && (
         <div className={s.row}>
