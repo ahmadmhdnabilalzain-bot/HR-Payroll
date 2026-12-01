@@ -3,6 +3,7 @@ import type { Fils } from "@payroll/engine";
 import { Explainable } from "../components/explain";
 import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { Banknote, CircleAlert, Clock, ShieldCheck } from "../ui/kit/icons";
+import { shiftsHref } from "./route";
 import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
@@ -101,11 +102,14 @@ export function Roster(p: { where: Where; scope: Scope }) {
       )}>
       <div className={css.stats}>
         <StatTile label={t("swShifts.roGaps")} value={gaps.length}
-          icon={CircleAlert} />
+          icon={CircleAlert}
+          href={shiftsHref("coverage", branchId, monday)} />
         <StatTile label={t("swShifts.roOverHrs")} value={overHours}
-          icon={Clock} />
+          icon={Clock}
+          href={shiftsHref("reports", branchId, monday)} />
         <StatTile label={t("swShifts.roChecks")} value={warns.length}
-          icon={ShieldCheck} />
+          icon={ShieldCheck}
+          href={shiftsHref("patterns", branchId, monday)} />
         <StatTile label={t("swShifts.roExtraDt")} icon={Banknote}
           value={<Explainable explanation={extraExplanation(
           `shifts:extra:${branchId}:${monday}`,
