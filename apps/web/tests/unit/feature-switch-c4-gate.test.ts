@@ -19,8 +19,8 @@ const area = (id: string) => {
 const SSO = ["setup.sso"];
 const WEBHOOKS = ["setup.hook-events", "setup.hook-add"];
 // Live before this branch: never switched off by a C4 switch.
-const LIVE = ["setup.hooks", "setup.notify-email", "me.notify-email",
-  "me.demo-mailbox"];
+const LIVE = ["setup.hooks", "setup.notify-email", "me.notify-email"];
+const MAILBOX = "me.demo-mailbox";
 
 describe("C4 switches: navigation with every switch off", () => {
   it("hides the single sign-on area while its switch is off", () => {
@@ -31,6 +31,13 @@ describe("C4 switches: navigation with every switch off", () => {
   it("hides the webhook pages while the Webhooks switch is off", () => {
     for (const id of WEBHOOKS) expect(isReachable(area(id), "hr"), id)
       .toBe(false);
+  });
+
+  it("hides the demo mailbox while the notices switch is off", () => {
+    expect(isReachable(area(MAILBOX), "hr")).toBe(false);
+    expect(areasFor("hr").map((a) => a.id)).not.toContain(MAILBOX);
+    mirrorFeatures({ ...FEATURE_OFF, notices: true });
+    expect(isReachable(area(MAILBOX), "hr")).toBe(true);
   });
 
   it("keeps the live Webhooks and notices pages reachable", () => {
@@ -78,6 +85,7 @@ describe("C4 switches: the mirror", () => {
     expect(featureAreaOn("sso.session")).toBe(false);
     expect(featureAreaOn("webhooks.delivery")).toBe(false);
     expect(featureAreaOn("notices.digest")).toBe(false);
+    expect(featureAreaOn("me.demo-mailbox")).toBe(false);
     expect(featureAreaOn("setup.hooks")).toBe(true);
     expect(featureAreaOn("setup.notify-email")).toBe(true);
     mirrorFeatures({ ...FEATURE_OFF, notices: true });

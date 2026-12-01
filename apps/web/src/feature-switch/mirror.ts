@@ -34,6 +34,7 @@ const AREA_OF = new Map<string, FeatureId>([
   ["setup.sso", "sso"],
   ["setup.hook-events", "webhooks"],
   ["setup.hook-add", "webhooks"],
+  ["me.demo-mailbox", "notices"],
 ]);
 
 /** Area ids that start with a feature's name, for areas added later. */
