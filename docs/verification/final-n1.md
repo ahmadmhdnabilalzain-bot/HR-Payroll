@@ -137,3 +137,11 @@ Rerun of the 29 failures once (`--last-failed`, 69 s): **29 failed again** — d
 29. `[desktop] › e2e/no-dead-clicks.spec.ts:429:3 › najma, manager: nothing that looks pressable is dead [partleave+photo-privacy+pos]`
    - Error: 1 dead
    - #/pos | list-item | Discounts waiting 0 A manager or the General manag <li._tileCard_1absx_288> | under span._big_1absx_300
+
+## First dead-element / link detail (from each failure's output)
+- Home tests (8; hr/gm × default/najma/mirsal/elnilein): `2 dead on Home` (elements listed in the Playwright output, e.g. `#/home | list-item | Other changes up +AED 1,635.77`)
+- `#/intel/emirati-records | tile | Waiting for a second person` (intel, hirepol+home+intranet, payelements… variants)
+- `#/pos | list-item | Discounts waiting 0` (payelements+payhist+paypolicy+photo-privacy+pos; manager/najma-manager partleave+photo-privacy+pos)
+- `#/ledger/expense-map | table-row | CLM-S3Nimal Perera: Office supplies` (ledger)
+- `#/people/emp-001 | list-item | Role record Expires 13 March 2027` (najma, gm people 2/2)
+- Link tests (najma hr/gm, otherpay+partleave+parttime+payables): `#/otherpay -> #/pay-run/commission: "Sales commission is not on for your company"`
