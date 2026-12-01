@@ -1,6 +1,7 @@
 import { fils, type Fils } from "@payroll/engine";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ExplainLink } from "../components/explain";
+import { Card, SectionHeader } from "../ui/kit";
 import type { Issue } from "../demo/data/types";
 import { confirmations, isBlocking, runPhase } from "../demo/derive";
 import { beforeApproval } from "../reports/dash/model";
@@ -162,14 +163,13 @@ export function FixStep() {
         </span>
       </div>
 
-      <section aria-labelledby="tofix-title" className={s.block}>
-        <h3 id="tofix-title" className={s.groupTitle}>
-          {t("payrun.fixListTitle")}
-        </h3>
+      <Card as="section" labelledBy="tofix-title" className={s.blockCard}>
+        <SectionHeader level={3} id="tofix-title"
+          title={t("payrun.fixListTitle")} />
         {/* A fixed row fades where it stood while the rows below slide
           * up over it (listEnter.ts). */}
         <div className={m.host} ref={list}>
-        <ul className={s.group}>
+        <ul className={`${s.group} ${s.inCard}`}>
           <SectionRow k="h-stops" tone="bad" title={t("payrun.stopsHead")}
             count={count.stops === 0 ? t("payrun.noneNow")
               : String(count.stops)} />
@@ -213,7 +213,7 @@ export function FixStep() {
               className={s.inlineLink}>{t("payrun.setupLink")}</a>
           </p>
         ))}
-      </section>
+      </Card>
     </section>
   );
 }

@@ -8,6 +8,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import { Icon } from "../ui/Icon";
 import { amountsHidden } from "../ui/mask";
 import { Money } from "../ui/Money";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { Users, Wallet } from "../ui/kit/icons";
 import { useDemo } from "../demo/state";
 import { demoClockIso, nowMs } from "./model";
 import { FILE_DOWNLOADED } from "./RunBar";
@@ -90,10 +92,9 @@ export function PayStep() {
       <LedgerPaid />
       <ReconStep />
 
-      <section aria-labelledby="summary-title" className={s.block}>
-        <h3 id="summary-title" className={s.blockTitle}>
-          {t("payrun.summaryTitle")}
-        </h3>
+      <Card as="section" labelledBy="summary-title" className={s.blockCard}>
+        <SectionHeader level={3} id="summary-title"
+          title={t("payrun.summaryTitle")} />
         <div className={s.blockSub}>
           <DownloadDoc menu={false} label={t("payrun.summaryPdf")}
             doc={() => ({ kind: "statement",
@@ -117,15 +118,14 @@ export function PayStep() {
                 paragraphs: issues.length === 0 ? [t("payrun.findingsNone")]
                   : issues.map((x) => `${x.title}. ${x.text}`) }] })} />
         </div>
-        <dl className={`${s.group} ${s.summary}`}>
-          <div className={s.sumLine}>
-            <dt>{t("payrun.sumPeople")}</dt>
-            <dd className="tabular">{formatNumber(f.people, lang)}</dd>
-          </div>
-          <div className={s.sumLine}>
-            <dt>{t("payrun.sumAmount")}</dt>
-            <dd><Money value={f.total} tween={false} /></dd>
-          </div>
+        <div className={s.statRow}>
+          <StatTile label={t("payrun.sumPeople")} icon={Users}
+            value={<span className="tabular">
+              {formatNumber(f.people, lang)}</span>} />
+          <StatTile label={t("payrun.sumAmount")} icon={Wallet}
+            value={<Money value={f.total} size="lg" tween={false} />} />
+        </div>
+        <dl className={`${s.group} ${s.inCard} ${s.summary}`}>
           <div className={s.sumLine}>
             <dt>{t("payrun.sumBank")}</dt>
             <dd>{fileBankCap(d.file.bank)}</dd>
@@ -152,12 +152,11 @@ export function PayStep() {
               : t("payrun.fileLine", { count: f.heldOut })}</dd>
           </div>
         </dl>
-      </section>
+      </Card>
 
-      <section aria-labelledby="findings-title" className={s.block}>
-        <h3 id="findings-title" className={s.blockTitle}>
-          {t("payrun.findingsTitle")}
-        </h3>
+      <Card as="section" labelledBy="findings-title" className={s.blockCard}>
+        <SectionHeader level={3} id="findings-title"
+          title={t("payrun.findingsTitle")} />
         <p className={s.blockSub}>{t("payrun.findingsSub")}</p>
         {issues.length === 0 && (
           <p className={s.allGood}>
@@ -165,7 +164,7 @@ export function PayStep() {
           </p>
         )}
         {issues.length > 0 && (
-          <ul className={s.group}>
+          <ul className={`${s.group} ${s.inCard}`}>
             {issues.map((x) => (
               <li key={x.id} className={s.row}>
                 <span className={s.rowMain}>
@@ -181,13 +180,13 @@ export function PayStep() {
             ))}
           </ul>
         )}
-      </section>
+      </Card>
 
-      <section aria-labelledby="records-title" className={s.block}>
-        <h3 id="records-title" className={s.blockTitle}>
-          {t("payrun.recordsTitle")}
-        </h3>
+      <Card as="section" labelledBy="records-title" className={s.blockCard}>
+        <SectionHeader level={3} id="records-title"
+          title={t("payrun.recordsTitle")} />
         <p className={s.blockSub}>{f.linesNote}</p>
+        <div className={s.tableWrap}>
         <table className={`${s.table} ${s.records}`}>
           <thead>
             <tr>
@@ -245,12 +244,13 @@ export function PayStep() {
             })}
           </tbody>
         </table>
+        </div>
         <details className={s.raw}>
           <summary>{t("payrun.showText")}</summary>
           <pre className={s.pre} dir="ltr">{amountsHidden(state)
             ? t("shell.amountsHidden") : f.text}</pre>
         </details>
-      </section>
+      </Card>
     </section>
   );
 }

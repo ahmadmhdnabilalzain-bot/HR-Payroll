@@ -1,0 +1,49 @@
+/* Visual v2 for the pay run's Finance, close and setup cards. The
+ * card surface comes from the kit's Card; these rules set the inner
+ * grid, the figure pair and the scrolling table with a sticky head. */
+.card {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.foot {
+  margin: 0;
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--card-line);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.tableWrap {
+  max-block-size: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.tableWrap thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--color-surface);
+}
+
+.tableWrap table {
+  min-inline-size: 100%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 44px;
+}

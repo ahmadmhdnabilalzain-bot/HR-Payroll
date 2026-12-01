@@ -1482,10 +1482,9 @@
   font-weight: 600;
 }
 
-/* Design D: sections are ruled, not carded (no surface, no shadow). */
-.group,
-.fileNow,
-.fileCard {
+/* Design D: lists are ruled, not carded (no surface, no shadow). The
+ * file figures are cards of their own (Visual v2). */
+.group {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -1546,4 +1545,43 @@
   .totals .totalLead {
     grid-column: 1 / -1;
   }
+}
+
+/*
+ * Visual v2 (PayStep, FixStep, ApproveStep): each block is a card; the
+ * summary figures are two tiles side by side (two across on a phone);
+ * the records table scrolls inside its card with a sticky header.
+ */
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+
+.tableWrap {
+  inline-size: 100%;
+  overflow-x: auto;
+}
+
+@media (min-width: 761px) {
+  .tableWrap {
+    max-block-size: 60vh;
+    overflow-y: auto;
+  }
+
+  .tableWrap thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--color-surface);
+  }
+}
+
+aside.sideCard {
+  padding: var(--space-5);
+  border-block-start: 0;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-surface);
+  box-shadow: var(--elev-1);
 }

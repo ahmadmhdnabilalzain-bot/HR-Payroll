@@ -3,6 +3,7 @@ import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Card } from "../ui/kit";
 import { Sheet } from "../ui/templates";
 import s from "./PayRun.module.css";
 
@@ -21,16 +22,18 @@ export function SignAnyway(p: { open: boolean; checks: Issue[];
     <Sheet open={p.open} title={t("payrun.anywayTitle", { count: n })}
       onClose={p.onClose}>
       <p className={s.anywayLede}>{t("payrun.anywayLede", { count: n })}</p>
-      <ul className={s.anywayList}>
-        {p.checks.map((i) => (
-          <li key={i.id}>
-            <span className={s.name}>{i.title[lang]}</span>
-            {i.employeeId !== null && (
-              <span className={s.who}>
-                {" "}· {data.employee(i.employeeId).name[lang]}</span>)}
-          </li>
-        ))}
-      </ul>
+      <Card variant="flat" pad="sm">
+        <ul className={s.anywayList}>
+          {p.checks.map((i) => (
+            <li key={i.id}>
+              <span className={s.name}>{i.title[lang]}</span>
+              {i.employeeId !== null && (
+                <span className={s.who}>
+                  {" "}· {data.employee(i.employeeId).name[lang]}</span>)}
+            </li>
+          ))}
+        </ul>
+      </Card>
       <div className={s.anywayActions}>
         <button type="button" className={`${b.btn} ${b.primary} ${s.act}`}
           onClick={p.onSign}>{t("payrun.anywayBtn")}</button>

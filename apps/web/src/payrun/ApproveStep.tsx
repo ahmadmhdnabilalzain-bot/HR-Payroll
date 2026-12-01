@@ -83,7 +83,8 @@ export function ApproveStep(p: { go: Go }) {
         <SignChecks />
         <SignChanges />
       </div>
-      <aside className={g.side} aria-labelledby="step-title">
+      <aside className={`${g.side} ${s.sideCard}`}
+        aria-labelledby="step-title">
         <p className={g.eyebrowSide}>{t("payrun.nextStep")}</p>
         <h2 id="step-title" className={g.sideTitle}>
           {verdict === "approve" ? t("payrun.signedTitle")

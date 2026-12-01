@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { useState } from "react";
 import { Explainable } from "../../components/explain";
 import { hrefOf } from "../../demo/route";
+import { Card, SectionHeader, StatTile } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -23,6 +24,7 @@ import {
   type Why,
 } from "./model";
 import { useCorr, type CorrApi } from "./useCorr";
+import f from "../flow/flow.module.css";
 import c2 from "./Corr.module.css";
 import s from "../PayRun.module.css";
 
@@ -145,18 +147,18 @@ export function CorrPage(p: { id: string }) {
         lede={step === null ? "" : say("next", { who: nextWho })} />
       <NoRecall />
       <div className={s.approveGrid}>
-        <ChainList label={say("page.chain")} rows={rows(api, c)} />
-        <div className={s.approveBox}>
-          <h2 className={s.blockTitle}>{say("page.reason")}</h2>
+        <Card className={f.card}>
+          <ChainList label={say("page.chain")} rows={rows(api, c)} />
+        </Card>
+        <Card as="section" labelledBy="corr-reason" className={f.card}>
+          <SectionHeader id="corr-reason" title={say("page.reason")} />
           <p>{c.reason}</p>
-          <dl className={s.approveFigures}>
-            <div><dt>{say("total.to")}</dt>
-              <dd><Money value={fils(BigInt(t.toPeople))} size="lg" /></dd>
-            </div>
-            <div><dt>{say("total.back")}</dt>
-              <dd><Money value={fils(BigInt(t.back))} size="lg" /></dd>
-            </div>
-          </dl>
+          <div className={f.figures}>
+            <StatTile label={say("total.to")}
+              value={<Money value={fils(BigInt(t.toPeople))} size="lg" />} />
+            <StatTile label={say("total.back")}
+              value={<Money value={fils(BigInt(t.back))} size="lg" />} />
+          </div>
           {c.status === "draft" && asked && (
             <div className={c2.codeRow}>
               <p className={s.blockSub}>{say("mfa.body")}</p>
@@ -191,11 +193,13 @@ export function CorrPage(p: { id: string }) {
               <strong>{say("refused")}</strong>{" "}
               {refused === "MFA_REQUIRED" ? say("why.code")
                 : api.refusal(refused)}</p>)}
-        </div>
+        </Card>
       </div>
       {v.seat !== "finance" && (
         <>
-      <h2 className={s.blockTitle}>{say("page.lines")}</h2>
+      <Card as="section" labelledBy="corr-lines" className={f.card}>
+      <SectionHeader id="corr-lines" title={say("page.lines")} />
+      <div className={f.tableWrap}>
       <table className={s.table}>
         <tbody>
           {c.lines.map((l) => (
@@ -209,17 +213,21 @@ export function CorrPage(p: { id: string }) {
             </tr>))}
         </tbody>
       </table>
-      <h2 className={s.blockTitle}>{say("fx.title")}</h2>
+      </div>
+      </Card>
+      <Card as="section" labelledBy="corr-fx" className={f.card}>
+      <SectionHeader id="corr-fx" title={say("fx.title")} />
       <Effects c={c} />
+      </Card>
         </>
       )}
       <Account />
-      <section className={s.block} aria-labelledby="corr-audit">
-        <h2 id="corr-audit" className={s.blockTitle}>{say("audit.title")}</h2>
-        <p className={s.blockSub}>{say("audit.body")}</p>
+      <Card as="section" labelledBy="corr-audit" className={f.card}>
+        <SectionHeader id="corr-audit" title={say("audit.title")}
+          sub={say("audit.body")} />
         <a className={s.inlineLink} href={hrefOf("reports", "audit")}>
           {say("audit.open")}</a>
-      </section>
+      </Card>
     </section>
   );
 }

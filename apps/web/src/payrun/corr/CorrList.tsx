@@ -1,8 +1,10 @@
 import { fils } from "@payroll/engine";
 import { hrefOf } from "../../demo/route";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { Empty, PageHead } from "../../ui/templates";
 import b from "../../ui/button.module.css";
+import f from "../flow/flow.module.css";
 import { Account } from "./Account";
 import { NoRecall } from "./NoRecall";
 import { totalsOf } from "./model";
@@ -26,9 +28,11 @@ export function CorrList() {
       {why !== null && (
         <p className={s.why} role="status" data-testid="corr-why">
           {why}</p>)}
-      <h2 className={s.blockTitle}>{say("list.heading")}</h2>
+      <Card as="section" labelledBy="corr-list-title" className={f.card}>
+      <SectionHeader id="corr-list-title" title={say("list.heading")} />
       {items.length === 0 ? <Empty compact title={say("list.empty")} />
         : (
+          <div className={f.tableWrap}>
           <table className={s.table}>
             <thead>
               <tr>
@@ -68,7 +72,9 @@ export function CorrList() {
               })}
             </tbody>
           </table>
+          </div>
         )}
+      </Card>
       <Account />
     </section>
   );

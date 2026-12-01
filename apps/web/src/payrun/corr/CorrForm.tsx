@@ -2,6 +2,7 @@ import { fils } from "@payroll/engine";
 import { useState } from "react";
 import { hrefOf, navigate } from "../../demo/route";
 import { filsOfInput } from "../../pay/derive";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
@@ -17,6 +18,7 @@ import {
   type Why,
 } from "./model";
 import { useCorr } from "./useCorr";
+import f from "../flow/flow.module.css";
 import c2 from "./Corr.module.css";
 import s from "../PayRun.module.css";
 
@@ -70,7 +72,7 @@ export function CorrForm() {
         crumbs={[{ label: say("title"),
           href: hrefOf("pay-run", "run-corrections") }]} />
       <NoRecall />
-      <div className={s.approveBox}>
+      <Card className={f.card}>
         <label className={s.field}>{say("form.person")}
           <select value={person} onChange={(e) => setPerson(e.target.value)}>
             <option value="">{say("form.choose")}</option>
@@ -109,8 +111,9 @@ export function CorrForm() {
         </label>
         <button type="button" className={`${b.btn} ${b.secondary}`}
           onClick={add}>{say("form.add")}</button>
-      </div>
-      <h2 className={s.blockTitle}>{say("form.lines")}</h2>
+      </Card>
+      <Card className={f.card}>
+      <SectionHeader title={say("form.lines")} />
       {lines.length === 0 ? <p className={s.stepSub}>{say("form.noLines")}</p>
         : (
           <ul className={c2.lines}>
@@ -128,6 +131,8 @@ export function CorrForm() {
               </li>))}
           </ul>
         )}
+      </Card>
+      <Card className={f.card}>
       <label className={s.field}>{say("form.reason")}
         <textarea value={reason} maxLength={500}
           onChange={(e) => setReason(e.target.value)} />
@@ -145,6 +150,7 @@ export function CorrForm() {
           href={hrefOf("pay-run", "run-corrections")}>
           {say("form.cancel")}</a>
       </div>
+      </Card>
     </section>
   );
 }
