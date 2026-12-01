@@ -48,8 +48,9 @@ const monthName = (p: string, lang: "en" | "ar"): string =>
 const nameOf = (bk: BooksApi, id: string): string =>
   bk.api.d.employee(id).name.en;
 
-const TONE = { done: "positive", waiting: "neutral", blocked: "attention" }
-  as const;
+const TONE = {
+  done: "positive", waiting: "neutral", blocked: "attention",
+} as const;
 
 /** `#/books/close`: the months and where each one stands. */
 function List(p: { say: Say }) {

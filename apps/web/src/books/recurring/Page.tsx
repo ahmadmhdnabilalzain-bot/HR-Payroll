@@ -35,7 +35,8 @@ const TONE: Record<RecurState["status"], KitTone> = {
 };
 
 /** A button: the ledger's button class, the page's 44 px target. */
-const action = (kind: string): string => `${b.btn} ${kind} ${css.action}`;
+const action = (kind: string | undefined): string =>
+  `${b.btn} ${kind ?? ""} ${css.action}`;
 
 /** One template row: what it is, when it is next due, and what to do. */
 function Template(p: { x: RecurState; books: BooksApi; say: Say;
