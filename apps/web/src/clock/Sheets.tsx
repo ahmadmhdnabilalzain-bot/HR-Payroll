@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ClockKind, Gap, Geofence } from "@payroll/time-client/clock";
+import type { ClockKind, Gap } from "@payroll/time-client/clock";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
@@ -9,7 +9,10 @@ import { captureOnce, type Captured } from "./flow";
 import { captureRules, todayOf } from "./model";
 import { browserCamera, browserPlace, DeviceError, VAULT,
   type CameraSession } from "./ports";
-import { hhmmOf, minuteOf } from "../demo/clock-state";
+import { hhmmOf, minuteOf, type DemoFix } from "../demo/clock-state";
+import { demoFixToFix } from "./demo-fix";
+import { checkAgainst, decideClockIn, type GeoCheck, type GeoFields,
+  type Geofence } from "./geo-rules";
 import s from "./clock.module.css";
 
 /** The first-use notice: what is recorded, who sees it, how to say no. */
@@ -55,10 +58,19 @@ const WORD: Record<ClockKind, MessageKey> = {
   "break-start": "swMisc.clockWordBreakStart",
   "break-end": "swMisc.clockWordBreakEnd" };
 
+const DEMO_FIXES: readonly DemoFix[] = ["hq-inside", "hq-180m",
+  "branch-inside", "denied"];
+const FIX_WORD: Record<DemoFix, MessageKey> = {
+  "hq-inside": "geofence.demoInside", "hq-180m": "geofence.demoHq180",
+  "branch-inside": "geofence.demoBranch", denied: "geofence.demoDenied" };
+
 /** Where the fix put the person, in the words the screen uses. */
-export function placeWords(g: Geofence): string {
-  return g.kind === "at" ? `At ${g.place.name}` : g.kind === "away"
-    ? "Away from site: add a reason" : "Site not read";
+export function placeWords(g: Geofence,
+  t: (k: "geofence.placeAt" | "geofence.placeAway" |
+    "geofence.placeNone", v?: Record<string, string>) => string): string {
+  return g.kind === "at" ? t("geofence.placeAt", { site: g.place.name })
+    : g.kind === "away" ? t("geofence.placeAway")
+    : t("geofence.placeNone");
 }
 
 /**
@@ -66,13 +78,14 @@ export function placeWords(g: Geofence): string {
  * the time and site written on it, one location fix, then a reason
  * from a list when the person is away from a site or something was
  * missing. The clock event is recorded whatever the camera or the
- * location said.
+ * location said. With geofence on, the place is the demo's choice, checked
+ * against the sites the person's rules cover, before anything is kept.
  */
 export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   onClose(): void; onRecord(t: {
     captured: Captured; time: string; awayReason: string | null;
-    gapReason: string | null }): void }) {
-  const { data, state } = useDemo();
+    gapReason: string | null; geo?: GeoFields | null; gaps?: Gap[] }): void }) {
+  const { data, state, dispatch } = useDemo();
   const { t } = useLocale();
   const rules = captureRules(state, p.employeeId);
   const wantsCamera = rules.photo(p.kind);
@@ -87,6 +100,26 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   const [gap, setGap] = useState("");
   const time = hhmmOf(minuteOf(state.clockNow));
   const online = state.clockOnline;
+  // Geofence (spec C5): only arrivals and departures are checked.
+  const geoOn = state.featureOn.geofence &&
+    (p.kind === "in" || p.kind === "out");
+  const fix = geoOn ? demoFixToFix(state.clockGeo.demoFix,
+    data.clock.places) : null;
+  const check: GeoCheck | null = geoOn ? checkAgainst(fix,
+    data.clock.places) : null;
+  const decision = check === null ? null : decideClockIn(check.outcome,
+    state.clockGeo.refuseOutside);
+  const geoGaps: Gap[] = check !== null && fix === null
+    ? ["location-refused"] : [];
+  const geoFields: GeoFields | null = check === null || decision === null
+    ? null : {
+      placeId: check.placeId, placeName: check.placeName,
+      away: check.outcome === "outside",
+      distanceBand: check.distanceBand,
+      accuracyM: check.accuracyM,
+      geoOutcome: check.outcome,
+      geoFlagged: decision.action === "allow" && decision.flagged,
+    };
   useEffect(() => {
     if (!wantsCamera) return undefined;
     let dead = false;
@@ -110,9 +143,14 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
   }, [live]);
   const take = async (): Promise<void> => {
     setBusy(true);
-    const c = await captureOnce({ kind: p.kind, rules, places:
-      data.clock.places, time, deviceTime: !online, camera: cam.current,
-    cameraGap }, rules.place(p.kind) ? browserPlace : null, VAULT);
+    const c = await captureOnce({ kind: p.kind,
+      rules: geoOn ? { ...rules, place: () => false } : rules,
+      places: data.clock.places, time, deviceTime: !online,
+      camera: cam.current, cameraGap,
+      ...(geoOn ? { geoSite: check !== null &&
+        check.outcome === "inside" ? check.placeName : null }
+        : {}) },
+    rules.place(p.kind) && !geoOn ? browserPlace : null, VAULT);
     if (c.photoRef !== null) {
       setStill((await VAULT.get(c.photoRef))?.dataUrl ?? null);
     }
@@ -121,15 +159,58 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
     setTaken(c);
     setBusy(false);
   };
-  const needAway = taken?.geo.kind === "away";
-  const needGap = taken !== null && taken.gaps.length > 0;
-  const ready = taken !== null && (!needAway || away !== "") &&
-    (!needGap || gap !== "");
+  const needAway = !geoOn && taken?.geo.kind === "away";
+  const needGap = taken !== null && (taken.gaps.length > 0 ||
+    geoGaps.length > 0);
+  const geoReady = decision !== null && decision.action === "allow";
+  const ready = taken !== null && (check !== null ? geoReady
+    : (!needAway || away !== "")) && (!needGap || gap !== "");
+  const geoText = (c: GeoCheck): string => {
+    const site = c.placeName;
+    if (c.outcome === "inside") return t("geofence.youAreAt", { site });
+    if (c.outcome === "outside") {
+      const band = c.distanceBand ?? "over-500";
+      const word = band === "under-50" ? t("geofence.bandUnder50")
+        : band === "50-200" ? t("geofence.band50to200")
+        : band === "200-500" ? t("geofence.band200to500")
+        : t("geofence.bandOver500");
+      return t("geofence.youAreOutside", { band: word, site });
+    }
+    return t("geofence.noRead", { site });
+  };
   return (
     <Sheet open title={t(WORD[p.kind])} onClose={p.onClose}>
       <div className={s.stack}>
         <p className={s.muted}>{t(online ? "swMisc.clockPhotoTimeDemo"
           : "swMisc.clockPhotoTimeNoSignal", { time })}</p>
+        {geoOn && check !== null && (
+          <p className={s.big} role="status">{geoText(check)}</p>)}
+        {geoOn && check !== null && decision?.action === "refuse" && (
+          <>
+            <p className={s.note} role="alert">{t("geofence.refused",
+              { site: check.placeName })}</p>
+            <div className={s.row}>
+              <button type="button"
+                className={`${b.btn} ${b.secondary} ${s.tall}`}
+                onClick={() => { p.onClose();
+                  location.hash = "#/me/attendance"; }}>
+                {t("geofence.requestCorrection")}</button>
+            </div>
+          </>)}
+        {geoOn && check !== null && decision?.action === "allow" &&
+          decision.flagged && (
+          <p className={s.note} role="status">{t("geofence.flagNote")}</p>)}
+        {geoOn && (
+          <>
+            <label className={s.field}>{t("geofence.demoLocation")}
+              <select value={state.clockGeo.demoFix} onChange={(e) =>
+                dispatch({ type: "geo-demo-fix",
+                  demoFix: e.target.value as DemoFix })}>
+                {DEMO_FIXES.map((f) => (
+                  <option key={f} value={f}>{t(FIX_WORD[f])}</option>))}
+              </select></label>
+            <p className={s.muted}>{t("geofence.privacy")}</p>
+          </>)}
         {wantsCamera && taken === null && (
           <>
             {live && <video ref={video} className={s.video} autoPlay muted
@@ -144,7 +225,8 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
         {still !== null && <img className={s.shot} src={still}
           alt={t("swMisc.clockPhotoAlt")} />}
         {taken !== null && (
-          <p className={s.note} role="status">{placeWords(taken.geo)}.{" "}
+          <p className={s.note} role="status">{geoOn ? "" :
+            `${placeWords(taken.geo, t)}.`}{" "}
             {taken.photoRef !== null ? t("swMisc.clockPhotoTaken")
               : t("swMisc.clockNoPhoto")}</p>)}
         <p className={s.muted}>{t("swMisc.clockPhotoRecord")}</p>
@@ -181,7 +263,9 @@ export function CaptureSheet(p: { kind: ClockKind; employeeId: string;
                 className={`${b.btn} ${b.primary} ${s.tall}`}
                 onClick={() => p.onRecord({ captured: taken, time,
                   awayReason: needAway ? away : null,
-                  gapReason: needGap ? gap : null })}>
+                  gapReason: needGap ? gap : null,
+                  geo: geoFields,
+                  gaps: [...taken.gaps, ...geoGaps] })}>
                 {t("swMisc.clockConfirmAction",
                   { action: t(WORD[p.kind]).toLowerCase() })}</button>
             </div>

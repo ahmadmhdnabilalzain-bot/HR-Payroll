@@ -2,6 +2,7 @@ import {
   MAX_RECORD_MS,
   type AttendanceCorrection,
   type AttendanceRecord,
+  type DistanceBand,
 } from "@payroll/contract";
 import type { Tenant } from "../auth/guard";
 import { appendAudit } from "../audit/audit";
@@ -27,7 +28,7 @@ export interface AttendanceRow {
   geofence_mode: ClockFacts["geofenceMode"] | null;
   geofence_result: ClockFacts["result"] | null;
   geofence_site_id: string | null;
-  geofence_distance_m: number | null;
+  geofence_band: DistanceBand | null;
   exception: ClockFacts["exception"];
 }
 
@@ -38,7 +39,7 @@ function clockFields(r: AttendanceRow): Partial<AttendanceRecord> {
   if (r.work_location !== null) out.workLocation = r.work_location;
   if (r.geofence_mode !== null && r.geofence_result !== null) {
     out.geofence = { mode: r.geofence_mode, result: r.geofence_result,
-      siteId: r.geofence_site_id, distanceM: r.geofence_distance_m };
+      siteId: r.geofence_site_id, distanceBand: r.geofence_band };
     out.exception = r.exception ?? null;
   }
   return out;
@@ -85,10 +86,10 @@ export async function clockIn(tx: Db, t: Tenant, id: string, now: Date,
   const [r] = await tx.query<AttendanceRow>(
     `INSERT INTO attendance (id, company_id, employee_id, date, clock_in,
        source, created_at, method, work_location, geofence_mode,
-       geofence_result, geofence_site_id, geofence_distance_m, exception)
+       geofence_result, geofence_site_id, geofence_band, exception)
      VALUES ($1, $2, $3, $4, $5, 'self', $5, $6, $7, $8, $9, $10, $11, $12)
      RETURNING *`, [id, t.companyId, emp, dubaiDate(now), at, f.method,
-      f.workLocation, f.geofenceMode, f.result, f.siteId, f.distanceM,
+      f.workLocation, f.geofenceMode, f.result, f.siteId, f.distanceBand,
       f.exception]);
   return r!;
 }

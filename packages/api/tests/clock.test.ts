@@ -39,7 +39,7 @@ describe("geofenced clock-in", () => {
     expect(r.status, r.text).toBe(201);
     expect(r.body).toMatchObject({ method: "phone", workLocation: "site",
       exception: null, geofence: { mode: "require", result: "inside",
-        siteId: t.siteId, distanceM: 50 } });
+        siteId: t.siteId, distanceBand: "under-50" } });
   });
 
   it("clock_in_outside_require_creates_exception", async () => {
@@ -77,7 +77,7 @@ describe("geofenced clock-in", () => {
     const r = await inOut({ method: "web", location: { lat: 1.5, lng: 1.5,
       accuracyM: 5 } });
     expect(r.body.geofence).toEqual({ mode: "off", result: "not-applied",
-      siteId: null, distanceM: null });
+      siteId: null, distanceBand: null });
   });
 
   it("remote_needs_profile", async () => {

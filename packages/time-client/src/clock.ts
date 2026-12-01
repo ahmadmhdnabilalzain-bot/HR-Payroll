@@ -1,7 +1,7 @@
 /**
  * Employee attendance-logging rules, pure: the order of clock events, the
- * consent and policy gates for a one-off location reading, the geofence check,
- * late and early flags, the offline queue, the two-minute undo and the
+ * consent and policy gates for a one-off location reading, late and
+ * early flags, the offline queue, the two-minute undo and the
  * tracking indicator. No clock, storage or network is read here: the app
  * passes times in and supplies the one location reading itself.
  */
@@ -86,42 +86,6 @@ export function breakMinutes(events: readonly TimedEvent[], now: number)
 }
 
 /* ------------------------------ Location ------------------------- */
-
-export interface Place { id: string; name: string; lat: number;
-  lng: number; radiusM: number }
-
-export interface Reading { lat: number; lng: number; accuracyM: number }
-
-const EARTH_M = 6371000;
-const rad = (d: number): number => d * Math.PI / 180;
-
-/** Great-circle distance in metres (haversine). */
-export function distanceM(a: { lat: number; lng: number },
-  b: { lat: number; lng: number }): number {
-  const dLat = rad(b.lat - a.lat);
-  const dLng = rad(b.lng - a.lng);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) *
-    Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return 2 * EARTH_M * Math.asin(Math.min(1, Math.sqrt(h)));
-}
-
-export type Geofence =
-  | { kind: "at"; place: Place; distanceM: number }
-  | { kind: "away"; nearest: Place; distanceM: number }
-  | { kind: "unknown" };
-
-/** At a site when inside its radius (the reading's accuracy is not
- * added: an unsure reading is not given the benefit of the doubt). */
-export function geofence(r: Reading | null, places: readonly Place[])
-  : Geofence {
-  if (r === null || places.length === 0) return { kind: "unknown" };
-  const ranked = places.map((p) => ({ p, d: distanceM(r, p) }))
-    .sort((a, b) => a.d - b.d);
-  const best = ranked[0]!;
-  return best.d <= best.p.radiusM
-    ? { kind: "at", place: best.p, distanceM: Math.round(best.d) }
-    : { kind: "away", nearest: best.p, distanceM: Math.round(best.d) };
-}
 
 /** What the company allows, and what the person agreed to. */
 export interface LocationRules {

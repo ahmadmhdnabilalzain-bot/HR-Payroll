@@ -6,6 +6,7 @@ import type { ViewProps } from "../views";
 import { Against } from "./Against";
 import { Balances } from "./Balances";
 import { Outside } from "./Outside";
+import { GRANTS } from "../nav/seats";
 import { More } from "./more/More";
 import { Crew, CrewRecord, Overtime, OvertimeRecord } from "./Overtime";
 import { Punches } from "./Punches";
@@ -21,6 +22,9 @@ import { loadTimeSource } from "../demo/data/time-load";
 import { W } from "./words";
 import { Loading } from "../ui/templates";
 import { ClockLog } from "../clock/ClockLog";
+import { GeoGate } from "../clock/GeoGate";
+import { WorkSites } from "../clock/WorkSites";
+import { GeofenceReview } from "../clock/GeofenceReview";
 
 // Start loading the Time data at app start; it is its own chunk.
 void loadTimeSource();
@@ -45,6 +49,8 @@ function Page(p: { rest: string[] }) {
     case "schedules": return <Schedules />;
     case "shifts": return <Shifts rest={p.rest} />;
     case "clock-log": return <ClockLog />;
+    case "work-sites": return <GeoGate><WorkSites /></GeoGate>;
+    case "geofence-review": return <GeoGate><GeofenceReview /></GeoGate>;
     case "tasks": return <Tasks rest={p.rest} />;
     default: return <Outside />;
   }
@@ -61,7 +67,13 @@ export function TimeRouter(p: ViewProps) {
   if (slug === undefined) return <TimeOff rest={p.rest} />;
   if (slug === "more") return <More rest={p.rest} />;
   const roles = SLUG_ROLES[slug];
-  if (roles === undefined || !(roles.includes(state.role) || granted)) {
+  // A read-only seat (the chairman) reaches only what its grants list,
+  // as the registry's roleAllows does: its base role does not count.
+  const readOnly = state.seatGrants.some((g) =>
+    GRANTS.find((x) => x.id === g)?.readOnly === true);
+  const byRole = !readOnly && roles !== undefined &&
+    roles.includes(state.role);
+  if (roles === undefined || !(byRole || granted)) {
     return <Outside />;
   }
   return (

@@ -5,7 +5,8 @@
     "hiring", "recruiting", "talent", "hiring-req", "appraisals", "okr"
   ],
   "requests": ["requests-wp14", "it-requests", "pro-share"],
-  "time": ["time", "time-finish", "shifts", "clock", "fleet"],
+  "time": ["time", "time-finish", "shifts", "clock", "clock-geofence",
+    "fleet"],
   "intel": ["emirati"],
   "reports": ["verify-wp27"],
   "resign": ["resign"],

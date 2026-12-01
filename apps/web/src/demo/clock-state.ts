@@ -1,3 +1,4 @@
+import type { DistanceBand } from "../api/contract";
 import {
   drain,
   mayDo,
@@ -12,13 +13,42 @@ import {
  * Employee attendance logging (apps/web/src/clock). One slice in the demo
  * store:
  * clock events with where they were made, the person's answer to the
- * notice, the pause switch, the offline flag, the demo clock and the
- * company's capture setting. No coordinates and no picture are kept
- * here: only the site's name, the distance and the accuracy. The
- * picture lives behind the vault port (clock/vault.ts) and is named
- * here by a reference. Nothing here reads a clock: every action
- * carries its own time.
+ * notice, the pause switch, the offline flag, the demo clock, the
+ * company's capture setting and the geofence setting. No coordinates
+ * and no picture are kept here: only the site's name, the distance and
+ * the accuracy. The picture lives behind the vault port
+ * (clock/vault.ts) and is named here by a reference. Nothing here reads
+ * a clock: every action carries its own time.
  */
+
+/** The demo's location reading, chosen by the demo, never read. */
+export type DemoFix = "hq-inside" | "hq-180m" | "branch-inside" |
+  "denied";
+
+/** Where a clock-in's reading put the person, when geofence is on. */
+export type GeoOutcome = "inside" | "outside" | "no-location";
+
+/** The company's one refusal setting, read from this slice (Ruling C). */
+export interface GeoSetting {
+  demoFix: DemoFix;
+  /** Refuse every outside or unplaced clock-in. Off by default: such a
+   * clock-in is recorded and flagged for review (Ruling A). */
+  refuseOutside: boolean;
+}
+
+/** A manager's or HR's review of a flagged clock-in. */
+export interface GeoReview {
+  verdict: "looks-right" | "query";
+  by: string;
+  on: string;
+}
+
+/** An HR override of a flagged or outside clock-in, with its note. */
+export interface GeoOverride {
+  note: string;
+  by: string;
+  on: string;
+}
 export interface ClockEvent {
   id: string;
   employeeId: string;
@@ -39,17 +69,23 @@ export interface ClockEvent {
   /** A reading was taken and no site was within range. */
   away: boolean;
   awayReason: string | null;
-  distanceM: number | null;
+  /** The distance band of an outside clock-in: never exact metres. */
+  distanceBand: DistanceBand | null;
   accuracyM: number | null;
   photoRef: string | null;
   /** A wanted photo or place is missing, and why. */
   gaps: Gap[];
   gapReason: string | null;
+  geoOutcome: GeoOutcome | null;
+  /** Allowed although outside or unplaced: flagged for review. */
+  geoFlagged: boolean;
+  review: GeoReview | null;
+  override: GeoOverride | null;
   undone: boolean;
 }
 
 export type ClockDraft = Omit<ClockEvent, "id" | "queued" | "deviceTime" |
-  "undone">;
+  "undone" | "override" | "review">;
 
 export type PhotoAccess = "hr" | "hr-gm" | "hr-manager";
 
@@ -76,6 +112,7 @@ export interface ClockSlice {
   clockSetting: ClockSetting;
   clockViews: PhotoView[];
   clockSeq: number;
+  clockGeo: GeoSetting;
 }
 
 export type ClockAction =
@@ -89,7 +126,16 @@ export type ClockAction =
   | { type: "clock-online"; online: boolean }
   | { type: "clock-now"; time: string }
   | { type: "clock-setting"; setting: ClockSetting }
-  | { type: "clock-photo-view"; eventId: string; by: string; on: string };
+  | { type: "clock-photo-view"; eventId: string; by: string; on: string }
+  | { type: "geo-refuse"; on: boolean; by: string; when: string }
+  | { type: "geo-review"; eventId: string; verdict: GeoReview["verdict"];
+    by: string; on: string }
+  | { type: "geo-demo-fix"; demoFix: DemoFix }
+  | { type: "geo-override"; eventId: string; note: string; by: string;
+    on: string };
+
+/** The longest note an HR override keeps. */
+export const GEO_NOTE_MAX = 200;
 
 /** The demo company's setting: on, for the demo tenant only. */
 export const CLOCK_INITIAL: ClockSlice = {
@@ -97,7 +143,8 @@ export const CLOCK_INITIAL: ClockSlice = {
   clockNow: "07:55",
   clockSetting: { mode: "photo+location", retentionDays: 90,
     access: "hr" },
-  clockViews: [], clockSeq: 1 };
+  clockViews: [], clockSeq: 1,
+  clockGeo: { demoFix: "hq-inside", refuseOutside: false } };
 
 export const minuteOf = (hhmm: string): number =>
   Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
@@ -132,7 +179,8 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
         return s;
       }
       const ev: ClockEvent = { ...d, id: `clk-${s.clockSeq}`,
-        queued: !s.clockOnline, deviceTime: !s.clockOnline, undone: false };
+        queued: !s.clockOnline, deviceTime: !s.clockOnline, undone: false,
+        override: null, review: null };
       return { ...s, clockSeq: s.clockSeq + 1,
         clockEvents: [ev, ...s.clockEvents],
         clockPaused: d.kind === "out" || d.kind === "in"
@@ -176,5 +224,20 @@ export function reduceClock<S extends ClockSlice>(s: S, a: ClockAction): S {
     case "clock-photo-view":
       return { ...s, clockViews: [{ id: `cv-${s.clockViews.length + 1}`,
         eventId: a.eventId, by: a.by, on: a.on }, ...s.clockViews] };
+    case "geo-refuse":
+      return { ...s, clockGeo: { ...s.clockGeo, refuseOutside: a.on } };
+    case "geo-review":
+      return { ...s, clockEvents: s.clockEvents.map((e) =>
+        e.id === a.eventId ? { ...e, review: { verdict: a.verdict,
+          by: a.by, on: a.on } } : e) };
+    case "geo-demo-fix":
+      return { ...s, clockGeo: { ...s.clockGeo, demoFix: a.demoFix } };
+    case "geo-override": {
+      const note = a.note.trim().slice(0, GEO_NOTE_MAX);
+      if (note === "") return s;
+      const override: GeoOverride = { note, by: a.by, on: a.on };
+      return { ...s, clockEvents: s.clockEvents.map((e) =>
+        e.id === a.eventId ? { ...e, override } : e) };
+    }
   }
 }

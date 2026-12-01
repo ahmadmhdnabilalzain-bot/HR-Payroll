@@ -36,6 +36,7 @@ export const TimeSettings = z.object({
   restAdjacentAbsenceThreshold: threshold,
   shortSickSpellThreshold: threshold,
   accuracyAllowanceM: z.number().int().min(0).max(500),
+  refuseOutsideSite: z.boolean(),
   productDefaults: z.array(z.string()),
 });
 export type TimeSettings = z.infer<typeof TimeSettings>;

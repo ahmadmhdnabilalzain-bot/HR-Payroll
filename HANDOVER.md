@@ -468,8 +468,10 @@ not typecheck against the bank dataset yet).
   renders it; the desktop agent is an interface only; there is no
   scheduler (WFH retention runs on every `/v1/wfh/` call and by
   `pnpm api:purge-wfh`, which operations should run daily); the
-  geofence and the indicator flag are evidence for review, not
-  enforcement (the client supplies both); holidays and Ramadan dates are company
+  geofence is record-and-flag by default: a clock-in outside the site is
+  kept for the manager's review list. Only a company that switches on
+  "Refuse clock-in outside the site" is refused, enforced by the server
+  (the client supplies the reading); holidays and Ramadan dates are company
   entered (no built-in list); the PDPL executive regulations appear
   unissued; the notice wording needs counsel and Arabic needs a native
   review; background location on phones is an app-store review risk.

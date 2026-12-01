@@ -222,13 +222,30 @@ export const FEATURE: Record<FeatureId, { title: Pair; what: Pair;
     keywords: { en: "bonus pool draft sign off trail setup",
       ar: "مجمع مكافآت مسودة اعتماد سجل إعداد" },
   },
+  geofence: {
+    title: { en: "Geofence rules for clock-in",
+      ar: "قواعد السياج الجغرافي لتسجيل الحضور" },
+    what: { en: "Clock-in is placed against the work sites. A clock-in "
+      + "outside a site is recorded and flagged for HR review, not "
+      + "refused, unless HR turns refusal on. No coordinates are kept "
+      + "in the audit.",
+    ar: "يُقارن تسجيل الحضور بمواقع العمل. التسجيل خارج الموقع يُسجَّل "
+      + "ويُعلَّم لمراجعة الموارد البشرية ولا يُرفض، إلا إذا فعّلت "
+      + "الموارد البشرية الرفض. لا تُحفظ الإحداثيات في سجل التدقيق." },
+    keywords: { en: "geofence clock-in site location distance review setup",
+      ar: "سياج جغرافي تسجيل حضور موقع مسافة مراجعة إعداد" },
+  },
 };
 
 export const W = {
+  refuseOn: { en: "Refuse outside the site: on (turn off)",
+    ar: "رفض خارج الموقع: مفعّل (إيقاف)" },
+  refuseOff: { en: "Refuse outside the site: off (turn on)",
+    ar: "رفض خارج الموقع: متوقف (تشغيل)" },
   title: { en: "Feature switches", ar: "مفاتيح الميزات" },
   keywords: { en: "feature switch on off projects forecast demo " +
     "connectors setup single sign-on webhooks notices digest " +
-    "pre-boarding candidate portal benefits perks",
+    "pre-boarding candidate portal benefits perks geofence clock-in",
   ar: "مفاتيح الميزات تشغيل إيقاف المشاريع التوقعات الموصّلات " +
     "تسجيل الدخول الموحّد الخطافات الإشعارات" },
   lede: { en: "Each feature is off until HR or the General manager " +

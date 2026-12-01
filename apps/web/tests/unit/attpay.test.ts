@@ -42,7 +42,8 @@ const jose = personFor(d, "employee");
 const draft = (kind: ClockKind, minute: number): ClockDraft => ({
   employeeId: jose, date: TODAY, kind, minute, madeMs: 1000, via: "phone",
   placeId: null, placeName: null, away: false, awayReason: null,
-  distanceM: null, accuracyM: null, photoRef: null, gaps: [],
+  geoOutcome: null, geoFlagged: false,
+  distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
   gapReason: null });
 const dayOf = (minutes: number): Action[] => [
   { type: "clock-consent", employeeId: jose, agreed: true, on: TODAY,

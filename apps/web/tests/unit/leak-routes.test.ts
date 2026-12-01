@@ -111,9 +111,6 @@ function routesFor(tenant: (typeof TENANTS)[number]):
   }
 }
 
-/** Every route a role may open: the registry's areas, plus a few
- * record pages that no area names, kept only if the guard lets in. The
- * second part says which area gave the route (null: none did). */
 /** The routes of the B8 features, with every B8 switch on. */
 function routesOfB8(role: Seat): [string, string | null][] {
   mirrorFeatures({ ...FEATURE_OFF, ...Object.fromEntries(
@@ -132,7 +129,14 @@ const B8_FILE: [string, string][] = [
   ["#/esign-provider", "b8-esign-provider"],
 ];
 
-function routesOf(role: Seat, on = false): [string, string | null][] {
+/** Every route a role may open: the registry's areas, plus a few
+ * record pages that no area names, kept only if the guard lets in. The
+ * second part says which area gave the route (null: none did). `on`
+ * turns on the switched-on sets (talent, hiring, B6, B3, B8, C4,
+ * performance); `geo` turns on the geofence feature alone. Both off by
+ * default. */
+function routesOf(role: Seat, on = false, geo = false):
+  [string, string | null][] {
   if (on) {
     mirrorHireplus(HIRE_ALL_ON);
     mirrorTalent(ALL_ON);
@@ -141,8 +145,10 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
     // switches and the C4 switches (sso, webhooks, notices), all on.
     mirrorFeatures({ ...B3_ON, ...Object.fromEntries(
       B8_FEATURE_IDS.map((f) => [f, true])), sso: true, webhooks: true,
-      notices: true });
+      notices: true, geofence: geo });
     mirrorPerf(PERF_ALL);
+  } else if (geo) {
+    mirrorFeatures({ ...FEATURE_OFF, geofence: true });
   }
   try {
     return routesOfNow(role, on);
@@ -155,6 +161,9 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
   }
 }
 
+/** Every route a role may open: the registry's areas, plus a few
+ * record pages that no area names, kept only if the guard lets in. The
+ * second part says which area gave the route (null: none did). */
 function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
   const data = buildDemoData();
   const c = { data, state: { ...INITIAL, role: role.role,
@@ -245,6 +254,8 @@ function ownerOfAreas(): Map<string, string> {
 }
 
 describe("the route list the leak scan walks", () => {
+  // The default walk, with the geofence switch off: its pages are not in
+  // it. They are walked with the switch on in the switched-on files.
   const pairs = Object.fromEntries(SEATS.map((x) => [x.name,
     routesOf(x.seat)]));
   const now = Object.fromEntries(Object.entries(pairs).map(([k, v]) =>
@@ -348,7 +359,7 @@ describe("the route list the leak scan walks", () => {
       const of = (t: string): Record<string, string[]> => JSON.parse(
         readFileSync(resolve(TENANT_DIR, `${t}.json`), "utf8"));
       expect(of("elnilein")).toEqual(Object.fromEntries(
-        SEATS.map((x) => [x.name, now[x.name]])));
+        SEATS.map((x) => [x.name, routesOf(x.seat).map(([h]) => h)])));
     });
 
   it("the switched-on files hold exactly the routes that need a switch",
@@ -357,7 +368,7 @@ describe("the route list the leak scan walks", () => {
       const hireOwner = new Map<string, string>();
       const onlyOn = Object.fromEntries(SEATS.map((x) => {
         const base = new Set(now[x.name] ?? []);
-        const pairs = routesOf(x.seat, true);
+        const pairs = routesOf(x.seat, true, true);
         for (const [h, area] of pairs) {
           const m = area === null ? undefined : owner.get(area);
           if (m !== undefined && HIRE_MODS.includes(m) && !base.has(h)) {
@@ -386,6 +397,8 @@ describe("the route list the leak scan walks", () => {
             : h.startsWith("#/candidate")
               || h.startsWith("#/item/rec-candidate") ? "b3-candidate"
             : h.startsWith("#/benefits") ? "b3-benefits"
+            : h.startsWith("#/time-off/work-sites") ||
+              h.startsWith("#/time-off/geofence-review") ? "geofence"
             : "talentx-succession";
           ((parts[m] ??= {})[seat] ??= []).push(h);
         }

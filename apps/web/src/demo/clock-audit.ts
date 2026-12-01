@@ -56,6 +56,30 @@ export function clockAudit(a: ClockAction, s: DemoState, d: DemoData,
         : emp(e.employeeId), `${who} opened an attendance photo` +
         `${e === undefined ? "" : ` of ${name(e.employeeId)}`}.`);
     }
+    case "geo-refuse": return make("time.geofence-refuse", "time",
+      { kind: "setting", id: "geofence-refuse", label: "Refuse outside" },
+      `${who} set refusal outside the site ${a.on ? "on" : "off"}.`);
+    case "geo-review": {
+      const e = s.clockEvents.find((x) => x.id === a.eventId);
+      if (e === undefined) return null;
+      const word = a.verdict === "looks-right" ? "Looks right"
+        : "Query";
+      return make("time.geofence-review", "time", emp(e.employeeId),
+        `${who} marked ${name(e.employeeId)}'s outside clock-in ` +
+        `"${word}".`);
+    }
+    case "geo-demo-fix": return make("time.geofence-demo-fix", "time",
+      { kind: "setting", id: "geofence-demo", label: "Demo location" },
+      `${who} set the demo location to ${a.demoFix}.`);
+    case "geo-override": {
+      // The note's text is never written to the trail.
+      if (a.note.trim() === "") return null;
+      const e = s.clockEvents.find((x) => x.id === a.eventId);
+      if (e === undefined) return null;
+      return make("time.geofence-override", "time", emp(e.employeeId),
+        `${who} recorded an HR override on ${name(e.employeeId)}'s ` +
+        "clock-in.");
+    }
     default: return null;
   }
 }

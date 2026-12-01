@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { distanceBand as bandOf } from "../api/contract";
 import {
   nextKinds,
   undoOpen,
@@ -65,8 +66,9 @@ export function useClockActions(): ClockActions {
       minute: minuteOf(state.clockNow), madeMs: performance.now(),
       via: matchMedia("(max-width: 767px)").matches ? "phone" : "laptop",
       placeId: null, placeName: null, away: false, awayReason: null,
-      distanceM: null, accuracyM: null, photoRef: null, gaps: [],
-      gapReason: null, ...x } });
+      distanceBand: null, accuracyM: null, photoRef: null, gaps: [],
+      gapReason: null, geoOutcome: null, geoFlagged: false,
+      ...x } });
     toast.show(`${PAST[kind]}, ${state.clockNow}.`);
   };
   const go = (kind: ClockKind, answered?: boolean): void => {
@@ -95,13 +97,19 @@ export function useClockActions(): ClockActions {
           onClose={() => setCapture(null)}
           onRecord={(t) => {
             const g = t.captured.geo;
-            record(capture, { photoRef: t.captured.photoRef,
-              placeId: g.kind === "at" ? g.place.id : null,
-              placeName: g.kind === "at" ? g.place.name : null,
-              away: g.kind === "away", awayReason: t.awayReason,
-              distanceM: g.kind === "unknown" ? null : g.distanceM,
-              accuracyM: t.captured.accuracyM, gaps: t.captured.gaps,
-              gapReason: t.gapReason });
+            // With geofence on the sheet has checked the place already;
+            // only what it decided is kept, never the reading itself.
+            record(capture, t.geo !== undefined && t.geo !== null
+              ? { photoRef: t.captured.photoRef, ...t.geo,
+                gaps: t.gaps ?? [], gapReason: t.gapReason }
+              : { photoRef: t.captured.photoRef,
+                placeId: g.kind === "at" ? g.place.id : null,
+                placeName: g.kind === "at" ? g.place.name : null,
+                away: g.kind === "away", awayReason: t.awayReason,
+                distanceBand: g.kind === "unknown" ? null
+                  : bandOf(g.distanceM),
+                accuracyM: t.captured.accuracyM,
+                gaps: t.captured.gaps, gapReason: t.gapReason });
             setCapture(null);
           }} />)}
     </>

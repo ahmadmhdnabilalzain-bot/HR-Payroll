@@ -5,6 +5,7 @@ import { mirrorFeatures, resetFeatures }
   from "../../src/feature-switch/mirror";
 import { ALL_AREAS } from "../../src/nav/areas";
 import { mayOpen, roleAllows } from "../../src/nav/registry";
+import { GRANTS, type Viewer } from "../../src/nav/seats";
 import type { AreaRoute } from "../../src/nav/types";
 
 const ROLES: Role[] = ["hr", "gm", "it", "manager", "employee"];
@@ -91,6 +92,47 @@ describe("the shell's route guard", () => {
     expect(mayOpen("employee", at("time-off/overtime/ot-1"))).toBe(false);
     expect(mayOpen("manager", at("people/papers/requests/r-1")))
       .toBe(false);
+  });
+
+  it("geofence-pages-open-for-exactly-the-expected-seats", () => {
+    // Expected from nav/seats.ts and nav/areas/clock.ts (roles): work
+    // sites is HR only; the attendance log is HR, GM and manager. The
+    // chairman is read-only and its grant lists neither page, so the
+    // registry refuses it on both.
+    const CHAIRMAN = { role: "gm", grants: ["chairman_readonly"],
+      readOnly: true } as const;
+    const table: [string, string, Viewer, boolean][] = [
+      ["time-off/work-sites", "hr", "hr", true],
+      ["time-off/work-sites", "gm", "gm", false],
+      ["time-off/work-sites", "manager", "manager", false],
+      ["time-off/work-sites", "it", "it", false],
+      ["time-off/work-sites", "employee", "employee", false],
+      ["time-off/work-sites", "chairman", CHAIRMAN, false],
+      ["time-off/clock-log", "hr", "hr", true],
+      ["time-off/clock-log", "gm", "gm", true],
+      ["time-off/clock-log", "manager", "manager", true],
+      ["time-off/clock-log", "it", "it", false],
+      ["time-off/clock-log", "employee", "employee", false],
+      ["time-off/clock-log", "chairman", CHAIRMAN, false],
+    ];
+    for (const [path, name, who, want] of table) {
+      expect([path, name, mayOpen(who, at(path))])
+        .toEqual([path, name, want]);
+    }
+  });
+
+  it("geofence-pages-refuse-every-grant-seat-that-lists-neither", () => {
+    for (const g of GRANTS) {
+      const who = { role: g.baseRole, grants: [g.id],
+        readOnly: g.readOnly } as const;
+      const workSites = g.baseRole === "hr";
+      const clockLog = g.areas.includes("time.clock-log") ||
+        ["hr", "gm", "manager"].includes(g.baseRole) && !g.readOnly;
+      expect([g.id, mayOpen(who, at("time-off/work-sites"))])
+        .toEqual([g.id, workSites]);
+      expect([g.id, mayOpen(who, at("time-off/clock-log"))])
+        .toEqual([g.id, clockLog]);
+    }
   });
 
   it("me-pages-are-the-staff-pages", () => {

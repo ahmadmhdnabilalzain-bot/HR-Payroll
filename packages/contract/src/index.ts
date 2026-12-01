@@ -114,3 +114,4 @@ export * from "./security-sms";
 export * from "./security-support";
 export * from "./security-uaepass";
 export * from "./security-views";
+export * from "./fence";

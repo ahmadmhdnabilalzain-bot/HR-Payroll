@@ -2382,10 +2382,15 @@ says what it costs if wrong. The executor appends them to `LEDGER.md`.
     Plan 3's direct `PUT` (they are the approvers), audited as before;
     both refuse a locked day. Cost: an hr edit has no second pair of
     eyes; the audit log shows it.
-12. **A `require` geofence never refuses a clock-in;** an outside or
-    missing location creates the record with an `exception` for
-    review. Cost: a company wanting a hard stop gets a review queue
-    instead; refusing would lose real work time.
+12. **Geofence policy (superseded in part by the 1 Dec 2026 ruling).**
+    Default: a clock-in outside the site, or with a missing or denied
+    location, is recorded and flagged for the manager's review list. A
+    company may switch on "Refuse clock-in outside the site" (off by
+    default); then the server refuses the clock-in. The server enforces
+    the policy; the client shows the same outcome. A missing or denied
+    location follows the same policy. Cost: with refusal on, a real
+    worker can be turned away at a site with weak location, so the
+    setting is the company's decision and is recorded in its audit log.
 13. **Location minimisation:** clock-in coordinates are discarded after
     the geofence (only result, site and distance to 10 m are kept);
     hourly WFH locations are stored to 3 decimals; accuracy is not

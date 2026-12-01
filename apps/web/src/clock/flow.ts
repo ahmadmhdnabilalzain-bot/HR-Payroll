@@ -1,11 +1,10 @@
 import {
-  geofence,
   photoLabel,
   type ClockKind,
   type Gap,
-  type Geofence,
-  type Place,
 } from "@payroll/time-client/clock";
+import type { ClockPlace } from "../demo/data/clock-types";
+import { geofence, type Geofence } from "./geo-rules";
 import {
   DeviceError,
   type CameraSession,
@@ -29,7 +28,7 @@ export interface CaptureRules {
 export interface CaptureInput {
   kind: ClockKind;
   rules: CaptureRules;
-  places: readonly Place[];
+  places: readonly ClockPlace[];
   /** "08:02" on the demo clock; the server's time in the real product. */
   time: string;
   deviceTime: boolean;
@@ -37,6 +36,8 @@ export interface CaptureInput {
   camera: CameraSession | null;
   /** Why the camera could not open, when it did not. */
   cameraGap: Gap | null;
+  /** Geofence on: the site the sheet checked, or null when outside it. */
+  geoSite?: string | null;
 }
 
 export interface Captured {
@@ -67,7 +68,9 @@ export async function captureOnce(i: CaptureInput, place: PlacePort | null,
     if (i.camera === null) gaps.push(i.cameraGap ?? "no-camera");
     else {
       try {
-        const site = geo.kind === "at" ? geo.place.name
+        const site = i.geoSite !== undefined
+          ? i.geoSite ?? "away from site"
+          : geo.kind === "at" ? geo.place.name
           : geo.kind === "away" ? "away from site" : "site not read";
         const label = photoLabel(i.time, site, i.deviceTime);
         const url = await i.camera.snap(label);

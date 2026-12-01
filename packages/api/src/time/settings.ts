@@ -5,7 +5,8 @@ import type {
 } from "@payroll/contract";
 import type { Db } from "../db/db";
 
-type Tunable = Exclude<keyof TimeSettingsUpdate, "restDays">;
+type Tunable = Exclude<keyof TimeSettingsUpdate,
+  "restDays" | "refuseOutsideSite">;
 
 /**
  * Product defaults, not law: shown in `productDefaults` while the
@@ -31,7 +32,8 @@ const TUNABLES = Object.keys(COLUMNS) as Tunable[];
 type Row = Record<string, unknown> & { rest_days: Weekday[] | null };
 
 function fromRow(r: Row | undefined): TimeSettings {
-  const out = { restDays: r?.rest_days ?? [], productDefaults: [] } as
+  const out = { restDays: r?.rest_days ?? [], productDefaults: [],
+    refuseOutsideSite: r?.refuse_outside_site === true } as
     unknown as TimeSettings;
   for (const k of TUNABLES) {
     const v = r?.[COLUMNS[k]];
@@ -63,6 +65,10 @@ export async function putTimeSettings(tx: Db, companyId: string,
   if (b.restDays !== undefined) {
     args.push(b.restDays);
     sets.push(`rest_days = $${args.length}`);
+  }
+  if (b.refuseOutsideSite !== undefined) {
+    args.push(b.refuseOutsideSite);
+    sets.push("refuse_outside_site = $" + args.length);
   }
   for (const k of TUNABLES) {
     if (b[k] === undefined) continue;

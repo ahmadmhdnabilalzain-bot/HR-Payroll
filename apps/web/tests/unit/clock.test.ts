@@ -34,7 +34,9 @@ const run = (s: DemoState, ...a: Action[]): DemoState =>
 const draft = (kind: ClockKind, minute: number, o: Partial<ClockDraft> = {})
   : ClockDraft => ({ employeeId: jose, date, kind, minute, madeMs: 1000,
   via: "phone", placeId: null, placeName: null, away: false,
-  awayReason: null, distanceM: null, accuracyM: null, photoRef: null,
+  awayReason: null,
+  geoOutcome: null, geoFlagged: false,
+  distanceBand: null, accuracyM: null, photoRef: null,
   gaps: [], gapReason: null, ...o });
 const consent = (agreed = true): Action => ({ type: "clock-consent",
   employeeId: jose, agreed, on: date, noticeVersion: 1 });
@@ -173,7 +175,7 @@ describe("late rules and the board", () => {
 
 describe("privacy", () => {
   const withAway = run(as("hr"), consent(), ev("in", 480, { away: true,
-    awayReason: "client", distanceM: 4200, accuracyM: 30,
+    awayReason: "client", distanceBand: "over-500", accuracyM: 30,
     gaps: ["no-camera"], gapReason: "no-camera" }));
   it("shows IT none of the clock", () => {
     expect(liveRow(d, { ...withAway, role: "it" }, jose)).toBeNull();
