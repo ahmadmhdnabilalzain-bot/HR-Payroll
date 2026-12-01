@@ -27,11 +27,12 @@ def ncc(a, b):
     a = a - a.mean(); b = b - b.mean(); d = np.sqrt((a * a).sum() * (b * b).sum()); return float((a * b).sum() / d) if d > 1e-6 else 0.0
 def repeat_score(g):                                          # how strongly the picture repeats itself at a large shift
     g = g - g.mean(1, keepdims=True); g = g - g.mean(0, keepdims=True)
-    if g.std() < 1.0: return 0.0
+    if g.std() < 5.0: return 0.0                               # a nearly empty frame cannot be tiled
     A = np.fft.irfft2(np.abs(np.fft.rfft2(g)) ** 2, s=g.shape); A = A / (A[0, 0] + 1e-9); H, Wd = g.shape
-    A = np.fft.fftshift(A); cy, cx = H // 2, Wd // 2; m = np.ones_like(A, bool)
-    m[cy - int(H * 0.18): cy + int(H * 0.18) + 1, cx - int(Wd * 0.18): cx + int(Wd * 0.18) + 1] = False     # ignore small shifts: every picture is like itself nearby
-    return float(A[m].max())
+    A = np.fft.fftshift(A); cy, cx = H // 2, Wd // 2
+    band = A[cy - max(2, int(H * 0.03)): cy + max(2, int(H * 0.03)) + 1]                 # a sideways copy: the same rows, shifted across by a large step.
+    band = np.concatenate([band[:, : cx - int(Wd * 0.18)], band[:, cx + int(Wd * 0.18) + 1:]], 1)     # (A screen's own rows repeat downwards, not sideways.)
+    return float(band.max())
 score = np.array([repeat_score(F[i].astype(np.float32)) for i in range(n)])
 tiles = []                                                   # a tiled frame repeats far more than its neighbours do
 for i in range(n):
