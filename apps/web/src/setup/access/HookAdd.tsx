@@ -63,7 +63,8 @@ export function HookAdd(p: { d: AccessData }) {
   const confirm = (pd: Pending): void => {
     dispatch({ type: "hook-add", hook: { id: pd.id, name: pd.name,
       url: pd.url, events: pd.events, secretMasked: maskSecret(pd.secret),
-      byId: personFor(data, state.role), stamp: actor.stamp() } });
+      byId: personFor(data, state.role),
+      stamp: { ...actor.stamp(), on: data.payCalendar().asOf } } });
     toast.show(t("webhookDemo.addAdded"));
     setPending(null);
     navigate("setup", "connections", "hooks", pd.id);

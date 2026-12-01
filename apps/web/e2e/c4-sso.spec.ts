@@ -2,6 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const clean = async (page: Page) => {
+  // Let the page finish its fade-in: a contrast check mid-fade
+  // reads the faded text (same settle as notify-email.spec.ts).
+  await page.waitForTimeout(1200);
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
 };
