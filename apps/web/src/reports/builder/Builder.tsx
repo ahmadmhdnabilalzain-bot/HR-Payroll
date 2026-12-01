@@ -1,3 +1,4 @@
+import { Labelled } from "../Labelled";
 import { useEffect, useMemo, useState } from "react";
 import { loadOvertimeRows } from "./datasets/overtime";
 import type { Fils } from "@payroll/engine";
@@ -186,7 +187,8 @@ function Inner(p: {
           </>)} />
       <div className={s.grid}>
         <Card as="section" labelledBy="rb-source" className={s.span4}>
-        <div className={s.group} role="group" aria-labelledby="rb-source">
+        <div className={s.group} role="group" aria-label={w("source")}
+          aria-labelledby="rb-source">
           <SectionHeader id="rb-source" level={2} title={w("source")} />
           <div className={s.pills}>
             {p.sets.map((d) => (
@@ -340,7 +342,7 @@ function Inner(p: {
         </div>
         </Card>
       </div>
-      <Card as="section" labelledBy="rb-result">
+      <Labelled label={w("result")}><Card as="section" labelledBy="rb-result">
         <SectionHeader id="rb-result" level={2} title={w("result")} />
         {hide && (
           <p className={s.note}>
@@ -404,7 +406,7 @@ function Inner(p: {
           <p className={s.source}>{w("fromLine",
             { source: ds.source[lang] })}</p>
         </div>
-      </Card>
+      </Card></Labelled>
       <ViewsPanel def={def} dataset={ds}
         onLoad={(d) => {
           const next = datasetById(d.dataset);

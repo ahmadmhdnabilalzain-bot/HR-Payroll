@@ -1,3 +1,4 @@
+import { Labelled } from "../Labelled";
 import { useId, type ReactNode } from "react";
 import type { PdfDoc } from "../../pdf";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -20,10 +21,11 @@ import { Card, SectionHeader } from "../../ui/kit";
 function Section(p: { title: string; children: ReactNode }) {
   const id = useId();
   return (
-    <Card as="section" pad="md" labelledBy={id} className={s.card}>
+    <Labelled label={p.title}>
+      <Card as="section" pad="md" labelledBy={id} className={s.card}>
       <SectionHeader level={2} id={id} title={p.title} />
       <div className={s.cardBody}>{p.children}</div>
-    </Card>
+    </Card></Labelled>
   );
 }
 

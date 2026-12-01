@@ -1,0 +1,4 @@
+/* A named wrapper that takes no box of its own (see Labelled.tsx). */
+.box {
+  display: contents;
+}

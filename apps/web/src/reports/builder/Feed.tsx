@@ -1,3 +1,4 @@
+import { Labelled } from "../Labelled";
 import { useState } from "react";
 import { ExplainLink } from "../../components/explain";
 import type { Explanation } from "../../components/explain";
@@ -40,13 +41,14 @@ function FeedBody() {
   return (
     <div className={t.page}>
       <PageHead title={w("title")} lede={w("lede")} />
-      <Card as="section" labelledBy="feed-rules">
+      <Labelled label={w("ruleHead")}>
+        <Card as="section" labelledBy="feed-rules">
         <SectionHeader id="feed-rules" level={2} title={w("ruleHead")} />
         <ul className={s.rules}>
           {RULES.map((k) => (
             <li key={k}>{w(k, { max: FEED_PAGE_MAX })}</li>))}
         </ul>
-      </Card>
+      </Card></Labelled>
       <Datasets sets={sets} w={w} />
       <Tokens sets={sets} w={w} />
       {sets.length > 0 && <Demo sets={sets} w={w} />}
@@ -58,7 +60,8 @@ function Datasets(p: { sets: readonly BuilderDataset[]; w: Wf }) {
   const { lang } = useLocale();
   const { w } = p;
   return (
-    <Card as="section" labelledBy="feed-datasets">
+    <Labelled label={w("datasetsHead")}>
+      <Card as="section" labelledBy="feed-datasets">
       <SectionHeader id="feed-datasets" level={2}
         title={w("datasetsHead")} />
       {p.sets.length === 0 ? <p className={s.note}>{w("dsNone")}</p> : (
@@ -83,7 +86,7 @@ function Datasets(p: { sets: readonly BuilderDataset[]; w: Wf }) {
             </tbody>
           </table>
         </div>)}
-    </Card>
+    </Card></Labelled>
   );
 }
 
@@ -121,7 +124,8 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
     toast.show(w("tokRevokedDone", { client: tok.client }));
   };
   return (
-    <Card as="section" labelledBy="feed-tokens">
+    <Labelled label={w("tokensHead")}>
+      <Card as="section" labelledBy="feed-tokens">
       <SectionHeader id="feed-tokens" level={2}
         title={w("tokensHead")} />
       <div className={s.form}>
@@ -195,7 +199,7 @@ function Tokens(p: { sets: readonly BuilderDataset[]; w: Wf }) {
             </tbody>
           </table>
         </div>)}
-    </Card>
+    </Card></Labelled>
   );
 }
 
@@ -229,7 +233,7 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
     `  "https://<your-host>/v1/bi/feed/${ds.id}?format=${fmt}&limit=1000"`,
   ].join("\n");
   return (
-    <Card as="section" labelledBy="feed-demo">
+    <Labelled label={w("demoHead")}><Card as="section" labelledBy="feed-demo">
       <SectionHeader id="feed-demo" level={2} title={w("demoHead")} />
       <p className={s.note}>{w("demoLede", { n: PREVIEW_ROWS })}</p>
       <label className={s.field}>
@@ -265,7 +269,7 @@ function Demo(p: { sets: readonly BuilderDataset[]; w: Wf }) {
       <h3 className={s.h}>{w("curlHead")}</h3>
       <pre className={s.code} tabIndex={0}>{curl}</pre>
       <p className={s.note}>{w("curlNote")}</p>
-    </Card>
+    </Card></Labelled>
   );
 }
 
