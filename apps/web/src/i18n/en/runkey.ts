@@ -24,6 +24,9 @@ export const runkey = {
   voided: "Voided. {month} is free for a new run.",
   none: "Runs started from this page are listed here.",
   listHead: "Runs started here",
+  monthsHead: "Pay months",
+  monthFree: "{month}: no run started yet",
+  monthHas: "{month}: a run is already started",
 } as const satisfies EnNamespace;
 
 declare module "../types" {

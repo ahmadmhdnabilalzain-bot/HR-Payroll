@@ -50,6 +50,14 @@ export function StartRun(_p: ViewProps) {
       <RunKeyMessage outcome={r.last} />
       <p className={s.muted} data-testid="runkey-absorbed">
         {t("runkey.absorbed", { n: r.absorbed })}</p>
+      <h2 className={s.title}>{t("runkey.monthsHead")}</h2>
+      <ul className={s.list} data-testid="runkey-months">
+        {MONTHS.map((m) => (
+          <li key={m} className={s.row}>
+            {t(r.runs.some((x) => x.period === m && x.status !== "void")
+              ? "runkey.monthHas" : "runkey.monthFree", { month: month(m) })}
+          </li>))}
+      </ul>
       <h2 className={s.title}>{t("runkey.listHead")}</h2>
       {r.runs.length === 0 ? <Empty compact title={t("runkey.none")} /> : (
         <ul className={s.list} data-testid="runkey-list">

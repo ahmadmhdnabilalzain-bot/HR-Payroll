@@ -38,6 +38,16 @@ export function MyRequests(p: { desk: Desk }) {
               <StatusPill status={t.status} />
             </li>))}
         </ul>)}
+      {rows.length > 0 ? null : <>
+        <h2 className={s.h2}>{say("my.where")}</h2>
+        <ul className={s.list}>
+          {desk.w.queues.filter((q) => q.kind === "staff").map((q) => (
+            <li key={q.id} className={s.item}>
+              {desk.access === "read" ? q.name[desk.lang]
+                : <a className={x.tap} href={deskHref("my", "new")}>
+                  {q.name[desk.lang]}</a>}
+            </li>))}
+        </ul></>}
     </Page>
   );
 }

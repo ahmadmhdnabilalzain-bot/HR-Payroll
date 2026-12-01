@@ -3,6 +3,7 @@ import { useDemo } from "../demo/state";
 import { personFor } from "../demo/time-off";
 import { formatDate } from "../i18n/format";
 import { useLocale } from "../i18n/LocaleProvider";
+import b from "../ui/button.module.css";
 import { Empty, PageFoot, PageHead, StatusPill } from "../ui/templates";
 import { TONE } from "./CasePage";
 import { rungWord, ruleWord } from "./letter";
@@ -30,6 +31,9 @@ export function PersonWarnings(p: { employeeId: string }) {
       <section className={`${s.page} ${s.frame}`}>
         <PageHead title={t("warnings.myTitle")} />
         <p className={s.note} role="status">{t("warnings.outside")}</p>
+        <p className={s.muted}>{t("shell.outsideHelp")}</p>
+        <p><a className={`${b.btn} ${b.secondary}`} href={hrefOf("home")}>
+          {t("shell.outsideBack")}</a></p>
         <PageFoot />
       </section>
     );

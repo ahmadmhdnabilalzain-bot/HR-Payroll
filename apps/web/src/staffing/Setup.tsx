@@ -7,6 +7,7 @@ import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { Outside } from "../shell/Outside";
 import { Empty, PageHead } from "../ui/templates";
+import { Depts } from "./Depts";
 import { staffingSettingOf, type MinimumRow } from "./state";
 import { say } from "./words";
 import s from "./staffing.module.css";
@@ -88,6 +89,7 @@ export function StaffingSetup() {
         {may && <button type="submit"
           className={`${b.btn} ${b.primary}`}>{say(lang, "save")}</button>}
       </form>
+      <Depts all />
       <p className={s.muted}>{last === undefined ? say(lang, "noVersion")
         : say(lang, "version", { n: last.version,
           on: formatDate(last.on, lang) })}</p>

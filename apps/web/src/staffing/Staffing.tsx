@@ -11,6 +11,7 @@ import { Empty, PageHead } from "../ui/templates";
 import type { ViewProps } from "../views";
 import { mayReadStaffing, scopeOf, shiftMonth, staffingFlagsFor }
   from "./calc";
+import { Depts } from "./Depts";
 import { StaffingSetup } from "./Setup";
 import { staffingSettingOf } from "./state";
 import { say } from "./words";
@@ -131,6 +132,7 @@ function StaffingScreen() {
         {flags.map((f) => <Day key={key(f)} flag={f}
           onOpen={() => setOpen(f)} />)}
       </ul>
+      <Depts />
       <p className={s.muted}>{say(lang, "never")}</p>
       {scopeOf(data, state) !== null && <Why flag={open}
         onClose={() => setOpen(null)} />}

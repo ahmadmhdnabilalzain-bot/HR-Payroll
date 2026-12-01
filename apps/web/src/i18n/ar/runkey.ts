@@ -26,6 +26,9 @@ export const runkey: ArOf<typeof en> = {
   voided: "تم الإلغاء. شهر {month} متاح لمسيّر جديد.",
   none: "تُدرج هنا المسيّرات التي بدأت من هذه الصفحة.",
   listHead: "المسيّرات التي بدأت هنا",
+  monthsHead: "أشهر الرواتب",
+  monthFree: "{month}: لم يبدأ أي مسيّر بعد",
+  monthHas: "{month}: بدأ مسيّر بالفعل",
 };
 
 declare module "../types" {
