@@ -41,7 +41,9 @@ export function MyAsks() {
         lede={t("swProMeDocs.meAsksLede")}
         rows={items} rowKey={(i) => i.id}
         searchText={(i) => `${i.title} ${i.kind}`}
-        rowHref={(i) => i.href}
+        // On this list an item with no page of its own links to the
+        // list it is on: that is no link, so it gets its Details.
+        rowHref={(i) => i.href === LIST ? undefined : i.href}
         columns={[
           { key: "t", label: t("swProMeDocs.meAsksColRequest"),
             render: (i) => i.title },
@@ -52,7 +54,7 @@ export function MyAsks() {
           { key: "s", label: t("swProMeDocs.meColStatus"), render: (i) => (
             <Status word={i.word} tone={i.tone} />) },
           { key: "d", label: t("swProMeDocs.meDetails"), render: (i) =>
-            i.href !== undefined ? null : (
+            i.href !== undefined && i.href !== LIST ? null : (
               <button type="button" className={`${b.btn} ${b.quiet}`}
                 onClick={() => setDetail(i)}>
                 {t("swProMeDocs.meDetails")}</button>) },
