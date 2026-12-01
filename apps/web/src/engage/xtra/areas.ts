@@ -22,7 +22,7 @@ const toVote = (c: NavCtx): number | null => {
 };
 
 export const XTRA_AREAS: readonly Area[] = [
-  { id: "xtra.setup", section: "setup", group: "xtra",
+  { id: "xtra.setup", section: "setup", group: "people",
     label: { en: "Engagement extras", ar: "إضافات المشاركة" },
     status: "live", archetype: "custom", roles: HR_GM, noIt: true,
     route: { section: "engage-extras" },
