@@ -38,8 +38,7 @@ describe("feature switches: the mirror", () => {
 
   it("leaves every unrelated area always on", () => {
     for (const id of UNRELATED) expect(featureAreaOn(id), id).toBe(true);
-    mirrorFeatures({ projects: false, forecast: false,
-      "demo-connectors": false });
+    mirrorFeatures({ ...FEATURE_OFF });
     for (const id of UNRELATED) expect(featureAreaOn(id), id).toBe(true);
   });
 

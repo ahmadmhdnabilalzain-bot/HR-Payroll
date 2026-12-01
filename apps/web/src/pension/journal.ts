@@ -43,7 +43,7 @@ export function lastDayOf(year: number, month: number): string {
  */
 export function mayPrepareJournal(role: Role, canAct: boolean,
   readOnly: boolean): boolean {
-  return true;
+  return role === "hr" && canAct && !readOnly;
 }
 
 /** The memo that names the journal; the status is read by it. */
