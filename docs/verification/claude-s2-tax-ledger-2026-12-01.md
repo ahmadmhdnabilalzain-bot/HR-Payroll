@@ -83,3 +83,47 @@ route before the golden is regenerated.
 - Arabic text: draft, NEEDS NATIVE REVIEW.
 - `ledger-chart-drift.test.ts`: 8010 removed from `NOT_IN_DEMO` (now on the
   books chart).
+
+## Parked: why and what is needed
+
+Status: branch parked by the controller at 3720e90. Not merged.
+
+Finding: the demo ledger holds 53,000.00 of income for the open tax period
+(account 4010 Sales income, from the seeded invoices and the demo opening),
+while the sales register (`apps/web/src/taxreturns/sales.ts`) holds
+10,287,200.00 of net fee income to date. The register rows are not journals,
+so the two never agree. Tying the corporate tax page to the ledger therefore
+shows a 10,234,200.00 difference on screen, and the coherent register figure
+is lost from the profit line.
+
+Accounts involved: 4010 Sales income (income), the sales module's invoice and
+receipt journals (sales postings in `apps/web/src/sales/postings.ts`: Dr 1310
+receivables, Cr 4010 sales, Cr 2310 output VAT), the demo opening (series OB,
+`salesOpening`), and 8010 / 2020 for the provision.
+
+Needed (separate task, scheduled by the controller): post the sales register
+into the ledger through the books journals, so each register row becomes a
+journal with its own id. That changes the trial balance, the income statement,
+the balance sheet, the VAT workings input and the financial reports.
+
+Tests and golden that will need new expectations when sales post to the ledger
+(known from this branch; the list is not exhaustive until the posting runs):
+
+- `apps/web/tests/unit/taxreturns.test.ts`: the profit, taxable income and
+  threshold tests (they use posted journals, so the figures stay, but any test
+  reading a register total must move to the posted figure).
+- `apps/web/tests/unit/ct-ledger.test.ts`: the sample period test (its
+  journals are its own; re-check after posting).
+- `apps/web/e2e/e2e golden`: `e2e/golden/hr.golden.txt` and `gm.golden.txt`,
+  corporate tax page (the register rows and the difference row).
+- `apps/web/e2e/demo-books.spec.ts`: trial balance and account figures (for
+  example 32,375.00 on 5010 Salaries and the balance sheet totals).
+- `apps/web/e2e/ledger-export.spec.ts`: CSV row counts and totals.
+- `apps/web/e2e/ct-ledger.spec.ts`: no figure checks today; re-check the
+  masked-register assertions.
+- Reports shard and any test that counts income journals or the number of
+  posted journals in the ledger.
+
+Headline figures to re-prove after posting: net 933,730.94; gross 938,680.94;
+file 908,430.94 with 25,300.00 held; leaver 191,702.27; PR-0001 journal
+938,680.94. The sales register postings must not touch the pay run journal.
