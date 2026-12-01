@@ -1,8 +1,8 @@
 # S3: the sales register into the ledger
 
 Branch: `claude/s3-sales-ledger` (from `claude/integration-s2`, base 04efb9f3).
-Status: **in progress.** Commits and gates are listed below; anything not
-yet run is marked PENDING.
+Status: gates run; the work is pushed. Items still open are listed under
+"Not done" at the end.
 
 ## Commits
 
@@ -12,6 +12,7 @@ yet run is marked PENDING.
 | 464c2dde | Tax register wording and dead `netSales` read removed |
 | d8742a0f | Typecheck: two test files the base cannot compile (taken from the integration branch) |
 | 1d393473 | VAT page reads the books synchronously; demo-books figures moved |
+| c8dd294b | Verification doc (first version) |
 
 ## Steps done (plan section 7.2)
 
@@ -71,39 +72,56 @@ these figures:
   `ct-ledger.test.ts`).
 - HR "Waiting for a decision" 4 (`ledger.test.ts`, `books-opening.test.ts`).
 
-## Counts
+## Gates (final, on the branch head)
 
-- Unit suite (full, `apps/web`, `npx vitest run tests/unit`, last full run
-  before the VAT-page commit): **595 files passed; 7,203 tests passed,
-  1 skipped, 0 failed.** The run after the VAT-page commit is PENDING.
-- Typecheck `pnpm -r typecheck`: exit 0, 0 errors (after commit d8742a0f).
-- `pnpm lines`: exit 0 ("line length ok (max 80)").
-- `pnpm i18n:ar-parity`: the script needs Vite's module loader and fails
-  under plain `tsx` (pre-existing); the enforced check
-  `tests/unit/arabic-parity.test.ts` passes in the unit suite.
+Each gate's exit code is the real one from its run.
 
-## E2E gates
+| Gate | Command | Exit | Result |
+|---|---|---|---|
+| Typecheck | `pnpm -r typecheck` | 0 | 0 errors |
+| Line length | `pnpm lines` | 0 | "line length ok (max 80)" |
+| Web unit suite | `cd apps/web && npx vitest run tests/unit` | 0 | 595 files; 7,203 passed; 1 skipped; 0 failed |
+| Arabic parity (enforced) | inside the unit suite, `tests/unit/arabic-parity.test.ts` | 0 | passes |
+| Arabic parity (report script) | `pnpm i18n:ar-parity` | n/a | the script needs Vite's loader; it fails under plain `tsx` (pre-existing); not a gate |
+| Engine unit suite | `pnpm --filter @payroll/engine test` | not run | PENDING |
+| Ledger e2e shard | `node scripts/e2e-shard.mjs ledger` (includes tax-returns, books, bank-feed, books-reversal, demo-claims, demo-books, ledger, ledger-export) | 0 | 19 passed, 0 failed |
+| Reports e2e shard | `node scripts/e2e-shard.mjs reports` | 0 | 44 passed, 0 failed |
+| Leak (bank hidden) | `node scripts/e2e-shard.mjs leak-bank-hidden` | 0 | 18 passed, 0 failed |
+| Golden | regenerated to scratch with `GOLDEN_WRITE=1 GOLDEN_DIR=...` | 0 | see below |
 
-- `ledger` shard (includes `tax-returns`, `books`, `bank-feed`,
-  `books-reversal`, `demo-claims`, `demo-books`): the VAT decline test
-  failed on the branch (sign-off never reached) and passed on the baseline
-  worktree; the cause was `VatPage` suspending on `useLedger`, fixed in
-  1d393473, and the test passes alone (3.0 s). A full `ledger` shard rerun
-  is PENDING.
-- `reports` shard: running; PENDING.
-- `leak-bank-hidden`: PENDING.
-- Ports: 4411 for this checkout, 4412 used for a baseline worktree at
-  /tmp/claude-0/base-s3 (base 04efb9f3). Both preview servers stopped at
-  their runs' end; checked with `/proc/<pid>/cwd`.
+Ports: 4411 for this checkout; 4412 for the baseline worktree (base
+04efb9f3, /tmp/claude-0/base-s3). Each preview server was this checkout's
+own (checked with `/proc/<pid>/cwd`) and was stopped after its run.
+
+Earlier failure, now fixed: the VAT decline test (`tax-returns.spec.ts`)
+failed on this branch and passed on the baseline. Cause: `VatPage` read the
+ledger through `useLedger`, which suspends while the pay chunks load, so the
+test counted zero Claim buttons. Fixed in 1d393473; the test passes alone
+in 3.0 s (baseline 2.6 s).
 
 ## Golden files (not edited)
 
-- `apps/web/e2e/golden/hr.golden.txt` and `gm.golden.txt`: **not
-  regenerated.** Removed and added lines are to be listed from a run with
-  `GOLDEN_DIR=<scratch> GOLDEN_WRITE=1` after the shards pass. PENDING.
-- Known golden text that moves: CT register line label and input text
-  (`from.registerLedger`), trial balance and statements (1310, 4010, 2310),
-  VAT boxes 1, 4 and 12, budget line for 4010, and one Home to-do.
+`e2e/golden/hr.golden.txt` and `gm.golden.txt` are NOT edited. Regenerated
+output (scratch, not committed) was compared with the committed files and
+with a baseline regeneration from the base worktree:
+
+- Committed vs baseline regeneration: hr 6 removed, 23 added; gm 6 removed,
+  23 added. The committed goldens are close to the base output.
+- Branch vs baseline regeneration (this change): hr 1,958 lines removed and
+  2,014 added; gm 1,932 removed and 1,991 added. Most of this is reflow: the
+  trial balance, statements and cash-flow text move when the register rows
+  appear, and a plain line diff shifts whole blocks. The controller should
+  regenerate the goldens with figure proof rather than take these counts as
+  final.
+- Figure lines that clearly change (first hunks of the diff): 4010 10,340,200.00
+  and 10,351,200.00 and 11,000.00 (register and opening totals); 1310
+  10,687,935.00 and 34,675.00 (replacing 32,375.00 and 350.00); 2310
+  370,860.00 and 371,410.00 and 550.00 (replacing 2,500.00, 2,850.00 and
+  60,000.00); 53,000.00 and 62,850.00 and 7,000.00 removed as the old totals.
+
+The added CT register label (`from.registerLedger`) and the VAT output
+wording are not in the golden walk text yet, because the VAT output wording
+(Why this figure) was not added (see Not done).
 
 ## Not done
 
@@ -115,5 +133,7 @@ these figures:
   has no customers). Known gap.
 - Budget: the new reason to-do for 4010 is a visible change in the default
   story and needs a controller decision.
-- Engine tests, full e2e sweep beyond the three shards, and the parent
-  report.
+- Engine unit suite (`packages/engine`) not run in this session.
+- Full e2e sweep beyond the ledger, reports and leak shards (golden run
+  was the regeneration only; its pass is the write, not a comparison).
+- The parent report.
