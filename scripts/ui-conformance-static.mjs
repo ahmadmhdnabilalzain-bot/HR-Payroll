@@ -16,10 +16,13 @@ const ROUTES = join(WEB, "e2e", "leak-routes.d");
 
 /** Seats tried in this order; a screen is audited as the first seat that
  * may open it. */
-export const SEATS = ["hr", "gm", "finance_officer", "accountant",
-  "pro_coordinator", "office_admin", "compliance_officer",
+export const SEATS = ["hr", "gm", "employee", "finance_officer",
+  "accountant", "pro_coordinator", "office_admin", "compliance_officer",
   "fleet_manager", "recruiter", "branch_manager", "manager", "it",
-  "employee", "auditor_readonly"];
+  "auditor_readonly",
+  // Grant seats nobody holds in the bank demo (demo/seats.ts): last, so
+  // they audit only a screen no seat in the menu may open.
+  "sales_manager", "sales_rep", "service_manager", "service_agent"];
 /** One screen per route shape: record ids are folded to ":id". */
 export const shape = (r) => r.replace(/\/[A-Za-z]*[-_]?\d[\w.-]*/g, "/:id");
 

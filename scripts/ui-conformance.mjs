@@ -100,6 +100,7 @@ async function waitFor(url, ms = 90000) {
 }
 
 async function pickSeat(page, seat) {
+  if (SEAT_NAME[seat] === undefined) throw new Error(`no menu seat: ${seat}`);
   await page.getByRole("button", { name: /Signed in as/ }).first().click();
   await page.getByRole("menuitemradio", { name: SEAT_NAME[seat] }).first()
     .click({ timeout: 5000 });

@@ -11,6 +11,7 @@ import { formatDayMonth, formatList } from "../i18n/format";
 import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { leaveHref } from "../timeoff/leaveHref";
 import { useItemLink } from "../ui/RowLink";
 import { useToast } from "../ui/Toast";
@@ -56,7 +57,7 @@ export function RequestList(p: { title: string; rows: RequestRow[];
   return (
     <section className={s.list} aria-label={p.title}>
       <h2 className={s.listTitle}>{p.title}</h2>
-      {p.rows.length === 0 ? <p className={s.empty}>{p.empty}</p> : (
+      {p.rows.length === 0 ? <Empty compact title={p.empty} /> : (
         <ul className={s.rows}>
           {p.rows.map((r) => {
             const type = types.find((x) => x.id === r.leaveTypeId);

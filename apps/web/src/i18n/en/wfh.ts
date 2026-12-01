@@ -28,7 +28,7 @@ export const wfh = {
   consentGranted: "You agreed on {date}.",
   consentDeclined: "You declined on {date}. Nothing is counted.",
   consentWithdrawn: "You withdrew on {date}. Nothing is counted.",
-  agree: "Agree",
+  agree: "Agree to the notice",
   decline: "Decline",
   withdraw: "Withdraw agreement",
   withdrawArchive: "Withdraw and archive my samples",

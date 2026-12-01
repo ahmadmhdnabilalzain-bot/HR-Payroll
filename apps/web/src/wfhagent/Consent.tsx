@@ -1,5 +1,6 @@
 import { formatDate } from "../i18n/format";
 import { Button } from "../ui/Button";
+import { Empty } from "../ui/templates";
 import { useWfh } from "./useWfh";
 import s from "./wfhagent.module.css";
 
@@ -37,7 +38,8 @@ export function Consent() {
       <h2 id="wfh-consent" className={s.title}>{t("wfh.consentTitle")}</h2>
       <p className={s.text}>{t("wfh.consentText",
         { version: w.noticeVersion })}</p>
-      <p className={s.text} role="status">{status}</p>
+      {c === undefined ? <Empty compact title={status} />
+        : <p className={s.text} role="status">{status}</p>}
       {!readOnly && (c?.decision === "granted" ? (
         <>
           <div className={s.row}>

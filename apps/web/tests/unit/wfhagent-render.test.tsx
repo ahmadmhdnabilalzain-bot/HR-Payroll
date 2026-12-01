@@ -56,7 +56,8 @@ describe("the work-from-home agent page", () => {
       expect(text()).toContain("No screenshots");
       expect(text()).toContain("No samples yet.");
       expect(screen.queryByTestId("wfh-indicator")).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Agree" }));
+      fireEvent.click(screen.getByRole("button",
+        { name: "Agree to the notice" }));
       fireEvent.click(screen.getByRole("button",
         { name: "Start demo agent" }));
       await waitFor(() => expect(screen.getByTestId("wfh-indicator"))

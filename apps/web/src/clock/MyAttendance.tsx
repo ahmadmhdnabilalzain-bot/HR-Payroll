@@ -91,6 +91,7 @@ function Month() {
         {days.map((x) => (
           <li key={x.date}>
             <button type="button" className={s.cell} data-kind={x.mark}
+              aria-haspopup="dialog"
               data-today={x.date === todayOf(data)}
               aria-label={`${dayText(x.date, "en")}: ${MARK[x.mark][1]}${
                 x.lateMinutes > 0 ? `, ${String(x.lateMinutes)} minutes late`

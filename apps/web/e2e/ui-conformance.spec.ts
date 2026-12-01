@@ -51,10 +51,14 @@ for (const [seat, list] of bySeat) {
       await page.goto("/");
       await page.getByRole("heading", { level: 1 }).first().waitFor();
       if (seat !== "hr") {
+        const who = NAME[seat];
+        // A seat the menu does not offer is a defect in the screen list
+        // (scripts/ui-conformance-static.mjs SEATS), named at once.
+        if (who === undefined) throw new Error(`no menu seat: ${seat}`);
         await page.getByRole("button", { name: /Signed in as/ }).first()
           .click();
-        await page.getByRole("menuitemradio", { name: NAME[seat] ?? /x/ })
-          .first().click();
+        await page.getByRole("menuitemradio", { name: who })
+          .first().click({ timeout: 10_000 });
         await page.waitForTimeout(300);
       }
       const worse: string[] = [];

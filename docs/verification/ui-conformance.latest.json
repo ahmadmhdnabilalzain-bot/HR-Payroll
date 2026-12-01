@@ -62,8 +62,8 @@
  {
   "key": "#/:id/subject/:id/:id",
   "hash": "#/review360/subject/r360-q4-2026/emp-017",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "review360",
   "area": "Other",
   "checks": {
@@ -85,8 +85,8 @@
  {
   "key": "#/absence/person/:id",
   "hash": "#/absence/person/emp-017",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "absence",
   "area": "Time and attendance",
   "checks": {
@@ -177,8 +177,8 @@
  {
   "key": "#/assist/scan",
   "hash": "#/assist/scan",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "assist",
   "area": "Other",
   "checks": {
@@ -752,8 +752,8 @@
  {
   "key": "#/docgaps/mine",
   "hash": "#/docgaps/mine",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "docgaps",
   "area": "Other",
   "checks": {
@@ -890,8 +890,8 @@
  {
   "key": "#/exppolicy/mine",
   "hash": "#/exppolicy/mine",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "exppolicy",
   "area": "Other",
   "checks": {
@@ -913,8 +913,8 @@
  {
   "key": "#/fleet/mine",
   "hash": "#/fleet/mine",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "fleet",
   "area": "Assets and IT",
   "checks": {
@@ -1497,8 +1497,8 @@
  {
   "key": "#/me/access-request",
   "hash": "#/me/access-request",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-requests",
   "area": "Operations",
   "checks": {
@@ -1509,7 +1509,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1520,8 +1520,8 @@
  {
   "key": "#/me/appraisal",
   "hash": "#/me/appraisal",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-appraisal",
   "area": "Performance",
   "checks": {
@@ -1566,8 +1566,8 @@
  {
   "key": "#/me/attendance",
   "hash": "#/me/attendance",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "clock",
   "area": "Time and attendance",
   "checks": {
@@ -1589,8 +1589,8 @@
  {
   "key": "#/me/calendar",
   "hash": "#/me/calendar",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-requests",
   "area": "Operations",
   "checks": {
@@ -1612,8 +1612,8 @@
  {
   "key": "#/me/change-details",
   "hash": "#/me/change-details",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-requests",
   "area": "Operations",
   "checks": {
@@ -1635,8 +1635,8 @@
  {
   "key": "#/me/clock",
   "hash": "#/me/clock",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "clock",
   "area": "Time and attendance",
   "checks": {
@@ -1647,7 +1647,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1658,8 +1658,8 @@
  {
   "key": "#/me/documents",
   "hash": "#/me/documents",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "me",
   "area": "Me",
   "checks": {
@@ -1681,8 +1681,8 @@
  {
   "key": "#/me/expenses",
   "hash": "#/me/expenses",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "nav",
   "area": "Me",
   "checks": {
@@ -1693,7 +1693,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1727,8 +1727,8 @@
  {
   "key": "#/me/hr-requests",
   "hash": "#/me/hr-requests",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-requests",
   "area": "Operations",
   "checks": {
@@ -1750,8 +1750,8 @@
  {
   "key": "#/me/kpis",
   "hash": "#/me/kpis",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "nav",
   "area": "Me",
   "checks": {
@@ -1773,8 +1773,8 @@
  {
   "key": "#/me/leave",
   "hash": "#/me/leave",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "me",
   "area": "Me",
   "checks": {
@@ -1785,7 +1785,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1796,8 +1796,8 @@
  {
   "key": "#/me/payslips",
   "hash": "#/me/payslips",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "me",
   "area": "Me",
   "checks": {
@@ -1842,8 +1842,8 @@
  {
   "key": "#/me/profile",
   "hash": "#/me/profile",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "me",
   "area": "Me",
   "checks": {
@@ -1865,8 +1865,8 @@
  {
   "key": "#/me/report-incident",
   "hash": "#/me/report-incident",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "time-finish",
   "area": "Time and attendance",
   "checks": {
@@ -1877,7 +1877,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true
@@ -1888,8 +1888,8 @@
  {
   "key": "#/me/requests",
   "hash": "#/me/requests",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "me",
   "area": "Me",
   "checks": {
@@ -1966,8 +1966,8 @@
  {
   "key": "#/me/sign",
   "hash": "#/me/sign",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-esign",
   "area": "Documents and PRO",
   "checks": {
@@ -2486,8 +2486,8 @@
  {
   "key": "#/people/team/org/:id",
   "hash": "#/people/team/org/emp-017",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "people-team",
   "area": "People",
   "checks": {
@@ -2497,19 +2497,13 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": false,
+   "flat": true,
    "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {
-   "flat": [
-    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
-    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
-    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
-   ]
-  },
+  "detail": {},
   "threw": null
  },
  {
@@ -2588,8 +2582,8 @@
  {
   "key": "#/pterms/person/:id",
   "hash": "#/pterms/person/emp-017",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "peopleterms",
   "area": "Other",
   "checks": {
@@ -2638,8 +2632,8 @@
  {
   "key": "#/suspension/person/:id",
   "hash": "#/suspension/person/emp-017",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "suspension",
   "area": "Other",
   "checks": {
@@ -2717,8 +2711,8 @@
  {
   "key": "#/warnings/person/:id",
   "hash": "#/warnings/person/emp-017",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "warnings",
   "area": "People",
   "checks": {
@@ -2740,8 +2734,8 @@
  {
   "key": "#/wfh-agent/me",
   "hash": "#/wfh-agent/me",
-  "seat": "sales_manager",
-  "rank": -1,
+  "seat": "employee",
+  "rank": 2,
   "module": "wfhagent",
   "area": "Other",
   "checks": {
@@ -2752,7 +2746,7 @@
    "title": true,
    "rows": true,
    "flat": true,
-   "empty": null,
+   "empty": true,
    "buttons": true,
    "numerals": true,
    "sidetab": true

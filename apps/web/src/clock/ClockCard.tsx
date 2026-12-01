@@ -5,6 +5,7 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { checksInInApp } from "../hrflags/workmode";
 import b from "../ui/button.module.css";
+import { Empty } from "../ui/templates";
 import { dayView, meOf, todayOf } from "./model";
 import { useClockActions, WORDS } from "./useClock";
 import s from "./clock.module.css";
@@ -84,7 +85,9 @@ export function ClockCard() {
         {waiting > 0 && <span className={s.badge}>
           {t("swMisc.clockWaitingCount", { count: waiting })}</span>}
       </div>
-      <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>
+      {v.phase === "not-in"
+        ? <Empty compact title={t(STATUS[v.phase]!)} />
+        : <p className={s.big} role="status">{t(STATUS[v.phase]!)}</p>}
       <p className={s.muted}>
         {sh === null || !sh.working ? t("swMisc.clockNoShift")
           : `Your shift today: ${sh.label}, ${sh.hours}.`}
