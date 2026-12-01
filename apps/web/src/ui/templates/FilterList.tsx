@@ -194,6 +194,8 @@ export function FilterList<T>(p: {
   useRowKeys(host);
   // The phone filter sheet is a popover: the chips are in the DOM once.
   const sheetId = useId();
+  // The card is named by the page title (one visible title per page).
+  const titleId = useId();
   // The primary action and the downloads sit in the card's header.
   const acts = p.actions === undefined && p.pdf === undefined ? undefined
     : p.pdf === undefined ? p.actions : <>{p.actions}<DownloadPdf
@@ -201,7 +203,7 @@ export function FilterList<T>(p: {
       source={() => p.pdf!(shown)} /></>;
   return (
     <div className={s.page}>
-      <PageHead title={p.title} lede={p.lede} state={p.state ?? {
+      <PageHead id={titleId} title={p.title} lede={p.lede} state={p.state ?? {
         word: p.rows.length === 0 ? t("tpl.stateEmpty")
           : t("tpl.stateRows", { n: p.rows.length }) }}
         back={p.back} crumbs={p.crumbs} meta={p.meta} />
@@ -214,14 +216,11 @@ export function FilterList<T>(p: {
           ))}
         </div>
       )}
-      <Card variant="flat" pad="none" className={s.lfCard}>
+      <Card as="section" variant="flat" pad="none" className={s.lfCard}
+        labelledBy={titleId}>
       <div className={s.lfHead}>
         <div className={s.lfTitleRow}>
-          {/* Not a heading: the page title is the one heading. */}
-          <div className={s.lfTitleBox}>
-            <span className={s.lfTitle}>{p.title}</span>
-            <span className={s.lfCount}>{p.rows.length}</span>
-          </div>
+          <span className={s.lfCount}>{p.rows.length}</span>
           {acts !== undefined && <div className={s.lfActs}>{acts}</div>}
         </div>
         {(searching || chipRow || (p.rows.length > 0 &&
