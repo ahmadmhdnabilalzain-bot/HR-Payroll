@@ -1,10 +1,11 @@
 import { fils } from "@payroll/engine";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { sheetOfCsv } from "../../lib/exportData";
 import b from "../../ui/button.module.css";
 import { DownloadData } from "../../ui/DownloadData";
+import { Card, SectionHeader } from "../../ui/kit";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import type { SetupErpSource } from "./source";
@@ -31,13 +32,15 @@ function Table(p: { label: string; head: string[]; ends?: number[];
   );
 }
 
-function Block(p: { title: string; hint?: string; children: React.ReactNode }) {
+/** A titled block: a kit card with its title and an optional hint. */
+function Block(p: { title: string; hint?: string; children: ReactNode }) {
+  const id = useId();
   return (
-    <section className={s.block}>
-      <h2 className={s.title}>{p.title}</h2>
+    <Card as="section">
+      <SectionHeader id={id} title={p.title} />
       {p.hint !== undefined && <p className={s.hint}>{p.hint}</p>}
-      {p.children}
-    </section>
+      <div className={s.body}>{p.children}</div>
+    </Card>
   );
 }
 

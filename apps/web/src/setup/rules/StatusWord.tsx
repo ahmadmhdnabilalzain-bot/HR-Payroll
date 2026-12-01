@@ -1,11 +1,12 @@
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
+import { StatusChip, type KitTone } from "../../ui/kit";
 import type { RuleStatus } from "./data";
-import s from "./rules.module.css";
 
-const TONE: Record<RuleStatus, string> = { official: "law",
-  secondary: "second", convention: "ours", hypothetical: "plain",
-  unsourced: "check" };
+/** ok -> positive, warn -> attention, stop -> critical, else neutral. */
+const TONE: Record<RuleStatus, KitTone> = { official: "positive",
+  secondary: "attention", convention: "neutral", hypothetical: "neutral",
+  unsourced: "critical" };
 
 /** The words of `STATUS_WORD` and `STATUS_MEANS` of data.ts. */
 export const WORD_KEY: Record<RuleStatus, MessageKey> = {
@@ -17,12 +18,10 @@ export const MEANS_KEY: Record<RuleStatus, MessageKey> = {
   convention: "swSetup.stmConvention", hypothetical: "swSetup.stmHypothetical",
   unsourced: "swSetup.stmUnsourced" };
 
-/** The source status as a word with a dot (never colour alone). */
+/** The source status as a kit status chip: a word, never colour alone. */
 export function StatusWord(p: { status: RuleStatus }) {
   const { t } = useLocale();
   return (
-    <span className={s.status} data-tone={TONE[p.status]}>
-      {t(WORD_KEY[p.status])}
-    </span>
+    <StatusChip tone={TONE[p.status]}>{t(WORD_KEY[p.status])}</StatusChip>
   );
 }
