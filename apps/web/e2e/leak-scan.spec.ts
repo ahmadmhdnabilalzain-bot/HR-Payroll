@@ -115,19 +115,46 @@ async function openExplains(page: Page): Promise<string[]> {
 }
 
 /**
- * Turns the development plans switch on as HR (the switch is in the
- * demo state, so it holds for every seat after it). Idempotent: a switch
- * that is already on is left alone.
+ * The module switches the scan turns on with the address: `?on=` is
+ * read when the app loads (tenant/tenant.ts), so a load of the same
+ * address sets them, not a route. Pay to several accounts and the
+ * direct bank payment status (e2e/leak-routes.s/pay-extras.json).
+ */
+const MODULE_SWITCHES = ["acct-split", "bank-status"];
+
+/**
+ * Turns the features on as HR, before the walk: the module switches
+ * (by the address), the development plans (a switch in the demo state,
+ * so it holds for every seat after it), and the bank's Direct bank
+ * payment setting with one supplier batch sent over the Demo channel,
+ * so the status page shows its amounts. Idempotent: a switch that is
+ * already on is left alone.
  */
 async function switchOnFeatures(page: Page): Promise<void> {
+  await page.goto(`/?on=${MODULE_SWITCHES.join(",")}`);
+  await page.getByRole("heading", { level: 1 }).waitFor();
+  await pickRole(page, "hr");
   await page.evaluate(() => { location.hash = "#/talent-extras"; });
   const row = page.locator('[data-feature="devplan"]');
   await expect(row).toBeVisible();
-  if (!(await row.getByRole("button", { name: "Switch on" }).count())) {
-    return;
+  if (await row.getByRole("button", { name: "Switch on" }).count()) {
+    await row.getByRole("button", { name: "Switch on" }).click();
+    await expect(row).toContainText("On");
   }
-  await row.getByRole("button", { name: "Switch on" }).click();
-  await expect(row).toContainText("On");
+  await page.evaluate(() => { location.hash = "#/bankchan/status"; });
+  const direct = page.getByRole("button", {
+    name: "Turn on Direct bank payment" });
+  if (await direct.count()) {
+    await direct.click();
+    await expect(page.getByText(/^Direct bank payment is on\./))
+      .toBeVisible();
+  }
+  await page.evaluate(() => {
+    location.hash = "#/bankchan/supplier/batch-s2";
+  });
+  const send = page.getByRole("button", {
+    name: "Send over the Demo channel" });
+  if (await send.count()) await send.click();
 }
 
 async function pickRole(page: Page, role: Role): Promise<void> {
