@@ -1,4 +1,3 @@
-import { ar } from "./ar";
 import { en, type EnCatalog } from "./en";
 import { wordVars, wpsShown } from "../tenant/tenant";
 import type { Lang } from "./types";
@@ -24,10 +23,35 @@ export function flatten(catalog: object): Record<string, Value> {
   return out;
 }
 
-const FLAT: Record<Lang, Record<string, Value>> = {
-  en: flatten(en),
-  ar: flatten(ar),
-};
+/** English is always here; it is the fallback for everything. */
+const EN_FLAT: Record<string, Value> = flatten(en);
+
+/**
+ * The Arabic table is not in the first load: it arrives with one
+ * chunk, on demand (`loadArabic`). Until it is in place, Arabic text
+ * falls back to English, never to a bare key.
+ */
+let AR_FLAT: Record<string, Value> | null = null;
+let arLoading: Promise<void> | null = null;
+
+/** Whether the Arabic catalogue is in place. */
+export function arabicReady(): boolean {
+  return AR_FLAT !== null;
+}
+
+/**
+ * Loads the Arabic catalogue once. Resolves when it is in place and
+ * rejects when its chunk cannot be fetched (the next call tries again).
+ */
+export function loadArabic(): Promise<void> {
+  arLoading ??= import("./ar").then(({ ar }) => {
+    AR_FLAT = flatten(ar);
+  }, (error: unknown) => {
+    arLoading = null;
+    throw error;
+  });
+  return arLoading;
+}
 
 /** Unknown placeholders stay visible, so a missing var is noticed. */
 function fill(text: string, vars: Vars): string {
@@ -46,12 +70,13 @@ function pick(value: Value, lang: Lang, vars: Vars): string {
 }
 
 export function hasMessage(key: string): key is MessageKey {
-  return Object.hasOwn(FLAT.en, key);
+  return Object.hasOwn(EN_FLAT, key);
 }
 
 export function createT(lang: Lang): T {
   return (key, vars = {}) => {
-    const value = FLAT[lang][key];
+    const table = lang === "ar" && AR_FLAT !== null ? AR_FLAT : EN_FLAT;
+    const value = table[key];
     if (value === undefined) return key;
     // The tenant words fill `{theEmployer}`-style placeholders; a
     // variable the caller passes wins.

@@ -30,6 +30,7 @@ import { markOpeningSeen, opensAtFirstLoad, useWelcome }
 import s from "./App.module.css";
 import { seatOf } from "./nav/seats";
 import { UxShell } from "./ux/shell/UxShell";
+import { Loading } from "./ui/templates/Loading";
 
 /** The opening's chunk did not load: go straight to the product. */
 function NoOpening(p: { onDone: (() => void) | undefined }) {
@@ -67,6 +68,9 @@ const CompanyStatus = lazy(() => import("./shell/CompanyStatus"));
 /** The demo shell: ribbon, slim top bar, one section, the palette. */
 export function App() {
   const { lang, t } = useLocale();
+  // A lazy page draws its own layout's skeleton while its code arrives;
+  // the bars and the rail stay outside this boundary, so they work.
+  const loading = <Loading label={t("kit.loading")} />;
   const { data, state } = useDemo();
   const route = useRoute();
   const atWelcome = useWelcome();
@@ -134,20 +138,20 @@ export function App() {
   );
   if (route.section === "pro" && route.unknown !== true) {
     const Portal = VIEWS.pro;
-    return Portal === undefined ? null : <Suspense fallback={null}>
+    return Portal === undefined ? null : <Suspense fallback={loading}>
       <Portal rest={route.rest} /></Suspense>;
   }
   // The career page opens to anyone, signed in or not (src/postings).
   if (route.section === "careers" && route.unknown !== true) {
     const Careers = VIEWS.careers;
-    return Careers === undefined ? null : <Suspense fallback={null}>
+    return Careers === undefined ? null : <Suspense fallback={loading}>
       <Careers rest={route.rest} /></Suspense>;
   }
   // The concerns page, the leaver's survey and a data room link open
   // outside the shell (src/intel/people/parts.tsx): no sign-in, no bar.
   if (route.section === "intel" && isOutside(route.rest)) {
     const Page = VIEWS.intel;
-    return Page === undefined ? null : <Suspense fallback={null}>
+    return Page === undefined ? null : <Suspense fallback={loading}>
       <Page rest={route.rest} /></Suspense>;
   }
   if (!state.signedIn && !atWelcome) {
@@ -192,7 +196,7 @@ export function App() {
               <RouteBoundary resetKey={`${shown}/${route.rest.join("/")}`}>
                 {route.unknown === true ? <Outside key="missing" missing /> : <>
                   {allowed && <GroupTabs route={route} />}
-                  {allowed ? <Suspense fallback={null}>
+                  {allowed ? <Suspense fallback={loading}>
                     <View key={shown} rest={route.rest} /></Suspense>
                   : <Outside key={`outside-${shown}`} />}
                 </>}

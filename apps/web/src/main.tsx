@@ -16,8 +16,10 @@ import { bootApi } from "./api/boot";
 import { loadDemoSource } from "./demo/data/load";
 import { loadRunSource } from "./demo/data/run-load";
 import { loadPayFx } from "./payfx/load";
+import { loadPrefs } from "./lib/prefs";
 import { DemoProvider } from "./demo/state";
 import { LocaleProvider } from "./i18n/LocaleProvider";
+import { loadArabic } from "./i18n/t";
 import { SessionClockContext } from "./session/clock";
 import type { Clock } from "./session/machine";
 import { SessionReminder } from "./session/SessionReminder";
@@ -72,8 +74,13 @@ const API = bootApi({
 
 const root = document.getElementById("root");
 try {
+  // Arabic is one more chunk, awaited only for a saved Arabic choice so
+  // the first Arabic paint is Arabic. A failed chunk falls back to
+  // English text (t.ts) rather than a boot failure.
+  const arabic = loadPrefs().lang === "ar"
+    ? loadArabic().catch(() => undefined) : undefined;
   const [source] = await Promise.all([loadDemoSource(), loadRunSource(),
-    loadPayFx()]);
+    loadPayFx(), arabic]);
   if (root !== null) {
     // A throw React cannot hand to a boundary (the locale provider, the
     // panel itself) ends here, not in a blank page.
