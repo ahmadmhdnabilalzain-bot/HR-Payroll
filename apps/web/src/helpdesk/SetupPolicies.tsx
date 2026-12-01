@@ -12,8 +12,20 @@ import c from "./setup.module.css";
 
 type Draft = Record<Priority, { first: string; resolve: string }>;
 
-const whole = (t: string): number => /^\d{1,6}$/.test(t.trim())
-  ? Number(t) : -1;
+/**
+ * A target is typed as a length of time: "90", "90m", "4h", "1h 30m".
+ * A bare number is minutes. Anything else is -1 (not a time).
+ */
+const minutesOf = (t: string): number => {
+  const m = /^(?:(\d{1,4})\s*h)?\s*(?:(\d{1,6})\s*m?)?$/i.exec(t.trim());
+  if (m === null || (m[1] === undefined && m[2] === undefined)) return -1;
+  return Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0);
+};
+/** The same time as it is edited: "40h", "90m" or "1h 30m". */
+const timeText = (min: number): string => {
+  const h = Math.floor(min / 60), r = min % 60;
+  return h === 0 ? `${r}m` : r === 0 ? `${h}h` : `${h}h ${r}m`;
+};
 const prName = (desk: Desk, p: Priority): string =>
   desk.say(`core.pr.${p}` as WordKey);
 
@@ -24,12 +36,12 @@ function Editor(p: { desk: Desk; pol: SlaPolicy; done: () => void }) {
   const [nameAr, setNameAr] = useState(pol.name.ar);
   const [cal, setCal] = useState(pol.calendar);
   const [d, setD] = useState<Draft>(() => Object.fromEntries(
-    PRIORITIES.map((x) => [x, { first: String(pol.targets[x].firstMin),
-      resolve: String(pol.targets[x].resolveMin) }])) as Draft);
+    PRIORITIES.map((x) => [x, { first: timeText(pol.targets[x].firstMin),
+      resolve: timeText(pol.targets[x].resolveMin) }])) as Draft);
   const lines: string[] = nameEn.trim() === "" ? [say("set.err.pname")]
     : [];
   for (const x of PRIORITIES) {
-    const f = whole(d[x].first), r = whole(d[x].resolve);
+    const f = minutesOf(d[x].first), r = minutesOf(d[x].resolve);
     if (f < 1 || r < 1 || f > 86400 || r > 86400) {
       lines.push(say("set.err.num", { priority: prName(desk, x) }));
     } else if (r < f) {
@@ -40,7 +52,8 @@ function Editor(p: { desk: Desk; pol: SlaPolicy; done: () => void }) {
     setD({ ...d, [x]: { ...d[x], [k]: v } });
   const save = (): void => {
     const targets = Object.fromEntries(PRIORITIES.map((x) => [x,
-      { firstMin: whole(d[x].first), resolveMin: whole(d[x].resolve) }])) as
+      { firstMin: minutesOf(d[x].first),
+        resolveMin: minutesOf(d[x].resolve) }])) as
       SlaPolicy["targets"];
     desk.act({ type: "hd-policy-save", by: desk.me, at: desk.now,
       policy: { id: pol.id, name: { en: nameEn, ar: nameAr },
@@ -62,11 +75,11 @@ function Editor(p: { desk: Desk; pol: SlaPolicy; done: () => void }) {
       <div className={c.targets}>
         {PRIORITIES.map((x) => <div key={x} className={s.grid2}>
           <Text label={say("set.p.firstIn", { priority: prName(desk, x) })}
-            value={d[x].first} dir="ltr" numeric
+            value={d[x].first} dir="ltr"
             onChange={(v) => patch(x, "first", v)} />
           <Text label={say("set.p.resolveIn",
             { priority: prName(desk, x) })} value={d[x].resolve} dir="ltr"
-          numeric onChange={(v) => patch(x, "resolve", v)} />
+          onChange={(v) => patch(x, "resolve", v)} />
         </div>)}
       </div>
       <Problems title={say("set.problems")} lines={lines} />
