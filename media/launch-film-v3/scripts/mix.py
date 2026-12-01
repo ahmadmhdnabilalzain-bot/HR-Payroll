@@ -40,7 +40,7 @@ fi_ = int(1.6 * SR); m[:fi_] *= (0.5 - 0.5 * np.cos(np.pi * np.arange(fi_) / fi_
 bn = int(5.0 * SR); tb = np.arange(bn) / SR; benv = np.where(tb < 0.7, 10 ** (-26 * (1 - tb / 0.7) / 20), 1.0) * np.minimum(1, tb / 0.03) * (0.5 + 0.5 * np.cos(np.pi * np.clip((tb - 3.2) / 1.8, 0, 1)))   # rises evenly in decibels, holds through the first lines, then leaves
 air = sosfilt(butter(2, [250, 2200], btype='band', fs=SR, output='sos'), rng.standard_normal(bn)); tone = sum(np.sin(2 * np.pi * f_ * tb) * a_ for f_, a_ in [(73.4, 1.0), (110.0, 0.6), (146.8, 0.35)])
 bed = (0.3 * air / np.abs(air).max() + 0.7 * tone / np.abs(tone).max()) * benv; bed = np.stack([bed, bed], 1)                                      # the bed is mono too: no offset between channels
-vlev = 20 * np.log10(np.sqrt((v[np.abs(v[:, 0]) > 0.01] ** 2).mean()) + 1e-9); bed *= gain(vlev - 2.3) / (np.sqrt((bed[int(0.8 * SR): int(1.6 * SR)] ** 2).mean()) + 1e-9)
+vlev = 20 * np.log10(np.sqrt((v[np.abs(v[:, 0]) > 0.01] ** 2).mean()) + 1e-9); bed *= gain(vlev - float(os.environ.get('BED_UNDER', '9.0'))) / (np.sqrt((bed[int(0.8 * SR): int(1.6 * SR)] ** 2).mean()) + 1e-9)
 m[:bn] += bed[: min(bn, N)]                                         # the entrance belongs to the music stem
 # effects: whoosh on cuts, low hit on hits, tick on ticks; moved off words by up to 0.2 s
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], btype="band", fs=SR, output="sos"), x)

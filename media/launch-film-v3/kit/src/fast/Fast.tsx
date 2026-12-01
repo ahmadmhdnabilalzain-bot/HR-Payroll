@@ -107,7 +107,7 @@ export const Chips: React.FC<{ t0: number; ox: number; oy: number; line?: string
       {CHIPS.map(([label, w, x, y], i) => {
         const at = wordIn(v, line, w), k = p(t, at - 0.05, 0.6), drift = t - at;
         const far = p(t, farAt, 0.9, "io");                  // "each in a different place": they pull apart
-        const cx = x + Math.sin(drift * 0.9 + i) * 10 + (x - 960) * 0.4 * far, cy = y + (1 - k) * 28 + Math.cos(drift * 0.7 + i * 2) * 8 + (y - 480) * 0.36 * far;      // each chip arrives in its own place, never across another
+        const cx = x + Math.sin(drift * 0.9 + i) * 10 + (x - 960) * 0.22 * far, cy = y + (1 - k) * 28 + Math.cos(drift * 0.7 + i * 2) * 8 + (y - 480) * 0.2 * far;      // each chip arrives in its own place, never across another
         return (
           <div key={label} style={{ position: "absolute", left: cx, top: cy, transform: `translate(-50%,-50%) scale(${lerp(0.8, 1, k) + drift * 0.01}) rotate(${(i % 2 ? 1 : -1) * (2.5 - k * 2.5) + Math.sin(drift + i) * 0.6}deg)`, opacity: (t >= at - 0.05 ? k : 0) * (1 - gone), filter: ((1 - k) * 8 + gone * 10) > 0.05 ? `blur(${(1 - k) * 8 + gone * 10}px)` : undefined, fontFamily: FONT, fontSize: 54, fontWeight: 600, letterSpacing: -1.2, color: C.ink, background: "rgba(244,246,248,0.94)", borderRadius: 16, padding: "14px 30px", boxShadow: "0 24px 70px rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>{label}</div>
         );
@@ -119,18 +119,18 @@ export const Chips: React.FC<{ t0: number; ox: number; oy: number; line?: string
 /* ---------------------------------------------------------------- the figure */
 export const Counter: React.FC<{ line?: string; t0?: number }> = ({ line = "o7_0", t0 = 14.0 }) => {
   const t = useT();
-  const k = p(t, 0.05, 0.5, "out"), v = 933730.94;      // the figure is never shown at any value but its own
+  const k = p(t, 0.05, 0.5, "out"), v = 933730.94, capc = useCap();      // the figure is never shown at any value but its own
   const s = v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), [a, b] = s.split(".");
   const lock = p(t, 0.8, 0.25);
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink }}>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(201,204,209,0.12) 0%, rgba(201,204,209,0) 70%)", transform: `scale(${1 + t * 0.05})` }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.g5, fontWeight: 500, opacity: p(t, 0, 0.2) }}>OCTOBER · NET PAY</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 320, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, transform: `scale(${lerp(0.9, 1, p(t, 0, 0.3)) + lock * 0.03 + t * 0.012})`, filter: ((1 - k) * 5) > 0.05 ? `blur(${(1 - k) * 5}px)` : undefined }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 250, textAlign: "center", fontFamily: FONT, fontSize: 30, letterSpacing: 6, color: C.g5, fontWeight: 500, opacity: p(t, 0, 0.2) * capc }}>OCTOBER · NET PAY</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 320, textAlign: "center", fontFamily: FONT, fontFeatureSettings: NUMS, color: C.paper, opacity: p(t, 0.02, 0.3) * capc, transform: `translateY(${(1 - p(t, 0.02, 0.3)) * 40}px) scale(${1 + lock * 0.03 + t * 0.012})` }}>
         <span style={{ fontSize: 60, fontWeight: 500, color: C.g5, marginRight: 26, verticalAlign: "baseline" }}>AED</span>
-        {a.split(",").map((g, i) => { const q = p(t, 0.05 + i * 0.13, 0.3, "out"); return <span key={i} style={{ display: "inline-block", fontSize: 300, fontWeight: 500, letterSpacing: -10, opacity: q, transform: `translateY(${(1 - q) * 60}px)` }}>{i ? "," : ""}{g}</span>; })}<span style={{ display: "inline-block", fontSize: 120, fontWeight: 500, color: C.g3, opacity: p(t, 0.31, 0.3, "out"), transform: `translateY(${(1 - p(t, 0.31, 0.3, "out")) * 60}px)` }}>.{b}</span>
+        <span style={{ fontSize: 300, fontWeight: 500, letterSpacing: -10 }}>{a}</span><span style={{ fontSize: 120, fontWeight: 500, color: C.g3 }}>.{b}</span>
       </div>
-      <div style={{ position: "absolute", left: W / 2 - 620 * lock, width: 1240 * lock, top: 700, height: 6, borderRadius: 3, background: C.warm }} />
+      <div style={{ position: "absolute", left: W / 2 - 620 * lock, width: 1240 * lock, top: 700, height: 6, borderRadius: 3, background: C.warm, opacity: capc }} />
       <Words line={line} y={770} size={96} center hot="this" t0={t0} />
       <Grain />
     </AbsoluteFill>
@@ -196,7 +196,7 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
   const pw = 960, ph = Math.min(640, (pw * r[3]) / r[2]), w2 = (ph * r[2]) / r[3] < pw ? (ph * r[2]) / r[3] : pw;
   const cx = side > 0 ? W - 170 - w2 / 2 : 170 + w2 / 2, cy = H / 2 + 6;        // the plane stays inside a 5 % safe margin for the whole shot
   const ry = -side * (lerp(24, 13, ent) - k * 8), blur = 0, cap = useCap();
-  const sp = swap ? p(t, later!.at, 0.45, "io") : 1;
+  const sp = swap ? p(t, later!.at, 0.3, "io") : 1;
   return (
     <AbsoluteFill style={{ backgroundColor: C.ink, overflow: "hidden" }}>
       {bg ? (<>
@@ -208,11 +208,11 @@ export const PlaneShot: React.FC<PS> = ({ src, region = DEF, kicker, head, bg, b
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at ${side > 0 ? 68 : 32}% 45%, rgba(201,204,209,0.14) 0%, rgba(201,204,209,0) 72%)`, transform: `scale(${1 + k * 0.08})` }} />
       </>)}
       <div style={{ position: "absolute", inset: 0, perspective: 2200, perspectiveOrigin: `${(cx / W) * 100}% 50%` }}>
-        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${-side * k * 46}px) translateZ(${lerp(-340, -60, ent) + k * 90}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: Math.min(1, ent * 2.5) }}>
+        <div style={{ position: "absolute", left: cx - w2 / 2, top: cy - ph / 2, width: w2, height: ph, transform: `translateX(${-side * k * 46}px) translateZ(${lerp(-340, -60, ent) + k * 90}px) rotateY(${ry}deg) rotateX(${lerp(9, 3.5, ent) - k * 1.5}deg)`, filter: blur > 0.6 ? `blur(${blur}px)` : undefined, opacity: 1 }}>
           <div style={{ position: "absolute", inset: 0, borderRadius: 24, overflow: "hidden", backgroundColor: "#fff", boxShadow: "0 70px 180px rgba(0,0,0,0.65), 0 0 0 1.5px rgba(255,255,255,0.16)" }}>
             <div style={{ position: "absolute", inset: 0, backgroundColor: "#fff", ...cropStyle(s2, r, w2), transform: swap ? `translateY(${(1 - sp) * 100}%)` : undefined, boxShadow: swap ? "0 -30px 60px rgba(0,0,0,0.25)" : undefined, zIndex: 1 }} />
             {swap ? <div style={{ position: "absolute", inset: 0, ...cropStyle(src, region, w2) }} /> : null}
-            {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}`, zIndex: 2 }} /> : null}
+            {mark ? <div style={{ position: "absolute", left: ((mark[0] - r[0]) * w2) / r[2], top: ((mark[1] - r[1]) * w2) / r[2], width: ((mark[2] * w2) / r[2]) * p(t, later ? later.at + 0.5 : 0.55, 0.5, "io"), height: (mark[3] * w2) / r[2], background: "rgba(240,182,90,0.26)", borderBottom: `4px solid ${C.warm}`, zIndex: 2 }} /> : null}
             <div style={{ position: "absolute", left: 0, right: 0, top: `${(k * 130) - 15}%`, height: 90, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%)", opacity: 0.35 }} />
           </div>
         </div>

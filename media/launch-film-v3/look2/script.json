@@ -2,15 +2,15 @@
  "voice": "am_fenrir",
  "lang": "en-us",
  "fps": 30,
- "total": 44.0,
+ "total": 47.0,
  "speed": 0.81,
  "scenes": [
   {
    "id": "k",
    "name": "k",
    "start": 0,
-   "end": 44,
-   "lead": 0.25,
+   "end": 47,
+   "lead": 0.95,
    "lines": [
     {
      "id": "k0",
@@ -19,7 +19,7 @@
     {
      "id": "k1",
      "text": "Every name. Every figure. Checked before it is sent.",
-     "gap": 0.0
+     "gap": 0.06
     },
     {
      "id": "k2",
@@ -48,9 +48,14 @@
      "gap": 0.1
     },
     {
+     "id": "k8",
+     "text": "The answer is on the page: who left, who joined, what changed.",
+     "gap": 0.06
+    },
+    {
      "id": "k7",
      "text": "One platform for your people, your payroll, your finance and your controls.",
-     "gap": 0.1
+     "gap": 0.06
     },
     {
      "id": "k9",
@@ -59,8 +64,9 @@
     },
     {
      "id": "k10",
-     "text": "Documents, contracts and visas in one place, flagged before they expire.",
-     "gap": 0.05
+     "text": "Visas, I.D.s and labour cards in one place, flagged before they expire.",
+     "gap": 0.05,
+     "say": "Visas, I Ds and labour cards in one place, flagged before they expire."
     },
     {
      "id": "k11",

@@ -52,6 +52,15 @@ the post captions. Nothing is rendered with copy that has not passed section 5.
 
 On-screen words follow the same rules and are shorter than the voice: a label of one to three words, a
 headline of at most six. A headline never repeats the voice word for word; it names the thing on screen.
+One exception, stated so it is not argued each time: a **word-timed line** (words that appear one by one as
+they are spoken, over footage, with no product screen) may quote the voice; it is the voice made visible. A
+headline beside a product screen may not.
+
+Lessons from the opening's reviews (1 Dec): name the subject in the first sentence ("payroll" is now the
+last word of line one); a question asked on screen is answered in the next shot, not three shots later; a line
+about what the product catches early is shown over items still to come, never over items already late; the
+voice names only what the screen shows ("Visas, IDs and labour cards", not "contracts", over a list of visas,
+IDs and labour cards).
 
 ## 4. The overview's opening line
 
