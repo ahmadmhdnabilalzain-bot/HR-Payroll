@@ -56,7 +56,13 @@ describe("claims to the ledger", () => {
       .toBeTruthy();
     const three = claimRow(c, "CLM-S3");
     expect(within(three).getByText(/^Declined: /)).toBeTruthy();
-    expect(within(three).queryByRole("link")).toBeNull();
+    // A declined claim has no journal link; the only link on the row is
+    // the claimant's name, which goes to the person record.
+    expect(within(three).queryByRole("link", { name: "Open the journal" }))
+      .toBeNull();
+    const links = within(three).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]!.getAttribute("href")).toBe(hrefOf("people", "emp-020"));
     expect(c.textContent).toMatch(/486\.00/);
   });
 
