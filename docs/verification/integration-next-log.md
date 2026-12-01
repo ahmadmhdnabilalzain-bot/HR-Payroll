@@ -27,3 +27,4 @@ apps/web typecheck: tests/unit/resume.test.ts(100,28): error TS2590: Expression 
 AssertionError: expected [ '#/books/recurring: empty' ] to deeply equal []
 ```
 
+- FINAL full suites on 362ab5fb9: web unit (apps/web: pnpm vitest run tests/unit) exit 1, 684 files (683 passed, 1 failed), 8404 tests (8402 passed, 1 skipped, 1 failed). The one failure: tests/unit/helpdesk-server.test.ts > 'are exactly the listed files' (support-access registers the helpdesk-read scope in five files; the test's allow-list does not list them; not changed, since the brief forbids adding allow entries). Engine unit (packages/engine: pnpm vitest run) exit 0, 126 files, 1824 tests passed. Merged on this branch: b1-security-signin, b5-pension, c2-pay-extras, b2-performance-talent, b3-preboarding-benefits. Skipped: b4-hiring, b7-finance-connectors.
