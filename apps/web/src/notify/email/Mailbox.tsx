@@ -8,7 +8,7 @@ import { isEssential, unsubscribeOffered, type EmailKind }
 import { linkOf } from "./channel";
 import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
-import { noticesOn } from "../gate";
+import { digestHidden, noticesOn } from "../gate";
 import s from "./email.module.css";
 
 const channel = demoMailbox();
@@ -27,7 +27,7 @@ export function Mailbox() {
   const pref = prefOf(ne, me);
   const all = state.role === "hr" || state.role === "gm";
   const rows = ne.log.filter((e) => e.state === "delivered" &&
-    (all || e.employeeId === me) && e.reason !== "in-digest");
+    (all || e.employeeId === me));
   return (
     <div className={s.page}>
       <PageHead title={t("mailTitle")} lede={t("mailLede")} />
@@ -40,6 +40,7 @@ export function Mailbox() {
             const r = channel.prepare({ kind: e.kind, to: e.to,
               params: e.params, language: e.language, seq: e.seq });
             if (!r.ok) return null;
+            if (digestHidden(e.reason, noticesOn())) return null;
             const L = e.language;
             const own = e.employeeId === me;
             const kind = e.kind as EmailKind;

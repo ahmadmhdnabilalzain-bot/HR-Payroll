@@ -8,3 +8,10 @@
 import { featureOn } from "../feature-switch/mirror";
 
 export const noticesOn = (): boolean => featureOn("notices");
+
+/**
+ * A held notice sent inside the daily digest is shown only through the
+ * digest mail. Only with the notices switch on can such a row be hidden.
+ */
+export const digestHidden = (reason: string, on: boolean): boolean =>
+  on && reason === "in-digest";
