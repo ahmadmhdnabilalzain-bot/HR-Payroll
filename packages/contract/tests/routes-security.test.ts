@@ -9,8 +9,9 @@ describe("SECURITY_ROUTES (B1 security controls)", () => {
     expect(SECURITY_ROUTES.filter((r) => r.auth === "tenant").length)
       .toBe(11);
   });
-  it("the API has 532 routes: the prior 519 plus these 13", () => {
-    expect(ROUTES.length).toBe(532);
+  it("the API has 538 routes: the prior 519, these 13, and 6 merged " +
+    "from integration-s2", () => {
+    expect(ROUTES.length).toBe(538);
   });
   it("no security route is an MFA route (switches, not step-up)", () => {
     expect(SECURITY_ROUTES.filter((r) => r.mfa).length).toBe(0);
