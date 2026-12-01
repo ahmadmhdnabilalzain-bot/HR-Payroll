@@ -96,6 +96,8 @@ export * from "./exppolicy";
 export * from "./airticket";
 export * from "./bulk";
 export * from "./messaging";
+export * from "./directory/index";
+export * from "./esign-provider";
 export * from "./privacy/anonymise";
 
 export * from "./warnings";
