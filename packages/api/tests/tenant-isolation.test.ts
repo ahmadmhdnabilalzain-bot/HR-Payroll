@@ -113,7 +113,7 @@ describe("tenant isolation, every table, as the other company", () => {
       const before = await admin.query<{ n: bigint }>(
         `SELECT count(*) AS n FROM ${t} WHERE ${col} = $1`, [COMPANY_A]);
       const why = await refused(() => asBPolicyOnly((tx) => tx.query(
-        `INSERT INTO ${t} SELECT * FROM
+        `INSERT INTO ${t} OVERRIDING SYSTEM VALUE SELECT * FROM
          jsonb_populate_record(NULL::${t}, $1::jsonb)`, [a.j])));
       if (why === null) problems.push(`${t}: B inserted a row for A`);
       else if (!REFUSED.test(why)) problems.push(`${t}: ${why}`);
