@@ -91,7 +91,7 @@ export function DashboardHr() {
           note={phrase(beforeApproval(data, state))}>
           <BeforeSignOffItems />
         </Panel>
-        <Panel id="dash-nat" wide title={t("swReports.dbNat")}
+        <Panel id="dash-nat" title={t("swReports.dbNat")}
           href="#/reports/nationality"
           note={t("swReports.dbNatNote", { total: nat.total,
             date: formatDate(nat.asOf, lang) })}>
@@ -101,7 +101,7 @@ export function DashboardHr() {
             slices={topSlices(nat.rows.map((r) => ({ name: r.name,
               count: r.count })), 4)} />
         </Panel>
-        <Panel id="dash-dept" wide title={t("swReports.dbDept")}
+        <Panel id="dash-dept" title={t("swReports.dbDept")}
           href="#/reports/headcount" note={t("swReports.dbEmployed")}>
           <HBars label={t("swReports.dbDept")} rows={[...src.departments]
             .sort((a, b) => b.now - a.now).map((d) => ({ key: d.name,
@@ -179,7 +179,7 @@ export function DashboardExec() {
           note={phrase(beforeApproval(data, state))}>
           <BeforeSignOffItems />
         </Panel>
-        <Panel id="dash-trend" wide title={t("swReports.dbTrend")}
+        <Panel id="dash-trend" title={t("swReports.dbTrend")}
           href="#/reports/trend"
           note={t("swReports.dbTrendNote", { from: src.months[1]!.label
             .slice(0, 3), to: now.label })}>
@@ -188,7 +188,7 @@ export function DashboardExec() {
             label={t("swReports.dbChangeLabel",
               { run: runWord.toLowerCase() })} />
         </Panel>
-        <Panel id="dash-cost" wide title={t("swReports.dbCost")}
+        <Panel id="dash-cost" title={t("swReports.dbCost")}
           href="#/reports/departments"
           note={t("swReports.dbCostNote", { month: now.label })}>
           <HBars label={t("swReports.dbCost")} rows={deptView(data)

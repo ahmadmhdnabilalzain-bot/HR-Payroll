@@ -211,15 +211,24 @@
 
 /* ---- Panels ------------------------------------------------------ */
 
+/* Twelve columns: two panels side by side from 900 px, one column on
+ * phone; a wide panel always takes the whole row. */
 .panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
 }
 
 .panel {
+  grid-column: 1 / -1;
   block-size: 100%;
   min-inline-size: 0;
+}
+
+@media (min-width: 900px) {
+  .panels > .panel:not(.wide) {
+    grid-column: span 6;
+  }
 }
 
 .wide {
@@ -243,26 +252,10 @@
   }
 }
 
+/* The panel's title row is the kit SectionHeader; this class is the
+ * hook for the title's hover underline (see .panelBody above). */
 .panelHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-}
-
-.panelTitle {
-  margin: 0;
-  font-size: 17px;
-  line-height: 22px;
-  font-weight: 600;
-}
-
-.panelNote {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 13px;
-  line-height: 18px;
+  min-inline-size: 0;
 }
 
 /* ---- Trend chart ------------------------------------------------- */
