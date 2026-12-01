@@ -31,6 +31,13 @@ export const FEATURE: Record<TalentId, { title: Pair; what: Pair;
     ar: "الأدوار الحرجة والخلفاء ودرجة الجاهزية وقوة البدلاء والتقارير. " +
       "للموارد البشرية والمدير العام فقط." },
     href: "#/talent-succession" },
+  devplan: {
+    title: { en: "Development plans", ar: "خطط التطوير" },
+    what: { en: "A plan per person with goals, skills to grow, dated " +
+      "actions, check-ins and a sign-off by the manager and the employee.",
+    ar: "خطة لكل موظف تتضمن الأهداف والمهارات والإجراءات المؤرخة " +
+      "ومتابعات التقدم وتوقيع المدير والموظف." },
+    href: "#/talent-devplan" },
   payprop: {
     title: { en: "Performance pay proposals",
       ar: "مقترحات الأجر المرتبط بالأداء" },
@@ -43,10 +50,10 @@ export const FEATURE: Record<TalentId, { title: Pair; what: Pair;
 
 export const W = {
   title: { en: "Talent extras", ar: "إضافات المواهب" },
-  lede: { en: "Four optional features. Each is off until HR or the " +
+  lede: { en: "Optional features. Each is off until HR or the " +
     "General manager switches it on. Switching one off hides its pages " +
     "and keeps everything entered.",
-  ar: "أربع ميزات اختيارية. كل ميزة متوقفة حتى تشغّلها الموارد البشرية " +
+  ar: "ميزات اختيارية. كل ميزة متوقفة حتى تشغّلها الموارد البشرية " +
     "أو المدير العام. إيقافها يخفي صفحاتها ويُبقي ما أُدخل." },
   on: { en: "On", ar: "مفعّلة" },
   off: { en: "Off", ar: "متوقفة" },

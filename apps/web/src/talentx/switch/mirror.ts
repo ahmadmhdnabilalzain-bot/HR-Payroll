@@ -7,18 +7,20 @@
  * same value twice is harmless, so a reducer that runs twice does no
  * harm (the same pattern as intel/workforce/flags.ts).
  */
-export type TalentId = "assess" | "verify" | "succession" | "payprop";
+export type TalentId = "assess" | "verify" | "succession" | "payprop" |
+  "devplan";
 
 export const TALENT_IDS: readonly TalentId[] = ["assess", "verify",
-  "succession", "payprop"];
+  "succession", "payprop", "devplan"];
 
 export type TalentOn = Record<TalentId, boolean>;
 
-/** Owner ruling 24dm: the master has everything ON; a client copy
- * deletes what was not bought. Kept as a constant so the gate stays
- * testable. */
+/** Starting state of the switches. Owner ruling 24dm keeps the first
+ * three on in the master. The controller brief of 1 Dec 2026 puts the
+ * succession and development plan features behind switches that are
+ * OFF by default, so they show only once HR or the GM turns them on. */
 export const TALENT_OFF: TalentOn = { assess: true, verify: true,
-  succession: true, payprop: true };
+  succession: false, payprop: true, devplan: false };
 
 let current: TalentOn = { ...TALENT_OFF };
 
