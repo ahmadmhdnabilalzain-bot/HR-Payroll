@@ -7,6 +7,7 @@ import {
   decideOffer,
   type OfferDecision,
   uploadRequested,
+  withdraw,
 } from "./model";
 
 /** One candidate's private link. Only the token's hash is stored. */
@@ -36,7 +37,10 @@ export type CandLinkAction =
   | { type: "cand-ask"; id: string; label: string; by: string; on: string }
   | { type: "cand-upload"; id: string; requestId: string; fileName: string;
     on: string }
-  | { type: "cand-offer"; id: string; decision: OfferDecision; on: string };
+  | { type: "cand-offer"; id: string; decision: OfferDecision; on: string;
+    /** The candidate's typed name; required to accept. */
+    typedName?: string }
+  | { type: "cand-withdraw"; id: string; reason: string; on: string };
 
 export type CandAction = CandLinkAction;
 
@@ -58,7 +62,8 @@ export function reduceCand<S extends CandSlice>(s: S,
   try {
     switch (a.type) {
       case "cand-link": {
-        if (s.candLinks.some((l) => l.candId === a.candId && !l.stopped)) {
+        if (s.candLinks.some((l) => l.candId === a.candId && !l.stopped
+          && l.expiresOn >= a.on)) {
           return s;
         }
         const id = `cl-${s.candLinks.length + 1}`;
@@ -82,7 +87,10 @@ export function reduceCand<S extends CandSlice>(s: S,
         return upd(a.id, (r) => uploadRequested(r, a.requestId,
           a.fileName, a.on));
       case "cand-offer":
-        return upd(a.id, (r) => decideOffer(r, a.decision, a.on));
+        return upd(a.id, (r) => decideOffer(r, a.decision, a.on,
+          a.typedName ?? ""));
+      case "cand-withdraw":
+        return upd(a.id, (r) => withdraw(r, a.on, a.reason));
     }
   } catch {
     return s;

@@ -8,7 +8,7 @@ import type { CandLinkAction } from "./state";
  */
 const TYPES: Record<CandLinkAction["type"], true> = { "cand-link": true,
   "cand-sync": true, "cand-stop": true, "cand-ask": true,
-  "cand-upload": true, "cand-offer": true };
+  "cand-upload": true, "cand-offer": true, "cand-withdraw": true };
 
 export const candLinkAudit = (): AuditDef => audit<CandLinkAction>(TYPES,
   (a, c) => {
@@ -33,5 +33,7 @@ export const candLinkAudit = (): AuditDef => audit<CandLinkAction>(TYPES,
       case "cand-offer": return c.make("candidate.offer", "people",
         subject(a.id), `${nm(a.id)} ${a.decision === "accept"
           ? "accepted" : "declined"} the offer.`);
+      case "cand-withdraw": return c.make("candidate.withdrawn", "people",
+        subject(a.id), `${nm(a.id)} withdrew the application.`);
     }
   });

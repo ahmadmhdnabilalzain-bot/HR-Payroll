@@ -46,6 +46,13 @@ export interface CandidateRecord {
   interviews: CandInterview[];
   messages: CandMessage[];
   requests: PaperRequest[];
+  /** Set once the candidate answers the offer. */
+  offerAnswer?: {
+    decision: OfferDecision;
+    on: string;
+    /** The typed name on an accept; null on a decline. */
+    typedName: string | null;
+  };
   audit: { on: string; by: string; action: string }[];
 }
 
@@ -127,18 +134,29 @@ export function askForPaper(
 /** The candidate's answer to an offer. Only these two exist. */
 export type OfferDecision = "accept" | "decline";
 
+/**
+ * Answers the offer made to the candidate, once. Accepting needs the
+ * candidate's own typed name; declining needs no reason.
+ */
 export function decideOffer(
   c: CandidateRecord,
   decision: OfferDecision,
   on: string,
+  typedName = "",
 ): CandidateRecord {
   if (decision !== "accept" && decision !== "decline") {
     throw new Error("only accept or decline");
   }
   if (c.status !== "offer-made") throw new Error("no offer to answer");
+  const name = typedName.trim();
+  if (decision === "accept" && name === "") {
+    throw new Error("typed name required to accept");
+  }
   return {
     ...c,
     status: decision === "accept" ? "hired" : "declined",
+    offerAnswer: { decision, on,
+      typedName: decision === "accept" ? name : null },
     audit: [...c.audit, {
       on, by: "candidate",
       action: decision === "accept" ? "offer accepted" : "offer declined",
