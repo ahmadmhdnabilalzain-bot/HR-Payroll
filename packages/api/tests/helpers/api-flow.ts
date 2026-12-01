@@ -1,3 +1,6 @@
+import { securityIpAllowListFlow } from "./security-ip-allow-list-flow";
+import { securitySignInCodeFlow } from "./security-sign-in-code-flow";
+import { securitySupportSeatsFlow } from "./security-support-seats-flow";
 import { routeById } from "@payroll/contract";
 import { appendAudit } from "../../src/audit/audit";
 import { withTenant } from "../../src/db/tenant";
@@ -77,6 +80,9 @@ export async function join(hit: Hitter, owner: string, c: string,
 
 /** One call to every route, in a working order. */
 export async function runFlow(ctx: Ctx, hit: Hitter): Promise<void> {
+  await securityIpAllowListFlow(ctx, hit);
+  await securitySignInCodeFlow(ctx, hit);
+  await securitySupportSeatsFlow(ctx, hit);
   await hit("health", null, null);
   const su = await hit("signup", null, null, {}, { companyName: "Conf LLC",
     email: "conf@example.com", password: PASSWORD, displayName: "Owner" });

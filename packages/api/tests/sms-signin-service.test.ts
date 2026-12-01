@@ -335,6 +335,7 @@ describe("verifying a code", () => {
     const h = harness();
     const out = verifySmsCode(h.at(T0), {
       challengeId: "no-such-challenge",
+      userId: USER,
       code: "123456",
     });
     expect(out).toEqual({ ok: false, code: "SMS_CODE_WRONG", attemptsLeft: 0 });

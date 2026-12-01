@@ -41,6 +41,7 @@ import { registerChannelApp } from "./channel-app";
 import { registerDocumentApp } from "./document-app";
 import { registerCrmRoutes } from "./routes/crm";
 import { registerHelpdeskRoutes } from "./routes/helpdesk";
+import { registerSecurityRoutes } from "./routes/security";
 
 function internalLine(err: unknown): Record<string, unknown> {
   const e = err as { name?: unknown; code?: unknown };
@@ -116,6 +117,7 @@ export function createApp(deps: AppDeps, opts: ExpenseAppOpts = {}): App {
   registerPrivacyRoutes(app, deps);
   registerCrmRoutes(app, deps);
   registerHelpdeskRoutes(app, deps);
+  registerSecurityRoutes(app, deps);
   registerChannelApp(app, deps,
     handlerMap(opts.subjects ?? DEFAULT_SUBJECTS));
   return app;

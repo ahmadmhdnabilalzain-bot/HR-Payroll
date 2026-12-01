@@ -46,11 +46,11 @@ describe("ROUTES", () => {
         "putApprovalChain", "putEmployeeBank", "putEmployeeSalary",
         "resetUserMfa", "setWpsRoute", "updateCompany"]);
   });
-  it("public routes are the four plus the listed channel ids", () => {
+  it("public routes are the six plus the listed channel ids", () => {
     const ids = ROUTES.filter((r) => r.auth === "public").map((r) => r.id);
     expect(ids.sort()).toEqual(["acceptInvite", "confirmPasswordReset",
-      "health", "login", "requestPasswordReset", "signup",
-      ...PUBLIC_CHANNEL_IDS, ...PUBLIC_PRO_IDS].sort());
+      "health", "login", "requestPasswordReset", "sendSignInCode", "signup",
+      "verifySignInCode", ...PUBLIC_CHANNEL_IDS, ...PUBLIC_PRO_IDS].sort());
     const pub = ROUTES.filter((r) => r.auth === "public" &&
       !PUBLIC_CHANNEL_IDS.includes(r.id) &&
       !PUBLIC_PRO_IDS.includes(r.id))
@@ -61,6 +61,8 @@ describe("ROUTES", () => {
       "POST /v1/auth/login",
       "POST /v1/auth/password-reset",
       "POST /v1/auth/password-reset/confirm",
+      "POST /v1/auth/sign-in-code",
+      "POST /v1/auth/sign-in-code/verify",
       "POST /v1/signup",
     ]);
   });
