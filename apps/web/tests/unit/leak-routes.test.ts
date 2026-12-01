@@ -33,7 +33,7 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  */
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
-  payprop: true, devplan: true };
+  payprop: true, succext: true, devplan: true };
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
