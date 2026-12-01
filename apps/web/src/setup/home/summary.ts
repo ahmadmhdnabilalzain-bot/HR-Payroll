@@ -135,6 +135,7 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.config-versions": "Versions of the company's settings",
   "setup.chat-cards": "Decision cards for the client's chat tool",
   "setup.notify-email": "E-mail notices and the demo mailbox",
+  "setup.sso": "Company sign-in: the demo identity provider",
   "setup.security-review": "In-house security review, not a certificate",
   "setup.help": "Guides, and who to ask",
   "purchase.settings": "Purchase tolerances and sign-off routes",

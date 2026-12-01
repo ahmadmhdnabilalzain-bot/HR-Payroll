@@ -1,5 +1,4 @@
-import { reportDate } from "@payroll/demo-data";
-import type { AccessData } from "./data";
+import { type AccessData, dateText } from "./data";
 import type { AddedHook } from "./state";
 
 export type HookRow = AccessData["hooks"][number];
@@ -12,7 +11,7 @@ function rowOf(h: AddedHook): HookRow {
     secretMasked: h.secretMasked, events: h.events,
     createdOn: h.stamp.on, createdById: h.byId,
     status: "working", statusText: "No events yet", deliveries: [],
-    createdText: reportDate(h.stamp.on) };
+    createdText: dateText(h.stamp.on) };
 }
 
 /** The access data with the endpoints added in this demo appended. */

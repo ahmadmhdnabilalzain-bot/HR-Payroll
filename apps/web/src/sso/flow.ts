@@ -1,3 +1,5 @@
+import { SSO_DEMO_FORMER_EMAIL, SSO_DEMO_JOINER_EMAIL, SSO_DEMO_STAFF_EMAIL }
+  from "../demo/data/sso-demo";
 /**
  * The pure parts of the demo single sign-on: the fictional identity
  * provider's accounts and the one decision on the return step. No React,
@@ -70,10 +72,9 @@ export function idpAccounts(staff: readonly StaffMail[]): {
   const second = staff[1];
   const disabledId = second?.id ?? "";
   const accounts: IdpAccount[] = [
-    { id: "mapped", email: first?.email ?? "staff.one@zarqan-demo.test" },
-    { id: "joiner", email: "new.joiner@zarqan-demo.test" },
-    { id: "disabled", email: second?.email ??
-      "former.staff@zarqan-demo.test" },
+    { id: "mapped", email: first?.email ?? SSO_DEMO_STAFF_EMAIL },
+    { id: "joiner", email: SSO_DEMO_JOINER_EMAIL },
+    { id: "disabled", email: second?.email ?? SSO_DEMO_FORMER_EMAIL },
     { id: "outsider", email: "contractor@other-firm.example" },
   ];
   const directory: Record<string, DirectoryEntry> = {};

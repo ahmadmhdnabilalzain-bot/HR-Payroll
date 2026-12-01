@@ -1,3 +1,4 @@
+import { SSO_DEMO_DOMAIN, SSO_DEMO_ISSUER } from "../demo/data/sso-demo";
 import type { IdpAccountId, SsoReason, SsoDecision } from "./flow";
 import { nonceFor, parseDomains } from "./flow";
 
@@ -49,9 +50,9 @@ export interface SsoSlice {
 }
 
 export const SSO_INITIAL: SsoSlice = { sso: {
-  setting: { on: false, issuer: "https://login.zarqan-demo.example",
+  setting: { on: false, issuer: SSO_DEMO_ISSUER,
     clientRef: "sso/client-id", claim: "email",
-    domains: ["zarqan-demo.test"], require: false, breakGlassId: null },
+    domains: [SSO_DEMO_DOMAIN], require: false, breakGlassId: null },
   flow: null, log: [], nextSeq: 1 } };
 
 export type SsoAction =
