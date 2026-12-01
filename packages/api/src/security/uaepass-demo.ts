@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import {
   emiratesIdDigits,
   maskEmiratesId,
@@ -20,9 +20,13 @@ export interface PersonLink {
   emiratesIdHash: string | null;
 }
 
-/** Salted SHA-256 of the 15 digits. The plaintext is never stored. */
+/**
+ * HMAC-SHA256 of the 15 digits, keyed by a server-held secret. The ID
+ * space is small and structured, so a bare salted hash is not enough.
+ * The plaintext is never stored.
+ */
 export function hashEmiratesId(digits: string, salt: string): string {
-  return createHash("sha256").update(`${salt}:${digits}`).digest("hex");
+  return createHmac("sha256", salt).update(digits).digest("hex");
 }
 
 export interface LinkAudit {
