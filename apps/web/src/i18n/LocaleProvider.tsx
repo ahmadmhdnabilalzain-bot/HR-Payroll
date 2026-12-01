@@ -8,7 +8,7 @@ import {
 } from "react";
 import { loadPrefs, savePrefs } from "../lib/prefs";
 import { dirOf } from "./format";
-import { arabicReady, createT, loadArabic, type T } from "./t";
+import { createT, type T } from "./t";
 import type { Lang } from "./types";
 
 interface Locale {
@@ -38,15 +38,8 @@ export function LocaleProvider(p: { children: ReactNode }) {
     dir: dirOf(lang),
     t: createT(lang),
     setLang: (l) => {
-      // Arabic arrives as its own chunk: the switch waits for it. If
-      // the chunk cannot be fetched the switch still happens (Arabic
-      // text then falls back to English, see t.ts), never a dead click.
-      const switchTo = () => {
-        savePrefs({ ...loadPrefs(), lang: l });
-        setLangState(l);
-      };
-      if (l === "en" || arabicReady()) switchTo();
-      else void loadArabic().then(switchTo, switchTo);
+      savePrefs({ ...loadPrefs(), lang: l });
+      setLangState(l);
     },
   }), [lang]);
   return (
