@@ -19,12 +19,14 @@ const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
  * `?tenant=elnilein`): their own people and pay, and the
  * routes of modules they do not have (which must answer "not on for
  * your company", never a figure). The tenant passes use the five core
- * seats; the bank's pass keeps all fourteen.
+ * seats; the bank's pass keeps all eighteen (the fourteen seats and the
+ * four sales and service desk seats).
  */
 const ROLES = ["hr", "gm", "manager", "employee", "it", "finance_officer",
   "accountant", "pro_coordinator", "office_admin", "compliance_officer",
-  "fleet_manager", "recruiter", "branch_manager",
-  "auditor_readonly"] as const;
+  "fleet_manager", "recruiter", "branch_manager", "auditor_readonly",
+  "sales_manager", "sales_rep", "service_manager",
+  "service_agent"] as const;
 type Role = (typeof ROLES)[number];
 const ROLE_NAME: Record<Role, RegExp> = {
   hr: /^HR manager/, gm: /^General manager/, manager: /^Team manager/,
@@ -33,7 +35,9 @@ const ROLE_NAME: Record<Role, RegExp> = {
   pro_coordinator: /^PRO coordinator/, office_admin: /^Office admin/,
   compliance_officer: /^Compliance officer/, fleet_manager: /^Fleet manager/,
   recruiter: /^Recruiter/, branch_manager: /^Branch manager/,
-  auditor_readonly: /^Auditor/,
+  auditor_readonly: /^Auditor/, sales_manager: /^Sales manager/,
+  sales_rep: /^Sales representative/, service_manager: /^Service desk manager/,
+  service_agent: /^Service desk agent/,
 };
 
 /** All text a viewer or a screen reader could read right now. */

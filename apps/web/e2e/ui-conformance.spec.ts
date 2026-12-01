@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 import { probe } from "../../../scripts/ui-conformance-probe.mjs";
-import { screens } from "../../../scripts/ui-conformance-static.mjs";
+import { screens, seatScreens }
+  from "../../../scripts/ui-conformance-static.mjs";
 
 /**
  * The D page template, live (LEDGER 24cr): every routed screen is
@@ -23,6 +24,9 @@ const NAME: Record<string, RegExp> = {
   compliance_officer: /^Compliance officer/,
   fleet_manager: /^Fleet manager/, recruiter: /^Recruiter/,
   branch_manager: /^Branch manager/, auditor_readonly: /^Auditor/,
+  sales_manager: /^Sales manager/, sales_rep: /^Sales representative/,
+  service_manager: /^Service desk manager/,
+  service_agent: /^Service desk agent/,
 };
 
 async function settle(page: Page): Promise<void> {
@@ -41,6 +45,14 @@ async function settle(page: Page): Promise<void> {
 
 const bySeat = new Map<string, ReturnType<typeof screens>>();
 for (const s of screens()) bySeat.set(s.seat, [...bySeat.get(s.seat) ?? [], s]);
+/** The grant seats rank last, so `screens()` never audits them; each is
+ * walked over every screen it may open, signed in through the menu. */
+const GRANT_SEATS = ["sales_manager", "sales_rep", "service_manager",
+  "service_agent"] as const;
+for (const seat of GRANT_SEATS) {
+  if (bySeat.has(seat)) throw new Error(`${seat} is audited twice`);
+  bySeat.set(seat, seatScreens(seat));
+}
 
 for (const [seat, list] of bySeat) {
   test(`D template: ${seat} screens keep the checklist`,

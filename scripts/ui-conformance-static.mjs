@@ -46,6 +46,28 @@ export function screens() {
 }
 
 /**
+ * Every screen one seat may open, whether or not an earlier seat also
+ * opens it. `screens()` audits each shape once, as the first seat in
+ * SEATS; a grant seat that ranks last is never the first, so it would
+ * be checked nowhere. The live walk (e2e/ui-conformance.spec.ts) signs
+ * in as each such seat and walks its own list with this.
+ */
+export function seatScreens(seat) {
+  const byShape = new Map();
+  for (const f of readdirSync(ROUTES).filter((x) => x.endsWith(".json"))) {
+    const d = JSON.parse(readFileSync(join(ROUTES, f), "utf8"));
+    for (const hash of d[seat] ?? []) {
+      const key = shape(hash);
+      if (!byShape.has(key)) {
+        byShape.set(key, { key, hash, seat, rank: SEATS.indexOf(seat),
+          module: f.replace(/\.json$/, "") });
+      }
+    }
+  }
+  return [...byShape.values()].sort((a, b) => a.key.localeCompare(b.key));
+}
+
+/**
  * The Skeleton rule, read from the source (a loading state is not on
  * screen long enough to probe): a Suspense fallback must be the shared
  * Loading or a Skeleton, never null or a bare line of text. Fallbacks

@@ -157,7 +157,11 @@ describe("the demo's seat holders", () => {
       "Archive clerk", "executive-assistant": "Executive assistant",
     "compliance-officer": "Compliance officer", "systems-engineer":
       "Systems engineer", "hr-officer": "HR officer", "branch-manager":
-      "Branch manager", "aml-analyst": "AML analyst" };
+      "Branch manager", "aml-analyst": "AML analyst",
+    "head-of-corporate": "Head of corporate banking",
+    "relationship-manager": "Relationship manager",
+    "customer-service-officer": "Customer service officer",
+    teller: "Teller" };
     for (const h of SEAT_HOLDERS) {
       expect([h.id, d.people.person(h.id)!.role.en])
         .toEqual([h.id, jobs[h.job]]);
@@ -171,4 +175,102 @@ describe("the demo's seat holders", () => {
     }
     expect(GRANT_IDS).toHaveLength(16);
   });
+
+  it("every demo seat in seats.ts is held by at least one demo person",
+    () => {
+      // The chairman's board has its own sign-in card (shell/SignIn.tsx)
+      // and no roster person, so it is the one demo seat held outside
+      // SEAT_HOLDERS. Every other demo seat must have a holder, or the
+      // role menu never offers it.
+      const board = new Set<GrantId>(["chairman_readonly"]);
+      const held = new Set(SEAT_HOLDERS.flatMap((h) => h.grants));
+      const demo = GRANTS.filter((g) => g.status === "demo");
+      const unheld = demo.filter((g) => !held.has(g.id) && !board.has(g.id))
+        .map((g) => g.id);
+      expect(unheld).toEqual([]);
+      for (const h of SEAT_HOLDERS) {
+        for (const g of h.grants) expect([h.id, g, grantOf(g).status])
+          .toEqual([h.id, g, "demo"]);
+      }
+    });
+});
+
+/**
+ * Security: what the four sales and service desk seats can and cannot
+ * open. Each is an employee base role plus one grant (no pay grant),
+ * so: no pay area except the holder's own payslip pages; no HR-only
+ * area; and exactly the grant's own areas beyond the employee's.
+ */
+describe("the sales and service desk seats (security)", () => {
+  const FOUR: GrantId[] = ["sales_manager", "sales_rep", "service_manager",
+    "service_agent"];
+  const OWN_PAY = ["me.payslips", "pay.myslip", "time.encash"];
+  const base: Seat = { role: "employee", grants: [] };
+
+  it("each has a holder and no pay right", () => {
+    const held = new Set(SEAT_HOLDERS.flatMap((h) => h.grants));
+    for (const id of FOUR) {
+      expect([id, held.has(id), grantOf(id).pay])
+        .toEqual([id, true, "none"]);
+    }
+  });
+
+  it("opens no salary, payslip or pay-run area but its own payslip", () => {
+    for (const id of FOUR) {
+      const seat: Seat = { role: "employee", grants: [id] };
+      for (const pid of PERSON_PAY) {
+        const a = ALL_AREAS.find((x) => x.id === pid);
+        if (a === undefined) continue;
+        const open = roleAllows(a, seat);
+        expect([id, pid, open && !OWN_PAY.includes(pid)])
+          .toEqual([id, pid, false]);
+      }
+      // The pay run and its checks (pay.*): refused to every sales and
+      // service seat. (CRM areas also sit in the "pay" section, so the
+      // section is not the test; the area id is.)
+      for (const a of ALL_AREAS.filter((x) => x.id.startsWith("pay."))) {
+        const open = roleAllows(a, seat);
+        expect([id, a.id, open && !OWN_PAY.includes(a.id)])
+          .toEqual([id, a.id, false]);
+      }
+    }
+  });
+
+  it("opens no HR-only area and no area outside its grant", () => {
+    for (const id of FOUR) {
+      const seat: Seat = { role: "employee", grants: [id] };
+      const own = new Set(grantOf(id).areas);
+      for (const a of ALL_AREAS) {
+        if (own.has(a.id)) continue;
+        if (a.roles === undefined || a.roles.includes("employee")) continue;
+        expect([id, a.id, roleAllows(a, seat)]).toEqual([id, a.id, false]);
+      }
+      const extra = ALL_AREAS.filter((a) => roleAllows(a, seat) &&
+        !roleAllows(a, base)).map((a) => a.id);
+      for (const x of extra) expect([id, x, own.has(x)])
+        .toEqual([id, x, true]);
+    }
+  });
+
+  it("sales seats open CRM only; service seats open the help desk only",
+    () => {
+      for (const id of ["sales_manager", "sales_rep"] as GrantId[]) {
+        expect([id, grantOf(id).areas.every((x) => x.startsWith("crm.") ||
+          x === "setup.crm-templates")]).toEqual([id, true]);
+      }
+      for (const id of ["service_manager", "service_agent"] as GrantId[]) {
+        expect([id, grantOf(id).areas.every((x) => x.startsWith("helpdesk."))])
+          .toEqual([id, true]);
+      }
+    });
+
+  it("a sales rep and a service agent cannot manage queues or templates",
+    () => {
+      const rep: Seat = { role: "employee", grants: ["sales_rep"] };
+      const agent: Seat = { role: "employee", grants: ["service_agent"] };
+      expect(roleAllows(ALL_AREAS.find((a) => a.id ===
+        "setup.crm-templates")!, rep)).toBe(false);
+      expect(roleAllows(ALL_AREAS.find((a) => a.id ===
+        "helpdesk.overview")!, agent)).toBe(true);
+    });
 });
