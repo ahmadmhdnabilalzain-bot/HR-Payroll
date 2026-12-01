@@ -1,0 +1,8 @@
+/* The group's pages sit in the page frame every template gives: 40 px
+ * under the tab strip, so the head (which reaches up into that space
+ * for its breadcrumb row) never lands on the strip. */
+.frame {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) var(--space-8);
+}

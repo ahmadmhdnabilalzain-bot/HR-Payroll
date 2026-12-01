@@ -8,6 +8,7 @@ import { GroupPay } from "./GroupPay";
 import { Ledger } from "./Ledger";
 import { Rates } from "./Rates";
 import { Moves } from "./Moves";
+import s from "./frame.module.css";
 import { Recharges } from "./Recharges";
 
 /**
@@ -18,7 +19,9 @@ import { Recharges } from "./Recharges";
  */
 export function EntitiesView(p: ViewProps) {
   const [a, ...rest] = p.rest;
-  if (a === "setup") return <SetupSwitch />;
+  if (a === "setup") {
+    return <div className={s.frame}><SetupSwitch /></div>;
+  }
   const page = (() => {
     switch (a) {
       case undefined: return <Overview />;
@@ -32,5 +35,5 @@ export function EntitiesView(p: ViewProps) {
     }
   })();
   if (page === null) return <Outside missing />;
-  return <GroupGate>{page}</GroupGate>;
+  return <div className={s.frame}><GroupGate>{page}</GroupGate></div>;
 }

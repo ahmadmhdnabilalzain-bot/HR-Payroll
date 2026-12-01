@@ -4,6 +4,14 @@
  * in sight; the record scrolls with the page. With the history drawer
  * open the page makes room for it (the drawer docks; nothing hides
  * under it) and the list narrows. */
+/* The head clears the tab strip and the group tabs like every page
+ * head does (the head reaches up into that space). */
+.head {
+  max-inline-size: var(--container);
+  margin-inline: auto;
+  padding: 40px var(--page-pad) 0;
+}
+
 .page {
   --ws-list: 400px;
   --ws-top: var(--bar-h, 57px);
