@@ -65,6 +65,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.partleave": "Part-day leave: shortest request and hours",
   "airticket.setup": "Air ticket entitlement and allowance",
   "exppolicy.setup": "Expense limits per category and grade",
+  "mileage.setup": "Mileage claims from distance, and the rate per kilometre",
+  "setup.streaks": "Attendance streaks, badges and the optional team list",
   "setup.attendance-pay": "Whether short and extra hours change pay",
   "setup.mid-month-change": "Pay split across an old and a new salary",
   "setup.deduction-basis": "What each kind of deduction is taken from",

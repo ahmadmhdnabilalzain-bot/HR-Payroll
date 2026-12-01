@@ -4,7 +4,7 @@ import {
   type BoardEntry,
   type BoardRow,
   type DayMark,
-} from "@payroll/time-client/streaks";
+} from "@payroll/time-client/clock";
 import { monthOf, type MonthDay } from "../clock/month";
 import type { TimeData } from "../demo/data/time-types";
 import type { DemoData } from "../demo/data/types";

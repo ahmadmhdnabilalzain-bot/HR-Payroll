@@ -2,7 +2,7 @@ import {
   MAX_SAMPLES_PER_SHIFT,
   trailCounts,
   type TrailRow,
-} from "@payroll/time-client/location-trail";
+} from "@payroll/time-client/clock";
 import { ExplainLink } from "../components/explain";
 import { formatDate } from "../i18n/format";
 import { Empty } from "../ui/templates";

@@ -1,5 +1,5 @@
 import { awardBadges, BADGES, type BadgeId, streakOf }
-  from "@payroll/time-client/streaks";
+  from "@payroll/time-client/clock";
 import { ExplainLink } from "../components/explain";
 import type { MonthDay } from "../clock/month";
 import { useDemo } from "../demo/state";

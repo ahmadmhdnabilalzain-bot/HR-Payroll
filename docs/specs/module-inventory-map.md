@@ -65,6 +65,9 @@ owns a state slice.
 | `intranet` | intranet | - | all | same | - | yes |
 | `devices` | devices | - | all | same | - | yes |
 | `readersync` | readersync | - | all | readers | - | yes |
+| `locationtrail` | locationtrail | - | hr, gm | trail | - | yes |
+| `mileage` | mileage | - | hr, gm | mileage | - | yes |
+| `streaks` | streaks | - | hr, gm | streaks | - | yes |
 | `dataimport` | dataimport | - | all | dimport | - | yes |
 | `calsync` | calsync | - | all | same | - | yes |
 | `docgaps` | docgaps | - | all | same | - | yes |

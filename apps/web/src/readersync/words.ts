@@ -2,7 +2,7 @@ import type { PunchDirection } from "@payroll/time-client/devices";
 import type {
   ReaderFailure,
   SyncProblem,
-} from "@payroll/time-client/reader";
+} from "@payroll/time-client/devices";
 import type { MessageKey, T } from "../i18n/t";
 import type { ReaderRunRec } from "./state";
 

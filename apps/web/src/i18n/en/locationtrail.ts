@@ -107,7 +107,7 @@ export const locationtrail = {
   exFrom: "Demo location source",
   exRule: "A point is inside when it is within a work site's radius " +
     "(250 metres in the demo), the edge included.",
-  exCitation: "Our own rule for this demo, not a legal source.",
+  exCitation: "Our own rule for this demo, not an outside source.",
   exScope: "Demo day only.",
   exNot: "No pay, lateness or attendance is worked out from location " +
     "points.",

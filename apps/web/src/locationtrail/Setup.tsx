@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { retentionOk } from "@payroll/time-client/location-trail";
+import { retentionOk } from "@payroll/time-client/clock";
 import { ExplainLink } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";

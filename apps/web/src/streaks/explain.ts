@@ -3,8 +3,8 @@ import {
   type Explanation,
 } from "../components/explain";
 import type { T } from "../i18n/t";
-import type { DayMark } from "@payroll/time-client/streaks";
-import { streakOf } from "@payroll/time-client/streaks";
+import type { DayMark } from "@payroll/time-client/clock";
+import { streakOf } from "@payroll/time-client/clock";
 
 const RULE = (t: T) => [{ text: t("streaks.exRule"),
   status: "convention" as const, statusLabel: null,

@@ -1,4 +1,4 @@
-import { localToUtc, DUBAI_OFFSET_MINUTES } from "../devices/index";
+import { localToUtc, DUBAI_OFFSET_MINUTES } from "../devices/time";
 import { badgeKey, clockTime, validDay } from "../devices/fields";
 import type { BadgeHolder, KnownDevice } from "../devices/match";
 import { punchKey } from "../devices/parse";

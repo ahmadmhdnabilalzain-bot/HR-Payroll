@@ -2,7 +2,7 @@ import type { PunchDirection } from "@payroll/time-client/devices";
 import type {
   ReaderFailure,
   SyncError,
-} from "@payroll/time-client/reader";
+} from "@payroll/time-client/devices";
 
 /**
  * Live reader sync (Demo connector): the switch, the sync log and the

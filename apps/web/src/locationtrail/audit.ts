@@ -1,5 +1,5 @@
 import { consentActive, dayCutoff, retentionOk }
-  from "@payroll/time-client/location-trail";
+  from "@payroll/time-client/clock";
 import type { AuditAddition } from "../demo/audit-state";
 import type { AuditCtx } from "../kernel/define";
 import {

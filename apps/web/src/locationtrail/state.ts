@@ -11,7 +11,7 @@ import {
   type ConsentEvent,
   type ShiftWindow,
   type TrailSample,
-} from "@payroll/time-client/location-trail";
+} from "@payroll/time-client/clock";
 
 /**
  * Continuous location punching for field staff, in the demo store (one

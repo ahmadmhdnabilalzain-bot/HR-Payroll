@@ -1,4 +1,4 @@
-import { DEMO_READER_NAME } from "@payroll/time-client/reader";
+import { DEMO_READER_NAME } from "@payroll/time-client/devices";
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import { useToast } from "../ui/Toast";

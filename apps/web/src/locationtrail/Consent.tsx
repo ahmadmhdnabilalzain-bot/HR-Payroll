@@ -1,4 +1,4 @@
-import { latestConsent } from "@payroll/time-client/location-trail";
+import { latestConsent } from "@payroll/time-client/clock";
 import { hrefOf } from "../demo/route";
 import { formatDate } from "../i18n/format";
 import { Button } from "../ui/Button";

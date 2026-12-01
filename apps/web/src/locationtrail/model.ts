@@ -6,7 +6,7 @@ import {
   samplingAllowed,
   type ConsentEvent,
   type TrailRow,
-} from "@payroll/time-client/location-trail";
+} from "@payroll/time-client/clock";
 import type { DemoData } from "../demo/data/types";
 import type { Role } from "../demo/state";
 import { AREAS } from "./areas";

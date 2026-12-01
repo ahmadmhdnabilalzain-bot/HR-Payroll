@@ -1,7 +1,7 @@
 import {
   DEMO_READER_NAME,
   demoSyncUntil,
-} from "@payroll/time-client/reader";
+} from "@payroll/time-client/devices";
 import { Explainable } from "../components/explain";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";

@@ -29,12 +29,12 @@ function Steps(p: { actions: Action[]; children: ReactNode }) {
   return ready ? <>{p.children}</> : null;
 }
 
-export const show = (actions: Action[]) => render(
+export const show = (actions: Action[]) => (sessionStorage.clear(), render(
   <LocaleProvider>
     <DemoProvider source={source}>
       <ToastProvider>
         <Steps actions={actions}><MyExpenses /><Probe /></Steps>
       </ToastProvider>
     </DemoProvider>
-  </LocaleProvider>);
+  </LocaleProvider>));
 

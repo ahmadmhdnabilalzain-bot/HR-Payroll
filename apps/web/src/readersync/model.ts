@@ -11,7 +11,7 @@ import {
   syncRun,
   type SyncInput,
   type SyncResult,
-} from "@payroll/time-client/reader";
+} from "@payroll/time-client/devices";
 import type { DemoData } from "../demo/data/types";
 import type { DemoState, Role } from "../demo/state";
 import { holders } from "../devices/model";
