@@ -19,10 +19,27 @@ const ROUTES = join(WEB, "e2e", "leak-routes.d");
 export const SEATS = ["hr", "gm", "employee", "finance_officer",
   "accountant", "pro_coordinator", "office_admin", "compliance_officer",
   "fleet_manager", "recruiter", "branch_manager", "manager", "it",
-  "auditor_readonly",
-  // Grant seats nobody holds in the bank demo (demo/seats.ts): last, so
-  // they audit only a screen no seat in the menu may open.
-  "sales_manager", "sales_rep", "service_manager", "service_agent"];
+  "auditor_readonly"];
+/**
+ * The grant seats the list above does not name: found in the route
+ * lists, so a seat a module brings (its folder carries it) needs no
+ * edit here. They rank after every named seat, so they audit only a
+ * screen no named seat may open, and the live walk signs in as each.
+ */
+export function grantSeatKeys() {
+  const keys = new Set();
+  for (const f of readdirSync(ROUTES).filter((x) => x.endsWith(".json"))) {
+    for (const k of Object.keys(JSON.parse(readFileSync(join(ROUTES, f),
+      "utf8")))) {
+      if (!SEATS.includes(k)) keys.add(k);
+    }
+  }
+  return [...keys].sort();
+}
+const rankOf = (seat) => {
+  const i = SEATS.indexOf(seat);
+  return i === -1 ? SEATS.length : i;
+};
 /** One screen per route shape: record ids are folded to ":id". */
 export const shape = (r) => r.replace(/\/[A-Za-z]*[-_]?\d[\w.-]*/g, "/:id");
 
@@ -34,7 +51,7 @@ export function screens() {
       for (const hash of list) {
         const key = shape(hash);
         const have = byShape.get(key);
-        const rank = SEATS.indexOf(seat);
+        const rank = rankOf(seat);
         if (have === undefined || rank < have.rank) {
           byShape.set(key, { key, hash, seat, rank,
             module: have?.module ?? f.replace(/\.json$/, "") });
@@ -59,7 +76,7 @@ export function seatScreens(seat) {
     for (const hash of d[seat] ?? []) {
       const key = shape(hash);
       if (!byShape.has(key)) {
-        byShape.set(key, { key, hash, seat, rank: SEATS.indexOf(seat),
+        byShape.set(key, { key, hash, seat, rank: rankOf(seat),
           module: f.replace(/\.json$/, "") });
       }
     }

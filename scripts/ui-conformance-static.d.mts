@@ -5,4 +5,5 @@ export interface Screen {
 }
 export function screens(): Screen[];
 export function seatScreens(seat: string): Screen[];
+export function grantSeatKeys(): string[];
 export function skeletonFindings(): string[];

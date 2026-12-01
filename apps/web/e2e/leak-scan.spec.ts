@@ -2,6 +2,7 @@ import { appendFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
 import { leakRoutes } from "./leak-routes";
+import { grantSeatKeys, seatMenuName } from "./seat-menu";
 
 const routes = leakRoutes();
 const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
@@ -22,22 +23,21 @@ const tenantRoutes = (tenant: string | null): ReturnType<typeof leakRoutes> =>
  * seats; the bank's pass keeps all eighteen (the fourteen seats and the
  * four sales and service desk seats).
  */
-const ROLES = ["hr", "gm", "manager", "employee", "it", "finance_officer",
+const NAMED = ["hr", "gm", "manager", "employee", "it", "finance_officer",
   "accountant", "pro_coordinator", "office_admin", "compliance_officer",
-  "fleet_manager", "recruiter", "branch_manager", "auditor_readonly",
-  "sales_manager", "sales_rep", "service_manager",
-  "service_agent"] as const;
-type Role = (typeof ROLES)[number];
-const ROLE_NAME: Record<Role, RegExp> = {
+  "fleet_manager", "recruiter", "branch_manager", "auditor_readonly"];
+/** Every seat the route lists name beyond those: a seat a module brings
+ * is walked with no edit here (e2e/seat-menu.ts). */
+const ROLES: readonly string[] = [...NAMED, ...grantSeatKeys()];
+type Role = string;
+const ROLE_NAME: Record<string, RegExp> = {
   hr: /^HR manager/, gm: /^General manager/, manager: /^Team manager/,
   employee: /^Employee/, it: /^IT manager/,
   finance_officer: /^Finance officer/, accountant: /^Accountant/,
   pro_coordinator: /^PRO coordinator/, office_admin: /^Office admin/,
   compliance_officer: /^Compliance officer/, fleet_manager: /^Fleet manager/,
   recruiter: /^Recruiter/, branch_manager: /^Branch manager/,
-  auditor_readonly: /^Auditor/, sales_manager: /^Sales manager/,
-  sales_rep: /^Sales representative/, service_manager: /^Service desk manager/,
-  service_agent: /^Service desk agent/,
+  auditor_readonly: /^Auditor/,
 };
 
 /** All text a viewer or a screen reader could read right now. */
@@ -109,7 +109,8 @@ async function openExplains(page: Page): Promise<string[]> {
 
 async function pickRole(page: Page, role: Role): Promise<void> {
   await page.getByRole("button", { name: /Signed in as/ }).click();
-  await page.getByRole("menuitemradio", { name: ROLE_NAME[role] }).first()
+  const who = ROLE_NAME[role] ?? seatMenuName(role);
+  await page.getByRole("menuitemradio", { name: who }).first()
     .click({ timeout: 5000 });
   const hide = page.getByRole("button", { name: /Hide amounts|Show amounts/ })
     .first();

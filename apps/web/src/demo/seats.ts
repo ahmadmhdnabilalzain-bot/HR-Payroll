@@ -1,4 +1,5 @@
 import { grantOf, type GrantId } from "../nav/seats";
+import { registry } from "../kernel/registry";
 import type { DemoData } from "./data/types";
 import type { Role } from "./state";
 
@@ -34,22 +35,19 @@ export const SEAT_HOLDERS: readonly SeatHolder[] = [
   { id: "emp-003", job: "branch-manager", grants: ["branch_manager"] },
   { id: "emp-004", job: "branch-manager", grants: ["branch_manager"] },
   { id: "emp-025", job: "aml-analyst", grants: ["auditor_readonly"] },
-  // The four sales and service desk seats (nav/seats.ts) had no holder,
-  // so the role menu never offered them. Each is an existing roster
-  // person of the matching department (corporate or retail). None is in
-  // SEAT_PEOPLE (fill-seats.ts), so no seat fill writes to them, and no
-  // pay line changes: a grant never reaches pay (nav/seats.ts).
-  { id: "emp-011", job: "head-of-corporate", grants: ["sales_manager"] },
-  { id: "emp-013", job: "relationship-manager", grants: ["sales_rep"] },
-  { id: "emp-006", job: "customer-service-officer",
-    grants: ["service_manager"] },
-  { id: "emp-010", job: "teller", grants: ["service_agent"] },
 ];
+
+/** Every seat holder: the base list, then each module's (its seats go
+ * with its folder). Read at call time: the registry builds on first use. */
+export function allSeatHolders(): readonly SeatHolder[] {
+  return [...SEAT_HOLDERS,
+    ...registry().modules.flatMap((m) => m.seats?.() ?? [])];
+}
 
 /** The seat holders who are on this company's roster, by id. */
 export function seatHolders(d: DemoData): Record<string, GrantId[]> {
   const out: Record<string, GrantId[]> = {};
-  for (const h of SEAT_HOLDERS) {
+  for (const h of allSeatHolders()) {
     if (d.people.person(h.id) !== null) out[h.id] = [...h.grants];
   }
   return out;
