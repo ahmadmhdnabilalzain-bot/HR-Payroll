@@ -5,7 +5,7 @@ import { closeCtx, closeWhy } from "./close";
 import type { FlowWhy } from "./model";
 import { useRunFlow } from "./useRunFlow";
 import type { WordKey } from "./words";
-import f from "./flow.module.css";
+import k from "./flow.module.css";
 import s from "../PayRun.module.css";
 
 const WHY: Partial<Record<FlowWhy, WordKey>> = {
@@ -28,7 +28,7 @@ export function CloseCard() {
   }
   const why = closeWhy(state, v.me);
   return (
-    <Card as="section" labelledBy="close-title" className={f.card}>
+    <Card as="section" labelledBy="close-title" className={k.card}>
       <SectionHeader level={3} id="close-title" title={say("act.close")} />
       {f.close !== null ? <p role="status">{say("life.closedBy", {
         name: api.who(f.close.by), when: api.when(f.close.on) })}</p> : (
