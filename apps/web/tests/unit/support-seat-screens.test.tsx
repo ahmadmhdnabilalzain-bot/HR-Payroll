@@ -70,10 +70,10 @@ describe("support seat: the HR-only guard refuses it", () => {
 const rows = (): HTMLElement[] => Array.from(
   document.querySelectorAll<HTMLElement>("li[data-key]"));
 
-/** The Area value of each row: a span that reads exactly "Pay". */
+/** The Area of a row reads "Pay" (its label "Area" is written first, and
+ * no other area's name begins with "Pay"). */
 const payRows = (): HTMLElement[] => rows().filter((r) =>
-  Array.from(r.querySelectorAll("span"))
-    .some((x) => x.textContent === "Pay"));
+  (r.textContent ?? "").includes("AreaPay"));
 
 /** The list header is always drawn once the screen has its data. */
 const drawn = () => waitFor(() => {

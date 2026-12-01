@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { FEATURE_OFF, mirrorFeatures, resetFeatures }
   from "../../src/feature-switch/mirror";
-import { loadStory, restartPersistence, saveStory } from "../../src/demo/persist";
+import {
+  loadStory,
+  restartPersistence,
+  saveStory,
+} from "../../src/demo/persist";
 import { INITIAL, reduce, type DemoState } from "../../src/demo/state";
 import { mayOpen } from "../../src/nav/registry";
 import { seatOf } from "../../src/nav/seats";
