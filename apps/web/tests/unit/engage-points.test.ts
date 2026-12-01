@@ -29,7 +29,8 @@ const redeem = (s: Slice, by: string, itemId = "rw-cert"): Slice =>
 
 const decide = (s: Slice, id: string, decision: "sign-off" | "decline",
   reason?: string): Slice => reducePoints(s, { type: "points-redeem-decide",
-  id, decision, by: HR, today: DAY, reason });
+  id, decision, by: HR, today: DAY,
+  ...(reason === undefined ? {} : { reason }) });
 
 const report = (s: Slice, by: string, kudoId: string, reason: string):
   Slice => reducePoints(s, { type: "points-report", by, kudoId, reason,

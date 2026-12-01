@@ -54,8 +54,11 @@ describe("the Setup switch", () => {
     expect(settingOf([], false).on).toBe(false);
     expect(settingOf([], true).on).toBe(true);
     // a line that says "on" does not turn the switch on
-    const s = reduceDir(base(), stepOf({ kind: "setting", on: true,
-      connector: "directory-b" }, "hr", false));
+    // (the stray "on" is no longer part of the type; it is passed on
+    // purpose to prove the reducer ignores it)
+    const stray = { kind: "setting", on: true,
+      connector: "directory-b" } as unknown as Parameters<typeof stepOf>[0];
+    const s = reduceDir(base(), stepOf(stray, "hr", false));
     expect(settingOf(s.dirLog, false).on).toBe(false);
     expect(settingOf(s.dirLog, false).connector).toBe("directory-b");
   });
@@ -142,7 +145,7 @@ describe("the two-step sign-off", () => {
 
 describe("the run log", () => {
   it("is only ever added to: a refused step leaves it as it was", () => {
-    const s = reduceDir(base(), stepOf({ kind: "setting", on: true,
+    const s = reduceDir(base(), stepOf({ kind: "setting",
       connector: "directory-a" }, "hr"));
     const after = reduceDir(s, stepOf({ kind: "mapping",
       attrs: DIR_DEFAULT_ATTRS, groupSeats: DIR_DEFAULT_GROUP_SEATS,
