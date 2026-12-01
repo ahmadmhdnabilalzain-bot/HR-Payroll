@@ -1,4 +1,12 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** Turns a feature on in Setup, as a person would (OFF by default). */
+async function switchOn(page: Page, feature: string): Promise<void> {
+  await page.goto("/#/feature-switches");
+  const sw = page.getByRole("button", { name: new RegExp(`^${feature}:`) });
+  if ((await sw.getAttribute("aria-pressed")) !== "true") await sw.click();
+}
+
 
 /**
  * Revenue forecast: off unless switched on (`?on=forecast`), clearly a
@@ -6,7 +14,8 @@ import { expect, test } from "@playwright/test";
  */
 test("the forecast page is labelled, switches view, shows the working",
   async ({ page }) => {
-    await page.goto("/?on=forecast#/forecast");
+    await switchOn(page, "Revenue forecast");
+    await page.goto("/#/forecast");
     await expect(page.getByRole("heading", { level: 1,
       name: "Revenue forecast" })).toBeVisible();
     await expect(page.getByText(/not booked revenue, not a sale/).first())
