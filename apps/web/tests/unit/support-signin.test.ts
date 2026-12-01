@@ -1,5 +1,7 @@
 import type { SupportScope, SupportSeat } from "@payroll/contract";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import {
   otherStaff,
@@ -17,6 +19,10 @@ import { INITIAL, reduce } from "../../src/demo/state";
  * judged by the shell's guard exactly as the shell calls it: seatOf of
  * the state, then mayOpen (nav/registry.ts). The clock is the demo's.
  */
+
+// The support feature is switched on for this file (feature-switch).
+beforeEach(() => mirrorFeatures({ ...FEATURE_OFF, "support-access": true }));
+afterEach(() => resetFeatures());
 
 const base = buildDemoData();
 const NOW = supportNowMs(base);

@@ -11,6 +11,7 @@ import { grantSeat, revokeSeat, type SeatRequest }
   from "../../../../../packages/api/src/security/support-seat";
 import type { AuditCtx } from "../../kernel/define";
 import type { AuditAddition } from "../../demo/audit-state";
+import type { FeatureOn } from "../../feature-switch/mirror";
 
 /**
  * The support seats granted by IT or HR, and what support tried to open
@@ -20,6 +21,16 @@ import type { AuditAddition } from "../../demo/audit-state";
  * clock) in each action, so the reducers never read the real time.
  * Each change is written to the audit trail by supportAudit below.
  */
+
+/**
+ * The Feature switches setting for support access (featureOn). Off:
+ * no seat can be granted, and no visit opens. Revoking is still allowed.
+ * With no setting in hand the feature is off.
+ */
+export interface SupportFeatureSlice { featureOn?: FeatureOn }
+
+export const supportOn = (s: SupportFeatureSlice): boolean =>
+  s.featureOn?.["support-access"] === true;
 
 /** Seats and the reason given for each, keyed by seat id. */
 export interface SupportSeatsSlice {
@@ -61,10 +72,11 @@ export const SUPPORT_LOG_INITIAL: SupportLogSlice = { supportLog: [] };
 const nextSeatId = (s: SupportSeatsSlice): string =>
   `sup-${s.supportSeats.length + 1}`;
 
-export function reduceSupportSeats<S extends SupportSeatsSlice>(s: S,
-  a: SupportSeatAction): S {
+export function reduceSupportSeats<S extends SupportSeatsSlice &
+  SupportFeatureSlice>(s: S, a: SupportSeatAction): S {
   switch (a.type) {
     case "support-grant": {
+      if (!supportOn(s)) return s;
       const id = nextSeatId(s);
       const r = grantSeat({ ...a.request, id, grantedBy: a.grantedBy },
         a.now);
@@ -82,16 +94,19 @@ export function reduceSupportSeats<S extends SupportSeatsSlice>(s: S,
   }
 }
 
-export function reduceSupportLog<S extends SupportSeatsSlice & SupportLogSlice>
-  (s: S, a: SupportVisitAction): S {
-  const d = supportMayOpen(s.supportSeats, a.seatId, a.scope, a.route,
+export function reduceSupportLog<S extends SupportSeatsSlice &
+  SupportLogSlice & SupportFeatureSlice>(s: S, a: SupportVisitAction): S {
+  // With the feature off, no seat is in force, so the visit is refused.
+  const seats = supportOn(s) ? s.supportSeats : [];
+  const d = supportMayOpen(seats, a.seatId, a.scope, a.route,
     a.now, SUPPORT_ROUTES);
   return { ...s, supportLog: [...s.supportLog, d.entry] };
 }
 
 /** Whether a visit would open, for the audit line (pure, as the reducer). */
-export function visitOpens(s: SupportSeatsSlice, a: SupportVisitAction)
-  : boolean {
+export function visitOpens(s: SupportSeatsSlice & SupportFeatureSlice,
+  a: SupportVisitAction): boolean {
+  if (!supportOn(s)) return false;
   return supportMayOpen(s.supportSeats, a.seatId, a.scope, a.route, a.now,
     SUPPORT_ROUTES).allowed;
 }

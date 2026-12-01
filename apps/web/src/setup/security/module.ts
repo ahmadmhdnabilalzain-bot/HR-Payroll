@@ -59,13 +59,13 @@ export default defineModule({
       types: NET_TYPES, reduce: reduceSignInNet }),
     slice<SignInCodeAction>({ id: "signInCode", initial: SIGNIN_CODE_INITIAL,
       types: {
-        "signin-code-switch": true, "signin-code-send": true,
-        "signin-code-digit": true, "signin-code-checked": true,
-        "signin-code-tick": true, "signin-code-reset": true,
+        "signin-code-send": true, "signin-code-digit": true,
+        "signin-code-checked": true, "signin-code-tick": true,
+        "signin-code-reset": true,
       },
       reduce: reduceSignInCode }),
     slice<UaePassAction>({ id: "uaePass", initial: { uaePass: UAEPASS_INITIAL },
-      types: { "uaepass-switch": true, "uaepass-link": true },
+      types: { "uaepass-link": true },
       reduce: reduceUaePassSlice }),
     slice<SupportSeatAction>({ id: "supportSeats",
       initial: SUPPORT_SEATS_INITIAL,
@@ -79,11 +79,11 @@ export default defineModule({
     // Typing and the timer are listed too (the reducer must name every
     // type); signInCodeAudit writes no line for them.
     audit<SignInCodeAction>({
-      "signin-code-switch": true, "signin-code-send": true,
-      "signin-code-digit": true, "signin-code-checked": true,
-      "signin-code-tick": true, "signin-code-reset": true,
+      "signin-code-send": true, "signin-code-digit": true,
+      "signin-code-checked": true, "signin-code-tick": true,
+      "signin-code-reset": true,
     }, (a, c) => signInCodeAudit(a, c)),
-    audit<UaePassAction>({ "uaepass-switch": true, "uaepass-link": true },
+    audit<UaePassAction>({ "uaepass-link": true },
       (a, c) => uaePassAudit(a, c)),
     audit<SupportSeatAction | SupportVisitAction>({
       "support-grant": true, "support-revoke": true, "support-visit": true,

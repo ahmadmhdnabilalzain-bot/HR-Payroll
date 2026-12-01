@@ -1,5 +1,7 @@
 import type { SupportScope, SupportSeat } from "@payroll/contract";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 import type { AreaRoute } from "../../src/nav/types";
 import { mayOpen } from "../../src/nav/registry";
 import { seatOf, type Seat, type Viewer } from "../../src/nav/seats";
@@ -11,6 +13,11 @@ import { MONEY_SECTIONS, supportIdOf, supportPathDecision,
  * (mayOpen), so a removed wiring fails these tests. The base role is
  * "hr", the worst case: without the guard HR would open the pay pages.
  */
+
+// The support feature is switched on for these tests; the switched-off
+// case is at the end of the file.
+beforeEach(() => mirrorFeatures({ ...FEATURE_OFF, "support-access": true }));
+afterEach(() => resetFeatures());
 
 const NOW = Date.parse("2026-12-01T09:00:00Z");
 const DAY = 24 * 60 * 60 * 1000;
@@ -144,5 +151,20 @@ describe("support sign-in: the seat is read from the state", () => {
   });
   it("leaves an ordinary signed-in state with no support viewer", () => {
     expect(seatOf(base).support).toBeUndefined();
+  });
+});
+
+describe("support seat: a switched-off feature opens nothing", () => {
+  const MAPPED: AreaRoute = { section: "reports", rest: ["audit"] };
+  it("refuses a mapped route for an active seat while the switch is off",
+    () => {
+      mirrorFeatures({ ...FEATURE_OFF, "support-access": false });
+      expect(mayOpen(viewer([seat()]), MAPPED)).toBe(false);
+      expect(mayOpen(viewer([seat()]), at("#/helpdesk/tickets")))
+        .toBe(false);
+    });
+  it("opens the same route once the switch is on", () => {
+    mirrorFeatures({ ...FEATURE_OFF, "support-access": true });
+    expect(mayOpen(viewer([seat()]), MAPPED)).toBe(true);
   });
 });

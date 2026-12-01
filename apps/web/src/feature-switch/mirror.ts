@@ -1,21 +1,26 @@
 /**
- * The three optional features that the Setup switches turn on: the
- * project management module, the revenue forecast and the demo
- * connectors. The navigation registry and the section views have no
- * state in hand (they take only a role or a section name), so the switch
- * slice writes the current switches here whenever they change, and
- * `featureAreaOn` and `featureSectionOn` read them. Writing the same
- * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
+ * The optional features that the Setup switches turn on: the project
+ * management module, the revenue forecast, the demo connectors and the
+ * four security features (the sign-in network list, the mobile-code
+ * sign-in step, support access and UAE Pass sign-in). The navigation
+ * registry and the section views have no state in hand (they take only
+ * a role or a section name), so the switch slice writes the current
+ * switches here whenever they change, and `featureAreaOn` and
+ * `featureSectionOn` read them. Writing the same value twice is harmless
+ * (as talentx/switch/mirror.ts). OFF by default.
  */
-export type FeatureId = "projects" | "forecast" | "demo-connectors";
+export type FeatureId = "projects" | "forecast" | "demo-connectors"
+  | "ip-allow-list" | "sign-in-code" | "support-access" | "uae-pass";
 
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
-  "demo-connectors"];
+  "demo-connectors", "ip-allow-list", "sign-in-code", "support-access",
+  "uae-pass"];
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
-  "demo-connectors": false };
+  "demo-connectors": false, "ip-allow-list": false, "sign-in-code": false,
+  "support-access": false, "uae-pass": false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 
@@ -29,6 +34,10 @@ const AREA_OF = new Map<string, FeatureId>([
   ["time.project-resources", "projects"],
   ["pay.forecast", "forecast"],
   ["setup.demo-connectors", "demo-connectors"],
+  ["setup.security-ip", "ip-allow-list"],
+  ["setup.security-sign-in-code", "sign-in-code"],
+  ["setup.security-support", "support-access"],
+  ["setup.security-uae-pass", "uae-pass"],
 ]);
 
 /** Area ids that start with a feature's name, for areas added later. */

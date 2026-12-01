@@ -1,48 +1,43 @@
+import { FEATURE_OFF } from "../../src/feature-switch/mirror";
 import { describe, expect, it } from "vitest";
 import {
   UAEPASS_INITIAL, linkPerson, maskedEmiratesId, normaliseEmiratesId,
-  reduceUaePass, uaePassAudit, type UaePassState,
+  reduceUaePass, reduceUaePassSlice, uaePassAudit, type UaePassState,
 } from "../../src/shell/uaepass-state";
 import { en } from "../../src/i18n/en";
 import { ar } from "../../src/i18n/ar";
 import { readWeb } from "../helpers/files";
 
-const ON: UaePassState = { ...UAEPASS_INITIAL, enabled: true };
 const DAY = "2026-12-01";
 const H1 = "784-****-*******-1";
 const H2 = "784-****-*******-2";
+const LINK = { type: "uaepass-link" as const, personId: "p-ali", maskedId: H1 };
 
-describe("UAE Pass switch", () => {
-  it("is off by default", () => {
-    expect(UAEPASS_INITIAL.enabled).toBe(false);
-    expect(UAEPASS_INITIAL.links).toEqual([]);
+describe("UAE Pass: the Feature switches setting is the only switch", () => {
+  it("has no on/off flag of its own: state holds the links only", () => {
+    expect(UAEPASS_INITIAL).toEqual({ links: [] });
   });
 
-  it("turns on", () => {
-    const s = reduceUaePass(UAEPASS_INITIAL,
-      { type: "uaepass-switch", enabled: true });
-    expect(s.enabled).toBe(true);
+  it("refuses a link through the slice while the feature is off", () => {
+    const s = { uaePass: UAEPASS_INITIAL,
+      featureOn: { ...FEATURE_OFF, "uae-pass": false } };
+    expect(reduceUaePassSlice(s, LINK)).toBe(s);
+    // With no feature slice at all, the switch is off too.
+    const bare = { uaePass: UAEPASS_INITIAL };
+    expect(reduceUaePassSlice(bare, LINK)).toBe(bare);
   });
 
-  it("does not change when set to its current value", () => {
-    const s = reduceUaePass(UAEPASS_INITIAL,
-      { type: "uaepass-switch", enabled: false });
-    expect(s).toBe(UAEPASS_INITIAL);
+  it("links through the slice once the feature is on", () => {
+    const s = reduceUaePassSlice({ uaePass: UAEPASS_INITIAL,
+      featureOn: { ...FEATURE_OFF, "uae-pass": true } }, LINK);
+    expect(s.uaePass.links).toEqual([{ personId: "p-ali", maskedId: H1 }]);
   });
 
-  it("does not mutate the state it was given", () => {
-    const before = JSON.stringify(UAEPASS_INITIAL);
-    reduceUaePass(UAEPASS_INITIAL,
-      { type: "uaepass-switch", enabled: true });
-    expect(JSON.stringify(UAEPASS_INITIAL)).toBe(before);
-  });
-
-  it("writes an audit line for the switch, naming no ID", () => {
-    const line = uaePassAudit({ type: "uaepass-switch", enabled: true },
-      fakeCtx("Lina"));
-    expect(line?.action).toBe("auth.uaepass-switch");
-    expect(line?.summary).toBe("Lina switched on UAE Pass sign-in (demo " +
-      "connector).");
+  it("writes an audit line for a link, naming no ID", () => {
+    const line = uaePassAudit(LINK, fakeCtx("Lina"));
+    expect(line?.action).toBe("auth.uaepass-linked");
+    expect(line?.summary).toBe("Lina linked a demo person to an Emirates " +
+      "ID (masked).");
   });
 });
 
@@ -54,54 +49,51 @@ function fakeCtx(who: string) {
 }
 
 describe("linking a demo person", () => {
-  it("refuses every link while the switch is off", () => {
-    expect(linkPerson(UAEPASS_INITIAL, "p-ali", H1))
+  const ON = true;
+  const OFF = false;
+
+  it("refuses every link while the feature is off", () => {
+    expect(linkPerson(UAEPASS_INITIAL, "p-ali", H1, OFF))
       .toEqual({ ok: false, code: "UAEPASS_DISABLED" });
   });
 
   it("links a person by the masked ID only", () => {
-    const r = linkPerson(ON, "p-ali", H1);
+    const r = linkPerson(UAEPASS_INITIAL, "p-ali", H1, ON);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.state.links).toEqual([{ personId: "p-ali", maskedId: H1 }]);
     expect(JSON.stringify(r.state)).not.toMatch(/\d{15}/);
   });
 
-  it("writes an audit line for the link, naming no ID", () => {
-    const line = uaePassAudit({ type: "uaepass-link", personId: "p-ali",
-      maskedId: H1 }, fakeCtx("Lina"));
-    expect(line?.action).toBe("auth.uaepass-linked");
-    expect(line?.summary).not.toContain("784");
-  });
-
   it("accepts the same ID again for the same person", () => {
-    const first = linkPerson(ON, "p-ali", H1);
+    const first = linkPerson(UAEPASS_INITIAL, "p-ali", H1, ON);
     if (!first.ok) throw new Error("link failed");
-    const again = linkPerson(first.state, "p-ali", H1);
+    const again = linkPerson(first.state, "p-ali", H1, ON);
     expect(again.ok).toBe(true);
     if (again.ok) expect(again.state.links).toHaveLength(1);
   });
 
   it("refuses to relink a person to a different identity", () => {
-    const first = linkPerson(ON, "p-ali", H1);
+    const first = linkPerson(UAEPASS_INITIAL, "p-ali", H1, ON);
     if (!first.ok) throw new Error("link failed");
-    expect(linkPerson(first.state, "p-ali", H2))
+    expect(linkPerson(first.state, "p-ali", H2, ON))
       .toEqual({ ok: false, code: "UAEPASS_ALREADY_LINKED" });
   });
 
   it("refuses an ID already held by another person", () => {
-    const first = linkPerson(ON, "p-ali", H1);
+    const first = linkPerson(UAEPASS_INITIAL, "p-ali", H1, ON);
     if (!first.ok) throw new Error("link failed");
-    expect(linkPerson(first.state, "p-bob", H1))
+    expect(linkPerson(first.state, "p-bob", H1, ON))
       .toEqual({ ok: false, code: "UAEPASS_ID_IN_USE" });
   });
 
   it("leaves state unchanged on refusal through the reducer", () => {
-    const first = linkPerson(ON, "p-ali", H1);
+    const first = linkPerson(UAEPASS_INITIAL, "p-ali", H1, ON);
     if (!first.ok) throw new Error("link failed");
-    expect(reduceUaePass(first.state,
-      { type: "uaepass-link", personId: "p-ali", maskedId: H2 }))
-      .toBe(first.state);
+    const before: UaePassState = first.state;
+    expect(reduceUaePass(before,
+      { type: "uaepass-link", personId: "p-ali", maskedId: H2 }, ON))
+      .toBe(before);
   });
 });
 
@@ -148,6 +140,11 @@ describe("UAE Pass words", () => {
     expect(words.buttonLabel)
       .toBe("Sign in with UAE Pass (Demo connector)");
     expect(words.demoNote).toContain("Demo connector");
+  });
+
+  it("points the status view at Feature switches", () => {
+    expect(words.featureHelp).toContain("Setup > Feature switches");
+    expect(words.featureLink).toBe("Open Feature switches");
   });
 
   it("uses none of the banned words", () => {

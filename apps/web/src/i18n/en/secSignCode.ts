@@ -23,12 +23,13 @@ export const secSignCode = {
   setupTitle: "Sign-in with a mobile code",
   setupLede: "Adds a one-time code step after the person is chosen " +
     "at sign-in. Off by default.",
-  setupSwitch: "Ask for a mobile code at sign-in",
   setupOn: "On",
   setupOff: "Off",
-  setupNote: "Uses the demo SMS connector. No real text messages are sent.",
-  setupReadOnly: "Only IT, HR and the General manager can change this.",
   setupHead: "Mobile code",
+  featureStatus: "The mobile code at sign-in is {state}.",
+  featureHelp: "It is turned on or off in Setup > Feature switches. " +
+    "Only HR and the General manager change it there.",
+  featureLink: "Open Feature switches",
 } as const;
 
 declare module "../types" {

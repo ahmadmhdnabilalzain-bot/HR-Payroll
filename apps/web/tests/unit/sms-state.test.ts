@@ -196,9 +196,7 @@ describe("strings and audit lines", () => {
     expect(all).not.toContain("approved");
   });
 
-  it("writes an audit line for the switch and for sign-in", () => {
-    expect(smsAudit({ kind: "switch-on" }, "Lina").summary)
-      .toBe("Lina turned on the mobile code at sign-in.");
+  it("writes an audit line for a sign-in step, not for the switch", () => {
     expect(smsAudit({ kind: "verified" }, "Lina").action)
       .toBe("auth.sms-code-verified");
   });

@@ -120,17 +120,11 @@ export function smsReducer(s: SmsState, a: SmsAction): SmsState {
   }
 }
 
-/** The audit line for a sign-in step or a switch change. */
-export function smsAudit(e: { kind: "switch-on" | "switch-off" }
-  | { kind: "verified" | "not-verified" }, who: string):
-  { action: string; summary: string } {
+/** The audit line for a sign-in step. The switch is audited in the
+ * Feature switches page. */
+export function smsAudit(e: { kind: "verified" | "not-verified" },
+  who: string): { action: string; summary: string } {
   switch (e.kind) {
-    case "switch-on":
-      return { action: "auth.sms-code-switch",
-        summary: `${who} turned on the mobile code at sign-in.` };
-    case "switch-off":
-      return { action: "auth.sms-code-switch",
-        summary: `${who} turned off the mobile code at sign-in.` };
     case "verified":
       return { action: "auth.sms-code-verified",
         summary: `${who} signed in with a mobile code.` };

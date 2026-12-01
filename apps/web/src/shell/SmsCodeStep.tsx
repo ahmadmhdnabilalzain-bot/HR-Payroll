@@ -33,11 +33,11 @@ const outcomeOf = (r: DemoCheck): "ok" | "wrong" | "locked" | "expired" =>
   r === "none" ? "expired" : r;
 
 /**
- * The second sign-in step, shown only when the company switch is on.
- * Send a code, type it into six boxes, check it. The step and the code
- * live in the demo store (signInCode); this page reads and sends only.
- * Demo only: the code is shown in the "Demo SMS connector" panel, never
- * sent anywhere.
+ * The second sign-in step, shown only when the Feature switches setting
+ * for it is on. Send a code, type it into six boxes, check it. The step
+ * and the code live in the demo store (signInCode); this page reads and
+ * sends only. Demo only: the code is shown in the "Demo SMS connector"
+ * panel, never sent anywhere.
  */
 export function SmsCodeStep(p: { onVerified(): void; onBack(): void }) {
   const { t } = useLocale();

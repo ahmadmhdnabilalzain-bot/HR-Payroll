@@ -23,10 +23,12 @@ type Vars = Record<string, string>;
 type SignInStringKey = keyof EnCatalog["secIp"];
 
 /**
- * The sign-in network list (demo). The draft is edited here; Save copies
- * it to the list in force. Each change is audited in the reducer's slice
- * (ip-audit.ts). The "Outside the list" check is a local demo control and
- * changes nothing.
+ * The sign-in network list (demo). Whether the page is on is the Feature
+ * switches setting (featureOn["ip-allow-list"]); the page says so and
+ * links there. The draft is edited here; Save copies it to the list in
+ * force, and the list's own on/off setting goes with it (signInSaved).
+ * Each change is audited in the reducer's slice (ip-audit.ts). The
+ * "Outside the list" check is a local demo control and changes nothing.
  */
 export function IpAllowList() {
   const { state, dispatch } = useDemo();
@@ -68,6 +70,18 @@ export function IpAllowList() {
       <PageHead title={say("title")} lede={say("lede")}
         back={{ label: say("back"), href: hrefOf("setup") }} />
       <div className={access.group}>
+        <section aria-label={say("featureLink")}>
+          <p className={s.quiet}>
+            {say("featureStatus", { state: state.featureOn["ip-allow-list"]
+              ? say("switchOn") : say("switchOff") })}</p>
+          <p className={s.quiet}>{say("featureHelp")}</p>
+          <p>
+            <a className={buttonClass("secondary")}
+              href={hrefOf("feature-switches")}>
+              {say("featureLink")}</a>
+          </p>
+        </section>
+
         <section aria-labelledby="signin-net-switch-title">
           <h2 id="signin-net-switch-title" className={access.blockTitle}>
             {say("switchLabel")}

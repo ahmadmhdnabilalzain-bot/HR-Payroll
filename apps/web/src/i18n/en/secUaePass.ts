@@ -17,13 +17,12 @@ export const secUaePass = {
   setupTitle: "UAE Pass sign-in",
   setupLede: "Adds a Sign in with UAE Pass button to the sign-in " +
     "screen. Off by default.",
-  switchLabel: "Show UAE Pass sign-in on the sign-in screen",
   on: "On",
   off: "Off",
-  shown: "The sign-in button is shown.",
-  hidden: "The sign-in button is hidden.",
-  backLabel: "Setup",
-  setupReadOnly: "Only IT, HR and the General manager can change this.",
+  featureStatus: "UAE Pass sign-in is {state}.",
+  featureHelp: "It is turned on or off in Setup > Feature switches. " +
+    "Only HR and the General manager change it there.",
+  featureLink: "Open Feature switches",
 } as const;
 
 declare module "../types" {

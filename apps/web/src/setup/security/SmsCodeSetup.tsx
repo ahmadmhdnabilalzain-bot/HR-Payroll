@@ -1,26 +1,20 @@
-import { useLocale } from "../../i18n/LocaleProvider";
+import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
+import { useLocale } from "../../i18n/LocaleProvider";
+import { buttonClass } from "../../ui/Button";
 import { PageHead } from "../../ui/templates";
 import s from "./SmsCodeSetup.module.css";
 
-/** Who may change the sign-in switches: IT owns them, with HR and GM. */
-export const SIGN_IN_EDITORS = ["it"] as const;
-
 /**
- * `#/setup/security/sign-in-code`: the company switch for the mobile-code
- * step at sign-in. Off by default, kept in the demo store (signInCode).
- * Everyone else reads the state.
+ * `#/setup/security/sign-in-code`: a read-only status view. The
+ * mobile-code step at sign-in is turned on or off in Setup, under
+ * Feature switches (featureOn["sign-in-code"]); this page says which,
+ * and links there. Nothing on this page changes it.
  */
 export function SmsCodeSetup() {
   const { t } = useLocale();
-  const { state, dispatch } = useDemo();
-  const on = state.signInCode.enabled;
-  const canEdit = (SIGN_IN_EDITORS as readonly string[])
-    .includes(state.role);
-  const toggle = () => {
-    if (!canEdit) return;
-    dispatch({ type: "signin-code-switch", enabled: !on });
-  };
+  const { state } = useDemo();
+  const on = state.featureOn["sign-in-code"];
   return (
     <div className={s.page}>
       <PageHead title={t("secSignCode.setupTitle")}
@@ -28,17 +22,15 @@ export function SmsCodeSetup() {
       <section aria-labelledby="sms-setup-head" className={s.card}>
         <h2 id="sms-setup-head" className={s.head}>
           {t("secSignCode.setupHead")}</h2>
-        <div className={s.row}>
-          <button type="button" role="switch" className={s.switch}
-            aria-checked={on} aria-label={t("secSignCode.setupSwitch")}
-            disabled={!canEdit} onClick={toggle}>
-            {t("secSignCode.setupSwitch")}: {t(on
-              ? "secSignCode.setupOn" : "secSignCode.setupOff")}
-          </button>
-        </div>
-        <p className={s.muted}>{t("secSignCode.setupNote")}</p>
-        {!canEdit && (
-          <p className={s.muted}>{t("secSignCode.setupReadOnly")}</p>)}
+        <p className={s.muted}>
+          {t("secSignCode.featureStatus", { state: t(on
+            ? "secSignCode.setupOn" : "secSignCode.setupOff") })}</p>
+        <p className={s.muted}>{t("secSignCode.featureHelp")}</p>
+        <p>
+          <a className={buttonClass("secondary")}
+            href={hrefOf("feature-switches")}>
+            {t("secSignCode.featureLink")}</a>
+        </p>
       </section>
     </div>
   );

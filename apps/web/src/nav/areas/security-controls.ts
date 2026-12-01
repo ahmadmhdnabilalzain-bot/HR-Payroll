@@ -3,9 +3,10 @@ import type { Area } from "../types";
 
 /**
  * Setup, Access and sign-off: the security controls that have a page in
- * the demo. The sign-in switches are IT-owned, so IT reads and changes
- * them with HR and the General manager (Setup readers). Support access
- * is granted by IT or HR only. Pay is never a support scope.
+ * the demo. Each is one Feature switches setting (feature-switch/mirror.ts,
+ * off by default): HR and the General manager turn it on, and only then do
+ * the page, its navigation entry and its URL open. Support access is
+ * granted by IT or HR only. Pay is never a support scope.
  */
 export const AREAS: readonly Area[] = [
   { id: "setup.security-ip", section: "setup", group: "access",

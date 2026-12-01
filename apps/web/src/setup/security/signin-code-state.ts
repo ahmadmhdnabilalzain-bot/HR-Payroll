@@ -15,14 +15,13 @@ import {
 } from "../../shell/sms-demo";
 
 /**
- * The mobile-code sign-in step and its company switch, in the demo
- * store. `step` is the reducer state of the step (sms-state.ts); `code`
- * is the code the demo service last made (sms-demo.ts). The timers are
- * ticked by `signin-code-tick`, never read from a clock.
+ * The mobile-code sign-in step, in the demo store. Whether it is shown
+ * is the Feature switches setting (featureOn["sign-in-code"]), never a
+ * flag here. `step` is the reducer state of the step (sms-state.ts);
+ * `code` is the code the demo service last made (sms-demo.ts). The
+ * timers are ticked by `signin-code-tick`, never read from a clock.
  */
 export interface SignInCodeState {
-  /** The company switch. Off by default. */
-  enabled: boolean;
   step: SmsState;
   code: DemoCode | null;
 }
@@ -32,13 +31,12 @@ export interface SignInCodeSlice {
 }
 
 export const SIGNIN_CODE_INITIAL: SignInCodeSlice = {
-  signInCode: { enabled: false, step: initialSms, code: null },
+  signInCode: { step: initialSms, code: null },
 };
 
 export type SignInCodeOutcome = "ok" | "wrong" | "locked" | "expired";
 
 export type SignInCodeAction =
-  | { type: "signin-code-switch"; enabled: boolean }
   | { type: "signin-code-send"; challengeId: string; code: string;
     sentTo: string }
   | { type: "signin-code-digit"; index: number; value: string }
@@ -54,8 +52,6 @@ export function reduceSignInCode<S extends SignInCodeSlice>(s: S,
   const put = (next: Partial<SignInCodeState>): S =>
     ({ ...s, signInCode: { ...sc, ...next } });
   switch (a.type) {
-    case "signin-code-switch":
-      return a.enabled === sc.enabled ? s : put({ enabled: a.enabled });
     case "signin-code-send": {
       // A send the wait refuses changes nothing: the button is off then.
       if (!canSend(sc.step)) return s;
@@ -88,8 +84,9 @@ export function reduceSignInCode<S extends SignInCodeSlice>(s: S,
 }
 
 /**
- * One audit line per switch change, send and check. Typing and the
- * one-second timer are not decisions and write none.
+ * One audit line per send and check. Typing and the one-second timer
+ * are not decisions and write none. The switch is audited by the
+ * Feature switches page.
  */
 export function signInCodeAudit(a: SignInCodeAction, c: AuditCtx)
   : AuditAddition | null {
@@ -98,9 +95,6 @@ export function signInCodeAudit(a: SignInCodeAction, c: AuditCtx)
   const line = (e: { action: string; summary: string }) =>
     c.make(e.action, "access", subject, e.summary);
   switch (a.type) {
-    case "signin-code-switch":
-      return line(smsAudit({ kind: a.enabled ? "switch-on" : "switch-off" },
-        c.who));
     case "signin-code-send":
       return line({ action: "auth.sms-code-sent",
         summary: `A mobile code was sent for a sign-in by ${c.who}.` });

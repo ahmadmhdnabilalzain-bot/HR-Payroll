@@ -7,9 +7,9 @@ export default {
   reducers: [
     "signin-net-toggle", "signin-net-add", "signin-net-remove",
     "signin-net-save", "signin-net-discard",
-    "signin-code-switch", "signin-code-send", "signin-code-digit",
+    "signin-code-send", "signin-code-digit",
     "signin-code-checked", "signin-code-tick", "signin-code-reset",
-    "uaepass-switch", "uaepass-link",
+    "uaepass-link",
     "support-grant", "support-revoke", "support-visit",
   ],
   stateKeys: [

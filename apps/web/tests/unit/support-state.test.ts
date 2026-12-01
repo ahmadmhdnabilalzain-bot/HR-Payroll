@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { FEATURE_OFF, type FeatureOn } from "../../src/feature-switch/mirror";
 import {
   reduceSupportLog,
   reduceSupportSeats,
@@ -11,13 +12,16 @@ import {
   type SupportVisitAction,
 } from "../../src/setup/security/support-state";
 
-type Both = SupportSeatsSlice & SupportLogSlice;
+// The support feature is on in these tests (see the switched-off cases).
+type Both = SupportSeatsSlice & SupportLogSlice & { featureOn?: FeatureOn };
 type SupportAction = SupportSeatAction | SupportVisitAction;
 
 const DAY = 86_400_000;
 const FROM = Date.parse("2026-12-01T00:00:00+04:00");
 const TO = Date.parse("2026-12-08T00:00:00+04:00");
-const EMPTY: Both = { ...SUPPORT_SEATS_INITIAL, ...SUPPORT_LOG_INITIAL };
+const ON: FeatureOn = { ...FEATURE_OFF, "support-access": true };
+const EMPTY: Both = { ...SUPPORT_SEATS_INITIAL, ...SUPPORT_LOG_INITIAL,
+  featureOn: ON };
 
 const request = (over: Record<string, unknown> = {}): SupportAction => ({
   type: "support-grant",
@@ -152,5 +156,27 @@ describe("support state: visits and the log", () => {
     expect(second.supportLog).toHaveLength(2);
     expect(second.supportLog[0]).toBe(first.supportLog[0]);
     expect(second.supportSeats).toBe(first.supportSeats);
+  });
+});
+
+describe("support state: the Feature switches setting gates it", () => {
+  const OFF: Both = { ...EMPTY, featureOn: FEATURE_OFF };
+  it("refuses a grant while the switch is off, so no seat exists", () => {
+    const s = run(OFF, request());
+    expect(s.supportSeats).toEqual([]);
+  });
+  it("refuses every visit while the switch is off, even on a seat", () => {
+    const granted = run(EMPTY, request());
+    const off = { ...granted, featureOn: FEATURE_OFF };
+    const after = run(off, visit("reports.audit", FROM + DAY));
+    expect(after.supportLog.at(-1)?.outcome).toBe("refused");
+    expect(after.supportLog.at(-1)?.reason).toBe("NO_SEAT");
+  });
+  it("still lets IT or HR revoke an existing seat while it is off", () => {
+    const granted = run(EMPTY, request());
+    const off = { ...granted, featureOn: FEATURE_OFF };
+    const revoked = run(off, { type: "support-revoke", id: "sup-1",
+      now: FROM + DAY } as SupportAction);
+    expect(revoked.supportSeats[0]?.revokedAt).toBe(FROM + DAY);
   });
 });

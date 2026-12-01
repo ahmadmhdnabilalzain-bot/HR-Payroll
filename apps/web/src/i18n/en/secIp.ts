@@ -41,6 +41,10 @@ export const secIp = {
   allowedNow: "This address would be let in.",
   refused: "Sign-in is only allowed from the company's networks. " +
     "This address is not on the list IT has set.",
+  featureStatus: "Sign-in networks are {state} in Setup > Feature switches.",
+  featureHelp: "Only HR and the General manager can turn the page on " +
+    "or off there. The list below is kept either way.",
+  featureLink: "Open Feature switches",
 } as const;
 
 declare module "../types" {

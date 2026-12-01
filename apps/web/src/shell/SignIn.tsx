@@ -29,8 +29,8 @@ export function SignIn(p: { onSignedIn(role: Role): void }) {
   const { data, state, dispatch } = useDemo();
   const signIn = useSignIn();
   const link = useRef(!atHome(location.hash));
-  // The mobile-code step: only when the company switch is on.
-  const smsOn = state.signInCode.enabled;
+  // The mobile-code step: only when its Feature switches setting is on.
+  const smsOn = state.featureOn["sign-in-code"];
   const [pending, setPending] = useState<SignedIn | null>(null);
   const finish = (who: SignedIn): void => {
     signIn(who);

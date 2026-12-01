@@ -23,10 +23,11 @@ const REFUSAL: Record<UaePassRefusal, Key> = {
 };
 
 /**
- * The demo connector's sign-in, shown only while the Setup switch is on.
- * The button opens a small form: an Emirates ID, and the demo person it
- * links to. The link keeps the masked ID only (the demo store, slice
- * `uaePass`); no UAE Pass service is contacted.
+ * The demo connector's sign-in, shown only while the Feature switches
+ * setting for UAE Pass is on (featureOn["uae-pass"]). The button opens a
+ * small form: an Emirates ID, and the demo person it links to. The link
+ * keeps the masked ID only (the demo store, slice `uaePass`); no UAE Pass
+ * service is contacted.
  */
 export function UaePassSignIn(p: { data: DemoData;
   onSignedIn(role: Role): void }) {
@@ -42,13 +43,14 @@ export function UaePassSignIn(p: { data: DemoData;
   const [emiratesId, setEmiratesId] = useState("");
   const [personId, setPersonId] = useState(people[0]?.id ?? "");
   const [error, setError] = useState<string | null>(null);
-  if (!state.uaePass.enabled) return null;
+  const on = state.featureOn["uae-pass"];
+  if (!on) return null;
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const digits = normaliseEmiratesId(emiratesId);
     if (digits === null) return setError(say("errInvalid"));
     const maskedId = maskedEmiratesId(digits);
-    const r = linkPerson(state.uaePass, personId, maskedId);
+    const r = linkPerson(state.uaePass, personId, maskedId, on);
     if (!r.ok) return setError(say(REFUSAL[r.code]));
     dispatch({ type: "uaepass-link", personId, maskedId });
     signIn({ role: "employee", meId: personId });

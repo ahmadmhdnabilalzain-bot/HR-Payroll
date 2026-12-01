@@ -28,6 +28,9 @@ function Seat(p: { role: Role; children: ReactNode }) {
   useEffect(() => {
     dispatch({ type: "sign-in", role: p.role, meId: null, seatGrants: [],
       readOnly: false } as never);
+    // The support feature is off by default: switch it on for the page.
+    dispatch({ type: "feature-switch", feature: "support-access", on: true,
+      by: "emp-001", role: "hr", at: "2026-12-01" });
     setLang("en");
     setReady(true);
   }, [dispatch, p.role, setLang]);

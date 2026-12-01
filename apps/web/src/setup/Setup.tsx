@@ -1,8 +1,12 @@
 import { useEffect } from "react";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";
+import type { FeatureId } from "../feature-switch/mirror";
+import { FEATURE } from "../feature-switch/words";
+import { useLocale } from "../i18n/LocaleProvider";
 import { areasFor, firstRoute } from "../nav/registry";
 import { Outside } from "../shell/Outside";
+import { NotOn } from "../tenant/NotOn";
 import type { ViewProps } from "../views";
 import { AuditorAccess } from "./auditor/AuditorAccess";
 import { SetupAccess } from "./access/SetupAccess";
@@ -32,12 +36,31 @@ import { ConnectorsView } from "../connectors/ConnectorsView";
  */
 export function Setup(p: ViewProps) {
   const { state } = useDemo();
+  const { lang } = useLocale();
+  const gate = switchedPage(p.rest);
+  // A security page whose Feature switches setting is off answers "not on
+  // for your company", as the Projects pages do (the URL is refused too).
+  if (gate !== null && !state.featureOn[gate]) {
+    return <NotOn title={FEATURE[gate].title[lang]} />;
+  }
   if (p.rest.length === 0 && areasFor(seatOf(state), "setup").length > 0) {
     return <SetupHome />;
   }
   const bare = p.rest.length === 0 ||
     (p.rest[0] === "access" && p.rest.length === 1);
   return bare ? <SetupFront /> : <SetupArea {...p} />;
+}
+
+/** The Feature switches setting that gates each security page. */
+const SWITCHED_PAGE: Partial<Record<string, FeatureId>> = {
+  ip: "ip-allow-list", "sign-in-code": "sign-in-code",
+  support: "support-access", "uae-pass": "uae-pass",
+};
+
+/** The gating feature of a `security/...` path, or null for any other. */
+function switchedPage(rest: readonly string[]): FeatureId | null {
+  if (rest[0] !== "security") return null;
+  return SWITCHED_PAGE[rest[1] ?? "sign-in-code"] ?? null;
 }
 
 /**
