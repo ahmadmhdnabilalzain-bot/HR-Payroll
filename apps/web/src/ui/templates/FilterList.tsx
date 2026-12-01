@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode,
+import { useEffect, useId, useRef, useState, type ReactNode,
   type RefObject } from "react";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { Icon } from "../Icon";
+import { Card, SectionHeader } from "../kit";
 import { FaceWithGrade } from "../GradeChip";
 import { useGlide } from "../glide";
 import b from "../button.module.css";
@@ -191,15 +192,18 @@ export function FilterList<T>(p: {
   useEntrance(host, ":scope > ul > li[data-key]", { scope: "rows" });
   useListFlip(host, shown.map(p.rowKey));
   useRowKeys(host);
+  // The phone filter sheet is a popover: the chips are in the DOM once.
+  const sheetId = useId();
+  // The primary action and the downloads sit in the card's header.
+  const acts = p.actions === undefined && p.pdf === undefined ? undefined
+    : p.pdf === undefined ? p.actions : <>{p.actions}<DownloadPdf
+      doc={() => p.pdf!(shown)} /><DownloadData
+      source={() => p.pdf!(shown)} /></>;
   return (
     <div className={s.page}>
       <PageHead title={p.title} lede={p.lede} state={p.state ?? {
         word: p.rows.length === 0 ? t("tpl.stateEmpty")
           : t("tpl.stateRows", { n: p.rows.length }) }}
-        actions={p.pdf === undefined
-        ? p.actions : <>{p.actions}<DownloadPdf
-          doc={() => p.pdf!(shown)} /><DownloadData
-          source={() => p.pdf!(shown)} /></>}
         back={p.back} crumbs={p.crumbs} meta={p.meta} />
       {band.length > 0 && (
         <div className={s.band} role="group" aria-label={t("tpl.summary")}>
@@ -210,39 +214,59 @@ export function FilterList<T>(p: {
           ))}
         </div>
       )}
-      {(searching || chipRow || (p.rows.length > 0 &&
-        p.filters !== undefined)) && (
-      <div className={s.toolbar}>
-        {searching && (
-          <label className={s.searchBox}>
-            <Icon name="search" />
-            <span className="visually-hidden">{t("tpl.search")}</span>
-            <input type="search" value={q} autoComplete="off"
-              placeholder={p.searchPlaceholder ?? t("tpl.search")}
-              onChange={(e) => setQ(e.target.value)} />
-          </label>
+      <Card variant="flat" pad="none" className={s.lfCard}>
+      <div className={s.lfHead}>
+        <div className={s.lfTitleRow}>
+          <SectionHeader title={p.title} count={p.rows.length} />
+          {acts !== undefined && <div className={s.lfActs}>{acts}</div>}
+        </div>
+        {(searching || chipRow || (p.rows.length > 0 &&
+          p.filters !== undefined)) && (
+        <div className={s.toolbar}>
+          {searching && (
+            <label className={s.searchBox}>
+              <Icon name="search" />
+              <span className="visually-hidden">{t("tpl.search")}</span>
+              <input type="search" value={q} autoComplete="off"
+                placeholder={p.searchPlaceholder ?? t("tpl.search")}
+                onChange={(e) => setQ(e.target.value)} />
+            </label>
+          )}
+          {(chipRow || p.filters !== undefined) && (
+            <>
+              <button type="button" className={s.filterBtn}
+                popoverTarget={sheetId}>{t("tpl.filter")}</button>
+              <div id={sheetId} popover="auto" className={s.filterSheet}>
+                <div className={s.filterHead}>
+                  <h2 className={s.filterTitle}>{t("tpl.filter")}</h2>
+                  <button type="button" className={s.filterClose}
+                    aria-label={t("tpl.close")} popoverTarget={sheetId}
+                    popoverTargetAction="hide">
+                    <Icon name="x" size={20} />
+                  </button>
+                </div>
+                {p.filters}
+                {chipRow && (
+                  <div className={s.segScroll} data-many={many}>
+                    <div className={s.segments} role="group" ref={segRow}
+                      aria-label={t("tpl.filter")}>
+                      {chips.map((x) => (
+                        <button key={x.id} type="button"
+                          aria-pressed={seg === x.id}
+                          onClick={() => setSeg(x.id)}>
+                          {x.label}
+                          <Count n={p.rows.filter(x.match).length} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+        </div>
         )}
-        {p.filters}
-        {chipRow && (
-          <div className={s.segScroll} data-many={many}>
-            <div className={s.segments} role="group" ref={segRow}
-              aria-label={t("tpl.filter")}>
-              {chips.map((x) => (
-                <button key={x.id} type="button"
-                  aria-pressed={seg === x.id}
-                  onClick={() => setSeg(x.id)}>
-                  {x.label}
-                  <Count n={p.rows.filter(x.match).length} />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-        <span className={s.shown} aria-live="polite">
-          {t("tpl.shown", { n: shown.length, total: p.rows.length })}
-        </span>
       </div>
-      )}
       <div className={m.host} ref={host}>
         {shown.length === 0 ? (
           <div className={s.emptyState} role="status">
@@ -293,7 +317,13 @@ export function FilterList<T>(p: {
           </ul>
         )}
       </div>
-      <PageFoot />
+      <div className={s.lfFoot}>
+        <span className={s.shown} aria-live="polite">
+          {t("tpl.shown", { n: shown.length, total: p.rows.length })}
+        </span>
+        <PageFoot />
+      </div>
+      </Card>
     </div>
   );
 }

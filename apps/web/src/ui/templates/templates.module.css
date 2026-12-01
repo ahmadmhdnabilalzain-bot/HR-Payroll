@@ -424,6 +424,72 @@
   font-size: var(--text-sm);
 }
 
+/* The LF card: one flat kit card holds the header (title and count,
+ * then the search and filters in one row), the list and the footer
+ * (the count and the sources line). */
+.lfCard {
+  min-inline-size: 0;
+}
+
+.lfHead {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.lfTitleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* The primary action sits at the right of the header's line. */
+.lfActs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-inline-start: auto;
+}
+
+.lfFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-block-start: 1px solid var(--color-divider);
+}
+
+.lfFoot .shown {
+  margin-inline-start: 0;
+}
+
+/* The list sits flush in the card: no second surface, no corners. */
+.lfCard .list {
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Desktop: the filter button is not shown, and the sheet is only a
+ * wrapper, so its chips and filters stay in the toolbar's row. */
+.filterBtn {
+  display: none;
+}
+
+.filterSheet {
+  display: contents;
+}
+
+.filterHead {
+  display: none;
+}
+
 /* overflow: clip, not hidden, so the column headers can stick. */
 .list {
   margin: 0;
@@ -630,6 +696,20 @@ a.row:focus-visible {
   font-weight: 500;
 }
 
+/* A status pill takes its status tint; the dot and the word say it
+ * too, so the colour is never the only sign. */
+.pill[data-tone="ok"] {
+  background: var(--color-success-soft);
+}
+
+.pill[data-tone="warn"] {
+  background: var(--color-warning-bg);
+}
+
+.pill[data-tone="stop"] {
+  background: var(--color-danger-soft);
+}
+
 .dot {
   flex: none;
   inline-size: 8px;
@@ -657,6 +737,109 @@ a.row:focus-visible {
 .empty {
   padding-block: var(--space-5);
   color: var(--color-text-muted);
+}
+
+/* Phones: the search and one Filter button share the header's row;
+ * the chips and the extra filters open in a sheet from the bottom
+ * (a popover, so they are in the DOM once). */
+@media (max-width: 760px) {
+  .toolbar {
+    flex-wrap: nowrap;
+  }
+
+  .toolbar > .searchBox {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
+
+  .filterBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-block-size: 44px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-md);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .filterBtn:active {
+    background: var(--color-surface-secondary);
+  }
+
+  .filterSheet {
+    display: none;
+    inset-inline: 0;
+    inset-block: auto 0;
+    inline-size: auto;
+    max-block-size: 80dvh;
+    margin: 0;
+    padding: var(--space-5);
+    padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom));
+    border: 0;
+    border-start-start-radius: var(--radius-lg);
+    border-start-end-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-pop);
+    overflow: auto;
+    gap: var(--space-4);
+  }
+
+  .filterSheet:popover-open {
+    display: grid;
+    align-content: start;
+  }
+
+  .filterSheet::backdrop {
+    background: color-mix(in srgb, var(--color-scrim) 28%, transparent);
+  }
+
+  .filterHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .filterTitle {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .filterClose {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .filterSheet .segScroll {
+    max-inline-size: none;
+    overflow: visible;
+  }
+
+  .filterSheet .segments {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .filterSheet .segments button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }
 
 /* The same footprint as the filled list: five rows and a header. */
