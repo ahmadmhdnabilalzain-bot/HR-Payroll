@@ -27,15 +27,17 @@ async function open(page: Page, hash: string): Promise<void> {
   await expect(page.locator("main").first()).toBeVisible();
 }
 
-test("pos: the discounts-waiting tile is a control only when it has work",
+test("pos: discounts-waiting says so when none wait, and does not sit dead",
   async ({ page }) => {
     await signIn(page, "hr");
     await open(page, "#/pos");
-    // The demo has no discount waiting for a sign off: the tile shows
-    // the count as text. A button that scrolls to an empty list did
-    // nothing when pressed (W1b, known list item 2).
+    // The demo has no discount waiting for a sign off. Pressing the
+    // tile used to scroll to an empty list and nothing visible changed
+    // (W1b, known list item 2): now it answers with a message.
     const tile = page.locator("main li", { hasText: "Discounts waiting" });
     await expect(tile).toHaveCount(1);
-    await expect(tile.locator("button")).toHaveCount(0);
-    await expect(tile).toContainText("Discounts waiting");
+    await tile.getByRole("button", { name: "Discounts waiting" }).click();
+    await expect(page.getByRole("status").filter({ hasText:
+      "No one has asked for a discount above their limit." }).first())
+      .toBeVisible();
   });

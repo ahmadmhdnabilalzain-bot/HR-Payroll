@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Explainable } from "../components/explain/Explain";
 import { hrefOf } from "../demo/route";
+import { useOptionalToast } from "../ui/Toast";
 import { Empty } from "../ui/templates";
 import b from "../ui/button.module.css";
 import { Amt, Err, Page, Tabs } from "./Bits";
@@ -15,6 +16,7 @@ import s from "./pos.module.css";
 export function Overview(p: { pos: Pos }) {
   const { pos } = p;
   const { say, w } = pos;
+  const toast = useOptionalToast();
   const sales = pos.todays();
   const cash = sales.reduce((n, x) => n + paidBy(x, "cash"), 0);
   const card = sales.reduce((n, x) => n + paidBy(x, "card"), 0);
@@ -49,14 +51,18 @@ export function Overview(p: { pos: Pos }) {
             : "q.waiting", { n: queued })}</span>
         </li>
         <li className={s.tileCard}>
-          {waiting.length === 0
-            ? <span className={s.muted}>{say("ov.signoffs")}</span>
-            : <button type="button" className={`${b.btn} ${b.quiet}`}
-              onClick={() => {
-                const h = document.getElementById("pos-signoffs");
-                h?.scrollIntoView({ block: "start" });
-                h?.focus();
-              }}>{say("ov.signoffs")}</button>}
+          <button type="button" className={`${b.btn} ${b.quiet}`}
+            onClick={() => {
+              // With nothing waiting the list is empty and on screen:
+              // say so, rather than scroll to it silently.
+              if (waiting.length === 0) {
+                toast?.show(say("ov.signNone"));
+                return;
+              }
+              const h = document.getElementById("pos-signoffs");
+              h?.scrollIntoView({ block: "start" });
+              h?.focus();
+            }}>{say("ov.signoffs")}</button>
           <span className={s.big}>{pos.num(waiting.length)}</span>
           <span className={s.muted}>{say("ov.signoffsNote")}</span>
         </li>
