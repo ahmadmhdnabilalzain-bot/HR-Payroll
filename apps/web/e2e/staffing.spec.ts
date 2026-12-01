@@ -39,7 +39,8 @@ test("staffing: set a minimum, read the days, explain, audit",
       .toBeVisible();
     await asRole(page, "IT manager");
     await go(page, "#/staffing");
-    await expect(page.getByText(/Staffing is for HR/)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1,
+      name: "This page is for HR" })).toBeVisible();
     await expect(page.getByText(/AED/)).toHaveCount(0);
   });
 

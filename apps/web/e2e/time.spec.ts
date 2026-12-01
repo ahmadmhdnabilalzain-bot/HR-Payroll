@@ -43,6 +43,6 @@ test("time-pages-open-and-employee-is-turned-away", async ({ page }) => {
   }
   await roleAs(page, "Employee");
   await open(page, "overtime");
-  await expect(page.getByText(/^This page is (for |outside)/))
-    .toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name:
+    /^This page is (for |outside)/ })).toBeVisible();
 });

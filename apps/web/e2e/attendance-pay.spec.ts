@@ -44,8 +44,8 @@ test("back from long leave: record a return", async ({ page }) => {
   await page.goto("/");
   await go(page, "#/resume");
   await expect(h1(page)).toHaveText("Back from long leave");
-  await expect(page.getByText("No one is on long leave or back from it."))
-    .toBeVisible();
+  await expect(page.getByText("People on long leave, and those back " +
+    "from it, are listed here.")).toBeVisible();
   await page.getByLabel("Long leave starts at, in calendar days")
     .fill("3");
   await page.getByRole("button", { name: "Save", exact: true }).click();

@@ -9,6 +9,9 @@ async function as(page: Page, who: string, hash: string): Promise<void> {
   // The demo story is written 300 ms after the last change.
   await page.waitForTimeout(400);
   await page.goto("/");
+  // Wait for the first draw: until then the demo's "last load ok"
+  // marker is still set, and the reload below would drop the story.
+  await page.getByRole("banner").first().waitFor();
   await page.evaluate((w) => localStorage.setItem("signedIn", w), who);
   await page.goto(`/#${hash}`);
   await page.reload();

@@ -13,8 +13,8 @@ const clean = async (page: Page) => {
 test("leave days skip the sample public holidays", async ({ page }) => {
   await page.goto("/#/time-off");
   await page.getByRole("button", { name: "Request time off" }).click();
-  await page.getByLabel("First day").fill("2026-11-30");
-  await page.getByLabel("Last day").fill("2026-12-04");
+  await page.getByLabel("First day", { exact: true }).fill("2026-11-30");
+  await page.getByLabel("Last day", { exact: true }).fill("2026-12-04");
   await expect(page.getByText("2 public holidays not counted"))
     .toBeVisible();
   await expect(page.getByText(/3 working days/)).toBeVisible();
@@ -74,7 +74,8 @@ test("help cards open a step-by-step walkthrough, no video", async ({
   await page.getByRole("button", {
     name: /Walkthrough: 90 seconds, Ask for leave/ }).click();
   await expect(page.getByText("Step 1 of 5")).toBeVisible();
-  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "Next", exact: true })
+    .click();
   await expect(page.getByText("Step 2 of 5")).toBeVisible();
   await clean(page);
 });
