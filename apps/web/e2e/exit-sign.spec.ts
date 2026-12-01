@@ -112,8 +112,9 @@ info) => {
 
   await signInAs(page, "employee");
   await go(page, "#/exitdoc");
+  await expect(page.locator("main")).toContainText("Not issued yet");
   await expect(page.locator("main")).toContainText(
-    "No settlement document has been issued for you.");
+    "Your settlement document appears here once HR issues it");
   await expect(page.locator("main")).not.toContainText("191,702");
   // An id in the address opens nothing.
   await go(page, `#/exitdoc/${LEAVER}`);
