@@ -254,7 +254,3 @@
   color: var(--color-text-muted);
   font-size: var(--text-md);
 }
-
-.foot {
-  grid-column: 1 / -1;
-}

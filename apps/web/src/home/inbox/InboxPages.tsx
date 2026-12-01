@@ -5,12 +5,15 @@ import { textIn } from "./lang";
 import { useMaskText } from "../../ui/mask";
 import { FilterList, RecordTabs } from "../../ui/templates";
 import { saveView, savedView } from "../../ui/templates/listMotion";
+import { Card, StatusChip } from "../../ui/kit";
 import { useState } from "react";
 import {
   inboxNotices, inboxTasks, type InboxTask, type TaskTone,
 } from "./model";
-import { TaskAction, TaskTitle, TONE_KEY } from "./TaskList";
-import s from "./inbox.module.css";
+import {
+  TASK_KIT, TaskAction, TaskTitle, TONE_KEY,
+} from "./TaskList";
+import pg from "./inbox-pages.module.css";
 
 /** The status words Home's To do opens the list on. */
 export const TASK_TONES: readonly TaskTone[] = ["overdue", "soon", "later"];
@@ -53,16 +56,16 @@ export function TasksPage(p: { tone?: string | undefined }) {
         { id: "all", label: t("inbox.tasksAll"), match: () => true }]}
       columns={[
         { key: "task", label: t("inbox.colTask"), render: (x) => (
-          <span className={s.main}>
+          <span className={pg.main}>
             <TaskTitle task={x} />
-            <span className={s.meta}>{mask(textIn(x, x.detail, lang))}</span>
-            {x.via !== null && <span className={s.meta}>{x.via}</span>}
+            <span className={pg.meta}>{mask(textIn(x, x.detail, lang))}</span>
+            {x.via !== null && <span className={pg.meta}>{x.via}</span>}
           </span>) },
         { key: "due", label: t("inbox.colDue"), render: (x) => x.dueText },
         { key: "status", label: t("inbox.colStatus"), render: (x) => (
-          <span className={s.status} data-tone={x.tone}>
+          <StatusChip tone={TASK_KIT[x.tone]} quiet>
             {t(TONE_KEY[x.tone])}
-          </span>) },
+          </StatusChip>) },
         { key: "act", label: t("inbox.colAction"), end: true,
           render: (x) => <TaskAction task={x} /> }]}
       empty={t("inbox.tasksEmpty")} />
@@ -82,9 +85,9 @@ export function NoticesPage() {
       searchText={(x) => `${x.title} ${x.body}`}
       columns={[
         { key: "notice", label: t("inbox.colNotice"), render: (x) => (
-          <span className={s.main}>
-            <span className={s.what}>{x.title}</span>
-            <span className={s.meta}>{mask(x.body)}</span>
+          <span className={pg.main}>
+            <span className={pg.what}>{x.title}</span>
+            <span className={pg.meta}>{mask(x.body)}</span>
           </span>) },
         { key: "posted", label: t("inbox.colPosted"), render: (x) =>
           t("inbox.postedBy", { name: x.postedBy.name,
@@ -121,6 +124,9 @@ export function NoticePage(p: { id: string }) {
       { label: t("inbox.colAudience"), value: x.pinned
         ? `${x.audienceText} · ${t("inbox.pinned")}` : x.audienceText }]}
       tabs={[{ id: "notice", label: t("inbox.colNotice"),
-        render: () => <p className={s.body}>{mask(x.body)}</p> }]} />
+        render: () => (
+          <Card pad="md">
+            <p className={pg.bodyText}>{mask(x.body)}</p>
+          </Card>) }]} />
   );
 }

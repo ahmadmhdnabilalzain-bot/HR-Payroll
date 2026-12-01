@@ -7,8 +7,7 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import b from "../../ui/button.module.css";
 import { Icon } from "../../ui/Icon";
 import {
-  Avatar, Card, IconChip, SectionHeader, StatTile, StatusChip,
-  type KitTone,
+  Avatar, Card, SectionHeader, StatTile, StatusChip, type KitTone,
 } from "../../ui/kit";
 import {
   Bell, Briefcase, FileCheck2, ListChecks, Target, type LucideIcon,
