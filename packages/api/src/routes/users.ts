@@ -17,6 +17,7 @@ import { UUID } from "../db/tenant";
 import type { AppDeps, HandlerDeps } from "../deps";
 import { register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
+import { signInNetworkGate } from "../security/sign-in-network";
 import { assertInviteNotSpentByExit } from "../exits/invite-guard";
 
 export const INVITE_MS = 72 * 3600 * 1000;
@@ -199,7 +200,7 @@ async function verifiedExisting(ctx: ReqCtx<AcceptInviteRequest>,
   if (existing === null) return null;
   const ok = await verifyCredentials(enter, deps, { email,
     password: ctx.body.password }, { ip: ctx.clientIp,
-    requestId: ctx.requestId });
+    address: ctx.address, requestId: ctx.requestId });
   return ok.userId;
 }
 
@@ -212,6 +213,11 @@ async function acceptInvite(ctx: ReqCtx<AcceptInviteRequest>) {
   const verifiedId = await verifiedExisting(ctx, companyId);
   const userId = await ctx.enter({ companyId, userId: null },
     (tx) => acceptIn(tx, ctx, companyId, verifiedId));
+  // The invite is used by now; a refusal here creates no session, and the
+  // person signs in later from an allowed address.
+  const refused = await signInNetworkGate(ctx.enter, deps, userId,
+    ctx.address);
+  if (refused !== null) throw refused;
   return ctx.enter({ companyId: null, userId },
     (tx) => signedIn(tx, deps, userId, false));
 }

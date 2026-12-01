@@ -61,6 +61,11 @@ export const SECURITY_ROUTES: readonly RouteDef[] = [
   ten(["it"], { id: "putSignInPhone", method: "PUT",
     path: "/v1/security/sign-in-phones/{id}", params: SignInPhoneParams,
     body: SignInPhoneBody, response: SignInPhoneView }),
+  // IT clears a member's number: the code method is off for them until IT
+  // proposes a number again and the account holder confirms it.
+  ten(["it"], { id: "clearSignInPhone", method: "POST",
+    path: "/v1/security/sign-in-phones/{id}/clear", params: SignInPhoneParams,
+    response: SignInPhoneView }),
   ten(SELF_ROLES, { id: "sendSignInPhoneCode", method: "POST",
     path: "/v1/me/sign-in-phone/code", response: SmsCodeSendResponse }),
   ten(SELF_ROLES, { id: "confirmSignInPhone", method: "POST",

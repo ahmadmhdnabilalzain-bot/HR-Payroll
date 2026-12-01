@@ -59,6 +59,7 @@ const SETTING = "security.sign-in-code-setting";
 const PHONE_SET = "security.sign-in-phone-set";
 const PHONE_CONFIRMED = "security.sign-in-phone-confirmed";
 const PHONE_REFUSED = "security.sign-in-phone-refused";
+const PHONE_CLEARED = "security.sign-in-phone-cleared";
 /** The operational event for a refused public send or check. */
 const REFUSED_LOG = "auth.sign-in-code-refused";
 
@@ -95,9 +96,11 @@ interface PhoneRow {
 
 async function phoneRow(tx: Db, companyId: string, userId: string):
   Promise<PhoneRow | null> {
+  // A cleared row (NULL number) is no phone at all.
   const rows = await tx.query<PhoneRow>(
     `SELECT phone_enc, confirmed_at, updated_at FROM security_sign_in_phones
-     WHERE company_id = $1 AND user_id = $2`, [companyId, userId]);
+     WHERE company_id = $1 AND user_id = $2 AND phone_enc IS NOT NULL`,
+    [companyId, userId]);
   return rows[0] ?? null;
 }
 
@@ -353,6 +356,39 @@ async function putPhone(ctx: ReqCtx<SignInPhoneBody, unknown,
 }
 
 /**
+ * IT clears a member's sign-in phone. The sealed number is deleted, so the
+ * code method is off for that person until IT proposes a number again and
+ * the account holder confirms it. The answer shows the last two digits at
+ * most, and the audit row holds no number at all.
+ */
+async function clearPhone(ctx: ReqCtx<unknown, unknown, SignInPhoneParams>) {
+  const companyId = ctx.tenant!.companyId;
+  const userId = ctx.params.id;
+  await ctx.tx.query("SELECT pg_advisory_xact_lock(hashtext($1))",
+    [`${companyId}:${userId}`]);
+  const row = await phoneRow(ctx.tx, companyId, userId);
+  if (row === null) throw new ApiError("NOT_FOUND");
+  const phone = numberOf(ctx.deps, companyId, userId, row);
+  // The sealed number is overwritten with NULL: no copy is kept, and a
+  // NULL number reads as no phone (see phoneRow).
+  await ctx.tx.query(
+    `UPDATE security_sign_in_phones
+     SET phone_enc = NULL, confirmed_at = NULL, updated_by = $3,
+         updated_at = $4
+     WHERE company_id = $1 AND user_id = $2`,
+    [companyId, userId, ctx.user!.id, ctx.deps.now().toISOString()]);
+  await auditFor(ctx, "sign-in-phone", PHONE_CLEARED, userId, {});
+  const view: SignInPhoneView = { userId, maskedPhone: lastTwo(phone) };
+  return view;
+}
+
+/** The last two digits of a number, with the rest hidden. */
+function lastTwo(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  return "*".repeat(Math.max(0, digits.length - 2)) + digits.slice(-2);
+}
+
+/**
  * The account holder asks for a confirmation code, sent to the number IT
  * proposed. Their own signed-in session only: the number is read from
  * their own row, never from the request.
@@ -452,6 +488,7 @@ export function registerSignInCodeRoutes(app: App, deps: AppDeps): void {
   register(app, deps, "getSignInCodeSettings", getSwitch);
   register(app, deps, "putSignInCodeSettings", putSwitch);
   register(app, deps, "putSignInPhone", putPhone);
+  register(app, deps, "clearSignInPhone", clearPhone);
   register(app, deps, "sendSignInPhoneCode", sendPhoneCode);
   register(app, deps, "confirmSignInPhone", confirmPhone);
 }
