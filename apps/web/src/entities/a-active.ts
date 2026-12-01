@@ -16,9 +16,11 @@ export const switcherShown = (groupView: boolean, see: boolean): boolean =>
 
 /** The entities a seat may pick: each entity, and "All entities" only
  * for a seat that may open the consolidated view. */
-export function choicesFor(consolidated: boolean): Choice[] {
+export function choicesFor(consolidated: boolean,
+  scope: string | null = null): Choice[] {
   const each = ENTITIES.map((e): Choice =>
     ({ id: e.id, name: e.name, ccy: e.baseCcy }));
+  if (scope !== null) return each.filter((c) => c.id === scope);
   return consolidated ? [...each,
     { id: ALL, name: { en: "All entities", ar: "كل الكيانات" },
       ccy: null }] : each;
@@ -26,7 +28,9 @@ export function choicesFor(consolidated: boolean): Choice[] {
 
 /** The entity id in force: a seat that may not see "All entities"
  * (or a stale id) falls back to the bank. */
-export function activeOf(active: string, consolidated: boolean): string {
+export function activeOf(active: string, consolidated: boolean,
+  scope: string | null = null): string {
+  if (scope !== null) return scope;
   if (active === ALL) return consolidated ? ALL : MAIN_ENTITY;
   return entityOf(active) === undefined ? MAIN_ENTITY : active;
 }
@@ -48,8 +52,9 @@ export function useActiveEntity(): ActiveEntity {
   const { state } = useDemo();
   const { lang } = useLocale();
   const on = switcherShown(state.entities.groupView, maySee(state));
-  const id = on ? activeOf(state.entities.active,
-    accessOf(state).consolidated) : MAIN_ENTITY;
+  const acc = accessOf(state);
+  const id = on ? activeOf(state.entities.active, acc.consolidated,
+    acc.scope) : MAIN_ENTITY;
   const entity = id === ALL ? null : entityOf(id) ?? null;
   const label = entity === null ? lang === "ar" ? "كل الكيانات"
     : "All entities" : entity.name[lang];

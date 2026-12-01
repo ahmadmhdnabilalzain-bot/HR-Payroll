@@ -2,6 +2,7 @@ import {
   fils,
   recurNextRun,
   recurPostingDate,
+  recurReverseKey,
   type RecurTemplate,
 } from "@payroll/engine";
 import { Suspense, useState } from "react";
@@ -21,7 +22,8 @@ import { Empty, Loading, PageFoot, PageHead } from "../../ui/templates";
 import { useToast } from "../../ui/Toast";
 import { useBooks, type BooksApi } from "../api";
 import { NewRecurring } from "./NewRecurring";
-import { planRuns } from "./run";
+import { planReversal, planRuns, runJournal } from "./run";
+import { isSeedId, seedShownFor } from "./seedView";
 import { recurExplain, recurTotal } from "./explain";
 import { recurDue, recurStates, whyNotRecurring, type RecurState }
   from "./rules";
@@ -30,13 +32,18 @@ import s from "../../ledger/ledger.module.css";
 
 const TONE = { active: "done", paused: "check", ended: "neutral" } as const;
 
+/** The words for a run's ledger journal, by its sign-off state. */
+const RUN_WORDS = { waiting: "run.waiting", signed: "run.signed",
+  declined: "run.declined" } as const;
+
 /** One template: what it is, when it is next due, and what to do. */
 function Card(p: { x: RecurState; books: BooksApi; say: Say;
-  mayAct: boolean }) {
+  mayAct: boolean; onNote: (text: string) => void }) {
   const { x, books, say } = p;
   const t: RecurTemplate = x.template;
   const { lang } = useLocale();
   const acct = useAcct();
+  const lsay = useLedgerSay();
   const toast = useToast();
   const next = x.status === "ended" ? null
     : recurNextRun(t, books.api.today, x.ran);
@@ -51,6 +58,29 @@ function Card(p: { x: RecurState; books: BooksApi; say: Say;
     "recurring-end"): boolean => p.mayAct && whyNotRecurring(books.log,
     { kind, templateId: t.id, by: books.api.me, on: books.api.today }) ===
     null;
+  const runs = [...x.ran].sort();
+  const reversalOpen = (period: string): boolean => "make" in planReversal(
+    books.log, books.api.s.ledgerLog, books.api.me, books.api.today, t.id,
+    period);
+  const runState = (period: string) => runJournal(books.api.s.ledgerLog,
+    x.journals.get(period) ?? 0);
+  const reverse = (period: string): void => {
+    const plan = planReversal(books.log, books.api.s.ledgerLog,
+      books.api.me, books.api.today, t.id, period);
+    if (!("make" in plan)) {
+      const code = "ledger" in plan.refused ? null : plan.refused.books;
+      const k = code === null ? null : whyKey(code);
+      const why = "ledger" in plan.refused
+        ? lsay(whyWord(plan.refused.ledger))
+        : k === null ? code! : say(k);
+      p.onNote(say("refused", { period: `${t.name} ${period}`, why }));
+      return;
+    }
+    books.api.log({ kind: "j-prepare", ...plan.make.draft });
+    books.add({ kind: "recurring-reverse", templateId: t.id, period,
+      key: plan.make.key });
+    toast.show(say("reversed"));
+  };
   return (
     <li className={s.item}>
       <span className={s.itemMain}>
@@ -69,6 +99,27 @@ function Card(p: { x: RecurState; books: BooksApi; say: Say;
         <span className={s.note}>{say("amount")}:{" "}
           <Money value={fils(recurTotal(t))} size="sm" tween={false} />
           {". "}{say("runs")}: {x.ran.size}</span>
+        {runs.length === 0 ? (
+          <span className={s.note}>{say("noRuns")}</span>
+        ) : (
+          <ul className={s.list} aria-label={say("runList")}>
+            {runs.map((period) => {
+              const done = x.reversed.has(period);
+              const may = p.mayAct && !done && reversalOpen(period);
+              return (
+                <li key={period} className={s.item}>
+                  <span className={s.itemMain}>
+                    <span className={s.note}>{say(done ? "run.reversed"
+                      : RUN_WORDS[runState(period)], { period })}</span>
+                  </span>
+                  {may && (
+                    <button type="button" className={`${b.btn} ${b.quiet}`}
+                      aria-label={`${say("reverse")} ${period}`}
+                      onClick={() => reverse(period)}>
+                      {say("reverse")}</button>)}
+                </li>);
+            })}
+          </ul>)}
       </span>
       <Status tone={TONE[x.status]}>{say(`status.${x.status}`)}</Status>
       <span className={s.acts}>
@@ -101,17 +152,20 @@ function List() {
   const { state } = useDemo();
   const { api, log } = books;
   const [notes, setNotes] = useState<string[]>([]);
-  const states = recurStates(log);
+  const states = recurStates(log).filter((x) => seedShownFor(state) ||
+    !isSeedId(x.template.id));
   const due = states.flatMap((x) => recurDue(x, api.today).map((period) =>
     ({ x, period })));
   const mayAct = api.canAct && !state.readOnly;
   const run = (): void => {
     const plan = planRuns(log, api.s.ledgerLog, api.me, api.today);
-    for (const r of plan.make) {
+    // Each journal takes the next ledger number in turn; a refused one
+    // takes none, so the i-th planned journal is nextLedger + i.
+    plan.make.forEach((r, i) => {
       api.log({ kind: "j-prepare", ...r.draft });
       books.add({ kind: "recurring-run", templateId: r.templateId,
-        period: r.period, key: r.key });
-    }
+        period: r.period, key: r.key, ledgerSeq: api.s.nextLedger + i });
+    });
     setNotes(plan.refused.map((r) => {
       const k = "books" in r.from ? whyKey(r.from.books) : null;
       return say("refused", { period: `${r.name} ${r.period}`,
@@ -144,7 +198,7 @@ function List() {
           <ul className={s.list}>
             {states.map((x) => (
               <Card key={x.template.id} x={x} books={books} say={say}
-                mayAct={mayAct} />))}
+                mayAct={mayAct} onNote={(n) => setNotes([n])} />))}
           </ul>)}
       </section>
       <PageFoot />
