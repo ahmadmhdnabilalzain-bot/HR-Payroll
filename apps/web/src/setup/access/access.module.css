@@ -1,30 +1,4 @@
 /* Access, Connections and Data: small additions to the templates. */
-.status {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.dot {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-text-faint);
-  transform: translateY(-1px);
-}
-
-.dot[data-tone="danger"] {
-  background: var(--color-danger);
-}
-
-.dot[data-tone="warn"] {
-  background: var(--color-warning);
-}
-
-.dot[data-tone="ok"] {
-  background: var(--color-success);
-}
-
 .mono {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
   font-size: var(--text-sm);

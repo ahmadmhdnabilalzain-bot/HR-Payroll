@@ -6,18 +6,16 @@ import type { MessageKey } from "../../i18n/t";
 import type { Stamp } from "./state";
 import { useAccess } from "./useAccess";
 import { Loading as Skeleton } from "../../ui/templates";
-import s from "./access.module.css";
+import { StatusChip, type KitTone } from "../../ui/kit";
 
 export type Tone = "ok" | "warn" | "danger" | "none";
 
-/** Status is a word and an 8 px dot, never colour alone. */
+const TONE: Record<Tone, KitTone> = { ok: "positive",
+  warn: "attention", danger: "critical", none: "neutral" };
+
+/** A status: the word on its tone's chip (never colour alone). */
 export function Status(p: { tone: Tone; children: ReactNode }) {
-  return (
-    <span className={s.status}>
-      <span className={s.dot} data-tone={p.tone} aria-hidden="true" />
-      <span>{p.children}</span>
-    </span>
-  );
+  return <StatusChip tone={TONE[p.tone]}>{p.children}</StatusChip>;
 }
 
 const ROLE_KEY: Record<Role, MessageKey> = { hr: "shell.roleHr",

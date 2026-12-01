@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { fils, type ReportLine } from "@payroll/engine";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { formatDate } from "../../i18n/format";
 import l from "../../ledger/ledger.module.css";
 import b from "../../ui/button.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 import { Drawer } from "../../ui/Drawer";
 import { useMaskText } from "../../ui/mask";
 import { Money } from "../../ui/Money";
@@ -27,67 +28,74 @@ export function RemovalReport(p: { view: RemovalView; done: boolean }) {
   const { lang } = useLocale();
   const mask = useMaskText();
   const [open, setOpen] = useState(false);
+  const linesId = useId();
+  const auditId = useId();
   const { report, record } = p.view;
   const date = (iso: string): string => formatDate(iso, lang);
   return (
     <>
-      <section className={l.card}>
-        <h2 className={l.h2}>{say(p.done ? "q.report" : "q.preview")}</h2>
-        <ul className={l.list} aria-label={say("q.data")}>
-          {report.lines.map((x) => (
-            <li key={x.what} className={l.item}>
-              <span className={l.itemMain}>{lineWhat(say, x)}
-                <small className={s.small}>{say(`w.${x.why}`)}</small>
-              </span>
-              <span>{say(`h.${x.handling}`)}
-                {x.until !== undefined && (
-                  <small className={s.small}>{say("q.until",
-                    { date: date(x.until) })}</small>)}</span>
-            </li>))}
-        </ul>
-        <ul className={l.list}>
-          <li className={l.item}>
-            <span>{say("q.keptGross")}</span>
-            <Money value={fils(BigInt(report.keptGrossFils))} />
-          </li>
-          <li className={l.item}>
-            <span>{say("q.keptNet")}</span>
-            <Money value={fils(BigInt(report.keptNetFils))} />
-          </li>
-        </ul>
-        <div className={l.acts}>
-          <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
-            onClick={() => setOpen(true)}>{say("q.explain")}</button>
+      <Card as="section" labelledBy={linesId}>
+        <SectionHeader id={linesId}
+          title={say(p.done ? "q.report" : "q.preview")} />
+        <div className={s.body}>
+          <ul className={s.rows} aria-label={say("q.data")}>
+            {report.lines.map((x) => (
+              <li key={x.what} className={s.row}>
+                <span className={s.rowMain}>{lineWhat(say, x)}
+                  <small className={s.small}>{say(`w.${x.why}`)}</small>
+                </span>
+                <span>{say(`h.${x.handling}`)}
+                  {x.until !== undefined && (
+                    <small className={s.small}>{say("q.until",
+                      { date: date(x.until) })}</small>)}</span>
+              </li>))}
+          </ul>
+          <ul className={s.rows}>
+            <li className={s.row}>
+              <span>{say("q.keptGross")}</span>
+              <Money value={fils(BigInt(report.keptGrossFils))} />
+            </li>
+            <li className={s.row}>
+              <span>{say("q.keptNet")}</span>
+              <Money value={fils(BigInt(report.keptNetFils))} />
+            </li>
+          </ul>
+          <div className={l.acts}>
+            <button type="button" className={`${b.btn} ${b.quiet} ${s.tap}`}
+              onClick={() => setOpen(true)}>{say("q.explain")}</button>
+          </div>
         </div>
-      </section>
+      </Card>
       {p.done && (
-        <section className={l.card}>
-          <h2 className={l.h2}>{say("q.audit")}</h2>
-          {record.audit.length === 0 ? (
-            <p className={l.note}>{say("q.noAudit")}</p>) : (
-            <ul className={l.list}>
-              {record.audit.map((a) => (
-                <li key={a.id} className={l.item}>
-                  <span className={l.itemMain}>{mask(a.summary)}
-                    <small className={s.small}>{a.at.slice(0, 10)}</small>
-                  </span>
-                </li>))}
-            </ul>)}
-        </section>
+        <Card as="section" labelledBy={auditId}>
+          <SectionHeader id={auditId} title={say("q.audit")} />
+          <div className={s.body}>
+            {record.audit.length === 0 ? (
+              <p className={l.note}>{say("q.noAudit")}</p>) : (
+              <ul className={s.rows}>
+                {record.audit.map((a) => (
+                  <li key={a.id} className={s.row}>
+                    <span className={s.rowMain}>{mask(a.summary)}
+                      <small className={s.small}>{a.at.slice(0, 10)}</small>
+                    </span>
+                  </li>))}
+              </ul>)}
+          </div>
+        </Card>
       )}
       <Drawer open={open} onClose={() => setOpen(false)}
         title={say("q.explain")}
         lede={say("q.explainLede", { pseudonym: p.view.shown })}>
-        <ul className={l.list}>
+        <ul className={s.rows}>
           {record.pay.map((x) => (
-            <li key={x.id} className={l.item}>
-              <span className={l.itemMain}>{date(x.on)}
+            <li key={x.id} className={s.row}>
+              <span className={s.rowMain}>{date(x.on)}
                 <small className={s.small}>{say("q.keptGross")}:{" "}
                   <Money value={fils(BigInt(x.grossFils))} size="sm" />
                 </small></span>
               <Money value={fils(BigInt(x.netFils))} />
             </li>))}
-          <li className={l.item}>
+          <li className={s.row}>
             <span>{say("q.keptNet")}</span>
             <Money value={fils(BigInt(report.keptNetFils))} />
           </li>

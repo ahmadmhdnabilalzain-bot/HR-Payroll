@@ -1,10 +1,11 @@
 import { fils } from "@payroll/engine";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { sheetOfCsv } from "../../lib/exportData";
 import b from "../../ui/button.module.css";
 import { DownloadData } from "../../ui/DownloadData";
+import { Card, SectionHeader } from "../../ui/kit";
 import { amountsHidden, maskMoney } from "../../ui/mask";
 import { Money } from "../../ui/Money";
 import type { SetupErpSource } from "./source";
@@ -31,13 +32,15 @@ function Table(p: { label: string; head: string[]; ends?: number[];
   );
 }
 
-function Block(p: { title: string; hint?: string; children: React.ReactNode }) {
+/** A titled block: a kit card with its title and an optional hint. */
+function Block(p: { title: string; hint?: string; children: ReactNode }) {
+  const id = useId();
   return (
-    <section className={s.block}>
-      <h2 className={s.title}>{p.title}</h2>
+    <Card as="section" labelledBy={id}>
+      <SectionHeader id={id} title={p.title} />
       {p.hint !== undefined && <p className={s.hint}>{p.hint}</p>}
-      {p.children}
-    </section>
+      <div className={s.body}>{p.children}</div>
+    </Card>
   );
 }
 
@@ -117,16 +120,17 @@ export function TeamsPreview(p: { src: SetupErpSource }) {
     <Block title={t("swSetup.erpCardsTitle")}
       hint={t("swSetup.erpCardsHint")}>
       {p.src.cards.map((c) => (
-        <article key={c.id} className={s.card} aria-label={c.title}
-          data-static="">
-          <strong>{m(c.title)}</strong>
-          {c.amount !== null && (
-            <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
-              size="md" tween={false} />)}
-          <small>{m(c.detail)}</small>
-          <div className={s.buttons}>{c.buttons.map((x) => (
-            <span key={x} className={s.fake}>{x}</span>))}</div>
-        </article>
+        <Card key={c.id} variant="flat">
+          <article className={s.card} aria-label={c.title} data-static="">
+            <strong>{m(c.title)}</strong>
+            {c.amount !== null && (
+              <Money value={fils(BigInt(c.amount.replace(/\D/g, "")))}
+                size="md" tween={false} />)}
+            <small>{m(c.detail)}</small>
+            <div className={s.buttons}>{c.buttons.map((x) => (
+              <span key={x} className={s.fake}>{x}</span>))}</div>
+          </article>
+        </Card>
       ))}
     </Block>
   );
