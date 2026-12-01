@@ -25,7 +25,10 @@ export function PersonPage(p: { id: string }) {
                 <li key={x.jobKey} className={s.row}>
                   <a className={`${s.link} ${s.head}`}
                     href={href("role", x.jobKey)}>{o.title(x.jobKey)}</a>
-                  <span>{readWord(say, x.readiness)}</span>
+                  <span>{readWord(say, x.readiness, o.ext)}</span>
+                  {o.ext && <span className={s.muted}>{say("actionLine", {
+                    what: x.action ?? "", date: o.day(x.due ?? "") })}
+                  </span>}
                 </li>))}
             </ul>)}
       </section>

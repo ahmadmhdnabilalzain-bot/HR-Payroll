@@ -97,8 +97,8 @@ export function Mine() {
           value: expiringRows(view, rows, 90).length,
           explain: expiringFigure(c, 90, rows) }]} />
       <Section id="lm-todo" title={t("learning.toDoTitle")}>
-        {todo.length === 0 ? <p className={s.muted}>
-          {t("learning.toDoNone")}</p>
+        {todo.length === 0 ? <Empty compact
+          title={t("learning.toDoNone")} />
           : <ul className={s.list} data-testid="mine-todo">
             {draw(todo, "t")}</ul>}
         <a href={lhref("catalogue")}>{t("learning.browse")}</a>

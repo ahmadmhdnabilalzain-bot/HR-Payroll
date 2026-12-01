@@ -13,4 +13,7 @@ export type RecurringEvent =
   | { kind: "recurring-resume"; templateId: string }
   | { kind: "recurring-end"; templateId: string }
   | { kind: "recurring-run"; templateId: string; period: string;
+    key: string; /** The ledger's number for the journal the run made. */
+    ledgerSeq: number }
+  | { kind: "recurring-reverse"; templateId: string; period: string;
     key: string };

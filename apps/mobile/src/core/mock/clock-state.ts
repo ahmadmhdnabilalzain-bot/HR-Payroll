@@ -1,14 +1,24 @@
-import { AS_OF } from "@payroll/demo-data";
+import { AS_OF, clockShift, type DemoCompany } from "@payroll/demo-data";
 import {
   mayDo, nextKinds, phaseOf, workedMinutes,
 } from "@payroll/time-client/clock";
 import { ApiError } from "../api";
-import type { ClockEventView, ClockKind, TodayView } from "../views";
+import type {
+  ClockEventView, ClockKind, ShiftView, TodayView,
+} from "../views";
 import type { MockCtx } from "./ctx";
 import { roleOf } from "./people";
 
 const eventsOf = (ctx: MockCtx, id: string): ClockEventView[] =>
   ctx.state.events.get(id) ?? [];
+
+/** The day's roster shift for a person; null on a rest day. */
+function shiftOf(c: DemoCompany, id: string): ShiftView | null {
+  const s = clockShift(c, id, AS_OF);
+  if (s === null || !s.working) return null;
+  return { id: s.shiftId, label: s.label, start: s.start, end: s.end,
+    breakMinutes: s.breakMinutes };
+}
 
 /** An open day counts up to its last event: the caller owns "now". */
 export function todayOf(ctx: MockCtx, id: string): TodayView {
@@ -18,7 +28,8 @@ export function todayOf(ctx: MockCtx, id: string): TodayView {
   const last = events[events.length - 1];
   return { date: AS_OF, phase, events: events.map((e) => ({ ...e })),
     next: [...nextKinds(phase)],
-    workedMinutes: workedMinutes(events, last?.minute ?? 0) };
+    workedMinutes: workedMinutes(events, last?.minute ?? 0),
+    shift: shiftOf(ctx.c, id) };
 }
 
 function checkMinute(minute: number, last: ClockEventView | undefined)

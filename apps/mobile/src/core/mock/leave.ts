@@ -1,7 +1,5 @@
-import { addDays, daysBetween } from "@payroll/engine";
-import {
-  AS_OF, isWorkingDay, type DemoLeaveRequest,
-} from "@payroll/demo-data";
+import { AS_OF, type DemoLeaveRequest } from "@payroll/demo-data";
+import { countDays } from "@payroll/demo-data/leave-days";
 import { ApiError } from "../api";
 import type {
   LeaveBalanceView, LeaveRequestInput, MyRequestView, RequestStatus,
@@ -42,13 +40,9 @@ export function balancesOf(ctx: MockCtx, id: string): LeaveBalanceView[] {
     });
 }
 
+/** The web's rule (countDays): weekends and public holidays are out. */
 function workingDaysIn(start: string, end: string): number {
-  const n = daysBetween(start, end) + 1;
-  let days = 0;
-  for (let i = 0; i < n; i += 1) {
-    if (isWorkingDay(addDays(start, i))) days += 1;
-  }
-  return days;
+  return countDays(start, end).halves / 2;
 }
 
 function validate(ctx: MockCtx, id: string, input: LeaveRequestInput)

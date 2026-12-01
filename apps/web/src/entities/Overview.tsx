@@ -29,7 +29,8 @@ export function Overview() {
   const say = useWords();
   const [which, setWhich] = useState<Which | null>(null);
   const acc = accessOf(state);
-  const active = activeOf(state.entities.active, acc.consolidated);
+  const active = activeOf(state.entities.active, acc.consolidated,
+    acc.scope);
   const g = groupRows(state.entities, mainFigures(data));
   if (!g.ok) {
     return (
