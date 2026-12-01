@@ -8484,8 +8484,8 @@
  {
   "key": "#/people/team/org",
   "hash": "#/people/team/org",
-  "seat": "hr",
-  "rank": 0,
+  "seat": "sales_manager",
+  "rank": -1,
   "module": "people-team",
   "area": "People",
   "checks": {
@@ -8495,13 +8495,19 @@
    "primary": true,
    "title": true,
    "rows": true,
-   "flat": true,
+   "flat": false,
    "empty": null,
    "buttons": true,
    "numerals": true,
    "sidetab": true
   },
-  "detail": {},
+  "detail": {
+   "flat": [
+    "shadow on div \"KNKhalid Al Nuaimi Grade 10B, ExecutiveG\"",
+    "shadow on li \"RFRashid Al Falasi Grade 9B, Head of div\"",
+    "shadow on li \"LKLina Khoury Grade 8B, Senior managerCr\""
+   ]
+  },
   "threw": null
  },
  {
