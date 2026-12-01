@@ -1,6 +1,9 @@
 import { loadReportsSource } from "../reports/load";
 import { loadRunSource } from "./data/run-load";
 import { loadLiveExplain } from "./live-explain-load";
+// The pay run's screen is a lazy chunk too: fetched with the data on
+// intent, so the page is drawn in the frame the link is pressed.
+const loadPayRunView = (): unknown => import("../payrun/PayRun");
 
 /**
  * Chunks a first click would otherwise wait for. A report or the pay
@@ -22,7 +25,7 @@ const IDLE: (() => unknown)[] = [loadLiveExplain, loadReportsSource,
 
 const LINKS: { prefix: string; load: (() => unknown)[] }[] = [
   { prefix: "#/reports", load: [loadReportsSource, loadLiveExplain] },
-  { prefix: "#/pay-run", load: [loadLiveExplain] },
+  { prefix: "#/pay-run", load: [loadLiveExplain, loadPayRunView] },
 ];
 
 type Idle = (cb: () => void, o?: { timeout: number }) => number;

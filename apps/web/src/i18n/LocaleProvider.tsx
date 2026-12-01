@@ -8,7 +8,7 @@ import {
 } from "react";
 import { loadPrefs, savePrefs } from "../lib/prefs";
 import { dirOf } from "./format";
-import { createT, loadArabic, type T } from "./t";
+import { arabicReady, createT, loadArabic, type T } from "./t";
 import type { Lang } from "./types";
 
 interface Locale {
@@ -45,7 +45,7 @@ export function LocaleProvider(p: { children: ReactNode }) {
         savePrefs({ ...loadPrefs(), lang: l });
         setLangState(l);
       };
-      if (l === "en") switchTo();
+      if (l === "en" || arabicReady()) switchTo();
       else void loadArabic().then(switchTo, switchTo);
     },
   }), [lang]);
