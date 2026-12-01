@@ -50,6 +50,7 @@ const quick = [
   q("core", 20), q("pay", 20), q("people", 25), q("requests", 25),
   q("time", 20), q("intel", 25), q("reports", 20),
   q("ui-conformance", 20), q("setup", 15), q("sweeps", 20),
+  q("switched", 30),
   // Runs with the walks' settings (the later definition won before).
   shard("blank-ratchet", "walks", 40, spec("blank-pages"),
     { project: "desktop" }),

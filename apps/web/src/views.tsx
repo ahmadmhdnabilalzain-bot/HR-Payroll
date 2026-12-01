@@ -27,7 +27,7 @@ function guarded(section: string, View: ComponentType<ViewProps>)
     if (
       sectionOn(section) &&
       b6SectionOn(section) &&
-      featureSectionOn(section)
+      featureSectionOn(section, p.rest)
     ) {
       return <View {...p} />;
     }
