@@ -293,12 +293,6 @@
    ],
    "why": "not yet migrated (audit before the area batch)"
   },
-  "#/people/team/org": {
-   "checks": [
-    "flat"
-   ],
-   "why": "not yet migrated (audit before the area batch)"
-  },
   "#/people/verify/check": {
    "checks": [
     "buttons"

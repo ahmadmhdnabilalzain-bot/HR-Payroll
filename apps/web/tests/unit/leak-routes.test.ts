@@ -9,6 +9,8 @@ import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
+import { mirrorTalent, resetTalent, type TalentOn }
+  from "../../src/talentx/switch/mirror";
 import { setTenantConfig } from "../../src/tenant/tenant";
 import { findMoney } from "../../src/ui/moneyScan";
 import { MONEY_MASK, maskMoney } from "../../src/ui/mask";
@@ -24,6 +26,15 @@ const SEATS: { name: string; seat: Seat }[] = [
 ];
 /** One file per module (`core.json` for routes no area names). */
 const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
+/**
+ * The routes behind the talent switches, one file per module: the
+ * development plans (off by default) and the succession person, role and
+ * pool pages (on by default, kept out of DIR so the golden walk never
+ * changes). The leak scan switches them on before it walks them.
+ */
+const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
+const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
+  payprop: true, succext: true, devplan: true };
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -48,13 +59,16 @@ function routesFor(tenant: (typeof TENANTS)[number]):
   }
 }
 
-/** Every route a role may open, with the geofence switch as given (off
- * by default, so the work-sites page is not walked unless `geo` is set). */
-function routesOf(role: Seat, geo = false): [string, string | null][] {
+/** Every route a role may open, with each switch as given: `talent` turns
+ * on the talent set, `geo` the geofence pages (both off by default). */
+function routesOf(role: Seat, talent = false, geo = false):
+  [string, string | null][] {
+  if (talent) mirrorTalent(ALL_ON);
   mirrorGeo(geo);
   try {
-    return routesOfNow(role);
+    return routesOfNow(role, talent);
   } finally {
+    resetTalent();
     mirrorGeo(false);
   }
 }
@@ -62,7 +76,7 @@ function routesOf(role: Seat, geo = false): [string, string | null][] {
 /** Every route a role may open: the registry's areas, plus a few
  * record pages that no area names, kept only if the guard lets in. The
  * second part says which area gave the route (null: none did). */
-function routesOfNow(role: Seat): [string, string | null][] {
+function routesOfNow(role: Seat, on: boolean): [string, string | null][] {
   const data = buildDemoData();
   const c = { data, state: { ...INITIAL, role: role.role,
     seatGrants: role.grants } };
@@ -90,9 +104,22 @@ function routesOfNow(role: Seat): [string, string | null][] {
       tab]));
   }
   extra.push(hash("people", ["appraisal", "apr-cyc-2026-q4-emp-007"]));
+  // The revenue forecast (money by month) and a project's budget page
+  // (hours and cost by person): both show figures, so the scan walks them.
+  extra.push(hash("forecast"), hash("projects", ["pj-credit"]));
   // The PRO's shared page: a link, no seat. Its figures must honour
   // Hide amounts too (src/pro/ProPortal.tsx), so the scan walks it.
   extra.push(hash("pro", [data.pro.token("pro-sample-row", 1)]));
+  if (on) {
+    // Development plans: the list, and one page per seeded plan.
+    for (const id of ["emp-012", "emp-017", "emp-018", "emp-019"]) {
+      extra.push(hash("talent-devplan", ["person", id]));
+    }
+    // Succession: the person, role and pool pages of the seed.
+    extra.push(hash("talent-succession", ["person", "emp-012"]),
+      hash("talent-succession", ["role", "head-of-corporate"]),
+      hash("talent-succession", ["pool", "seed-10"]));
+  }
   out.push(...extra.map((h): [string, string | null] => [h, null]));
   const seen = new Set<string>();
   return out.filter(([h]) => {
@@ -118,7 +145,7 @@ describe("the route list the leak scan walks", () => {
   // The geofence pages are walked with their switch on (the `geo` file);
   // the default walk, with the switch off, leaves them out.
   const pairs = Object.fromEntries(SEATS.map((x) => {
-    const on = routesOf(x.seat, true).filter(([, a]) =>
+    const on = routesOf(x.seat, false, true).filter(([, a]) =>
       a !== null && GEO_AREA_IDS.includes(a));
     const base = routesOf(x.seat);
     const seen = new Set(base.map(([h]) => h));
@@ -203,6 +230,39 @@ describe("the route list the leak scan walks", () => {
         readFileSync(resolve(TENANT_DIR, `${t}.json`), "utf8"));
       expect(of("elnilein")).toEqual(Object.fromEntries(
         SEATS.map((x) => [x.name, routesOf(x.seat).map(([h]) => h)])));
+    });
+
+  it("the switched-on files hold exactly the routes that need a switch",
+    () => {
+      const onlyOn = Object.fromEntries(SEATS.map((x) => {
+        const base = new Set(now[x.name] ?? []);
+        return [x.name, routesOf(x.seat, true).map(([h]) => h)
+          .filter((h) => !base.has(h))];
+      }));
+      const parts: Record<string, Record<string, string[]>> = {};
+      for (const [seat, list] of Object.entries(onlyOn)) {
+        for (const h of list) {
+          const m = h.startsWith("#/talent-devplan")
+            ? "talentx-devplan" : "talentx-succession";
+          ((parts[m] ??= {})[seat] ??= []).push(h);
+        }
+      }
+      if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+        mkdirSync(ON_DIR, { recursive: true });
+        for (const f of readdirSync(ON_DIR)) rmSync(resolve(ON_DIR, f));
+        for (const [m, p] of Object.entries(parts)) {
+          writeFileSync(resolve(ON_DIR, `${m}.json`),
+            JSON.stringify(p, null, 1) + "\n");
+        }
+      }
+      expect(readdirSync(ON_DIR).sort())
+        .toEqual(Object.keys(parts).map((m) => `${m}.json`).sort());
+      for (const [m, p] of Object.entries(parts)) {
+        expect(JSON.parse(readFileSync(resolve(ON_DIR, `${m}.json`),
+          "utf8"))).toEqual(p);
+      }
+      // The development plans must be walked with their switch on.
+      expect(Object.keys(parts)).toContain("talentx-devplan");
     });
 
   it("each file is a module of the registry, or core", () => {

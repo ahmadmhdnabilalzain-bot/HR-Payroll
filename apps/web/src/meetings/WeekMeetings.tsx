@@ -23,7 +23,7 @@ export function WeekMeetings(p: { monday: string; me: string }) {
     <section className={s.section} aria-label={w("today.week.title")}
       data-week-meetings>
       <h2 className={s.h2}>{w("today.week.title")}</h2>
-      {days.length === 0 ? <p className={s.meta}>{w("today.week.none")}</p>
+      {days.length === 0 ? <Empty compact title={w("today.week.none")} />
         : (
           <ul className={s.list}>
             {days.map((x) => (

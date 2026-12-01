@@ -35,7 +35,8 @@ export function EntitySwitcher() {
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
   if (!now.on) return null;
-  const items = choicesFor(accessOf(state).consolidated);
+  const acc = accessOf(state);
+  const items = choicesFor(acc.consolidated, acc.scope);
   const pick = (id: string): void => {
     dispatch({ type: "ent-active", id });
     setOpen(false);

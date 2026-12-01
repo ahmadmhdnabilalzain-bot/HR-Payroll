@@ -3,6 +3,10 @@
 import type { en } from "./en";
 import type { Msg } from "./types";
 import { arA } from "./ar-a";
+import { arHome } from "./ar-home";
+import { arClock } from "./ar-clock";
+import { arJobs } from "./ar-jobs";
+import { arPay } from "./ar-pay";
 import { arB } from "./ar-b";
 
 export const ar: Record<keyof typeof en, Msg> = {
@@ -29,7 +33,7 @@ export const ar: Record<keyof typeof en, Msg> = {
     many: "{count} عنصرًا بانتظارك", other: "{count} عنصر بانتظارك",
   },
   "status.pending": "قيد الانتظار",
-  "status.approved": "تمت الموافقة",
+  "status.approved": "تم الاعتماد",
   "status.rejected": "مرفوض",
   "status.paid": "مدفوع",
   "status.held": "محتجز",
@@ -52,7 +56,7 @@ export const ar: Record<keyof typeof en, Msg> = {
   "home.tile.tasks": "المهام",
   "home.tile.sign": "التوقيع",
   "home.tile.papers": "مستنداتي",
-  "home.tile.approvals": "الموافقات",
+  "home.tile.approvals": "الاعتمادات",
   "home.tile.away": "من غائب",
   "home.tile.team": "الفريق اليوم",
   "home.tile.waiting": "بانتظار الموارد البشرية",
@@ -151,14 +155,11 @@ export const ar: Record<keyof typeof en, Msg> = {
   "papers.empty": "لا مستندات مسجلة.",
   "papers.number": "الرقم {number}",
   "papers.expires": "ينتهي في {date}",
-  "approvals.title": "الموافقات",
+  "approvals.title": "الاعتمادات",
   "approvals.waiting": "بانتظارك",
   "approvals.empty": "لا شيء بانتظارك.",
-  "approvals.approve": "موافقة",
   "approvals.decline": "رفض",
-  "approvals.approving": "جارٍ تسجيل الموافقة...",
   "approvals.declining": "جارٍ تسجيل الرفض...",
-  "approvals.approved": "تمت الموافقة",
   "approvals.declined": "تم الرفض",
   "approvals.requested": "طُلب في {date}",
   "approvals.leave": "إجازة",
@@ -197,4 +198,8 @@ export const ar: Record<keyof typeof en, Msg> = {
   "settings.about": "نسخة تجريبية: بيانات وهمية",
   ...arA,
   ...arB,
+  ...arHome,
+  ...arClock,
+  ...arJobs,
+  ...arPay,
 };

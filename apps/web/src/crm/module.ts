@@ -1,9 +1,12 @@
 import { audit, defineModule, slice } from "../kernel/define";
+import { setOppPort } from "../kernel/opp-port";
 import { AREAS } from "./areas";
 import { crmAudit } from "./audit";
+import { oppPortOfPipeline } from "./opp-port";
 import { CRM_INITIAL, type CrmSlice } from "./model";
 import { CRM_TYPES, reduceCrm, type CrmAction } from "./state";
 import { crmNotes, crmTasks } from "./work";
+import { CRM_SEAT_HOLDERS } from "./seats";
 
 declare module "../demo/state" {
   interface DemoState extends CrmSlice {}
@@ -30,7 +33,11 @@ export default defineModule({
     slice<CrmAction>({ id: "crm", initial: { crm: CRM_INITIAL },
       types: TYPES, reduce: reduceCrm }),
   ],
+  // The pipeline's port for the other modules: it reads and writes the
+  // state the caller has in scope, so it needs no store here.
+  install: () => setOppPort(oppPortOfPipeline),
   areas: () => [{ group: "crm", areas: AREAS }],
+  seats: () => CRM_SEAT_HOLDERS,
   audit: () => [audit<CrmAction>(TYPES, (a, c) => crmAudit(a, c))],
   notes: () => [
     { id: "crm", place: "main", provide: (d, s) => crmNotes(d, s) },

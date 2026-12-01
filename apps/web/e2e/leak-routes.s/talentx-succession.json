@@ -1,0 +1,92 @@
+{
+ "hr": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "gm": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "manager": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "employee": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "it": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "finance_officer": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "accountant": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "pro_coordinator": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "office_admin": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "compliance_officer": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "fleet_manager": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "recruiter": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "branch_manager": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "auditor_readonly": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "sales_manager": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "sales_rep": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "service_manager": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ],
+ "service_agent": [
+  "#/talent-succession/person/emp-012",
+  "#/talent-succession/role/head-of-corporate",
+  "#/talent-succession/pool/seed-10"
+ ]
+}

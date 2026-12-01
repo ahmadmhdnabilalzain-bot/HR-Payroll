@@ -36,7 +36,8 @@ export default defineModule({
       status: "live", archetype: "custom", roles: ["hr", "gm"],
       noIt: true, route: { section: "talent-extras" },
       keywords: "talent extras switch on off interviews assessments " +
-        "background check succession pay proposals" },
+        "background check succession pool extras impact review bench " +
+        "pay proposals" },
   ] }],
   audit: () => [audit<TalentSwitchAction>(TYPES, (a, c) =>
     talentSwitchAudit(a, c))],

@@ -50,6 +50,19 @@ export interface TodayView {
   /** Kinds allowed next, from the time-client rules. */
   next: ClockKind[];
   workedMinutes: number;
+  /** The roster shift for the day; null on a rest day or when none. */
+  shift: ShiftView | null;
+}
+
+/** Today's shift as the roster has it (minutes from midnight). */
+export interface ShiftView {
+  /** The roster's shift id; the phone names known shifts in its catalogue. */
+  id: string;
+  /** The roster's own English name, used only if the id is unknown. */
+  label: string;
+  start: number;
+  end: number;
+  breakMinutes: number;
 }
 
 export interface LeaveBalanceView {

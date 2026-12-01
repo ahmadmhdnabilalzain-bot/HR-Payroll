@@ -10,9 +10,11 @@ const e = (id: string, bucket: ExpiryView["bucket"], daysLeft: number)
   kind: { en: "", ar: "" }, expiresOn: "2026-12-01" });
 
 describe("decisionLabels", () => {
-  it("says sign off for pay runs, approve otherwise", () => {
-    expect(decisionLabels("pay-run").approve).toBe("approvals.signOff");
-    expect(decisionLabels("leave").approve).toBe("approvals.approve");
+  it("signs off for every kind of item, never approves", () => {
+    const labels = decisionLabels();
+    expect(labels.signOff).toBe("approvals.signOff");
+    expect(labels.signingOff).toBe("approvals.signingOff");
+    expect(labels.signedOff).toBe("approvals.signedOff");
   });
 });
 

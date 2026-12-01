@@ -50,8 +50,7 @@ test("settings show the Demo provider and the retention", async ({ page }) => {
     .toBeVisible();
 });
 
-test("the General manager signs off a hold", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", "role menu is an avatar");
+test("the General manager signs off a hold", async ({ page }) => {
   await page.goto("/");
   await asRole(page, /General manager/);
   await go(page, "#/talent-verify");
@@ -62,8 +61,7 @@ test("the General manager signs off a hold", async ({ page }, info) => {
   await expect(page.getByText(/signed off the hold/)).toBeVisible();
 });
 
-test("IT sees nothing of it", async ({ page }, info) => {
-  test.skip(info.project.name === "phone", "role menu is an avatar");
+test("IT sees nothing of it", async ({ page }) => {
   await page.goto("/");
   await asRole(page, /IT/);
   await go(page, "#/talent-verify");
@@ -77,8 +75,7 @@ test("IT sees nothing of it", async ({ page }, info) => {
 });
 
 test("the wall shows when the switch is off, and Arabic renders",
-  async ({ page }, info) => {
-    test.skip(info.project.name === "phone", "role menu is an avatar");
+  async ({ page }) => {
     await page.goto("/");
     await go(page, "#/talent-extras");
     await page.locator("[data-feature=verify]")
