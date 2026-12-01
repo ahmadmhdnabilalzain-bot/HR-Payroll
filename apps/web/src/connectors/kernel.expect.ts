@@ -4,7 +4,7 @@ export default {
     "setup.connectors",
   ],
   reducers: [
-    "conn-log",
+    "conn-log", "conn-retry",
   ],
   stateKeys: [
     "connLog", "nextConn",

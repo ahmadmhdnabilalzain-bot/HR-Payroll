@@ -87,7 +87,8 @@ export function runJournals(id: ConnectorId,
     perJournal: journals.map((j) => ({ number: j.number,
       debit: debitOf(j) })),
     step: { kind: "run", connector: id, what: "journal", file, hash,
-      records: r.records, debit: r.debit.toString(),
+      records: r.records, journalIds: journals.map((j) => j.number),
+      debit: r.debit.toString(),
       credit: r.credit.toString(), sample, ok: true, problems: [] } };
 }
 
@@ -117,7 +118,7 @@ export function checkParties(id: ConnectorId, kind: PartyKind, text: string)
   const problems = r.problems.length;
   return { rows, problems, step: { kind: "run", connector: id, what: kind,
     file: `${id}-${kind}s.csv`, hash: sha256(text), records: rows,
-    debit: "0", credit: "0", sample: false, ok: r.ok,
+    journalIds: [], debit: "0", credit: "0", sample: false, ok: r.ok,
     problems: keep(r.problems) } };
 }
 

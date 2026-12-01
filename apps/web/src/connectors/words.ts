@@ -33,6 +33,10 @@ export const WORDS = {
   "c.col.last": ["Last run", "آخر تشغيل"],
   "c.dir.both": ["Journals out; suppliers and customers in",
     "القيود إلى الخارج؛ الموردون والعملاء إلى الداخل"],
+  // NEEDS NATIVE REVIEW: the two direction labels below are authored here.
+  "c.dir.export": ["Journals out", "القيود إلى الخارج"],
+  "c.dir.import": ["Suppliers and customers in",
+    "الموردون والعملاء إلى الداخل"],
   "c.map.own": ["Own rows: {n}", "صفوف خاصة: {n}"],
   "c.map.none": ["Client mapping or starter", "ربط العميل أو البداية"],
   "c.st.never": ["Not run yet", "لم يُشغَّل بعد"],
@@ -224,6 +228,13 @@ export const WORDS = {
   "why.no-change": ["That is the row already.", "هذا هو الصف الحالي."],
   "why.bad-run": ["That run cannot be written down.",
     "لا يمكن تسجيل هذا التشغيل."],
+  // NEEDS NATIVE REVIEW: the sent-guard wording below is authored here.
+  "why.already-sent": ["This file is already recorded as sent, so it is " +
+    "not recorded again.",
+  "هذا الملف مسجَّل كمُرسل من قبل، فلا يُسجَّل مرة أخرى."],
+  "f.already-sent": ["This file is already recorded as sent, so it is " +
+    "not recorded again.",
+  "هذا الملف مسجَّل كمُرسل من قبل، فلا يُسجَّل مرة أخرى."],
 } as const satisfies Record<string, Pair>;
 
 export type WordKey = keyof typeof WORDS;

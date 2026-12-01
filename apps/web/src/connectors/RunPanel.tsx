@@ -7,8 +7,9 @@ import b from "../ui/button.module.css";
 import { Money } from "../ui/Money";
 import { amountsHidden } from "../ui/mask";
 import { fileExplain } from "./explain";
-import type { ConnectorInfo } from "./model";
+import type { ConnDraftEvent, ConnectorInfo } from "./model";
 import { lastDayOf, runJournals, type JournalRun } from "./run";
+import { whyNot } from "./state";
 import { useConn } from "./useConn";
 import { useSay, type Say, type WordKey } from "./words";
 import l from "../ledger/ledger.module.css";
@@ -44,6 +45,12 @@ export function RunPanel(p: { info: ConnectorInfo }) {
     if (!r.ok) {
       setMade(null);
       setStop(r);
+      return;
+    }
+    const draft = { ...r.step, by: api.me, on: api.today } as ConnDraftEvent;
+    if (whyNot(api.conn, draft) === "already-sent") {
+      setMade(null);
+      setStop({ code: "already-sent" });
       return;
     }
     setStop(null);

@@ -41,7 +41,8 @@ export function ListPage() {
                   <span className={`${s.cell} ${s.name}`}>{c.name}
                     <span className={s.demoTag}>{say("c.demoTag")}</span>
                   </span>
-                  <span className={s.cell}>{say("c.dir.both")}</span>
+                  <span className={s.cell}>{say(`c.dir.${c.direction}` as
+                    WordKey)}</span>
                   <span className={s.cell}>{own === 0 ? say("c.map.none")
                     : say("c.map.own", { n: own })}</span>
                   <span className={s.cell}>{say(`c.st.${statusOf(api.conn,
