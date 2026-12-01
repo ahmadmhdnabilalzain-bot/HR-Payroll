@@ -12,7 +12,7 @@ import { examplePayload, EVENT_INFO, wireOf }
  */
 const ID = "hook-n3";
 const SECRET = demoSecretFor(ID);
-const stamp = { who: "Hana Al Mansouri", role: "hr", on: "2026-12-01" };
+const stamp = { by: "Hana Al Mansouri", role: "hr", on: "2026-12-01" };
 
 /** Every string inside a value, for a leak search. */
 function strings(v: unknown, out: string[] = []): string[] {
@@ -48,7 +48,7 @@ describe("webhook signing secret is never stored", () => {
   });
 
   it("the audit lines for add and secret display carry no secret", () => {
-    const c = { who: stamp.who, make: (action: string, area: string,
+    const c = { who: stamp.by, make: (action: string, area: string,
       subject: unknown, summary: string) => ({ action, area, subject,
       summary }) };
     const lines = [
@@ -83,7 +83,7 @@ describe("webhook signing secret is never stored", () => {
       url: "https://hooks.zarqan-demo.example/payroll",
       events: ["employee.created"], secretMasked: maskSecret(SECRET),
       byId: "p1", stamp };
-    const c = { who: stamp.who, make: (action: string, area: string,
+    const c = { who: stamp.by, make: (action: string, area: string,
       subject: unknown, summary: string) => ({ action, area, subject,
       summary }) };
     const actions = [
