@@ -24,13 +24,13 @@ import {
   deadlineText,
   hrefIfOpen,
   ItemLink,
+  PhaseStatus,
   ShiftPill,
   shiftWords,
 } from "./parts";
 import { swapLine } from "./Schedules";
-import { DoneButton, PhaseChip, TaskSheet } from "./TaskParts";
+import { DoneButton, TaskSheet } from "./TaskParts";
 import s from "./ops.module.css";
-import k from "./TaskParts.module.css";
 import m from "./Mine.module.css";
 
 /** Ask to swap a shift with a colleague: it goes to your manager. */
@@ -134,51 +134,51 @@ export function MySchedule() {
             ? { word: tr("swOkrOps.opsPublished"), tone: "success" }
             : { word: tr("swOkrOps.opsDraft") }}
         lede={tr("swOkrOps.opsMineLede", { name: who.name(who.me) })} />
-      {row === undefined ? <p className={k.muted}>
+      {row === undefined ? <p className={m.muted}>
         {tr("swOkrOps.opsMineNoSchedule")}</p> : (
-        <div className={k.grid}>
+        <div className={m.grid}>
           {weeks.map((w) => (
-            <Card key={w.id} as="section" pad="md" className={k.half}
+            <Card key={w.id} as="section" pad="md" className={m.half}
               labelledBy={`${w.id}-t`}>
               <SectionHeader level={2} id={`${w.id}-t`}
                 title={tr(w.from === from ? "swOkrOps.opsMineThisWeek"
                   : "swOkrOps.opsMineNextWeek",
                 { range: rangeText(w.from, w.to, who.lang) })}
-                count={weekPublished(w, state)
+                action={weekPublished(w, state)
                   ? <StatusChip tone="positive">
                     {tr("swOkrOps.opsPublished")}</StatusChip>
                   : <StatusChip tone="attention">
                     {tr("swOkrOps.opsDraft")}</StatusChip>} />
-              <ul className={k.rows}>
+              <ul className={m.rows}>
                 {row.cells.filter((c) => c.date >= w.from && c.date <= w.to)
                   .map((c) => {
                     const can = swappable(c, t.asOf);
                     const body = (
                       <>
-                        <span className={k.rowText}>
+                        <span className={m.rowText}>
                           <strong>{c.date === t.asOf
                             ? tr("swOkrOps.opsMineToday",
                               { day: dayText(c.date, who.lang) })
                             : dayText(c.date, who.lang)}</strong>
-                          <span className={k.muted}>{shiftWords(c, tr)}</span>
+                          <span className={m.muted}>{shiftWords(c, tr)}</span>
                         </span>
-                        <span className={k.rowEnd}><ShiftPill cell={c} />
+                        <span className={m.rowEnd}><ShiftPill cell={c} />
                         </span>
                       </>
                     );
                     // A day that cannot be swapped opens My calendar.
                     return can ? (
-                      <li key={c.date} className={`${k.row} ${m.day}`}
+                      <li key={c.date} className={`${m.row} ${m.day}`}
                         data-today={c.date === t.asOf}>
                         <button type="button" data-row="day"
-                          className={k.rowBtn}
+                          className={m.rowBtn}
                           aria-label={tr("swOkrOps.opsMineAskAria", {
                             day: dayText(c.date, who.lang),
                             shift: shiftWords(c, tr) })}
                           onClick={() => setAsk(c)}>{body}</button>
                       </li>
                     ) : (
-                      <LinkItem key={c.date} className={`${k.row} ${m.day}`}
+                      <LinkItem key={c.date} className={`${m.row} ${m.day}`}
                         href={cal} data-today={c.date === t.asOf}>{body}
                       </LinkItem>
                     );
@@ -186,23 +186,23 @@ export function MySchedule() {
               </ul>
             </Card>
           ))}
-          <Card as="section" pad="md" className={k.full}
+          <Card as="section" pad="md" className={m.full}
             labelledBy="my-swaps">
             <SectionHeader level={2} id="my-swaps"
               title={tr("swOkrOps.opsMineSwaps")} />
-            {mine.length === 0 ? <p className={k.muted}>
+            {mine.length === 0 ? <p className={m.muted}>
               {tr("swOkrOps.opsMineNone")}</p> : (
-              <ul className={k.rows}>
+              <ul className={m.rows}>
                 {mine.map((x) => (
-                  <LinkItem key={x.id} className={k.row} href={cal}>
-                    <span className={k.rowText}>
+                  <LinkItem key={x.id} className={m.row} href={cal}>
+                    <span className={m.rowText}>
                       <strong>{swapLine(x, who.name, dayText(x.date,
                         who.lang), tr)}</strong>
-                      <span className={k.muted}>
+                      <span className={m.muted}>
                         {tr("swOkrOps.opsMineDecides",
                           { name: who.name(x.deciderId) })}</span>
                     </span>
-                    <span className={k.rowEnd}>
+                    <span className={m.rowEnd}>
                       <StatusChip tone={x.state === "waiting" ? "attention"
                         : x.state === "accepted" ? "positive" : "neutral"}>
                         {tr(x.state === "waiting" ? "swOkrOps.opsSwapWaiting"
@@ -256,7 +256,7 @@ export function MyTasks(p: { rest: string[] }) {
             <ItemLink type="task" id={x.id}
               href={hrefOf("me", "tasks", x.id)}>{x.title}</ItemLink>) },
           { key: "s", label: tr("swOkrOps.opsStatus"), render: (x) => (
-            <PhaseChip phase={x.phase} />) },
+            <PhaseStatus phase={x.phase} />) },
           { key: "d", label: tr("swOkrOps.opsDeadline"), render: (x) =>
             deadlineText(x, t.asOf, who.lang, tr) },
           { key: "g", label: tr("swOkrOps.opsGivenBy"), render: (x) =>

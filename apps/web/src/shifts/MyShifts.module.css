@@ -134,6 +134,13 @@
   font-size: 13px;
 }
 
+/* On a phone the primary action is the last thing, full width. */
+@media (max-width: 599px) {
+  .form > button {
+    inline-size: 100%;
+  }
+}
+
 @media (hover: hover) {
   .link:hover {
     text-decoration: underline;
