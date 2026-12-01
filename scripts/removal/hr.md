@@ -89,7 +89,7 @@ HR edits find nothing now (a note); they are dead and harmless.
 - Stale dead links: Home still links "My schedule" (me/schedule).
 - Backend: packages/api HR routes, contract and engine stay.
 
-## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+## Wave 9 and verification (1 Dec 2026, re-run on HEAD 07bbeb399)
 `finance-only` (hr, payroll) run strict on a copy: lines, typecheck,
 shard verify and the trial balance tests pass; the unit suite and the
 script tests fail only on the master baseline (ui-conformance x2;

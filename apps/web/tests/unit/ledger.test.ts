@@ -17,7 +17,7 @@ import { matrixOf } from "../../src/ledger/matrix";
 import { payLinesOf, sourcesOf } from "../../src/ledger/sources";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { waitingJournals, type LedgerDraftEvent } from "../../src/ledger/state";
-import { withoutOpening } from "./ledger-only";
+import { OPENING_JOURNALS, withoutOpening } from "./ledger-only";
 
 const src = buildDemoSource();
 const x = buildExtrasSource();
@@ -71,7 +71,7 @@ describe("the untouched story does not move", () => {
     expect(String(h.heldNetFils)).toBe("2530000");
     // Only the demo opening journals: no payroll journal before sign-off.
     const full = fullOf(s);
-    expect(full.journals.length).toBe(19);
+    expect(full.journals.length).toBe(OPENING_JOURNALS);
     expect(full.journals.every((j) => j.source === "opening")).toBe(true);
     const l = ledgerOf(s);
     expect(l.journals).toEqual([]);

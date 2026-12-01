@@ -5,6 +5,7 @@ import {
   statementsPeriodOf,
 } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
+import { OPENING_JOURNALS } from "./ledger-only";
 import { assetsOpening } from "../../src/assets/postings";
 import { totalsOf as assetTotals } from "../../src/assets/totals";
 import { world as assetWorld } from "../../src/assets/world";
@@ -84,7 +85,7 @@ const MODE = sourcesOf(d, INITIAL, x, pay).mode;
 
 describe("the books before the pay run is signed off", () => {
   it("hold the demo opening journals only: no payroll journal", () => {
-    expect(before.journals.length).toBe(19);
+    expect(before.journals.length).toBe(OPENING_JOURNALS);
     expect(before.journals.every((j) => j.source === "opening" &&
       j.series === "OB" && j.id.startsWith("open:"))).toBe(true);
     expect(before.journals.map((j) => j.number)).toEqual(

@@ -17,3 +17,14 @@ export function withoutOpening(l: Ledger): Ledger {
 /** True when every journal of the ledger is a demo opening journal. */
 export const onlyOpening = (l: Ledger): boolean =>
   l.journals.length > 0 && l.journals.every((j) => j.source === "opening");
+
+const HERE = Object.keys(import.meta.glob("../../src/*/module.ts"));
+const has = (m: string): boolean =>
+  HERE.includes(`../../src/${m}/module.ts`);
+
+/** How many demo opening journals the modules in this copy bring: sales
+ * 7, supplier bills 6, stock 1, fixed assets 4, purchase 1 (a client copy
+ * that deleted a module has fewer). */
+export const OPENING_JOURNALS: number = (has("sales") ? 7 : 0) +
+  (has("payables") ? 6 : 0) + (has("stock") ? 1 : 0) +
+  (has("assets") ? 4 : 0) + (has("purchase") ? 1 : 0);

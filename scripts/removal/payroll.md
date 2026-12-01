@@ -50,7 +50,7 @@ modules still import payrun/flow, pay/derive, otherpay css).
   link cases, schedule pay cases, undo cases for IBAN and salary holds.
 - The "explain net pay" and "run pay" palette actions stay registered.
 
-## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+## Wave 9 and verification (1 Dec 2026, re-run on HEAD 07bbeb399)
 Strict single run of `payroll` and the sets `all-optional` and
 `finance-only`: lines, typecheck, shard verify and the trial balance
 tests pass; the unit suite and the script tests fail only on the

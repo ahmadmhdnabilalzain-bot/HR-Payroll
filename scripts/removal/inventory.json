@@ -55,7 +55,8 @@
     },
     {
       "file": "apps/web/e2e/blank-allow.ts",
-      "pattern": "^  \\{ key: \"#/stock/[\\s\\S]*?\\},\\n"
+      "pattern": "^  \\{ key: \"#/stock/[\\s\\S]*?\\},\\n",
+      "optional": true
     },
     {
       "file": "apps/web/tests/unit/kernel-registry.test.ts",
@@ -96,6 +97,17 @@
       "find": "expect\\(joins\\)\\.toEqual\\(\\[[^\\]]*\\]\\);",
       "replace": "expect(joins).toEqual([]);",
       "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": " ?\\.\\.\\.stockOpening\\(s, mode\\),",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/JournalsPage.tsx",
+      "find": "stock: hrefOf(\"stock\", \"valuation\"), ",
+      "replace": "stock: \"\", "
     }
   ]
 }

@@ -590,11 +590,11 @@
   },
   {
    "file": "apps/web/tests/unit/runflow-rules.test.ts",
-   "pattern": "^ *const l = buildLedger.*\\n.*l\\.journals.*\\n"
+   "pattern": "^ *const l = buildLedger.*\\n[^\\n]*\\n.*onlyOpening\\(l\\).*\\n"
   },
   {
    "file": "apps/web/tests/unit/runflow-rules.test.ts",
-   "pattern": "^ *expect\\(buildLedger[\\s\\S]*?\"PR-0001\"\\]\\);\\n"
+   "pattern": "^ *expect\\((withoutOpening\\()?buildLedger[^]*?PR-0001.*\\n"
   },
   {
    "file": "apps/web/tests/unit/boundaries.test.ts",
@@ -1366,6 +1366,10 @@
   {
    "file": "apps/web/tests/unit/pro-seed.test.ts",
    "pattern": "^ +const open = [^]*?toEqual\\(open\\(base\\)\\);\\n"
+  },
+  {
+   "file": "apps/web/tests/unit/runflow-rules.test.ts",
+   "pattern": "^import[^;]*ledger-only\";\\n"
   }
  ],
  "edits": [

@@ -22,7 +22,8 @@
     "apps/web/src/wiring/purchase-*",
     "apps/web/src/wiring/contracts-purchase*",
     "apps/web/tests/unit/wiring-contracts-purchase*",
-    "apps/web/tests/unit/wiring-purchase-*"
+    "apps/web/tests/unit/wiring-purchase-*",
+    "apps/web/tests/unit/books-opening.test.ts"
   ],
   "strip": [
     {
@@ -126,5 +127,17 @@
       "pattern": "^export \\* from \"\\./purchase\";\\n"
     }
   ],
-  "edits": []
+  "edits": [
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": ",\\s*\\.\\.\\.purchaseOpening[^]*?\\}\\)\\)\\]",
+      "replace": "]",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/JournalsPage.tsx",
+      "find": "purchase: hrefOf(\"purchase\", \"commitments\"),",
+      "replace": "purchase: \"\","
+    }
+  ]
 }

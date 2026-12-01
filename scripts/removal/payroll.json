@@ -2655,6 +2655,10 @@
     {
       "file": "apps/web/src/reports/catalogue.ts",
       "pattern": "^  [.][.][.]RECON_BLURBS,\\n"
+    },
+    {
+      "file": "apps/web/src/ledger/sources.ts",
+      "pattern": "^import \\{ rejectedFils \\} from [^\\n]*\\n"
     }
   ],
   "edits": [
@@ -3244,16 +3248,6 @@
       "file": "apps/web/src/demo/state.tsx",
       "find": ", salaryHolds, selPay",
       "replace": ""
-    },
-    {
-      "file": "apps/web/src/ledger/sources.ts",
-      "find": "rejectedFils, seatOfSession",
-      "replace": "seatOfSession"
-    },
-    {
-      "file": "apps/web/src/ledger/sources.ts",
-      "find": "\"../payrun/flow/model\"",
-      "replace": "\"../signoff/helpers\""
     },
     {
       "file": "apps/web/src/ledger/sources.ts",

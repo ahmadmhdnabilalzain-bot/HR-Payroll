@@ -306,6 +306,18 @@
     {
       "file": "apps/web/tests/unit/module-state.test.ts",
       "pattern": "^  \"src/wiring/crm-helpdesk[^\\n]*\\n(    [^\\n]*\\n)*"
+    },
+    {
+      "file": "apps/web/tests/unit/books-statements-render.test.tsx",
+      "pattern": "^ +expect\\(.*1310[^]*?\\(0\\);\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/budgets-reflect.test.ts",
+      "pattern": "^  it\\(\"a variance is flagged only[^]*?^  \\}\\);\\n\\n"
+    },
+    {
+      "file": "apps/web/tests/unit/budgets-reflect.test.ts",
+      "pattern": "^  it\\(\"the own count falls[^]*?^    \\}\\);\\n"
     }
   ],
   "edits": [
@@ -347,6 +359,88 @@
       "find": "(startsWith\\(\"contracts-\"\\)\\)\\)\\.toHaveLength)\\(4\\)",
       "replace": "$1(3)",
       "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "\\.\\.\\.salesOpening\\(s\\.sales, mode\\),\\s*",
+      "replace": "",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "export type \\{ SalesTaxRow \\};[^]*",
+      "replace": "@@ST0@@",
+      "regex": true
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST0@@",
+      "replace": "export interface SalesTaxRow {\n@@ST1@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST1@@",
+      "replace": "  id: string; label: string;\n@@ST2@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST2@@",
+      "replace": "  invoiceId: string; code: string;\n@@ST3@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST3@@",
+      "replace": "  date: string; credit: boolean;\n@@ST4@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST4@@",
+      "replace": "  net: number; vat: number;\n}\n\n@@ST5@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST5@@",
+      "replace": "/** No Sales here: no sales in the VAT return. */\n@@ST6@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST6@@",
+      "replace": "export function salesTaxDocs(\n@@ST7@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST7@@",
+      "replace": "  _s: unknown, _a: string, _b: string,\n@@ST8@@"
+    },
+    {
+      "file": "apps/web/src/ledger/books.ts",
+      "find": "@@ST8@@",
+      "replace": "): SalesTaxRow[] {\n  return [];\n}\n"
+    },
+    {
+      "file": "apps/web/src/taxreturns/vat.ts",
+      "find": "Pick<DemoState, \"sales\">",
+      "replace": "object"
+    },
+    {
+      "file": "apps/web/src/taxreturns/VatPage.tsx",
+      "find": "const sales = state.sales;",
+      "replace": "const sales = null;"
+    },
+    {
+      "file": "apps/web/src/ledger/JournalsPage.tsx",
+      "find": "sales: hrefOf(\"sales\", \"aging\"), ",
+      "replace": "sales: \"\", "
+    },
+    {
+      "file": "apps/web/tests/unit/taxreturns.test.ts",
+      "find": "toBe(250_000n)",
+      "replace": "toBe(0n)"
+    },
+    {
+      "file": "apps/web/tests/unit/taxreturns.test.ts",
+      "find": "box14).toBe(225_000n)",
+      "replace": "box14).toBe(-25_000n)"
     }
   ]
 }

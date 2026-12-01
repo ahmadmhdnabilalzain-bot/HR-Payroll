@@ -74,7 +74,7 @@ alone is a master refactor (a port for the ledger reads in stock).
    (`GOLDEN_WRITE=1 ... golden-text.spec.ts`). Not run here.
 3. The e2e specs of other modules were not run against a copy.
 
-## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+## Wave 9 and verification (1 Dec 2026, re-run on HEAD 07bbeb399)
 Strict single runs of `sales`, `inventory` and `procurement`, and the
 sets `all-optional` and `hr-payroll-only`: lines, typecheck, shard
 verify and the finance check pass; the unit suite and the script tests
@@ -100,3 +100,10 @@ api tests, package unit tests.
   within 80 characters when sales stays.
 - Master refactors, no behaviour change: the boundary tests of
   contracts and helpdesk scan only folders that exist.
+- HEAD 07bbeb399 added demo opening journals (7 sales, 6 supplier, 1
+  stock, 4 assets, 1 purchase): the posting hook edits cut each opening,
+  the VAT return reads sales through a stub row type when Sales goes,
+  and the ledger page links are blanked. Master refactor: the opening
+  count in three tests comes from `tests/unit/ledger-only.ts`
+  (`OPENING_JOURNALS`, by modules present). Budget variance tests and
+  the VAT box figures are cut or re-valued without Sales.

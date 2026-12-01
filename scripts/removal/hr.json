@@ -9366,6 +9366,16 @@
    "file": "apps/web/tests/unit/kernel-registry.test.ts",
    "find": "\"gexport\",",
    "replace": "\"gexport\",\n        \"helpdesk\","
+  },
+  {
+   "file": "apps/web/src/ledger/sources.ts",
+   "find": "openingPostings(s, modeOf(), chequeRefs(s))",
+   "replace": "openingPostings(s, modeOf(), {})"
+  },
+  {
+   "file": "apps/web/tests/unit/demo-filled.test.ts",
+   "find": "\"open\")).toHaveLength(9);",
+   "replace": "\"open\")).toHaveLength(7);"
   }
  ],
  "strip": [

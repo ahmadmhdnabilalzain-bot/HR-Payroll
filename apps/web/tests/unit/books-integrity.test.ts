@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { OPENING_JOURNALS } from "./ledger-only";
 import type { IntegrityCode } from "@payroll/engine";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
@@ -48,7 +49,7 @@ describe("the integrity check on the live ledger", () => {
       const r = runIntegrity(l.journals, s.ledgerLog, "S");
       expect(r.ok).toBe(true);
       // The 19 demo opening journals (G2), and no payroll journal yet.
-      expect(r.checked).toBe(19);
+      expect(r.checked).toBe(OPENING_JOURNALS);
       expect(l.journals.every((j) => j.source === "opening")).toBe(true);
       expect(r.checks.every((c) => c.pass)).toBe(true);
     });

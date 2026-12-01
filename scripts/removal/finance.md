@@ -48,7 +48,7 @@ Playwright; *.integration tests. Failing at HEAD, not from this group:
 engine purity and proration, contract recent-mfa and examples, api
 tenancy, delete-grants, conformance, second-step reviewed list.
 
-## Wave 9 and verification (1 Dec 2026, HEAD f5036a35)
+## Wave 9 and verification (1 Dec 2026, re-run on HEAD 07bbeb399)
 Strict single run of `finance` (closes over sales, inventory,
 procurement) and the sets `hr-payroll-only` and `finance-only`: lines,
 typecheck, shard verify, "no ledger left behind" pass; the unit suite
