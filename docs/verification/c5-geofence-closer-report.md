@@ -139,3 +139,21 @@ appended below by the next commit if it finishes.
 11. Earth-radius constant repeated in four places.
 12. Golden regeneration needs the controller (see section 2).
 13. E2E for both viewports not run.
+
+## Gates, with exit codes (as of 5112f7da)
+
+| Gate | Exit / result |
+|---|---|
+| `pnpm -r typecheck` | exit 0 before the polygon change; web and time-client typecheck exit 0 after it; contract typecheck exit 0 after the attendance band change |
+| `pnpm lines` | exit 0 (line length ok, max 80), at 5112f7da |
+| Full web unit suite (`apps/web`, `vitest run tests/unit`) | exit 1 before the last fix: 7500 passed, 2 failed, 1 skipped (7503). `boundaries.test.ts > contract-imported-once` failed (new contract imports outside src/api/contract.ts): FIXED in 5112f7da, passes. `pro-render.test.tsx > masks when amounts are hidden` failed under full-suite load and passes alone: a load-sensitive flake, not fixed. Full suite not re-run after the fix. |
+| Engine unit suite | NOT RUN |
+| API: geofence.test.ts + clock.test.ts (committed tree) | exit 0, 15 passed |
+| API: full suite | NOT RUN to completion (needs PostgreSQL on 5432; not up here) |
+| time-client unit (after polygon removal) | exit 0, 93 passed |
+| E2E desktop and phone (clock-geofence.spec.ts) | NOT RUN |
+| Time shard | NOT RUN |
+| Leak scan with the switch on (leak-scan.spec.ts) | NOT RUN |
+| leak-bank-hidden | NOT RUN |
+| Blank shards | NOT RUN |
+| Golden hr and gm | NOT RUN (no golden file edited) |
