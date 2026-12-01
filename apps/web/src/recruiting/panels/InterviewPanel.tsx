@@ -11,6 +11,9 @@ import type { Slot } from "../slots";
 import { draftMessage, notSentText } from "../words";
 import { useRec } from "../useRec";
 import { Scroll } from "../Scroll";
+import { VideoBlock } from "../../videomeet/VideoBlock";
+import { withVideoLink } from "../../videomeet/invite";
+import { useVideo } from "../../videomeet/useVideo";
 import { Scheduler } from "./Scheduler";
 import { MeetingFact } from "../ats/MeetingFact";
 import s from "../recruiting.module.css";
@@ -25,6 +28,7 @@ export function InterviewPanel(p: { id: string }) {
   const rec = useRec();
   const { data, state, role, me } = rec;
   const { lang, t } = useLocale();
+  const video = useVideo();
   const iv = intViews(data, state).find((i) => i.id === p.id);
   const [moving, setMoving] = useState(false);
   const [slot, setSlot] = useState<Slot | null>(null);
@@ -53,9 +57,11 @@ export function InterviewPanel(p: { id: string }) {
     setMoving(false);
     setSlot(null);
   };
-  const invite = cand === undefined ? "" : draftMessage("invite", {
+  const plain = cand === undefined ? "" : draftMessage("invite", {
     candidate: cand.name, title: req?.title ?? "", bank: data.companyName.en,
     slot: `${formatDate(iv.iso, lang)} at ${iv.time}` });
+  const invite = video.on ? withVideoLink(plain, iv.meetingLink, lang)
+    : plain;
   return (
     <div className={s.panel}>
       <dl className={s.facts}>
@@ -75,6 +81,7 @@ export function InterviewPanel(p: { id: string }) {
           iv.candidateId)}>{cand?.name ?? iv.candidateId}</a></dd>
         <MeetingFact link={iv.meetingLink} />
       </dl>
+      <VideoBlock iv={iv} />
       {hr && open && (
         <div className={s.row}>
           {iv.status === "booked" && (

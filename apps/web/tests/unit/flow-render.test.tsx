@@ -33,6 +33,10 @@ proto.close ??= function (this: HTMLDialogElement) {
 };
 import { findMoney } from "../../src/ui/moneyScan";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 /**
  * The Finance check page, the chain setting, the file's life card and
  * every Other payments page, rendered. With Hide amounts on no figure
@@ -100,7 +104,7 @@ const bonus: Action = { type: "op-save", id: "", by: hr, on, input: {
   type: "bonus", payee: jose, amount: 1_500_000, note: "Q3 delivery bonus",
   runMonth: null, line: null, rect: null } } as Action;
 const send: Action = { type: "op-send", id: "OP-0001", by: hr, on } as Action;
-const FLOW: Action[] = [bonus, send];
+const FLOW: Action[] = list(bonus, send);
 
 beforeEach(() => sessionStorage.clear());
 afterEach(cleanup);

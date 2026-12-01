@@ -16,6 +16,10 @@ import { loadPayFx } from "../../src/payfx/load";
 import { BackFromLeave } from "../../src/resume/Page";
 import { ToastProvider } from "../../src/ui/Toast";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 configure({ asyncUtilTimeout: 8000 });
 afterEach(cleanup);
 beforeEach(() => {
@@ -116,7 +120,8 @@ describe("Attendance in pay", () => {
     expect(screen.queryByTestId("attpay-run-note")).toBeNull();
     expect(screen.queryByTestId("this-run")).toBeNull();
     cleanup();
-    show(<NextRunPanel />, "hr", [...SHORT_DAY, DEDUCT]);
+    const withDeduct: Action[] = list(...SHORT_DAY, DEDUCT);
+    show(<NextRunPanel />, "hr", withDeduct);
     await waitFor(() => screen.getByTestId("attpay-run-note"));
   }, SLOW);
 });

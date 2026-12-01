@@ -17,6 +17,10 @@ import { LifeCard } from "../../src/payrun/flow/LifeCard";
 import { ToastProvider } from "../../src/ui/Toast";
 import { findMoney } from "../../src/ui/moneyScan";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 const proto = HTMLDialogElement.prototype;
 proto.showModal ??= function (this: HTMLDialogElement) {
   this.setAttribute("open", "");
@@ -129,7 +133,7 @@ describe("the Bank channel page", () => {
     const read: Action = { type: "bc-read", batch: "batch-s2", by: "x",
       on: ON } as Action;
     const { container } = show(<BankChannelView rest={["supplier",
-      "batch-s2"]} />, { role: "hr", hide: true }, [sent, read]);
+      "batch-s2"]} />, { role: "hr", hide: true }, list(sent, read));
     await screen.findByText(/matched, 0 rejected/);
     expect(findMoney(container.textContent ?? "")).toEqual([]);
   });

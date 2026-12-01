@@ -17,7 +17,8 @@ export interface AreaSummary {
   tone?: StatusTone;
 }
 
-type Line = string | ((c: NavCtx) => AreaSummary | string);
+type Line = string | { en: string; ar: string } |
+  ((c: NavCtx) => AreaSummary | string);
 
 /** What each area holds, by area id (every Setup area has one). */
 export const SETUP_LINES: Readonly<Record<string, Line>> = {
@@ -122,6 +123,9 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
   "setup.hire-rules": "Job templates and who signs a hiring request",
   "setup.workflows": "Custom sign-off routes, off until switched on",
   "talentsw.setup": "Switch the talent extras on or off",
+  // NEEDS NATIVE REVIEW: the Arabic line is authored by Claude.
+  "hireplus.setup": { en: "Switch the hiring extras on or off",
+    ar: "تشغيل إضافات التوظيف أو إيقافها" },
   "b6.switches": "Switch the four time features on or off",
   "xtra.setup": "Switch polls, and points and rewards, on or off",
   "perfsw.setup": "Switch the performance extras on or off",
@@ -159,7 +163,8 @@ export const SETUP_LINES: Readonly<Record<string, Line>> = {
 };
 
 /** The area's line: its waiting count first, else what it holds. */
-export function setupSummary(a: Area, c: NavCtx): AreaSummary {
+export function setupSummary(a: Area, c: NavCtx,
+  lang: "en" | "ar" = "en"): AreaSummary {
   const n = countOf(a, c);
   if (n !== null) {
     return { text: `${n} waiting`, tone: a.stopsPay === true ? "stop"
@@ -167,6 +172,7 @@ export function setupSummary(a: Area, c: NavCtx): AreaSummary {
   }
   const line = SETUP_LINES[a.id];
   if (line === undefined) return { text: "" };
+  if (typeof line === "object") return { text: line[lang] };
   const v = typeof line === "string" ? line : line(c);
   return typeof v === "string" ? { text: v } : v;
 }

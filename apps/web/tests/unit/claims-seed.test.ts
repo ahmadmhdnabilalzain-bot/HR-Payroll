@@ -20,6 +20,10 @@ import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { sourcesOf } from "../../src/ledger/sources";
 import { whyNot, type LedgerDraftEvent } from "../../src/ledger/state";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 const src = buildDemoSource();
 const x = buildExtrasSource();
 const pay = buildPayView();
@@ -207,11 +211,11 @@ describe("booking the waiting claim", () => {
 
   it("says it could not post when no month is open", () => {
     // October closed: the claim journal moves on to November, posted.
-    const close = (period: string, to: string, seq: number): Action[] => [
-      step(hr, { kind: "period-ask", period, to, reason: "Month end",
+    const close = (period: string, to: string, seq: number): Action[] =>
+      list(step(hr, { kind: "period-ask", period, to, reason: "Month end",
         posted: [] }),
-      step(gm, { kind: "period-decide", of: seq, verdict: "sign",
-        note: "" })];
+        step(gm, { kind: "period-decide", of: seq, verdict: "sign",
+        note: "" }));
     const shut = run(as("hr"), ...close("2026-10", "soft-closed", 1),
       ...close("2026-10", "closed", 3));
     const moved = ledgerOf(run(shut, book("clm-s2")))

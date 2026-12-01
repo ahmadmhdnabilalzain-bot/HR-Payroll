@@ -11,6 +11,10 @@ import { PtermsView } from "../../src/peopleterms/PtermsView";
 import { ToastProvider } from "../../src/ui/Toast";
 import { As, source } from "../helpers/show";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 // jsdom has no modal dialog: stand in for it.
 HTMLDialogElement.prototype.showModal = function show() {
   this.setAttribute("open", "");
@@ -157,8 +161,8 @@ describe("a person's terms", () => {
   });
   it("a person reads their own terms, signed ones only, no forms",
     async () => {
-      page("employee", [], { seed: [...signed, { ...proposal,
-        effectiveOn: "2027-06-01" }] });
+      page("employee", [], { seed: list(...signed, { ...proposal,
+        effectiveOn: "2027-06-01" }) });
       expect(await screen.findByRole("heading", { level: 1 }))
         .toBeTruthy();
       expect(screen.getByText("My terms", { selector: "h1" })).toBeTruthy();

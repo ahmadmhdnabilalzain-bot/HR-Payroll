@@ -18,6 +18,10 @@ import { financeHolder } from "../../src/payrun/flow/view";
 import { findMoney } from "../../src/ui/moneyScan";
 import { ToastProvider } from "../../src/ui/Toast";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 /**
  * The corrections screens, rendered: the list, the form and a
  * correction's page, with the chain, the no-recall wording, the code
@@ -186,7 +190,7 @@ describe("the correction form", () => {
       const signed = { type: "decide", id: run, verdict: "approve",
         by: gm } as Action;
       show(<CorrView rest={["run-corrections", "new"]} />, HR,
-        [signed, issue]);
+        list(signed, issue));
       await screen.findByRole("heading", { level: 1,
         name: "Correct this run" });
       fireEvent.change(screen.getByLabelText("Person"),
@@ -225,7 +229,7 @@ describe("a correction's page", () => {
   it("signs step by step and then shows the effects with a drawer",
     async () => {
       show(<CorrView rest={["run-corrections", "pcorr-1"]} />, GM,
-        [make(), sign("pcorr-1", fin)]);
+        list(make(), sign("pcorr-1", fin)));
       await screen.findByRole("heading", { level: 1,
         name: "Correction to the pay run" });
       expect(screen.getByText("Checked by Finance")).toBeTruthy();
@@ -251,12 +255,12 @@ describe("a correction's page", () => {
   it("shows a deduction carried and a line on a superseding file",
     async () => {
       show(<CorrView rest={["run-corrections", "pcorr-1"]} />, GM,
-        [make({ lines: [
+        list(make({ lines: [
           { employee: known[0]!, kind: "deduction", dir: "owed-back",
             fils: 5000, onFile: false, note: "" },
           { employee: known[1]!, kind: "overtime", dir: "owed-to-person",
             fils: 700, onFile: true, note: "" }] }),
-        sign("pcorr-1", fin), sign("pcorr-1", gm, true)]);
+        sign("pcorr-1", fin), sign("pcorr-1", gm, true)));
       await screen.findByTestId("effect-deduction");
       expect(screen.getByTestId("effect-salary-file")).toBeTruthy();
     });
@@ -279,7 +283,8 @@ describe("a correction's page", () => {
   it("hides every amount while Hide amounts is on", async () => {
     const { container } = show(<CorrView rest={["run-corrections",
       "pcorr-1"]} />, { ...GM, hide: true },
-    [make(), sign("pcorr-1", fin), sign("pcorr-1", gm, true)]);
+    list(make(), sign("pcorr-1", fin),
+      sign("pcorr-1", gm, true)));
     await screen.findByTestId("effect-rectification");
     expect(findMoney(container.textContent ?? "")).toEqual([]);
   });

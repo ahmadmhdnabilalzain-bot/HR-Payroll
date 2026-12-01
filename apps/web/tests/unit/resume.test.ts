@@ -13,6 +13,10 @@ import {
 } from "../../src/resume/model";
 import { DEFAULT_MIN_DAYS, minDaysOf } from "../../src/resume/state";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 /**
  * Duty resumption after long leave (gap 15): long leave from the
  * company's number of calendar days, the expected day back, HR's record
@@ -97,9 +101,9 @@ describe("audit lines", () => {
   it("every action writes one, with no amount", () => {
     const s = run(hr, policy(3));
     const row = longLeaves(d, s)[0]!;
-    const acts: Action[] = [policy(5), { type: "resume-confirm",
+    const acts: Action[] = list(policy(5), { type: "resume-confirm",
       key: row.key, employeeId: row.employeeId, on: TODAY, note: "",
-      by: "x", role: "hr", at: TODAY }];
+      by: "x", role: "hr", at: TODAY });
     for (const a of acts) {
       const line = auditFor(a, s, d);
       expect(line, a.type).not.toBeNull();

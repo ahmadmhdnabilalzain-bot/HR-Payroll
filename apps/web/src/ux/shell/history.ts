@@ -82,6 +82,10 @@ const rules: readonly Rule[] = [
       ({ type: "access-unsign" }) },
 ];
 
+/** True when the rule's inverse is a store action, not a reason. */
+const isStep = (x: Action | string | null): x is Action =>
+  typeof x === "object" && x !== null;
+
 /** A line that is itself an undo is not listed as a step to undo. */
 const isInverse = (e: AuditAddition): boolean =>
   /undone$/.test(e.action) || e.action === "setup.batch-rollback";
@@ -108,14 +112,20 @@ export function historyOf(added: readonly AuditAddition[], s: Rows,
     const rule = rules.find((r) => r.match(e));
     const later = added.slice(i + 1);
     const undone = rule !== undefined && takenBy(rule, e, later, s);
-    const res = rule === undefined ? null : rule.inverse(e, s);
+    let res: Action | string | null = null;
+    if (rule !== undefined) res = rule.inverse(e, s);
     const base = { key: `${i}:${e.action}:${e.subject.id}`, index: i,
       sentence: plain(e.summary, me.name, you), undone };
-    if (typeof res === "object" && res !== null) {
-      out.push({ ...base, undo: s.readOnly ? null : res,
-        why: s.readOnly ? "why.readonly" : null });
+    if (isStep(res)) {
+      let undo: Action | null = null;
+      if (!s.readOnly) undo = res;
+      const item: HistoryItem = { ...base, undo,
+        why: s.readOnly ? "why.readonly" : null };
+      out.push(item);
     } else {
-      out.push({ ...base, undo: null, why: res ?? "why.noway" });
+      const item: HistoryItem = { ...base, undo: null,
+        why: res ?? "why.noway" };
+      out.push(item);
     }
   }
   return out;

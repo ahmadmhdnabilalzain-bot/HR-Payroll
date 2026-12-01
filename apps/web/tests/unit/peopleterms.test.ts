@@ -36,6 +36,10 @@ import { WORDS, word } from "../../src/peopleterms/strings";
 import { setTenantConfig } from "../../src/tenant/tenant";
 import { resolveSector } from "@payroll/tenant";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 const d = buildDemoSource().at({});
 const TODAY = d.people.asOf;
 const hr = personFor(d, "hr");
@@ -238,7 +242,7 @@ describe("categories", () => {
 });
 
 describe("audit: a line for every action, no words, no amounts", () => {
-  const actions: Action[] = [
+  const actions: Action[] = list(
     { type: "pt-policy-save", effectiveOn: TODAY, by: hr, on: TODAY,
       values: { ...DEFAULT_POLICY, oneOffCap: "123456.00" } },
     { ...propose(), reason: "SECRET WORDS" } as Action,
@@ -252,7 +256,7 @@ describe("audit: a line for every action, no words, no amounts", () => {
     { type: "pt-cat-assign", employeeId: jose, categoryId: "intern",
       effectiveOn: TODAY, by: hr, on: TODAY },
     { type: "pt-cat-undo", employeeId: jose, by: hr, on: TODAY },
-  ];
+  );
   it("covers every action type", () => {
     expect(actions.map((a) => a.type).sort())
       .toEqual(Object.keys(PT_TYPES).sort());

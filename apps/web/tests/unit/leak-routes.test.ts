@@ -8,6 +8,8 @@ import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { mirrorXtra, resetXtra } from "../../src/engage/xtra/mirror";
+import { mirrorHireplus, resetHireplus, type HirePlusOn }
+  from "../../src/hireplus/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures }
@@ -39,6 +41,12 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  */
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
 /** Routes of the C4 switches (sso, webhooks, notices): c4.json. */
+/** The six hiring switches, all on (their routes are in ON_DIR too). */
+const HIRE_ALL_ON: HirePlusOn = { stages: true, internal: true,
+  boards: true, video: true, tags: true, verifylink: true };
+/** The modules that own the hiring extras' pages (their own files). */
+const HIRE_MODS = ["candtags", "hirestages", "internaljobs", "jobboards",
+  "verifyorders"];
 const C4_ON = ["#/setup/access/sso", "#/setup/connections/events",
   "#/setup/connections/hooks/new", "#/notify-email/", "#/notify-cards"];
 const ALL_ON: TalentOn = { assess: true, verify: true, succession: true,
@@ -101,6 +109,7 @@ const B8_FILE: [string, string][] = [
 
 function routesOf(role: Seat, on = false): [string, string | null][] {
   if (on) {
+    mirrorHireplus(HIRE_ALL_ON);
     mirrorTalent(ALL_ON);
     mirrorB6(B6_ALL_ON);
     // The B8 switches and the C4 switches (sso, webhooks, notices), all on.
@@ -112,6 +121,7 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
   try {
     return routesOfNow(role, on);
   } finally {
+    resetHireplus();
     resetTalent();
     mirrorB6(B6_OFF);
     resetFeatures();
@@ -282,9 +292,18 @@ describe("the route list the leak scan walks", () => {
 
   it("the switched-on files hold exactly the routes that need a switch",
     () => {
+      // The hiring pages go to their owning module's file; the rest as before.
+      const hireOwner = new Map<string, string>();
       const onlyOn = Object.fromEntries(SEATS.map((x) => {
         const base = new Set(now[x.name] ?? []);
-        const talent = routesOf(x.seat, true).map(([h]) => h);
+        const pairs = routesOf(x.seat, true);
+        for (const [h, area] of pairs) {
+          const m = area === null ? undefined : owner.get(area);
+          if (m !== undefined && HIRE_MODS.includes(m) && !base.has(h)) {
+            hireOwner.set(h, m);
+          }
+        }
+        const talent = pairs.map(([h]) => h);
         const b8 = routesOfB8(x.seat).map(([h]) => h);
         return [x.name, [...talent, ...b8]
           .filter((h, i, all) => all.indexOf(h) === i && !base.has(h))];
@@ -292,8 +311,10 @@ describe("the route list the leak scan walks", () => {
       const parts: Record<string, Record<string, string[]>> = {};
       for (const [seat, list] of Object.entries(onlyOn)) {
         for (const h of list) {
+          const hire = hireOwner.get(h);
           const b8 = B8_FILE.find(([p]) => h.startsWith(p));
-          const m = b8 !== undefined ? b8[1]
+          const m = hire !== undefined ? hire
+            : b8 !== undefined ? b8[1]
             : isB6Route(h) ? "b6"
             : C4_ON.some((p) => h.startsWith(p)) ? "c4"
             : h.startsWith("#/talent-devplan") ? "talentx-devplan"
@@ -332,6 +353,7 @@ describe("the route list the leak scan walks", () => {
       // so must the B6 pages (the readers, trail, streaks and mileage).
       expect(Object.keys(parts)).toContain("talentx-devplan");
       expect(Object.keys(parts)).toContain("b6");
+      expect(Object.keys(parts)).toContain("hirestages");
       // Each B8 feature's pages are walked with its switch on.
       for (const [, m] of B8_FILE) expect(Object.keys(parts)).toContain(m);
       expect(Object.keys(parts)).toContain("perf");

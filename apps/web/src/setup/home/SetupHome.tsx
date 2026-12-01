@@ -21,7 +21,7 @@ export function SetupHome() {
     .map(({ group, areas }) => ({ title: group.label[lang],
       items: areas.map((a) => {
         const r = routeOf(a, c);
-        const sum = setupSummary(a, c);
+        const sum = setupSummary(a, c, lang);
         const href = hrefOf(r.section, ...(r.rest ?? []));
         return sum.tone === undefined
           ? { key: a.id, label: a.label[lang], value: "", help: sum.text,

@@ -19,6 +19,10 @@ import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { waitingJournals, type LedgerDraftEvent } from "../../src/ledger/state";
 import { withoutOpening } from "./ledger-only";
 
+/** The given steps as a list. The arguments are checked one by one, so
+ * the checker never builds the Action union for an array literal. */
+const list = (...xs: Action[]): Action[] => xs;
+
 const src = buildDemoSource();
 const x = buildExtrasSource();
 const pay = buildPayView();
@@ -470,10 +474,11 @@ describe("periods open, soft-close and close with a second person", () => {
 describe("every step is audited, with no amount", () => {
   it("writes one line each, without a figure", () => {
     const base = as("hr");
-    const steps: Action[] = [sign, paid, draft([["6120", 9876543n, 0n],
-      ["2020", 0n, 9876543n]]),
-    step(hr, { kind: "period-ask", period: "2026-10", to: "soft-closed",
-      reason: "Month end", posted: [] })];
+    const dr: Action = draft([["6120", 9876543n, 0n],
+      ["2020", 0n, 9876543n]]);
+    const close: Action = step(hr, { kind: "period-ask", period: "2026-10",
+      to: "soft-closed", reason: "Month end", posted: [] });
+    const steps: Action[] = list(sign, paid, dr, close);
     let s = base;
     for (const a of steps) {
       const before = s.auditAdded.length;

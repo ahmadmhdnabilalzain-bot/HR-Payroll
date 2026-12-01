@@ -23,6 +23,7 @@ import {
 import { buildReportsSource } from "../../src/reports/source";
 import { findMoney } from "../../src/ui/moneyScan";
 
+
 const src = buildDemoSource();
 const d = src.at({});
 const start: DemoState = { ...INITIAL, role: "hr" };
@@ -145,8 +146,10 @@ describe("the case state machine", () => {
     s = run(s, move("in-progress"));
     s = run(s, move("returned"));
     const closing = (): Action => { const m = move("closed", "hr");
-      return m.type === "pro-move" ? { ...m, move: { ...m.move,
-        expiresOn: "2028-03-01" } } : m; };
+      if (m.type !== "pro-move") return m;
+      const next: Action = { ...m, move: { ...m.move,
+        expiresOn: "2028-03-01" } };
+      return next; };
     // An accepted quotation keeps the case open until Finance, payment
     // and invoice are done (LEDGER 24df); see pro-transaction.test.ts.
     expect(run(s, closing())).toBe(s);
