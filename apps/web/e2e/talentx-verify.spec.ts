@@ -67,8 +67,13 @@ test("IT sees nothing of it", async ({ page }, info) => {
   await page.goto("/");
   await asRole(page, /IT/);
   await go(page, "#/talent-verify");
-  await expect(page.getByText("This page is not available for your role."))
+  // The shell's own wall: the heading names whose page it is, and
+  // nothing of the check pages renders behind it.
+  await expect(page.getByRole("heading", { name: "This page is for HR" }))
     .toBeVisible();
+  await expect(page.getByRole("heading", { name: "Background checks" }))
+    .toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Flagged/ })).toHaveCount(0);
 });
 
 test("the wall shows when the switch is off, and Arabic renders",

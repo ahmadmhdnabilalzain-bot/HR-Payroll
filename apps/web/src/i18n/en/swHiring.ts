@@ -217,6 +217,8 @@ export const swHiring = {
   // ---- RequestRecord.tsx ----
   rrNextWithHr:
     "HR reviews the request. Then the General manager signs off the budget.",
+  rrNextWithHrAlone:
+    "HR alone reviews the request and signs it off.",
   rrNextChanges:
     "HR asked for changes. The person who raised it updates it and sends it " +
     "again.",

@@ -34,8 +34,10 @@ test("home: spine in five words, four facts, All priorities opens the rest",
 
 test("home: hide amounts masks the held-pay fact", async ({ page }) => {
   await page.goto("/#/home");
+  // The tile: its label is the link, the figure sits beside it.
   const held = page.getByRole("list", { name: "Key facts" })
-    .getByRole("link", { name: /Held pay/ });
+    .getByRole("listitem").filter({ has: page.getByRole("link",
+      { name: "Held pay" }) });
   await expect(held).toContainText("25,300");
   await page.getByRole("button", { name: "Hide amounts" }).click();
   await expect(held).not.toContainText("25,300");

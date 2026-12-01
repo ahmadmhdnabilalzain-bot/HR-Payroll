@@ -6,6 +6,7 @@ import type {
   MilestoneState,
   RequestStatus,
 } from "../../demo/data/hiring-types";
+import { chainOfExtras } from "../../hirepol/model";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -82,6 +83,10 @@ export function RequestRecord(p: { id: string }) {
   const req = data.moves.requisitions().find((x) =>
     x.id === r.requisitionId);
   const held = financeHolds(r, state.hirePol);
+  /** The one-step chain: HR alone signs it off, so no second step. */
+  const nextKey = r.status === "with-hr" &&
+    chainOfExtras(r.extras) === "hr-only"
+    ? "swHiring.rrNextWithHrAlone" : NEXT[r.status];
   const acts = actsFor(r, state.role, me, held);
   const last = undoable(r, me);
   const staff = state.role === "hr" || state.role === "gm";
@@ -181,8 +186,8 @@ export function RequestRecord(p: { id: string }) {
         stats={stats}
         next={held ? t("swHiring.rrNextHeld",
           { words: headWords(data, state, r, t) })
-          : deciding ? `${t(NEXT[r.status])} ${headWords(data, state, r, t)}`
-            : t(NEXT[r.status])}
+          : deciding ? `${t(nextKey)} ${headWords(data, state, r, t)}`
+            : t(nextKey)}
         actions={actions}
         tabs={[
           { id: "summary", label: t("swHiring.rrTabSummary"), render: () => (
