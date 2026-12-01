@@ -1,5 +1,6 @@
 /* Checks screens: the quiet blocks around a template's own page. */
 .wrap {
+  inline-size: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
