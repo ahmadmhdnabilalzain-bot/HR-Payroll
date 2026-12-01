@@ -154,34 +154,34 @@ function CasePage(p: { i: Intel; c: Case }) {
       </ul>
       {as !== null && c.status !== "closed" && (
         <Card as="section" labelledBy="cs-reply">
-        <form className={s.form} onSubmit={(e) => {
-          e.preventDefault();
-          if (text.trim() === "") return;
-          act("replied", "replied on", () => whistlePort.respond(c.id,
-            text.trim(), as, i.today));
-          setText("");
-        }}>
-          <label className={s.field}>
-            {t("swIntelPeople.concernsYourReply")}
-            <textarea className={`${s.input} ${s.area}`} value={text}
-              onChange={(e) => setText(e.target.value)} /></label>
-          <div className={s.row}>
-            <button type="submit" className={`${b.btn} ${b.primary}`}
-              disabled={text.trim() === ""}>
-              {t("swIntelPeople.concernsReply")}</button>
-            {next !== null && <button type="button"
-              className={`${b.btn} ${b.secondary}`}
-              onClick={() => act("passed-up", "passed up", () =>
-                whistlePort.escalate(c.id, next, i.today, as))}>
-              {t("swIntelPeople.concernsPass",
-                { level: t(LEVEL[next]).toLowerCase() })}</button>}
-            <button type="button" className={`${b.btn} ${b.secondary}`}
-              onClick={() => act("closed", "closed", () =>
-                whistlePort.close(c.id, i.today, as))}>
-              {t("swIntelPeople.concernsClose")}</button>
-          </div>
-          <p className={s.muted}>{t("swIntelPeople.concernsPassHelp")}</p>
-        </form>
+          <form className={s.form} onSubmit={(e) => {
+            e.preventDefault();
+            if (text.trim() === "") return;
+            act("replied", "replied on", () => whistlePort.respond(c.id,
+              text.trim(), as, i.today));
+            setText("");
+          }}>
+            <label className={s.field}>
+              {t("swIntelPeople.concernsYourReply")}
+              <textarea className={`${s.input} ${s.area}`} value={text}
+                onChange={(e) => setText(e.target.value)} /></label>
+            <div className={s.row}>
+              <button type="submit" className={`${b.btn} ${b.primary}`}
+                disabled={text.trim() === ""}>
+                {t("swIntelPeople.concernsReply")}</button>
+              {next !== null && <button type="button"
+                className={`${b.btn} ${b.secondary}`}
+                onClick={() => act("passed-up", "passed up", () =>
+                  whistlePort.escalate(c.id, next, i.today, as))}>
+                {t("swIntelPeople.concernsPass",
+                  { level: t(LEVEL[next]).toLowerCase() })}</button>}
+              <button type="button" className={`${b.btn} ${b.secondary}`}
+                onClick={() => act("closed", "closed", () =>
+                  whistlePort.close(c.id, i.today, as))}>
+                {t("swIntelPeople.concernsClose")}</button>
+            </div>
+            <p className={s.muted}>{t("swIntelPeople.concernsPassHelp")}</p>
+          </form>
         </Card>)}
     </section>
   );

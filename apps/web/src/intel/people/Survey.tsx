@@ -147,7 +147,7 @@ function Consent(p: { i: Intel;
   }
   return (
     <Card as="section" variant="flat" labelledBy={`sv-c-${l.id}`}>
-    <form onSubmit={(e) => {
+      <form onSubmit={(e) => {
         e.preventDefault();
         i.do({ type: "survey-consent", employeeId: l.id, yes: survey,
           on: i.today, lastDay: l.lastDay, days: st.surveyDays,
@@ -180,7 +180,7 @@ function Consent(p: { i: Intel;
           <span className={s.muted}>{t("swIntelPeople.surveyUntickedNo")}
           </span>
         </div>
-    </form>
+      </form>
     </Card>
   );
 }

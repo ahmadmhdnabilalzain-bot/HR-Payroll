@@ -163,7 +163,7 @@ function Add(p: { i: Intel }) {
     measure.trim() !== "" && review !== "";
   return (
     <Card as="section" labelledBy="dc-add">
-    <form onSubmit={(e) => {
+      <form onSubmit={(e) => {
         e.preventDefault();
         if (!ok) return;
         i.do({ type: "decision-add", decision: { id: `dc-${String(
@@ -188,10 +188,12 @@ function Add(p: { i: Intel }) {
           <label className={s.field}>{t("swIntelPeople.decisionsFieldTitle")}
             <input className={s.input} value={title}
               onChange={(e) => setTitle(e.target.value)} /></label>
-          <label className={s.field}>{t("swIntelPeople.decisionsFieldExpected")}
+          <label className={s.field}>
+            {t("swIntelPeople.decisionsFieldExpected")}
             <input className={s.input} value={expected}
               onChange={(e) => setExpected(e.target.value)} /></label>
-          <label className={s.field}>{t("swIntelPeople.decisionsFieldMeasure")}
+          <label className={s.field}>
+            {t("swIntelPeople.decisionsFieldMeasure")}
             <input className={s.input} value={measure}
               onChange={(e) => setMeasure(e.target.value)} /></label>
           <label className={s.field}>{t("swIntelPeople.decisionsFieldReview")}
@@ -202,7 +204,7 @@ function Add(p: { i: Intel }) {
               disabled={!ok}>{t("swIntelPeople.decisionsRecordIt")}</button>
           </div>
         </div>
-    </form>
+      </form>
     </Card>
   );
 }
