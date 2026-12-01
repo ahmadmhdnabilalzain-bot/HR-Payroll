@@ -90,6 +90,8 @@ export const EN = {
   "slip.due": "Due by {date}.",
   "slip.foot": "Pension is worked out as we read the law, on top of " +
     "this run; the run itself was made without it.",
+  "dews.unconfirmed": "Not computed: a DEWS rule value this figure uses " +
+    "is not confirmed on an official DIFC page.",
   "dews.national": "Not computed: UAE and GCC nationals are covered by " +
     "the federal pension fund; a DEWS top-up applies only above a " +
     "threshold and its start date was not found on an official page " +
@@ -237,6 +239,7 @@ export type WordKey = keyof typeof EN;
 export type Vars = Record<string, string | number>;
 export type Say = (k: WordKey, v?: Vars) => string;
 
+// NEEDS NATIVE REVIEW: the Arabic block below (authored by Claude).
 export const AR: Record<WordKey, string> = {
   "set.title": "المعاش وخطة ديوز",
   "set.lede": "الإعدادان مغلقان حتى تفتح الموارد البشرية أو المدير العام " +
@@ -316,6 +319,8 @@ export const AR: Record<WordKey, string> = {
   "slip.due": "تستحق بحلول {date}.",
   "slip.foot": "يُحتسب المعاش كما نفهم القانون فوق هذا الكشف؛ وقد أُعدّ " +
     "الكشف نفسه بلا معاش.",
+  "dews.unconfirmed": "غير محسوب: قيمة قاعدة في ديوز لهذا الرقم لم تُتحقق " +
+    "منها في صفحة رسمية لمركز دبي المالي العالمي.",
   "dews.national": "غير محسوب: يشمل الصندوق الاتحادي المواطنين " +
     "الإماراتيين والخليجيين؛ ولا تنطبق زيادة ديوز إلا فوق حد، ولم نجد " +
     "تاريخ بدئها في صفحة رسمية (قانون التوظيف في المركز، المادة 65(3) " +

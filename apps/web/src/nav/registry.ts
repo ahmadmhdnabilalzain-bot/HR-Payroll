@@ -83,6 +83,10 @@ const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
   me: "me.profile", intel: "intel.whatif", readers: "time.readers",
   b6: "b6.switches",
+  // Pay to several accounts: a bare route is judged by its area, so a
+  // URL the seat may not open is refused by the guard, not the page.
+  "acct-split": "pay.acct-split", "acct-split-me": "me.acct-split",
+  bankchan: "bankchan.page",
 };
 
 /**

@@ -4,7 +4,8 @@ import { useLocale } from "../i18n/LocaleProvider";
  * Every word on the Bank channel page and its per-line status view, in
  * English and Arabic. The page sends only through the Demo channel: it
  * says so on every screen, names no institution and claims nothing on
- * any institution's behalf. Decisions are never "approved".
+ * any institution's behalf. Decisions are worded as sign off, book or
+ * decline.
  */
 // NEEDS NATIVE REVIEW: the Arabic below is authored by Claude and
 // checked by the advisor method, not native reviewed.
@@ -111,12 +112,47 @@ export const EN = {
   "ex.unexpected": "Unexpected lines are listed and not added to the " +
     "file total.",
   "ex.scope": "Demo channel, demo rule",
+  "tab.status": "Payment status",
+  "stat.title": "Payment status",
+  "stat.intro": "Demo connector. Each batch sent to the Demo connector, " +
+    "its result lines and where each line stands. Nothing is sent from " +
+    "this page.",
+  "stat.off": "Direct bank payment is off. Payments go by the file " +
+    "download, as before.",
+  "stat.on": "Direct bank payment is on. This page shows what was " +
+    "sent to the Demo connector and what it returned.",
+  "stat.turnOn": "Turn on Direct bank payment",
+  "stat.turnOff": "Turn off Direct bank payment",
+  "stat.none": "No batch has been sent to the Demo connector yet.",
+  "stat.salary": "Pay file {name}",
+  "stat.stage.drafted": "Not sent yet",
+  "stat.stage.sent": "Sent to the Demo connector",
+  "stat.stage.received": "Result lines received",
+  "stat.stage.matched": "Matched",
+  "stat.stage.returned": "Returned lines",
+  "stat.counts": "{matched} matched, {returned} returned, {review} in review.",
+  "stat.sent": "Sent", "stat.matchedAmt": "Matched",
+  "stat.returnedAmt": "Returned",
+  "stat.reviewAmt": "In review (not in the total)",
+  "stat.sumNote": "Matched and returned lines add up to the sent total.",
+  "stat.supplierReturn": "A returned supplier line has no pay-run line to " +
+    "correct, so it stays here for review.",
+  "stat.reviewNote": "Unexpected lines are listed and not added to the " +
+    "total.",
+  "stat.why.title": "Batch total",
+  "stat.why.summary": "The sum of the lines sent to the Demo connector, " +
+    "in fils.",
+  "stat.why.total": "Sent total", "stat.why.step": "Lines sent",
+  "stat.why.rule": "Demo connector, demo rule. Nothing left the system.",
+  "stat.openPerson": "Open the employee record",
+  "stat.openBatch": "Open the batch",
 };
 
 export type WordKey = keyof typeof EN;
 export type Vars = Record<string, string | number>;
 export type Say = (k: WordKey, v?: Vars) => string;
 
+// NEEDS NATIVE REVIEW: the Arabic block below (authored by Claude).
 export const AR: Record<WordKey, string> = {
   title: "قناة الدفع البنكية",
   intro: "أرسل ملف الرواتب أو دفعة مدفوعات الموردين عبر قناة متصلة، " +
@@ -217,6 +253,39 @@ export const AR: Record<WordKey, string> = {
   "ex.missing": "مفقود من النتيجة", "ex.total": "إجمالي الملف",
   "ex.unexpected": "تُعرض الأسطر غير المتوقعة ولا تُضاف إلى إجمالي الملف.",
   "ex.scope": "القناة التجريبية، قاعدة العرض",
+  "tab.status": "حالة الدفع",
+  "stat.title": "حالة الدفع",
+  "stat.intro": "موصل تجريبي. كل دفعة أُرسلت عبر الموصل التجريبي، " +
+    "وأسطر نتيجتها، " +
+    "وموقع كل سطر. لا يُرسل شيء من هذه الصفحة.",
+  "stat.off": "الدفع المباشر عبر البنك متوقف. تسير المدفوعات بتنزيل " +
+    "الملف كما كان.",
+  "stat.on": "الدفع المباشر عبر البنك مفعّل. تعرض هذه الصفحة ما أُرسل " +
+    "إلى الموصل التجريبي وما أعادته.",
+  "stat.turnOn": "تفعيل الدفع المباشر عبر البنك",
+  "stat.turnOff": "إيقاف الدفع المباشر عبر البنك",
+  "stat.none": "لم تُرسل أي دفعة إلى الموصل التجريبي بعد.",
+  "stat.salary": "ملف الرواتب {name}",
+  "stat.stage.drafted": "لم تُرسل بعد",
+  "stat.stage.sent": "أُرسلت إلى الموصل التجريبي",
+  "stat.stage.received": "وصلت أسطر النتيجة",
+  "stat.stage.matched": "مطابقة",
+  "stat.stage.returned": "أسطر مُعادة",
+  "stat.counts": "{matched} مطابق، {returned} مُعاد، {review} قيد المراجعة.",
+  "stat.sent": "المُرسل", "stat.matchedAmt": "المطابق",
+  "stat.returnedAmt": "المُعاد",
+  "stat.reviewAmt": "قيد المراجعة (غير داخلة في الإجمالي)",
+  "stat.sumNote": "الأسطر المطابقة والمُعادة تساوي إجمالي المُرسل.",
+  "stat.supplierReturn": "السطر المُعاد لمورد لا يقابله سطر في تشغيل " +
+    "الرواتب لتصحيحه، لذا يبقى هنا للمراجعة.",
+  "stat.reviewNote": "تُعرض الأسطر غير المتوقعة ولا تُضاف إلى الإجمالي.",
+  "stat.why.title": "إجمالي الدفعة",
+  "stat.why.summary": "مجموع الأسطر المُرسلة إلى الموصل التجريبي، " +
+    "بالفلس.",
+  "stat.why.total": "المُرسل", "stat.why.step": "الأسطر المُرسلة",
+  "stat.why.rule": "الموصل التجريبي، قاعدة العرض. لم يغادر شيء النظام.",
+  "stat.openPerson": "فتح سجل الموظف",
+  "stat.openBatch": "فتح الدفعة",
 };
 
 function fill(text: string, v: Vars): string {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildPayView } from "../../src/demo/data/pay";
 import { settlementTotal } from "../../src/demo/figures";
@@ -10,6 +10,8 @@ import { createT } from "../../src/i18n/t";
 import { pensionSettingsOf } from "../../src/pension/state";
 import { difcView, docLines } from "../../src/settle-difc/model";
 import { tenantCompany } from "../../src/tenant/company";
+import { FEATURE_OFF, mirrorFeatures, resetFeatures }
+  from "../../src/feature-switch/mirror";
 
 const d = buildDemoSource().at({});
 const x = buildPayView().settlements[0]!;
@@ -39,6 +41,10 @@ describe("settlement with DIFC employer off (default)", () => {
 });
 
 describe("settlement with DIFC employer on", () => {
+  // The view is built while the block is collected, so the "dews" switch
+  // is on from here, and off again once the block has run.
+  mirrorFeatures({ ...FEATURE_OFF, dews: true });
+  afterAll(() => resetFeatures());
   const view = difcView(slip.input, last, x.gratuity,
     { computePension: false, difcEmployer: pensionSettingsOf(on)
       .difcEmployer });

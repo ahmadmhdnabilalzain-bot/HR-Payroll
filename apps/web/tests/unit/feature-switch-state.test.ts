@@ -20,10 +20,11 @@ const flip = (s: FeatureSwitchSlice, feature: FeatureId, on: boolean,
 afterEach(() => resetFeatures());
 
 describe("feature switches: state", () => {
-  it("all eleven start OFF, with an empty log", () => {
+  it("all fifteen start OFF, with an empty log", () => {
     expect(FEATURE_IDS).toEqual(["projects", "forecast", "demo-connectors",
       "ip-allow-list", "sign-in-code", "support-access", "uae-pass",
-      "sso", "webhooks", "notices", "pension-extras"]);
+      "sso", "webhooks", "notices", "pension-extras", "acct-split",
+      "bank-direct", "dews", "bonus-pool"]);
     expect(start.featureOn).toEqual(FEATURE_OFF);
     for (const id of FEATURE_IDS) expect(start.featureOn[id]).toBe(false);
     expect(start.featureLog).toEqual([]);

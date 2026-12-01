@@ -29,9 +29,13 @@ import {
   type NamedLine,
 } from "./match";
 import { mayUse, sendOf } from "./state";
+import { StatusPage } from "./status/StatusPage";
+import { enabled, moduleTitle } from "../tenant/modules";
+import { NotOn } from "../tenant/NotOn";
 import { ResultSummary, StatusTable } from "./StatusTable";
 import { useWords, type Say, type WordKey } from "./words";
 import s from "../payables/payables.module.css";
+import { featureOn } from "../feature-switch/mirror";
 
 /**
  * `#/bankchan/...`: the bank channel under Pay. The salary file (sent
@@ -39,12 +43,22 @@ import s from "../payables/payables.module.css";
  * read one story), supplier payment batches, and the demo layouts.
  */
 const TABS: [WordKey, string[]][] = [["tab.salary", []],
-  ["tab.supplier", ["supplier"]], ["tab.layouts", ["layouts"]]];
+  ["tab.supplier", ["supplier"]], ["tab.status", ["status"]],
+  ["tab.layouts", ["layouts"]]];
+
+/** The status tab belongs to the bank-status module: off means no tab. */
+const STATUS_MODULE = "bank-status";
+/** The status tab needs its module and the "bank-direct" Setup switch. */
+const statusOn = (): boolean => enabled(STATUS_MODULE) &&
+  featureOn("bank-direct");
+const tabsOn = (k: string): boolean => k !== "tab.status" ||
+  statusOn();
 
 function Tabs(p: { at: string; say: Say }) {
+  const shown = TABS.filter(([k]) => tabsOn(k));
   return (
     <nav aria-label={p.say("tab.label")}>
-      <ul className={s.tabs}>{TABS.map(([k, rest]) => (
+      <ul className={s.tabs}>{shown.map(([k, rest]) => (
         <li key={k}><a href={hrefOf("bankchan", ...rest)}
           aria-current={(rest[0] ?? "") === p.at ? "page" : undefined}>
           {p.say(k)}</a></li>))}
@@ -288,7 +302,11 @@ export function BankChannelView(p: ViewProps) {
     return <div className={s.wrap}><PageHead title={say("na.title")} />
     <p className={s.muted}>{say("na.body")}</p></div>;
   }
-  const at = a === "supplier" || a === "layouts" ? a : "";
+  if (a === "status" && !statusOn()) {
+    return <NotOn title={moduleTitle(STATUS_MODULE)} />;
+  }
+  const at = a === "supplier" || a === "layouts" || a === "status" ? a
+    : "";
   return (
     <div className={s.wrap}>
       <PageHead title={say("title")} />
@@ -299,6 +317,7 @@ export function BankChannelView(p: ViewProps) {
       {at === "supplier" && (id === undefined ? <SupplierList />
         : <SupplierBatch id={id} />)}
       {at === "layouts" && <Layouts />}
+      {at === "status" && <StatusPage />}
       <p className={s.muted}><a href={hrefOf("reports", "audit")}>
         {say("audit.see")}</a></p>
     </div>
