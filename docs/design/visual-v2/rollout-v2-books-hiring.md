@@ -53,7 +53,10 @@ belong to the templates session.
 
 ## Kit gaps (not closed in this branch)
 
-1. **Dead-click gate, kit cards.** `e2e/no-dead-clicks.spec.ts` treats
+1. **Dead-click gate, kit cards (resolved for this area).** The kit now
+   has `informational` (data-static), `container` and flat `StatTile`, merged
+   at 690b2c0. Used on this area's information-only cards and tiles.
+   Historical note: the original problem was `e2e/no-dead-clicks.spec.ts` treats
    any element with a `_card_` or `_tile_` class, with text, no live
    control inside, and a same-tag sibling as a pressable tile. Every
    kit `Card` matches, so non-link cards in a row are flagged. The gate's
@@ -68,11 +71,8 @@ belong to the templates session.
    definition-list semantics are lost.
 3. **Header action slot.** `SectionHeader` already has `action`; used.
 
-Workarounds in place (disclosed, controller to decide):
-- Information-only sections keep their original `data-static` by
-  wrapping the Card in a `<div data-static>`: bank feed log, integrity
-  history and findings (findings only when empty), expense accounts
-  unmapped card.
+Information-only sections now use the `informational` prop. The bank
+feed log keeps its original `data-static` wrapper (it existed before).
 - Periods history card: changed `article` back to `section`; the
   workaround was reverted at the controller's request.
 
@@ -96,9 +96,10 @@ Workarounds in place (disclosed, controller to decide):
   against it). They predate this branch. Not fixed here.
 - Nodead-clicks, area only (filter: ledger, taxreturns, talent-verify,
   people, postings, recruiting, journal, bankfeed; the filter also matched
-  the leak-scan variants): 98 passed, 34 failed. Failures are the kit-card
-  gap above. Includes the people profile (`#/people/emp-001`, `emp-002`),
-  which is the profile session's page, not this area's. NOT CLEARED.
+  the leak-scan variants), at head 6c2cd39d7: 120 passed, 12 failed. All 12
+  failures are on `#/people/emp-001|002|003` (the profile page, another
+  session's). No failure on this area's pages. Earlier rounds: 98/34 at
+  2009a9951, 108/24 at 1221b67a4.
 - Phone e2e for this area's own specs: not run separately (the people and
   ledger shards above include phone results).
 - Shots: before and after, desktop light EN and phone light EN, for the
