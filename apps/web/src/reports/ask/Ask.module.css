@@ -7,12 +7,6 @@
   min-inline-size: 0;
 }
 
-.title {
-  margin: 0;
-  font-size: var(--text-lg);
-  font-weight: 600;
-}
-
 .form {
   display: flex;
   flex-wrap: wrap;
@@ -62,7 +56,7 @@
   font: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
-  transition: background-color var(--dur-base, 200ms) var(--ease-out);
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 @media (hover: hover) {

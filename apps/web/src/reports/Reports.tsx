@@ -1,5 +1,4 @@
-import { Suspense, type ComponentType, type ReactNode } from "react";
-import type { Explanation } from "../components/explain/types";
+import { Suspense, type ComponentType } from "react";
 import { useRunApproval } from "../demo/actions";
 import { hrefOf } from "../demo/route";
 import { useDemo } from "../demo/state";

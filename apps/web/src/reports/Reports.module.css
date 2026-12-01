@@ -2,11 +2,6 @@
  * reports on a 12-column grid with 24 px gutters. Report pages use the
  * RP template (framed). */
 
-.loading {
-  padding-block: var(--space-7);
-  color: var(--color-text-muted);
-}
-
 .sub {
   max-inline-size: 64ch;
   color: var(--color-text-muted);
@@ -89,25 +84,16 @@
   font-weight: 500;
 }
 
+/* The question wraps at every width: nothing is cut off. */
 .itemBlurb {
-  overflow: hidden;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
   line-height: 18px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 @media (min-width: 761px) {
   .groupCard {
     grid-column: span 6;
-  }
-}
-
-@media (max-width: 760px) {
-  /* On a phone the question wraps rather than hiding its end. */
-  .itemBlurb {
-    white-space: normal;
   }
 }
 

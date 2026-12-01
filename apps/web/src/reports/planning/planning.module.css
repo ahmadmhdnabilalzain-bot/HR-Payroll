@@ -48,6 +48,19 @@
   font-weight: 500;
 }
 
+/* Phones: the department tabs scroll along one line, not wrap. */
+@media (max-width: 760px) {
+  .links {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .links a {
+    flex: none;
+  }
+}
+
 /* A wide table scrolls inside its own focusable region. */
 .scroll {
   max-inline-size: 100%;
