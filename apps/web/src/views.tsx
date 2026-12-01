@@ -5,7 +5,6 @@ import { lazyRecord } from "./kernel/lazy";
 import { registry } from "./kernel/registry";
 import { ui, type ViewProps } from "./kernel/ui";
 import { b6SectionOn } from "./b6/gate";
-import { useLocale } from "./i18n/LocaleProvider";
 import { NotOn } from "./tenant/NotOn";
 import { moduleTitle, sectionOn } from "./tenant/modules";
 
@@ -25,7 +24,6 @@ export type { ViewProps };
 function guarded(section: string, View: ComponentType<ViewProps>)
   : ComponentType<ViewProps> {
   function Guarded(p: ViewProps) {
-    const { lang } = useLocale();
     if (
       sectionOn(section) &&
       b6SectionOn(section) &&
@@ -34,7 +32,7 @@ function guarded(section: string, View: ComponentType<ViewProps>)
       return <View {...p} />;
     }
     const m = registry().ownerOf("section", section) ?? section;
-    return <NotOn title={moduleTitle(m, lang)} />;
+    return <NotOn title={moduleTitle(m)} />;
   }
   return Guarded;
 }

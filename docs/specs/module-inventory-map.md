@@ -220,13 +220,6 @@ owns a state slice.
 | `perf-competency` | perf/competency | - | all | - | - | - |
 | `perf-values` | perf/values | - | all | - | - | - |
 | `talentx-verify` | talentx/verify | - | all | - | - | - |
-| `hireplus` | hireplus | - | all | hire-extras | - | - |
-| `hirestages` | hirestages | - | all | hire-stages | - | - |
-| `internaljobs` | internaljobs | - | all | internal-jobs | - | - |
-| `jobboards` | jobboards | - | all | job-boards | - | - |
-| `videomeet` | videomeet | - | all | - | - | - |
-| `candtags` | candtags | - | all | - | - | - |
-| `verifyorders` | verifyorders | - | all | verify-orders | - | - |
 | `desk-access` | desk/access | desk | all | - | - | - |
 | `desk-agency` | desk/agency | desk | all | - | - | - |
 | `desk-asof` | desk/asof | desk | all | - | - | - |

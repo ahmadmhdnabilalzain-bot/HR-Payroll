@@ -1,5 +1,3 @@
-import { TagsScreen } from "../candtags/TagsScreen";
-import { HirePlusGate } from "../hireplus/Gate";
 import { useDemo } from "../demo/state";
 import { Outside } from "../shell/Outside";
 import { mayRecruit, mayRefer } from "./access";
@@ -39,9 +37,6 @@ export function Recruiting(p: { rest: string[] }) {
     case "cv": return office ? <CvReader /> : <Outside />;
     case "ranking": return <Ranking reqKey={id} />;
     case "slots": return <Slots />;
-    case "tags": return (
-      <HirePlusGate id="tags"><TagsScreen /></HirePlusGate>
-    );
     default: return <Outside missing />;
   }
 }

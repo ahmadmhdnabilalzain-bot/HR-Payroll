@@ -16,10 +16,6 @@ const DIR = join(import.meta.dirname, "leak-routes.d");
  * default, but they live here because the golden text reads
  * leak-routes.d and must not change. The leak scan walks these after it
  * turns the switches on; the golden text does not read them.
- * The routes behind the hiring switches (six hiring extras, all OFF by
- * default). They are kept out of `leak-routes.d` so the golden text never
- * walks them; the leak scan turns the switches on as HR and walks them.
- * One file per module, written by the unit test.
  */
 const ON_DIR = join(import.meta.dirname, "leak-routes.s");
 /** The other tenants' full lists, one file each (the unit test writes
@@ -49,7 +45,7 @@ export function leakRoutes(tenant: string | null = null): LeakRoutes {
   return readRoutes(DIR);
 }
 
-/** The routes of the switched-on features, hiring included (see ON_DIR). */
+/** The routes of the switched-on features (see ON_DIR). */
 export function leakRoutesOn(): LeakRoutes {
   return readRoutes(ON_DIR);
 }

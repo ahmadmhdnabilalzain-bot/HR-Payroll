@@ -13,7 +13,6 @@ import type { Slot } from "../slots";
 import { draftMessage } from "../words";
 import { useRec } from "../useRec";
 import { CandRetention } from "../../hirecost/CandRetention";
-import { CandTagSection } from "../../candtags/CandTagSection";
 import { CandidateDecision } from "./CandidateDecision";
 import { CandidateOffer } from "./CandidateOffer";
 import { PortalLink } from "./PortalLink";
@@ -22,7 +21,6 @@ import { Scheduler } from "./Scheduler";
 import { Tabs } from "./Tabs";
 import s from "../recruiting.module.css";
 import { theEmployer } from "../../tenant/say";
-import { noteText, sourceText } from "../../jobboards/connectors";
 
 /**
  * A candidate on the item page: profile, interviews and scores,
@@ -94,8 +92,7 @@ function Profile(p: { c: CandView; rights: Rights }) {
           {" "}{t("swRecruiting.cpLate")}</span>}</dd>
         <dt>{t("swRecruiting.cpApplied")}</dt><dd>{t(
           "swRecruiting.cpAppliedThrough", { date: formatDate(c.appliedIso,
-            lang), source: (SOURCE_KEY[c.source] === undefined
-            ? sourceText(c.source, lang)
+            lang), source: (SOURCE_KEY[c.source] === undefined ? c.source
             : t(SOURCE_KEY[c.source]!)).toLowerCase() })}{rights.contact
           && c.referrerId !== null ? t("swRecruiting.cpReferredBy",
             { name: nameOf(data, c.referrerId) }) : ""}</dd>
@@ -121,9 +118,7 @@ function Profile(p: { c: CandView; rights: Rights }) {
               "swRecruiting.cpOutsideBand")}</span>)}
         </dd></>)}
       </dl>
-      {c.note !== "" && rights.contact && <p>{noteText(c.note,
-        lang)}</p>}
-      <CandTagSection c={c} />
+      {c.note !== "" && rights.contact && <p>{c.note}</p>}
       {rights.edit && (c.stageNow === "applied" ||
         c.stageNow === "screening" || c.stageNow === "interview") && (
         <div className={s.row}>

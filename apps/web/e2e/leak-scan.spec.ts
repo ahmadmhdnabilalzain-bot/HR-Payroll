@@ -280,27 +280,6 @@ async function switchExtrasOn(page: Page): Promise<void> {
  * One seat's walk. With `extras` the switches are turned on first and the
  * walk reads the extras' routes (xtra.json); otherwise the tenant's list.
  */
-/** The six hiring extras, as their rows on the switches page. */
-const HIRE_FEATURES = ["stages", "internal", "boards", "video", "tags",
-  "verifylink"] as const;
-
-/**
- * Turns every hiring extra on as HR (the switches are in the demo state,
- * so they hold for every seat after it). A switch already on is left
- * alone.
- */
-async function switchOnHiring(page: Page): Promise<void> {
-  await page.evaluate(() => { location.hash = "#/hire-extras"; });
-  for (const f of HIRE_FEATURES) {
-    const row = page.locator(`[data-feature="${f}"]`);
-    await expect(row).toBeVisible();
-    const turn = row.getByRole("button", { name: "Turn on" });
-    if (!(await turn.count())) continue;
-    await turn.click();
-    await expect(row).toContainText("On");
-  }
-}
-
 async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null,
   extras = false): Promise<void> {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -313,7 +292,6 @@ async function hiddenWalk(page: Page, role: Role, tenant: Tenant | null,
     await switchOnFeatures(page);
     await switchOnB6(page);
     await switchOnB8(page);
-    await switchOnHiring(page);
     await pickRole(page, role);
   }
   const bad: string[] = [];
@@ -395,10 +373,6 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(startAt(tenant));
   await page.getByRole("heading", { level: 1 }).waitFor();
-  if (tenant === null) {
-    await pickRole(page, "hr");
-    await switchOnHiring(page);
-  }
   await pickRole(page, role);
   const bad: string[] = [];
   const at = tenant === null ? role : `${tenant} ${role}`;
@@ -407,7 +381,6 @@ async function actionWalk(page: Page, role: Role, tenant: Tenant | null)
     await switchOnFeatures(page);
     await switchOnB6(page);
     await switchOnB8(page);
-    await switchOnHiring(page);
     await pickRole(page, role);
   }
   for (const hash of walkFor(role, tenant)) {

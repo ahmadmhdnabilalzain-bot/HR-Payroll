@@ -4,7 +4,6 @@ import { linkProblem } from "../meeting";
 import { Scheduler } from "../panels/Scheduler";
 import type { Slot } from "../slots";
 import { useRec } from "../useRec";
-import { VideoBookLink } from "../../videomeet/VideoBookLink";
 import s from "../recruiting.module.css";
 import { bookable } from "./slotsView";
 import { useSay, type AtsKey } from "./words";
@@ -80,7 +79,6 @@ export function SlotBook() {
           onChange={(e) => setLink(e.target.value)} /></label>
       {bad !== null && <p className={s.warn} role="status">{say(
         `link.${bad}` as AtsKey)}</p>}
-      <VideoBookLink id={`rint-${rec.nextSeq}`} onMade={setLink} />
       <div className={s.row}>
         <button type="submit" className={`${b.btn} ${b.primary}`}
           disabled={slot === null || panel.length === 0 || bad !== null}>

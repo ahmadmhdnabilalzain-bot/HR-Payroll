@@ -10,8 +10,6 @@ import { candScore, FORWARD, STAGE_KEY, stageAge } from "./cand";
 import { candViews, isClosed, type CandView } from "./log";
 import { hubHref, screenHref } from "./nav";
 import { AddCandidate } from "./panels/AddCandidate";
-import { StageColumns } from "../hirestages/Columns";
-import { customFor } from "../hirestages/view";
 import { reqByKey } from "./reqs";
 import { scoreText } from "./score";
 import { useRec } from "./useRec";
@@ -62,9 +60,6 @@ export function Board(p: { reqKey?: string | undefined }) {
     c.stageNow === "withdrawn");
   const chosen = p.reqKey === undefined ? null : reqByKey(data, state,
     p.reqKey);
-  /** A job's custom stages, while the hiring-stages switch is on. */
-  const stageKey = p.reqKey !== undefined && customFor(data, state,
-    p.reqKey) !== null ? p.reqKey : null;
   return (
     <section className={s.page} aria-labelledby="board-h">
       <PageHead id="board-h" title={chosen === null
@@ -89,8 +84,7 @@ export function Board(p: { reqKey?: string | undefined }) {
         <p className={s.note}>{t("swRecruiting.boardScoreNote")}</p>
       )}
       <div className={s.board}>
-        {stageKey !== null ? <StageColumns reqKey={stageKey}
-          cands={all} /> : COLS.map((stage) => {
+        {COLS.map((stage) => {
           const rule = data.recruiting.stageRules.find((r) =>
             r.stage === stage)!;
           const here = order(all.filter((c) => c.stageNow === stage));

@@ -1,5 +1,4 @@
 import { enabled as enabledIn } from "@payroll/tenant";
-import type { Lang } from "../i18n/types";
 import { registry } from "../kernel/registry";
 import { tenantConfig } from "./tenant";
 
@@ -36,21 +35,8 @@ export const itemKindOn = (kind: string): boolean => {
   return m === null || enabled(m);
 };
 
-// NEEDS NATIVE REVIEW: the Arabic module titles are authored by Claude.
-/** Arabic titles for the modules whose manifest title is English only
- * (the English title stays in each module.ts). */
-const TITLE_AR: Record<string, string> = {
-  videomeet: "روابط مقابلات الفيديو",
-  verifyorders: "طلبات التحقق من الخلفية",
-  internaljobs: "لوحة الوظائف الداخلية",
-  jobboards: "لوحات الوظائف (موصلات تجريبية)",
-};
-
-/** The module's own title for the "not on" page, in the reader's
- * language. */
-export function moduleTitle(moduleId: string, lang: Lang = "en"): string {
-  const en = registry().modules.find((m) => m.id === moduleId)?.title ??
+/** The module's own title for the "not on" page. */
+export function moduleTitle(moduleId: string): string {
+  return registry().modules.find((m) => m.id === moduleId)?.title ??
     moduleId;
-  return lang === "ar" && TITLE_AR[moduleId] !== undefined
-    ? TITLE_AR[moduleId] : en;
 }

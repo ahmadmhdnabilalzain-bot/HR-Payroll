@@ -8,8 +8,6 @@ import { nameOf } from "../log";
 import { linkProblem } from "../meeting";
 import { hubHref } from "../nav";
 import { useRec } from "../useRec";
-import { VideoBlock } from "../../videomeet/VideoBlock";
-import { useVideo } from "../../videomeet/useVideo";
 import s from "../recruiting.module.css";
 import { SlotBook } from "./SlotBook";
 import { bookedRows, type BookedRow } from "./slotsView";
@@ -27,7 +25,6 @@ export function Slots() {
   const say = useSay();
   const { lang } = useLocale();
   const office = rec.role === "hr" || rec.role === "gm";
-  const video = useVideo();
   const rows = bookedRows(rec.data, rec.state);
   return (
     <section className={s.page} aria-labelledby="sl-h">
@@ -41,8 +38,7 @@ export function Slots() {
         {rows.length === 0 ? <p className={s.quiet}>{say(
           "slot.noneBooked")}</p> : (
           <ul className={s.chain}>
-            {rows.map((r) => <Row key={r.iv.id} r={r}
-              edit={office && (!video.on || rec.role === "hr")} />)}
+            {rows.map((r) => <Row key={r.iv.id} r={r} edit={office} />)}
           </ul>
         )}
       </div>
@@ -96,7 +92,6 @@ function Row(p: { r: BookedRow; edit: boolean }) {
           )}
         </form>
       )}
-      <VideoBlock iv={iv} />
     </li>
   );
 }
