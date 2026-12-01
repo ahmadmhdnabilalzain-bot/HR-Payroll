@@ -7,8 +7,10 @@ request. First written on branch `claude/deal-kit` (from
 `claude/deal-kit-stage1` (the stage-1 build, commit `348d818f`) on 1 Dec
 2026, by opening the addresses in the built web app. The sales PDF
 (`pdf/MubinFlow-vs-Keka.pdf`, 10 pages, a checkbox comparison) is built by
-`pdf-src/build_vs.py` from `pdf-src/vs-features.txt` and `pdf-src/keka_map.py`;
-the source of every Keka cell is in `keka-matrix-final.md`; the numbered Markdown files stay the salesman's guide.
+`pdf-src/build_vs.py` from `pdf-src/features.json` (one record per capability, with
+status live / handover / planned and Keka sources); `BUILD-LEDGER.md` lists the rows
+marked * (not live today) for the owner; the source of every Keka cell is in
+`keka-matrix-final.md`; the numbered Markdown files stay the salesman's guide.
 
 | File | What it is |
 |---|---|

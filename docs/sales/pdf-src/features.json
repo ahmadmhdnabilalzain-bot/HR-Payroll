@@ -1,0 +1,5317 @@
+[
+ {
+  "id": "hr01",
+  "area": "HR core and records",
+  "name": "Employee record with dated history",
+  "desc": "One record per person: job, pay terms, documents and every dated change",
+  "evidence": "#/people/emp-017",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing your profile",
+    "https://help.keka.com/hc/en-us/articles/39946863086993"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr02",
+  "area": "HR core and records",
+  "name": "Organisation chart",
+  "desc": "Who reports to whom, by department and grade",
+  "evidence": "#/people/team/org",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using the employee directory and organization tree",
+    "https://help.keka.com/hc/en-us/articles/39946766647313"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr03",
+  "area": "HR core and records",
+  "name": "Positions and seats",
+  "desc": "Every seat in the structure, filled or open, with its budget",
+  "evidence": "#/people/team/positions",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Introducing Headcount Planning",
+    "https://help.keka.com/hc/en-us/articles/39946779468945"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka Hire tracks positions under a job; no seat-level structure found",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr04",
+  "area": "HR core and records",
+  "name": "Company grades and levels",
+  "desc": "One grade ladder that pay, hiring and reports refer to",
+  "evidence": "#/people/team/grades",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Adding and editing Pay Grades",
+    "https://help.keka.com/hc/en-us/articles/39946770299537"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr05",
+  "area": "HR core and records",
+  "name": "Cost centres",
+  "desc": "Staff and cost grouped the way finance reports them",
+  "evidence": "#/people/team/cost-centres",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Adding and modifying cost centres",
+    "https://help.keka.com/hc/en-us/articles/39946692843665"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr06",
+  "area": "HR core and records",
+  "name": "Employee categories and contract types",
+  "desc": "Full-time, part-time and contingent staff, each with their own terms",
+  "evidence": "#/pterms/categories",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing Contract Workers",
+    "https://help.keka.com/hc/en-us/articles/39946752841361"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr07",
+  "area": "HR core and records",
+  "name": "Part-time workers",
+  "desc": "Contract hours that flow into leave and gratuity",
+  "evidence": "#/parttime",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Introducing Monthly & Hourly Remuneration in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946700255761"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr08",
+  "area": "HR core and records",
+  "name": "Employee self-service",
+  "desc": "Staff open their own record, payslips, balances and requests",
+  "evidence": "#/me/ask",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "keka.com/employee-self-service-portal",
+    "https://www.keka.com/employee-self-service-portal"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr09",
+  "area": "HR core and records",
+  "name": "Staff requests with routed sign-off",
+  "desc": "Letters, profile changes and travel go to named people for sign-off, in order",
+  "evidence": "#/setup/who-signs",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configuring and Setting Up Payroll Approval Workflow",
+    "https://help.keka.com/hc/en-us/articles/39946720810641"
+   ],
+   [
+    "Creating & Managing Expense & Travel Categories",
+    "https://help.keka.com/hc/en-us/articles/39946746949393"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr10",
+  "area": "HR core and records",
+  "name": "Profile changes with sign-off",
+  "desc": "An employee asks to change a personal detail; HR decides and it is dated",
+  "evidence": "#/people/requests/changes",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How can a Reporting Manager or Team Leader Manage Profile Changes - Video",
+    "https://help.keka.com/hc/en-us/articles/39946699728657"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr11",
+  "area": "HR core and records",
+  "name": "Joiner checklists",
+  "desc": "Tasks for each new joiner with an owner and a due date",
+  "evidence": "#/people/moves/joiners",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Initiating Onboarding for Employees",
+    "https://help.keka.com/hc/en-us/articles/39946653303441"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr12",
+  "area": "HR core and records",
+  "name": "Leaver checklists",
+  "desc": "Tasks for each leaver: access, equipment, papers, settlement",
+  "evidence": "#/people/moves/leavers",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configuring Exit Tasks in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946822053265"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr13",
+  "area": "HR core and records",
+  "name": "Probation tracking",
+  "desc": "Probation end dates and the decision, raised ahead of time",
+  "evidence": "#/people/growth/probation",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to add a Probation Policy and how to assign it to an employee?",
+    "https://help.keka.com/hc/en-us/articles/39946685688337"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr14",
+  "area": "HR core and records",
+  "name": "Resignation and exit letter",
+  "desc": "A resignation request with a decision chain and an exit letter",
+  "evidence": "#/resign",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing resignation / termination settings and exit reasons",
+    "https://help.keka.com/hc/en-us/articles/39946721627281"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr15",
+  "area": "HR core and records",
+  "name": "Exit interviews and surveys",
+  "desc": "Structured exit interviews with a follow-up survey",
+  "evidence": "#/people/exit",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configuring Exit Survey",
+    "https://help.keka.com/hc/en-us/articles/39946757419665"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr16",
+  "area": "HR core and records",
+  "name": "Internal transfers",
+  "desc": "Moves between departments, branches or positions, with the effective date",
+  "evidence": "#/people/moves/transfers",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Schedule Employee Job Changes Using Future Effective Dates",
+    "https://help.keka.com/hc/en-us/articles/50139612579089"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr17",
+  "area": "HR core and records",
+  "name": "Warnings and disciplinary record",
+  "desc": "Warnings recorded with a reason, some suggested from attendance rules",
+  "evidence": "#/warnings",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr18",
+  "area": "HR core and records",
+  "name": "Suspension with a pay policy",
+  "desc": "Suspension kept as a recorded state with its reason and its effect on pay",
+  "evidence": "#/suspension",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr19",
+  "area": "HR core and records",
+  "name": "Emiratisation tracking",
+  "desc": "Emirati records and progress against the bank's own target",
+  "evidence": "#/people/papers/emiratisation",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka blog: Emiratization in the UAE",
+    "https://www.keka.com/blog/emiratization-in-uae"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Only a Keka blog on Emiratisation; no product document found",
+  "uae_relevant": true
+ },
+ {
+  "id": "hr20",
+  "area": "HR core and records",
+  "name": "Company news and people directory",
+  "desc": "Announcements and a searchable directory of staff",
+  "evidence": "#/intranet",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using Announcements to Engage Your Employees",
+    "https://help.keka.com/hc/en-us/articles/39946767085329"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py01",
+  "area": "Payroll and the salary file",
+  "name": "Pay run in checked steps",
+  "desc": "Check, review, sign off, file and paid, each step with an owner",
+  "evidence": "#/pay-run/review",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Running payroll on Keka",
+    "https://help.keka.com/hc/en-us/articles/39946563404561"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py02",
+  "area": "Payroll and the salary file",
+  "name": "Checks before pay",
+  "desc": "Bank details, change limits and contract match tested before a run moves on",
+  "evidence": "#/pay-run/gate",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py03",
+  "area": "Payroll and the salary file",
+  "name": "Pay held when an account is missing",
+  "desc": "A person with no valid account is held; the run is never paid in part",
+  "evidence": "#/pay-run/fix",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py04",
+  "area": "Payroll and the salary file",
+  "name": "Sign-off by a second person",
+  "desc": "The person who prepares a pay run cannot sign it off",
+  "evidence": "#/pay-run/gm",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Approval Workflow (Maker‑Checker) for Payroll Finalisation",
+    "https://help.keka.com/hc/en-us/articles/41388353533073"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py05",
+  "area": "Payroll and the salary file",
+  "name": "Salary file for the bank (WPS)",
+  "desc": "A salary information file built and checked for layout and account numbers",
+  "evidence": "#/pay-run/pay",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "PAYROLL: WPS formats for RAK Bank, Commercial Bank of Qatar, ANB, ENBD & HSBC Bank",
+    "https://help.keka.com/hc/en-us/articles/44621463330065"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py06",
+  "area": "Payroll and the salary file",
+  "name": "Bank account verification",
+  "desc": "Bank details checked before release; a mistyped IBAN is refused plainly",
+  "evidence": "#/pay-run/fix",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Introducing Employee Bank Verification in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946667920017"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py07",
+  "area": "Payroll and the salary file",
+  "name": "Payslips with their working",
+  "desc": "Every payslip opens to the lines and rules behind each figure",
+  "evidence": "#/pay-run/runs/2026-10",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing employees' payslips",
+    "https://help.keka.com/hc/en-us/articles/39946667484177"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py08",
+  "area": "Payroll and the salary file",
+  "name": "Off-cycle and other payments",
+  "desc": "Bonuses, commissions and one-off payments outside the month, each signed off",
+  "evidence": "#/pay-run/off-cycle",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Introducing Off-Cycle Payroll",
+    "https://help.keka.com/hc/en-us/articles/39946668015889"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py09",
+  "area": "Payroll and the salary file",
+  "name": "Pay corrections and salary revisions",
+  "desc": "A correction or a revision follows the run's sign-off chain",
+  "evidence": "#/pay-run/corrections",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing Pay Revisions in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946714944657"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py10",
+  "area": "Payroll and the salary file",
+  "name": "Loans and advances",
+  "desc": "Deducted from pay over agreed months, with a loans report",
+  "evidence": "#/pay-run/loans",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Applying for a loan on Keka",
+    "https://help.keka.com/hc/en-us/articles/39946788009873"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py11",
+  "area": "Payroll and the salary file",
+  "name": "Part payment of a salary",
+  "desc": "Pay part of a net now and hold the rest until released",
+  "evidence": "#/selpay",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Navigating the Partial Salary Hold Feature",
+    "https://help.keka.com/hc/en-us/articles/39946830930705"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py12",
+  "area": "Payroll and the salary file",
+  "name": "Mid-month salary change",
+  "desc": "A change inside the month is flagged or pro-rated by days",
+  "evidence": "#/midmonth",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "What is Mid-Cycle Compensation Revision?",
+    "https://help.keka.com/hc/en-us/articles/51151098650001"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py13",
+  "area": "Payroll and the salary file",
+  "name": "Deduction basis",
+  "desc": "Each deduction taken from basic, gross or net, with the basis on the payslip",
+  "evidence": "#/dedbasis",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py14",
+  "area": "Payroll and the salary file",
+  "name": "Recurring and per-unit pay elements",
+  "desc": "Quarterly or yearly earnings and pay per unit, set once and previewed",
+  "evidence": "#/otherpay",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Running payroll on Keka",
+    "https://help.keka.com/hc/en-us/articles/39946563404561"
+   ],
+   [
+    "Piece/Unit Based Remuneration",
+    "https://help.keka.com/hc/en-us/articles/39946798548625"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py15",
+  "area": "Payroll and the salary file",
+  "name": "Final settlement with the working",
+  "desc": "End-of-service gratuity and unused leave, each rule showing its source",
+  "evidence": "#/pay-run/settlements",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Processing a Full and Final (F&F) Settlement",
+    "https://help.keka.com/hc/en-us/articles/39946770277009"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py16",
+  "area": "Payroll and the salary file",
+  "name": "Bulk final settlements",
+  "desc": "A file of leavers settled by the same rules as one",
+  "evidence": "#/bulkexit",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka help centre: bulk exit settlement",
+    "https://help.keka.com/hc/en-us/articles/39946765523473"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka bulk settlement excludes gratuity, loans and arrears",
+  "uae_relevant": true
+ },
+ {
+  "id": "py17",
+  "area": "Payroll and the salary file",
+  "name": "Gratuity liability report",
+  "desc": "The end-of-service amount owed to all staff, on a chosen date or range",
+  "evidence": "#/gratacc",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Payroll Run Reports – FAQs",
+    "https://help.keka.com/hc/en-us/articles/52741852769297"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py18",
+  "area": "Payroll and the salary file",
+  "name": "Leave salary in advance",
+  "desc": "Leave pay advanced before the leave starts",
+  "evidence": "#/leaveadv",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Enhancing Employee Benefits with Annual Leave Advance in GCC countries",
+    "https://help.keka.com/hc/en-us/articles/39946773377425"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py19",
+  "area": "Payroll and the salary file",
+  "name": "Air ticket entitlement and claims",
+  "desc": "Entitlement, allowance and claims for home-country tickets",
+  "evidence": "#/airticket/register",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configure Air Ticket Benefits for Employees in the GCC on Keka",
+    "https://help.keka.com/hc/en-us/articles/39946713552913"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py20",
+  "area": "Payroll and the salary file",
+  "name": "Expense claims and policy",
+  "desc": "Claims against a policy with limits, breaches and a cost-centre report",
+  "evidence": "#/exppolicy/setup",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Overview of Managing Expense and Travel Policies",
+    "https://help.keka.com/hc/en-us/articles/39946778019217"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py21",
+  "area": "Payroll and the salary file",
+  "name": "Month-on-month payroll comparison",
+  "desc": "Two months of pay compared, with each change explained",
+  "evidence": "#/reports/variance",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Payroll Run Reports – FAQs",
+    "https://help.keka.com/hc/en-us/articles/52741852769297"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka compares finalised months; no variance by cause found",
+  "uae_relevant": true
+ },
+ {
+  "id": "py22",
+  "area": "Payroll and the salary file",
+  "name": "Compare old payroll with the new",
+  "desc": "Last month run in the old system and in MubinFlow, each difference explained",
+  "evidence": "#/setup/migration/parallel",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "py23",
+  "area": "Payroll and the salary file",
+  "name": "Pay what-if and structure sandbox",
+  "desc": "Try a pay change on a copy before it touches a real run",
+  "evidence": "#/pay-run/gate/what-if",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm01",
+  "area": "Time, shifts and leave",
+  "name": "Leave requests and balances",
+  "desc": "Requests in two steps, with balances updated while a request waits",
+  "evidence": "#/time-off",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Tracking and managing your team's leave",
+    "https://help.keka.com/hc/en-us/articles/39946766627857"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm02",
+  "area": "Time, shifts and leave",
+  "name": "Leave grants and accrual rules",
+  "desc": "Entitlement credited by company policy, with manual grants",
+  "evidence": "#/time-off/more/grants",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How Accrual is calculated based on the assignment date of the new leave plan?",
+    "https://help.keka.com/hc/en-us/articles/39946700522385"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm03",
+  "area": "Time, shifts and leave",
+  "name": "Part-day and hourly leave",
+  "desc": "Leave booked in hours, with its own sign-off",
+  "evidence": "#/partleave/mine",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How can I cancel or change the date of a Partial Day request?",
+    "https://help.keka.com/hc/en-us/articles/52475488818833"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm04",
+  "area": "Time, shifts and leave",
+  "name": "Record leave for someone",
+  "desc": "HR books leave on a person's behalf with the reason",
+  "evidence": "#/time-off/more/leave-for",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to apply for leave on behalf of an employee?",
+    "https://help.keka.com/hc/en-us/articles/39946600671377"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm05",
+  "area": "Time, shifts and leave",
+  "name": "Leave encashment",
+  "desc": "Unused leave converted to pay on request",
+  "evidence": "#/time-off/more/encash",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing leave encashment policies",
+    "https://help.keka.com/hc/en-us/articles/39946693198353"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm06",
+  "area": "Time, shifts and leave",
+  "name": "Leave liability",
+  "desc": "What unused leave and tickets are worth on a given date",
+  "evidence": "#/time-off/more/liability",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm07",
+  "area": "Time, shifts and leave",
+  "name": "Back from long leave",
+  "desc": "People on long leave listed, and HR's record of the return",
+  "evidence": "#/resume",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Manage Duty Resumption for Employees Returning from Extended Leave (GCC)",
+    "https://help.keka.com/hc/en-us/articles/51706697784721"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm08",
+  "area": "Time, shifts and leave",
+  "name": "Attendance by web, phone or kiosk",
+  "desc": "Clock in and out from a browser, a phone or a shared kiosk",
+  "evidence": "#/time-off/more/kiosk",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "CORE HR: Keka Kiosk: A dedicated attendance app for blue-collar teams",
+    "https://help.keka.com/hc/en-us/articles/39946777733521"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm09",
+  "area": "Time, shifts and leave",
+  "name": "Attendance devices",
+  "desc": "Biometric, card and kiosk readers registered, with punches to match",
+  "evidence": "#/devices",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "What should I check if biometric attendance logs are not syncing to Keka?",
+    "https://help.keka.com/hc/en-us/articles/52570150980113"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm10",
+  "area": "Time, shifts and leave",
+  "name": "Punches to match and corrections",
+  "desc": "Odd punches listed for a person to match or correct",
+  "evidence": "#/time-off/punches",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to check the report for Attendance Regularization?",
+    "https://help.keka.com/hc/en-us/articles/39946690828689"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm11",
+  "area": "Time, shifts and leave",
+  "name": "Overtime policy and decisions",
+  "desc": "Overtime above a daily limit is flagged and decided before pay",
+  "evidence": "#/time-off/overtime",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configure Custom Overtime Events and Holiday-Specific Overtime Rates",
+    "https://help.keka.com/hc/en-us/articles/51210798972817"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm12",
+  "area": "Time, shifts and leave",
+  "name": "Shifts, rotation and patterns",
+  "desc": "Fixed, rotating, split and night patterns assigned to staff",
+  "evidence": "#/time-off/shifts",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "keka.com/shift-management-software",
+    "https://www.keka.com/shift-management-software"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm13",
+  "area": "Time, shifts and leave",
+  "name": "Rosters with coverage",
+  "desc": "A multi-week roster by branch, with coverage and open shifts",
+  "evidence": "#/time-off/roster",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "RBAC for Leave & Attendance: Manage Configurations Within Your Scope",
+    "https://help.keka.com/hc/en-us/articles/51706879086481"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm14",
+  "area": "Time, shifts and leave",
+  "name": "Minimum on shift",
+  "desc": "Rules that stop leave or rosters leaving a branch short",
+  "evidence": "#/staffing",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm15",
+  "area": "Time, shifts and leave",
+  "name": "Comp-off",
+  "desc": "Days earned for a holiday or rest day, from the punches, with an expiry",
+  "evidence": "#/compoff",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configuring a Comp-off",
+    "https://help.keka.com/hc/en-us/articles/39946758577169"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm16",
+  "area": "Time, shifts and leave",
+  "name": "Attendance in pay",
+  "desc": "Late marks, short days and overtime reach the pay run by the bank’s rules",
+  "evidence": "#/attpay",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Setting up a Penalization Policy",
+    "https://help.keka.com/hc/en-us/articles/39946747232529"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm17",
+  "area": "Time, shifts and leave",
+  "name": "Work from home",
+  "desc": "Staff request and record work-from-home days",
+  "evidence": "#/time-off/more/wfh",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to take action for Work From Home (WFH) requests as an admin?",
+    "https://help.keka.com/hc/en-us/articles/39946692333201"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm18",
+  "area": "Time, shifts and leave",
+  "name": "Work-from-home activity agent",
+  "desc": "Daily totals only, with each person's consent and no screen capture",
+  "evidence": "#/wfh-agent/people",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm19",
+  "area": "Time, shifts and leave",
+  "name": "Branch pay and branch reports",
+  "desc": "Shift allowances and cost by branch",
+  "evidence": "#/time-off/shifts/pay",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Setting up and managing shift allowance policies",
+    "https://help.keka.com/hc/en-us/articles/39946741606929"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "tm20",
+  "area": "Time, shifts and leave",
+  "name": "Absence patterns",
+  "desc": "A score for repeated short absences, to prompt a conversation",
+  "evidence": "#/absence/bradford",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi01",
+  "area": "Hiring and talent acquisition",
+  "name": "Hiring request with budget",
+  "desc": "A request for a position checked against that position's budget",
+  "evidence": "#/people/hiring/requests",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Raising new hiring requisitions",
+    "https://help.keka.com/hc/en-us/articles/39946764952849"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi02",
+  "area": "Hiring and talent acquisition",
+  "name": "Hiring budget by position",
+  "desc": "Committed, offered and left, per position and department",
+  "evidence": "#/people/hiring/budget",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Introducing Headcount Planning",
+    "https://help.keka.com/hc/en-us/articles/39946779468945"
+   ],
+   [
+    "keka.com/workforce-planning",
+    "https://www.keka.com/workforce-planning"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka estimates budgets by department and role; per-requisition budget not confirmed",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi03",
+  "area": "Hiring and talent acquisition",
+  "name": "Requisition sign-off chain",
+  "desc": "A position opens only after the named people sign off",
+  "evidence": "#/people/moves/requisitions",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Adding and managing Requisition Approval Workflow",
+    "https://help.keka.com/hc/en-us/articles/39946751824145"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi04",
+  "area": "Hiring and talent acquisition",
+  "name": "Job postings and careers page",
+  "desc": "Postings on a public careers page and a job board",
+  "evidence": "#/people/recruiting/postings",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing your Career site",
+    "https://help.keka.com/hc/en-us/articles/39946611528081"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi05",
+  "area": "Hiring and talent acquisition",
+  "name": "Candidate pipeline board",
+  "desc": "Stages with owners, target days and late flags",
+  "evidence": "#/people/recruiting/board",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to Move a Candidate to a different stage in Keka Hire?",
+    "https://help.keka.com/hc/en-us/articles/39946811710737"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi06",
+  "area": "Hiring and talent acquisition",
+  "name": "Interview scheduling from panel calendars",
+  "desc": "Slots proposed from each interviewer's own schedule",
+  "evidence": "#/talent-assess/interviews",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to Add an Agenda While Scheduling an Interview for a Candidate?",
+    "https://help.keka.com/hc/en-us/articles/52907055218321"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi07",
+  "area": "Hiring and talent acquisition",
+  "name": "Scorecards and question sets",
+  "desc": "Fixed questions and scoring for every interview",
+  "evidence": "#/talent-assess/sets",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing Scorecards & Rating Scales",
+    "https://help.keka.com/hc/en-us/articles/39946594910097"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi08",
+  "area": "Hiring and talent acquisition",
+  "name": "CV reader and ranking by stated rules",
+  "desc": "Fixed rules listed beside each result; a person decides who moves on",
+  "evidence": "#/people/recruiting/board",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi09",
+  "area": "Hiring and talent acquisition",
+  "name": "Offers with sign-off",
+  "desc": "An offer is signed off before it is sent",
+  "evidence": "#/people/moves/offers",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Offer Letter Template Simplification Clause Library",
+    "https://help.keka.com/hc/en-us/articles/50733572328081"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi10",
+  "area": "Hiring and talent acquisition",
+  "name": "Referrals and agencies",
+  "desc": "Staff referrals and agency placements tracked to the hire",
+  "evidence": "#/people/moves/referrals",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing employee referrals for a role",
+    "https://help.keka.com/hc/en-us/articles/39946666835857"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi11",
+  "area": "Hiring and talent acquisition",
+  "name": "Talent pool and alumni match",
+  "desc": "Past candidates and leavers matched to new openings",
+  "evidence": "#/people/recruiting/pool-match",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing Talent Pool",
+    "https://help.keka.com/hc/en-us/articles/39946619565329"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi12",
+  "area": "Hiring and talent acquisition",
+  "name": "Background check cases",
+  "desc": "A case per candidate with its status and result",
+  "evidence": "#/talent-verify",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Background verification for Preboarding Candidates",
+    "https://help.keka.com/hc/en-us/articles/39946751240849"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi13",
+  "area": "Hiring and talent acquisition",
+  "name": "Cost per hire and Emiratisation on a hire",
+  "desc": "Cost of each hire and its effect on the Emiratisation target",
+  "evidence": "#/hirecost/report",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi14",
+  "area": "Hiring and talent acquisition",
+  "name": "Recruiting reports",
+  "desc": "Time to hire, stage conversion, sources and offer acceptance",
+  "evidence": "#/people/recruiting/reports",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Understanding hiring analytics with Keka Hire",
+    "https://help.keka.com/hc/en-us/articles/39946592363665"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "hi15",
+  "area": "Hiring and talent acquisition",
+  "name": "Candidate data retention",
+  "desc": "Rules that remove candidate data after a chosen period",
+  "evidence": "#/hirecost/retention",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le01",
+  "area": "Learning and engagement",
+  "name": "Course catalogue and learning paths",
+  "desc": "Courses grouped into paths, with self-enrolment",
+  "evidence": "#/learning/catalogue",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Creating a new course on Keka Learn - Video",
+    "https://help.keka.com/hc/en-us/articles/39946779187473"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le02",
+  "area": "Learning and engagement",
+  "name": "Assigned learning and certificates",
+  "desc": "Courses assigned to people and certificates stored",
+  "evidence": "#/learning/certificates",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Certificate customization in Keka Learn",
+    "https://help.keka.com/hc/en-us/articles/39946827197585"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le03",
+  "area": "Learning and engagement",
+  "name": "Expiring mandatory training",
+  "desc": "Training that lapses is listed before it does",
+  "evidence": "#/learning/expiring",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le04",
+  "area": "Learning and engagement",
+  "name": "Learning report",
+  "desc": "Completion by person, course and department",
+  "evidence": "#/learning/reports",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Track Learning Progress in Keka Learn",
+    "https://help.keka.com/hc/en-us/articles/39946689927313"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le05",
+  "area": "Learning and engagement",
+  "name": "Anonymous engagement surveys",
+  "desc": "Surveys with a minimum group size so no answer can be traced",
+  "evidence": "#/engage/surveys",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configure the Anonymity Threshold for Anonymous Surveys",
+    "https://help.keka.com/hc/en-us/articles/52824968346001"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le06",
+  "area": "Learning and engagement",
+  "name": "Survey builder",
+  "desc": "Build a survey from questions and send it to a group",
+  "evidence": "#/engage/builder",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "What is the difference between Pulse and Surveys in Keka?",
+    "https://help.keka.com/hc/en-us/articles/52433445393169"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le07",
+  "area": "Learning and engagement",
+  "name": "Recognition wall",
+  "desc": "Staff recognise each other, visible company-wide",
+  "evidence": "#/engage/wall",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to Give Praise to an Employee in Keka ?",
+    "https://help.keka.com/hc/en-us/articles/39838176470289"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "le08",
+  "area": "Learning and engagement",
+  "name": "Weekly pulse",
+  "desc": "A short weekly signal of how teams are doing",
+  "evidence": "#/intel/pulse",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "ENGAGE: Flexible Pulse Surveys for Small Teams",
+    "https://help.keka.com/hc/en-us/articles/39946800652817"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf01",
+  "area": "Performance and talent",
+  "name": "Appraisal cycles",
+  "desc": "Self review, manager review and sign-off in stages, per cycle",
+  "evidence": "#/people/growth/appraisals",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to clone a Review Cycle",
+    "https://help.keka.com/hc/en-us/articles/51585620739857"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf02",
+  "area": "Performance and talent",
+  "name": "Goals and KPIs per person and department",
+  "desc": "Yearly goals with progress against how far through the year it is",
+  "evidence": "#/people/growth/goals",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Explore and Track Goals Using the Goals List View",
+    "https://help.keka.com/hc/en-us/articles/53320961671441"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf03",
+  "area": "Performance and talent",
+  "name": "Calibration and sign-off",
+  "desc": "Managers' ratings compared and signed off before they are final",
+  "evidence": "#/people/growth/appraisals/cyc-2026-q4/calibration",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Use Calibration in Keka for Fair Reviews: Bell Curve, 9-Box Grid & New Comparison Tools",
+    "https://help.keka.com/hc/en-us/articles/39946630148625"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf04",
+  "area": "Performance and talent",
+  "name": "Nine-box talent grid",
+  "desc": "Performance against potential, drawn from the review",
+  "evidence": "#/people/growth/appraisals/cyc-2026-q4/nine-box",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Use Calibration in Keka for Fair Reviews: Bell Curve, 9-Box Grid & New Comparison Tools",
+    "https://help.keka.com/hc/en-us/articles/39946630148625"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf05",
+  "area": "Performance and talent",
+  "name": "360-degree feedback",
+  "desc": "Feedback from peers, reports and managers, released only by HR",
+  "evidence": "#/review360",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How do I set up a 360-degree review in Keka?",
+    "https://help.keka.com/hc/en-us/articles/52873695590545"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf06",
+  "area": "Performance and talent",
+  "name": "Objectives and key results",
+  "desc": "Company, department and personal objectives with check-ins",
+  "evidence": "#/okr/company",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "PERFORM: OKR template enhancements: Bulk import and goal assignment",
+    "https://help.keka.com/hc/en-us/articles/39946809108625"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf07",
+  "area": "Performance and talent",
+  "name": "Alignment tree",
+  "desc": "How each objective supports the one above it",
+  "evidence": "#/okr/tree",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Flexible Goal Alignment: Create and Manage Goal Hierarchies",
+    "https://help.keka.com/hc/en-us/articles/53071161464465"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf08",
+  "area": "Performance and talent",
+  "name": "One-to-one meeting brief",
+  "desc": "A summary prepared for a manager before a one-to-one",
+  "evidence": "#/intel/one-on-one",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using 1:1 Meetings in Keka to Drive Employee Performance",
+    "https://help.keka.com/hc/en-us/articles/39946693046673"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf09",
+  "area": "Performance and talent",
+  "name": "Succession planning",
+  "desc": "Ready-now and ready-later successors for key seats",
+  "evidence": "#/talent-succession/map",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Use Calibration in Keka for Fair Reviews: Bell Curve, 9-Box Grid & New Comparison Tools",
+    "https://help.keka.com/hc/en-us/articles/39946630148625"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "9-box and career paths described; no succession module found",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf10",
+  "area": "Performance and talent",
+  "name": "Talent pools",
+  "desc": "Groups of high-potential people, with a report",
+  "evidence": "#/talent-succession/pools",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf11",
+  "area": "Performance and talent",
+  "name": "Skills inventory",
+  "desc": "Skills recorded per person and searched across the company",
+  "evidence": "#/people/talent/skills",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Manage Skills Repository",
+    "https://help.keka.com/hc/en-us/articles/51140981031953"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf12",
+  "area": "Performance and talent",
+  "name": "Career lattice",
+  "desc": "Moves open to a person across grades and families",
+  "evidence": "#/intel-pay/lattice",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Oversee Team Strengths & Assign Career Paths",
+    "https://help.keka.com/hc/en-us/articles/39946791089809"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf13",
+  "area": "Performance and talent",
+  "name": "Compensation planning",
+  "desc": "A pay review budget set against the people it covers",
+  "evidence": "#/reports/comp-plan",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Compensation Planning",
+    "https://help.keka.com/hc/en-us/articles/39946882192657"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf14",
+  "area": "Performance and talent",
+  "name": "Pay proposals",
+  "desc": "Raise proposals drafted by managers and signed off",
+  "evidence": "#/talent-payprop/proposals",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to Automate Salary Revisions and Promotions After Performance Reviews?",
+    "https://help.keka.com/hc/en-us/articles/39946804404497"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pf15",
+  "area": "Performance and talent",
+  "name": "Pay benchmarks and compa-ratio",
+  "desc": "Pay set against bands, with each person's position in the band",
+  "evidence": "#/benchmarks",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Comparing Employee Competitiveness",
+    "https://help.keka.com/hc/en-us/articles/39946630066193"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr01",
+  "area": "PRO, permits, documents and letters",
+  "name": "Document expiry tracking",
+  "desc": "Visas, labour cards, Emirates IDs, passports and licences, expired first",
+  "evidence": "#/people/papers/expiring",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Expiry settings for Org documents",
+    "https://help.keka.com/hc/en-us/articles/39946816337553"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr02",
+  "area": "PRO, permits, documents and letters",
+  "name": "PRO cases with an outside firm",
+  "desc": "Each government transaction followed from HR to the PRO firm and back",
+  "evidence": "#/people/papers/pro",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka blog: grace period after visa cancellation",
+    "https://www.keka.com/blog/grace-period-after-visa-cancellation"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka marketing says a PRO is notified on renewal; no case workflow with an outside firm found",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr03",
+  "area": "PRO, permits, documents and letters",
+  "name": "Visa cases",
+  "desc": "A case per visa with its steps and dates",
+  "evidence": "#/people/papers/visas",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka blog: grace period after visa cancellation",
+    "https://www.keka.com/blog/grace-period-after-visa-cancellation"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka blog describes visa tracking and cancellation workflows",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr04",
+  "area": "PRO, permits, documents and letters",
+  "name": "Government letters register",
+  "desc": "Letters from authorities with an owner and a reply date, overdue first",
+  "evidence": "#/people/papers/gov-letters",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr05",
+  "area": "PRO, permits, documents and letters",
+  "name": "Missing mandatory documents",
+  "desc": "The papers each person lacks, by rule",
+  "evidence": "#/docgaps",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to send reminders to employees who have not submitted any Employee Document?",
+    "https://help.keka.com/hc/en-us/articles/39946523959569"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr06",
+  "area": "PRO, permits, documents and letters",
+  "name": "Letters and certificates from templates",
+  "desc": "Salary certificate, proof of employment and bank letters from a library",
+  "evidence": "#/mailmerge",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Enabling Employee Self-Service Document Generation",
+    "https://help.keka.com/hc/en-us/articles/43668542299921"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr07",
+  "area": "PRO, permits, documents and letters",
+  "name": "Letters that can be verified",
+  "desc": "A printed letter can be checked against the record",
+  "evidence": "#/people/verify/check",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pr08",
+  "area": "PRO, permits, documents and letters",
+  "name": "Electronic signing",
+  "desc": "Send a document to sign by link; the signed copy is kept",
+  "evidence": "#/people/esign/links",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Pre Boarding FAQ's",
+    "https://help.keka.com/hc/en-us/articles/39946753229457"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd01",
+  "area": "Service desk",
+  "name": "Service desk for staff",
+  "desc": "Tickets from staff to HR, IT and Finance, in queues with owners",
+  "evidence": "#/helpdesk/tickets",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Understanding Keka's Helpdesk",
+    "https://help.keka.com/hc/en-us/articles/39946632743697"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd09",
+  "area": "Service desk",
+  "name": "Service desk for customers",
+  "desc": "Customer complaints and queries in their own queues, with service limits",
+  "evidence": "#/helpdesk/tickets/queue/q-s1",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd02",
+  "area": "Service desk",
+  "name": "Service limits with two clocks",
+  "desc": "A first-response clock and a resolution clock on every ticket",
+  "evidence": "#/helpdesk/setup",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "keka.com/helpdesk",
+    "https://www.keka.com/helpdesk"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd03",
+  "area": "Service desk",
+  "name": "Warning and automatic escalation",
+  "desc": "A ticket nearing its limit is flagged and moved up",
+  "evidence": "#/helpdesk",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to Create, Track, and Escalate Support Tickets in Keka",
+    "https://help.keka.com/hc/en-us/articles/40380481463441"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd04",
+  "area": "Service desk",
+  "name": "Service desk reports",
+  "desc": "Open work, response and resolution by queue",
+  "evidence": "#/helpdesk/reports/sla",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Accessing Helpdesk Reports",
+    "https://help.keka.com/hc/en-us/articles/39946611826321"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd05",
+  "area": "Service desk",
+  "name": "Customer satisfaction rating",
+  "desc": "A rating asked for after each ticket closes, reported by queue",
+  "evidence": "#/helpdesk/reports/backlog",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd06",
+  "area": "Service desk",
+  "name": "Help articles",
+  "desc": "A knowledge base that staff and customers search first",
+  "evidence": "#/helpdesk/articles",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd07",
+  "area": "Service desk",
+  "name": "Site visits",
+  "desc": "Visits logged against a ticket",
+  "evidence": "#/helpdesk/visits",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "sd08",
+  "area": "Service desk",
+  "name": "IT requests and equipment records",
+  "desc": "Equipment requests, IT stock and who holds what",
+  "evidence": "#/it/requests",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How can we collect asset damage charges?",
+    "https://help.keka.com/hc/en-us/articles/39946779972369"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn01",
+  "area": "Finance and bookkeeping",
+  "name": "Chart of accounts",
+  "desc": "A chart the bank can map to its own general ledger",
+  "evidence": "#/ledger/accounts",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Expense GL codes described; no chart of accounts",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn02",
+  "area": "Finance and bookkeeping",
+  "name": "Payroll journal to the books",
+  "desc": "A signed-off pay run produces its journal for the books without retyping",
+  "evidence": "#/ledger/journals",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Accounting Integration with Zoho Books",
+    "https://help.keka.com/hc/en-us/articles/39946770475153"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn03",
+  "area": "Finance and bookkeeping",
+  "name": "Trial balance",
+  "desc": "Debits equal credits, with each balance opening to its journals",
+  "evidence": "#/ledger/trial",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn04",
+  "area": "Finance and bookkeeping",
+  "name": "Periods and month-end close",
+  "desc": "Closed months stay closed; late items post to the next open month",
+  "evidence": "#/ledger/periods",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Month-end close only partly described",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn05",
+  "area": "Finance and bookkeeping",
+  "name": "Recurring journals",
+  "desc": "Journals that repeat each month, from a template",
+  "evidence": "#/books/recurring",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn06",
+  "area": "Finance and bookkeeping",
+  "name": "VAT return preparation",
+  "desc": "VAT worked from the books for a person to review; nothing is filed for you",
+  "evidence": "#/taxreturns/vat",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn07",
+  "area": "Finance and bookkeeping",
+  "name": "Corporate tax workings",
+  "desc": "Corporate tax worked from the books for a person to review",
+  "evidence": "#/taxreturns/ct",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn08",
+  "area": "Finance and bookkeeping",
+  "name": "Fixed assets and depreciation",
+  "desc": "A register of assets and a depreciation run",
+  "evidence": "#/assets/register",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "How can we collect asset damage charges?",
+    "https://help.keka.com/hc/en-us/articles/39946779972369"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka tracks assets given to employees; no depreciation",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn09",
+  "area": "Finance and bookkeeping",
+  "name": "Bank reconciliation",
+  "desc": "A statement matched line by line against what was expected",
+  "evidence": "#/pay-run/recon",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn10",
+  "area": "Finance and bookkeeping",
+  "name": "Supplier bills with sign-off",
+  "desc": "A different person signs every supplier bill",
+  "evidence": "#/payables/bills",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn11",
+  "area": "Finance and bookkeeping",
+  "name": "Supplier payment batches",
+  "desc": "Bills grouped into a payment batch that a second person signs",
+  "evidence": "#/payables/payments",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn12",
+  "area": "Finance and bookkeeping",
+  "name": "Supplier statement check",
+  "desc": "A supplier's statement compared with the bills on record",
+  "evidence": "#/payables/statement",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn13",
+  "area": "Finance and bookkeeping",
+  "name": "Budgets against actual",
+  "desc": "A budget for each cost, with commitments and over-budget alerts",
+  "evidence": "#/budgets/actual",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn14",
+  "area": "Finance and bookkeeping",
+  "name": "E-invoicing readiness",
+  "desc": "Invoices checked against e-invoice rules, with an export; nothing is submitted",
+  "evidence": "#/einvoice",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn15",
+  "area": "Finance and bookkeeping",
+  "name": "Customer invoicing",
+  "desc": "Invoices to customers from sales or project work",
+  "evidence": "#/sales/invoices",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Creating and editing invoices on Keka PSA - Video",
+    "https://help.keka.com/hc/en-us/articles/39946743047441"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fn16",
+  "area": "Finance and bookkeeping",
+  "name": "Accountant workspace",
+  "desc": "A time-boxed seat for the bank's outside accountant",
+  "evidence": "#/accountant",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu01",
+  "area": "Purchase and inventory",
+  "name": "Purchase requisitions",
+  "desc": "A request to buy, signed off by the right people for its value",
+  "evidence": "#/purchase/requisitions",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu02",
+  "area": "Purchase and inventory",
+  "name": "Supplier quotes compared",
+  "desc": "Quotes from several suppliers side by side",
+  "evidence": "#/purchase/rfq",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu03",
+  "area": "Purchase and inventory",
+  "name": "Purchase orders by value",
+  "desc": "An order signed off by the right people for its size, with a PDF",
+  "evidence": "#/purchase/orders",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu04",
+  "area": "Purchase and inventory",
+  "name": "Goods received in parts",
+  "desc": "Receipts recorded against an order as deliveries arrive",
+  "evidence": "#/purchase/receipts",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu05",
+  "area": "Purchase and inventory",
+  "name": "Three-way match",
+  "desc": "A bill matched against the order and the goods before it is paid",
+  "evidence": "#/purchase/bills",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu06",
+  "area": "Purchase and inventory",
+  "name": "Commitments and open orders",
+  "desc": "What has been ordered, received, billed and is still open",
+  "evidence": "#/purchase/commitments",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu07",
+  "area": "Purchase and inventory",
+  "name": "Supplier performance",
+  "desc": "Delivery and price against orders, by supplier",
+  "evidence": "#/purchase/performance",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu08",
+  "area": "Purchase and inventory",
+  "name": "Stock items and valuation",
+  "desc": "Stock valued at weighted average cost, with movements",
+  "evidence": "#/stock/valuation",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pu09",
+  "area": "Purchase and inventory",
+  "name": "Stock locations, transfers and counts",
+  "desc": "Several stores, transfers between them and counts with variances",
+  "evidence": "#/stock/counts",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "cr01",
+  "area": "CRM and sales",
+  "name": "Leads, companies and contacts",
+  "desc": "One list of who the bank sells to and who the people are",
+  "evidence": "#/crm/leads",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "keka.com/opportunity-management-software",
+    "https://www.keka.com/opportunity-management-software"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka PSA holds opportunities; leads only partly described",
+  "uae_relevant": true
+ },
+ {
+  "id": "cr02",
+  "area": "CRM and sales",
+  "name": "Sales pipeline board",
+  "desc": "Opportunities by stage with a chance of winning and a weighted value",
+  "evidence": "#/crm/pipeline",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "keka.com/opportunity-management-software",
+    "https://www.keka.com/opportunity-management-software"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "cr03",
+  "area": "CRM and sales",
+  "name": "Quotations with sign-off",
+  "desc": "A quotation is signed off by a second person and downloaded as a PDF",
+  "evidence": "#/crm/quotes",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "keka.com/opportunity-management-software",
+    "https://www.keka.com/opportunity-management-software"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "No customer quotation document found",
+  "uae_relevant": true
+ },
+ {
+  "id": "cr04",
+  "area": "CRM and sales",
+  "name": "Follow-ups and renewals",
+  "desc": "Quotes with no answer and renewals falling due",
+  "evidence": "#/crm/nudges",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "cr05",
+  "area": "CRM and sales",
+  "name": "Sales reports and forecast",
+  "desc": "Forecast, win rate and pipeline by stage",
+  "evidence": "#/crm/reports",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "keka.com/opportunity-management-software",
+    "https://www.keka.com/opportunity-management-software"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Pipeline reports described; forecast only partly",
+  "uae_relevant": true
+ },
+ {
+  "id": "cr06",
+  "area": "CRM and sales",
+  "name": "Industry templates",
+  "desc": "Stages, fields and rules held as a template; a new line is a new template",
+  "evidence": "#/crm/templates",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ct01",
+  "area": "Contracts",
+  "name": "Contract register",
+  "desc": "Every contract with its parties, value and dates",
+  "evidence": "#/contracts/register",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ct02",
+  "area": "Contracts",
+  "name": "Templates and clauses",
+  "desc": "A library of agreed clauses for new contracts",
+  "evidence": "#/contracts/library",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ct03",
+  "area": "Contracts",
+  "name": "Obligations and renewal reminders",
+  "desc": "Dated obligations and contracts ending in 30, 60 or 90 days",
+  "evidence": "#/contracts/obligations",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ct04",
+  "area": "Contracts",
+  "name": "Contract sign-off",
+  "desc": "A contract waits for named signatories before it is active",
+  "evidence": "#/contracts/register/awaiting",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fl01",
+  "area": "Fleet and company assets",
+  "name": "Company cars and fleet reminders",
+  "desc": "Vehicles, registrations and insurance with reminders",
+  "evidence": "#/fleet/vehicles",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "fl02",
+  "area": "Fleet and company assets",
+  "name": "Traffic fines",
+  "desc": "Fines recorded against the car and the driver, and charged back by rule",
+  "evidence": "#/fleet/fines",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp01",
+  "area": "Reports, insights and intelligence",
+  "name": "Report library",
+  "desc": "Pay, people, time and finance reports ready to open, download or print",
+  "evidence": "#/reports",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using Payroll Reports on Keka",
+    "https://help.keka.com/hc/en-us/articles/39946740064913"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp02",
+  "area": "Reports, insights and intelligence",
+  "name": "Ask a question in plain words",
+  "desc": "Ask for a report in your own words and get the matching report",
+  "evidence": "#/reports/ask",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka MCP Connector",
+    "https://help.keka.com/hc/en-us/articles/52711896556433"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp03",
+  "area": "Reports, insights and intelligence",
+  "name": "Report builder and scheduled reports",
+  "desc": "Build a report once and send it to named people on a schedule",
+  "evidence": "#/reports/builder",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Payroll Run Reports – FAQs",
+    "https://help.keka.com/hc/en-us/articles/52741852769297"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp04",
+  "area": "Reports, insights and intelligence",
+  "name": "Executive and HR dashboards",
+  "desc": "The month's pay and people figures for an executive, without a spreadsheet",
+  "evidence": "#/reports/dashboard-hr",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Org Dashboard Overview",
+    "https://help.keka.com/hc/en-us/articles/39946713096465"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp05",
+  "area": "Reports, insights and intelligence",
+  "name": "Headcount and turnover",
+  "desc": "Who joined, who left and the rate, by department",
+  "evidence": "#/reports/headcount",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Tracking attrition in the organization",
+    "https://help.keka.com/hc/en-us/articles/39946683282577"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp06",
+  "area": "Reports, insights and intelligence",
+  "name": "Workforce planning",
+  "desc": "Headcount and cost set ahead, against budget",
+  "evidence": "#/reports/workforce-plan",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "keka.com/workforce-planning",
+    "https://www.keka.com/workforce-planning"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp07",
+  "area": "Reports, insights and intelligence",
+  "name": "Anomaly and payroll checks",
+  "desc": "Odd patterns such as two people paid to one account, flagged for review",
+  "evidence": "#/reports/anomalies",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp08",
+  "area": "Reports, insights and intelligence",
+  "name": "Labour-law what-if",
+  "desc": "Test a rule change, such as a notice period, on your own people",
+  "evidence": "#/intel/whatif",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "rp10",
+  "area": "Reports, insights and intelligence",
+  "name": "Open API for other systems",
+  "desc": "A documented interface for the bank's own reporting and HR tools",
+  "evidence": "#/reports/feed",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Frequently Asked Questions – Keka API Usage and Integration",
+    "https://help.keka.com/hc/en-us/articles/39946809363985"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca01",
+  "area": "Controls and audit",
+  "name": "Two-factor sign-in",
+  "desc": "A second code can be required of each user",
+  "evidence": "#/setup/access/separation",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to log in to Keka using two factor authentication?",
+    "https://help.keka.com/hc/en-us/articles/39946618199313"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca02",
+  "area": "Controls and audit",
+  "name": "Who signs what",
+  "desc": "Every request type routed to named roles in order",
+  "evidence": "#/setup/who-signs",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configuring and Setting Up Payroll Approval Workflow",
+    "https://help.keka.com/hc/en-us/articles/39946720810641"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca03",
+  "area": "Controls and audit",
+  "name": "Second step before sensitive actions",
+  "desc": "The bank chooses which actions ask for a code again",
+  "evidence": "#/second-step",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca04",
+  "area": "Controls and audit",
+  "name": "Tamper-evident audit chain",
+  "desc": "Each entry is linked to the last, and a check shows if one was changed",
+  "evidence": "#/reports/audit",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka audit logs record changes; a check that shows the log itself was altered was not found",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca11",
+  "area": "Controls and audit",
+  "name": "Audit log of changes",
+  "desc": "Who changed what, and when, with the old and new values",
+  "evidence": "#/reports/audit",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Audit Logs: Track Key Changes Across Your Organisation",
+    "https://help.keka.com/hc/en-us/articles/39946846551185"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca12",
+  "area": "Controls and audit",
+  "name": "Custom roles and permissions",
+  "desc": "Roles built from chosen permissions and assigned to named people",
+  "evidence": "#/setup/access/roles",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Overview- Roles & Permissions",
+    "https://help.keka.com/hc/en-us/articles/39946719445393"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca05",
+  "area": "Controls and audit",
+  "name": "Access review",
+  "desc": "Users and roles reviewed and signed on a schedule",
+  "evidence": "#/setup/access/review",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca06",
+  "area": "Controls and audit",
+  "name": "Read-only auditor seat that ends on a date",
+  "desc": "A seat that reads records and the audit trail, changes nothing and expires",
+  "evidence": "#/setup/auditor",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Overview- Roles & Permissions",
+    "https://help.keka.com/hc/en-us/articles/39946719445393"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka custom roles can be read-only (Audit Manager role); no auditor seat that ends on a date",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca07",
+  "area": "Controls and audit",
+  "name": "Inspection pack",
+  "desc": "The records an inspector asks for, gathered in one pack",
+  "evidence": "#/reports/inspection",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca08",
+  "area": "Controls and audit",
+  "name": "Hide amounts on screen",
+  "desc": "Salary and pay figures can be hidden when someone else can see the screen",
+  "evidence": "#/",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Setting Up Payment Information for an Employee in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946724356369"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka hides salary on a profile with an eye icon",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca09",
+  "area": "Controls and audit",
+  "name": "Data residency record",
+  "desc": "The bank's own hosting choice, who recorded it and when",
+  "evidence": "#/residency",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka MCP connector article (hosting regions)",
+    "https://help.keka.com/hc/en-us/articles/52711896556433"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka offers hosting regions including the UAE; no hosting record in the product",
+  "uae_relevant": true
+ },
+ {
+  "id": "ca10",
+  "area": "Controls and audit",
+  "name": "Data requests and retention",
+  "desc": "Requests for a person's data logged, with a retention run",
+  "evidence": "#/setup/privacy/requests",
+  "mubinflow_status": "live",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pl01",
+  "area": "Platform",
+  "name": "Arabic and English interface",
+  "desc": "The whole interface in Arabic and in English",
+  "evidence": "#/",
+  "mubinflow_status": "live",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka help centre: mobile language selection",
+    "https://help.keka.com/hc/en-us/search?query=language"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka mobile app offers languages; Arabic interface only partly described",
+  "uae_relevant": true
+ },
+ {
+  "id": "pl02",
+  "area": "Platform",
+  "name": "Group view across entities",
+  "desc": "Several legal entities in one place, with their own currencies",
+  "evidence": "#/entities",
+  "mubinflow_status": "handover",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "entities",
+  "why": "Group view exists but is off by default; turn on and demonstrate",
+  "notes": "Multiple legal entities and pay groups are an add-on; no single group view",
+  "uae_relevant": true
+ },
+ {
+  "id": "pl03",
+  "area": "Platform",
+  "name": "Journal export for any accounting system",
+  "desc": "A journal file for the bank's own accounting system",
+  "evidence": "#/setup/erp/erp",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Accounting Integration with Zoho Books",
+    "https://help.keka.com/hc/en-us/articles/39946770475153"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pl04",
+  "area": "Platform",
+  "name": "Data import with rollback",
+  "desc": "People and opening balances imported from a file, and undone if wrong",
+  "evidence": "#/dimport",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Importing salary and salary structure revisions in bulk",
+    "https://help.keka.com/hc/en-us/articles/39946726268305"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pl05",
+  "area": "Platform",
+  "name": "Calendar sync",
+  "desc": "Two-way Google and Outlook calendar sync",
+  "evidence": "#/calsync",
+  "mubinflow_status": "live",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "PERFORM: Calendar blocking for Zoom 1:1s",
+    "https://help.keka.com/hc/en-us/articles/39946798699409"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "pl07",
+  "area": "Platform",
+  "name": "Mobile app for staff",
+  "desc": "Today, leave, payslips, sign-offs and tasks on a phone",
+  "evidence": "#/",
+  "mubinflow_status": "handover",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "View Upcoming Shifts on the Keka Mobile App",
+    "https://help.keka.com/hc/en-us/articles/51167859284881"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "apps/mobile (Expo; built and tested)",
+  "why": "Staff expect a phone app; builds exist, store release not done",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n01",
+  "area": "HR core and records",
+  "name": "Employee timeline",
+  "desc": "A dated timeline of every event on a person's record",
+  "mubinflow_status": "live",
+  "evidence": "#/people/emp-017",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n02",
+  "area": "HR core and records",
+  "name": "Employee life cycle tracker",
+  "desc": "Joining, moves, leave and exit shown as one life cycle",
+  "mubinflow_status": "live",
+  "evidence": "#/people/moves/joiners",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n03",
+  "area": "HR core and records",
+  "name": "Standard access roles",
+  "desc": "Ready-made roles for employee, manager, HR, finance and IT",
+  "mubinflow_status": "live",
+  "evidence": "#/setup/access/users",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Overview- Roles & Permissions",
+    "https://help.keka.com/hc/en-us/articles/39946719445393"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n04",
+  "area": "HR core and records",
+  "name": "Notification centre",
+  "desc": "Alerts and notices to people on events, inside the app",
+  "mubinflow_status": "live",
+  "evidence": "#/home/notices",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using the dashboard Widgets, Posts, and Interaction Made Simple",
+    "https://help.keka.com/hc/en-us/articles/39946758284689"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n05",
+  "area": "HR core and records",
+  "name": "Inbox for tasks and requests",
+  "desc": "Everything waiting for a person in one inbox",
+  "mubinflow_status": "live",
+  "evidence": "#/home/tasks",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using the dashboard Widgets, Posts, and Interaction Made Simple",
+    "https://help.keka.com/hc/en-us/articles/39946758284689"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n06",
+  "area": "HR core and records",
+  "name": "Benefits and perks tracking",
+  "desc": "Benefits and perks recorded per person with their cost",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Creating and Managing Benefits in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946714551569"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "people (pay elements)",
+  "why": "Staff benefits beyond pay need one record for cost and entitlement",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n07",
+  "area": "HR core and records",
+  "name": "Core values",
+  "desc": "Company values that reviews and recognition refer to",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "S",
+  "module": "people/appraisal",
+  "why": "Ties recognition and reviews to the bank's own values",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n08",
+  "area": "HR core and records",
+  "name": "Pre-boarding before day one",
+  "desc": "A new joiner submits documents and signs before the start date",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "people/moves, docs",
+  "why": "Offers accepted need papers collected before joining; Keka core",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n09",
+  "area": "HR core and records",
+  "name": "Social wall and announcements",
+  "desc": "Company news and a recognition wall in one place",
+  "mubinflow_status": "live",
+  "evidence": "#/intranet",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Using Announcements to Engage Your Employees",
+    "https://help.keka.com/hc/en-us/articles/39946767085329"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n10",
+  "area": "HR core and records",
+  "name": "Polls",
+  "desc": "A one-question poll to a chosen group",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "S",
+  "module": "engage",
+  "why": "Quick staff sentiment; Keka includes it",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n11",
+  "area": "HR core and records",
+  "name": "Continuous feedback",
+  "desc": "Ongoing feedback between colleagues outside review cycles",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "people/appraisal",
+  "why": "Keka core; managers expect it beside reviews",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n12",
+  "area": "Learning and engagement",
+  "name": "Rewards and recognition points",
+  "desc": "Points and rewards that follow public praise",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Integrate Xoxoday with Keka to Power Employee Rewards",
+    "https://help.keka.com/hc/en-us/articles/39946805531793"
+   ]
+  ],
+  "priority": "P3",
+  "size": "M",
+  "module": "engage",
+  "why": "Keka add-on; low demand from banks",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n13",
+  "area": "Time, shifts and leave",
+  "name": "Gamified attendance",
+  "desc": "Streaks and badges for on-time attendance",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "S",
+  "module": "clock",
+  "why": "Keka Foundation item; engagement tool",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n14",
+  "area": "Time, shifts and leave",
+  "name": "Selfie clock-in",
+  "desc": "A photo at clock-in, with location data stripped for privacy",
+  "mubinflow_status": "live",
+  "evidence": "#/photo-privacy",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n15",
+  "area": "Time, shifts and leave",
+  "name": "Geo-fenced clock-in",
+  "desc": "Clock-in accepted only inside a set area",
+  "mubinflow_status": "handover",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P1",
+  "size": "S",
+  "module": "clock (time-client geofence)",
+  "why": "Branch staff punching from a phone must be on site",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n16",
+  "area": "Time, shifts and leave",
+  "name": "Continuous location punching",
+  "desc": "Location recorded through the day for field staff",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "M",
+  "module": "clock",
+  "why": "Field staff; privacy review needed",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n17",
+  "area": "Time, shifts and leave",
+  "name": "UAE statutory leave types",
+  "desc": "Annual, sick, maternity, parental, bereavement, Hajj and study leave",
+  "mubinflow_status": "live",
+  "evidence": "#/absence/balances",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "End of Service Gratuity in GCC Countries",
+    "https://help.keka.com/hc/en-us/articles/39946742534033"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n18",
+  "area": "Time, shifts and leave",
+  "name": "Advanced shift scheduling",
+  "desc": "Shift patterns, rotations and swaps arranged for branches",
+  "mubinflow_status": "live",
+  "evidence": "#/time-off/plan",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n19",
+  "area": "Time, shifts and leave",
+  "name": "Live biometric reader sync",
+  "desc": "Punches pulled from the bank's own biometric readers",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "packages/time-client",
+  "why": "Branches use biometric readers; device register exists, live sync does not",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n20",
+  "area": "Time, shifts and leave",
+  "name": "Automatic distance calculation",
+  "desc": "Mileage claims priced from the distance travelled",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Configuring Distance Calculation for Fuel Reimbursement in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946807735441"
+   ]
+  ],
+  "priority": "P3",
+  "size": "S",
+  "module": "exppolicy",
+  "why": "Keka add-on",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n21",
+  "area": "Payroll and the salary file",
+  "name": "Pension contributions in the pay run",
+  "desc": "UAE nationals' pension worked out and shown in the pay run",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Understanding Social Insurance Contributions for GCC Countries",
+    "https://help.keka.com/hc/en-us/articles/39946695342353"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "packages/engine pension",
+  "why": "Mandatory for UAE nationals; page shows sourced values only today",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n22",
+  "area": "Payroll and the salary file",
+  "name": "DIFC savings scheme (DEWS)",
+  "desc": "Employer contributions for DIFC staff, with a statement",
+  "mubinflow_status": "handover",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing DEWS Contributions in Keka (DIFC Free Zone)",
+    "https://help.keka.com/hc/en-us/articles/39946838915345"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "pension",
+  "why": "DIFC entities; statement report exists",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n23",
+  "area": "Payroll and the salary file",
+  "name": "Pay groups and multiple legal entities",
+  "desc": "Staff grouped by entity, project or pay type, each with its own run",
+  "mubinflow_status": "live",
+  "evidence": "#/pay-run/groups",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n24",
+  "area": "Payroll and the salary file",
+  "name": "IBAN check as it is typed",
+  "desc": "A mistyped account number is refused before it is saved",
+  "mubinflow_status": "live",
+  "evidence": "#/pay-run/fix",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "PAYROLL: WPS formats for RAK Bank, Commercial Bank of Qatar, ANB, ENBD & HSBC Bank",
+    "https://help.keka.com/hc/en-us/articles/44621463330065"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n25",
+  "area": "Payroll and the salary file",
+  "name": "Salary file check before upload",
+  "desc": "The file is tested for layout and account numbers before it is offered",
+  "mubinflow_status": "live",
+  "evidence": "#/intel-pay/wps",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "PAYROLL: WPS formats for RAK Bank, Commercial Bank of Qatar, ANB, ENBD & HSBC Bank",
+    "https://help.keka.com/hc/en-us/articles/44621463330065"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n26",
+  "area": "Payroll and the salary file",
+  "name": "Payroll cash-flow forecast",
+  "desc": "The cash needed for coming pay runs, forecast ahead",
+  "mubinflow_status": "live",
+  "evidence": "#/desk/cashflow",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n27",
+  "area": "Payroll and the salary file",
+  "name": "Sales commission runs",
+  "desc": "Commission paid through its own signed-off run",
+  "mubinflow_status": "live",
+  "evidence": "#/pay-run/commission",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Managing Earnings and Deductions in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946786502801"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka pays commissions as an earning; no separate signed-off commission run found",
+  "uae_relevant": true
+ },
+ {
+  "id": "n28",
+  "area": "Payroll and the salary file",
+  "name": "Recurring charges check",
+  "desc": "Charges that repeat each month are listed for review",
+  "mubinflow_status": "live",
+  "evidence": "#/intel-pay/recurring",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n29",
+  "area": "Payroll and the salary file",
+  "name": "Bonus pool drafts",
+  "desc": "A bonus pool split across people, drafted before it is paid",
+  "mubinflow_status": "live",
+  "evidence": "#/desk/bonus",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n30",
+  "area": "Payroll and the salary file",
+  "name": "Remittance split",
+  "desc": "Part of a salary paid to a family account abroad",
+  "mubinflow_status": "live",
+  "evidence": "#/desk/remit",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n31",
+  "area": "Payroll and the salary file",
+  "name": "Direct bank payment",
+  "desc": "Salary paid through the bank's own channel, not only a file",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "P3",
+  "size": "L",
+  "module": "bankchan",
+  "why": "Today the bank uploads the file; direct payment needs bank agreements",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n32",
+  "area": "HR core and records",
+  "name": "Dependants and their visas",
+  "desc": "Dependants recorded with their own papers and dates",
+  "mubinflow_status": "live",
+  "evidence": "#/intel-pay/dependants",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n33",
+  "area": "HR core and records",
+  "name": "ILOE unemployment insurance records",
+  "desc": "Cover status per person with renewal dates",
+  "mubinflow_status": "live",
+  "evidence": "#/people/safety/iloe",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n34",
+  "area": "HR core and records",
+  "name": "Health insurance records",
+  "desc": "Cover per person and dependant, with renewal",
+  "mubinflow_status": "live",
+  "evidence": "#/people/safety/insurance",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Creating and Managing Benefits in Keka",
+    "https://help.keka.com/hc/en-us/articles/39946714551569"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "Keka describes benefits (US-style); no UAE health-insurance register found",
+  "uae_relevant": true
+ },
+ {
+  "id": "n35",
+  "area": "HR core and records",
+  "name": "Safety incidents",
+  "desc": "Incidents reported, followed up and reported on",
+  "mubinflow_status": "live",
+  "evidence": "#/people/safety/incidents",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n36",
+  "area": "HR core and records",
+  "name": "Nafis programme data for Emirati staff",
+  "desc": "Records the Emirati support programme asks for",
+  "mubinflow_status": "live",
+  "evidence": "#/people/papers/emiratisation",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n37",
+  "area": "HR core and records",
+  "name": "Company licence and establishment card expiry",
+  "desc": "The bank's own licences tracked with the staff papers",
+  "mubinflow_status": "live",
+  "evidence": "#/people/papers/expiring",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Expiry settings for Org documents",
+    "https://help.keka.com/hc/en-us/articles/39946816337553"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n38",
+  "area": "HR core and records",
+  "name": "Confidential concerns",
+  "desc": "A staff member raises a concern that only named people can see",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/concerns",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n39",
+  "area": "Hiring and talent acquisition",
+  "name": "Internal job board",
+  "desc": "Open positions shown to current staff first",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "postings",
+  "why": "Keka Hire item; supports internal moves",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n40",
+  "area": "Hiring and talent acquisition",
+  "name": "Live job boards (LinkedIn, Bayt, GulfTalent, Indeed)",
+  "desc": "Postings published to the boards UAE candidates use",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka Hire integration with Indeed",
+    "https://help.keka.com/hc/en-us/articles/39946792320401"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "postings",
+  "why": "The bank's postings must reach candidates; today the board is a demonstration board",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n41",
+  "area": "Hiring and talent acquisition",
+  "name": "Custom hiring stages",
+  "desc": "Stages and their order set per role",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "recruiting",
+  "why": "Keka Hire item",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n42",
+  "area": "Hiring and talent acquisition",
+  "name": "Candidate portal",
+  "desc": "Candidates see their status and upload papers",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "careers",
+  "why": "Keka Hire item",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n43",
+  "area": "Hiring and talent acquisition",
+  "name": "Video interviews",
+  "desc": "Interviews held by video from the interview slot",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "recruiting",
+  "why": "Zoom, Meet and Teams links; Keka Hire item",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n44",
+  "area": "Hiring and talent acquisition",
+  "name": "Candidate tags",
+  "desc": "Tags on candidates to group and search",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "S",
+  "module": "recruiting",
+  "why": "Keka Hire item",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n45",
+  "area": "Hiring and talent acquisition",
+  "name": "Job descriptions with the bank's rules",
+  "desc": "Job descriptions checked against the bank's hiring rules",
+  "mubinflow_status": "live",
+  "evidence": "#/hirepol",
+  "keka_status": "not_found",
+  "keka_sources": [
+   [
+    "Creating and Managing Job Description Templates",
+    "https://help.keka.com/hc/en-us/articles/39946620025361"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n46",
+  "area": "Performance and talent",
+  "name": "Performance improvement plans",
+  "desc": "A plan with goals, reviews and sign-off for a struggling employee",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Navigating the Performance Improvement Plan (PIP) Module in Keka HR",
+    "https://help.keka.com/hc/en-us/articles/39946630129297"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "people/appraisal",
+  "why": "Keka core; HR at a bank asks for it",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n47",
+  "area": "Performance and talent",
+  "name": "Development plans",
+  "desc": "A plan per person from the review outcome",
+  "mubinflow_status": "handover",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Calibrate Employee Ratings with Filters and Bell Curve Comparison",
+    "https://help.keka.com/hc/en-us/articles/42763026772497"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "people/appraisal",
+  "why": "Words exist in the review module; not shown in the demonstration",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n48",
+  "area": "Performance and talent",
+  "name": "Competency framework",
+  "desc": "Competencies by role with levels",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Managing competencies for your employees",
+    "https://help.keka.com/hc/en-us/articles/39946787367313"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "people/talent",
+  "why": "Keka core; ties skills to reviews",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n49",
+  "area": "Performance and talent",
+  "name": "Promotions with sign-off",
+  "desc": "A promotion raised from a review and signed off",
+  "mubinflow_status": "live",
+  "evidence": "#/talent-payprop/proposals",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to Automate Salary Revisions and Promotions After Performance Reviews?",
+    "https://help.keka.com/hc/en-us/articles/39946804404497"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n50",
+  "area": "Performance and talent",
+  "name": "Performance insights",
+  "desc": "Review results by department, grade and manager",
+  "mubinflow_status": "live",
+  "evidence": "#/people/growth/appraisals",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n51",
+  "area": "Performance and talent",
+  "name": "Skill analytics",
+  "desc": "Skills gaps and strengths across the company",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/skills",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n52",
+  "area": "Performance and talent",
+  "name": "Pay equity by group",
+  "desc": "Pay compared across groups of similar roles",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/equity",
+  "keka_status": "partial",
+  "keka_sources": [
+   [
+    "Comparing Employee Competitiveness",
+    "https://help.keka.com/hc/en-us/articles/39946630066193"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n53",
+  "area": "Performance and talent",
+  "name": "Role review prompts",
+  "desc": "A prompt when a role has grown beyond its grade",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/role-creep",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n54",
+  "area": "Performance and talent",
+  "name": "Bus-factor check",
+  "desc": "Roles that only one person can cover",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/bus-factor",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n55",
+  "area": "Performance and talent",
+  "name": "Leaver knowledge capture",
+  "desc": "What a leaver knows, recorded before they go",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/knowledge",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n56",
+  "area": "Performance and talent",
+  "name": "New-hire progress",
+  "desc": "A new joiner's first weeks tracked against a plan",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/ramp",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n57",
+  "area": "Reports, insights and intelligence",
+  "name": "Workflow automation",
+  "desc": "Rules that start a task or request on an event",
+  "mubinflow_status": "live",
+  "evidence": "#/workflow",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n58",
+  "area": "Reports, insights and intelligence",
+  "name": "Assistant over the company's own records",
+  "desc": "Answers from the bank's records, with its rules shown",
+  "mubinflow_status": "live",
+  "evidence": "#/assist/ask",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka MCP Connector",
+    "https://help.keka.com/hc/en-us/articles/52711896556433"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n59",
+  "area": "Reports, insights and intelligence",
+  "name": "Scheduled reports by e-mail",
+  "desc": "A report sent to named people on a schedule",
+  "mubinflow_status": "live",
+  "evidence": "#/schedule/list",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Payroll Run Reports – FAQs",
+    "https://help.keka.com/hc/en-us/articles/52741852769297"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n60",
+  "area": "Reports, insights and intelligence",
+  "name": "Reports by SFTP",
+  "desc": "Reports delivered to the bank's own file server",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Payroll Run Reports – FAQs",
+    "https://help.keka.com/hc/en-us/articles/52741852769297"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "schedule",
+  "why": "Keka describes it; banks often receive files by SFTP",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n61",
+  "area": "Reports, insights and intelligence",
+  "name": "Labour-law change watch",
+  "desc": "Changes to labour rules that touch your people",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/law",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n62",
+  "area": "Reports, insights and intelligence",
+  "name": "Emiratisation optimiser",
+  "desc": "Hiring and exits tested against the Emirati target",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/emiratisation",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n63",
+  "area": "Reports, insights and intelligence",
+  "name": "Reorganisation sandbox",
+  "desc": "A merger or reorganisation tried on a copy first",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/merge",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n64",
+  "area": "Reports, insights and intelligence",
+  "name": "Workforce report for ESG",
+  "desc": "Workforce figures laid out for ESG reporting",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/esg",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n65",
+  "area": "Reports, insights and intelligence",
+  "name": "Sign-off speed",
+  "desc": "How long each sign-off waits, by route",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/latency",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n66",
+  "area": "Reports, insights and intelligence",
+  "name": "Step-up sign-off",
+  "desc": "Larger amounts need an extra signer",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/step-up",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n67",
+  "area": "Reports, insights and intelligence",
+  "name": "Decision log",
+  "desc": "Decisions recorded with who took them and why",
+  "mubinflow_status": "live",
+  "evidence": "#/intel/decisions",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n68",
+  "area": "Reports, insights and intelligence",
+  "name": "Payroll forecast",
+  "desc": "Payroll cost forecast ahead of the month",
+  "mubinflow_status": "live",
+  "evidence": "#/reports/forecast",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n69",
+  "area": "Controls and audit",
+  "name": "Single sign-on",
+  "desc": "Staff sign in through the bank's identity provider",
+  "mubinflow_status": "handover",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Set Up Microsoft Active Directory SSO (OIDC) with Keka",
+    "https://help.keka.com/hc/en-us/articles/41086865947025"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "packages/api auth",
+  "why": "Banks expect single sign-on; the server supports it, the web app does not show it",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n70",
+  "area": "Controls and audit",
+  "name": "Sign in with a mobile code",
+  "desc": "A one-time code sent to a phone at sign-in",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (UAE)",
+    "https://www.keka.com/ae/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "auth",
+  "why": "Keka Strength item",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n71",
+  "area": "Controls and audit",
+  "name": "IP address allow-list",
+  "desc": "Access limited to the bank's own networks",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka help centre: IP restrictions (research matrix B)",
+    "https://help.keka.com/hc/en-us/search?query=IP+restriction"
+   ]
+  ],
+  "priority": "P1",
+  "size": "S",
+  "module": "auth, setup",
+  "why": "Common bank control",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n72",
+  "area": "Controls and audit",
+  "name": "Audit log export",
+  "desc": "The audit trail downloaded for the auditor",
+  "mubinflow_status": "live",
+  "evidence": "#/reports/audit",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Audit Logs: Track Key Changes Across Your Organisation",
+    "https://help.keka.com/hc/en-us/articles/39946846551185"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n73",
+  "area": "Controls and audit",
+  "name": "AI use with rules, masking and audit",
+  "desc": "Assistant rules, masked fields and a record of every use",
+  "mubinflow_status": "live",
+  "evidence": "#/assist/rules",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka MCP Connector",
+    "https://help.keka.com/hc/en-us/articles/52711896556433"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n74",
+  "area": "Controls and audit",
+  "name": "Support access granted by the bank",
+  "desc": "The vendor's support staff see data only when the bank grants it",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka MCP Connector",
+    "https://help.keka.com/hc/en-us/articles/52711896556433"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "setup/access",
+  "why": "Keka describes it; banks ask who at the vendor can see data",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n75",
+  "area": "Add-ons and integrations",
+  "name": "Webhooks",
+  "desc": "Events sent to the bank's own systems",
+  "mubinflow_status": "handover",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Frequently Asked Questions – Keka API Usage and Integration",
+    "https://help.keka.com/hc/en-us/articles/39946809363985"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "packages/api",
+  "why": "Server support exists; not in the demonstration",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n76",
+  "area": "Platform",
+  "name": "Right-to-left layout",
+  "desc": "Arabic screens laid out right to left",
+  "mubinflow_status": "live",
+  "evidence": "#/",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n77",
+  "area": "Add-ons and integrations",
+  "name": "E-mail notifications",
+  "desc": "Notices sent by e-mail, with a log",
+  "mubinflow_status": "handover",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "packages/api channels",
+  "why": "Server sending exists; the demonstration uses a demo mailbox",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n78",
+  "area": "Add-ons and integrations",
+  "name": "Named connectors",
+  "desc": "A catalogue of systems the bank can connect, set up per client",
+  "mubinflow_status": "live",
+  "evidence": "#/setup/connectors",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Accounting Integration with Zoho Books",
+    "https://help.keka.com/hc/en-us/articles/39946770475153"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n79",
+  "area": "Add-ons and integrations",
+  "name": "Accounting connectors (QuickBooks, Zoho, Xero, NetSuite, SAP, Dynamics)",
+  "desc": "Payroll journals sent straight to the bank's accounting system",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "NetSuite integration with keka",
+    "https://help.keka.com/hc/en-us/articles/51331011731217"
+   ]
+  ],
+  "priority": "P1",
+  "size": "L",
+  "module": "setup/erp, ledger export",
+  "why": "Keka lists many; MubinFlow exports a journal file today",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n80",
+  "area": "Add-ons and integrations",
+  "name": "Microsoft 365 and Google directory sync",
+  "desc": "People and groups kept in step with the bank's directory",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Set Up Microsoft Active Directory SSO (OIDC) with Keka",
+    "https://help.keka.com/hc/en-us/articles/41086865947025"
+   ]
+  ],
+  "priority": "P1",
+  "size": "M",
+  "module": "setup/access",
+  "why": "Joiner and leaver sync with Azure AD or Google",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n81",
+  "area": "Add-ons and integrations",
+  "name": "Background verification provider link",
+  "desc": "A check ordered from a provider and its result stored",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "talent-verify",
+  "why": "Keka integrates a provider; we track cases only",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n82",
+  "area": "Add-ons and integrations",
+  "name": "Digital signature providers",
+  "desc": "Documents signed through a recognised signature service",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P2",
+  "size": "M",
+  "module": "esign",
+  "why": "Keka lists integrations; ours is built-in signing",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n83",
+  "area": "Add-ons and integrations",
+  "name": "UAE Pass sign-in",
+  "desc": "Staff sign in with UAE Pass",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "P2",
+  "size": "M",
+  "module": "auth",
+  "why": "UAE-specific; banks ask about it",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n84",
+  "area": "Add-ons and integrations",
+  "name": "WhatsApp and SMS notices",
+  "desc": "Notices sent by WhatsApp or SMS",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "P2",
+  "size": "M",
+  "module": "messaging-channel",
+  "why": "Channel exists as a demonstration port only",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n85",
+  "area": "Add-ons and integrations",
+  "name": "Slack and Microsoft Teams notices",
+  "desc": "Notices and sign-offs posted to chat",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "How to integrate slack notification ?",
+    "https://help.keka.com/hc/en-us/articles/39946738383249"
+   ]
+  ],
+  "priority": "P2",
+  "size": "S",
+  "module": "messaging-channel",
+  "why": "Keka add-on",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n86",
+  "area": "Add-ons and integrations",
+  "name": "Bank statement import",
+  "desc": "A bank statement loaded and matched to payroll and suppliers",
+  "mubinflow_status": "live",
+  "evidence": "#/ledger/feed",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n87",
+  "area": "Add-ons and integrations",
+  "name": "E-invoicing provider exchange",
+  "desc": "Invoices exchanged through an accredited provider",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "not_found",
+  "keka_sources": [],
+  "priority": "P2",
+  "size": "L",
+  "module": "einvoice",
+  "why": "Readiness checks exist; exchange needs an accredited provider",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n88",
+  "area": "Add-ons and integrations",
+  "name": "Project billing and timesheets",
+  "desc": "Client billing from time logged on projects",
+  "mubinflow_status": "live",
+  "evidence": "#/billing",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka PSA: timesheets and billing",
+    "https://help.keka.com/hc/en-us/articles/39946813428369"
+   ]
+  ],
+  "priority": "",
+  "size": "",
+  "module": "",
+  "why": "",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n89",
+  "area": "Add-ons and integrations",
+  "name": "Project management",
+  "desc": "Projects, tasks and resource planning",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "L",
+  "module": "billing",
+  "why": "Keka PSA; low priority for a bank",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n90",
+  "area": "Add-ons and integrations",
+  "name": "Revenue forecasting",
+  "desc": "Revenue forecast from the sales pipeline and projects",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "M",
+  "module": "crm",
+  "why": "Keka PSA item",
+  "notes": "",
+  "uae_relevant": true
+ },
+ {
+  "id": "n91",
+  "area": "Add-ons and integrations",
+  "name": "Salesforce and Jira connectors",
+  "desc": "Opportunities and issues synchronised",
+  "mubinflow_status": "planned",
+  "evidence": "",
+  "keka_status": "described",
+  "keka_sources": [
+   [
+    "Keka pricing page (India), modified 7 Aug 2026",
+    "https://www.keka.com/pricing"
+   ]
+  ],
+  "priority": "P3",
+  "size": "M",
+  "module": "connectors",
+  "why": "Keka PSA integrations",
+  "notes": "",
+  "uae_relevant": true
+ }
+]

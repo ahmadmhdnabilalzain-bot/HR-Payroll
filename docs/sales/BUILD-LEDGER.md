@@ -1,0 +1,139 @@
+# BUILD LEDGER
+
+**Rows marked * in the client PDF are the build list.** Every row below is a capability the client PDF (`pdf/MubinFlow-vs-Keka.pdf`) shows with a tick and an asterisk: delivered in the system the bank receives at handover, not shown in the demonstration link today. Counts and priorities are for the owner’s planning only; they never appear in the PDF.
+
+## Summary
+
+| Status | Rows |
+|---|---|
+| live (in the stage-1 demonstration) | 230 |
+| handover (built in the repository, not in the demonstration) | 8 |
+| planned (not built yet; to build) | 35 |
+| not applicable in the UAE (India-only Keka items, listed at the end) | 4 groups |
+
+## The ten highest-priority planned items
+
+| # | Capability | Priority | Size | Suggested module | Why a UAE bank wants it |
+|---|---|---|---|---|---|
+| 1 | IP address allow-list | P1 | S | auth, setup | Common bank control |
+| 2 | Live biometric reader sync | P1 | M | packages/time-client | Branches use biometric readers; device register exists, live sync does not |
+| 3 | Live job boards (LinkedIn, Bayt, GulfTalent, Indeed) | P1 | M | postings | The bank's postings must reach candidates; today the board is a demonstration board |
+| 4 | Microsoft 365 and Google directory sync | P1 | M | setup/access | Joiner and leaver sync with Azure AD or Google |
+| 5 | Pension contributions in the pay run | P1 | M | packages/engine pension | Mandatory for UAE nationals; page shows sourced values only today |
+| 6 | Performance improvement plans | P1 | M | people/appraisal | Keka core; HR at a bank asks for it |
+| 7 | Pre-boarding before day one | P1 | M | people/moves, docs | Offers accepted need papers collected before joining; Keka core |
+| 8 | Accounting connectors (QuickBooks, Zoho, Xero, NetSuite, SAP, Dynamics) | P1 | L | setup/erp, ledger export | Keka lists many; MubinFlow exports a journal file today |
+| 9 | Continuous feedback | P2 | S | people/appraisal | Keka core; managers expect it beside reviews |
+| 10 | Custom hiring stages | P2 | S | recruiting | Keka Hire item |
+
+## How to work from this file with no memory of the project
+
+- **Repository:** `ahmadmhdnabilalzain-bot/hr-payroll` (moved to `MubinFlow`), branch `claude/deal-kit-stage1`. The web app is `apps/web` (hash-routed React, Vite); modules live in `apps/web/src/<module>/module.ts`; the server in `packages/api`; rules and sums in `packages/engine`; the demo company in `packages/demo-data`. Inventory of what exists: `docs/catalogue/mubinflow-baseline.md`, `docs/catalogue/erp-port-inventory-*.md`, `docs/verification/2026-11-29-feature-gap-table.md`.
+- **The data file** is `docs/sales/pdf-src/features.json`: one record per capability (`id`, `area`, `name`, `desc`, `mubinflow_status`, `evidence` route, `keka_status`, `keka_sources`, `priority`, `size`, `module`, `why`).
+- **To flip a row:** build the feature and make it open in the demonstration, set `evidence` to the address that shows it and set `mubinflow_status` to `live` (the asterisk then disappears from the PDF). If it is built but not in the demonstration, set `handover`.
+- **To rebuild:** `python3 docs/sales/pdf-src/build_vs.py`, then render `docs/sales/pdf-src/vs.html` to `docs/sales/pdf/MubinFlow-vs-Keka.pdf` with Chromium (A4, backgrounds on, no margins). The script also rewrites `docs/sales/keka-matrix-final.md` and this file.
+- **Rules for the PDF:** UAE only; British spelling; never the word that sign-off replaces (use sign off, book, decline); no prices, dates or durations; no compliance, certification or acceptance claims; no counts of capabilities in the PDF; no “coming soon”, “planned” or “roadmap” wording; the Keka column must stay true to Keka’s public pages (sources in `keka-matrix-final.md`).
+- **Important:** the client sees a tick and an asterisk for every row below. Build each row, or take it out of the PDF, before the PDF goes to the client.
+
+## HR core and records
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Benefits and perks tracking: Benefits and perks recorded per person with their cost | planned | P2 | M | people (pay elements) | Staff benefits beyond pay need one record for cost and entitlement | [Creating and Managing Benefits in Keka](https://help.keka.com/hc/en-us/articles/39946714551569) |
+| Core values: Company values that reviews and recognition refer to | planned | P3 | S | people/appraisal | Ties recognition and reviews to the bank's own values | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Pre-boarding before day one: A new joiner submits documents and signs before the start date | planned | P1 | M | people/moves, docs | Offers accepted need papers collected before joining; Keka core | [Keka pricing page (UAE)](https://www.keka.com/ae/pricing) |
+| Polls: A one-question poll to a chosen group | planned | P3 | S | engage | Quick staff sentiment; Keka includes it | [Keka pricing page (UAE)](https://www.keka.com/ae/pricing) |
+| Continuous feedback: Ongoing feedback between colleagues outside review cycles | planned | P2 | S | people/appraisal | Keka core; managers expect it beside reviews | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+
+## Payroll and the salary file
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Pension contributions in the pay run: UAE nationals' pension worked out and shown in the pay run | planned | P1 | M | packages/engine pension | Mandatory for UAE nationals; page shows sourced values only today | [Understanding Social Insurance Contributions for GCC Countries](https://help.keka.com/hc/en-us/articles/39946695342353) |
+| DIFC savings scheme (DEWS): Employer contributions for DIFC staff, with a statement | handover | P2 | M | pension | DIFC entities; statement report exists | [Managing DEWS Contributions in Keka (DIFC Free Zone)](https://help.keka.com/hc/en-us/articles/39946838915345) |
+| Direct bank payment: Salary paid through the bank's own channel, not only a file | planned | P3 | L | bankchan | Today the bank uploads the file; direct payment needs bank agreements | not in Keka |
+
+## Time, shifts and leave
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Gamified attendance: Streaks and badges for on-time attendance | planned | P3 | S | clock | Keka Foundation item; engagement tool | [Keka pricing page (UAE)](https://www.keka.com/ae/pricing) |
+| Geo-fenced clock-in: Clock-in accepted only inside a set area | handover | P1 | S | clock (time-client geofence) | Branch staff punching from a phone must be on site | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Continuous location punching: Location recorded through the day for field staff | planned | P3 | M | clock | Field staff; privacy review needed | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Live biometric reader sync: Punches pulled from the bank's own biometric readers | planned | P1 | M | packages/time-client | Branches use biometric readers; device register exists, live sync does not | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Automatic distance calculation: Mileage claims priced from the distance travelled | planned | P3 | S | exppolicy | Keka add-on | [Configuring Distance Calculation for Fuel Reimbursement in Keka](https://help.keka.com/hc/en-us/articles/39946807735441) |
+
+## Hiring and talent acquisition
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Internal job board: Open positions shown to current staff first | planned | P2 | S | postings | Keka Hire item; supports internal moves | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Live job boards (LinkedIn, Bayt, GulfTalent, Indeed): Postings published to the boards UAE candidates use | planned | P1 | M | postings | The bank's postings must reach candidates; today the board is a demonstration board | [Keka Hire integration with Indeed](https://help.keka.com/hc/en-us/articles/39946792320401) |
+| Custom hiring stages: Stages and their order set per role | planned | P2 | S | recruiting | Keka Hire item | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Candidate portal: Candidates see their status and upload papers | planned | P2 | M | careers | Keka Hire item | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Video interviews: Interviews held by video from the interview slot | planned | P2 | M | recruiting | Zoom, Meet and Teams links; Keka Hire item | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Candidate tags: Tags on candidates to group and search | planned | P3 | S | recruiting | Keka Hire item | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+
+## Learning and engagement
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Rewards and recognition points: Points and rewards that follow public praise | planned | P3 | M | engage | Keka add-on; low demand from banks | [Integrate Xoxoday with Keka to Power Employee Rewards](https://help.keka.com/hc/en-us/articles/39946805531793) |
+
+## Performance and talent
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Performance improvement plans: A plan with goals, reviews and sign-off for a struggling employee | planned | P1 | M | people/appraisal | Keka core; HR at a bank asks for it | [Navigating the Performance Improvement Plan (PIP) Module in Keka HR](https://help.keka.com/hc/en-us/articles/39946630129297) |
+| Development plans: A plan per person from the review outcome | handover | P2 | S | people/appraisal | Words exist in the review module; not shown in the demonstration | [Calibrate Employee Ratings with Filters and Bell Curve Comparison](https://help.keka.com/hc/en-us/articles/42763026772497) |
+| Competency framework: Competencies by role with levels | planned | P2 | M | people/talent | Keka core; ties skills to reviews | [Managing competencies for your employees](https://help.keka.com/hc/en-us/articles/39946787367313) |
+
+## Reports, insights and intelligence
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Reports by SFTP: Reports delivered to the bank's own file server | planned | P2 | S | schedule | Keka describes it; banks often receive files by SFTP | [Payroll Run Reports – FAQs](https://help.keka.com/hc/en-us/articles/52741852769297) |
+
+## Controls and audit
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Single sign-on: Staff sign in through the bank's identity provider | handover | P1 | M | packages/api auth | Banks expect single sign-on; the server supports it, the web app does not show it | [Set Up Microsoft Active Directory SSO (OIDC) with Keka](https://help.keka.com/hc/en-us/articles/41086865947025) |
+| Sign in with a mobile code: A one-time code sent to a phone at sign-in | planned | P2 | S | auth | Keka Strength item | [Keka pricing page (UAE)](https://www.keka.com/ae/pricing) |
+| IP address allow-list: Access limited to the bank's own networks | planned | P1 | S | auth, setup | Common bank control | [Keka help centre: IP restrictions (research matrix B)](https://help.keka.com/hc/en-us/search?query=IP+restriction) |
+| Support access granted by the bank: The vendor's support staff see data only when the bank grants it | planned | P2 | S | setup/access | Keka describes it; banks ask who at the vendor can see data | [Keka MCP Connector](https://help.keka.com/hc/en-us/articles/52711896556433) |
+
+## Platform
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Group view across entities: Several legal entities in one place, with their own currencies | handover | P2 | S | entities | Group view exists but is off by default; turn on and demonstrate | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Mobile app for staff: Today, leave, payslips, sign-offs and tasks on a phone | handover | P1 | M | apps/mobile (Expo; built and tested) | Staff expect a phone app; builds exist, store release not done | [View Upcoming Shifts on the Keka Mobile App](https://help.keka.com/hc/en-us/articles/51167859284881) |
+
+## Add-ons and integrations
+
+| Capability | Status | Priority | Size | Suggested module | Why a UAE bank wants it | Keka source |
+|---|---|---|---|---|---|---|
+| Webhooks: Events sent to the bank's own systems | handover | P2 | S | packages/api | Server support exists; not in the demonstration | [Frequently Asked Questions – Keka API Usage and Integration](https://help.keka.com/hc/en-us/articles/39946809363985) |
+| E-mail notifications: Notices sent by e-mail, with a log | handover | P2 | S | packages/api channels | Server sending exists; the demonstration uses a demo mailbox | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Accounting connectors (QuickBooks, Zoho, Xero, NetSuite, SAP, Dynamics): Payroll journals sent straight to the bank's accounting system | planned | P1 | L | setup/erp, ledger export | Keka lists many; MubinFlow exports a journal file today | [NetSuite integration with keka](https://help.keka.com/hc/en-us/articles/51331011731217) |
+| Microsoft 365 and Google directory sync: People and groups kept in step with the bank's directory | planned | P1 | M | setup/access | Joiner and leaver sync with Azure AD or Google | [Set Up Microsoft Active Directory SSO (OIDC) with Keka](https://help.keka.com/hc/en-us/articles/41086865947025) |
+| Background verification provider link: A check ordered from a provider and its result stored | planned | P2 | M | talent-verify | Keka integrates a provider; we track cases only | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Digital signature providers: Documents signed through a recognised signature service | planned | P2 | M | esign | Keka lists integrations; ours is built-in signing | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| UAE Pass sign-in: Staff sign in with UAE Pass | planned | P2 | M | auth | UAE-specific; banks ask about it | not in Keka |
+| WhatsApp and SMS notices: Notices sent by WhatsApp or SMS | planned | P2 | M | messaging-channel | Channel exists as a demonstration port only | not in Keka |
+| Slack and Microsoft Teams notices: Notices and sign-offs posted to chat | planned | P2 | S | messaging-channel | Keka add-on | [How to integrate slack notification ?](https://help.keka.com/hc/en-us/articles/39946738383249) |
+| E-invoicing provider exchange: Invoices exchanged through an accredited provider | planned | P2 | L | einvoice | Readiness checks exist; exchange needs an accredited provider | not in Keka |
+| Project management: Projects, tasks and resource planning | planned | P3 | L | billing | Keka PSA; low priority for a bank | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Revenue forecasting: Revenue forecast from the sales pipeline and projects | planned | P3 | M | crm | Keka PSA item | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+| Salesforce and Jira connectors: Opportunities and issues synchronised | planned | P3 | M | connectors | Keka PSA integrations | [Keka pricing page (India), modified 7 Aug 2026](https://www.keka.com/pricing) |
+
+## Not applicable in the UAE (Keka items left out of the PDF)
+
+| Keka item | Reason |
+|---|---|
+| Statutory compliance for PF (provident fund) | India-only statute |
+| Statutory compliance for ESI (employees’ state insurance) | India-only statute |
+| Statutory compliance for LWF (labour welfare fund) and professional tax | India-only statute |
+| Statutory compliance for TDS; employee tax management (declarations, proofs, Form 16, 24Q) and any GST items | India-only tax regime |
+
