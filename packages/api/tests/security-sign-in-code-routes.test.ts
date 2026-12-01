@@ -6,6 +6,7 @@ import {
   signInHandle,
 } from "../src/security/sign-in-code-store";
 import { DemoSmsConnector } from "../src/security/sms-connector";
+import type { Db } from "../src/db/db";
 import { verifySmsCode } from "../src/security/sms-signin-service";
 import { seedSignInChallenge } from "./helpers/security-sign-in-code-flow";
 import { signInDemoOutbox } from "../src/routes/security-sign-in-code";
@@ -180,70 +181,120 @@ describe("what is kept and returned", () => {
   });
 });
 
-describe("asking for a code", () => {
-  const SEND = "/v1/auth/sign-in-code";
+/** Records the SQL each transaction runs, from now on (for the lock tests). */
+function captureSql(ctx: Ctx): string[] {
+  const db = ctx.deps.db;
+  const log: string[] = [];
+  const real = db.transaction.bind(db);
+  db.transaction = <T>(fn: (tx: Db) => Promise<T>) => real((tx) =>
+    fn({
+      query: (sql, params) => {
+        log.push(sql);
+        return tx.query(sql, params);
+      },
+      exec: (sql) => tx.exec(sql),
+      transaction: (f) => tx.transaction(f),
+      close: () => tx.close(),
+    }));
+  return log;
+}
 
-  it("with the switch off, is refused SMS_SIGNIN_OFF and audited", async () => {
+const SEND = "/v1/auth/sign-in-code";
+const ANSWER = ["challengeId", "expiresInSeconds", "resendAfterSeconds"];
+
+describe("asking for a code: one answer for every refusal", () => {
+  it("switch off, no such person, no phone and a sent code all answer " +
+    "200 with the same shape, and a refused handle reads as wrong",
+    async () => {
+      const ctx = await makeApp();
+      const { s, it } = await company(ctx, "uniform-co");
+      const off = await call(ctx.app, null, null, "POST", SEND,
+        { userId: s.owner.userId });
+      const nobody = await call(ctx.app, null, null, "POST", SEND,
+        { email: "nobody-here@example.com" });
+      const byEmail = await call(ctx.app, null, null, "POST", SEND,
+        { email: s.owner.email });
+      await call(ctx.app, it.token, s.companyId, "PUT", SETTINGS,
+        { enabled: true });
+      const noPhone = await call(ctx.app, null, null, "POST", SEND,
+        { userId: s.owner.userId });
+      const phone = "+971501000401";
+      await call(ctx.app, it.token, s.companyId, "PUT",
+        `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+      const sent = await call(ctx.app, null, null, "POST", SEND,
+        { userId: s.owner.userId });
+      for (const r of [off, nobody, byEmail, noPhone, sent]) {
+        expect(r.status, r.text).toBe(200);
+        expect(Object.keys(r.body).sort()).toEqual(ANSWER);
+        expect(r.body.resendAfterSeconds).toBe(30);
+        expect(r.body.expiresInSeconds).toBe(300);
+        expect(r.text).not.toContain("sentTo");
+      }
+      // Each refusal with a company is audited, with its code only.
+      const refused = (await auditRows(ctx, s.companyId)).filter((x) =>
+        x.action === "security.sign-in-code-refused").map((x) =>
+        (x.data as { status: string }).status);
+      expect(refused).toEqual(["sms-signin-off", "sms-signin-off",
+        "sms-signin-no-phone"]);
+      // The refused handles were never stored: verify reads them as wrong.
+      for (const r of [off, nobody, byEmail, noPhone]) {
+        const v = await verify(ctx, r.body.challengeId, "123456");
+        expect(v.status).toBe(400);
+        expect(v.body.error.code).toBe("SMS_CODE_WRONG");
+      }
+    });
+});
+
+describe("the send lock", () => {
+  it("takes an advisory lock on the person before the resend check, " +
+    "and a second send inside 30 seconds is texted nothing", async () => {
     const ctx = await makeApp();
-    const { s } = await company(ctx, "send-off-co");
-    const r = await call(ctx.app, null, null, "POST", SEND,
-      { userId: s.owner.userId });
-    expect(r.status, r.text).toBe(403);
-    expect(r.body.error.code).toBe("SMS_SIGNIN_OFF");
-    expect(r.text).not.toContain("challengeId");
-
-    const rows = (await auditRows(ctx, s.companyId)).filter((x) =>
-      x.action === "security.sign-in-code-refused");
-    expect(rows).toEqual([{ action: "security.sign-in-code-refused",
-      data: { status: "sms-signin-off" } }]);
-  });
-
-  it("finds the person by the email on the account too", async () => {
-    const ctx = await makeApp();
-    const { s } = await company(ctx, "send-email-co");
-    const r = await call(ctx.app, null, null, "POST", SEND,
-      { email: s.owner.email });
-    expect(r.status).toBe(403);
-    expect(r.body.error.code).toBe("SMS_SIGNIN_OFF");
-  });
-
-  it("an unknown person reads the same and writes no audit row", async () => {
-    const ctx = await makeApp();
-    const r = await call(ctx.app, null, null, "POST", SEND,
-      { email: "nobody-here@example.com" });
-    expect(r.status).toBe(403);
-    expect(r.body.error.code).toBe("SMS_SIGNIN_OFF");
-  });
-
-  it("with the switch on and no sign-in phone, is refused " +
-    "SMS_SIGNIN_NO_PHONE, audited, and sends nothing", async () => {
-    const ctx = await makeApp();
-    const { s, it } = await company(ctx, "send-on-co");
-    const on = await call(ctx.app, it.token, s.companyId, "PUT", SETTINGS,
+    const { s, it } = await company(ctx, "lock-send-co");
+    await call(ctx.app, it.token, s.companyId, "PUT", SETTINGS,
       { enabled: true });
-    expect(on.status).toBe(200);
-
-    const r = await call(ctx.app, null, null, "POST", SEND,
+    const phone = "+971501000501";
+    await call(ctx.app, it.token, s.companyId, "PUT",
+      `/v1/security/sign-in-phones/${s.owner.userId}`, { phone });
+    const sql = captureSql(ctx);
+    const first = await call(ctx.app, null, null, "POST", SEND,
       { userId: s.owner.userId });
-    expect(r.status, r.text).toBe(422);
-    expect(r.body.error.code).toBe("SMS_SIGNIN_NO_PHONE");
-    // No code, no challenge id, no masked number in the answer.
-    expect(Object.keys(r.body)).toEqual(["error"]);
-    expect(r.text).not.toMatch(/challengeId|sentTo/);
+    expect(first.status).toBe(200);
+    const lockAt = sql.findIndex((q) => q.includes("pg_advisory_xact_lock"));
+    const readAt = sql.findIndex((q) => q.includes(
+      "FROM security_sign_in_challenges"));
+    expect(lockAt).toBeGreaterThanOrEqual(0);
+    expect(readAt).toBeGreaterThan(lockAt);
 
-    const rows = await auditRows(ctx, s.companyId);
-    const sent = rows.filter((x) => x.action === "security.sign-in-code-sent");
-    expect(sent).toEqual([]);
-    const refused = rows.filter((x) =>
-      x.action === "security.sign-in-code-refused");
-    expect(refused).toEqual([{ action: "security.sign-in-code-refused",
-      data: { status: "sms-signin-no-phone" } }]);
+    // Sequential, not concurrent: the second call sees the first's
+    // challenge, so the answer is the refusal shape and no text leaves.
+    const second = await call(ctx.app, null, null, "POST", SEND,
+      { userId: s.owner.userId });
+    expect(second.status).toBe(200);
+    expect(second.body.challengeId).not.toBe(first.body.challengeId);
+    expect(signInDemoOutbox.outbox().filter((m) => m.to === phone))
+      .toHaveLength(1);
+  });
+});
+
+describe("checking a code under a row lock", () => {
+  it("reads the challenge FOR UPDATE, and the attempts are kept in " +
+    "order", async () => {
+    const ctx = await makeApp();
+    const { s } = await company(ctx, "lock-verify-co");
+    const { handle, code } = await seedSignInChallenge(ctx, s.companyId,
+      PERSON);
+    const wrong = code === "000000" ? "111111" : "000000";
+    const sql = captureSql(ctx);
+    const a = await verify(ctx, handle, wrong);
+    expect(a.body.error.detail).toEqual({ attemptsLeft: "4" });
+    expect(sql.some((q) => q.includes("FOR UPDATE"))).toBe(true);
+    // Sequential: the second wrong code sees the first one's attempt.
+    const b = await verify(ctx, handle, wrong);
+    expect(b.body.error.detail).toEqual({ attemptsLeft: "3" });
   });
 });
 
 describe("sending a code to a phone on file", () => {
-  const SEND = "/v1/auth/sign-in-code";
-
   it("puts one text with the code in the outbox; no response or audit " +
     "row holds the code", async () => {
     const ctx = await makeApp();
@@ -262,7 +313,7 @@ describe("sending a code to a phone on file", () => {
     const r = await call(ctx.app, null, null, "POST", SEND,
       { userId: s.owner.userId });
     expect(r.status, r.text).toBe(200);
-    expect(r.body.sentTo).toBe("*".repeat(9) + "301");
+    expect(Object.keys(r.body).sort()).toEqual(ANSWER);
 
     const texts = signInDemoOutbox.outbox().filter((m) => m.to === phone);
     expect(texts).toHaveLength(1);

@@ -14,6 +14,10 @@ import type { AppDeps, HandlerDeps } from "../deps";
 import { Refuse, register, type App, type ReqCtx } from "../http/context";
 import { ApiError } from "../http/errors";
 import {
+  CODE_TTL_MS,
+  RESEND_WAIT_MS,
+} from "../security/otp";
+import {
   loadSignInChallenges,
   parseSignInHandle,
   signInHandle,
@@ -89,73 +93,79 @@ async function findUser(tx: Db, body: SmsCodeSendRequest) {
 }
 
 /**
- * The send, inside the company's transaction. A refusal is written to
- * the audit and returned as an error (the caller commits, then answers).
- * The answer is the handle, the masked number and the two clocks; the
- * code goes only into the demo outbox.
+ * The answer to every refusal of a send: the same shape as a sent code,
+ * with a random handle that was never stored, so checking it reads as
+ * a wrong code. The two clocks are the ones a real send starts with.
+ */
+function decoyAnswer(deps: HandlerDeps, companyId: string):
+  SmsCodeSendResponse {
+  const id = Buffer.from(deps.randomBytes(16)).toString("base64url");
+  return {
+    challengeId: signInHandle(companyId, id),
+    resendAfterSeconds: Math.ceil(RESEND_WAIT_MS / 1000),
+    expiresInSeconds: Math.ceil(CODE_TTL_MS / 1000),
+  };
+}
+
+/**
+ * The send, inside the company's transaction. The advisory lock makes two
+ * sends for one person run one after the other, so the resend wait is
+ * checked on the latest challenge, not raced past. A refusal is audited
+ * (its code, lower-cased) and answered like a sent code; nothing is
+ * texted for it.
  */
 async function sendIn(tx: Db, deps: HandlerDeps, companyId: string,
-  userId: string): Promise<ApiError | SmsCodeSendResponse> {
+  userId: string): Promise<SmsCodeSendResponse> {
   const at = deps.now().toISOString();
-  const refuse = async (status: string, error: ApiError) => {
+  await tx.query("SELECT pg_advisory_xact_lock(hashtext($1))",
+    [`${companyId}:${userId}`]);
+  const refuse = async (status: string) => {
     await hrAudit(tx, { companyId, at, actorUserId: userId,
       action: REFUSED, entityType: "user", entityId: userId,
       data: { status } });
-    return error;
+    return decoyAnswer(deps, companyId);
   };
-  if (!await readSwitch(tx, companyId)) {
-    return refuse("sms-signin-off", new ApiError("SMS_SIGNIN_OFF"));
-  }
+  if (!await readSwitch(tx, companyId)) return refuse("sms-signin-off");
   const phone = await readPhone(tx, deps, companyId, userId);
-  if (phone === null) {
-    return refuse("sms-signin-no-phone",
-      new ApiError("SMS_SIGNIN_NO_PHONE"));
-  }
+  if (phone === null) return refuse("sms-signin-no-phone");
   const store = await loadSignInChallenges(tx, companyId, { userId });
   const sent = await sendSmsCode({ store, connector: signInDemoOutbox,
     now: deps.now().getTime() }, { userId, phone, enabledForCompany: true })
-    .catch(async () => null);
+    .catch(() => null);
+  // A text that did not leave: the spent challenge is kept, as the
+  // service intends, and the answer is the same as any refusal.
   if (sent === null) {
-    // The text did not leave: the spent challenge is kept, as the service
-    // intends, then the refusal is answered.
     await store.save(tx);
-    return refuse("send-failed", new ApiError("INTERNAL"));
-  }
-  if (!sent.ok) {
-    await store.save(tx);
-    const detail = sent.resendAfterSeconds === undefined ? undefined
-      : { resendAfterSeconds: String(sent.resendAfterSeconds) };
-    return refuse(sent.code.toLowerCase().replace(/_/g, "-"),
-      new ApiError(sent.code, undefined, detail));
+    return refuse("send-failed");
   }
   await store.save(tx);
+  if (!sent.ok) return refuse(sent.code.toLowerCase().replace(/_/g, "-"));
   await hrAudit(tx, { companyId, at, actorUserId: userId, action: SENT,
     entityType: "user", entityId: userId, data: {} });
   return {
     challengeId: signInHandle(companyId, sent.challengeId),
-    sentTo: sent.sentTo,
     resendAfterSeconds: sent.resendAfterSeconds,
     expiresInSeconds: sent.expiresInSeconds,
   };
 }
 
 /**
- * Asks for a code. Unknown people, and people in other than one company,
- * read as the switch being off: no hint whether an account exists.
+ * Asks for a code. Every refusal (no account, more than one company, the
+ * switch off, no phone, a resend too soon) gets the same 200 answer as a
+ * sent code, so nothing says whether an account exists. Only the refusals
+ * with a company are audited: an account-less one has no company to write to.
  */
 async function sendCode(ctx: ReqCtx<SmsCodeSendRequest>) {
   const { deps, body } = ctx;
   const user = await ctx.enter({ companyId: null, userId: null },
     (tx) => findUser(tx, body));
-  if (user === null) throw new ApiError("SMS_SIGNIN_OFF");
+  if (user === null) return decoyAnswer(deps, deps.newId());
   const memberships = await ctx.enter({ companyId: null,
     userId: user.id }, (tx) => membershipsOf(tx, user.id));
-  if (memberships.length !== 1) throw new ApiError("SMS_SIGNIN_OFF");
+  if (memberships.length !== 1) return decoyAnswer(deps, deps.newId());
   const companyId = memberships[0]!.companyId;
-  const out = await ctx.enter({ companyId, userId: user.id },
+  return ctx.enter({ companyId, userId: user.id },
     (tx) => sendIn(tx, deps, companyId, user.id));
-  // Committed above, so any refusal is on record, then answered.
-  return out instanceof ApiError ? new Refuse(out) : out;
 }
 
 /**
@@ -174,13 +184,14 @@ async function verifyCode(ctx: ReqCtx<SmsCodeVerifyRequest>) {
   const { companyId, challengeId } = handle;
   const out = await ctx.enter({ companyId, userId: null }, async (tx) => {
     const at = deps.now().toISOString();
+    // Row-locked: two checks of one code run one after the other, so
+    // each sees the attempts the one before it wrote.
     const store = await loadSignInChallenges(tx, companyId,
-      { challengeId });
+      { challengeId, lock: true });
     const stored = store.get(challengeId);
+    // An unknown handle (a refused send's, or a made-up one) is wrong; it
+    // has no person, so there is nothing to audit against.
     if (stored === undefined) {
-      await hrAudit(tx, { companyId, at, actorUserId: null,
-        action: VERIFIED, entityType: "sign-in-code", entityId: null,
-        data: { status: "wrong", count: 0 } });
       const wrong: VerifyOutcome = { ok: false, code: "SMS_CODE_WRONG",
         attemptsLeft: 0 };
       return wrong;

@@ -10,10 +10,12 @@ export const SmsCodeSendRequest = z.union([
 ]);
 export type SmsCodeSendRequest = z.infer<typeof SmsCodeSendRequest>;
 
-/** `sentTo` is masked: only the last three digits show. */
+/**
+ * The same shape for a sent code and for every refusal: the handle, and the
+ * two clocks. No number, no masked number, nothing that says who was found.
+ */
 export const SmsCodeSendResponse = z.object({
   challengeId: z.string().min(1),
-  sentTo: z.string().min(1),
   resendAfterSeconds: z.number().int().min(0),
   expiresInSeconds: z.number().int().min(0),
 });

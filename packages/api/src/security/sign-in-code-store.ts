@@ -39,13 +39,15 @@ interface Row {
 }
 
 /**
- * Loads the challenge with `challengeId` and the latest one for
- * `userId`, within one company. The per-user pointer follows the same
+ * Loads the challenge with `challengeId` (row-locked when `lock` is set,
+ * so two checks of one code run one after the other) and the latest one
+ * for `userId`, within one company. The per-user pointer follows the same
  * rule as the in-memory store: only the same or a newer challenge moves
  * it.
  */
 export async function loadSignInChallenges(tx: Db, companyId: string,
-  want: { challengeId?: string; userId?: string }): Promise<SignInChallenges> {
+  want: { challengeId?: string; userId?: string; lock?: boolean }):
+  Promise<SignInChallenges> {
   const byId = new Map<string, StoredChallenge>();
   const latest = new Map<string, StoredChallenge>();
   const dirty = new Map<string, StoredChallenge>();
@@ -59,9 +61,10 @@ export async function loadSignInChallenges(tx: Db, companyId: string,
   };
 
   if (want.challengeId !== undefined) {
+    const lock = want.lock === true ? " FOR UPDATE" : "";
     const rows = await tx.query<Row>(
       `SELECT body FROM security_sign_in_challenges
-       WHERE company_id = $1 AND id = $2`,
+       WHERE company_id = $1 AND id = $2${lock}`,
       [companyId, want.challengeId]);
     for (const r of rows) remember(r.body);
   }

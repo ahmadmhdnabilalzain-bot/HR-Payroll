@@ -39,7 +39,6 @@ export const SECURITY_EXAMPLES: Readonly<Record<string, unknown>> = {
   },
   SmsCodeSendResponse: {
     challengeId: "chl-example-1",
-    sentTo: "******456",
     resendAfterSeconds: 30,
     expiresInSeconds: 300,
   },
