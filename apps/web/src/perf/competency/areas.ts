@@ -1,3 +1,4 @@
+// NEEDS NATIVE REVIEW: the Arabic labels are authored by Claude.
 import type { Area, AreaRoute, NavCtx } from "../../nav/types";
 
 const ALL = ["hr", "gm", "manager", "employee"] as const;

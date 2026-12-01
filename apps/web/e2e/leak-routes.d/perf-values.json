@@ -1,0 +1,19 @@
+{
+ "hr": [
+  "#/perf-values",
+  "#/perf-values/report",
+  "#/perf-values/manage"
+ ],
+ "gm": [
+  "#/perf-values",
+  "#/perf-values/report",
+  "#/perf-values/manage"
+ ],
+ "manager": [
+  "#/perf-values",
+  "#/perf-values/report"
+ ],
+ "employee": [
+  "#/perf-values"
+ ]
+}

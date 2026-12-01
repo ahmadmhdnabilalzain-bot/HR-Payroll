@@ -1,0 +1,23 @@
+{
+ "hr": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask",
+  "#/perf-feedback/concerns"
+ ],
+ "gm": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask"
+ ],
+ "manager": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask"
+ ],
+ "employee": [
+  "#/perf-feedback",
+  "#/perf-feedback/give",
+  "#/perf-feedback/ask"
+ ]
+}

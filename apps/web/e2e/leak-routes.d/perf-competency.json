@@ -1,0 +1,17 @@
+{
+ "hr": [
+  "#/perf-competency",
+  "#/perf-competency/gaps"
+ ],
+ "gm": [
+  "#/perf-competency",
+  "#/perf-competency/gaps"
+ ],
+ "manager": [
+  "#/perf-competency/assess",
+  "#/perf-competency/gaps"
+ ],
+ "employee": [
+  "#/perf-competency/assess"
+ ]
+}
