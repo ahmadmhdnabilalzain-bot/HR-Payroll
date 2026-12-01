@@ -1,3 +1,15 @@
+Status: NOT READY: (1) pay-run dead-click walk fails 8 of 48 on the final
+head: kit StatTile cards on pay-run check and gate what-if are read as
+tiles; needs the foundation flat non-interactive StatTile variant, not yet
+on claude/visual-v2-foundation. (2) ui-conformance HR checklist: 4 new
+flat-shadow findings vs base (pay-run recon Summary; payelements Use these
+elements; payelements contributions Show the contribution lines; people
+KN avatar span); the HR checklist fails. (3) Full unit suite passed on the
+head before the last two merges and the figure-panel commit; not re-run on
+the final head. (4) Golden hr and gm exit 1 by design: added Work and Z
+lines (rail label, company monogram) remain; removed is 0 on the final head.
+(5) Phone pay shard: 4 failures that also fail on base (not a regression).
+
 # Visual v2 roll-out: Pay (branch claude/v2-pay)
 
 Status: PARTIAL. Composition work is committed. Several gates FAIL or did
