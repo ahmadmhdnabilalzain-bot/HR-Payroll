@@ -83,12 +83,19 @@ test("HR opens the concerns page, which is empty", async ({ page }) => {
 test("a concern about a feedback entry reaches HR's concerns page",
   async ({ page }) => {
     // A concern names both ends of the entry, and HR never sees a concern
-    // that names HR. So the team manager gives the praise and reports it.
+    // that names HR. So the team manager praises the employee seat, and the
+    // employee (the recipient, who can always read it) reports it.
     await page.goto("/");
     await setSwitch(page, true);
+    await seat(page, /Employee/);
+    const me = await page.getByRole("button", { name: /Signed in as/ })
+      .textContent();
+    const employee = /Signed in as(.+?),/.exec(me ?? "")?.[1].trim() ?? "";
+    expect(employee).not.toBe("");
     await seat(page, /Team manager/);
     await go(page, "#/perf-feedback/give");
-    await page.locator("form select").first().selectOption({ index: 1 });
+    await page.locator("form select").first()
+      .selectOption({ label: employee });
     await page.getByLabel("Praise", { exact: true }).check();
     await page.getByLabel("Your words")
       .fill("Shared the handover notes early.");
@@ -97,6 +104,8 @@ test("a concern about a feedback entry reaches HR's concerns page",
     await page.getByRole("button", { name: "Send feedback", exact: true })
       .click();
     await expect(page).toHaveURL(/#\/perf-feedback$/);
+    await seat(page, /Employee/);
+    await go(page, "#/perf-feedback");
     await page.getByRole("link", { name: "Report a concern", exact: true })
       .first().click();
     await expect(page).toHaveURL(/#\/perf-feedback\/report\/entry\/[^/]+$/);
