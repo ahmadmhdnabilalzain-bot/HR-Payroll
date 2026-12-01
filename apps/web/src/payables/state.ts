@@ -273,8 +273,13 @@ export function reducePayables<S extends Host>(s: S, a: PayablesAction): S {
       const b = p.batches.find((x) => x.id === a.id);
       if (b === undefined || b.decidedBy !== a.by ||
         (b.state !== "signed-off" && b.state !== "declined")) return s;
+      // A declined batch reopens only while every bill in it is still
+      // booked and free. A bill taken back for review, or now held by
+      // another batch, keeps it closed, so it can never be signed off
+      // and paid without the bill being signed off again.
       const taken = b.state === "declined" && b.billIds.some((id) =>
-        holdingBatch(w, id) !== undefined);
+        holdingBatch(w, id) !== undefined ||
+        w.bills.find((x) => x.id === id)?.state !== "booked");
       if (taken) return s;
       return set({ batches: swap(p.batches, a.id, (x) => {
         const back = { ...x, state: "waiting" as const, decidedBy: null,
