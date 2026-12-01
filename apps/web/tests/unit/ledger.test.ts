@@ -18,6 +18,7 @@ import { payLinesOf, sourcesOf } from "../../src/ledger/sources";
 import { ledgerNotes, ledgerTasks } from "../../src/ledger/notes";
 import { waitingJournals, type LedgerDraftEvent } from "../../src/ledger/state";
 import { withoutOpening } from "./ledger-only";
+import { isRegisterJournal } from "../../src/ledger/register";
 
 const src = buildDemoSource();
 const x = buildExtrasSource();
@@ -69,10 +70,14 @@ describe("the untouched story does not move", () => {
     expect(String(h.grossTotalFils)).toBe("93868094");
     expect(String(h.sifTotalFils)).toBe("90843094");
     expect(String(h.heldNetFils)).toBe("2530000");
-    // Only the demo opening journals: no payroll journal before sign-off.
+    // Only the demo opening and the sales register's 17 rows: no payroll
+    // journal before sign-off.
     const full = fullOf(s);
-    expect(full.journals.length).toBe(19);
-    expect(full.journals.every((j) => j.source === "opening")).toBe(true);
+    expect(full.journals.length).toBe(36);
+    expect(full.journals.filter((j) => j.source === "opening").length)
+      .toBe(19);
+    expect(full.journals.filter((j) => isRegisterJournal(j.id)).length)
+      .toBe(17);
     const l = ledgerOf(s);
     expect(l.journals).toEqual([]);
     expect(full.exceptions).toEqual([]);

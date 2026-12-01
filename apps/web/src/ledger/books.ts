@@ -9,20 +9,23 @@ import { salesOpening, salesPostings, salesTaxRows, type SalesTaxRow }
 import { stockOpening, stockPostings } from "../stock/postings";
 import type { Mode } from "./accounts";
 import type { BooksPosting, OpeningPosting } from "./derive";
+import { registerPostings } from "./register";
 import { supplierOpening } from "./supplier";
 
 /**
  * The books modules' journals, read by the ledger (LEDGER 24dh). Each
  * module states what happened as plain data and this list is the one
  * place the ledger reads them: sales invoices and receipts, stock
- * movements, fixed asset runs and disposals,
- * and the purchase module's goods received not billed. Because every list is
+ * movements, fixed asset runs and disposals, the sales register's fee
+ * income (ledger/register.ts), and the purchase module's goods received
+ * not billed. Because every list is
  * derived from the module's own state, taking a step back removes its
  * journal at once. Each posting has a stable id, so a journal posts
  * once however often the ledger is rebuilt.
  */
 export function booksPostings(s: DemoState, mode: Mode): BooksPosting[] {
-  return [...salesPostings(s, mode), ...stockPostings(s, mode),
+  return [...salesPostings(s, mode), ...registerPostings(),
+    ...stockPostings(s, mode),
     ...assetPostings(s, mode), ...posPostings(s, mode),
     // Goods received not billed, and its clearing (task 27).
     ...purchasePostings(s, mode).flatMap(withoutStockHalf).map(

@@ -4,6 +4,8 @@ import {
   statementsIncome,
   statementsPeriodOf,
 } from "@payroll/engine";
+import { booksJournalsOf } from "../../src/ledger/income";
+import { isRegisterJournal } from "../../src/ledger/register";
 import { describe, expect, it } from "vitest";
 import { assetsOpening } from "../../src/assets/postings";
 import { totalsOf as assetTotals } from "../../src/assets/totals";
@@ -83,12 +85,19 @@ const after = ledgerOf(signed);
 const MODE = sourcesOf(d, INITIAL, x, pay).mode;
 
 describe("the books before the pay run is signed off", () => {
-  it("hold the demo opening journals only: no payroll journal", () => {
-    expect(before.journals.length).toBe(19);
-    expect(before.journals.every((j) => j.source === "opening" &&
-      j.series === "OB" && j.id.startsWith("open:"))).toBe(true);
-    expect(before.journals.map((j) => j.number)).toEqual(
-      before.journals.map((_, i) => `OB-${String(i + 1).padStart(4, "0")}`));
+  it("hold the demo opening journals and the register: no payroll journal",
+    () => {
+    expect(before.journals.length).toBe(36);
+    const open = before.journals.filter((j) => j.source === "opening");
+    expect(open.length).toBe(19);
+    expect(open.every((j) => j.series === "OB" &&
+      j.id.startsWith("open:"))).toBe(true);
+    expect(open.map((j) => j.number)).toEqual(
+      open.map((_, i) => `OB-${String(i + 1).padStart(4, "0")}`));
+    const reg = before.journals.filter((j) => isRegisterJournal(j.id));
+    expect(reg.length).toBe(17);
+    expect(reg.every((j) => j.series === "SI" && j.source === "sales"))
+      .toBe(true);
     expect(before.journals.some((j) => j.source === "pay-run")).toBe(false);
     expect(before.exceptions).toEqual([]);
   });
@@ -121,7 +130,11 @@ describe("each sub-ledger equals its control account, to the fil", () => {
     const w = salesWorld(INITIAL.sales);
     const t = agedTotals(agedRows(w, AS_OF)).total;
     expect(t).toBe(3_237_500);
-    expect(bal(js, "1310")).toBe(BigInt(t));
+    // The register's 10,655,560.00 (gross, credit note off) is unpaid
+    // and has no customer ledger, so it sits in 1310 beside the aged
+    // invoices: 1310 is 10,687,935.00 (s3, decision D3).
+    expect(bal(js, "1310")).toBe(BigInt(t) + 1_065_556_000n);
+    expect(bal(js, "1310")).toBe(1_068_793_500n);
   });
 
   it("the bills booked and not paid equal 2010 (AED 17,325.00)", () => {
@@ -178,14 +191,17 @@ describe("income statement and balance sheet", () => {
 
   it("the result to date is the income less the expenses", () => {
     const js = journalsIn(before.journals);
-    const months = ["2026-08", "2026-09", "2026-10"];
+    const months = ["2026-07", "2026-08", "2026-09", "2026-10"];
     const result = months.reduce((n, m) =>
       n + statementsIncome(js, facts, m, false).result, 0n);
     expect(statementsBalance(js, facts, period, false).resultToDate)
       .toBe(result);
-    // Sales 53,000.00 less the supplier costs booked (21,500.00) and
-    // the goods received not billed (2,040.00).
-    expect(result).toBe(5_300_000n - 2_150_000n - 204_000n);
+    // Sales 53,000.00 and the register's fee income 10,287,200.00, less
+    // the supplier costs booked (21,500.00) and the goods received not
+    // billed (2,040.00): 10,316,660.00.
+    expect(result).toBe(5_300_000n + 1_028_720_000n - 2_150_000n -
+      204_000n);
+    expect(result).toBe(1_031_666_000n);
   });
 });
 
@@ -195,7 +211,7 @@ describe("after the pay run is signed off", () => {
     expect(pr.map((j) => [j.number, j.total])).toEqual([
       ["PR-0001", 93_868_094n]]);
     expect(after.journals.length).toBe(before.journals.length + 1);
-    const open = after.journals.filter((j) => j.source === "opening");
+    const open = after.journals.filter((j) => j.source !== "pay-run");
     expect(open).toEqual(before.journals);
     expect(trialOf(after.journals, MODE, true).balanced).toBe(true);
     expect(runIntegrity(after.journals, [], MODE).checks
@@ -246,7 +262,7 @@ describe("the opening is the complement of the live journals", () => {
     const ids = l.journals.map((j) => j.id);
     expect(ids).toContain("auto:sales:inv:inv-s2");
     expect(ids).not.toContain("open:sales:inv:inv-s2");
-    expect(bal(l.journals, "1310")).toBe(3_237_500n - 100_000n);
+    expect(bal(l.journals, "1310")).toBe(1_068_793_500n - 100_000n);
     expect(trialOf(l.journals, MODE, true).balanced).toBe(true);
   });
 
@@ -270,14 +286,16 @@ describe("the VAT return ties to the invoices and the books (G6)", () => {
   const period = vatPeriodOf(AS_OF);
   const js = before.journals;
   let s = as("hr");
-  for (const doc of vatView(s.payables, s.taxReturns, AS_OF, s).docs
+  for (const doc of vatView(s.payables, s.taxReturns, AS_OF, s,
+    booksJournalsOf(s, AS_OF)).docs
     .filter((y) => y.direction === "purchase")) {
     s = taxGo(s, { type: "tax-claim", docId: doc.id, claim: "full" });
   }
   for (const box of ["2", "6", "7"] as const) {
     s = taxGo(s, { type: "tax-portal", box, entry: { kind: "none" } });
   }
-  const v = vatView(s.payables, s.taxReturns, AS_OF, s);
+  const v = vatView(s.payables, s.taxReturns, AS_OF, s,
+    booksJournalsOf(s, AS_OF));
 
   it("Box 1 is the standard-rated net of the invoices on screen", () => {
     const w = salesWorld(s.sales);
@@ -291,26 +309,34 @@ describe("the VAT return ties to the invoices and the books (G6)", () => {
           (i.void !== null && inPeriod(i.void.date) ? net : 0);
       }, 0);
     expect(sr).toBe(5_000_000);
+    // s3: the sales register's July to September rows are sales too
+    // (AZ 435,420,000.00; DU 114,020,000.00 after the August credit
+    // note; export 36,000,000.00 zero-rated), beside the invoices.
     const box1 = Object.values(v.result.box1);
     const net = box1.reduce((n, b) => n + (b.amount ?? 0n), 0n);
     const vat = box1.reduce((n, b) => n + (b.vat ?? 0n), 0n);
-    expect(net).toBe(BigInt(sr));
-    expect(v.result.box1.AZ.amount).toBe(5_000_000n);
-    expect(vat).toBe(250_000n);
-    // Zero-rated (Box 4): the advisory work for a client abroad.
-    expect(v.result.boxes["4"].amount).toBe(300_000n);
+    expect(net).toBe(554_440_000n);
+    expect(v.result.box1.AZ.amount).toBe(440_420_000n);
+    expect(v.result.box1.DU.amount).toBe(114_020_000n);
+    expect(vat).toBe(27_722_000n);
+    // Zero-rated (Box 4): the advisory work for a client abroad, and
+    // the register's export rows.
+    expect(v.result.boxes["4"].amount).toBe(36_300_000n);
     expect(saleDocs(s, period).length).toBeGreaterThan(0);
   });
 
   it("output VAT equals 2310 for the period; input VAT 1415", () => {
     expect(v.result.status).toBe("complete");
+    expect(v.output.agrees).toBe(true);
     expect(-moved(js, "2310", period.start, period.end))
       .toBe(v.result.box12);
-    expect(v.result.box12).toBe(250_000n);
+    // Output VAT: 250,000 fils from the invoices and 27,472,000 fils
+    // from the register's July to September rows (credit note off).
+    expect(v.result.box12).toBe(27_722_000n);
     expect(moved(js, "1415", period.start, period.end))
       .toBe(v.result.box13);
     expect(v.result.box13).toBe(25_000n);
-    expect(v.result.box14).toBe(225_000n);
+    expect(v.result.box14).toBe(27_697_000n);
   });
 });
 
@@ -327,8 +353,12 @@ describe("budget against actual reads plausibly (G5)", () => {
 
   it("before sign-off: mixed favourable and adverse company lines", () => {
     const ls = lines(before);
-    expect(fig(ls, "Company|4010")).toMatchObject({ budgetYtd: 5_100_000,
-      actualYtd: 5_300_000, varYtd: 200_000, reading: "favourable" });
+    // The register's July to October fee income is now in 4010, so the
+    // YTD window runs from July: budget 68,000.00 (four months), actual
+    // 10,340,200.00 (was 53,000.00 and a 51,000.00 budget, s3 doc).
+    expect(fig(ls, "Company|4010")).toMatchObject({ budgetYtd: 6_800_000,
+      actualYtd: 1_034_020_000, varYtd: 1_027_220_000,
+      reading: "favourable" });
     // Sep's bill and Oct's goods received not billed (PO-0002).
     expect(fig(ls, "Company|6110")).toMatchObject({ budgetYtd: 560_000,
       actualYtd: 524_000, varYtd: 36_000, reading: "favourable" });
@@ -379,7 +409,8 @@ describe("opening Budget against actual moves no Home count", () => {
     areas: ALL_AREAS.map((a) => a.count?.({ data: d, state: s }) ?? null) };
   };
 
-  it("the seeded history asks for no reason, so no To-do appears", () => {
+  it("only the register's fee income asks for a reason; no other line",
+    () => {
     const before0 = Object.fromEntries(ROLES.map((r) => [r, counts(r)]));
     expect(before0["gm"]!.tasks).toBe(9);
     expect(before0["hr"]!.waiting).toBe(4);
@@ -387,9 +418,11 @@ describe("opening Budget against actual moves no Home count", () => {
       // What the page works out when it is opened (useReport).
       const needing = neededKeys(askedLines(v.cells, before.journals, 2026,
         centres, payOk), 9, INITIAL.budgets.settings);
-      expect(needing).toEqual([]);
+      // 4010 is 1,027,220,000 over its budget: over the threshold, so
+      // the budget asks one reason for it. The seeded lines ask none.
+      expect(needing).toEqual(["Company|4010"]);
       noteMissing(INITIAL.budgets, "2026-10", payOk, needing);
-      expect(missingCount(INITIAL.budgets, "2026-10", payOk)).toBe(0);
+      expect(missingCount(INITIAL.budgets, "2026-10", payOk)).toBe(1);
     }
     for (const r of ROLES) expect(counts(r), r).toEqual(before0[r]);
     // The variances still show: the seeded lines are over the threshold.

@@ -1,8 +1,10 @@
 import type { PayablesSlice } from "../payables/model";
+import type { DemoState } from "../demo/state";
 import type { SalesHost } from "./vat";
 import { seatOfSession } from "../payrun/flow/model";
 import { whyNotDecline, whyNotStep, whyNotUndo, lastStep } from "./chain";
-import { ctReadyFor } from "./ct";
+import { ctReadyFor, ledgerIncomeIn } from "./ct";
+import { booksJournalsOf } from "../ledger/income";
 import {
   blankSign,
   cleanText,
@@ -60,7 +62,7 @@ type Host = TaxSlice & PayablesSlice & SalesHost & { role: string;
   readOnly: boolean;
   seatGrants: readonly string[] };
 
-const put = <S extends Host>(s: S, t: Partial<TaxState>): S =>
+const put = <S extends Host & DemoState>(s: S, t: Partial<TaxState>): S =>
   ({ ...s, taxReturns: { ...s.taxReturns, ...t } });
 
 export const retKey = (ret: RetKind, asOf: string): string =>
@@ -73,13 +75,20 @@ const mayWork = (s: Host): boolean => {
   return seat === "hr" || seat === "finance";
 };
 
-function readyOf(s: Host, ret: RetKind, asOf: string): boolean {
-  return ret === "vat" ? vatReady(vatView(s.payables, s.taxReturns, asOf,
-    s))
-    : ctReadyFor(s.taxReturns, asOf);
+/** Whether the return can be signed: read from the ledger's journals
+ * (the reducer's own view, ledger/income.ts), the same ones the screen
+ * reads. */
+function readyOf(s: Host & DemoState, ret: RetKind, asOf: string): boolean {
+  const books = booksJournalsOf(s, asOf);
+  if (ret === "vat") {
+    return vatReady(vatView(s.payables, s.taxReturns, asOf, s, books));
+  }
+  const period = ctPeriodOf(asOf);
+  return ctReadyFor(s.taxReturns, asOf, ledgerIncomeIn(books, period.start,
+    asOf));
 }
 
-function claim<S extends Host>(s: S, a: Extract<TaxAction,
+function claim<S extends Host & DemoState>(s: S, a: Extract<TaxAction,
   { type: "tax-claim" }>): S {
   const t = s.taxReturns;
   const period = vatPeriodOf(a.asOf);
@@ -93,7 +102,7 @@ function claim<S extends Host>(s: S, a: Extract<TaxAction,
   return put(s, { claims });
 }
 
-function portal<S extends Host>(s: S, a: Extract<TaxAction,
+function portal<S extends Host & DemoState>(s: S, a: Extract<TaxAction,
   { type: "tax-portal" }>): S {
   const e = a.entry;
   if (e.kind === "entered" && (!isFils(e.amount) || !isFils(e.vat))) {
@@ -106,7 +115,7 @@ function portal<S extends Host>(s: S, a: Extract<TaxAction,
   return put(s, { portal: { ...s.taxReturns.portal, [k]: entry } });
 }
 
-function adjAdd<S extends Host>(s: S, a: Extract<TaxAction,
+function adjAdd<S extends Host & DemoState>(s: S, a: Extract<TaxAction,
   { type: "tax-adj-add" }>, key: string): S {
   const label = cleanText(a.label, MAX_LABEL);
   if (label.length < 3 || !isFils(a.amount) || a.amount === 0 ||
@@ -118,7 +127,7 @@ function adjAdd<S extends Host>(s: S, a: Extract<TaxAction,
     seq: t.seq + 1 });
 }
 
-function workings<S extends Host>(s: S, a: TaxAction): S {
+function workings<S extends Host & DemoState>(s: S, a: TaxAction): S {
   const ret: RetKind = a.type === "tax-claim" || a.type === "tax-portal"
     ? "vat" : "ct";
   const key = retKey(ret, a.asOf);
@@ -145,7 +154,7 @@ function workings<S extends Host>(s: S, a: TaxAction): S {
   }
 }
 
-function chainStep<S extends Host>(s: S, a: TaxAction): S {
+function chainStep<S extends Host & DemoState>(s: S, a: TaxAction): S {
   if (a.type !== "tax-step" && a.type !== "tax-undo" &&
     a.type !== "tax-decline") return s;
   const t = s.taxReturns;
@@ -174,7 +183,7 @@ function chainStep<S extends Host>(s: S, a: TaxAction): S {
   return save(blankSign().signs, { by: a.by, on: a.on, reason, step: n });
 }
 
-export function reduceTax<S extends Host>(s: S, a: TaxAction): S {
+export function reduceTax<S extends Host & DemoState>(s: S, a: TaxAction): S {
   if (s.readOnly || s.role === "it") return s;
   switch (a.type) {
     case "tax-step":

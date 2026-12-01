@@ -5,6 +5,7 @@ import type { IntegrityCode } from "@payroll/engine";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
 import { buildPayView } from "../../src/demo/data/pay";
+import { isRegisterJournal } from "../../src/ledger/register";
 import { runApprovalId } from "../../src/demo/derive";
 import { INITIAL, reduce, type Action, type DemoState }
   from "../../src/demo/state";
@@ -47,9 +48,11 @@ describe("the integrity check on the live ledger", () => {
       const l = buildLedger(sourcesOf(src.at(s.ibans), s, x, pay));
       const r = runIntegrity(l.journals, s.ledgerLog, "S");
       expect(r.ok).toBe(true);
-      // The 19 demo opening journals (G2), and no payroll journal yet.
-      expect(r.checked).toBe(19);
-      expect(l.journals.every((j) => j.source === "opening")).toBe(true);
+      // The 19 demo opening journals (G2) and the register's 17 rows,
+      // and no payroll journal yet.
+      expect(r.checked).toBe(36);
+      expect(l.journals.every((j) => j.source === "opening" ||
+        isRegisterJournal(j.id))).toBe(true);
       expect(r.checks.every((c) => c.pass)).toBe(true);
     });
 

@@ -7,7 +7,8 @@ import { INITIAL, reduce, type Action, type DemoState }
 import { personFor } from "../../src/demo/time-off";
 import { waitingRows } from "../../src/home/waiting";
 import { financeHolder } from "../../src/payrun/flow/view";
-import { ctReadyFor, ctView } from "../../src/taxreturns/ct";
+import { booksJournalsOf } from "../../src/ledger/income";
+import { ctReadyFor, ctView, ledgerIncomeIn } from "../../src/taxreturns/ct";
 import { ctLines } from "../../src/taxreturns/explain-ct";
 import { lineExplain, type Ctx } from "../../src/taxreturns/explain-vat";
 import { vatLines } from "../../src/taxreturns/lines";
@@ -51,7 +52,11 @@ const act = (by: string, a: Bare): Action =>
 const go = (s: DemoState, by: string, a: Bare): DemoState =>
   reduce(s, act(by, a));
 
-const vat = (s: DemoState) => vatView(s.payables, s.taxReturns, AS_OF, s);
+const vat = (s: DemoState) => vatView(s.payables, s.taxReturns, AS_OF, s,
+  booksJournalsOf(s, AS_OF));
+/** The ledger's income for the corporate tax period, to date. */
+const incomeOf = (s: DemoState) => ledgerIncomeIn(booksJournalsOf(s,
+  AS_OF), "2026-07-01", AS_OF);
 
 /** HR settles the VAT workings: claims both bills, no portal boxes. */
 function settled(): DemoState {
@@ -99,9 +104,12 @@ describe("the VAT return", () => {
     const outVat = v.docs.filter((x) => x.direction === "sale")
       .reduce((n, x) => n + (x.credit ? -x.vat : x.vat), 0);
     expect(r.box12).toBe(BigInt(outVat));
-    expect(r.box12).toBe(250_000n);
+    // s3: the ledger's 2310 for the quarter, which the documents match.
+    expect(r.box12).toBe(27_722_000n);
+    expect(v.output).toEqual({ ledger: 27_722_000n, documents: 27_722_000n,
+      agrees: true });
     expect(r.box13).toBe(25_000n);
-    expect(r.box14).toBe(225_000n);
+    expect(r.box14).toBe(27_697_000n);
     expect(r.box14).toBe(r.box12! - r.box13!);
     // Boxes 2, 6 and 7 are as entered, never computed.
     expect(r.boxes["2"]).toEqual({ amount: 0n, vat: 0n, adjustment: null });
@@ -127,11 +135,16 @@ describe("the VAT return", () => {
 });
 
 describe("the corporate tax workings", () => {
-  it("works profit to tax to date, from the register and the ledger", () => {
-    const v = ctView([], INITIAL.taxReturns, AS_OF);
+  it("works profit to tax to date, from the ledger alone", () => {
+    const v = ctView(booksJournalsOf(INITIAL, AS_OF), INITIAL.taxReturns,
+      AS_OF);
     expect(v.period.start).toBe("2026-07-01");
-    expect(v.profit).toBe(v.sales);
-    expect(v.result.taxableIncome).toBe(v.sales);
+    // Income 10,340,200.00 (the register's 10,287,200.00 and 4010's
+    // 53,000.00) less expenses 23,540.00: 10,316,660.00, counted once.
+    expect(v.sales).toBe(1_028_720_000n);
+    expect(v.incomeTotal).toBe(1_034_020_000n);
+    expect(v.profit).toBe(1_031_666_000n);
+    expect(v.result.taxableIncome).toBe(1_031_666_000n);
     expect(v.result.zeroBandPortion).toBe(37_500_000n);
     // The engine's months, clamped from the period end's day.
     expect(v.result.dueDate).toBe("2028-03-30");
@@ -149,20 +162,21 @@ describe("the corporate tax workings", () => {
     let s = asHr();
     s = go(s, hr, { type: "tax-sbr", sbr: { elected: true,
       priorWithin: true, freeZoneOrMne: false } });
-    const v = ctView([], s.taxReturns, AS_OF);
+    const v = ctView(booksJournalsOf(s, AS_OF), s.taxReturns, AS_OF);
     expect(v.result.sbr.status).toBe("condition-not-met");
     expect(v.result.sbr.reasons).toContain("REVENUE_OVER_THRESHOLD");
-    expect(ctReadyFor(s.taxReturns, AS_OF)).toBe(true);
+    expect(ctReadyFor(s.taxReturns, AS_OF, incomeOf(s))).toBe(true);
   });
 
   it("adds and removes an adjustment, only while it is open", () => {
     let s = go(asHr(), hr, { type: "tax-adj-add",
       label: "Traffic fines, not deductible", amount: 150_000,
       effect: "add" });
-    const v = ctView([], s.taxReturns, AS_OF);
-    expect(v.result.taxableIncome).toBe(v.sales + 150_000n);
+    const v = ctView(booksJournalsOf(s, AS_OF), s.taxReturns, AS_OF);
+    expect(v.result.taxableIncome).toBe(v.profit + 150_000n);
     s = go(s, hr, { type: "tax-adj-remove", id: v.adjs[0]!.id });
-    expect(ctView([], s.taxReturns, AS_OF).adjs).toEqual([]);
+    expect(ctView(booksJournalsOf(s, AS_OF), s.taxReturns, AS_OF).adjs)
+      .toEqual([]);
   });
 });
 

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Explainable } from "../components/explain";
+import { useLedger } from "../ledger/sources";
 import s from "../otherpay/otherpay.module.css";
 import { Fig, Page, Pill, TaxPdf } from "./bits";
 import { docLabel, dueExplain, lineExplain, ncWords } from "./explain-vat";
@@ -112,8 +113,10 @@ export function VatPage(p: { t: Tax }) {
   const { t } = p;
   const { say, state } = t;
   const sales = state.sales;
+  const { ledger } = useLedger();
   const v = useMemo(() => vatView(state.payables, state.taxReturns,
-    t.asOf, { sales }), [state.payables, state.taxReturns, t.asOf, sales]);
+    t.asOf, { sales }, ledger.journals), [state.payables,
+    state.taxReturns, t.asOf, sales, ledger.journals]);
   const period = say("period", { from: t.day(v.period.start),
     to: t.day(v.period.end) });
   const sign = signOf(state.taxReturns, v.key);

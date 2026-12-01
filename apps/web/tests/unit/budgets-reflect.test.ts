@@ -5,6 +5,7 @@ import { auditFor } from "../../src/demo/audit-actions";
 import { buildDemoSource } from "../../src/demo/data/adapter";
 import { buildExtrasSource } from "../../src/demo/data/payroll-extras";
 import { buildPayView } from "../../src/demo/data/pay";
+import { isRegisterJournal } from "../../src/ledger/register";
 import { runApprovalId } from "../../src/demo/derive";
 import { INITIAL, reduce, type Action, type DemoState, type Role }
   from "../../src/demo/state";
@@ -66,7 +67,8 @@ describe("the untouched story does not move", () => {
     // The books hold the demo opening journals only (G2): no payroll.
     const l = ledgerOf(as("hr"));
     expect(l.journals.length).toBeGreaterThan(0);
-    expect(l.journals.every((j) => j.source === "opening")).toBe(true);
+    expect(l.journals.every((j) => j.source === "opening" ||
+      isRegisterJournal(j.id))).toBe(true);
   });
 
   it("adds no row, task, count or note before anyone acts", () => {

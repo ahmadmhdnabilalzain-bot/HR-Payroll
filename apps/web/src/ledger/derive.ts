@@ -101,6 +101,10 @@ export interface BooksPosting extends OtherPosting {
   source: "sales" | "stock" | "assets" | "purchase" | "pos";
   /** The module's own rule id, kept on the journal for the trace. */
   ruleId: string;
+  /** History (the sales register): posts at its own date, as the demo
+   * opening does, so a closed month keeps the journal it was booked in
+   * and no lock moves it. Live events leave this unset. */
+  history?: boolean;
 }
 
 /** The same shape: plain lines, balanced, with the step's date. */
@@ -557,7 +561,9 @@ export function buildLedger(src: Sources): Ledger {
   }
   // Sales, stock and fixed assets: each event is one journal, once.
   for (const o of src.books ?? []) {
-    const p = dated(o.id, o.date, "system", statusFor(src.log, o.id));
+    const p = o.history === true
+      ? { postingDate: o.date, originalPeriod: null }
+      : dated(o.id, o.date, "system", statusFor(src.log, o.id));
     if (p === null) continue;
     add(seal({ ...base(o.id, SERIES[o.source], "system", o.source),
       detail: o.detail, entryDate: o.date, postingDate: p.postingDate,

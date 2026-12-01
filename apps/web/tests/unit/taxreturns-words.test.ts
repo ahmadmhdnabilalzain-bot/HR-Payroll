@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL } from "../../src/demo/state";
+import { booksJournalsOf } from "../../src/ledger/income";
 import { ctView } from "../../src/taxreturns/ct";
 import { ctLines } from "../../src/taxreturns/explain-ct";
 import { ctDoc, vatDoc } from "../../src/taxreturns/pdf";
@@ -59,7 +60,7 @@ const text = (x: unknown): string => JSON.stringify(x, (_k, v) =>
 describe("the prepared return as a PDF", () => {
   it("VAT: prepared for filing, the note, the boxes, both languages", () => {
     const v = vatView(INITIAL.payables, INITIAL.taxReturns, AS_OF,
-      INITIAL);
+      INITIAL, booksJournalsOf(INITIAL, AS_OF));
     const en = vatDoc(v, fake("en"), "Q3");
     expect(en.title).toBe("VAT return, prepared for filing");
     expect(text(en)).toMatch(/types these figures into the authority/);
@@ -73,7 +74,8 @@ describe("the prepared return as a PDF", () => {
   });
 
   it("corporate tax: the same rows in English and Arabic", () => {
-    const v = ctView([], INITIAL.taxReturns, AS_OF);
+    const v = ctView(booksJournalsOf(INITIAL, AS_OF), INITIAL.taxReturns,
+      AS_OF);
     const mk = (lang: "en" | "ar") => {
       const t = fake(lang);
       return ctDoc(v, ctLines(v, { say: t.say, lang, who: t.who,
