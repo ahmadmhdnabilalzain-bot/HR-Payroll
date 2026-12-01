@@ -6924,3 +6924,18 @@ docs/sales/keka-matrix-final.md, claude/keka-research-a and claude/keka-research
   done. Open: fix16-dead, fix17-uiconf, golden regeneration, quiet-machine
   re-runs (see the handover).
 - Full working handover for the next account: docs/CONTROLLER-HANDOVER-2026-12-01.md.
+
+## 27. Second stage-1 deploy (1 Dec 2026)
+- Owner said deploy again after the fixes. Final fixes: dead clicks (fix16),
+  ui-conformance seat ranking and employee empty states (fix17), claims test,
+  building table and golden wave 11 (fix19). Final head d2fe5f364 was pushed
+  to the tracked branch claude/quirky-wozniak-b7xkvr as a fast-forward and
+  deployed as dep-dc7cffk9v7es73b30trg; status live.
+- Gating on a fresh clone: build, CSP, lines, typecheck, leak-bank-hidden 14
+  of 14, golden 2 of 2, unit 590 files. Live smoke: CSP and 17 routes for hr
+  and gm zero violations; headline figures present; zero console or HTTP
+  errors. Rollback target stays 7744898; the previous deploy ec5f6ed54 is
+  also known good.
+- Blueprint sync still not run (owner has not said sync after "just deploy").
+- Lessons and open items are in docs/CONTROLLER-HANDOVER-2026-12-01.md,
+  section 7a.

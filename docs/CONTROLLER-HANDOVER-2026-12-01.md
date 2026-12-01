@@ -20,16 +20,26 @@ at least a month to start.
   URL: https://hr-payroll-demo-site-223y.onrender.com
 - Tracked branch: claude/quirky-wozniak-b7xkvr. Auto-deploy is OFF (keep it
   off: the owner asked for one deliberate deploy per stage, with a smoke test).
-- Stage 1 was pushed to the tracked branch at ec5f6ed54 (fast-forward) and
-  deploy dep-dc75f3s0916s73el1r1g was started by API on 1 Dec 2026, 05:13 UTC.
-  Result: the deploy went live (status "live", HTTP 200). A live-address CSP
-  and route smoke (hr and gm, 17 routes each, 6 PDF downloads, opening film)
-  passed with zero violations. Still to do from section 3: the header sync
-  and the short header smoke, and a fuller live smoke (console errors, failed
-  requests, headline figures on the live page) before the link is shared.
+- LIVE NOW: deploy dep-dc7cffk9v7es73b30trg at commit d2fe5f364 (second
+  stage-1 deploy, 1 Dec 2026, about 13:10 on the machine clock). It is a
+  fast-forward of the tracked branch from ec5f6ed54 (first deploy,
+  dep-dc75f3s0916s73el1r1g, now deactivated). Status live, HTTP 200.
+- Live smoke on d2fe5f364 (run from this session against the live URL):
+  CSP and route smoke, hr and gm, 17 routes each, 6 PDF downloads, opening
+  film: zero violations. Figure smoke as hr and gm: 933,730.94, 938,680.94,
+  908,430.94, 25,300.00 and 191,702.27 present; home "Waiting for a decision
+  4" present; zero console or page errors; zero HTTP >= 400. The hiring totals
+  and "2 stop pay" were not on the routes the smoke opened; they are covered
+  by the golden shard, which passed on this exact commit with every figure
+  line unchanged.
+- Gating on d2fe5f364 (fresh clone, no stale server): build, CSP check, lines,
+  typecheck, hr and gm leak shard 14 of 14, golden 2 of 2, full unit suite
+  590 of 590 files (agent run on the same commit).
+- Still NOT done: the blueprint sync (section 3 item 4). The live site does
+  not have the CSP, Permissions-Policy and HSTS headers until it runs.
 - Rollback target: commit 7744898, deploy dep-dc4ip27f3r2c73bhkt9g.
-- Candidate branch: claude/stage1-candidate (same commit as the deploy, plus
-  this handover). Local worktree was /tmp/wt3, branch stage1.
+- Candidate branch: claude/stage1-candidate (the deployed commit plus the
+  handover and ledger updates made after the deploy). Local worktree was /tmp/wt3, branch stage1.
 - Build command on Render: corepack enable && corepack prepare pnpm@10.28.0
   --activate && pnpm install --frozen-lockfile --filter "@payroll/web..." &&
   pnpm --filter @payroll/web build. Publish ./apps/web/dist.
@@ -159,6 +169,40 @@ claude/fix16-dead and claude/fix17-uiconf exist and what they hold):
   1366x768, 1280x720, 1440x900, every route, 3,312 loads, zero findings, on
   1b64ab4b9. It was adding a control-overlap check and running the 33-row
   demo path and a performance table. Ask it for its final report.
+
+## 7a. Lessons from the last day (do not repeat)
+
+- A STALE PREVIEW SERVER can make shards test the wrong build. The shard
+  script prints "server: reusing http://localhost:4173" for any listener, and
+  --rebuild does not change what that server serves. Before every e2e run,
+  check that nothing else is on the port (ss -ltnp) and that the listener's
+  cwd is your own worktree's apps/web. An earlier golden regeneration (wave 10)
+  probably ran against another worktree's build; wave 11 fixed it. TODO for
+  stage 2: make the shard check that a reused server serves this worktree.
+- The hidden-amounts leak walk waits 120 ms after a route change before its
+  first scan, so a lazily loaded route can be scanned while it still says
+  "Loading". A green leak shard therefore does not fully cover lazy routes.
+  TODO for stage 2: wait for the route to settle before the first scan.
+- #/desk/building shows energy in kWh as bare 4-digit numbers; they are not
+  money. They now sit beside their "Why this figure" button so the scan lets
+  them through. In Arabic the scan would still flag them (the scan only runs
+  in English). A kWh unit in moneyScan would be the clean fix.
+- The container restarted twice and background runs died; use short runs and
+  re-start them. Git and /tmp files survived.
+- Do not commit node_modules symlinks (one slipped into fix17 and was
+  removed) or e2e-progress artefacts; run git status before each commit.
+- Other open items found: ui-conformance audit rows for sales_manager and
+  service_manager (grant seats nobody holds in the demo, so the role menu
+  never offers them) were probably measured as HR before; these four seats are
+  not covered by any gate. Arabic org chart "N in the team" lines still show
+  English. Gate B overlap hits (about 18 spots on pay-run fines, team org,
+  reports, hirepol, comp-plan, setup packs, dashboard-exec) were not checked
+  one by one. CPU 4x Home load is about 4.0 to 4.4 s against the 4 s budget;
+  the single 9.7 MB route chunk is the lever (stage 2).
+- Shards not re-run on the final head (run them on a quiet machine, own
+  server): core, reports, people, time, intel, ui-conformance, nodead-clicks
+  quarter 1 (desktop), fail-open, blank ratchet, devices (WebKit). The leak
+  shards for najma, mirsal and elnilein were not run after the last fixes.
 
 ## 8. Test infrastructure (what a new session must know)
 
