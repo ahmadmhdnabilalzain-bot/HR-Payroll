@@ -23,6 +23,10 @@ export const WORDS = {
     "payslips are unchanged.",
   "متوقف: لا يُطبّق أي تقسيم في أي مكان. ملف الرواتب وكشوف الرواتب " +
     "بلا تغيير."],
+  turnOn: ["Turn on", "تشغيل"],
+  turnOff: ["Turn off", "إيقاف"],
+  noSlip: ["There is no payslip for you this month, so nothing to split.",
+    "لا يوجد كشف راتب لك هذا الشهر، فلا شيء لتقسيمه."],
   settingLabel: ["Pay to several accounts", "الدفع إلى عدة حسابات"],
   settingSave: ["Save", "حفظ"],
   settingSaved: ["Saved.", "تم الحفظ."],

@@ -19,6 +19,8 @@ import { basicOfCompany } from "./basic";
 import { branchDoc } from "./doc";
 import { baselineOf, branchesOf, IDEA, maySign, RULE_WORD, signerOf,
   type Branch, type Rule } from "./model";
+import { PoolSection } from "./PoolSection";
+import { poolDraftsOn } from "./pool";
 
 const STATE_KEY = { draft: "swDesk.bonusStateDraft",
   sent: "swDesk.bonusStateSent", signed: "swDesk.bonusStateSigned",
@@ -59,6 +61,7 @@ export function Bonus(p: { rest: string[] }) {
         all.filter((x) => x.state === "signed").length]]} />
       {id === undefined && <Form />}
       {id === undefined && <Compare list={[base, ...all]} />}
+      {id === undefined && poolDraftsOn() && <PoolSection />}
       {shown.length === 0 ? <Empty compact title={t("swW2F.bonusEmptyTitle")}
         why={t("swW2F.bonusEmptyWhy")} /> : (
         <ul className={s.list} aria-label={t("swDesk.bonusStatDrafts")}>

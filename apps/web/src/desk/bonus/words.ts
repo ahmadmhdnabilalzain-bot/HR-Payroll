@@ -5,8 +5,8 @@ export type Say = (key: string, vars?: Vars) => string;
 
 // NEEDS NATIVE REVIEW: the Arabic is authored by Claude.
 /** The words of the bonus pool drafts. An Arabic key exists for every
- * English one, with the same {placeholders}. Nothing here says
- * "approved": a pool is signed off, declined, or waiting. */
+ * English one, with the same {placeholders}. A pool is signed off,
+ * declined, or waiting. */
 export const EN: Record<string, string> = {
   "p.head": "Pool drafts by period",
   "p.lede": "Split one pool over departments or grades, then adjust " +
@@ -62,7 +62,6 @@ export const EN: Record<string, string> = {
   "p.errOutside": "Only people in this envelope can be changed.",
   "p.noRating": "No mid-year rating",
   "p.measureRating": "Rating {n}",
-  "p.measureBasic": "Basic pay {n}",
   "p.measureEqual": "One share",
   "p.stDraft": "A draft",
   "p.stSent": "Waiting for sign-off",
@@ -91,7 +90,6 @@ export const EN: Record<string, string> = {
   "x.none": "No weight, so nothing.",
   "x.adjusted": "This envelope was adjusted by hand. Its total still " +
     "equals the envelope.",
-  "x.envNow": "The envelope is {amount}, set when the draft was saved.",
 };
 
 export const AR: Record<string, string> = {
@@ -147,7 +145,6 @@ export const AR: Record<string, string> = {
   "p.errOutside": "يمكن تغيير الأشخاص الموجودين في هذا المظروف فقط.",
   "p.noRating": "لا يوجد تقييم في منتصف العام",
   "p.measureRating": "التقييم {n}",
-  "p.measureBasic": "الراتب الأساسي {n}",
   "p.measureEqual": "حصة واحدة",
   "p.stDraft": "مسودة",
   "p.stSent": "في انتظار التوقيع",
@@ -175,7 +172,6 @@ export const AR: Record<string, string> = {
   "x.sum": "كل المظاريف معاً تساوي المجمع تماماً.",
   "x.none": "لا وزن، فلا شيء.",
   "x.adjusted": "عُدّل هذا المظروف يدوياً. وإجماليه ما زال يساوي المظروف.",
-  "x.envNow": "المظروف {amount}، كما حُدد عند حفظ المسودة.",
 };
 
 /** The page's words in the page's language. */

@@ -1,0 +1,89 @@
+/* Pay to several accounts. Type sizes only 12, 13, 15, 17, 22, 28 px;
+   tap targets 44 px. Reuses shared buttons (ui/button.module.css). */
+.frame {
+  display: grid;
+  gap: 16px;
+  padding: 0 16px;
+  max-width: 720px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.h2 {
+  font-size: 17px;
+  margin: 8px 0 0;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.input {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.muted {
+  font-size: 13px;
+  opacity: 0.75;
+  margin: 0;
+}
+
+.problem {
+  font-size: 13px;
+  color: #a32020;
+  margin: 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.card {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+
+.sums {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.sums dt,
+.sums dd {
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: #1f6f8b;
+  }
+}

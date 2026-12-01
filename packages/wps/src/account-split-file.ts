@@ -54,6 +54,7 @@ export function generateSifWithAccountSplits(batch: SifBatch,
   const lines: string[] = [];
   let edrCount = 0;
   let sum = 0n;
+  let matched = 0;
   for (const emp of batch.employees) {
     const key = strip(emp.edr.personId);
     if (seen.has(key)) {
@@ -64,6 +65,7 @@ export function generateSifWithAccountSplits(batch: SifBatch,
     // Each employee alone goes through generateSif's own checks.
     generateSif({ ...batch, employees: [emp] }, layout);
     const shares = splitFor(splits, emp.edr.personId);
+    if (shares !== undefined) matched += 1;
     const edrs = shares === undefined ? [emp] : toLines(emp, shares);
     for (const e of edrs) {
       lines.push(edrLine(e.edr, layout));
@@ -73,6 +75,10 @@ export function generateSifWithAccountSplits(batch: SifBatch,
       edrCount += 1;
       sum += e.edr.fixed + e.edr.variable;
     }
+  }
+  if (matched !== Object.keys(splits).length) {
+    throw new EngineError("SPLIT_UNKNOWN_PERSON",
+      "A split names a person who is not in this batch", {});
   }
   const total = fils(sum);
   const ref = batch.reference === undefined ? {}
