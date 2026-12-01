@@ -8,6 +8,7 @@ import { b6AreaOn } from "../b6/gate";
 import { talentAreaOn } from "../talentx/switch/mirror";
 import { xtraAreaOn } from "../engage/xtra/mirror";
 import { perfAreaOn } from "../perf/switches/mirror";
+import { hireplusAreaOn } from "../hireplus/mirror";
 import { areaOn } from "../tenant/modules";
 import { VIEWS } from "../views";
 import { ALL_AREAS } from "./areas";
@@ -132,11 +133,25 @@ export function mayOpen(role: Viewer, r: AreaRoute): boolean {
     keyOf(a.route).length <= path.length &&
     keyOf(a.route).every((x, i) => path[i] === x));
   if (root.length > 0) return root.some((a) => roleAllows(a, seat));
-  const front = UNLISTED[r.section];
+  const front = UNLISTED[r.section] ?? HIRE_FRONTS[r.section];
   if (front === undefined) return true;
   const a = ALL_AREAS.find((x) => x.id === front);
   return a !== undefined && roleAllows(a, role);
 }
+
+/**
+ * The bare front of each hiring extra's section (`#/hire-stages`, and
+ * so on). Their areas have one-part routes, which the longest-prefix
+ * match above skips, so the front is checked against its own area here.
+ * Without this a refused seat would open the page by typing the URL.
+ */
+const HIRE_FRONTS: Partial<Record<string, string>> = {
+  "hire-stages": "hireplus.stages.editor",
+  "internal-jobs": "hireplus.internal.board",
+  "job-boards": "hireplus.boards.list",
+  "verify-orders": "hireplus.verifylink.orders",
+  "hire-extras": "hireplus.setup",
+};
 
 /**
  * True when one of the grants opens this path (the longest area route
@@ -188,6 +203,7 @@ export function isReachable(a: Area, role: Viewer): boolean {
   if (!perfAreaOn(a.id)) return false;
   if (!featureAreaOn(a.id)) return false;
   if (!xtraAreaOn(a.id)) return false;
+  if (!hireplusAreaOn(a.id)) return false;
   if (a.module !== undefined && !moduleOn(a.module)) return false;
   if (a.flag !== undefined && !moduleOnById(a.flag)) return false;
   if (!roleAllows(a, role)) return false;

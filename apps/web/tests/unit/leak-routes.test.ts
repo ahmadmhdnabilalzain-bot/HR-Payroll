@@ -8,6 +8,8 @@ import { buildDemoData } from "../../src/demo/data/adapter";
 import { INITIAL, type Role } from "../../src/demo/state";
 import { registry } from "../../src/kernel/registry";
 import { mirrorXtra, resetXtra } from "../../src/engage/xtra/mirror";
+import { mirrorHireplus, resetHireplus, type HirePlusOn }
+  from "../../src/hireplus/mirror";
 import { areasFor, mayOpen, routeOf } from "../../src/nav/registry";
 import { GRANTS, type Seat } from "../../src/nav/seats";
 import { B8_FEATURE_IDS, FEATURE_OFF, mirrorFeatures, resetFeatures }
@@ -36,6 +38,9 @@ const DIR = resolve(process.cwd(), "e2e/leak-routes.d");
  * development plans (off by default) and the succession person, role and
  * pool pages (on by default, kept out of DIR so the golden walk never
  * changes). The leak scan switches them on before it walks them.
+ * The routes behind the six hiring switches are in the same folder; they
+ * are kept out of DIR too (the golden text reads DIR and the switches are
+ * OFF there). The leak scan turns the switches on before it walks them.
  */
 const ON_DIR = resolve(process.cwd(), "e2e/leak-routes.s");
 /** Routes of the C4 switches (sso, webhooks, notices): c4.json. */
@@ -54,6 +59,9 @@ const isB6Route = (h: string): boolean => B6_SECTIONS.some((x) =>
  * values), all on: the leak scan switches them on before it walks them. */
 const PERF_ALL: PerfOn = Object.fromEntries(
   PERF_IDS.map((id) => [id, true])) as PerfOn;
+/** The six hiring switches, all on. */
+const HIRE_ALL_ON: HirePlusOn = { stages: true, internal: true,
+  boards: true, video: true, tags: true, verifylink: true };
 /**
  * One file per other tenant (`najma.json`): that tenant's full list for
  * every seat, walked by the `?tenant=` pass of the leak scan and the
@@ -108,6 +116,7 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
       B8_FEATURE_IDS.map((f) => [f, true])), sso: true, webhooks: true,
       notices: true });
     mirrorPerf(PERF_ALL);
+    mirrorHireplus(HIRE_ALL_ON);
   }
   try {
     return routesOfNow(role, on);
@@ -116,6 +125,7 @@ function routesOf(role: Seat, on = false): [string, string | null][] {
     mirrorB6(B6_OFF);
     resetFeatures();
     resetPerf();
+    resetHireplus();
   }
 }
 
@@ -227,6 +237,34 @@ describe("the route list the leak scan walks", () => {
         expect(JSON.parse(readFileSync(resolve(DIR, `${m}.json`), "utf8")))
           .toEqual(p);
       }
+    });
+
+  it("the switched-on files hold exactly the routes that need a hiring switch",
+    () => {
+      const parts: Record<string, Record<string, string[]>> = {};
+      for (const x of SEATS) {
+        const base = new Set(now[x.name] ?? []);
+        for (const [h, area] of routesOf(x.seat, true)) {
+          if (base.has(h)) continue;
+          const m = area === null ? "core" : owner.get(area) ?? "core";
+          ((parts[m] ??= {})[x.name] ??= []).push(h);
+        }
+      }
+      if (process.env["LEAK_ROUTES_WRITE"] === "1") {
+        mkdirSync(ON_DIR, { recursive: true });
+        for (const f of readdirSync(ON_DIR)) rmSync(resolve(ON_DIR, f));
+        for (const [m, p] of Object.entries(parts)) {
+          writeFileSync(resolve(ON_DIR, `${m}.json`),
+            JSON.stringify(p, null, 1) + "\n");
+        }
+      }
+      expect(readdirSync(ON_DIR).sort())
+        .toEqual(Object.keys(parts).map((m) => `${m}.json`).sort());
+      for (const [m, p] of Object.entries(parts)) {
+        expect(JSON.parse(readFileSync(resolve(ON_DIR, `${m}.json`),
+          "utf8"))).toEqual(p);
+      }
+      expect(Object.keys(parts)).toContain("hirestages");
     });
 
   it("the files together hold exactly the routes of every seat", () => {
