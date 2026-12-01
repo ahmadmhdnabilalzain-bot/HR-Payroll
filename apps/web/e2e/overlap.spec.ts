@@ -18,7 +18,7 @@ import { scan, type Found } from "./overlap-scan";
  * pill is docked in the top bar by the visual-design branch.
  *
  * Output: a per-route count printed for each seat and size, and every
- * finding in e2e-progress/overlap-<seat>-<size>.json (git-ignored).
+ * finding in e2e-progress/overlap-<seat>-<size>.ndjson (git-ignored).
  *
  * Environment: OVERLAP_ROUTES=<text> walks only the routes that contain
  * the text. OVERLAP_SHOTS=<dir> saves a crop of each finding there.
@@ -125,8 +125,9 @@ test.describe("controls keep clear of each other", () => {
           }
           const dir = join(import.meta.dirname, "..", "e2e-progress");
           mkdirSync(dir, { recursive: true });
-          writeFileSync(join(dir, `overlap-${role}-${size}.json`),
-            JSON.stringify(hits, null, 2));
+          // One finding per line: the line-length check reads .json.
+          writeFileSync(join(dir, `overlap-${role}-${size}.ndjson`),
+            hits.map((h) => JSON.stringify(h)).join("\n") + "\n");
           const count = (g: string): number => hits.filter((h) =>
             h.group === g).length;
           console.log(`overlap ${role} ${size}: pill ${count("pill")}, ` +

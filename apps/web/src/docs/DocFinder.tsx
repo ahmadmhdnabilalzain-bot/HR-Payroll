@@ -56,9 +56,10 @@ export function DocFinder() {
         ...GROUPS.map((g) => ({ id: g.id, label: t(g.label),
           match: g.has }))]}
       columns={[
-        { key: "d", label: t("swProMeDocs.docDocument"), render: (d) => (
-          <OpenDocument kind={d.kind} subject={d.subject}>
-            {d.title}</OpenDocument>) },
+        // The row is the link to this document (rowHref); the name is
+        // plain text so no link sits inside that row link.
+        { key: "d", label: t("swProMeDocs.docDocument"),
+          render: (d) => d.title },
         { key: "h", label: t("swProMeDocs.docFindHolder"),
           render: (d) => d.holderName },
         { key: "n", label: t("swProMeDocs.docFindNumber"),

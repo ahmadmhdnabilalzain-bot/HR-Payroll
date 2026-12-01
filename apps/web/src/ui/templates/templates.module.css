@@ -490,36 +490,57 @@ li + li > .row::before {
 }
 
 @media (hover: hover) {
-  a.row:hover {
+  .row[data-row-box]:hover {
     background: var(--color-surface-secondary);
   }
 
-  a.row:hover::before,
-  li:hover > a.row::before,
-  li:hover + li > a.row::before {
+  .row[data-row-box]:hover::before,
+  li:hover > .row[data-row-box]::before,
+  li:hover + li > .row[data-row-box]::before {
     inset-inline: 0;
     background: var(--color-border);
   }
 }
 
-a.row:focus-visible::before {
+.row[data-row-box]:has(.rowLink:focus-visible)::before {
   inset-inline: 0;
 }
 
-a.row:active {
+.row[data-row-box]:has(.rowLink:active) {
   background: var(--color-surface-secondary);
 }
 
 /* The row whose record was open last: marked when you come back, by a
  * tint and a full hairline round the row (no side stripe). */
-a.row[aria-current="true"] {
+.row[data-row-box]:has(.rowLink[aria-current="true"]) {
   background: var(--color-surface-secondary);
   border: var(--hw, 1px) solid var(--color-border);
 }
 
-a.row:focus-visible {
+.row[data-row-box]:has(.rowLink:focus-visible) {
   outline: 2px solid var(--color-focus, var(--color-text));
   outline-offset: -2px;
+}
+
+/* The row's link covers the whole row (the stretched-link pattern);
+ * links and buttons inside the row lie above it. */
+.rowLink {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.row[data-row-box] a:not(.rowLink),
+.row[data-row-box] button {
+  position: relative;
+  z-index: 1;
 }
 
 /* Cells wrap rather than cut: a row grows to two lines if it must. */
@@ -565,12 +586,12 @@ a.row:focus-visible {
 }
 
 @media (hover: hover) {
-  .actRow:has(> a.row:hover) {
+  .actRow:has(> .row[data-row-box]:hover) {
     background: var(--color-surface-secondary);
   }
 }
 
-.actRow:has(> a.row:active) {
+.actRow:has(> .row[data-row-box]:has(.rowLink:active)) {
   background: var(--color-surface-secondary);
 }
 

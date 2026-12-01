@@ -87,6 +87,19 @@ export function scan(): Found[] {
     Math.min(a.right, b.right) - Math.max(a.left, b.left),
     Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top),
   ];
+  const clippedAt = (e: Element, x: number, y: number): boolean => {
+    for (let s = e.parentElement; s !== null; s = s.parentElement) {
+      const o = getComputedStyle(s);
+      if (!/(auto|scroll|hidden|clip)/.test(o.overflowX + o.overflowY)) {
+        continue;
+      }
+      const sr = s.getBoundingClientRect();
+      if (x < sr.left || x > sr.right || y < sr.top || y > sr.bottom) {
+        return true;
+      }
+    }
+    return false;
+  };
   const related = (top: Element, c: Element): boolean =>
     c.contains(top) || top.contains(c);
 
@@ -170,6 +183,8 @@ export function scan(): Found[] {
       const py = (Math.max(ra.top, rb.top) +
         Math.min(ra.bottom, rb.bottom)) / 2;
       if (px < 0 || px > vw || py < headerBottom || py > vh) continue;
+      // A control clipped by a scroller at this point is not drawn there.
+      if (clippedAt(A.el, px, py) || clippedAt(B.el, px, py)) continue;
       const top = document.elementFromPoint(px, py);
       if (top === null) continue;
       if (!related(top, A.el) && !related(top, B.el)) continue;
@@ -188,6 +203,8 @@ export function scan(): Found[] {
     if (!inView(r)) continue;
     const px = (r.left + r.right) / 2;
     const py = (r.top + r.bottom) / 2;
+    // Clipped by a scroller at its centre: nothing there to cover.
+    if (clippedAt(c.el, px, py)) continue;
     const top = document.elementFromPoint(px, py);
     if (top === null || related(top, c.el)) continue;
     const cover = top.closest(SEL);
