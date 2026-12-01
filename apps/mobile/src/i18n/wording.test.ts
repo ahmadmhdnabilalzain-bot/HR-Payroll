@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ar } from "./ar";
 import { en } from "./en";
+import { DEMO_PUSH } from "../core/push";
 import type { Msg } from "./types";
 
 /**
@@ -10,24 +11,27 @@ import type { Msg } from "./types";
 const EN: Record<string, Msg> = en;
 const AR: Record<string, Msg> = ar;
 
-/** The only English value allowed to contain "approv" (a nav title). */
-const ALLOWED_EN = new Set(["Approvals"]);
-const APPROVE_EN = /\bapprov/i;
+/** No English visible text says approve, approval or approved. */
+const APPROVE_EN = /approv/i;
 const APPROVED_AR = ["موافق", "موافقة"];
 
 const texts = (m: Msg): string[] =>
   typeof m === "string" ? [m] : Object.values(m);
 
 describe("product wording", () => {
-  it("never says approve or approved in English", () => {
+  it("never says approve, approval or approved in English", () => {
     const bad: string[] = [];
     for (const [key, m] of Object.entries(EN)) {
       for (const s of texts(m)) {
-        if (ALLOWED_EN.has(s)) continue;
         if (APPROVE_EN.test(s)) bad.push(`${key}: ${s}`);
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  it("keeps the demo push text free of the same words", () => {
+    const english = [DEMO_PUSH.title.en, DEMO_PUSH.body.en];
+    expect(english.filter((s) => APPROVE_EN.test(s))).toEqual([]);
   });
 
   it("never says the approved word in Arabic", () => {

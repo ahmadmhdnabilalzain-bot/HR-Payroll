@@ -32,7 +32,8 @@ export function ClockCard(p: ClockCardProps) {
         <View style={{ gap: space.s1 }}>
           <Text variant="meta" tone="muted">{t("today.shift.caption")}</Text>
           <Text variant="body">
-            {t(card.shift.key, card.shift.params)}
+            {t(card.shift.key, card.shift.name === null ? card.shift.params
+              : { ...card.shift.params, label: t(card.shift.name) })}
           </Text>
         </View>
         <View style={{ gap: space.s1 }}>

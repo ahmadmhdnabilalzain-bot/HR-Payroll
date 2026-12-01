@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import { ar } from "../../i18n/ar";
 import { en } from "../../i18n/en";
 import type { ShiftView, TodayView } from "../views";
-import { clockCard, shiftText, type ShiftKey } from "./clock-card";
+import {
+  clockCard, shiftText, type ShiftKey, type ShiftNameKey,
+} from "./clock-card";
 
 const day: ShiftView = {
-  label: "Day", start: 480, end: 1020, breakMinutes: 60,
+  id: "sh-hq", label: "Day", start: 480, end: 1020, breakMinutes: 60,
 };
 
 const today = (over: Partial<TodayView>): TodayView => ({
@@ -19,6 +21,7 @@ describe("shiftText", () => {
       key: "today.shift.line",
       params: { label: "Day", start: "08:00", end: "17:00",
         breakMinutes: 60 },
+      name: "shift.sh-hq",
     });
   });
 
@@ -27,12 +30,13 @@ describe("shiftText", () => {
     expect(s).toEqual({
       key: "today.shift.lineNoBreak",
       params: { label: "Day", start: "08:00", end: "17:00" },
+      name: "shift.sh-hq",
     });
   });
 
   it("says rest day for no shift", () => {
     expect(shiftText(null)).toEqual({ key: "today.shift.rest",
-      params: {} });
+      params: {}, name: null });
   });
 
   it("rejects a bad break and a bad minute", () => {
@@ -62,5 +66,27 @@ describe("clockCard shift", () => {
   it("gives rest day on a day off", () => {
     const c = clockCard(today({ shift: null }), "en");
     expect(c.shift.key).toBe("today.shift.rest");
+  });
+});
+
+describe("shift names come from the catalogue", () => {
+  const NAMES: ShiftNameKey[] = ["shift.sh-hq", "shift.sh-branch",
+    "shift.sh-it-night", "shift.sh-late", "shift.sh-night"];
+  const ARABIC = /[\u0600-\u06FF]/;
+
+  it("names a known shift by its catalogue key", () => {
+    expect(shiftText(day).name).toBe("shift.sh-hq");
+  });
+
+  it("falls back to the roster label for an unknown shift id", () => {
+    expect(shiftText({ ...day, id: "sh-unknown" }).name).toBeNull();
+  });
+
+  it("has an English and an Arabic name for every roster shift", () => {
+    for (const k of NAMES) {
+      expect(typeof en[k]).toBe("string");
+      expect(ARABIC.test(String(ar[k]))).toBe(true);
+      expect(ARABIC.test(String(en[k]))).toBe(false);
+    }
   });
 });

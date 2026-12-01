@@ -10,4 +10,9 @@ export const arClock: Record<keyof typeof enClock, Msg> = {
     "وردية {label}، من {start} إلى {end}، استراحة {breakMinutes} د",
   "today.shift.lineNoBreak": "وردية {label}، من {start} إلى {end}",
   "today.shift.rest": "يوم راحة",
+  "shift.sh-hq": "نهاري بالمقر الرئيسي",
+  "shift.sh-branch": "نهاري بالفرع",
+  "shift.sh-it-night": "نافذة تحديث تقنية المعلومات",
+  "shift.sh-late": "متأخر",
+  "shift.sh-night": "ليلي",
 };

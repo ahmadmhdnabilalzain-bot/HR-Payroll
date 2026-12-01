@@ -56,6 +56,9 @@ export interface TodayView {
 
 /** Today's shift as the roster has it (minutes from midnight). */
 export interface ShiftView {
+  /** The roster's shift id; the phone names known shifts in its catalogue. */
+  id: string;
+  /** The roster's own English name, used only if the id is unknown. */
   label: string;
   start: number;
   end: number;

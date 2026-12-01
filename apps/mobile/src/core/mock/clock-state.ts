@@ -16,7 +16,7 @@ const eventsOf = (ctx: MockCtx, id: string): ClockEventView[] =>
 function shiftOf(c: DemoCompany, id: string): ShiftView | null {
   const s = clockShift(c, id, AS_OF);
   if (s === null || !s.working) return null;
-  return { label: s.label, start: s.start, end: s.end,
+  return { id: s.shiftId, label: s.label, start: s.start, end: s.end,
     breakMinutes: s.breakMinutes };
 }
 
