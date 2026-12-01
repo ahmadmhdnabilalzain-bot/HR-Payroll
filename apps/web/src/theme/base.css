@@ -55,6 +55,21 @@ select {
   color: inherit;
 }
 
+/* A select is as wide as its longest option; on a narrow screen it
+ * and the label or grid cell around it give way instead. */
+select {
+  max-inline-size: 100%;
+}
+
+:is(label, div):has(> select) {
+  min-inline-size: 0;
+  /* WebKit counts a select's long option text as page overflow even
+   * when the select itself is narrowed; clip it, with room left for
+   * the focus ring. */
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
 button {
   cursor: pointer;
 }
