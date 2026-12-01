@@ -60,8 +60,9 @@ test("HR switches it on; a changed distance needs a reason and is flagged",
     const sheet = page.getByRole("dialog");
     await sheet.getByLabel("From place").selectOption({ index: 1 });
     await sheet.getByLabel("To place").selectOption({ index: 4 });
-    await expect(sheet.getByLabel("Distance (km)", { exact: true })).not.toHaveValue("");
-    await expect(sheet.getByLabel("Distance (km)", { exact: true })).not.toBeEditable();
+    const km = sheet.getByLabel("Distance (km)", { exact: true });
+    await expect(km).not.toHaveValue("");
+    await expect(km).not.toBeEditable();
     await sheet.getByRole("button", { name: "Why this figure" }).click();
     await expect(page.getByText("Demo distance connector").first())
       .toBeVisible();

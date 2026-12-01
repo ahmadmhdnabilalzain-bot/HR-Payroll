@@ -51,7 +51,7 @@ const keyOf = (r: AreaRoute): string[] => [r.section, ...(r.rest ?? [])];
  */
 const UNLISTED: Partial<Record<Section, string>> = {
   "pay-run": "pay.run", reports: "reports.all", setup: "setup.company",
-  me: "me.profile", intel: "intel.whatif",
+  me: "me.profile", intel: "intel.whatif", readers: "time.readers",
 };
 
 /**
