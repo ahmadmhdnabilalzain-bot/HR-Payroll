@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./clock": "./src/clock.ts",
+    "./site-area": "./src/site-area.ts",
     "./agent": "./src/agent.ts",
     "./devices": "./src/devices/index.ts"
   },
