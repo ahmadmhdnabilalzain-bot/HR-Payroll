@@ -44,6 +44,7 @@ function Page(p: { title: string; t: Table; figure: string; csv: string;
 /** X-pension: UAE nationals' GPSSA contributions, as we read them. */
 export function PensionContributionsScreen() {
   const { lang } = useLocale();
+  const { state } = useDemo();
   const say = useWords();
   const v = usePension();
   const t = useMemo(() => pensionTable(v, lang), [v, lang]);
@@ -55,7 +56,7 @@ export function PensionContributionsScreen() {
     pdf={gcc.off ? undefined : { sections: gccPdfSections(gcc, lang) }} />
   {!gcc.off && <GccSection t={gcc} title={say("g.title")}
     csv={`pension-contributions-gcc-${stamp}.csv`} />}
-  <PensionJournal /></>;
+  {state.featureOn["pension-extras"] && <PensionJournal />}</>;
 }
 
 /** GCC nationals: a section of its own, with its own totals line. */

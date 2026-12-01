@@ -1,6 +1,11 @@
 import { GPSSA_PACKS } from "@payroll/engine";
 import { describe, expect, it } from "vitest";
-import { RATE_ROWS, openRows, rowParam } from "../../src/pension/rate-table";
+import {
+  RATE_ROWS,
+  openRows,
+  percentOf,
+  rowParam,
+} from "../../src/pension/rate-table";
 import { EN, AR } from "../../src/pension/words";
 
 /**
@@ -59,5 +64,28 @@ describe("GPSSA rate table", () => {
       expect(EN[k]).toBeTruthy();
       expect(AR[k]).toBeTruthy();
     }
+  });
+
+  it("has a rate.val key in both languages for every text row", () => {
+    for (const r of RATE_ROWS.filter((x) => x.kind === "text")) {
+      const k = `rate.val.${r.id}` as keyof typeof EN;
+      expect(EN[k]).toBeTruthy();
+      expect(AR[k]).toBeTruthy();
+    }
+  });
+
+  it("says Needs confirmation or Confirmed, in both languages", () => {
+    expect(EN["rate.status.open"]).toBe("Needs confirmation");
+    expect(EN["rate.status.confirmed"]).toBe("Confirmed");
+    expect(AR["rate.status.open"]).toBeTruthy();
+    expect(AR["rate.status.confirmed"]).toBeTruthy();
+  });
+
+  it("shows basis points as exact percentages", () => {
+    expect(percentOf("1100")).toBe("11%");
+    expect(percentOf("1150")).toBe("11.5%");
+    expect(percentOf("1105")).toBe("11.05%");
+    expect(percentOf("250")).toBe("2.5%");
+    expect(percentOf("0")).toBe("0%");
   });
 });

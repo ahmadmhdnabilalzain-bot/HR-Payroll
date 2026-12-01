@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { findMoney } from "../src/ui/moneyScan";
 import { leakRoutes } from "./leak-routes";
+import { switchPensionExtrasOn } from "./pension-extras-helpers";
 
 /**
  * With "Hide amounts" on, the pension screens show no figure: the
@@ -93,6 +94,7 @@ test("no amount shows while hidden on the pension screens",
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 }).first())
       .toBeVisible();
+    await switchPensionExtrasOn(page);
 
     await computeSample(page);
     await go(page, "#/reports/pension-contributions");

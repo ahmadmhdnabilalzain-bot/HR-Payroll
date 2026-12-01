@@ -1,21 +1,24 @@
 /**
- * The three optional features that the Setup switches turn on: the
- * project management module, the revenue forecast and the demo
- * connectors. The navigation registry and the section views have no
- * state in hand (they take only a role or a section name), so the switch
- * slice writes the current switches here whenever they change, and
- * `featureAreaOn` and `featureSectionOn` read them. Writing the same
- * value twice is harmless (as talentx/switch/mirror.ts). OFF by default.
+ * The four optional features that the Setup switches turn on: the
+ * project management module, the revenue forecast, the demo connectors
+ * and the pension extras (the GPSSA rate table and the pension journal,
+ * shown inline on the pension pages; it owns no area). The navigation
+ * registry and the section views have no state in hand (they take only
+ * a role or a section name), so the switch slice writes the current
+ * switches here whenever they change, and `featureAreaOn` and
+ * `featureSectionOn` read them. Writing the same value twice is harmless
+ * (as talentx/switch/mirror.ts). OFF by default.
  */
-export type FeatureId = "projects" | "forecast" | "demo-connectors";
+export type FeatureId = "projects" | "forecast" | "demo-connectors" |
+  "pension-extras";
 
 export const FEATURE_IDS: readonly FeatureId[] = ["projects", "forecast",
-  "demo-connectors"];
+  "demo-connectors", "pension-extras"];
 
 export type FeatureOn = Record<FeatureId, boolean>;
 
 export const FEATURE_OFF: FeatureOn = { projects: false, forecast: false,
-  "demo-connectors": false };
+  "demo-connectors": false, "pension-extras": false };
 
 let current: FeatureOn = { ...FEATURE_OFF };
 

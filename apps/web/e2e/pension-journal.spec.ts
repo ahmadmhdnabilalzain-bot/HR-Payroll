@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { switchPensionExtrasOn } from "./pension-extras-helpers";
 
 /**
  * The pension journal on the pension report (LEDGER 24cx, follow-on).
@@ -41,7 +42,9 @@ async function mainText(page: Page): Promise<string> {
 
 test("HR prepares the pension journal once; it waits in Journals",
   async ({ page }) => {
-    await page.goto("/#/paypolicy");
+    await page.goto("/");
+    await switchPensionExtrasOn(page);
+    await go(page, "#/paypolicy");
     await page.getByRole("checkbox", { name: /Compute pension/ }).check();
     await page.getByRole("button", { name: "Save pension settings" })
       .click();

@@ -106,6 +106,21 @@ export function rowParam(row: RateRow): RuleParam | null {
   return v ?? null;
 }
 
+/**
+ * A rate in basis points as a percentage, in integer arithmetic only:
+ * 1100 is "11%", 1150 is "11.5%", 1105 is "11.05%". A value that is not
+ * whole bps is not expected; it is shown as the pack gives it.
+ */
+export function percentOf(bps: string): string {
+  if (!/^\d+$/.test(bps)) return bps;
+  const b = BigInt(bps);
+  const whole = b / 100n;
+  const rest = b % 100n;
+  if (rest === 0n) return `${whole}%`;
+  const frac = rest.toString().padStart(2, "0").replace(/0+$/, "");
+  return `${whole}.${frac}%`;
+}
+
 /** Rows that still need confirmation, for the settings screen. */
 export function openRows(rows: readonly RateRow[] = RATE_ROWS): number {
   return rows.filter((r) => r.status === "needs-confirmation").length;

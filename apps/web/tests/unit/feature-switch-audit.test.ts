@@ -14,8 +14,8 @@ const make: AuditCtx["make"] = (action, area, subject, summary) =>
 const ctx = (who: string): AuditCtx => ({ s: {} as never, d: {} as never,
   make, who });
 
-const act = (feature: "projects" | "forecast" | "demo-connectors",
-  on: boolean): FeatureSwitchAction => ({ type: "feature-switch", feature,
+const act = (feature: "projects" | "forecast" | "demo-connectors" |
+  "pension-extras", on: boolean): FeatureSwitchAction => ({ type: "feature-switch", feature,
   on, by: "emp-001", role: "hr", at: "2026-12-01" });
 
 describe("feature switches: audit lines", () => {
@@ -29,7 +29,8 @@ describe("feature switches: audit lines", () => {
   });
 
   it("writes no amount and no currency in any line", () => {
-    const all = ["projects", "forecast", "demo-connectors"] as const;
+    const all = ["projects", "forecast", "demo-connectors",
+      "pension-extras"] as const;
     for (const feature of all) {
       for (const on of [true, false]) {
         const line = featureSwitchAudit(act(feature, on), ctx("Ana"));

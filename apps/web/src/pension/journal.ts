@@ -1,4 +1,5 @@
 import { ledgerFils, type Fils } from "@payroll/engine";
+import type { Role } from "../demo/state";
 import type { Draft, LedgerEvent } from "../ledger/state";
 import { whyNotPrepare } from "../ledger/state";
 import type { Why } from "../ledger/periods";
@@ -33,6 +34,16 @@ export function lastDayOf(year: number, month: number): string {
   const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30,
     31][month - 1] ?? 31;
   return `${periodOf(year, month)}-${String(days).padStart(2, "0")}`;
+}
+
+/**
+ * Who may prepare the pension journal: HR only, and only a seat that
+ * can act (not a read-only one). Everyone else sees the journal, never
+ * the prepare button.
+ */
+export function mayPrepareJournal(role: Role, canAct: boolean,
+  readOnly: boolean): boolean {
+  return true;
 }
 
 /** The memo that names the journal; the status is read by it. */

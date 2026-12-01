@@ -4,6 +4,7 @@ import type { LedgerEvent } from "../../src/ledger/state";
 import {
   periodOf,
   lastDayOf,
+  pensionMemo,
   planPensionJournal,
   whyNotPensionJournal,
 } from "../../src/pension/journal";
@@ -175,5 +176,37 @@ describe("pension journal: nothing when the switch is off", () => {
     const view = viewOf({ pensionComputed: 0 });
     expect(planPensionJournal(view)).toBeNull();
     expect(whyNotPensionJournal(view, [], [])).toBe("pension-nothing");
+  });
+});
+
+describe("pension journal: the exact refusals and the balance", () => {
+  it("a soft-closed month refuses with soft-closed-month exactly", () => {
+    const view = viewOf({ month: 10 });
+    expect(whyNotPensionJournal(view, [], softClose("2026-10")))
+      .toBe("soft-closed-month");
+  });
+
+  it("a closed month refuses with closed-month exactly", () => {
+    expect(whyNotPensionJournal(viewOf({ month: 9 }), [], []))
+      .toBe("closed-month");
+  });
+
+  it("the lines balance in fils for each set of figures", () => {
+    const figures: [bigint, bigint][] = [[1n, 1n],
+      [123456789n, 987654321n], [99n, 1n]];
+    for (const [employee, employer] of figures) {
+      const plan = planPensionJournal(viewOf({ employee, employer }))!;
+      const debit = plan.draft.lines.reduce((s, l) => s + l.debit, 0n);
+      const credit = plan.draft.lines.reduce((s, l) => s + l.credit, 0n);
+      expect(debit, `${employee}/${employer}`).toBe(credit);
+      expect(debit, `${employee}/${employer}`).toBe(employee + employer);
+    }
+  });
+
+  it("the memo names the period", () => {
+    const plan = planPensionJournal(viewOf())!;
+    expect(plan.draft.memo).toBe("Pension journal 2026-11");
+    expect(plan.draft.memo).toContain(plan.period);
+    expect(pensionMemo(plan.period)).toBe(plan.draft.memo);
   });
 });

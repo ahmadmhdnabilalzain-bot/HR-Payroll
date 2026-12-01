@@ -2,7 +2,13 @@ import { fils } from "@payroll/engine";
 import type { ReactNode } from "react";
 import s from "../intel/workforce/intel.module.css";
 import { Money } from "../ui/Money";
-import { RATE_ROWS, type RateRow, openRows, rowParam } from "./rate-table";
+import {
+  RATE_ROWS,
+  type RateRow,
+  openRows,
+  percentOf,
+  rowParam,
+} from "./rate-table";
 import { useWords, type Say, type WordKey } from "./words";
 
 /**
@@ -43,7 +49,7 @@ function valueOf(row: RateRow, say: Say): ReactNode {
   if (row.kind === "text") return say(`rate.val.${row.id}` as WordKey);
   const v = rowParam(row)?.value;
   if (v === null || v === undefined) return say("rate.status.open");
-  if (row.kind === "bps") return `${Number(v) / 100}%`;
+  if (row.kind === "bps") return percentOf(String(v));
   return <Money value={fils(BigInt(String(v)))} size="sm" tween={false} />;
 }
 

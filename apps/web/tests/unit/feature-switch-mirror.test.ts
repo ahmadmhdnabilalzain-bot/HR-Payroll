@@ -74,7 +74,7 @@ describe("feature switches: the mirror", () => {
       expect(featureAreaOn("pay.forecast")).toBe(false);
       flipTo("demo-connectors", true);
       expect(s.featureOn).toEqual({ projects: true, forecast: false,
-        "demo-connectors": true });
+        "demo-connectors": true, "pension-extras": false });
     });
 
   it("names every feature area that is listed", () => {

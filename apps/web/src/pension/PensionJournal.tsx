@@ -10,6 +10,7 @@ import { Money } from "../ui/Money";
 import { useToast } from "../ui/Toast";
 import {
   journalStatusOf,
+  mayPrepareJournal,
   periodOf,
   planPensionJournal,
   whyNotPensionJournal,
@@ -54,8 +55,8 @@ export function PensionJournal() {
   const period = periodOf(view.year, view.month);
   const why = whyNotPensionJournal(view, journalsOf(state), ledger);
   const status = journalStatusOf(ledger, period);
-  const mayPrepare = api.s.role === "hr" && api.canAct &&
-    !api.s.readOnly;
+  const mayPrepare = mayPrepareJournal(api.s.role, api.canAct,
+    api.s.readOnly);
   const prepare = (): void => {
     if (plan === null || why !== null || !mayPrepare) return;
     api.log({ kind: "j-prepare", ...plan.draft });
