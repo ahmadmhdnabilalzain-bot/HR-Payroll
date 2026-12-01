@@ -78,8 +78,16 @@
 }
 
 /* The chip word reads inline, so the two chips read as one line. */
+.chips [data-tone] {
+  display: inline;
+}
+
 .chips [data-tone] > span {
   display: inline;
+}
+
+.chips [data-tone] svg {
+  vertical-align: -3px;
 }
 
 .actions {
