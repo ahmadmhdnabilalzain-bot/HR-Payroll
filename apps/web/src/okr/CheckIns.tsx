@@ -4,7 +4,7 @@ import { Card, SectionHeader, StatTile } from "../ui/kit";
 import { ListChecks, Users } from "../ui/kit/icons";
 import { canNudge } from "./access";
 import { okrHref } from "./parts";
-import { KrRowKit } from "./Overview";
+import { KrItem } from "./Overview";
 import { atRisk, needing } from "./select";
 import { useOkr } from "./store";
 import s from "./Overview.module.css";
@@ -35,11 +35,9 @@ export function CheckIns() {
       <ul className={s.grid}>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrCisMineToDo")}
-            href={okrHref("me")}
             value={due.length} icon={ListChecks} /></li>
         <li className={s.tile}>
           <StatTile label={t("swOkrOps.okrCisTeamRisk")}
-            href={okrHref("report")}
             value={team.length} icon={Users} tone="attention" /></li>
       </ul>
       <Card as="section" labelledBy="ci-mine" pad="md">
@@ -48,7 +46,7 @@ export function CheckIns() {
         {due.length === 0 ? <p className={s.muted}>
           {t("swOkrOps.okrCisNone")}</p> : (
           <ul className={s.rows}>
-            {due.map((k) => <KrRowKit key={k.id} k={k}
+            {due.map((k) => <KrItem key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
           </ul>)}
       </Card>
@@ -57,7 +55,7 @@ export function CheckIns() {
           <SectionHeader level={2} id="ci-team"
             title={t("swOkrOps.okrCisSlipping")} />
           <ul className={s.rows}>
-            {team.map((k) => <KrRowKit key={k.id} k={k}
+            {team.map((k) => <KrItem key={k.id} k={k}
               showObjective={view.obj(k.objectiveId)} />)}
           </ul>
         </Card>)}

@@ -18,8 +18,9 @@ import {
   PresenceChip,
   TaskSheet,
   taskHref,
+  Tiles,
 } from "./TaskParts";
-import { Avatar, Card, SectionHeader, StatTile } from "../ui/kit";
+import { Avatar, Card, SectionHeader } from "../ui/kit";
 import {
   Briefcase,
   CalendarDays,
@@ -74,8 +75,6 @@ export function TeamToday(p: { rest: string[] }) {
   const d = useDepts(all.map((r) => r.id));
   const rows = all.filter((r) => d.keep(r.id));
   const back = hrefOf("time-off", "team-today");
-  const attendanceLink = hrefOf("time-off", "attendance");
-  const tasksLink = hrefOf("time-off", "tasks");
   const open = rows.find((r) => r.id === p.rest[1]);
   const sunday = (() => {
     const n = (new Date(`${t.asOf}T00:00:00Z`).getUTCDay() + 6) % 7;
@@ -119,28 +118,25 @@ export function TeamToday(p: { rest: string[] }) {
         )}
         meta={(
           <div className={k.stack}>
-            <div role="group" aria-label={tr("swOkrOps.opsTeamGlance")}
-              className={k.tiles}>
-              <StatTile label={tr("swOkrOps.opsTeamHeadcount")}
-                value={rows.length} icon={Users} href={attendanceLink} />
-              <StatTile label={tr("swOkrOps.opsTeamAttendance")}
-                value={rows.length === 0 ? "0%"
-                  : `${Math.round(inNow * 100 / rows.length)}%`}
-                icon={UserRound} href={attendanceLink} />
-              {big && (
-                <StatTile label={tr("swOkrOps.opsTeamOpenPos")}
-                  value={data.team.overview().openVacancies}
-                  icon={Briefcase}
-                  href={hrefOf("people", "moves", "requisitions")} />
-              )}
-              <StatTile label={tr("swOkrOps.opsTeamOverdueTasks")}
-                value={rows.reduce((n, r) => n + r.overdue, 0)}
-                tone="critical" icon={CircleAlert} href={tasksLink} />
-              <StatTile label={tr("swOkrOps.opsTeamDueWeek")}
-                value={week.length} icon={CalendarDays} href={tasksLink} />
-            </div>
+            <Tiles label={tr("swOkrOps.opsTeamGlance")} items={[
+              { label: tr("swOkrOps.opsTeamHeadcount"), value: rows.length,
+                icon: Users },
+              { label: tr("swOkrOps.opsTeamAttendance"),
+                value: rows.length === 0 ? "0%"
+                : `${Math.round(inNow * 100 / rows.length)}%`,
+                icon: UserRound },
+              ...(big ? [{ label: tr("swOkrOps.opsTeamOpenPos"),
+                value: data.team.overview().openVacancies,
+                icon: Briefcase }] : []),
+              { label: tr("swOkrOps.opsTeamOverdueTasks"),
+                value: rows.reduce((n, r) =>
+                n + r.overdue, 0), tone: "stop" as const,
+                icon: CircleAlert },
+              { label: tr("swOkrOps.opsTeamDueWeek"), value: week.length,
+                icon: CalendarDays },
+            ]} />
             <div className={k.grid}>
-              <Card pad="md" className={k.half} href={attendanceLink}>
+              <Card as="section" pad="md" className={k.half}>
                 <SectionHeader level={3}
                   title={tr("swOkrOps.opsTeamNow")} />
                 <div className={k.cardBody}>
@@ -150,7 +146,7 @@ export function TeamToday(p: { rest: string[] }) {
                     { late: names(late), absent: names(absent) })}</p>
                 </div>
               </Card>
-              <Card pad="md" className={k.half} href={attendanceLink}>
+              <Card as="section" pad="md" className={k.half}>
                 <SectionHeader level={3}
                   title={tr("swOkrOps.opsTeamOut")} />
                 <p className={k.muted}>{tr("swOkrOps.opsTeamOutLine",

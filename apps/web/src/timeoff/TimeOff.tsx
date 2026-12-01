@@ -20,7 +20,7 @@ import p from "../people/page.module.css";
 import { Footnote } from "../components/explain";
 import { PageHead } from "../ui/templates";
 import { hrefOf } from "../demo/route";
-import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { SectionHeader, StatTile } from "../ui/kit";
 import { ShieldCheck, Wallet, Plane } from "../ui/kit/icons";
 import v from "./TimeOffV2.module.css";
 
@@ -70,8 +70,7 @@ function Balances(q: { id: string }) {
   const rolled = useRoll(whole ? (bal?.availableDays ?? 0) * 2 : 0);
   const href = hrefOf("me", "leave");
   return (
-    <Card as="section" labelledBy="bal-title" pad="md" variant="flat"
-      className={v.band}>
+    <section className={v.band} aria-labelledby="bal-title">
       <SectionHeader level={2} id="bal-title" title={t("timeoff.balances")} />
       <div className={v.balances}>
         <StatTile href={href} icon={Plane} label={t("timeoff.annual")}
@@ -90,6 +89,6 @@ function Balances(q: { id: string }) {
           value={t("timeoff.unpaidUsed", dayVars(unpaid, lang))}
           sub={t("timeoff.unpaidNote")} />
       </div>
-    </Card>
+    </section>
   );
 }

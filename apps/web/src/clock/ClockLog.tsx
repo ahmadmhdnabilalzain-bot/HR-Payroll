@@ -5,13 +5,11 @@ import { hhmmOf, type ClockEvent, type PhotoAccess }
 import { useDemo } from "../demo/state";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
-import { hrefOf } from "../demo/route";
 import { personFor } from "../demo/time-off";
 import { useWho } from "../time/shared";
 import b from "../ui/button.module.css";
 import { Avatar } from "../ui/Avatar";
 import { Card, SectionHeader } from "../ui/kit";
-import { LinkItem } from "../ui/RowLink";
 import { PageHead, Sheet } from "../ui/templates";
 import { VAULT } from "./ports";
 import { mayOpenPhoto, todayOf } from "./model";
@@ -124,8 +122,7 @@ export function ClockLog() {
           {t("swMisc.clockNoEvents")}</p> : (
           <ul className={`${s.events} ${v.list}`}>
             {rows.map((e) => (
-              <LinkItem key={e.id} className={v.row}
-                href={hrefOf("time-off", "attendance")}>
+              <li key={e.id} className={v.row}>
                 <Avatar id={e.employeeId} name={who.name(e.employeeId)}
                   size={32} />
                 <span>{who.name(e.employeeId)}: {t(KIND[e.kind])}{" "}
@@ -136,7 +133,7 @@ export function ClockLog() {
                   <button type="button" className={`${b.btn} ${b.quiet}`}
                     onClick={() => void open(e)}>
                     {t("swMisc.clockOpenPhoto")}</button>)}
-              </LinkItem>))}
+              </li>))}
           </ul>)}
         {!may && <p className={s.muted}>{t("swMisc.clockPhotosHrOnly")}</p>}
       </Card>

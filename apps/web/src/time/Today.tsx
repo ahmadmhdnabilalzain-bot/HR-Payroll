@@ -4,6 +4,8 @@ import { useLocale } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/t";
 import { dayText, type Tone } from "../people/words";
 import { FilterList } from "../ui/templates";
+import { Card } from "../ui/kit";
+import css from "./TimeList.module.css";
 import { Status, useTimeData, useWho } from "./shared";
 
 type Kind = "in" | "late" | "leave" | "absent" | "none";
@@ -54,6 +56,7 @@ export function Today() {
     .length;
   const dash = "–";
   return (
+    <Card pad="none" className={css.card}>
     <FilterList title={tr("swShifts.tdTitle")}
       lede={tr("swShifts.tdLede", { n: inCount, total: rows.length,
         day: dayText(t.asOf, who.lang) })}
@@ -82,6 +85,7 @@ export function Today() {
       ]}
       empty={tr("swShifts.tdEmpty")}
     />
+    </Card>
   );
 }
 

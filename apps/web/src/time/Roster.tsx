@@ -12,7 +12,7 @@ import tpl from "../ui/templates/templates.module.css";
 import { Card, SectionHeader } from "../ui/kit";
 import { Status, useTimeData, useWho } from "./shared";
 import s from "./time.module.css";
-import rc from "./Roster.module.css";
+import r from "./Roster.module.css";
 import { Footnote } from "../components/explain";
 
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
@@ -83,7 +83,7 @@ export function Roster() {
             </li>
           </ul>
         )} />
-      <Card pad="none" className={rc.gridCard}>
+      <Card pad="none" className={r.gridCard}>
       <div className={s.gridScroll} tabIndex={0} role="region"
         aria-label={tr("swShifts.trAria")}>
         <table className={s.grid}>
@@ -161,7 +161,7 @@ export function Roster() {
       <Card as="section" labelledBy="shifts-title" pad="md" className={s.block}>
         <SectionHeader level={2} id="shifts-title"
           title={tr("swShifts.trShifts")} />
-        <ul className={rc.shifts}>
+        <ul className={r.shifts}>
           {t.shifts.map((x) => (
             <LinkItem key={x.id} className={s.shiftCard}
               href={plan} label={`${x.label}, ${x.hours}`}>

@@ -7,7 +7,7 @@ import { CalendarCheck, ListChecks, Target, TriangleAlert }
 import { weightedMean } from "./math";
 import { NotAvailable } from "./NotAvailable";
 import { okrHref, useName } from "./parts";
-import { KrBarKit, ObjCard } from "./Overview";
+import { KrBar, ObjCard } from "./Overview";
 import { atRisk, inDepartment, tally } from "./select";
 import { useOkr } from "./store";
 import s from "./Overview.module.css";
@@ -34,7 +34,7 @@ export function Departments() {
             <Card as="li" key={dep.id} pad="md" className={s.half}>
               <div className={s.objHead}>
                 {headId !== "" && (
-                  <Avatar id={headId} name={name(headId)} size={32} />)}
+                  <Avatar id={headId} name={name(headId)} size={40} />)}
                 <div className={s.rowBody}>
                   <h2 className={s.rowTitle}>
                     <a href={okrHref("department", dep.id)}>{dep.name.en}</a>
@@ -44,7 +44,7 @@ export function Departments() {
                     risk: atRisk(krs).length })}</p>
                 </div>
               </div>
-              <KrBarKit progress={weightedMean(objs.map((o) => ({
+              <KrBar progress={weightedMean(objs.map((o) => ({
                 value: o.progress, weight: 1 })))} label={dep.name.en} />
             </Card>);
         })}

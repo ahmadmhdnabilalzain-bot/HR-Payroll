@@ -16,7 +16,7 @@ import { NotAvailable } from "./NotAvailable";
 import { okrHref, useName } from "./parts";
 import { KrItem } from "./Overview";
 import { useOkr } from "./store";
-import s from "./Review.module.css";
+import s from "./Overview.module.css";
 
 const roleWord = { hr: "HR manager", gm: "General manager",
   manager: "Line manager", employee: "Employee", it: "IT manager" };
@@ -72,41 +72,39 @@ export function Review(p: { cycleId: string }) {
         actions={<DownloadDoc doc={() => reviewDoc(view, cycle, name, saved,
           roleWord[viewer.role])} filename={`okr-review-${cycle.id}`} />} />
       <div className={s.split}>
-        <div className={s.main}>
+        <div className={`${s.main} ${s.body}`}>
           <KrList id="mv" title={t("swOkrOps.okrRvMoved")}
             ks={moved(view, cycle.id)} />
           <KrList id="sl" title={t("swOkrOps.okrRvSlipped")}
             ks={slipped(view, cycle.id)} />
         </div>
         <div className={s.side}>
-          <form aria-label={t("swOkrOps.okrRvAria")}
-            onSubmit={(e) => { e.preventDefault(); }}>
-            <Card pad="md">
-              <div className={s.form}>
-                <label className={s.field}>
-                  <span>{t("swOkrOps.okrRvSummary")}</span>
-                  <textarea className={`${s.input} ${s.area}`} value={summary}
-                    disabled={closed}
-                    onChange={(e) => setSummary(e.target.value)} /></label>
-                <label className={s.field}>
-                  <span>{t("swOkrOps.okrRvDecisions")}</span>
-                  <textarea className={`${s.input} ${s.area}`}
-                    value={decisions} disabled={closed}
-                    onChange={(e) => setDecisions(e.target.value)} /></label>
-                <div className={s.actions}>
-                  {!closed && (
-                    <button type="button" className={`${b.btn} ${b.secondary}`}
-                      onClick={() => run({ kind: "review", cycleId: cycle.id,
-                        summary: summary.trim(), decisions: lines },
-                      t("swOkrOps.okrRvSaved"))}>
-                      {t("swOkrOps.okrRvSave")}</button>)}
-                  {saved !== null && <span className={s.meta}>
-                    {t("swOkrOps.okrRvSavedBy", { name: name(saved.byId),
-                      day: dayText(saved.on) })}</span>}
-                </div>
+          <Card pad="md">
+            <form className={s.form} aria-label={t("swOkrOps.okrRvAria")}
+              onSubmit={(e) => { e.preventDefault(); }}>
+              <label className={s.field}>
+                <span>{t("swOkrOps.okrRvSummary")}</span>
+                <textarea className={`${s.input} ${s.area}`} value={summary}
+                  disabled={closed}
+                  onChange={(e) => setSummary(e.target.value)} /></label>
+              <label className={s.field}>
+                <span>{t("swOkrOps.okrRvDecisions")}</span>
+                <textarea className={`${s.input} ${s.area}`}
+                  value={decisions} disabled={closed}
+                  onChange={(e) => setDecisions(e.target.value)} /></label>
+              <div className={s.actions}>
+                {!closed && (
+                  <button type="button" className={`${b.btn} ${b.secondary}`}
+                    onClick={() => run({ kind: "review", cycleId: cycle.id,
+                      summary: summary.trim(), decisions: lines },
+                    t("swOkrOps.okrRvSaved"))}>
+                    {t("swOkrOps.okrRvSave")}</button>)}
+                {saved !== null && <span className={s.meta}>
+                  {t("swOkrOps.okrRvSavedBy", { name: name(saved.byId),
+                    day: dayText(saved.on) })}</span>}
               </div>
-            </Card>
-          </form>
+            </form>
+          </Card>
         </div>
       </div>
       <Card as="section" labelledBy="rv-c" pad="md">
@@ -119,6 +117,10 @@ export function Review(p: { cycleId: string }) {
               {left.map((k) => <KrItem key={k.id} k={k}
                 showObjective={view.obj(k.objectiveId)} />)}
             </ul>
+            <p className={s.muted}>{next === undefined
+              ? t("swOkrOps.okrRvNoLater")
+              : t("swOkrOps.okrRvCarriedOf", { done: left.length -
+                todo.length, total: left.length, cycle: next.label })}</p>
             {next !== undefined && (
               <div className={s.actions}>
                 <button type="button" className={`${b.btn} ${b.primary}`}
@@ -127,12 +129,6 @@ export function Review(p: { cycleId: string }) {
                   {t("swOkrOps.okrRvCarryBtn", { n: todo.length,
                     cycle: next.label })}</button>
               </div>)}
-            <div className={s.foot}>
-              <p className={s.muted}>{next === undefined
-                ? t("swOkrOps.okrRvNoLater")
-                : t("swOkrOps.okrRvCarriedOf", { done: left.length -
-                  todo.length, total: left.length, cycle: next.label })}</p>
-            </div>
           </>)}
       </Card>
       <Card as="section" labelledBy="rv-x" pad="md">

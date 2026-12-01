@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { askRows, waitingFor, type AskNow, type AskRow }
   from "../../demo/files-state";
-import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
 import { useActor, useNames } from "../../people/files/common";
@@ -57,17 +56,11 @@ export function Corrections() {
     l.now === "to-check" ? [W.toCheck, "warn"]
       : l.now === "signed-off" ? [W.signedOff, "ok"]
         : l.now === "declined" ? [W.declined, "plain"] : [W.waiting, "open"];
-  // A row with a button in its last column stays unlinked: a link
-  // would wrap the button. Every other row opens the register.
-  const buttonIn = (l: Line): boolean => l.ask !== null
-    ? waitingFor([l.ask], state.role) > 0 : state.role === "hr";
-  const register = hrefOf("time-off", "register");
   return (
     <>
       <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={`${W.lede} ${W.hint}`} rows={lines}
         rowKey={(l) => l.id} searchText={(l) => names.name(l.employeeId)}
-        rowHref={(l) => buttonIn(l) ? undefined : register}
         avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}
         segments={[
           { id: "all", label: W.all, match: () => true },

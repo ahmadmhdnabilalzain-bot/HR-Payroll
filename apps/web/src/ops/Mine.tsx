@@ -188,8 +188,7 @@ export function MySchedule() {
             </Card>
           ))}
           <Card as="section" pad="md" className={k.full}
-            labelledBy="my-swaps"
-            href={mine.length === 0 ? hrefOf("me", "shifts") : undefined}>
+            labelledBy="my-swaps">
             <SectionHeader level={2} id="my-swaps"
               title={tr("swOkrOps.opsMineSwaps")} />
             {mine.length === 0 ? <p className={k.muted}>

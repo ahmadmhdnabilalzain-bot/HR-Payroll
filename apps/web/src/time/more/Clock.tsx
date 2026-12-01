@@ -1,4 +1,3 @@
-import { hrefOf } from "../../demo/route";
 import { useState } from "react";
 import { useDemo } from "../../demo/state";
 import { useLocale } from "../../i18n/LocaleProvider";
@@ -37,7 +36,6 @@ export function Phone() {
       <Card pad="none" className={mo.scroll}>
         <FilterList title={W.title} lede={`${W.lede} ${
           data.files.clock.geofenceNote}`} rows={lines} rowKey={(l) => l.id}
-        rowHref={() => hrefOf("time-off", "clock-log")}
         searchText={(l) => names.name(l.employeeId)}
         avatar={(l) => ({ id: l.employeeId, name: names.name(l.employeeId) })}
         segments={[

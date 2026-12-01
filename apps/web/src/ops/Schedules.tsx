@@ -25,6 +25,7 @@ import { byTeam } from "./AttendanceToday";
 import { ShiftPill } from "./parts";
 import { useDepts } from "./TeamToday";
 import s from "./ops.module.css";
+import k from "./TaskParts.module.css";
 import a from "./Schedules.module.css";
 
 const DOW: readonly MessageKey[] = ["swOkrOps.opsDowMon",
@@ -76,25 +77,25 @@ function SwapList(p: { swaps: SwapView[] }) {
   const toast = useToast();
   const on = data.people.asOf;
   if (p.swaps.length === 0) {
-    return <p className={a.muted}>{tr("swOkrOps.opsSwapNone")}</p>;
+    return <p className={k.muted}>{tr("swOkrOps.opsSwapNone")}</p>;
   }
   return (
-    <ul className={a.rows}>
+    <ul className={k.rows}>
       {p.swaps.map((x) => {
         const mine = x.deciderId === who.me || who.role === "hr" ||
           who.role === "gm";
         const [w, tone] = STATE[x.state];
         return (
-          <li key={x.id} className={a.row}>
-            <span className={a.rowText}>
+          <li key={x.id} className={k.row}>
+            <span className={k.rowText}>
               <strong>{swapLine(x, who.name, dayText(x.date, who.lang),
                 tr)}</strong>
-              <span className={a.muted}>
+              <span className={k.muted}>
                 {x.reason || tr("swOkrOps.opsSwapNoReason")}{" "}
                 {tr("swOkrOps.opsSwapDecides",
                   { name: who.name(x.deciderId) })}</span>
             </span>
-            <span className={a.rowEnd}>
+            <span className={k.rowEnd}>
               <StatusChip tone={KIT[tone]}>{tr(w)}</StatusChip>
               {x.state === "waiting" && mine && x.fromId !== who.me && (
                 <>
@@ -203,7 +204,7 @@ export function Schedules() {
             ))}
           </ul>
         )} />
-      <Card pad="sm" className={a.cols}>
+      <Card pad="sm" className={k.cols}>
       <div className={s.filters}>
         <div className={s.actions}>
           <button type="button" className={`${b.btn} ${b.secondary} ` +
@@ -228,7 +229,7 @@ export function Schedules() {
       </div>
       </Card>
       <div className={s.weekView}>
-        <Card pad="none" className={`${a.cols} ${a.gridCard}`}>
+        <Card pad="none" className={`${k.cols} ${a.gridCard}`}>
         <div className={`${s.gridScroll} ${a.scroll}`} role="region"
           tabIndex={0} aria-label={tr("swOkrOps.opsSchedGridAria")}>
           <table className={s.grid}>
@@ -274,7 +275,7 @@ export function Schedules() {
         </Card>
       </div>
       <div className={s.dayView} {...swipe}>
-      <Card pad="md" className={a.cols}>
+      <Card pad="md" className={k.cols}>
         <div className={s.days} role="group"
           aria-label={tr("swOkrOps.opsSchedDayAria")}>
           {days.map((x, i) => (
@@ -288,7 +289,7 @@ export function Schedules() {
           today={t.asOf} />
       </Card>
       </div>
-      <Card as="section" pad="md" className={a.cols}
+      <Card as="section" pad="md" className={k.cols}
         labelledBy="swaps-title">
         <SectionHeader level={2} id="swaps-title"
           title={tr("swOkrOps.opsSchedSwaps")} />
@@ -310,13 +311,13 @@ function DayList(p: { date: string; rows: ScheduleRowData[];
       x.cell !== undefined);
   return (
     <>
-      <p className={a.muted}>{tr(p.date === p.today
+      <p className={k.muted}>{tr(p.date === p.today
         ? "swOkrOps.opsSchedDayLineToday" : "swOkrOps.opsSchedDayLine",
       { day: dayText(p.date, who.lang), n: onShift(p.rows, p.date) })}</p>
-      <ul className={a.rows}>
+      <ul className={k.rows}>
         {items.map((x) => (
-          <li key={x.id} className={a.row}>
-            <span className={a.rowMain}>
+          <li key={x.id} className={k.row}>
+            <span className={k.rowMain}>
               <Avatar id={x.id} name={who.name(x.id)} size={32} />
               <strong>{who.name(x.id)}</strong>
             </span>

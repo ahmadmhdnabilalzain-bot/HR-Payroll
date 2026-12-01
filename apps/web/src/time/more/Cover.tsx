@@ -5,7 +5,6 @@ import { useLocale } from "../../i18n/LocaleProvider";
 import { Field, useNames } from "../../people/files/common";
 import f from "../../people/files/files.module.css";
 import b from "../../ui/button.module.css";
-import { shiftsHref } from "../../shifts/route";
 import { Card, SectionHeader } from "../../ui/kit";
 import { Money } from "../../ui/Money";
 import { MonthCalendar } from "../../ui/templates";
@@ -86,8 +85,7 @@ export function Cover() {
             </div>
           </form>
         </Card>
-        <Card as="section" labelledBy="cover-result" className={mo.half}
-          href={shiftsHref("coverage")}>
+        <Card as="section" labelledBy="cover-result" className={mo.half}>
           <SectionHeader level={2} id="cover-result" title={W.result} />
           <p className={f.hint} role="status">{check.summary}</p>
           {check.days.length > 0 && (
