@@ -45,6 +45,10 @@ export const SECURITY_EXAMPLES: Readonly<Record<string, unknown>> = {
   },
   SmsCodeVerifyResponse: { ok: true, attemptsLeft: 5 },
   SmsSignInSettings: { enabled: false },
+  SignInPhoneView: {
+    userId: "00000000-0000-4000-8000-0000000000a1",
+    maskedPhone: "*******567",
+  },
   SupportSeat: seat,
   SupportSeatList: { seats: [seat] },
   SupportAccessLogEntry: entry,

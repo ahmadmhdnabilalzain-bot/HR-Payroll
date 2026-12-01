@@ -10,6 +10,8 @@ import {
   SupportSeatGrant,
 } from "./security-support";
 import {
+  SignInPhoneBody,
+  SignInPhoneView,
   IpAllowListView,
   SupportAccessLogList,
   SupportOpenRequest,
@@ -42,4 +44,6 @@ export const SECURITY_SCHEMAS: Readonly<Record<string, z.ZodType>> = {
   SmsCodeVerifyRequest,
   SmsCodeVerifyResponse,
   SmsSignInSettings,
+  SignInPhoneBody,
+  SignInPhoneView,
 };
