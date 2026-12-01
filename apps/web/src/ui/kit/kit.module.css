@@ -88,20 +88,17 @@
   border: 1px solid var(--card-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
-  box-shadow: var(--elev-1);
   color: inherit;
   text-decoration: none;
 }
 
 .card[data-variant="flat"] {
-  box-shadow: none;
   border-color: var(--color-divider);
 }
 
 .card[data-variant="tinted"] {
   border-color: var(--k-line);
   background: var(--k-tint);
-  box-shadow: none;
 }
 
 .card[data-pad="sm"] { padding: var(--space-3) var(--space-4); }
@@ -110,7 +107,7 @@
 
 .card[data-link] {
   transition: transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out);
 }
 
 .card[data-link]:focus-visible {
@@ -121,13 +118,12 @@
 @media (hover: hover) {
   .card[data-link]:hover {
     transform: translateY(-1px);
-    box-shadow: var(--elev-2);
+    border-color: var(--color-divider-strong);
   }
 }
 
 .card[data-link]:active {
   transform: none;
-  box-shadow: var(--elev-1);
 }
 
 @media (max-width: 760px) {
@@ -373,4 +369,11 @@
   .rise {
     animation: none;
   }
+}
+
+/* A flat StatTile is a definition list: no UA margins on dl, dt, dd. */
+.statFlat,
+.statFlat dt,
+.statFlat dd {
+  margin: 0;
 }

@@ -147,8 +147,11 @@ textarea {
 }
 
 .visually-hidden {
-  position: absolute;
-  /* Anchored: left at its static spot it could stretch the page. */
+  /* Fixed, not absolute: a fixed box never adds to the page's scrollable
+   * width (an absolute 1 px label at the end of a sticky bar did, and
+   * shifted the whole Arabic page 27 px). Still read by screen readers. */
+  position: fixed;
+  inset-block-start: 0;
   inset-inline-start: 0;
   inline-size: 1px;
   block-size: 1px;
