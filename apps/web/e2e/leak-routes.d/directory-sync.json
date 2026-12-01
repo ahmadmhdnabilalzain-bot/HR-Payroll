@@ -1,0 +1,17 @@
+{
+ "hr": [
+  "#/directory-sync/setup",
+  "#/directory-sync/run",
+  "#/directory-sync/log"
+ ],
+ "gm": [
+  "#/directory-sync/setup",
+  "#/directory-sync/run",
+  "#/directory-sync/log"
+ ],
+ "it": [
+  "#/directory-sync/setup",
+  "#/directory-sync/run",
+  "#/directory-sync/log"
+ ]
+}

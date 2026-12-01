@@ -82,3 +82,7 @@ export const esignProvider = {
   current: "Current",
   notFound: "No signature record for this document.",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { esignProvider: typeof esignProvider }
+}

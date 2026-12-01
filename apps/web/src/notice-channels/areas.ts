@@ -9,7 +9,7 @@ import type { Area } from "../nav/types";
  */
 export const AREAS: readonly Area[] = [
   { id: "setup.notice-channels", section: "setup", group: "connections",
-    label: { en: "Chat and messaging notices", ar: "إشعارات الدردشة والرسائل" },
+    label: { en: "Chat notices", ar: "إشعارات الدردشة والرسائل" },
     status: "live", archetype: "custom", roles: ["hr", "gm"], noIt: true,
     route: { section: "notice-channels", rest: ["setup"] },
     keywords: "chat messaging notices sign off decline reply chat tool " +
@@ -22,7 +22,7 @@ export const AREAS: readonly Area[] = [
     keywords: "notice delivery log held queued delivered failed replies " +
       "consent record chat messaging sms" },
   { id: "me.notice-channels", section: "me", group: "mine",
-    label: { en: "Chat and message notices", ar: "إشعارات الدردشة والرسائل" },
+    label: { en: "My notices", ar: "إشعارات الدردشة والرسائل" },
     status: "live", archetype: "custom",
     route: { section: "notice-channels" },
     keywords: "chat messaging sms notices quiet hours turn on turn off " +

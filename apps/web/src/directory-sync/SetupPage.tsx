@@ -10,7 +10,7 @@ import {
   type SyncField,
   type Winner,
 } from "@payroll/engine";
-import { ACCESS_ROLES } from "@payroll/demo-data";
+import { seatLabelOf } from "../demo/data/adapter";
 import { useState } from "react";
 import { Outside } from "../shell/Outside";
 import b from "../ui/button.module.css";
@@ -47,7 +47,7 @@ export function SetupPage() {
   };
   const setting = now.setting;
   const seatLabel = (id: string): string =>
-    ACCESS_ROLES.find((r) => r.id === id)?.label ?? id;
+    seatLabelOf(id);
   const setAttr = (a: DirAttribute, v: string): void => setMap({ ...map,
     attrs: { ...map.attrs, [a]: v === "" ? null : v as SyncField } as
       typeof map.attrs });

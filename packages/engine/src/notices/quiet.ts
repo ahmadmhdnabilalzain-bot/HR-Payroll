@@ -26,7 +26,7 @@ const monthDays = (y: number, m: number): number =>
   m === 2 ? (leap(y) ? 29 : 28) : [4, 6, 9, 11].includes(m) ? 30 : 31;
 
 /** A date (YYYY-MM-DD) moved by whole days, with no Date object. */
-export function addDays(date: string, n: number): string {
+export function shiftDays(date: string, n: number): string {
   let y = Number(date.slice(0, 4));
   let m = Number(date.slice(5, 7));
   let d = Number(date.slice(8, 10)) + n;
@@ -60,7 +60,7 @@ export function uaeTime(iso: string): UaeTime {
   const total = minute - zone + UAE_OFFSET_MIN;
   const days = Math.floor(total / 1440);
   const m = ((total % 1440) + 1440) % 1440;
-  return { date: addDays(date, days), minute: m };
+  return { date: shiftDays(date, days), minute: m };
 }
 
 /** The UAE time as a fixed text: "YYYY-MM-DDTHH:MM+04:00". */
@@ -85,7 +85,7 @@ export function heldUntil(iso: string, q: NcQuiet): string | null {
   if (!inQuiet(t.minute, q)) return null;
   const from = minOf(q.from);
   const to = minOf(q.to);
-  const endDate = from > to && t.minute >= from ? addDays(t.date, 1)
+  const endDate = from > to && t.minute >= from ? shiftDays(t.date, 1)
     : t.date;
   return `${endDate}T${q.to}+04:00`;
 }

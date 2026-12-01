@@ -1,5 +1,10 @@
 import type { MessageKey } from "../i18n/t";
-import type { NcChannelId, NcCode, NcKind } from "@payroll/engine";
+import type {
+  NcChannelId,
+  NcCode,
+  NcConsentState,
+  NcKind,
+} from "@payroll/engine";
 
 /** Catalogue keys for the values a rule or a kind gives back. */
 export const chKey = (id: NcChannelId): MessageKey => ({
@@ -25,3 +30,6 @@ export const seatKey = (s: "hr" | "finance" | "gm"): MessageKey =>
 
 export const stateKey = (s: "queued" | "held" | "delivered" | "failed")
   : MessageKey => `noticeChannels.st.${s}` as MessageKey;
+
+export const consentKey = (s: NcConsentState): MessageKey =>
+  `noticeChannels.cs.${s}` as MessageKey;

@@ -6,7 +6,7 @@
  */
 export const directorySync = {
   title: "Directory sync",
-  lede: "Keep people and groups in step with the bank's directory. " +
+  lede: "Keep people and groups in step with the company directory. " +
     "Nothing changes until IT signs off the preview.",
   switch: "Directory sync setup switch",
   switchLabel: "Directory sync is on",
@@ -151,3 +151,7 @@ export const directorySync = {
   "task.body": "The directory account is off while HR has the person " +
     "active. Open the preview and check it with IT.",
 };
+
+declare module "../types" {
+  interface EnCatalogParts { directorySync: typeof directorySync }
+}

@@ -24,7 +24,6 @@ import type { Seat } from "../signoff/chain";
  * amount, a payslip, a password or a full phone number: a notice is its
  * kind, its reference, who it was for (last four digits) and its state.
  */
-export const NC_SIGNOFF_SEATS: readonly Seat[] = ["hr", "finance", "gm"];
 
 interface Base {
   seq: number;
@@ -48,7 +47,7 @@ export type NcEvent = Base & (
     /** The person's address on that connector, as they gave it. */
     to: string;
     params: Readonly<Record<string, string>>;
-    /** The UTC-free held-until stamp, or null when sent now. */
+    /** The held-until stamp (UAE time), or null when sent now. */
     held: string | null;
     /** A leave advance id, for a sign-off request or reminder. */
     subject: string | null;

@@ -63,6 +63,9 @@ export const noticeChannels = {
     "cannot go.",
   askSend: "Send sign-off request",
   askSent: "Sign-off request for {ref} queued. Nothing was sent to anyone.",
+  reminderSend: "Send sign-off reminder",
+  reminderSent: "Sign-off reminder for {ref} queued. Nothing was sent to " +
+    "anyone.",
   openLog: "Open the delivery log",
   logTitle: "Notice delivery log",
   logLede: "Every notice, its connector and its kind, and where it stands. " +

@@ -72,6 +72,9 @@ owns a state slice.
 | `messaging-channel` | messaging-channel | - | all | messaging | - | yes |
 | `notify-cards` | notify/cards | - | all | same | - | yes |
 | `notify-email` | notify/email | - | all | same | - | yes |
+| `directory-sync` | directory-sync | - | all | directory-sync | - | yes |
+| `notice-channels` | notice-channels | - | all | notice-channels | - | yes |
+| `esign-provider` | esign-provider | - | all | esign-provider | - | yes |
 | `workflow` | workflow | - | all | same | - | yes |
 | `reports-builder` | reports/builder | - | all | - | - | yes |
 | `benchmarks` | benchmarks | - | all | same | - | yes |

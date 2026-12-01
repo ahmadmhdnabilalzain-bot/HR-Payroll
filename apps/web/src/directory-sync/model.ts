@@ -17,8 +17,8 @@ import {
   type SyncPlan,
   type WinnerMap,
 } from "@payroll/engine";
-import { ACCESS_ROLES, accessUserRows } from "@payroll/demo-data";
 import type { DemoData } from "../demo/data/types";
+import { seatIdsOf } from "../demo/data/adapter";
 import { demoCompany } from "../tenant/company";
 
 /**
@@ -131,12 +131,7 @@ export const runRef = (seq: number): string =>
 /** HR's people as the planner reads them (identity and job only). */
 export function hrBase(d: DemoData): HrRecord[] {
   const c = demoCompany();
-  const seats = new Map<string, string>();
-  for (const u of accessUserRows(c)) {
-    const first = u.rolesText.split(", ")[0] ?? "";
-    const role = ACCESS_ROLES.find((r) => r.label === first);
-    seats.set(u.employeeId, role?.id ?? "employee");
-  }
+  const seats = seatIdsOf(c);
   return d.people.people().map((p) => {
     const boss = p.approverId === p.id ? null
       : d.people.person(p.approverId);

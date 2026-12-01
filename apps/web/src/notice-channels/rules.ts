@@ -18,7 +18,12 @@ import {
 import type { GrantId } from "../nav/seats";
 import { reduceLeaveAdv, type LeaveAdvAction } from "../leaveadv/state";
 import { stateOf, type LeaveAdvance } from "../leaveadv/model";
-import { nextStep, whyNotSign, type ChainWhy, type Seat } from "../signoff/chain";
+import {
+  nextStep,
+  whyNotSign,
+  type ChainWhy,
+  type Seat,
+} from "../signoff/chain";
 import {
   consentOf,
   dueOf,
@@ -108,6 +113,10 @@ export function whyNot(s: NcHost, e: NcDraft, seq: number): NcCode | null {
       if (route !== null) return route;
       if (NC_SIGNOFF_KINDS.includes(e.mkind)) {
         if (e.subject === null) return "NC_NO_REQUEST";
+        if (e.mkind === "signoff-reminder" &&
+          latestRequest(log, e.employee, e.channel) === undefined) {
+          return "NC_NO_REQUEST";
+        }
         const w = whyNotRequest(s, e.subject, e.employee, e.seat);
         if (w !== null) return w;
       }

@@ -7,7 +7,7 @@ import {
   NC_KINDS,
   NC_PARAMS,
   acceptsKind,
-  addDays,
+  shiftDays,
   bodyWhy,
   confirmMatches,
   hasMoneyToken,
@@ -117,7 +117,8 @@ describe("body guard: no salary figures", () => {
   });
 
   it("lets a plain name, a month and a leave reference through", () => {
-    expect(hasMoneyToken("Hello Layla Demo, leave 2026-11 LA-0001")).toBe(false);
+    expect(hasMoneyToken("Hello Layla Demo, leave 2026-11 LA-0001"))
+      .toBe(false);
     expect(bodyWhy("Hello", { name: "Layla", month: "2026-11" })).toBeNull();
   });
 
@@ -138,7 +139,8 @@ describe("body guard: no salary figures", () => {
       const ch = acceptsKind("messaging-app-demo", k)
         ? "messaging-app-demo" : "chat-tool-a";
       const all: Record<string, string> = { name: "Layla Demo",
-        month: "2026-11", from: "2026-12-01", to: "2026-12-05", ref: "LA-0001" };
+        month: "2026-11", from: "2026-12-01", to: "2026-12-05",
+        ref: "LA-0001" };
       const params = Object.fromEntries(NC_PARAMS[k].map((p) => [p, all[p]
         ?? ""]));
       const r = prepareNotice(intent(k, ch, 2, params));
@@ -296,8 +298,8 @@ describe("quiet hours in the company's clock", () => {
   });
 
   it("moves dates across month and year ends", () => {
-    expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
-    expect(addDays("2028-02-28", 1)).toBe("2028-02-29");
-    expect(addDays("2026-03-01", -1)).toBe("2026-02-28");
+    expect(shiftDays("2026-12-31", 1)).toBe("2027-01-01");
+    expect(shiftDays("2028-02-28", 1)).toBe("2028-02-29");
+    expect(shiftDays("2026-03-01", -1)).toBe("2026-02-28");
   });
 });

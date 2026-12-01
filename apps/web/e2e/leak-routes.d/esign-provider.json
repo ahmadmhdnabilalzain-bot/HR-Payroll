@@ -1,0 +1,15 @@
+{
+ "hr": [
+  "#/esign-provider/setup",
+  "#/esign-provider/send",
+  "#/esign-provider/status"
+ ],
+ "gm": [
+  "#/esign-provider/setup",
+  "#/esign-provider/send",
+  "#/esign-provider/status"
+ ],
+ "it": [
+  "#/esign-provider/setup"
+ ]
+}

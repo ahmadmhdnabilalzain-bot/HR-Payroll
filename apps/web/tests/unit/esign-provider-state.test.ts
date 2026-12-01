@@ -138,7 +138,8 @@ describe("append only", () => {
 });
 
 describe("the audit line and the nav areas", () => {
-  const ctx = (s: EpSlice): AuditCtx => ({ s, who: "Layla Haddad",
+  const ctx = (s: EpSlice): AuditCtx => ({
+    s: s as unknown as AuditCtx["s"], who: "Layla Haddad",
     d: {} as AuditCtx["d"],
     make: (action, area, subject, summary) => ({ action, area, subject,
       summary, actorId: by, on }) });

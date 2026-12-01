@@ -4,11 +4,14 @@ import { acceptsKind, NC_CHANNELS, statusOf } from "./channels";
 import { bodyWhy, NC_AMOUNT_PARAMS } from "./body-guard";
 import { fillText, linkFor, NC_BODY, NC_PARAMS } from "./words";
 import type {
+  NcChannelDescription,
+  NcChannelId,
   NcCode,
   NcIntent,
   NcPrepared,
   NcPrepareResult,
   NcStatus,
+  NoticeChannel,
 } from "./types";
 
 /**
@@ -71,3 +74,13 @@ function wireLine(ch: NcIntent["channel"], ref: string, to: string): string {
 /** The connector's answer for a notice it has taken: a demo rule. */
 export const statusFor = (p: NcPrepared): NcStatus =>
   statusOf(p.reference, addressTail(p.to));
+
+/** The connector as the one channel interface: its four calls. A notice
+ * is always prepared for the connector named here, whatever the intent
+ * says, so a connector can never take a message meant for another. */
+export const noticeChannelOf = (id: NcChannelId): NoticeChannel => ({
+  describe: (): NcChannelDescription => NC_CHANNELS[id],
+  prepare: (i) => prepareNotice({ ...i, channel: id }),
+  send: (p) => ({ reference: p.reference, state: "queued" }),
+  status: (p) => statusFor(p),
+});

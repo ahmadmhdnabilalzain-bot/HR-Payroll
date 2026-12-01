@@ -71,7 +71,7 @@ export const esignProvider: ArOf<typeof en> = {
   signedFileNote: "نسخة تجريبية بنص عادي، محفوظة مع المستند.",
   certTitle: "سجل الشهادة",
   certNote: "سجل للتبادل. وليس شهادة مؤهلة.",
-  certFingerprint: "البصمة (SHA-256، عينة تجريبية)",
+  certFingerprint: "البصمة (بصمة تجريبية ثابتة)",
   certSigners: "الموقّعون",
   signedAt: "وُقّع {date}، {time}",
   certRecorded: "سُجّل {date}، {time}",
@@ -83,3 +83,7 @@ export const esignProvider: ArOf<typeof en> = {
   current: "الحالي",
   notFound: "لا يوجد سجل توقيع لهذا المستند.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { esignProvider: typeof esignProvider }
+}

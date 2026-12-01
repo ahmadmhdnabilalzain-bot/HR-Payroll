@@ -15,14 +15,14 @@ export const AREAS: readonly Area[] = [
       "mapping groups seats conflict rules preview joiners leavers " +
       "disable dry run sign off staff number مزامنة الدليل" },
   { id: "setup.directory-sync-run", section: "setup", group: "data",
-    label: { en: "Directory preview and sign-off",
+    label: { en: "Sync preview",
       ar: "معاينة مزامنة الدليل والتوقيع" },
     status: "live", archetype: "custom", roles: ["hr", "gm", "it"],
     route: { section: "directory-sync", rest: ["run"] },
     keywords: "directory sync preview sign off apply dry run create " +
       "update disable flags conflicts" },
   { id: "setup.directory-sync-log", section: "setup", group: "data",
-    label: { en: "Directory sync run log", ar: "سجل مزامنة الدليل" },
+    label: { en: "Directory sync log", ar: "سجل مزامنة الدليل" },
     status: "live", archetype: "custom", roles: ["hr", "gm", "it"],
     route: { section: "directory-sync", rest: ["log"] },
     keywords: "directory sync run log history who did what append only" },

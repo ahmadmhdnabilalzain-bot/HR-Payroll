@@ -19,15 +19,6 @@ import { mayOptIn, mayWork } from "./access";
 import { consentOf, settingOf, type NcDraft, type NcStep } from "./model";
 import { replyOutcome, whyNot } from "./rules";
 
-/** The seat a person sits in for a chain step, found from the roster. */
-export function seatOfPerson(d: DemoData, id: string): Seat | null {
-  if (id === personFor(d, "hr")) return "hr";
-  if (id === personFor(d, "gm")) return "gm";
-  const g = seatHolders(d)[id];
-  return g !== undefined && g.includes("finance_officer") ? "finance"
-    : null;
-}
-
 /** The person who holds a seat, for a request. */
 export function holderOf(d: DemoData, seat: Seat): string | null {
   if (seat === "hr") return personFor(d, "hr");

@@ -92,4 +92,5 @@ export interface SignatureProvider {
   send(req: SendRequest): ProviderSendResult;
   status(env: Envelope, reads: number): StatusReading;
   fetchSigned(env: Envelope, stamp: SignedStamp): SignedFile;
+  certificate(env: Envelope, stamp: SignedStamp): CertificateRecord;
 }

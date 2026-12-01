@@ -64,7 +64,8 @@ function Connector(p: { id: NcChannelId; o: Nc }) {
         <>
           <div className={l.field}>
             <label htmlFor={`nc-addr-${id}`}>
-              {t(chat ? "noticeChannels.mAddrChat" : "noticeChannels.mAddrPhone")}
+              {t(chat ? "noticeChannels.mAddrChat"
+                : "noticeChannels.mAddrPhone")}
             </label>
             <input id={`nc-addr-${id}`} className={l.input} autoComplete="off"
               placeholder={chat ? "CH-0001" : "+971 50 000 0001"}
@@ -88,7 +89,8 @@ function Connector(p: { id: NcChannelId; o: Nc }) {
           <h3 className={x.h3}>{t("noticeChannels.mConfirmTitle")}</h3>
           <p className={l.note}>{t("noticeChannels.mConfirmHelp")}</p>
           <div className={l.field}>
-            <label htmlFor={`nc-typed-${id}`}>{t("noticeChannels.mLast4")}</label>
+            <label htmlFor={`nc-typed-${id}`}>
+              {t("noticeChannels.mLast4")}</label>
             <input id={`nc-typed-${id}`} className={l.input} autoComplete="off"
               maxLength={4} value={typed}
               onChange={(e) => setTyped(e.target.value)} />
@@ -139,7 +141,8 @@ export function MyPage() {
   };
   return (
     <Page>
-      <PageHead title={t("noticeChannels.mTitle")} lede={t("noticeChannels.mLede")} />
+      <PageHead title={t("noticeChannels.mTitle")}
+        lede={t("noticeChannels.mLede")} />
       {!o.on ? (
         <section className={l.card} aria-label={t("noticeChannels.mTitle")}>
           <p className={l.note}>{t("noticeChannels.off")}</p>
@@ -170,13 +173,15 @@ export function MyPage() {
             {mode === "own" && (
               <div className={x.row}>
                 <div className={l.field}>
-                  <label htmlFor="nc-own-from">{t("noticeChannels.quietFrom")}</label>
+                  <label htmlFor="nc-own-from">
+                    {t("noticeChannels.quietFrom")}</label>
                   <input id="nc-own-from" type="time" className={l.input}
                     value={quiet.from} onChange={(e) => setQuiet({ ...quiet,
                       from: e.target.value })} />
                 </div>
                 <div className={l.field}>
-                  <label htmlFor="nc-own-to">{t("noticeChannels.quietTo")}</label>
+                  <label htmlFor="nc-own-to">
+                    {t("noticeChannels.quietTo")}</label>
                   <input id="nc-own-to" type="time" className={l.input}
                     value={quiet.to} onChange={(e) => setQuiet({ ...quiet,
                       to: e.target.value })} />
@@ -189,7 +194,8 @@ export function MyPage() {
             {error !== null && <p className={l.alert} role="alert">
               {t(whyKey(error))}</p>}
           </section>
-          <section className={l.card} aria-label={t("noticeChannels.mReplyTitle")}>
+          <section className={l.card}
+            aria-label={t("noticeChannels.mReplyTitle")}>
             <h2 className={l.h2}>{t("noticeChannels.mReplyTitle")}</h2>
             <p className={l.note}>{t("noticeChannels.mReplyHelp")}</p>
             <p className={l.note}>{t("noticeChannels.mMenu")}</p>

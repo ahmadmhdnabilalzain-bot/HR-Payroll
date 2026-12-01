@@ -11,7 +11,7 @@ import { useToast } from "../ui/Toast";
 import { Empty, PageFoot, PageHead } from "../ui/templates";
 import { Page } from "../ledger/bits";
 import l from "../ledger/ledger.module.css";
-import { chKey, kindKey, stateKey, whyKey } from "./keys";
+import { chKey, consentKey, kindKey, stateKey, whyKey } from "./keys";
 import { consents, deliveries, dueOf, type NcDelivery, type NcEvent,
   type NcStep } from "./model";
 import { stampNow } from "../signoff/helpers";
@@ -32,7 +32,11 @@ export function LogPage() {
   const [error, setError] = useState<NcCode | null>(null);
   const [open, setOpen] = useState<NcDelivery | null>(null);
   if (!o.work) return <Outside />;
-  if (!o.on) return <p className={l.note}>{t("noticeChannels.off")}</p>;
+  if (!o.on) return (
+    <Page>
+      <PageHead title={t("noticeChannels.logTitle")}
+        lede={t("noticeChannels.off")} />
+    </Page>);
 
   const rows = deliveries(log).reverse();
   const count = (s: NcDelivery["state"]): number =>
@@ -79,7 +83,8 @@ export function LogPage() {
         lede={t("noticeChannels.logLede")} />
       <section className={l.card} aria-label={t("noticeChannels.logTitle")}>
         <p className={l.note}>{t("noticeChannels.demoLine")}</p>
-        <p className={l.note} data-testid="nc-summary">{t("noticeChannels.summary",
+        <p className={l.note} data-testid="nc-summary">
+          {t("noticeChannels.summary",
           { q: count("queued"), h: count("held"), d: count("delivered"),
             f: count("failed") })}</p>
         <p className={l.note}>{t("noticeChannels.whyFigures")}</p>
@@ -179,8 +184,9 @@ export function LogPage() {
               <li key={`${c.employee}-${c.channel}`} className={l.item}>
                 <span className={l.itemMain}>
                   <span>{o.who(c.employee)}, {t(chKey(c.channel))}</span>
-                  <span className={l.note}>{t(`noticeChannels.cs.${c.state}`
-                    as "noticeChannels.cs.none")}, {o.day(c.since)}</span>
+                  <span className={l.note}>
+                    {t(consentKey(c.state))}, {o.day(c.since)}
+                  </span>
                 </span>
               </li>))}
           </ul>)}

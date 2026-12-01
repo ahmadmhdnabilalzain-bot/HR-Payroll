@@ -90,17 +90,17 @@ export function SetupPage() {
   const reqVia = o.routeOf("signoff-request");
   const holderOn = holder !== null &&
     o.consent(holder, reqVia).state === "on";
-  const askSign = (): void => {
+  const askSign = (mkind: "signoff-request" | "signoff-reminder"): void => {
     if (item === undefined || seat === null || holder === null) return;
     const step: NcStep = { kind: "send", employee: holder, channel: reqVia,
-      mkind: "signoff-request", ref: "", to: "",
-      params: { name: o.who(holder), ref: item.id }, held: null,
-      subject: item.id, seat };
+      mkind, ref: "", to: "", params: { name: o.who(holder), ref: item.id },
+      held: null, subject: item.id, seat };
     const why = o.why(step);
     setError(why);
     if (why !== null) return;
     o.add(step);
-    toast.show(t("noticeChannels.askSent", { ref: item.id }));
+    toast.show(t(mkind === "signoff-request" ? "noticeChannels.askSent"
+      : "noticeChannels.reminderSent", { ref: item.id }));
   };
 
   return (
@@ -157,7 +157,8 @@ export function SetupPage() {
             <p className={l.note}>{t("noticeChannels.quietHelp")}</p>
             <div className={x.row}>
               <div className={l.field}>
-                <label htmlFor="nc-q-from">{t("noticeChannels.quietFrom")}</label>
+                <label htmlFor="nc-q-from">
+                  {t("noticeChannels.quietFrom")}</label>
                 <select id="nc-q-from" className={l.select} value={quiet.from}
                   onChange={(e) => setQuiet({ ...quiet,
                     from: e.target.value })}>
@@ -234,19 +235,24 @@ export function SetupPage() {
                 </p>}
                 <div className={l.acts}>
                   <button type="button" className={`${b.btn} ${b.primary}`}
-                    disabled={!holderOn} onClick={askSign}>
+                    disabled={!holderOn}
+                    onClick={() => askSign("signoff-request")}>
                     {t("noticeChannels.askSend")}</button>
+                  <button type="button" className={`${b.btn} ${b.secondary}`}
+                    disabled={!holderOn}
+                    onClick={() => askSign("signoff-reminder")}>
+                    {t("noticeChannels.reminderSend")}</button>
                 </div>
               </>)}
           </section>
+          <section className={l.card} aria-label={t("noticeChannels.openLog")}>
+            <div className={l.acts}>
+              <a className={`${b.btn} ${b.secondary}`}
+                href={hrefOf("notice-channels", "log")}>
+                {t("noticeChannels.openLog")}</a>
+            </div>
+          </section>
         </>)}
-      <section className={l.card} aria-label={t("noticeChannels.openLog")}>
-        <div className={l.acts}>
-          <a className={`${b.btn} ${b.secondary}`}
-            href={hrefOf("notice-channels", "log")}>
-            {t("noticeChannels.openLog")}</a>
-        </div>
-      </section>
       <PageFoot />
     </Page>
   );

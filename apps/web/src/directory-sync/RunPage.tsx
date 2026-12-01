@@ -15,13 +15,13 @@ import { type DirStep, runRef, type RunView } from "./model";
 import { useDir, type DirUse } from "./useDir";
 import type { DirWhy } from "./rules";
 import { WHY_KEY } from "./why";
-import { ACCESS_ROLES } from "@payroll/demo-data";
+import { seatLabelOf } from "../demo/data/adapter";
 
 /** The five lists of a preview. Identity fields only. */
 function Preview({ o, plan }: { o: DirUse; plan: SyncPlan }) {
   const { tk } = o;
   const seat = (id: string): string =>
-    ACCESS_ROLES.find((r) => r.id === id)?.label ?? id;
+    seatLabelOf(id);
   const c = plan.counts;
   const field = (f: string): string => tk(`directorySync.field.${f}`);
   return (

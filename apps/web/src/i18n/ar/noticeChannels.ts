@@ -1,4 +1,5 @@
-// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a native
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
 // speaker.
 import type { noticeChannels as en } from "../en/noticeChannels";
 import type { ArOf } from "../types";
@@ -30,7 +31,8 @@ export const noticeChannels: ArOf<typeof en> = {
   "chHelp.sms": "إشعارات فقط. الرسالة النصية لا تستقبل طلب توقيع، لأنه لا " +
     "توجد فيها قائمة رد.",
   routing: "أي إشعار يذهب إلى أين",
-  routingHelp: "كل نوع يذهب إلى موصل واحد. الموصل الذي لا يحمل النوع لا يُعرض " +
+  routingHelp: "كل نوع يذهب إلى موصل واحد. الموصل الذي لا يحمل النوع " +
+    "لا يُعرض " +
     "له.",
   routeTo: "يذهب إلى",
   quiet: "ساعات الهدوء للشركة",
@@ -58,11 +60,15 @@ export const noticeChannels: ArOf<typeof en> = {
   notOn: "لم يفعّل هذا الشخص {channel} بعد، لذلك لا يمكن إرسال الطلب.",
   askSend: "أرسل طلب التوقيع",
   askSent: "وُضع طلب التوقيع لـ {ref} في الانتظار. لم يُرسل شيء إلى أحد.",
+  reminderSend: "أرسل تذكيرًا بالتوقيع",
+  reminderSent: "وُضع تذكير التوقيع لـ {ref} في الانتظار. " +
+    "لم يُرسل شيء إلى أحد.",
   openLog: "افتح سجل التسليم",
   logTitle: "سجل تسليم الإشعارات",
   logLede: "كل إشعار وموصله ونوعه، وأين وصل. الإشعار المحتجز يذكر موعد " +
     "استحقاقه.",
-  whyFigures: "لماذا هذه الأرقام: يُحسب كل إشعار مرة واحدة حسب آخر حالة له في " +
+  whyFigures: "لماذا هذه الأرقام: يُحسب كل إشعار مرة واحدة حسب آخر " +
+    "حالة له في " +
     "هذا السجل. في الانتظار تعني أنه لم تُقرأ حالته بعد. محتجز تعني ساعات " +
     "الهدوء.",
   summary: "في الانتظار {q}، محتجز {h}، تم التسليم {d}، فشل {f}.",
@@ -88,7 +94,8 @@ export const noticeChannels: ArOf<typeof en> = {
   whyHeld: "محتجز: يقع في ساعات الهدوء. يُرسل عند انتهاء الفترة.",
   whyDelivered: "تم التسليم: قبله الموصل التجريبي. لم يصل شيء إلى أحد.",
   whyFailed: "فشل: لم يستطع الموصل التجريبي الوصول إلى هذا الرقم.",
-  whyLink: "يُفتح رابط كشف الراتب في التطبيق بعد تسجيل الدخول. لا يحمل أي مبلغ.",
+  whyLink: "يُفتح رابط كشف الراتب في التطبيق بعد تسجيل الدخول. " +
+    "لا يحمل أي مبلغ.",
   openTitle: "طلبات توقيع بانتظار رد",
   openHelp: "كل رد يمر بقواعد السلسلة نفسها كالتوقيع على الشاشة.",
   openLine: "{ref}، أُرسل إلى {name}",
@@ -112,14 +119,15 @@ export const noticeChannels: ArOf<typeof en> = {
   mTitle: "إشعارات الدردشة والرسائل",
   mLede: "احصل على الإشعارات وطلبات التوقيع في أداة دردشة أو تطبيق مراسلة أو " +
     "رسالة نصية. أنت وحدك تفعّل موصلًا لعنوانك، ويمكنك إيقافه في أي وقت.",
-  mOnlyYou: "أنت وحدك تفعّل موصلًا أو توقفه. لا يستطيع قسم الموارد البشرية ذلك.",
+  mOnlyYou: "أنت وحدك تفعّل موصلًا أو توقفه. لا يستطيع قسم الموارد " +
+    "البشرية ذلك.",
   mOn: "مفعّل منذ {when}",
   mPending: "بانتظار تأكيدك.",
   mOff: "متوقف.",
   mNone: "غير مفعّل.",
   mAddrChat: "معرّفك في الدردشة",
   mAddrPhone: "رقم هاتفك التجريبي",
-  mHelpChat: "معرّف دردشة تجريبي، مثل CH-0001.",
+  mHelpChat: "معرّف دردشة تجريبي من أرقام، مثل ٠٠٠١.",
   mHelpPhone: "رقم تجريبي، مثل ‎+971 50 000 0001.",
   mAgree: "أريد الإشعارات على هذا الموصل، ويمكنني إيقافه في أي وقت.",
   mTurnOn: "فعّل",
@@ -136,7 +144,8 @@ export const noticeChannels: ArOf<typeof en> = {
   saveQuiet: "احفظ ساعات الهدوء",
   quietSaved: "تم حفظ ساعات الهدوء.",
   mReplyTitle: "الرد على طلب توقيع",
-  mReplyHelp: "يصلك طلب التوقيع على الموصل الذي فعّلته. ردك يمر بقواعد السلسلة " +
+  mReplyHelp: "يصلك طلب التوقيع على الموصل الذي فعّلته. ردك يمر " +
+    "بقواعد السلسلة " +
     "نفسها كالتوقيع على الشاشة.",
   mMenu: "1 = توقيع، 2 = رفض",
   "seat.hr": "الموارد البشرية",
@@ -161,7 +170,7 @@ export const noticeChannels: ArOf<typeof en> = {
   "why.NC_NOT_PENDING": "لا يوجد ما يُؤكَّد.",
   "why.NC_NOT_OPTED_IN": "لم يفعّل هذا الشخص هذا الموصل.",
   "why.NC_CONFIRM_MISMATCH": "آخر أربعة أحرف لا تطابق العنوان.",
-  "why.NC_CONSENT_VERSION": "تغير نص الموافقة. ابدأ من جديد.",
+  "why.NC_CONSENT_VERSION": "تغيّر نص التأكيد. ابدأ من جديد.",
   "why.NC_SEQ": "تعذر ترقيم الإشعار.",
   "why.NC_PARAM_UNKNOWN": "هناك تفصيل لا ينتمي إلى هذا النوع من الإشعارات.",
   "why.NC_PARAM_MISSING": "تفصيل في هذا الإشعار ناقص.",
@@ -180,3 +189,7 @@ export const noticeChannels: ArOf<typeof en> = {
     "أن يكونا واحدًا.",
   "why.NC_NOTHING_DUE": "لا يوجد ما يستحق القراءة بعد.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { noticeChannels: typeof noticeChannels }
+}

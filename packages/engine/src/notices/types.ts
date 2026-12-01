@@ -117,3 +117,15 @@ export type NcConsentState = "none" | "pending" | "on" | "off";
 export type NcReplyStep = "sign" | "decline";
 
 export const NC_CONSENT_VERSION = "nc-consent-1";
+
+/**
+ * The one channel interface every connector answers, the same four calls
+ * as the messaging port: describe, prepare, send, status. No cancel and no
+ * credential. Built by `noticeChannelOf` in prepare.ts.
+ */
+export interface NoticeChannel {
+  describe(): NcChannelDescription;
+  prepare(i: NcIntent): NcPrepareResult;
+  send(p: NcPrepared): { reference: string; state: "queued" };
+  status(p: NcPrepared): NcStatus;
+}

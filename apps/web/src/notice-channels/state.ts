@@ -2,7 +2,13 @@ import {
   prepareNotice,
   type NcChannelId,
 } from "@payroll/engine";
-import type { NcDraft, NcEvent, NcHost, NcSettleResult, NcSlice } from "./model";
+import type {
+  NcDraft,
+  NcEvent,
+  NcHost,
+  NcSettleResult,
+  NcSlice,
+} from "./model";
 import { consentOf, dueOf, statusNow } from "./model";
 import { holdFor, replyOutcome, whyNot } from "./rules";
 

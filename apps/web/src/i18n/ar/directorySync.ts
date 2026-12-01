@@ -1,11 +1,14 @@
-// NEEDS NATIVE REVIEW: the Arabic text here is authored by Claude, not
-// yet confirmed by a native speaker. Keys match the English file.
+// NEEDS NATIVE REVIEW: authored by Claude, not yet confirmed by a
+// native speaker.
 /**
  * Directory sync (P1), in Arabic. The same keys as the English file.
  */
-export const directorySync = {
+import type { directorySync as en } from "../en/directorySync";
+import type { ArOf } from "../types";
+
+export const directorySync: ArOf<typeof en> = {
   title: "مزامنة الدليل",
-  lede: "أبقِ الأشخاص والمجموعات متوافقة مع دليل البنك. " +
+  lede: "أبقِ الأشخاص والمجموعات متوافقة مع دليل الشركة. " +
     "لا يتغير شيء قبل أن توقّع تقنية المعلومات على المعاينة.",
   switch: "مفتاح إعداد مزامنة الدليل",
   switchLabel: "مزامنة الدليل مفعّلة",
@@ -147,3 +150,7 @@ export const directorySync = {
   "task.body": "حساب الدليل متوقف والموارد البشرية ترى الشخص نشطًا. " +
     "افتح المعاينة وراجعه مع تقنية المعلومات.",
 };
+
+declare module "../types" {
+  interface ArCatalogParts { directorySync: typeof directorySync }
+}
