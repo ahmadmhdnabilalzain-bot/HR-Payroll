@@ -1,136 +1,80 @@
-# Closer report: claude/b2-performance-talent (1 Dec 2026), update 2
+Status: NOT READY: web unit suite 1 failed (ui-conformance ratchet: #/books/recurring, HR, empty; integration-s2 allow-list change); blank-ratchet not green (integration-s2: #/review360/requests and #/books/recurring blank for finance_officer and HR; 243 passed, 8 failed, then timed out at 40 min); golden hr and gm not empty (Performance extras Setup row accepted by ruling; integration-s2 lines also present on its own checkout, including one "10188 kWh Why this figure" line that differs between the two heads); values report guard not isolated by a URL test (redundant behind the shell route guard).
 
-Head at the time of writing: the merge commit that follows this file's last
-code change (see `git log -1`). The branch merged other sessions' work
-(origin/claude/integration-s2 and branches it merged) to push, so the
-figures below are for two heads and are marked as such.
+# Closer report: claude/b2-performance-talent (1 Dec 2026)
 
-Status: NOT ready to merge. Open items are listed in section 9.
+Code head at the time of this report: `c694880` (this report is committed after it).
+Merged: `origin/claude/integration-s2` (merge `0300974`, both sides kept).
 
-## 1. Features and access
+## Features and switches
 
-- Improvement plans (`pip`): built (open, goals, six reviews, acknowledge and
-  reply, outcome, two-step sign-off, history, PDF, profile panel).
-  Missing: no edit or withdraw, no reminders, "extended" has no follow-on.
-- Continuous feedback (`feedback`): built (feed, give, ask, reply, report,
-  HR concerns, profile count, appraisal evidence). Partial: unused
-  `feedbackCountsFor` (`perf/feedback/selectors.ts:93`); a dead stub branch
-  (`Feed.tsx:34-36`).
-- Competency framework (`competency`): built (editor, levels, expected rules,
-  self and manager assessment, gaps, evidence). Partial: the reducer trusts
-  `reports` (`competency/state.ts:106`).
-- Core values (`values`): built (list, manage, report, evidence). Partial:
-  placeholder seed; behaviour filter inconsistent (`values/state.ts`).
+All four are behind the performance-extras switch row (`#/perf-extras`), OFF by default. Only HR and the General manager may change a switch. Each switch can be taken back by undo, but only for the latest change to that feature.
 
-Fixed in this branch:
-- The value report counted private feedback for HR and managers. Private
-  entries are now never counted (test added).
-- IT could open `#/perf-feedback` and see its own feed. The feedback view now
-  refuses seats outside its four roles.
-- Undo of a performance switch change is HR/GM only (the brief's rule).
+| Feature | Switch | Default | Routes |
+| --- | --- | --- | --- |
+| Improvement plans | `pip` | off | `#/perf-pip`, `#/perf-pip/<id>` |
+| Continuous feedback | `feedback` | off | `#/perf-feedback` and give, ask, reply, report, concerns |
+| Competency framework | `competency` | off | `#/perf-competency` and gaps, new, assess, `<id>` |
+| Core values | `values` | off | `#/perf-values`, `/manage`, `/report` |
 
-## 2. Switches (off by default)
+Built (from earlier commits on this branch): plans with goals, reviews, outcome, two-step sign-off (manager step, then HR step; the HR person who opened a plan cannot sign it), history, PDF; feedback feed, give, ask, reply, report, HR concerns page; competency editor, levels, expected rules, self and manager assessment, gaps; values list, manage, report.
 
-One switch per feature, held by `perf/switches`. Navigation, "All pages" and
-search honour the switch. Typed routes show the standard "not on" page. The
-Setup entry `perfsw.setup` (Performance extras) is always listed so HR can
-switch the features on. The controller accepted that this row and its switch
-screen add golden lines (section 7).
+Not built, from the earlier notes: plan edit and withdraw, reminders, a follow-on for "extended" outcomes, and the dead branches noted there.
 
-Not changed, out of scope: `talentx/switch/state.ts` has the same ungated undo
-that was fixed for the performance switches. The controller said leave it.
-
-## 3. Security refusal tests (by URL)
-
-`tests/unit/perf-{pip,feedback,competency,values}-security.test.ts`: 49
-tests, each rendering the whole app at the URL as the seat, with allowed-seat
-controls. Mutation checks (guard removed, test run, file restored):
-
-| Guard removed | Result |
-| --- | --- |
-| `values/ValuesView.tsx`: manage gate | FAIL (1 test), restored |
-| `values/ValuesView.tsx`: report gate | FAIL (1 test), restored |
-| `values/ValuesView.tsx`: IT gate | FAIL (2 tests), restored |
-| `competency/View.tsx`: IT gate | FAIL (1 test), restored |
-| `competency/View.tsx`: edit gate | FAIL (1 test), restored |
-| `competency/View.tsx`: gaps gate | FAIL (1 test), restored |
-| `feedback/Give.tsx`: reply gate | FAIL (3 tests, after the reply tests were added), restored |
-
-Earlier runs also showed: PipView list, PipDetail seesPlan, feedback Report,
-feedback canSeeEntry and nav roleAllows all FAIL. The Concerns HR-only check
-PASSES when removed: it is redundant because the shell refuses first, and it
-is not strengthened.
-
-Ask (`feedback/Ask.tsx`) has no component seat guard. The route is refused by
-the feedback view's seat check, which is tested. Not separately mutated.
-
-A note on the first mutation run: its restore step used paths relative to
-the wrong folder and left three files mutated. They were restored from git
-and the tree checked clean before the next run. The mutation script is not
-kept in the repository.
-
-## 4. Money and leak routes
-
-- The four features handle no money. No float money, no direct `Date`.
-- Leak routes are generated (`LEAK_ROUTES_WRITE=1`); the generator excludes
-  performance areas while switches are off. Hand-written files were removed.
-  Leak-route unit tests: 8 of 8 pass.
-
-## 5. Words
-
-- Competency Arabic labels marked NEEDS NATIVE REVIEW. Every performance
-  file's Arabic is marked for native review (the existing pip and switches
-  files carry the marker).
-- No "approved" or "approval" in performance user text. No compliance or
-  endorsement claims found.
-- Arabic lines: all 121 lines over 80 bytes were split at a space in 9
-  files (runtime values unchanged). `pnpm lines` passes (character count).
-
-## 6. E2E
-
-Shard `perf` on the head before the merge: **66 of 66 passed** (desktop and
-phone), including:
-- the concern test (now the team manager praises the employee seat, the
-  employee reports, HR reads the concern);
-- the PIP sign-off chain (HR who opened a plan cannot sign the HR step;
-  manager, then General manager, in order);
-- the competency self-assessment.
-
-Blank-page shards (on the same pre-merge code):
-- blank-ratchet: **timeout** (245 passed, 7 did not run). NOT a pass.
-- blank-bank, blank-najma, blank-mirsal, blank-elnilein: pass.
-
-`e2e-shard.mjs verify`: exit 0.
-leak-bank-hidden: 14 of 14 pass.
-
-## 7. Gates
+## Gates (exact runs on the code head)
 
 | Gate | Result |
 | --- | --- |
-| `pnpm -r typecheck` | PASS on the merged head (after `pnpm install --frozen-lockfile`; the merge added a dependency) |
-| `pnpm lines` | PASS |
-| Engine unit tests | PASS: 119 files, 1718 tests (pre-merge) |
-| Web unit, pre-merge head | PASS: 605 of 605 files, 7340 tests, 1 skipped |
-| Web unit, merged head | 1 FAIL: `ui-conformance` "no screen breaks a rule its baseline does not allow": `#/people/team/org: flat`. Comes from merged integration work (the org chart page), not from the performance features. Not fixed here (open item). 631 of 632 files pass, 7634 tests pass. |
-| Golden hr and gm | FAIL. Removed lines: 0. Added lines with switches off: hr 21, gm 18, all from the Setup row and the switch screen (controller accepted these). Golden files NOT regenerated, so the golden shard stays red until someone regenerates it. |
-| Blank-page shards | see section 6 |
+| `pnpm -r typecheck` | exit 0 |
+| `pnpm lines` (max 80) | exit 0 |
+| Engine unit suite | exit 0: 119 files, 1720 tests passed |
+| Web unit suite (full, `npx vitest run tests/unit`) | 1 failed, 7634 passed, 1 skipped (7636). The failure: `ui-conformance.test.ts` "no screen breaks a rule its baseline entry does not allow": `#/books/recurring: empty`. Caused by integration-s2 removing its allow entry (blank-allow). Re-run on the regenerated file: same single failure. |
+| perf shard (desktop and phone, all specs incl. concern, PIP sign-off, competency self-assessment, Arabic) | exit 0: 70 passed, 0 failed (35 per project). The brief's "62 of 62" was the earlier count; the shard now holds 70 tests. |
+| leak-bank-hidden | exit 0: 18 passed (run on the head before the last two spec-only commits; the scan code did not change since) |
+| blank-bank | exit 0: 77 passed |
+| blank-ratchet | exit 1, timed out at 40 min. 243 passed, 8 failed, all integration-s2 blank pages: finance_officer, accountant, office_admin, compliance_officer, fleet_manager, recruiter, branch_manager, auditor_readonly (review360 requests, books recurring) |
+| golden hr and gm | exit 1. See golden below. |
+| golden on integration-s2 checkout (control) | exit 1, same forecast, projects, recurring-journal and review360 differences |
 
-## 8. UI conformance
+## Concern test, sign-off, self-assessment
 
-Performance rows measured in a browser and merged into
-`docs/verification/ui-conformance.latest.json` (33 lines added, 10 removed,
-all in performance rows). The conformance test for coverage passes.
+- Concern test (`perf-feedback.spec.ts`): passes desktop and phone. The earlier failure was a type error in the spec (fixed with an optional chain). The assertion is unchanged.
+- PIP sign-off chain (`perf-pip-signoff.spec.ts`): passes desktop and phone. HR who opened the plan cannot sign the HR step; the line manager signs first; then the General manager.
+- Competency self-assessment (`perf-competency.spec.ts`): passes desktop and phone.
 
-## 9. Not done, plainly
+## Guard-removal proofs (item 5)
 
-1. Merged head: `ui-conformance` fails on `#/people/team/org: flat` (merged
-   integration work; owner is the session that owns the org chart).
-2. Golden hr and gm: added lines accepted by the controller's ruling, but the
-   golden files are not regenerated, so the golden shard fails.
-3. blank-ratchet timed out (245 passed, 7 did not run).
-4. Full e2e shards other than perf, leak-bank-hidden, and the four blank
-   shards were not run.
-5. Ask component has no separate guard test (route check tested).
-6. talentx ungated undo not fixed (out of scope, per the controller).
-7. Feature gaps: PIP edit, withdraw and reminders; competency reducer trusts
-   `reports`; values placeholder seed.
+- CompetencyView (`competency/View.tsx` seat check): removing it fails "IT is refused the competency pages" (from the mutation sub-agent, commit `209dc8d`, on the scratch branch).
+- ValuesView manage guard: removing it FAILS "a manager, an employee and IT are refused the manage page". Proven.
+- ValuesView report guard: removing it does NOT fail any URL test. Employee and IT are refused earlier by the shell route guard, so the component guard is a second line, not isolated by a URL test. Not proven.
+- Give reply guard (`feedback/Give.tsx`): no test failed before; added "a seat the request was not asked of gets no reply form" (commit `daf0398`, on this branch). Removing the guard now fails it. Proven.
+- Ask (`feedback/Ask.tsx`): no guard of its own. Its refusal comes from the feedback view and the shell route guard. Nothing to remove.
+
+## Money and leak routes
+
+- Leak routes: `e2e/leak-routes.s/perf.json` holds the performance routes for 18 seats. The leak scan (`leak-scan.spec.ts`) turns on the four switches as HR (`switchOnFeatures`) before walking them. The default and tenant lists (`leak-routes.d`, `leak-routes.t`) are unchanged.
+- No money on the four features.
+
+## Arabic and phone width (item 6)
+
+- `perf-arabic.spec.ts` checks, with all four switches on, each performance page in Arabic at the current width: no sideways scroll, and no text box past the window edge.
+- The check exempts only a horizontal scroller marked as a scroller: role `tablist`, `data-scroll="tabs"` (the shell's group tabs, `src/shell/GroupTabs.tsx`), or a focusable `role="region"` with `tabindex="0"` (the talent tables). `overflow: hidden` is never exempt.
+- A self-test clips Arabic text inside an `overflow: hidden` parent and expects the check to flag it. It passes.
+- Passes desktop and phone on the final perf run.
+
+## Golden (hr and gm)
+
+The golden files are unchanged. The walk text differs from them:
+
+- Accepted by the ruling: the "Performance extras" Setup row and its switch screen lines.
+- Not from this branch: forecast and projects "not on" pages, recurring-journal lines, review360 requests empty line, and `10188 Why this figure` / `10188 kWh Why this figure`. The integration-s2 checkout shows the same differences. The `10188 kWh` line differs between the two heads and needs a look by the integration owner.
+
+## Open items
+
+1. Web unit suite: one ui-conformance failure (`#/books/recurring`, empty). Integration-s2's allow-list change. The baseline and the blank allow-list belong to the integration owner. I did not edit them.
+2. Blank-ratchet: 8 integration blank pages and a 40-minute timeout. Needs the integration owner and a longer shard limit.
+3. Golden hr and gm: not empty. Accepted perf Setup lines; the rest is integration's.
+4. Values report guard: not isolated by a URL test (shell guard refuses first). Either a component-level test or remove the redundant guard, the controller's call.
+5. Ui conformance file: regenerated on the merged head (591 rows, `c694880`). Pending the integration owner's decision on `#/books/recurring`.
+6. Talentx undo: left alone, per the ruling.
+7. Ask component: no guard of its own; its refusal depends on the feedback view and shell guard.
+8. The closer report from another session (`dd07303`) was replaced by this file.
