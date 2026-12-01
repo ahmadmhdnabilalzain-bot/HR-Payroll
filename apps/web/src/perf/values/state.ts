@@ -31,10 +31,12 @@ const demo = (id: string, n: Pair, behaviours: Pair[] = []): ValueDef =>
 
 export const VALUES_INITIAL: ValuesSlice = {
   perfValues: [
-    demo("val-1", { en: "Demo value one", ar: "القيمة التجريبية الأولى" }, [
+    demo("val-1", { en: "Demo value one", ar: "القيمة " +
+      "التجريبية الأولى" }, [
       { en: "Demo behaviour one", ar: "سلوك تجريبي أول" },
       { en: "Demo behaviour two", ar: "سلوك تجريبي ثانٍ" }]),
-    demo("val-2", { en: "Demo value two", ar: "القيمة التجريبية الثانية" }, [
+    demo("val-2", { en: "Demo value two", ar: "القيمة " +
+      "التجريبية الثانية" }, [
       { en: "Demo behaviour three", ar: "سلوك تجريبي ثالث" }]),
     demo("val-3", { en: "Demo value three",
       ar: "القيمة التجريبية الثالثة" }),

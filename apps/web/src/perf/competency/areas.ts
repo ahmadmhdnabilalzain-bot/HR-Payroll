@@ -19,7 +19,8 @@ export const AREAS: readonly Area[] = [
     keywords: "competencies levels behaviours job families grades " +
       "expected level framework" },
   { id: "competency.assess", section: "people", group: "growth",
-    label: { en: "Competency assessments", ar: "تقييمات الكفاءات" },
+    label: { en: "Competency assessments", ar: "تقييمات " +
+      "الكفاءات" },
     status: "live", archetype: "custom", roles: ALL,
     route: (c: NavCtx) => c.state.role === "hr" || c.state.role === "gm"
       ? gaps : assess,

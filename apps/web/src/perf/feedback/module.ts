@@ -27,7 +27,8 @@ const ALL_SEATS = ["hr", "gm", "manager", "employee"] as const;
  * switch in perf/switches hides them while the feature is off. */
 const AREAS: readonly Area[] = [
   { id: "feedback.feed", section: "people", group: "engage",
-    label: { en: "Continuous feedback", ar: "التغذية الراجعة المستمرة" },
+    label: { en: "Continuous feedback", ar: "التغذية الراجعة " +
+      "المستمرة" },
     status: "live", archetype: "custom", roles: ALL_SEATS,
     route: { section: "perf-feedback" },
     keywords: "feedback praise suggestion colleagues continuous recognition " +
@@ -43,7 +44,8 @@ const AREAS: readonly Area[] = [
     route: { section: "perf-feedback", rest: ["ask"] },
     keywords: "ask request feedback colleagues question reply" },
   { id: "feedback.concerns", section: "people", group: "engage",
-    label: { en: "Feedback concerns", ar: "شكاوى التغذية الراجعة" },
+    label: { en: "Feedback concerns", ar: "شكاوى التغذية " +
+      "الراجعة" },
     status: "live", archetype: "custom", roles: ["hr"],
     route: { section: "perf-feedback", rest: ["concerns"] },
     count: (c) => openConcerns(c.state).length,

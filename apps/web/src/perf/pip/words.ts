@@ -12,10 +12,12 @@ export const fill = (text: string, v: Record<string, string>): string =>
   text.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 
 export const W = {
-  title: { en: "Performance improvement plans", ar: "خطط تحسين الأداء" },
+  title: { en: "Performance improvement plans", ar: "خطط تحسين " +
+    "الأداء" },
   lede: { en: "A written plan for one employee. The employee, their line " +
     "manager and HR can see it; the General manager sees all of them.",
-  ar: "خطة مكتوبة لموظف واحد. يراها الموظف ومديره المباشر والموارد " +
+  ar: "خطة مكتوبة لموظف واحد. يراها الموظف " +
+    "ومديره المباشر والموارد " +
     "البشرية، ويراها المدير العام جميعًا." },
   open: { en: "Open a plan", ar: "فتح خطة" },
   employee: { en: "Employee", ar: "الموظف" },
@@ -25,20 +27,26 @@ export const W = {
   submitOpen: { en: "Open plan", ar: "فتح الخطة" },
   cancel: { en: "Cancel", ar: "إلغاء" },
   needFields: { en: "Choose an employee, then write the reason and the " +
-    "start date.", ar: "اختر موظفًا، ثم اكتب السبب وتاريخ البداية." },
+    "start date.", ar: "اختر موظفًا، ثم اكتب السبب " +
+      "وتاريخ البداية." },
   noneToOpen: { en: "Everyone you can open a plan for already has one.",
-    ar: "كل من يمكنك فتح خطة له لديه خطة بالفعل." },
+    ar: "كل من يمكنك فتح خطة له لديه خطة " +
+      "بالفعل." },
   none: { en: "No plans to show", ar: "لا توجد خطط لعرضها" },
   noneWhy: { en: "Plans appear here for the people you can see.",
-    ar: "تظهر الخطط هنا للأشخاص الذين يمكنك رؤيتهم." },
+    ar: "تظهر الخطط هنا للأشخاص الذين يمكنك " +
+      "رؤيتهم." },
   started: { en: "Started", ar: "بدأت" },
   status: { en: "Status", ar: "الحالة" },
   sectReason: { en: "Reason", ar: "السبب" },
   sectSupport: { en: "Support offered", ar: "الدعم المقدم" },
   sectGoals: { en: "Goals", ar: "الأهداف" },
-  sectReviews: { en: "Review meetings", ar: "اجتماعات المراجعة" },
-  sectReply: { en: "Acknowledgement and reply", ar: "الإقرار والرد" },
-  sectOutcome: { en: "Outcome and sign-off", ar: "النتيجة والتوقيع" },
+  sectReviews: { en: "Review meetings", ar: "اجتماعات " +
+    "المراجعة" },
+  sectReply: { en: "Acknowledgement and " +
+    "reply", ar: "الإقرار والرد" },
+  sectOutcome: { en: "Outcome and sign-off", ar: "النتيجة " +
+    "والتوقيع" },
   sectHistory: { en: "History", ar: "السجل" },
   goalAdd: { en: "Add a goal", ar: "إضافة هدف" },
   goalTitle: { en: "Goal", ar: "الهدف" },
@@ -53,27 +61,34 @@ export const W = {
   revNotHeld: { en: "Not held yet", ar: "لم تُعقد بعد" },
   revNoNote: { en: "No note.", ar: "لا توجد ملاحظة." },
   ackDo: { en: "I have read this plan", ar: "قرأتُ هذه الخطة" },
-  ackDone: { en: "Acknowledged on {date}.", ar: "أُقرّ بها في {date}." },
-  ackWait: { en: "Not acknowledged yet.", ar: "لم يُقرّ بها بعد." },
+  ackDone: { en: "Acknowledged on {date}.", ar: "أُقرّ بها في " +
+    "{date}." },
+  ackWait: { en: "Not acknowledged yet.", ar: "لم يُقرّ بها " +
+    "بعد." },
   replyLabel: { en: "Your written reply", ar: "ردّك الكتابي" },
   replySend: { en: "Send reply", ar: "إرسال الرد" },
   replyDone: { en: "Sent on {date}.", ar: "أُرسل في {date}." },
-  replyNone: { en: "No written reply yet.", ar: "لا يوجد رد كتابي بعد." },
+  replyNone: { en: "No written reply yet.", ar: "لا يوجد رد " +
+    "كتابي بعد." },
   outcome: { en: "Outcome", ar: "النتيجة" },
   outcomeNote: { en: "Summary of the outcome", ar: "ملخص النتيجة" },
   outcomeSave: { en: "Record outcome", ar: "تسجيل النتيجة" },
-  outcomeNone: { en: "No outcome yet.", ar: "لا توجد نتيجة بعد." },
+  outcomeNone: { en: "No outcome yet.", ar: "لا توجد نتيجة " +
+    "بعد." },
   signManager: { en: "Manager sign-off", ar: "توقيع المدير" },
   signHr: { en: "HR sign-off", ar: "توقيع الموارد البشرية" },
   signDo: { en: "Sign off", ar: "توقيع" },
   signedOn: { en: "Signed by {name} on {date}.",
     ar: "وقّعه {name} في {date}." },
-  signWait: { en: "Waiting for this step.", ar: "بانتظار هذه الخطوة." },
+  signWait: { en: "Waiting for this step.", ar: "بانتظار هذه " +
+    "الخطوة." },
   by: { en: "by {name} on {date}", ar: "بواسطة {name} في {date}" },
   mine: { en: "This is your plan. You can acknowledge it and send a " +
-    "written reply.", ar: "هذه خطتك. يمكنك الإقرار بها وإرسال ردّ كتابي." },
+    "written reply.", ar: "هذه خطتك. يمكنك الإقرار بها " +
+      "وإرسال ردّ كتابي." },
   notFound: { en: "This plan is not there, or it is not shown to you.",
-    ar: "هذه الخطة غير موجودة، أو أنها غير معروضة لك." },
+    ar: "هذه الخطة غير موجودة، أو أنها غير " +
+      "معروضة لك." },
   panelTitle: { en: "Improvement plans", ar: "خطط التحسين" },
   panelOpen: { en: "Open the plan", ar: "فتح الخطة" },
   letterTitle: { en: "Performance improvement plan",
@@ -99,7 +114,8 @@ export const OUTCOME: Record<"met" | "extended" | "not-met", Pair> = {
 };
 
 export const SUPPORT: Record<string, Pair> = {
-  "one-to-one": { en: "Weekly one-to-one", ar: "لقاء فردي أسبوعي" },
+  "one-to-one": { en: "Weekly one-to-one", ar: "لقاء فردي " +
+    "أسبوعي" },
   training: { en: "Training", ar: "تدريب" },
   mentor: { en: "A mentor", ar: "مرشد" },
   coaching: { en: "Coaching sessions", ar: "جلسات توجيه" },
@@ -112,11 +128,14 @@ export const EVENT: Record<PipEvent, Pair> = {
   goal: { en: "Goal added: {detail}", ar: "أُضيف هدف: {detail}" },
   review: { en: "Review recorded for {detail}",
     ar: "سُجّلت مراجعة للموعد {detail}" },
-  ack: { en: "Acknowledged by the employee", ar: "أقرّ بها الموظف" },
+  ack: { en: "Acknowledged by the " +
+    "employee", ar: "أقرّ بها الموظف" },
   reply: { en: "Written reply sent", ar: "أُرسل ردّ كتابي" },
-  close: { en: "Outcome recorded: {detail}", ar: "سُجّلت النتيجة: {detail}" },
+  close: { en: "Outcome recorded: {detail}", ar: "سُجّلت " +
+    "النتيجة: {detail}" },
   "sign-manager": { en: "Manager signed off", ar: "وقّع المدير" },
-  "sign-hr": { en: "HR signed off", ar: "وقّعت الموارد البشرية" },
+  "sign-hr": { en: "HR signed off", ar: "وقّعت الموارد " +
+    "البشرية" },
 };
 
 export const BLOCK: Record<SignBlock, Pair> = {
