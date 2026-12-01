@@ -15,12 +15,15 @@ import type { MessageKey } from "../i18n/t";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayText, daysText, rangeText, type Tone } from "../people/words";
 import b from "../ui/button.module.css";
+import { Avatar, Card, SectionHeader, StatusChip } from "../ui/kit";
 import { useToast } from "../ui/Toast";
 import p from "../people/page.module.css";
 import { useItemLink } from "../ui/RowLink";
+import { kitTone } from "../time/more/kitTone";
 import { lengthHalves } from "./draft";
 import { leaveHref } from "./leaveHref";
 import s from "./timeoff.module.css";
+import v from "./TimeOffV2.module.css";
 
 const TYPE: Record<LeaveTypeId, MessageKey> = {
   "lt-annual": "timeoff.annual", "lt-sick": "timeoff.sick",
@@ -77,29 +80,27 @@ export function Requests(q: { fresh: string | null }) {
       lang) });
   };
   return (
-    <section className={p.section} aria-labelledby="req-title">
-      <header className={p.sectionHead}>
-        <h2 id="req-title" className={p.sectionTitle}>
-          {onlyOwn ? t("timeoff.requestsMine") : t("timeoff.requests")}
-        </h2>
-        {forMe > 0 && (
+    <Card as="section" labelledBy="req-title" className={v.card}
+      informational={ordered.length === 0}>
+      <SectionHeader level={2} id="req-title"
+        title={onlyOwn ? t("timeoff.requestsMine") : t("timeoff.requests")}
+        sub={forMe > 0 ? (
           <span className={s.needs} aria-live="polite">
             {t("timeoff.needsYou", { count: forMe })}
           </span>
-        )}
-      </header>
+        ) : undefined} />
       {ordered.length === 0 ? (
         <p className={p.empty}>{t(onlyOwn ? "timeoff.requestsEmpty"
           : "timeoff.requestsEmptyAll")}</p>
       ) : (
-        <ul className={s.requests}>
+        <ul className={v.list}>
           {ordered.map((r) => (
             <Row key={r.id} r={r} showName={!onlyOwn} mine={mine(r)}
               fresh={r.id === q.fresh} me={me} overlap={overlap(r)} />
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }
 
@@ -131,8 +132,11 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
   const row = useItemLink({ href: leaveHref(data, demo.state,
     r.employeeId) });
   return (
-    <li {...row} className={`${s.request} ${row.className}`}
+    <li {...row} className={`${s.request} ${v.reqRow} ${row.className}`}
       data-fresh={q.fresh} data-state={r.state}>
+      {q.showName && (
+        <Avatar id={r.employeeId} name={name} size={32} className={v.avatar} />
+      )}
       <div className={s.reqMain}>
         {q.showName && (
           <span>
@@ -164,9 +168,10 @@ function Row(q: { r: RequestRow; showName: boolean; mine: boolean;
         )}
       </div>
       <div className={s.reqEnd}>
-        <span className={`${p.status} ${s.reqStatus}`} data-tone={tone}>
+        <StatusChip tone={kitTone(tone)} className={`${s.reqStatus} ${
+          v.status}`}>
           {status}
-        </span>
+        </StatusChip>
         {q.mine && (
           <div className={s.buttons}>
             <button type="button"

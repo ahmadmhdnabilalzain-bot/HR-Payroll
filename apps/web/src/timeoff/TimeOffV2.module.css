@@ -1,0 +1,55 @@
+/* Visual v2, Time off: composition only. The kit parts carry the look;
+ * these classes stack the blocks and lay out the balance tiles. */
+
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.band {
+  display: grid;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+/* Three balance tiles in a row; they stack on a phone. */
+.balances {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  min-inline-size: 0;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reqRow {
+  min-block-size: 44px;
+}
+
+.avatar {
+  flex: none;
+}
+
+.scroll {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.status {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 760px) {
+  .balances {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

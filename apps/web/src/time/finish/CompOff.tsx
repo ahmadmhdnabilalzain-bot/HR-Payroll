@@ -1,9 +1,12 @@
 import type { CompOffBalance } from "../../demo/data/finish-types";
 import { hrefOf } from "../../demo/route";
 import { useDemo } from "../../demo/state";
-import { Status, Stack } from "../../people/papers/Status";
+import { Stack } from "../../people/papers/Status";
+import { Card, StatusChip } from "../../ui/kit";
 import { FilterList } from "../../ui/templates";
 import s from "../../people/team/team.module.css";
+import { kitTone } from "../more/kitTone";
+import mo from "../more/MoreV2.module.css";
 import { F, fill } from "./words";
 
 const W = F.compOff;
@@ -24,10 +27,12 @@ export function CompOff() {
     r.employeeId === b.employeeId && r.status === "expiring");
   return (
     <>
+      <Card pad="none" className={mo.scroll}>
       <FilterList title={W.title} lede={W.lede} rows={rows}
         rowKey={(b) => b.employeeId}
         searchText={(b) => `${b.name} ${b.title} ${listOf(b)}`}
         rowHref={(b) => hrefOf("people", b.employeeId)}
+        avatar={(b) => ({ id: b.employeeId, name: b.name })}
         segments={[
           { id: "all", label: W.all, match: () => true },
           { id: "take", label: W.withDays, match: (b) => b.available > 0 },
@@ -39,8 +44,9 @@ export function CompOff() {
             <Stack main={b.name} sub={fill(W.worked,
               { list: listOf(b) })} />) },
           { key: "t", label: W.toTake, render: (b) => (
-            <Status word={b.available > 0 ? b.display.available : W.none}
-              tone={soon(b) ? "warn" : b.available > 0 ? "ok" : "quiet"} />
+            <StatusChip tone={kitTone(soon(b) ? "warn"
+              : b.available > 0 ? "ok" : "quiet")}>
+              {b.available > 0 ? b.display.available : W.none}</StatusChip>
           ) },
           { key: "e", label: W.expiry, render: (b) => b.nextExpiry === null
             ? "" : b.nextExpiry.display },
@@ -48,9 +54,10 @@ export function CompOff() {
             { earned: b.earned, expired: b.expired }) },
         ]}
         empty={W.empty} />
-      <section className={s.after}>
-        <p className={s.note}>{data.finish.compOffNote}</p>
-      </section>
+      </Card>
+      <Card pad="md" className={mo.card}>
+        <p className={`${s.note} ${mo.foot}`}>{data.finish.compOffNote}</p>
+      </Card>
     </>
   );
 }

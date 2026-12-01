@@ -6,6 +6,8 @@ import { dayText } from "../people/words";
 import b from "../ui/button.module.css";
 import { useToast } from "../ui/Toast";
 import { FilterList, Sheet } from "../ui/templates";
+import { Card } from "../ui/kit";
+import css from "./TimeList.module.css";
 import { Status, useTimeData, useWho } from "./shared";
 import s from "./time.module.css";
 
@@ -38,6 +40,7 @@ export function Punches() {
     undefined;
   return (
     <>
+      <Card pad="none" className={css.card}>
       <FilterList title={tr("swShifts.pnTitle")}
         lede={tr("swShifts.pnLede")}
         rows={t.unmatched} rowKey={(x) => x.id}
@@ -80,6 +83,7 @@ export function Punches() {
         ]}
         empty={tr("swShifts.pnEmpty")}
       />
+      </Card>
       <Sheet open={open !== null} title={tr("swShifts.pnSheet")}
         onClose={() => setOpen(null)}>
         {open !== null && (

@@ -1,0 +1,117 @@
+/* Visual v2, the More pages: composition only. The kit parts carry the
+ * look; these classes lay the cards on a 12-column grid. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.full {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.half {
+  grid-column: span 6;
+  min-inline-size: 0;
+}
+
+.card {
+  min-inline-size: 0;
+}
+
+/* A shared template keeps its own table; the card scrolls it. */
+.scroll {
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A list row: 44 px at least, a hairline between rows. */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-divider);
+}
+
+.row:last-child {
+  border-block-end: 0;
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.figure {
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+.foot {
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-divider);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-2);
+}
+
+@media (max-width: 760px) {
+  .half {
+    grid-column: 1 / -1;
+  }
+
+  .dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,12 +1,15 @@
 import { useLocale } from "../i18n/LocaleProvider";
 import { PageHead } from "../ui/templates";
-import { Strip } from "./bits";
+import { Card, SectionHeader, StatTile } from "../ui/kit";
+import { ListChecks, Target, TrendingUp, TriangleAlert }
+  from "../ui/kit/icons";
 import { pctText, shortDay } from "./fmt";
-import { Bar, KrRow, objHref, okrHref, StatusMark, useName } from "./parts";
+import { okrHref, objHref, useName } from "./parts";
+import { KrBar, KrItem, KrStatusChip } from "./Overview";
 import { atRisk } from "./select";
 import { useOkr } from "./store";
 import { weightedMean } from "./math";
-import s from "./okr.module.css";
+import s from "./Overview.module.css";
 
 /**
  * `#/okr/dashboard`: for the General manager, the chairman (read only)
@@ -40,14 +43,29 @@ export function Dashboard() {
         state={{ word: t("swW2C.dashAsAt", { day: shortDay(view.asOf) }) }}
         title={t("swOkrOps.okrDashTitle")}
         lede={t("swOkrOps.okrDashLede", { day: shortDay(view.asOf) })} />
-      <Strip items={[[t("swOkrOps.okrCompanyObjectives"), company.length],
-        [t("swOkrOps.okrDashKrsOpen"), open.length],
-        [t("swOkrOps.okrAtRisk"), risky.length],
-        [t("swOkrOps.okrDashFresh"), open.length === 0
-          ? t("swOkrOps.okrDashNone") : pctText(fresh / open.length)]]} />
-      <section className={s.section} aria-labelledby="dash-co">
-        <h2 id="dash-co" className={s.h2}>
-          {t("swOkrOps.okrCompanyObjectives")}</h2>
+      <ul className={s.grid}>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrCompanyObjectives")}
+            href={okrHref("tree")}
+            value={company.length} icon={Target} /></li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrDashKrsOpen")}
+            href={okrHref("report")}
+            value={open.length} icon={ListChecks} /></li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrAtRisk")}
+            href={okrHref("checkins")}
+            value={risky.length} icon={TriangleAlert} tone="attention" />
+        </li>
+        <li className={s.tile}>
+          <StatTile label={t("swOkrOps.okrDashFresh")}
+            href={okrHref("report")}
+            value={open.length === 0 ? t("swOkrOps.okrDashNone")
+              : pctText(fresh / open.length)} icon={TrendingUp} /></li>
+      </ul>
+      <Card as="section" labelledBy="dash-co" pad="md">
+        <SectionHeader level={2} id="dash-co"
+          title={t("swOkrOps.okrCompanyObjectives")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -62,18 +80,19 @@ export function Dashboard() {
                 <tr key={o.id}>
                   <td><a href={objHref(o.id)}>{o.title}</a></td>
                   <td>{name(o.ownerId)}</td>
-                  <td><Bar progress={o.progress} expected={o.expected}
+                  <td><KrBar progress={o.progress} expected={o.expected}
                     label={o.title} /></td>
-                  <td><Bar progress={o.rolled}
+                  <td><KrBar progress={o.rolled}
                     label={t("swOkrOps.okrAlignedWork")} /></td>
-                  <td><StatusMark status={o.status} /></td>
+                  <td><KrStatusChip status={o.status} /></td>
                 </tr>))}
             </tbody>
           </table>
         </div>
-      </section>
-      <section className={s.section} aria-labelledby="dash-dep">
-        <h2 id="dash-dep" className={s.h2}>{t("swOkrOps.okrDepartments")}</h2>
+      </Card>
+      <Card as="section" labelledBy="dash-dep" pad="md">
+        <SectionHeader level={2} id="dash-dep"
+          title={t("swOkrOps.okrDepartments")} />
         <div className={s.tableWrap}>
           <table className={s.table}>
             <caption className="visually-hidden">
@@ -90,23 +109,24 @@ export function Dashboard() {
                   <td><a href={okrHref("department", r.id)}>{r.name}</a></td>
                   <td>{name(heads[r.id] ?? "")}</td>
                   <td>{r.objs.length}</td>
-                  <td><Bar progress={r.progress} label={r.name} /></td>
+                  <td><KrBar progress={r.progress} label={r.name} /></td>
                   <td>{r.risk}</td>
                 </tr>))}
             </tbody>
           </table>
         </div>
-      </section>
-      <section className={s.section} aria-labelledby="dash-risk">
-        <h2 id="dash-risk" className={s.h2}>{t("swOkrOps.okrDashRiskNow")}</h2>
+      </Card>
+      <Card as="section" labelledBy="dash-risk" pad="md">
+        <SectionHeader level={2} id="dash-risk"
+          title={t("swOkrOps.okrDashRiskNow")} />
         {risky.length === 0 ? <p className={s.muted}>
           {t("swOkrOps.okrDashRiskNone")}</p> : (
-          <ul className={s.krs}>
+          <ul className={s.rows}>
             {risky.map((k) => (
-              <KrRow key={k.id} k={k} showObjective={view.obj(
+              <KrItem key={k.id} k={k} showObjective={view.obj(
                 k.objectiveId)} />))}
           </ul>)}
-      </section>
+      </Card>
     </section>
   );
 }

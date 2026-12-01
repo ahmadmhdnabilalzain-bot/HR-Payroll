@@ -4,6 +4,8 @@ import { annualNow, requestRows, usedHalves } from "../demo/time-off";
 import { useLocale } from "../i18n/LocaleProvider";
 import { dayCountText } from "../people/words";
 import { FilterList } from "../ui/templates";
+import { Card } from "../ui/kit";
+import css from "./TimeList.module.css";
 import { useWho } from "./shared";
 
 /** T04, Leave balances: everyone's annual days left (LF). */
@@ -18,6 +20,7 @@ export function Balances() {
   const left = (id: string): number | null =>
     annualNow(data, state, id)?.availableDays ?? null;
   return (
+    <Card pad="none" className={css.card}>
     <FilterList title={t("swShifts.blTitle")}
       lede={t("swShifts.blLede")}
       rows={ids} rowKey={(id) => id}
@@ -43,5 +46,6 @@ export function Balances() {
           days(usedHalves(rows, id, "lt-unpaid")) },
       ]}
       empty={t("swShifts.blEmpty")} />
+    </Card>
   );
 }
