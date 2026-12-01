@@ -177,7 +177,8 @@ describe("give, ask and reply, by URL", () => {
     async () => {
       const text = await open("it", "#/perf-feedback/reply/2",
         feedbackPrep());
-      expect(text).toMatch(NOT_WAITING);
+      expect(text).toMatch(REFUSED);
+      expect(text).not.toMatch(NOT_WAITING);
     }, 30_000);
 
   it("the employee the request was asked of may reply to it", async () => {
@@ -198,7 +199,7 @@ describe("reporting an entry, by URL", () => {
     it(`${role} may not read the entry, so is refused the report`,
       async () => {
         const text = await open(role, entry, feedbackPrep());
-        expect(text).toMatch(NOT_HERE);
+        expect(text).toMatch(role === "it" ? REFUSED : NOT_HERE);
         expect(text).not.toContain(TEXT);
       }, 30_000);
   }

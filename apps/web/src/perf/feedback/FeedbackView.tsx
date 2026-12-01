@@ -7,6 +7,12 @@ import { Concerns } from "./Concerns";
 import { Feed } from "./Feed";
 import { Give } from "./Give";
 import { Report } from "./Report";
+import { Outside } from "../../shell/Outside";
+import type { Role } from "../../demo/state";
+
+/** The seats the feature lists in its areas (module.ts). The shell's
+ * route guard skips a bare section front, so this view checks it too. */
+const SEATS: readonly Role[] = ["hr", "gm", "manager", "employee"];
 
 /**
  * The section `perf-feedback`: every screen sits behind the feature's
@@ -25,6 +31,7 @@ export function FeedbackView(p: ViewProps) {
 
 function Screen(p: { rest: string[] }) {
   const { data, state } = useDemo();
+  if (!SEATS.includes(state.role)) return <Outside />;
   const me = state.meId ?? personFor(data, state.role);
   const [screen, arg = "", extra = ""] = p.rest;
   switch (screen) {
