@@ -23,7 +23,7 @@ export function CaseList() {
   const rows = caseViews(data, state);
   const hr = isHr(seatOf(state));
   return (
-<Card pad="sm">
+    <Card pad="sm">
       <FilterList title={t("swProMeDocs.proListTitle")}
         lede={hr ? t("swProMeDocs.proListLedeHr")
           : t("swProMeDocs.proListLedeOther")}
@@ -56,6 +56,6 @@ export function CaseList() {
                 : data.pro.stepWord[r.status]}</StatusPill>) },
         ]}
         empty={t("swProMeDocs.proListEmpty")} />
-</Card>
+    </Card>
   );
 }

@@ -27,7 +27,7 @@ export function Codes() {
   const nameOf = (id: string): string =>
     data.people.person(id)?.name[lang] ?? id;
   return (
-<Card pad="sm">
+    <Card pad="sm">
       <FilterList title={V.codesTitle} lede={V.codesLede} rows={rows}
         rowKey={(l) => l.id}
         searchText={(l) => `${l.display.kind} ${nameOf(l.employeeId)} ${
@@ -60,7 +60,7 @@ export function Codes() {
           <a className={`${b.btn} ${b.secondary}`}
             href={hrefOf("people", "verify", "check")}>{V.checkOpen}</a>
         )} />
-</Card>
+    </Card>
   );
 }
 

@@ -28,7 +28,7 @@ export function Intake() {
     data.people.person(id)?.name[lang] ?? id;
   return (
     <>
-<Card pad="sm">
+      <Card pad="sm">
         <FilterList title={V.intakeTitle}
           lede={`${V.intakeLede} ${data.verify.intakeNote}`}
           rows={rows} rowKey={(r) => r.id}
@@ -58,7 +58,7 @@ export function Intake() {
             <button type="button" className={`${b.btn} ${b.primary}`}
               onClick={() => setSheet(true)}>{V.drop}</button>
           )} />
-</Card>
+      </Card>
       <Take open={sheet} onClose={() => setSheet(false)} />
     </>
   );

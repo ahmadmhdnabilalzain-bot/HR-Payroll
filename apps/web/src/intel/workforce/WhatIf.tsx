@@ -27,6 +27,7 @@ import {
 } from "./whatif";
 import { useIntel } from "./useIntel";
 import s from "./intel.module.css";
+import { Card, SectionHeader } from "../../ui/kit";
 
 /** Pounds-and-pence text to fils, or null when it is not an amount. */
 export function fromAed(text: string): Fils | null {
@@ -112,7 +113,7 @@ export function WhatIf() {
       <p className={s.note}>{t("swIntelGov.wfBasis")}</p>
       <div className={s.split}>
         <Card as="section" labelledBy="wi-change">
-        <form className={s.form} aria-label
+          <form className={s.form} aria-label={t("swIntelGov.wiChange")}
             onSubmit={(e) => e.preventDefault()}>
             <SectionHeader level={2} id="wi-change"
               title={t("swIntelGov.wiChange")} />

@@ -3,6 +3,7 @@ import { hrefOf } from "../../demo/route";
 import { useLocale } from "../../i18n/LocaleProvider";
 import type { MessageKey } from "../../i18n/t";
 import b from "../../ui/button.module.css";
+import { StatTile } from "../../ui/kit";
 import { PageHead } from "../../ui/templates";
 import { moduleOn } from "./flags";
 import type { ModuleId } from "./types";
@@ -56,9 +57,8 @@ export function Strip(p: { items: [string, ReactNode][] }) {
   return (
     <ul className={s.strip}>
       {p.items.map(([label, value]) => (
-        <li key={label} className={s.stat}>
-          <span className={s.statValue}>{value}</span>
-          <span className={s.statLabel}>{label}</span>
+        <li key={label}>
+          <StatTile label={label} value={value} />
         </li>))}
     </ul>
   );

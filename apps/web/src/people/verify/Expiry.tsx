@@ -15,7 +15,7 @@ export function Expiry() {
   const nameOf = (id: string): string =>
     data.people.person(id)?.name[lang] ?? id;
   return (
-<Card pad="sm">
+    <Card pad="sm">
       <FilterList title={V.expiryTitle} lede={V.expiryLede} rows={rows}
         rowKey={(r) => r.id} searchText={(r) => `${nameOf(r.employeeId)} ${
           r.paper}`}
@@ -39,6 +39,6 @@ export function Expiry() {
           { key: "v", label: V.source, render: (r) => r.via },
         ]}
         empty={V.expiryEmpty} />
-</Card>
+    </Card>
   );
 }

@@ -89,7 +89,7 @@ export function Reports() {
           value={a.open} />
         <StatTile icon={CircleDashed} label={t(
           "swRecruiting.repOffersWaiting")} value={a.offers.waiting} />
-      </Card>
+      </div>
       <Card as="section" labelledBy="rep-conv" pad="md">
         <SectionHeader level={2} id="rep-conv"
           title={t("swRecruiting.repConvTitle")} />

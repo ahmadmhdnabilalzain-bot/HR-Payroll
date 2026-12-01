@@ -51,15 +51,15 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
           value={fils(out.monthlyAfter - out.monthlyBefore)} size="md"
           signed />]]} />
       {!isNeeds(em) && (
-        <div className={s.card}>
-          <h2 className={s.h2}>{t("swIntelGov.dbEffect")}</h2>
+        <Card as="section" labelledBy="db-1">
+<SectionHeader level={2} id="db-1" title={t("swIntelGov.dbEffect")} />
           <p>{t("swIntelGov.dbEffectLine", {
             before: bpsText(em.before.shareBps),
             after: bpsText(em.after.shareBps), gapBefore: em.before.gap,
             gapAfter: em.after.gap })}</p>
           {em.warnings.map((w) => <p key={w} className={s.warn}
             role="alert">{w}</p>)}
-        </div>)}
+        </Card>)}
       {edit && (
         <form className={s.row} onSubmit={(e) => {
           e.preventDefault();
@@ -193,8 +193,8 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
           })}
         </div>)}
       {out.duplicates.length > 0 && (
-        <div className={s.section}>
-          <h2 className={s.h2}>{t("swIntelGov.dbDuplicates")}</h2>
+        <Card as="section" labelledBy="db-2">
+<SectionHeader level={2} id="db-2" title={t("swIntelGov.dbDuplicates")} />
           <ul className={s.list}>
             {out.duplicates.map((x) => (
               <li key={`${x.jobKey}${String(x.grade)}`} className={s.item}>
@@ -208,10 +208,10 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                 </span>
               </li>))}
           </ul>
-        </div>)}
+        </Card>)}
       {out.conflicts.length > 0 && p.mode !== "totals" && (
-        <div className={s.section}>
-          <h2 className={s.h2}>{t("swIntelGov.dbConflictsHead")}</h2>
+        <Card as="section" labelledBy="db-3">
+<SectionHeader level={2} id="db-3" title={t("swIntelGov.dbConflictsHead")} />
           <ul className={s.list}>
             {out.conflicts.map((c) => (
               <li key={`${c.personId}${c.kind}`} className={s.item}>
@@ -221,10 +221,10 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
                   ? t("swIntelGov.dbGrade") : t("swIntelGov.dbLine")}</span>
               </li>))}
           </ul>
-        </div>)}
+        </Card>)}
       {p.mode !== "totals" && out.costs.length > 0 && (
-        <div className={s.section}>
-          <h2 className={s.h2}>{t("swIntelGov.dbCostHead")}</h2>
+        <Card as="section" labelledBy="db-4">
+<SectionHeader level={2} id="db-4" title={t("swIntelGov.dbCostHead")} />
           <p className={s.muted}>{t("swIntelGov.dbCostNote")}
             {out.authorised > 0 && ` ${t("swIntelGov.dbCostAuth",
               { n: String(out.authorised) })}`}</p>
@@ -261,7 +261,7 @@ export function DraftBoard(p: { draft: Draft; mode: BoardMode }) {
               </tbody>
             </table>
           </div>
-        </div>)}
+        </Card>)}
       <div className={s.row}>
         <DownloadDoc filename={`structure-${d.id}`}
           doc={() => mergeDoc(d, out, seed, asOf, p.mode !== "totals")} />
