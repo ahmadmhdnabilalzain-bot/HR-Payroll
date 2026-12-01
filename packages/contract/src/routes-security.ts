@@ -22,9 +22,11 @@ import {
   SupportOpenResponse,
   SupportSeatList,
 } from "./security-views";
-import { pub, ten, type RouteDef } from "./route-def";
+import { ALL_ROLES, pub, ten, type RouteDef } from "./route-def";
 
 const seat = { params: SecuritySeatParams };
+/** Every signed-in member, the IT seat included: a person's own phone. */
+const SELF_ROLES = [...ALL_ROLES, "it"] as const;
 
 /**
  * Security controls (B1): the sign-in network list, the mobile-code
@@ -54,9 +56,16 @@ export const SECURITY_ROUTES: readonly RouteDef[] = [
   ten(["it"], { id: "putSignInCodeSettings", method: "PUT",
     path: "/v1/security/sign-in-code", body: SmsSignInSettings,
     response: SmsSignInSettings }),
+  // IT proposes a number. It does not become the sign-in factor until the
+  // account holder confirms it (the two routes below, from their session).
   ten(["it"], { id: "putSignInPhone", method: "PUT",
     path: "/v1/security/sign-in-phones/{id}", params: SignInPhoneParams,
     body: SignInPhoneBody, response: SignInPhoneView }),
+  ten(SELF_ROLES, { id: "sendSignInPhoneCode", method: "POST",
+    path: "/v1/me/sign-in-phone/code", response: SmsCodeSendResponse }),
+  ten(SELF_ROLES, { id: "confirmSignInPhone", method: "POST",
+    path: "/v1/me/sign-in-phone/confirm", body: SmsCodeVerifyRequest,
+    response: SignInPhoneView }),
   ten(IT_AND_OWNER_HR, { id: "listSupportSeats", method: "GET",
     path: "/v1/security/support-seats", response: SupportSeatList }),
   ten(["hr", "it"], { id: "grantSupportSeat", method: "POST",

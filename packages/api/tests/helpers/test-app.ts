@@ -33,6 +33,7 @@ import { createTestDb } from "./test-db";
 import type { MonitorStores } from "../../src/monitor/store";
 import type { UptimeLog } from "../../src/monitor/uptime-log";
 import { fakeChannels, type FakeChannels } from "./fake-channels";
+import { RecordingSmsConnector } from "./sms-outbox";
 
 export const TEST_KEK = new Uint8Array(32).fill(7);
 export const PASSWORD = "correct horse battery staple";
@@ -114,6 +115,7 @@ export async function makeApp(opts: AppOpts = {}) {
   const logs: Record<string, unknown>[] = [];
   const rand = (k: number) => new Uint8Array(randomBytes(k));
   const fakes = opts.channels ?? fakeChannels();
+  const sms = new RecordingSmsConnector();
   const deps: AppDeps = {
     db: opts.db ?? await createTestDb(),
     now: () => clock.now,
@@ -130,6 +132,7 @@ export async function makeApp(opts: AppOpts = {}) {
     channels: fakes.ports,
     pdf: opts.pdf ?? textPdfRenderer(),
     authLimits: { ...TEST_AUTH_LIMITS, ...opts.authLimits },
+    signInConnector: sms,
     requestLimits: { ...TEST_REQUEST_LIMITS, ...opts.requestLimits },
     trustProxyHops: opts.trustProxyHops ?? 0,
     signupEnabled: opts.signupEnabled ?? true,
@@ -145,7 +148,7 @@ export async function makeApp(opts: AppOpts = {}) {
   };
   const app = createApp(deps, opts.subjects === undefined ? {}
     : { subjects: opts.subjects });
-  return { app, deps, clock, logs, fakes };
+  return { app, deps, clock, logs, fakes, sms };
 }
 
 export interface Res {
