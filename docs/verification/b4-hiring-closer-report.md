@@ -166,3 +166,59 @@ among the added lines.
   Those six were the #/hire-extras and tags refusals, now fixed.
 - Still open, as section 6: the leak scan with switches on, the blank-ratchet
   failure to verify, and the golden added lines.
+
+## 9. Controller decisions, second round (head f204ff9 and the report commit)
+
+Items 6.1 (leak scan) and 6.2 (blank-ratchet) above are superseded by this
+section.
+
+1. **Leak scan with the hiring switches on: done.** Modelled on
+   claude/c1-talent. `e2e/leak-routes.s/` holds the routes behind the six
+   hiring switches (5 files, 30 route entries: candtags, hirestages,
+   internaljobs, jobboards, verifyorders). `tests/unit/leak-routes.test.ts`
+   writes and checks them (9 of 9 pass). `e2e/leak-routes.ts` reads them.
+   `e2e/leak-scan.spec.ts` turns all six switches on as HR before walking
+   them, for the hidden walk and the action walk. `leak-routes.d` (golden)
+   is unchanged. Result: `leak-bank-hidden`, desktop, 14 passed, 0 failed.
+   Money is hidden on every hiring page the walk reaches.
+2. **blank-ratchet recruiter `[people]` (`#/people/moves/referrals`): not
+   reproduced, no branch change needed.** On `origin/claude/stage1-candidate`
+   the single test passes. On this branch it passes alone, in the 12-test
+   recruiter sequence, and in two later full blank-ratchet runs. The first
+   full run, on an earlier build, failed once; I found no cause in this
+   branch's diff (the page is not in it). Unexplained, not proven pre-existing.
+   Full blank-ratchet, desktop, on the current build: 249 passed in the
+   first run, and the remaining 3 profile-tab groups passed on their own
+   (4 of 4 profile-tab tests pass): 252 of 252, 0 failed. The shard runner
+   could not reach its own health check on this host (Node `fetch` refuses
+   port 4190; port 4201 works), so the stage-1 control ran directly against
+   a worktree server.
+3. **Golden: the 22 added lines are accepted; removed stays 0.** Desktop
+   golden: hr and gm each report removed `[]` and added 22 lines, the same
+   lines as section 5. The golden gate still fails because the golden files
+   have not been regenerated (not edited here).
+4. **Remaining shards and totals.**
+   - `people`, desktop: 175 passed, 4 skipped, 0 failed.
+   - `leak-bank-hidden`, desktop: 14 passed.
+   - `blank-ratchet`, desktop: see item 2.
+   - `golden`, desktop: hr and gm fail on the accepted added lines only.
+   - Hiring totals 1,395,284.67, 340,659.67, 759,600.00 and 295,025.00 each
+     appear twice in both golden files, and no golden line removed them.
+   - Typecheck: 0 errors. `pnpm lines`: ok. Affected unit files
+     (setup-home, leak-routes, hiring refusal, nav, feature suites,
+     switch): 277 passed, 0 failed.
+   - Full web unit suite not re-run after the last change (the setup
+     summary and leak-route edits; the affected files pass).
+5. **Arabic: partly done.**
+   - Done: the hiring Setup line (`hireplus.setup`) now has an Arabic value
+     (NEEDS NATIVE REVIEW). `setupSummary` takes the locale; English output
+     is unchanged, so the golden lines do not move.
+   - Not done: the audit trail lines. Each audit line is a single English
+     `summary` string (`demo/audit-state.ts` `AuditAddition`) inside the
+     trail, which is tamper-evident (the chain hashes the entries). Adding
+     Arabic changes the entry shape the chain depends on, which is a shared
+     model change, not a hiring change. Needs a decision. The same is true of
+     the rest of the product's audit lines.
+   - The other SETUP_LINES entries stay English (pre-existing table; the
+     change is the locale parameter, which other entries can adopt).
+6. **Candidate portal: not touched** (owned by the joining branch).
